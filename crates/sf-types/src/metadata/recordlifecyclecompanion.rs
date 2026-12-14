@@ -25,6 +25,72 @@ pub struct RecLifecyclCompanCpblDef {
     #[serde(rename = "recordCompanionDef", default)]
     pub record_companion_def: String,
 }
+#[cfg(feature = "builders")]
+impl RecLifecyclCompanCpblDef {
+    /// Returns a `RecLifecyclCompanCpblDef` with the given fields set, each required `bool` `false` and every other field absent.
+    #[must_use]
+    pub fn new(
+        capability_instance_name: impl Into<String>,
+        capability_key: impl Into<String>,
+        label: impl Into<String>,
+        record_companion_def: impl Into<String>,
+    ) -> Self {
+        Self {
+            full_name: None,
+            capability_instance_name: capability_instance_name.into(),
+            capability_key: capability_key.into(),
+            config_override: None,
+            is_active: false,
+            label: label.into(),
+            record_companion_def: record_companion_def.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `capabilityInstanceName`.
+    #[must_use]
+    pub fn with_capability_instance_name(
+        mut self,
+        capability_instance_name: impl Into<String>,
+    ) -> Self {
+        self.capability_instance_name = capability_instance_name.into();
+        self
+    }
+    /// Sets `capabilityKey`.
+    #[must_use]
+    pub fn with_capability_key(mut self, capability_key: impl Into<String>) -> Self {
+        self.capability_key = capability_key.into();
+        self
+    }
+    /// Sets `configOverride`.
+    #[must_use]
+    pub fn with_config_override(mut self, config_override: impl Into<String>) -> Self {
+        self.config_override = Some(config_override.into());
+        self
+    }
+    /// Sets `isActive`.
+    #[must_use]
+    pub fn with_is_active(mut self, is_active: bool) -> Self {
+        self.is_active = is_active;
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Sets `recordCompanionDef`.
+    #[must_use]
+    pub fn with_record_companion_def(mut self, record_companion_def: impl Into<String>) -> Self {
+        self.record_companion_def = record_companion_def.into();
+        self
+    }
+}
 /// The descriptor of [`RecLifecyclCompanCpblDef`].
 pub(crate) static REC_LIFECYCL_COMPAN_CPBL_DEF_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -153,6 +219,69 @@ pub struct RecLifecyclCompanDef {
     pub namespace: String,
     #[serde(rename = "scope", default, skip_serializing_if = "Option::is_none")]
     pub scope: Option<String>,
+}
+#[cfg(feature = "builders")]
+impl RecLifecyclCompanDef {
+    /// Returns a `RecLifecyclCompanDef` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        context: impl Into<String>,
+        current_status: impl Into<String>,
+        label: impl Into<String>,
+        namespace: impl Into<String>,
+    ) -> Self {
+        Self {
+            full_name: None,
+            config_override: None,
+            context: context.into(),
+            current_status: current_status.into(),
+            label: label.into(),
+            namespace: namespace.into(),
+            scope: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `configOverride`.
+    #[must_use]
+    pub fn with_config_override(mut self, config_override: impl Into<String>) -> Self {
+        self.config_override = Some(config_override.into());
+        self
+    }
+    /// Sets `context`.
+    #[must_use]
+    pub fn with_context(mut self, context: impl Into<String>) -> Self {
+        self.context = context.into();
+        self
+    }
+    /// Sets `currentStatus`.
+    #[must_use]
+    pub fn with_current_status(mut self, current_status: impl Into<String>) -> Self {
+        self.current_status = current_status.into();
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Sets `namespace`.
+    #[must_use]
+    pub fn with_namespace(mut self, namespace: impl Into<String>) -> Self {
+        self.namespace = namespace.into();
+        self
+    }
+    /// Sets `scope`.
+    #[must_use]
+    pub fn with_scope(mut self, scope: impl Into<String>) -> Self {
+        self.scope = Some(scope.into());
+        self
+    }
 }
 /// The descriptor of [`RecLifecyclCompanDef`].
 pub(crate) static REC_LIFECYCL_COMPAN_DEF_DESCRIPTOR: crate::descriptor::TypeDescriptor =

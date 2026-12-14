@@ -38,6 +38,7 @@ A category feature also enables the features of the categories its types refer t
 | parse a document as the type a string names | `dyn-component` |
 | look up the directory, suffix and child types of a metadata type | `registry` |
 | check a document as the API version a package states | `api-versions` |
+| build a component in Rust with `new` and `with_…` setters | `builders` |
 | derive `schemars::JsonSchema` on every generated type | `schemars` |
 | use the checked values `Username`, `OrgName` and `TextPattern` | `text-pattern` |
 | use the checked value `Origin` | `origin` |
@@ -51,6 +52,7 @@ A category feature also enables the features of the categories its types refer t
 - **Prefer categories to `full`.** `full` enables every category, the settings, `packaging` and `api-versions`.
 - **Enable `dyn-component` with the categories you parse, not with `full`.** The module instantiates a deserializer for every enabled document type, which is why `full` leaves it out.
 - **Enable `schemars` only in the build that writes schemas.** It derives a JSON Schema for every enabled type.
+- **Enable `builders` only in a crate that constructs components.** It adds an `impl` block to every enabled struct.
 - **Use a bundle when it matches the work.** `deployments`, `package-dev` and the other bundles each enable a set of categories; [Cargo features](../reference/features.md#bundles) lists them.
 
 When a workspace builds every category, as the tests of this repository do, less debug information lowers the memory and disk the build needs. The repository's CI sets:

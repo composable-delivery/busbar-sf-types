@@ -146,6 +146,176 @@ pub struct IndustriesManufacturingSettings {
     )]
     pub enable_vehicle_and_asset_finance: Option<bool>,
 }
+#[cfg(feature = "builders")]
+impl IndustriesManufacturingSettings {
+    /// Returns a `IndustriesManufacturingSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enableConnectedAssetSrvcsCmpnt`.
+    #[must_use]
+    pub fn with_enable_connected_asset_srvcs_cmpnt(
+        mut self,
+        enable_connected_asset_srvcs_cmpnt: bool,
+    ) -> Self {
+        self.enable_connected_asset_srvcs_cmpnt = Some(enable_connected_asset_srvcs_cmpnt);
+        self
+    }
+    /// Sets `enableFleetManagement`.
+    #[must_use]
+    pub fn with_enable_fleet_management(mut self, enable_fleet_management: bool) -> Self {
+        self.enable_fleet_management = Some(enable_fleet_management);
+        self
+    }
+    /// Sets `enableFundingWorkbench`.
+    #[must_use]
+    pub fn with_enable_funding_workbench(mut self, enable_funding_workbench: bool) -> Self {
+        self.enable_funding_workbench = Some(enable_funding_workbench);
+        self
+    }
+    /// Sets `enableIndManufacturing`.
+    #[must_use]
+    pub fn with_enable_ind_manufacturing(mut self, enable_ind_manufacturing: bool) -> Self {
+        self.enable_ind_manufacturing = Some(enable_ind_manufacturing);
+        self
+    }
+    /// Sets `enableIndustriesMfgAccountForecast`.
+    #[must_use]
+    pub fn with_enable_industries_mfg_account_forecast(
+        mut self,
+        enable_industries_mfg_account_forecast: bool,
+    ) -> Self {
+        self.enable_industries_mfg_account_forecast = Some(enable_industries_mfg_account_forecast);
+        self
+    }
+    /// Sets `enableIndustriesMfgAdvForecast`.
+    #[must_use]
+    pub fn with_enable_industries_mfg_adv_forecast(
+        mut self,
+        enable_industries_mfg_adv_forecast: bool,
+    ) -> Self {
+        self.enable_industries_mfg_adv_forecast = Some(enable_industries_mfg_adv_forecast);
+        self
+    }
+    /// Sets `enableIndustriesMfgIAS`.
+    #[must_use]
+    pub fn with_enable_industries_mfg_ias(mut self, enable_industries_mfg_ias: bool) -> Self {
+        self.enable_industries_mfg_ias = Some(enable_industries_mfg_ias);
+        self
+    }
+    /// Sets `enableIndustriesMfgProgram`.
+    #[must_use]
+    pub fn with_enable_industries_mfg_program(
+        mut self,
+        enable_industries_mfg_program: bool,
+    ) -> Self {
+        self.enable_industries_mfg_program = Some(enable_industries_mfg_program);
+        self
+    }
+    /// Sets `enableIndustriesMfgTargets`.
+    #[must_use]
+    pub fn with_enable_industries_mfg_targets(
+        mut self,
+        enable_industries_mfg_targets: bool,
+    ) -> Self {
+        self.enable_industries_mfg_targets = Some(enable_industries_mfg_targets);
+        self
+    }
+    /// Sets `enableMfgAgents`.
+    #[must_use]
+    pub fn with_enable_mfg_agents(mut self, enable_mfg_agents: bool) -> Self {
+        self.enable_mfg_agents = Some(enable_mfg_agents);
+        self
+    }
+    /// Sets `enableMfgAgentsExprcCloud`.
+    #[must_use]
+    pub fn with_enable_mfg_agents_exprc_cloud(
+        mut self,
+        enable_mfg_agents_exprc_cloud: bool,
+    ) -> Self {
+        self.enable_mfg_agents_exprc_cloud = Some(enable_mfg_agents_exprc_cloud);
+        self
+    }
+    /// Sets `enableMfgAgentsPilot`.
+    #[must_use]
+    pub fn with_enable_mfg_agents_pilot(mut self, enable_mfg_agents_pilot: bool) -> Self {
+        self.enable_mfg_agents_pilot = Some(enable_mfg_agents_pilot);
+        self
+    }
+    /// Sets `enablePartnerLeadManagement`.
+    #[must_use]
+    pub fn with_enable_partner_lead_management(
+        mut self,
+        enable_partner_lead_management: bool,
+    ) -> Self {
+        self.enable_partner_lead_management = Some(enable_partner_lead_management);
+        self
+    }
+    /// Sets `enablePartnerPerformanceManagement`.
+    #[must_use]
+    pub fn with_enable_partner_performance_management(
+        mut self,
+        enable_partner_performance_management: bool,
+    ) -> Self {
+        self.enable_partner_performance_management = Some(enable_partner_performance_management);
+        self
+    }
+    /// Sets `enablePartnerVisitManagement`.
+    #[must_use]
+    pub fn with_enable_partner_visit_management(
+        mut self,
+        enable_partner_visit_management: bool,
+    ) -> Self {
+        self.enable_partner_visit_management = Some(enable_partner_visit_management);
+        self
+    }
+    /// Sets `enablePtnrLeadMgmtMappings`.
+    #[must_use]
+    pub fn with_enable_ptnr_lead_mgmt_mappings(
+        mut self,
+        enable_ptnr_lead_mgmt_mappings: bool,
+    ) -> Self {
+        self.enable_ptnr_lead_mgmt_mappings = Some(enable_ptnr_lead_mgmt_mappings);
+        self
+    }
+    /// Sets `enableRevMgmtForSlsAgr`.
+    #[must_use]
+    pub fn with_enable_rev_mgmt_for_sls_agr(mut self, enable_rev_mgmt_for_sls_agr: bool) -> Self {
+        self.enable_rev_mgmt_for_sls_agr = Some(enable_rev_mgmt_for_sls_agr);
+        self
+    }
+    /// Sets `enableVehAndAstLending`.
+    #[must_use]
+    pub fn with_enable_veh_and_ast_lending(mut self, enable_veh_and_ast_lending: bool) -> Self {
+        self.enable_veh_and_ast_lending = Some(enable_veh_and_ast_lending);
+        self
+    }
+    /// Sets `enableVehAssetFinAddtnlCmpnts`.
+    #[must_use]
+    pub fn with_enable_veh_asset_fin_addtnl_cmpnts(
+        mut self,
+        enable_veh_asset_fin_addtnl_cmpnts: bool,
+    ) -> Self {
+        self.enable_veh_asset_fin_addtnl_cmpnts = Some(enable_veh_asset_fin_addtnl_cmpnts);
+        self
+    }
+    /// Sets `enableVehicleAndAssetFinance`.
+    #[must_use]
+    pub fn with_enable_vehicle_and_asset_finance(
+        mut self,
+        enable_vehicle_and_asset_finance: bool,
+    ) -> Self {
+        self.enable_vehicle_and_asset_finance = Some(enable_vehicle_and_asset_finance);
+        self
+    }
+}
 /// The descriptor of [`IndustriesManufacturingSettings`].
 pub(crate) static INDUSTRIES_MANUFACTURING_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {

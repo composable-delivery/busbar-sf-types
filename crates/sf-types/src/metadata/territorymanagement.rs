@@ -54,6 +54,81 @@ pub struct Territory {
     )]
     pub parent_territory: Option<String>,
 }
+#[cfg(feature = "builders")]
+impl Territory {
+    /// Returns a `Territory` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(name: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            case_access_level: None,
+            contact_access_level: None,
+            description: None,
+            may_forecast_manager_share: None,
+            name: name.into(),
+            opportunity_access_level: None,
+            account_access_level: None,
+            parent_territory: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `caseAccessLevel`.
+    #[must_use]
+    pub fn with_case_access_level(mut self, case_access_level: impl Into<String>) -> Self {
+        self.case_access_level = Some(case_access_level.into());
+        self
+    }
+    /// Sets `contactAccessLevel`.
+    #[must_use]
+    pub fn with_contact_access_level(mut self, contact_access_level: impl Into<String>) -> Self {
+        self.contact_access_level = Some(contact_access_level.into());
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `mayForecastManagerShare`.
+    #[must_use]
+    pub fn with_may_forecast_manager_share(mut self, may_forecast_manager_share: bool) -> Self {
+        self.may_forecast_manager_share = Some(may_forecast_manager_share);
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+    /// Sets `opportunityAccessLevel`.
+    #[must_use]
+    pub fn with_opportunity_access_level(
+        mut self,
+        opportunity_access_level: impl Into<String>,
+    ) -> Self {
+        self.opportunity_access_level = Some(opportunity_access_level.into());
+        self
+    }
+    /// Sets `accountAccessLevel`.
+    #[must_use]
+    pub fn with_account_access_level(mut self, account_access_level: impl Into<String>) -> Self {
+        self.account_access_level = Some(account_access_level.into());
+        self
+    }
+    /// Sets `parentTerritory`.
+    #[must_use]
+    pub fn with_parent_territory(mut self, parent_territory: impl Into<String>) -> Self {
+        self.parent_territory = Some(parent_territory.into());
+        self
+    }
+}
 /// The descriptor of [`Territory`].
 pub(crate) static TERRITORY_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {

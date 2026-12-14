@@ -24,6 +24,43 @@ pub struct RegltCntntActnDef {
     )]
     pub sort_order: Option<i32>,
 }
+#[cfg(feature = "builders")]
+impl RegltCntntActnDef {
+    /// Returns a `RegltCntntActnDef` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(label: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            description: None,
+            label: label.into(),
+            sort_order: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Sets `sortOrder`.
+    #[must_use]
+    pub fn with_sort_order(mut self, sort_order: i32) -> Self {
+        self.sort_order = Some(sort_order);
+        self
+    }
+}
 /// The descriptor of [`RegltCntntActnDef`].
 pub(crate) static REGLT_CNTNT_ACTN_DEF_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -114,6 +151,68 @@ pub struct RegltCntntActnTgtDef {
     pub reglt_cntnt_actn_def: String,
     #[serde(rename = "targetObjectApiName", default)]
     pub target_object_api_name: String,
+}
+#[cfg(feature = "builders")]
+impl RegltCntntActnTgtDef {
+    /// Returns a `RegltCntntActnTgtDef` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        access_level: impl Into<String>,
+        label: impl Into<String>,
+        reglt_cntnt_actn_def: impl Into<String>,
+        target_object_api_name: impl Into<String>,
+    ) -> Self {
+        Self {
+            full_name: None,
+            access_level: access_level.into(),
+            label: label.into(),
+            parent_object_field_name: None,
+            reglt_cntnt_actn_def: reglt_cntnt_actn_def.into(),
+            target_object_api_name: target_object_api_name.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `accessLevel`.
+    #[must_use]
+    pub fn with_access_level(mut self, access_level: impl Into<String>) -> Self {
+        self.access_level = access_level.into();
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Sets `parentObjectFieldName`.
+    #[must_use]
+    pub fn with_parent_object_field_name(
+        mut self,
+        parent_object_field_name: impl Into<String>,
+    ) -> Self {
+        self.parent_object_field_name = Some(parent_object_field_name.into());
+        self
+    }
+    /// Sets `regltCntntActnDef`.
+    #[must_use]
+    pub fn with_reglt_cntnt_actn_def(mut self, reglt_cntnt_actn_def: impl Into<String>) -> Self {
+        self.reglt_cntnt_actn_def = reglt_cntnt_actn_def.into();
+        self
+    }
+    /// Sets `targetObjectApiName`.
+    #[must_use]
+    pub fn with_target_object_api_name(
+        mut self,
+        target_object_api_name: impl Into<String>,
+    ) -> Self {
+        self.target_object_api_name = target_object_api_name.into();
+        self
+    }
 }
 /// The descriptor of [`RegltCntntActnTgtDef`].
 pub(crate) static REGLT_CNTNT_ACTN_TGT_DEF_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -225,6 +324,58 @@ pub struct RegltCntntPolicyDef {
     #[serde(rename = "regltCntntRoleDef", default)]
     pub reglt_cntnt_role_def: String,
 }
+#[cfg(feature = "builders")]
+impl RegltCntntPolicyDef {
+    /// Returns a `RegltCntntPolicyDef` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        label: impl Into<String>,
+        reglt_cntnt_actn_def: impl Into<String>,
+        reglt_cntnt_proc_sts_def: impl Into<String>,
+        reglt_cntnt_role_def: impl Into<String>,
+    ) -> Self {
+        Self {
+            full_name: None,
+            label: label.into(),
+            reglt_cntnt_actn_def: reglt_cntnt_actn_def.into(),
+            reglt_cntnt_proc_sts_def: reglt_cntnt_proc_sts_def.into(),
+            reglt_cntnt_role_def: reglt_cntnt_role_def.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Sets `regltCntntActnDef`.
+    #[must_use]
+    pub fn with_reglt_cntnt_actn_def(mut self, reglt_cntnt_actn_def: impl Into<String>) -> Self {
+        self.reglt_cntnt_actn_def = reglt_cntnt_actn_def.into();
+        self
+    }
+    /// Sets `regltCntntProcStsDef`.
+    #[must_use]
+    pub fn with_reglt_cntnt_proc_sts_def(
+        mut self,
+        reglt_cntnt_proc_sts_def: impl Into<String>,
+    ) -> Self {
+        self.reglt_cntnt_proc_sts_def = reglt_cntnt_proc_sts_def.into();
+        self
+    }
+    /// Sets `regltCntntRoleDef`.
+    #[must_use]
+    pub fn with_reglt_cntnt_role_def(mut self, reglt_cntnt_role_def: impl Into<String>) -> Self {
+        self.reglt_cntnt_role_def = reglt_cntnt_role_def.into();
+        self
+    }
+}
 /// The descriptor of [`RegltCntntPolicyDef`].
 pub(crate) static REGLT_CNTNT_POLICY_DEF_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -331,6 +482,43 @@ pub struct RegltCntntProcDef {
     #[serde(rename = "label", default)]
     pub label: String,
 }
+#[cfg(feature = "builders")]
+impl RegltCntntProcDef {
+    /// Returns a `RegltCntntProcDef` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(label: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            description: None,
+            is_active: None,
+            label: label.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `isActive`.
+    #[must_use]
+    pub fn with_is_active(mut self, is_active: bool) -> Self {
+        self.is_active = Some(is_active);
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+}
 /// The descriptor of [`RegltCntntProcDef`].
 pub(crate) static REGLT_CNTNT_PROC_DEF_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -421,6 +609,54 @@ pub struct RegltCntntProcStsDef {
     pub reglt_cntnt_sts_def: String,
     #[serde(rename = "sortOrder", default)]
     pub sort_order: i32,
+}
+#[cfg(feature = "builders")]
+impl RegltCntntProcStsDef {
+    /// Returns a `RegltCntntProcStsDef` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        reglt_cntnt_proc_def: impl Into<String>,
+        reglt_cntnt_sts_def: impl Into<String>,
+        sort_order: i32,
+    ) -> Self {
+        Self {
+            full_name: None,
+            process_stage: None,
+            reglt_cntnt_proc_def: reglt_cntnt_proc_def.into(),
+            reglt_cntnt_sts_def: reglt_cntnt_sts_def.into(),
+            sort_order,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `processStage`.
+    #[must_use]
+    pub fn with_process_stage(mut self, process_stage: impl Into<String>) -> Self {
+        self.process_stage = Some(process_stage.into());
+        self
+    }
+    /// Sets `regltCntntProcDef`.
+    #[must_use]
+    pub fn with_reglt_cntnt_proc_def(mut self, reglt_cntnt_proc_def: impl Into<String>) -> Self {
+        self.reglt_cntnt_proc_def = reglt_cntnt_proc_def.into();
+        self
+    }
+    /// Sets `regltCntntStsDef`.
+    #[must_use]
+    pub fn with_reglt_cntnt_sts_def(mut self, reglt_cntnt_sts_def: impl Into<String>) -> Self {
+        self.reglt_cntnt_sts_def = reglt_cntnt_sts_def.into();
+        self
+    }
+    /// Sets `sortOrder`.
+    #[must_use]
+    pub fn with_sort_order(mut self, sort_order: i32) -> Self {
+        self.sort_order = sort_order;
+        self
+    }
 }
 /// The descriptor of [`RegltCntntProcStsDef`].
 pub(crate) static REGLT_CNTNT_PROC_STS_DEF_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -544,6 +780,67 @@ pub struct RegltCntntRoleDef {
         skip_serializing_if = "Option::is_none"
     )]
     pub source_system_name: Option<String>,
+}
+#[cfg(feature = "builders")]
+impl RegltCntntRoleDef {
+    /// Returns a `RegltCntntRoleDef` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(label: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            description: None,
+            is_active: None,
+            label: label.into(),
+            role_type: None,
+            source_system_identifier: None,
+            source_system_name: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `isActive`.
+    #[must_use]
+    pub fn with_is_active(mut self, is_active: bool) -> Self {
+        self.is_active = Some(is_active);
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Sets `roleType`.
+    #[must_use]
+    pub fn with_role_type(mut self, role_type: RegltCntntRoleType) -> Self {
+        self.role_type = Some(role_type);
+        self
+    }
+    /// Sets `sourceSystemIdentifier`.
+    #[must_use]
+    pub fn with_source_system_identifier(
+        mut self,
+        source_system_identifier: impl Into<String>,
+    ) -> Self {
+        self.source_system_identifier = Some(source_system_identifier.into());
+        self
+    }
+    /// Sets `sourceSystemName`.
+    #[must_use]
+    pub fn with_source_system_name(mut self, source_system_name: impl Into<String>) -> Self {
+        self.source_system_name = Some(source_system_name.into());
+        self
+    }
 }
 /// The descriptor of [`RegltCntntRoleDef`].
 pub(crate) static REGLT_CNTNT_ROLE_DEF_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -724,6 +1021,36 @@ pub struct RegltCntntStsDef {
     #[serde(rename = "label", default)]
     pub label: String,
 }
+#[cfg(feature = "builders")]
+impl RegltCntntStsDef {
+    /// Returns a `RegltCntntStsDef` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(label: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            description: None,
+            label: label.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+}
 /// The descriptor of [`RegltCntntStsDef`].
 pub(crate) static REGLT_CNTNT_STS_DEF_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -797,6 +1124,47 @@ pub struct RegltCntntTypeRoleDef {
     pub reglt_cntnt_role_def: String,
     #[serde(rename = "regltCntntTypeDef", default)]
     pub reglt_cntnt_type_def: String,
+}
+#[cfg(feature = "builders")]
+impl RegltCntntTypeRoleDef {
+    /// Returns a `RegltCntntTypeRoleDef` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        label: impl Into<String>,
+        reglt_cntnt_role_def: impl Into<String>,
+        reglt_cntnt_type_def: impl Into<String>,
+    ) -> Self {
+        Self {
+            full_name: None,
+            label: label.into(),
+            reglt_cntnt_role_def: reglt_cntnt_role_def.into(),
+            reglt_cntnt_type_def: reglt_cntnt_type_def.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Sets `regltCntntRoleDef`.
+    #[must_use]
+    pub fn with_reglt_cntnt_role_def(mut self, reglt_cntnt_role_def: impl Into<String>) -> Self {
+        self.reglt_cntnt_role_def = reglt_cntnt_role_def.into();
+        self
+    }
+    /// Sets `regltCntntTypeDef`.
+    #[must_use]
+    pub fn with_reglt_cntnt_type_def(mut self, reglt_cntnt_type_def: impl Into<String>) -> Self {
+        self.reglt_cntnt_type_def = reglt_cntnt_type_def.into();
+        self
+    }
 }
 /// The descriptor of [`RegltCntntTypeRoleDef`].
 pub(crate) static REGLT_CNTNT_TYPE_ROLE_DEF_DESCRIPTOR: crate::descriptor::TypeDescriptor =

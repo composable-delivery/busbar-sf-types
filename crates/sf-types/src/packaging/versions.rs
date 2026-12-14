@@ -20,6 +20,62 @@ pub struct AncestorRecord {
     #[serde(rename = "IsReleased", default)]
     pub is_released: bool,
 }
+#[cfg(feature = "builders")]
+impl AncestorRecord {
+    /// Returns a `AncestorRecord` with the given fields set, each required `bool` `false` and every other field absent.
+    #[must_use]
+    pub fn new(
+        id: impl Into<String>,
+        version_name: impl Into<String>,
+        major_version: impl Into<String>,
+        minor_version: impl Into<String>,
+    ) -> Self {
+        Self {
+            id: id.into(),
+            package_bundle: None,
+            version_name: version_name.into(),
+            major_version: major_version.into(),
+            minor_version: minor_version.into(),
+            is_released: false,
+        }
+    }
+    /// Sets `Id`.
+    #[must_use]
+    pub fn with_id(mut self, id: impl Into<String>) -> Self {
+        self.id = id.into();
+        self
+    }
+    /// Sets `PackageBundle`.
+    #[must_use]
+    pub fn with_package_bundle(mut self, package_bundle: AncestorRecordPackageBundle) -> Self {
+        self.package_bundle = Some(package_bundle);
+        self
+    }
+    /// Sets `VersionName`.
+    #[must_use]
+    pub fn with_version_name(mut self, version_name: impl Into<String>) -> Self {
+        self.version_name = version_name.into();
+        self
+    }
+    /// Sets `MajorVersion`.
+    #[must_use]
+    pub fn with_major_version(mut self, major_version: impl Into<String>) -> Self {
+        self.major_version = major_version.into();
+        self
+    }
+    /// Sets `MinorVersion`.
+    #[must_use]
+    pub fn with_minor_version(mut self, minor_version: impl Into<String>) -> Self {
+        self.minor_version = minor_version.into();
+        self
+    }
+    /// Sets `IsReleased`.
+    #[must_use]
+    pub fn with_is_released(mut self, is_released: bool) -> Self {
+        self.is_released = is_released;
+        self
+    }
+}
 /// The descriptor of [`AncestorRecord`].
 pub(crate) static ANCESTOR_RECORD_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -129,6 +185,86 @@ pub struct AncestorRecordPackageBundle {
     pub last_modified_by_id: String,
     #[serde(rename = "SystemModstamp", default)]
     pub system_modstamp: String,
+}
+#[cfg(feature = "builders")]
+impl AncestorRecordPackageBundle {
+    /// Returns a `AncestorRecordPackageBundle` with the given fields set, each required `bool` `false` and every other field absent.
+    #[must_use]
+    pub fn new(
+        id: impl Into<String>,
+        bundle_name: impl Into<String>,
+        created_date: impl Into<String>,
+        created_by_id: impl Into<String>,
+        last_modified_date: impl Into<String>,
+        last_modified_by_id: impl Into<String>,
+        system_modstamp: impl Into<String>,
+    ) -> Self {
+        Self {
+            id: id.into(),
+            bundle_name: bundle_name.into(),
+            description: None,
+            is_deleted: false,
+            created_date: created_date.into(),
+            created_by_id: created_by_id.into(),
+            last_modified_date: last_modified_date.into(),
+            last_modified_by_id: last_modified_by_id.into(),
+            system_modstamp: system_modstamp.into(),
+        }
+    }
+    /// Sets `Id`.
+    #[must_use]
+    pub fn with_id(mut self, id: impl Into<String>) -> Self {
+        self.id = id.into();
+        self
+    }
+    /// Sets `BundleName`.
+    #[must_use]
+    pub fn with_bundle_name(mut self, bundle_name: impl Into<String>) -> Self {
+        self.bundle_name = bundle_name.into();
+        self
+    }
+    /// Sets `Description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `IsDeleted`.
+    #[must_use]
+    pub fn with_is_deleted(mut self, is_deleted: bool) -> Self {
+        self.is_deleted = is_deleted;
+        self
+    }
+    /// Sets `CreatedDate`.
+    #[must_use]
+    pub fn with_created_date(mut self, created_date: impl Into<String>) -> Self {
+        self.created_date = created_date.into();
+        self
+    }
+    /// Sets `CreatedById`.
+    #[must_use]
+    pub fn with_created_by_id(mut self, created_by_id: impl Into<String>) -> Self {
+        self.created_by_id = created_by_id.into();
+        self
+    }
+    /// Sets `LastModifiedDate`.
+    #[must_use]
+    pub fn with_last_modified_date(mut self, last_modified_date: impl Into<String>) -> Self {
+        self.last_modified_date = last_modified_date.into();
+        self
+    }
+    /// Sets `LastModifiedById`.
+    #[must_use]
+    pub fn with_last_modified_by_id(mut self, last_modified_by_id: impl Into<String>) -> Self {
+        self.last_modified_by_id = last_modified_by_id.into();
+        self
+    }
+    /// Sets `SystemModstamp`.
+    #[must_use]
+    pub fn with_system_modstamp(mut self, system_modstamp: impl Into<String>) -> Self {
+        self.system_modstamp = system_modstamp.into();
+        self
+    }
 }
 /// The descriptor of [`AncestorRecordPackageBundle`].
 pub(crate) static ANCESTOR_RECORD_PACKAGE_BUNDLE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -256,6 +392,29 @@ pub struct AncestryRepresentationProducer {
     #[serde(rename = "options", default, skip_serializing_if = "Option::is_none")]
     pub options: Option<AncestryRepresentationProducerOptions>,
 }
+#[cfg(feature = "builders")]
+impl AncestryRepresentationProducer {
+    /// Returns a `AncestryRepresentationProducer` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(label: impl Into<String>) -> Self {
+        Self {
+            label: label.into(),
+            options: None,
+        }
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Sets `options`.
+    #[must_use]
+    pub fn with_options(mut self, options: AncestryRepresentationProducerOptions) -> Self {
+        self.options = Some(options);
+        self
+    }
+}
 /// The descriptor of [`AncestryRepresentationProducer`].
 pub(crate) static ANCESTRY_REPRESENTATION_PRODUCER_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -317,6 +476,43 @@ pub struct AncestryRepresentationProducerOptions {
     pub verbose: Option<bool>,
     #[serde(rename = "logger", default, skip_serializing_if = "Option::is_none")]
     pub logger: Option<serde_json::Value>,
+}
+#[cfg(feature = "builders")]
+impl AncestryRepresentationProducerOptions {
+    /// Returns a `AncestryRepresentationProducerOptions` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(depth: f64) -> Self {
+        Self {
+            package_node: None,
+            depth,
+            verbose: None,
+            logger: None,
+        }
+    }
+    /// Sets `packageNode`.
+    #[must_use]
+    pub fn with_package_node(mut self, package_node: serde_json::Value) -> Self {
+        self.package_node = Some(package_node);
+        self
+    }
+    /// Sets `depth`.
+    #[must_use]
+    pub fn with_depth(mut self, depth: f64) -> Self {
+        self.depth = depth;
+        self
+    }
+    /// Sets `verbose`.
+    #[must_use]
+    pub fn with_verbose(mut self, verbose: bool) -> Self {
+        self.verbose = Some(verbose);
+        self
+    }
+    /// Sets `logger`.
+    #[must_use]
+    pub fn with_logger(mut self, logger: serde_json::Value) -> Self {
+        self.logger = Some(logger);
+        self
+    }
 }
 /// The descriptor of [`AncestryRepresentationProducerOptions`].
 pub(crate) static ANCESTRY_REPRESENTATION_PRODUCER_OPTIONS_DESCRIPTOR:
@@ -383,6 +579,36 @@ pub struct DependencyGraphData {
     #[serde(rename = "edges", default)]
     pub edges: Vec<DependencyGraphEdge>,
 }
+#[cfg(feature = "builders")]
+impl DependencyGraphData {
+    /// Returns a `DependencyGraphData` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(creator: impl Into<String>) -> Self {
+        Self {
+            creator: creator.into(),
+            nodes: Vec::new(),
+            edges: Vec::new(),
+        }
+    }
+    /// Sets `creator`.
+    #[must_use]
+    pub fn with_creator(mut self, creator: impl Into<String>) -> Self {
+        self.creator = creator.into();
+        self
+    }
+    /// Adds to `nodes`.
+    #[must_use]
+    pub fn with_nodes(mut self, nodes: impl IntoIterator<Item = DependencyGraphNode>) -> Self {
+        self.nodes.extend(nodes);
+        self
+    }
+    /// Adds to `edges`.
+    #[must_use]
+    pub fn with_edges(mut self, edges: impl IntoIterator<Item = DependencyGraphEdge>) -> Self {
+        self.edges.extend(edges);
+        self
+    }
+}
 /// The descriptor of [`DependencyGraphData`].
 pub(crate) static DEPENDENCY_GRAPH_DATA_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -443,6 +669,29 @@ pub struct DependencyGraphEdge {
     #[serde(rename = "target", default)]
     pub target: String,
 }
+#[cfg(feature = "builders")]
+impl DependencyGraphEdge {
+    /// Returns a `DependencyGraphEdge` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(source: impl Into<String>, target: impl Into<String>) -> Self {
+        Self {
+            source: source.into(),
+            target: target.into(),
+        }
+    }
+    /// Sets `source`.
+    #[must_use]
+    pub fn with_source(mut self, source: impl Into<String>) -> Self {
+        self.source = source.into();
+        self
+    }
+    /// Sets `target`.
+    #[must_use]
+    pub fn with_target(mut self, target: impl Into<String>) -> Self {
+        self.target = target.into();
+        self
+    }
+}
 /// The descriptor of [`DependencyGraphEdge`].
 pub(crate) static DEPENDENCY_GRAPH_EDGE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -493,6 +742,43 @@ pub struct DependencyGraphNode {
     pub package_name: String,
     #[serde(rename = "version", default)]
     pub version: serde_json::Value,
+}
+#[cfg(feature = "builders")]
+impl DependencyGraphNode {
+    /// Returns a `DependencyGraphNode` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        subscriber_package_version_id: impl Into<String>,
+        package_name: impl Into<String>,
+        version: serde_json::Value,
+    ) -> Self {
+        Self {
+            subscriber_package_version_id: subscriber_package_version_id.into(),
+            package_name: package_name.into(),
+            version,
+        }
+    }
+    /// Sets `subscriberPackageVersionId`.
+    #[must_use]
+    pub fn with_subscriber_package_version_id(
+        mut self,
+        subscriber_package_version_id: impl Into<String>,
+    ) -> Self {
+        self.subscriber_package_version_id = subscriber_package_version_id.into();
+        self
+    }
+    /// Sets `packageName`.
+    #[must_use]
+    pub fn with_package_name(mut self, package_name: impl Into<String>) -> Self {
+        self.package_name = package_name.into();
+        self
+    }
+    /// Sets `version`.
+    #[must_use]
+    pub fn with_version(mut self, version: serde_json::Value) -> Self {
+        self.version = version;
+        self
+    }
 }
 /// The descriptor of [`DependencyGraphNode`].
 pub(crate) static DEPENDENCY_GRAPH_NODE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -547,6 +833,14 @@ impl crate::descriptor::Described for DependencyGraphNode {
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct IPackageVersion1GP {}
+#[cfg(feature = "builders")]
+impl IPackageVersion1GP {
+    /// Returns a `IPackageVersion1GP` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
 /// The descriptor of [`IPackageVersion1GP`].
 pub(crate) static I_PACKAGE_VERSION_1_GP_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -568,6 +862,14 @@ impl crate::descriptor::Described for IPackageVersion1GP {
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct IPackageVersion2GP {}
+#[cfg(feature = "builders")]
+impl IPackageVersion2GP {
+    /// Returns a `IPackageVersion2GP` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
 /// The descriptor of [`IPackageVersion2GP`].
 pub(crate) static I_PACKAGE_VERSION_2_GP_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -621,6 +923,72 @@ pub struct MDFolderForArtifactOptions {
         skip_serializing_if = "Option::is_none"
     )]
     pub source_api_version: Option<String>,
+}
+#[cfg(feature = "builders")]
+impl MDFolderForArtifactOptions {
+    /// Returns a `MDFolderForArtifactOptions` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `packageName`.
+    #[must_use]
+    pub fn with_package_name(mut self, package_name: impl Into<String>) -> Self {
+        self.package_name = Some(package_name.into());
+        self
+    }
+    /// Sets `sourceDir`.
+    #[must_use]
+    pub fn with_source_dir(mut self, source_dir: impl Into<String>) -> Self {
+        self.source_dir = Some(source_dir.into());
+        self
+    }
+    /// Sets `outputDir`.
+    #[must_use]
+    pub fn with_output_dir(mut self, output_dir: impl Into<String>) -> Self {
+        self.output_dir = Some(output_dir.into());
+        self
+    }
+    /// Sets `manifest`.
+    #[must_use]
+    pub fn with_manifest(mut self, manifest: impl Into<String>) -> Self {
+        self.manifest = Some(manifest.into());
+        self
+    }
+    /// Adds to `sourcePaths`.
+    #[must_use]
+    pub fn with_source_paths(
+        mut self,
+        source_paths: impl IntoIterator<Item = impl Into<String>>,
+    ) -> Self {
+        self.source_paths
+            .get_or_insert_with(Vec::new)
+            .extend(source_paths.into_iter().map(Into::into));
+        self
+    }
+    /// Adds to `metadataPaths`.
+    #[must_use]
+    pub fn with_metadata_paths(
+        mut self,
+        metadata_paths: impl IntoIterator<Item = impl Into<String>>,
+    ) -> Self {
+        self.metadata_paths
+            .get_or_insert_with(Vec::new)
+            .extend(metadata_paths.into_iter().map(Into::into));
+        self
+    }
+    /// Sets `deploydir`.
+    #[must_use]
+    pub fn with_deploydir(mut self, deploydir: impl Into<String>) -> Self {
+        self.deploydir = Some(deploydir.into());
+        self
+    }
+    /// Sets `sourceApiVersion`.
+    #[must_use]
+    pub fn with_source_api_version(mut self, source_api_version: impl Into<String>) -> Self {
+        self.source_api_version = Some(source_api_version.into());
+        self
+    }
 }
 /// The descriptor of [`MDFolderForArtifactOptions`].
 pub(crate) static MD_FOLDER_FOR_ARTIFACT_OPTIONS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -740,6 +1108,51 @@ pub struct MetadataPackage {
     pub namespace_prefix: String,
     #[serde(rename = "PackageCategory")]
     pub package_category: MetadataPackagePackageCategory,
+}
+#[cfg(feature = "builders")]
+impl MetadataPackage {
+    /// Returns a `MetadataPackage` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        id: impl Into<String>,
+        name: impl Into<String>,
+        namespace_prefix: impl Into<String>,
+        package_category: MetadataPackagePackageCategory,
+    ) -> Self {
+        Self {
+            id: id.into(),
+            name: name.into(),
+            namespace_prefix: namespace_prefix.into(),
+            package_category,
+        }
+    }
+    /// Sets `Id`.
+    #[must_use]
+    pub fn with_id(mut self, id: impl Into<String>) -> Self {
+        self.id = id.into();
+        self
+    }
+    /// Sets `Name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+    /// Sets `NamespacePrefix`.
+    #[must_use]
+    pub fn with_namespace_prefix(mut self, namespace_prefix: impl Into<String>) -> Self {
+        self.namespace_prefix = namespace_prefix.into();
+        self
+    }
+    /// Sets `PackageCategory`.
+    #[must_use]
+    pub fn with_package_category(
+        mut self,
+        package_category: MetadataPackagePackageCategory,
+    ) -> Self {
+        self.package_category = package_category;
+        self
+    }
 }
 /// The descriptor of [`MetadataPackage`].
 pub(crate) static METADATA_PACKAGE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -893,6 +1306,63 @@ pub struct MetadataPackageVersion {
     pub build_number: f64,
     #[serde(rename = "IsDeprecated", default)]
     pub is_deprecated: bool,
+}
+#[cfg(feature = "builders")]
+impl MetadataPackageVersion {
+    /// Sets `Id`.
+    #[must_use]
+    pub fn with_id(mut self, id: impl Into<String>) -> Self {
+        self.id = id.into();
+        self
+    }
+    /// Sets `MetadataPackageId`.
+    #[must_use]
+    pub fn with_metadata_package_id(mut self, metadata_package_id: impl Into<String>) -> Self {
+        self.metadata_package_id = metadata_package_id.into();
+        self
+    }
+    /// Sets `Name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+    /// Sets `ReleaseState`.
+    #[must_use]
+    pub fn with_release_state(mut self, release_state: MetadataPackageVersionReleaseState) -> Self {
+        self.release_state = release_state;
+        self
+    }
+    /// Sets `MajorVersion`.
+    #[must_use]
+    pub fn with_major_version(mut self, major_version: f64) -> Self {
+        self.major_version = major_version;
+        self
+    }
+    /// Sets `MinorVersion`.
+    #[must_use]
+    pub fn with_minor_version(mut self, minor_version: f64) -> Self {
+        self.minor_version = minor_version;
+        self
+    }
+    /// Sets `PatchVersion`.
+    #[must_use]
+    pub fn with_patch_version(mut self, patch_version: f64) -> Self {
+        self.patch_version = patch_version;
+        self
+    }
+    /// Sets `BuildNumber`.
+    #[must_use]
+    pub fn with_build_number(mut self, build_number: f64) -> Self {
+        self.build_number = build_number;
+        self
+    }
+    /// Sets `IsDeprecated`.
+    #[must_use]
+    pub fn with_is_deprecated(mut self, is_deprecated: bool) -> Self {
+        self.is_deprecated = is_deprecated;
+        self
+    }
 }
 /// The descriptor of [`MetadataPackageVersion`].
 pub(crate) static METADATA_PACKAGE_VERSION_DESCRIPTOR: crate::descriptor::TypeDescriptor =

@@ -30,6 +30,41 @@ pub struct AccountIntelligenceSettings {
     )]
     pub enable_news_stories: Option<bool>,
 }
+#[cfg(feature = "builders")]
+impl AccountIntelligenceSettings {
+    /// Returns a `AccountIntelligenceSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enableAccountLogos`.
+    #[must_use]
+    pub fn with_enable_account_logos(mut self, enable_account_logos: bool) -> Self {
+        self.enable_account_logos = Some(enable_account_logos);
+        self
+    }
+    /// Sets `enableAutomatedAccountFields`.
+    #[must_use]
+    pub fn with_enable_automated_account_fields(
+        mut self,
+        enable_automated_account_fields: bool,
+    ) -> Self {
+        self.enable_automated_account_fields = Some(enable_automated_account_fields);
+        self
+    }
+    /// Sets `enableNewsStories`.
+    #[must_use]
+    pub fn with_enable_news_stories(mut self, enable_news_stories: bool) -> Self {
+        self.enable_news_stories = Some(enable_news_stories);
+        self
+    }
+}
 /// The descriptor of [`AccountIntelligenceSettings`].
 pub(crate) static ACCOUNT_INTELLIGENCE_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -177,6 +212,90 @@ pub struct AccountSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub show_view_hierarchy_link: Option<bool>,
+}
+#[cfg(feature = "builders")]
+impl AccountSettings {
+    /// Returns a `AccountSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enableAccountDiscovery`.
+    #[must_use]
+    pub fn with_enable_account_discovery(mut self, enable_account_discovery: bool) -> Self {
+        self.enable_account_discovery = Some(enable_account_discovery);
+        self
+    }
+    /// Sets `enableAccountHistoryTracking`.
+    #[must_use]
+    pub fn with_enable_account_history_tracking(
+        mut self,
+        enable_account_history_tracking: bool,
+    ) -> Self {
+        self.enable_account_history_tracking = Some(enable_account_history_tracking);
+        self
+    }
+    /// Sets `enableAccountInsightsInMobile`.
+    #[must_use]
+    pub fn with_enable_account_insights_in_mobile(
+        mut self,
+        enable_account_insights_in_mobile: bool,
+    ) -> Self {
+        self.enable_account_insights_in_mobile = Some(enable_account_insights_in_mobile);
+        self
+    }
+    /// Sets `enableAccountOwnerReport`.
+    #[must_use]
+    pub fn with_enable_account_owner_report(mut self, enable_account_owner_report: bool) -> Self {
+        self.enable_account_owner_report = Some(enable_account_owner_report);
+        self
+    }
+    /// Sets `enableAccountTeams`.
+    #[must_use]
+    pub fn with_enable_account_teams(mut self, enable_account_teams: bool) -> Self {
+        self.enable_account_teams = Some(enable_account_teams);
+        self
+    }
+    /// Sets `enableContactHistoryTracking`.
+    #[must_use]
+    pub fn with_enable_contact_history_tracking(
+        mut self,
+        enable_contact_history_tracking: bool,
+    ) -> Self {
+        self.enable_contact_history_tracking = Some(enable_contact_history_tracking);
+        self
+    }
+    /// Sets `enableRelateContactToMultipleAccounts`.
+    #[must_use]
+    pub fn with_enable_relate_contact_to_multiple_accounts(
+        mut self,
+        enable_relate_contact_to_multiple_accounts: bool,
+    ) -> Self {
+        self.enable_relate_contact_to_multiple_accounts =
+            Some(enable_relate_contact_to_multiple_accounts);
+        self
+    }
+    /// Sets `enableReportsToOnPersonAccount`.
+    #[must_use]
+    pub fn with_enable_reports_to_on_person_account(
+        mut self,
+        enable_reports_to_on_person_account: bool,
+    ) -> Self {
+        self.enable_reports_to_on_person_account = Some(enable_reports_to_on_person_account);
+        self
+    }
+    /// Sets `showViewHierarchyLink`.
+    #[must_use]
+    pub fn with_show_view_hierarchy_link(mut self, show_view_hierarchy_link: bool) -> Self {
+        self.show_view_hierarchy_link = Some(show_view_hierarchy_link);
+        self
+    }
 }
 /// The descriptor of [`AccountSettings`].
 pub(crate) static ACCOUNT_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -362,6 +481,56 @@ pub struct ActionsSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_third_party_actions: Option<bool>,
+}
+#[cfg(feature = "builders")]
+impl ActionsSettings {
+    /// Returns a `ActionsSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enableDefaultQuickActionsOn`.
+    #[must_use]
+    pub fn with_enable_default_quick_actions_on(
+        mut self,
+        enable_default_quick_actions_on: bool,
+    ) -> Self {
+        self.enable_default_quick_actions_on = Some(enable_default_quick_actions_on);
+        self
+    }
+    /// Sets `enableDynamicActionsMobileStdObj`.
+    #[must_use]
+    pub fn with_enable_dynamic_actions_mobile_std_obj(
+        mut self,
+        enable_dynamic_actions_mobile_std_obj: bool,
+    ) -> Self {
+        self.enable_dynamic_actions_mobile_std_obj = Some(enable_dynamic_actions_mobile_std_obj);
+        self
+    }
+    /// Sets `enableMdpEnabled`.
+    #[must_use]
+    pub fn with_enable_mdp_enabled(mut self, enable_mdp_enabled: bool) -> Self {
+        self.enable_mdp_enabled = Some(enable_mdp_enabled);
+        self
+    }
+    /// Sets `enableOfflineWebLinks`.
+    #[must_use]
+    pub fn with_enable_offline_web_links(mut self, enable_offline_web_links: bool) -> Self {
+        self.enable_offline_web_links = Some(enable_offline_web_links);
+        self
+    }
+    /// Sets `enableThirdPartyActions`.
+    #[must_use]
+    pub fn with_enable_third_party_actions(mut self, enable_third_party_actions: bool) -> Self {
+        self.enable_third_party_actions = Some(enable_third_party_actions);
+        self
+    }
 }
 /// The descriptor of [`ActionsSettings`].
 pub(crate) static ACTIONS_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -656,6 +825,223 @@ pub struct ActivitiesSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub show_my_tasks_hover_links: Option<bool>,
+}
+#[cfg(feature = "builders")]
+impl ActivitiesSettings {
+    /// Returns a `ActivitiesSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `allowUsersToRelateMultipleContactsToTasksAndEvents`.
+    #[must_use]
+    pub fn with_allow_users_to_relate_multiple_contacts_to_tasks_and_events(
+        mut self,
+        allow_users_to_relate_multiple_contacts_to_tasks_and_events: bool,
+    ) -> Self {
+        self.allow_users_to_relate_multiple_contacts_to_tasks_and_events =
+            Some(allow_users_to_relate_multiple_contacts_to_tasks_and_events);
+        self
+    }
+    /// Sets `autoRelateEventAttendees`.
+    #[must_use]
+    pub fn with_auto_relate_event_attendees(mut self, auto_relate_event_attendees: bool) -> Self {
+        self.auto_relate_event_attendees = Some(auto_relate_event_attendees);
+        self
+    }
+    /// Sets `enableActivityReminders`.
+    #[must_use]
+    pub fn with_enable_activity_reminders(mut self, enable_activity_reminders: bool) -> Self {
+        self.enable_activity_reminders = Some(enable_activity_reminders);
+        self
+    }
+    /// Sets `enableCalendarHomeLWC`.
+    #[must_use]
+    pub fn with_enable_calendar_home_lwc(mut self, enable_calendar_home_lwc: bool) -> Self {
+        self.enable_calendar_home_lwc = Some(enable_calendar_home_lwc);
+        self
+    }
+    /// Sets `enableClickCreateEvents`.
+    #[must_use]
+    pub fn with_enable_click_create_events(mut self, enable_click_create_events: bool) -> Self {
+        self.enable_click_create_events = Some(enable_click_create_events);
+        self
+    }
+    /// Sets `enableDragAndDropScheduling`.
+    #[must_use]
+    pub fn with_enable_drag_and_drop_scheduling(
+        mut self,
+        enable_drag_and_drop_scheduling: bool,
+    ) -> Self {
+        self.enable_drag_and_drop_scheduling = Some(enable_drag_and_drop_scheduling);
+        self
+    }
+    /// Sets `enableEmailTracking`.
+    #[must_use]
+    pub fn with_enable_email_tracking(mut self, enable_email_tracking: bool) -> Self {
+        self.enable_email_tracking = Some(enable_email_tracking);
+        self
+    }
+    /// Sets `enableFlowTaskNotifsViaApex`.
+    #[must_use]
+    pub fn with_enable_flow_task_notifs_via_apex(
+        mut self,
+        enable_flow_task_notifs_via_apex: bool,
+    ) -> Self {
+        self.enable_flow_task_notifs_via_apex = Some(enable_flow_task_notifs_via_apex);
+        self
+    }
+    /// Sets `enableGroupTasks`.
+    #[must_use]
+    pub fn with_enable_group_tasks(mut self, enable_group_tasks: bool) -> Self {
+        self.enable_group_tasks = Some(enable_group_tasks);
+        self
+    }
+    /// Sets `enableHideChildEventsPreference`.
+    #[must_use]
+    pub fn with_enable_hide_child_events_preference(
+        mut self,
+        enable_hide_child_events_preference: bool,
+    ) -> Self {
+        self.enable_hide_child_events_preference = Some(enable_hide_child_events_preference);
+        self
+    }
+    /// Sets `enableListViewScheduling`.
+    #[must_use]
+    pub fn with_enable_list_view_scheduling(mut self, enable_list_view_scheduling: bool) -> Self {
+        self.enable_list_view_scheduling = Some(enable_list_view_scheduling);
+        self
+    }
+    /// Sets `enableLogNote`.
+    #[must_use]
+    pub fn with_enable_log_note(mut self, enable_log_note: bool) -> Self {
+        self.enable_log_note = Some(enable_log_note);
+        self
+    }
+    /// Sets `enableMLSingleClientProfile`.
+    #[must_use]
+    pub fn with_enable_ml_single_client_profile(
+        mut self,
+        enable_ml_single_client_profile: bool,
+    ) -> Self {
+        self.enable_ml_single_client_profile = Some(enable_ml_single_client_profile);
+        self
+    }
+    /// Sets `enableMultidayEvents`.
+    #[must_use]
+    pub fn with_enable_multiday_events(mut self, enable_multiday_events: bool) -> Self {
+        self.enable_multiday_events = Some(enable_multiday_events);
+        self
+    }
+    /// Sets `enableRecurringEvents`.
+    #[must_use]
+    pub fn with_enable_recurring_events(mut self, enable_recurring_events: bool) -> Self {
+        self.enable_recurring_events = Some(enable_recurring_events);
+        self
+    }
+    /// Sets `enableRecurringTasks`.
+    #[must_use]
+    pub fn with_enable_recurring_tasks(mut self, enable_recurring_tasks: bool) -> Self {
+        self.enable_recurring_tasks = Some(enable_recurring_tasks);
+        self
+    }
+    /// Sets `enableRollUpActivToContactsAcct`.
+    #[must_use]
+    pub fn with_enable_roll_up_activ_to_contacts_acct(
+        mut self,
+        enable_roll_up_activ_to_contacts_acct: bool,
+    ) -> Self {
+        self.enable_roll_up_activ_to_contacts_acct = Some(enable_roll_up_activ_to_contacts_acct);
+        self
+    }
+    /// Sets `enableSidebarCalendarShortcut`.
+    #[must_use]
+    pub fn with_enable_sidebar_calendar_shortcut(
+        mut self,
+        enable_sidebar_calendar_shortcut: bool,
+    ) -> Self {
+        self.enable_sidebar_calendar_shortcut = Some(enable_sidebar_calendar_shortcut);
+        self
+    }
+    /// Sets `enableSimpleTaskCreateUI`.
+    #[must_use]
+    pub fn with_enable_simple_task_create_ui(mut self, enable_simple_task_create_ui: bool) -> Self {
+        self.enable_simple_task_create_ui = Some(enable_simple_task_create_ui);
+        self
+    }
+    /// Sets `enableTimelineCompDateSort`.
+    #[must_use]
+    pub fn with_enable_timeline_comp_date_sort(
+        mut self,
+        enable_timeline_comp_date_sort: bool,
+    ) -> Self {
+        self.enable_timeline_comp_date_sort = Some(enable_timeline_comp_date_sort);
+        self
+    }
+    /// Sets `enableUNSTaskDelegatedToNotifications`.
+    #[must_use]
+    pub fn with_enable_uns_task_delegated_to_notifications(
+        mut self,
+        enable_uns_task_delegated_to_notifications: bool,
+    ) -> Self {
+        self.enable_uns_task_delegated_to_notifications =
+            Some(enable_uns_task_delegated_to_notifications);
+        self
+    }
+    /// Sets `enableUserListViewCalendars`.
+    #[must_use]
+    pub fn with_enable_user_list_view_calendars(
+        mut self,
+        enable_user_list_view_calendars: bool,
+    ) -> Self {
+        self.enable_user_list_view_calendars = Some(enable_user_list_view_calendars);
+        self
+    }
+    /// Sets `meetingRequestsLogo`.
+    #[must_use]
+    pub fn with_meeting_requests_logo(mut self, meeting_requests_logo: impl Into<String>) -> Self {
+        self.meeting_requests_logo = Some(meeting_requests_logo.into());
+        self
+    }
+    /// Sets `showCustomLogoMeetingRequests`.
+    #[must_use]
+    pub fn with_show_custom_logo_meeting_requests(
+        mut self,
+        show_custom_logo_meeting_requests: bool,
+    ) -> Self {
+        self.show_custom_logo_meeting_requests = Some(show_custom_logo_meeting_requests);
+        self
+    }
+    /// Sets `showEventDetailsMultiUserCalendar`.
+    #[must_use]
+    pub fn with_show_event_details_multi_user_calendar(
+        mut self,
+        show_event_details_multi_user_calendar: bool,
+    ) -> Self {
+        self.show_event_details_multi_user_calendar = Some(show_event_details_multi_user_calendar);
+        self
+    }
+    /// Sets `showHomePageHoverLinksForEvents`.
+    #[must_use]
+    pub fn with_show_home_page_hover_links_for_events(
+        mut self,
+        show_home_page_hover_links_for_events: bool,
+    ) -> Self {
+        self.show_home_page_hover_links_for_events = Some(show_home_page_hover_links_for_events);
+        self
+    }
+    /// Sets `showMyTasksHoverLinks`.
+    #[must_use]
+    pub fn with_show_my_tasks_hover_links(mut self, show_my_tasks_hover_links: bool) -> Self {
+        self.show_my_tasks_hover_links = Some(show_my_tasks_hover_links);
+        self
+    }
 }
 /// The descriptor of [`ActivitiesSettings`].
 pub(crate) static ACTIVITIES_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1007,6 +1393,29 @@ pub struct AddressSettings {
     #[serde(rename = "countriesAndStates", default)]
     pub countries_and_states: CountriesAndStates,
 }
+#[cfg(feature = "builders")]
+impl AddressSettings {
+    /// Returns a `AddressSettings` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(countries_and_states: CountriesAndStates) -> Self {
+        Self {
+            full_name: None,
+            countries_and_states,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `countriesAndStates`.
+    #[must_use]
+    pub fn with_countries_and_states(mut self, countries_and_states: CountriesAndStates) -> Self {
+        self.countries_and_states = countries_and_states;
+        self
+    }
+}
 /// The descriptor of [`AddressSettings`].
 pub(crate) static ADDRESS_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -1069,6 +1478,32 @@ pub struct AdjustmentsSettings {
     pub enable_adjustments: bool,
     #[serde(rename = "enableOwnerAdjustments", default)]
     pub enable_owner_adjustments: bool,
+}
+#[cfg(feature = "builders")]
+impl AdjustmentsSettings {
+    /// Returns a `AdjustmentsSettings` with each required `bool` `false` and every other field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `allowExpandedColumns`.
+    #[must_use]
+    pub fn with_allow_expanded_columns(mut self, allow_expanded_columns: bool) -> Self {
+        self.allow_expanded_columns = allow_expanded_columns;
+        self
+    }
+    /// Sets `enableAdjustments`.
+    #[must_use]
+    pub fn with_enable_adjustments(mut self, enable_adjustments: bool) -> Self {
+        self.enable_adjustments = enable_adjustments;
+        self
+    }
+    /// Sets `enableOwnerAdjustments`.
+    #[must_use]
+    pub fn with_enable_owner_adjustments(mut self, enable_owner_adjustments: bool) -> Self {
+        self.enable_owner_adjustments = enable_owner_adjustments;
+        self
+    }
 }
 /// The descriptor of [`AdjustmentsSettings`].
 pub(crate) static ADJUSTMENTS_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1133,6 +1568,29 @@ pub struct AdminSuccessSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_guidance_center_all_users: Option<bool>,
+}
+#[cfg(feature = "builders")]
+impl AdminSuccessSettings {
+    /// Returns a `AdminSuccessSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enableGuidanceCenterAllUsers`.
+    #[must_use]
+    pub fn with_enable_guidance_center_all_users(
+        mut self,
+        enable_guidance_center_all_users: bool,
+    ) -> Self {
+        self.enable_guidance_center_all_users = Some(enable_guidance_center_all_users);
+        self
+    }
 }
 /// The descriptor of [`AdminSuccessSettings`].
 pub(crate) static ADMIN_SUCCESS_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1203,6 +1661,26 @@ pub struct AgentPlatformSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_agent_platform: Option<bool>,
+}
+#[cfg(feature = "builders")]
+impl AgentPlatformSettings {
+    /// Returns a `AgentPlatformSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enableAgentPlatform`.
+    #[must_use]
+    pub fn with_enable_agent_platform(mut self, enable_agent_platform: bool) -> Self {
+        self.enable_agent_platform = Some(enable_agent_platform);
+        self
+    }
 }
 /// The descriptor of [`AgentPlatformSettings`].
 pub(crate) static AGENT_PLATFORM_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1287,6 +1765,48 @@ pub struct AgentforceForDevelopersSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub agentforce_for_developers_byok: Option<bool>,
+}
+#[cfg(feature = "builders")]
+impl AgentforceForDevelopersSettings {
+    /// Returns a `AgentforceForDevelopersSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `agentforceForDevelopersGeoAwareOptIn`.
+    #[must_use]
+    pub fn with_agentforce_for_developers_geo_aware_opt_in(
+        mut self,
+        agentforce_for_developers_geo_aware_opt_in: bool,
+    ) -> Self {
+        self.agentforce_for_developers_geo_aware_opt_in =
+            Some(agentforce_for_developers_geo_aware_opt_in);
+        self
+    }
+    /// Sets `agentforceForDevelopersOptOut`.
+    #[must_use]
+    pub fn with_agentforce_for_developers_opt_out(
+        mut self,
+        agentforce_for_developers_opt_out: bool,
+    ) -> Self {
+        self.agentforce_for_developers_opt_out = Some(agentforce_for_developers_opt_out);
+        self
+    }
+    /// Sets `agentforceForDevelopersBYOK`.
+    #[must_use]
+    pub fn with_agentforce_for_developers_byok(
+        mut self,
+        agentforce_for_developers_byok: bool,
+    ) -> Self {
+        self.agentforce_for_developers_byok = Some(agentforce_for_developers_byok);
+        self
+    }
 }
 /// The descriptor of [`AgentforceForDevelopersSettings`].
 pub(crate) static AGENTFORCE_FOR_DEVELOPERS_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1377,6 +1897,29 @@ pub struct AgentforcePlatformTracingSettings {
     )]
     pub enable_agentforce_platform_tracing: Option<bool>,
 }
+#[cfg(feature = "builders")]
+impl AgentforcePlatformTracingSettings {
+    /// Returns a `AgentforcePlatformTracingSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enableAgentforcePlatformTracing`.
+    #[must_use]
+    pub fn with_enable_agentforce_platform_tracing(
+        mut self,
+        enable_agentforce_platform_tracing: bool,
+    ) -> Self {
+        self.enable_agentforce_platform_tracing = Some(enable_agentforce_platform_tracing);
+        self
+    }
+}
 /// The descriptor of [`AgentforcePlatformTracingSettings`].
 pub(crate) static AGENTFORCE_PLATFORM_TRACING_SETTINGS_DESCRIPTOR:
     crate::descriptor::TypeDescriptor = crate::descriptor::TypeDescriptor {
@@ -1439,6 +1982,29 @@ pub struct AgentforceProspectingSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_agentforce_prospecting: Option<bool>,
+}
+#[cfg(feature = "builders")]
+impl AgentforceProspectingSettings {
+    /// Returns a `AgentforceProspectingSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enableAgentforceProspecting`.
+    #[must_use]
+    pub fn with_enable_agentforce_prospecting(
+        mut self,
+        enable_agentforce_prospecting: bool,
+    ) -> Self {
+        self.enable_agentforce_prospecting = Some(enable_agentforce_prospecting);
+        self
+    }
 }
 /// The descriptor of [`AgentforceProspectingSettings`].
 pub(crate) static AGENTFORCE_PROSPECTING_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1506,6 +2072,26 @@ pub struct AgentforceSessionTracingSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub agentforce_stdm_enabled: Option<bool>,
+}
+#[cfg(feature = "builders")]
+impl AgentforceSessionTracingSettings {
+    /// Returns a `AgentforceSessionTracingSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `agentforceSTDMEnabled`.
+    #[must_use]
+    pub fn with_agentforce_stdm_enabled(mut self, agentforce_stdm_enabled: bool) -> Self {
+        self.agentforce_stdm_enabled = Some(agentforce_stdm_enabled);
+        self
+    }
 }
 /// The descriptor of [`AgentforceSessionTracingSettings`].
 pub(crate) static AGENTFORCE_SESSION_TRACING_SETTINGS_DESCRIPTOR:
@@ -1635,6 +2221,89 @@ pub struct Ai4mSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_uma_sto: Option<bool>,
+}
+#[cfg(feature = "builders")]
+impl Ai4mSettings {
+    /// Returns a `Ai4mSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enableEinsteinMCDesiger`.
+    #[must_use]
+    pub fn with_enable_einstein_mc_desiger(mut self, enable_einstein_mc_desiger: bool) -> Self {
+        self.enable_einstein_mc_desiger = Some(enable_einstein_mc_desiger);
+        self
+    }
+    /// Sets `enableStoEmailPooledModel`.
+    #[must_use]
+    pub fn with_enable_sto_email_pooled_model(
+        mut self,
+        enable_sto_email_pooled_model: bool,
+    ) -> Self {
+        self.enable_sto_email_pooled_model = Some(enable_sto_email_pooled_model);
+        self
+    }
+    /// Sets `enableUmaEef`.
+    #[must_use]
+    pub fn with_enable_uma_eef(mut self, enable_uma_eef: bool) -> Self {
+        self.enable_uma_eef = Some(enable_uma_eef);
+        self
+    }
+    /// Sets `enableUmaEefWhatsappSetting`.
+    #[must_use]
+    pub fn with_enable_uma_eef_whatsapp_setting(
+        mut self,
+        enable_uma_eef_whatsapp_setting: bool,
+    ) -> Self {
+        self.enable_uma_eef_whatsapp_setting = Some(enable_uma_eef_whatsapp_setting);
+        self
+    }
+    /// Sets `enableUmaEes`.
+    #[must_use]
+    pub fn with_enable_uma_ees(mut self, enable_uma_ees: bool) -> Self {
+        self.enable_uma_ees = Some(enable_uma_ees);
+        self
+    }
+    /// Sets `enableUmaEesSmsSetting`.
+    #[must_use]
+    pub fn with_enable_uma_ees_sms_setting(mut self, enable_uma_ees_sms_setting: bool) -> Self {
+        self.enable_uma_ees_sms_setting = Some(enable_uma_ees_sms_setting);
+        self
+    }
+    /// Sets `enableUmaEesWhatsappSetting`.
+    #[must_use]
+    pub fn with_enable_uma_ees_whatsapp_setting(
+        mut self,
+        enable_uma_ees_whatsapp_setting: bool,
+    ) -> Self {
+        self.enable_uma_ees_whatsapp_setting = Some(enable_uma_ees_whatsapp_setting);
+        self
+    }
+    /// Sets `enableUmaEmg`.
+    #[must_use]
+    pub fn with_enable_uma_emg(mut self, enable_uma_emg: bool) -> Self {
+        self.enable_uma_emg = Some(enable_uma_emg);
+        self
+    }
+    /// Sets `enableUmaGlobalModel`.
+    #[must_use]
+    pub fn with_enable_uma_global_model(mut self, enable_uma_global_model: bool) -> Self {
+        self.enable_uma_global_model = Some(enable_uma_global_model);
+        self
+    }
+    /// Sets `enableUmaSto`.
+    #[must_use]
+    pub fn with_enable_uma_sto(mut self, enable_uma_sto: bool) -> Self {
+        self.enable_uma_sto = Some(enable_uma_sto);
+        self
+    }
 }
 /// The descriptor of [`Ai4mSettings`].
 pub(crate) static AI_4_M_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -2881,6 +3550,1201 @@ pub struct AnalyticsSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_sdm_creation: Option<bool>,
+}
+#[cfg(feature = "builders")]
+impl AnalyticsSettings {
+    /// Returns a `AnalyticsSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `alwaysGenPreviews`.
+    #[must_use]
+    pub fn with_always_gen_previews(mut self, always_gen_previews: bool) -> Self {
+        self.always_gen_previews = Some(always_gen_previews);
+        self
+    }
+    /// Sets `analyticsAdoptionMetadata`.
+    #[must_use]
+    pub fn with_analytics_adoption_metadata(mut self, analytics_adoption_metadata: bool) -> Self {
+        self.analytics_adoption_metadata = Some(analytics_adoption_metadata);
+        self
+    }
+    /// Sets `autoInstallApps`.
+    #[must_use]
+    pub fn with_auto_install_apps(mut self, auto_install_apps: bool) -> Self {
+        self.auto_install_apps = Some(auto_install_apps);
+        self
+    }
+    /// Sets `bundleCachingOptOut`.
+    #[must_use]
+    pub fn with_bundle_caching_opt_out(mut self, bundle_caching_opt_out: bool) -> Self {
+        self.bundle_caching_opt_out = Some(bundle_caching_opt_out);
+        self
+    }
+    /// Sets `canAccessAnalyticsViaAPI`.
+    #[must_use]
+    pub fn with_can_access_analytics_via_api(mut self, can_access_analytics_via_api: bool) -> Self {
+        self.can_access_analytics_via_api = Some(can_access_analytics_via_api);
+        self
+    }
+    /// Sets `canAnnotateDashboards`.
+    #[must_use]
+    pub fn with_can_annotate_dashboards(mut self, can_annotate_dashboards: bool) -> Self {
+        self.can_annotate_dashboards = Some(can_annotate_dashboards);
+        self
+    }
+    /// Sets `canEnableSavedView`.
+    #[must_use]
+    pub fn with_can_enable_saved_view(mut self, can_enable_saved_view: bool) -> Self {
+        self.can_enable_saved_view = Some(can_enable_saved_view);
+        self
+    }
+    /// Sets `canExploreDataConversationally`.
+    #[must_use]
+    pub fn with_can_explore_data_conversationally(
+        mut self,
+        can_explore_data_conversationally: bool,
+    ) -> Self {
+        self.can_explore_data_conversationally = Some(can_explore_data_conversationally);
+        self
+    }
+    /// Sets `canShareAppsWithCommunities`.
+    #[must_use]
+    pub fn with_can_share_apps_with_communities(
+        mut self,
+        can_share_apps_with_communities: bool,
+    ) -> Self {
+        self.can_share_apps_with_communities = Some(can_share_apps_with_communities);
+        self
+    }
+    /// Sets `canViewThumbnailAssets`.
+    #[must_use]
+    pub fn with_can_view_thumbnail_assets(mut self, can_view_thumbnail_assets: bool) -> Self {
+        self.can_view_thumbnail_assets = Some(can_view_thumbnail_assets);
+        self
+    }
+    /// Sets `cdpQueryCachingOptIn`.
+    #[must_use]
+    pub fn with_cdp_query_caching_opt_in(mut self, cdp_query_caching_opt_in: bool) -> Self {
+        self.cdp_query_caching_opt_in = Some(cdp_query_caching_opt_in);
+        self
+    }
+    /// Sets `concurrencyLimitSharing`.
+    #[must_use]
+    pub fn with_concurrency_limit_sharing(mut self, concurrency_limit_sharing: bool) -> Self {
+        self.concurrency_limit_sharing = Some(concurrency_limit_sharing);
+        self
+    }
+    /// Sets `disableIncrementalDatasetCreation`.
+    #[must_use]
+    pub fn with_disable_incremental_dataset_creation(
+        mut self,
+        disable_incremental_dataset_creation: bool,
+    ) -> Self {
+        self.disable_incremental_dataset_creation = Some(disable_incremental_dataset_creation);
+        self
+    }
+    /// Sets `enableAiSentimentInDcrPref`.
+    #[must_use]
+    pub fn with_enable_ai_sentiment_in_dcr_pref(
+        mut self,
+        enable_ai_sentiment_in_dcr_pref: bool,
+    ) -> Self {
+        self.enable_ai_sentiment_in_dcr_pref = Some(enable_ai_sentiment_in_dcr_pref);
+        self
+    }
+    /// Sets `enableAmazonRedshiftOutputConnector`.
+    #[must_use]
+    pub fn with_enable_amazon_redshift_output_connector(
+        mut self,
+        enable_amazon_redshift_output_connector: bool,
+    ) -> Self {
+        self.enable_amazon_redshift_output_connector =
+            Some(enable_amazon_redshift_output_connector);
+        self
+    }
+    /// Sets `enableAnalyticsEncryption`.
+    #[must_use]
+    pub fn with_enable_analytics_encryption(mut self, enable_analytics_encryption: bool) -> Self {
+        self.enable_analytics_encryption = Some(enable_analytics_encryption);
+        self
+    }
+    /// Sets `enableAnalyticsSharingEnable`.
+    #[must_use]
+    pub fn with_enable_analytics_sharing_enable(
+        mut self,
+        enable_analytics_sharing_enable: bool,
+    ) -> Self {
+        self.enable_analytics_sharing_enable = Some(enable_analytics_sharing_enable);
+        self
+    }
+    /// Sets `enableAnalyzeInTableauNext`.
+    #[must_use]
+    pub fn with_enable_analyze_in_tableau_next(
+        mut self,
+        enable_analyze_in_tableau_next: bool,
+    ) -> Self {
+        self.enable_analyze_in_tableau_next = Some(enable_analyze_in_tableau_next);
+        self
+    }
+    /// Sets `enableAutoCompleteCombo`.
+    #[must_use]
+    pub fn with_enable_auto_complete_combo(mut self, enable_auto_complete_combo: bool) -> Self {
+        self.enable_auto_complete_combo = Some(enable_auto_complete_combo);
+        self
+    }
+    /// Sets `enableAutonomousExperience`.
+    #[must_use]
+    pub fn with_enable_autonomous_experience(mut self, enable_autonomous_experience: bool) -> Self {
+        self.enable_autonomous_experience = Some(enable_autonomous_experience);
+        self
+    }
+    /// Sets `enableAzureDLGen2OutputConnector`.
+    #[must_use]
+    pub fn with_enable_azure_dl_gen_2_output_connector(
+        mut self,
+        enable_azure_dl_gen_2_output_connector: bool,
+    ) -> Self {
+        self.enable_azure_dl_gen_2_output_connector = Some(enable_azure_dl_gen_2_output_connector);
+        self
+    }
+    /// Sets `enableC360GlobalProfileData`.
+    #[must_use]
+    pub fn with_enable_c_360_global_profile_data(
+        mut self,
+        enable_c_360_global_profile_data: bool,
+    ) -> Self {
+        self.enable_c_360_global_profile_data = Some(enable_c_360_global_profile_data);
+        self
+    }
+    /// Sets `enableCdpBetaConnectors`.
+    #[must_use]
+    pub fn with_enable_cdp_beta_connectors(mut self, enable_cdp_beta_connectors: bool) -> Self {
+        self.enable_cdp_beta_connectors = Some(enable_cdp_beta_connectors);
+        self
+    }
+    /// Sets `enableCioHistoryReportingPref`.
+    #[must_use]
+    pub fn with_enable_cio_history_reporting_pref(
+        mut self,
+        enable_cio_history_reporting_pref: bool,
+    ) -> Self {
+        self.enable_cio_history_reporting_pref = Some(enable_cio_history_reporting_pref);
+        self
+    }
+    /// Sets `enableCreateLegacyDataflows`.
+    #[must_use]
+    pub fn with_enable_create_legacy_dataflows(
+        mut self,
+        enable_create_legacy_dataflows: bool,
+    ) -> Self {
+        self.enable_create_legacy_dataflows = Some(enable_create_legacy_dataflows);
+        self
+    }
+    /// Sets `enableCrmaDataCloudIntegration`.
+    #[must_use]
+    pub fn with_enable_crma_data_cloud_integration(
+        mut self,
+        enable_crma_data_cloud_integration: bool,
+    ) -> Self {
+        self.enable_crma_data_cloud_integration = Some(enable_crma_data_cloud_integration);
+        self
+    }
+    /// Sets `enableCrmaSubsForExpCloud`.
+    #[must_use]
+    pub fn with_enable_crma_subs_for_exp_cloud(
+        mut self,
+        enable_crma_subs_for_exp_cloud: bool,
+    ) -> Self {
+        self.enable_crma_subs_for_exp_cloud = Some(enable_crma_subs_for_exp_cloud);
+        self
+    }
+    /// Sets `enableCrossCloudCsi`.
+    #[must_use]
+    pub fn with_enable_cross_cloud_csi(mut self, enable_cross_cloud_csi: bool) -> Self {
+        self.enable_cross_cloud_csi = Some(enable_cross_cloud_csi);
+        self
+    }
+    /// Sets `enableCrtSetupLightningUiPref`.
+    #[must_use]
+    pub fn with_enable_crt_setup_lightning_ui_pref(
+        mut self,
+        enable_crt_setup_lightning_ui_pref: bool,
+    ) -> Self {
+        self.enable_crt_setup_lightning_ui_pref = Some(enable_crt_setup_lightning_ui_pref);
+        self
+    }
+    /// Sets `enableCurrencySupportInDCRPref`.
+    #[must_use]
+    pub fn with_enable_currency_support_in_dcr_pref(
+        mut self,
+        enable_currency_support_in_dcr_pref: bool,
+    ) -> Self {
+        self.enable_currency_support_in_dcr_pref = Some(enable_currency_support_in_dcr_pref);
+        self
+    }
+    /// Sets `enableDashboardComponentSnapshot`.
+    #[must_use]
+    pub fn with_enable_dashboard_component_snapshot(
+        mut self,
+        enable_dashboard_component_snapshot: bool,
+    ) -> Self {
+        self.enable_dashboard_component_snapshot = Some(enable_dashboard_component_snapshot);
+        self
+    }
+    /// Sets `enableDashboardFlexiTable`.
+    #[must_use]
+    pub fn with_enable_dashboard_flexi_table(mut self, enable_dashboard_flexi_table: bool) -> Self {
+        self.enable_dashboard_flexi_table = Some(enable_dashboard_flexi_table);
+        self
+    }
+    /// Sets `enableDashboardSubOrgEmailPref`.
+    #[must_use]
+    pub fn with_enable_dashboard_sub_org_email_pref(
+        mut self,
+        enable_dashboard_sub_org_email_pref: bool,
+    ) -> Self {
+        self.enable_dashboard_sub_org_email_pref = Some(enable_dashboard_sub_org_email_pref);
+        self
+    }
+    /// Sets `enableDashboardToPDFEnable`.
+    #[must_use]
+    pub fn with_enable_dashboard_to_pdf_enable(
+        mut self,
+        enable_dashboard_to_pdf_enable: bool,
+    ) -> Self {
+        self.enable_dashboard_to_pdf_enable = Some(enable_dashboard_to_pdf_enable);
+        self
+    }
+    /// Sets `enableDataCloudReportingPref`.
+    #[must_use]
+    pub fn with_enable_data_cloud_reporting_pref(
+        mut self,
+        enable_data_cloud_reporting_pref: bool,
+    ) -> Self {
+        self.enable_data_cloud_reporting_pref = Some(enable_data_cloud_reporting_pref);
+        self
+    }
+    /// Sets `enableEasySetupAI`.
+    #[must_use]
+    pub fn with_enable_easy_setup_ai(mut self, enable_easy_setup_ai: bool) -> Self {
+        self.enable_easy_setup_ai = Some(enable_easy_setup_ai);
+        self
+    }
+    /// Sets `enableEmailReportsToPortalUsers`.
+    #[must_use]
+    pub fn with_enable_email_reports_to_portal_users(
+        mut self,
+        enable_email_reports_to_portal_users: bool,
+    ) -> Self {
+        self.enable_email_reports_to_portal_users = Some(enable_email_reports_to_portal_users);
+        self
+    }
+    /// Sets `enableExploreInTableau`.
+    #[must_use]
+    pub fn with_enable_explore_in_tableau(mut self, enable_explore_in_tableau: bool) -> Self {
+        self.enable_explore_in_tableau = Some(enable_explore_in_tableau);
+        self
+    }
+    /// Sets `enableFirebirdEditor`.
+    #[must_use]
+    pub fn with_enable_firebird_editor(mut self, enable_firebird_editor: bool) -> Self {
+        self.enable_firebird_editor = Some(enable_firebird_editor);
+        self
+    }
+    /// Sets `enableFloatingReportHeaders`.
+    #[must_use]
+    pub fn with_enable_floating_report_headers(
+        mut self,
+        enable_floating_report_headers: bool,
+    ) -> Self {
+        self.enable_floating_report_headers = Some(enable_floating_report_headers);
+        self
+    }
+    /// Sets `enableHeadlessBrowserServiceTOS`.
+    #[must_use]
+    pub fn with_enable_headless_browser_service_tos(
+        mut self,
+        enable_headless_browser_service_tos: bool,
+    ) -> Self {
+        self.enable_headless_browser_service_tos = Some(enable_headless_browser_service_tos);
+        self
+    }
+    /// Sets `enableIncludeDisclaimerMessage`.
+    #[must_use]
+    pub fn with_enable_include_disclaimer_message(
+        mut self,
+        enable_include_disclaimer_message: bool,
+    ) -> Self {
+        self.enable_include_disclaimer_message = Some(enable_include_disclaimer_message);
+        self
+    }
+    /// Sets `enableInsights`.
+    #[must_use]
+    pub fn with_enable_insights(mut self, enable_insights: bool) -> Self {
+        self.enable_insights = Some(enable_insights);
+        self
+    }
+    /// Sets `enableInsightsHCMode`.
+    #[must_use]
+    pub fn with_enable_insights_hc_mode(mut self, enable_insights_hc_mode: bool) -> Self {
+        self.enable_insights_hc_mode = Some(enable_insights_hc_mode);
+        self
+    }
+    /// Sets `enableLightningDashboardLWRPref`.
+    #[must_use]
+    pub fn with_enable_lightning_dashboard_lwr_pref(
+        mut self,
+        enable_lightning_dashboard_lwr_pref: bool,
+    ) -> Self {
+        self.enable_lightning_dashboard_lwr_pref = Some(enable_lightning_dashboard_lwr_pref);
+        self
+    }
+    /// Sets `enableLightningReportBuilder`.
+    #[must_use]
+    pub fn with_enable_lightning_report_builder(
+        mut self,
+        enable_lightning_report_builder: bool,
+    ) -> Self {
+        self.enable_lightning_report_builder = Some(enable_lightning_report_builder);
+        self
+    }
+    /// Sets `enableLightningReportLWRPref`.
+    #[must_use]
+    pub fn with_enable_lightning_report_lwr_pref(
+        mut self,
+        enable_lightning_report_lwr_pref: bool,
+    ) -> Self {
+        self.enable_lightning_report_lwr_pref = Some(enable_lightning_report_lwr_pref);
+        self
+    }
+    /// Sets `enableLotusNotesImages`.
+    #[must_use]
+    pub fn with_enable_lotus_notes_images(mut self, enable_lotus_notes_images: bool) -> Self {
+        self.enable_lotus_notes_images = Some(enable_lotus_notes_images);
+        self
+    }
+    /// Sets `enableMDW`.
+    #[must_use]
+    pub fn with_enable_mdw(mut self, enable_mdw: bool) -> Self {
+        self.enable_mdw = Some(enable_mdw);
+        self
+    }
+    /// Sets `enableMassEnableReportBuilder`.
+    #[must_use]
+    pub fn with_enable_mass_enable_report_builder(
+        mut self,
+        enable_mass_enable_report_builder: bool,
+    ) -> Self {
+        self.enable_mass_enable_report_builder = Some(enable_mass_enable_report_builder);
+        self
+    }
+    /// Sets `enableNativeTableauLWC`.
+    #[must_use]
+    pub fn with_enable_native_tableau_lwc(mut self, enable_native_tableau_lwc: bool) -> Self {
+        self.enable_native_tableau_lwc = Some(enable_native_tableau_lwc);
+        self
+    }
+    /// Sets `enableNewChartsEngine`.
+    #[must_use]
+    pub fn with_enable_new_charts_engine(mut self, enable_new_charts_engine: bool) -> Self {
+        self.enable_new_charts_engine = Some(enable_new_charts_engine);
+        self
+    }
+    /// Sets `enableNullDimension`.
+    #[must_use]
+    pub fn with_enable_null_dimension(mut self, enable_null_dimension: bool) -> Self {
+        self.enable_null_dimension = Some(enable_null_dimension);
+        self
+    }
+    /// Sets `enableOrgCanViewTableau`.
+    #[must_use]
+    pub fn with_enable_org_can_view_tableau(mut self, enable_org_can_view_tableau: bool) -> Self {
+        self.enable_org_can_view_tableau = Some(enable_org_can_view_tableau);
+        self
+    }
+    /// Sets `enableOrgCanViewThumbnailForOA`.
+    #[must_use]
+    pub fn with_enable_org_can_view_thumbnail_for_oa(
+        mut self,
+        enable_org_can_view_thumbnail_for_oa: bool,
+    ) -> Self {
+        self.enable_org_can_view_thumbnail_for_oa = Some(enable_org_can_view_thumbnail_for_oa);
+        self
+    }
+    /// Sets `enableOrgHasMobileOfflineEnabled`.
+    #[must_use]
+    pub fn with_enable_org_has_mobile_offline_enabled(
+        mut self,
+        enable_org_has_mobile_offline_enabled: bool,
+    ) -> Self {
+        self.enable_org_has_mobile_offline_enabled = Some(enable_org_has_mobile_offline_enabled);
+        self
+    }
+    /// Sets `enableOrgHasWatchlistEnabled`.
+    #[must_use]
+    pub fn with_enable_org_has_watchlist_enabled(
+        mut self,
+        enable_org_has_watchlist_enabled: bool,
+    ) -> Self {
+        self.enable_org_has_watchlist_enabled = Some(enable_org_has_watchlist_enabled);
+        self
+    }
+    /// Sets `enableOrgHierarchy`.
+    #[must_use]
+    pub fn with_enable_org_hierarchy(mut self, enable_org_hierarchy: bool) -> Self {
+        self.enable_org_hierarchy = Some(enable_org_hierarchy);
+        self
+    }
+    /// Sets `enableOrgHierarchyInDcrPref`.
+    #[must_use]
+    pub fn with_enable_org_hierarchy_in_dcr_pref(
+        mut self,
+        enable_org_hierarchy_in_dcr_pref: bool,
+    ) -> Self {
+        self.enable_org_hierarchy_in_dcr_pref = Some(enable_org_hierarchy_in_dcr_pref);
+        self
+    }
+    /// Sets `enableOrgWideEmailNotification`.
+    #[must_use]
+    pub fn with_enable_org_wide_email_notification(
+        mut self,
+        enable_org_wide_email_notification: bool,
+    ) -> Self {
+        self.enable_org_wide_email_notification = Some(enable_org_wide_email_notification);
+        self
+    }
+    /// Sets `enablePredictFunction`.
+    #[must_use]
+    pub fn with_enable_predict_function(mut self, enable_predict_function: bool) -> Self {
+        self.enable_predict_function = Some(enable_predict_function);
+        self
+    }
+    /// Sets `enablePupparazziForNotifications`.
+    #[must_use]
+    pub fn with_enable_pupparazzi_for_notifications(
+        mut self,
+        enable_pupparazzi_for_notifications: bool,
+    ) -> Self {
+        self.enable_pupparazzi_for_notifications = Some(enable_pupparazzi_for_notifications);
+        self
+    }
+    /// Sets `enableQueryLiveConnectors`.
+    #[must_use]
+    pub fn with_enable_query_live_connectors(mut self, enable_query_live_connectors: bool) -> Self {
+        self.enable_query_live_connectors = Some(enable_query_live_connectors);
+        self
+    }
+    /// Sets `enableRemoteHomeOrgOps`.
+    #[must_use]
+    pub fn with_enable_remote_home_org_ops(mut self, enable_remote_home_org_ops: bool) -> Self {
+        self.enable_remote_home_org_ops = Some(enable_remote_home_org_ops);
+        self
+    }
+    /// Sets `enableRemoveFooterForRepDisplay`.
+    #[must_use]
+    pub fn with_enable_remove_footer_for_rep_display(
+        mut self,
+        enable_remove_footer_for_rep_display: bool,
+    ) -> Self {
+        self.enable_remove_footer_for_rep_display = Some(enable_remove_footer_for_rep_display);
+        self
+    }
+    /// Sets `enableRemoveFooterFromRepExp`.
+    #[must_use]
+    pub fn with_enable_remove_footer_from_rep_exp(
+        mut self,
+        enable_remove_footer_from_rep_exp: bool,
+    ) -> Self {
+        self.enable_remove_footer_from_rep_exp = Some(enable_remove_footer_from_rep_exp);
+        self
+    }
+    /// Sets `enableReportCdnPref`.
+    #[must_use]
+    pub fn with_enable_report_cdn_pref(mut self, enable_report_cdn_pref: bool) -> Self {
+        self.enable_report_cdn_pref = Some(enable_report_cdn_pref);
+        self
+    }
+    /// Sets `enableReportCustomTextExportPref`.
+    #[must_use]
+    pub fn with_enable_report_custom_text_export_pref(
+        mut self,
+        enable_report_custom_text_export_pref: bool,
+    ) -> Self {
+        self.enable_report_custom_text_export_pref = Some(enable_report_custom_text_export_pref);
+        self
+    }
+    /// Sets `enableReportEscapeCharsPref`.
+    #[must_use]
+    pub fn with_enable_report_escape_chars_pref(
+        mut self,
+        enable_report_escape_chars_pref: bool,
+    ) -> Self {
+        self.enable_report_escape_chars_pref = Some(enable_report_escape_chars_pref);
+        self
+    }
+    /// Sets `enableReportHideXlsExportPref`.
+    #[must_use]
+    pub fn with_enable_report_hide_xls_export_pref(
+        mut self,
+        enable_report_hide_xls_export_pref: bool,
+    ) -> Self {
+        self.enable_report_hide_xls_export_pref = Some(enable_report_hide_xls_export_pref);
+        self
+    }
+    /// Sets `enableReportInlineEditPref`.
+    #[must_use]
+    pub fn with_enable_report_inline_edit_pref(
+        mut self,
+        enable_report_inline_edit_pref: bool,
+    ) -> Self {
+        self.enable_report_inline_edit_pref = Some(enable_report_inline_edit_pref);
+        self
+    }
+    /// Sets `enableReportInterfacePref`.
+    #[must_use]
+    pub fn with_enable_report_interface_pref(mut self, enable_report_interface_pref: bool) -> Self {
+        self.enable_report_interface_pref = Some(enable_report_interface_pref);
+        self
+    }
+    /// Sets `enableReportNotificationsEnable`.
+    #[must_use]
+    pub fn with_enable_report_notifications_enable(
+        mut self,
+        enable_report_notifications_enable: bool,
+    ) -> Self {
+        self.enable_report_notifications_enable = Some(enable_report_notifications_enable);
+        self
+    }
+    /// Sets `enableReportRecordPreviewOrgPref`.
+    #[must_use]
+    pub fn with_enable_report_record_preview_org_pref(
+        mut self,
+        enable_report_record_preview_org_pref: bool,
+    ) -> Self {
+        self.enable_report_record_preview_org_pref = Some(enable_report_record_preview_org_pref);
+        self
+    }
+    /// Sets `enableReportSubOrgEmailPref`.
+    #[must_use]
+    pub fn with_enable_report_sub_org_email_pref(
+        mut self,
+        enable_report_sub_org_email_pref: bool,
+    ) -> Self {
+        self.enable_report_sub_org_email_pref = Some(enable_report_sub_org_email_pref);
+        self
+    }
+    /// Sets `enableReportTypeSearchPref`.
+    #[must_use]
+    pub fn with_enable_report_type_search_pref(
+        mut self,
+        enable_report_type_search_pref: bool,
+    ) -> Self {
+        self.enable_report_type_search_pref = Some(enable_report_type_search_pref);
+        self
+    }
+    /// Sets `enableReportingOnSDMPref`.
+    #[must_use]
+    pub fn with_enable_reporting_on_sdm_pref(mut self, enable_reporting_on_sdm_pref: bool) -> Self {
+        self.enable_reporting_on_sdm_pref = Some(enable_reporting_on_sdm_pref);
+        self
+    }
+    /// Sets `enableRequestPrioritySchdl`.
+    #[must_use]
+    pub fn with_enable_request_priority_schdl(
+        mut self,
+        enable_request_priority_schdl: bool,
+    ) -> Self {
+        self.enable_request_priority_schdl = Some(enable_request_priority_schdl);
+        self
+    }
+    /// Sets `enableS1AnalyticsEclairEnable`.
+    #[must_use]
+    pub fn with_enable_s_1_analytics_eclair_enable(
+        mut self,
+        enable_s_1_analytics_eclair_enable: bool,
+    ) -> Self {
+        self.enable_s_1_analytics_eclair_enable = Some(enable_s_1_analytics_eclair_enable);
+        self
+    }
+    /// Sets `enableS3OutputConnector`.
+    #[must_use]
+    pub fn with_enable_s_3_output_connector(mut self, enable_s_3_output_connector: bool) -> Self {
+        self.enable_s_3_output_connector = Some(enable_s_3_output_connector);
+        self
+    }
+    /// Sets `enableSFXJoinedReportsEnable`.
+    #[must_use]
+    pub fn with_enable_sfx_joined_reports_enable(
+        mut self,
+        enable_sfx_joined_reports_enable: bool,
+    ) -> Self {
+        self.enable_sfx_joined_reports_enable = Some(enable_sfx_joined_reports_enable);
+        self
+    }
+    /// Sets `enableSalesforceOutputConnector`.
+    #[must_use]
+    pub fn with_enable_salesforce_output_connector(
+        mut self,
+        enable_salesforce_output_connector: bool,
+    ) -> Self {
+        self.enable_salesforce_output_connector = Some(enable_salesforce_output_connector);
+        self
+    }
+    /// Sets `enableSecureImageSharing`.
+    #[must_use]
+    pub fn with_enable_secure_image_sharing(mut self, enable_secure_image_sharing: bool) -> Self {
+        self.enable_secure_image_sharing = Some(enable_secure_image_sharing);
+        self
+    }
+    /// Sets `enableSemanticAuthoringAI`.
+    #[must_use]
+    pub fn with_enable_semantic_authoring_ai(mut self, enable_semantic_authoring_ai: bool) -> Self {
+        self.enable_semantic_authoring_ai = Some(enable_semantic_authoring_ai);
+        self
+    }
+    /// Sets `enableShowHighContrastChart`.
+    #[must_use]
+    pub fn with_enable_show_high_contrast_chart(
+        mut self,
+        enable_show_high_contrast_chart: bool,
+    ) -> Self {
+        self.enable_show_high_contrast_chart = Some(enable_show_high_contrast_chart);
+        self
+    }
+    /// Sets `enableSnowflakeOutputConnector`.
+    #[must_use]
+    pub fn with_enable_snowflake_output_connector(
+        mut self,
+        enable_snowflake_output_connector: bool,
+    ) -> Self {
+        self.enable_snowflake_output_connector = Some(enable_snowflake_output_connector);
+        self
+    }
+    /// Sets `enableSummaryFilterOrgPref`.
+    #[must_use]
+    pub fn with_enable_summary_filter_org_pref(
+        mut self,
+        enable_summary_filter_org_pref: bool,
+    ) -> Self {
+        self.enable_summary_filter_org_pref = Some(enable_summary_filter_org_pref);
+        self
+    }
+    /// Sets `enableTNAppAutoInstall`.
+    #[must_use]
+    pub fn with_enable_tn_app_auto_install(mut self, enable_tn_app_auto_install: bool) -> Self {
+        self.enable_tn_app_auto_install = Some(enable_tn_app_auto_install);
+        self
+    }
+    /// Sets `enableTNAppAutoUpdate`.
+    #[must_use]
+    pub fn with_enable_tn_app_auto_update(mut self, enable_tn_app_auto_update: bool) -> Self {
+        self.enable_tn_app_auto_update = Some(enable_tn_app_auto_update);
+        self
+    }
+    /// Sets `enableTableauAdoptionInsights`.
+    #[must_use]
+    pub fn with_enable_tableau_adoption_insights(
+        mut self,
+        enable_tableau_adoption_insights: bool,
+    ) -> Self {
+        self.enable_tableau_adoption_insights = Some(enable_tableau_adoption_insights);
+        self
+    }
+    /// Sets `enableTableauAgent`.
+    #[must_use]
+    pub fn with_enable_tableau_agent(mut self, enable_tableau_agent: bool) -> Self {
+        self.enable_tableau_agent = Some(enable_tableau_agent);
+        self
+    }
+    /// Sets `enableTableauAgentAnalyzeData`.
+    #[must_use]
+    pub fn with_enable_tableau_agent_analyze_data(
+        mut self,
+        enable_tableau_agent_analyze_data: bool,
+    ) -> Self {
+        self.enable_tableau_agent_analyze_data = Some(enable_tableau_agent_analyze_data);
+        self
+    }
+    /// Sets `enableTableauAgentBeacon`.
+    #[must_use]
+    pub fn with_enable_tableau_agent_beacon(mut self, enable_tableau_agent_beacon: bool) -> Self {
+        self.enable_tableau_agent_beacon = Some(enable_tableau_agent_beacon);
+        self
+    }
+    /// Sets `enableTableauAgentCreateAlert`.
+    #[must_use]
+    pub fn with_enable_tableau_agent_create_alert(
+        mut self,
+        enable_tableau_agent_create_alert: bool,
+    ) -> Self {
+        self.enable_tableau_agent_create_alert = Some(enable_tableau_agent_create_alert);
+        self
+    }
+    /// Sets `enableTableauAgentDataExploration`.
+    #[must_use]
+    pub fn with_enable_tableau_agent_data_exploration(
+        mut self,
+        enable_tableau_agent_data_exploration: bool,
+    ) -> Self {
+        self.enable_tableau_agent_data_exploration = Some(enable_tableau_agent_data_exploration);
+        self
+    }
+    /// Sets `enableTableauAgentDataPro`.
+    #[must_use]
+    pub fn with_enable_tableau_agent_data_pro(
+        mut self,
+        enable_tableau_agent_data_pro: bool,
+    ) -> Self {
+        self.enable_tableau_agent_data_pro = Some(enable_tableau_agent_data_pro);
+        self
+    }
+    /// Sets `enableTableauAgentDescriptionGeneration`.
+    #[must_use]
+    pub fn with_enable_tableau_agent_description_generation(
+        mut self,
+        enable_tableau_agent_description_generation: bool,
+    ) -> Self {
+        self.enable_tableau_agent_description_generation =
+            Some(enable_tableau_agent_description_generation);
+        self
+    }
+    /// Sets `enableTableauAgenticTransforms`.
+    #[must_use]
+    pub fn with_enable_tableau_agentic_transforms(
+        mut self,
+        enable_tableau_agentic_transforms: bool,
+    ) -> Self {
+        self.enable_tableau_agentic_transforms = Some(enable_tableau_agentic_transforms);
+        self
+    }
+    /// Sets `enableTableauAnalyticsFeedbackStreaming`.
+    #[must_use]
+    pub fn with_enable_tableau_analytics_feedback_streaming(
+        mut self,
+        enable_tableau_analytics_feedback_streaming: bool,
+    ) -> Self {
+        self.enable_tableau_analytics_feedback_streaming =
+            Some(enable_tableau_analytics_feedback_streaming);
+        self
+    }
+    /// Sets `enableTableauAnalyticsInteractions`.
+    #[must_use]
+    pub fn with_enable_tableau_analytics_interactions(
+        mut self,
+        enable_tableau_analytics_interactions: bool,
+    ) -> Self {
+        self.enable_tableau_analytics_interactions = Some(enable_tableau_analytics_interactions);
+        self
+    }
+    /// Sets `enableTableauAnnotations`.
+    #[must_use]
+    pub fn with_enable_tableau_annotations(mut self, enable_tableau_annotations: bool) -> Self {
+        self.enable_tableau_annotations = Some(enable_tableau_annotations);
+        self
+    }
+    /// Sets `enableTableauAssetCompareUseLlm`.
+    #[must_use]
+    pub fn with_enable_tableau_asset_compare_use_llm(
+        mut self,
+        enable_tableau_asset_compare_use_llm: bool,
+    ) -> Self {
+        self.enable_tableau_asset_compare_use_llm = Some(enable_tableau_asset_compare_use_llm);
+        self
+    }
+    /// Sets `enableTableauAssetThumbnail`.
+    #[must_use]
+    pub fn with_enable_tableau_asset_thumbnail(
+        mut self,
+        enable_tableau_asset_thumbnail: bool,
+    ) -> Self {
+        self.enable_tableau_asset_thumbnail = Some(enable_tableau_asset_thumbnail);
+        self
+    }
+    /// Sets `enableTableauAudit`.
+    #[must_use]
+    pub fn with_enable_tableau_audit(mut self, enable_tableau_audit: bool) -> Self {
+        self.enable_tableau_audit = Some(enable_tableau_audit);
+        self
+    }
+    /// Sets `enableTableauClientMonitor`.
+    #[must_use]
+    pub fn with_enable_tableau_client_monitor(
+        mut self,
+        enable_tableau_client_monitor: bool,
+    ) -> Self {
+        self.enable_tableau_client_monitor = Some(enable_tableau_client_monitor);
+        self
+    }
+    /// Sets `enableTableauConciergeV2`.
+    #[must_use]
+    pub fn with_enable_tableau_concierge_v_2(mut self, enable_tableau_concierge_v_2: bool) -> Self {
+        self.enable_tableau_concierge_v_2 = Some(enable_tableau_concierge_v_2);
+        self
+    }
+    /// Sets `enableTableauEnhancedVisualizationAuthoring`.
+    #[must_use]
+    pub fn with_enable_tableau_enhanced_visualization_authoring(
+        mut self,
+        enable_tableau_enhanced_visualization_authoring: bool,
+    ) -> Self {
+        self.enable_tableau_enhanced_visualization_authoring =
+            Some(enable_tableau_enhanced_visualization_authoring);
+        self
+    }
+    /// Sets `enableTableauExternalDataExploration`.
+    #[must_use]
+    pub fn with_enable_tableau_external_data_exploration(
+        mut self,
+        enable_tableau_external_data_exploration: bool,
+    ) -> Self {
+        self.enable_tableau_external_data_exploration =
+            Some(enable_tableau_external_data_exploration);
+        self
+    }
+    /// Sets `enableTableauFollowing`.
+    #[must_use]
+    pub fn with_enable_tableau_following(mut self, enable_tableau_following: bool) -> Self {
+        self.enable_tableau_following = Some(enable_tableau_following);
+        self
+    }
+    /// Sets `enableTableauGenerateVisualization`.
+    #[must_use]
+    pub fn with_enable_tableau_generate_visualization(
+        mut self,
+        enable_tableau_generate_visualization: bool,
+    ) -> Self {
+        self.enable_tableau_generate_visualization = Some(enable_tableau_generate_visualization);
+        self
+    }
+    /// Sets `enableTableauHyperOutputConnector`.
+    #[must_use]
+    pub fn with_enable_tableau_hyper_output_connector(
+        mut self,
+        enable_tableau_hyper_output_connector: bool,
+    ) -> Self {
+        self.enable_tableau_hyper_output_connector = Some(enable_tableau_hyper_output_connector);
+        self
+    }
+    /// Sets `enableTableauMISummary`.
+    #[must_use]
+    pub fn with_enable_tableau_mi_summary(mut self, enable_tableau_mi_summary: bool) -> Self {
+        self.enable_tableau_mi_summary = Some(enable_tableau_mi_summary);
+        self
+    }
+    /// Sets `enableTableauMaps`.
+    #[must_use]
+    pub fn with_enable_tableau_maps(mut self, enable_tableau_maps: bool) -> Self {
+        self.enable_tableau_maps = Some(enable_tableau_maps);
+        self
+    }
+    /// Sets `enableTableauPersonalOrg`.
+    #[must_use]
+    pub fn with_enable_tableau_personal_org(mut self, enable_tableau_personal_org: bool) -> Self {
+        self.enable_tableau_personal_org = Some(enable_tableau_personal_org);
+        self
+    }
+    /// Sets `enableTableauPersonalOrgSfSupport`.
+    #[must_use]
+    pub fn with_enable_tableau_personal_org_sf_support(
+        mut self,
+        enable_tableau_personal_org_sf_support: bool,
+    ) -> Self {
+        self.enable_tableau_personal_org_sf_support = Some(enable_tableau_personal_org_sf_support);
+        self
+    }
+    /// Sets `enableTableauPlatform`.
+    #[must_use]
+    pub fn with_enable_tableau_platform(mut self, enable_tableau_platform: bool) -> Self {
+        self.enable_tableau_platform = Some(enable_tableau_platform);
+        self
+    }
+    /// Sets `enableTableauPrivateMarketplaceConsumeFlow`.
+    #[must_use]
+    pub fn with_enable_tableau_private_marketplace_consume_flow(
+        mut self,
+        enable_tableau_private_marketplace_consume_flow: bool,
+    ) -> Self {
+        self.enable_tableau_private_marketplace_consume_flow =
+            Some(enable_tableau_private_marketplace_consume_flow);
+        self
+    }
+    /// Sets `enableTableauPrivateMarketplaceMetricConsumeFlow`.
+    #[must_use]
+    pub fn with_enable_tableau_private_marketplace_metric_consume_flow(
+        mut self,
+        enable_tableau_private_marketplace_metric_consume_flow: bool,
+    ) -> Self {
+        self.enable_tableau_private_marketplace_metric_consume_flow =
+            Some(enable_tableau_private_marketplace_metric_consume_flow);
+        self
+    }
+    /// Sets `enableTableauPrivateMarketplaceTemplateBuilderFlow`.
+    #[must_use]
+    pub fn with_enable_tableau_private_marketplace_template_builder_flow(
+        mut self,
+        enable_tableau_private_marketplace_template_builder_flow: bool,
+    ) -> Self {
+        self.enable_tableau_private_marketplace_template_builder_flow =
+            Some(enable_tableau_private_marketplace_template_builder_flow);
+        self
+    }
+    /// Sets `enableTableauSdmAiOptimization`.
+    #[must_use]
+    pub fn with_enable_tableau_sdm_ai_optimization(
+        mut self,
+        enable_tableau_sdm_ai_optimization: bool,
+    ) -> Self {
+        self.enable_tableau_sdm_ai_optimization = Some(enable_tableau_sdm_ai_optimization);
+        self
+    }
+    /// Sets `enableTableauSeamlessAuth`.
+    #[must_use]
+    pub fn with_enable_tableau_seamless_auth(mut self, enable_tableau_seamless_auth: bool) -> Self {
+        self.enable_tableau_seamless_auth = Some(enable_tableau_seamless_auth);
+        self
+    }
+    /// Sets `enableTableauSlackApp`.
+    #[must_use]
+    pub fn with_enable_tableau_slack_app(mut self, enable_tableau_slack_app: bool) -> Self {
+        self.enable_tableau_slack_app = Some(enable_tableau_slack_app);
+        self
+    }
+    /// Sets `enableTableauSlackCollab`.
+    #[must_use]
+    pub fn with_enable_tableau_slack_collab(mut self, enable_tableau_slack_collab: bool) -> Self {
+        self.enable_tableau_slack_collab = Some(enable_tableau_slack_collab);
+        self
+    }
+    /// Sets `enableTableauTemplateBldr`.
+    #[must_use]
+    pub fn with_enable_tableau_template_bldr(mut self, enable_tableau_template_bldr: bool) -> Self {
+        self.enable_tableau_template_bldr = Some(enable_tableau_template_bldr);
+        self
+    }
+    /// Sets `enableUseOldChartsLookAndFeel`.
+    #[must_use]
+    pub fn with_enable_use_old_charts_look_and_feel(
+        mut self,
+        enable_use_old_charts_look_and_feel: bool,
+    ) -> Self {
+        self.enable_use_old_charts_look_and_feel = Some(enable_use_old_charts_look_and_feel);
+        self
+    }
+    /// Sets `enableWaveAssetsNewDateVersion`.
+    #[must_use]
+    pub fn with_enable_wave_assets_new_date_version(
+        mut self,
+        enable_wave_assets_new_date_version: bool,
+    ) -> Self {
+        self.enable_wave_assets_new_date_version = Some(enable_wave_assets_new_date_version);
+        self
+    }
+    /// Sets `enableWaveCustomFiscal`.
+    #[must_use]
+    pub fn with_enable_wave_custom_fiscal(mut self, enable_wave_custom_fiscal: bool) -> Self {
+        self.enable_wave_custom_fiscal = Some(enable_wave_custom_fiscal);
+        self
+    }
+    /// Sets `enableWaveIframeDashboard`.
+    #[must_use]
+    pub fn with_enable_wave_iframe_dashboard(mut self, enable_wave_iframe_dashboard: bool) -> Self {
+        self.enable_wave_iframe_dashboard = Some(enable_wave_iframe_dashboard);
+        self
+    }
+    /// Sets `enableWaveIndexMVDim`.
+    #[must_use]
+    pub fn with_enable_wave_index_mv_dim(mut self, enable_wave_index_mv_dim: bool) -> Self {
+        self.enable_wave_index_mv_dim = Some(enable_wave_index_mv_dim);
+        self
+    }
+    /// Sets `enableWaveIndexMVDimV2`.
+    #[must_use]
+    pub fn with_enable_wave_index_mv_dim_v_2(mut self, enable_wave_index_mv_dim_v_2: bool) -> Self {
+        self.enable_wave_index_mv_dim_v_2 = Some(enable_wave_index_mv_dim_v_2);
+        self
+    }
+    /// Sets `enableWaveMultiCurrency`.
+    #[must_use]
+    pub fn with_enable_wave_multi_currency(mut self, enable_wave_multi_currency: bool) -> Self {
+        self.enable_wave_multi_currency = Some(enable_wave_multi_currency);
+        self
+    }
+    /// Sets `enableWaveRecordNavigation`.
+    #[must_use]
+    pub fn with_enable_wave_record_navigation(
+        mut self,
+        enable_wave_record_navigation: bool,
+    ) -> Self {
+        self.enable_wave_record_navigation = Some(enable_wave_record_navigation);
+        self
+    }
+    /// Sets `enableWaveReplication`.
+    #[must_use]
+    pub fn with_enable_wave_replication(mut self, enable_wave_replication: bool) -> Self {
+        self.enable_wave_replication = Some(enable_wave_replication);
+        self
+    }
+    /// Sets `enableWaveSharingInheritance`.
+    #[must_use]
+    pub fn with_enable_wave_sharing_inheritance(
+        mut self,
+        enable_wave_sharing_inheritance: bool,
+    ) -> Self {
+        self.enable_wave_sharing_inheritance = Some(enable_wave_sharing_inheritance);
+        self
+    }
+    /// Sets `enableWaveSqlCFIndexing`.
+    #[must_use]
+    pub fn with_enable_wave_sql_cf_indexing(mut self, enable_wave_sql_cf_indexing: bool) -> Self {
+        self.enable_wave_sql_cf_indexing = Some(enable_wave_sql_cf_indexing);
+        self
+    }
+    /// Sets `enableWaveTrendedDatasetCleanup`.
+    #[must_use]
+    pub fn with_enable_wave_trended_dataset_cleanup(
+        mut self,
+        enable_wave_trended_dataset_cleanup: bool,
+    ) -> Self {
+        self.enable_wave_trended_dataset_cleanup = Some(enable_wave_trended_dataset_cleanup);
+        self
+    }
+    /// Sets `enableWriteToDataCloud`.
+    #[must_use]
+    pub fn with_enable_write_to_data_cloud(mut self, enable_write_to_data_cloud: bool) -> Self {
+        self.enable_write_to_data_cloud = Some(enable_write_to_data_cloud);
+        self
+    }
+    /// Sets `etlOrchestrationPref`.
+    #[must_use]
+    pub fn with_etl_orchestration_pref(mut self, etl_orchestration_pref: bool) -> Self {
+        self.etl_orchestration_pref = Some(etl_orchestration_pref);
+        self
+    }
+    /// Sets `incrementalUpsertEnabled`.
+    #[must_use]
+    pub fn with_incremental_upsert_enabled(mut self, incremental_upsert_enabled: bool) -> Self {
+        self.incremental_upsert_enabled = Some(incremental_upsert_enabled);
+        self
+    }
+    /// Sets `isDiscoveryOptimizationEnabled`.
+    #[must_use]
+    pub fn with_is_discovery_optimization_enabled(
+        mut self,
+        is_discovery_optimization_enabled: bool,
+    ) -> Self {
+        self.is_discovery_optimization_enabled = Some(is_discovery_optimization_enabled);
+        self
+    }
+    /// Sets `isHighVolumePushbackEnabled`.
+    #[must_use]
+    pub fn with_is_high_volume_pushback_enabled(
+        mut self,
+        is_high_volume_pushback_enabled: bool,
+    ) -> Self {
+        self.is_high_volume_pushback_enabled = Some(is_high_volume_pushback_enabled);
+        self
+    }
+    /// Sets `maxHoursAppInProgress`.
+    #[must_use]
+    pub fn with_max_hours_app_in_progress(mut self, max_hours_app_in_progress: i32) -> Self {
+        self.max_hours_app_in_progress = Some(max_hours_app_in_progress);
+        self
+    }
+    /// Sets `queryCachingOptOut`.
+    #[must_use]
+    pub fn with_query_caching_opt_out(mut self, query_caching_opt_out: bool) -> Self {
+        self.query_caching_opt_out = Some(query_caching_opt_out);
+        self
+    }
+    /// Sets `recipeDirectDataPref`.
+    #[must_use]
+    pub fn with_recipe_direct_data_pref(mut self, recipe_direct_data_pref: bool) -> Self {
+        self.recipe_direct_data_pref = Some(recipe_direct_data_pref);
+        self
+    }
+    /// Sets `recipeFiscalPref`.
+    #[must_use]
+    pub fn with_recipe_fiscal_pref(mut self, recipe_fiscal_pref: bool) -> Self {
+        self.recipe_fiscal_pref = Some(recipe_fiscal_pref);
+        self
+    }
+    /// Sets `recipePreCachingOptOut`.
+    #[must_use]
+    pub fn with_recipe_pre_caching_opt_out(mut self, recipe_pre_caching_opt_out: bool) -> Self {
+        self.recipe_pre_caching_opt_out = Some(recipe_pre_caching_opt_out);
+        self
+    }
+    /// Sets `recipeScheduleExportPref`.
+    #[must_use]
+    pub fn with_recipe_schedule_export_pref(mut self, recipe_schedule_export_pref: bool) -> Self {
+        self.recipe_schedule_export_pref = Some(recipe_schedule_export_pref);
+        self
+    }
+    /// Sets `recipeStagedDataPref`.
+    #[must_use]
+    pub fn with_recipe_staged_data_pref(mut self, recipe_staged_data_pref: bool) -> Self {
+        self.recipe_staged_data_pref = Some(recipe_staged_data_pref);
+        self
+    }
+    /// Sets `replaceBlankMeasuresWithNulls`.
+    #[must_use]
+    pub fn with_replace_blank_measures_with_nulls(
+        mut self,
+        replace_blank_measures_with_nulls: bool,
+    ) -> Self {
+        self.replace_blank_measures_with_nulls = Some(replace_blank_measures_with_nulls);
+        self
+    }
+    /// Sets `setWaveIsYearEndFiscalYear`.
+    #[must_use]
+    pub fn with_set_wave_is_year_end_fiscal_year(
+        mut self,
+        set_wave_is_year_end_fiscal_year: bool,
+    ) -> Self {
+        self.set_wave_is_year_end_fiscal_year = Some(set_wave_is_year_end_fiscal_year);
+        self
+    }
+    /// Sets `sonicEnabled`.
+    #[must_use]
+    pub fn with_sonic_enabled(mut self, sonic_enabled: bool) -> Self {
+        self.sonic_enabled = Some(sonic_enabled);
+        self
+    }
+    /// Sets `turnOnTimeZones`.
+    #[must_use]
+    pub fn with_turn_on_time_zones(mut self, turn_on_time_zones: bool) -> Self {
+        self.turn_on_time_zones = Some(turn_on_time_zones);
+        self
+    }
+    /// Sets `enableTableauCommandCenter`.
+    #[must_use]
+    pub fn with_enable_tableau_command_center(
+        mut self,
+        enable_tableau_command_center: bool,
+    ) -> Self {
+        self.enable_tableau_command_center = Some(enable_tableau_command_center);
+        self
+    }
+    /// Sets `enableDmoCreation`.
+    #[must_use]
+    pub fn with_enable_dmo_creation(mut self, enable_dmo_creation: bool) -> Self {
+        self.enable_dmo_creation = Some(enable_dmo_creation);
+        self
+    }
+    /// Sets `enableSdmCreation`.
+    #[must_use]
+    pub fn with_enable_sdm_creation(mut self, enable_sdm_creation: bool) -> Self {
+        self.enable_sdm_creation = Some(enable_sdm_creation);
+        self
+    }
 }
 /// The descriptor of [`AnalyticsSettings`].
 pub(crate) static ANALYTICS_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -4783,6 +6647,204 @@ pub struct ApexSettings {
     )]
     pub enable_test_setup_skip_test_results: Option<bool>,
 }
+#[cfg(feature = "builders")]
+impl ApexSettings {
+    /// Returns a `ApexSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `asyncApexExecutionsOverride`.
+    #[must_use]
+    pub fn with_async_apex_executions_override(
+        mut self,
+        async_apex_executions_override: i32,
+    ) -> Self {
+        self.async_apex_executions_override = Some(async_apex_executions_override);
+        self
+    }
+    /// Sets `defaultQueueableDelay`.
+    #[must_use]
+    pub fn with_default_queueable_delay(mut self, default_queueable_delay: i32) -> Self {
+        self.default_queueable_delay = Some(default_queueable_delay);
+        self
+    }
+    /// Sets `enableAggregateCodeCoverageOnly`.
+    #[must_use]
+    pub fn with_enable_aggregate_code_coverage_only(
+        mut self,
+        enable_aggregate_code_coverage_only: bool,
+    ) -> Self {
+        self.enable_aggregate_code_coverage_only = Some(enable_aggregate_code_coverage_only);
+        self
+    }
+    /// Sets `enableApexAccessRightsPref`.
+    #[must_use]
+    pub fn with_enable_apex_access_rights_pref(
+        mut self,
+        enable_apex_access_rights_pref: bool,
+    ) -> Self {
+        self.enable_apex_access_rights_pref = Some(enable_apex_access_rights_pref);
+        self
+    }
+    /// Sets `enableApexApprovalLockUnlock`.
+    #[must_use]
+    pub fn with_enable_apex_approval_lock_unlock(
+        mut self,
+        enable_apex_approval_lock_unlock: bool,
+    ) -> Self {
+        self.enable_apex_approval_lock_unlock = Some(enable_apex_approval_lock_unlock);
+        self
+    }
+    /// Sets `enableApexCtrlImplicitWithSharingPref`.
+    #[must_use]
+    pub fn with_enable_apex_ctrl_implicit_with_sharing_pref(
+        mut self,
+        enable_apex_ctrl_implicit_with_sharing_pref: bool,
+    ) -> Self {
+        self.enable_apex_ctrl_implicit_with_sharing_pref =
+            Some(enable_apex_ctrl_implicit_with_sharing_pref);
+        self
+    }
+    /// Sets `enableApexPropertyGetterPref`.
+    #[must_use]
+    pub fn with_enable_apex_property_getter_pref(
+        mut self,
+        enable_apex_property_getter_pref: bool,
+    ) -> Self {
+        self.enable_apex_property_getter_pref = Some(enable_apex_property_getter_pref);
+        self
+    }
+    /// Sets `enableAsyncApexElasticExecutions`.
+    #[must_use]
+    pub fn with_enable_async_apex_elastic_executions(
+        mut self,
+        enable_async_apex_elastic_executions: bool,
+    ) -> Self {
+        self.enable_async_apex_elastic_executions = Some(enable_async_apex_elastic_executions);
+        self
+    }
+    /// Sets `enableAuraApexCtrlAuthUserAccessCheckPref`.
+    #[must_use]
+    pub fn with_enable_aura_apex_ctrl_auth_user_access_check_pref(
+        mut self,
+        enable_aura_apex_ctrl_auth_user_access_check_pref: bool,
+    ) -> Self {
+        self.enable_aura_apex_ctrl_auth_user_access_check_pref =
+            Some(enable_aura_apex_ctrl_auth_user_access_check_pref);
+        self
+    }
+    /// Sets `enableAuraApexCtrlGuestUserAccessCheckPref`.
+    #[must_use]
+    pub fn with_enable_aura_apex_ctrl_guest_user_access_check_pref(
+        mut self,
+        enable_aura_apex_ctrl_guest_user_access_check_pref: bool,
+    ) -> Self {
+        self.enable_aura_apex_ctrl_guest_user_access_check_pref =
+            Some(enable_aura_apex_ctrl_guest_user_access_check_pref);
+        self
+    }
+    /// Sets `enableBlockPackagedApexExecAnon`.
+    #[must_use]
+    pub fn with_enable_block_packaged_apex_exec_anon(
+        mut self,
+        enable_block_packaged_apex_exec_anon: bool,
+    ) -> Self {
+        self.enable_block_packaged_apex_exec_anon = Some(enable_block_packaged_apex_exec_anon);
+        self
+    }
+    /// Sets `enableCompileOnDeploy`.
+    #[must_use]
+    pub fn with_enable_compile_on_deploy(mut self, enable_compile_on_deploy: bool) -> Self {
+        self.enable_compile_on_deploy = Some(enable_compile_on_deploy);
+        self
+    }
+    /// Sets `enableDebugLogsDuringDeployment`.
+    #[must_use]
+    pub fn with_enable_debug_logs_during_deployment(
+        mut self,
+        enable_debug_logs_during_deployment: bool,
+    ) -> Self {
+        self.enable_debug_logs_during_deployment = Some(enable_debug_logs_during_deployment);
+        self
+    }
+    /// Sets `enableDisableParallelApexTesting`.
+    #[must_use]
+    pub fn with_enable_disable_parallel_apex_testing(
+        mut self,
+        enable_disable_parallel_apex_testing: bool,
+    ) -> Self {
+        self.enable_disable_parallel_apex_testing = Some(enable_disable_parallel_apex_testing);
+        self
+    }
+    /// Sets `enableEnforceSummer26ApexHeapLimit`.
+    #[must_use]
+    pub fn with_enable_enforce_summer_26_apex_heap_limit(
+        mut self,
+        enable_enforce_summer_26_apex_heap_limit: bool,
+    ) -> Self {
+        self.enable_enforce_summer_26_apex_heap_limit =
+            Some(enable_enforce_summer_26_apex_heap_limit);
+        self
+    }
+    /// Sets `enableGaplessTestAutoNum`.
+    #[must_use]
+    pub fn with_enable_gapless_test_auto_num(mut self, enable_gapless_test_auto_num: bool) -> Self {
+        self.enable_gapless_test_auto_num = Some(enable_gapless_test_auto_num);
+        self
+    }
+    /// Sets `enableMngdCtrlActionAccessPref`.
+    #[must_use]
+    pub fn with_enable_mngd_ctrl_action_access_pref(
+        mut self,
+        enable_mngd_ctrl_action_access_pref: bool,
+    ) -> Self {
+        self.enable_mngd_ctrl_action_access_pref = Some(enable_mngd_ctrl_action_access_pref);
+        self
+    }
+    /// Sets `enableNonCertifiedApexMdCrud`.
+    #[must_use]
+    pub fn with_enable_non_certified_apex_md_crud(
+        mut self,
+        enable_non_certified_apex_md_crud: bool,
+    ) -> Self {
+        self.enable_non_certified_apex_md_crud = Some(enable_non_certified_apex_md_crud);
+        self
+    }
+    /// Sets `enableRestrictCommunityExecAnon`.
+    #[must_use]
+    pub fn with_enable_restrict_community_exec_anon(
+        mut self,
+        enable_restrict_community_exec_anon: bool,
+    ) -> Self {
+        self.enable_restrict_community_exec_anon = Some(enable_restrict_community_exec_anon);
+        self
+    }
+    /// Sets `enableSecureNoArgConstructorPref`.
+    #[must_use]
+    pub fn with_enable_secure_no_arg_constructor_pref(
+        mut self,
+        enable_secure_no_arg_constructor_pref: bool,
+    ) -> Self {
+        self.enable_secure_no_arg_constructor_pref = Some(enable_secure_no_arg_constructor_pref);
+        self
+    }
+    /// Sets `enableTestSetupSkipTestResults`.
+    #[must_use]
+    pub fn with_enable_test_setup_skip_test_results(
+        mut self,
+        enable_test_setup_skip_test_results: bool,
+    ) -> Self {
+        self.enable_test_setup_skip_test_results = Some(enable_test_setup_skip_test_results);
+        self
+    }
+}
 /// The descriptor of [`ApexSettings`].
 pub(crate) static APEX_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -5089,6 +7151,48 @@ pub struct AppAnalyticsSettings {
     )]
     pub enable_simulation_mode: Option<bool>,
 }
+#[cfg(feature = "builders")]
+impl AppAnalyticsSettings {
+    /// Returns a `AppAnalyticsSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enableAppAnalyticsEnabled`.
+    #[must_use]
+    pub fn with_enable_app_analytics_enabled(mut self, enable_app_analytics_enabled: bool) -> Self {
+        self.enable_app_analytics_enabled = Some(enable_app_analytics_enabled);
+        self
+    }
+    /// Sets `enableAppAnalyticsNamespaceOrgEnabled`.
+    #[must_use]
+    pub fn with_enable_app_analytics_namespace_org_enabled(
+        mut self,
+        enable_app_analytics_namespace_org_enabled: bool,
+    ) -> Self {
+        self.enable_app_analytics_namespace_org_enabled =
+            Some(enable_app_analytics_namespace_org_enabled);
+        self
+    }
+    /// Sets `enableAppAnalyticsOptOut`.
+    #[must_use]
+    pub fn with_enable_app_analytics_opt_out(mut self, enable_app_analytics_opt_out: bool) -> Self {
+        self.enable_app_analytics_opt_out = Some(enable_app_analytics_opt_out);
+        self
+    }
+    /// Sets `enableSimulationMode`.
+    #[must_use]
+    pub fn with_enable_simulation_mode(mut self, enable_simulation_mode: bool) -> Self {
+        self.enable_simulation_mode = Some(enable_simulation_mode);
+        self
+    }
+}
 /// The descriptor of [`AppAnalyticsSettings`].
 pub(crate) static APP_ANALYTICS_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -5192,6 +7296,29 @@ pub struct AppExperienceSettings {
     )]
     pub does_hide_all_apps_in_app_launcher: Option<bool>,
 }
+#[cfg(feature = "builders")]
+impl AppExperienceSettings {
+    /// Returns a `AppExperienceSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `doesHideAllAppsInAppLauncher`.
+    #[must_use]
+    pub fn with_does_hide_all_apps_in_app_launcher(
+        mut self,
+        does_hide_all_apps_in_app_launcher: bool,
+    ) -> Self {
+        self.does_hide_all_apps_in_app_launcher = Some(does_hide_all_apps_in_app_launcher);
+        self
+    }
+}
 /// The descriptor of [`AppExperienceSettings`].
 pub(crate) static APP_EXPERIENCE_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -5258,6 +7385,26 @@ pub struct AppStudioSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_app_studio_opt_in: Option<bool>,
+}
+#[cfg(feature = "builders")]
+impl AppStudioSettings {
+    /// Returns a `AppStudioSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enableAppStudioOptIn`.
+    #[must_use]
+    pub fn with_enable_app_studio_opt_in(mut self, enable_app_studio_opt_in: bool) -> Self {
+        self.enable_app_studio_opt_in = Some(enable_app_studio_opt_in);
+        self
+    }
 }
 /// The descriptor of [`AppStudioSettings`].
 pub(crate) static APP_STUDIO_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -5479,6 +7626,57 @@ pub struct AutomatedContactsSettings {
     )]
     pub enable_add_contact_with_suggestion: Option<bool>,
 }
+#[cfg(feature = "builders")]
+impl AutomatedContactsSettings {
+    /// Returns a `AutomatedContactsSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enableAddContactAutomatically`.
+    #[must_use]
+    pub fn with_enable_add_contact_automatically(
+        mut self,
+        enable_add_contact_automatically: bool,
+    ) -> Self {
+        self.enable_add_contact_automatically = Some(enable_add_contact_automatically);
+        self
+    }
+    /// Sets `enableAddContactRoleAutomatically`.
+    #[must_use]
+    pub fn with_enable_add_contact_role_automatically(
+        mut self,
+        enable_add_contact_role_automatically: bool,
+    ) -> Self {
+        self.enable_add_contact_role_automatically = Some(enable_add_contact_role_automatically);
+        self
+    }
+    /// Sets `enableAddContactRoleWithSuggestion`.
+    #[must_use]
+    pub fn with_enable_add_contact_role_with_suggestion(
+        mut self,
+        enable_add_contact_role_with_suggestion: bool,
+    ) -> Self {
+        self.enable_add_contact_role_with_suggestion =
+            Some(enable_add_contact_role_with_suggestion);
+        self
+    }
+    /// Sets `enableAddContactWithSuggestion`.
+    #[must_use]
+    pub fn with_enable_add_contact_with_suggestion(
+        mut self,
+        enable_add_contact_with_suggestion: bool,
+    ) -> Self {
+        self.enable_add_contact_with_suggestion = Some(enable_add_contact_with_suggestion);
+        self
+    }
+}
 /// The descriptor of [`AutomatedContactsSettings`].
 pub(crate) static AUTOMATED_CONTACTS_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -5586,6 +7784,32 @@ pub struct BlockchainSettings {
     )]
     pub enable_etp_nft: Option<bool>,
 }
+#[cfg(feature = "builders")]
+impl BlockchainSettings {
+    /// Returns a `BlockchainSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enableBcp`.
+    #[must_use]
+    pub fn with_enable_bcp(mut self, enable_bcp: bool) -> Self {
+        self.enable_bcp = Some(enable_bcp);
+        self
+    }
+    /// Sets `enableEtpNft`.
+    #[must_use]
+    pub fn with_enable_etp_nft(mut self, enable_etp_nft: bool) -> Self {
+        self.enable_etp_nft = Some(enable_etp_nft);
+        self
+    }
+}
 /// The descriptor of [`BlockchainSettings`].
 pub(crate) static BLOCKCHAIN_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -5666,6 +7890,26 @@ pub struct BotSettings {
     )]
     pub enable_bots: Option<bool>,
 }
+#[cfg(feature = "builders")]
+impl BotSettings {
+    /// Returns a `BotSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enableBots`.
+    #[must_use]
+    pub fn with_enable_bots(mut self, enable_bots: bool) -> Self {
+        self.enable_bots = Some(enable_bots);
+        self
+    }
+}
 /// The descriptor of [`BotSettings`].
 pub(crate) static BOT_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -5731,6 +7975,35 @@ pub struct BusinessHoursSettings {
     pub business_hours: Vec<crate::metadata::businessrules::BusinessHoursEntry>,
     #[serde(rename = "holidays", default)]
     pub holidays: Vec<Holiday>,
+}
+#[cfg(feature = "builders")]
+impl BusinessHoursSettings {
+    /// Returns a `BusinessHoursSettings` with every field absent or empty.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Adds to `businessHours`.
+    #[must_use]
+    pub fn with_business_hours(
+        mut self,
+        business_hours: impl IntoIterator<Item = crate::metadata::businessrules::BusinessHoursEntry>,
+    ) -> Self {
+        self.business_hours.extend(business_hours);
+        self
+    }
+    /// Adds to `holidays`.
+    #[must_use]
+    pub fn with_holidays(mut self, holidays: impl IntoIterator<Item = Holiday>) -> Self {
+        self.holidays.extend(holidays);
+        self
+    }
 }
 /// The descriptor of [`BusinessHoursSettings`].
 pub(crate) static BUSINESS_HOURS_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -5812,6 +8085,26 @@ pub struct BusinessValueMetricsSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_bvm_enabled: Option<bool>,
+}
+#[cfg(feature = "builders")]
+impl BusinessValueMetricsSettings {
+    /// Returns a `BusinessValueMetricsSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enableBVMEnabled`.
+    #[must_use]
+    pub fn with_enable_bvm_enabled(mut self, enable_bvm_enabled: bool) -> Self {
+        self.enable_bvm_enabled = Some(enable_bvm_enabled);
+        self
+    }
 }
 /// The descriptor of [`BusinessValueMetricsSettings`].
 pub(crate) static BUSINESS_VALUE_METRICS_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -5952,6 +8245,98 @@ pub struct CampaignSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_suppress_no_value_ci_2: Option<bool>,
+}
+#[cfg(feature = "builders")]
+impl CampaignSettings {
+    /// Returns a `CampaignSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `aiAttributionTimeframe`.
+    #[must_use]
+    pub fn with_ai_attribution_timeframe(mut self, ai_attribution_timeframe: i32) -> Self {
+        self.ai_attribution_timeframe = Some(ai_attribution_timeframe);
+        self
+    }
+    /// Sets `enableAIAttribution`.
+    #[must_use]
+    pub fn with_enable_ai_attribution(mut self, enable_ai_attribution: bool) -> Self {
+        self.enable_ai_attribution = Some(enable_ai_attribution);
+        self
+    }
+    /// Sets `enableAccountsAsCM`.
+    #[must_use]
+    pub fn with_enable_accounts_as_cm(mut self, enable_accounts_as_cm: bool) -> Self {
+        self.enable_accounts_as_cm = Some(enable_accounts_as_cm);
+        self
+    }
+    /// Sets `enableAutoCampInfluenceDisabled`.
+    #[must_use]
+    pub fn with_enable_auto_camp_influence_disabled(
+        mut self,
+        enable_auto_camp_influence_disabled: bool,
+    ) -> Self {
+        self.enable_auto_camp_influence_disabled = Some(enable_auto_camp_influence_disabled);
+        self
+    }
+    /// Sets `enableB2bmaCampaignInfluence2`.
+    #[must_use]
+    pub fn with_enable_b_2_bma_campaign_influence_2(
+        mut self,
+        enable_b_2_bma_campaign_influence_2: bool,
+    ) -> Self {
+        self.enable_b_2_bma_campaign_influence_2 = Some(enable_b_2_bma_campaign_influence_2);
+        self
+    }
+    /// Sets `enableCampaignHistoryTrackEnabled`.
+    #[must_use]
+    pub fn with_enable_campaign_history_track_enabled(
+        mut self,
+        enable_campaign_history_track_enabled: bool,
+    ) -> Self {
+        self.enable_campaign_history_track_enabled = Some(enable_campaign_history_track_enabled);
+        self
+    }
+    /// Sets `enableCampaignInfluence2`.
+    #[must_use]
+    pub fn with_enable_campaign_influence_2(mut self, enable_campaign_influence_2: bool) -> Self {
+        self.enable_campaign_influence_2 = Some(enable_campaign_influence_2);
+        self
+    }
+    /// Sets `enableCampaignMemberTWCF`.
+    #[must_use]
+    pub fn with_enable_campaign_member_twcf(mut self, enable_campaign_member_twcf: bool) -> Self {
+        self.enable_campaign_member_twcf = Some(enable_campaign_member_twcf);
+        self
+    }
+    /// Sets `enableEKAI`.
+    #[must_use]
+    pub fn with_enable_ekai(mut self, enable_ekai: bool) -> Self {
+        self.enable_ekai = Some(enable_ekai);
+        self
+    }
+    /// Sets `enableOpportunityInfluence`.
+    #[must_use]
+    pub fn with_enable_opportunity_influence(mut self, enable_opportunity_influence: bool) -> Self {
+        self.enable_opportunity_influence = Some(enable_opportunity_influence);
+        self
+    }
+    /// Sets `enableSuppressNoValueCI2`.
+    #[must_use]
+    pub fn with_enable_suppress_no_value_ci_2(
+        mut self,
+        enable_suppress_no_value_ci_2: bool,
+    ) -> Self {
+        self.enable_suppress_no_value_ci_2 = Some(enable_suppress_no_value_ci_2);
+        self
+    }
 }
 /// The descriptor of [`CampaignSettings`].
 pub(crate) static CAMPAIGN_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -6564,6 +8949,506 @@ pub struct CaseSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_swarm_summarization: Option<bool>,
+}
+#[cfg(feature = "builders")]
+impl CaseSettings {
+    /// Returns a `CaseSettings` with every field absent or empty.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `aiCaseCommentRefine`.
+    #[must_use]
+    pub fn with_ai_case_comment_refine(mut self, ai_case_comment_refine: bool) -> Self {
+        self.ai_case_comment_refine = Some(ai_case_comment_refine);
+        self
+    }
+    /// Sets `caseAssignNotificationTemplate`.
+    #[must_use]
+    pub fn with_case_assign_notification_template(
+        mut self,
+        case_assign_notification_template: impl Into<String>,
+    ) -> Self {
+        self.case_assign_notification_template = Some(case_assign_notification_template.into());
+        self
+    }
+    /// Sets `caseAssignRuleCommunity`.
+    #[must_use]
+    pub fn with_case_assign_rule_community(mut self, case_assign_rule_community: bool) -> Self {
+        self.case_assign_rule_community = Some(case_assign_rule_community);
+        self
+    }
+    /// Sets `caseAutoProcUser`.
+    #[must_use]
+    pub fn with_case_auto_proc_user(mut self, case_auto_proc_user: bool) -> Self {
+        self.case_auto_proc_user = Some(case_auto_proc_user);
+        self
+    }
+    /// Sets `caseCloseNotificationTemplate`.
+    #[must_use]
+    pub fn with_case_close_notification_template(
+        mut self,
+        case_close_notification_template: impl Into<String>,
+    ) -> Self {
+        self.case_close_notification_template = Some(case_close_notification_template.into());
+        self
+    }
+    /// Sets `caseCommentNotificationTemplate`.
+    #[must_use]
+    pub fn with_case_comment_notification_template(
+        mut self,
+        case_comment_notification_template: impl Into<String>,
+    ) -> Self {
+        self.case_comment_notification_template = Some(case_comment_notification_template.into());
+        self
+    }
+    /// Sets `caseCreateNotificationTemplate`.
+    #[must_use]
+    pub fn with_case_create_notification_template(
+        mut self,
+        case_create_notification_template: impl Into<String>,
+    ) -> Self {
+        self.case_create_notification_template = Some(case_create_notification_template.into());
+        self
+    }
+    /// Sets `caseDescAttachments`.
+    #[must_use]
+    pub fn with_case_desc_attachments(mut self, case_desc_attachments: bool) -> Self {
+        self.case_desc_attachments = Some(case_desc_attachments);
+        self
+    }
+    /// Adds to `caseFeedItemSettings`.
+    #[must_use]
+    pub fn with_case_feed_item_settings(
+        mut self,
+        case_feed_item_settings: impl IntoIterator<Item = FeedItemSettings>,
+    ) -> Self {
+        self.case_feed_item_settings.extend(case_feed_item_settings);
+        self
+    }
+    /// Sets `caseFeedReadUnreadLtng`.
+    #[must_use]
+    pub fn with_case_feed_read_unread_ltng(mut self, case_feed_read_unread_ltng: bool) -> Self {
+        self.case_feed_read_unread_ltng = Some(case_feed_read_unread_ltng);
+        self
+    }
+    /// Sets `caseMergeInLightning`.
+    #[must_use]
+    pub fn with_case_merge_in_lightning(mut self, case_merge_in_lightning: bool) -> Self {
+        self.case_merge_in_lightning = Some(case_merge_in_lightning);
+        self
+    }
+    /// Sets `caseTimelineConfigs`.
+    #[must_use]
+    pub fn with_case_timeline_configs(mut self, case_timeline_configs: bool) -> Self {
+        self.case_timeline_configs = Some(case_timeline_configs);
+        self
+    }
+    /// Sets `closeCaseThroughStatusChange`.
+    #[must_use]
+    pub fn with_close_case_through_status_change(
+        mut self,
+        close_case_through_status_change: bool,
+    ) -> Self {
+        self.close_case_through_status_change = Some(close_case_through_status_change);
+        self
+    }
+    /// Sets `defaultCaseFeedLayoutOn`.
+    #[must_use]
+    pub fn with_default_case_feed_layout_on(mut self, default_case_feed_layout_on: bool) -> Self {
+        self.default_case_feed_layout_on = Some(default_case_feed_layout_on);
+        self
+    }
+    /// Sets `defaultCaseOwner`.
+    #[must_use]
+    pub fn with_default_case_owner(mut self, default_case_owner: impl Into<String>) -> Self {
+        self.default_case_owner = Some(default_case_owner.into());
+        self
+    }
+    /// Sets `defaultCaseOwnerType`.
+    #[must_use]
+    pub fn with_default_case_owner_type(
+        mut self,
+        default_case_owner_type: impl Into<String>,
+    ) -> Self {
+        self.default_case_owner_type = Some(default_case_owner_type.into());
+        self
+    }
+    /// Sets `defaultCaseUser`.
+    #[must_use]
+    pub fn with_default_case_user(mut self, default_case_user: impl Into<String>) -> Self {
+        self.default_case_user = Some(default_case_user.into());
+        self
+    }
+    /// Sets `emailActionDefaultsHandlerClass`.
+    #[must_use]
+    pub fn with_email_action_defaults_handler_class(
+        mut self,
+        email_action_defaults_handler_class: impl Into<String>,
+    ) -> Self {
+        self.email_action_defaults_handler_class = Some(email_action_defaults_handler_class.into());
+        self
+    }
+    /// Sets `emailToCase`.
+    #[must_use]
+    pub fn with_email_to_case(mut self, email_to_case: EmailToCaseSettings) -> Self {
+        self.email_to_case = Some(email_to_case);
+        self
+    }
+    /// Sets `enableCaseCommentTranslation`.
+    #[must_use]
+    pub fn with_enable_case_comment_translation(
+        mut self,
+        enable_case_comment_translation: bool,
+    ) -> Self {
+        self.enable_case_comment_translation = Some(enable_case_comment_translation);
+        self
+    }
+    /// Sets `enableCaseFeed`.
+    #[must_use]
+    pub fn with_enable_case_feed(mut self, enable_case_feed: bool) -> Self {
+        self.enable_case_feed = Some(enable_case_feed);
+        self
+    }
+    /// Sets `enableCaseSwarming`.
+    #[must_use]
+    pub fn with_enable_case_swarming(mut self, enable_case_swarming: bool) -> Self {
+        self.enable_case_swarming = Some(enable_case_swarming);
+        self
+    }
+    /// Sets `enableCollapseEmailThread`.
+    #[must_use]
+    pub fn with_enable_collapse_email_thread(mut self, enable_collapse_email_thread: bool) -> Self {
+        self.enable_collapse_email_thread = Some(enable_collapse_email_thread);
+        self
+    }
+    /// Sets `enableDraftEmails`.
+    #[must_use]
+    pub fn with_enable_draft_emails(mut self, enable_draft_emails: bool) -> Self {
+        self.enable_draft_emails = Some(enable_draft_emails);
+        self
+    }
+    /// Sets `enableEarlyEscalationRuleTriggers`.
+    #[must_use]
+    pub fn with_enable_early_escalation_rule_triggers(
+        mut self,
+        enable_early_escalation_rule_triggers: bool,
+    ) -> Self {
+        self.enable_early_escalation_rule_triggers = Some(enable_early_escalation_rule_triggers);
+        self
+    }
+    /// Sets `enableEmailActionDefaultsHandler`.
+    #[must_use]
+    pub fn with_enable_email_action_defaults_handler(
+        mut self,
+        enable_email_action_defaults_handler: bool,
+    ) -> Self {
+        self.enable_email_action_defaults_handler = Some(enable_email_action_defaults_handler);
+        self
+    }
+    /// Sets `enableEmailContactOnCasePost`.
+    #[must_use]
+    pub fn with_enable_email_contact_on_case_post(
+        mut self,
+        enable_email_contact_on_case_post: bool,
+    ) -> Self {
+        self.enable_email_contact_on_case_post = Some(enable_email_contact_on_case_post);
+        self
+    }
+    /// Sets `enableEscalateQfiToCaseInternal`.
+    #[must_use]
+    pub fn with_enable_escalate_qfi_to_case_internal(
+        mut self,
+        enable_escalate_qfi_to_case_internal: bool,
+    ) -> Self {
+        self.enable_escalate_qfi_to_case_internal = Some(enable_escalate_qfi_to_case_internal);
+        self
+    }
+    /// Sets `enableEscalateQfiToCaseNetworks`.
+    #[must_use]
+    pub fn with_enable_escalate_qfi_to_case_networks(
+        mut self,
+        enable_escalate_qfi_to_case_networks: bool,
+    ) -> Self {
+        self.enable_escalate_qfi_to_case_networks = Some(enable_escalate_qfi_to_case_networks);
+        self
+    }
+    /// Sets `enableExtNetworksCaseFeedEnabled`.
+    #[must_use]
+    pub fn with_enable_ext_networks_case_feed_enabled(
+        mut self,
+        enable_ext_networks_case_feed_enabled: bool,
+    ) -> Self {
+        self.enable_ext_networks_case_feed_enabled = Some(enable_ext_networks_case_feed_enabled);
+        self
+    }
+    /// Sets `enableModernSlackSwarming`.
+    #[must_use]
+    pub fn with_enable_modern_slack_swarming(mut self, enable_modern_slack_swarming: bool) -> Self {
+        self.enable_modern_slack_swarming = Some(enable_modern_slack_swarming);
+        self
+    }
+    /// Sets `enableMultiLangSolnSrchCSS`.
+    #[must_use]
+    pub fn with_enable_multi_lang_soln_srch_css(
+        mut self,
+        enable_multi_lang_soln_srch_css: bool,
+    ) -> Self {
+        self.enable_multi_lang_soln_srch_css = Some(enable_multi_lang_soln_srch_css);
+        self
+    }
+    /// Sets `enableMultiLangSolnSrchPKB`.
+    #[must_use]
+    pub fn with_enable_multi_lang_soln_srch_pkb(
+        mut self,
+        enable_multi_lang_soln_srch_pkb: bool,
+    ) -> Self {
+        self.enable_multi_lang_soln_srch_pkb = Some(enable_multi_lang_soln_srch_pkb);
+        self
+    }
+    /// Sets `enableMultiLangSolution`.
+    #[must_use]
+    pub fn with_enable_multi_lang_solution(mut self, enable_multi_lang_solution: bool) -> Self {
+        self.enable_multi_lang_solution = Some(enable_multi_lang_solution);
+        self
+    }
+    /// Sets `enableSlackSwarmingPhasedRollout`.
+    #[must_use]
+    pub fn with_enable_slack_swarming_phased_rollout(
+        mut self,
+        enable_slack_swarming_phased_rollout: bool,
+    ) -> Self {
+        self.enable_slack_swarming_phased_rollout = Some(enable_slack_swarming_phased_rollout);
+        self
+    }
+    /// Sets `enableSolutionCategory`.
+    #[must_use]
+    pub fn with_enable_solution_category(mut self, enable_solution_category: bool) -> Self {
+        self.enable_solution_category = Some(enable_solution_category);
+        self
+    }
+    /// Sets `enableSolutionInlineCategory`.
+    #[must_use]
+    pub fn with_enable_solution_inline_category(
+        mut self,
+        enable_solution_inline_category: bool,
+    ) -> Self {
+        self.enable_solution_inline_category = Some(enable_solution_inline_category);
+        self
+    }
+    /// Sets `enableSolutionShortSummary`.
+    #[must_use]
+    pub fn with_enable_solution_short_summary(
+        mut self,
+        enable_solution_short_summary: bool,
+    ) -> Self {
+        self.enable_solution_short_summary = Some(enable_solution_short_summary);
+        self
+    }
+    /// Sets `enableSuggestedArticlesApplication`.
+    #[must_use]
+    pub fn with_enable_suggested_articles_application(
+        mut self,
+        enable_suggested_articles_application: bool,
+    ) -> Self {
+        self.enable_suggested_articles_application = Some(enable_suggested_articles_application);
+        self
+    }
+    /// Sets `enableSuggestedArticlesCustomerPortal`.
+    #[must_use]
+    pub fn with_enable_suggested_articles_customer_portal(
+        mut self,
+        enable_suggested_articles_customer_portal: bool,
+    ) -> Self {
+        self.enable_suggested_articles_customer_portal =
+            Some(enable_suggested_articles_customer_portal);
+        self
+    }
+    /// Sets `enableSuggestedArticlesPartnerPortal`.
+    #[must_use]
+    pub fn with_enable_suggested_articles_partner_portal(
+        mut self,
+        enable_suggested_articles_partner_portal: bool,
+    ) -> Self {
+        self.enable_suggested_articles_partner_portal =
+            Some(enable_suggested_articles_partner_portal);
+        self
+    }
+    /// Sets `enableSuggestedSolutions`.
+    #[must_use]
+    pub fn with_enable_suggested_solutions(mut self, enable_suggested_solutions: bool) -> Self {
+        self.enable_suggested_solutions = Some(enable_suggested_solutions);
+        self
+    }
+    /// Sets `enhancedCaseMerge`.
+    #[must_use]
+    pub fn with_enhanced_case_merge(mut self, enhanced_case_merge: bool) -> Self {
+        self.enhanced_case_merge = Some(enhanced_case_merge);
+        self
+    }
+    /// Sets `escalateCaseBefore`.
+    #[must_use]
+    pub fn with_escalate_case_before(mut self, escalate_case_before: bool) -> Self {
+        self.escalate_case_before = Some(escalate_case_before);
+        self
+    }
+    /// Sets `genericMessageEnabled`.
+    #[must_use]
+    pub fn with_generic_message_enabled(mut self, generic_message_enabled: bool) -> Self {
+        self.generic_message_enabled = Some(generic_message_enabled);
+        self
+    }
+    /// Sets `hidePublicInCaseComment`.
+    #[must_use]
+    pub fn with_hide_public_in_case_comment(mut self, hide_public_in_case_comment: bool) -> Self {
+        self.hide_public_in_case_comment = Some(hide_public_in_case_comment);
+        self
+    }
+    /// Sets `keepCaseMergeRecords`.
+    #[must_use]
+    pub fn with_keep_case_merge_records(mut self, keep_case_merge_records: bool) -> Self {
+        self.keep_case_merge_records = Some(keep_case_merge_records);
+        self
+    }
+    /// Sets `keepRecordTypeOnAssignmentRule`.
+    #[must_use]
+    pub fn with_keep_record_type_on_assignment_rule(
+        mut self,
+        keep_record_type_on_assignment_rule: bool,
+    ) -> Self {
+        self.keep_record_type_on_assignment_rule = Some(keep_record_type_on_assignment_rule);
+        self
+    }
+    /// Sets `notifyContactOnCaseComment`.
+    #[must_use]
+    pub fn with_notify_contact_on_case_comment(
+        mut self,
+        notify_contact_on_case_comment: bool,
+    ) -> Self {
+        self.notify_contact_on_case_comment = Some(notify_contact_on_case_comment);
+        self
+    }
+    /// Sets `notifyDefaultCaseOwner`.
+    #[must_use]
+    pub fn with_notify_default_case_owner(mut self, notify_default_case_owner: bool) -> Self {
+        self.notify_default_case_owner = Some(notify_default_case_owner);
+        self
+    }
+    /// Sets `notifyOwnerOnCaseComment`.
+    #[must_use]
+    pub fn with_notify_owner_on_case_comment(mut self, notify_owner_on_case_comment: bool) -> Self {
+        self.notify_owner_on_case_comment = Some(notify_owner_on_case_comment);
+        self
+    }
+    /// Sets `notifyOwnerOnCaseOwnerChange`.
+    #[must_use]
+    pub fn with_notify_owner_on_case_owner_change(
+        mut self,
+        notify_owner_on_case_owner_change: bool,
+    ) -> Self {
+        self.notify_owner_on_case_owner_change = Some(notify_owner_on_case_owner_change);
+        self
+    }
+    /// Sets `omniChnlCaseMrgFix`.
+    #[must_use]
+    pub fn with_omni_chnl_case_mrg_fix(mut self, omni_chnl_case_mrg_fix: bool) -> Self {
+        self.omni_chnl_case_mrg_fix = Some(omni_chnl_case_mrg_fix);
+        self
+    }
+    /// Sets `predictiveSupportEnabled`.
+    #[must_use]
+    pub fn with_predictive_support_enabled(mut self, predictive_support_enabled: bool) -> Self {
+        self.predictive_support_enabled = Some(predictive_support_enabled);
+        self
+    }
+    /// Sets `rtaCaseComment`.
+    #[must_use]
+    pub fn with_rta_case_comment(mut self, rta_case_comment: bool) -> Self {
+        self.rta_case_comment = Some(rta_case_comment);
+        self
+    }
+    /// Sets `rtaCaseDescFieldAccess`.
+    #[must_use]
+    pub fn with_rta_case_desc_field_access(mut self, rta_case_desc_field_access: bool) -> Self {
+        self.rta_case_desc_field_access = Some(rta_case_desc_field_access);
+        self
+    }
+    /// Sets `rtaCaseDescription`.
+    #[must_use]
+    pub fn with_rta_case_description(mut self, rta_case_description: bool) -> Self {
+        self.rta_case_description = Some(rta_case_description);
+        self
+    }
+    /// Sets `showEmailAttachmentsInCaseAttachmentsRL`.
+    #[must_use]
+    pub fn with_show_email_attachments_in_case_attachments_rl(
+        mut self,
+        show_email_attachments_in_case_attachments_rl: bool,
+    ) -> Self {
+        self.show_email_attachments_in_case_attachments_rl =
+            Some(show_email_attachments_in_case_attachments_rl);
+        self
+    }
+    /// Sets `showFewerCloseActions`.
+    #[must_use]
+    pub fn with_show_fewer_close_actions(mut self, show_fewer_close_actions: bool) -> Self {
+        self.show_fewer_close_actions = Some(show_fewer_close_actions);
+        self
+    }
+    /// Sets `systemUserEmail`.
+    #[must_use]
+    pub fn with_system_user_email(mut self, system_user_email: impl Into<String>) -> Self {
+        self.system_user_email = Some(system_user_email.into());
+        self
+    }
+    /// Sets `useSystemEmailAddress`.
+    #[must_use]
+    pub fn with_use_system_email_address(mut self, use_system_email_address: bool) -> Self {
+        self.use_system_email_address = Some(use_system_email_address);
+        self
+    }
+    /// Sets `useSystemUserAsDefaultCaseUser`.
+    #[must_use]
+    pub fn with_use_system_user_as_default_case_user(
+        mut self,
+        use_system_user_as_default_case_user: bool,
+    ) -> Self {
+        self.use_system_user_as_default_case_user = Some(use_system_user_as_default_case_user);
+        self
+    }
+    /// Sets `visibleInCssCheckbox`.
+    #[must_use]
+    pub fn with_visible_in_css_checkbox(mut self, visible_in_css_checkbox: bool) -> Self {
+        self.visible_in_css_checkbox = Some(visible_in_css_checkbox);
+        self
+    }
+    /// Sets `webToCase`.
+    #[must_use]
+    pub fn with_web_to_case(mut self, web_to_case: WebToCaseSettings) -> Self {
+        self.web_to_case = Some(web_to_case);
+        self
+    }
+    /// Sets `enableSwarmContributionAnalysis`.
+    #[must_use]
+    pub fn with_enable_swarm_contribution_analysis(
+        mut self,
+        enable_swarm_contribution_analysis: bool,
+    ) -> Self {
+        self.enable_swarm_contribution_analysis = Some(enable_swarm_contribution_analysis);
+        self
+    }
+    /// Sets `enableSwarmSummarization`.
+    #[must_use]
+    pub fn with_enable_swarm_summarization(mut self, enable_swarm_summarization: bool) -> Self {
+        self.enable_swarm_summarization = Some(enable_swarm_summarization);
+        self
+    }
 }
 /// The descriptor of [`CaseSettings`].
 pub(crate) static CASE_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -7477,6 +10362,92 @@ pub struct ChatterEmailsMDSettings {
     )]
     pub no_qn_sub_notify_on_rep: Option<bool>,
 }
+#[cfg(feature = "builders")]
+impl ChatterEmailsMDSettings {
+    /// Returns a `ChatterEmailsMDSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enableChatterDigestEmailsApiOnly`.
+    #[must_use]
+    pub fn with_enable_chatter_digest_emails_api_only(
+        mut self,
+        enable_chatter_digest_emails_api_only: bool,
+    ) -> Self {
+        self.enable_chatter_digest_emails_api_only = Some(enable_chatter_digest_emails_api_only);
+        self
+    }
+    /// Sets `enableChatterEmailAttachment`.
+    #[must_use]
+    pub fn with_enable_chatter_email_attachment(
+        mut self,
+        enable_chatter_email_attachment: bool,
+    ) -> Self {
+        self.enable_chatter_email_attachment = Some(enable_chatter_email_attachment);
+        self
+    }
+    /// Sets `enableCollaborationEmail`.
+    #[must_use]
+    pub fn with_enable_collaboration_email(mut self, enable_collaboration_email: bool) -> Self {
+        self.enable_collaboration_email = Some(enable_collaboration_email);
+        self
+    }
+    /// Sets `enableDisplayAppDownloadBadges`.
+    #[must_use]
+    pub fn with_enable_display_app_download_badges(
+        mut self,
+        enable_display_app_download_badges: bool,
+    ) -> Self {
+        self.enable_display_app_download_badges = Some(enable_display_app_download_badges);
+        self
+    }
+    /// Sets `enableEmailReplyToChatter`.
+    #[must_use]
+    pub fn with_enable_email_reply_to_chatter(
+        mut self,
+        enable_email_reply_to_chatter: bool,
+    ) -> Self {
+        self.enable_email_reply_to_chatter = Some(enable_email_reply_to_chatter);
+        self
+    }
+    /// Sets `enableEmailToChatter`.
+    #[must_use]
+    pub fn with_enable_email_to_chatter(mut self, enable_email_to_chatter: bool) -> Self {
+        self.enable_email_to_chatter = Some(enable_email_to_chatter);
+        self
+    }
+    /// Sets `noQnOwnNotifyOnCaseCmt`.
+    #[must_use]
+    pub fn with_no_qn_own_notify_on_case_cmt(mut self, no_qn_own_notify_on_case_cmt: bool) -> Self {
+        self.no_qn_own_notify_on_case_cmt = Some(no_qn_own_notify_on_case_cmt);
+        self
+    }
+    /// Sets `noQnOwnNotifyOnRep`.
+    #[must_use]
+    pub fn with_no_qn_own_notify_on_rep(mut self, no_qn_own_notify_on_rep: bool) -> Self {
+        self.no_qn_own_notify_on_rep = Some(no_qn_own_notify_on_rep);
+        self
+    }
+    /// Sets `noQnSubNotifyOnBestR`.
+    #[must_use]
+    pub fn with_no_qn_sub_notify_on_best_r(mut self, no_qn_sub_notify_on_best_r: bool) -> Self {
+        self.no_qn_sub_notify_on_best_r = Some(no_qn_sub_notify_on_best_r);
+        self
+    }
+    /// Sets `noQnSubNotifyOnRep`.
+    #[must_use]
+    pub fn with_no_qn_sub_notify_on_rep(mut self, no_qn_sub_notify_on_rep: bool) -> Self {
+        self.no_qn_sub_notify_on_rep = Some(no_qn_sub_notify_on_rep);
+        self
+    }
+}
 /// The descriptor of [`ChatterEmailsMDSettings`].
 pub(crate) static CHATTER_EMAILS_MD_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -7744,6 +10715,125 @@ pub struct ChatterSettings {
     )]
     pub unlisted_groups_enabled: Option<bool>,
 }
+#[cfg(feature = "builders")]
+impl ChatterSettings {
+    /// Returns a `ChatterSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `allowChatterGroupArchiving`.
+    #[must_use]
+    pub fn with_allow_chatter_group_archiving(
+        mut self,
+        allow_chatter_group_archiving: bool,
+    ) -> Self {
+        self.allow_chatter_group_archiving = Some(allow_chatter_group_archiving);
+        self
+    }
+    /// Sets `allowRecordsInChatterGroup`.
+    #[must_use]
+    pub fn with_allow_records_in_chatter_group(
+        mut self,
+        allow_records_in_chatter_group: bool,
+    ) -> Self {
+        self.allow_records_in_chatter_group = Some(allow_records_in_chatter_group);
+        self
+    }
+    /// Sets `enableApprovalRequest`.
+    #[must_use]
+    pub fn with_enable_approval_request(mut self, enable_approval_request: bool) -> Self {
+        self.enable_approval_request = Some(enable_approval_request);
+        self
+    }
+    /// Sets `enableCaseFeedRelativeTimestamps`.
+    #[must_use]
+    pub fn with_enable_case_feed_relative_timestamps(
+        mut self,
+        enable_case_feed_relative_timestamps: bool,
+    ) -> Self {
+        self.enable_case_feed_relative_timestamps = Some(enable_case_feed_relative_timestamps);
+        self
+    }
+    /// Sets `enableChatter`.
+    #[must_use]
+    pub fn with_enable_chatter(mut self, enable_chatter: bool) -> Self {
+        self.enable_chatter = Some(enable_chatter);
+        self
+    }
+    /// Sets `enableChatterEmoticons`.
+    #[must_use]
+    pub fn with_enable_chatter_emoticons(mut self, enable_chatter_emoticons: bool) -> Self {
+        self.enable_chatter_emoticons = Some(enable_chatter_emoticons);
+        self
+    }
+    /// Sets `enableFeedEdit`.
+    #[must_use]
+    pub fn with_enable_feed_edit(mut self, enable_feed_edit: bool) -> Self {
+        self.enable_feed_edit = Some(enable_feed_edit);
+        self
+    }
+    /// Sets `enableFeedPinning`.
+    #[must_use]
+    pub fn with_enable_feed_pinning(mut self, enable_feed_pinning: bool) -> Self {
+        self.enable_feed_pinning = Some(enable_feed_pinning);
+        self
+    }
+    /// Sets `enableFeedsDraftPosts`.
+    #[must_use]
+    pub fn with_enable_feeds_draft_posts(mut self, enable_feeds_draft_posts: bool) -> Self {
+        self.enable_feeds_draft_posts = Some(enable_feeds_draft_posts);
+        self
+    }
+    /// Sets `enableFeedsRichText`.
+    #[must_use]
+    pub fn with_enable_feeds_rich_text(mut self, enable_feeds_rich_text: bool) -> Self {
+        self.enable_feeds_rich_text = Some(enable_feeds_rich_text);
+        self
+    }
+    /// Sets `enableInviteCsnUsers`.
+    #[must_use]
+    pub fn with_enable_invite_csn_users(mut self, enable_invite_csn_users: bool) -> Self {
+        self.enable_invite_csn_users = Some(enable_invite_csn_users);
+        self
+    }
+    /// Sets `enableOutOfOfficeEnabledPref`.
+    #[must_use]
+    pub fn with_enable_out_of_office_enabled_pref(
+        mut self,
+        enable_out_of_office_enabled_pref: bool,
+    ) -> Self {
+        self.enable_out_of_office_enabled_pref = Some(enable_out_of_office_enabled_pref);
+        self
+    }
+    /// Sets `enableRichLinkPreviewsInFeed`.
+    #[must_use]
+    pub fn with_enable_rich_link_previews_in_feed(
+        mut self,
+        enable_rich_link_previews_in_feed: bool,
+    ) -> Self {
+        self.enable_rich_link_previews_in_feed = Some(enable_rich_link_previews_in_feed);
+        self
+    }
+    /// Sets `enableTodayRecsInFeed`.
+    #[must_use]
+    pub fn with_enable_today_recs_in_feed(mut self, enable_today_recs_in_feed: bool) -> Self {
+        self.enable_today_recs_in_feed = Some(enable_today_recs_in_feed);
+        self
+    }
+    /// Sets `unlistedGroupsEnabled`.
+    #[must_use]
+    pub fn with_unlisted_groups_enabled(mut self, unlisted_groups_enabled: bool) -> Self {
+        self.unlisted_groups_enabled = Some(unlisted_groups_enabled);
+        self
+    }
+}
 /// The descriptor of [`ChatterSettings`].
 pub(crate) static CHATTER_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -7973,6 +11063,35 @@ pub struct CodeBuilderSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_code_builder_trusted_ip: Option<bool>,
+}
+#[cfg(feature = "builders")]
+impl CodeBuilderSettings {
+    /// Returns a `CodeBuilderSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enableCodeBuilder`.
+    #[must_use]
+    pub fn with_enable_code_builder(mut self, enable_code_builder: bool) -> Self {
+        self.enable_code_builder = Some(enable_code_builder);
+        self
+    }
+    /// Sets `enableCodeBuilderTrustedIP`.
+    #[must_use]
+    pub fn with_enable_code_builder_trusted_ip(
+        mut self,
+        enable_code_builder_trusted_ip: bool,
+    ) -> Self {
+        self.enable_code_builder_trusted_ip = Some(enable_code_builder_trusted_ip);
+        self
+    }
 }
 /// The descriptor of [`CodeBuilderSettings`].
 pub(crate) static CODE_BUILDER_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -8208,6 +11327,182 @@ pub struct CommerceSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub messaging_engagement_data_kit: Option<bool>,
+}
+#[cfg(feature = "builders")]
+impl CommerceSettings {
+    /// Returns a `CommerceSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `b2CMerchantAgentEnabled`.
+    #[must_use]
+    pub fn with_b_2_c_merchant_agent_enabled(mut self, b_2_c_merchant_agent_enabled: bool) -> Self {
+        self.b_2_c_merchant_agent_enabled = Some(b_2_c_merchant_agent_enabled);
+        self
+    }
+    /// Sets `buyerGroupExtensibility`.
+    #[must_use]
+    pub fn with_buyer_group_extensibility(mut self, buyer_group_extensibility: bool) -> Self {
+        self.buyer_group_extensibility = Some(buyer_group_extensibility);
+        self
+    }
+    /// Sets `commerceAgentTemplateEnabled`.
+    #[must_use]
+    pub fn with_commerce_agent_template_enabled(
+        mut self,
+        commerce_agent_template_enabled: bool,
+    ) -> Self {
+        self.commerce_agent_template_enabled = Some(commerce_agent_template_enabled);
+        self
+    }
+    /// Sets `commerceAnalyticsEnabled`.
+    #[must_use]
+    pub fn with_commerce_analytics_enabled(mut self, commerce_analytics_enabled: bool) -> Self {
+        self.commerce_analytics_enabled = Some(commerce_analytics_enabled);
+        self
+    }
+    /// Sets `commerceAppEnabled`.
+    #[must_use]
+    pub fn with_commerce_app_enabled(mut self, commerce_app_enabled: bool) -> Self {
+        self.commerce_app_enabled = Some(commerce_app_enabled);
+        self
+    }
+    /// Sets `commerceConciergeEnabled`.
+    #[must_use]
+    pub fn with_commerce_concierge_enabled(mut self, commerce_concierge_enabled: bool) -> Self {
+        self.commerce_concierge_enabled = Some(commerce_concierge_enabled);
+        self
+    }
+    /// Sets `commerceContractPricing`.
+    #[must_use]
+    pub fn with_commerce_contract_pricing(mut self, commerce_contract_pricing: bool) -> Self {
+        self.commerce_contract_pricing = Some(commerce_contract_pricing);
+        self
+    }
+    /// Sets `commerceCopilotEcomEnabled`.
+    #[must_use]
+    pub fn with_commerce_copilot_ecom_enabled(
+        mut self,
+        commerce_copilot_ecom_enabled: bool,
+    ) -> Self {
+        self.commerce_copilot_ecom_enabled = Some(commerce_copilot_ecom_enabled);
+        self
+    }
+    /// Sets `commerceDCSegmentEnabled`.
+    #[must_use]
+    pub fn with_commerce_dc_segment_enabled(mut self, commerce_dc_segment_enabled: bool) -> Self {
+        self.commerce_dc_segment_enabled = Some(commerce_dc_segment_enabled);
+        self
+    }
+    /// Sets `commerceDiscoveryExpansion`.
+    #[must_use]
+    pub fn with_commerce_discovery_expansion(mut self, commerce_discovery_expansion: bool) -> Self {
+        self.commerce_discovery_expansion = Some(commerce_discovery_expansion);
+        self
+    }
+    /// Sets `commerceEnabled`.
+    #[must_use]
+    pub fn with_commerce_enabled(mut self, commerce_enabled: bool) -> Self {
+        self.commerce_enabled = Some(commerce_enabled);
+        self
+    }
+    /// Sets `commerceHighPrecisionQtyNGP`.
+    #[must_use]
+    pub fn with_commerce_high_precision_qty_ngp(
+        mut self,
+        commerce_high_precision_qty_ngp: bool,
+    ) -> Self {
+        self.commerce_high_precision_qty_ngp = Some(commerce_high_precision_qty_ngp);
+        self
+    }
+    /// Sets `commerceNGPEnabled`.
+    #[must_use]
+    pub fn with_commerce_ngp_enabled(mut self, commerce_ngp_enabled: bool) -> Self {
+        self.commerce_ngp_enabled = Some(commerce_ngp_enabled);
+        self
+    }
+    /// Sets `commerceProcedurePlan`.
+    #[must_use]
+    pub fn with_commerce_procedure_plan(mut self, commerce_procedure_plan: bool) -> Self {
+        self.commerce_procedure_plan = Some(commerce_procedure_plan);
+        self
+    }
+    /// Sets `commerceRLMSubs`.
+    #[must_use]
+    pub fn with_commerce_rlm_subs(mut self, commerce_rlm_subs: bool) -> Self {
+        self.commerce_rlm_subs = Some(commerce_rlm_subs);
+        self
+    }
+    /// Sets `convCommShopCopilotEnabled`.
+    #[must_use]
+    pub fn with_conv_comm_shop_copilot_enabled(
+        mut self,
+        conv_comm_shop_copilot_enabled: bool,
+    ) -> Self {
+        self.conv_comm_shop_copilot_enabled = Some(conv_comm_shop_copilot_enabled);
+        self
+    }
+    /// Sets `conversationalB2CCommerceEnabled`.
+    #[must_use]
+    pub fn with_conversational_b_2_c_commerce_enabled(
+        mut self,
+        conversational_b_2_c_commerce_enabled: bool,
+    ) -> Self {
+        self.conversational_b_2_c_commerce_enabled = Some(conversational_b_2_c_commerce_enabled);
+        self
+    }
+    /// Sets `enableCheckoutHSOIPref`.
+    #[must_use]
+    pub fn with_enable_checkout_hsoi_pref(mut self, enable_checkout_hsoi_pref: bool) -> Self {
+        self.enable_checkout_hsoi_pref = Some(enable_checkout_hsoi_pref);
+        self
+    }
+    /// Sets `extendCommerceContext`.
+    #[must_use]
+    pub fn with_extend_commerce_context(mut self, extend_commerce_context: bool) -> Self {
+        self.extend_commerce_context = Some(extend_commerce_context);
+        self
+    }
+    /// Sets `externalProductMediaEnabled`.
+    #[must_use]
+    pub fn with_external_product_media_enabled(
+        mut self,
+        external_product_media_enabled: bool,
+    ) -> Self {
+        self.external_product_media_enabled = Some(external_product_media_enabled);
+        self
+    }
+    /// Sets `generateInvPerSubscription`.
+    #[must_use]
+    pub fn with_generate_inv_per_subscription(
+        mut self,
+        generate_inv_per_subscription: bool,
+    ) -> Self {
+        self.generate_inv_per_subscription = Some(generate_inv_per_subscription);
+        self
+    }
+    /// Sets `lowestUnitPriceTracking`.
+    #[must_use]
+    pub fn with_lowest_unit_price_tracking(mut self, lowest_unit_price_tracking: bool) -> Self {
+        self.lowest_unit_price_tracking = Some(lowest_unit_price_tracking);
+        self
+    }
+    /// Sets `messagingEngagementDataKit`.
+    #[must_use]
+    pub fn with_messaging_engagement_data_kit(
+        mut self,
+        messaging_engagement_data_kit: bool,
+    ) -> Self {
+        self.messaging_engagement_data_kit = Some(messaging_engagement_data_kit);
+        self
+    }
 }
 /// The descriptor of [`CommerceSettings`].
 pub(crate) static COMMERCE_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -8681,6 +11976,221 @@ pub struct CommunitiesSettings {
     )]
     pub enable_username_uniq_for_org_pref: Option<bool>,
 }
+#[cfg(feature = "builders")]
+impl CommunitiesSettings {
+    /// Returns a `CommunitiesSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `applyLoginPageTypeToEmbeddedLogin`.
+    #[must_use]
+    pub fn with_apply_login_page_type_to_embedded_login(
+        mut self,
+        apply_login_page_type_to_embedded_login: bool,
+    ) -> Self {
+        self.apply_login_page_type_to_embedded_login =
+            Some(apply_login_page_type_to_embedded_login);
+        self
+    }
+    /// Sets `blockEmbeddedLoginUnknownURLRedirect`.
+    #[must_use]
+    pub fn with_block_embedded_login_unknown_url_redirect(
+        mut self,
+        block_embedded_login_unknown_url_redirect: bool,
+    ) -> Self {
+        self.block_embedded_login_unknown_url_redirect =
+            Some(block_embedded_login_unknown_url_redirect);
+        self
+    }
+    /// Sets `canModerateAllFeedPosts`.
+    #[must_use]
+    pub fn with_can_moderate_all_feed_posts(mut self, can_moderate_all_feed_posts: bool) -> Self {
+        self.can_moderate_all_feed_posts = Some(can_moderate_all_feed_posts);
+        self
+    }
+    /// Sets `canModerateInternalFeedPosts`.
+    #[must_use]
+    pub fn with_can_moderate_internal_feed_posts(
+        mut self,
+        can_moderate_internal_feed_posts: bool,
+    ) -> Self {
+        self.can_moderate_internal_feed_posts = Some(can_moderate_internal_feed_posts);
+        self
+    }
+    /// Sets `embeddedVisualforcePages`.
+    #[must_use]
+    pub fn with_embedded_visualforce_pages(mut self, embedded_visualforce_pages: bool) -> Self {
+        self.embedded_visualforce_pages = Some(embedded_visualforce_pages);
+        self
+    }
+    /// Sets `enableCommunityWorkspaces`.
+    #[must_use]
+    pub fn with_enable_community_workspaces(mut self, enable_community_workspaces: bool) -> Self {
+        self.enable_community_workspaces = Some(enable_community_workspaces);
+        self
+    }
+    /// Sets `enableCspContactVisibilityPref`.
+    #[must_use]
+    pub fn with_enable_csp_contact_visibility_pref(
+        mut self,
+        enable_csp_contact_visibility_pref: bool,
+    ) -> Self {
+        self.enable_csp_contact_visibility_pref = Some(enable_csp_contact_visibility_pref);
+        self
+    }
+    /// Sets `enableCspNotesOnAccConPref`.
+    #[must_use]
+    pub fn with_enable_csp_notes_on_acc_con_pref(
+        mut self,
+        enable_csp_notes_on_acc_con_pref: bool,
+    ) -> Self {
+        self.enable_csp_notes_on_acc_con_pref = Some(enable_csp_notes_on_acc_con_pref);
+        self
+    }
+    /// Sets `enableEnablePRM`.
+    #[must_use]
+    pub fn with_enable_enable_prm(mut self, enable_enable_prm: bool) -> Self {
+        self.enable_enable_prm = Some(enable_enable_prm);
+        self
+    }
+    /// Sets `enableExternalAccHierPref`.
+    #[must_use]
+    pub fn with_enable_external_acc_hier_pref(
+        mut self,
+        enable_external_acc_hier_pref: bool,
+    ) -> Self {
+        self.enable_external_acc_hier_pref = Some(enable_external_acc_hier_pref);
+        self
+    }
+    /// Sets `enableGuestPermDisOptOutCruc`.
+    #[must_use]
+    pub fn with_enable_guest_perm_dis_opt_out_cruc(
+        mut self,
+        enable_guest_perm_dis_opt_out_cruc: bool,
+    ) -> Self {
+        self.enable_guest_perm_dis_opt_out_cruc = Some(enable_guest_perm_dis_opt_out_cruc);
+        self
+    }
+    /// Sets `enableGuestSecurityOptOutCruc`.
+    #[must_use]
+    pub fn with_enable_guest_security_opt_out_cruc(
+        mut self,
+        enable_guest_security_opt_out_cruc: bool,
+    ) -> Self {
+        self.enable_guest_security_opt_out_cruc = Some(enable_guest_security_opt_out_cruc);
+        self
+    }
+    /// Sets `enableGuvSecurityOptOutPref`.
+    #[must_use]
+    pub fn with_enable_guv_security_opt_out_pref(
+        mut self,
+        enable_guv_security_opt_out_pref: bool,
+    ) -> Self {
+        self.enable_guv_security_opt_out_pref = Some(enable_guv_security_opt_out_pref);
+        self
+    }
+    /// Sets `enableInviteChatterGuestEnabled`.
+    #[must_use]
+    pub fn with_enable_invite_chatter_guest_enabled(
+        mut self,
+        enable_invite_chatter_guest_enabled: bool,
+    ) -> Self {
+        self.enable_invite_chatter_guest_enabled = Some(enable_invite_chatter_guest_enabled);
+        self
+    }
+    /// Sets `enableNameFieldsUserPIIEnabled`.
+    #[must_use]
+    pub fn with_enable_name_fields_user_pii_enabled(
+        mut self,
+        enable_name_fields_user_pii_enabled: bool,
+    ) -> Self {
+        self.enable_name_fields_user_pii_enabled = Some(enable_name_fields_user_pii_enabled);
+        self
+    }
+    /// Sets `enableNetPortalUserReportOpts`.
+    #[must_use]
+    pub fn with_enable_net_portal_user_report_opts(
+        mut self,
+        enable_net_portal_user_report_opts: bool,
+    ) -> Self {
+        self.enable_net_portal_user_report_opts = Some(enable_net_portal_user_report_opts);
+        self
+    }
+    /// Sets `enableNetworksEnabled`.
+    #[must_use]
+    pub fn with_enable_networks_enabled(mut self, enable_networks_enabled: bool) -> Self {
+        self.enable_networks_enabled = Some(enable_networks_enabled);
+        self
+    }
+    /// Sets `enableOotbProfExtUserOpsEnable`.
+    #[must_use]
+    pub fn with_enable_ootb_prof_ext_user_ops_enable(
+        mut self,
+        enable_ootb_prof_ext_user_ops_enable: bool,
+    ) -> Self {
+        self.enable_ootb_prof_ext_user_ops_enable = Some(enable_ootb_prof_ext_user_ops_enable);
+        self
+    }
+    /// Sets `enablePRMAccRelPref`.
+    #[must_use]
+    pub fn with_enable_prm_acc_rel_pref(mut self, enable_prm_acc_rel_pref: bool) -> Self {
+        self.enable_prm_acc_rel_pref = Some(enable_prm_acc_rel_pref);
+        self
+    }
+    /// Sets `enablePowerCustomerCaseStatus`.
+    #[must_use]
+    pub fn with_enable_power_customer_case_status(
+        mut self,
+        enable_power_customer_case_status: bool,
+    ) -> Self {
+        self.enable_power_customer_case_status = Some(enable_power_customer_case_status);
+        self
+    }
+    /// Sets `enablePreventBadgeGuestAccess`.
+    #[must_use]
+    pub fn with_enable_prevent_badge_guest_access(
+        mut self,
+        enable_prevent_badge_guest_access: bool,
+    ) -> Self {
+        self.enable_prevent_badge_guest_access = Some(enable_prevent_badge_guest_access);
+        self
+    }
+    /// Sets `enableRelaxPartnerAccountFieldPref`.
+    #[must_use]
+    pub fn with_enable_relax_partner_account_field_pref(
+        mut self,
+        enable_relax_partner_account_field_pref: bool,
+    ) -> Self {
+        self.enable_relax_partner_account_field_pref =
+            Some(enable_relax_partner_account_field_pref);
+        self
+    }
+    /// Sets `enableUnsupportedBrowserModalPref`.
+    #[must_use]
+    pub fn with_enable_unsupported_browser_modal_pref(
+        mut self,
+        enable_unsupported_browser_modal_pref: bool,
+    ) -> Self {
+        self.enable_unsupported_browser_modal_pref = Some(enable_unsupported_browser_modal_pref);
+        self
+    }
+    /// Sets `enableUsernameUniqForOrgPref`.
+    #[must_use]
+    pub fn with_enable_username_uniq_for_org_pref(
+        mut self,
+        enable_username_uniq_for_org_pref: bool,
+    ) -> Self {
+        self.enable_username_uniq_for_org_pref = Some(enable_username_uniq_for_org_pref);
+        self
+    }
+}
 /// The descriptor of [`CommunitiesSettings`].
 pub(crate) static COMMUNITIES_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -9004,6 +12514,32 @@ pub struct CompanySettings {
     )]
     pub fiscal_year: Option<FiscalYearSettings>,
 }
+#[cfg(feature = "builders")]
+impl CompanySettings {
+    /// Returns a `CompanySettings` with each required `bool` `false` and every other field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enableCustomFiscalYear`.
+    #[must_use]
+    pub fn with_enable_custom_fiscal_year(mut self, enable_custom_fiscal_year: bool) -> Self {
+        self.enable_custom_fiscal_year = enable_custom_fiscal_year;
+        self
+    }
+    /// Sets `fiscalYear`.
+    #[must_use]
+    pub fn with_fiscal_year(mut self, fiscal_year: FiscalYearSettings) -> Self {
+        self.fiscal_year = Some(fiscal_year);
+        self
+    }
+}
 /// The descriptor of [`CompanySettings`].
 pub(crate) static COMPANY_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -9185,6 +12721,49 @@ pub struct ConnectedAppSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_skip_user_provisioning_wizard_welcome_page: Option<bool>,
+}
+#[cfg(feature = "builders")]
+impl ConnectedAppSettings {
+    /// Returns a `ConnectedAppSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enableAdminApprovedAppsOnly`.
+    #[must_use]
+    pub fn with_enable_admin_approved_apps_only(
+        mut self,
+        enable_admin_approved_apps_only: bool,
+    ) -> Self {
+        self.enable_admin_approved_apps_only = Some(enable_admin_approved_apps_only);
+        self
+    }
+    /// Sets `enableAdminApprovedAppsOnlyForExternalUser`.
+    #[must_use]
+    pub fn with_enable_admin_approved_apps_only_for_external_user(
+        mut self,
+        enable_admin_approved_apps_only_for_external_user: bool,
+    ) -> Self {
+        self.enable_admin_approved_apps_only_for_external_user =
+            Some(enable_admin_approved_apps_only_for_external_user);
+        self
+    }
+    /// Sets `enableSkipUserProvisioningWizardWelcomePage`.
+    #[must_use]
+    pub fn with_enable_skip_user_provisioning_wizard_welcome_page(
+        mut self,
+        enable_skip_user_provisioning_wizard_welcome_page: bool,
+    ) -> Self {
+        self.enable_skip_user_provisioning_wizard_welcome_page =
+            Some(enable_skip_user_provisioning_wizard_welcome_page);
+        self
+    }
 }
 /// The descriptor of [`ConnectedAppSettings`].
 pub(crate) static CONNECTED_APP_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -9487,6 +13066,273 @@ pub struct ContentSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub skip_content_asset_triggers_on_deploy: Option<bool>,
+}
+#[cfg(feature = "builders")]
+impl ContentSettings {
+    /// Returns a `ContentSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enableCMSC2CConnections`.
+    #[must_use]
+    pub fn with_enable_cmsc_2_c_connections(mut self, enable_cmsc_2_c_connections: bool) -> Self {
+        self.enable_cmsc_2_c_connections = Some(enable_cmsc_2_c_connections);
+        self
+    }
+    /// Sets `enableCMSSfRoleHierarchyPref`.
+    #[must_use]
+    pub fn with_enable_cms_sf_role_hierarchy_pref(
+        mut self,
+        enable_cms_sf_role_hierarchy_pref: bool,
+    ) -> Self {
+        self.enable_cms_sf_role_hierarchy_pref = Some(enable_cms_sf_role_hierarchy_pref);
+        self
+    }
+    /// Sets `enableChatterFileLink`.
+    #[must_use]
+    pub fn with_enable_chatter_file_link(mut self, enable_chatter_file_link: bool) -> Self {
+        self.enable_chatter_file_link = Some(enable_chatter_file_link);
+        self
+    }
+    /// Sets `enableContent`.
+    #[must_use]
+    pub fn with_enable_content(mut self, enable_content: bool) -> Self {
+        self.enable_content = Some(enable_content);
+        self
+    }
+    /// Sets `enableContentAutoAssign`.
+    #[must_use]
+    pub fn with_enable_content_auto_assign(mut self, enable_content_auto_assign: bool) -> Self {
+        self.enable_content_auto_assign = Some(enable_content_auto_assign);
+        self
+    }
+    /// Sets `enableContentDistForPortalUsers`.
+    #[must_use]
+    pub fn with_enable_content_dist_for_portal_users(
+        mut self,
+        enable_content_dist_for_portal_users: bool,
+    ) -> Self {
+        self.enable_content_dist_for_portal_users = Some(enable_content_dist_for_portal_users);
+        self
+    }
+    /// Sets `enableContentDistPwOptionsBit1`.
+    #[must_use]
+    pub fn with_enable_content_dist_pw_options_bit_1(
+        mut self,
+        enable_content_dist_pw_options_bit_1: bool,
+    ) -> Self {
+        self.enable_content_dist_pw_options_bit_1 = Some(enable_content_dist_pw_options_bit_1);
+        self
+    }
+    /// Sets `enableContentDistPwOptionsBit2`.
+    #[must_use]
+    pub fn with_enable_content_dist_pw_options_bit_2(
+        mut self,
+        enable_content_dist_pw_options_bit_2: bool,
+    ) -> Self {
+        self.enable_content_dist_pw_options_bit_2 = Some(enable_content_dist_pw_options_bit_2);
+        self
+    }
+    /// Sets `enableContentDistribution`.
+    #[must_use]
+    pub fn with_enable_content_distribution(mut self, enable_content_distribution: bool) -> Self {
+        self.enable_content_distribution = Some(enable_content_distribution);
+        self
+    }
+    /// Sets `enableContentHubAWSS3Pref`.
+    #[must_use]
+    pub fn with_enable_content_hub_awss_3_pref(
+        mut self,
+        enable_content_hub_awss_3_pref: bool,
+    ) -> Self {
+        self.enable_content_hub_awss_3_pref = Some(enable_content_hub_awss_3_pref);
+        self
+    }
+    /// Sets `enableContentHubSearchPref`.
+    #[must_use]
+    pub fn with_enable_content_hub_search_pref(
+        mut self,
+        enable_content_hub_search_pref: bool,
+    ) -> Self {
+        self.enable_content_hub_search_pref = Some(enable_content_hub_search_pref);
+        self
+    }
+    /// Sets `enableContentHubUploadAWSS3Pref`.
+    #[must_use]
+    pub fn with_enable_content_hub_upload_awss_3_pref(
+        mut self,
+        enable_content_hub_upload_awss_3_pref: bool,
+    ) -> Self {
+        self.enable_content_hub_upload_awss_3_pref = Some(enable_content_hub_upload_awss_3_pref);
+        self
+    }
+    /// Sets `enableContentSupportMultiLanguage`.
+    #[must_use]
+    pub fn with_enable_content_support_multi_language(
+        mut self,
+        enable_content_support_multi_language: bool,
+    ) -> Self {
+        self.enable_content_support_multi_language = Some(enable_content_support_multi_language);
+        self
+    }
+    /// Sets `enableContentWorkspaceAccess`.
+    #[must_use]
+    pub fn with_enable_content_workspace_access(
+        mut self,
+        enable_content_workspace_access: bool,
+    ) -> Self {
+        self.enable_content_workspace_access = Some(enable_content_workspace_access);
+        self
+    }
+    /// Sets `enableDeleteFileInContentPacks`.
+    #[must_use]
+    pub fn with_enable_delete_file_in_content_packs(
+        mut self,
+        enable_delete_file_in_content_packs: bool,
+    ) -> Self {
+        self.enable_delete_file_in_content_packs = Some(enable_delete_file_in_content_packs);
+        self
+    }
+    /// Sets `enableFileIngestToDataCloud`.
+    #[must_use]
+    pub fn with_enable_file_ingest_to_data_cloud(
+        mut self,
+        enable_file_ingest_to_data_cloud: bool,
+    ) -> Self {
+        self.enable_file_ingest_to_data_cloud = Some(enable_file_ingest_to_data_cloud);
+        self
+    }
+    /// Sets `enableFileShareSetByRecord`.
+    #[must_use]
+    pub fn with_enable_file_share_set_by_record(
+        mut self,
+        enable_file_share_set_by_record: bool,
+    ) -> Self {
+        self.enable_file_share_set_by_record = Some(enable_file_share_set_by_record);
+        self
+    }
+    /// Sets `enableFilesUsrShareNetRestricted`.
+    #[must_use]
+    pub fn with_enable_files_usr_share_net_restricted(
+        mut self,
+        enable_files_usr_share_net_restricted: bool,
+    ) -> Self {
+        self.enable_files_usr_share_net_restricted = Some(enable_files_usr_share_net_restricted);
+        self
+    }
+    /// Sets `enableJPGPreviews`.
+    #[must_use]
+    pub fn with_enable_jpg_previews(mut self, enable_jpg_previews: bool) -> Self {
+        self.enable_jpg_previews = Some(enable_jpg_previews);
+        self
+    }
+    /// Sets `enableLWCFileUpload`.
+    #[must_use]
+    pub fn with_enable_lwc_file_upload(mut self, enable_lwc_file_upload: bool) -> Self {
+        self.enable_lwc_file_upload = Some(enable_lwc_file_upload);
+        self
+    }
+    /// Sets `enableLWCFileUploadInFlows`.
+    #[must_use]
+    pub fn with_enable_lwc_file_upload_in_flows(
+        mut self,
+        enable_lwc_file_upload_in_flows: bool,
+    ) -> Self {
+        self.enable_lwc_file_upload_in_flows = Some(enable_lwc_file_upload_in_flows);
+        self
+    }
+    /// Sets `enableLibraryManagedFiles`.
+    #[must_use]
+    pub fn with_enable_library_managed_files(mut self, enable_library_managed_files: bool) -> Self {
+        self.enable_library_managed_files = Some(enable_library_managed_files);
+        self
+    }
+    /// Sets `enableMContentManagedDomainPref`.
+    #[must_use]
+    pub fn with_enable_m_content_managed_domain_pref(
+        mut self,
+        enable_m_content_managed_domain_pref: bool,
+    ) -> Self {
+        self.enable_m_content_managed_domain_pref = Some(enable_m_content_managed_domain_pref);
+        self
+    }
+    /// Sets `enableMaliciousFileNotifications`.
+    #[must_use]
+    pub fn with_enable_malicious_file_notifications(
+        mut self,
+        enable_malicious_file_notifications: bool,
+    ) -> Self {
+        self.enable_malicious_file_notifications = Some(enable_malicious_file_notifications);
+        self
+    }
+    /// Sets `enableSecureSalesforceFiles`.
+    #[must_use]
+    pub fn with_enable_secure_salesforce_files(
+        mut self,
+        enable_secure_salesforce_files: bool,
+    ) -> Self {
+        self.enable_secure_salesforce_files = Some(enable_secure_salesforce_files);
+        self
+    }
+    /// Sets `enableShowChatterFilesInContent`.
+    #[must_use]
+    pub fn with_enable_show_chatter_files_in_content(
+        mut self,
+        enable_show_chatter_files_in_content: bool,
+    ) -> Self {
+        self.enable_show_chatter_files_in_content = Some(enable_show_chatter_files_in_content);
+        self
+    }
+    /// Sets `enableSiteGuestUserToUploadFiles`.
+    #[must_use]
+    pub fn with_enable_site_guest_user_to_upload_files(
+        mut self,
+        enable_site_guest_user_to_upload_files: bool,
+    ) -> Self {
+        self.enable_site_guest_user_to_upload_files = Some(enable_site_guest_user_to_upload_files);
+        self
+    }
+    /// Sets `enableUploadFilesOnAttachments`.
+    #[must_use]
+    pub fn with_enable_upload_files_on_attachments(
+        mut self,
+        enable_upload_files_on_attachments: bool,
+    ) -> Self {
+        self.enable_upload_files_on_attachments = Some(enable_upload_files_on_attachments);
+        self
+    }
+    /// Sets `setValidContentTypeForAtchDocDownload`.
+    #[must_use]
+    pub fn with_set_valid_content_type_for_atch_doc_download(
+        mut self,
+        set_valid_content_type_for_atch_doc_download: bool,
+    ) -> Self {
+        self.set_valid_content_type_for_atch_doc_download =
+            Some(set_valid_content_type_for_atch_doc_download);
+        self
+    }
+    /// Sets `skipContentAssetTriggers`.
+    #[must_use]
+    pub fn with_skip_content_asset_triggers(mut self, skip_content_asset_triggers: bool) -> Self {
+        self.skip_content_asset_triggers = Some(skip_content_asset_triggers);
+        self
+    }
+    /// Sets `skipContentAssetTriggersOnDeploy`.
+    #[must_use]
+    pub fn with_skip_content_asset_triggers_on_deploy(
+        mut self,
+        skip_content_asset_triggers_on_deploy: bool,
+    ) -> Self {
+        self.skip_content_asset_triggers_on_deploy = Some(skip_content_asset_triggers_on_deploy);
+        self
+    }
 }
 /// The descriptor of [`ContentSettings`].
 pub(crate) static CONTENT_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -9920,6 +13766,65 @@ pub struct ContractSettings {
     )]
     pub notify_owners_on_contract_expiration: Option<bool>,
 }
+#[cfg(feature = "builders")]
+impl ContractSettings {
+    /// Returns a `ContractSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `autoCalculateEndDate`.
+    #[must_use]
+    pub fn with_auto_calculate_end_date(mut self, auto_calculate_end_date: bool) -> Self {
+        self.auto_calculate_end_date = Some(auto_calculate_end_date);
+        self
+    }
+    /// Sets `autoExpirationDelay`.
+    #[must_use]
+    pub fn with_auto_expiration_delay(mut self, auto_expiration_delay: impl Into<String>) -> Self {
+        self.auto_expiration_delay = Some(auto_expiration_delay.into());
+        self
+    }
+    /// Sets `autoExpirationRecipient`.
+    #[must_use]
+    pub fn with_auto_expiration_recipient(
+        mut self,
+        auto_expiration_recipient: impl Into<String>,
+    ) -> Self {
+        self.auto_expiration_recipient = Some(auto_expiration_recipient.into());
+        self
+    }
+    /// Sets `autoExpireContracts`.
+    #[must_use]
+    pub fn with_auto_expire_contracts(mut self, auto_expire_contracts: bool) -> Self {
+        self.auto_expire_contracts = Some(auto_expire_contracts);
+        self
+    }
+    /// Sets `enableContractHistoryTracking`.
+    #[must_use]
+    pub fn with_enable_contract_history_tracking(
+        mut self,
+        enable_contract_history_tracking: bool,
+    ) -> Self {
+        self.enable_contract_history_tracking = Some(enable_contract_history_tracking);
+        self
+    }
+    /// Sets `notifyOwnersOnContractExpiration`.
+    #[must_use]
+    pub fn with_notify_owners_on_contract_expiration(
+        mut self,
+        notify_owners_on_contract_expiration: bool,
+    ) -> Self {
+        self.notify_owners_on_contract_expiration = Some(notify_owners_on_contract_expiration);
+        self
+    }
+}
 /// The descriptor of [`ContractSettings`].
 pub(crate) static CONTRACT_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -10099,6 +14004,100 @@ pub struct ConversationServiceIntegrationSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_write_with_ai_for_agents: Option<bool>,
+}
+#[cfg(feature = "builders")]
+impl ConversationServiceIntegrationSettings {
+    /// Returns a `ConversationServiceIntegrationSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enableConvoCatchUpForAgents`.
+    #[must_use]
+    pub fn with_enable_convo_catch_up_for_agents(
+        mut self,
+        enable_convo_catch_up_for_agents: bool,
+    ) -> Self {
+        self.enable_convo_catch_up_for_agents = Some(enable_convo_catch_up_for_agents);
+        self
+    }
+    /// Sets `enableConvoCatchUpForServiceAssistant`.
+    #[must_use]
+    pub fn with_enable_convo_catch_up_for_service_assistant(
+        mut self,
+        enable_convo_catch_up_for_service_assistant: bool,
+    ) -> Self {
+        self.enable_convo_catch_up_for_service_assistant =
+            Some(enable_convo_catch_up_for_service_assistant);
+        self
+    }
+    /// Sets `enableConvoCatchUpForSupervisors`.
+    #[must_use]
+    pub fn with_enable_convo_catch_up_for_supervisors(
+        mut self,
+        enable_convo_catch_up_for_supervisors: bool,
+    ) -> Self {
+        self.enable_convo_catch_up_for_supervisors = Some(enable_convo_catch_up_for_supervisors);
+        self
+    }
+    /// Sets `enableEndUserLanguageDetection`.
+    #[must_use]
+    pub fn with_enable_end_user_language_detection(
+        mut self,
+        enable_end_user_language_detection: bool,
+    ) -> Self {
+        self.enable_end_user_language_detection = Some(enable_end_user_language_detection);
+        self
+    }
+    /// Sets `enableGCPTranslationContextForAgents`.
+    #[must_use]
+    pub fn with_enable_gcp_translation_context_for_agents(
+        mut self,
+        enable_gcp_translation_context_for_agents: bool,
+    ) -> Self {
+        self.enable_gcp_translation_context_for_agents =
+            Some(enable_gcp_translation_context_for_agents);
+        self
+    }
+    /// Sets `enableGCPTranslationForAgents`.
+    #[must_use]
+    pub fn with_enable_gcp_translation_for_agents(
+        mut self,
+        enable_gcp_translation_for_agents: bool,
+    ) -> Self {
+        self.enable_gcp_translation_for_agents = Some(enable_gcp_translation_for_agents);
+        self
+    }
+    /// Sets `enableTranslationForAgents`.
+    #[must_use]
+    pub fn with_enable_translation_for_agents(
+        mut self,
+        enable_translation_for_agents: bool,
+    ) -> Self {
+        self.enable_translation_for_agents = Some(enable_translation_for_agents);
+        self
+    }
+    /// Sets `enableTranslationReporting`.
+    #[must_use]
+    pub fn with_enable_translation_reporting(mut self, enable_translation_reporting: bool) -> Self {
+        self.enable_translation_reporting = Some(enable_translation_reporting);
+        self
+    }
+    /// Sets `enableWriteWithAiForAgents`.
+    #[must_use]
+    pub fn with_enable_write_with_ai_for_agents(
+        mut self,
+        enable_write_with_ai_for_agents: bool,
+    ) -> Self {
+        self.enable_write_with_ai_for_agents = Some(enable_write_with_ai_for_agents);
+        self
+    }
 }
 /// The descriptor of [`ConversationServiceIntegrationSettings`].
 pub(crate) static CONVERSATION_SERVICE_INTEGRATION_SETTINGS_DESCRIPTOR:
@@ -10329,6 +14328,107 @@ pub struct ConversationalIntelligenceSettings {
     )]
     pub enable_unified_activities: Option<bool>,
 }
+#[cfg(feature = "builders")]
+impl ConversationalIntelligenceSettings {
+    /// Returns a `ConversationalIntelligenceSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enableCallCoaching`.
+    #[must_use]
+    pub fn with_enable_call_coaching(mut self, enable_call_coaching: bool) -> Self {
+        self.enable_call_coaching = Some(enable_call_coaching);
+        self
+    }
+    /// Sets `enableCallCoachingZoom`.
+    #[must_use]
+    pub fn with_enable_call_coaching_zoom(mut self, enable_call_coaching_zoom: bool) -> Self {
+        self.enable_call_coaching_zoom = Some(enable_call_coaching_zoom);
+        self
+    }
+    /// Sets `enableCallExplorer`.
+    #[must_use]
+    pub fn with_enable_call_explorer(mut self, enable_call_explorer: bool) -> Self {
+        self.enable_call_explorer = Some(enable_call_explorer);
+        self
+    }
+    /// Sets `enableCallSummarization`.
+    #[must_use]
+    pub fn with_enable_call_summarization(mut self, enable_call_summarization: bool) -> Self {
+        self.enable_call_summarization = Some(enable_call_summarization);
+        self
+    }
+    /// Sets `enableConversationMining`.
+    #[must_use]
+    pub fn with_enable_conversation_mining(mut self, enable_conversation_mining: bool) -> Self {
+        self.enable_conversation_mining = Some(enable_conversation_mining);
+        self
+    }
+    /// Sets `enableDiarizationPref`.
+    #[must_use]
+    pub fn with_enable_diarization_pref(mut self, enable_diarization_pref: bool) -> Self {
+        self.enable_diarization_pref = Some(enable_diarization_pref);
+        self
+    }
+    /// Sets `enableECICallScoring`.
+    #[must_use]
+    pub fn with_enable_eci_call_scoring(mut self, enable_eci_call_scoring: bool) -> Self {
+        self.enable_eci_call_scoring = Some(enable_eci_call_scoring);
+        self
+    }
+    /// Sets `enableECIOOTBFlows`.
+    #[must_use]
+    pub fn with_enable_eciootb_flows(mut self, enable_eciootb_flows: bool) -> Self {
+        self.enable_eciootb_flows = Some(enable_eciootb_flows);
+        self
+    }
+    /// Sets `enableGenECI`.
+    #[must_use]
+    pub fn with_enable_gen_eci(mut self, enable_gen_eci: bool) -> Self {
+        self.enable_gen_eci = Some(enable_gen_eci);
+        self
+    }
+    /// Sets `enableGenerativeConvInsights`.
+    #[must_use]
+    pub fn with_enable_generative_conv_insights(
+        mut self,
+        enable_generative_conv_insights: bool,
+    ) -> Self {
+        self.enable_generative_conv_insights = Some(enable_generative_conv_insights);
+        self
+    }
+    /// Sets `enableManualUpload`.
+    #[must_use]
+    pub fn with_enable_manual_upload(mut self, enable_manual_upload: bool) -> Self {
+        self.enable_manual_upload = Some(enable_manual_upload);
+        self
+    }
+    /// Sets `enableOpptyMatching`.
+    #[must_use]
+    pub fn with_enable_oppty_matching(mut self, enable_oppty_matching: bool) -> Self {
+        self.enable_oppty_matching = Some(enable_oppty_matching);
+        self
+    }
+    /// Sets `enableRealtimeInsights`.
+    #[must_use]
+    pub fn with_enable_realtime_insights(mut self, enable_realtime_insights: bool) -> Self {
+        self.enable_realtime_insights = Some(enable_realtime_insights);
+        self
+    }
+    /// Sets `enableUnifiedActivities`.
+    #[must_use]
+    pub fn with_enable_unified_activities(mut self, enable_unified_activities: bool) -> Self {
+        self.enable_unified_activities = Some(enable_unified_activities);
+        self
+    }
+}
 /// The descriptor of [`ConversationalIntelligenceSettings`].
 pub(crate) static CONVERSATIONAL_INTELLIGENCE_SETTINGS_DESCRIPTOR:
     crate::descriptor::TypeDescriptor = crate::descriptor::TypeDescriptor {
@@ -10502,6 +14602,20 @@ pub struct CountriesAndStates {
     #[serde(rename = "countries", default)]
     pub countries: Vec<Country>,
 }
+#[cfg(feature = "builders")]
+impl CountriesAndStates {
+    /// Returns a `CountriesAndStates` with every field absent or empty.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Adds to `countries`.
+    #[must_use]
+    pub fn with_countries(mut self, countries: impl IntoIterator<Item = Country>) -> Self {
+        self.countries.extend(countries);
+        self
+    }
+}
 /// The descriptor of [`CountriesAndStates`].
 pub(crate) static COUNTRIES_AND_STATES_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -10548,6 +14662,75 @@ pub struct Country {
     pub states: Vec<State>,
     #[serde(rename = "visible", default)]
     pub visible: bool,
+}
+#[cfg(feature = "builders")]
+impl Country {
+    /// Returns a `Country` with the given fields set, each required `bool` `false` and every other field absent or empty.
+    #[must_use]
+    pub fn new(
+        integration_value: impl Into<String>,
+        iso_code: impl Into<String>,
+        label: impl Into<String>,
+    ) -> Self {
+        Self {
+            active: false,
+            integration_value: integration_value.into(),
+            iso_code: iso_code.into(),
+            label: label.into(),
+            org_default: false,
+            standard: false,
+            states: Vec::new(),
+            visible: false,
+        }
+    }
+    /// Sets `active`.
+    #[must_use]
+    pub fn with_active(mut self, active: bool) -> Self {
+        self.active = active;
+        self
+    }
+    /// Sets `integrationValue`.
+    #[must_use]
+    pub fn with_integration_value(mut self, integration_value: impl Into<String>) -> Self {
+        self.integration_value = integration_value.into();
+        self
+    }
+    /// Sets `isoCode`.
+    #[must_use]
+    pub fn with_iso_code(mut self, iso_code: impl Into<String>) -> Self {
+        self.iso_code = iso_code.into();
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Sets `orgDefault`.
+    #[must_use]
+    pub fn with_org_default(mut self, org_default: bool) -> Self {
+        self.org_default = org_default;
+        self
+    }
+    /// Sets `standard`.
+    #[must_use]
+    pub fn with_standard(mut self, standard: bool) -> Self {
+        self.standard = standard;
+        self
+    }
+    /// Adds to `states`.
+    #[must_use]
+    pub fn with_states(mut self, states: impl IntoIterator<Item = State>) -> Self {
+        self.states.extend(states);
+        self
+    }
+    /// Sets `visible`.
+    #[must_use]
+    pub fn with_visible(mut self, visible: bool) -> Self {
+        self.visible = visible;
+        self
+    }
 }
 /// The descriptor of [`Country`].
 pub(crate) static COUNTRY_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -10689,6 +14872,43 @@ pub struct Currency {
     )]
     pub scale: Option<i32>,
 }
+#[cfg(feature = "builders")]
+impl Currency {
+    /// Returns a `Currency` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(iso_code: impl Into<String>) -> Self {
+        Self {
+            active: None,
+            conversion_rate: None,
+            iso_code: iso_code.into(),
+            scale: None,
+        }
+    }
+    /// Sets `active`.
+    #[must_use]
+    pub fn with_active(mut self, active: bool) -> Self {
+        self.active = Some(active);
+        self
+    }
+    /// Sets `conversionRate`.
+    #[must_use]
+    pub fn with_conversion_rate(mut self, conversion_rate: crate::Decimal) -> Self {
+        self.conversion_rate = Some(conversion_rate);
+        self
+    }
+    /// Sets `isoCode`.
+    #[must_use]
+    pub fn with_iso_code(mut self, iso_code: impl Into<String>) -> Self {
+        self.iso_code = iso_code.into();
+        self
+    }
+    /// Sets `scale`.
+    #[must_use]
+    pub fn with_scale(mut self, scale: i32) -> Self {
+        self.scale = Some(scale);
+        self
+    }
+}
 /// The descriptor of [`Currency`].
 pub(crate) static CURRENCY_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -10800,6 +15020,75 @@ pub struct CurrencySettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub is_paren_currency_conv_disabled: Option<bool>,
+}
+#[cfg(feature = "builders")]
+impl CurrencySettings {
+    /// Returns a `CurrencySettings` with every field absent or empty.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `corporateCurrency`.
+    #[must_use]
+    pub fn with_corporate_currency(mut self, corporate_currency: impl Into<String>) -> Self {
+        self.corporate_currency = Some(corporate_currency.into());
+        self
+    }
+    /// Adds to `currency`.
+    #[must_use]
+    pub fn with_currency(mut self, currency: impl IntoIterator<Item = Currency>) -> Self {
+        self.currency.extend(currency);
+        self
+    }
+    /// Sets `enableCurrencyEffectiveDates`.
+    #[must_use]
+    pub fn with_enable_currency_effective_dates(
+        mut self,
+        enable_currency_effective_dates: bool,
+    ) -> Self {
+        self.enable_currency_effective_dates = Some(enable_currency_effective_dates);
+        self
+    }
+    /// Sets `enableCurrencySymbolWithMultiCurrency`.
+    #[must_use]
+    pub fn with_enable_currency_symbol_with_multi_currency(
+        mut self,
+        enable_currency_symbol_with_multi_currency: bool,
+    ) -> Self {
+        self.enable_currency_symbol_with_multi_currency =
+            Some(enable_currency_symbol_with_multi_currency);
+        self
+    }
+    /// Sets `enableMultiCurrency`.
+    #[must_use]
+    pub fn with_enable_multi_currency(mut self, enable_multi_currency: bool) -> Self {
+        self.enable_multi_currency = Some(enable_multi_currency);
+        self
+    }
+    /// Sets `isMultiCurrencyActivationAllowed`.
+    #[must_use]
+    pub fn with_is_multi_currency_activation_allowed(
+        mut self,
+        is_multi_currency_activation_allowed: bool,
+    ) -> Self {
+        self.is_multi_currency_activation_allowed = Some(is_multi_currency_activation_allowed);
+        self
+    }
+    /// Sets `isParenCurrencyConvDisabled`.
+    #[must_use]
+    pub fn with_is_paren_currency_conv_disabled(
+        mut self,
+        is_paren_currency_conv_disabled: bool,
+    ) -> Self {
+        self.is_paren_currency_conv_disabled = Some(is_paren_currency_conv_disabled);
+        self
+    }
 }
 /// The descriptor of [`CurrencySettings`].
 pub(crate) static CURRENCY_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -10936,6 +15225,26 @@ pub struct CustomAddressFieldSettings {
     )]
     pub enable_custom_address_field: Option<bool>,
 }
+#[cfg(feature = "builders")]
+impl CustomAddressFieldSettings {
+    /// Returns a `CustomAddressFieldSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enableCustomAddressField`.
+    #[must_use]
+    pub fn with_enable_custom_address_field(mut self, enable_custom_address_field: bool) -> Self {
+        self.enable_custom_address_field = Some(enable_custom_address_field);
+        self
+    }
+}
 /// The descriptor of [`CustomAddressFieldSettings`].
 pub(crate) static CUSTOM_ADDRESS_FIELD_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -11002,6 +15311,29 @@ pub struct CustomPreferencePageSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_custom_preference_page: Option<bool>,
+}
+#[cfg(feature = "builders")]
+impl CustomPreferencePageSettings {
+    /// Returns a `CustomPreferencePageSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enableCustomPreferencePage`.
+    #[must_use]
+    pub fn with_enable_custom_preference_page(
+        mut self,
+        enable_custom_preference_page: bool,
+    ) -> Self {
+        self.enable_custom_preference_page = Some(enable_custom_preference_page);
+        self
+    }
 }
 /// The descriptor of [`CustomPreferencePageSettings`].
 pub(crate) static CUSTOM_PREFERENCE_PAGE_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -11072,6 +15404,29 @@ pub struct CustomerDataPlatformSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_customer_data_platform: Option<bool>,
+}
+#[cfg(feature = "builders")]
+impl CustomerDataPlatformSettings {
+    /// Returns a `CustomerDataPlatformSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enableCustomerDataPlatform`.
+    #[must_use]
+    pub fn with_enable_customer_data_platform(
+        mut self,
+        enable_customer_data_platform: bool,
+    ) -> Self {
+        self.enable_customer_data_platform = Some(enable_customer_data_platform);
+        self
+    }
 }
 /// The descriptor of [`CustomerDataPlatformSettings`].
 pub(crate) static CUSTOMER_DATA_PLATFORM_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -11226,6 +15581,125 @@ pub struct CustomerIntelligenceSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_theme_engagement_summary: Option<bool>,
+}
+#[cfg(feature = "builders")]
+impl CustomerIntelligenceSettings {
+    /// Returns a `CustomerIntelligenceSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enableChannelEngagementSummary`.
+    #[must_use]
+    pub fn with_enable_channel_engagement_summary(
+        mut self,
+        enable_channel_engagement_summary: bool,
+    ) -> Self {
+        self.enable_channel_engagement_summary = Some(enable_channel_engagement_summary);
+        self
+    }
+    /// Sets `enableCustomerEngagementSummary`.
+    #[must_use]
+    pub fn with_enable_customer_engagement_summary(
+        mut self,
+        enable_customer_engagement_summary: bool,
+    ) -> Self {
+        self.enable_customer_engagement_summary = Some(enable_customer_engagement_summary);
+        self
+    }
+    /// Sets `enableDraftCaseResponse`.
+    #[must_use]
+    pub fn with_enable_draft_case_response(mut self, enable_draft_case_response: bool) -> Self {
+        self.enable_draft_case_response = Some(enable_draft_case_response);
+        self
+    }
+    /// Sets `enableDraftEmail`.
+    #[must_use]
+    pub fn with_enable_draft_email(mut self, enable_draft_email: bool) -> Self {
+        self.enable_draft_email = Some(enable_draft_email);
+        self
+    }
+    /// Sets `enableEnhanceProductDescription`.
+    #[must_use]
+    pub fn with_enable_enhance_product_description(
+        mut self,
+        enable_enhance_product_description: bool,
+    ) -> Self {
+        self.enable_enhance_product_description = Some(enable_enhance_product_description);
+        self
+    }
+    /// Sets `enableFindSimilarCases`.
+    #[must_use]
+    pub fn with_enable_find_similar_cases(mut self, enable_find_similar_cases: bool) -> Self {
+        self.enable_find_similar_cases = Some(enable_find_similar_cases);
+        self
+    }
+    /// Sets `enableFindSimilarInteractions`.
+    #[must_use]
+    pub fn with_enable_find_similar_interactions(
+        mut self,
+        enable_find_similar_interactions: bool,
+    ) -> Self {
+        self.enable_find_similar_interactions = Some(enable_find_similar_interactions);
+        self
+    }
+    /// Sets `enableKnowledgeArticleCreation`.
+    #[must_use]
+    pub fn with_enable_knowledge_article_creation(
+        mut self,
+        enable_knowledge_article_creation: bool,
+    ) -> Self {
+        self.enable_knowledge_article_creation = Some(enable_knowledge_article_creation);
+        self
+    }
+    /// Sets `enableProductInsightsSummary`.
+    #[must_use]
+    pub fn with_enable_product_insights_summary(
+        mut self,
+        enable_product_insights_summary: bool,
+    ) -> Self {
+        self.enable_product_insights_summary = Some(enable_product_insights_summary);
+        self
+    }
+    /// Sets `enableRealTimeInsights`.
+    #[must_use]
+    pub fn with_enable_real_time_insights(mut self, enable_real_time_insights: bool) -> Self {
+        self.enable_real_time_insights = Some(enable_real_time_insights);
+        self
+    }
+    /// Sets `enableRealTimeInsightsChat`.
+    #[must_use]
+    pub fn with_enable_real_time_insights_chat(
+        mut self,
+        enable_real_time_insights_chat: bool,
+    ) -> Self {
+        self.enable_real_time_insights_chat = Some(enable_real_time_insights_chat);
+        self
+    }
+    /// Sets `enableRealTimeInsightsVoice`.
+    #[must_use]
+    pub fn with_enable_real_time_insights_voice(
+        mut self,
+        enable_real_time_insights_voice: bool,
+    ) -> Self {
+        self.enable_real_time_insights_voice = Some(enable_real_time_insights_voice);
+        self
+    }
+    /// Sets `enableThemeEngagementSummary`.
+    #[must_use]
+    pub fn with_enable_theme_engagement_summary(
+        mut self,
+        enable_theme_engagement_summary: bool,
+    ) -> Self {
+        self.enable_theme_engagement_summary = Some(enable_theme_engagement_summary);
+        self
+    }
 }
 /// The descriptor of [`CustomerIntelligenceSettings`].
 pub(crate) static CUSTOMER_INTELLIGENCE_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -11426,6 +15900,26 @@ pub struct CustomizablePropensityScoringSettings {
     )]
     pub enable_cps_pref: Option<bool>,
 }
+#[cfg(feature = "builders")]
+impl CustomizablePropensityScoringSettings {
+    /// Returns a `CustomizablePropensityScoringSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enableCpsPref`.
+    #[must_use]
+    pub fn with_enable_cps_pref(mut self, enable_cps_pref: bool) -> Self {
+        self.enable_cps_pref = Some(enable_cps_pref);
+        self
+    }
+}
 /// The descriptor of [`CustomizablePropensityScoringSettings`].
 pub(crate) static CUSTOMIZABLE_PROPENSITY_SCORING_SETTINGS_DESCRIPTOR:
     crate::descriptor::TypeDescriptor = crate::descriptor::TypeDescriptor {
@@ -11488,6 +15982,29 @@ pub struct DCOpportunityScoringSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_dc_opportunity_scoring: Option<bool>,
+}
+#[cfg(feature = "builders")]
+impl DCOpportunityScoringSettings {
+    /// Returns a `DCOpportunityScoringSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enableDCOpportunityScoring`.
+    #[must_use]
+    pub fn with_enable_dc_opportunity_scoring(
+        mut self,
+        enable_dc_opportunity_scoring: bool,
+    ) -> Self {
+        self.enable_dc_opportunity_scoring = Some(enable_dc_opportunity_scoring);
+        self
+    }
 }
 /// The descriptor of [`DCOpportunityScoringSettings`].
 pub(crate) static DC_OPPORTUNITY_SCORING_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -11553,6 +16070,20 @@ pub struct DashboardMobileSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_dashboard_i_pad_app: Option<bool>,
+}
+#[cfg(feature = "builders")]
+impl DashboardMobileSettings {
+    /// Returns a `DashboardMobileSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `enableDashboardIPadApp`.
+    #[must_use]
+    pub fn with_enable_dashboard_i_pad_app(mut self, enable_dashboard_i_pad_app: bool) -> Self {
+        self.enable_dashboard_i_pad_app = Some(enable_dashboard_i_pad_app);
+        self
+    }
 }
 /// The descriptor of [`DashboardMobileSettings`].
 pub(crate) static DASHBOARD_MOBILE_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -11658,6 +16189,107 @@ pub struct DataDotComSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_datacloud_api_enabled: Option<bool>,
+}
+#[cfg(feature = "builders")]
+impl DataDotComSettings {
+    /// Returns a `DataDotComSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enableAccountExportButtonOff`.
+    #[must_use]
+    pub fn with_enable_account_export_button_off(
+        mut self,
+        enable_account_export_button_off: bool,
+    ) -> Self {
+        self.enable_account_export_button_off = Some(enable_account_export_button_off);
+        self
+    }
+    /// Sets `enableAccountImportButtonOff`.
+    #[must_use]
+    pub fn with_enable_account_import_button_off(
+        mut self,
+        enable_account_import_button_off: bool,
+    ) -> Self {
+        self.enable_account_import_button_off = Some(enable_account_import_button_off);
+        self
+    }
+    /// Sets `enableAllowDupeContactFromLead`.
+    #[must_use]
+    pub fn with_enable_allow_dupe_contact_from_lead(
+        mut self,
+        enable_allow_dupe_contact_from_lead: bool,
+    ) -> Self {
+        self.enable_allow_dupe_contact_from_lead = Some(enable_allow_dupe_contact_from_lead);
+        self
+    }
+    /// Sets `enableAllowDupeLeadFromContact`.
+    #[must_use]
+    pub fn with_enable_allow_dupe_lead_from_contact(
+        mut self,
+        enable_allow_dupe_lead_from_contact: bool,
+    ) -> Self {
+        self.enable_allow_dupe_lead_from_contact = Some(enable_allow_dupe_lead_from_contact);
+        self
+    }
+    /// Sets `enableContactExportButtonOff`.
+    #[must_use]
+    pub fn with_enable_contact_export_button_off(
+        mut self,
+        enable_contact_export_button_off: bool,
+    ) -> Self {
+        self.enable_contact_export_button_off = Some(enable_contact_export_button_off);
+        self
+    }
+    /// Sets `enableContactImportButtonOff`.
+    #[must_use]
+    pub fn with_enable_contact_import_button_off(
+        mut self,
+        enable_contact_import_button_off: bool,
+    ) -> Self {
+        self.enable_contact_import_button_off = Some(enable_contact_import_button_off);
+        self
+    }
+    /// Sets `enableDDCSocialKeyEnabled`.
+    #[must_use]
+    pub fn with_enable_ddc_social_key_enabled(
+        mut self,
+        enable_ddc_social_key_enabled: bool,
+    ) -> Self {
+        self.enable_ddc_social_key_enabled = Some(enable_ddc_social_key_enabled);
+        self
+    }
+    /// Sets `enableDataDotComCleanEnabled`.
+    #[must_use]
+    pub fn with_enable_data_dot_com_clean_enabled(
+        mut self,
+        enable_data_dot_com_clean_enabled: bool,
+    ) -> Self {
+        self.enable_data_dot_com_clean_enabled = Some(enable_data_dot_com_clean_enabled);
+        self
+    }
+    /// Sets `enableDataDotComOptOutsEnabled`.
+    #[must_use]
+    pub fn with_enable_data_dot_com_opt_outs_enabled(
+        mut self,
+        enable_data_dot_com_opt_outs_enabled: bool,
+    ) -> Self {
+        self.enable_data_dot_com_opt_outs_enabled = Some(enable_data_dot_com_opt_outs_enabled);
+        self
+    }
+    /// Sets `enableDatacloudAPIEnabled`.
+    #[must_use]
+    pub fn with_enable_datacloud_api_enabled(mut self, enable_datacloud_api_enabled: bool) -> Self {
+        self.enable_datacloud_api_enabled = Some(enable_datacloud_api_enabled);
+        self
+    }
 }
 /// The descriptor of [`DataDotComSettings`].
 pub(crate) static DATA_DOT_COM_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -11835,6 +16467,35 @@ pub struct DataImportManagementSettings {
     )]
     pub enable_easy_import: Option<bool>,
 }
+#[cfg(feature = "builders")]
+impl DataImportManagementSettings {
+    /// Returns a `DataImportManagementSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enableDataConnectorHubspot`.
+    #[must_use]
+    pub fn with_enable_data_connector_hubspot(
+        mut self,
+        enable_data_connector_hubspot: bool,
+    ) -> Self {
+        self.enable_data_connector_hubspot = Some(enable_data_connector_hubspot);
+        self
+    }
+    /// Sets `enableEasyImport`.
+    #[must_use]
+    pub fn with_enable_easy_import(mut self, enable_easy_import: bool) -> Self {
+        self.enable_easy_import = Some(enable_easy_import);
+        self
+    }
+}
 /// The descriptor of [`DataImportManagementSettings`].
 pub(crate) static DATA_IMPORT_MANAGEMENT_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -11916,6 +16577,26 @@ pub struct DataMaskSettings {
     )]
     pub enable_data_mask_gpt_enabled: Option<bool>,
 }
+#[cfg(feature = "builders")]
+impl DataMaskSettings {
+    /// Returns a `DataMaskSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enableDataMaskGPTEnabled`.
+    #[must_use]
+    pub fn with_enable_data_mask_gpt_enabled(mut self, enable_data_mask_gpt_enabled: bool) -> Self {
+        self.enable_data_mask_gpt_enabled = Some(enable_data_mask_gpt_enabled);
+        self
+    }
+}
 /// The descriptor of [`DataMaskSettings`].
 pub(crate) static DATA_MASK_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -11984,6 +16665,29 @@ pub struct DeploymentSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub does_skip_async_apex_validation: Option<bool>,
+}
+#[cfg(feature = "builders")]
+impl DeploymentSettings {
+    /// Returns a `DeploymentSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `doesSkipAsyncApexValidation`.
+    #[must_use]
+    pub fn with_does_skip_async_apex_validation(
+        mut self,
+        does_skip_async_apex_validation: bool,
+    ) -> Self {
+        self.does_skip_async_apex_validation = Some(does_skip_async_apex_validation);
+        self
+    }
 }
 /// The descriptor of [`DeploymentSettings`].
 pub(crate) static DEPLOYMENT_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -12137,6 +16841,119 @@ pub struct DevHubSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_shape_export_pref: Option<bool>,
+}
+#[cfg(feature = "builders")]
+impl DevHubSettings {
+    /// Returns a `DevHubSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `devOpsAnalyticsDevPreview`.
+    #[must_use]
+    pub fn with_dev_ops_analytics_dev_preview(
+        mut self,
+        dev_ops_analytics_dev_preview: bool,
+    ) -> Self {
+        self.dev_ops_analytics_dev_preview = Some(dev_ops_analytics_dev_preview);
+        self
+    }
+    /// Sets `developerInsightsDevPreview`.
+    #[must_use]
+    pub fn with_developer_insights_dev_preview(
+        mut self,
+        developer_insights_dev_preview: bool,
+    ) -> Self {
+        self.developer_insights_dev_preview = Some(developer_insights_dev_preview);
+        self
+    }
+    /// Sets `enableALMDevopsCorePref`.
+    #[must_use]
+    pub fn with_enable_alm_devops_core_pref(mut self, enable_alm_devops_core_pref: bool) -> Self {
+        self.enable_alm_devops_core_pref = Some(enable_alm_devops_core_pref);
+        self
+    }
+    /// Sets `enableALMSimpleDeployDataPref`.
+    #[must_use]
+    pub fn with_enable_alm_simple_deploy_data_pref(
+        mut self,
+        enable_alm_simple_deploy_data_pref: bool,
+    ) -> Self {
+        self.enable_alm_simple_deploy_data_pref = Some(enable_alm_simple_deploy_data_pref);
+        self
+    }
+    /// Sets `enableALMSimpleDeployPref`.
+    #[must_use]
+    pub fn with_enable_alm_simple_deploy_pref(
+        mut self,
+        enable_alm_simple_deploy_pref: bool,
+    ) -> Self {
+        self.enable_alm_simple_deploy_pref = Some(enable_alm_simple_deploy_pref);
+        self
+    }
+    /// Sets `enableDevOpsCenter`.
+    #[must_use]
+    pub fn with_enable_dev_ops_center(mut self, enable_dev_ops_center: bool) -> Self {
+        self.enable_dev_ops_center = Some(enable_dev_ops_center);
+        self
+    }
+    /// Sets `enableDevOpsCenterGA`.
+    #[must_use]
+    pub fn with_enable_dev_ops_center_ga(mut self, enable_dev_ops_center_ga: bool) -> Self {
+        self.enable_dev_ops_center_ga = Some(enable_dev_ops_center_ga);
+        self
+    }
+    /// Sets `enableDevopsCenterMigrationPref`.
+    #[must_use]
+    pub fn with_enable_devops_center_migration_pref(
+        mut self,
+        enable_devops_center_migration_pref: bool,
+    ) -> Self {
+        self.enable_devops_center_migration_pref = Some(enable_devops_center_migration_pref);
+        self
+    }
+    /// Sets `enableDevopsTestingPref`.
+    #[must_use]
+    pub fn with_enable_devops_testing_pref(mut self, enable_devops_testing_pref: bool) -> Self {
+        self.enable_devops_testing_pref = Some(enable_devops_testing_pref);
+        self
+    }
+    /// Sets `enablePackaging2`.
+    #[must_use]
+    pub fn with_enable_packaging_2(mut self, enable_packaging_2: bool) -> Self {
+        self.enable_packaging_2 = Some(enable_packaging_2);
+        self
+    }
+    /// Sets `enableScratchOrgManagementPref`.
+    #[must_use]
+    pub fn with_enable_scratch_org_management_pref(
+        mut self,
+        enable_scratch_org_management_pref: bool,
+    ) -> Self {
+        self.enable_scratch_org_management_pref = Some(enable_scratch_org_management_pref);
+        self
+    }
+    /// Sets `enableScratchOrgSnapshotPref`.
+    #[must_use]
+    pub fn with_enable_scratch_org_snapshot_pref(
+        mut self,
+        enable_scratch_org_snapshot_pref: bool,
+    ) -> Self {
+        self.enable_scratch_org_snapshot_pref = Some(enable_scratch_org_snapshot_pref);
+        self
+    }
+    /// Sets `enableShapeExportPref`.
+    #[must_use]
+    pub fn with_enable_shape_export_pref(mut self, enable_shape_export_pref: bool) -> Self {
+        self.enable_shape_export_pref = Some(enable_shape_export_pref);
+        self
+    }
 }
 /// The descriptor of [`DevHubSettings`].
 pub(crate) static DEV_HUB_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -12336,6 +17153,26 @@ pub struct DigitalWalletSettings {
     )]
     pub enable_tag_data_sharing: Option<bool>,
 }
+#[cfg(feature = "builders")]
+impl DigitalWalletSettings {
+    /// Returns a `DigitalWalletSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enableTagDataSharing`.
+    #[must_use]
+    pub fn with_enable_tag_data_sharing(mut self, enable_tag_data_sharing: bool) -> Self {
+        self.enable_tag_data_sharing = Some(enable_tag_data_sharing);
+        self
+    }
+}
 /// The descriptor of [`DigitalWalletSettings`].
 pub(crate) static DIGITAL_WALLET_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -12402,6 +17239,26 @@ pub struct DiscoSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_disco_pref: Option<bool>,
+}
+#[cfg(feature = "builders")]
+impl DiscoSettings {
+    /// Returns a `DiscoSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enableDiscoPref`.
+    #[must_use]
+    pub fn with_enable_disco_pref(mut self, enable_disco_pref: bool) -> Self {
+        self.enable_disco_pref = Some(enable_disco_pref);
+        self
+    }
 }
 /// The descriptor of [`DiscoSettings`].
 pub(crate) static DISCO_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -12496,6 +17353,61 @@ pub struct DiscoverySettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_einstein_article_recommendations_on_dc: Option<bool>,
+}
+#[cfg(feature = "builders")]
+impl DiscoverySettings {
+    /// Returns a `DiscoverySettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `einsteinAR4ConvOnDmndRecs`.
+    #[must_use]
+    pub fn with_einstein_ar_4_conv_on_dmnd_recs(
+        mut self,
+        einstein_ar_4_conv_on_dmnd_recs: bool,
+    ) -> Self {
+        self.einstein_ar_4_conv_on_dmnd_recs = Some(einstein_ar_4_conv_on_dmnd_recs);
+        self
+    }
+    /// Sets `einsteinARForConvo`.
+    #[must_use]
+    pub fn with_einstein_ar_for_convo(mut self, einstein_ar_for_convo: bool) -> Self {
+        self.einstein_ar_for_convo = Some(einstein_ar_for_convo);
+        self
+    }
+    /// Sets `enableEinsteinAnswersPref`.
+    #[must_use]
+    pub fn with_enable_einstein_answers_pref(mut self, enable_einstein_answers_pref: bool) -> Self {
+        self.enable_einstein_answers_pref = Some(enable_einstein_answers_pref);
+        self
+    }
+    /// Sets `enableEinsteinArticleRecommendations`.
+    #[must_use]
+    pub fn with_enable_einstein_article_recommendations(
+        mut self,
+        enable_einstein_article_recommendations: bool,
+    ) -> Self {
+        self.enable_einstein_article_recommendations =
+            Some(enable_einstein_article_recommendations);
+        self
+    }
+    /// Sets `enableEinsteinArticleRecommendationsOnDC`.
+    #[must_use]
+    pub fn with_enable_einstein_article_recommendations_on_dc(
+        mut self,
+        enable_einstein_article_recommendations_on_dc: bool,
+    ) -> Self {
+        self.enable_einstein_article_recommendations_on_dc =
+            Some(enable_einstein_article_recommendations_on_dc);
+        self
+    }
 }
 /// The descriptor of [`DiscoverySettings`].
 pub(crate) static DISCOVERY_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -12645,6 +17557,59 @@ pub struct DocumentChecklistSettings {
     )]
     pub quality_checks_doc_validation: Option<bool>,
 }
+#[cfg(feature = "builders")]
+impl DocumentChecklistSettings {
+    /// Returns a `DocumentChecklistSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `aIAssistedDocValPref`.
+    #[must_use]
+    pub fn with_a_i_assisted_doc_val_pref(mut self, a_i_assisted_doc_val_pref: bool) -> Self {
+        self.a_i_assisted_doc_val_pref = Some(a_i_assisted_doc_val_pref);
+        self
+    }
+    /// Sets `dciCSharingOptimization`.
+    #[must_use]
+    pub fn with_dci_c_sharing_optimization(mut self, dci_c_sharing_optimization: bool) -> Self {
+        self.dci_c_sharing_optimization = Some(dci_c_sharing_optimization);
+        self
+    }
+    /// Sets `dciCustomSharing`.
+    #[must_use]
+    pub fn with_dci_custom_sharing(mut self, dci_custom_sharing: bool) -> Self {
+        self.dci_custom_sharing = Some(dci_custom_sharing);
+        self
+    }
+    /// Sets `deleteDCIWithFiles`.
+    #[must_use]
+    pub fn with_delete_dci_with_files(mut self, delete_dci_with_files: bool) -> Self {
+        self.delete_dci_with_files = Some(delete_dci_with_files);
+        self
+    }
+    /// Sets `enhancedDocValCmp`.
+    #[must_use]
+    pub fn with_enhanced_doc_val_cmp(mut self, enhanced_doc_val_cmp: bool) -> Self {
+        self.enhanced_doc_val_cmp = Some(enhanced_doc_val_cmp);
+        self
+    }
+    /// Sets `qualityChecksDocValidation`.
+    #[must_use]
+    pub fn with_quality_checks_doc_validation(
+        mut self,
+        quality_checks_doc_validation: bool,
+    ) -> Self {
+        self.quality_checks_doc_validation = Some(quality_checks_doc_validation);
+        self
+    }
+}
 /// The descriptor of [`DocumentChecklistSettings`].
 pub(crate) static DOCUMENT_CHECKLIST_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -12767,6 +17732,26 @@ pub struct DxGlobalTermsSettings {
     )]
     pub dx_global_terms_accepted: Option<bool>,
 }
+#[cfg(feature = "builders")]
+impl DxGlobalTermsSettings {
+    /// Returns a `DxGlobalTermsSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `dxGlobalTermsAccepted`.
+    #[must_use]
+    pub fn with_dx_global_terms_accepted(mut self, dx_global_terms_accepted: bool) -> Self {
+        self.dx_global_terms_accepted = Some(dx_global_terms_accepted);
+        self
+    }
+}
 /// The descriptor of [`DxGlobalTermsSettings`].
 pub(crate) static DX_GLOBAL_TERMS_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -12836,6 +17821,26 @@ pub struct DynamicFormsSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_forms_on_mobile: Option<bool>,
+}
+#[cfg(feature = "builders")]
+impl DynamicFormsSettings {
+    /// Returns a `DynamicFormsSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enableFormsOnMobile`.
+    #[must_use]
+    pub fn with_enable_forms_on_mobile(mut self, enable_forms_on_mobile: bool) -> Self {
+        self.enable_forms_on_mobile = Some(enable_forms_on_mobile);
+        self
+    }
 }
 /// The descriptor of [`DynamicFormsSettings`].
 pub(crate) static DYNAMIC_FORMS_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -13067,6 +18072,185 @@ pub struct EACSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub sync_internal_events: Option<bool>,
+}
+#[cfg(feature = "builders")]
+impl EACSettings {
+    /// Returns a `EACSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `addRcCompToFlexiPages`.
+    #[must_use]
+    pub fn with_add_rc_comp_to_flexi_pages(mut self, add_rc_comp_to_flexi_pages: bool) -> Self {
+        self.add_rc_comp_to_flexi_pages = Some(add_rc_comp_to_flexi_pages);
+        self
+    }
+    /// Sets `autoContactCreationPref`.
+    #[must_use]
+    pub fn with_auto_contact_creation_pref(mut self, auto_contact_creation_pref: bool) -> Self {
+        self.auto_contact_creation_pref = Some(auto_contact_creation_pref);
+        self
+    }
+    /// Sets `autoContactEnrichmentPref`.
+    #[must_use]
+    pub fn with_auto_contact_enrichment_pref(mut self, auto_contact_enrichment_pref: bool) -> Self {
+        self.auto_contact_enrichment_pref = Some(auto_contact_enrichment_pref);
+        self
+    }
+    /// Sets `autoPopulateGoogleMeetLinks`.
+    #[must_use]
+    pub fn with_auto_populate_google_meet_links(
+        mut self,
+        auto_populate_google_meet_links: bool,
+    ) -> Self {
+        self.auto_populate_google_meet_links = Some(auto_populate_google_meet_links);
+        self
+    }
+    /// Sets `automatedEmailFilter`.
+    #[must_use]
+    pub fn with_automated_email_filter(mut self, automated_email_filter: bool) -> Self {
+        self.automated_email_filter = Some(automated_email_filter);
+        self
+    }
+    /// Sets `dSThresholdNotification`.
+    #[must_use]
+    pub fn with_d_s_threshold_notification(mut self, d_s_threshold_notification: bool) -> Self {
+        self.d_s_threshold_notification = Some(d_s_threshold_notification);
+        self
+    }
+    /// Sets `enableActivityAnalyticsPref`.
+    #[must_use]
+    pub fn with_enable_activity_analytics_pref(
+        mut self,
+        enable_activity_analytics_pref: bool,
+    ) -> Self {
+        self.enable_activity_analytics_pref = Some(enable_activity_analytics_pref);
+        self
+    }
+    /// Sets `enableActivityCapture`.
+    #[must_use]
+    pub fn with_enable_activity_capture(mut self, enable_activity_capture: bool) -> Self {
+        self.enable_activity_capture = Some(enable_activity_capture);
+        self
+    }
+    /// Sets `enableActivityMetrics`.
+    #[must_use]
+    pub fn with_enable_activity_metrics(mut self, enable_activity_metrics: bool) -> Self {
+        self.enable_activity_metrics = Some(enable_activity_metrics);
+        self
+    }
+    /// Sets `enableActivitySyncEngine`.
+    #[must_use]
+    pub fn with_enable_activity_sync_engine(mut self, enable_activity_sync_engine: bool) -> Self {
+        self.enable_activity_sync_engine = Some(enable_activity_sync_engine);
+        self
+    }
+    /// Sets `enableEACForEveryonePref`.
+    #[must_use]
+    pub fn with_enable_eac_for_everyone_pref(mut self, enable_eac_for_everyone_pref: bool) -> Self {
+        self.enable_eac_for_everyone_pref = Some(enable_eac_for_everyone_pref);
+        self
+    }
+    /// Sets `enableEnforceEacSharingPref`.
+    #[must_use]
+    pub fn with_enable_enforce_eac_sharing_pref(
+        mut self,
+        enable_enforce_eac_sharing_pref: bool,
+    ) -> Self {
+        self.enable_enforce_eac_sharing_pref = Some(enable_enforce_eac_sharing_pref);
+        self
+    }
+    /// Sets `enableInboxActivitySharing`.
+    #[must_use]
+    pub fn with_enable_inbox_activity_sharing(
+        mut self,
+        enable_inbox_activity_sharing: bool,
+    ) -> Self {
+        self.enable_inbox_activity_sharing = Some(enable_inbox_activity_sharing);
+        self
+    }
+    /// Sets `enableInsightsInTimeline`.
+    #[must_use]
+    pub fn with_enable_insights_in_timeline(mut self, enable_insights_in_timeline: bool) -> Self {
+        self.enable_insights_in_timeline = Some(enable_insights_in_timeline);
+        self
+    }
+    /// Sets `enableInsightsInTimelineEacStd`.
+    #[must_use]
+    pub fn with_enable_insights_in_timeline_eac_std(
+        mut self,
+        enable_insights_in_timeline_eac_std: bool,
+    ) -> Self {
+        self.enable_insights_in_timeline_eac_std = Some(enable_insights_in_timeline_eac_std);
+        self
+    }
+    /// Sets `enableUnifiedActivitiesPref`.
+    #[must_use]
+    pub fn with_enable_unified_activities_pref(
+        mut self,
+        enable_unified_activities_pref: bool,
+    ) -> Self {
+        self.enable_unified_activities_pref = Some(enable_unified_activities_pref);
+        self
+    }
+    /// Sets `provisionProductivityFeatures`.
+    #[must_use]
+    pub fn with_provision_productivity_features(
+        mut self,
+        provision_productivity_features: bool,
+    ) -> Self {
+        self.provision_productivity_features = Some(provision_productivity_features);
+        self
+    }
+    /// Sets `relationshipGraphPref`.
+    #[must_use]
+    pub fn with_relationship_graph_pref(mut self, relationship_graph_pref: bool) -> Self {
+        self.relationship_graph_pref = Some(relationship_graph_pref);
+        self
+    }
+    /// Sets `s2XSvcAccEmail`.
+    #[must_use]
+    pub fn with_s_2_x_svc_acc_email(mut self, s_2_x_svc_acc_email: bool) -> Self {
+        self.s_2_x_svc_acc_email = Some(s_2_x_svc_acc_email);
+        self
+    }
+    /// Sets `salesforceEventsOnlyPref`.
+    #[must_use]
+    pub fn with_salesforce_events_only_pref(mut self, salesforce_events_only_pref: bool) -> Self {
+        self.salesforce_events_only_pref = Some(salesforce_events_only_pref);
+        self
+    }
+    /// Sets `sensitiveEmailFilter`.
+    #[must_use]
+    pub fn with_sensitive_email_filter(mut self, sensitive_email_filter: bool) -> Self {
+        self.sensitive_email_filter = Some(sensitive_email_filter);
+        self
+    }
+    /// Sets `showEACCalendarPref`.
+    #[must_use]
+    pub fn with_show_eac_calendar_pref(mut self, show_eac_calendar_pref: bool) -> Self {
+        self.show_eac_calendar_pref = Some(show_eac_calendar_pref);
+        self
+    }
+    /// Sets `syncEmailToCoreActivity`.
+    #[must_use]
+    pub fn with_sync_email_to_core_activity(mut self, sync_email_to_core_activity: bool) -> Self {
+        self.sync_email_to_core_activity = Some(sync_email_to_core_activity);
+        self
+    }
+    /// Sets `syncInternalEvents`.
+    #[must_use]
+    pub fn with_sync_internal_events(mut self, sync_internal_events: bool) -> Self {
+        self.sync_internal_events = Some(sync_internal_events);
+        self
+    }
 }
 /// The descriptor of [`EACSettings`].
 pub(crate) static EAC_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -13401,6 +18585,44 @@ pub struct EasyFreemiumSettings {
     )]
     pub enable_pb_simple_experience_enabled: Option<bool>,
 }
+#[cfg(feature = "builders")]
+impl EasyFreemiumSettings {
+    /// Returns a `EasyFreemiumSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enableEasyEmailBuilderPref`.
+    #[must_use]
+    pub fn with_enable_easy_email_builder_pref(
+        mut self,
+        enable_easy_email_builder_pref: bool,
+    ) -> Self {
+        self.enable_easy_email_builder_pref = Some(enable_easy_email_builder_pref);
+        self
+    }
+    /// Sets `enableEmbeddedAiEnabled`.
+    #[must_use]
+    pub fn with_enable_embedded_ai_enabled(mut self, enable_embedded_ai_enabled: bool) -> Self {
+        self.enable_embedded_ai_enabled = Some(enable_embedded_ai_enabled);
+        self
+    }
+    /// Sets `enablePBSimpleExperienceEnabled`.
+    #[must_use]
+    pub fn with_enable_pb_simple_experience_enabled(
+        mut self,
+        enable_pb_simple_experience_enabled: bool,
+    ) -> Self {
+        self.enable_pb_simple_experience_enabled = Some(enable_pb_simple_experience_enabled);
+        self
+    }
+}
 /// The descriptor of [`EasyFreemiumSettings`].
 pub(crate) static EASY_FREEMIUM_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -13489,6 +18711,29 @@ pub struct EasySuitesInvoicingSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_easy_suites_invoicing_pref: Option<bool>,
+}
+#[cfg(feature = "builders")]
+impl EasySuitesInvoicingSettings {
+    /// Returns a `EasySuitesInvoicingSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enableEasySuitesInvoicingPref`.
+    #[must_use]
+    pub fn with_enable_easy_suites_invoicing_pref(
+        mut self,
+        enable_easy_suites_invoicing_pref: bool,
+    ) -> Self {
+        self.enable_easy_suites_invoicing_pref = Some(enable_easy_suites_invoicing_pref);
+        self
+    }
 }
 /// The descriptor of [`EasySuitesInvoicingSettings`].
 pub(crate) static EASY_SUITES_INVOICING_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -13624,6 +18869,26 @@ pub struct EinsteinCopilotSettings {
     )]
     pub enable_einstein_gpt_copilot: Option<bool>,
 }
+#[cfg(feature = "builders")]
+impl EinsteinCopilotSettings {
+    /// Returns a `EinsteinCopilotSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enableEinsteinGptCopilot`.
+    #[must_use]
+    pub fn with_enable_einstein_gpt_copilot(mut self, enable_einstein_gpt_copilot: bool) -> Self {
+        self.enable_einstein_gpt_copilot = Some(enable_einstein_gpt_copilot);
+        self
+    }
+}
 /// The descriptor of [`EinsteinCopilotSettings`].
 pub(crate) static EINSTEIN_COPILOT_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -13690,6 +18955,29 @@ pub struct EinsteinDocumentCaptureSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_einstein_document_reader: Option<bool>,
+}
+#[cfg(feature = "builders")]
+impl EinsteinDocumentCaptureSettings {
+    /// Returns a `EinsteinDocumentCaptureSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enableEinsteinDocumentReader`.
+    #[must_use]
+    pub fn with_enable_einstein_document_reader(
+        mut self,
+        enable_einstein_document_reader: bool,
+    ) -> Self {
+        self.enable_einstein_document_reader = Some(enable_einstein_document_reader);
+        self
+    }
 }
 /// The descriptor of [`EinsteinDocumentCaptureSettings`].
 pub(crate) static EINSTEIN_DOCUMENT_CAPTURE_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -13760,6 +19048,29 @@ pub struct EinsteinGPTSalesEmailsSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_einstein_gpt_sales_emails: Option<bool>,
+}
+#[cfg(feature = "builders")]
+impl EinsteinGPTSalesEmailsSettings {
+    /// Returns a `EinsteinGPTSalesEmailsSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enableEinsteinGPTSalesEmails`.
+    #[must_use]
+    pub fn with_enable_einstein_gpt_sales_emails(
+        mut self,
+        enable_einstein_gpt_sales_emails: bool,
+    ) -> Self {
+        self.enable_einstein_gpt_sales_emails = Some(enable_einstein_gpt_sales_emails);
+        self
+    }
 }
 /// The descriptor of [`EinsteinGPTSalesEmailsSettings`].
 pub(crate) static EINSTEIN_GPT_SALES_EMAILS_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -13984,6 +19295,201 @@ pub struct EmailAdministrationSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub send_text_only_system_emails: Option<bool>,
+}
+#[cfg(feature = "builders")]
+impl EmailAdministrationSettings {
+    /// Returns a `EmailAdministrationSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enableComplianceBcc`.
+    #[must_use]
+    pub fn with_enable_compliance_bcc(mut self, enable_compliance_bcc: bool) -> Self {
+        self.enable_compliance_bcc = Some(enable_compliance_bcc);
+        self
+    }
+    /// Sets `enableEmailConsentManagement`.
+    #[must_use]
+    pub fn with_enable_email_consent_management(
+        mut self,
+        enable_email_consent_management: bool,
+    ) -> Self {
+        self.enable_email_consent_management = Some(enable_email_consent_management);
+        self
+    }
+    /// Sets `enableEmailSenderIdCompliance`.
+    #[must_use]
+    pub fn with_enable_email_sender_id_compliance(
+        mut self,
+        enable_email_sender_id_compliance: bool,
+    ) -> Self {
+        self.enable_email_sender_id_compliance = Some(enable_email_sender_id_compliance);
+        self
+    }
+    /// Sets `enableEmailSpfCompliance`.
+    #[must_use]
+    pub fn with_enable_email_spf_compliance(mut self, enable_email_spf_compliance: bool) -> Self {
+        self.enable_email_spf_compliance = Some(enable_email_spf_compliance);
+        self
+    }
+    /// Sets `enableEmailToSalesforce`.
+    #[must_use]
+    pub fn with_enable_email_to_salesforce(mut self, enable_email_to_salesforce: bool) -> Self {
+        self.enable_email_to_salesforce = Some(enable_email_to_salesforce);
+        self
+    }
+    /// Sets `enableEmailTrackingIPBlocklist`.
+    #[must_use]
+    pub fn with_enable_email_tracking_ip_blocklist(
+        mut self,
+        enable_email_tracking_ip_blocklist: bool,
+    ) -> Self {
+        self.enable_email_tracking_ip_blocklist = Some(enable_email_tracking_ip_blocklist);
+        self
+    }
+    /// Sets `enableEmailWorkflowApproval`.
+    #[must_use]
+    pub fn with_enable_email_workflow_approval(
+        mut self,
+        enable_email_workflow_approval: bool,
+    ) -> Self {
+        self.enable_email_workflow_approval = Some(enable_email_workflow_approval);
+        self
+    }
+    /// Sets `enableEnhancedEmailEnabled`.
+    #[must_use]
+    pub fn with_enable_enhanced_email_enabled(
+        mut self,
+        enable_enhanced_email_enabled: bool,
+    ) -> Self {
+        self.enable_enhanced_email_enabled = Some(enable_enhanced_email_enabled);
+        self
+    }
+    /// Sets `enableHandleBouncedEmails`.
+    #[must_use]
+    pub fn with_enable_handle_bounced_emails(mut self, enable_handle_bounced_emails: bool) -> Self {
+        self.enable_handle_bounced_emails = Some(enable_handle_bounced_emails);
+        self
+    }
+    /// Sets `enableHtmlEmail`.
+    #[must_use]
+    pub fn with_enable_html_email(mut self, enable_html_email: bool) -> Self {
+        self.enable_html_email = Some(enable_html_email);
+        self
+    }
+    /// Sets `enableInternationalEmailAddresses`.
+    #[must_use]
+    pub fn with_enable_international_email_addresses(
+        mut self,
+        enable_international_email_addresses: bool,
+    ) -> Self {
+        self.enable_international_email_addresses = Some(enable_international_email_addresses);
+        self
+    }
+    /// Sets `enableListEmailLogActivities`.
+    #[must_use]
+    pub fn with_enable_list_email_log_activities(
+        mut self,
+        enable_list_email_log_activities: bool,
+    ) -> Self {
+        self.enable_list_email_log_activities = Some(enable_list_email_log_activities);
+        self
+    }
+    /// Sets `enableResendBouncedEmails`.
+    #[must_use]
+    pub fn with_enable_resend_bounced_emails(mut self, enable_resend_bounced_emails: bool) -> Self {
+        self.enable_resend_bounced_emails = Some(enable_resend_bounced_emails);
+        self
+    }
+    /// Sets `enableRestrictTlsToDomains`.
+    #[must_use]
+    pub fn with_enable_restrict_tls_to_domains(
+        mut self,
+        enable_restrict_tls_to_domains: bool,
+    ) -> Self {
+        self.enable_restrict_tls_to_domains = Some(enable_restrict_tls_to_domains);
+        self
+    }
+    /// Sets `enableSendThroughGmailPref`.
+    #[must_use]
+    pub fn with_enable_send_through_gmail_pref(
+        mut self,
+        enable_send_through_gmail_pref: bool,
+    ) -> Self {
+        self.enable_send_through_gmail_pref = Some(enable_send_through_gmail_pref);
+        self
+    }
+    /// Sets `enableSendViaExchangePref`.
+    #[must_use]
+    pub fn with_enable_send_via_exchange_pref(
+        mut self,
+        enable_send_via_exchange_pref: bool,
+    ) -> Self {
+        self.enable_send_via_exchange_pref = Some(enable_send_via_exchange_pref);
+        self
+    }
+    /// Sets `enableSendViaGmailPref`.
+    #[must_use]
+    pub fn with_enable_send_via_gmail_pref(mut self, enable_send_via_gmail_pref: bool) -> Self {
+        self.enable_send_via_gmail_pref = Some(enable_send_via_gmail_pref);
+        self
+    }
+    /// Sets `enableTinyMceSalesEmailEnabled`.
+    #[must_use]
+    pub fn with_enable_tiny_mce_sales_email_enabled(
+        mut self,
+        enable_tiny_mce_sales_email_enabled: bool,
+    ) -> Self {
+        self.enable_tiny_mce_sales_email_enabled = Some(enable_tiny_mce_sales_email_enabled);
+        self
+    }
+    /// Sets `enableUseOrgFootersForExtTrans`.
+    #[must_use]
+    pub fn with_enable_use_org_footers_for_ext_trans(
+        mut self,
+        enable_use_org_footers_for_ext_trans: bool,
+    ) -> Self {
+        self.enable_use_org_footers_for_ext_trans = Some(enable_use_org_footers_for_ext_trans);
+        self
+    }
+    /// Sets `enableVerifyEmailDomainByDkim`.
+    #[must_use]
+    pub fn with_enable_verify_email_domain_by_dkim(
+        mut self,
+        enable_verify_email_domain_by_dkim: bool,
+    ) -> Self {
+        self.enable_verify_email_domain_by_dkim = Some(enable_verify_email_domain_by_dkim);
+        self
+    }
+    /// Sets `sendEmailsEvenWhenAutomationUpdatesSameRecord`.
+    #[must_use]
+    pub fn with_send_emails_even_when_automation_updates_same_record(
+        mut self,
+        send_emails_even_when_automation_updates_same_record: bool,
+    ) -> Self {
+        self.send_emails_even_when_automation_updates_same_record =
+            Some(send_emails_even_when_automation_updates_same_record);
+        self
+    }
+    /// Sets `sendMassEmailNotification`.
+    #[must_use]
+    pub fn with_send_mass_email_notification(mut self, send_mass_email_notification: bool) -> Self {
+        self.send_mass_email_notification = Some(send_mass_email_notification);
+        self
+    }
+    /// Sets `sendTextOnlySystemEmails`.
+    #[must_use]
+    pub fn with_send_text_only_system_emails(mut self, send_text_only_system_emails: bool) -> Self {
+        self.send_text_only_system_emails = Some(send_text_only_system_emails);
+        self
+    }
 }
 /// The descriptor of [`EmailAdministrationSettings`].
 pub(crate) static EMAIL_ADMINISTRATION_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -14297,6 +19803,29 @@ pub struct EmailAuthorizationSettings {
     )]
     pub enable_substitute_from_address: Option<bool>,
 }
+#[cfg(feature = "builders")]
+impl EmailAuthorizationSettings {
+    /// Returns a `EmailAuthorizationSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enableSubstituteFromAddress`.
+    #[must_use]
+    pub fn with_enable_substitute_from_address(
+        mut self,
+        enable_substitute_from_address: bool,
+    ) -> Self {
+        self.enable_substitute_from_address = Some(enable_substitute_from_address);
+        self
+    }
+}
 /// The descriptor of [`EmailAuthorizationSettings`].
 pub(crate) static EMAIL_AUTHORIZATION_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -14485,6 +20014,164 @@ pub struct EmailIntegrationSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub should_use_trusted_domains_list: Option<bool>,
+}
+#[cfg(feature = "builders")]
+impl EmailIntegrationSettings {
+    /// Returns a `EmailIntegrationSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `doesEmailLogAsEmailMessageInOutlook`.
+    #[must_use]
+    pub fn with_does_email_log_as_email_message_in_outlook(
+        mut self,
+        does_email_log_as_email_message_in_outlook: bool,
+    ) -> Self {
+        self.does_email_log_as_email_message_in_outlook =
+            Some(does_email_log_as_email_message_in_outlook);
+        self
+    }
+    /// Sets `doesGmailStayConnectedToSalesforce`.
+    #[must_use]
+    pub fn with_does_gmail_stay_connected_to_salesforce(
+        mut self,
+        does_gmail_stay_connected_to_salesforce: bool,
+    ) -> Self {
+        self.does_gmail_stay_connected_to_salesforce =
+            Some(does_gmail_stay_connected_to_salesforce);
+        self
+    }
+    /// Sets `enableContactAndEventSync`.
+    #[must_use]
+    pub fn with_enable_contact_and_event_sync(
+        mut self,
+        enable_contact_and_event_sync: bool,
+    ) -> Self {
+        self.enable_contact_and_event_sync = Some(enable_contact_and_event_sync);
+        self
+    }
+    /// Sets `enableContextualEverywhere`.
+    #[must_use]
+    pub fn with_enable_contextual_everywhere(mut self, enable_contextual_everywhere: bool) -> Self {
+        self.enable_contextual_everywhere = Some(enable_contextual_everywhere);
+        self
+    }
+    /// Sets `enableEmailTrackingInMobile`.
+    #[must_use]
+    pub fn with_enable_email_tracking_in_mobile(
+        mut self,
+        enable_email_tracking_in_mobile: bool,
+    ) -> Self {
+        self.enable_email_tracking_in_mobile = Some(enable_email_tracking_in_mobile);
+        self
+    }
+    /// Sets `enableEngageForOutlook`.
+    #[must_use]
+    pub fn with_enable_engage_for_outlook(mut self, enable_engage_for_outlook: bool) -> Self {
+        self.enable_engage_for_outlook = Some(enable_engage_for_outlook);
+        self
+    }
+    /// Sets `enableExtensionHostUnrestricted`.
+    #[must_use]
+    pub fn with_enable_extension_host_unrestricted(
+        mut self,
+        enable_extension_host_unrestricted: bool,
+    ) -> Self {
+        self.enable_extension_host_unrestricted = Some(enable_extension_host_unrestricted);
+        self
+    }
+    /// Sets `enableGmailIntegration`.
+    #[must_use]
+    pub fn with_enable_gmail_integration(mut self, enable_gmail_integration: bool) -> Self {
+        self.enable_gmail_integration = Some(enable_gmail_integration);
+        self
+    }
+    /// Sets `enableInboxInternalEmailTracking`.
+    #[must_use]
+    pub fn with_enable_inbox_internal_email_tracking(
+        mut self,
+        enable_inbox_internal_email_tracking: bool,
+    ) -> Self {
+        self.enable_inbox_internal_email_tracking = Some(enable_inbox_internal_email_tracking);
+        self
+    }
+    /// Sets `enableInboxMobileIntune`.
+    #[must_use]
+    pub fn with_enable_inbox_mobile_intune(mut self, enable_inbox_mobile_intune: bool) -> Self {
+        self.enable_inbox_mobile_intune = Some(enable_inbox_mobile_intune);
+        self
+    }
+    /// Sets `enableInboxUseGraphApi`.
+    #[must_use]
+    pub fn with_enable_inbox_use_graph_api(mut self, enable_inbox_use_graph_api: bool) -> Self {
+        self.enable_inbox_use_graph_api = Some(enable_inbox_use_graph_api);
+        self
+    }
+    /// Sets `enableOutlookIntegration`.
+    #[must_use]
+    pub fn with_enable_outlook_integration(mut self, enable_outlook_integration: bool) -> Self {
+        self.enable_outlook_integration = Some(enable_outlook_integration);
+        self
+    }
+    /// Sets `enableOutlookMobileIntegration`.
+    #[must_use]
+    pub fn with_enable_outlook_mobile_integration(
+        mut self,
+        enable_outlook_mobile_integration: bool,
+    ) -> Self {
+        self.enable_outlook_mobile_integration = Some(enable_outlook_mobile_integration);
+        self
+    }
+    /// Sets `enableProductivityFeatures`.
+    #[must_use]
+    pub fn with_enable_productivity_features(mut self, enable_productivity_features: bool) -> Self {
+        self.enable_productivity_features = Some(enable_productivity_features);
+        self
+    }
+    /// Sets `enableSupplementalContactInfoInMobile`.
+    #[must_use]
+    pub fn with_enable_supplemental_contact_info_in_mobile(
+        mut self,
+        enable_supplemental_contact_info_in_mobile: bool,
+    ) -> Self {
+        self.enable_supplemental_contact_info_in_mobile =
+            Some(enable_supplemental_contact_info_in_mobile);
+        self
+    }
+    /// Sets `isLayoutCustomizationAllowed`.
+    #[must_use]
+    pub fn with_is_layout_customization_allowed(
+        mut self,
+        is_layout_customization_allowed: bool,
+    ) -> Self {
+        self.is_layout_customization_allowed = Some(is_layout_customization_allowed);
+        self
+    }
+    /// Sets `orgIsSyncingEventsOutbound`.
+    #[must_use]
+    pub fn with_org_is_syncing_events_outbound(
+        mut self,
+        org_is_syncing_events_outbound: bool,
+    ) -> Self {
+        self.org_is_syncing_events_outbound = Some(org_is_syncing_events_outbound);
+        self
+    }
+    /// Sets `shouldUseTrustedDomainsList`.
+    #[must_use]
+    pub fn with_should_use_trusted_domains_list(
+        mut self,
+        should_use_trusted_domains_list: bool,
+    ) -> Self {
+        self.should_use_trusted_domains_list = Some(should_use_trusted_domains_list);
+        self
+    }
 }
 /// The descriptor of [`EmailIntegrationSettings`].
 pub(crate) static EMAIL_INTEGRATION_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -14743,6 +20430,29 @@ pub struct EmailTemplateSettings {
     )]
     pub enable_template_enhanced_folder_pref: Option<bool>,
 }
+#[cfg(feature = "builders")]
+impl EmailTemplateSettings {
+    /// Returns a `EmailTemplateSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enableTemplateEnhancedFolderPref`.
+    #[must_use]
+    pub fn with_enable_template_enhanced_folder_pref(
+        mut self,
+        enable_template_enhanced_folder_pref: bool,
+    ) -> Self {
+        self.enable_template_enhanced_folder_pref = Some(enable_template_enhanced_folder_pref);
+        self
+    }
+}
 /// The descriptor of [`EmailTemplateSettings`].
 pub(crate) static EMAIL_TEMPLATE_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -14975,6 +20685,128 @@ pub struct EmailToCaseRoutingAddress {
         skip_serializing_if = "Option::is_none"
     )]
     pub task_status: Option<String>,
+}
+#[cfg(feature = "builders")]
+impl EmailToCaseRoutingAddress {
+    /// Returns a `EmailToCaseRoutingAddress` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `addressType`.
+    #[must_use]
+    pub fn with_address_type(mut self, address_type: EmailToCaseRoutingAddressType) -> Self {
+        self.address_type = Some(address_type);
+        self
+    }
+    /// Sets `authorizedSenders`.
+    #[must_use]
+    pub fn with_authorized_senders(mut self, authorized_senders: impl Into<String>) -> Self {
+        self.authorized_senders = Some(authorized_senders.into());
+        self
+    }
+    /// Sets `botEmailDefinition`.
+    #[must_use]
+    pub fn with_bot_email_definition(mut self, bot_email_definition: impl Into<String>) -> Self {
+        self.bot_email_definition = Some(bot_email_definition.into());
+        self
+    }
+    /// Sets `caseOrigin`.
+    #[must_use]
+    pub fn with_case_origin(mut self, case_origin: impl Into<String>) -> Self {
+        self.case_origin = Some(case_origin.into());
+        self
+    }
+    /// Sets `caseOwner`.
+    #[must_use]
+    pub fn with_case_owner(mut self, case_owner: impl Into<String>) -> Self {
+        self.case_owner = Some(case_owner.into());
+        self
+    }
+    /// Sets `caseOwnerType`.
+    #[must_use]
+    pub fn with_case_owner_type(mut self, case_owner_type: impl Into<String>) -> Self {
+        self.case_owner_type = Some(case_owner_type.into());
+        self
+    }
+    /// Sets `casePriority`.
+    #[must_use]
+    pub fn with_case_priority(mut self, case_priority: impl Into<String>) -> Self {
+        self.case_priority = Some(case_priority.into());
+        self
+    }
+    /// Sets `createTask`.
+    #[must_use]
+    pub fn with_create_task(mut self, create_task: bool) -> Self {
+        self.create_task = Some(create_task);
+        self
+    }
+    /// Sets `emailAddress`.
+    #[must_use]
+    pub fn with_email_address(mut self, email_address: impl Into<String>) -> Self {
+        self.email_address = Some(email_address.into());
+        self
+    }
+    /// Sets `emailServicesAddress`.
+    #[must_use]
+    pub fn with_email_services_address(
+        mut self,
+        email_services_address: impl Into<String>,
+    ) -> Self {
+        self.email_services_address = Some(email_services_address.into());
+        self
+    }
+    /// Sets `fallbackQueue`.
+    #[must_use]
+    pub fn with_fallback_queue(mut self, fallback_queue: impl Into<String>) -> Self {
+        self.fallback_queue = Some(fallback_queue.into());
+        self
+    }
+    /// Sets `isPermsetControlled`.
+    #[must_use]
+    pub fn with_is_permset_controlled(mut self, is_permset_controlled: bool) -> Self {
+        self.is_permset_controlled = Some(is_permset_controlled);
+        self
+    }
+    /// Sets `isVerified`.
+    #[must_use]
+    pub fn with_is_verified(mut self, is_verified: bool) -> Self {
+        self.is_verified = Some(is_verified);
+        self
+    }
+    /// Sets `newEntityRecordType`.
+    #[must_use]
+    pub fn with_new_entity_record_type(
+        mut self,
+        new_entity_record_type: impl Into<String>,
+    ) -> Self {
+        self.new_entity_record_type = Some(new_entity_record_type.into());
+        self
+    }
+    /// Sets `routingFlow`.
+    #[must_use]
+    pub fn with_routing_flow(mut self, routing_flow: impl Into<String>) -> Self {
+        self.routing_flow = Some(routing_flow.into());
+        self
+    }
+    /// Sets `routingName`.
+    #[must_use]
+    pub fn with_routing_name(mut self, routing_name: impl Into<String>) -> Self {
+        self.routing_name = Some(routing_name.into());
+        self
+    }
+    /// Sets `saveEmailHeaders`.
+    #[must_use]
+    pub fn with_save_email_headers(mut self, save_email_headers: bool) -> Self {
+        self.save_email_headers = Some(save_email_headers);
+        self
+    }
+    /// Sets `taskStatus`.
+    #[must_use]
+    pub fn with_task_status(mut self, task_status: impl Into<String>) -> Self {
+        self.task_status = Some(task_status.into());
+        self
+    }
 }
 /// The descriptor of [`EmailToCaseRoutingAddress`].
 pub(crate) static EMAIL_TO_CASE_ROUTING_ADDRESS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -15429,6 +21261,191 @@ pub struct EmailToCaseSettings {
     )]
     pub use_email_headers_for_threading: Option<bool>,
 }
+#[cfg(feature = "builders")]
+impl EmailToCaseSettings {
+    /// Returns a `EmailToCaseSettings` with every field absent or empty.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `enableE2CAdvancedSecurity`.
+    #[must_use]
+    pub fn with_enable_e_2_c_advanced_security(
+        mut self,
+        enable_e_2_c_advanced_security: bool,
+    ) -> Self {
+        self.enable_e_2_c_advanced_security = Some(enable_e_2_c_advanced_security);
+        self
+    }
+    /// Sets `enableE2CAttachmentAsFile`.
+    #[must_use]
+    pub fn with_enable_e_2_c_attachment_as_file(
+        mut self,
+        enable_e_2_c_attachment_as_file: bool,
+    ) -> Self {
+        self.enable_e_2_c_attachment_as_file = Some(enable_e_2_c_attachment_as_file);
+        self
+    }
+    /// Sets `enableE2CDeduplicateAttachments`.
+    #[must_use]
+    pub fn with_enable_e_2_c_deduplicate_attachments(
+        mut self,
+        enable_e_2_c_deduplicate_attachments: bool,
+    ) -> Self {
+        self.enable_e_2_c_deduplicate_attachments = Some(enable_e_2_c_deduplicate_attachments);
+        self
+    }
+    /// Sets `enableE2CExternalServer`.
+    #[must_use]
+    pub fn with_enable_e_2_c_external_server(mut self, enable_e_2_c_external_server: bool) -> Self {
+        self.enable_e_2_c_external_server = Some(enable_e_2_c_external_server);
+        self
+    }
+    /// Sets `enableE2CSourceTracking`.
+    #[must_use]
+    pub fn with_enable_e_2_c_source_tracking(mut self, enable_e_2_c_source_tracking: bool) -> Self {
+        self.enable_e_2_c_source_tracking = Some(enable_e_2_c_source_tracking);
+        self
+    }
+    /// Sets `enableEmailToCase`.
+    #[must_use]
+    pub fn with_enable_email_to_case(mut self, enable_email_to_case: bool) -> Self {
+        self.enable_email_to_case = Some(enable_email_to_case);
+        self
+    }
+    /// Sets `enableHtmlEmail`.
+    #[must_use]
+    pub fn with_enable_html_email(mut self, enable_html_email: bool) -> Self {
+        self.enable_html_email = Some(enable_html_email);
+        self
+    }
+    /// Sets `enableNewToReadTriggers`.
+    #[must_use]
+    pub fn with_enable_new_to_read_triggers(mut self, enable_new_to_read_triggers: bool) -> Self {
+        self.enable_new_to_read_triggers = Some(enable_new_to_read_triggers);
+        self
+    }
+    /// Sets `enableOnDemandEmailToCase`.
+    #[must_use]
+    pub fn with_enable_on_demand_email_to_case(
+        mut self,
+        enable_on_demand_email_to_case: bool,
+    ) -> Self {
+        self.enable_on_demand_email_to_case = Some(enable_on_demand_email_to_case);
+        self
+    }
+    /// Sets `enableThreadIDInBody`.
+    #[must_use]
+    pub fn with_enable_thread_id_in_body(mut self, enable_thread_id_in_body: bool) -> Self {
+        self.enable_thread_id_in_body = Some(enable_thread_id_in_body);
+        self
+    }
+    /// Sets `enableThreadIDInSubject`.
+    #[must_use]
+    pub fn with_enable_thread_id_in_subject(mut self, enable_thread_id_in_subject: bool) -> Self {
+        self.enable_thread_id_in_subject = Some(enable_thread_id_in_subject);
+        self
+    }
+    /// Sets `enableThreadTokenInBody`.
+    #[must_use]
+    pub fn with_enable_thread_token_in_body(mut self, enable_thread_token_in_body: bool) -> Self {
+        self.enable_thread_token_in_body = Some(enable_thread_token_in_body);
+        self
+    }
+    /// Sets `enableThreadTokenInSubject`.
+    #[must_use]
+    pub fn with_enable_thread_token_in_subject(
+        mut self,
+        enable_thread_token_in_subject: bool,
+    ) -> Self {
+        self.enable_thread_token_in_subject = Some(enable_thread_token_in_subject);
+        self
+    }
+    /// Sets `movingEmailEnabled`.
+    #[must_use]
+    pub fn with_moving_email_enabled(mut self, moving_email_enabled: bool) -> Self {
+        self.moving_email_enabled = Some(moving_email_enabled);
+        self
+    }
+    /// Sets `notifyOwnerOnNewCaseEmail`.
+    #[must_use]
+    pub fn with_notify_owner_on_new_case_email(
+        mut self,
+        notify_owner_on_new_case_email: bool,
+    ) -> Self {
+        self.notify_owner_on_new_case_email = Some(notify_owner_on_new_case_email);
+        self
+    }
+    /// Sets `notifySenderE2CError`.
+    #[must_use]
+    pub fn with_notify_sender_e_2_c_error(mut self, notify_sender_e_2_c_error: bool) -> Self {
+        self.notify_sender_e_2_c_error = Some(notify_sender_e_2_c_error);
+        self
+    }
+    /// Sets `overEmailLimitAction`.
+    #[must_use]
+    pub fn with_over_email_limit_action(
+        mut self,
+        over_email_limit_action: EmailToCaseOnFailureActionType,
+    ) -> Self {
+        self.over_email_limit_action = Some(over_email_limit_action);
+        self
+    }
+    /// Sets `preQuoteSignature`.
+    #[must_use]
+    pub fn with_pre_quote_signature(mut self, pre_quote_signature: bool) -> Self {
+        self.pre_quote_signature = Some(pre_quote_signature);
+        self
+    }
+    /// Sets `replyWithNewContentOnly`.
+    #[must_use]
+    pub fn with_reply_with_new_content_only(mut self, reply_with_new_content_only: bool) -> Self {
+        self.reply_with_new_content_only = Some(reply_with_new_content_only);
+        self
+    }
+    /// Adds to `routingAddresses`.
+    #[must_use]
+    pub fn with_routing_addresses(
+        mut self,
+        routing_addresses: impl IntoIterator<Item = EmailToCaseRoutingAddress>,
+    ) -> Self {
+        self.routing_addresses.extend(routing_addresses);
+        self
+    }
+    /// Sets `showServiceEmailOpenPrompt`.
+    #[must_use]
+    pub fn with_show_service_email_open_prompt(
+        mut self,
+        show_service_email_open_prompt: bool,
+    ) -> Self {
+        self.show_service_email_open_prompt = Some(show_service_email_open_prompt);
+        self
+    }
+    /// Sets `showWordCountInComposer`.
+    #[must_use]
+    pub fn with_show_word_count_in_composer(mut self, show_word_count_in_composer: bool) -> Self {
+        self.show_word_count_in_composer = Some(show_word_count_in_composer);
+        self
+    }
+    /// Sets `unauthorizedSenderAction`.
+    #[must_use]
+    pub fn with_unauthorized_sender_action(
+        mut self,
+        unauthorized_sender_action: EmailToCaseOnFailureActionType,
+    ) -> Self {
+        self.unauthorized_sender_action = Some(unauthorized_sender_action);
+        self
+    }
+    /// Sets `useEmailHeadersForThreading`.
+    #[must_use]
+    pub fn with_use_email_headers_for_threading(
+        mut self,
+        use_email_headers_for_threading: bool,
+    ) -> Self {
+        self.use_email_headers_for_threading = Some(use_email_headers_for_threading);
+        self
+    }
+}
 /// The descriptor of [`EmailToCaseSettings`].
 pub(crate) static EMAIL_TO_CASE_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -15868,6 +21885,129 @@ pub struct EmbeddedServiceMenuItem {
     )]
     pub should_open_url_in_same_tab: Option<bool>,
 }
+#[cfg(feature = "builders")]
+impl EmbeddedServiceMenuItem {
+    /// Returns a `EmbeddedServiceMenuItem` with the given fields set, each required `bool` `false` and every other field absent or empty.
+    #[must_use]
+    pub fn new(item_name: impl Into<String>) -> Self {
+        Self {
+            channel: None,
+            channel_type: None,
+            custom_url: None,
+            display_order: None,
+            embedded_service_custom_labels: Vec::new(),
+            icon_url: None,
+            is_displayed_on_page_load: false,
+            item_name: item_name.into(),
+            os_options_hide_in_ios: None,
+            os_options_hide_in_linux_os: None,
+            os_options_hide_in_mac_os: None,
+            os_options_hide_in_other_os: None,
+            os_options_hide_in_windows_os: None,
+            phone_number: None,
+            should_open_url_in_same_tab: None,
+        }
+    }
+    /// Sets `channel`.
+    #[must_use]
+    pub fn with_channel(mut self, channel: impl Into<String>) -> Self {
+        self.channel = Some(channel.into());
+        self
+    }
+    /// Sets `channelType`.
+    #[must_use]
+    pub fn with_channel_type(mut self, channel_type: EmbeddedServiceChannelType) -> Self {
+        self.channel_type = Some(channel_type);
+        self
+    }
+    /// Sets `customUrl`.
+    #[must_use]
+    pub fn with_custom_url(mut self, custom_url: impl Into<String>) -> Self {
+        self.custom_url = Some(custom_url.into());
+        self
+    }
+    /// Sets `displayOrder`.
+    #[must_use]
+    pub fn with_display_order(mut self, display_order: i32) -> Self {
+        self.display_order = Some(display_order);
+        self
+    }
+    /// Adds to `embeddedServiceCustomLabels`.
+    #[must_use]
+    pub fn with_embedded_service_custom_labels(
+        mut self,
+        embedded_service_custom_labels: impl IntoIterator<
+            Item = crate::common::EmbeddedServiceCustomLabel,
+        >,
+    ) -> Self {
+        self.embedded_service_custom_labels
+            .extend(embedded_service_custom_labels);
+        self
+    }
+    /// Sets `iconUrl`.
+    #[must_use]
+    pub fn with_icon_url(mut self, icon_url: impl Into<String>) -> Self {
+        self.icon_url = Some(icon_url.into());
+        self
+    }
+    /// Sets `isDisplayedOnPageLoad`.
+    #[must_use]
+    pub fn with_is_displayed_on_page_load(mut self, is_displayed_on_page_load: bool) -> Self {
+        self.is_displayed_on_page_load = is_displayed_on_page_load;
+        self
+    }
+    /// Sets `itemName`.
+    #[must_use]
+    pub fn with_item_name(mut self, item_name: impl Into<String>) -> Self {
+        self.item_name = item_name.into();
+        self
+    }
+    /// Sets `osOptionsHideInIOS`.
+    #[must_use]
+    pub fn with_os_options_hide_in_ios(mut self, os_options_hide_in_ios: bool) -> Self {
+        self.os_options_hide_in_ios = Some(os_options_hide_in_ios);
+        self
+    }
+    /// Sets `osOptionsHideInLinuxOS`.
+    #[must_use]
+    pub fn with_os_options_hide_in_linux_os(mut self, os_options_hide_in_linux_os: bool) -> Self {
+        self.os_options_hide_in_linux_os = Some(os_options_hide_in_linux_os);
+        self
+    }
+    /// Sets `osOptionsHideInMacOS`.
+    #[must_use]
+    pub fn with_os_options_hide_in_mac_os(mut self, os_options_hide_in_mac_os: bool) -> Self {
+        self.os_options_hide_in_mac_os = Some(os_options_hide_in_mac_os);
+        self
+    }
+    /// Sets `osOptionsHideInOtherOS`.
+    #[must_use]
+    pub fn with_os_options_hide_in_other_os(mut self, os_options_hide_in_other_os: bool) -> Self {
+        self.os_options_hide_in_other_os = Some(os_options_hide_in_other_os);
+        self
+    }
+    /// Sets `osOptionsHideInWindowsOS`.
+    #[must_use]
+    pub fn with_os_options_hide_in_windows_os(
+        mut self,
+        os_options_hide_in_windows_os: bool,
+    ) -> Self {
+        self.os_options_hide_in_windows_os = Some(os_options_hide_in_windows_os);
+        self
+    }
+    /// Sets `phoneNumber`.
+    #[must_use]
+    pub fn with_phone_number(mut self, phone_number: impl Into<String>) -> Self {
+        self.phone_number = Some(phone_number.into());
+        self
+    }
+    /// Sets `shouldOpenUrlInSameTab`.
+    #[must_use]
+    pub fn with_should_open_url_in_same_tab(mut self, should_open_url_in_same_tab: bool) -> Self {
+        self.should_open_url_in_same_tab = Some(should_open_url_in_same_tab);
+        self
+    }
+}
 /// The descriptor of [`EmbeddedServiceMenuItem`].
 pub(crate) static EMBEDDED_SERVICE_MENU_ITEM_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -16082,6 +22222,78 @@ pub struct EmbeddedServiceMenuSettings {
     #[serde(rename = "site", default, skip_serializing_if = "Option::is_none")]
     pub site: Option<String>,
 }
+#[cfg(feature = "builders")]
+impl EmbeddedServiceMenuSettings {
+    /// Returns a `EmbeddedServiceMenuSettings` with every field absent or empty.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `branding`.
+    #[must_use]
+    pub fn with_branding(mut self, branding: impl Into<String>) -> Self {
+        self.branding = Some(branding.into());
+        self
+    }
+    /// Adds to `embeddedServiceCustomLabels`.
+    #[must_use]
+    pub fn with_embedded_service_custom_labels(
+        mut self,
+        embedded_service_custom_labels: impl IntoIterator<
+            Item = crate::common::EmbeddedServiceCustomLabel,
+        >,
+    ) -> Self {
+        self.embedded_service_custom_labels
+            .extend(embedded_service_custom_labels);
+        self
+    }
+    /// Adds to `embeddedServiceCustomizations`.
+    #[must_use]
+    pub fn with_embedded_service_customizations(
+        mut self,
+        embedded_service_customizations: impl IntoIterator<
+            Item = crate::common::EmbeddedServiceCustomization,
+        >,
+    ) -> Self {
+        self.embedded_service_customizations
+            .extend(embedded_service_customizations);
+        self
+    }
+    /// Adds to `embeddedServiceMenuItems`.
+    #[must_use]
+    pub fn with_embedded_service_menu_items(
+        mut self,
+        embedded_service_menu_items: impl IntoIterator<Item = EmbeddedServiceMenuItem>,
+    ) -> Self {
+        self.embedded_service_menu_items
+            .extend(embedded_service_menu_items);
+        self
+    }
+    /// Sets `isEnabled`.
+    #[must_use]
+    pub fn with_is_enabled(mut self, is_enabled: bool) -> Self {
+        self.is_enabled = Some(is_enabled);
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = Some(master_label.into());
+        self
+    }
+    /// Sets `site`.
+    #[must_use]
+    pub fn with_site(mut self, site: impl Into<String>) -> Self {
+        self.site = Some(site.into());
+        self
+    }
+}
 /// The descriptor of [`EmbeddedServiceMenuSettings`].
 pub(crate) static EMBEDDED_SERVICE_MENU_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -16217,6 +22429,38 @@ pub struct EmployeeFieldAccessSettings {
     )]
     pub enable_employee_field_masking: Option<bool>,
 }
+#[cfg(feature = "builders")]
+impl EmployeeFieldAccessSettings {
+    /// Returns a `EmployeeFieldAccessSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enableEmployeeFieldMaskDefaults`.
+    #[must_use]
+    pub fn with_enable_employee_field_mask_defaults(
+        mut self,
+        enable_employee_field_mask_defaults: bool,
+    ) -> Self {
+        self.enable_employee_field_mask_defaults = Some(enable_employee_field_mask_defaults);
+        self
+    }
+    /// Sets `enableEmployeeFieldMasking`.
+    #[must_use]
+    pub fn with_enable_employee_field_masking(
+        mut self,
+        enable_employee_field_masking: bool,
+    ) -> Self {
+        self.enable_employee_field_masking = Some(enable_employee_field_masking);
+        self
+    }
+}
 /// The descriptor of [`EmployeeFieldAccessSettings`].
 pub(crate) static EMPLOYEE_FIELD_ACCESS_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -16320,6 +22564,62 @@ pub struct EmployeeUserSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub username_suffix: Option<String>,
+}
+#[cfg(feature = "builders")]
+impl EmployeeUserSettings {
+    /// Returns a `EmployeeUserSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `emailEncoding`.
+    #[must_use]
+    pub fn with_email_encoding(mut self, email_encoding: impl Into<String>) -> Self {
+        self.email_encoding = Some(email_encoding.into());
+        self
+    }
+    /// Sets `enableEmployeeAutoCreateUser`.
+    #[must_use]
+    pub fn with_enable_employee_auto_create_user(
+        mut self,
+        enable_employee_auto_create_user: bool,
+    ) -> Self {
+        self.enable_employee_auto_create_user = Some(enable_employee_auto_create_user);
+        self
+    }
+    /// Sets `enableEmployeeIsSourceOfTruth`.
+    #[must_use]
+    pub fn with_enable_employee_is_source_of_truth(
+        mut self,
+        enable_employee_is_source_of_truth: bool,
+    ) -> Self {
+        self.enable_employee_is_source_of_truth = Some(enable_employee_is_source_of_truth);
+        self
+    }
+    /// Sets `permset`.
+    #[must_use]
+    pub fn with_permset(mut self, permset: impl Into<String>) -> Self {
+        self.permset = Some(permset.into());
+        self
+    }
+    /// Sets `profile`.
+    #[must_use]
+    pub fn with_profile(mut self, profile: impl Into<String>) -> Self {
+        self.profile = Some(profile.into());
+        self
+    }
+    /// Sets `usernameSuffix`.
+    #[must_use]
+    pub fn with_username_suffix(mut self, username_suffix: impl Into<String>) -> Self {
+        self.username_suffix = Some(username_suffix.into());
+        self
+    }
 }
 /// The descriptor of [`EmployeeUserSettings`].
 pub(crate) static EMPLOYEE_USER_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -16495,6 +22795,77 @@ pub struct EncryptionKeySettings {
     )]
     pub enable_replay_detection: Option<bool>,
 }
+#[cfg(feature = "builders")]
+impl EncryptionKeySettings {
+    /// Returns a `EncryptionKeySettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `canEncryptTransactionalDatabase`.
+    #[must_use]
+    pub fn with_can_encrypt_transactional_database(
+        mut self,
+        can_encrypt_transactional_database: bool,
+    ) -> Self {
+        self.can_encrypt_transactional_database = Some(can_encrypt_transactional_database);
+        self
+    }
+    /// Sets `canExternalKeyManagement`.
+    #[must_use]
+    pub fn with_can_external_key_management(mut self, can_external_key_management: bool) -> Self {
+        self.can_external_key_management = Some(can_external_key_management);
+        self
+    }
+    /// Sets `canManageArchiveKeys`.
+    #[must_use]
+    pub fn with_can_manage_archive_keys(mut self, can_manage_archive_keys: bool) -> Self {
+        self.can_manage_archive_keys = Some(can_manage_archive_keys);
+        self
+    }
+    /// Sets `canManageBackupAndRecoverKeys`.
+    #[must_use]
+    pub fn with_can_manage_backup_and_recover_keys(
+        mut self,
+        can_manage_backup_and_recover_keys: bool,
+    ) -> Self {
+        self.can_manage_backup_and_recover_keys = Some(can_manage_backup_and_recover_keys);
+        self
+    }
+    /// Sets `canManageDataCloudKeys`.
+    #[must_use]
+    pub fn with_can_manage_data_cloud_keys(mut self, can_manage_data_cloud_keys: bool) -> Self {
+        self.can_manage_data_cloud_keys = Some(can_manage_data_cloud_keys);
+        self
+    }
+    /// Sets `canOptOutOfDerivationWithBYOK`.
+    #[must_use]
+    pub fn with_can_opt_out_of_derivation_with_byok(
+        mut self,
+        can_opt_out_of_derivation_with_byok: bool,
+    ) -> Self {
+        self.can_opt_out_of_derivation_with_byok = Some(can_opt_out_of_derivation_with_byok);
+        self
+    }
+    /// Sets `enableCacheOnlyKeys`.
+    #[must_use]
+    pub fn with_enable_cache_only_keys(mut self, enable_cache_only_keys: bool) -> Self {
+        self.enable_cache_only_keys = Some(enable_cache_only_keys);
+        self
+    }
+    /// Sets `enableReplayDetection`.
+    #[must_use]
+    pub fn with_enable_replay_detection(mut self, enable_replay_detection: bool) -> Self {
+        self.enable_replay_detection = Some(enable_replay_detection);
+        self
+    }
+}
 /// The descriptor of [`EncryptionKeySettings`].
 pub(crate) static ENCRYPTION_KEY_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -16649,6 +23020,35 @@ pub struct EnhancedNotesSettings {
     )]
     pub enable_tasks_on_enhanced_notes: Option<bool>,
 }
+#[cfg(feature = "builders")]
+impl EnhancedNotesSettings {
+    /// Returns a `EnhancedNotesSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enableEnhancedNotes`.
+    #[must_use]
+    pub fn with_enable_enhanced_notes(mut self, enable_enhanced_notes: bool) -> Self {
+        self.enable_enhanced_notes = Some(enable_enhanced_notes);
+        self
+    }
+    /// Sets `enableTasksOnEnhancedNotes`.
+    #[must_use]
+    pub fn with_enable_tasks_on_enhanced_notes(
+        mut self,
+        enable_tasks_on_enhanced_notes: bool,
+    ) -> Self {
+        self.enable_tasks_on_enhanced_notes = Some(enable_tasks_on_enhanced_notes);
+        self
+    }
+}
 /// The descriptor of [`EnhancedNotesSettings`].
 pub(crate) static ENHANCED_NOTES_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -16730,6 +23130,26 @@ pub struct EnhancedServiceWFMSettings {
     )]
     pub enable_enhanced_service_wfm: Option<bool>,
 }
+#[cfg(feature = "builders")]
+impl EnhancedServiceWFMSettings {
+    /// Returns a `EnhancedServiceWFMSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enableEnhancedServiceWFM`.
+    #[must_use]
+    pub fn with_enable_enhanced_service_wfm(mut self, enable_enhanced_service_wfm: bool) -> Self {
+        self.enable_enhanced_service_wfm = Some(enable_enhanced_service_wfm);
+        self
+    }
+}
 /// The descriptor of [`EnhancedServiceWFMSettings`].
 pub(crate) static ENHANCED_SERVICE_WFM_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -16803,6 +23223,39 @@ pub struct EnterpriseApiSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_open_api_spec_gen_beta: Option<bool>,
+}
+#[cfg(feature = "builders")]
+impl EnterpriseApiSettings {
+    /// Returns a `EnterpriseApiSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enableBlockDeprecatedApiVersions31to40`.
+    #[must_use]
+    pub fn with_enable_block_deprecated_api_versions_31_to_40(
+        mut self,
+        enable_block_deprecated_api_versions_31_to_40: bool,
+    ) -> Self {
+        self.enable_block_deprecated_api_versions_31_to_40 =
+            Some(enable_block_deprecated_api_versions_31_to_40);
+        self
+    }
+    /// Sets `enableOpenApiSpecGenBeta`.
+    #[must_use]
+    pub fn with_enable_open_api_spec_gen_beta(
+        mut self,
+        enable_open_api_spec_gen_beta: bool,
+    ) -> Self {
+        self.enable_open_api_spec_gen_beta = Some(enable_open_api_spec_gen_beta);
+        self
+    }
 }
 /// The descriptor of [`EnterpriseApiSettings`].
 pub(crate) static ENTERPRISE_API_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -17000,6 +23453,182 @@ pub struct EntitlementSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub ignore_milestone_business_hours: Option<bool>,
+}
+#[cfg(feature = "builders")]
+impl EntitlementSettings {
+    /// Returns a `EntitlementSettings` with each required `bool` `false` and every other field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `assetLookupLimitedToActiveEntitlementsOnAccount`.
+    #[must_use]
+    pub fn with_asset_lookup_limited_to_active_entitlements_on_account(
+        mut self,
+        asset_lookup_limited_to_active_entitlements_on_account: bool,
+    ) -> Self {
+        self.asset_lookup_limited_to_active_entitlements_on_account =
+            Some(asset_lookup_limited_to_active_entitlements_on_account);
+        self
+    }
+    /// Sets `assetLookupLimitedToActiveEntitlementsOnContact`.
+    #[must_use]
+    pub fn with_asset_lookup_limited_to_active_entitlements_on_contact(
+        mut self,
+        asset_lookup_limited_to_active_entitlements_on_contact: bool,
+    ) -> Self {
+        self.asset_lookup_limited_to_active_entitlements_on_contact =
+            Some(asset_lookup_limited_to_active_entitlements_on_contact);
+        self
+    }
+    /// Sets `assetLookupLimitedToSameAccount`.
+    #[must_use]
+    pub fn with_asset_lookup_limited_to_same_account(
+        mut self,
+        asset_lookup_limited_to_same_account: bool,
+    ) -> Self {
+        self.asset_lookup_limited_to_same_account = Some(asset_lookup_limited_to_same_account);
+        self
+    }
+    /// Sets `assetLookupLimitedToSameContact`.
+    #[must_use]
+    pub fn with_asset_lookup_limited_to_same_contact(
+        mut self,
+        asset_lookup_limited_to_same_contact: bool,
+    ) -> Self {
+        self.asset_lookup_limited_to_same_contact = Some(asset_lookup_limited_to_same_contact);
+        self
+    }
+    /// Sets `enableAgenticMilestones`.
+    #[must_use]
+    pub fn with_enable_agentic_milestones(mut self, enable_agentic_milestones: bool) -> Self {
+        self.enable_agentic_milestones = Some(enable_agentic_milestones);
+        self
+    }
+    /// Sets `enableEntitlementVersioning`.
+    #[must_use]
+    pub fn with_enable_entitlement_versioning(
+        mut self,
+        enable_entitlement_versioning: bool,
+    ) -> Self {
+        self.enable_entitlement_versioning = enable_entitlement_versioning;
+        self
+    }
+    /// Sets `enableEntitlements`.
+    #[must_use]
+    pub fn with_enable_entitlements(mut self, enable_entitlements: bool) -> Self {
+        self.enable_entitlements = enable_entitlements;
+        self
+    }
+    /// Sets `enableMilestoneFeedItem`.
+    #[must_use]
+    pub fn with_enable_milestone_feed_item(mut self, enable_milestone_feed_item: bool) -> Self {
+        self.enable_milestone_feed_item = Some(enable_milestone_feed_item);
+        self
+    }
+    /// Sets `enableMilestonePurgeEnabled`.
+    #[must_use]
+    pub fn with_enable_milestone_purge_enabled(
+        mut self,
+        enable_milestone_purge_enabled: bool,
+    ) -> Self {
+        self.enable_milestone_purge_enabled = Some(enable_milestone_purge_enabled);
+        self
+    }
+    /// Sets `enableMilestoneStoppedTime`.
+    #[must_use]
+    pub fn with_enable_milestone_stopped_time(
+        mut self,
+        enable_milestone_stopped_time: bool,
+    ) -> Self {
+        self.enable_milestone_stopped_time = Some(enable_milestone_stopped_time);
+        self
+    }
+    /// Sets `enableOverdueMilestoneIgnoreBh`.
+    #[must_use]
+    pub fn with_enable_overdue_milestone_ignore_bh(
+        mut self,
+        enable_overdue_milestone_ignore_bh: bool,
+    ) -> Self {
+        self.enable_overdue_milestone_ignore_bh = Some(enable_overdue_milestone_ignore_bh);
+        self
+    }
+    /// Sets `enablePauseMilestone`.
+    #[must_use]
+    pub fn with_enable_pause_milestone(mut self, enable_pause_milestone: bool) -> Self {
+        self.enable_pause_milestone = Some(enable_pause_milestone);
+        self
+    }
+    /// Sets `enableSimplifiedSLASetup`.
+    #[must_use]
+    pub fn with_enable_simplified_sla_setup(mut self, enable_simplified_sla_setup: bool) -> Self {
+        self.enable_simplified_sla_setup = Some(enable_simplified_sla_setup);
+        self
+    }
+    /// Sets `enableTimeToNextMilestone`.
+    #[must_use]
+    pub fn with_enable_time_to_next_milestone(
+        mut self,
+        enable_time_to_next_milestone: bool,
+    ) -> Self {
+        self.enable_time_to_next_milestone = Some(enable_time_to_next_milestone);
+        self
+    }
+    /// Sets `entitlementLookupLimitedToActiveStatus`.
+    #[must_use]
+    pub fn with_entitlement_lookup_limited_to_active_status(
+        mut self,
+        entitlement_lookup_limited_to_active_status: bool,
+    ) -> Self {
+        self.entitlement_lookup_limited_to_active_status =
+            Some(entitlement_lookup_limited_to_active_status);
+        self
+    }
+    /// Sets `entitlementLookupLimitedToSameAccount`.
+    #[must_use]
+    pub fn with_entitlement_lookup_limited_to_same_account(
+        mut self,
+        entitlement_lookup_limited_to_same_account: bool,
+    ) -> Self {
+        self.entitlement_lookup_limited_to_same_account =
+            Some(entitlement_lookup_limited_to_same_account);
+        self
+    }
+    /// Sets `entitlementLookupLimitedToSameAsset`.
+    #[must_use]
+    pub fn with_entitlement_lookup_limited_to_same_asset(
+        mut self,
+        entitlement_lookup_limited_to_same_asset: bool,
+    ) -> Self {
+        self.entitlement_lookup_limited_to_same_asset =
+            Some(entitlement_lookup_limited_to_same_asset);
+        self
+    }
+    /// Sets `entitlementLookupLimitedToSameContact`.
+    #[must_use]
+    pub fn with_entitlement_lookup_limited_to_same_contact(
+        mut self,
+        entitlement_lookup_limited_to_same_contact: bool,
+    ) -> Self {
+        self.entitlement_lookup_limited_to_same_contact =
+            Some(entitlement_lookup_limited_to_same_contact);
+        self
+    }
+    /// Sets `ignoreMilestoneBusinessHours`.
+    #[must_use]
+    pub fn with_ignore_milestone_business_hours(
+        mut self,
+        ignore_milestone_business_hours: bool,
+    ) -> Self {
+        self.ignore_milestone_business_hours = Some(ignore_milestone_business_hours);
+        self
+    }
 }
 /// The descriptor of [`EntitlementSettings`].
 pub(crate) static ENTITLEMENT_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -17265,6 +23894,26 @@ pub struct EssentialsSettings {
     )]
     pub email_connector_enabled: Option<bool>,
 }
+#[cfg(feature = "builders")]
+impl EssentialsSettings {
+    /// Returns a `EssentialsSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `emailConnectorEnabled`.
+    #[must_use]
+    pub fn with_email_connector_enabled(mut self, email_connector_enabled: bool) -> Self {
+        self.email_connector_enabled = Some(email_connector_enabled);
+        self
+    }
+}
 /// The descriptor of [`EssentialsSettings`].
 pub(crate) static ESSENTIALS_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -17410,6 +24059,107 @@ pub struct EventSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub event_log_retention_duration: Option<i32>,
+}
+#[cfg(feature = "builders")]
+impl EventSettings {
+    /// Returns a `EventSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `bypassMeteringBlock`.
+    #[must_use]
+    pub fn with_bypass_metering_block(mut self, bypass_metering_block: bool) -> Self {
+        self.bypass_metering_block = Some(bypass_metering_block);
+        self
+    }
+    /// Sets `enableApexLimitEvents`.
+    #[must_use]
+    pub fn with_enable_apex_limit_events(mut self, enable_apex_limit_events: bool) -> Self {
+        self.enable_apex_limit_events = Some(enable_apex_limit_events);
+        self
+    }
+    /// Sets `enableDeleteMonitoringData`.
+    #[must_use]
+    pub fn with_enable_delete_monitoring_data(
+        mut self,
+        enable_delete_monitoring_data: bool,
+    ) -> Self {
+        self.enable_delete_monitoring_data = Some(enable_delete_monitoring_data);
+        self
+    }
+    /// Sets `enableDynamicStreamingChannel`.
+    #[must_use]
+    pub fn with_enable_dynamic_streaming_channel(
+        mut self,
+        enable_dynamic_streaming_channel: bool,
+    ) -> Self {
+        self.enable_dynamic_streaming_channel = Some(enable_dynamic_streaming_channel);
+        self
+    }
+    /// Sets `enableEventLogGeneration`.
+    #[must_use]
+    pub fn with_enable_event_log_generation(mut self, enable_event_log_generation: bool) -> Self {
+        self.enable_event_log_generation = Some(enable_event_log_generation);
+        self
+    }
+    /// Sets `enableEventLogWaveIntegration`.
+    #[must_use]
+    pub fn with_enable_event_log_wave_integration(
+        mut self,
+        enable_event_log_wave_integration: bool,
+    ) -> Self {
+        self.enable_event_log_wave_integration = Some(enable_event_log_wave_integration);
+        self
+    }
+    /// Sets `enableLightningLoggerEvents`.
+    #[must_use]
+    pub fn with_enable_lightning_logger_events(
+        mut self,
+        enable_lightning_logger_events: bool,
+    ) -> Self {
+        self.enable_lightning_logger_events = Some(enable_lightning_logger_events);
+        self
+    }
+    /// Sets `enableLoginForensics`.
+    #[must_use]
+    pub fn with_enable_login_forensics(mut self, enable_login_forensics: bool) -> Self {
+        self.enable_login_forensics = Some(enable_login_forensics);
+        self
+    }
+    /// Sets `enablePlatformTracing`.
+    #[must_use]
+    pub fn with_enable_platform_tracing(mut self, enable_platform_tracing: bool) -> Self {
+        self.enable_platform_tracing = Some(enable_platform_tracing);
+        self
+    }
+    /// Sets `enableStreamingApi`.
+    #[must_use]
+    pub fn with_enable_streaming_api(mut self, enable_streaming_api: bool) -> Self {
+        self.enable_streaming_api = Some(enable_streaming_api);
+        self
+    }
+    /// Sets `enableTransactionSecurityPolicies`.
+    #[must_use]
+    pub fn with_enable_transaction_security_policies(
+        mut self,
+        enable_transaction_security_policies: bool,
+    ) -> Self {
+        self.enable_transaction_security_policies = Some(enable_transaction_security_policies);
+        self
+    }
+    /// Sets `eventLogRetentionDuration`.
+    #[must_use]
+    pub fn with_event_log_retention_duration(mut self, event_log_retention_duration: i32) -> Self {
+        self.event_log_retention_duration = Some(event_log_retention_duration);
+        self
+    }
 }
 /// The descriptor of [`EventSettings`].
 pub(crate) static EVENT_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -17596,6 +24346,26 @@ pub struct EvfSettings {
     )]
     pub enable_copilot_analytics: Option<bool>,
 }
+#[cfg(feature = "builders")]
+impl EvfSettings {
+    /// Returns a `EvfSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enableCopilotAnalytics`.
+    #[must_use]
+    pub fn with_enable_copilot_analytics(mut self, enable_copilot_analytics: bool) -> Self {
+        self.enable_copilot_analytics = Some(enable_copilot_analytics);
+        self
+    }
+}
 /// The descriptor of [`EvfSettings`].
 pub(crate) static EVF_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -17678,6 +24448,44 @@ pub struct EvidenceMgmtSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_evidence_mgmt: Option<bool>,
+}
+#[cfg(feature = "builders")]
+impl EvidenceMgmtSettings {
+    /// Returns a `EvidenceMgmtSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enableAutomaticEvidenceCollection`.
+    #[must_use]
+    pub fn with_enable_automatic_evidence_collection(
+        mut self,
+        enable_automatic_evidence_collection: bool,
+    ) -> Self {
+        self.enable_automatic_evidence_collection = Some(enable_automatic_evidence_collection);
+        self
+    }
+    /// Sets `enableEvidenceArtifactDownload`.
+    #[must_use]
+    pub fn with_enable_evidence_artifact_download(
+        mut self,
+        enable_evidence_artifact_download: bool,
+    ) -> Self {
+        self.enable_evidence_artifact_download = Some(enable_evidence_artifact_download);
+        self
+    }
+    /// Sets `enableEvidenceMgmt`.
+    #[must_use]
+    pub fn with_enable_evidence_mgmt(mut self, enable_evidence_mgmt: bool) -> Self {
+        self.enable_evidence_mgmt = Some(enable_evidence_mgmt);
+        self
+    }
 }
 /// The descriptor of [`EvidenceMgmtSettings`].
 pub(crate) static EVIDENCE_MGMT_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -17770,6 +24578,29 @@ pub struct ExperienceBundleSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_experience_bundle_metadata: Option<bool>,
+}
+#[cfg(feature = "builders")]
+impl ExperienceBundleSettings {
+    /// Returns a `ExperienceBundleSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enableExperienceBundleMetadata`.
+    #[must_use]
+    pub fn with_enable_experience_bundle_metadata(
+        mut self,
+        enable_experience_bundle_metadata: bool,
+    ) -> Self {
+        self.enable_experience_bundle_metadata = Some(enable_experience_bundle_metadata);
+        self
+    }
 }
 /// The descriptor of [`ExperienceBundleSettings`].
 pub(crate) static EXPERIENCE_BUNDLE_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -17943,6 +24774,50 @@ pub struct ExternalAppIdTokenConfig {
     )]
     pub id_token_validity_in_minutes: Option<i32>,
 }
+#[cfg(feature = "builders")]
+impl ExternalAppIdTokenConfig {
+    /// Returns a `ExternalAppIdTokenConfig` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `idTokenAudience`.
+    #[must_use]
+    pub fn with_id_token_audience(mut self, id_token_audience: impl Into<String>) -> Self {
+        self.id_token_audience = Some(id_token_audience.into());
+        self
+    }
+    /// Sets `idTokenIncludeAttributes`.
+    #[must_use]
+    pub fn with_id_token_include_attributes(mut self, id_token_include_attributes: bool) -> Self {
+        self.id_token_include_attributes = Some(id_token_include_attributes);
+        self
+    }
+    /// Sets `idTokenIncludeCustomPermissions`.
+    #[must_use]
+    pub fn with_id_token_include_custom_permissions(
+        mut self,
+        id_token_include_custom_permissions: bool,
+    ) -> Self {
+        self.id_token_include_custom_permissions = Some(id_token_include_custom_permissions);
+        self
+    }
+    /// Sets `idTokenIncludeStandardClaims`.
+    #[must_use]
+    pub fn with_id_token_include_standard_claims(
+        mut self,
+        id_token_include_standard_claims: bool,
+    ) -> Self {
+        self.id_token_include_standard_claims = Some(id_token_include_standard_claims);
+        self
+    }
+    /// Sets `idTokenValidityInMinutes`.
+    #[must_use]
+    pub fn with_id_token_validity_in_minutes(mut self, id_token_validity_in_minutes: i32) -> Self {
+        self.id_token_validity_in_minutes = Some(id_token_validity_in_minutes);
+        self
+    }
+}
 /// The descriptor of [`ExternalAppIdTokenConfig`].
 pub(crate) static EXTERNAL_APP_ID_TOKEN_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -18052,6 +24927,57 @@ pub struct ExternalClientAppSettings {
     )]
     pub enable_migrated_packaged_eca_delete: Option<bool>,
 }
+#[cfg(feature = "builders")]
+impl ExternalClientAppSettings {
+    /// Returns a `ExternalClientAppSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enableClientSecretInRestApiAccess`.
+    #[must_use]
+    pub fn with_enable_client_secret_in_rest_api_access(
+        mut self,
+        enable_client_secret_in_rest_api_access: bool,
+    ) -> Self {
+        self.enable_client_secret_in_rest_api_access =
+            Some(enable_client_secret_in_rest_api_access);
+        self
+    }
+    /// Sets `enableConsumerSecretApiAccess`.
+    #[must_use]
+    pub fn with_enable_consumer_secret_api_access(
+        mut self,
+        enable_consumer_secret_api_access: bool,
+    ) -> Self {
+        self.enable_consumer_secret_api_access = Some(enable_consumer_secret_api_access);
+        self
+    }
+    /// Sets `enablePackageEcaOauthFromDevOrg`.
+    #[must_use]
+    pub fn with_enable_package_eca_oauth_from_dev_org(
+        mut self,
+        enable_package_eca_oauth_from_dev_org: bool,
+    ) -> Self {
+        self.enable_package_eca_oauth_from_dev_org = Some(enable_package_eca_oauth_from_dev_org);
+        self
+    }
+    /// Sets `enableMigratedPackagedEcaDelete`.
+    #[must_use]
+    pub fn with_enable_migrated_packaged_eca_delete(
+        mut self,
+        enable_migrated_packaged_eca_delete: bool,
+    ) -> Self {
+        self.enable_migrated_packaged_eca_delete = Some(enable_migrated_packaged_eca_delete);
+        self
+    }
+}
 /// The descriptor of [`ExternalClientAppSettings`].
 pub(crate) static EXTERNAL_CLIENT_APP_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -18147,6 +25073,29 @@ pub struct ExtlClntAppAndroidPushConfig {
     #[serde(rename = "serviceAccount", default)]
     pub service_account: String,
 }
+#[cfg(feature = "builders")]
+impl ExtlClntAppAndroidPushConfig {
+    /// Returns a `ExtlClntAppAndroidPushConfig` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(fcm_project: impl Into<String>, service_account: impl Into<String>) -> Self {
+        Self {
+            fcm_project: fcm_project.into(),
+            service_account: service_account.into(),
+        }
+    }
+    /// Sets `fcmProject`.
+    #[must_use]
+    pub fn with_fcm_project(mut self, fcm_project: impl Into<String>) -> Self {
+        self.fcm_project = fcm_project.into();
+        self
+    }
+    /// Sets `serviceAccount`.
+    #[must_use]
+    pub fn with_service_account(mut self, service_account: impl Into<String>) -> Self {
+        self.service_account = service_account.into();
+        self
+    }
+}
 /// The descriptor of [`ExtlClntAppAndroidPushConfig`].
 pub(crate) static EXTL_CLNT_APP_ANDROID_PUSH_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -18225,6 +25174,64 @@ pub struct ExtlClntAppApplePushConfig {
         skip_serializing_if = "Option::is_none"
     )]
     pub team_identifier: Option<String>,
+}
+#[cfg(feature = "builders")]
+impl ExtlClntAppApplePushConfig {
+    /// Returns a `ExtlClntAppApplePushConfig` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(environment: ApplePushEnvironmentType) -> Self {
+        Self {
+            application_bundle: None,
+            certificate: None,
+            environment,
+            key_identifier: None,
+            password: None,
+            signing_key: None,
+            team_identifier: None,
+        }
+    }
+    /// Sets `applicationBundle`.
+    #[must_use]
+    pub fn with_application_bundle(mut self, application_bundle: impl Into<String>) -> Self {
+        self.application_bundle = Some(application_bundle.into());
+        self
+    }
+    /// Sets `certificate`.
+    #[must_use]
+    pub fn with_certificate(mut self, certificate: impl Into<String>) -> Self {
+        self.certificate = Some(certificate.into());
+        self
+    }
+    /// Sets `environment`.
+    #[must_use]
+    pub fn with_environment(mut self, environment: ApplePushEnvironmentType) -> Self {
+        self.environment = environment;
+        self
+    }
+    /// Sets `keyIdentifier`.
+    #[must_use]
+    pub fn with_key_identifier(mut self, key_identifier: impl Into<String>) -> Self {
+        self.key_identifier = Some(key_identifier.into());
+        self
+    }
+    /// Sets `password`.
+    #[must_use]
+    pub fn with_password(mut self, password: impl Into<String>) -> Self {
+        self.password = Some(password.into());
+        self
+    }
+    /// Sets `signingKey`.
+    #[must_use]
+    pub fn with_signing_key(mut self, signing_key: impl Into<String>) -> Self {
+        self.signing_key = Some(signing_key.into());
+        self
+    }
+    /// Sets `teamIdentifier`.
+    #[must_use]
+    pub fn with_team_identifier(mut self, team_identifier: impl Into<String>) -> Self {
+        self.team_identifier = Some(team_identifier.into());
+        self
+    }
 }
 /// The descriptor of [`ExtlClntAppApplePushConfig`].
 pub(crate) static EXTL_CLNT_APP_APPLE_PUSH_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -18368,6 +25375,93 @@ pub struct ExtlClntAppCanvasSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub saml_initiation_method: Option<crate::common::SamlInitiationMethod>,
+}
+#[cfg(feature = "builders")]
+impl ExtlClntAppCanvasSettings {
+    /// Returns a `ExtlClntAppCanvasSettings` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(
+        canvas_url: impl Into<String>,
+        external_client_application: impl Into<String>,
+    ) -> Self {
+        Self {
+            full_name: None,
+            access_method: None,
+            canvas_location_options: Vec::new(),
+            canvas_options: Vec::new(),
+            canvas_url: canvas_url.into(),
+            external_client_application: external_client_application.into(),
+            label: None,
+            life_cycle_handler: None,
+            saml_initiation_method: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `accessMethod`.
+    #[must_use]
+    pub fn with_access_method(mut self, access_method: crate::common::AccessMethod) -> Self {
+        self.access_method = Some(access_method);
+        self
+    }
+    /// Adds to `canvasLocationOptions`.
+    #[must_use]
+    pub fn with_canvas_location_options(
+        mut self,
+        canvas_location_options: impl IntoIterator<Item = crate::common::CanvasLocationOptions>,
+    ) -> Self {
+        self.canvas_location_options.extend(canvas_location_options);
+        self
+    }
+    /// Adds to `canvasOptions`.
+    #[must_use]
+    pub fn with_canvas_options(
+        mut self,
+        canvas_options: impl IntoIterator<Item = crate::common::CanvasOptions>,
+    ) -> Self {
+        self.canvas_options.extend(canvas_options);
+        self
+    }
+    /// Sets `canvasUrl`.
+    #[must_use]
+    pub fn with_canvas_url(mut self, canvas_url: impl Into<String>) -> Self {
+        self.canvas_url = canvas_url.into();
+        self
+    }
+    /// Sets `externalClientApplication`.
+    #[must_use]
+    pub fn with_external_client_application(
+        mut self,
+        external_client_application: impl Into<String>,
+    ) -> Self {
+        self.external_client_application = external_client_application.into();
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = Some(label.into());
+        self
+    }
+    /// Sets `lifeCycleHandler`.
+    #[must_use]
+    pub fn with_life_cycle_handler(mut self, life_cycle_handler: impl Into<String>) -> Self {
+        self.life_cycle_handler = Some(life_cycle_handler.into());
+        self
+    }
+    /// Sets `samlInitiationMethod`.
+    #[must_use]
+    pub fn with_saml_initiation_method(
+        mut self,
+        saml_initiation_method: crate::common::SamlInitiationMethod,
+    ) -> Self {
+        self.saml_initiation_method = Some(saml_initiation_method);
+        self
+    }
 }
 /// The descriptor of [`ExtlClntAppCanvasSettings`].
 pub(crate) static EXTL_CLNT_APP_CANVAS_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -18657,6 +25751,208 @@ pub struct ExtlClntAppGlobalOauthSettings {
     )]
     pub should_rotate_consumer_secret: Option<bool>,
 }
+#[cfg(feature = "builders")]
+impl ExtlClntAppGlobalOauthSettings {
+    /// Returns a `ExtlClntAppGlobalOauthSettings` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(external_client_application: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            callback_url: None,
+            certificate: None,
+            consumer_key: None,
+            consumer_secret: None,
+            external_client_application: external_client_application.into(),
+            id_token_config: None,
+            is_client_credentials_flow_enabled: None,
+            is_code_cred_flow_enabled: None,
+            is_code_cred_post_only: None,
+            is_consumer_secret_optional: None,
+            is_d_pop_enabled: None,
+            is_device_flow_enabled: None,
+            is_enforce_refresh_token_ttl: None,
+            is_introspect_all_tokens: None,
+            is_mtls_enabled: None,
+            is_named_user_jwt_enabled: None,
+            is_pkce_required: None,
+            is_refresh_token_rotation_enabled: None,
+            is_secret_required_for_refresh_token: None,
+            is_secret_required_for_token_exchange: None,
+            is_token_exchange_enabled: None,
+            label: None,
+            should_rotate_consumer_key: None,
+            should_rotate_consumer_secret: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `callbackUrl`.
+    #[must_use]
+    pub fn with_callback_url(mut self, callback_url: impl Into<String>) -> Self {
+        self.callback_url = Some(callback_url.into());
+        self
+    }
+    /// Sets `certificate`.
+    #[must_use]
+    pub fn with_certificate(mut self, certificate: impl Into<String>) -> Self {
+        self.certificate = Some(certificate.into());
+        self
+    }
+    /// Sets `consumerKey`.
+    #[must_use]
+    pub fn with_consumer_key(mut self, consumer_key: impl Into<String>) -> Self {
+        self.consumer_key = Some(consumer_key.into());
+        self
+    }
+    /// Sets `consumerSecret`.
+    #[must_use]
+    pub fn with_consumer_secret(mut self, consumer_secret: impl Into<String>) -> Self {
+        self.consumer_secret = Some(consumer_secret.into());
+        self
+    }
+    /// Sets `externalClientApplication`.
+    #[must_use]
+    pub fn with_external_client_application(
+        mut self,
+        external_client_application: impl Into<String>,
+    ) -> Self {
+        self.external_client_application = external_client_application.into();
+        self
+    }
+    /// Sets `idTokenConfig`.
+    #[must_use]
+    pub fn with_id_token_config(mut self, id_token_config: ExternalAppIdTokenConfig) -> Self {
+        self.id_token_config = Some(id_token_config);
+        self
+    }
+    /// Sets `isClientCredentialsFlowEnabled`.
+    #[must_use]
+    pub fn with_is_client_credentials_flow_enabled(
+        mut self,
+        is_client_credentials_flow_enabled: bool,
+    ) -> Self {
+        self.is_client_credentials_flow_enabled = Some(is_client_credentials_flow_enabled);
+        self
+    }
+    /// Sets `isCodeCredFlowEnabled`.
+    #[must_use]
+    pub fn with_is_code_cred_flow_enabled(mut self, is_code_cred_flow_enabled: bool) -> Self {
+        self.is_code_cred_flow_enabled = Some(is_code_cred_flow_enabled);
+        self
+    }
+    /// Sets `isCodeCredPostOnly`.
+    #[must_use]
+    pub fn with_is_code_cred_post_only(mut self, is_code_cred_post_only: bool) -> Self {
+        self.is_code_cred_post_only = Some(is_code_cred_post_only);
+        self
+    }
+    /// Sets `isConsumerSecretOptional`.
+    #[must_use]
+    pub fn with_is_consumer_secret_optional(mut self, is_consumer_secret_optional: bool) -> Self {
+        self.is_consumer_secret_optional = Some(is_consumer_secret_optional);
+        self
+    }
+    /// Sets `isDPopEnabled`.
+    #[must_use]
+    pub fn with_is_d_pop_enabled(mut self, is_d_pop_enabled: bool) -> Self {
+        self.is_d_pop_enabled = Some(is_d_pop_enabled);
+        self
+    }
+    /// Sets `isDeviceFlowEnabled`.
+    #[must_use]
+    pub fn with_is_device_flow_enabled(mut self, is_device_flow_enabled: bool) -> Self {
+        self.is_device_flow_enabled = Some(is_device_flow_enabled);
+        self
+    }
+    /// Sets `isEnforceRefreshTokenTTL`.
+    #[must_use]
+    pub fn with_is_enforce_refresh_token_ttl(mut self, is_enforce_refresh_token_ttl: bool) -> Self {
+        self.is_enforce_refresh_token_ttl = Some(is_enforce_refresh_token_ttl);
+        self
+    }
+    /// Sets `isIntrospectAllTokens`.
+    #[must_use]
+    pub fn with_is_introspect_all_tokens(mut self, is_introspect_all_tokens: bool) -> Self {
+        self.is_introspect_all_tokens = Some(is_introspect_all_tokens);
+        self
+    }
+    /// Sets `isMtlsEnabled`.
+    #[must_use]
+    pub fn with_is_mtls_enabled(mut self, is_mtls_enabled: bool) -> Self {
+        self.is_mtls_enabled = Some(is_mtls_enabled);
+        self
+    }
+    /// Sets `isNamedUserJwtEnabled`.
+    #[must_use]
+    pub fn with_is_named_user_jwt_enabled(mut self, is_named_user_jwt_enabled: bool) -> Self {
+        self.is_named_user_jwt_enabled = Some(is_named_user_jwt_enabled);
+        self
+    }
+    /// Sets `isPkceRequired`.
+    #[must_use]
+    pub fn with_is_pkce_required(mut self, is_pkce_required: bool) -> Self {
+        self.is_pkce_required = Some(is_pkce_required);
+        self
+    }
+    /// Sets `isRefreshTokenRotationEnabled`.
+    #[must_use]
+    pub fn with_is_refresh_token_rotation_enabled(
+        mut self,
+        is_refresh_token_rotation_enabled: bool,
+    ) -> Self {
+        self.is_refresh_token_rotation_enabled = Some(is_refresh_token_rotation_enabled);
+        self
+    }
+    /// Sets `isSecretRequiredForRefreshToken`.
+    #[must_use]
+    pub fn with_is_secret_required_for_refresh_token(
+        mut self,
+        is_secret_required_for_refresh_token: bool,
+    ) -> Self {
+        self.is_secret_required_for_refresh_token = Some(is_secret_required_for_refresh_token);
+        self
+    }
+    /// Sets `isSecretRequiredForTokenExchange`.
+    #[must_use]
+    pub fn with_is_secret_required_for_token_exchange(
+        mut self,
+        is_secret_required_for_token_exchange: bool,
+    ) -> Self {
+        self.is_secret_required_for_token_exchange = Some(is_secret_required_for_token_exchange);
+        self
+    }
+    /// Sets `isTokenExchangeEnabled`.
+    #[must_use]
+    pub fn with_is_token_exchange_enabled(mut self, is_token_exchange_enabled: bool) -> Self {
+        self.is_token_exchange_enabled = Some(is_token_exchange_enabled);
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = Some(label.into());
+        self
+    }
+    /// Sets `shouldRotateConsumerKey`.
+    #[must_use]
+    pub fn with_should_rotate_consumer_key(mut self, should_rotate_consumer_key: bool) -> Self {
+        self.should_rotate_consumer_key = Some(should_rotate_consumer_key);
+        self
+    }
+    /// Sets `shouldRotateConsumerSecret`.
+    #[must_use]
+    pub fn with_should_rotate_consumer_secret(
+        mut self,
+        should_rotate_consumer_secret: bool,
+    ) -> Self {
+        self.should_rotate_consumer_secret = Some(should_rotate_consumer_secret);
+        self
+    }
+}
 /// The descriptor of [`ExtlClntAppGlobalOauthSettings`].
 pub(crate) static EXTL_CLNT_APP_GLOBAL_OAUTH_SETTINGS_DESCRIPTOR:
     crate::descriptor::TypeDescriptor = crate::descriptor::TypeDescriptor {
@@ -18926,6 +26222,46 @@ pub struct ExtlClntAppMobileSettings {
     #[serde(rename = "label", default, skip_serializing_if = "Option::is_none")]
     pub label: Option<String>,
 }
+#[cfg(feature = "builders")]
+impl ExtlClntAppMobileSettings {
+    /// Returns a `ExtlClntAppMobileSettings` with the given fields set, each required `bool` `false` and every other field absent.
+    #[must_use]
+    pub fn new(external_client_application: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            external_client_application: external_client_application.into(),
+            is_screen_lock_enabled: false,
+            label: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `externalClientApplication`.
+    #[must_use]
+    pub fn with_external_client_application(
+        mut self,
+        external_client_application: impl Into<String>,
+    ) -> Self {
+        self.external_client_application = external_client_application.into();
+        self
+    }
+    /// Sets `isScreenLockEnabled`.
+    #[must_use]
+    pub fn with_is_screen_lock_enabled(mut self, is_screen_lock_enabled: bool) -> Self {
+        self.is_screen_lock_enabled = is_screen_lock_enabled;
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = Some(label.into());
+        self
+    }
+}
 /// The descriptor of [`ExtlClntAppMobileSettings`].
 pub(crate) static EXTL_CLNT_APP_MOBILE_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -19012,6 +26348,49 @@ pub struct ExtlClntAppNotificationSettings {
     #[serde(rename = "notificationTypes", default)]
     pub notification_types: Vec<ExtlClntAppNotificationType>,
 }
+#[cfg(feature = "builders")]
+impl ExtlClntAppNotificationSettings {
+    /// Returns a `ExtlClntAppNotificationSettings` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(external_client_application: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            external_client_application: external_client_application.into(),
+            label: None,
+            notification_types: Vec::new(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `externalClientApplication`.
+    #[must_use]
+    pub fn with_external_client_application(
+        mut self,
+        external_client_application: impl Into<String>,
+    ) -> Self {
+        self.external_client_application = external_client_application.into();
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = Some(label.into());
+        self
+    }
+    /// Adds to `notificationTypes`.
+    #[must_use]
+    pub fn with_notification_types(
+        mut self,
+        notification_types: impl IntoIterator<Item = ExtlClntAppNotificationType>,
+    ) -> Self {
+        self.notification_types.extend(notification_types);
+        self
+    }
+}
 /// The descriptor of [`ExtlClntAppNotificationSettings`].
 pub(crate) static EXTL_CLNT_APP_NOTIFICATION_SETTINGS_DESCRIPTOR:
     crate::descriptor::TypeDescriptor = crate::descriptor::TypeDescriptor {
@@ -19090,6 +26469,29 @@ pub struct ExtlClntAppNotificationType {
     )]
     pub push_by_default: Option<bool>,
 }
+#[cfg(feature = "builders")]
+impl ExtlClntAppNotificationType {
+    /// Returns a `ExtlClntAppNotificationType` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(notification_type: impl Into<String>) -> Self {
+        Self {
+            notification_type: notification_type.into(),
+            push_by_default: None,
+        }
+    }
+    /// Sets `notificationType`.
+    #[must_use]
+    pub fn with_notification_type(mut self, notification_type: impl Into<String>) -> Self {
+        self.notification_type = notification_type.into();
+        self
+    }
+    /// Sets `pushByDefault`.
+    #[must_use]
+    pub fn with_push_by_default(mut self, push_by_default: bool) -> Self {
+        self.push_by_default = Some(push_by_default);
+        self
+    }
+}
 /// The descriptor of [`ExtlClntAppNotificationType`].
 pub(crate) static EXTL_CLNT_APP_NOTIFICATION_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -19144,6 +26546,36 @@ pub struct ExtlClntAppOauthIpRange {
     pub end_ip_address: String,
     #[serde(rename = "startIpAddress", default)]
     pub start_ip_address: String,
+}
+#[cfg(feature = "builders")]
+impl ExtlClntAppOauthIpRange {
+    /// Returns a `ExtlClntAppOauthIpRange` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(end_ip_address: impl Into<String>, start_ip_address: impl Into<String>) -> Self {
+        Self {
+            description: None,
+            end_ip_address: end_ip_address.into(),
+            start_ip_address: start_ip_address.into(),
+        }
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `endIpAddress`.
+    #[must_use]
+    pub fn with_end_ip_address(mut self, end_ip_address: impl Into<String>) -> Self {
+        self.end_ip_address = end_ip_address.into();
+        self
+    }
+    /// Sets `startIpAddress`.
+    #[must_use]
+    pub fn with_start_ip_address(mut self, start_ip_address: impl Into<String>) -> Self {
+        self.start_ip_address = start_ip_address.into();
+        self
+    }
 }
 /// The descriptor of [`ExtlClntAppOauthIpRange`].
 pub(crate) static EXTL_CLNT_APP_OAUTH_IP_RANGE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -19224,6 +26656,69 @@ pub struct ExtlClntAppOauthSecuritySettings {
     pub tls_client_auth_cert_param_value: Option<String>,
     #[serde(rename = "tokenIpRanges", default)]
     pub token_ip_ranges: Vec<ExtlClntAppOauthSecurityTokenIpRange>,
+}
+#[cfg(feature = "builders")]
+impl ExtlClntAppOauthSecuritySettings {
+    /// Returns a `ExtlClntAppOauthSecuritySettings` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(external_client_application: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            external_client_application: external_client_application.into(),
+            label: None,
+            tls_client_auth_cert_param_type: None,
+            tls_client_auth_cert_param_value: None,
+            token_ip_ranges: Vec::new(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `externalClientApplication`.
+    #[must_use]
+    pub fn with_external_client_application(
+        mut self,
+        external_client_application: impl Into<String>,
+    ) -> Self {
+        self.external_client_application = external_client_application.into();
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = Some(label.into());
+        self
+    }
+    /// Sets `tlsClientAuthCertParamType`.
+    #[must_use]
+    pub fn with_tls_client_auth_cert_param_type(
+        mut self,
+        tls_client_auth_cert_param_type: TlsClientAuthCertParamType,
+    ) -> Self {
+        self.tls_client_auth_cert_param_type = Some(tls_client_auth_cert_param_type);
+        self
+    }
+    /// Sets `tlsClientAuthCertParamValue`.
+    #[must_use]
+    pub fn with_tls_client_auth_cert_param_value(
+        mut self,
+        tls_client_auth_cert_param_value: impl Into<String>,
+    ) -> Self {
+        self.tls_client_auth_cert_param_value = Some(tls_client_auth_cert_param_value.into());
+        self
+    }
+    /// Adds to `tokenIpRanges`.
+    #[must_use]
+    pub fn with_token_ip_ranges(
+        mut self,
+        token_ip_ranges: impl IntoIterator<Item = ExtlClntAppOauthSecurityTokenIpRange>,
+    ) -> Self {
+        self.token_ip_ranges.extend(token_ip_ranges);
+        self
+    }
 }
 /// The descriptor of [`ExtlClntAppOauthSecuritySettings`].
 pub(crate) static EXTL_CLNT_APP_OAUTH_SECURITY_SETTINGS_DESCRIPTOR:
@@ -19323,6 +26818,36 @@ pub struct ExtlClntAppOauthSecurityTokenIpRange {
     pub end_ip_address: String,
     #[serde(rename = "startIpAddress", default)]
     pub start_ip_address: String,
+}
+#[cfg(feature = "builders")]
+impl ExtlClntAppOauthSecurityTokenIpRange {
+    /// Returns a `ExtlClntAppOauthSecurityTokenIpRange` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(end_ip_address: impl Into<String>, start_ip_address: impl Into<String>) -> Self {
+        Self {
+            description: None,
+            end_ip_address: end_ip_address.into(),
+            start_ip_address: start_ip_address.into(),
+        }
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `endIpAddress`.
+    #[must_use]
+    pub fn with_end_ip_address(mut self, end_ip_address: impl Into<String>) -> Self {
+        self.end_ip_address = end_ip_address.into();
+        self
+    }
+    /// Sets `startIpAddress`.
+    #[must_use]
+    pub fn with_start_ip_address(mut self, start_ip_address: impl Into<String>) -> Self {
+        self.start_ip_address = start_ip_address.into();
+        self
+    }
 }
 /// The descriptor of [`ExtlClntAppOauthSecurityTokenIpRange`].
 pub(crate) static EXTL_CLNT_APP_OAUTH_SECURITY_TOKEN_IP_RANGE_DESCRIPTOR:
@@ -19452,6 +26977,155 @@ pub struct ExtlClntAppOauthSettings {
     pub single_logout_url: Option<String>,
     #[serde(rename = "trustedIpRanges", default)]
     pub trusted_ip_ranges: Vec<ExtlClntAppOauthIpRange>,
+}
+#[cfg(feature = "builders")]
+impl ExtlClntAppOauthSettings {
+    /// Returns a `ExtlClntAppOauthSettings` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(external_client_application: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            are_attributes_included_in_asset_token: None,
+            are_custom_perms_included_in_asset_token: None,
+            asset_token_audiences: None,
+            asset_token_signing_certificate: None,
+            asset_token_validity: None,
+            client_assertion_certificate: None,
+            comma_separated_custom_scopes: None,
+            comma_separated_oauth_scopes: None,
+            custom_attributes: Vec::new(),
+            external_client_application: external_client_application.into(),
+            is_first_party_app_enabled: None,
+            label: None,
+            oauth_link: None,
+            single_logout_url: None,
+            trusted_ip_ranges: Vec::new(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `areAttributesIncludedInAssetToken`.
+    #[must_use]
+    pub fn with_are_attributes_included_in_asset_token(
+        mut self,
+        are_attributes_included_in_asset_token: bool,
+    ) -> Self {
+        self.are_attributes_included_in_asset_token = Some(are_attributes_included_in_asset_token);
+        self
+    }
+    /// Sets `areCustomPermsIncludedInAssetToken`.
+    #[must_use]
+    pub fn with_are_custom_perms_included_in_asset_token(
+        mut self,
+        are_custom_perms_included_in_asset_token: bool,
+    ) -> Self {
+        self.are_custom_perms_included_in_asset_token =
+            Some(are_custom_perms_included_in_asset_token);
+        self
+    }
+    /// Sets `assetTokenAudiences`.
+    #[must_use]
+    pub fn with_asset_token_audiences(mut self, asset_token_audiences: impl Into<String>) -> Self {
+        self.asset_token_audiences = Some(asset_token_audiences.into());
+        self
+    }
+    /// Sets `assetTokenSigningCertificate`.
+    #[must_use]
+    pub fn with_asset_token_signing_certificate(
+        mut self,
+        asset_token_signing_certificate: impl Into<String>,
+    ) -> Self {
+        self.asset_token_signing_certificate = Some(asset_token_signing_certificate.into());
+        self
+    }
+    /// Sets `assetTokenValidity`.
+    #[must_use]
+    pub fn with_asset_token_validity(mut self, asset_token_validity: i32) -> Self {
+        self.asset_token_validity = Some(asset_token_validity);
+        self
+    }
+    /// Sets `clientAssertionCertificate`.
+    #[must_use]
+    pub fn with_client_assertion_certificate(
+        mut self,
+        client_assertion_certificate: impl Into<String>,
+    ) -> Self {
+        self.client_assertion_certificate = Some(client_assertion_certificate.into());
+        self
+    }
+    /// Sets `commaSeparatedCustomScopes`.
+    #[must_use]
+    pub fn with_comma_separated_custom_scopes(
+        mut self,
+        comma_separated_custom_scopes: impl Into<String>,
+    ) -> Self {
+        self.comma_separated_custom_scopes = Some(comma_separated_custom_scopes.into());
+        self
+    }
+    /// Sets `commaSeparatedOauthScopes`.
+    #[must_use]
+    pub fn with_comma_separated_oauth_scopes(
+        mut self,
+        comma_separated_oauth_scopes: impl Into<String>,
+    ) -> Self {
+        self.comma_separated_oauth_scopes = Some(comma_separated_oauth_scopes.into());
+        self
+    }
+    /// Adds to `customAttributes`.
+    #[must_use]
+    pub fn with_custom_attributes(
+        mut self,
+        custom_attributes: impl IntoIterator<Item = ExtlClntAppOauthSettingsAttribute>,
+    ) -> Self {
+        self.custom_attributes.extend(custom_attributes);
+        self
+    }
+    /// Sets `externalClientApplication`.
+    #[must_use]
+    pub fn with_external_client_application(
+        mut self,
+        external_client_application: impl Into<String>,
+    ) -> Self {
+        self.external_client_application = external_client_application.into();
+        self
+    }
+    /// Sets `isFirstPartyAppEnabled`.
+    #[must_use]
+    pub fn with_is_first_party_app_enabled(mut self, is_first_party_app_enabled: bool) -> Self {
+        self.is_first_party_app_enabled = Some(is_first_party_app_enabled);
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = Some(label.into());
+        self
+    }
+    /// Sets `oauthLink`.
+    #[must_use]
+    pub fn with_oauth_link(mut self, oauth_link: impl Into<String>) -> Self {
+        self.oauth_link = Some(oauth_link.into());
+        self
+    }
+    /// Sets `singleLogoutUrl`.
+    #[must_use]
+    pub fn with_single_logout_url(mut self, single_logout_url: impl Into<String>) -> Self {
+        self.single_logout_url = Some(single_logout_url.into());
+        self
+    }
+    /// Adds to `trustedIpRanges`.
+    #[must_use]
+    pub fn with_trusted_ip_ranges(
+        mut self,
+        trusted_ip_ranges: impl IntoIterator<Item = ExtlClntAppOauthIpRange>,
+    ) -> Self {
+        self.trusted_ip_ranges.extend(trusted_ip_ranges);
+        self
+    }
 }
 /// The descriptor of [`ExtlClntAppOauthSettings`].
 pub(crate) static EXTL_CLNT_APP_OAUTH_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -19662,6 +27336,29 @@ pub struct ExtlClntAppOauthSettingsAttribute {
     #[serde(rename = "key", default)]
     pub key: String,
 }
+#[cfg(feature = "builders")]
+impl ExtlClntAppOauthSettingsAttribute {
+    /// Returns a `ExtlClntAppOauthSettingsAttribute` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(formula: impl Into<String>, key: impl Into<String>) -> Self {
+        Self {
+            formula: formula.into(),
+            key: key.into(),
+        }
+    }
+    /// Sets `formula`.
+    #[must_use]
+    pub fn with_formula(mut self, formula: impl Into<String>) -> Self {
+        self.formula = formula.into();
+        self
+    }
+    /// Sets `key`.
+    #[must_use]
+    pub fn with_key(mut self, key: impl Into<String>) -> Self {
+        self.key = key.into();
+        self
+    }
+}
 /// The descriptor of [`ExtlClntAppOauthSettingsAttribute`].
 pub(crate) static EXTL_CLNT_APP_OAUTH_SETTINGS_ATTRIBUTE_DESCRIPTOR:
     crate::descriptor::TypeDescriptor = crate::descriptor::TypeDescriptor {
@@ -19731,6 +27428,73 @@ pub struct ExtlClntAppPushSettings {
     pub push_config_link: Option<String>,
     #[serde(rename = "pushServiceType")]
     pub push_service_type: PushServiceType,
+}
+#[cfg(feature = "builders")]
+impl ExtlClntAppPushSettings {
+    /// Returns a `ExtlClntAppPushSettings` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        external_client_application: impl Into<String>,
+        push_service_type: PushServiceType,
+    ) -> Self {
+        Self {
+            full_name: None,
+            android_push_config: None,
+            apple_push_config: None,
+            external_client_application: external_client_application.into(),
+            label: None,
+            push_config_link: None,
+            push_service_type,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `androidPushConfig`.
+    #[must_use]
+    pub fn with_android_push_config(
+        mut self,
+        android_push_config: ExtlClntAppAndroidPushConfig,
+    ) -> Self {
+        self.android_push_config = Some(android_push_config);
+        self
+    }
+    /// Sets `applePushConfig`.
+    #[must_use]
+    pub fn with_apple_push_config(mut self, apple_push_config: ExtlClntAppApplePushConfig) -> Self {
+        self.apple_push_config = Some(apple_push_config);
+        self
+    }
+    /// Sets `externalClientApplication`.
+    #[must_use]
+    pub fn with_external_client_application(
+        mut self,
+        external_client_application: impl Into<String>,
+    ) -> Self {
+        self.external_client_application = external_client_application.into();
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = Some(label.into());
+        self
+    }
+    /// Sets `pushConfigLink`.
+    #[must_use]
+    pub fn with_push_config_link(mut self, push_config_link: impl Into<String>) -> Self {
+        self.push_config_link = Some(push_config_link.into());
+        self
+    }
+    /// Sets `pushServiceType`.
+    #[must_use]
+    pub fn with_push_service_type(mut self, push_service_type: PushServiceType) -> Self {
+        self.push_service_type = push_service_type;
+        self
+    }
 }
 /// The descriptor of [`ExtlClntAppPushSettings`].
 pub(crate) static EXTL_CLNT_APP_PUSH_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -19917,6 +27681,36 @@ pub struct FeedItemSettings {
     pub display_format: Option<FeedItemDisplayFormat>,
     #[serde(rename = "feedItemType")]
     pub feed_item_type: crate::common::FeedItemType,
+}
+#[cfg(feature = "builders")]
+impl FeedItemSettings {
+    /// Returns a `FeedItemSettings` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(feed_item_type: crate::common::FeedItemType) -> Self {
+        Self {
+            character_limit: None,
+            display_format: None,
+            feed_item_type,
+        }
+    }
+    /// Sets `characterLimit`.
+    #[must_use]
+    pub fn with_character_limit(mut self, character_limit: i32) -> Self {
+        self.character_limit = Some(character_limit);
+        self
+    }
+    /// Sets `displayFormat`.
+    #[must_use]
+    pub fn with_display_format(mut self, display_format: FeedItemDisplayFormat) -> Self {
+        self.display_format = Some(display_format);
+        self
+    }
+    /// Sets `feedItemType`.
+    #[must_use]
+    pub fn with_feed_item_type(mut self, feed_item_type: crate::common::FeedItemType) -> Self {
+        self.feed_item_type = feed_item_type;
+        self
+    }
 }
 /// The descriptor of [`FeedItemSettings`].
 pub(crate) static FEED_ITEM_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -20284,6 +28078,372 @@ pub struct FieldServiceSettings {
     pub work_order_line_item_search_fields: Vec<String>,
     #[serde(rename = "workOrderSearchFields", default)]
     pub work_order_search_fields: Vec<String>,
+}
+#[cfg(feature = "builders")]
+impl FieldServiceSettings {
+    /// Returns a `FieldServiceSettings` with every field absent or empty.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `advancedDataSyncOrgPreference`.
+    #[must_use]
+    pub fn with_advanced_data_sync_org_preference(
+        mut self,
+        advanced_data_sync_org_preference: bool,
+    ) -> Self {
+        self.advanced_data_sync_org_preference = Some(advanced_data_sync_org_preference);
+        self
+    }
+    /// Sets `apptAssistantExpiration`.
+    #[must_use]
+    pub fn with_appt_assistant_expiration(mut self, appt_assistant_expiration: i32) -> Self {
+        self.appt_assistant_expiration = Some(appt_assistant_expiration);
+        self
+    }
+    /// Sets `apptAssistantInfoUrl`.
+    #[must_use]
+    pub fn with_appt_assistant_info_url(
+        mut self,
+        appt_assistant_info_url: impl Into<String>,
+    ) -> Self {
+        self.appt_assistant_info_url = Some(appt_assistant_info_url.into());
+        self
+    }
+    /// Sets `apptAssistantRadiusUnitValue`.
+    #[must_use]
+    pub fn with_appt_assistant_radius_unit_value(
+        mut self,
+        appt_assistant_radius_unit_value: ApptAssistantRadiusUnit,
+    ) -> Self {
+        self.appt_assistant_radius_unit_value = Some(appt_assistant_radius_unit_value);
+        self
+    }
+    /// Sets `apptAssistantRadiusValue`.
+    #[must_use]
+    pub fn with_appt_assistant_radius_value(mut self, appt_assistant_radius_value: i32) -> Self {
+        self.appt_assistant_radius_value = Some(appt_assistant_radius_value);
+        self
+    }
+    /// Sets `apptAssistantStatus`.
+    #[must_use]
+    pub fn with_appt_assistant_status(mut self, appt_assistant_status: impl Into<String>) -> Self {
+        self.appt_assistant_status = Some(appt_assistant_status.into());
+        self
+    }
+    /// Sets `canPopulateGoogleAddress`.
+    #[must_use]
+    pub fn with_can_populate_google_address(mut self, can_populate_google_address: bool) -> Self {
+        self.can_populate_google_address = Some(can_populate_google_address);
+        self
+    }
+    /// Sets `canSendAppCenterCrashReports`.
+    #[must_use]
+    pub fn with_can_send_app_center_crash_reports(
+        mut self,
+        can_send_app_center_crash_reports: bool,
+    ) -> Self {
+        self.can_send_app_center_crash_reports = Some(can_send_app_center_crash_reports);
+        self
+    }
+    /// Sets `canStoreMobileAnalytics`.
+    #[must_use]
+    pub fn with_can_store_mobile_analytics(mut self, can_store_mobile_analytics: bool) -> Self {
+        self.can_store_mobile_analytics = Some(can_store_mobile_analytics);
+        self
+    }
+    /// Sets `deepLinkPublicSecurityKey`.
+    #[must_use]
+    pub fn with_deep_link_public_security_key(
+        mut self,
+        deep_link_public_security_key: impl Into<String>,
+    ) -> Self {
+        self.deep_link_public_security_key = Some(deep_link_public_security_key.into());
+        self
+    }
+    /// Sets `doesAllowEditSaForCrew`.
+    #[must_use]
+    pub fn with_does_allow_edit_sa_for_crew(mut self, does_allow_edit_sa_for_crew: bool) -> Self {
+        self.does_allow_edit_sa_for_crew = Some(does_allow_edit_sa_for_crew);
+        self
+    }
+    /// Sets `doesAvlCalcInclOvertime`.
+    #[must_use]
+    pub fn with_does_avl_calc_incl_overtime(mut self, does_avl_calc_incl_overtime: bool) -> Self {
+        self.does_avl_calc_incl_overtime = Some(does_avl_calc_incl_overtime);
+        self
+    }
+    /// Sets `doesAvlCalcInclPrimOnly`.
+    #[must_use]
+    pub fn with_does_avl_calc_incl_prim_only(mut self, does_avl_calc_incl_prim_only: bool) -> Self {
+        self.does_avl_calc_incl_prim_only = Some(does_avl_calc_incl_prim_only);
+        self
+    }
+    /// Sets `doesShareSaParentWoWithAr`.
+    #[must_use]
+    pub fn with_does_share_sa_parent_wo_with_ar(
+        mut self,
+        does_share_sa_parent_wo_with_ar: bool,
+    ) -> Self {
+        self.does_share_sa_parent_wo_with_ar = Some(does_share_sa_parent_wo_with_ar);
+        self
+    }
+    /// Sets `doesShareSaWithAr`.
+    #[must_use]
+    pub fn with_does_share_sa_with_ar(mut self, does_share_sa_with_ar: bool) -> Self {
+        self.does_share_sa_with_ar = Some(does_share_sa_with_ar);
+        self
+    }
+    /// Sets `enableAdvancedDataSync`.
+    #[must_use]
+    pub fn with_enable_advanced_data_sync(mut self, enable_advanced_data_sync: bool) -> Self {
+        self.enable_advanced_data_sync = Some(enable_advanced_data_sync);
+        self
+    }
+    /// Sets `enableBatchWindow`.
+    #[must_use]
+    pub fn with_enable_batch_window(mut self, enable_batch_window: bool) -> Self {
+        self.enable_batch_window = Some(enable_batch_window);
+        self
+    }
+    /// Sets `enableDataCaptureControlByParent`.
+    #[must_use]
+    pub fn with_enable_data_capture_control_by_parent(
+        mut self,
+        enable_data_capture_control_by_parent: bool,
+    ) -> Self {
+        self.enable_data_capture_control_by_parent = Some(enable_data_capture_control_by_parent);
+        self
+    }
+    /// Sets `enableDocumentBuilder`.
+    #[must_use]
+    pub fn with_enable_document_builder(mut self, enable_document_builder: bool) -> Self {
+        self.enable_document_builder = Some(enable_document_builder);
+        self
+    }
+    /// Sets `enableFieldServiceNotifications`.
+    #[must_use]
+    pub fn with_enable_field_service_notifications(
+        mut self,
+        enable_field_service_notifications: bool,
+    ) -> Self {
+        self.enable_field_service_notifications = Some(enable_field_service_notifications);
+        self
+    }
+    /// Sets `enableFloatingWorkOrder`.
+    #[must_use]
+    pub fn with_enable_floating_work_order(mut self, enable_floating_work_order: bool) -> Self {
+        self.enable_floating_work_order = Some(enable_floating_work_order);
+        self
+    }
+    /// Sets `enableGeolocationBasedActionControlByParent`.
+    #[must_use]
+    pub fn with_enable_geolocation_based_action_control_by_parent(
+        mut self,
+        enable_geolocation_based_action_control_by_parent: bool,
+    ) -> Self {
+        self.enable_geolocation_based_action_control_by_parent =
+            Some(enable_geolocation_based_action_control_by_parent);
+        self
+    }
+    /// Sets `enableLsdkMode`.
+    #[must_use]
+    pub fn with_enable_lsdk_mode(mut self, enable_lsdk_mode: bool) -> Self {
+        self.enable_lsdk_mode = Some(enable_lsdk_mode);
+        self
+    }
+    /// Sets `enablePopulateWorkOrderAddress`.
+    #[must_use]
+    pub fn with_enable_populate_work_order_address(
+        mut self,
+        enable_populate_work_order_address: bool,
+    ) -> Self {
+        self.enable_populate_work_order_address = Some(enable_populate_work_order_address);
+        self
+    }
+    /// Sets `enableServiceAppointmentLifecycle`.
+    #[must_use]
+    pub fn with_enable_service_appointment_lifecycle(
+        mut self,
+        enable_service_appointment_lifecycle: bool,
+    ) -> Self {
+        self.enable_service_appointment_lifecycle = Some(enable_service_appointment_lifecycle);
+        self
+    }
+    /// Sets `enableStandbyMode`.
+    #[must_use]
+    pub fn with_enable_standby_mode(mut self, enable_standby_mode: bool) -> Self {
+        self.enable_standby_mode = Some(enable_standby_mode);
+        self
+    }
+    /// Sets `enableWorkOrders`.
+    #[must_use]
+    pub fn with_enable_work_orders(mut self, enable_work_orders: bool) -> Self {
+        self.enable_work_orders = Some(enable_work_orders);
+        self
+    }
+    /// Sets `enableWorkPlansAutoGeneration`.
+    #[must_use]
+    pub fn with_enable_work_plans_auto_generation(
+        mut self,
+        enable_work_plans_auto_generation: bool,
+    ) -> Self {
+        self.enable_work_plans_auto_generation = Some(enable_work_plans_auto_generation);
+        self
+    }
+    /// Sets `enableWorkStepManualStatusUpdate`.
+    #[must_use]
+    pub fn with_enable_work_step_manual_status_update(
+        mut self,
+        enable_work_step_manual_status_update: bool,
+    ) -> Self {
+        self.enable_work_step_manual_status_update = Some(enable_work_step_manual_status_update);
+        self
+    }
+    /// Sets `enableWorkStepsHideNotApplicable`.
+    #[must_use]
+    pub fn with_enable_work_steps_hide_not_applicable(
+        mut self,
+        enable_work_steps_hide_not_applicable: bool,
+    ) -> Self {
+        self.enable_work_steps_hide_not_applicable = Some(enable_work_steps_hide_not_applicable);
+        self
+    }
+    /// Sets `enrouteStatus`.
+    #[must_use]
+    pub fn with_enroute_status(mut self, enroute_status: impl Into<String>) -> Self {
+        self.enroute_status = Some(enroute_status.into());
+        self
+    }
+    /// Sets `fieldServiceNotificationsOrgPref`.
+    #[must_use]
+    pub fn with_field_service_notifications_org_pref(
+        mut self,
+        field_service_notifications_org_pref: bool,
+    ) -> Self {
+        self.field_service_notifications_org_pref = Some(field_service_notifications_org_pref);
+        self
+    }
+    /// Sets `fieldServiceOrgPref`.
+    #[must_use]
+    pub fn with_field_service_org_pref(mut self, field_service_org_pref: bool) -> Self {
+        self.field_service_org_pref = Some(field_service_org_pref);
+        self
+    }
+    /// Sets `isGeoCodeSyncEnabled`.
+    #[must_use]
+    pub fn with_is_geo_code_sync_enabled(mut self, is_geo_code_sync_enabled: bool) -> Self {
+        self.is_geo_code_sync_enabled = Some(is_geo_code_sync_enabled);
+        self
+    }
+    /// Sets `isLocationHistoryEnabled`.
+    #[must_use]
+    pub fn with_is_location_history_enabled(mut self, is_location_history_enabled: bool) -> Self {
+        self.is_location_history_enabled = Some(is_location_history_enabled);
+        self
+    }
+    /// Sets `mobileFeedbackEmails`.
+    #[must_use]
+    pub fn with_mobile_feedback_emails(
+        mut self,
+        mobile_feedback_emails: impl Into<String>,
+    ) -> Self {
+        self.mobile_feedback_emails = Some(mobile_feedback_emails.into());
+        self
+    }
+    /// Sets `o2EngineEnabled`.
+    #[must_use]
+    pub fn with_o_2_engine_enabled(mut self, o_2_engine_enabled: bool) -> Self {
+        self.o_2_engine_enabled = Some(o_2_engine_enabled);
+        self
+    }
+    /// Adds to `objectMappingItem`.
+    #[must_use]
+    pub fn with_object_mapping_item(
+        mut self,
+        object_mapping_item: impl IntoIterator<Item = ObjectMappingItem>,
+    ) -> Self {
+        self.object_mapping_item.extend(object_mapping_item);
+        self
+    }
+    /// Sets `optimizationServiceAccess`.
+    #[must_use]
+    pub fn with_optimization_service_access(mut self, optimization_service_access: bool) -> Self {
+        self.optimization_service_access = Some(optimization_service_access);
+        self
+    }
+    /// Sets `overrideDefaultLwcStyling`.
+    #[must_use]
+    pub fn with_override_default_lwc_styling(mut self, override_default_lwc_styling: bool) -> Self {
+        self.override_default_lwc_styling = Some(override_default_lwc_styling);
+        self
+    }
+    /// Sets `serviceAppointmentsDueDateOffsetOrgValue`.
+    #[must_use]
+    pub fn with_service_appointments_due_date_offset_org_value(
+        mut self,
+        service_appointments_due_date_offset_org_value: i32,
+    ) -> Self {
+        self.service_appointments_due_date_offset_org_value =
+            Some(service_appointments_due_date_offset_org_value);
+        self
+    }
+    /// Sets `useBundler`.
+    #[must_use]
+    pub fn with_use_bundler(mut self, use_bundler: bool) -> Self {
+        self.use_bundler = Some(use_bundler);
+        self
+    }
+    /// Sets `useLicenselessPermset`.
+    #[must_use]
+    pub fn with_use_licenseless_permset(mut self, use_licenseless_permset: bool) -> Self {
+        self.use_licenseless_permset = Some(use_licenseless_permset);
+        self
+    }
+    /// Sets `useWorkCapacity`.
+    #[must_use]
+    pub fn with_use_work_capacity(mut self, use_work_capacity: bool) -> Self {
+        self.use_work_capacity = Some(use_work_capacity);
+        self
+    }
+    /// Sets `workOrderDurationSource`.
+    #[must_use]
+    pub fn with_work_order_duration_source(
+        mut self,
+        work_order_duration_source: WorkOrderDurationSource,
+    ) -> Self {
+        self.work_order_duration_source = Some(work_order_duration_source);
+        self
+    }
+    /// Adds to `workOrderLineItemSearchFields`.
+    #[must_use]
+    pub fn with_work_order_line_item_search_fields(
+        mut self,
+        work_order_line_item_search_fields: impl IntoIterator<Item = impl Into<String>>,
+    ) -> Self {
+        self.work_order_line_item_search_fields.extend(
+            work_order_line_item_search_fields
+                .into_iter()
+                .map(Into::into),
+        );
+        self
+    }
+    /// Adds to `workOrderSearchFields`.
+    #[must_use]
+    pub fn with_work_order_search_fields(
+        mut self,
+        work_order_search_fields: impl IntoIterator<Item = impl Into<String>>,
+    ) -> Self {
+        self.work_order_search_fields
+            .extend(work_order_search_fields.into_iter().map(Into::into));
+        self
+    }
 }
 /// The descriptor of [`FieldServiceSettings`].
 pub(crate) static FIELD_SERVICE_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -21510,6 +29670,36 @@ pub struct FileTypeDispositionAssignmentBean {
     #[serde(rename = "securityRiskFileType", default)]
     pub security_risk_file_type: bool,
 }
+#[cfg(feature = "builders")]
+impl FileTypeDispositionAssignmentBean {
+    /// Returns a `FileTypeDispositionAssignmentBean` with the given fields set, each required `bool` `false` and every other field absent.
+    #[must_use]
+    pub fn new(behavior: FileDownloadBehavior, file_type: FileType) -> Self {
+        Self {
+            behavior,
+            file_type,
+            security_risk_file_type: false,
+        }
+    }
+    /// Sets `behavior`.
+    #[must_use]
+    pub fn with_behavior(mut self, behavior: FileDownloadBehavior) -> Self {
+        self.behavior = behavior;
+        self
+    }
+    /// Sets `fileType`.
+    #[must_use]
+    pub fn with_file_type(mut self, file_type: FileType) -> Self {
+        self.file_type = file_type;
+        self
+    }
+    /// Sets `securityRiskFileType`.
+    #[must_use]
+    pub fn with_security_risk_file_type(mut self, security_risk_file_type: bool) -> Self {
+        self.security_risk_file_type = security_risk_file_type;
+        self
+    }
+}
 /// The descriptor of [`FileTypeDispositionAssignmentBean`].
 pub(crate) static FILE_TYPE_DISPOSITION_ASSIGNMENT_BEAN_DESCRIPTOR:
     crate::descriptor::TypeDescriptor = crate::descriptor::TypeDescriptor {
@@ -21574,6 +29764,44 @@ pub struct FileUploadAndDownloadSecuritySettings {
     pub dispositions: Vec<FileTypeDispositionAssignmentBean>,
     #[serde(rename = "noHtmlUploadAsAttachment", default)]
     pub no_html_upload_as_attachment: bool,
+}
+#[cfg(feature = "builders")]
+impl FileUploadAndDownloadSecuritySettings {
+    /// Returns a `FileUploadAndDownloadSecuritySettings` with each required `bool` `false` and every other field absent or empty.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Adds to `cmsDispositions`.
+    #[must_use]
+    pub fn with_cms_dispositions(
+        mut self,
+        cms_dispositions: impl IntoIterator<Item = FileTypeDispositionAssignmentBean>,
+    ) -> Self {
+        self.cms_dispositions.extend(cms_dispositions);
+        self
+    }
+    /// Adds to `dispositions`.
+    #[must_use]
+    pub fn with_dispositions(
+        mut self,
+        dispositions: impl IntoIterator<Item = FileTypeDispositionAssignmentBean>,
+    ) -> Self {
+        self.dispositions.extend(dispositions);
+        self
+    }
+    /// Sets `noHtmlUploadAsAttachment`.
+    #[must_use]
+    pub fn with_no_html_upload_as_attachment(mut self, no_html_upload_as_attachment: bool) -> Self {
+        self.no_html_upload_as_attachment = no_html_upload_as_attachment;
+        self
+    }
 }
 /// The descriptor of [`FileUploadAndDownloadSecuritySettings`].
 pub(crate) static FILE_UPLOAD_AND_DOWNLOAD_SECURITY_SETTINGS_DESCRIPTOR:
@@ -21677,6 +29905,44 @@ pub struct FilesConnectSettings {
     )]
     pub enable_content_hub_eo_search_layout: Option<bool>,
 }
+#[cfg(feature = "builders")]
+impl FilesConnectSettings {
+    /// Returns a `FilesConnectSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enableContentHubAllowed`.
+    #[must_use]
+    pub fn with_enable_content_hub_allowed(mut self, enable_content_hub_allowed: bool) -> Self {
+        self.enable_content_hub_allowed = Some(enable_content_hub_allowed);
+        self
+    }
+    /// Sets `enableContentHubCvtLinksAllowed`.
+    #[must_use]
+    pub fn with_enable_content_hub_cvt_links_allowed(
+        mut self,
+        enable_content_hub_cvt_links_allowed: bool,
+    ) -> Self {
+        self.enable_content_hub_cvt_links_allowed = Some(enable_content_hub_cvt_links_allowed);
+        self
+    }
+    /// Sets `enableContentHubEOSearchLayout`.
+    #[must_use]
+    pub fn with_enable_content_hub_eo_search_layout(
+        mut self,
+        enable_content_hub_eo_search_layout: bool,
+    ) -> Self {
+        self.enable_content_hub_eo_search_layout = Some(enable_content_hub_eo_search_layout);
+        self
+    }
+}
 /// The descriptor of [`FilesConnectSettings`].
 pub(crate) static FILES_CONNECT_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -21761,6 +30027,40 @@ pub struct FindSimilarOppFilter {
     #[serde(rename = "similarOpportunitiesMatchFields", default)]
     pub similar_opportunities_match_fields: Vec<String>,
 }
+#[cfg(feature = "builders")]
+impl FindSimilarOppFilter {
+    /// Returns a `FindSimilarOppFilter` with every field absent or empty.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Adds to `similarOpportunitiesDisplayColumns`.
+    #[must_use]
+    pub fn with_similar_opportunities_display_columns(
+        mut self,
+        similar_opportunities_display_columns: impl IntoIterator<Item = impl Into<String>>,
+    ) -> Self {
+        self.similar_opportunities_display_columns.extend(
+            similar_opportunities_display_columns
+                .into_iter()
+                .map(Into::into),
+        );
+        self
+    }
+    /// Adds to `similarOpportunitiesMatchFields`.
+    #[must_use]
+    pub fn with_similar_opportunities_match_fields(
+        mut self,
+        similar_opportunities_match_fields: impl IntoIterator<Item = impl Into<String>>,
+    ) -> Self {
+        self.similar_opportunities_match_fields.extend(
+            similar_opportunities_match_fields
+                .into_iter()
+                .map(Into::into),
+        );
+        self
+    }
+}
 /// The descriptor of [`FindSimilarOppFilter`].
 pub(crate) static FIND_SIMILAR_OPP_FILTER_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -21817,6 +30117,29 @@ pub struct FiscalYearSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub start_month: Option<String>,
+}
+#[cfg(feature = "builders")]
+impl FiscalYearSettings {
+    /// Returns a `FiscalYearSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fiscalYearNameBasedOn`.
+    #[must_use]
+    pub fn with_fiscal_year_name_based_on(
+        mut self,
+        fiscal_year_name_based_on: impl Into<String>,
+    ) -> Self {
+        self.fiscal_year_name_based_on = Some(fiscal_year_name_based_on.into());
+        self
+    }
+    /// Sets `startMonth`.
+    #[must_use]
+    pub fn with_start_month(mut self, start_month: impl Into<String>) -> Self {
+        self.start_month = Some(start_month.into());
+        self
+    }
 }
 /// The descriptor of [`FiscalYearSettings`].
 pub(crate) static FISCAL_YEAR_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -22062,6 +30385,265 @@ pub struct FlowSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub is_support_rollback_on_error_for_apex_invocable_actions_enabled: Option<bool>,
+}
+#[cfg(feature = "builders")]
+impl FlowSettings {
+    /// Returns a `FlowSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `canDebugFlowAsAnotherUser`.
+    #[must_use]
+    pub fn with_can_debug_flow_as_another_user(
+        mut self,
+        can_debug_flow_as_another_user: bool,
+    ) -> Self {
+        self.can_debug_flow_as_another_user = Some(can_debug_flow_as_another_user);
+        self
+    }
+    /// Sets `doesEnforceApexCpuTimeLimit`.
+    #[must_use]
+    pub fn with_does_enforce_apex_cpu_time_limit(
+        mut self,
+        does_enforce_apex_cpu_time_limit: bool,
+    ) -> Self {
+        self.does_enforce_apex_cpu_time_limit = Some(does_enforce_apex_cpu_time_limit);
+        self
+    }
+    /// Sets `doesFormulaEnforceDataAccess`.
+    #[must_use]
+    pub fn with_does_formula_enforce_data_access(
+        mut self,
+        does_formula_enforce_data_access: bool,
+    ) -> Self {
+        self.does_formula_enforce_data_access = Some(does_formula_enforce_data_access);
+        self
+    }
+    /// Sets `doesFormulaGenerateHtmlOutput`.
+    #[must_use]
+    pub fn with_does_formula_generate_html_output(
+        mut self,
+        does_formula_generate_html_output: bool,
+    ) -> Self {
+        self.does_formula_generate_html_output = Some(does_formula_generate_html_output);
+        self
+    }
+    /// Sets `enableAgentforceFlowAutomation`.
+    #[must_use]
+    pub fn with_enable_agentforce_flow_automation(
+        mut self,
+        enable_agentforce_flow_automation: bool,
+    ) -> Self {
+        self.enable_agentforce_flow_automation = Some(enable_agentforce_flow_automation);
+        self
+    }
+    /// Sets `enableEmailSimpleRespectProfiles`.
+    #[must_use]
+    pub fn with_enable_email_simple_respect_profiles(
+        mut self,
+        enable_email_simple_respect_profiles: bool,
+    ) -> Self {
+        self.enable_email_simple_respect_profiles = Some(enable_email_simple_respect_profiles);
+        self
+    }
+    /// Sets `enableEmailsimpleSecureProfiles`.
+    #[must_use]
+    pub fn with_enable_emailsimple_secure_profiles(
+        mut self,
+        enable_emailsimple_secure_profiles: bool,
+    ) -> Self {
+        self.enable_emailsimple_secure_profiles = Some(enable_emailsimple_secure_profiles);
+        self
+    }
+    /// Sets `enableFlowBREncodedFixEnabled`.
+    #[must_use]
+    pub fn with_enable_flow_br_encoded_fix_enabled(
+        mut self,
+        enable_flow_br_encoded_fix_enabled: bool,
+    ) -> Self {
+        self.enable_flow_br_encoded_fix_enabled = Some(enable_flow_br_encoded_fix_enabled);
+        self
+    }
+    /// Sets `enableFlowCustomPropertyEditor`.
+    #[must_use]
+    pub fn with_enable_flow_custom_property_editor(
+        mut self,
+        enable_flow_custom_property_editor: bool,
+    ) -> Self {
+        self.enable_flow_custom_property_editor = Some(enable_flow_custom_property_editor);
+        self
+    }
+    /// Sets `enableFlowDeployAsActiveEnabled`.
+    #[must_use]
+    pub fn with_enable_flow_deploy_as_active_enabled(
+        mut self,
+        enable_flow_deploy_as_active_enabled: bool,
+    ) -> Self {
+        self.enable_flow_deploy_as_active_enabled = Some(enable_flow_deploy_as_active_enabled);
+        self
+    }
+    /// Sets `enableFlowFieldFilterEnabled`.
+    #[must_use]
+    pub fn with_enable_flow_field_filter_enabled(
+        mut self,
+        enable_flow_field_filter_enabled: bool,
+    ) -> Self {
+        self.enable_flow_field_filter_enabled = Some(enable_flow_field_filter_enabled);
+        self
+    }
+    /// Sets `enableFlowFormulasFixEnabled`.
+    #[must_use]
+    pub fn with_enable_flow_formulas_fix_enabled(
+        mut self,
+        enable_flow_formulas_fix_enabled: bool,
+    ) -> Self {
+        self.enable_flow_formulas_fix_enabled = Some(enable_flow_formulas_fix_enabled);
+        self
+    }
+    /// Sets `enableFlowInterviewSharingEnabled`.
+    #[must_use]
+    pub fn with_enable_flow_interview_sharing_enabled(
+        mut self,
+        enable_flow_interview_sharing_enabled: bool,
+    ) -> Self {
+        self.enable_flow_interview_sharing_enabled = Some(enable_flow_interview_sharing_enabled);
+        self
+    }
+    /// Sets `enableFlowListMetadataLargeCapEnabled`.
+    #[must_use]
+    pub fn with_enable_flow_list_metadata_large_cap_enabled(
+        mut self,
+        enable_flow_list_metadata_large_cap_enabled: bool,
+    ) -> Self {
+        self.enable_flow_list_metadata_large_cap_enabled =
+            Some(enable_flow_list_metadata_large_cap_enabled);
+        self
+    }
+    /// Sets `enableFlowNullPreviousValueFix`.
+    #[must_use]
+    pub fn with_enable_flow_null_previous_value_fix(
+        mut self,
+        enable_flow_null_previous_value_fix: bool,
+    ) -> Self {
+        self.enable_flow_null_previous_value_fix = Some(enable_flow_null_previous_value_fix);
+        self
+    }
+    /// Sets `enableFlowPauseEnabled`.
+    #[must_use]
+    pub fn with_enable_flow_pause_enabled(mut self, enable_flow_pause_enabled: bool) -> Self {
+        self.enable_flow_pause_enabled = Some(enable_flow_pause_enabled);
+        self
+    }
+    /// Sets `enableFlowReactiveChoiceOptions`.
+    #[must_use]
+    pub fn with_enable_flow_reactive_choice_options(
+        mut self,
+        enable_flow_reactive_choice_options: bool,
+    ) -> Self {
+        self.enable_flow_reactive_choice_options = Some(enable_flow_reactive_choice_options);
+        self
+    }
+    /// Sets `enableFlowReactiveScreens`.
+    #[must_use]
+    pub fn with_enable_flow_reactive_screens(mut self, enable_flow_reactive_screens: bool) -> Self {
+        self.enable_flow_reactive_screens = Some(enable_flow_reactive_screens);
+        self
+    }
+    /// Sets `enableFlowUseApexExceptionEmail`.
+    #[must_use]
+    pub fn with_enable_flow_use_apex_exception_email(
+        mut self,
+        enable_flow_use_apex_exception_email: bool,
+    ) -> Self {
+        self.enable_flow_use_apex_exception_email = Some(enable_flow_use_apex_exception_email);
+        self
+    }
+    /// Sets `enableFlowViaRestUsesUserCtxt`.
+    #[must_use]
+    pub fn with_enable_flow_via_rest_uses_user_ctxt(
+        mut self,
+        enable_flow_via_rest_uses_user_ctxt: bool,
+    ) -> Self {
+        self.enable_flow_via_rest_uses_user_ctxt = Some(enable_flow_via_rest_uses_user_ctxt);
+        self
+    }
+    /// Sets `enableFlowsLightningApp`.
+    #[must_use]
+    pub fn with_enable_flows_lightning_app(mut self, enable_flows_lightning_app: bool) -> Self {
+        self.enable_flows_lightning_app = Some(enable_flows_lightning_app);
+        self
+    }
+    /// Sets `enableLightningRuntimeEnabled`.
+    #[must_use]
+    pub fn with_enable_lightning_runtime_enabled(
+        mut self,
+        enable_lightning_runtime_enabled: bool,
+    ) -> Self {
+        self.enable_lightning_runtime_enabled = Some(enable_lightning_runtime_enabled);
+        self
+    }
+    /// Sets `flowOccurrenceLogging`.
+    #[must_use]
+    pub fn with_flow_occurrence_logging(mut self, flow_occurrence_logging: bool) -> Self {
+        self.flow_occurrence_logging = Some(flow_occurrence_logging);
+        self
+    }
+    /// Sets `isApexPluginAccessModifierRespected`.
+    #[must_use]
+    pub fn with_is_apex_plugin_access_modifier_respected(
+        mut self,
+        is_apex_plugin_access_modifier_respected: bool,
+    ) -> Self {
+        self.is_apex_plugin_access_modifier_respected =
+            Some(is_apex_plugin_access_modifier_respected);
+        self
+    }
+    /// Sets `isEnhancedFlowListViewVisible`.
+    #[must_use]
+    pub fn with_is_enhanced_flow_list_view_visible(
+        mut self,
+        is_enhanced_flow_list_view_visible: bool,
+    ) -> Self {
+        self.is_enhanced_flow_list_view_visible = Some(is_enhanced_flow_list_view_visible);
+        self
+    }
+    /// Sets `isFlowBlockAccessToSessionIDEnabled`.
+    #[must_use]
+    pub fn with_is_flow_block_access_to_session_id_enabled(
+        mut self,
+        is_flow_block_access_to_session_id_enabled: bool,
+    ) -> Self {
+        self.is_flow_block_access_to_session_id_enabled =
+            Some(is_flow_block_access_to_session_id_enabled);
+        self
+    }
+    /// Sets `isManageFlowRequiredForAutomationCharts`.
+    #[must_use]
+    pub fn with_is_manage_flow_required_for_automation_charts(
+        mut self,
+        is_manage_flow_required_for_automation_charts: bool,
+    ) -> Self {
+        self.is_manage_flow_required_for_automation_charts =
+            Some(is_manage_flow_required_for_automation_charts);
+        self
+    }
+    /// Sets `isSupportRollbackOnErrorForApexInvocableActionsEnabled`.
+    #[must_use]
+    pub fn with_is_support_rollback_on_error_for_apex_invocable_actions_enabled(
+        mut self,
+        is_support_rollback_on_error_for_apex_invocable_actions_enabled: bool,
+    ) -> Self {
+        self.is_support_rollback_on_error_for_apex_invocable_actions_enabled =
+            Some(is_support_rollback_on_error_for_apex_invocable_actions_enabled);
+        self
+    }
 }
 /// The descriptor of [`FlowSettings`].
 pub(crate) static FLOW_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -22423,6 +31005,36 @@ pub struct ForecastRangeSettings {
     #[serde(rename = "periodType")]
     pub period_type: crate::common::PeriodTypes,
 }
+#[cfg(feature = "builders")]
+impl ForecastRangeSettings {
+    /// Returns a `ForecastRangeSettings` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(beginning: i32, displaying: i32, period_type: crate::common::PeriodTypes) -> Self {
+        Self {
+            beginning,
+            displaying,
+            period_type,
+        }
+    }
+    /// Sets `beginning`.
+    #[must_use]
+    pub fn with_beginning(mut self, beginning: i32) -> Self {
+        self.beginning = beginning;
+        self
+    }
+    /// Sets `displaying`.
+    #[must_use]
+    pub fn with_displaying(mut self, displaying: i32) -> Self {
+        self.displaying = displaying;
+        self
+    }
+    /// Sets `periodType`.
+    #[must_use]
+    pub fn with_period_type(mut self, period_type: crate::common::PeriodTypes) -> Self {
+        self.period_type = period_type;
+        self
+    }
+}
 /// The descriptor of [`ForecastRangeSettings`].
 pub(crate) static FORECAST_RANGE_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -22478,6 +31090,36 @@ pub struct ForecastingCategoryMapping {
     pub forecasting_item_category_api_name: String,
     #[serde(rename = "weightedSourceCategories", default)]
     pub weighted_source_categories: Vec<WeightedSourceCategory>,
+}
+#[cfg(feature = "builders")]
+impl ForecastingCategoryMapping {
+    /// Returns a `ForecastingCategoryMapping` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(forecasting_item_category_api_name: impl Into<String>) -> Self {
+        Self {
+            forecasting_item_category_api_name: forecasting_item_category_api_name.into(),
+            weighted_source_categories: Vec::new(),
+        }
+    }
+    /// Sets `forecastingItemCategoryApiName`.
+    #[must_use]
+    pub fn with_forecasting_item_category_api_name(
+        mut self,
+        forecasting_item_category_api_name: impl Into<String>,
+    ) -> Self {
+        self.forecasting_item_category_api_name = forecasting_item_category_api_name.into();
+        self
+    }
+    /// Adds to `weightedSourceCategories`.
+    #[must_use]
+    pub fn with_weighted_source_categories(
+        mut self,
+        weighted_source_categories: impl IntoIterator<Item = WeightedSourceCategory>,
+    ) -> Self {
+        self.weighted_source_categories
+            .extend(weighted_source_categories);
+        self
+    }
 }
 /// The descriptor of [`ForecastingCategoryMapping`].
 pub(crate) static FORECASTING_CATEGORY_MAPPING_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -22619,6 +31261,20 @@ pub struct ForecastingDisplayedFamilySettings {
     )]
     pub product_family: Option<String>,
 }
+#[cfg(feature = "builders")]
+impl ForecastingDisplayedFamilySettings {
+    /// Returns a `ForecastingDisplayedFamilySettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `productFamily`.
+    #[must_use]
+    pub fn with_product_family(mut self, product_family: impl Into<String>) -> Self {
+        self.product_family = Some(product_family.into());
+        self
+    }
+}
 /// The descriptor of [`ForecastingDisplayedFamilySettings`].
 pub(crate) static FORECASTING_DISPLAYED_FAMILY_SETTINGS_DESCRIPTOR:
     crate::descriptor::TypeDescriptor = crate::descriptor::TypeDescriptor {
@@ -22652,6 +31308,29 @@ pub struct ForecastingObjectListLabelMapping {
     pub field: String,
     #[serde(rename = "label", default)]
     pub label: String,
+}
+#[cfg(feature = "builders")]
+impl ForecastingObjectListLabelMapping {
+    /// Returns a `ForecastingObjectListLabelMapping` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(field: impl Into<String>, label: impl Into<String>) -> Self {
+        Self {
+            field: field.into(),
+            label: label.into(),
+        }
+    }
+    /// Sets `field`.
+    #[must_use]
+    pub fn with_field(mut self, field: impl Into<String>) -> Self {
+        self.field = field.into();
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
 }
 /// The descriptor of [`ForecastingObjectListLabelMapping`].
 pub(crate) static FORECASTING_OBJECT_LIST_LABEL_MAPPING_DESCRIPTOR:
@@ -22696,6 +31375,20 @@ pub struct ForecastingObjectListSelectedSettings {
     #[serde(rename = "field", default)]
     pub field: Vec<String>,
 }
+#[cfg(feature = "builders")]
+impl ForecastingObjectListSelectedSettings {
+    /// Returns a `ForecastingObjectListSelectedSettings` with every field absent or empty.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Adds to `field`.
+    #[must_use]
+    pub fn with_field(mut self, field: impl IntoIterator<Item = impl Into<String>>) -> Self {
+        self.field.extend(field.into_iter().map(Into::into));
+        self
+    }
+}
 /// The descriptor of [`ForecastingObjectListSelectedSettings`].
 pub(crate) static FORECASTING_OBJECT_LIST_SELECTED_SETTINGS_DESCRIPTOR:
     crate::descriptor::TypeDescriptor = crate::descriptor::TypeDescriptor {
@@ -22732,6 +31425,32 @@ pub struct ForecastingObjectListSettings {
     pub full_name: Option<String>,
     #[serde(rename = "forecastingTypeObjectListSettings", default)]
     pub forecasting_type_object_list_settings: Vec<ForecastingTypeObjectListSettings>,
+}
+#[cfg(feature = "builders")]
+impl ForecastingObjectListSettings {
+    /// Returns a `ForecastingObjectListSettings` with every field absent or empty.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Adds to `forecastingTypeObjectListSettings`.
+    #[must_use]
+    pub fn with_forecasting_type_object_list_settings(
+        mut self,
+        forecasting_type_object_list_settings: impl IntoIterator<
+            Item = ForecastingTypeObjectListSettings,
+        >,
+    ) -> Self {
+        self.forecasting_type_object_list_settings
+            .extend(forecasting_type_object_list_settings);
+        self
+    }
 }
 /// The descriptor of [`ForecastingObjectListSettings`].
 pub(crate) static FORECASTING_OBJECT_LIST_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -22792,6 +31511,20 @@ impl crate::traits::SettingsType for ForecastingObjectListSettings {
 pub struct ForecastingObjectListUnselectedSettings {
     #[serde(rename = "field", default)]
     pub field: Vec<String>,
+}
+#[cfg(feature = "builders")]
+impl ForecastingObjectListUnselectedSettings {
+    /// Returns a `ForecastingObjectListUnselectedSettings` with every field absent or empty.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Adds to `field`.
+    #[must_use]
+    pub fn with_field(mut self, field: impl IntoIterator<Item = impl Into<String>>) -> Self {
+        self.field.extend(field.into_iter().map(Into::into));
+        self
+    }
 }
 /// The descriptor of [`ForecastingObjectListUnselectedSettings`].
 pub(crate) static FORECASTING_OBJECT_LIST_UNSELECTED_SETTINGS_DESCRIPTOR:
@@ -22855,6 +31588,113 @@ pub struct ForecastingSettings {
     pub global_forecast_range_settings: ForecastRangeSettings,
     #[serde(rename = "globalQuotasSettings", default)]
     pub global_quotas_settings: QuotasSettings,
+}
+#[cfg(feature = "builders")]
+impl ForecastingSettings {
+    /// Returns a `ForecastingSettings` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(
+        forecasting_submission_settings: ForecastingSubmissionSettings,
+        global_adjustments_settings: AdjustmentsSettings,
+        global_forecast_range_settings: ForecastRangeSettings,
+        global_quotas_settings: QuotasSettings,
+    ) -> Self {
+        Self {
+            full_name: None,
+            default_to_personal_currency: None,
+            enable_forecasts: None,
+            forecasting_category_mappings: Vec::new(),
+            forecasting_displayed_family_settings: Vec::new(),
+            forecasting_submission_settings,
+            forecasting_type_settings: Vec::new(),
+            global_adjustments_settings,
+            global_forecast_range_settings,
+            global_quotas_settings,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `defaultToPersonalCurrency`.
+    #[must_use]
+    pub fn with_default_to_personal_currency(mut self, default_to_personal_currency: bool) -> Self {
+        self.default_to_personal_currency = Some(default_to_personal_currency);
+        self
+    }
+    /// Sets `enableForecasts`.
+    #[must_use]
+    pub fn with_enable_forecasts(mut self, enable_forecasts: bool) -> Self {
+        self.enable_forecasts = Some(enable_forecasts);
+        self
+    }
+    /// Adds to `forecastingCategoryMappings`.
+    #[must_use]
+    pub fn with_forecasting_category_mappings(
+        mut self,
+        forecasting_category_mappings: impl IntoIterator<Item = ForecastingCategoryMapping>,
+    ) -> Self {
+        self.forecasting_category_mappings
+            .extend(forecasting_category_mappings);
+        self
+    }
+    /// Adds to `forecastingDisplayedFamilySettings`.
+    #[must_use]
+    pub fn with_forecasting_displayed_family_settings(
+        mut self,
+        forecasting_displayed_family_settings: impl IntoIterator<
+            Item = ForecastingDisplayedFamilySettings,
+        >,
+    ) -> Self {
+        self.forecasting_displayed_family_settings
+            .extend(forecasting_displayed_family_settings);
+        self
+    }
+    /// Sets `forecastingSubmissionSettings`.
+    #[must_use]
+    pub fn with_forecasting_submission_settings(
+        mut self,
+        forecasting_submission_settings: ForecastingSubmissionSettings,
+    ) -> Self {
+        self.forecasting_submission_settings = forecasting_submission_settings;
+        self
+    }
+    /// Adds to `forecastingTypeSettings`.
+    #[must_use]
+    pub fn with_forecasting_type_settings(
+        mut self,
+        forecasting_type_settings: impl IntoIterator<Item = ForecastingTypeSettings>,
+    ) -> Self {
+        self.forecasting_type_settings
+            .extend(forecasting_type_settings);
+        self
+    }
+    /// Sets `globalAdjustmentsSettings`.
+    #[must_use]
+    pub fn with_global_adjustments_settings(
+        mut self,
+        global_adjustments_settings: AdjustmentsSettings,
+    ) -> Self {
+        self.global_adjustments_settings = global_adjustments_settings;
+        self
+    }
+    /// Sets `globalForecastRangeSettings`.
+    #[must_use]
+    pub fn with_global_forecast_range_settings(
+        mut self,
+        global_forecast_range_settings: ForecastRangeSettings,
+    ) -> Self {
+        self.global_forecast_range_settings = global_forecast_range_settings;
+        self
+    }
+    /// Sets `globalQuotasSettings`.
+    #[must_use]
+    pub fn with_global_quotas_settings(mut self, global_quotas_settings: QuotasSettings) -> Self {
+        self.global_quotas_settings = global_quotas_settings;
+        self
+    }
 }
 /// The descriptor of [`ForecastingSettings`].
 pub(crate) static FORECASTING_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -23003,6 +31843,23 @@ pub struct ForecastingSubmissionSettings {
     #[serde(rename = "allowForecastingSubmissions", default)]
     pub allow_forecasting_submissions: bool,
 }
+#[cfg(feature = "builders")]
+impl ForecastingSubmissionSettings {
+    /// Returns a `ForecastingSubmissionSettings` with each required `bool` `false` and every other field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `allowForecastingSubmissions`.
+    #[must_use]
+    pub fn with_allow_forecasting_submissions(
+        mut self,
+        allow_forecasting_submissions: bool,
+    ) -> Self {
+        self.allow_forecasting_submissions = allow_forecasting_submissions;
+        self
+    }
+}
 /// The descriptor of [`ForecastingSubmissionSettings`].
 pub(crate) static FORECASTING_SUBMISSION_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -23040,6 +31897,63 @@ pub struct ForecastingTypeObjectListSettings {
     pub forecasting_object_list_unselected_settings: ForecastingObjectListUnselectedSettings,
     #[serde(rename = "forecastingTypeDeveloperName", default)]
     pub forecasting_type_developer_name: String,
+}
+#[cfg(feature = "builders")]
+impl ForecastingTypeObjectListSettings {
+    /// Returns a `ForecastingTypeObjectListSettings` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(
+        forecasting_object_list_selected_settings: ForecastingObjectListSelectedSettings,
+        forecasting_object_list_unselected_settings: ForecastingObjectListUnselectedSettings,
+        forecasting_type_developer_name: impl Into<String>,
+    ) -> Self {
+        Self {
+            forecasting_object_list_label_mappings: Vec::new(),
+            forecasting_object_list_selected_settings,
+            forecasting_object_list_unselected_settings,
+            forecasting_type_developer_name: forecasting_type_developer_name.into(),
+        }
+    }
+    /// Adds to `forecastingObjectListLabelMappings`.
+    #[must_use]
+    pub fn with_forecasting_object_list_label_mappings(
+        mut self,
+        forecasting_object_list_label_mappings: impl IntoIterator<
+            Item = ForecastingObjectListLabelMapping,
+        >,
+    ) -> Self {
+        self.forecasting_object_list_label_mappings
+            .extend(forecasting_object_list_label_mappings);
+        self
+    }
+    /// Sets `forecastingObjectListSelectedSettings`.
+    #[must_use]
+    pub fn with_forecasting_object_list_selected_settings(
+        mut self,
+        forecasting_object_list_selected_settings: ForecastingObjectListSelectedSettings,
+    ) -> Self {
+        self.forecasting_object_list_selected_settings = forecasting_object_list_selected_settings;
+        self
+    }
+    /// Sets `forecastingObjectListUnselectedSettings`.
+    #[must_use]
+    pub fn with_forecasting_object_list_unselected_settings(
+        mut self,
+        forecasting_object_list_unselected_settings: ForecastingObjectListUnselectedSettings,
+    ) -> Self {
+        self.forecasting_object_list_unselected_settings =
+            forecasting_object_list_unselected_settings;
+        self
+    }
+    /// Sets `forecastingTypeDeveloperName`.
+    #[must_use]
+    pub fn with_forecasting_type_developer_name(
+        mut self,
+        forecasting_type_developer_name: impl Into<String>,
+    ) -> Self {
+        self.forecasting_type_developer_name = forecasting_type_developer_name.into();
+        self
+    }
 }
 /// The descriptor of [`ForecastingTypeObjectListSettings`].
 pub(crate) static FORECASTING_TYPE_OBJECT_LIST_SETTINGS_DESCRIPTOR:
@@ -23147,6 +32061,184 @@ pub struct ForecastingTypeSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub territory_2_model_name: Option<String>,
+}
+#[cfg(feature = "builders")]
+impl ForecastingTypeSettings {
+    /// Returns a `ForecastingTypeSettings` with the given fields set, each required `bool` `false` and every other field absent or empty.
+    #[must_use]
+    pub fn new(
+        forecasting_date_type: ForecastingDateType,
+        master_label: impl Into<String>,
+        name: impl Into<String>,
+        opportunity_list_fields_selected_settings: OpportunityListFieldsSelectedSettings,
+        opportunity_list_fields_unselected_settings: OpportunityListFieldsUnselectedSettings,
+    ) -> Self {
+        Self {
+            active: false,
+            displayed_category_api_names: Vec::new(),
+            forecasted_category_api_names: Vec::new(),
+            forecasting_date_type,
+            has_product_family: false,
+            is_amount: false,
+            is_available: false,
+            is_quantity: false,
+            manager_adjustable_category_api_names: Vec::new(),
+            master_label: master_label.into(),
+            name: name.into(),
+            opportunity_list_fields_label_mappings: Vec::new(),
+            opportunity_list_fields_selected_settings,
+            opportunity_list_fields_unselected_settings,
+            opportunity_split_name: None,
+            owner_adjustable_category_api_names: Vec::new(),
+            territory_2_model_name: None,
+        }
+    }
+    /// Sets `active`.
+    #[must_use]
+    pub fn with_active(mut self, active: bool) -> Self {
+        self.active = active;
+        self
+    }
+    /// Adds to `displayedCategoryApiNames`.
+    #[must_use]
+    pub fn with_displayed_category_api_names(
+        mut self,
+        displayed_category_api_names: impl IntoIterator<Item = impl Into<String>>,
+    ) -> Self {
+        self.displayed_category_api_names
+            .extend(displayed_category_api_names.into_iter().map(Into::into));
+        self
+    }
+    /// Adds to `forecastedCategoryApiNames`.
+    #[must_use]
+    pub fn with_forecasted_category_api_names(
+        mut self,
+        forecasted_category_api_names: impl IntoIterator<Item = impl Into<String>>,
+    ) -> Self {
+        self.forecasted_category_api_names
+            .extend(forecasted_category_api_names.into_iter().map(Into::into));
+        self
+    }
+    /// Sets `forecastingDateType`.
+    #[must_use]
+    pub fn with_forecasting_date_type(
+        mut self,
+        forecasting_date_type: ForecastingDateType,
+    ) -> Self {
+        self.forecasting_date_type = forecasting_date_type;
+        self
+    }
+    /// Sets `hasProductFamily`.
+    #[must_use]
+    pub fn with_has_product_family(mut self, has_product_family: bool) -> Self {
+        self.has_product_family = has_product_family;
+        self
+    }
+    /// Sets `isAmount`.
+    #[must_use]
+    pub fn with_is_amount(mut self, is_amount: bool) -> Self {
+        self.is_amount = is_amount;
+        self
+    }
+    /// Sets `isAvailable`.
+    #[must_use]
+    pub fn with_is_available(mut self, is_available: bool) -> Self {
+        self.is_available = is_available;
+        self
+    }
+    /// Sets `isQuantity`.
+    #[must_use]
+    pub fn with_is_quantity(mut self, is_quantity: bool) -> Self {
+        self.is_quantity = is_quantity;
+        self
+    }
+    /// Adds to `managerAdjustableCategoryApiNames`.
+    #[must_use]
+    pub fn with_manager_adjustable_category_api_names(
+        mut self,
+        manager_adjustable_category_api_names: impl IntoIterator<Item = impl Into<String>>,
+    ) -> Self {
+        self.manager_adjustable_category_api_names.extend(
+            manager_adjustable_category_api_names
+                .into_iter()
+                .map(Into::into),
+        );
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+    /// Adds to `opportunityListFieldsLabelMappings`.
+    #[must_use]
+    pub fn with_opportunity_list_fields_label_mappings(
+        mut self,
+        opportunity_list_fields_label_mappings: impl IntoIterator<
+            Item = OpportunityListFieldsLabelMapping,
+        >,
+    ) -> Self {
+        self.opportunity_list_fields_label_mappings
+            .extend(opportunity_list_fields_label_mappings);
+        self
+    }
+    /// Sets `opportunityListFieldsSelectedSettings`.
+    #[must_use]
+    pub fn with_opportunity_list_fields_selected_settings(
+        mut self,
+        opportunity_list_fields_selected_settings: OpportunityListFieldsSelectedSettings,
+    ) -> Self {
+        self.opportunity_list_fields_selected_settings = opportunity_list_fields_selected_settings;
+        self
+    }
+    /// Sets `opportunityListFieldsUnselectedSettings`.
+    #[must_use]
+    pub fn with_opportunity_list_fields_unselected_settings(
+        mut self,
+        opportunity_list_fields_unselected_settings: OpportunityListFieldsUnselectedSettings,
+    ) -> Self {
+        self.opportunity_list_fields_unselected_settings =
+            opportunity_list_fields_unselected_settings;
+        self
+    }
+    /// Sets `opportunitySplitName`.
+    #[must_use]
+    pub fn with_opportunity_split_name(
+        mut self,
+        opportunity_split_name: impl Into<String>,
+    ) -> Self {
+        self.opportunity_split_name = Some(opportunity_split_name.into());
+        self
+    }
+    /// Adds to `ownerAdjustableCategoryApiNames`.
+    #[must_use]
+    pub fn with_owner_adjustable_category_api_names(
+        mut self,
+        owner_adjustable_category_api_names: impl IntoIterator<Item = impl Into<String>>,
+    ) -> Self {
+        self.owner_adjustable_category_api_names.extend(
+            owner_adjustable_category_api_names
+                .into_iter()
+                .map(Into::into),
+        );
+        self
+    }
+    /// Sets `territory2ModelName`.
+    #[must_use]
+    pub fn with_territory_2_model_name(
+        mut self,
+        territory_2_model_name: impl Into<String>,
+    ) -> Self {
+        self.territory_2_model_name = Some(territory_2_model_name.into());
+        self
+    }
 }
 /// The descriptor of [`ForecastingTypeSettings`].
 pub(crate) static FORECASTING_TYPE_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -23367,6 +32459,26 @@ pub struct FormulaSettings {
     )]
     pub enable_dst_aware_datevalue: Option<bool>,
 }
+#[cfg(feature = "builders")]
+impl FormulaSettings {
+    /// Returns a `FormulaSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enableDSTAwareDatevalue`.
+    #[must_use]
+    pub fn with_enable_dst_aware_datevalue(mut self, enable_dst_aware_datevalue: bool) -> Self {
+        self.enable_dst_aware_datevalue = Some(enable_dst_aware_datevalue);
+        self
+    }
+}
 /// The descriptor of [`FormulaSettings`].
 pub(crate) static FORMULA_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -23470,6 +32582,62 @@ pub struct GRCIntelligenceUddSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_proact_summary_for_risk: Option<bool>,
+}
+#[cfg(feature = "builders")]
+impl GRCIntelligenceUddSettings {
+    /// Returns a `GRCIntelligenceUddSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enableBckgrndAsstRiskMgmt`.
+    #[must_use]
+    pub fn with_enable_bckgrnd_asst_risk_mgmt(
+        mut self,
+        enable_bckgrnd_asst_risk_mgmt: bool,
+    ) -> Self {
+        self.enable_bckgrnd_asst_risk_mgmt = Some(enable_bckgrnd_asst_risk_mgmt);
+        self
+    }
+    /// Sets `enablePolO365AddInAI`.
+    #[must_use]
+    pub fn with_enable_pol_o_365_add_in_ai(mut self, enable_pol_o_365_add_in_ai: bool) -> Self {
+        self.enable_pol_o_365_add_in_ai = Some(enable_pol_o_365_add_in_ai);
+        self
+    }
+    /// Sets `enablePolicyAuthoringAI`.
+    #[must_use]
+    pub fn with_enable_policy_authoring_ai(mut self, enable_policy_authoring_ai: bool) -> Self {
+        self.enable_policy_authoring_ai = Some(enable_policy_authoring_ai);
+        self
+    }
+    /// Sets `enableProactAsstForRisk`.
+    #[must_use]
+    pub fn with_enable_proact_asst_for_risk(mut self, enable_proact_asst_for_risk: bool) -> Self {
+        self.enable_proact_asst_for_risk = Some(enable_proact_asst_for_risk);
+        self
+    }
+    /// Sets `enableProactRiskEvalSum`.
+    #[must_use]
+    pub fn with_enable_proact_risk_eval_sum(mut self, enable_proact_risk_eval_sum: bool) -> Self {
+        self.enable_proact_risk_eval_sum = Some(enable_proact_risk_eval_sum);
+        self
+    }
+    /// Sets `enableProactSummaryForRisk`.
+    #[must_use]
+    pub fn with_enable_proact_summary_for_risk(
+        mut self,
+        enable_proact_summary_for_risk: bool,
+    ) -> Self {
+        self.enable_proact_summary_for_risk = Some(enable_proact_summary_for_risk);
+        self
+    }
 }
 /// The descriptor of [`GRCIntelligenceUddSettings`].
 pub(crate) static GRC_INTELLIGENCE_UDD_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -23592,6 +32760,26 @@ pub struct GenerativeCampaignsSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_generative_campaigns: Option<bool>,
+}
+#[cfg(feature = "builders")]
+impl GenerativeCampaignsSettings {
+    /// Returns a `GenerativeCampaignsSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enableGenerativeCampaigns`.
+    #[must_use]
+    pub fn with_enable_generative_campaigns(mut self, enable_generative_campaigns: bool) -> Self {
+        self.enable_generative_campaigns = Some(enable_generative_campaigns);
+        self
+    }
 }
 /// The descriptor of [`GenerativeCampaignsSettings`].
 pub(crate) static GENERATIVE_CAMPAIGNS_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -23717,6 +32905,77 @@ pub struct GoogleAppsSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub google_apps_domain_validated: Option<bool>,
+}
+#[cfg(feature = "builders")]
+impl GoogleAppsSettings {
+    /// Returns a `GoogleAppsSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enableGmailButtons`.
+    #[must_use]
+    pub fn with_enable_gmail_buttons(mut self, enable_gmail_buttons: bool) -> Self {
+        self.enable_gmail_buttons = Some(enable_gmail_buttons);
+        self
+    }
+    /// Sets `enableGmailButtonsAndLinks`.
+    #[must_use]
+    pub fn with_enable_gmail_buttons_and_links(
+        mut self,
+        enable_gmail_buttons_and_links: bool,
+    ) -> Self {
+        self.enable_gmail_buttons_and_links = Some(enable_gmail_buttons_and_links);
+        self
+    }
+    /// Sets `enableGmailLinks`.
+    #[must_use]
+    pub fn with_enable_gmail_links(mut self, enable_gmail_links: bool) -> Self {
+        self.enable_gmail_links = Some(enable_gmail_links);
+        self
+    }
+    /// Sets `enableGoogleDocs`.
+    #[must_use]
+    pub fn with_enable_google_docs(mut self, enable_google_docs: bool) -> Self {
+        self.enable_google_docs = Some(enable_google_docs);
+        self
+    }
+    /// Sets `enableGoogleDocsTab`.
+    #[must_use]
+    pub fn with_enable_google_docs_tab(mut self, enable_google_docs_tab: bool) -> Self {
+        self.enable_google_docs_tab = Some(enable_google_docs_tab);
+        self
+    }
+    /// Sets `enableGoogleTalk`.
+    #[must_use]
+    pub fn with_enable_google_talk(mut self, enable_google_talk: bool) -> Self {
+        self.enable_google_talk = Some(enable_google_talk);
+        self
+    }
+    /// Sets `googleAppsDomain`.
+    #[must_use]
+    pub fn with_google_apps_domain(mut self, google_apps_domain: impl Into<String>) -> Self {
+        self.google_apps_domain = Some(google_apps_domain.into());
+        self
+    }
+    /// Sets `googleAppsDomainLinked`.
+    #[must_use]
+    pub fn with_google_apps_domain_linked(mut self, google_apps_domain_linked: bool) -> Self {
+        self.google_apps_domain_linked = Some(google_apps_domain_linked);
+        self
+    }
+    /// Sets `googleAppsDomainValidated`.
+    #[must_use]
+    pub fn with_google_apps_domain_validated(mut self, google_apps_domain_validated: bool) -> Self {
+        self.google_apps_domain_validated = Some(google_apps_domain_validated);
+        self
+    }
 }
 /// The descriptor of [`GoogleAppsSettings`].
 pub(crate) static GOOGLE_APPS_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -23874,6 +33133,26 @@ pub struct HelpSettings {
     )]
     pub alternative_url: Option<String>,
 }
+#[cfg(feature = "builders")]
+impl HelpSettings {
+    /// Returns a `HelpSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `alternativeUrl`.
+    #[must_use]
+    pub fn with_alternative_url(mut self, alternative_url: impl Into<String>) -> Self {
+        self.alternative_url = Some(alternative_url.into());
+        self
+    }
+}
 /// The descriptor of [`HelpSettings`].
 pub(crate) static HELP_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -23939,6 +33218,26 @@ pub struct HerokuAppLinkSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_heroku_app_link: Option<bool>,
+}
+#[cfg(feature = "builders")]
+impl HerokuAppLinkSettings {
+    /// Returns a `HerokuAppLinkSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enableHerokuAppLink`.
+    #[must_use]
+    pub fn with_enable_heroku_app_link(mut self, enable_heroku_app_link: bool) -> Self {
+        self.enable_heroku_app_link = Some(enable_heroku_app_link);
+        self
+    }
 }
 /// The descriptor of [`HerokuAppLinkSettings`].
 pub(crate) static HEROKU_APP_LINK_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -24077,6 +33376,130 @@ pub struct Holiday {
     pub recurrence_type: Option<String>,
     #[serde(rename = "startTime", default, skip_serializing_if = "Option::is_none")]
     pub start_time: Option<crate::temporal_value::TemporalValue>,
+}
+#[cfg(feature = "builders")]
+impl Holiday {
+    /// Returns a `Holiday` with every field absent or empty.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `activityDate`.
+    #[must_use]
+    pub fn with_activity_date(
+        mut self,
+        activity_date: crate::temporal_value::TemporalValue,
+    ) -> Self {
+        self.activity_date = Some(activity_date);
+        self
+    }
+    /// Adds to `businessHours`.
+    #[must_use]
+    pub fn with_business_hours(
+        mut self,
+        business_hours: impl IntoIterator<Item = impl Into<String>>,
+    ) -> Self {
+        self.business_hours
+            .extend(business_hours.into_iter().map(Into::into));
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `endTime`.
+    #[must_use]
+    pub fn with_end_time(mut self, end_time: crate::temporal_value::TemporalValue) -> Self {
+        self.end_time = Some(end_time);
+        self
+    }
+    /// Sets `isRecurring`.
+    #[must_use]
+    pub fn with_is_recurring(mut self, is_recurring: bool) -> Self {
+        self.is_recurring = Some(is_recurring);
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = Some(name.into());
+        self
+    }
+    /// Sets `recurrenceDayOfMonth`.
+    #[must_use]
+    pub fn with_recurrence_day_of_month(mut self, recurrence_day_of_month: i32) -> Self {
+        self.recurrence_day_of_month = Some(recurrence_day_of_month);
+        self
+    }
+    /// Adds to `recurrenceDayOfWeek`.
+    #[must_use]
+    pub fn with_recurrence_day_of_week(
+        mut self,
+        recurrence_day_of_week: impl IntoIterator<Item = impl Into<String>>,
+    ) -> Self {
+        self.recurrence_day_of_week
+            .extend(recurrence_day_of_week.into_iter().map(Into::into));
+        self
+    }
+    /// Sets `recurrenceDayOfWeekMask`.
+    #[must_use]
+    pub fn with_recurrence_day_of_week_mask(mut self, recurrence_day_of_week_mask: i32) -> Self {
+        self.recurrence_day_of_week_mask = Some(recurrence_day_of_week_mask);
+        self
+    }
+    /// Sets `recurrenceEndDate`.
+    #[must_use]
+    pub fn with_recurrence_end_date(
+        mut self,
+        recurrence_end_date: crate::temporal_value::TemporalValue,
+    ) -> Self {
+        self.recurrence_end_date = Some(recurrence_end_date);
+        self
+    }
+    /// Sets `recurrenceInstance`.
+    #[must_use]
+    pub fn with_recurrence_instance(mut self, recurrence_instance: impl Into<String>) -> Self {
+        self.recurrence_instance = Some(recurrence_instance.into());
+        self
+    }
+    /// Sets `recurrenceInterval`.
+    #[must_use]
+    pub fn with_recurrence_interval(mut self, recurrence_interval: i32) -> Self {
+        self.recurrence_interval = Some(recurrence_interval);
+        self
+    }
+    /// Sets `recurrenceMonthOfYear`.
+    #[must_use]
+    pub fn with_recurrence_month_of_year(
+        mut self,
+        recurrence_month_of_year: impl Into<String>,
+    ) -> Self {
+        self.recurrence_month_of_year = Some(recurrence_month_of_year.into());
+        self
+    }
+    /// Sets `recurrenceStartDate`.
+    #[must_use]
+    pub fn with_recurrence_start_date(
+        mut self,
+        recurrence_start_date: crate::temporal_value::TemporalValue,
+    ) -> Self {
+        self.recurrence_start_date = Some(recurrence_start_date);
+        self
+    }
+    /// Sets `recurrenceType`.
+    #[must_use]
+    pub fn with_recurrence_type(mut self, recurrence_type: impl Into<String>) -> Self {
+        self.recurrence_type = Some(recurrence_type.into());
+        self
+    }
+    /// Sets `startTime`.
+    #[must_use]
+    pub fn with_start_time(mut self, start_time: crate::temporal_value::TemporalValue) -> Self {
+        self.start_time = Some(start_time);
+        self
+    }
 }
 /// The descriptor of [`Holiday`].
 pub(crate) static HOLIDAY_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -24421,6 +33844,80 @@ pub struct IdeasSettings {
     )]
     pub ideas_profile_page: Option<String>,
 }
+#[cfg(feature = "builders")]
+impl IdeasSettings {
+    /// Returns a `IdeasSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enableChatterProfile`.
+    #[must_use]
+    pub fn with_enable_chatter_profile(mut self, enable_chatter_profile: bool) -> Self {
+        self.enable_chatter_profile = Some(enable_chatter_profile);
+        self
+    }
+    /// Sets `enableHtmlIdea`.
+    #[must_use]
+    pub fn with_enable_html_idea(mut self, enable_html_idea: bool) -> Self {
+        self.enable_html_idea = Some(enable_html_idea);
+        self
+    }
+    /// Sets `enableIdeaMultipleCategory`.
+    #[must_use]
+    pub fn with_enable_idea_multiple_category(
+        mut self,
+        enable_idea_multiple_category: bool,
+    ) -> Self {
+        self.enable_idea_multiple_category = Some(enable_idea_multiple_category);
+        self
+    }
+    /// Sets `enableIdeaThemes`.
+    #[must_use]
+    pub fn with_enable_idea_themes(mut self, enable_idea_themes: bool) -> Self {
+        self.enable_idea_themes = Some(enable_idea_themes);
+        self
+    }
+    /// Sets `enableIdeas`.
+    #[must_use]
+    pub fn with_enable_ideas(mut self, enable_ideas: bool) -> Self {
+        self.enable_ideas = Some(enable_ideas);
+        self
+    }
+    /// Sets `enableIdeasControllerExtensions`.
+    #[must_use]
+    pub fn with_enable_ideas_controller_extensions(
+        mut self,
+        enable_ideas_controller_extensions: bool,
+    ) -> Self {
+        self.enable_ideas_controller_extensions = Some(enable_ideas_controller_extensions);
+        self
+    }
+    /// Sets `enableIdeasReputation`.
+    #[must_use]
+    pub fn with_enable_ideas_reputation(mut self, enable_ideas_reputation: bool) -> Self {
+        self.enable_ideas_reputation = Some(enable_ideas_reputation);
+        self
+    }
+    /// Sets `halfLife`.
+    #[must_use]
+    pub fn with_half_life(mut self, half_life: crate::Decimal) -> Self {
+        self.half_life = Some(half_life);
+        self
+    }
+    /// Sets `ideasProfilePage`.
+    #[must_use]
+    pub fn with_ideas_profile_page(mut self, ideas_profile_page: impl Into<String>) -> Self {
+        self.ideas_profile_page = Some(ideas_profile_page.into());
+        self
+    }
+}
 /// The descriptor of [`IdeasSettings`].
 pub(crate) static IDEAS_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -24579,6 +34076,32 @@ pub struct IdentityProviderSettings {
     #[serde(rename = "enableIdentityProvider", default)]
     pub enable_identity_provider: bool,
 }
+#[cfg(feature = "builders")]
+impl IdentityProviderSettings {
+    /// Returns a `IdentityProviderSettings` with each required `bool` `false` and every other field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `certificateName`.
+    #[must_use]
+    pub fn with_certificate_name(mut self, certificate_name: impl Into<String>) -> Self {
+        self.certificate_name = Some(certificate_name.into());
+        self
+    }
+    /// Sets `enableIdentityProvider`.
+    #[must_use]
+    pub fn with_enable_identity_provider(mut self, enable_identity_provider: bool) -> Self {
+        self.enable_identity_provider = enable_identity_provider;
+        self
+    }
+}
 /// The descriptor of [`IdentityProviderSettings`].
 pub(crate) static IDENTITY_PROVIDER_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -24652,6 +34175,26 @@ pub struct IframeWhiteListUrl {
     #[serde(rename = "url", default, skip_serializing_if = "Option::is_none")]
     pub url: Option<String>,
 }
+#[cfg(feature = "builders")]
+impl IframeWhiteListUrl {
+    /// Returns a `IframeWhiteListUrl` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(context: IFrameWhitelistContext) -> Self {
+        Self { context, url: None }
+    }
+    /// Sets `context`.
+    #[must_use]
+    pub fn with_context(mut self, context: IFrameWhitelistContext) -> Self {
+        self.context = context;
+        self
+    }
+    /// Sets `url`.
+    #[must_use]
+    pub fn with_url(mut self, url: impl Into<String>) -> Self {
+        self.url = Some(url.into());
+        self
+    }
+}
 /// The descriptor of [`IframeWhiteListUrl`].
 pub(crate) static IFRAME_WHITE_LIST_URL_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -24703,6 +34246,29 @@ pub struct IframeWhiteListUrlSettings {
     pub full_name: Option<String>,
     #[serde(rename = "iframeWhiteListUrls", default)]
     pub iframe_white_list_urls: Vec<IframeWhiteListUrl>,
+}
+#[cfg(feature = "builders")]
+impl IframeWhiteListUrlSettings {
+    /// Returns a `IframeWhiteListUrlSettings` with every field absent or empty.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Adds to `iframeWhiteListUrls`.
+    #[must_use]
+    pub fn with_iframe_white_list_urls(
+        mut self,
+        iframe_white_list_urls: impl IntoIterator<Item = IframeWhiteListUrl>,
+    ) -> Self {
+        self.iframe_white_list_urls.extend(iframe_white_list_urls);
+        self
+    }
 }
 /// The descriptor of [`IframeWhiteListUrlSettings`].
 pub(crate) static IFRAME_WHITE_LIST_URL_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -25188,6 +34754,487 @@ pub struct IncidentMgmtSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_itsm_teams: Option<bool>,
+}
+#[cfg(feature = "builders")]
+impl IncidentMgmtSettings {
+    /// Returns a `IncidentMgmtSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enableAiKnowledgeCreation`.
+    #[must_use]
+    pub fn with_enable_ai_knowledge_creation(mut self, enable_ai_knowledge_creation: bool) -> Self {
+        self.enable_ai_knowledge_creation = Some(enable_ai_knowledge_creation);
+        self
+    }
+    /// Sets `enableAlertBroadcastType`.
+    #[must_use]
+    pub fn with_enable_alert_broadcast_type(mut self, enable_alert_broadcast_type: bool) -> Self {
+        self.enable_alert_broadcast_type = Some(enable_alert_broadcast_type);
+        self
+    }
+    /// Sets `enableAssignedGroupValidation`.
+    #[must_use]
+    pub fn with_enable_assigned_group_validation(
+        mut self,
+        enable_assigned_group_validation: bool,
+    ) -> Self {
+        self.enable_assigned_group_validation = Some(enable_assigned_group_validation);
+        self
+    }
+    /// Sets `enableAutoClosureOfChildIncident`.
+    #[must_use]
+    pub fn with_enable_auto_closure_of_child_incident(
+        mut self,
+        enable_auto_closure_of_child_incident: bool,
+    ) -> Self {
+        self.enable_auto_closure_of_child_incident = Some(enable_auto_closure_of_child_incident);
+        self
+    }
+    /// Sets `enableAutoCreationOfProblem`.
+    #[must_use]
+    pub fn with_enable_auto_creation_of_problem(
+        mut self,
+        enable_auto_creation_of_problem: bool,
+    ) -> Self {
+        self.enable_auto_creation_of_problem = Some(enable_auto_creation_of_problem);
+        self
+    }
+    /// Sets `enableBroadcastCommOnChgReq`.
+    #[must_use]
+    pub fn with_enable_broadcast_comm_on_chg_req(
+        mut self,
+        enable_broadcast_comm_on_chg_req: bool,
+    ) -> Self {
+        self.enable_broadcast_comm_on_chg_req = Some(enable_broadcast_comm_on_chg_req);
+        self
+    }
+    /// Sets `enableBroadcastCommOnIncident`.
+    #[must_use]
+    pub fn with_enable_broadcast_comm_on_incident(
+        mut self,
+        enable_broadcast_comm_on_incident: bool,
+    ) -> Self {
+        self.enable_broadcast_comm_on_incident = Some(enable_broadcast_comm_on_incident);
+        self
+    }
+    /// Sets `enableBroadcastCommunication`.
+    #[must_use]
+    pub fn with_enable_broadcast_communication(
+        mut self,
+        enable_broadcast_communication: bool,
+    ) -> Self {
+        self.enable_broadcast_communication = Some(enable_broadcast_communication);
+        self
+    }
+    /// Sets `enableChangePriorityMatrix`.
+    #[must_use]
+    pub fn with_enable_change_priority_matrix(
+        mut self,
+        enable_change_priority_matrix: bool,
+    ) -> Self {
+        self.enable_change_priority_matrix = Some(enable_change_priority_matrix);
+        self
+    }
+    /// Sets `enableChangePriorityOverride`.
+    #[must_use]
+    pub fn with_enable_change_priority_override(
+        mut self,
+        enable_change_priority_override: bool,
+    ) -> Self {
+        self.enable_change_priority_override = Some(enable_change_priority_override);
+        self
+    }
+    /// Sets `enableChangeRequestValidations`.
+    #[must_use]
+    pub fn with_enable_change_request_validations(
+        mut self,
+        enable_change_request_validations: bool,
+    ) -> Self {
+        self.enable_change_request_validations = Some(enable_change_request_validations);
+        self
+    }
+    /// Sets `enableChatToIncidentAi`.
+    #[must_use]
+    pub fn with_enable_chat_to_incident_ai(mut self, enable_chat_to_incident_ai: bool) -> Self {
+        self.enable_chat_to_incident_ai = Some(enable_chat_to_incident_ai);
+        self
+    }
+    /// Sets `enableChgCnfcltForMaintSchd`.
+    #[must_use]
+    pub fn with_enable_chg_cnfclt_for_maint_schd(
+        mut self,
+        enable_chg_cnfclt_for_maint_schd: bool,
+    ) -> Self {
+        self.enable_chg_cnfclt_for_maint_schd = Some(enable_chg_cnfclt_for_maint_schd);
+        self
+    }
+    /// Sets `enableChgCnflctForChgOwner`.
+    #[must_use]
+    pub fn with_enable_chg_cnflct_for_chg_owner(
+        mut self,
+        enable_chg_cnflct_for_chg_owner: bool,
+    ) -> Self {
+        self.enable_chg_cnflct_for_chg_owner = Some(enable_chg_cnflct_for_chg_owner);
+        self
+    }
+    /// Sets `enableChgCnflctForCnfgItems`.
+    #[must_use]
+    pub fn with_enable_chg_cnflct_for_cnfg_items(
+        mut self,
+        enable_chg_cnflct_for_cnfg_items: bool,
+    ) -> Self {
+        self.enable_chg_cnflct_for_cnfg_items = Some(enable_chg_cnflct_for_cnfg_items);
+        self
+    }
+    /// Sets `enableChgCnflctForMoratSchd`.
+    #[must_use]
+    pub fn with_enable_chg_cnflct_for_morat_schd(
+        mut self,
+        enable_chg_cnflct_for_morat_schd: bool,
+    ) -> Self {
+        self.enable_chg_cnflct_for_morat_schd = Some(enable_chg_cnflct_for_morat_schd);
+        self
+    }
+    /// Sets `enableChgRqstCnflctDetection`.
+    #[must_use]
+    pub fn with_enable_chg_rqst_cnflct_detection(
+        mut self,
+        enable_chg_rqst_cnflct_detection: bool,
+    ) -> Self {
+        self.enable_chg_rqst_cnflct_detection = Some(enable_chg_rqst_cnflct_detection);
+        self
+    }
+    /// Sets `enableCnfgItemCopyForRecords`.
+    #[must_use]
+    pub fn with_enable_cnfg_item_copy_for_records(
+        mut self,
+        enable_cnfg_item_copy_for_records: bool,
+    ) -> Self {
+        self.enable_cnfg_item_copy_for_records = Some(enable_cnfg_item_copy_for_records);
+        self
+    }
+    /// Sets `enableDedupE2IncidentAttachment`.
+    #[must_use]
+    pub fn with_enable_dedup_e_2_incident_attachment(
+        mut self,
+        enable_dedup_e_2_incident_attachment: bool,
+    ) -> Self {
+        self.enable_dedup_e_2_incident_attachment = Some(enable_dedup_e_2_incident_attachment);
+        self
+    }
+    /// Sets `enableEmailBroadcastType`.
+    #[must_use]
+    pub fn with_enable_email_broadcast_type(mut self, enable_email_broadcast_type: bool) -> Self {
+        self.enable_email_broadcast_type = Some(enable_email_broadcast_type);
+        self
+    }
+    /// Sets `enableEmailToIncident`.
+    #[must_use]
+    pub fn with_enable_email_to_incident(mut self, enable_email_to_incident: bool) -> Self {
+        self.enable_email_to_incident = Some(enable_email_to_incident);
+        self
+    }
+    /// Sets `enableEmailToIncidentAi`.
+    #[must_use]
+    pub fn with_enable_email_to_incident_ai(mut self, enable_email_to_incident_ai: bool) -> Self {
+        self.enable_email_to_incident_ai = Some(enable_email_to_incident_ai);
+        self
+    }
+    /// Sets `enableEnterpriseKnowledge`.
+    #[must_use]
+    pub fn with_enable_enterprise_knowledge(mut self, enable_enterprise_knowledge: bool) -> Self {
+        self.enable_enterprise_knowledge = Some(enable_enterprise_knowledge);
+        self
+    }
+    /// Sets `enableHtmlEmailToIncident`.
+    #[must_use]
+    pub fn with_enable_html_email_to_incident(
+        mut self,
+        enable_html_email_to_incident: bool,
+    ) -> Self {
+        self.enable_html_email_to_incident = Some(enable_html_email_to_incident);
+        self
+    }
+    /// Sets `enableITSMChangeMgmt`.
+    #[must_use]
+    pub fn with_enable_itsm_change_mgmt(mut self, enable_itsm_change_mgmt: bool) -> Self {
+        self.enable_itsm_change_mgmt = Some(enable_itsm_change_mgmt);
+        self
+    }
+    /// Sets `enableITSMChgDashboard`.
+    #[must_use]
+    pub fn with_enable_itsm_chg_dashboard(mut self, enable_itsm_chg_dashboard: bool) -> Self {
+        self.enable_itsm_chg_dashboard = Some(enable_itsm_chg_dashboard);
+        self
+    }
+    /// Sets `enableITSMHomeDashboard`.
+    #[must_use]
+    pub fn with_enable_itsm_home_dashboard(mut self, enable_itsm_home_dashboard: bool) -> Self {
+        self.enable_itsm_home_dashboard = Some(enable_itsm_home_dashboard);
+        self
+    }
+    /// Sets `enableITSMHomeFulDashboard`.
+    #[must_use]
+    pub fn with_enable_itsm_home_ful_dashboard(
+        mut self,
+        enable_itsm_home_ful_dashboard: bool,
+    ) -> Self {
+        self.enable_itsm_home_ful_dashboard = Some(enable_itsm_home_ful_dashboard);
+        self
+    }
+    /// Sets `enableITSMIncFulDashboard`.
+    #[must_use]
+    pub fn with_enable_itsm_inc_ful_dashboard(
+        mut self,
+        enable_itsm_inc_ful_dashboard: bool,
+    ) -> Self {
+        self.enable_itsm_inc_ful_dashboard = Some(enable_itsm_inc_ful_dashboard);
+        self
+    }
+    /// Sets `enableITSMIncMgrDashboard`.
+    #[must_use]
+    pub fn with_enable_itsm_inc_mgr_dashboard(
+        mut self,
+        enable_itsm_inc_mgr_dashboard: bool,
+    ) -> Self {
+        self.enable_itsm_inc_mgr_dashboard = Some(enable_itsm_inc_mgr_dashboard);
+        self
+    }
+    /// Sets `enableITSMIncidentMgmt`.
+    #[must_use]
+    pub fn with_enable_itsm_incident_mgmt(mut self, enable_itsm_incident_mgmt: bool) -> Self {
+        self.enable_itsm_incident_mgmt = Some(enable_itsm_incident_mgmt);
+        self
+    }
+    /// Sets `enableITSMMajorIncParent`.
+    #[must_use]
+    pub fn with_enable_itsm_major_inc_parent(mut self, enable_itsm_major_inc_parent: bool) -> Self {
+        self.enable_itsm_major_inc_parent = Some(enable_itsm_major_inc_parent);
+        self
+    }
+    /// Sets `enableITSMPrbFulDashboard`.
+    #[must_use]
+    pub fn with_enable_itsm_prb_ful_dashboard(
+        mut self,
+        enable_itsm_prb_ful_dashboard: bool,
+    ) -> Self {
+        self.enable_itsm_prb_ful_dashboard = Some(enable_itsm_prb_ful_dashboard);
+        self
+    }
+    /// Sets `enableITSMPrbMgrDashboard`.
+    #[must_use]
+    pub fn with_enable_itsm_prb_mgr_dashboard(
+        mut self,
+        enable_itsm_prb_mgr_dashboard: bool,
+    ) -> Self {
+        self.enable_itsm_prb_mgr_dashboard = Some(enable_itsm_prb_mgr_dashboard);
+        self
+    }
+    /// Sets `enableITSMProblemMgmt`.
+    #[must_use]
+    pub fn with_enable_itsm_problem_mgmt(mut self, enable_itsm_problem_mgmt: bool) -> Self {
+        self.enable_itsm_problem_mgmt = Some(enable_itsm_problem_mgmt);
+        self
+    }
+    /// Sets `enableIncPriorityMatrix`.
+    #[must_use]
+    pub fn with_enable_inc_priority_matrix(mut self, enable_inc_priority_matrix: bool) -> Self {
+        self.enable_inc_priority_matrix = Some(enable_inc_priority_matrix);
+        self
+    }
+    /// Sets `enableIncPriorityOverride`.
+    #[must_use]
+    pub fn with_enable_inc_priority_override(mut self, enable_inc_priority_override: bool) -> Self {
+        self.enable_inc_priority_override = Some(enable_inc_priority_override);
+        self
+    }
+    /// Sets `enableIncidentDraftEmails`.
+    #[must_use]
+    pub fn with_enable_incident_draft_emails(mut self, enable_incident_draft_emails: bool) -> Self {
+        self.enable_incident_draft_emails = Some(enable_incident_draft_emails);
+        self
+    }
+    /// Sets `enableIncidentMgmt`.
+    #[must_use]
+    pub fn with_enable_incident_mgmt(mut self, enable_incident_mgmt: bool) -> Self {
+        self.enable_incident_mgmt = Some(enable_incident_mgmt);
+        self
+    }
+    /// Sets `enableIncidentSigPos`.
+    #[must_use]
+    pub fn with_enable_incident_sig_pos(mut self, enable_incident_sig_pos: bool) -> Self {
+        self.enable_incident_sig_pos = Some(enable_incident_sig_pos);
+        self
+    }
+    /// Sets `enableIncidentValidations`.
+    #[must_use]
+    pub fn with_enable_incident_validations(mut self, enable_incident_validations: bool) -> Self {
+        self.enable_incident_validations = Some(enable_incident_validations);
+        self
+    }
+    /// Sets `enableMiawForRequestorAgent`.
+    #[must_use]
+    pub fn with_enable_miaw_for_requestor_agent(
+        mut self,
+        enable_miaw_for_requestor_agent: bool,
+    ) -> Self {
+        self.enable_miaw_for_requestor_agent = Some(enable_miaw_for_requestor_agent);
+        self
+    }
+    /// Sets `enablePrivilegeAssignment`.
+    #[must_use]
+    pub fn with_enable_privilege_assignment(mut self, enable_privilege_assignment: bool) -> Self {
+        self.enable_privilege_assignment = Some(enable_privilege_assignment);
+        self
+    }
+    /// Sets `enableProactiveCustomerOps`.
+    #[must_use]
+    pub fn with_enable_proactive_customer_ops(
+        mut self,
+        enable_proactive_customer_ops: bool,
+    ) -> Self {
+        self.enable_proactive_customer_ops = Some(enable_proactive_customer_ops);
+        self
+    }
+    /// Sets `enableProactiveServiceOpsAutoCloseCases`.
+    #[must_use]
+    pub fn with_enable_proactive_service_ops_auto_close_cases(
+        mut self,
+        enable_proactive_service_ops_auto_close_cases: bool,
+    ) -> Self {
+        self.enable_proactive_service_ops_auto_close_cases =
+            Some(enable_proactive_service_ops_auto_close_cases);
+        self
+    }
+    /// Sets `enableProactiveServiceOpsNotifyAllContacts`.
+    #[must_use]
+    pub fn with_enable_proactive_service_ops_notify_all_contacts(
+        mut self,
+        enable_proactive_service_ops_notify_all_contacts: bool,
+    ) -> Self {
+        self.enable_proactive_service_ops_notify_all_contacts =
+            Some(enable_proactive_service_ops_notify_all_contacts);
+        self
+    }
+    /// Sets `enableProbPriorityMatrix`.
+    #[must_use]
+    pub fn with_enable_prob_priority_matrix(mut self, enable_prob_priority_matrix: bool) -> Self {
+        self.enable_prob_priority_matrix = Some(enable_prob_priority_matrix);
+        self
+    }
+    /// Sets `enableProbPriorityOverride`.
+    #[must_use]
+    pub fn with_enable_prob_priority_override(
+        mut self,
+        enable_prob_priority_override: bool,
+    ) -> Self {
+        self.enable_prob_priority_override = Some(enable_prob_priority_override);
+        self
+    }
+    /// Sets `enableProblemValidations`.
+    #[must_use]
+    pub fn with_enable_problem_validations(mut self, enable_problem_validations: bool) -> Self {
+        self.enable_problem_validations = Some(enable_problem_validations);
+        self
+    }
+    /// Sets `enableRiskAssessment`.
+    #[must_use]
+    pub fn with_enable_risk_assessment(mut self, enable_risk_assessment: bool) -> Self {
+        self.enable_risk_assessment = Some(enable_risk_assessment);
+        self
+    }
+    /// Sets `enableRtaIncidentDescription`.
+    #[must_use]
+    pub fn with_enable_rta_incident_description(
+        mut self,
+        enable_rta_incident_description: bool,
+    ) -> Self {
+        self.enable_rta_incident_description = Some(enable_rta_incident_description);
+        self
+    }
+    /// Sets `enableSaveE2IncidentAttachment`.
+    #[must_use]
+    pub fn with_enable_save_e_2_incident_attachment(
+        mut self,
+        enable_save_e_2_incident_attachment: bool,
+    ) -> Self {
+        self.enable_save_e_2_incident_attachment = Some(enable_save_e_2_incident_attachment);
+        self
+    }
+    /// Sets `enableSiteBannerBroadcastType`.
+    #[must_use]
+    pub fn with_enable_site_banner_broadcast_type(
+        mut self,
+        enable_site_banner_broadcast_type: bool,
+    ) -> Self {
+        self.enable_site_banner_broadcast_type = Some(enable_site_banner_broadcast_type);
+        self
+    }
+    /// Sets `enableSlackBroadcastType`.
+    #[must_use]
+    pub fn with_enable_slack_broadcast_type(mut self, enable_slack_broadcast_type: bool) -> Self {
+        self.enable_slack_broadcast_type = Some(enable_slack_broadcast_type);
+        self
+    }
+    /// Sets `itServiceEnablement`.
+    #[must_use]
+    pub fn with_it_service_enablement(mut self, it_service_enablement: bool) -> Self {
+        self.it_service_enablement = Some(it_service_enablement);
+        self
+    }
+    /// Sets `notifySenderE2IErr`.
+    #[must_use]
+    pub fn with_notify_sender_e_2_i_err(mut self, notify_sender_e_2_i_err: bool) -> Self {
+        self.notify_sender_e_2_i_err = Some(notify_sender_e_2_i_err);
+        self
+    }
+    /// Sets `enableAssetHealthOnPortal`.
+    #[must_use]
+    pub fn with_enable_asset_health_on_portal(
+        mut self,
+        enable_asset_health_on_portal: bool,
+    ) -> Self {
+        self.enable_asset_health_on_portal = Some(enable_asset_health_on_portal);
+        self
+    }
+    /// Sets `enableEmployeeServiceSlack`.
+    #[must_use]
+    pub fn with_enable_employee_service_slack(
+        mut self,
+        enable_employee_service_slack: bool,
+    ) -> Self {
+        self.enable_employee_service_slack = Some(enable_employee_service_slack);
+        self
+    }
+    /// Sets `enableEmployeeServiceTeams`.
+    #[must_use]
+    pub fn with_enable_employee_service_teams(
+        mut self,
+        enable_employee_service_teams: bool,
+    ) -> Self {
+        self.enable_employee_service_teams = Some(enable_employee_service_teams);
+        self
+    }
+    /// Sets `enableITSMFulfillerTeams`.
+    #[must_use]
+    pub fn with_enable_itsm_fulfiller_teams(mut self, enable_itsm_fulfiller_teams: bool) -> Self {
+        self.enable_itsm_fulfiller_teams = Some(enable_itsm_fulfiller_teams);
+        self
+    }
+    /// Sets `enableITSMTeams`.
+    #[must_use]
+    pub fn with_enable_itsm_teams(mut self, enable_itsm_teams: bool) -> Self {
+        self.enable_itsm_teams = Some(enable_itsm_teams);
+        self
+    }
 }
 /// The descriptor of [`IncidentMgmtSettings`].
 pub(crate) static INCIDENT_MGMT_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -25940,6 +35987,56 @@ pub struct IndustriesCommunicationsSalesSettings {
     )]
     pub enable_qty_edit_on_amend_renew: Option<bool>,
 }
+#[cfg(feature = "builders")]
+impl IndustriesCommunicationsSalesSettings {
+    /// Returns a `IndustriesCommunicationsSalesSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enableCMELinearRelationshipRule`.
+    #[must_use]
+    pub fn with_enable_cme_linear_relationship_rule(
+        mut self,
+        enable_cme_linear_relationship_rule: bool,
+    ) -> Self {
+        self.enable_cme_linear_relationship_rule = Some(enable_cme_linear_relationship_rule);
+        self
+    }
+    /// Sets `enableMultiLocationFeature`.
+    #[must_use]
+    pub fn with_enable_multi_location_feature(
+        mut self,
+        enable_multi_location_feature: bool,
+    ) -> Self {
+        self.enable_multi_location_feature = Some(enable_multi_location_feature);
+        self
+    }
+    /// Sets `enableMultiSubscriberFeature`.
+    #[must_use]
+    pub fn with_enable_multi_subscriber_feature(
+        mut self,
+        enable_multi_subscriber_feature: bool,
+    ) -> Self {
+        self.enable_multi_subscriber_feature = Some(enable_multi_subscriber_feature);
+        self
+    }
+    /// Sets `enableQtyEditOnAmendRenew`.
+    #[must_use]
+    pub fn with_enable_qty_edit_on_amend_renew(
+        mut self,
+        enable_qty_edit_on_amend_renew: bool,
+    ) -> Self {
+        self.enable_qty_edit_on_amend_renew = Some(enable_qty_edit_on_amend_renew);
+        self
+    }
+}
 /// The descriptor of [`IndustriesCommunicationsSalesSettings`].
 pub(crate) static INDUSTRIES_COMMUNICATIONS_SALES_SETTINGS_DESCRIPTOR:
     crate::descriptor::TypeDescriptor = crate::descriptor::TypeDescriptor {
@@ -26035,6 +36132,32 @@ pub struct IndustriesEinsteinFeatureSettings {
     )]
     pub document_reader_confidence_org_value: crate::Decimal,
 }
+#[cfg(feature = "builders")]
+impl IndustriesEinsteinFeatureSettings {
+    /// Returns a `IndustriesEinsteinFeatureSettings` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(document_reader_confidence_org_value: crate::Decimal) -> Self {
+        Self {
+            full_name: None,
+            document_reader_confidence_org_value,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `documentReaderConfidenceOrgValue`.
+    #[must_use]
+    pub fn with_document_reader_confidence_org_value(
+        mut self,
+        document_reader_confidence_org_value: crate::Decimal,
+    ) -> Self {
+        self.document_reader_confidence_org_value = document_reader_confidence_org_value;
+        self
+    }
+}
 /// The descriptor of [`IndustriesEinsteinFeatureSettings`].
 pub(crate) static INDUSTRIES_EINSTEIN_FEATURE_SETTINGS_DESCRIPTOR:
     crate::descriptor::TypeDescriptor = crate::descriptor::TypeDescriptor {
@@ -26096,6 +36219,29 @@ pub struct IndustriesEnergyUtilitiesMultiSiteSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub auto_quote_flow_api_name_org_value: Option<String>,
+}
+#[cfg(feature = "builders")]
+impl IndustriesEnergyUtilitiesMultiSiteSettings {
+    /// Returns a `IndustriesEnergyUtilitiesMultiSiteSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `autoQuoteFlowApiNameOrgValue`.
+    #[must_use]
+    pub fn with_auto_quote_flow_api_name_org_value(
+        mut self,
+        auto_quote_flow_api_name_org_value: impl Into<String>,
+    ) -> Self {
+        self.auto_quote_flow_api_name_org_value = Some(auto_quote_flow_api_name_org_value.into());
+        self
+    }
 }
 /// The descriptor of [`IndustriesEnergyUtilitiesMultiSiteSettings`].
 pub(crate) static INDUSTRIES_ENERGY_UTILITIES_MULTI_SITE_SETTINGS_DESCRIPTOR:
@@ -26253,6 +36399,155 @@ pub struct IndustriesInsuranceSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_insurance_proration_exclude_end_date: Option<bool>,
+}
+#[cfg(feature = "builders")]
+impl IndustriesInsuranceSettings {
+    /// Returns a `IndustriesInsuranceSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enableClaimsServiceCustomerAgentPref`.
+    #[must_use]
+    pub fn with_enable_claims_service_customer_agent_pref(
+        mut self,
+        enable_claims_service_customer_agent_pref: bool,
+    ) -> Self {
+        self.enable_claims_service_customer_agent_pref =
+            Some(enable_claims_service_customer_agent_pref);
+        self
+    }
+    /// Sets `enableClaimsServiceEmployeeAgentPref`.
+    #[must_use]
+    pub fn with_enable_claims_service_employee_agent_pref(
+        mut self,
+        enable_claims_service_employee_agent_pref: bool,
+    ) -> Self {
+        self.enable_claims_service_employee_agent_pref =
+            Some(enable_claims_service_employee_agent_pref);
+        self
+    }
+    /// Sets `enableDigitalInsuranceRevenueCoexistence`.
+    #[must_use]
+    pub fn with_enable_digital_insurance_revenue_coexistence(
+        mut self,
+        enable_digital_insurance_revenue_coexistence: bool,
+    ) -> Self {
+        self.enable_digital_insurance_revenue_coexistence =
+            Some(enable_digital_insurance_revenue_coexistence);
+        self
+    }
+    /// Sets `enableInsDesignAdvisorAgentPref`.
+    #[must_use]
+    pub fn with_enable_ins_design_advisor_agent_pref(
+        mut self,
+        enable_ins_design_advisor_agent_pref: bool,
+    ) -> Self {
+        self.enable_ins_design_advisor_agent_pref = Some(enable_ins_design_advisor_agent_pref);
+        self
+    }
+    /// Sets `enableInsuranceBilling`.
+    #[must_use]
+    pub fn with_enable_insurance_billing(mut self, enable_insurance_billing: bool) -> Self {
+        self.enable_insurance_billing = Some(enable_insurance_billing);
+        self
+    }
+    /// Sets `enableInsuranceDesignAdvisor`.
+    #[must_use]
+    pub fn with_enable_insurance_design_advisor(
+        mut self,
+        enable_insurance_design_advisor: bool,
+    ) -> Self {
+        self.enable_insurance_design_advisor = Some(enable_insurance_design_advisor);
+        self
+    }
+    /// Sets `enableInsuranceEnforceUniqueMembersAndAssets`.
+    #[must_use]
+    pub fn with_enable_insurance_enforce_unique_members_and_assets(
+        mut self,
+        enable_insurance_enforce_unique_members_and_assets: bool,
+    ) -> Self {
+        self.enable_insurance_enforce_unique_members_and_assets =
+            Some(enable_insurance_enforce_unique_members_and_assets);
+        self
+    }
+    /// Sets `enableInsuranceRuntimeParallelism`.
+    #[must_use]
+    pub fn with_enable_insurance_runtime_parallelism(
+        mut self,
+        enable_insurance_runtime_parallelism: bool,
+    ) -> Self {
+        self.enable_insurance_runtime_parallelism = Some(enable_insurance_runtime_parallelism);
+        self
+    }
+    /// Sets `enableInsuranceTransactionDetail`.
+    #[must_use]
+    pub fn with_enable_insurance_transaction_detail(
+        mut self,
+        enable_insurance_transaction_detail: bool,
+    ) -> Self {
+        self.enable_insurance_transaction_detail = Some(enable_insurance_transaction_detail);
+        self
+    }
+    /// Sets `insBillingCtxDef`.
+    #[must_use]
+    pub fn with_ins_billing_ctx_def(mut self, ins_billing_ctx_def: impl Into<String>) -> Self {
+        self.ins_billing_ctx_def = Some(ins_billing_ctx_def.into());
+        self
+    }
+    /// Sets `insBillingCtxIntraSrcMap`.
+    #[must_use]
+    pub fn with_ins_billing_ctx_intra_src_map(
+        mut self,
+        ins_billing_ctx_intra_src_map: impl Into<String>,
+    ) -> Self {
+        self.ins_billing_ctx_intra_src_map = Some(ins_billing_ctx_intra_src_map.into());
+        self
+    }
+    /// Sets `insBillingCtxSchedGrpMap`.
+    #[must_use]
+    pub fn with_ins_billing_ctx_sched_grp_map(
+        mut self,
+        ins_billing_ctx_sched_grp_map: impl Into<String>,
+    ) -> Self {
+        self.ins_billing_ctx_sched_grp_map = Some(ins_billing_ctx_sched_grp_map.into());
+        self
+    }
+    /// Sets `insBillingCtxTnxMapping`.
+    #[must_use]
+    pub fn with_ins_billing_ctx_tnx_mapping(
+        mut self,
+        ins_billing_ctx_tnx_mapping: impl Into<String>,
+    ) -> Self {
+        self.ins_billing_ctx_tnx_mapping = Some(ins_billing_ctx_tnx_mapping.into());
+        self
+    }
+    /// Sets `enableDIClaimsFnolCustomerAgentPref`.
+    #[must_use]
+    pub fn with_enable_di_claims_fnol_customer_agent_pref(
+        mut self,
+        enable_di_claims_fnol_customer_agent_pref: bool,
+    ) -> Self {
+        self.enable_di_claims_fnol_customer_agent_pref =
+            Some(enable_di_claims_fnol_customer_agent_pref);
+        self
+    }
+    /// Sets `enableInsuranceProrationExcludeEndDate`.
+    #[must_use]
+    pub fn with_enable_insurance_proration_exclude_end_date(
+        mut self,
+        enable_insurance_proration_exclude_end_date: bool,
+    ) -> Self {
+        self.enable_insurance_proration_exclude_end_date =
+            Some(enable_insurance_proration_exclude_end_date);
+        self
+    }
 }
 /// The descriptor of [`IndustriesInsuranceSettings`].
 pub(crate) static INDUSTRIES_INSURANCE_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -26475,6 +36770,26 @@ pub struct IndustriesMaczPricingSettings {
     )]
     pub enable_advanced_pricing: Option<bool>,
 }
+#[cfg(feature = "builders")]
+impl IndustriesMaczPricingSettings {
+    /// Returns a `IndustriesMaczPricingSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enableAdvancedPricing`.
+    #[must_use]
+    pub fn with_enable_advanced_pricing(mut self, enable_advanced_pricing: bool) -> Self {
+        self.enable_advanced_pricing = Some(enable_advanced_pricing);
+        self
+    }
+}
 /// The descriptor of [`IndustriesMaczPricingSettings`].
 pub(crate) static INDUSTRIES_MACZ_PRICING_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -26551,6 +36866,32 @@ pub struct IndustriesMfgAdvnOrderSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_order_capture: Option<bool>,
+}
+#[cfg(feature = "builders")]
+impl IndustriesMfgAdvnOrderSettings {
+    /// Returns a `IndustriesMfgAdvnOrderSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enableAssortmentCache`.
+    #[must_use]
+    pub fn with_enable_assortment_cache(mut self, enable_assortment_cache: bool) -> Self {
+        self.enable_assortment_cache = Some(enable_assortment_cache);
+        self
+    }
+    /// Sets `enableOrderCapture`.
+    #[must_use]
+    pub fn with_enable_order_capture(mut self, enable_order_capture: bool) -> Self {
+        self.enable_order_capture = Some(enable_order_capture);
+        self
+    }
 }
 /// The descriptor of [`IndustriesMfgAdvnOrderSettings`].
 pub(crate) static INDUSTRIES_MFG_ADVN_ORDER_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -26643,6 +36984,49 @@ pub struct IndustriesRepossessionSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_industries_repossession_decision_table: Option<bool>,
+}
+#[cfg(feature = "builders")]
+impl IndustriesRepossessionSettings {
+    /// Returns a `IndustriesRepossessionSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enableIndustriesRepossession`.
+    #[must_use]
+    pub fn with_enable_industries_repossession(
+        mut self,
+        enable_industries_repossession: bool,
+    ) -> Self {
+        self.enable_industries_repossession = Some(enable_industries_repossession);
+        self
+    }
+    /// Sets `enableIndustriesRepossessionComponents`.
+    #[must_use]
+    pub fn with_enable_industries_repossession_components(
+        mut self,
+        enable_industries_repossession_components: bool,
+    ) -> Self {
+        self.enable_industries_repossession_components =
+            Some(enable_industries_repossession_components);
+        self
+    }
+    /// Sets `enableIndustriesRepossessionDecisionTable`.
+    #[must_use]
+    pub fn with_enable_industries_repossession_decision_table(
+        mut self,
+        enable_industries_repossession_decision_table: bool,
+    ) -> Self {
+        self.enable_industries_repossession_decision_table =
+            Some(enable_industries_repossession_decision_table);
+        self
+    }
 }
 /// The descriptor of [`IndustriesRepossessionSettings`].
 pub(crate) static INDUSTRIES_REPOSSESSION_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -30598,6 +40982,4465 @@ pub struct IndustriesSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_primary_household_synchronization: Option<bool>,
+}
+#[cfg(feature = "builders")]
+impl IndustriesSettings {
+    /// Returns a `IndustriesSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `allowBenefitAssignmentWithInactiveProgramEnrollment`.
+    #[must_use]
+    pub fn with_allow_benefit_assignment_with_inactive_program_enrollment(
+        mut self,
+        allow_benefit_assignment_with_inactive_program_enrollment: bool,
+    ) -> Self {
+        self.allow_benefit_assignment_with_inactive_program_enrollment =
+            Some(allow_benefit_assignment_with_inactive_program_enrollment);
+        self
+    }
+    /// Sets `allowMultipleProducersToWorkOnSamePolicy`.
+    #[must_use]
+    pub fn with_allow_multiple_producers_to_work_on_same_policy(
+        mut self,
+        allow_multiple_producers_to_work_on_same_policy: bool,
+    ) -> Self {
+        self.allow_multiple_producers_to_work_on_same_policy =
+            Some(allow_multiple_producers_to_work_on_same_policy);
+        self
+    }
+    /// Sets `appointmentDistributionOrgPref`.
+    #[must_use]
+    pub fn with_appointment_distribution_org_pref(
+        mut self,
+        appointment_distribution_org_pref: bool,
+    ) -> Self {
+        self.appointment_distribution_org_pref = Some(appointment_distribution_org_pref);
+        self
+    }
+    /// Sets `brwrCntctFrExtrnlSrcsPref`.
+    #[must_use]
+    pub fn with_brwr_cntct_fr_extrnl_srcs_pref(
+        mut self,
+        brwr_cntct_fr_extrnl_srcs_pref: bool,
+    ) -> Self {
+        self.brwr_cntct_fr_extrnl_srcs_pref = Some(brwr_cntct_fr_extrnl_srcs_pref);
+        self
+    }
+    /// Sets `captureResourceUtilizationOrgPref`.
+    #[must_use]
+    pub fn with_capture_resource_utilization_org_pref(
+        mut self,
+        capture_resource_utilization_org_pref: bool,
+    ) -> Self {
+        self.capture_resource_utilization_org_pref = Some(capture_resource_utilization_org_pref);
+        self
+    }
+    /// Sets `clctnAndRecoveryAgntPref`.
+    #[must_use]
+    pub fn with_clctn_and_recovery_agnt_pref(mut self, clctn_and_recovery_agnt_pref: bool) -> Self {
+        self.clctn_and_recovery_agnt_pref = Some(clctn_and_recovery_agnt_pref);
+        self
+    }
+    /// Sets `collDialerCampaignPref`.
+    #[must_use]
+    pub fn with_coll_dialer_campaign_pref(mut self, coll_dialer_campaign_pref: bool) -> Self {
+        self.coll_dialer_campaign_pref = Some(coll_dialer_campaign_pref);
+        self
+    }
+    /// Sets `collectionAsaAgentPref`.
+    #[must_use]
+    pub fn with_collection_asa_agent_pref(mut self, collection_asa_agent_pref: bool) -> Self {
+        self.collection_asa_agent_pref = Some(collection_asa_agent_pref);
+        self
+    }
+    /// Sets `createCustomerPropertyFromLAProperty`.
+    #[must_use]
+    pub fn with_create_customer_property_from_la_property(
+        mut self,
+        create_customer_property_from_la_property: bool,
+    ) -> Self {
+        self.create_customer_property_from_la_property =
+            Some(create_customer_property_from_la_property);
+        self
+    }
+    /// Sets `createFSCAssetFromLAAsset`.
+    #[must_use]
+    pub fn with_create_fsc_asset_from_la_asset(
+        mut self,
+        create_fsc_asset_from_la_asset: bool,
+    ) -> Self {
+        self.create_fsc_asset_from_la_asset = Some(create_fsc_asset_from_la_asset);
+        self
+    }
+    /// Sets `createFSCAssetFromLAProperty`.
+    #[must_use]
+    pub fn with_create_fsc_asset_from_la_property(
+        mut self,
+        create_fsc_asset_from_la_property: bool,
+    ) -> Self {
+        self.create_fsc_asset_from_la_property = Some(create_fsc_asset_from_la_property);
+        self
+    }
+    /// Sets `createFSCLiabilityFromLAFinancial`.
+    #[must_use]
+    pub fn with_create_fsc_liability_from_la_financial(
+        mut self,
+        create_fsc_liability_from_la_financial: bool,
+    ) -> Self {
+        self.create_fsc_liability_from_la_financial = Some(create_fsc_liability_from_la_financial);
+        self
+    }
+    /// Sets `createFSCLiabilityFromLALiability`.
+    #[must_use]
+    pub fn with_create_fsc_liability_from_la_liability(
+        mut self,
+        create_fsc_liability_from_la_liability: bool,
+    ) -> Self {
+        self.create_fsc_liability_from_la_liability = Some(create_fsc_liability_from_la_liability);
+        self
+    }
+    /// Sets `createFinancialAccountFromLAAsset`.
+    #[must_use]
+    pub fn with_create_financial_account_from_la_asset(
+        mut self,
+        create_financial_account_from_la_asset: bool,
+    ) -> Self {
+        self.create_financial_account_from_la_asset = Some(create_financial_account_from_la_asset);
+        self
+    }
+    /// Sets `createFinancialAccountFromLALiability`.
+    #[must_use]
+    pub fn with_create_financial_account_from_la_liability(
+        mut self,
+        create_financial_account_from_la_liability: bool,
+    ) -> Self {
+        self.create_financial_account_from_la_liability =
+            Some(create_financial_account_from_la_liability);
+        self
+    }
+    /// Sets `createFinancialAccountsFromLAFinancials`.
+    #[must_use]
+    pub fn with_create_financial_accounts_from_la_financials(
+        mut self,
+        create_financial_accounts_from_la_financials: bool,
+    ) -> Self {
+        self.create_financial_accounts_from_la_financials =
+            Some(create_financial_accounts_from_la_financials);
+        self
+    }
+    /// Sets `createFinancialAccountsFromLAProperty`.
+    #[must_use]
+    pub fn with_create_financial_accounts_from_la_property(
+        mut self,
+        create_financial_accounts_from_la_property: bool,
+    ) -> Self {
+        self.create_financial_accounts_from_la_property =
+            Some(create_financial_accounts_from_la_property);
+        self
+    }
+    /// Sets `disableGiftCommitmentScheduleValidations`.
+    #[must_use]
+    pub fn with_disable_gift_commitment_schedule_validations(
+        mut self,
+        disable_gift_commitment_schedule_validations: bool,
+    ) -> Self {
+        self.disable_gift_commitment_schedule_validations =
+            Some(disable_gift_commitment_schedule_validations);
+        self
+    }
+    /// Sets `disableGiftCommitmentValidations`.
+    #[must_use]
+    pub fn with_disable_gift_commitment_validations(
+        mut self,
+        disable_gift_commitment_validations: bool,
+    ) -> Self {
+        self.disable_gift_commitment_validations = Some(disable_gift_commitment_validations);
+        self
+    }
+    /// Sets `disableGiftTransactionValidations`.
+    #[must_use]
+    pub fn with_disable_gift_transaction_validations(
+        mut self,
+        disable_gift_transaction_validations: bool,
+    ) -> Self {
+        self.disable_gift_transaction_validations = Some(disable_gift_transaction_validations);
+        self
+    }
+    /// Sets `enableAIAccelerator`.
+    #[must_use]
+    pub fn with_enable_ai_accelerator(mut self, enable_ai_accelerator: bool) -> Self {
+        self.enable_ai_accelerator = Some(enable_ai_accelerator);
+        self
+    }
+    /// Sets `enableAIPoweredOrigWkstPref`.
+    #[must_use]
+    pub fn with_enable_ai_powered_orig_wkst_pref(
+        mut self,
+        enable_ai_powered_orig_wkst_pref: bool,
+    ) -> Self {
+        self.enable_ai_powered_orig_wkst_pref = Some(enable_ai_powered_orig_wkst_pref);
+        self
+    }
+    /// Sets `enableAIQuestionGeneration`.
+    #[must_use]
+    pub fn with_enable_ai_question_generation(
+        mut self,
+        enable_ai_question_generation: bool,
+    ) -> Self {
+        self.enable_ai_question_generation = Some(enable_ai_question_generation);
+        self
+    }
+    /// Sets `enableAIRelaResearchOrgPref`.
+    #[must_use]
+    pub fn with_enable_ai_rela_research_org_pref(
+        mut self,
+        enable_ai_rela_research_org_pref: bool,
+    ) -> Self {
+        self.enable_ai_rela_research_org_pref = Some(enable_ai_rela_research_org_pref);
+        self
+    }
+    /// Sets `enableAWSTextractAnalyzeIDPref`.
+    #[must_use]
+    pub fn with_enable_aws_textract_analyze_id_pref(
+        mut self,
+        enable_aws_textract_analyze_id_pref: bool,
+    ) -> Self {
+        self.enable_aws_textract_analyze_id_pref = Some(enable_aws_textract_analyze_id_pref);
+        self
+    }
+    /// Sets `enableAWSTextractQueriesPref`.
+    #[must_use]
+    pub fn with_enable_aws_textract_queries_pref(
+        mut self,
+        enable_aws_textract_queries_pref: bool,
+    ) -> Self {
+        self.enable_aws_textract_queries_pref = Some(enable_aws_textract_queries_pref);
+        self
+    }
+    /// Sets `enableAWSTextractTablesPref`.
+    #[must_use]
+    pub fn with_enable_aws_textract_tables_pref(
+        mut self,
+        enable_aws_textract_tables_pref: bool,
+    ) -> Self {
+        self.enable_aws_textract_tables_pref = Some(enable_aws_textract_tables_pref);
+        self
+    }
+    /// Sets `enableAbandonedAssessmentReminder`.
+    #[must_use]
+    pub fn with_enable_abandoned_assessment_reminder(
+        mut self,
+        enable_abandoned_assessment_reminder: bool,
+    ) -> Self {
+        self.enable_abandoned_assessment_reminder = Some(enable_abandoned_assessment_reminder);
+        self
+    }
+    /// Sets `enableAcademicInsightsAI`.
+    #[must_use]
+    pub fn with_enable_academic_insights_ai(mut self, enable_academic_insights_ai: bool) -> Self {
+        self.enable_academic_insights_ai = Some(enable_academic_insights_ai);
+        self
+    }
+    /// Sets `enableAcademicOperations`.
+    #[must_use]
+    pub fn with_enable_academic_operations(mut self, enable_academic_operations: bool) -> Self {
+        self.enable_academic_operations = Some(enable_academic_operations);
+        self
+    }
+    /// Sets `enableAccessToMasterListOfCoverageTypes`.
+    #[must_use]
+    pub fn with_enable_access_to_master_list_of_coverage_types(
+        mut self,
+        enable_access_to_master_list_of_coverage_types: bool,
+    ) -> Self {
+        self.enable_access_to_master_list_of_coverage_types =
+            Some(enable_access_to_master_list_of_coverage_types);
+        self
+    }
+    /// Sets `enableAccountBasedSharing`.
+    #[must_use]
+    pub fn with_enable_account_based_sharing(mut self, enable_account_based_sharing: bool) -> Self {
+        self.enable_account_based_sharing = Some(enable_account_based_sharing);
+        self
+    }
+    /// Sets `enableAccountScoreEnabled`.
+    #[must_use]
+    pub fn with_enable_account_score_enabled(mut self, enable_account_score_enabled: bool) -> Self {
+        self.enable_account_score_enabled = Some(enable_account_score_enabled);
+        self
+    }
+    /// Sets `enableActionPlanTaskComment`.
+    #[must_use]
+    pub fn with_enable_action_plan_task_comment(
+        mut self,
+        enable_action_plan_task_comment: bool,
+    ) -> Self {
+        self.enable_action_plan_task_comment = Some(enable_action_plan_task_comment);
+        self
+    }
+    /// Sets `enableActionableList`.
+    #[must_use]
+    pub fn with_enable_actionable_list(mut self, enable_actionable_list: bool) -> Self {
+        self.enable_actionable_list = Some(enable_actionable_list);
+        self
+    }
+    /// Sets `enableActionableListDMO`.
+    #[must_use]
+    pub fn with_enable_actionable_list_dmo(mut self, enable_actionable_list_dmo: bool) -> Self {
+        self.enable_actionable_list_dmo = Some(enable_actionable_list_dmo);
+        self
+    }
+    /// Sets `enableActionableListOrgPref`.
+    #[must_use]
+    pub fn with_enable_actionable_list_org_pref(
+        mut self,
+        enable_actionable_list_org_pref: bool,
+    ) -> Self {
+        self.enable_actionable_list_org_pref = Some(enable_actionable_list_org_pref);
+        self
+    }
+    /// Sets `enableAdvancedScheduling`.
+    #[must_use]
+    pub fn with_enable_advanced_scheduling(mut self, enable_advanced_scheduling: bool) -> Self {
+        self.enable_advanced_scheduling = Some(enable_advanced_scheduling);
+        self
+    }
+    /// Sets `enableAdvancementGenAI`.
+    #[must_use]
+    pub fn with_enable_advancement_gen_ai(mut self, enable_advancement_gen_ai: bool) -> Self {
+        self.enable_advancement_gen_ai = Some(enable_advancement_gen_ai);
+        self
+    }
+    /// Sets `enableAdverseEvents`.
+    #[must_use]
+    pub fn with_enable_adverse_events(mut self, enable_adverse_events: bool) -> Self {
+        self.enable_adverse_events = Some(enable_adverse_events);
+        self
+    }
+    /// Sets `enableAdvisingAgent`.
+    #[must_use]
+    pub fn with_enable_advising_agent(mut self, enable_advising_agent: bool) -> Self {
+        self.enable_advising_agent = Some(enable_advising_agent);
+        self
+    }
+    /// Sets `enableAdvisingSummaryAI`.
+    #[must_use]
+    pub fn with_enable_advising_summary_ai(mut self, enable_advising_summary_ai: bool) -> Self {
+        self.enable_advising_summary_ai = Some(enable_advising_summary_ai);
+        self
+    }
+    /// Sets `enableAlumniRelations`.
+    #[must_use]
+    pub fn with_enable_alumni_relations(mut self, enable_alumni_relations: bool) -> Self {
+        self.enable_alumni_relations = Some(enable_alumni_relations);
+        self
+    }
+    /// Sets `enableAnyResourceTypeOrgPref`.
+    #[must_use]
+    pub fn with_enable_any_resource_type_org_pref(
+        mut self,
+        enable_any_resource_type_org_pref: bool,
+    ) -> Self {
+        self.enable_any_resource_type_org_pref = Some(enable_any_resource_type_org_pref);
+        self
+    }
+    /// Sets `enableAppAlerts`.
+    #[must_use]
+    pub fn with_enable_app_alerts(mut self, enable_app_alerts: bool) -> Self {
+        self.enable_app_alerts = Some(enable_app_alerts);
+        self
+    }
+    /// Sets `enableAppFrmAnywhereOrgPref`.
+    #[must_use]
+    pub fn with_enable_app_frm_anywhere_org_pref(
+        mut self,
+        enable_app_frm_anywhere_org_pref: bool,
+    ) -> Self {
+        self.enable_app_frm_anywhere_org_pref = Some(enable_app_frm_anywhere_org_pref);
+        self
+    }
+    /// Sets `enableAppInviteOrgPref`.
+    #[must_use]
+    pub fn with_enable_app_invite_org_pref(mut self, enable_app_invite_org_pref: bool) -> Self {
+        self.enable_app_invite_org_pref = Some(enable_app_invite_org_pref);
+        self
+    }
+    /// Sets `enableAppMaterialsProtection`.
+    #[must_use]
+    pub fn with_enable_app_materials_protection(
+        mut self,
+        enable_app_materials_protection: bool,
+    ) -> Self {
+        self.enable_app_materials_protection = Some(enable_app_materials_protection);
+        self
+    }
+    /// Sets `enableApplnDecStdSharing`.
+    #[must_use]
+    pub fn with_enable_appln_dec_std_sharing(mut self, enable_appln_dec_std_sharing: bool) -> Self {
+        self.enable_appln_dec_std_sharing = Some(enable_appln_dec_std_sharing);
+        self
+    }
+    /// Sets `enableAppraisalMgmt`.
+    #[must_use]
+    pub fn with_enable_appraisal_mgmt(mut self, enable_appraisal_mgmt: bool) -> Self {
+        self.enable_appraisal_mgmt = Some(enable_appraisal_mgmt);
+        self
+    }
+    /// Sets `enableAutoApprovePASetting`.
+    #[must_use]
+    pub fn with_enable_auto_approve_pa_setting(
+        mut self,
+        enable_auto_approve_pa_setting: bool,
+    ) -> Self {
+        self.enable_auto_approve_pa_setting = Some(enable_auto_approve_pa_setting);
+        self
+    }
+    /// Sets `enableAutoComplaintSummaryPref`.
+    #[must_use]
+    pub fn with_enable_auto_complaint_summary_pref(
+        mut self,
+        enable_auto_complaint_summary_pref: bool,
+    ) -> Self {
+        self.enable_auto_complaint_summary_pref = Some(enable_auto_complaint_summary_pref);
+        self
+    }
+    /// Sets `enableAutoIdentifyDocAITemplates`.
+    #[must_use]
+    pub fn with_enable_auto_identify_doc_ai_templates(
+        mut self,
+        enable_auto_identify_doc_ai_templates: bool,
+    ) -> Self {
+        self.enable_auto_identify_doc_ai_templates = Some(enable_auto_identify_doc_ai_templates);
+        self
+    }
+    /// Sets `enableAutoSaveMcgAssmtSetting`.
+    #[must_use]
+    pub fn with_enable_auto_save_mcg_assmt_setting(
+        mut self,
+        enable_auto_save_mcg_assmt_setting: bool,
+    ) -> Self {
+        self.enable_auto_save_mcg_assmt_setting = Some(enable_auto_save_mcg_assmt_setting);
+        self
+    }
+    /// Sets `enableB2B`.
+    #[must_use]
+    pub fn with_enable_b_2_b(mut self, enable_b_2_b: bool) -> Self {
+        self.enable_b_2_b = Some(enable_b_2_b);
+        self
+    }
+    /// Sets `enableB2BAccountPlan`.
+    #[must_use]
+    pub fn with_enable_b_2_b_account_plan(mut self, enable_b_2_b_account_plan: bool) -> Self {
+        self.enable_b_2_b_account_plan = Some(enable_b_2_b_account_plan);
+        self
+    }
+    /// Sets `enableB2BEinstein`.
+    #[must_use]
+    pub fn with_enable_b_2_b_einstein(mut self, enable_b_2_b_einstein: bool) -> Self {
+        self.enable_b_2_b_einstein = Some(enable_b_2_b_einstein);
+        self
+    }
+    /// Sets `enableB2BRMAgent`.
+    #[must_use]
+    pub fn with_enable_b_2_brm_agent(mut self, enable_b_2_brm_agent: bool) -> Self {
+        self.enable_b_2_brm_agent = Some(enable_b_2_brm_agent);
+        self
+    }
+    /// Sets `enableBatchIDExtractAndTransform`.
+    #[must_use]
+    pub fn with_enable_batch_id_extract_and_transform(
+        mut self,
+        enable_batch_id_extract_and_transform: bool,
+    ) -> Self {
+        self.enable_batch_id_extract_and_transform = Some(enable_batch_id_extract_and_transform);
+        self
+    }
+    /// Sets `enableBatchIntelligentDocExtrctPref`.
+    #[must_use]
+    pub fn with_enable_batch_intelligent_doc_extrct_pref(
+        mut self,
+        enable_batch_intelligent_doc_extrct_pref: bool,
+    ) -> Self {
+        self.enable_batch_intelligent_doc_extrct_pref =
+            Some(enable_batch_intelligent_doc_extrct_pref);
+        self
+    }
+    /// Sets `enableBehavioralHealthAppPref`.
+    #[must_use]
+    pub fn with_enable_behavioral_health_app_pref(
+        mut self,
+        enable_behavioral_health_app_pref: bool,
+    ) -> Self {
+        self.enable_behavioral_health_app_pref = Some(enable_behavioral_health_app_pref);
+        self
+    }
+    /// Sets `enableBenefitAndGoalSharingPref`.
+    #[must_use]
+    pub fn with_enable_benefit_and_goal_sharing_pref(
+        mut self,
+        enable_benefit_and_goal_sharing_pref: bool,
+    ) -> Self {
+        self.enable_benefit_and_goal_sharing_pref = Some(enable_benefit_and_goal_sharing_pref);
+        self
+    }
+    /// Sets `enableBenefitManagementPreference`.
+    #[must_use]
+    pub fn with_enable_benefit_management_preference(
+        mut self,
+        enable_benefit_management_preference: bool,
+    ) -> Self {
+        self.enable_benefit_management_preference = Some(enable_benefit_management_preference);
+        self
+    }
+    /// Sets `enableBlockResourceAvailabilityOrgPref`.
+    #[must_use]
+    pub fn with_enable_block_resource_availability_org_pref(
+        mut self,
+        enable_block_resource_availability_org_pref: bool,
+    ) -> Self {
+        self.enable_block_resource_availability_org_pref =
+            Some(enable_block_resource_availability_org_pref);
+        self
+    }
+    /// Sets `enableBusinessHierarchyPref`.
+    #[must_use]
+    pub fn with_enable_business_hierarchy_pref(
+        mut self,
+        enable_business_hierarchy_pref: bool,
+    ) -> Self {
+        self.enable_business_hierarchy_pref = Some(enable_business_hierarchy_pref);
+        self
+    }
+    /// Sets `enableBusinessMessenger`.
+    #[must_use]
+    pub fn with_enable_business_messenger(mut self, enable_business_messenger: bool) -> Self {
+        self.enable_business_messenger = Some(enable_business_messenger);
+        self
+    }
+    /// Sets `enableBypassPgmEnrlCrdnlty`.
+    #[must_use]
+    pub fn with_enable_bypass_pgm_enrl_crdnlty(
+        mut self,
+        enable_bypass_pgm_enrl_crdnlty: bool,
+    ) -> Self {
+        self.enable_bypass_pgm_enrl_crdnlty = Some(enable_bypass_pgm_enrl_crdnlty);
+        self
+    }
+    /// Sets `enableCBSFAnyWordSearch`.
+    #[must_use]
+    pub fn with_enable_cbsf_any_word_search(mut self, enable_cbsf_any_word_search: bool) -> Self {
+        self.enable_cbsf_any_word_search = Some(enable_cbsf_any_word_search);
+        self
+    }
+    /// Sets `enableCPBestConTimeSharing`.
+    #[must_use]
+    pub fn with_enable_cp_best_con_time_sharing(
+        mut self,
+        enable_cp_best_con_time_sharing: bool,
+    ) -> Self {
+        self.enable_cp_best_con_time_sharing = Some(enable_cp_best_con_time_sharing);
+        self
+    }
+    /// Sets `enableCPSocialCustomSharing`.
+    #[must_use]
+    pub fn with_enable_cp_social_custom_sharing(
+        mut self,
+        enable_cp_social_custom_sharing: bool,
+    ) -> Self {
+        self.enable_cp_social_custom_sharing = Some(enable_cp_social_custom_sharing);
+        self
+    }
+    /// Sets `enableCSRDReportingOrgPref`.
+    #[must_use]
+    pub fn with_enable_csrd_reporting_org_pref(
+        mut self,
+        enable_csrd_reporting_org_pref: bool,
+    ) -> Self {
+        self.enable_csrd_reporting_org_pref = Some(enable_csrd_reporting_org_pref);
+        self
+    }
+    /// Sets `enableCalculationDetail`.
+    #[must_use]
+    pub fn with_enable_calculation_detail(mut self, enable_calculation_detail: bool) -> Self {
+        self.enable_calculation_detail = Some(enable_calculation_detail);
+        self
+    }
+    /// Sets `enableCalculationUsingParentPolicyOnly`.
+    #[must_use]
+    pub fn with_enable_calculation_using_parent_policy_only(
+        mut self,
+        enable_calculation_using_parent_policy_only: bool,
+    ) -> Self {
+        self.enable_calculation_using_parent_policy_only =
+            Some(enable_calculation_using_parent_policy_only);
+        self
+    }
+    /// Sets `enableCallReportAdminContextPref`.
+    #[must_use]
+    pub fn with_enable_call_report_admin_context_pref(
+        mut self,
+        enable_call_report_admin_context_pref: bool,
+    ) -> Self {
+        self.enable_call_report_admin_context_pref = Some(enable_call_report_admin_context_pref);
+        self
+    }
+    /// Sets `enableCandidateMatching`.
+    #[must_use]
+    pub fn with_enable_candidate_matching(mut self, enable_candidate_matching: bool) -> Self {
+        self.enable_candidate_matching = Some(enable_candidate_matching);
+        self
+    }
+    /// Sets `enableCapacitySchedulingPref`.
+    #[must_use]
+    pub fn with_enable_capacity_scheduling_pref(
+        mut self,
+        enable_capacity_scheduling_pref: bool,
+    ) -> Self {
+        self.enable_capacity_scheduling_pref = Some(enable_capacity_scheduling_pref);
+        self
+    }
+    /// Sets `enableCareGapPrefSetting`.
+    #[must_use]
+    pub fn with_enable_care_gap_pref_setting(mut self, enable_care_gap_pref_setting: bool) -> Self {
+        self.enable_care_gap_pref_setting = Some(enable_care_gap_pref_setting);
+        self
+    }
+    /// Sets `enableCareMgmtSlackAccess`.
+    #[must_use]
+    pub fn with_enable_care_mgmt_slack_access(
+        mut self,
+        enable_care_mgmt_slack_access: bool,
+    ) -> Self {
+        self.enable_care_mgmt_slack_access = Some(enable_care_mgmt_slack_access);
+        self
+    }
+    /// Sets `enableCarePlansPreference`.
+    #[must_use]
+    pub fn with_enable_care_plans_preference(mut self, enable_care_plans_preference: bool) -> Self {
+        self.enable_care_plans_preference = Some(enable_care_plans_preference);
+        self
+    }
+    /// Sets `enableCareTaskSharingSetting`.
+    #[must_use]
+    pub fn with_enable_care_task_sharing_setting(
+        mut self,
+        enable_care_task_sharing_setting: bool,
+    ) -> Self {
+        self.enable_care_task_sharing_setting = Some(enable_care_task_sharing_setting);
+        self
+    }
+    /// Sets `enableCaseProceedingsPref`.
+    #[must_use]
+    pub fn with_enable_case_proceedings_pref(mut self, enable_case_proceedings_pref: bool) -> Self {
+        self.enable_case_proceedings_pref = Some(enable_case_proceedings_pref);
+        self
+    }
+    /// Sets `enableCaseReferralPref`.
+    #[must_use]
+    pub fn with_enable_case_referral_pref(mut self, enable_case_referral_pref: bool) -> Self {
+        self.enable_case_referral_pref = Some(enable_case_referral_pref);
+        self
+    }
+    /// Sets `enableCdpSalesExcellence`.
+    #[must_use]
+    pub fn with_enable_cdp_sales_excellence(mut self, enable_cdp_sales_excellence: bool) -> Self {
+        self.enable_cdp_sales_excellence = Some(enable_cdp_sales_excellence);
+        self
+    }
+    /// Sets `enableCdsAppFormProdSiteUsers`.
+    #[must_use]
+    pub fn with_enable_cds_app_form_prod_site_users(
+        mut self,
+        enable_cds_app_form_prod_site_users: bool,
+    ) -> Self {
+        self.enable_cds_app_form_prod_site_users = Some(enable_cds_app_form_prod_site_users);
+        self
+    }
+    /// Sets `enableCdsAppFormSiteUsers`.
+    #[must_use]
+    pub fn with_enable_cds_app_form_site_users(
+        mut self,
+        enable_cds_app_form_site_users: bool,
+    ) -> Self {
+        self.enable_cds_app_form_site_users = Some(enable_cds_app_form_site_users);
+        self
+    }
+    /// Sets `enableCdsApplicationForm`.
+    #[must_use]
+    pub fn with_enable_cds_application_form(mut self, enable_cds_application_form: bool) -> Self {
+        self.enable_cds_application_form = Some(enable_cds_application_form);
+        self
+    }
+    /// Sets `enableCdsApplicationFormProduct`.
+    #[must_use]
+    pub fn with_enable_cds_application_form_product(
+        mut self,
+        enable_cds_application_form_product: bool,
+    ) -> Self {
+        self.enable_cds_application_form_product = Some(enable_cds_application_form_product);
+        self
+    }
+    /// Sets `enableCdsAssetDataSharingParticipant`.
+    #[must_use]
+    pub fn with_enable_cds_asset_data_sharing_participant(
+        mut self,
+        enable_cds_asset_data_sharing_participant: bool,
+    ) -> Self {
+        self.enable_cds_asset_data_sharing_participant =
+            Some(enable_cds_asset_data_sharing_participant);
+        self
+    }
+    /// Sets `enableCdsAssetDataSharingParticipantExprc`.
+    #[must_use]
+    pub fn with_enable_cds_asset_data_sharing_participant_exprc(
+        mut self,
+        enable_cds_asset_data_sharing_participant_exprc: bool,
+    ) -> Self {
+        self.enable_cds_asset_data_sharing_participant_exprc =
+            Some(enable_cds_asset_data_sharing_participant_exprc);
+        self
+    }
+    /// Sets `enableCdsBusinessOperProc`.
+    #[must_use]
+    pub fn with_enable_cds_business_oper_proc(
+        mut self,
+        enable_cds_business_oper_proc: bool,
+    ) -> Self {
+        self.enable_cds_business_oper_proc = Some(enable_cds_business_oper_proc);
+        self
+    }
+    /// Sets `enableCdsCmplControl`.
+    #[must_use]
+    pub fn with_enable_cds_cmpl_control(mut self, enable_cds_cmpl_control: bool) -> Self {
+        self.enable_cds_cmpl_control = Some(enable_cds_cmpl_control);
+        self
+    }
+    /// Sets `enableCdsCmplPolicy`.
+    #[must_use]
+    pub fn with_enable_cds_cmpl_policy(mut self, enable_cds_cmpl_policy: bool) -> Self {
+        self.enable_cds_cmpl_policy = Some(enable_cds_cmpl_policy);
+        self
+    }
+    /// Sets `enableCdsDeleteCOPRecordByParentOwner`.
+    #[must_use]
+    pub fn with_enable_cds_delete_cop_record_by_parent_owner(
+        mut self,
+        enable_cds_delete_cop_record_by_parent_owner: bool,
+    ) -> Self {
+        self.enable_cds_delete_cop_record_by_parent_owner =
+            Some(enable_cds_delete_cop_record_by_parent_owner);
+        self
+    }
+    /// Sets `enableCdsFinancialAccount`.
+    #[must_use]
+    pub fn with_enable_cds_financial_account(mut self, enable_cds_financial_account: bool) -> Self {
+        self.enable_cds_financial_account = Some(enable_cds_financial_account);
+        self
+    }
+    /// Sets `enableCdsPartyProfile`.
+    #[must_use]
+    pub fn with_enable_cds_party_profile(mut self, enable_cds_party_profile: bool) -> Self {
+        self.enable_cds_party_profile = Some(enable_cds_party_profile);
+        self
+    }
+    /// Sets `enableCdsPartyProfileSiteUsers`.
+    #[must_use]
+    pub fn with_enable_cds_party_profile_site_users(
+        mut self,
+        enable_cds_party_profile_site_users: bool,
+    ) -> Self {
+        self.enable_cds_party_profile_site_users = Some(enable_cds_party_profile_site_users);
+        self
+    }
+    /// Sets `enableCdsRegulation`.
+    #[must_use]
+    pub fn with_enable_cds_regulation(mut self, enable_cds_regulation: bool) -> Self {
+        self.enable_cds_regulation = Some(enable_cds_regulation);
+        self
+    }
+    /// Sets `enableCdsValidationProc`.
+    #[must_use]
+    pub fn with_enable_cds_validation_proc(mut self, enable_cds_validation_proc: bool) -> Self {
+        self.enable_cds_validation_proc = Some(enable_cds_validation_proc);
+        self
+    }
+    /// Sets `enableChecklistOrgPref`.
+    #[must_use]
+    pub fn with_enable_checklist_org_pref(mut self, enable_checklist_org_pref: bool) -> Self {
+        self.enable_checklist_org_pref = Some(enable_checklist_org_pref);
+        self
+    }
+    /// Sets `enableChurnPredictionRT`.
+    #[must_use]
+    pub fn with_enable_churn_prediction_rt(mut self, enable_churn_prediction_rt: bool) -> Self {
+        self.enable_churn_prediction_rt = Some(enable_churn_prediction_rt);
+        self
+    }
+    /// Sets `enableClaimMgmt`.
+    #[must_use]
+    pub fn with_enable_claim_mgmt(mut self, enable_claim_mgmt: bool) -> Self {
+        self.enable_claim_mgmt = Some(enable_claim_mgmt);
+        self
+    }
+    /// Sets `enableClauseGenerationPref`.
+    #[must_use]
+    pub fn with_enable_clause_generation_pref(
+        mut self,
+        enable_clause_generation_pref: bool,
+    ) -> Self {
+        self.enable_clause_generation_pref = Some(enable_clause_generation_pref);
+        self
+    }
+    /// Sets `enableClinicalDataModel`.
+    #[must_use]
+    pub fn with_enable_clinical_data_model(mut self, enable_clinical_data_model: bool) -> Self {
+        self.enable_clinical_data_model = Some(enable_clinical_data_model);
+        self
+    }
+    /// Sets `enableCmplControlTestPref`.
+    #[must_use]
+    pub fn with_enable_cmpl_control_test_pref(
+        mut self,
+        enable_cmpl_control_test_pref: bool,
+    ) -> Self {
+        self.enable_cmpl_control_test_pref = Some(enable_cmpl_control_test_pref);
+        self
+    }
+    /// Sets `enableCmplLogUseUserLocale`.
+    #[must_use]
+    pub fn with_enable_cmpl_log_use_user_locale(
+        mut self,
+        enable_cmpl_log_use_user_locale: bool,
+    ) -> Self {
+        self.enable_cmpl_log_use_user_locale = Some(enable_cmpl_log_use_user_locale);
+        self
+    }
+    /// Sets `enableCmplStatusTransValidation`.
+    #[must_use]
+    pub fn with_enable_cmpl_status_trans_validation(
+        mut self,
+        enable_cmpl_status_trans_validation: bool,
+    ) -> Self {
+        self.enable_cmpl_status_trans_validation = Some(enable_cmpl_status_trans_validation);
+        self
+    }
+    /// Sets `enableCmplntMgmtSklCoCmtyPref`.
+    #[must_use]
+    pub fn with_enable_cmplnt_mgmt_skl_co_cmty_pref(
+        mut self,
+        enable_cmplnt_mgmt_skl_co_cmty_pref: bool,
+    ) -> Self {
+        self.enable_cmplnt_mgmt_skl_co_cmty_pref = Some(enable_cmplnt_mgmt_skl_co_cmty_pref);
+        self
+    }
+    /// Sets `enableCollectionFLowOps`.
+    #[must_use]
+    pub fn with_enable_collection_f_low_ops(mut self, enable_collection_f_low_ops: bool) -> Self {
+        self.enable_collection_f_low_ops = Some(enable_collection_f_low_ops);
+        self
+    }
+    /// Sets `enableCollectionRiskScoringCFE`.
+    #[must_use]
+    pub fn with_enable_collection_risk_scoring_cfe(
+        mut self,
+        enable_collection_risk_scoring_cfe: bool,
+    ) -> Self {
+        self.enable_collection_risk_scoring_cfe = Some(enable_collection_risk_scoring_cfe);
+        self
+    }
+    /// Sets `enableCollectionTimeline`.
+    #[must_use]
+    pub fn with_enable_collection_timeline(mut self, enable_collection_timeline: bool) -> Self {
+        self.enable_collection_timeline = Some(enable_collection_timeline);
+        self
+    }
+    /// Sets `enableComparisonViewAI`.
+    #[must_use]
+    pub fn with_enable_comparison_view_ai(mut self, enable_comparison_view_ai: bool) -> Self {
+        self.enable_comparison_view_ai = Some(enable_comparison_view_ai);
+        self
+    }
+    /// Sets `enableComplianceClauseExtrctPref`.
+    #[must_use]
+    pub fn with_enable_compliance_clause_extrct_pref(
+        mut self,
+        enable_compliance_clause_extrct_pref: bool,
+    ) -> Self {
+        self.enable_compliance_clause_extrct_pref = Some(enable_compliance_clause_extrct_pref);
+        self
+    }
+    /// Sets `enableCompliantDataSharingForAccount`.
+    #[must_use]
+    pub fn with_enable_compliant_data_sharing_for_account(
+        mut self,
+        enable_compliant_data_sharing_for_account: bool,
+    ) -> Self {
+        self.enable_compliant_data_sharing_for_account =
+            Some(enable_compliant_data_sharing_for_account);
+        self
+    }
+    /// Sets `enableCompliantDataSharingForApplicationFormEvalSection`.
+    #[must_use]
+    pub fn with_enable_compliant_data_sharing_for_application_form_eval_section(
+        mut self,
+        enable_compliant_data_sharing_for_application_form_eval_section: bool,
+    ) -> Self {
+        self.enable_compliant_data_sharing_for_application_form_eval_section =
+            Some(enable_compliant_data_sharing_for_application_form_eval_section);
+        self
+    }
+    /// Sets `enableCompliantDataSharingForApplicationFormEvalSectionSiteUsers`.
+    #[must_use]
+    pub fn with_enable_compliant_data_sharing_for_application_form_eval_section_site_users(
+        mut self,
+        enable_compliant_data_sharing_for_application_form_eval_section_site_users: bool,
+    ) -> Self {
+        self.enable_compliant_data_sharing_for_application_form_eval_section_site_users =
+            Some(enable_compliant_data_sharing_for_application_form_eval_section_site_users);
+        self
+    }
+    /// Sets `enableCompliantDataSharingForBudget`.
+    #[must_use]
+    pub fn with_enable_compliant_data_sharing_for_budget(
+        mut self,
+        enable_compliant_data_sharing_for_budget: bool,
+    ) -> Self {
+        self.enable_compliant_data_sharing_for_budget =
+            Some(enable_compliant_data_sharing_for_budget);
+        self
+    }
+    /// Sets `enableCompliantDataSharingForBudgetSiteUsers`.
+    #[must_use]
+    pub fn with_enable_compliant_data_sharing_for_budget_site_users(
+        mut self,
+        enable_compliant_data_sharing_for_budget_site_users: bool,
+    ) -> Self {
+        self.enable_compliant_data_sharing_for_budget_site_users =
+            Some(enable_compliant_data_sharing_for_budget_site_users);
+        self
+    }
+    /// Sets `enableCompliantDataSharingForCustomObjects`.
+    #[must_use]
+    pub fn with_enable_compliant_data_sharing_for_custom_objects(
+        mut self,
+        enable_compliant_data_sharing_for_custom_objects: bool,
+    ) -> Self {
+        self.enable_compliant_data_sharing_for_custom_objects =
+            Some(enable_compliant_data_sharing_for_custom_objects);
+        self
+    }
+    /// Sets `enableCompliantDataSharingForFinancialDeal`.
+    #[must_use]
+    pub fn with_enable_compliant_data_sharing_for_financial_deal(
+        mut self,
+        enable_compliant_data_sharing_for_financial_deal: bool,
+    ) -> Self {
+        self.enable_compliant_data_sharing_for_financial_deal =
+            Some(enable_compliant_data_sharing_for_financial_deal);
+        self
+    }
+    /// Sets `enableCompliantDataSharingForFundingAward`.
+    #[must_use]
+    pub fn with_enable_compliant_data_sharing_for_funding_award(
+        mut self,
+        enable_compliant_data_sharing_for_funding_award: bool,
+    ) -> Self {
+        self.enable_compliant_data_sharing_for_funding_award =
+            Some(enable_compliant_data_sharing_for_funding_award);
+        self
+    }
+    /// Sets `enableCompliantDataSharingForFundingAwardSiteUsers`.
+    #[must_use]
+    pub fn with_enable_compliant_data_sharing_for_funding_award_site_users(
+        mut self,
+        enable_compliant_data_sharing_for_funding_award_site_users: bool,
+    ) -> Self {
+        self.enable_compliant_data_sharing_for_funding_award_site_users =
+            Some(enable_compliant_data_sharing_for_funding_award_site_users);
+        self
+    }
+    /// Sets `enableCompliantDataSharingForFundingOpportunity`.
+    #[must_use]
+    pub fn with_enable_compliant_data_sharing_for_funding_opportunity(
+        mut self,
+        enable_compliant_data_sharing_for_funding_opportunity: bool,
+    ) -> Self {
+        self.enable_compliant_data_sharing_for_funding_opportunity =
+            Some(enable_compliant_data_sharing_for_funding_opportunity);
+        self
+    }
+    /// Sets `enableCompliantDataSharingForFundingOpportunitySiteUsers`.
+    #[must_use]
+    pub fn with_enable_compliant_data_sharing_for_funding_opportunity_site_users(
+        mut self,
+        enable_compliant_data_sharing_for_funding_opportunity_site_users: bool,
+    ) -> Self {
+        self.enable_compliant_data_sharing_for_funding_opportunity_site_users =
+            Some(enable_compliant_data_sharing_for_funding_opportunity_site_users);
+        self
+    }
+    /// Sets `enableCompliantDataSharingForIndividualApplication`.
+    #[must_use]
+    pub fn with_enable_compliant_data_sharing_for_individual_application(
+        mut self,
+        enable_compliant_data_sharing_for_individual_application: bool,
+    ) -> Self {
+        self.enable_compliant_data_sharing_for_individual_application =
+            Some(enable_compliant_data_sharing_for_individual_application);
+        self
+    }
+    /// Sets `enableCompliantDataSharingForIndividualApplicationSiteUsers`.
+    #[must_use]
+    pub fn with_enable_compliant_data_sharing_for_individual_application_site_users(
+        mut self,
+        enable_compliant_data_sharing_for_individual_application_site_users: bool,
+    ) -> Self {
+        self.enable_compliant_data_sharing_for_individual_application_site_users =
+            Some(enable_compliant_data_sharing_for_individual_application_site_users);
+        self
+    }
+    /// Sets `enableCompliantDataSharingForIndividualApplicationTask`.
+    #[must_use]
+    pub fn with_enable_compliant_data_sharing_for_individual_application_task(
+        mut self,
+        enable_compliant_data_sharing_for_individual_application_task: bool,
+    ) -> Self {
+        self.enable_compliant_data_sharing_for_individual_application_task =
+            Some(enable_compliant_data_sharing_for_individual_application_task);
+        self
+    }
+    /// Sets `enableCompliantDataSharingForIndividualApplicationTaskSiteUsers`.
+    #[must_use]
+    pub fn with_enable_compliant_data_sharing_for_individual_application_task_site_users(
+        mut self,
+        enable_compliant_data_sharing_for_individual_application_task_site_users: bool,
+    ) -> Self {
+        self.enable_compliant_data_sharing_for_individual_application_task_site_users =
+            Some(enable_compliant_data_sharing_for_individual_application_task_site_users);
+        self
+    }
+    /// Sets `enableCompliantDataSharingForInteraction`.
+    #[must_use]
+    pub fn with_enable_compliant_data_sharing_for_interaction(
+        mut self,
+        enable_compliant_data_sharing_for_interaction: bool,
+    ) -> Self {
+        self.enable_compliant_data_sharing_for_interaction =
+            Some(enable_compliant_data_sharing_for_interaction);
+        self
+    }
+    /// Sets `enableCompliantDataSharingForInteractionSummary`.
+    #[must_use]
+    pub fn with_enable_compliant_data_sharing_for_interaction_summary(
+        mut self,
+        enable_compliant_data_sharing_for_interaction_summary: bool,
+    ) -> Self {
+        self.enable_compliant_data_sharing_for_interaction_summary =
+            Some(enable_compliant_data_sharing_for_interaction_summary);
+        self
+    }
+    /// Sets `enableCompliantDataSharingForOpportunity`.
+    #[must_use]
+    pub fn with_enable_compliant_data_sharing_for_opportunity(
+        mut self,
+        enable_compliant_data_sharing_for_opportunity: bool,
+    ) -> Self {
+        self.enable_compliant_data_sharing_for_opportunity =
+            Some(enable_compliant_data_sharing_for_opportunity);
+        self
+    }
+    /// Sets `enableCompliantDataSharingForPreliminaryApplicationRef`.
+    #[must_use]
+    pub fn with_enable_compliant_data_sharing_for_preliminary_application_ref(
+        mut self,
+        enable_compliant_data_sharing_for_preliminary_application_ref: bool,
+    ) -> Self {
+        self.enable_compliant_data_sharing_for_preliminary_application_ref =
+            Some(enable_compliant_data_sharing_for_preliminary_application_ref);
+        self
+    }
+    /// Sets `enableCompliantDataSharingForPreliminaryApplicationRefSiteUsers`.
+    #[must_use]
+    pub fn with_enable_compliant_data_sharing_for_preliminary_application_ref_site_users(
+        mut self,
+        enable_compliant_data_sharing_for_preliminary_application_ref_site_users: bool,
+    ) -> Self {
+        self.enable_compliant_data_sharing_for_preliminary_application_ref_site_users =
+            Some(enable_compliant_data_sharing_for_preliminary_application_ref_site_users);
+        self
+    }
+    /// Sets `enableComprehendMedical`.
+    #[must_use]
+    pub fn with_enable_comprehend_medical(mut self, enable_comprehend_medical: bool) -> Self {
+        self.enable_comprehend_medical = Some(enable_comprehend_medical);
+        self
+    }
+    /// Sets `enableCondTriggerHandlerExec`.
+    #[must_use]
+    pub fn with_enable_cond_trigger_handler_exec(
+        mut self,
+        enable_cond_trigger_handler_exec: bool,
+    ) -> Self {
+        self.enable_cond_trigger_handler_exec = Some(enable_cond_trigger_handler_exec);
+        self
+    }
+    /// Sets `enableContactCenterAccess`.
+    #[must_use]
+    pub fn with_enable_contact_center_access(mut self, enable_contact_center_access: bool) -> Self {
+        self.enable_contact_center_access = Some(enable_contact_center_access);
+        self
+    }
+    /// Sets `enableContentSearchSklCmtyPref`.
+    #[must_use]
+    pub fn with_enable_content_search_skl_cmty_pref(
+        mut self,
+        enable_content_search_skl_cmty_pref: bool,
+    ) -> Self {
+        self.enable_content_search_skl_cmty_pref = Some(enable_content_search_skl_cmty_pref);
+        self
+    }
+    /// Sets `enableContentSearchSklCoCmtyPref`.
+    #[must_use]
+    pub fn with_enable_content_search_skl_co_cmty_pref(
+        mut self,
+        enable_content_search_skl_co_cmty_pref: bool,
+    ) -> Self {
+        self.enable_content_search_skl_co_cmty_pref = Some(enable_content_search_skl_co_cmty_pref);
+        self
+    }
+    /// Sets `enableContentSearchSklPref`.
+    #[must_use]
+    pub fn with_enable_content_search_skl_pref(
+        mut self,
+        enable_content_search_skl_pref: bool,
+    ) -> Self {
+        self.enable_content_search_skl_pref = Some(enable_content_search_skl_pref);
+        self
+    }
+    /// Sets `enableContractExtractionWithDocumentAIPref`.
+    #[must_use]
+    pub fn with_enable_contract_extraction_with_document_ai_pref(
+        mut self,
+        enable_contract_extraction_with_document_ai_pref: bool,
+    ) -> Self {
+        self.enable_contract_extraction_with_document_ai_pref =
+            Some(enable_contract_extraction_with_document_ai_pref);
+        self
+    }
+    /// Sets `enableContractMgmtPref`.
+    #[must_use]
+    pub fn with_enable_contract_mgmt_pref(mut self, enable_contract_mgmt_pref: bool) -> Self {
+        self.enable_contract_mgmt_pref = Some(enable_contract_mgmt_pref);
+        self
+    }
+    /// Sets `enableContractRiskAnalysisEnabled`.
+    #[must_use]
+    pub fn with_enable_contract_risk_analysis_enabled(
+        mut self,
+        enable_contract_risk_analysis_enabled: bool,
+    ) -> Self {
+        self.enable_contract_risk_analysis_enabled = Some(enable_contract_risk_analysis_enabled);
+        self
+    }
+    /// Sets `enableContractSearchPref`.
+    #[must_use]
+    pub fn with_enable_contract_search_pref(mut self, enable_contract_search_pref: bool) -> Self {
+        self.enable_contract_search_pref = Some(enable_contract_search_pref);
+        self
+    }
+    /// Sets `enableContractsAIPref`.
+    #[must_use]
+    pub fn with_enable_contracts_ai_pref(mut self, enable_contracts_ai_pref: bool) -> Self {
+        self.enable_contracts_ai_pref = Some(enable_contracts_ai_pref);
+        self
+    }
+    /// Sets `enableControlCoverageForRegulations`.
+    #[must_use]
+    pub fn with_enable_control_coverage_for_regulations(
+        mut self,
+        enable_control_coverage_for_regulations: bool,
+    ) -> Self {
+        self.enable_control_coverage_for_regulations =
+            Some(enable_control_coverage_for_regulations);
+        self
+    }
+    /// Sets `enableCorporateRelations`.
+    #[must_use]
+    pub fn with_enable_corporate_relations(mut self, enable_corporate_relations: bool) -> Self {
+        self.enable_corporate_relations = Some(enable_corporate_relations);
+        self
+    }
+    /// Sets `enableCosConflicts`.
+    #[must_use]
+    pub fn with_enable_cos_conflicts(mut self, enable_cos_conflicts: bool) -> Self {
+        self.enable_cos_conflicts = Some(enable_cos_conflicts);
+        self
+    }
+    /// Sets `enableCourseOpsAgent`.
+    #[must_use]
+    pub fn with_enable_course_ops_agent(mut self, enable_course_ops_agent: bool) -> Self {
+        self.enable_course_ops_agent = Some(enable_course_ops_agent);
+        self
+    }
+    /// Sets `enableCourseSearchAgent`.
+    #[must_use]
+    pub fn with_enable_course_search_agent(mut self, enable_course_search_agent: bool) -> Self {
+        self.enable_course_search_agent = Some(enable_course_search_agent);
+        self
+    }
+    /// Sets `enableCreateMultiAttendeeEventOrgPref`.
+    #[must_use]
+    pub fn with_enable_create_multi_attendee_event_org_pref(
+        mut self,
+        enable_create_multi_attendee_event_org_pref: bool,
+    ) -> Self {
+        self.enable_create_multi_attendee_event_org_pref =
+            Some(enable_create_multi_attendee_event_org_pref);
+        self
+    }
+    /// Sets `enableCrisisCenterAccess`.
+    #[must_use]
+    pub fn with_enable_crisis_center_access(mut self, enable_crisis_center_access: bool) -> Self {
+        self.enable_crisis_center_access = Some(enable_crisis_center_access);
+        self
+    }
+    /// Sets `enableCriteriaBasedSearchAndFilter`.
+    #[must_use]
+    pub fn with_enable_criteria_based_search_and_filter(
+        mut self,
+        enable_criteria_based_search_and_filter: bool,
+    ) -> Self {
+        self.enable_criteria_based_search_and_filter =
+            Some(enable_criteria_based_search_and_filter);
+        self
+    }
+    /// Sets `enableCustomFlowsOnCycleCount`.
+    #[must_use]
+    pub fn with_enable_custom_flows_on_cycle_count(
+        mut self,
+        enable_custom_flows_on_cycle_count: bool,
+    ) -> Self {
+        self.enable_custom_flows_on_cycle_count = Some(enable_custom_flows_on_cycle_count);
+        self
+    }
+    /// Sets `enableCustomFlowsOnExpiryPage`.
+    #[must_use]
+    pub fn with_enable_custom_flows_on_expiry_page(
+        mut self,
+        enable_custom_flows_on_expiry_page: bool,
+    ) -> Self {
+        self.enable_custom_flows_on_expiry_page = Some(enable_custom_flows_on_expiry_page);
+        self
+    }
+    /// Sets `enableDCHEnGpt`.
+    #[must_use]
+    pub fn with_enable_dch_en_gpt(mut self, enable_dch_en_gpt: bool) -> Self {
+        self.enable_dch_en_gpt = Some(enable_dch_en_gpt);
+        self
+    }
+    /// Sets `enableDCHEnGptAccuracy`.
+    #[must_use]
+    pub fn with_enable_dch_en_gpt_accuracy(mut self, enable_dch_en_gpt_accuracy: bool) -> Self {
+        self.enable_dch_en_gpt_accuracy = Some(enable_dch_en_gpt_accuracy);
+        self
+    }
+    /// Sets `enableDCHEnGptFirstDraft`.
+    #[must_use]
+    pub fn with_enable_dch_en_gpt_first_draft(
+        mut self,
+        enable_dch_en_gpt_first_draft: bool,
+    ) -> Self {
+        self.enable_dch_en_gpt_first_draft = Some(enable_dch_en_gpt_first_draft);
+        self
+    }
+    /// Sets `enableDCHEnGptIL`.
+    #[must_use]
+    pub fn with_enable_dch_en_gpt_il(mut self, enable_dch_en_gpt_il: bool) -> Self {
+        self.enable_dch_en_gpt_il = Some(enable_dch_en_gpt_il);
+        self
+    }
+    /// Sets `enableDCHEnGptSearch`.
+    #[must_use]
+    pub fn with_enable_dch_en_gpt_search(mut self, enable_dch_en_gpt_search: bool) -> Self {
+        self.enable_dch_en_gpt_search = Some(enable_dch_en_gpt_search);
+        self
+    }
+    /// Sets `enableDCHGoogleAddOn`.
+    #[must_use]
+    pub fn with_enable_dch_google_add_on(mut self, enable_dch_google_add_on: bool) -> Self {
+        self.enable_dch_google_add_on = Some(enable_dch_google_add_on);
+        self
+    }
+    /// Sets `enableDCHMSO365AddIn`.
+    #[must_use]
+    pub fn with_enable_dchmso_365_add_in(mut self, enable_dchmso_365_add_in: bool) -> Self {
+        self.enable_dchmso_365_add_in = Some(enable_dchmso_365_add_in);
+        self
+    }
+    /// Sets `enableDFDataCapture`.
+    #[must_use]
+    pub fn with_enable_df_data_capture(mut self, enable_df_data_capture: bool) -> Self {
+        self.enable_df_data_capture = Some(enable_df_data_capture);
+        self
+    }
+    /// Sets `enableDataCloudEventsOnTimeline`.
+    #[must_use]
+    pub fn with_enable_data_cloud_events_on_timeline(
+        mut self,
+        enable_data_cloud_events_on_timeline: bool,
+    ) -> Self {
+        self.enable_data_cloud_events_on_timeline = Some(enable_data_cloud_events_on_timeline);
+        self
+    }
+    /// Sets `enableDataTrueUpPreference`.
+    #[must_use]
+    pub fn with_enable_data_true_up_preference(
+        mut self,
+        enable_data_true_up_preference: bool,
+    ) -> Self {
+        self.enable_data_true_up_preference = Some(enable_data_true_up_preference);
+        self
+    }
+    /// Sets `enableDeDupeForDSPref`.
+    #[must_use]
+    pub fn with_enable_de_dupe_for_ds_pref(mut self, enable_de_dupe_for_ds_pref: bool) -> Self {
+        self.enable_de_dupe_for_ds_pref = Some(enable_de_dupe_for_ds_pref);
+        self
+    }
+    /// Sets `enableDealManagement`.
+    #[must_use]
+    pub fn with_enable_deal_management(mut self, enable_deal_management: bool) -> Self {
+        self.enable_deal_management = Some(enable_deal_management);
+        self
+    }
+    /// Sets `enableDelegatedAccessManagement`.
+    #[must_use]
+    pub fn with_enable_delegated_access_management(
+        mut self,
+        enable_delegated_access_management: bool,
+    ) -> Self {
+        self.enable_delegated_access_management = Some(enable_delegated_access_management);
+        self
+    }
+    /// Sets `enableDeleteCustomObjectParticipantRecordCompliantDataSharing`.
+    #[must_use]
+    pub fn with_enable_delete_custom_object_participant_record_compliant_data_sharing(
+        mut self,
+        enable_delete_custom_object_participant_record_compliant_data_sharing: bool,
+    ) -> Self {
+        self.enable_delete_custom_object_participant_record_compliant_data_sharing =
+            Some(enable_delete_custom_object_participant_record_compliant_data_sharing);
+        self
+    }
+    /// Sets `enableDependentTaskAssignment`.
+    #[must_use]
+    pub fn with_enable_dependent_task_assignment(
+        mut self,
+        enable_dependent_task_assignment: bool,
+    ) -> Self {
+        self.enable_dependent_task_assignment = Some(enable_dependent_task_assignment);
+        self
+    }
+    /// Sets `enableDepriveSoqlAccessGuestUserOrgPref`.
+    #[must_use]
+    pub fn with_enable_deprive_soql_access_guest_user_org_pref(
+        mut self,
+        enable_deprive_soql_access_guest_user_org_pref: bool,
+    ) -> Self {
+        self.enable_deprive_soql_access_guest_user_org_pref =
+            Some(enable_deprive_soql_access_guest_user_org_pref);
+        self
+    }
+    /// Sets `enableDepriveSoqlAccessOrgPref`.
+    #[must_use]
+    pub fn with_enable_deprive_soql_access_org_pref(
+        mut self,
+        enable_deprive_soql_access_org_pref: bool,
+    ) -> Self {
+        self.enable_deprive_soql_access_org_pref = Some(enable_deprive_soql_access_org_pref);
+        self
+    }
+    /// Sets `enableDesignDocumentTemplate`.
+    #[must_use]
+    pub fn with_enable_design_document_template(
+        mut self,
+        enable_design_document_template: bool,
+    ) -> Self {
+        self.enable_design_document_template = Some(enable_design_document_template);
+        self
+    }
+    /// Sets `enableDgtLoanOfcAgent`.
+    #[must_use]
+    pub fn with_enable_dgt_loan_ofc_agent(mut self, enable_dgt_loan_ofc_agent: bool) -> Self {
+        self.enable_dgt_loan_ofc_agent = Some(enable_dgt_loan_ofc_agent);
+        self
+    }
+    /// Sets `enableDigitalInsurancePolicyRnwl`.
+    #[must_use]
+    pub fn with_enable_digital_insurance_policy_rnwl(
+        mut self,
+        enable_digital_insurance_policy_rnwl: bool,
+    ) -> Self {
+        self.enable_digital_insurance_policy_rnwl = Some(enable_digital_insurance_policy_rnwl);
+        self
+    }
+    /// Sets `enableDigitalLendingGenAI`.
+    #[must_use]
+    pub fn with_enable_digital_lending_gen_ai(
+        mut self,
+        enable_digital_lending_gen_ai: bool,
+    ) -> Self {
+        self.enable_digital_lending_gen_ai = Some(enable_digital_lending_gen_ai);
+        self
+    }
+    /// Sets `enableDigitalLendingIndia`.
+    #[must_use]
+    pub fn with_enable_digital_lending_india(mut self, enable_digital_lending_india: bool) -> Self {
+        self.enable_digital_lending_india = Some(enable_digital_lending_india);
+        self
+    }
+    /// Sets `enableDigitalLendingPref`.
+    #[must_use]
+    pub fn with_enable_digital_lending_pref(mut self, enable_digital_lending_pref: bool) -> Self {
+        self.enable_digital_lending_pref = Some(enable_digital_lending_pref);
+        self
+    }
+    /// Sets `enableDigitalLendingReadOnlyOrgPref`.
+    #[must_use]
+    pub fn with_enable_digital_lending_read_only_org_pref(
+        mut self,
+        enable_digital_lending_read_only_org_pref: bool,
+    ) -> Self {
+        self.enable_digital_lending_read_only_org_pref =
+            Some(enable_digital_lending_read_only_org_pref);
+        self
+    }
+    /// Sets `enableDisbursementPreference`.
+    #[must_use]
+    pub fn with_enable_disbursement_preference(
+        mut self,
+        enable_disbursement_preference: bool,
+    ) -> Self {
+        self.enable_disbursement_preference = Some(enable_disbursement_preference);
+        self
+    }
+    /// Sets `enableDiscoveryFrameworkMetadata`.
+    #[must_use]
+    pub fn with_enable_discovery_framework_metadata(
+        mut self,
+        enable_discovery_framework_metadata: bool,
+    ) -> Self {
+        self.enable_discovery_framework_metadata = Some(enable_discovery_framework_metadata);
+        self
+    }
+    /// Sets `enableDiscoveryFrmwrkMltLangPref`.
+    #[must_use]
+    pub fn with_enable_discovery_frmwrk_mlt_lang_pref(
+        mut self,
+        enable_discovery_frmwrk_mlt_lang_pref: bool,
+    ) -> Self {
+        self.enable_discovery_frmwrk_mlt_lang_pref = Some(enable_discovery_frmwrk_mlt_lang_pref);
+        self
+    }
+    /// Sets `enableDiscoveryFrwrkSampleTemplate`.
+    #[must_use]
+    pub fn with_enable_discovery_frwrk_sample_template(
+        mut self,
+        enable_discovery_frwrk_sample_template: bool,
+    ) -> Self {
+        self.enable_discovery_frwrk_sample_template = Some(enable_discovery_frwrk_sample_template);
+        self
+    }
+    /// Sets `enableDiseaseCaseClassificationPref`.
+    #[must_use]
+    pub fn with_enable_disease_case_classification_pref(
+        mut self,
+        enable_disease_case_classification_pref: bool,
+    ) -> Self {
+        self.enable_disease_case_classification_pref =
+            Some(enable_disease_case_classification_pref);
+        self
+    }
+    /// Sets `enableDiseaseSurveillancePref`.
+    #[must_use]
+    pub fn with_enable_disease_surveillance_pref(
+        mut self,
+        enable_disease_surveillance_pref: bool,
+    ) -> Self {
+        self.enable_disease_surveillance_pref = Some(enable_disease_surveillance_pref);
+        self
+    }
+    /// Sets `enableDisplaySummaryOnTimeline`.
+    #[must_use]
+    pub fn with_enable_display_summary_on_timeline(
+        mut self,
+        enable_display_summary_on_timeline: bool,
+    ) -> Self {
+        self.enable_display_summary_on_timeline = Some(enable_display_summary_on_timeline);
+        self
+    }
+    /// Sets `enableDisputeMgmtGenerativeAI`.
+    #[must_use]
+    pub fn with_enable_dispute_mgmt_generative_ai(
+        mut self,
+        enable_dispute_mgmt_generative_ai: bool,
+    ) -> Self {
+        self.enable_dispute_mgmt_generative_ai = Some(enable_dispute_mgmt_generative_ai);
+        self
+    }
+    /// Sets `enableDocumentBasedPrefill`.
+    #[must_use]
+    pub fn with_enable_document_based_prefill(
+        mut self,
+        enable_document_based_prefill: bool,
+    ) -> Self {
+        self.enable_document_based_prefill = Some(enable_document_based_prefill);
+        self
+    }
+    /// Sets `enableDonorSupportAgentBeta`.
+    #[must_use]
+    pub fn with_enable_donor_support_agent_beta(
+        mut self,
+        enable_donor_support_agent_beta: bool,
+    ) -> Self {
+        self.enable_donor_support_agent_beta = Some(enable_donor_support_agent_beta);
+        self
+    }
+    /// Sets `enableDontSharePartyprofWPortalOrgPref`.
+    #[must_use]
+    pub fn with_enable_dont_share_partyprof_w_portal_org_pref(
+        mut self,
+        enable_dont_share_partyprof_w_portal_org_pref: bool,
+    ) -> Self {
+        self.enable_dont_share_partyprof_w_portal_org_pref =
+            Some(enable_dont_share_partyprof_w_portal_org_pref);
+        self
+    }
+    /// Sets `enableDpeProviderSearchSettingsOrgPref`.
+    #[must_use]
+    pub fn with_enable_dpe_provider_search_settings_org_pref(
+        mut self,
+        enable_dpe_provider_search_settings_org_pref: bool,
+    ) -> Self {
+        self.enable_dpe_provider_search_settings_org_pref =
+            Some(enable_dpe_provider_search_settings_org_pref);
+        self
+    }
+    /// Sets `enableDropInAppointmentsOrgPref`.
+    #[must_use]
+    pub fn with_enable_drop_in_appointments_org_pref(
+        mut self,
+        enable_drop_in_appointments_org_pref: bool,
+    ) -> Self {
+        self.enable_drop_in_appointments_org_pref = Some(enable_drop_in_appointments_org_pref);
+        self
+    }
+    /// Sets `enableDropInFallbackMechOrgPref`.
+    #[must_use]
+    pub fn with_enable_drop_in_fallback_mech_org_pref(
+        mut self,
+        enable_drop_in_fallback_mech_org_pref: bool,
+    ) -> Self {
+        self.enable_drop_in_fallback_mech_org_pref = Some(enable_drop_in_fallback_mech_org_pref);
+        self
+    }
+    /// Sets `enableDropInSimplifiedViewOrgPref`.
+    #[must_use]
+    pub fn with_enable_drop_in_simplified_view_org_pref(
+        mut self,
+        enable_drop_in_simplified_view_org_pref: bool,
+    ) -> Self {
+        self.enable_drop_in_simplified_view_org_pref =
+            Some(enable_drop_in_simplified_view_org_pref);
+        self
+    }
+    /// Sets `enableDropInSkillMatchingOrgPref`.
+    #[must_use]
+    pub fn with_enable_drop_in_skill_matching_org_pref(
+        mut self,
+        enable_drop_in_skill_matching_org_pref: bool,
+    ) -> Self {
+        self.enable_drop_in_skill_matching_org_pref = Some(enable_drop_in_skill_matching_org_pref);
+        self
+    }
+    /// Sets `enableDupePriorAuthDetectionSetting`.
+    #[must_use]
+    pub fn with_enable_dupe_prior_auth_detection_setting(
+        mut self,
+        enable_dupe_prior_auth_detection_setting: bool,
+    ) -> Self {
+        self.enable_dupe_prior_auth_detection_setting =
+            Some(enable_dupe_prior_auth_detection_setting);
+        self
+    }
+    /// Sets `enableEDCSkillsGenerator`.
+    #[must_use]
+    pub fn with_enable_edc_skills_generator(mut self, enable_edc_skills_generator: bool) -> Self {
+        self.enable_edc_skills_generator = Some(enable_edc_skills_generator);
+        self
+    }
+    /// Sets `enableEGPTInsuranceCmpntPref`.
+    #[must_use]
+    pub fn with_enable_egpt_insurance_cmpnt_pref(
+        mut self,
+        enable_egpt_insurance_cmpnt_pref: bool,
+    ) -> Self {
+        self.enable_egpt_insurance_cmpnt_pref = Some(enable_egpt_insurance_cmpnt_pref);
+        self
+    }
+    /// Sets `enableESGReportingOrgPref`.
+    #[must_use]
+    pub fn with_enable_esg_reporting_org_pref(
+        mut self,
+        enable_esg_reporting_org_pref: bool,
+    ) -> Self {
+        self.enable_esg_reporting_org_pref = Some(enable_esg_reporting_org_pref);
+        self
+    }
+    /// Sets `enableEUCoreAI`.
+    #[must_use]
+    pub fn with_enable_eu_core_ai(mut self, enable_eu_core_ai: bool) -> Self {
+        self.enable_eu_core_ai = Some(enable_eu_core_ai);
+        self
+    }
+    /// Sets `enableEUCoreServiceAppOn`.
+    #[must_use]
+    pub fn with_enable_eu_core_service_app_on(
+        mut self,
+        enable_eu_core_service_app_on: bool,
+    ) -> Self {
+        self.enable_eu_core_service_app_on = Some(enable_eu_core_service_app_on);
+        self
+    }
+    /// Sets `enableEUCustServiceAgentFeature`.
+    #[must_use]
+    pub fn with_enable_eu_cust_service_agent_feature(
+        mut self,
+        enable_eu_cust_service_agent_feature: bool,
+    ) -> Self {
+        self.enable_eu_cust_service_agent_feature = Some(enable_eu_cust_service_agent_feature);
+        self
+    }
+    /// Sets `enableEUExternalPricingFeature`.
+    #[must_use]
+    pub fn with_enable_eu_external_pricing_feature(
+        mut self,
+        enable_eu_external_pricing_feature: bool,
+    ) -> Self {
+        self.enable_eu_external_pricing_feature = Some(enable_eu_external_pricing_feature);
+        self
+    }
+    /// Sets `enableEUMultisiteFeature`.
+    #[must_use]
+    pub fn with_enable_eu_multisite_feature(mut self, enable_eu_multisite_feature: bool) -> Self {
+        self.enable_eu_multisite_feature = Some(enable_eu_multisite_feature);
+        self
+    }
+    /// Sets `enableEUSales`.
+    #[must_use]
+    pub fn with_enable_eu_sales(mut self, enable_eu_sales: bool) -> Self {
+        self.enable_eu_sales = Some(enable_eu_sales);
+        self
+    }
+    /// Sets `enableEUTariffFeature`.
+    #[must_use]
+    pub fn with_enable_eu_tariff_feature(mut self, enable_eu_tariff_feature: bool) -> Self {
+        self.enable_eu_tariff_feature = Some(enable_eu_tariff_feature);
+        self
+    }
+    /// Sets `enableEduAdvncdAcadOper`.
+    #[must_use]
+    pub fn with_enable_edu_advncd_acad_oper(mut self, enable_edu_advncd_acad_oper: bool) -> Self {
+        self.enable_edu_advncd_acad_oper = Some(enable_edu_advncd_acad_oper);
+        self
+    }
+    /// Sets `enableEduMortarCAPS`.
+    #[must_use]
+    pub fn with_enable_edu_mortar_caps(mut self, enable_edu_mortar_caps: bool) -> Self {
+        self.enable_edu_mortar_caps = Some(enable_edu_mortar_caps);
+        self
+    }
+    /// Sets `enableEduUKRgnlFeatr`.
+    #[must_use]
+    pub fn with_enable_edu_uk_rgnl_featr(mut self, enable_edu_uk_rgnl_featr: bool) -> Self {
+        self.enable_edu_uk_rgnl_featr = Some(enable_edu_uk_rgnl_featr);
+        self
+    }
+    /// Sets `enableEducationCloud`.
+    #[must_use]
+    pub fn with_enable_education_cloud(mut self, enable_education_cloud: bool) -> Self {
+        self.enable_education_cloud = Some(enable_education_cloud);
+        self
+    }
+    /// Sets `enableEinsteinAiAutofillPref`.
+    #[must_use]
+    pub fn with_enable_einstein_ai_autofill_pref(
+        mut self,
+        enable_einstein_ai_autofill_pref: bool,
+    ) -> Self {
+        self.enable_einstein_ai_autofill_pref = Some(enable_einstein_ai_autofill_pref);
+        self
+    }
+    /// Sets `enableEinsteinDocReader`.
+    #[must_use]
+    pub fn with_enable_einstein_doc_reader(mut self, enable_einstein_doc_reader: bool) -> Self {
+        self.enable_einstein_doc_reader = Some(enable_einstein_doc_reader);
+        self
+    }
+    /// Sets `enableEinsteinVisits`.
+    #[must_use]
+    pub fn with_enable_einstein_visits(mut self, enable_einstein_visits: bool) -> Self {
+        self.enable_einstein_visits = Some(enable_einstein_visits);
+        self
+    }
+    /// Sets `enableEmpowerHealthEngagement`.
+    #[must_use]
+    pub fn with_enable_empower_health_engagement(
+        mut self,
+        enable_empower_health_engagement: bool,
+    ) -> Self {
+        self.enable_empower_health_engagement = Some(enable_empower_health_engagement);
+        self
+    }
+    /// Sets `enableEngagementVisualsAI`.
+    #[must_use]
+    pub fn with_enable_engagement_visuals_ai(mut self, enable_engagement_visuals_ai: bool) -> Self {
+        self.enable_engagement_visuals_ai = Some(enable_engagement_visuals_ai);
+        self
+    }
+    /// Sets `enableEnhancedCommitmentProcessor`.
+    #[must_use]
+    pub fn with_enable_enhanced_commitment_processor(
+        mut self,
+        enable_enhanced_commitment_processor: bool,
+    ) -> Self {
+        self.enable_enhanced_commitment_processor = Some(enable_enhanced_commitment_processor);
+        self
+    }
+    /// Sets `enableEnhancedQuestionCreation`.
+    #[must_use]
+    pub fn with_enable_enhanced_question_creation(
+        mut self,
+        enable_enhanced_question_creation: bool,
+    ) -> Self {
+        self.enable_enhanced_question_creation = Some(enable_enhanced_question_creation);
+        self
+    }
+    /// Sets `enableEnhancedSaveResponsesPref`.
+    #[must_use]
+    pub fn with_enable_enhanced_save_responses_pref(
+        mut self,
+        enable_enhanced_save_responses_pref: bool,
+    ) -> Self {
+        self.enable_enhanced_save_responses_pref = Some(enable_enhanced_save_responses_pref);
+        self
+    }
+    /// Sets `enableEnhancedUIForISPref`.
+    #[must_use]
+    pub fn with_enable_enhanced_ui_for_is_pref(
+        mut self,
+        enable_enhanced_ui_for_is_pref: bool,
+    ) -> Self {
+        self.enable_enhanced_ui_for_is_pref = Some(enable_enhanced_ui_for_is_pref);
+        self
+    }
+    /// Sets `enableEpcDeleteAccess`.
+    #[must_use]
+    pub fn with_enable_epc_delete_access(mut self, enable_epc_delete_access: bool) -> Self {
+        self.enable_epc_delete_access = Some(enable_epc_delete_access);
+        self
+    }
+    /// Sets `enableEventManagementOrgPref`.
+    #[must_use]
+    pub fn with_enable_event_management_org_pref(
+        mut self,
+        enable_event_management_org_pref: bool,
+    ) -> Self {
+        self.enable_event_management_org_pref = Some(enable_event_management_org_pref);
+        self
+    }
+    /// Sets `enableEventMgmtBudgetEvntTypeFilter`.
+    #[must_use]
+    pub fn with_enable_event_mgmt_budget_evnt_type_filter(
+        mut self,
+        enable_event_mgmt_budget_evnt_type_filter: bool,
+    ) -> Self {
+        self.enable_event_mgmt_budget_evnt_type_filter =
+            Some(enable_event_mgmt_budget_evnt_type_filter);
+        self
+    }
+    /// Sets `enableEventWriteOrgPref`.
+    #[must_use]
+    pub fn with_enable_event_write_org_pref(mut self, enable_event_write_org_pref: bool) -> Self {
+        self.enable_event_write_org_pref = Some(enable_event_write_org_pref);
+        self
+    }
+    /// Sets `enableEvidenceManagementPref`.
+    #[must_use]
+    pub fn with_enable_evidence_management_pref(
+        mut self,
+        enable_evidence_management_pref: bool,
+    ) -> Self {
+        self.enable_evidence_management_pref = Some(enable_evidence_management_pref);
+        self
+    }
+    /// Sets `enableEvntMgmtExpenseSysInteg`.
+    #[must_use]
+    pub fn with_enable_evnt_mgmt_expense_sys_integ(
+        mut self,
+        enable_evnt_mgmt_expense_sys_integ: bool,
+    ) -> Self {
+        self.enable_evnt_mgmt_expense_sys_integ = Some(enable_evnt_mgmt_expense_sys_integ);
+        self
+    }
+    /// Sets `enableEvtPtcpTypeRoleSelection`.
+    #[must_use]
+    pub fn with_enable_evt_ptcp_type_role_selection(
+        mut self,
+        enable_evt_ptcp_type_role_selection: bool,
+    ) -> Self {
+        self.enable_evt_ptcp_type_role_selection = Some(enable_evt_ptcp_type_role_selection);
+        self
+    }
+    /// Sets `enableExistingHealthCloudOrg`.
+    #[must_use]
+    pub fn with_enable_existing_health_cloud_org(
+        mut self,
+        enable_existing_health_cloud_org: bool,
+    ) -> Self {
+        self.enable_existing_health_cloud_org = Some(enable_existing_health_cloud_org);
+        self
+    }
+    /// Sets `enableFSCInsuranceReport`.
+    #[must_use]
+    pub fn with_enable_fsc_insurance_report(mut self, enable_fsc_insurance_report: bool) -> Self {
+        self.enable_fsc_insurance_report = Some(enable_fsc_insurance_report);
+        self
+    }
+    /// Sets `enableFSCInsuranceServiceConsole`.
+    #[must_use]
+    pub fn with_enable_fsc_insurance_service_console(
+        mut self,
+        enable_fsc_insurance_service_console: bool,
+    ) -> Self {
+        self.enable_fsc_insurance_service_console = Some(enable_fsc_insurance_service_console);
+        self
+    }
+    /// Sets `enableFSCRevenueMgtDashboards`.
+    #[must_use]
+    pub fn with_enable_fsc_revenue_mgt_dashboards(
+        mut self,
+        enable_fsc_revenue_mgt_dashboards: bool,
+    ) -> Self {
+        self.enable_fsc_revenue_mgt_dashboards = Some(enable_fsc_revenue_mgt_dashboards);
+        self
+    }
+    /// Sets `enableFinSummaryRollupMgmt`.
+    #[must_use]
+    pub fn with_enable_fin_summary_rollup_mgmt(
+        mut self,
+        enable_fin_summary_rollup_mgmt: bool,
+    ) -> Self {
+        self.enable_fin_summary_rollup_mgmt = Some(enable_fin_summary_rollup_mgmt);
+        self
+    }
+    /// Sets `enableFinancialAccountMgmt`.
+    #[must_use]
+    pub fn with_enable_financial_account_mgmt(
+        mut self,
+        enable_financial_account_mgmt: bool,
+    ) -> Self {
+        self.enable_financial_account_mgmt = Some(enable_financial_account_mgmt);
+        self
+    }
+    /// Sets `enableFinancialAid`.
+    #[must_use]
+    pub fn with_enable_financial_aid(mut self, enable_financial_aid: bool) -> Self {
+        self.enable_financial_aid = Some(enable_financial_aid);
+        self
+    }
+    /// Sets `enableFinancialDealCallReportCmpPref`.
+    #[must_use]
+    pub fn with_enable_financial_deal_call_report_cmp_pref(
+        mut self,
+        enable_financial_deal_call_report_cmp_pref: bool,
+    ) -> Self {
+        self.enable_financial_deal_call_report_cmp_pref =
+            Some(enable_financial_deal_call_report_cmp_pref);
+        self
+    }
+    /// Sets `enableFinancialDealCallReportPref`.
+    #[must_use]
+    pub fn with_enable_financial_deal_call_report_pref(
+        mut self,
+        enable_financial_deal_call_report_pref: bool,
+    ) -> Self {
+        self.enable_financial_deal_call_report_pref = Some(enable_financial_deal_call_report_pref);
+        self
+    }
+    /// Sets `enableFinancialDealPartyRoleHierarchy`.
+    #[must_use]
+    pub fn with_enable_financial_deal_party_role_hierarchy(
+        mut self,
+        enable_financial_deal_party_role_hierarchy: bool,
+    ) -> Self {
+        self.enable_financial_deal_party_role_hierarchy =
+            Some(enable_financial_deal_party_role_hierarchy);
+        self
+    }
+    /// Sets `enableFinancialDealProductRoleHierarchy`.
+    #[must_use]
+    pub fn with_enable_financial_deal_product_role_hierarchy(
+        mut self,
+        enable_financial_deal_product_role_hierarchy: bool,
+    ) -> Self {
+        self.enable_financial_deal_product_role_hierarchy =
+            Some(enable_financial_deal_product_role_hierarchy);
+        self
+    }
+    /// Sets `enableFinancialDealRoleHierarchy`.
+    #[must_use]
+    pub fn with_enable_financial_deal_role_hierarchy(
+        mut self,
+        enable_financial_deal_role_hierarchy: bool,
+    ) -> Self {
+        self.enable_financial_deal_role_hierarchy = Some(enable_financial_deal_role_hierarchy);
+        self
+    }
+    /// Sets `enableFinancialIntermediary`.
+    #[must_use]
+    pub fn with_enable_financial_intermediary(
+        mut self,
+        enable_financial_intermediary: bool,
+    ) -> Self {
+        self.enable_financial_intermediary = Some(enable_financial_intermediary);
+        self
+    }
+    /// Sets `enableFlexHierSnapshotPref`.
+    #[must_use]
+    pub fn with_enable_flex_hier_snapshot_pref(
+        mut self,
+        enable_flex_hier_snapshot_pref: bool,
+    ) -> Self {
+        self.enable_flex_hier_snapshot_pref = Some(enable_flex_hier_snapshot_pref);
+        self
+    }
+    /// Sets `enableFlexibleHierarchyPref`.
+    #[must_use]
+    pub fn with_enable_flexible_hierarchy_pref(
+        mut self,
+        enable_flexible_hierarchy_pref: bool,
+    ) -> Self {
+        self.enable_flexible_hierarchy_pref = Some(enable_flexible_hierarchy_pref);
+        self
+    }
+    /// Sets `enableFlexibleHierarchySumryPref`.
+    #[must_use]
+    pub fn with_enable_flexible_hierarchy_sumry_pref(
+        mut self,
+        enable_flexible_hierarchy_sumry_pref: bool,
+    ) -> Self {
+        self.enable_flexible_hierarchy_sumry_pref = Some(enable_flexible_hierarchy_sumry_pref);
+        self
+    }
+    /// Sets `enableFormFramework`.
+    #[must_use]
+    pub fn with_enable_form_framework(mut self, enable_form_framework: bool) -> Self {
+        self.enable_form_framework = Some(enable_form_framework);
+        self
+    }
+    /// Sets `enableFundraising`.
+    #[must_use]
+    pub fn with_enable_fundraising(mut self, enable_fundraising: bool) -> Self {
+        self.enable_fundraising = Some(enable_fundraising);
+        self
+    }
+    /// Sets `enableGenAIAssessmentQuestions`.
+    #[must_use]
+    pub fn with_enable_gen_ai_assessment_questions(
+        mut self,
+        enable_gen_ai_assessment_questions: bool,
+    ) -> Self {
+        self.enable_gen_ai_assessment_questions = Some(enable_gen_ai_assessment_questions);
+        self
+    }
+    /// Sets `enableGenAIAssessmentSummary`.
+    #[must_use]
+    pub fn with_enable_gen_ai_assessment_summary(
+        mut self,
+        enable_gen_ai_assessment_summary: bool,
+    ) -> Self {
+        self.enable_gen_ai_assessment_summary = Some(enable_gen_ai_assessment_summary);
+        self
+    }
+    /// Sets `enableGenAISuggestedAssmts`.
+    #[must_use]
+    pub fn with_enable_gen_ai_suggested_assmts(
+        mut self,
+        enable_gen_ai_suggested_assmts: bool,
+    ) -> Self {
+        self.enable_gen_ai_suggested_assmts = Some(enable_gen_ai_suggested_assmts);
+        self
+    }
+    /// Sets `enableGenAISummaryRecommendations`.
+    #[must_use]
+    pub fn with_enable_gen_ai_summary_recommendations(
+        mut self,
+        enable_gen_ai_summary_recommendations: bool,
+    ) -> Self {
+        self.enable_gen_ai_summary_recommendations = Some(enable_gen_ai_summary_recommendations);
+        self
+    }
+    /// Sets `enableGiftAgreement`.
+    #[must_use]
+    pub fn with_enable_gift_agreement(mut self, enable_gift_agreement: bool) -> Self {
+        self.enable_gift_agreement = Some(enable_gift_agreement);
+        self
+    }
+    /// Sets `enableGiftEntryGrid`.
+    #[must_use]
+    pub fn with_enable_gift_entry_grid(mut self, enable_gift_entry_grid: bool) -> Self {
+        self.enable_gift_entry_grid = Some(enable_gift_entry_grid);
+        self
+    }
+    /// Sets `enableGiftPlanning`.
+    #[must_use]
+    pub fn with_enable_gift_planning(mut self, enable_gift_planning: bool) -> Self {
+        self.enable_gift_planning = Some(enable_gift_planning);
+        self
+    }
+    /// Sets `enableGlobalSearchForAssmt`.
+    #[must_use]
+    pub fn with_enable_global_search_for_assmt(
+        mut self,
+        enable_global_search_for_assmt: bool,
+    ) -> Self {
+        self.enable_global_search_for_assmt = Some(enable_global_search_for_assmt);
+        self
+    }
+    /// Sets `enableGnrcDisclsFrmwrk`.
+    #[must_use]
+    pub fn with_enable_gnrc_discls_frmwrk(mut self, enable_gnrc_discls_frmwrk: bool) -> Self {
+        self.enable_gnrc_discls_frmwrk = Some(enable_gnrc_discls_frmwrk);
+        self
+    }
+    /// Sets `enableGoalsAgent`.
+    #[must_use]
+    pub fn with_enable_goals_agent(mut self, enable_goals_agent: bool) -> Self {
+        self.enable_goals_agent = Some(enable_goals_agent);
+        self
+    }
+    /// Sets `enableGrantmaking`.
+    #[must_use]
+    pub fn with_enable_grantmaking(mut self, enable_grantmaking: bool) -> Self {
+        self.enable_grantmaking = Some(enable_grantmaking);
+        self
+    }
+    /// Sets `enableGrantseekerSupportAgentCmtyPref`.
+    #[must_use]
+    pub fn with_enable_grantseeker_support_agent_cmty_pref(
+        mut self,
+        enable_grantseeker_support_agent_cmty_pref: bool,
+    ) -> Self {
+        self.enable_grantseeker_support_agent_cmty_pref =
+            Some(enable_grantseeker_support_agent_cmty_pref);
+        self
+    }
+    /// Sets `enableGrantseekerSupportAgentCoCmtyPref`.
+    #[must_use]
+    pub fn with_enable_grantseeker_support_agent_co_cmty_pref(
+        mut self,
+        enable_grantseeker_support_agent_co_cmty_pref: bool,
+    ) -> Self {
+        self.enable_grantseeker_support_agent_co_cmty_pref =
+            Some(enable_grantseeker_support_agent_co_cmty_pref);
+        self
+    }
+    /// Sets `enableGroupMembershipPref`.
+    #[must_use]
+    pub fn with_enable_group_membership_pref(mut self, enable_group_membership_pref: bool) -> Self {
+        self.enable_group_membership_pref = Some(enable_group_membership_pref);
+        self
+    }
+    /// Sets `enableGuestOtpVerificationPref`.
+    #[must_use]
+    pub fn with_enable_guest_otp_verification_pref(
+        mut self,
+        enable_guest_otp_verification_pref: bool,
+    ) -> Self {
+        self.enable_guest_otp_verification_pref = Some(enable_guest_otp_verification_pref);
+        self
+    }
+    /// Sets `enableHCReferralScoring`.
+    #[must_use]
+    pub fn with_enable_hc_referral_scoring(mut self, enable_hc_referral_scoring: bool) -> Self {
+        self.enable_hc_referral_scoring = Some(enable_hc_referral_scoring);
+        self
+    }
+    /// Sets `enableHHGoFLS`.
+    #[must_use]
+    pub fn with_enable_hh_go_fls(mut self, enable_hh_go_fls: bool) -> Self {
+        self.enable_hh_go_fls = Some(enable_hh_go_fls);
+        self
+    }
+    /// Sets `enableHHSolFAMTermsAck`.
+    #[must_use]
+    pub fn with_enable_hh_sol_fam_terms_ack(mut self, enable_hh_sol_fam_terms_ack: bool) -> Self {
+        self.enable_hh_sol_fam_terms_ack = Some(enable_hh_sol_fam_terms_ack);
+        self
+    }
+    /// Sets `enableHcCorePatientConsole`.
+    #[must_use]
+    pub fn with_enable_hc_core_patient_console(
+        mut self,
+        enable_hc_core_patient_console: bool,
+    ) -> Self {
+        self.enable_hc_core_patient_console = Some(enable_hc_core_patient_console);
+        self
+    }
+    /// Sets `enableHcStdRelationshipJunctions`.
+    #[must_use]
+    pub fn with_enable_hc_std_relationship_junctions(
+        mut self,
+        enable_hc_std_relationship_junctions: bool,
+    ) -> Self {
+        self.enable_hc_std_relationship_junctions = Some(enable_hc_std_relationship_junctions);
+        self
+    }
+    /// Sets `enableHealthCloudGenAIPref`.
+    #[must_use]
+    pub fn with_enable_health_cloud_gen_ai_pref(
+        mut self,
+        enable_health_cloud_gen_ai_pref: bool,
+    ) -> Self {
+        self.enable_health_cloud_gen_ai_pref = Some(enable_health_cloud_gen_ai_pref);
+        self
+    }
+    /// Sets `enableHighScaleRuleProcessingPref`.
+    #[must_use]
+    pub fn with_enable_high_scale_rule_processing_pref(
+        mut self,
+        enable_high_scale_rule_processing_pref: bool,
+    ) -> Self {
+        self.enable_high_scale_rule_processing_pref = Some(enable_high_scale_rule_processing_pref);
+        self
+    }
+    /// Sets `enableHlsClinicalDcsnSuptAccessOrgPreference`.
+    #[must_use]
+    pub fn with_enable_hls_clinical_dcsn_supt_access_org_preference(
+        mut self,
+        enable_hls_clinical_dcsn_supt_access_org_preference: bool,
+    ) -> Self {
+        self.enable_hls_clinical_dcsn_supt_access_org_preference =
+            Some(enable_hls_clinical_dcsn_supt_access_org_preference);
+        self
+    }
+    /// Sets `enableHlsFhirSubscriptionSetting`.
+    #[must_use]
+    pub fn with_enable_hls_fhir_subscription_setting(
+        mut self,
+        enable_hls_fhir_subscription_setting: bool,
+    ) -> Self {
+        self.enable_hls_fhir_subscription_setting = Some(enable_hls_fhir_subscription_setting);
+        self
+    }
+    /// Sets `enableHlsUmDtrSetting`.
+    #[must_use]
+    pub fn with_enable_hls_um_dtr_setting(mut self, enable_hls_um_dtr_setting: bool) -> Self {
+        self.enable_hls_um_dtr_setting = Some(enable_hls_um_dtr_setting);
+        self
+    }
+    /// Sets `enableHomeHealth`.
+    #[must_use]
+    pub fn with_enable_home_health(mut self, enable_home_health: bool) -> Self {
+        self.enable_home_health = Some(enable_home_health);
+        self
+    }
+    /// Sets `enableHomeHlthRollingWindowAutoSchedule`.
+    #[must_use]
+    pub fn with_enable_home_hlth_rolling_window_auto_schedule(
+        mut self,
+        enable_home_hlth_rolling_window_auto_schedule: bool,
+    ) -> Self {
+        self.enable_home_hlth_rolling_window_auto_schedule =
+            Some(enable_home_hlth_rolling_window_auto_schedule);
+        self
+    }
+    /// Sets `enableHomeHlthRschdFlowRcntVer`.
+    #[must_use]
+    pub fn with_enable_home_hlth_rschd_flow_rcnt_ver(
+        mut self,
+        enable_home_hlth_rschd_flow_rcnt_ver: bool,
+    ) -> Self {
+        self.enable_home_hlth_rschd_flow_rcnt_ver = Some(enable_home_hlth_rschd_flow_rcnt_ver);
+        self
+    }
+    /// Sets `enableHospitalOperations`.
+    #[must_use]
+    pub fn with_enable_hospital_operations(mut self, enable_hospital_operations: bool) -> Self {
+        self.enable_hospital_operations = Some(enable_hospital_operations);
+        self
+    }
+    /// Sets `enableHouseholdAISuggestion`.
+    #[must_use]
+    pub fn with_enable_household_ai_suggestion(
+        mut self,
+        enable_household_ai_suggestion: bool,
+    ) -> Self {
+        self.enable_household_ai_suggestion = Some(enable_household_ai_suggestion);
+        self
+    }
+    /// Sets `enableHouseholdCreationAutomation`.
+    #[must_use]
+    pub fn with_enable_household_creation_automation(
+        mut self,
+        enable_household_creation_automation: bool,
+    ) -> Self {
+        self.enable_household_creation_automation = Some(enable_household_creation_automation);
+        self
+    }
+    /// Sets `enableHouseholdNameOverride`.
+    #[must_use]
+    pub fn with_enable_household_name_override(
+        mut self,
+        enable_household_name_override: bool,
+    ) -> Self {
+        self.enable_household_name_override = Some(enable_household_name_override);
+        self
+    }
+    /// Sets `enableHouseholdNaming`.
+    #[must_use]
+    pub fn with_enable_household_naming(mut self, enable_household_naming: bool) -> Self {
+        self.enable_household_naming = Some(enable_household_naming);
+        self
+    }
+    /// Sets `enableIAMPatchModifyPref`.
+    #[must_use]
+    pub fn with_enable_iam_patch_modify_pref(mut self, enable_iam_patch_modify_pref: bool) -> Self {
+        self.enable_iam_patch_modify_pref = Some(enable_iam_patch_modify_pref);
+        self
+    }
+    /// Sets `enableIESentimentAnalysis`.
+    #[must_use]
+    pub fn with_enable_ie_sentiment_analysis(mut self, enable_ie_sentiment_analysis: bool) -> Self {
+        self.enable_ie_sentiment_analysis = Some(enable_ie_sentiment_analysis);
+        self
+    }
+    /// Sets `enableIndCrossObjChangelog`.
+    #[must_use]
+    pub fn with_enable_ind_cross_obj_changelog(
+        mut self,
+        enable_ind_cross_obj_changelog: bool,
+    ) -> Self {
+        self.enable_ind_cross_obj_changelog = Some(enable_ind_cross_obj_changelog);
+        self
+    }
+    /// Sets `enableIndustriesAssessment`.
+    #[must_use]
+    pub fn with_enable_industries_assessment(mut self, enable_industries_assessment: bool) -> Self {
+        self.enable_industries_assessment = Some(enable_industries_assessment);
+        self
+    }
+    /// Sets `enableIndustriesAssessmentGuestOrgPref`.
+    #[must_use]
+    pub fn with_enable_industries_assessment_guest_org_pref(
+        mut self,
+        enable_industries_assessment_guest_org_pref: bool,
+    ) -> Self {
+        self.enable_industries_assessment_guest_org_pref =
+            Some(enable_industries_assessment_guest_org_pref);
+        self
+    }
+    /// Sets `enableIndustriesAssessmentPrefill`.
+    #[must_use]
+    pub fn with_enable_industries_assessment_prefill(
+        mut self,
+        enable_industries_assessment_prefill: bool,
+    ) -> Self {
+        self.enable_industries_assessment_prefill = Some(enable_industries_assessment_prefill);
+        self
+    }
+    /// Sets `enableIndustriesCaptchaVerification`.
+    #[must_use]
+    pub fn with_enable_industries_captcha_verification(
+        mut self,
+        enable_industries_captcha_verification: bool,
+    ) -> Self {
+        self.enable_industries_captcha_verification = Some(enable_industries_captcha_verification);
+        self
+    }
+    /// Sets `enableIndustriesIntegrationOrchestratorPref`.
+    #[must_use]
+    pub fn with_enable_industries_integration_orchestrator_pref(
+        mut self,
+        enable_industries_integration_orchestrator_pref: bool,
+    ) -> Self {
+        self.enable_industries_integration_orchestrator_pref =
+            Some(enable_industries_integration_orchestrator_pref);
+        self
+    }
+    /// Sets `enableIndustriesKYC`.
+    #[must_use]
+    pub fn with_enable_industries_kyc(mut self, enable_industries_kyc: bool) -> Self {
+        self.enable_industries_kyc = Some(enable_industries_kyc);
+        self
+    }
+    /// Sets `enableIndustriesLPIPreference`.
+    #[must_use]
+    pub fn with_enable_industries_lpi_preference(
+        mut self,
+        enable_industries_lpi_preference: bool,
+    ) -> Self {
+        self.enable_industries_lpi_preference = Some(enable_industries_lpi_preference);
+        self
+    }
+    /// Sets `enableIndustriesOnboarding`.
+    #[must_use]
+    pub fn with_enable_industries_onboarding(mut self, enable_industries_onboarding: bool) -> Self {
+        self.enable_industries_onboarding = Some(enable_industries_onboarding);
+        self
+    }
+    /// Sets `enableIndustriesRebates`.
+    #[must_use]
+    pub fn with_enable_industries_rebates(mut self, enable_industries_rebates: bool) -> Self {
+        self.enable_industries_rebates = Some(enable_industries_rebates);
+        self
+    }
+    /// Sets `enableIndustriesShipAndDebit`.
+    #[must_use]
+    pub fn with_enable_industries_ship_and_debit(
+        mut self,
+        enable_industries_ship_and_debit: bool,
+    ) -> Self {
+        self.enable_industries_ship_and_debit = Some(enable_industries_ship_and_debit);
+        self
+    }
+    /// Sets `enableIndustriesStageManagementPref`.
+    #[must_use]
+    pub fn with_enable_industries_stage_management_pref(
+        mut self,
+        enable_industries_stage_management_pref: bool,
+    ) -> Self {
+        self.enable_industries_stage_management_pref =
+            Some(enable_industries_stage_management_pref);
+        self
+    }
+    /// Sets `enableIndvAppEntlFeature`.
+    #[must_use]
+    pub fn with_enable_indv_app_entl_feature(mut self, enable_indv_app_entl_feature: bool) -> Self {
+        self.enable_indv_app_entl_feature = Some(enable_indv_app_entl_feature);
+        self
+    }
+    /// Sets `enableInformationLibrary`.
+    #[must_use]
+    pub fn with_enable_information_library(mut self, enable_information_library: bool) -> Self {
+        self.enable_information_library = Some(enable_information_library);
+        self
+    }
+    /// Sets `enableInsClaimExternalPAS`.
+    #[must_use]
+    pub fn with_enable_ins_claim_external_pas(
+        mut self,
+        enable_ins_claim_external_pas: bool,
+    ) -> Self {
+        self.enable_ins_claim_external_pas = Some(enable_ins_claim_external_pas);
+        self
+    }
+    /// Sets `enableInsDocRelationship`.
+    #[must_use]
+    pub fn with_enable_ins_doc_relationship(mut self, enable_ins_doc_relationship: bool) -> Self {
+        self.enable_ins_doc_relationship = Some(enable_ins_doc_relationship);
+        self
+    }
+    /// Sets `enableInsuranceCoexistence`.
+    #[must_use]
+    pub fn with_enable_insurance_coexistence(mut self, enable_insurance_coexistence: bool) -> Self {
+        self.enable_insurance_coexistence = Some(enable_insurance_coexistence);
+        self
+    }
+    /// Sets `enableIntegratedCareManagementSetting`.
+    #[must_use]
+    pub fn with_enable_integrated_care_management_setting(
+        mut self,
+        enable_integrated_care_management_setting: bool,
+    ) -> Self {
+        self.enable_integrated_care_management_setting =
+            Some(enable_integrated_care_management_setting);
+        self
+    }
+    /// Sets `enableIntelligentDocExtractPref`.
+    #[must_use]
+    pub fn with_enable_intelligent_doc_extract_pref(
+        mut self,
+        enable_intelligent_doc_extract_pref: bool,
+    ) -> Self {
+        self.enable_intelligent_doc_extract_pref = Some(enable_intelligent_doc_extract_pref);
+        self
+    }
+    /// Sets `enableIntelligentQuestionGnrn`.
+    #[must_use]
+    pub fn with_enable_intelligent_question_gnrn(
+        mut self,
+        enable_intelligent_question_gnrn: bool,
+    ) -> Self {
+        self.enable_intelligent_question_gnrn = Some(enable_intelligent_question_gnrn);
+        self
+    }
+    /// Sets `enableInteractionCstmSharingPref`.
+    #[must_use]
+    pub fn with_enable_interaction_cstm_sharing_pref(
+        mut self,
+        enable_interaction_cstm_sharing_pref: bool,
+    ) -> Self {
+        self.enable_interaction_cstm_sharing_pref = Some(enable_interaction_cstm_sharing_pref);
+        self
+    }
+    /// Sets `enableInteractionRoleHierarchy`.
+    #[must_use]
+    pub fn with_enable_interaction_role_hierarchy(
+        mut self,
+        enable_interaction_role_hierarchy: bool,
+    ) -> Self {
+        self.enable_interaction_role_hierarchy = Some(enable_interaction_role_hierarchy);
+        self
+    }
+    /// Sets `enableInteractionSummaryPref`.
+    #[must_use]
+    pub fn with_enable_interaction_summary_pref(
+        mut self,
+        enable_interaction_summary_pref: bool,
+    ) -> Self {
+        self.enable_interaction_summary_pref = Some(enable_interaction_summary_pref);
+        self
+    }
+    /// Sets `enableInteractionSummaryRoleHierarchy`.
+    #[must_use]
+    pub fn with_enable_interaction_summary_role_hierarchy(
+        mut self,
+        enable_interaction_summary_role_hierarchy: bool,
+    ) -> Self {
+        self.enable_interaction_summary_role_hierarchy =
+            Some(enable_interaction_summary_role_hierarchy);
+        self
+    }
+    /// Sets `enableInvestigativeCaseMgmntPrf`.
+    #[must_use]
+    pub fn with_enable_investigative_case_mgmnt_prf(
+        mut self,
+        enable_investigative_case_mgmnt_prf: bool,
+    ) -> Self {
+        self.enable_investigative_case_mgmnt_prf = Some(enable_investigative_case_mgmnt_prf);
+        self
+    }
+    /// Sets `enableLSC4CEDocumentManagement`.
+    #[must_use]
+    pub fn with_enable_lsc_4_ce_document_management(
+        mut self,
+        enable_lsc_4_ce_document_management: bool,
+    ) -> Self {
+        self.enable_lsc_4_ce_document_management = Some(enable_lsc_4_ce_document_management);
+        self
+    }
+    /// Sets `enableLSC4CEEDetailing`.
+    #[must_use]
+    pub fn with_enable_lsc_4_cee_detailing(mut self, enable_lsc_4_cee_detailing: bool) -> Self {
+        self.enable_lsc_4_cee_detailing = Some(enable_lsc_4_cee_detailing);
+        self
+    }
+    /// Sets `enableLSC4CEEmailAndTemplate`.
+    #[must_use]
+    pub fn with_enable_lsc_4_ce_email_and_template(
+        mut self,
+        enable_lsc_4_ce_email_and_template: bool,
+    ) -> Self {
+        self.enable_lsc_4_ce_email_and_template = Some(enable_lsc_4_ce_email_and_template);
+        self
+    }
+    /// Sets `enableLSC4CEKeyAccountManagement`.
+    #[must_use]
+    pub fn with_enable_lsc_4_ce_key_account_management(
+        mut self,
+        enable_lsc_4_ce_key_account_management: bool,
+    ) -> Self {
+        self.enable_lsc_4_ce_key_account_management = Some(enable_lsc_4_ce_key_account_management);
+        self
+    }
+    /// Sets `enableLSC4CEMedInsights`.
+    #[must_use]
+    pub fn with_enable_lsc_4_ce_med_insights(mut self, enable_lsc_4_ce_med_insights: bool) -> Self {
+        self.enable_lsc_4_ce_med_insights = Some(enable_lsc_4_ce_med_insights);
+        self
+    }
+    /// Sets `enableLSC4CEPackage`.
+    #[must_use]
+    pub fn with_enable_lsc_4_ce_package(mut self, enable_lsc_4_ce_package: bool) -> Self {
+        self.enable_lsc_4_ce_package = Some(enable_lsc_4_ce_package);
+        self
+    }
+    /// Sets `enableLSC4CERemoteEngagement`.
+    #[must_use]
+    pub fn with_enable_lsc_4_ce_remote_engagement(
+        mut self,
+        enable_lsc_4_ce_remote_engagement: bool,
+    ) -> Self {
+        self.enable_lsc_4_ce_remote_engagement = Some(enable_lsc_4_ce_remote_engagement);
+        self
+    }
+    /// Sets `enableLSC4CEVisits`.
+    #[must_use]
+    pub fn with_enable_lsc_4_ce_visits(mut self, enable_lsc_4_ce_visits: bool) -> Self {
+        self.enable_lsc_4_ce_visits = Some(enable_lsc_4_ce_visits);
+        self
+    }
+    /// Sets `enableLSCAdminConsolePerms`.
+    #[must_use]
+    pub fn with_enable_lsc_admin_console_perms(
+        mut self,
+        enable_lsc_admin_console_perms: bool,
+    ) -> Self {
+        self.enable_lsc_admin_console_perms = Some(enable_lsc_admin_console_perms);
+        self
+    }
+    /// Sets `enableLSDraftOrderCapture`.
+    #[must_use]
+    pub fn with_enable_ls_draft_order_capture(
+        mut self,
+        enable_ls_draft_order_capture: bool,
+    ) -> Self {
+        self.enable_ls_draft_order_capture = Some(enable_ls_draft_order_capture);
+        self
+    }
+    /// Sets `enableLSVisitAgent`.
+    #[must_use]
+    pub fn with_enable_ls_visit_agent(mut self, enable_ls_visit_agent: bool) -> Self {
+        self.enable_ls_visit_agent = Some(enable_ls_visit_agent);
+        self
+    }
+    /// Sets `enableLearnerPgmRqmtV2`.
+    #[must_use]
+    pub fn with_enable_learner_pgm_rqmt_v_2(mut self, enable_learner_pgm_rqmt_v_2: bool) -> Self {
+        self.enable_learner_pgm_rqmt_v_2 = Some(enable_learner_pgm_rqmt_v_2);
+        self
+    }
+    /// Sets `enableLendingProgramAccess`.
+    #[must_use]
+    pub fn with_enable_lending_program_access(
+        mut self,
+        enable_lending_program_access: bool,
+    ) -> Self {
+        self.enable_lending_program_access = Some(enable_lending_program_access);
+        self
+    }
+    /// Sets `enableLifeSciCloudEventMgmt`.
+    #[must_use]
+    pub fn with_enable_life_sci_cloud_event_mgmt(
+        mut self,
+        enable_life_sci_cloud_event_mgmt: bool,
+    ) -> Self {
+        self.enable_life_sci_cloud_event_mgmt = Some(enable_life_sci_cloud_event_mgmt);
+        self
+    }
+    /// Sets `enableLifeSciFieldEvents`.
+    #[must_use]
+    pub fn with_enable_life_sci_field_events(mut self, enable_life_sci_field_events: bool) -> Self {
+        self.enable_life_sci_field_events = Some(enable_life_sci_field_events);
+        self
+    }
+    /// Sets `enableLifeSciGenericWorkflow`.
+    #[must_use]
+    pub fn with_enable_life_sci_generic_workflow(
+        mut self,
+        enable_life_sci_generic_workflow: bool,
+    ) -> Self {
+        self.enable_life_sci_generic_workflow = Some(enable_life_sci_generic_workflow);
+        self
+    }
+    /// Sets `enableLifeSciInquiry`.
+    #[must_use]
+    pub fn with_enable_life_sci_inquiry(mut self, enable_life_sci_inquiry: bool) -> Self {
+        self.enable_life_sci_inquiry = Some(enable_life_sci_inquiry);
+        self
+    }
+    /// Sets `enableLifeSciListsAndFilters`.
+    #[must_use]
+    pub fn with_enable_life_sci_lists_and_filters(
+        mut self,
+        enable_life_sci_lists_and_filters: bool,
+    ) -> Self {
+        self.enable_life_sci_lists_and_filters = Some(enable_life_sci_lists_and_filters);
+        self
+    }
+    /// Sets `enableLifeSciRecTypeRoutgPref`.
+    #[must_use]
+    pub fn with_enable_life_sci_rec_type_routg_pref(
+        mut self,
+        enable_life_sci_rec_type_routg_pref: bool,
+    ) -> Self {
+        self.enable_life_sci_rec_type_routg_pref = Some(enable_life_sci_rec_type_routg_pref);
+        self
+    }
+    /// Sets `enableLifeSciencesActivityPlan`.
+    #[must_use]
+    pub fn with_enable_life_sciences_activity_plan(
+        mut self,
+        enable_life_sciences_activity_plan: bool,
+    ) -> Self {
+        self.enable_life_sciences_activity_plan = Some(enable_life_sciences_activity_plan);
+        self
+    }
+    /// Sets `enableLifeSciencesClinialTrailManagement`.
+    #[must_use]
+    pub fn with_enable_life_sciences_clinial_trail_management(
+        mut self,
+        enable_life_sciences_clinial_trail_management: bool,
+    ) -> Self {
+        self.enable_life_sciences_clinial_trail_management =
+            Some(enable_life_sciences_clinial_trail_management);
+        self
+    }
+    /// Sets `enableLifeSciencesConsent`.
+    #[must_use]
+    pub fn with_enable_life_sciences_consent(mut self, enable_life_sciences_consent: bool) -> Self {
+        self.enable_life_sciences_consent = Some(enable_life_sciences_consent);
+        self
+    }
+    /// Sets `enableLifeSciencesCustomerEngagementBase`.
+    #[must_use]
+    pub fn with_enable_life_sciences_customer_engagement_base(
+        mut self,
+        enable_life_sciences_customer_engagement_base: bool,
+    ) -> Self {
+        self.enable_life_sciences_customer_engagement_base =
+            Some(enable_life_sciences_customer_engagement_base);
+        self
+    }
+    /// Sets `enableLifeSciencesMergeManagement`.
+    #[must_use]
+    pub fn with_enable_life_sciences_merge_management(
+        mut self,
+        enable_life_sciences_merge_management: bool,
+    ) -> Self {
+        self.enable_life_sciences_merge_management = Some(enable_life_sciences_merge_management);
+        self
+    }
+    /// Sets `enableLifeSciencesProviderEngagementCompliance`.
+    #[must_use]
+    pub fn with_enable_life_sciences_provider_engagement_compliance(
+        mut self,
+        enable_life_sciences_provider_engagement_compliance: bool,
+    ) -> Self {
+        self.enable_life_sciences_provider_engagement_compliance =
+            Some(enable_life_sciences_provider_engagement_compliance);
+        self
+    }
+    /// Sets `enableLifeSciencesSiteManagement`.
+    #[must_use]
+    pub fn with_enable_life_sciences_site_management(
+        mut self,
+        enable_life_sciences_site_management: bool,
+    ) -> Self {
+        self.enable_life_sciences_site_management = Some(enable_life_sciences_site_management);
+        self
+    }
+    /// Sets `enableLsSiteMgmtSiteSelAgent`.
+    #[must_use]
+    pub fn with_enable_ls_site_mgmt_site_sel_agent(
+        mut self,
+        enable_ls_site_mgmt_site_sel_agent: bool,
+    ) -> Self {
+        self.enable_ls_site_mgmt_site_sel_agent = Some(enable_ls_site_mgmt_site_sel_agent);
+        self
+    }
+    /// Sets `enableLsSiteMgmtSummarization`.
+    #[must_use]
+    pub fn with_enable_ls_site_mgmt_summarization(
+        mut self,
+        enable_ls_site_mgmt_summarization: bool,
+    ) -> Self {
+        self.enable_ls_site_mgmt_summarization = Some(enable_ls_site_mgmt_summarization);
+        self
+    }
+    /// Sets `enableManyToManyRelationships`.
+    #[must_use]
+    pub fn with_enable_many_to_many_relationships(
+        mut self,
+        enable_many_to_many_relationships: bool,
+    ) -> Self {
+        self.enable_many_to_many_relationships = Some(enable_many_to_many_relationships);
+        self
+    }
+    /// Sets `enableMaterialityAssessment`.
+    #[must_use]
+    pub fn with_enable_materiality_assessment(
+        mut self,
+        enable_materiality_assessment: bool,
+    ) -> Self {
+        self.enable_materiality_assessment = Some(enable_materiality_assessment);
+        self
+    }
+    /// Sets `enableMcgAsmtSugRespSetting`.
+    #[must_use]
+    pub fn with_enable_mcg_asmt_sug_resp_setting(
+        mut self,
+        enable_mcg_asmt_sug_resp_setting: bool,
+    ) -> Self {
+        self.enable_mcg_asmt_sug_resp_setting = Some(enable_mcg_asmt_sug_resp_setting);
+        self
+    }
+    /// Sets `enableMcgSetting`.
+    #[must_use]
+    pub fn with_enable_mcg_setting(mut self, enable_mcg_setting: bool) -> Self {
+        self.enable_mcg_setting = Some(enable_mcg_setting);
+        self
+    }
+    /// Sets `enableMcgSyncData`.
+    #[must_use]
+    pub fn with_enable_mcg_sync_data(mut self, enable_mcg_sync_data: bool) -> Self {
+        self.enable_mcg_sync_data = Some(enable_mcg_sync_data);
+        self
+    }
+    /// Sets `enableMedRecSetting`.
+    #[must_use]
+    pub fn with_enable_med_rec_setting(mut self, enable_med_rec_setting: bool) -> Self {
+        self.enable_med_rec_setting = Some(enable_med_rec_setting);
+        self
+    }
+    /// Sets `enableMediaAddInvSlotToPlan`.
+    #[must_use]
+    pub fn with_enable_media_add_inv_slot_to_plan(
+        mut self,
+        enable_media_add_inv_slot_to_plan: bool,
+    ) -> Self {
+        self.enable_media_add_inv_slot_to_plan = Some(enable_media_add_inv_slot_to_plan);
+        self
+    }
+    /// Sets `enableMediaConfigSetupEnabled`.
+    #[must_use]
+    pub fn with_enable_media_config_setup_enabled(
+        mut self,
+        enable_media_config_setup_enabled: bool,
+    ) -> Self {
+        self.enable_media_config_setup_enabled = Some(enable_media_config_setup_enabled);
+        self
+    }
+    /// Sets `enableMedicalDeviceEnabled`.
+    #[must_use]
+    pub fn with_enable_medical_device_enabled(
+        mut self,
+        enable_medical_device_enabled: bool,
+    ) -> Self {
+        self.enable_medical_device_enabled = Some(enable_medical_device_enabled);
+        self
+    }
+    /// Sets `enableMedicationManagementEnabled`.
+    #[must_use]
+    pub fn with_enable_medication_management_enabled(
+        mut self,
+        enable_medication_management_enabled: bool,
+    ) -> Self {
+        self.enable_medication_management_enabled = Some(enable_medication_management_enabled);
+        self
+    }
+    /// Sets `enableMentoring`.
+    #[must_use]
+    pub fn with_enable_mentoring(mut self, enable_mentoring: bool) -> Self {
+        self.enable_mentoring = Some(enable_mentoring);
+        self
+    }
+    /// Sets `enableMicrosoftWordAddInEnabled`.
+    #[must_use]
+    pub fn with_enable_microsoft_word_add_in_enabled(
+        mut self,
+        enable_microsoft_word_add_in_enabled: bool,
+    ) -> Self {
+        self.enable_microsoft_word_add_in_enabled = Some(enable_microsoft_word_add_in_enabled);
+        self
+    }
+    /// Sets `enableMngEventBasedSharing`.
+    #[must_use]
+    pub fn with_enable_mng_event_based_sharing(
+        mut self,
+        enable_mng_event_based_sharing: bool,
+    ) -> Self {
+        self.enable_mng_event_based_sharing = Some(enable_mng_event_based_sharing);
+        self
+    }
+    /// Sets `enableMngEvtTypeAutoPopulation`.
+    #[must_use]
+    pub fn with_enable_mng_evt_type_auto_population(
+        mut self,
+        enable_mng_evt_type_auto_population: bool,
+    ) -> Self {
+        self.enable_mng_evt_type_auto_population = Some(enable_mng_evt_type_auto_population);
+        self
+    }
+    /// Sets `enableMngNonLSCShareRowCause`.
+    #[must_use]
+    pub fn with_enable_mng_non_lsc_share_row_cause(
+        mut self,
+        enable_mng_non_lsc_share_row_cause: bool,
+    ) -> Self {
+        self.enable_mng_non_lsc_share_row_cause = Some(enable_mng_non_lsc_share_row_cause);
+        self
+    }
+    /// Sets `enableMortgageRlaTotalsOrgPref`.
+    #[must_use]
+    pub fn with_enable_mortgage_rla_totals_org_pref(
+        mut self,
+        enable_mortgage_rla_totals_org_pref: bool,
+    ) -> Self {
+        self.enable_mortgage_rla_totals_org_pref = Some(enable_mortgage_rla_totals_org_pref);
+        self
+    }
+    /// Sets `enableMulesoftFhirR4Apis`.
+    #[must_use]
+    pub fn with_enable_mulesoft_fhir_r_4_apis(
+        mut self,
+        enable_mulesoft_fhir_r_4_apis: bool,
+    ) -> Self {
+        self.enable_mulesoft_fhir_r_4_apis = Some(enable_mulesoft_fhir_r_4_apis);
+        self
+    }
+    /// Sets `enableMultiResourceOrgPref`.
+    #[must_use]
+    pub fn with_enable_multi_resource_org_pref(
+        mut self,
+        enable_multi_resource_org_pref: bool,
+    ) -> Self {
+        self.enable_multi_resource_org_pref = Some(enable_multi_resource_org_pref);
+        self
+    }
+    /// Sets `enableMultipleCareProgramEnrolleeOrgPref`.
+    #[must_use]
+    pub fn with_enable_multiple_care_program_enrollee_org_pref(
+        mut self,
+        enable_multiple_care_program_enrollee_org_pref: bool,
+    ) -> Self {
+        self.enable_multiple_care_program_enrollee_org_pref =
+            Some(enable_multiple_care_program_enrollee_org_pref);
+        self
+    }
+    /// Sets `enableMultipleTopicsForShiftsOrgPref`.
+    #[must_use]
+    pub fn with_enable_multiple_topics_for_shifts_org_pref(
+        mut self,
+        enable_multiple_topics_for_shifts_org_pref: bool,
+    ) -> Self {
+        self.enable_multiple_topics_for_shifts_org_pref =
+            Some(enable_multiple_topics_for_shifts_org_pref);
+        self
+    }
+    /// Sets `enableNZCENCarbonAccounting`.
+    #[must_use]
+    pub fn with_enable_nzcen_carbon_accounting(
+        mut self,
+        enable_nzcen_carbon_accounting: bool,
+    ) -> Self {
+        self.enable_nzcen_carbon_accounting = Some(enable_nzcen_carbon_accounting);
+        self
+    }
+    /// Sets `enableNZCENGPTDCHIL`.
+    #[must_use]
+    pub fn with_enable_nzcengptdchil(mut self, enable_nzcengptdchil: bool) -> Self {
+        self.enable_nzcengptdchil = Some(enable_nzcengptdchil);
+        self
+    }
+    /// Sets `enableNZCENScope3ProcHub`.
+    #[must_use]
+    pub fn with_enable_nzcen_scope_3_proc_hub(
+        mut self,
+        enable_nzcen_scope_3_proc_hub: bool,
+    ) -> Self {
+        self.enable_nzcen_scope_3_proc_hub = Some(enable_nzcen_scope_3_proc_hub);
+        self
+    }
+    /// Sets `enableNZCMngEnrgyAttrCr`.
+    #[must_use]
+    pub fn with_enable_nzc_mng_enrgy_attr_cr(mut self, enable_nzc_mng_enrgy_attr_cr: bool) -> Self {
+        self.enable_nzc_mng_enrgy_attr_cr = Some(enable_nzc_mng_enrgy_attr_cr);
+        self
+    }
+    /// Sets `enableNZCMngEsgPgm`.
+    #[must_use]
+    pub fn with_enable_nzc_mng_esg_pgm(mut self, enable_nzc_mng_esg_pgm: bool) -> Self {
+        self.enable_nzc_mng_esg_pgm = Some(enable_nzc_mng_esg_pgm);
+        self
+    }
+    /// Sets `enableNZCWithEinstein`.
+    #[must_use]
+    pub fn with_enable_nzc_with_einstein(mut self, enable_nzc_with_einstein: bool) -> Self {
+        self.enable_nzc_with_einstein = Some(enable_nzc_with_einstein);
+        self
+    }
+    /// Sets `enableNewTimelineSetupFlow`.
+    #[must_use]
+    pub fn with_enable_new_timeline_setup_flow(
+        mut self,
+        enable_new_timeline_setup_flow: bool,
+    ) -> Self {
+        self.enable_new_timeline_setup_flow = Some(enable_new_timeline_setup_flow);
+        self
+    }
+    /// Sets `enableNextBestAction`.
+    #[must_use]
+    pub fn with_enable_next_best_action(mut self, enable_next_best_action: bool) -> Self {
+        self.enable_next_best_action = Some(enable_next_best_action);
+        self
+    }
+    /// Sets `enableNextBestCustomer`.
+    #[must_use]
+    pub fn with_enable_next_best_customer(mut self, enable_next_best_customer: bool) -> Self {
+        self.enable_next_best_customer = Some(enable_next_best_customer);
+        self
+    }
+    /// Sets `enableNextBestMessage`.
+    #[must_use]
+    pub fn with_enable_next_best_message(mut self, enable_next_best_message: bool) -> Self {
+        self.enable_next_best_message = Some(enable_next_best_message);
+        self
+    }
+    /// Sets `enableNextGenDF`.
+    #[must_use]
+    pub fn with_enable_next_gen_df(mut self, enable_next_gen_df: bool) -> Self {
+        self.enable_next_gen_df = Some(enable_next_gen_df);
+        self
+    }
+    /// Sets `enableNextGenWealthMSTeamsApp`.
+    #[must_use]
+    pub fn with_enable_next_gen_wealth_ms_teams_app(
+        mut self,
+        enable_next_gen_wealth_ms_teams_app: bool,
+    ) -> Self {
+        self.enable_next_gen_wealth_ms_teams_app = Some(enable_next_gen_wealth_ms_teams_app);
+        self
+    }
+    /// Sets `enableNonprofitCloudAgent`.
+    #[must_use]
+    pub fn with_enable_nonprofit_cloud_agent(mut self, enable_nonprofit_cloud_agent: bool) -> Self {
+        self.enable_nonprofit_cloud_agent = Some(enable_nonprofit_cloud_agent);
+        self
+    }
+    /// Sets `enableNonprofitGenAI`.
+    #[must_use]
+    pub fn with_enable_nonprofit_gen_ai(mut self, enable_nonprofit_gen_ai: bool) -> Self {
+        self.enable_nonprofit_gen_ai = Some(enable_nonprofit_gen_ai);
+        self
+    }
+    /// Sets `enableObjectDetection`.
+    #[must_use]
+    pub fn with_enable_object_detection(mut self, enable_object_detection: bool) -> Self {
+        self.enable_object_detection = Some(enable_object_detection);
+        self
+    }
+    /// Sets `enableOnDemandRecordRollupPref`.
+    #[must_use]
+    pub fn with_enable_on_demand_record_rollup_pref(
+        mut self,
+        enable_on_demand_record_rollup_pref: bool,
+    ) -> Self {
+        self.enable_on_demand_record_rollup_pref = Some(enable_on_demand_record_rollup_pref);
+        self
+    }
+    /// Sets `enableOriginationWorksheetPref`.
+    #[must_use]
+    pub fn with_enable_origination_worksheet_pref(
+        mut self,
+        enable_origination_worksheet_pref: bool,
+    ) -> Self {
+        self.enable_origination_worksheet_pref = Some(enable_origination_worksheet_pref);
+        self
+    }
+    /// Sets `enableOutboundHealthEngagement`.
+    #[must_use]
+    pub fn with_enable_outbound_health_engagement(
+        mut self,
+        enable_outbound_health_engagement: bool,
+    ) -> Self {
+        self.enable_outbound_health_engagement = Some(enable_outbound_health_engagement);
+        self
+    }
+    /// Sets `enableOutboundPaymentsPref`.
+    #[must_use]
+    pub fn with_enable_outbound_payments_pref(
+        mut self,
+        enable_outbound_payments_pref: bool,
+    ) -> Self {
+        self.enable_outbound_payments_pref = Some(enable_outbound_payments_pref);
+        self
+    }
+    /// Sets `enableOutcomes`.
+    #[must_use]
+    pub fn with_enable_outcomes(mut self, enable_outcomes: bool) -> Self {
+        self.enable_outcomes = Some(enable_outcomes);
+        self
+    }
+    /// Sets `enableOverbookingOrgPref`.
+    #[must_use]
+    pub fn with_enable_overbooking_org_pref(mut self, enable_overbooking_org_pref: bool) -> Self {
+        self.enable_overbooking_org_pref = Some(enable_overbooking_org_pref);
+        self
+    }
+    /// Sets `enableOverbookingWithGroupOrgPref`.
+    #[must_use]
+    pub fn with_enable_overbooking_with_group_org_pref(
+        mut self,
+        enable_overbooking_with_group_org_pref: bool,
+    ) -> Self {
+        self.enable_overbooking_with_group_org_pref = Some(enable_overbooking_with_group_org_pref);
+        self
+    }
+    /// Sets `enablePATSTerritoryBasedSharing`.
+    #[must_use]
+    pub fn with_enable_pats_territory_based_sharing(
+        mut self,
+        enable_pats_territory_based_sharing: bool,
+    ) -> Self {
+        self.enable_pats_territory_based_sharing = Some(enable_pats_territory_based_sharing);
+        self
+    }
+    /// Sets `enablePCMConfigRules`.
+    #[must_use]
+    pub fn with_enable_pcm_config_rules(mut self, enable_pcm_config_rules: bool) -> Self {
+        self.enable_pcm_config_rules = Some(enable_pcm_config_rules);
+        self
+    }
+    /// Sets `enablePartyProfileDataValidityPref`.
+    #[must_use]
+    pub fn with_enable_party_profile_data_validity_pref(
+        mut self,
+        enable_party_profile_data_validity_pref: bool,
+    ) -> Self {
+        self.enable_party_profile_data_validity_pref =
+            Some(enable_party_profile_data_validity_pref);
+        self
+    }
+    /// Sets `enablePartyProfileParentSharingOrgPref`.
+    #[must_use]
+    pub fn with_enable_party_profile_parent_sharing_org_pref(
+        mut self,
+        enable_party_profile_parent_sharing_org_pref: bool,
+    ) -> Self {
+        self.enable_party_profile_parent_sharing_org_pref =
+            Some(enable_party_profile_parent_sharing_org_pref);
+        self
+    }
+    /// Sets `enablePartyprofParentMultiSharingOrgPref`.
+    #[must_use]
+    pub fn with_enable_partyprof_parent_multi_sharing_org_pref(
+        mut self,
+        enable_partyprof_parent_multi_sharing_org_pref: bool,
+    ) -> Self {
+        self.enable_partyprof_parent_multi_sharing_org_pref =
+            Some(enable_partyprof_parent_multi_sharing_org_pref);
+        self
+    }
+    /// Sets `enablePathwayPlannerRealTimeValidation`.
+    #[must_use]
+    pub fn with_enable_pathway_planner_real_time_validation(
+        mut self,
+        enable_pathway_planner_real_time_validation: bool,
+    ) -> Self {
+        self.enable_pathway_planner_real_time_validation =
+            Some(enable_pathway_planner_real_time_validation);
+        self
+    }
+    /// Sets `enablePatientAppointmentSchedulingOrgPref`.
+    #[must_use]
+    pub fn with_enable_patient_appointment_scheduling_org_pref(
+        mut self,
+        enable_patient_appointment_scheduling_org_pref: bool,
+    ) -> Self {
+        self.enable_patient_appointment_scheduling_org_pref =
+            Some(enable_patient_appointment_scheduling_org_pref);
+        self
+    }
+    /// Sets `enablePatientServicesOrchestration`.
+    #[must_use]
+    pub fn with_enable_patient_services_orchestration(
+        mut self,
+        enable_patient_services_orchestration: bool,
+    ) -> Self {
+        self.enable_patient_services_orchestration = Some(enable_patient_services_orchestration);
+        self
+    }
+    /// Sets `enablePaymentsIntegrationPref`.
+    #[must_use]
+    pub fn with_enable_payments_integration_pref(
+        mut self,
+        enable_payments_integration_pref: bool,
+    ) -> Self {
+        self.enable_payments_integration_pref = Some(enable_payments_integration_pref);
+        self
+    }
+    /// Sets `enablePersonAcctAddrSync`.
+    #[must_use]
+    pub fn with_enable_person_acct_addr_sync(mut self, enable_person_acct_addr_sync: bool) -> Self {
+        self.enable_person_acct_addr_sync = Some(enable_person_acct_addr_sync);
+        self
+    }
+    /// Sets `enablePhilResearchAgent`.
+    #[must_use]
+    pub fn with_enable_phil_research_agent(mut self, enable_phil_research_agent: bool) -> Self {
+        self.enable_phil_research_agent = Some(enable_phil_research_agent);
+        self
+    }
+    /// Sets `enablePkgContextualization`.
+    #[must_use]
+    pub fn with_enable_pkg_contextualization(mut self, enable_pkg_contextualization: bool) -> Self {
+        self.enable_pkg_contextualization = Some(enable_pkg_contextualization);
+        self
+    }
+    /// Sets `enablePlanForecast`.
+    #[must_use]
+    pub fn with_enable_plan_forecast(mut self, enable_plan_forecast: bool) -> Self {
+        self.enable_plan_forecast = Some(enable_plan_forecast);
+        self
+    }
+    /// Sets `enablePlaybookOrgPref`.
+    #[must_use]
+    pub fn with_enable_playbook_org_pref(mut self, enable_playbook_org_pref: bool) -> Self {
+        self.enable_playbook_org_pref = Some(enable_playbook_org_pref);
+        self
+    }
+    /// Sets `enablePolicyAdministration`.
+    #[must_use]
+    pub fn with_enable_policy_administration(mut self, enable_policy_administration: bool) -> Self {
+        self.enable_policy_administration = Some(enable_policy_administration);
+        self
+    }
+    /// Sets `enablePolicyAgentPref`.
+    #[must_use]
+    pub fn with_enable_policy_agent_pref(mut self, enable_policy_agent_pref: bool) -> Self {
+        self.enable_policy_agent_pref = Some(enable_policy_agent_pref);
+        self
+    }
+    /// Sets `enablePolicyCommunication`.
+    #[must_use]
+    pub fn with_enable_policy_communication(mut self, enable_policy_communication: bool) -> Self {
+        self.enable_policy_communication = Some(enable_policy_communication);
+        self
+    }
+    /// Sets `enablePositionRecruitmentPref`.
+    #[must_use]
+    pub fn with_enable_position_recruitment_pref(
+        mut self,
+        enable_position_recruitment_pref: bool,
+    ) -> Self {
+        self.enable_position_recruitment_pref = Some(enable_position_recruitment_pref);
+        self
+    }
+    /// Sets `enablePreBookedFallbackMechOrgPref`.
+    #[must_use]
+    pub fn with_enable_pre_booked_fallback_mech_org_pref(
+        mut self,
+        enable_pre_booked_fallback_mech_org_pref: bool,
+    ) -> Self {
+        self.enable_pre_booked_fallback_mech_org_pref =
+            Some(enable_pre_booked_fallback_mech_org_pref);
+        self
+    }
+    /// Sets `enablePrefillMcgAssessmentSetting`.
+    #[must_use]
+    pub fn with_enable_prefill_mcg_assessment_setting(
+        mut self,
+        enable_prefill_mcg_assessment_setting: bool,
+    ) -> Self {
+        self.enable_prefill_mcg_assessment_setting = Some(enable_prefill_mcg_assessment_setting);
+        self
+    }
+    /// Sets `enablePrimaryProviderRestriction`.
+    #[must_use]
+    pub fn with_enable_primary_provider_restriction(
+        mut self,
+        enable_primary_provider_restriction: bool,
+    ) -> Self {
+        self.enable_primary_provider_restriction = Some(enable_primary_provider_restriction);
+        self
+    }
+    /// Sets `enableProdAdminBusinessGrpFilter`.
+    #[must_use]
+    pub fn with_enable_prod_admin_business_grp_filter(
+        mut self,
+        enable_prod_admin_business_grp_filter: bool,
+    ) -> Self {
+        self.enable_prod_admin_business_grp_filter = Some(enable_prod_admin_business_grp_filter);
+        self
+    }
+    /// Sets `enableProdTerrAlgnPrtHrchyAcc`.
+    #[must_use]
+    pub fn with_enable_prod_terr_algn_prt_hrchy_acc(
+        mut self,
+        enable_prod_terr_algn_prt_hrchy_acc: bool,
+    ) -> Self {
+        self.enable_prod_terr_algn_prt_hrchy_acc = Some(enable_prod_terr_algn_prt_hrchy_acc);
+        self
+    }
+    /// Sets `enableProdTerrAvlRecSharing`.
+    #[must_use]
+    pub fn with_enable_prod_terr_avl_rec_sharing(
+        mut self,
+        enable_prod_terr_avl_rec_sharing: bool,
+    ) -> Self {
+        self.enable_prod_terr_avl_rec_sharing = Some(enable_prod_terr_avl_rec_sharing);
+        self
+    }
+    /// Sets `enableProgramCohorts`.
+    #[must_use]
+    pub fn with_enable_program_cohorts(mut self, enable_program_cohorts: bool) -> Self {
+        self.enable_program_cohorts = Some(enable_program_cohorts);
+        self
+    }
+    /// Sets `enableProviderManagementPref`.
+    #[must_use]
+    pub fn with_enable_provider_management_pref(
+        mut self,
+        enable_provider_management_pref: bool,
+    ) -> Self {
+        self.enable_provider_management_pref = Some(enable_provider_management_pref);
+        self
+    }
+    /// Sets `enableProviderMgmtHealthCarePref`.
+    #[must_use]
+    pub fn with_enable_provider_mgmt_health_care_pref(
+        mut self,
+        enable_provider_mgmt_health_care_pref: bool,
+    ) -> Self {
+        self.enable_provider_mgmt_health_care_pref = Some(enable_provider_mgmt_health_care_pref);
+        self
+    }
+    /// Sets `enableProviderMgmtSharingPref`.
+    #[must_use]
+    pub fn with_enable_provider_mgmt_sharing_pref(
+        mut self,
+        enable_provider_mgmt_sharing_pref: bool,
+    ) -> Self {
+        self.enable_provider_mgmt_sharing_pref = Some(enable_provider_mgmt_sharing_pref);
+        self
+    }
+    /// Sets `enableProviderSearchForGuestUser`.
+    #[must_use]
+    pub fn with_enable_provider_search_for_guest_user(
+        mut self,
+        enable_provider_search_for_guest_user: bool,
+    ) -> Self {
+        self.enable_provider_search_for_guest_user = Some(enable_provider_search_for_guest_user);
+        self
+    }
+    /// Sets `enableProviderSearchPreciseMatch`.
+    #[must_use]
+    pub fn with_enable_provider_search_precise_match(
+        mut self,
+        enable_provider_search_precise_match: bool,
+    ) -> Self {
+        self.enable_provider_search_precise_match = Some(enable_provider_search_precise_match);
+        self
+    }
+    /// Sets `enableProviderSearchSyncOrgPref`.
+    #[must_use]
+    pub fn with_enable_provider_search_sync_org_pref(
+        mut self,
+        enable_provider_search_sync_org_pref: bool,
+    ) -> Self {
+        self.enable_provider_search_sync_org_pref = Some(enable_provider_search_sync_org_pref);
+        self
+    }
+    /// Sets `enableProviderSummarization`.
+    #[must_use]
+    pub fn with_enable_provider_summarization(
+        mut self,
+        enable_provider_summarization: bool,
+    ) -> Self {
+        self.enable_provider_summarization = Some(enable_provider_summarization);
+        self
+    }
+    /// Sets `enablePssBenefitMgmtTabNextPref`.
+    #[must_use]
+    pub fn with_enable_pss_benefit_mgmt_tab_next_pref(
+        mut self,
+        enable_pss_benefit_mgmt_tab_next_pref: bool,
+    ) -> Self {
+        self.enable_pss_benefit_mgmt_tab_next_pref = Some(enable_pss_benefit_mgmt_tab_next_pref);
+        self
+    }
+    /// Sets `enablePssBnftMgmtSklCmtyPref`.
+    #[must_use]
+    pub fn with_enable_pss_bnft_mgmt_skl_cmty_pref(
+        mut self,
+        enable_pss_bnft_mgmt_skl_cmty_pref: bool,
+    ) -> Self {
+        self.enable_pss_bnft_mgmt_skl_cmty_pref = Some(enable_pss_bnft_mgmt_skl_cmty_pref);
+        self
+    }
+    /// Sets `enablePssBnftMgmtSklCoCmtyPref`.
+    #[must_use]
+    pub fn with_enable_pss_bnft_mgmt_skl_co_cmty_pref(
+        mut self,
+        enable_pss_bnft_mgmt_skl_co_cmty_pref: bool,
+    ) -> Self {
+        self.enable_pss_bnft_mgmt_skl_co_cmty_pref = Some(enable_pss_bnft_mgmt_skl_co_cmty_pref);
+        self
+    }
+    /// Sets `enablePssCmplntMgmtSklCmtyPref`.
+    #[must_use]
+    pub fn with_enable_pss_cmplnt_mgmt_skl_cmty_pref(
+        mut self,
+        enable_pss_cmplnt_mgmt_skl_cmty_pref: bool,
+    ) -> Self {
+        self.enable_pss_cmplnt_mgmt_skl_cmty_pref = Some(enable_pss_cmplnt_mgmt_skl_cmty_pref);
+        self
+    }
+    /// Sets `enablePssLPISklCmtyPref`.
+    #[must_use]
+    pub fn with_enable_pss_lpi_skl_cmty_pref(mut self, enable_pss_lpi_skl_cmty_pref: bool) -> Self {
+        self.enable_pss_lpi_skl_cmty_pref = Some(enable_pss_lpi_skl_cmty_pref);
+        self
+    }
+    /// Sets `enablePssLPISklCoCmtyPref`.
+    #[must_use]
+    pub fn with_enable_pss_lpi_skl_co_cmty_pref(
+        mut self,
+        enable_pss_lpi_skl_co_cmty_pref: bool,
+    ) -> Self {
+        self.enable_pss_lpi_skl_co_cmty_pref = Some(enable_pss_lpi_skl_co_cmty_pref);
+        self
+    }
+    /// Sets `enablePssLicPrmtTabNextPref`.
+    #[must_use]
+    pub fn with_enable_pss_lic_prmt_tab_next_pref(
+        mut self,
+        enable_pss_lic_prmt_tab_next_pref: bool,
+    ) -> Self {
+        self.enable_pss_lic_prmt_tab_next_pref = Some(enable_pss_lic_prmt_tab_next_pref);
+        self
+    }
+    /// Sets `enablePubSectrCmplMgmtSklPref`.
+    #[must_use]
+    pub fn with_enable_pub_sectr_cmpl_mgmt_skl_pref(
+        mut self,
+        enable_pub_sectr_cmpl_mgmt_skl_pref: bool,
+    ) -> Self {
+        self.enable_pub_sectr_cmpl_mgmt_skl_pref = Some(enable_pub_sectr_cmpl_mgmt_skl_pref);
+        self
+    }
+    /// Sets `enablePubSectrCmplntMgmtSklPref`.
+    #[must_use]
+    pub fn with_enable_pub_sectr_cmplnt_mgmt_skl_pref(
+        mut self,
+        enable_pub_sectr_cmplnt_mgmt_skl_pref: bool,
+    ) -> Self {
+        self.enable_pub_sectr_cmplnt_mgmt_skl_pref = Some(enable_pub_sectr_cmplnt_mgmt_skl_pref);
+        self
+    }
+    /// Sets `enablePublicSectorDocumentAIPref`.
+    #[must_use]
+    pub fn with_enable_public_sector_document_ai_pref(
+        mut self,
+        enable_public_sector_document_ai_pref: bool,
+    ) -> Self {
+        self.enable_public_sector_document_ai_pref = Some(enable_public_sector_document_ai_pref);
+        self
+    }
+    /// Sets `enablePublicSectorTaxRevenueAgentforceCmtyPref`.
+    #[must_use]
+    pub fn with_enable_public_sector_tax_revenue_agentforce_cmty_pref(
+        mut self,
+        enable_public_sector_tax_revenue_agentforce_cmty_pref: bool,
+    ) -> Self {
+        self.enable_public_sector_tax_revenue_agentforce_cmty_pref =
+            Some(enable_public_sector_tax_revenue_agentforce_cmty_pref);
+        self
+    }
+    /// Sets `enablePublicSectorTaxRevenuePref`.
+    #[must_use]
+    pub fn with_enable_public_sector_tax_revenue_pref(
+        mut self,
+        enable_public_sector_tax_revenue_pref: bool,
+    ) -> Self {
+        self.enable_public_sector_tax_revenue_pref = Some(enable_public_sector_tax_revenue_pref);
+        self
+    }
+    /// Sets `enablePulseChecks`.
+    #[must_use]
+    pub fn with_enable_pulse_checks(mut self, enable_pulse_checks: bool) -> Self {
+        self.enable_pulse_checks = Some(enable_pulse_checks);
+        self
+    }
+    /// Sets `enableRBLUsingCalcService`.
+    #[must_use]
+    pub fn with_enable_rbl_using_calc_service(
+        mut self,
+        enable_rbl_using_calc_service: bool,
+    ) -> Self {
+        self.enable_rbl_using_calc_service = Some(enable_rbl_using_calc_service);
+        self
+    }
+    /// Sets `enableRC`.
+    #[must_use]
+    pub fn with_enable_rc(mut self, enable_rc: bool) -> Self {
+        self.enable_rc = Some(enable_rc);
+        self
+    }
+    /// Sets `enableRNAAdmAndRevConsoles`.
+    #[must_use]
+    pub fn with_enable_rna_adm_and_rev_consoles(
+        mut self,
+        enable_rna_adm_and_rev_consoles: bool,
+    ) -> Self {
+        self.enable_rna_adm_and_rev_consoles = Some(enable_rna_adm_and_rev_consoles);
+        self
+    }
+    /// Sets `enableRNAApplicationDecisions`.
+    #[must_use]
+    pub fn with_enable_rna_application_decisions(
+        mut self,
+        enable_rna_application_decisions: bool,
+    ) -> Self {
+        self.enable_rna_application_decisions = Some(enable_rna_application_decisions);
+        self
+    }
+    /// Sets `enableRNAApplicationReviews`.
+    #[must_use]
+    pub fn with_enable_rna_application_reviews(
+        mut self,
+        enable_rna_application_reviews: bool,
+    ) -> Self {
+        self.enable_rna_application_reviews = Some(enable_rna_application_reviews);
+        self
+    }
+    /// Sets `enableRNAApplicationVerification`.
+    #[must_use]
+    pub fn with_enable_rna_application_verification(
+        mut self,
+        enable_rna_application_verification: bool,
+    ) -> Self {
+        self.enable_rna_application_verification = Some(enable_rna_application_verification);
+        self
+    }
+    /// Sets `enableRNACommonAppImporter`.
+    #[must_use]
+    pub fn with_enable_rna_common_app_importer(
+        mut self,
+        enable_rna_common_app_importer: bool,
+    ) -> Self {
+        self.enable_rna_common_app_importer = Some(enable_rna_common_app_importer);
+        self
+    }
+    /// Sets `enableRNADynamicApplications`.
+    #[must_use]
+    pub fn with_enable_rna_dynamic_applications(
+        mut self,
+        enable_rna_dynamic_applications: bool,
+    ) -> Self {
+        self.enable_rna_dynamic_applications = Some(enable_rna_dynamic_applications);
+        self
+    }
+    /// Sets `enableRNAEnrlAndMatricActionPlans`.
+    #[must_use]
+    pub fn with_enable_rna_enrl_and_matric_action_plans(
+        mut self,
+        enable_rna_enrl_and_matric_action_plans: bool,
+    ) -> Self {
+        self.enable_rna_enrl_and_matric_action_plans =
+            Some(enable_rna_enrl_and_matric_action_plans);
+        self
+    }
+    /// Sets `enableRNALearnerEnrollment`.
+    #[must_use]
+    pub fn with_enable_rna_learner_enrollment(
+        mut self,
+        enable_rna_learner_enrollment: bool,
+    ) -> Self {
+        self.enable_rna_learner_enrollment = Some(enable_rna_learner_enrollment);
+        self
+    }
+    /// Sets `enableRNAMktCloudEngagement`.
+    #[must_use]
+    pub fn with_enable_rna_mkt_cloud_engagement(
+        mut self,
+        enable_rna_mkt_cloud_engagement: bool,
+    ) -> Self {
+        self.enable_rna_mkt_cloud_engagement = Some(enable_rna_mkt_cloud_engagement);
+        self
+    }
+    /// Sets `enableRNAOpportunityMgmt`.
+    #[must_use]
+    pub fn with_enable_rna_opportunity_mgmt(mut self, enable_rna_opportunity_mgmt: bool) -> Self {
+        self.enable_rna_opportunity_mgmt = Some(enable_rna_opportunity_mgmt);
+        self
+    }
+    /// Sets `enableRNAProgramAndCampusFinder`.
+    #[must_use]
+    pub fn with_enable_rna_program_and_campus_finder(
+        mut self,
+        enable_rna_program_and_campus_finder: bool,
+    ) -> Self {
+        self.enable_rna_program_and_campus_finder = Some(enable_rna_program_and_campus_finder);
+        self
+    }
+    /// Sets `enableRNARFIInquiryManagement`.
+    #[must_use]
+    pub fn with_enable_rnarfi_inquiry_management(
+        mut self,
+        enable_rnarfi_inquiry_management: bool,
+    ) -> Self {
+        self.enable_rnarfi_inquiry_management = Some(enable_rnarfi_inquiry_management);
+        self
+    }
+    /// Sets `enableRNARecommendAndReferrals`.
+    #[must_use]
+    pub fn with_enable_rna_recommend_and_referrals(
+        mut self,
+        enable_rna_recommend_and_referrals: bool,
+    ) -> Self {
+        self.enable_rna_recommend_and_referrals = Some(enable_rna_recommend_and_referrals);
+        self
+    }
+    /// Sets `enableRNAThirdPartyApplicantPortal`.
+    #[must_use]
+    pub fn with_enable_rna_third_party_applicant_portal(
+        mut self,
+        enable_rna_third_party_applicant_portal: bool,
+    ) -> Self {
+        self.enable_rna_third_party_applicant_portal =
+            Some(enable_rna_third_party_applicant_portal);
+        self
+    }
+    /// Sets `enableRecordAlertCustomSharingPref`.
+    #[must_use]
+    pub fn with_enable_record_alert_custom_sharing_pref(
+        mut self,
+        enable_record_alert_custom_sharing_pref: bool,
+    ) -> Self {
+        self.enable_record_alert_custom_sharing_pref =
+            Some(enable_record_alert_custom_sharing_pref);
+        self
+    }
+    /// Sets `enableRecordAlertDCFAccess`.
+    #[must_use]
+    pub fn with_enable_record_alert_dcf_access(
+        mut self,
+        enable_record_alert_dcf_access: bool,
+    ) -> Self {
+        self.enable_record_alert_dcf_access = Some(enable_record_alert_dcf_access);
+        self
+    }
+    /// Sets `enableRecordRollup`.
+    #[must_use]
+    pub fn with_enable_record_rollup(mut self, enable_record_rollup: bool) -> Self {
+        self.enable_record_rollup = Some(enable_record_rollup);
+        self
+    }
+    /// Sets `enableReferralManagementApp`.
+    #[must_use]
+    pub fn with_enable_referral_management_app(
+        mut self,
+        enable_referral_management_app: bool,
+    ) -> Self {
+        self.enable_referral_management_app = Some(enable_referral_management_app);
+        self
+    }
+    /// Sets `enableReferralScoring`.
+    #[must_use]
+    pub fn with_enable_referral_scoring(mut self, enable_referral_scoring: bool) -> Self {
+        self.enable_referral_scoring = Some(enable_referral_scoring);
+        self
+    }
+    /// Sets `enableReminders`.
+    #[must_use]
+    pub fn with_enable_reminders(mut self, enable_reminders: bool) -> Self {
+        self.enable_reminders = Some(enable_reminders);
+        self
+    }
+    /// Sets `enableRetailPos`.
+    #[must_use]
+    pub fn with_enable_retail_pos(mut self, enable_retail_pos: bool) -> Self {
+        self.enable_retail_pos = Some(enable_retail_pos);
+        self
+    }
+    /// Sets `enableRosterFileFeatureOrgPreference`.
+    #[must_use]
+    pub fn with_enable_roster_file_feature_org_preference(
+        mut self,
+        enable_roster_file_feature_org_preference: bool,
+    ) -> Self {
+        self.enable_roster_file_feature_org_preference =
+            Some(enable_roster_file_feature_org_preference);
+        self
+    }
+    /// Sets `enableRuleBasedHierarchyPref`.
+    #[must_use]
+    pub fn with_enable_rule_based_hierarchy_pref(
+        mut self,
+        enable_rule_based_hierarchy_pref: bool,
+    ) -> Self {
+        self.enable_rule_based_hierarchy_pref = Some(enable_rule_based_hierarchy_pref);
+        self
+    }
+    /// Sets `enableSCAllocScorEmssnSpentAmt`.
+    #[must_use]
+    pub fn with_enable_sc_alloc_scor_emssn_spent_amt(
+        mut self,
+        enable_sc_alloc_scor_emssn_spent_amt: bool,
+    ) -> Self {
+        self.enable_sc_alloc_scor_emssn_spent_amt = Some(enable_sc_alloc_scor_emssn_spent_amt);
+        self
+    }
+    /// Sets `enableSCAssignFootprint`.
+    #[must_use]
+    pub fn with_enable_sc_assign_footprint(mut self, enable_sc_assign_footprint: bool) -> Self {
+        self.enable_sc_assign_footprint = Some(enable_sc_assign_footprint);
+        self
+    }
+    /// Sets `enableSCBEIEnabled`.
+    #[must_use]
+    pub fn with_enable_scbei_enabled(mut self, enable_scbei_enabled: bool) -> Self {
+        self.enable_scbei_enabled = Some(enable_scbei_enabled);
+        self
+    }
+    /// Sets `enableSCCarbonAccounting`.
+    #[must_use]
+    pub fn with_enable_sc_carbon_accounting(mut self, enable_sc_carbon_accounting: bool) -> Self {
+        self.enable_sc_carbon_accounting = Some(enable_sc_carbon_accounting);
+        self
+    }
+    /// Sets `enableSCCarbonCreditAlloc`.
+    #[must_use]
+    pub fn with_enable_sc_carbon_credit_alloc(
+        mut self,
+        enable_sc_carbon_credit_alloc: bool,
+    ) -> Self {
+        self.enable_sc_carbon_credit_alloc = Some(enable_sc_carbon_credit_alloc);
+        self
+    }
+    /// Sets `enableSCCreateFootprint`.
+    #[must_use]
+    pub fn with_enable_sc_create_footprint(mut self, enable_sc_create_footprint: bool) -> Self {
+        self.enable_sc_create_footprint = Some(enable_sc_create_footprint);
+        self
+    }
+    /// Sets `enableSCDGF`.
+    #[must_use]
+    pub fn with_enable_scdgf(mut self, enable_scdgf: bool) -> Self {
+        self.enable_scdgf = Some(enable_scdgf);
+        self
+    }
+    /// Sets `enableSCEmssnsForecasting`.
+    #[must_use]
+    pub fn with_enable_sc_emssns_forecasting(mut self, enable_sc_emssns_forecasting: bool) -> Self {
+        self.enable_sc_emssns_forecasting = Some(enable_sc_emssns_forecasting);
+        self
+    }
+    /// Sets `enableSCExpansionUseCase`.
+    #[must_use]
+    pub fn with_enable_sc_expansion_use_case(mut self, enable_sc_expansion_use_case: bool) -> Self {
+        self.enable_sc_expansion_use_case = Some(enable_sc_expansion_use_case);
+        self
+    }
+    /// Sets `enableSCExpansionUseCaseMultiLevel`.
+    #[must_use]
+    pub fn with_enable_sc_expansion_use_case_multi_level(
+        mut self,
+        enable_sc_expansion_use_case_multi_level: bool,
+    ) -> Self {
+        self.enable_sc_expansion_use_case_multi_level =
+            Some(enable_sc_expansion_use_case_multi_level);
+        self
+    }
+    /// Sets `enableSCExternalEngMgmt`.
+    #[must_use]
+    pub fn with_enable_sc_external_eng_mgmt(mut self, enable_sc_external_eng_mgmt: bool) -> Self {
+        self.enable_sc_external_eng_mgmt = Some(enable_sc_external_eng_mgmt);
+        self
+    }
+    /// Sets `enableSCGenrateCnsmpRcd`.
+    #[must_use]
+    pub fn with_enable_sc_genrate_cnsmp_rcd(mut self, enable_sc_genrate_cnsmp_rcd: bool) -> Self {
+        self.enable_sc_genrate_cnsmp_rcd = Some(enable_sc_genrate_cnsmp_rcd);
+        self
+    }
+    /// Sets `enableSCSNGManagement`.
+    #[must_use]
+    pub fn with_enable_scsng_management(mut self, enable_scsng_management: bool) -> Self {
+        self.enable_scsng_management = Some(enable_scsng_management);
+        self
+    }
+    /// Sets `enableSCScope3HubEnabled`.
+    #[must_use]
+    pub fn with_enable_sc_scope_3_hub_enabled(
+        mut self,
+        enable_sc_scope_3_hub_enabled: bool,
+    ) -> Self {
+        self.enable_sc_scope_3_hub_enabled = Some(enable_sc_scope_3_hub_enabled);
+        self
+    }
+    /// Sets `enableSCSnGAffiliates`.
+    #[must_use]
+    pub fn with_enable_sc_sn_g_affiliates(mut self, enable_sc_sn_g_affiliates: bool) -> Self {
+        self.enable_sc_sn_g_affiliates = Some(enable_sc_sn_g_affiliates);
+        self
+    }
+    /// Sets `enableSCSplitCnsmpRcd`.
+    #[must_use]
+    pub fn with_enable_sc_split_cnsmp_rcd(mut self, enable_sc_split_cnsmp_rcd: bool) -> Self {
+        self.enable_sc_split_cnsmp_rcd = Some(enable_sc_split_cnsmp_rcd);
+        self
+    }
+    /// Sets `enableSCTargetSetting`.
+    #[must_use]
+    pub fn with_enable_sc_target_setting(mut self, enable_sc_target_setting: bool) -> Self {
+        self.enable_sc_target_setting = Some(enable_sc_target_setting);
+        self
+    }
+    /// Sets `enableSCWasteManagement`.
+    #[must_use]
+    pub fn with_enable_sc_waste_management(mut self, enable_sc_waste_management: bool) -> Self {
+        self.enable_sc_waste_management = Some(enable_sc_waste_management);
+        self
+    }
+    /// Sets `enableSCWaterManagement`.
+    #[must_use]
+    pub fn with_enable_sc_water_management(mut self, enable_sc_water_management: bool) -> Self {
+        self.enable_sc_water_management = Some(enable_sc_water_management);
+        self
+    }
+    /// Sets `enableSalesVolumePlanning`.
+    #[must_use]
+    pub fn with_enable_sales_volume_planning(mut self, enable_sales_volume_planning: bool) -> Self {
+        self.enable_sales_volume_planning = Some(enable_sales_volume_planning);
+        self
+    }
+    /// Sets `enableSampleLimits`.
+    #[must_use]
+    pub fn with_enable_sample_limits(mut self, enable_sample_limits: bool) -> Self {
+        self.enable_sample_limits = Some(enable_sample_limits);
+        self
+    }
+    /// Sets `enableSaveActionsForInternalAssessmentsSetting`.
+    #[must_use]
+    pub fn with_enable_save_actions_for_internal_assessments_setting(
+        mut self,
+        enable_save_actions_for_internal_assessments_setting: bool,
+    ) -> Self {
+        self.enable_save_actions_for_internal_assessments_setting =
+            Some(enable_save_actions_for_internal_assessments_setting);
+        self
+    }
+    /// Sets `enableSaveAssessmentAsDraft`.
+    #[must_use]
+    pub fn with_enable_save_assessment_as_draft(
+        mut self,
+        enable_save_assessment_as_draft: bool,
+    ) -> Self {
+        self.enable_save_assessment_as_draft = Some(enable_save_assessment_as_draft);
+        self
+    }
+    /// Sets `enableSchedulerPaymentsPref`.
+    #[must_use]
+    pub fn with_enable_scheduler_payments_pref(
+        mut self,
+        enable_scheduler_payments_pref: bool,
+    ) -> Self {
+        self.enable_scheduler_payments_pref = Some(enable_scheduler_payments_pref);
+        self
+    }
+    /// Sets `enableScoringFrameworkCRMAPref`.
+    #[must_use]
+    pub fn with_enable_scoring_framework_crma_pref(
+        mut self,
+        enable_scoring_framework_crma_pref: bool,
+    ) -> Self {
+        self.enable_scoring_framework_crma_pref = Some(enable_scoring_framework_crma_pref);
+        self
+    }
+    /// Sets `enableScoringFrameworkOrgPref`.
+    #[must_use]
+    pub fn with_enable_scoring_framework_org_pref(
+        mut self,
+        enable_scoring_framework_org_pref: bool,
+    ) -> Self {
+        self.enable_scoring_framework_org_pref = Some(enable_scoring_framework_org_pref);
+        self
+    }
+    /// Sets `enableSentimentAnalysis`.
+    #[must_use]
+    pub fn with_enable_sentiment_analysis(mut self, enable_sentiment_analysis: bool) -> Self {
+        self.enable_sentiment_analysis = Some(enable_sentiment_analysis);
+        self
+    }
+    /// Sets `enableServiceComPolicyAddIn`.
+    #[must_use]
+    pub fn with_enable_service_com_policy_add_in(
+        mut self,
+        enable_service_com_policy_add_in: bool,
+    ) -> Self {
+        self.enable_service_com_policy_add_in = Some(enable_service_com_policy_add_in);
+        self
+    }
+    /// Sets `enableServiceDeliveryAndClaimsPref`.
+    #[must_use]
+    pub fn with_enable_service_delivery_and_claims_pref(
+        mut self,
+        enable_service_delivery_and_claims_pref: bool,
+    ) -> Self {
+        self.enable_service_delivery_and_claims_pref =
+            Some(enable_service_delivery_and_claims_pref);
+        self
+    }
+    /// Sets `enableShareSaWithArOrgPref`.
+    #[must_use]
+    pub fn with_enable_share_sa_with_ar_org_pref(
+        mut self,
+        enable_share_sa_with_ar_org_pref: bool,
+    ) -> Self {
+        self.enable_share_sa_with_ar_org_pref = Some(enable_share_sa_with_ar_org_pref);
+        self
+    }
+    /// Sets `enableSlackForCib`.
+    #[must_use]
+    pub fn with_enable_slack_for_cib(mut self, enable_slack_for_cib: bool) -> Self {
+        self.enable_slack_for_cib = Some(enable_slack_for_cib);
+        self
+    }
+    /// Sets `enableSlackForHouseholds`.
+    #[must_use]
+    pub fn with_enable_slack_for_households(mut self, enable_slack_for_households: bool) -> Self {
+        self.enable_slack_for_households = Some(enable_slack_for_households);
+        self
+    }
+    /// Sets `enableSlackForLeadsAndReferrals`.
+    #[must_use]
+    pub fn with_enable_slack_for_leads_and_referrals(
+        mut self,
+        enable_slack_for_leads_and_referrals: bool,
+    ) -> Self {
+        self.enable_slack_for_leads_and_referrals = Some(enable_slack_for_leads_and_referrals);
+        self
+    }
+    /// Sets `enableSlackForWealthAndRetail`.
+    #[must_use]
+    pub fn with_enable_slack_for_wealth_and_retail(
+        mut self,
+        enable_slack_for_wealth_and_retail: bool,
+    ) -> Self {
+        self.enable_slack_for_wealth_and_retail = Some(enable_slack_for_wealth_and_retail);
+        self
+    }
+    /// Sets `enableSmartAsmtQstnGeneration`.
+    #[must_use]
+    pub fn with_enable_smart_asmt_qstn_generation(
+        mut self,
+        enable_smart_asmt_qstn_generation: bool,
+    ) -> Self {
+        self.enable_smart_asmt_qstn_generation = Some(enable_smart_asmt_qstn_generation);
+        self
+    }
+    /// Sets `enableSmartTags`.
+    #[must_use]
+    pub fn with_enable_smart_tags(mut self, enable_smart_tags: bool) -> Self {
+        self.enable_smart_tags = Some(enable_smart_tags);
+        self
+    }
+    /// Sets `enableSourceCodeGeneration`.
+    #[must_use]
+    pub fn with_enable_source_code_generation(
+        mut self,
+        enable_source_code_generation: bool,
+    ) -> Self {
+        self.enable_source_code_generation = Some(enable_source_code_generation);
+        self
+    }
+    /// Sets `enableStageAssignmentRulesReEvaluation`.
+    #[must_use]
+    pub fn with_enable_stage_assignment_rules_re_evaluation(
+        mut self,
+        enable_stage_assignment_rules_re_evaluation: bool,
+    ) -> Self {
+        self.enable_stage_assignment_rules_re_evaluation =
+            Some(enable_stage_assignment_rules_re_evaluation);
+        self
+    }
+    /// Sets `enableStoreCheck`.
+    #[must_use]
+    pub fn with_enable_store_check(mut self, enable_store_check: bool) -> Self {
+        self.enable_store_check = Some(enable_store_check);
+        self
+    }
+    /// Sets `enableStories`.
+    #[must_use]
+    pub fn with_enable_stories(mut self, enable_stories: bool) -> Self {
+        self.enable_stories = Some(enable_stories);
+        self
+    }
+    /// Sets `enableStuFinancials`.
+    #[must_use]
+    pub fn with_enable_stu_financials(mut self, enable_stu_financials: bool) -> Self {
+        self.enable_stu_financials = Some(enable_stu_financials);
+        self
+    }
+    /// Sets `enableStudentFinAgent`.
+    #[must_use]
+    pub fn with_enable_student_fin_agent(mut self, enable_student_fin_agent: bool) -> Self {
+        self.enable_student_fin_agent = Some(enable_student_fin_agent);
+        self
+    }
+    /// Sets `enableStudentGoals`.
+    #[must_use]
+    pub fn with_enable_student_goals(mut self, enable_student_goals: bool) -> Self {
+        self.enable_student_goals = Some(enable_student_goals);
+        self
+    }
+    /// Sets `enableStudentManagement`.
+    #[must_use]
+    pub fn with_enable_student_management(mut self, enable_student_management: bool) -> Self {
+        self.enable_student_management = Some(enable_student_management);
+        self
+    }
+    /// Sets `enableStudentRecruitmentAgent`.
+    #[must_use]
+    pub fn with_enable_student_recruitment_agent(
+        mut self,
+        enable_student_recruitment_agent: bool,
+    ) -> Self {
+        self.enable_student_recruitment_agent = Some(enable_student_recruitment_agent);
+        self
+    }
+    /// Sets `enableStudentSuccess`.
+    #[must_use]
+    pub fn with_enable_student_success(mut self, enable_student_success: bool) -> Self {
+        self.enable_student_success = Some(enable_student_success);
+        self
+    }
+    /// Sets `enableSuggRespForInternalAssmt`.
+    #[must_use]
+    pub fn with_enable_sugg_resp_for_internal_assmt(
+        mut self,
+        enable_sugg_resp_for_internal_assmt: bool,
+    ) -> Self {
+        self.enable_sugg_resp_for_internal_assmt = Some(enable_sugg_resp_for_internal_assmt);
+        self
+    }
+    /// Sets `enableSuggestedAssessmentSetting`.
+    #[must_use]
+    pub fn with_enable_suggested_assessment_setting(
+        mut self,
+        enable_suggested_assessment_setting: bool,
+    ) -> Self {
+        self.enable_suggested_assessment_setting = Some(enable_suggested_assessment_setting);
+        self
+    }
+    /// Sets `enableSupplierManagement`.
+    #[must_use]
+    pub fn with_enable_supplier_management(mut self, enable_supplier_management: bool) -> Self {
+        self.enable_supplier_management = Some(enable_supplier_management);
+        self
+    }
+    /// Sets `enableSupplierProgramMgmt`.
+    #[must_use]
+    pub fn with_enable_supplier_program_mgmt(mut self, enable_supplier_program_mgmt: bool) -> Self {
+        self.enable_supplier_program_mgmt = Some(enable_supplier_program_mgmt);
+        self
+    }
+    /// Sets `enableSupplierTargetSetting`.
+    #[must_use]
+    pub fn with_enable_supplier_target_setting(
+        mut self,
+        enable_supplier_target_setting: bool,
+    ) -> Self {
+        self.enable_supplier_target_setting = Some(enable_supplier_target_setting);
+        self
+    }
+    /// Sets `enableSustainabilityCloud`.
+    #[must_use]
+    pub fn with_enable_sustainability_cloud(mut self, enable_sustainability_cloud: bool) -> Self {
+        self.enable_sustainability_cloud = Some(enable_sustainability_cloud);
+        self
+    }
+    /// Sets `enableSyncInteractionIP`.
+    #[must_use]
+    pub fn with_enable_sync_interaction_ip(mut self, enable_sync_interaction_ip: bool) -> Self {
+        self.enable_sync_interaction_ip = Some(enable_sync_interaction_ip);
+        self
+    }
+    /// Sets `enableSyncInteractionsPref`.
+    #[must_use]
+    pub fn with_enable_sync_interactions_pref(
+        mut self,
+        enable_sync_interactions_pref: bool,
+    ) -> Self {
+        self.enable_sync_interactions_pref = Some(enable_sync_interactions_pref);
+        self
+    }
+    /// Sets `enableTDMFLS`.
+    #[must_use]
+    pub fn with_enable_tdmfls(mut self, enable_tdmfls: bool) -> Self {
+        self.enable_tdmfls = Some(enable_tdmfls);
+        self
+    }
+    /// Sets `enableTPMAgents`.
+    #[must_use]
+    pub fn with_enable_tpm_agents(mut self, enable_tpm_agents: bool) -> Self {
+        self.enable_tpm_agents = Some(enable_tpm_agents);
+        self
+    }
+    /// Sets `enableTRcrtMgmtSklCoCmtyPref`.
+    #[must_use]
+    pub fn with_enable_t_rcrt_mgmt_skl_co_cmty_pref(
+        mut self,
+        enable_t_rcrt_mgmt_skl_co_cmty_pref: bool,
+    ) -> Self {
+        self.enable_t_rcrt_mgmt_skl_co_cmty_pref = Some(enable_t_rcrt_mgmt_skl_co_cmty_pref);
+        self
+    }
+    /// Sets `enableTearSheetPref`.
+    #[must_use]
+    pub fn with_enable_tear_sheet_pref(mut self, enable_tear_sheet_pref: bool) -> Self {
+        self.enable_tear_sheet_pref = Some(enable_tear_sheet_pref);
+        self
+    }
+    /// Sets `enableTextExtract`.
+    #[must_use]
+    pub fn with_enable_text_extract(mut self, enable_text_extract: bool) -> Self {
+        self.enable_text_extract = Some(enable_text_extract);
+        self
+    }
+    /// Sets `enableTimelineCachePref`.
+    #[must_use]
+    pub fn with_enable_timeline_cache_pref(mut self, enable_timeline_cache_pref: bool) -> Self {
+        self.enable_timeline_cache_pref = Some(enable_timeline_cache_pref);
+        self
+    }
+    /// Sets `enableTimelinePref`.
+    #[must_use]
+    pub fn with_enable_timeline_pref(mut self, enable_timeline_pref: bool) -> Self {
+        self.enable_timeline_pref = Some(enable_timeline_pref);
+        self
+    }
+    /// Sets `enableTlntRcrtMgmtCampaignsPref`.
+    #[must_use]
+    pub fn with_enable_tlnt_rcrt_mgmt_campaigns_pref(
+        mut self,
+        enable_tlnt_rcrt_mgmt_campaigns_pref: bool,
+    ) -> Self {
+        self.enable_tlnt_rcrt_mgmt_campaigns_pref = Some(enable_tlnt_rcrt_mgmt_campaigns_pref);
+        self
+    }
+    /// Sets `enableTlntRcrtMgmtRcrutSklPref`.
+    #[must_use]
+    pub fn with_enable_tlnt_rcrt_mgmt_rcrut_skl_pref(
+        mut self,
+        enable_tlnt_rcrt_mgmt_rcrut_skl_pref: bool,
+    ) -> Self {
+        self.enable_tlnt_rcrt_mgmt_rcrut_skl_pref = Some(enable_tlnt_rcrt_mgmt_rcrut_skl_pref);
+        self
+    }
+    /// Sets `enableTlntRcrtMgmtSklCmtyPref`.
+    #[must_use]
+    pub fn with_enable_tlnt_rcrt_mgmt_skl_cmty_pref(
+        mut self,
+        enable_tlnt_rcrt_mgmt_skl_cmty_pref: bool,
+    ) -> Self {
+        self.enable_tlnt_rcrt_mgmt_skl_cmty_pref = Some(enable_tlnt_rcrt_mgmt_skl_cmty_pref);
+        self
+    }
+    /// Sets `enableTopicOrTemplate`.
+    #[must_use]
+    pub fn with_enable_topic_or_template(mut self, enable_topic_or_template: bool) -> Self {
+        self.enable_topic_or_template = Some(enable_topic_or_template);
+        self
+    }
+    /// Sets `enableTopicTimeSlot`.
+    #[must_use]
+    pub fn with_enable_topic_time_slot(mut self, enable_topic_time_slot: bool) -> Self {
+        self.enable_topic_time_slot = Some(enable_topic_time_slot);
+        self
+    }
+    /// Sets `enableTpmCompanionDcc`.
+    #[must_use]
+    pub fn with_enable_tpm_companion_dcc(mut self, enable_tpm_companion_dcc: bool) -> Self {
+        self.enable_tpm_companion_dcc = Some(enable_tpm_companion_dcc);
+        self
+    }
+    /// Sets `enableTrackApplicationsPref`.
+    #[must_use]
+    pub fn with_enable_track_applications_pref(
+        mut self,
+        enable_track_applications_pref: bool,
+    ) -> Self {
+        self.enable_track_applications_pref = Some(enable_track_applications_pref);
+        self
+    }
+    /// Sets `enableTransferCreditAgent`.
+    #[must_use]
+    pub fn with_enable_transfer_credit_agent(mut self, enable_transfer_credit_agent: bool) -> Self {
+        self.enable_transfer_credit_agent = Some(enable_transfer_credit_agent);
+        self
+    }
+    /// Sets `enableTrialManagementRandomization`.
+    #[must_use]
+    pub fn with_enable_trial_management_randomization(
+        mut self,
+        enable_trial_management_randomization: bool,
+    ) -> Self {
+        self.enable_trial_management_randomization = Some(enable_trial_management_randomization);
+        self
+    }
+    /// Sets `enableTurnOffDsclsReprtPbsrName`.
+    #[must_use]
+    pub fn with_enable_turn_off_dscls_reprt_pbsr_name(
+        mut self,
+        enable_turn_off_dscls_reprt_pbsr_name: bool,
+    ) -> Self {
+        self.enable_turn_off_dscls_reprt_pbsr_name = Some(enable_turn_off_dscls_reprt_pbsr_name);
+        self
+    }
+    /// Sets `enableUMPayerAppAccessOrgPreference`.
+    #[must_use]
+    pub fn with_enable_um_payer_app_access_org_preference(
+        mut self,
+        enable_um_payer_app_access_org_preference: bool,
+    ) -> Self {
+        self.enable_um_payer_app_access_org_preference =
+            Some(enable_um_payer_app_access_org_preference);
+        self
+    }
+    /// Sets `enableUseFscPackageDatamodel`.
+    #[must_use]
+    pub fn with_enable_use_fsc_package_datamodel(
+        mut self,
+        enable_use_fsc_package_datamodel: bool,
+    ) -> Self {
+        self.enable_use_fsc_package_datamodel = Some(enable_use_fsc_package_datamodel);
+        self
+    }
+    /// Sets `enableVROLIntegration`.
+    #[must_use]
+    pub fn with_enable_vrol_integration(mut self, enable_vrol_integration: bool) -> Self {
+        self.enable_vrol_integration = Some(enable_vrol_integration);
+        self
+    }
+    /// Sets `enableVideoVisitsOrgPref`.
+    #[must_use]
+    pub fn with_enable_video_visits_org_pref(mut self, enable_video_visits_org_pref: bool) -> Self {
+        self.enable_video_visits_org_pref = Some(enable_video_visits_org_pref);
+        self
+    }
+    /// Sets `enableViewInternalAssmtSetting`.
+    #[must_use]
+    pub fn with_enable_view_internal_assmt_setting(
+        mut self,
+        enable_view_internal_assmt_setting: bool,
+    ) -> Self {
+        self.enable_view_internal_assmt_setting = Some(enable_view_internal_assmt_setting);
+        self
+    }
+    /// Sets `enableVisitCalendarSync`.
+    #[must_use]
+    pub fn with_enable_visit_calendar_sync(mut self, enable_visit_calendar_sync: bool) -> Self {
+        self.enable_visit_calendar_sync = Some(enable_visit_calendar_sync);
+        self
+    }
+    /// Sets `enableVisitInventoryEnabled`.
+    #[must_use]
+    pub fn with_enable_visit_inventory_enabled(
+        mut self,
+        enable_visit_inventory_enabled: bool,
+    ) -> Self {
+        self.enable_visit_inventory_enabled = Some(enable_visit_inventory_enabled);
+        self
+    }
+    /// Sets `enableVisitPlanningAndExecutionAction`.
+    #[must_use]
+    pub fn with_enable_visit_planning_and_execution_action(
+        mut self,
+        enable_visit_planning_and_execution_action: bool,
+    ) -> Self {
+        self.enable_visit_planning_and_execution_action =
+            Some(enable_visit_planning_and_execution_action);
+        self
+    }
+    /// Sets `enableVolunteerManagement`.
+    #[must_use]
+    pub fn with_enable_volunteer_management(mut self, enable_volunteer_management: bool) -> Self {
+        self.enable_volunteer_management = Some(enable_volunteer_management);
+        self
+    }
+    /// Sets `enableVolunteerManagementAI`.
+    #[must_use]
+    pub fn with_enable_volunteer_management_ai(
+        mut self,
+        enable_volunteer_management_ai: bool,
+    ) -> Self {
+        self.enable_volunteer_management_ai = Some(enable_volunteer_management_ai);
+        self
+    }
+    /// Sets `enableWaitlistManagementPref`.
+    #[must_use]
+    pub fn with_enable_waitlist_management_pref(
+        mut self,
+        enable_waitlist_management_pref: bool,
+    ) -> Self {
+        self.enable_waitlist_management_pref = Some(enable_waitlist_management_pref);
+        self
+    }
+    /// Sets `enableWealthAgent`.
+    #[must_use]
+    pub fn with_enable_wealth_agent(mut self, enable_wealth_agent: bool) -> Self {
+        self.enable_wealth_agent = Some(enable_wealth_agent);
+        self
+    }
+    /// Sets `enableWealthManagementAIPref`.
+    #[must_use]
+    pub fn with_enable_wealth_management_ai_pref(
+        mut self,
+        enable_wealth_management_ai_pref: bool,
+    ) -> Self {
+        self.enable_wealth_management_ai_pref = Some(enable_wealth_management_ai_pref);
+        self
+    }
+    /// Sets `enforceInsuranceUniqueProductCode`.
+    #[must_use]
+    pub fn with_enforce_insurance_unique_product_code(
+        mut self,
+        enforce_insurance_unique_product_code: bool,
+    ) -> Self {
+        self.enforce_insurance_unique_product_code = Some(enforce_insurance_unique_product_code);
+        self
+    }
+    /// Sets `financialServicesHouseholds`.
+    #[must_use]
+    pub fn with_financial_services_households(
+        mut self,
+        financial_services_households: bool,
+    ) -> Self {
+        self.financial_services_households = Some(financial_services_households);
+        self
+    }
+    /// Sets `hyperforcePerfEnhancement`.
+    #[must_use]
+    pub fn with_hyperforce_perf_enhancement(mut self, hyperforce_perf_enhancement: bool) -> Self {
+        self.hyperforce_perf_enhancement = Some(hyperforce_perf_enhancement);
+        self
+    }
+    /// Sets `isCustomDpeTxObsProviderSearchEnabled`.
+    #[must_use]
+    pub fn with_is_custom_dpe_tx_obs_provider_search_enabled(
+        mut self,
+        is_custom_dpe_tx_obs_provider_search_enabled: bool,
+    ) -> Self {
+        self.is_custom_dpe_tx_obs_provider_search_enabled =
+            Some(is_custom_dpe_tx_obs_provider_search_enabled);
+        self
+    }
+    /// Sets `loanApplicantAddressAutoCreation`.
+    #[must_use]
+    pub fn with_loan_applicant_address_auto_creation(
+        mut self,
+        loan_applicant_address_auto_creation: bool,
+    ) -> Self {
+        self.loan_applicant_address_auto_creation = Some(loan_applicant_address_auto_creation);
+        self
+    }
+    /// Sets `loanApplicantAutoCreation`.
+    #[must_use]
+    pub fn with_loan_applicant_auto_creation(mut self, loan_applicant_auto_creation: bool) -> Self {
+        self.loan_applicant_auto_creation = Some(loan_applicant_auto_creation);
+        self
+    }
+    /// Sets `mortgageSalesforceSharing`.
+    #[must_use]
+    pub fn with_mortgage_salesforce_sharing(mut self, mortgage_salesforce_sharing: bool) -> Self {
+        self.mortgage_salesforce_sharing = Some(mortgage_salesforce_sharing);
+        self
+    }
+    /// Sets `nonProfitCloudEmbeddedAI`.
+    #[must_use]
+    pub fn with_non_profit_cloud_embedded_ai(mut self, non_profit_cloud_embedded_ai: bool) -> Self {
+        self.non_profit_cloud_embedded_ai = Some(non_profit_cloud_embedded_ai);
+        self
+    }
+    /// Sets `participantRecordDeactivateUser`.
+    #[must_use]
+    pub fn with_participant_record_deactivate_user(
+        mut self,
+        participant_record_deactivate_user: impl Into<String>,
+    ) -> Self {
+        self.participant_record_deactivate_user = Some(participant_record_deactivate_user.into());
+        self
+    }
+    /// Sets `partyProfMultiShrPrtnrsOrgPref`.
+    #[must_use]
+    pub fn with_party_prof_multi_shr_prtnrs_org_pref(
+        mut self,
+        party_prof_multi_shr_prtnrs_org_pref: bool,
+    ) -> Self {
+        self.party_prof_multi_shr_prtnrs_org_pref = Some(party_prof_multi_shr_prtnrs_org_pref);
+        self
+    }
+    /// Sets `rlaEditIfAccHasEdit`.
+    #[must_use]
+    pub fn with_rla_edit_if_acc_has_edit(mut self, rla_edit_if_acc_has_edit: bool) -> Self {
+        self.rla_edit_if_acc_has_edit = Some(rla_edit_if_acc_has_edit);
+        self
+    }
+    /// Sets `showCollectionContactAndAccount`.
+    #[must_use]
+    pub fn with_show_collection_contact_and_account(
+        mut self,
+        show_collection_contact_and_account: bool,
+    ) -> Self {
+        self.show_collection_contact_and_account = Some(show_collection_contact_and_account);
+        self
+    }
+    /// Sets `transformRBLtoDPE`.
+    #[must_use]
+    pub fn with_transform_rb_lto_dpe(mut self, transform_rb_lto_dpe: bool) -> Self {
+        self.transform_rb_lto_dpe = Some(transform_rb_lto_dpe);
+        self
+    }
+    /// Sets `enableCompliantDataSharingForRisk`.
+    #[must_use]
+    pub fn with_enable_compliant_data_sharing_for_risk(
+        mut self,
+        enable_compliant_data_sharing_for_risk: bool,
+    ) -> Self {
+        self.enable_compliant_data_sharing_for_risk = Some(enable_compliant_data_sharing_for_risk);
+        self
+    }
+    /// Sets `enableGenericVisitFoundation`.
+    #[must_use]
+    pub fn with_enable_generic_visit_foundation(
+        mut self,
+        enable_generic_visit_foundation: bool,
+    ) -> Self {
+        self.enable_generic_visit_foundation = Some(enable_generic_visit_foundation);
+        self
+    }
+    /// Sets `enableHomeHlthOpenEndedRcrVisits`.
+    #[must_use]
+    pub fn with_enable_home_hlth_open_ended_rcr_visits(
+        mut self,
+        enable_home_hlth_open_ended_rcr_visits: bool,
+    ) -> Self {
+        self.enable_home_hlth_open_ended_rcr_visits = Some(enable_home_hlth_open_ended_rcr_visits);
+        self
+    }
+    /// Sets `enableHouseholdSoftCrediting`.
+    #[must_use]
+    pub fn with_enable_household_soft_crediting(
+        mut self,
+        enable_household_soft_crediting: bool,
+    ) -> Self {
+        self.enable_household_soft_crediting = Some(enable_household_soft_crediting);
+        self
+    }
+    /// Sets `enableOtbdEngmtEventAwarenessOrgPref`.
+    #[must_use]
+    pub fn with_enable_otbd_engmt_event_awareness_org_pref(
+        mut self,
+        enable_otbd_engmt_event_awareness_org_pref: bool,
+    ) -> Self {
+        self.enable_otbd_engmt_event_awareness_org_pref =
+            Some(enable_otbd_engmt_event_awareness_org_pref);
+        self
+    }
+    /// Sets `enableOtbdEngmtEventCheckinOrgPref`.
+    #[must_use]
+    pub fn with_enable_otbd_engmt_event_checkin_org_pref(
+        mut self,
+        enable_otbd_engmt_event_checkin_org_pref: bool,
+    ) -> Self {
+        self.enable_otbd_engmt_event_checkin_org_pref =
+            Some(enable_otbd_engmt_event_checkin_org_pref);
+        self
+    }
+    /// Sets `enableOtbdEngmtEventPostEventFollowupOrgPref`.
+    #[must_use]
+    pub fn with_enable_otbd_engmt_event_post_event_followup_org_pref(
+        mut self,
+        enable_otbd_engmt_event_post_event_followup_org_pref: bool,
+    ) -> Self {
+        self.enable_otbd_engmt_event_post_event_followup_org_pref =
+            Some(enable_otbd_engmt_event_post_event_followup_org_pref);
+        self
+    }
+    /// Sets `enableOtbdEngmtEventPreEventReminderOrgPref`.
+    #[must_use]
+    pub fn with_enable_otbd_engmt_event_pre_event_reminder_org_pref(
+        mut self,
+        enable_otbd_engmt_event_pre_event_reminder_org_pref: bool,
+    ) -> Self {
+        self.enable_otbd_engmt_event_pre_event_reminder_org_pref =
+            Some(enable_otbd_engmt_event_pre_event_reminder_org_pref);
+        self
+    }
+    /// Sets `enableOtbdEngmtEventRSVPConfirmationOrgPref`.
+    #[must_use]
+    pub fn with_enable_otbd_engmt_event_rsvp_confirmation_org_pref(
+        mut self,
+        enable_otbd_engmt_event_rsvp_confirmation_org_pref: bool,
+    ) -> Self {
+        self.enable_otbd_engmt_event_rsvp_confirmation_org_pref =
+            Some(enable_otbd_engmt_event_rsvp_confirmation_org_pref);
+        self
+    }
+    /// Sets `enableOtbdEngmtEventRSVPInvitationOrgPref`.
+    #[must_use]
+    pub fn with_enable_otbd_engmt_event_rsvp_invitation_org_pref(
+        mut self,
+        enable_otbd_engmt_event_rsvp_invitation_org_pref: bool,
+    ) -> Self {
+        self.enable_otbd_engmt_event_rsvp_invitation_org_pref =
+            Some(enable_otbd_engmt_event_rsvp_invitation_org_pref);
+        self
+    }
+    /// Sets `enableOtbdEngmtEventRegistrationOrgPref`.
+    #[must_use]
+    pub fn with_enable_otbd_engmt_event_registration_org_pref(
+        mut self,
+        enable_otbd_engmt_event_registration_org_pref: bool,
+    ) -> Self {
+        self.enable_otbd_engmt_event_registration_org_pref =
+            Some(enable_otbd_engmt_event_registration_org_pref);
+        self
+    }
+    /// Sets `enableOtbdEngmtEventRoomChangeNotificationOrgPref`.
+    #[must_use]
+    pub fn with_enable_otbd_engmt_event_room_change_notification_org_pref(
+        mut self,
+        enable_otbd_engmt_event_room_change_notification_org_pref: bool,
+    ) -> Self {
+        self.enable_otbd_engmt_event_room_change_notification_org_pref =
+            Some(enable_otbd_engmt_event_room_change_notification_org_pref);
+        self
+    }
+    /// Sets `enableOtbdEngmtEventWaitlistNotConfirmedOrgPref`.
+    #[must_use]
+    pub fn with_enable_otbd_engmt_event_waitlist_not_confirmed_org_pref(
+        mut self,
+        enable_otbd_engmt_event_waitlist_not_confirmed_org_pref: bool,
+    ) -> Self {
+        self.enable_otbd_engmt_event_waitlist_not_confirmed_org_pref =
+            Some(enable_otbd_engmt_event_waitlist_not_confirmed_org_pref);
+        self
+    }
+    /// Sets `enablePrimaryHouseholdSynchronization`.
+    #[must_use]
+    pub fn with_enable_primary_household_synchronization(
+        mut self,
+        enable_primary_household_synchronization: bool,
+    ) -> Self {
+        self.enable_primary_household_synchronization =
+            Some(enable_primary_household_synchronization);
+        self
+    }
 }
 /// The descriptor of [`IndustriesSettings`].
 pub(crate) static INDUSTRIES_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -36757,6 +51600,41 @@ pub struct IndustriesUnifiedInventorySettings {
     )]
     pub enable_product_inventory_operations: Option<bool>,
 }
+#[cfg(feature = "builders")]
+impl IndustriesUnifiedInventorySettings {
+    /// Returns a `IndustriesUnifiedInventorySettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enableBatchManagement`.
+    #[must_use]
+    pub fn with_enable_batch_management(mut self, enable_batch_management: bool) -> Self {
+        self.enable_batch_management = Some(enable_batch_management);
+        self
+    }
+    /// Sets `enableInventoryCount`.
+    #[must_use]
+    pub fn with_enable_inventory_count(mut self, enable_inventory_count: bool) -> Self {
+        self.enable_inventory_count = Some(enable_inventory_count);
+        self
+    }
+    /// Sets `enableProductInventoryOperations`.
+    #[must_use]
+    pub fn with_enable_product_inventory_operations(
+        mut self,
+        enable_product_inventory_operations: bool,
+    ) -> Self {
+        self.enable_product_inventory_operations = Some(enable_product_inventory_operations);
+        self
+    }
+}
 /// The descriptor of [`IndustriesUnifiedInventorySettings`].
 pub(crate) static INDUSTRIES_UNIFIED_INVENTORY_SETTINGS_DESCRIPTOR:
     crate::descriptor::TypeDescriptor = crate::descriptor::TypeDescriptor {
@@ -36884,6 +51762,83 @@ pub struct InsuranceBrokerageSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub iptd_enabled_for_brokerage: Option<bool>,
+}
+#[cfg(feature = "builders")]
+impl InsuranceBrokerageSettings {
+    /// Returns a `InsuranceBrokerageSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `brokerageTransGranularity`.
+    #[must_use]
+    pub fn with_brokerage_trans_granularity(
+        mut self,
+        brokerage_trans_granularity: impl Into<String>,
+    ) -> Self {
+        self.brokerage_trans_granularity = Some(brokerage_trans_granularity.into());
+        self
+    }
+    /// Sets `enableBrokerage`.
+    #[must_use]
+    pub fn with_enable_brokerage(mut self, enable_brokerage: bool) -> Self {
+        self.enable_brokerage = Some(enable_brokerage);
+        self
+    }
+    /// Sets `insBrkBillingCtxDef`.
+    #[must_use]
+    pub fn with_ins_brk_billing_ctx_def(
+        mut self,
+        ins_brk_billing_ctx_def: impl Into<String>,
+    ) -> Self {
+        self.ins_brk_billing_ctx_def = Some(ins_brk_billing_ctx_def.into());
+        self
+    }
+    /// Sets `insBrkBillingCtxIntraSrcMap`.
+    #[must_use]
+    pub fn with_ins_brk_billing_ctx_intra_src_map(
+        mut self,
+        ins_brk_billing_ctx_intra_src_map: impl Into<String>,
+    ) -> Self {
+        self.ins_brk_billing_ctx_intra_src_map = Some(ins_brk_billing_ctx_intra_src_map.into());
+        self
+    }
+    /// Sets `insBrkBillingCtxSchedGrpMap`.
+    #[must_use]
+    pub fn with_ins_brk_billing_ctx_sched_grp_map(
+        mut self,
+        ins_brk_billing_ctx_sched_grp_map: impl Into<String>,
+    ) -> Self {
+        self.ins_brk_billing_ctx_sched_grp_map = Some(ins_brk_billing_ctx_sched_grp_map.into());
+        self
+    }
+    /// Sets `insBrkBillingCtxTnxMapping`.
+    #[must_use]
+    pub fn with_ins_brk_billing_ctx_tnx_mapping(
+        mut self,
+        ins_brk_billing_ctx_tnx_mapping: impl Into<String>,
+    ) -> Self {
+        self.ins_brk_billing_ctx_tnx_mapping = Some(ins_brk_billing_ctx_tnx_mapping.into());
+        self
+    }
+    /// Sets `iptEnabledForBrokerage`.
+    #[must_use]
+    pub fn with_ipt_enabled_for_brokerage(mut self, ipt_enabled_for_brokerage: bool) -> Self {
+        self.ipt_enabled_for_brokerage = Some(ipt_enabled_for_brokerage);
+        self
+    }
+    /// Sets `iptdEnabledForBrokerage`.
+    #[must_use]
+    pub fn with_iptd_enabled_for_brokerage(mut self, iptd_enabled_for_brokerage: bool) -> Self {
+        self.iptd_enabled_for_brokerage = Some(iptd_enabled_for_brokerage);
+        self
+    }
 }
 /// The descriptor of [`InsuranceBrokerageSettings`].
 pub(crate) static INSURANCE_BROKERAGE_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -37043,6 +51998,44 @@ pub struct InsuranceUnderwriterSettings {
     )]
     pub enable_save_e_2_submission_attachment: Option<bool>,
 }
+#[cfg(feature = "builders")]
+impl InsuranceUnderwriterSettings {
+    /// Returns a `InsuranceUnderwriterSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enableDedupE2SubmissionAttachment`.
+    #[must_use]
+    pub fn with_enable_dedup_e_2_submission_attachment(
+        mut self,
+        enable_dedup_e_2_submission_attachment: bool,
+    ) -> Self {
+        self.enable_dedup_e_2_submission_attachment = Some(enable_dedup_e_2_submission_attachment);
+        self
+    }
+    /// Sets `enableEmailToSubmission`.
+    #[must_use]
+    pub fn with_enable_email_to_submission(mut self, enable_email_to_submission: bool) -> Self {
+        self.enable_email_to_submission = Some(enable_email_to_submission);
+        self
+    }
+    /// Sets `enableSaveE2SubmissionAttachment`.
+    #[must_use]
+    pub fn with_enable_save_e_2_submission_attachment(
+        mut self,
+        enable_save_e_2_submission_attachment: bool,
+    ) -> Self {
+        self.enable_save_e_2_submission_attachment = Some(enable_save_e_2_submission_attachment);
+        self
+    }
+}
 /// The descriptor of [`InsuranceUnderwriterSettings`].
 pub(crate) static INSURANCE_UNDERWRITER_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -37132,6 +52125,30 @@ pub struct InvMgmtForUnusableQtySettings {
     )]
     pub enable_inventory_management_for_unusable_quantities: Option<bool>,
 }
+#[cfg(feature = "builders")]
+impl InvMgmtForUnusableQtySettings {
+    /// Returns a `InvMgmtForUnusableQtySettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enableInventoryManagementForUnusableQuantities`.
+    #[must_use]
+    pub fn with_enable_inventory_management_for_unusable_quantities(
+        mut self,
+        enable_inventory_management_for_unusable_quantities: bool,
+    ) -> Self {
+        self.enable_inventory_management_for_unusable_quantities =
+            Some(enable_inventory_management_for_unusable_quantities);
+        self
+    }
+}
 /// The descriptor of [`InvMgmtForUnusableQtySettings`].
 pub(crate) static INV_MGMT_FOR_UNUSABLE_QTY_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -37201,6 +52218,26 @@ pub struct InvocableActionSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub is_partial_save_allowed: Option<bool>,
+}
+#[cfg(feature = "builders")]
+impl InvocableActionSettings {
+    /// Returns a `InvocableActionSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `isPartialSaveAllowed`.
+    #[must_use]
+    pub fn with_is_partial_save_allowed(mut self, is_partial_save_allowed: bool) -> Self {
+        self.is_partial_save_allowed = Some(is_partial_save_allowed);
+        self
+    }
 }
 /// The descriptor of [`InvocableActionSettings`].
 pub(crate) static INVOCABLE_ACTION_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -37282,6 +52319,38 @@ pub struct IoTSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_io_t_usage_email: Option<bool>,
+}
+#[cfg(feature = "builders")]
+impl IoTSettings {
+    /// Returns a `IoTSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enableIoT`.
+    #[must_use]
+    pub fn with_enable_io_t(mut self, enable_io_t: bool) -> Self {
+        self.enable_io_t = Some(enable_io_t);
+        self
+    }
+    /// Sets `enableIoTInsightsPilot`.
+    #[must_use]
+    pub fn with_enable_io_t_insights_pilot(mut self, enable_io_t_insights_pilot: bool) -> Self {
+        self.enable_io_t_insights_pilot = Some(enable_io_t_insights_pilot);
+        self
+    }
+    /// Sets `enableIoTUsageEmail`.
+    #[must_use]
+    pub fn with_enable_io_t_usage_email(mut self, enable_io_t_usage_email: bool) -> Self {
+        self.enable_io_t_usage_email = Some(enable_io_t_usage_email);
+        self
+    }
 }
 /// The descriptor of [`IoTSettings`].
 pub(crate) static IO_T_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -37372,6 +52441,32 @@ pub struct IpRange {
     #[serde(rename = "start", default, skip_serializing_if = "Option::is_none")]
     pub start: Option<String>,
 }
+#[cfg(feature = "builders")]
+impl IpRange {
+    /// Returns a `IpRange` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `end`.
+    #[must_use]
+    pub fn with_end(mut self, end: impl Into<String>) -> Self {
+        self.end = Some(end.into());
+        self
+    }
+    /// Sets `start`.
+    #[must_use]
+    pub fn with_start(mut self, start: impl Into<String>) -> Self {
+        self.start = Some(start.into());
+        self
+    }
+}
 /// The descriptor of [`IpRange`].
 pub(crate) static IP_RANGE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -37441,6 +52536,32 @@ pub struct KnowledgeAnswerSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_article_creation: Option<bool>,
+}
+#[cfg(feature = "builders")]
+impl KnowledgeAnswerSettings {
+    /// Returns a `KnowledgeAnswerSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `assignTo`.
+    #[must_use]
+    pub fn with_assign_to(mut self, assign_to: impl Into<String>) -> Self {
+        self.assign_to = Some(assign_to.into());
+        self
+    }
+    /// Sets `defaultArticleType`.
+    #[must_use]
+    pub fn with_default_article_type(mut self, default_article_type: impl Into<String>) -> Self {
+        self.default_article_type = Some(default_article_type.into());
+        self
+    }
+    /// Sets `enableArticleCreation`.
+    #[must_use]
+    pub fn with_enable_article_creation(mut self, enable_article_creation: bool) -> Self {
+        self.enable_article_creation = Some(enable_article_creation);
+        self
+    }
 }
 /// The descriptor of [`KnowledgeAnswerSettings`].
 pub(crate) static KNOWLEDGE_ANSWER_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -37562,6 +52683,20 @@ pub struct KnowledgeCaseField {
     #[serde(rename = "name", default, skip_serializing_if = "Option::is_none")]
     pub name: Option<String>,
 }
+#[cfg(feature = "builders")]
+impl KnowledgeCaseField {
+    /// Returns a `KnowledgeCaseField` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = Some(name.into());
+        self
+    }
+}
 /// The descriptor of [`KnowledgeCaseField`].
 pub(crate) static KNOWLEDGE_CASE_FIELD_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -37592,6 +52727,20 @@ impl crate::descriptor::Described for KnowledgeCaseField {
 pub struct KnowledgeCaseFieldsSettings {
     #[serde(rename = "field", default)]
     pub field: Vec<KnowledgeCaseField>,
+}
+#[cfg(feature = "builders")]
+impl KnowledgeCaseFieldsSettings {
+    /// Returns a `KnowledgeCaseFieldsSettings` with every field absent or empty.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Adds to `field`.
+    #[must_use]
+    pub fn with_field(mut self, field: impl IntoIterator<Item = KnowledgeCaseField>) -> Self {
+        self.field.extend(field);
+        self
+    }
 }
 /// The descriptor of [`KnowledgeCaseFieldsSettings`].
 pub(crate) static KNOWLEDGE_CASE_FIELDS_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -37697,6 +52846,108 @@ pub struct KnowledgeCaseSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub use_profile_for_pdf_creation: Option<bool>,
+}
+#[cfg(feature = "builders")]
+impl KnowledgeCaseSettings {
+    /// Returns a `KnowledgeCaseSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `articlePDFCreationProfile`.
+    #[must_use]
+    pub fn with_article_pdf_creation_profile(
+        mut self,
+        article_pdf_creation_profile: impl Into<String>,
+    ) -> Self {
+        self.article_pdf_creation_profile = Some(article_pdf_creation_profile.into());
+        self
+    }
+    /// Sets `articlePublicSharingCommunities`.
+    #[must_use]
+    pub fn with_article_public_sharing_communities(
+        mut self,
+        article_public_sharing_communities: KnowledgeCommunitiesSettings,
+    ) -> Self {
+        self.article_public_sharing_communities = Some(article_public_sharing_communities);
+        self
+    }
+    /// Sets `articlePublicSharingSites`.
+    #[must_use]
+    pub fn with_article_public_sharing_sites(
+        mut self,
+        article_public_sharing_sites: KnowledgeSitesSettings,
+    ) -> Self {
+        self.article_public_sharing_sites = Some(article_public_sharing_sites);
+        self
+    }
+    /// Sets `articlePublicSharingSitesChatterAnswers`.
+    #[must_use]
+    pub fn with_article_public_sharing_sites_chatter_answers(
+        mut self,
+        article_public_sharing_sites_chatter_answers: KnowledgeSitesSettings,
+    ) -> Self {
+        self.article_public_sharing_sites_chatter_answers =
+            Some(article_public_sharing_sites_chatter_answers);
+        self
+    }
+    /// Sets `assignTo`.
+    #[must_use]
+    pub fn with_assign_to(mut self, assign_to: impl Into<String>) -> Self {
+        self.assign_to = Some(assign_to.into());
+        self
+    }
+    /// Sets `customizationClass`.
+    #[must_use]
+    pub fn with_customization_class(mut self, customization_class: impl Into<String>) -> Self {
+        self.customization_class = Some(customization_class.into());
+        self
+    }
+    /// Sets `defaultContributionArticleType`.
+    #[must_use]
+    pub fn with_default_contribution_article_type(
+        mut self,
+        default_contribution_article_type: impl Into<String>,
+    ) -> Self {
+        self.default_contribution_article_type = Some(default_contribution_article_type.into());
+        self
+    }
+    /// Sets `editor`.
+    #[must_use]
+    pub fn with_editor(mut self, editor: KnowledgeCaseEditor) -> Self {
+        self.editor = Some(editor);
+        self
+    }
+    /// Sets `enableArticleCreation`.
+    #[must_use]
+    pub fn with_enable_article_creation(mut self, enable_article_creation: bool) -> Self {
+        self.enable_article_creation = Some(enable_article_creation);
+        self
+    }
+    /// Sets `enableArticlePublicSharingSites`.
+    #[must_use]
+    pub fn with_enable_article_public_sharing_sites(
+        mut self,
+        enable_article_public_sharing_sites: bool,
+    ) -> Self {
+        self.enable_article_public_sharing_sites = Some(enable_article_public_sharing_sites);
+        self
+    }
+    /// Sets `enableCaseDataCategoryMapping`.
+    #[must_use]
+    pub fn with_enable_case_data_category_mapping(
+        mut self,
+        enable_case_data_category_mapping: bool,
+    ) -> Self {
+        self.enable_case_data_category_mapping = Some(enable_case_data_category_mapping);
+        self
+    }
+    /// Sets `useProfileForPDFCreation`.
+    #[must_use]
+    pub fn with_use_profile_for_pdf_creation(mut self, use_profile_for_pdf_creation: bool) -> Self {
+        self.use_profile_for_pdf_creation = Some(use_profile_for_pdf_creation);
+        self
+    }
 }
 /// The descriptor of [`KnowledgeCaseSettings`].
 pub(crate) static KNOWLEDGE_CASE_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -37855,6 +53106,23 @@ pub struct KnowledgeCommunitiesSettings {
     #[serde(rename = "community", default)]
     pub community: Vec<String>,
 }
+#[cfg(feature = "builders")]
+impl KnowledgeCommunitiesSettings {
+    /// Returns a `KnowledgeCommunitiesSettings` with every field absent or empty.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Adds to `community`.
+    #[must_use]
+    pub fn with_community(
+        mut self,
+        community: impl IntoIterator<Item = impl Into<String>>,
+    ) -> Self {
+        self.community.extend(community.into_iter().map(Into::into));
+        self
+    }
+}
 /// The descriptor of [`KnowledgeCommunitiesSettings`].
 pub(crate) static KNOWLEDGE_COMMUNITIES_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -37910,6 +53178,44 @@ pub struct KnowledgeGenerationSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub kc_with_prompt_builder_enabled: Option<bool>,
+}
+#[cfg(feature = "builders")]
+impl KnowledgeGenerationSettings {
+    /// Returns a `KnowledgeGenerationSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enableKSUsingHybridSearch`.
+    #[must_use]
+    pub fn with_enable_ks_using_hybrid_search(
+        mut self,
+        enable_ks_using_hybrid_search: bool,
+    ) -> Self {
+        self.enable_ks_using_hybrid_search = Some(enable_ks_using_hybrid_search);
+        self
+    }
+    /// Sets `enableKnowledgeGeneration`.
+    #[must_use]
+    pub fn with_enable_knowledge_generation(mut self, enable_knowledge_generation: bool) -> Self {
+        self.enable_knowledge_generation = Some(enable_knowledge_generation);
+        self
+    }
+    /// Sets `kcWithPromptBuilderEnabled`.
+    #[must_use]
+    pub fn with_kc_with_prompt_builder_enabled(
+        mut self,
+        kc_with_prompt_builder_enabled: bool,
+    ) -> Self {
+        self.kc_with_prompt_builder_enabled = Some(kc_with_prompt_builder_enabled);
+        self
+    }
 }
 /// The descriptor of [`KnowledgeGenerationSettings`].
 pub(crate) static KNOWLEDGE_GENERATION_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -38025,6 +53331,63 @@ pub struct KnowledgeLanguage {
     pub default_reviewer_type: Option<KnowledgeLanguageLookupValueType>,
     #[serde(rename = "name", default)]
     pub name: String,
+}
+#[cfg(feature = "builders")]
+impl KnowledgeLanguage {
+    /// Returns a `KnowledgeLanguage` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(name: impl Into<String>) -> Self {
+        Self {
+            active: None,
+            default_assignee: None,
+            default_assignee_type: None,
+            default_reviewer: None,
+            default_reviewer_type: None,
+            name: name.into(),
+        }
+    }
+    /// Sets `active`.
+    #[must_use]
+    pub fn with_active(mut self, active: bool) -> Self {
+        self.active = Some(active);
+        self
+    }
+    /// Sets `defaultAssignee`.
+    #[must_use]
+    pub fn with_default_assignee(mut self, default_assignee: impl Into<String>) -> Self {
+        self.default_assignee = Some(default_assignee.into());
+        self
+    }
+    /// Sets `defaultAssigneeType`.
+    #[must_use]
+    pub fn with_default_assignee_type(
+        mut self,
+        default_assignee_type: KnowledgeLanguageLookupValueType,
+    ) -> Self {
+        self.default_assignee_type = Some(default_assignee_type);
+        self
+    }
+    /// Sets `defaultReviewer`.
+    #[must_use]
+    pub fn with_default_reviewer(mut self, default_reviewer: impl Into<String>) -> Self {
+        self.default_reviewer = Some(default_reviewer.into());
+        self
+    }
+    /// Sets `defaultReviewerType`.
+    #[must_use]
+    pub fn with_default_reviewer_type(
+        mut self,
+        default_reviewer_type: KnowledgeLanguageLookupValueType,
+    ) -> Self {
+        self.default_reviewer_type = Some(default_reviewer_type);
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
 }
 /// The descriptor of [`KnowledgeLanguage`].
 pub(crate) static KNOWLEDGE_LANGUAGE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -38178,6 +53541,20 @@ impl crate::descriptor::Described for KnowledgeLanguageLookupValueType {
 pub struct KnowledgeLanguageSettings {
     #[serde(rename = "language", default)]
     pub language: Vec<KnowledgeLanguage>,
+}
+#[cfg(feature = "builders")]
+impl KnowledgeLanguageSettings {
+    /// Returns a `KnowledgeLanguageSettings` with every field absent or empty.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Adds to `language`.
+    #[must_use]
+    pub fn with_language(mut self, language: impl IntoIterator<Item = KnowledgeLanguage>) -> Self {
+        self.language.extend(language);
+        self
+    }
 }
 /// The descriptor of [`KnowledgeLanguageSettings`].
 pub(crate) static KNOWLEDGE_LANGUAGE_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -38373,6 +53750,211 @@ pub struct KnowledgeSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub translation_approval_enabled: Option<bool>,
+}
+#[cfg(feature = "builders")]
+impl KnowledgeSettings {
+    /// Returns a `KnowledgeSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `answers`.
+    #[must_use]
+    pub fn with_answers(mut self, answers: KnowledgeAnswerSettings) -> Self {
+        self.answers = Some(answers);
+        self
+    }
+    /// Sets `cases`.
+    #[must_use]
+    pub fn with_cases(mut self, cases: KnowledgeCaseSettings) -> Self {
+        self.cases = Some(cases);
+        self
+    }
+    /// Sets `defaultLanguage`.
+    #[must_use]
+    pub fn with_default_language(mut self, default_language: impl Into<String>) -> Self {
+        self.default_language = Some(default_language.into());
+        self
+    }
+    /// Sets `enableChatterQuestionKBDeflection`.
+    #[must_use]
+    pub fn with_enable_chatter_question_kb_deflection(
+        mut self,
+        enable_chatter_question_kb_deflection: bool,
+    ) -> Self {
+        self.enable_chatter_question_kb_deflection = Some(enable_chatter_question_kb_deflection);
+        self
+    }
+    /// Sets `enableCreateEditOnArticlesTab`.
+    #[must_use]
+    pub fn with_enable_create_edit_on_articles_tab(
+        mut self,
+        enable_create_edit_on_articles_tab: bool,
+    ) -> Self {
+        self.enable_create_edit_on_articles_tab = Some(enable_create_edit_on_articles_tab);
+        self
+    }
+    /// Sets `enableExternalMediaContent`.
+    #[must_use]
+    pub fn with_enable_external_media_content(
+        mut self,
+        enable_external_media_content: bool,
+    ) -> Self {
+        self.enable_external_media_content = Some(enable_external_media_content);
+        self
+    }
+    /// Sets `enableKbStandardSharing`.
+    #[must_use]
+    pub fn with_enable_kb_standard_sharing(mut self, enable_kb_standard_sharing: bool) -> Self {
+        self.enable_kb_standard_sharing = Some(enable_kb_standard_sharing);
+        self
+    }
+    /// Sets `enableKnowledge`.
+    #[must_use]
+    pub fn with_enable_knowledge(mut self, enable_knowledge: bool) -> Self {
+        self.enable_knowledge = Some(enable_knowledge);
+        self
+    }
+    /// Sets `enableKnowledgeAgentContribution`.
+    #[must_use]
+    pub fn with_enable_knowledge_agent_contribution(
+        mut self,
+        enable_knowledge_agent_contribution: bool,
+    ) -> Self {
+        self.enable_knowledge_agent_contribution = Some(enable_knowledge_agent_contribution);
+        self
+    }
+    /// Sets `enableKnowledgeAnswersPromotion`.
+    #[must_use]
+    pub fn with_enable_knowledge_answers_promotion(
+        mut self,
+        enable_knowledge_answers_promotion: bool,
+    ) -> Self {
+        self.enable_knowledge_answers_promotion = Some(enable_knowledge_answers_promotion);
+        self
+    }
+    /// Sets `enableKnowledgeArticleTextHighlights`.
+    #[must_use]
+    pub fn with_enable_knowledge_article_text_highlights(
+        mut self,
+        enable_knowledge_article_text_highlights: bool,
+    ) -> Self {
+        self.enable_knowledge_article_text_highlights =
+            Some(enable_knowledge_article_text_highlights);
+        self
+    }
+    /// Sets `enableKnowledgeCaseRL`.
+    #[must_use]
+    pub fn with_enable_knowledge_case_rl(mut self, enable_knowledge_case_rl: bool) -> Self {
+        self.enable_knowledge_case_rl = Some(enable_knowledge_case_rl);
+        self
+    }
+    /// Sets `enableKnowledgeKeywordAutoComplete`.
+    #[must_use]
+    pub fn with_enable_knowledge_keyword_auto_complete(
+        mut self,
+        enable_knowledge_keyword_auto_complete: bool,
+    ) -> Self {
+        self.enable_knowledge_keyword_auto_complete = Some(enable_knowledge_keyword_auto_complete);
+        self
+    }
+    /// Sets `enableKnowledgeTitleAutoComplete`.
+    #[must_use]
+    pub fn with_enable_knowledge_title_auto_complete(
+        mut self,
+        enable_knowledge_title_auto_complete: bool,
+    ) -> Self {
+        self.enable_knowledge_title_auto_complete = Some(enable_knowledge_title_auto_complete);
+        self
+    }
+    /// Sets `enableLightningKbAutoLoadRichTextField`.
+    #[must_use]
+    pub fn with_enable_lightning_kb_auto_load_rich_text_field(
+        mut self,
+        enable_lightning_kb_auto_load_rich_text_field: bool,
+    ) -> Self {
+        self.enable_lightning_kb_auto_load_rich_text_field =
+            Some(enable_lightning_kb_auto_load_rich_text_field);
+        self
+    }
+    /// Sets `enableLightningKnowledge`.
+    #[must_use]
+    pub fn with_enable_lightning_knowledge(mut self, enable_lightning_knowledge: bool) -> Self {
+        self.enable_lightning_knowledge = Some(enable_lightning_knowledge);
+        self
+    }
+    /// Sets `languages`.
+    #[must_use]
+    pub fn with_languages(mut self, languages: KnowledgeLanguageSettings) -> Self {
+        self.languages = Some(languages);
+        self
+    }
+    /// Sets `showArticleSummariesCustomerPortal`.
+    #[must_use]
+    pub fn with_show_article_summaries_customer_portal(
+        mut self,
+        show_article_summaries_customer_portal: bool,
+    ) -> Self {
+        self.show_article_summaries_customer_portal = Some(show_article_summaries_customer_portal);
+        self
+    }
+    /// Sets `showArticleSummariesInternalApp`.
+    #[must_use]
+    pub fn with_show_article_summaries_internal_app(
+        mut self,
+        show_article_summaries_internal_app: bool,
+    ) -> Self {
+        self.show_article_summaries_internal_app = Some(show_article_summaries_internal_app);
+        self
+    }
+    /// Sets `showArticleSummariesPartnerPortal`.
+    #[must_use]
+    pub fn with_show_article_summaries_partner_portal(
+        mut self,
+        show_article_summaries_partner_portal: bool,
+    ) -> Self {
+        self.show_article_summaries_partner_portal = Some(show_article_summaries_partner_portal);
+        self
+    }
+    /// Sets `showValidationStatusField`.
+    #[must_use]
+    pub fn with_show_validation_status_field(mut self, show_validation_status_field: bool) -> Self {
+        self.show_validation_status_field = Some(show_validation_status_field);
+        self
+    }
+    /// Sets `suggestedArticles`.
+    #[must_use]
+    pub fn with_suggested_articles(
+        mut self,
+        suggested_articles: KnowledgeSuggestedArticlesSettings,
+    ) -> Self {
+        self.suggested_articles = Some(suggested_articles);
+        self
+    }
+    /// Sets `votingEnabled`.
+    #[must_use]
+    pub fn with_voting_enabled(mut self, voting_enabled: bool) -> Self {
+        self.voting_enabled = Some(voting_enabled);
+        self
+    }
+    /// Sets `knwlAiTranslationEnabled`.
+    #[must_use]
+    pub fn with_knwl_ai_translation_enabled(mut self, knwl_ai_translation_enabled: bool) -> Self {
+        self.knwl_ai_translation_enabled = Some(knwl_ai_translation_enabled);
+        self
+    }
+    /// Sets `translationApprovalEnabled`.
+    #[must_use]
+    pub fn with_translation_approval_enabled(mut self, translation_approval_enabled: bool) -> Self {
+        self.translation_approval_enabled = Some(translation_approval_enabled);
+        self
+    }
 }
 /// The descriptor of [`KnowledgeSettings`].
 pub(crate) static KNOWLEDGE_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -38697,6 +54279,20 @@ pub struct KnowledgeSitesSettings {
     #[serde(rename = "site", default)]
     pub site: Vec<String>,
 }
+#[cfg(feature = "builders")]
+impl KnowledgeSitesSettings {
+    /// Returns a `KnowledgeSitesSettings` with every field absent or empty.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Adds to `site`.
+    #[must_use]
+    pub fn with_site(mut self, site: impl IntoIterator<Item = impl Into<String>>) -> Self {
+        self.site.extend(site.into_iter().map(Into::into));
+        self
+    }
+}
 /// The descriptor of [`KnowledgeSitesSettings`].
 pub(crate) static KNOWLEDGE_SITES_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -38751,6 +54347,47 @@ pub struct KnowledgeSuggestedArticlesSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub work_order_line_item_fields: Option<KnowledgeWorkOrderLineItemFieldsSettings>,
+}
+#[cfg(feature = "builders")]
+impl KnowledgeSuggestedArticlesSettings {
+    /// Returns a `KnowledgeSuggestedArticlesSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `caseFields`.
+    #[must_use]
+    pub fn with_case_fields(mut self, case_fields: KnowledgeCaseFieldsSettings) -> Self {
+        self.case_fields = Some(case_fields);
+        self
+    }
+    /// Sets `useSuggestedArticlesForCase`.
+    #[must_use]
+    pub fn with_use_suggested_articles_for_case(
+        mut self,
+        use_suggested_articles_for_case: bool,
+    ) -> Self {
+        self.use_suggested_articles_for_case = Some(use_suggested_articles_for_case);
+        self
+    }
+    /// Sets `workOrderFields`.
+    #[must_use]
+    pub fn with_work_order_fields(
+        mut self,
+        work_order_fields: KnowledgeWorkOrderFieldsSettings,
+    ) -> Self {
+        self.work_order_fields = Some(work_order_fields);
+        self
+    }
+    /// Sets `workOrderLineItemFields`.
+    #[must_use]
+    pub fn with_work_order_line_item_fields(
+        mut self,
+        work_order_line_item_fields: KnowledgeWorkOrderLineItemFieldsSettings,
+    ) -> Self {
+        self.work_order_line_item_fields = Some(work_order_line_item_fields);
+        self
+    }
 }
 /// The descriptor of [`KnowledgeSuggestedArticlesSettings`].
 pub(crate) static KNOWLEDGE_SUGGESTED_ARTICLES_SETTINGS_DESCRIPTOR:
@@ -38819,6 +54456,20 @@ pub struct KnowledgeWorkOrderField {
     #[serde(rename = "name", default, skip_serializing_if = "Option::is_none")]
     pub name: Option<String>,
 }
+#[cfg(feature = "builders")]
+impl KnowledgeWorkOrderField {
+    /// Returns a `KnowledgeWorkOrderField` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = Some(name.into());
+        self
+    }
+}
 /// The descriptor of [`KnowledgeWorkOrderField`].
 pub(crate) static KNOWLEDGE_WORK_ORDER_FIELD_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -38850,6 +54501,20 @@ impl crate::descriptor::Described for KnowledgeWorkOrderField {
 pub struct KnowledgeWorkOrderFieldsSettings {
     #[serde(rename = "field", default)]
     pub field: Vec<KnowledgeWorkOrderField>,
+}
+#[cfg(feature = "builders")]
+impl KnowledgeWorkOrderFieldsSettings {
+    /// Returns a `KnowledgeWorkOrderFieldsSettings` with every field absent or empty.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Adds to `field`.
+    #[must_use]
+    pub fn with_field(mut self, field: impl IntoIterator<Item = KnowledgeWorkOrderField>) -> Self {
+        self.field.extend(field);
+        self
+    }
 }
 /// The descriptor of [`KnowledgeWorkOrderFieldsSettings`].
 pub(crate) static KNOWLEDGE_WORK_ORDER_FIELDS_SETTINGS_DESCRIPTOR:
@@ -38885,6 +54550,20 @@ pub struct KnowledgeWorkOrderLineItemField {
     #[serde(rename = "name", default, skip_serializing_if = "Option::is_none")]
     pub name: Option<String>,
 }
+#[cfg(feature = "builders")]
+impl KnowledgeWorkOrderLineItemField {
+    /// Returns a `KnowledgeWorkOrderLineItemField` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = Some(name.into());
+        self
+    }
+}
 /// The descriptor of [`KnowledgeWorkOrderLineItemField`].
 pub(crate) static KNOWLEDGE_WORK_ORDER_LINE_ITEM_FIELD_DESCRIPTOR:
     crate::descriptor::TypeDescriptor = crate::descriptor::TypeDescriptor {
@@ -38916,6 +54595,23 @@ impl crate::descriptor::Described for KnowledgeWorkOrderLineItemField {
 pub struct KnowledgeWorkOrderLineItemFieldsSettings {
     #[serde(rename = "field", default)]
     pub field: Vec<KnowledgeWorkOrderLineItemField>,
+}
+#[cfg(feature = "builders")]
+impl KnowledgeWorkOrderLineItemFieldsSettings {
+    /// Returns a `KnowledgeWorkOrderLineItemFieldsSettings` with every field absent or empty.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Adds to `field`.
+    #[must_use]
+    pub fn with_field(
+        mut self,
+        field: impl IntoIterator<Item = KnowledgeWorkOrderLineItemField>,
+    ) -> Self {
+        self.field.extend(field);
+        self
+    }
 }
 /// The descriptor of [`KnowledgeWorkOrderLineItemFieldsSettings`].
 pub(crate) static KNOWLEDGE_WORK_ORDER_LINE_ITEM_FIELDS_SETTINGS_DESCRIPTOR:
@@ -39036,6 +54732,108 @@ pub struct LanguageSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub use_language_fallback: Option<bool>,
+}
+#[cfg(feature = "builders")]
+impl LanguageSettings {
+    /// Returns a `LanguageSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `displayedLanguages`.
+    #[must_use]
+    pub fn with_displayed_languages(mut self, displayed_languages: impl Into<String>) -> Self {
+        self.displayed_languages = Some(displayed_languages.into());
+        self
+    }
+    /// Sets `enableCanadaIcuFormat`.
+    #[must_use]
+    pub fn with_enable_canada_icu_format(mut self, enable_canada_icu_format: bool) -> Self {
+        self.enable_canada_icu_format = Some(enable_canada_icu_format);
+        self
+    }
+    /// Sets `enableDataTranslation`.
+    #[must_use]
+    pub fn with_enable_data_translation(mut self, enable_data_translation: bool) -> Self {
+        self.enable_data_translation = Some(enable_data_translation);
+        self
+    }
+    /// Sets `enableEndUserLanguages`.
+    #[must_use]
+    pub fn with_enable_end_user_languages(mut self, enable_end_user_languages: bool) -> Self {
+        self.enable_end_user_languages = Some(enable_end_user_languages);
+        self
+    }
+    /// Sets `enableICULocaleDateFormat`.
+    #[must_use]
+    pub fn with_enable_icu_locale_date_format(
+        mut self,
+        enable_icu_locale_date_format: bool,
+    ) -> Self {
+        self.enable_icu_locale_date_format = Some(enable_icu_locale_date_format);
+        self
+    }
+    /// Sets `enableLanguageExtensionPackage`.
+    #[must_use]
+    pub fn with_enable_language_extension_package(
+        mut self,
+        enable_language_extension_package: bool,
+    ) -> Self {
+        self.enable_language_extension_package = Some(enable_language_extension_package);
+        self
+    }
+    /// Sets `enableLocalNamesForStdObjects`.
+    #[must_use]
+    pub fn with_enable_local_names_for_std_objects(
+        mut self,
+        enable_local_names_for_std_objects: bool,
+    ) -> Self {
+        self.enable_local_names_for_std_objects = Some(enable_local_names_for_std_objects);
+        self
+    }
+    /// Sets `enableLocaleInsensitiveFiltering`.
+    #[must_use]
+    pub fn with_enable_locale_insensitive_filtering(
+        mut self,
+        enable_locale_insensitive_filtering: bool,
+    ) -> Self {
+        self.enable_locale_insensitive_filtering = Some(enable_locale_insensitive_filtering);
+        self
+    }
+    /// Sets `enablePlatformLanguages`.
+    #[must_use]
+    pub fn with_enable_platform_languages(mut self, enable_platform_languages: bool) -> Self {
+        self.enable_platform_languages = Some(enable_platform_languages);
+        self
+    }
+    /// Sets `enableTranslationWorkbench`.
+    #[must_use]
+    pub fn with_enable_translation_workbench(mut self, enable_translation_workbench: bool) -> Self {
+        self.enable_translation_workbench = Some(enable_translation_workbench);
+        self
+    }
+    /// Sets `enableTranslationWorkbenchConnectAPI`.
+    #[must_use]
+    pub fn with_enable_translation_workbench_connect_api(
+        mut self,
+        enable_translation_workbench_connect_api: bool,
+    ) -> Self {
+        self.enable_translation_workbench_connect_api =
+            Some(enable_translation_workbench_connect_api);
+        self
+    }
+    /// Sets `useLanguageFallback`.
+    #[must_use]
+    pub fn with_use_language_fallback(mut self, use_language_fallback: bool) -> Self {
+        self.use_language_fallback = Some(use_language_fallback);
+        self
+    }
 }
 /// The descriptor of [`LanguageSettings`].
 pub(crate) static LANGUAGE_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -39290,6 +55088,105 @@ pub struct LeadConfigSettings {
     )]
     pub should_send_notification_email_when_lead_owner_updates_via_apex_in_lex: Option<bool>,
 }
+#[cfg(feature = "builders")]
+impl LeadConfigSettings {
+    /// Returns a `LeadConfigSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `doesEnableLeadConvertDefaultSubjectBlankTaskCreation`.
+    #[must_use]
+    pub fn with_does_enable_lead_convert_default_subject_blank_task_creation(
+        mut self,
+        does_enable_lead_convert_default_subject_blank_task_creation: bool,
+    ) -> Self {
+        self.does_enable_lead_convert_default_subject_blank_task_creation =
+            Some(does_enable_lead_convert_default_subject_blank_task_creation);
+        self
+    }
+    /// Sets `doesHideOpportunityInConvertLeadWindow`.
+    #[must_use]
+    pub fn with_does_hide_opportunity_in_convert_lead_window(
+        mut self,
+        does_hide_opportunity_in_convert_lead_window: bool,
+    ) -> Self {
+        self.does_hide_opportunity_in_convert_lead_window =
+            Some(does_hide_opportunity_in_convert_lead_window);
+        self
+    }
+    /// Sets `doesPreserveLeadStatus`.
+    #[must_use]
+    pub fn with_does_preserve_lead_status(mut self, does_preserve_lead_status: bool) -> Self {
+        self.does_preserve_lead_status = Some(does_preserve_lead_status);
+        self
+    }
+    /// Sets `doesSelectNoOpportunityOnConvertLead`.
+    #[must_use]
+    pub fn with_does_select_no_opportunity_on_convert_lead(
+        mut self,
+        does_select_no_opportunity_on_convert_lead: bool,
+    ) -> Self {
+        self.does_select_no_opportunity_on_convert_lead =
+            Some(does_select_no_opportunity_on_convert_lead);
+        self
+    }
+    /// Sets `doesTrackHistory`.
+    #[must_use]
+    pub fn with_does_track_history(mut self, does_track_history: bool) -> Self {
+        self.does_track_history = Some(does_track_history);
+        self
+    }
+    /// Sets `enableConversionsOnMobile`.
+    #[must_use]
+    pub fn with_enable_conversions_on_mobile(mut self, enable_conversions_on_mobile: bool) -> Self {
+        self.enable_conversions_on_mobile = Some(enable_conversions_on_mobile);
+        self
+    }
+    /// Sets `enableOrgWideMergeAndDelete`.
+    #[must_use]
+    pub fn with_enable_org_wide_merge_and_delete(
+        mut self,
+        enable_org_wide_merge_and_delete: bool,
+    ) -> Self {
+        self.enable_org_wide_merge_and_delete = Some(enable_org_wide_merge_and_delete);
+        self
+    }
+    /// Sets `relateEmailsToContactOnConvert`.
+    #[must_use]
+    pub fn with_relate_emails_to_contact_on_convert(
+        mut self,
+        relate_emails_to_contact_on_convert: bool,
+    ) -> Self {
+        self.relate_emails_to_contact_on_convert = Some(relate_emails_to_contact_on_convert);
+        self
+    }
+    /// Sets `shouldLeadConvertRequireValidation`.
+    #[must_use]
+    pub fn with_should_lead_convert_require_validation(
+        mut self,
+        should_lead_convert_require_validation: bool,
+    ) -> Self {
+        self.should_lead_convert_require_validation = Some(should_lead_convert_require_validation);
+        self
+    }
+    /// Sets `shouldSendNotificationEmailWhenLeadOwnerUpdatesViaApexInLEX`.
+    #[must_use]
+    pub fn with_should_send_notification_email_when_lead_owner_updates_via_apex_in_lex(
+        mut self,
+        should_send_notification_email_when_lead_owner_updates_via_apex_in_lex: bool,
+    ) -> Self {
+        self.should_send_notification_email_when_lead_owner_updates_via_apex_in_lex =
+            Some(should_send_notification_email_when_lead_owner_updates_via_apex_in_lex);
+        self
+    }
+}
 /// The descriptor of [`LeadConfigSettings`].
 pub(crate) static LEAD_CONFIG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -39467,6 +55364,44 @@ pub struct LeadConvertSettings {
     )]
     pub opportunity_creation_options: Option<VisibleOrRequired>,
 }
+#[cfg(feature = "builders")]
+impl LeadConvertSettings {
+    /// Returns a `LeadConvertSettings` with every field absent or empty.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `allowOwnerChange`.
+    #[must_use]
+    pub fn with_allow_owner_change(mut self, allow_owner_change: bool) -> Self {
+        self.allow_owner_change = Some(allow_owner_change);
+        self
+    }
+    /// Adds to `objectMapping`.
+    #[must_use]
+    pub fn with_object_mapping(
+        mut self,
+        object_mapping: impl IntoIterator<Item = crate::common::ObjectMapping>,
+    ) -> Self {
+        self.object_mapping.extend(object_mapping);
+        self
+    }
+    /// Sets `opportunityCreationOptions`.
+    #[must_use]
+    pub fn with_opportunity_creation_options(
+        mut self,
+        opportunity_creation_options: VisibleOrRequired,
+    ) -> Self {
+        self.opportunity_creation_options = Some(opportunity_creation_options);
+        self
+    }
+}
 /// The descriptor of [`LeadConvertSettings`].
 pub(crate) static LEAD_CONVERT_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -39553,6 +55488,26 @@ pub struct LeadScoreSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_lead_score: Option<bool>,
+}
+#[cfg(feature = "builders")]
+impl LeadScoreSettings {
+    /// Returns a `LeadScoreSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enableLeadScore`.
+    #[must_use]
+    pub fn with_enable_lead_score(mut self, enable_lead_score: bool) -> Self {
+        self.enable_lead_score = Some(enable_lead_score);
+        self
+    }
 }
 /// The descriptor of [`LeadScoreSettings`].
 pub(crate) static LEAD_SCORE_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -39957,6 +55912,404 @@ pub struct LightningExperienceSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub is_lex_extension_off: Option<bool>,
+}
+#[cfg(feature = "builders")]
+impl LightningExperienceSettings {
+    /// Returns a `LightningExperienceSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `activeThemeName`.
+    #[must_use]
+    pub fn with_active_theme_name(mut self, active_theme_name: impl Into<String>) -> Self {
+        self.active_theme_name = Some(active_theme_name.into());
+        self
+    }
+    /// Sets `enableAccessCheckCrucPref`.
+    #[must_use]
+    pub fn with_enable_access_check_cruc_pref(
+        mut self,
+        enable_access_check_cruc_pref: bool,
+    ) -> Self {
+        self.enable_access_check_cruc_pref = Some(enable_access_check_cruc_pref);
+        self
+    }
+    /// Sets `enableApiUserLtngOutAccessPref`.
+    #[must_use]
+    pub fn with_enable_api_user_ltng_out_access_pref(
+        mut self,
+        enable_api_user_ltng_out_access_pref: bool,
+    ) -> Self {
+        self.enable_api_user_ltng_out_access_pref = Some(enable_api_user_ltng_out_access_pref);
+        self
+    }
+    /// Sets `enableAuraBoxcarReductionPref`.
+    #[must_use]
+    pub fn with_enable_aura_boxcar_reduction_pref(
+        mut self,
+        enable_aura_boxcar_reduction_pref: bool,
+    ) -> Self {
+        self.enable_aura_boxcar_reduction_pref = Some(enable_aura_boxcar_reduction_pref);
+        self
+    }
+    /// Sets `enableAuraCDNPref`.
+    #[must_use]
+    pub fn with_enable_aura_cdn_pref(mut self, enable_aura_cdn_pref: bool) -> Self {
+        self.enable_aura_cdn_pref = Some(enable_aura_cdn_pref);
+        self
+    }
+    /// Sets `enableDeferRenderingWorkspacePage`.
+    #[must_use]
+    pub fn with_enable_defer_rendering_workspace_page(
+        mut self,
+        enable_defer_rendering_workspace_page: bool,
+    ) -> Self {
+        self.enable_defer_rendering_workspace_page = Some(enable_defer_rendering_workspace_page);
+        self
+    }
+    /// Sets `enableErrorExperienceEnabled`.
+    #[must_use]
+    pub fn with_enable_error_experience_enabled(
+        mut self,
+        enable_error_experience_enabled: bool,
+    ) -> Self {
+        self.enable_error_experience_enabled = Some(enable_error_experience_enabled);
+        self
+    }
+    /// Sets `enableFeedbackInMobile`.
+    #[must_use]
+    pub fn with_enable_feedback_in_mobile(mut self, enable_feedback_in_mobile: bool) -> Self {
+        self.enable_feedback_in_mobile = Some(enable_feedback_in_mobile);
+        self
+    }
+    /// Sets `enableGoogleSheetsForSfdcEnabled`.
+    #[must_use]
+    pub fn with_enable_google_sheets_for_sfdc_enabled(
+        mut self,
+        enable_google_sheets_for_sfdc_enabled: bool,
+    ) -> Self {
+        self.enable_google_sheets_for_sfdc_enabled = Some(enable_google_sheets_for_sfdc_enabled);
+        self
+    }
+    /// Sets `enableHideOpenInQuip`.
+    #[must_use]
+    pub fn with_enable_hide_open_in_quip(mut self, enable_hide_open_in_quip: bool) -> Self {
+        self.enable_hide_open_in_quip = Some(enable_hide_open_in_quip);
+        self
+    }
+    /// Sets `enableIE11DeprecationMsgHidden`.
+    #[must_use]
+    pub fn with_enable_ie_11_deprecation_msg_hidden(
+        mut self,
+        enable_ie_11_deprecation_msg_hidden: bool,
+    ) -> Self {
+        self.enable_ie_11_deprecation_msg_hidden = Some(enable_ie_11_deprecation_msg_hidden);
+        self
+    }
+    /// Sets `enableIE11LEXCrucPref`.
+    #[must_use]
+    pub fn with_enable_ie_11_lex_cruc_pref(mut self, enable_ie_11_lex_cruc_pref: bool) -> Self {
+        self.enable_ie_11_lex_cruc_pref = Some(enable_ie_11_lex_cruc_pref);
+        self
+    }
+    /// Sets `enableInAppLearning`.
+    #[must_use]
+    pub fn with_enable_in_app_learning(mut self, enable_in_app_learning: bool) -> Self {
+        self.enable_in_app_learning = Some(enable_in_app_learning);
+        self
+    }
+    /// Sets `enableInAppTooltips`.
+    #[must_use]
+    pub fn with_enable_in_app_tooltips(mut self, enable_in_app_tooltips: bool) -> Self {
+        self.enable_in_app_tooltips = Some(enable_in_app_tooltips);
+        self
+    }
+    /// Sets `enableLEXExtensionComponentCustomization`.
+    #[must_use]
+    pub fn with_enable_lex_extension_component_customization(
+        mut self,
+        enable_lex_extension_component_customization: bool,
+    ) -> Self {
+        self.enable_lex_extension_component_customization =
+            Some(enable_lex_extension_component_customization);
+        self
+    }
+    /// Sets `enableLEXExtensionDarkMode`.
+    #[must_use]
+    pub fn with_enable_lex_extension_dark_mode(
+        mut self,
+        enable_lex_extension_dark_mode: bool,
+    ) -> Self {
+        self.enable_lex_extension_dark_mode = Some(enable_lex_extension_dark_mode);
+        self
+    }
+    /// Sets `enableLEXExtensionInlineEditModifier`.
+    #[must_use]
+    pub fn with_enable_lex_extension_inline_edit_modifier(
+        mut self,
+        enable_lex_extension_inline_edit_modifier: bool,
+    ) -> Self {
+        self.enable_lex_extension_inline_edit_modifier =
+            Some(enable_lex_extension_inline_edit_modifier);
+        self
+    }
+    /// Sets `enableLEXExtensionLinkGrabber`.
+    #[must_use]
+    pub fn with_enable_lex_extension_link_grabber(
+        mut self,
+        enable_lex_extension_link_grabber: bool,
+    ) -> Self {
+        self.enable_lex_extension_link_grabber = Some(enable_lex_extension_link_grabber);
+        self
+    }
+    /// Sets `enableLEXExtensionRelatedLists`.
+    #[must_use]
+    pub fn with_enable_lex_extension_related_lists(
+        mut self,
+        enable_lex_extension_related_lists: bool,
+    ) -> Self {
+        self.enable_lex_extension_related_lists = Some(enable_lex_extension_related_lists);
+        self
+    }
+    /// Sets `enableLEXExtensionRequiredFields`.
+    #[must_use]
+    pub fn with_enable_lex_extension_required_fields(
+        mut self,
+        enable_lex_extension_required_fields: bool,
+    ) -> Self {
+        self.enable_lex_extension_required_fields = Some(enable_lex_extension_required_fields);
+        self
+    }
+    /// Sets `enableLEXExtensionTrailhead`.
+    #[must_use]
+    pub fn with_enable_lex_extension_trailhead(
+        mut self,
+        enable_lex_extension_trailhead: bool,
+    ) -> Self {
+        self.enable_lex_extension_trailhead = Some(enable_lex_extension_trailhead);
+        self
+    }
+    /// Sets `enableLEXOnIpadEnabled`.
+    #[must_use]
+    pub fn with_enable_lex_on_ipad_enabled(mut self, enable_lex_on_ipad_enabled: bool) -> Self {
+        self.enable_lex_on_ipad_enabled = Some(enable_lex_on_ipad_enabled);
+        self
+    }
+    /// Sets `enableLexEndUsersNoSwitching`.
+    #[must_use]
+    pub fn with_enable_lex_end_users_no_switching(
+        mut self,
+        enable_lex_end_users_no_switching: bool,
+    ) -> Self {
+        self.enable_lex_end_users_no_switching = Some(enable_lex_end_users_no_switching);
+        self
+    }
+    /// Sets `enableLightningCdnAllAppsPref`.
+    #[must_use]
+    pub fn with_enable_lightning_cdn_all_apps_pref(
+        mut self,
+        enable_lightning_cdn_all_apps_pref: bool,
+    ) -> Self {
+        self.enable_lightning_cdn_all_apps_pref = Some(enable_lightning_cdn_all_apps_pref);
+        self
+    }
+    /// Sets `enableLightningDomainSidCHIPS`.
+    #[must_use]
+    pub fn with_enable_lightning_domain_sid_chips(
+        mut self,
+        enable_lightning_domain_sid_chips: bool,
+    ) -> Self {
+        self.enable_lightning_domain_sid_chips = Some(enable_lightning_domain_sid_chips);
+        self
+    }
+    /// Sets `enableLightningPreviewPref`.
+    #[must_use]
+    pub fn with_enable_lightning_preview_pref(
+        mut self,
+        enable_lightning_preview_pref: bool,
+    ) -> Self {
+        self.enable_lightning_preview_pref = Some(enable_lightning_preview_pref);
+        self
+    }
+    /// Sets `enableNavPersonalizationOptOut`.
+    #[must_use]
+    pub fn with_enable_nav_personalization_opt_out(
+        mut self,
+        enable_nav_personalization_opt_out: bool,
+    ) -> Self {
+        self.enable_nav_personalization_opt_out = Some(enable_nav_personalization_opt_out);
+        self
+    }
+    /// Sets `enableNoBackgroundNavigations`.
+    #[must_use]
+    pub fn with_enable_no_background_navigations(
+        mut self,
+        enable_no_background_navigations: bool,
+    ) -> Self {
+        self.enable_no_background_navigations = Some(enable_no_background_navigations);
+        self
+    }
+    /// Sets `enableQuip`.
+    #[must_use]
+    pub fn with_enable_quip(mut self, enable_quip: bool) -> Self {
+        self.enable_quip = Some(enable_quip);
+        self
+    }
+    /// Sets `enableRemoveThemeBrandBanner`.
+    #[must_use]
+    pub fn with_enable_remove_theme_brand_banner(
+        mut self,
+        enable_remove_theme_brand_banner: bool,
+    ) -> Self {
+        self.enable_remove_theme_brand_banner = Some(enable_remove_theme_brand_banner);
+        self
+    }
+    /// Sets `enableS1BannerPref`.
+    #[must_use]
+    pub fn with_enable_s_1_banner_pref(mut self, enable_s_1_banner_pref: bool) -> Self {
+        self.enable_s_1_banner_pref = Some(enable_s_1_banner_pref);
+        self
+    }
+    /// Sets `enableS1BrowserEnabled`.
+    #[must_use]
+    pub fn with_enable_s_1_browser_enabled(mut self, enable_s_1_browser_enabled: bool) -> Self {
+        self.enable_s_1_browser_enabled = Some(enable_s_1_browser_enabled);
+        self
+    }
+    /// Sets `enableS1DesktopEnabled`.
+    #[must_use]
+    pub fn with_enable_s_1_desktop_enabled(mut self, enable_s_1_desktop_enabled: bool) -> Self {
+        self.enable_s_1_desktop_enabled = Some(enable_s_1_desktop_enabled);
+        self
+    }
+    /// Sets `enableS1UiLoggingEnabled`.
+    #[must_use]
+    pub fn with_enable_s_1_ui_logging_enabled(
+        mut self,
+        enable_s_1_ui_logging_enabled: bool,
+    ) -> Self {
+        self.enable_s_1_ui_logging_enabled = Some(enable_s_1_ui_logging_enabled);
+        self
+    }
+    /// Sets `enableSalesforceNext`.
+    #[must_use]
+    pub fn with_enable_salesforce_next(mut self, enable_salesforce_next: bool) -> Self {
+        self.enable_salesforce_next = Some(enable_salesforce_next);
+        self
+    }
+    /// Sets `enableSidToken3rdPartyAuraApp`.
+    #[must_use]
+    pub fn with_enable_sid_token_3_rd_party_aura_app(
+        mut self,
+        enable_sid_token_3_rd_party_aura_app: bool,
+    ) -> Self {
+        self.enable_sid_token_3_rd_party_aura_app = Some(enable_sid_token_3_rd_party_aura_app);
+        self
+    }
+    /// Sets `enableSkypeChatEnabled`.
+    #[must_use]
+    pub fn with_enable_skype_chat_enabled(mut self, enable_skype_chat_enabled: bool) -> Self {
+        self.enable_skype_chat_enabled = Some(enable_skype_chat_enabled);
+        self
+    }
+    /// Sets `enableSparkAllUsers`.
+    #[must_use]
+    pub fn with_enable_spark_all_users(mut self, enable_spark_all_users: bool) -> Self {
+        self.enable_spark_all_users = Some(enable_spark_all_users);
+        self
+    }
+    /// Sets `enableSparkConversationEnabled`.
+    #[must_use]
+    pub fn with_enable_spark_conversation_enabled(
+        mut self,
+        enable_spark_conversation_enabled: bool,
+    ) -> Self {
+        self.enable_spark_conversation_enabled = Some(enable_spark_conversation_enabled);
+        self
+    }
+    /// Sets `enableStackedModalManagerEnabled`.
+    #[must_use]
+    pub fn with_enable_stacked_modal_manager_enabled(
+        mut self,
+        enable_stacked_modal_manager_enabled: bool,
+    ) -> Self {
+        self.enable_stacked_modal_manager_enabled = Some(enable_stacked_modal_manager_enabled);
+        self
+    }
+    /// Sets `enableTryLightningOptOut`.
+    #[must_use]
+    pub fn with_enable_try_lightning_opt_out(mut self, enable_try_lightning_opt_out: bool) -> Self {
+        self.enable_try_lightning_opt_out = Some(enable_try_lightning_opt_out);
+        self
+    }
+    /// Sets `enableUseS1AlohaDesktop`.
+    #[must_use]
+    pub fn with_enable_use_s_1_aloha_desktop(mut self, enable_use_s_1_aloha_desktop: bool) -> Self {
+        self.enable_use_s_1_aloha_desktop = Some(enable_use_s_1_aloha_desktop);
+        self
+    }
+    /// Sets `enableUsersAreLightningOnly`.
+    #[must_use]
+    pub fn with_enable_users_are_lightning_only(
+        mut self,
+        enable_users_are_lightning_only: bool,
+    ) -> Self {
+        self.enable_users_are_lightning_only = Some(enable_users_are_lightning_only);
+        self
+    }
+    /// Sets `enableWebExEnabled`.
+    #[must_use]
+    pub fn with_enable_web_ex_enabled(mut self, enable_web_ex_enabled: bool) -> Self {
+        self.enable_web_ex_enabled = Some(enable_web_ex_enabled);
+        self
+    }
+    /// Sets `enableWebexAllUsers`.
+    #[must_use]
+    pub fn with_enable_webex_all_users(mut self, enable_webex_all_users: bool) -> Self {
+        self.enable_webex_all_users = Some(enable_webex_all_users);
+        self
+    }
+    /// Sets `isLEXExtensionComponentCustomizationOff`.
+    #[must_use]
+    pub fn with_is_lex_extension_component_customization_off(
+        mut self,
+        is_lex_extension_component_customization_off: bool,
+    ) -> Self {
+        self.is_lex_extension_component_customization_off =
+            Some(is_lex_extension_component_customization_off);
+        self
+    }
+    /// Sets `isLEXExtensionDarkModeOff`.
+    #[must_use]
+    pub fn with_is_lex_extension_dark_mode_off(
+        mut self,
+        is_lex_extension_dark_mode_off: bool,
+    ) -> Self {
+        self.is_lex_extension_dark_mode_off = Some(is_lex_extension_dark_mode_off);
+        self
+    }
+    /// Sets `isLEXExtensionLinkGrabberOff`.
+    #[must_use]
+    pub fn with_is_lex_extension_link_grabber_off(
+        mut self,
+        is_lex_extension_link_grabber_off: bool,
+    ) -> Self {
+        self.is_lex_extension_link_grabber_off = Some(is_lex_extension_link_grabber_off);
+        self
+    }
+    /// Sets `isLEXExtensionOff`.
+    #[must_use]
+    pub fn with_is_lex_extension_off(mut self, is_lex_extension_off: bool) -> Self {
+        self.is_lex_extension_off = Some(is_lex_extension_off);
+        self
+    }
 }
 /// The descriptor of [`LightningExperienceSettings`].
 pub(crate) static LIGHTNING_EXPERIENCE_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -40570,6 +56923,41 @@ pub struct LiveAgentSettings {
     )]
     pub enable_quick_text_enabled: Option<bool>,
 }
+#[cfg(feature = "builders")]
+impl LiveAgentSettings {
+    /// Returns a `LiveAgentSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enableChatFindOrCreateEnable`.
+    #[must_use]
+    pub fn with_enable_chat_find_or_create_enable(
+        mut self,
+        enable_chat_find_or_create_enable: bool,
+    ) -> Self {
+        self.enable_chat_find_or_create_enable = Some(enable_chat_find_or_create_enable);
+        self
+    }
+    /// Sets `enableLiveAgent`.
+    #[must_use]
+    pub fn with_enable_live_agent(mut self, enable_live_agent: bool) -> Self {
+        self.enable_live_agent = Some(enable_live_agent);
+        self
+    }
+    /// Sets `enableQuickTextEnabled`.
+    #[must_use]
+    pub fn with_enable_quick_text_enabled(mut self, enable_quick_text_enabled: bool) -> Self {
+        self.enable_quick_text_enabled = Some(enable_quick_text_enabled);
+        self
+    }
+}
 /// The descriptor of [`LiveAgentSettings`].
 pub(crate) static LIVE_AGENT_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -40750,6 +57138,47 @@ pub struct MCETransformationsSettings {
     )]
     pub enable_mcet_trigger_journey: Option<bool>,
 }
+#[cfg(feature = "builders")]
+impl MCETransformationsSettings {
+    /// Returns a `MCETransformationsSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enableMceTransformations`.
+    #[must_use]
+    pub fn with_enable_mce_transformations(mut self, enable_mce_transformations: bool) -> Self {
+        self.enable_mce_transformations = Some(enable_mce_transformations);
+        self
+    }
+    /// Sets `enableMcetContactKeyOverride`.
+    #[must_use]
+    pub fn with_enable_mcet_contact_key_override(
+        mut self,
+        enable_mcet_contact_key_override: bool,
+    ) -> Self {
+        self.enable_mcet_contact_key_override = Some(enable_mcet_contact_key_override);
+        self
+    }
+    /// Sets `enableMcetSendToEmail`.
+    #[must_use]
+    pub fn with_enable_mcet_send_to_email(mut self, enable_mcet_send_to_email: bool) -> Self {
+        self.enable_mcet_send_to_email = Some(enable_mcet_send_to_email);
+        self
+    }
+    /// Sets `enableMcetTriggerJourney`.
+    #[must_use]
+    pub fn with_enable_mcet_trigger_journey(mut self, enable_mcet_trigger_journey: bool) -> Self {
+        self.enable_mcet_trigger_journey = Some(enable_mcet_trigger_journey);
+        self
+    }
+}
 /// The descriptor of [`MCETransformationsSettings`].
 pub(crate) static MCE_TRANSFORMATIONS_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -40867,6 +57296,38 @@ pub struct MacroSettings {
     )]
     pub macros_in_folders: Option<bool>,
 }
+#[cfg(feature = "builders")]
+impl MacroSettings {
+    /// Returns a `MacroSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `contextualMacroFiltering`.
+    #[must_use]
+    pub fn with_contextual_macro_filtering(mut self, contextual_macro_filtering: bool) -> Self {
+        self.contextual_macro_filtering = Some(contextual_macro_filtering);
+        self
+    }
+    /// Sets `enableAdvancedSearch`.
+    #[must_use]
+    pub fn with_enable_advanced_search(mut self, enable_advanced_search: bool) -> Self {
+        self.enable_advanced_search = Some(enable_advanced_search);
+        self
+    }
+    /// Sets `macrosInFolders`.
+    #[must_use]
+    pub fn with_macros_in_folders(mut self, macros_in_folders: bool) -> Self {
+        self.macros_in_folders = Some(macros_in_folders);
+        self
+    }
+}
 /// The descriptor of [`MacroSettings`].
 pub(crate) static MACRO_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -40965,6 +57426,36 @@ pub struct MailMergeSettings {
     )]
     pub save_mail_merge_docs_as_salesforce_docs: Option<bool>,
 }
+#[cfg(feature = "builders")]
+impl MailMergeSettings {
+    /// Returns a `MailMergeSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enableExtendedMailMerge`.
+    #[must_use]
+    pub fn with_enable_extended_mail_merge(mut self, enable_extended_mail_merge: bool) -> Self {
+        self.enable_extended_mail_merge = Some(enable_extended_mail_merge);
+        self
+    }
+    /// Sets `saveMailMergeDocsAsSalesforceDocs`.
+    #[must_use]
+    pub fn with_save_mail_merge_docs_as_salesforce_docs(
+        mut self,
+        save_mail_merge_docs_as_salesforce_docs: bool,
+    ) -> Self {
+        self.save_mail_merge_docs_as_salesforce_docs =
+            Some(save_mail_merge_docs_as_salesforce_docs);
+        self
+    }
+}
 /// The descriptor of [`MailMergeSettings`].
 pub(crate) static MAIL_MERGE_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -41051,6 +57542,32 @@ pub struct MapsAndLocationSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_maps_and_location: Option<bool>,
+}
+#[cfg(feature = "builders")]
+impl MapsAndLocationSettings {
+    /// Returns a `MapsAndLocationSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enableAddressAutoComplete`.
+    #[must_use]
+    pub fn with_enable_address_auto_complete(mut self, enable_address_auto_complete: bool) -> Self {
+        self.enable_address_auto_complete = Some(enable_address_auto_complete);
+        self
+    }
+    /// Sets `enableMapsAndLocation`.
+    #[must_use]
+    pub fn with_enable_maps_and_location(mut self, enable_maps_and_location: bool) -> Self {
+        self.enable_maps_and_location = Some(enable_maps_and_location);
+        self
+    }
 }
 /// The descriptor of [`MapsAndLocationSettings`].
 pub(crate) static MAPS_AND_LOCATION_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -41215,6 +57732,41 @@ pub struct MeetingsSettings {
     )]
     pub enable_zoom_video_conference: Option<bool>,
 }
+#[cfg(feature = "builders")]
+impl MeetingsSettings {
+    /// Returns a `MeetingsSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enableSalesforceMeetings`.
+    #[must_use]
+    pub fn with_enable_salesforce_meetings(mut self, enable_salesforce_meetings: bool) -> Self {
+        self.enable_salesforce_meetings = Some(enable_salesforce_meetings);
+        self
+    }
+    /// Sets `enableSalesforceMeetingsSyncCheck`.
+    #[must_use]
+    pub fn with_enable_salesforce_meetings_sync_check(
+        mut self,
+        enable_salesforce_meetings_sync_check: bool,
+    ) -> Self {
+        self.enable_salesforce_meetings_sync_check = Some(enable_salesforce_meetings_sync_check);
+        self
+    }
+    /// Sets `enableZoomVideoConference`.
+    #[must_use]
+    pub fn with_enable_zoom_video_conference(mut self, enable_zoom_video_conference: bool) -> Self {
+        self.enable_zoom_video_conference = Some(enable_zoom_video_conference);
+        self
+    }
+}
 /// The descriptor of [`MeetingsSettings`].
 pub(crate) static MEETINGS_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -41303,6 +57855,26 @@ pub struct MissionforceLogisticsSettings {
     )]
     pub scrm_enabled: Option<bool>,
 }
+#[cfg(feature = "builders")]
+impl MissionforceLogisticsSettings {
+    /// Returns a `MissionforceLogisticsSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `scrmEnabled`.
+    #[must_use]
+    pub fn with_scrm_enabled(mut self, scrm_enabled: bool) -> Self {
+        self.scrm_enabled = Some(scrm_enabled);
+        self
+    }
+}
 /// The descriptor of [`MissionforceLogisticsSettings`].
 pub(crate) static MISSIONFORCE_LOGISTICS_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -41373,6 +57945,29 @@ pub struct MissionforceSettings {
     )]
     pub missionforce_policy_engine_enabled: Option<bool>,
 }
+#[cfg(feature = "builders")]
+impl MissionforceSettings {
+    /// Returns a `MissionforceSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `missionforcePolicyEngineEnabled`.
+    #[must_use]
+    pub fn with_missionforce_policy_engine_enabled(
+        mut self,
+        missionforce_policy_engine_enabled: bool,
+    ) -> Self {
+        self.missionforce_policy_engine_enabled = Some(missionforce_policy_engine_enabled);
+        self
+    }
+}
 /// The descriptor of [`MissionforceSettings`].
 pub(crate) static MISSIONFORCE_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -41442,6 +58037,26 @@ pub struct MktPlanningOpsSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub marketing_ops_enabled: Option<bool>,
+}
+#[cfg(feature = "builders")]
+impl MktPlanningOpsSettings {
+    /// Returns a `MktPlanningOpsSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `marketingOpsEnabled`.
+    #[must_use]
+    pub fn with_marketing_ops_enabled(mut self, marketing_ops_enabled: bool) -> Self {
+        self.marketing_ops_enabled = Some(marketing_ops_enabled);
+        self
+    }
 }
 /// The descriptor of [`MktPlanningOpsSettings`].
 pub(crate) static MKT_PLANNING_OPS_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -41602,6 +58217,131 @@ pub struct MobileSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_user_customization_mh: Option<bool>,
+}
+#[cfg(feature = "builders")]
+impl MobileSettings {
+    /// Returns a `MobileSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `dashboardMobile`.
+    #[must_use]
+    pub fn with_dashboard_mobile(mut self, dashboard_mobile: DashboardMobileSettings) -> Self {
+        self.dashboard_mobile = Some(dashboard_mobile);
+        self
+    }
+    /// Sets `enableConfigureMobileHome`.
+    #[must_use]
+    pub fn with_enable_configure_mobile_home(mut self, enable_configure_mobile_home: bool) -> Self {
+        self.enable_configure_mobile_home = Some(enable_configure_mobile_home);
+        self
+    }
+    /// Sets `enableDRLOnMobile`.
+    #[must_use]
+    pub fn with_enable_drl_on_mobile(mut self, enable_drl_on_mobile: bool) -> Self {
+        self.enable_drl_on_mobile = Some(enable_drl_on_mobile);
+        self
+    }
+    /// Sets `enableEnhancedContactsOnMobile`.
+    #[must_use]
+    pub fn with_enable_enhanced_contacts_on_mobile(
+        mut self,
+        enable_enhanced_contacts_on_mobile: bool,
+    ) -> Self {
+        self.enable_enhanced_contacts_on_mobile = Some(enable_enhanced_contacts_on_mobile);
+        self
+    }
+    /// Sets `enableEnhancedReportsOnMobile`.
+    #[must_use]
+    pub fn with_enable_enhanced_reports_on_mobile(
+        mut self,
+        enable_enhanced_reports_on_mobile: bool,
+    ) -> Self {
+        self.enable_enhanced_reports_on_mobile = Some(enable_enhanced_reports_on_mobile);
+        self
+    }
+    /// Sets `enableEnhancedSalesMobileBuilder`.
+    #[must_use]
+    pub fn with_enable_enhanced_sales_mobile_builder(
+        mut self,
+        enable_enhanced_sales_mobile_builder: bool,
+    ) -> Self {
+        self.enable_enhanced_sales_mobile_builder = Some(enable_enhanced_sales_mobile_builder);
+        self
+    }
+    /// Sets `enableEnhancedSalesMobileExp`.
+    #[must_use]
+    pub fn with_enable_enhanced_sales_mobile_exp(
+        mut self,
+        enable_enhanced_sales_mobile_exp: bool,
+    ) -> Self {
+        self.enable_enhanced_sales_mobile_exp = Some(enable_enhanced_sales_mobile_exp);
+        self
+    }
+    /// Sets `enableImportContactFromDevice`.
+    #[must_use]
+    pub fn with_enable_import_contact_from_device(
+        mut self,
+        enable_import_contact_from_device: bool,
+    ) -> Self {
+        self.enable_import_contact_from_device = Some(enable_import_contact_from_device);
+        self
+    }
+    /// Sets `enableLandscapeSupportOnPhone`.
+    #[must_use]
+    pub fn with_enable_landscape_support_on_phone(
+        mut self,
+        enable_landscape_support_on_phone: bool,
+    ) -> Self {
+        self.enable_landscape_support_on_phone = Some(enable_landscape_support_on_phone);
+        self
+    }
+    /// Sets `enableOfflineDraftsEnabled`.
+    #[must_use]
+    pub fn with_enable_offline_drafts_enabled(
+        mut self,
+        enable_offline_drafts_enabled: bool,
+    ) -> Self {
+        self.enable_offline_drafts_enabled = Some(enable_offline_drafts_enabled);
+        self
+    }
+    /// Sets `enablePopulateNameManuallyInToday`.
+    #[must_use]
+    pub fn with_enable_populate_name_manually_in_today(
+        mut self,
+        enable_populate_name_manually_in_today: bool,
+    ) -> Self {
+        self.enable_populate_name_manually_in_today = Some(enable_populate_name_manually_in_today);
+        self
+    }
+    /// Sets `enableS1EncryptedStoragePref2`.
+    #[must_use]
+    pub fn with_enable_s_1_encrypted_storage_pref_2(
+        mut self,
+        enable_s_1_encrypted_storage_pref_2: bool,
+    ) -> Self {
+        self.enable_s_1_encrypted_storage_pref_2 = Some(enable_s_1_encrypted_storage_pref_2);
+        self
+    }
+    /// Sets `enableS1OfflinePref`.
+    #[must_use]
+    pub fn with_enable_s_1_offline_pref(mut self, enable_s_1_offline_pref: bool) -> Self {
+        self.enable_s_1_offline_pref = Some(enable_s_1_offline_pref);
+        self
+    }
+    /// Sets `enableUserCustomizationMH`.
+    #[must_use]
+    pub fn with_enable_user_customization_mh(mut self, enable_user_customization_mh: bool) -> Self {
+        self.enable_user_customization_mh = Some(enable_user_customization_mh);
+        self
+    }
 }
 /// The descriptor of [`MobileSettings`].
 pub(crate) static MOBILE_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -41814,6 +58554,29 @@ pub struct MsTeamsAppSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_microsoft_teams_app_v_2: Option<bool>,
+}
+#[cfg(feature = "builders")]
+impl MsTeamsAppSettings {
+    /// Returns a `MsTeamsAppSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enableMicrosoftTeamsAppV2`.
+    #[must_use]
+    pub fn with_enable_microsoft_teams_app_v_2(
+        mut self,
+        enable_microsoft_teams_app_v_2: bool,
+    ) -> Self {
+        self.enable_microsoft_teams_app_v_2 = Some(enable_microsoft_teams_app_v_2);
+        self
+    }
 }
 /// The descriptor of [`MsTeamsAppSettings`].
 pub(crate) static MS_TEAMS_APP_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -42093,6 +58856,268 @@ pub struct MyDomainSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub use_stabilized_sandbox_my_domain_hostnames: Option<bool>,
+}
+#[cfg(feature = "builders")]
+impl MyDomainSettings {
+    /// Returns a `MyDomainSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `areLegacyRedirectsMaintained`.
+    #[must_use]
+    pub fn with_are_legacy_redirects_maintained(
+        mut self,
+        are_legacy_redirects_maintained: bool,
+    ) -> Self {
+        self.are_legacy_redirects_maintained = Some(are_legacy_redirects_maintained);
+        self
+    }
+    /// Sets `areLgcyRdirMaintainedWntr26`.
+    #[must_use]
+    pub fn with_are_lgcy_rdir_maintained_wntr_26(
+        mut self,
+        are_lgcy_rdir_maintained_wntr_26: bool,
+    ) -> Self {
+        self.are_lgcy_rdir_maintained_wntr_26 = Some(are_lgcy_rdir_maintained_wntr_26);
+        self
+    }
+    /// Sets `canOnlyLoginWithMyDomainUrl`.
+    #[must_use]
+    pub fn with_can_only_login_with_my_domain_url(
+        mut self,
+        can_only_login_with_my_domain_url: bool,
+    ) -> Self {
+        self.can_only_login_with_my_domain_url = Some(can_only_login_with_my_domain_url);
+        self
+    }
+    /// Sets `doesApiLoginRequireOrgDomain`.
+    #[must_use]
+    pub fn with_does_api_login_require_org_domain(
+        mut self,
+        does_api_login_require_org_domain: bool,
+    ) -> Self {
+        self.does_api_login_require_org_domain = Some(does_api_login_require_org_domain);
+        self
+    }
+    /// Sets `doesWarnOnForceComRedirect`.
+    #[must_use]
+    pub fn with_does_warn_on_force_com_redirect(
+        mut self,
+        does_warn_on_force_com_redirect: bool,
+    ) -> Self {
+        self.does_warn_on_force_com_redirect = Some(does_warn_on_force_com_redirect);
+        self
+    }
+    /// Sets `doesWarnOnRedirect`.
+    #[must_use]
+    pub fn with_does_warn_on_redirect(mut self, does_warn_on_redirect: bool) -> Self {
+        self.does_warn_on_redirect = Some(does_warn_on_redirect);
+        self
+    }
+    /// Sets `domainPartition`.
+    #[must_use]
+    pub fn with_domain_partition(mut self, domain_partition: OrgDomainShard) -> Self {
+        self.domain_partition = Some(domain_partition);
+        self
+    }
+    /// Sets `edgeRoutingMethod`.
+    #[must_use]
+    pub fn with_edge_routing_method(mut self, edge_routing_method: EdgeRoutingOption) -> Self {
+        self.edge_routing_method = Some(edge_routing_method);
+        self
+    }
+    /// Sets `enableCrossDomainPreviewCookies`.
+    #[must_use]
+    pub fn with_enable_cross_domain_preview_cookies(
+        mut self,
+        enable_cross_domain_preview_cookies: bool,
+    ) -> Self {
+        self.enable_cross_domain_preview_cookies = Some(enable_cross_domain_preview_cookies);
+        self
+    }
+    /// Sets `enableEdgeDuringRollout`.
+    #[must_use]
+    pub fn with_enable_edge_during_rollout(mut self, enable_edge_during_rollout: bool) -> Self {
+        self.enable_edge_during_rollout = Some(enable_edge_during_rollout);
+        self
+    }
+    /// Sets `enableExtendedRedirections`.
+    #[must_use]
+    pub fn with_enable_extended_redirections(mut self, enable_extended_redirections: bool) -> Self {
+        self.enable_extended_redirections = Some(enable_extended_redirections);
+        self
+    }
+    /// Sets `enableLegacyRedirections`.
+    #[must_use]
+    pub fn with_enable_legacy_redirections(mut self, enable_legacy_redirections: bool) -> Self {
+        self.enable_legacy_redirections = Some(enable_legacy_redirections);
+        self
+    }
+    /// Sets `enableNativeBrowserForAuthOnAndroid`.
+    #[must_use]
+    pub fn with_enable_native_browser_for_auth_on_android(
+        mut self,
+        enable_native_browser_for_auth_on_android: bool,
+    ) -> Self {
+        self.enable_native_browser_for_auth_on_android =
+            Some(enable_native_browser_for_auth_on_android);
+        self
+    }
+    /// Sets `enableNativeBrowserForAuthOnIos`.
+    #[must_use]
+    pub fn with_enable_native_browser_for_auth_on_ios(
+        mut self,
+        enable_native_browser_for_auth_on_ios: bool,
+    ) -> Self {
+        self.enable_native_browser_for_auth_on_ios = Some(enable_native_browser_for_auth_on_ios);
+        self
+    }
+    /// Sets `enableShareBrowserSessionAndroidForAuth`.
+    #[must_use]
+    pub fn with_enable_share_browser_session_android_for_auth(
+        mut self,
+        enable_share_browser_session_android_for_auth: bool,
+    ) -> Self {
+        self.enable_share_browser_session_android_for_auth =
+            Some(enable_share_browser_session_android_for_auth);
+        self
+    }
+    /// Sets `enableShareBrowserSessionIOSForAuth`.
+    #[must_use]
+    pub fn with_enable_share_browser_session_ios_for_auth(
+        mut self,
+        enable_share_browser_session_ios_for_auth: bool,
+    ) -> Self {
+        self.enable_share_browser_session_ios_for_auth =
+            Some(enable_share_browser_session_ios_for_auth);
+        self
+    }
+    /// Sets `instancedUrlRedirectHandling`.
+    #[must_use]
+    pub fn with_instanced_url_redirect_handling(
+        mut self,
+        instanced_url_redirect_handling: OrgDomainRedirectOption,
+    ) -> Self {
+        self.instanced_url_redirect_handling = Some(instanced_url_redirect_handling);
+        self
+    }
+    /// Sets `isFirstPartyCookieUseRequired`.
+    #[must_use]
+    pub fn with_is_first_party_cookie_use_required(
+        mut self,
+        is_first_party_cookie_use_required: bool,
+    ) -> Self {
+        self.is_first_party_cookie_use_required = Some(is_first_party_cookie_use_required);
+        self
+    }
+    /// Sets `isIcorInstApiTrafficBlocked`.
+    #[must_use]
+    pub fn with_is_icor_inst_api_traffic_blocked(
+        mut self,
+        is_icor_inst_api_traffic_blocked: bool,
+    ) -> Self {
+        self.is_icor_inst_api_traffic_blocked = Some(is_icor_inst_api_traffic_blocked);
+        self
+    }
+    /// Sets `isInstancedApiTrafficBlocked`.
+    #[must_use]
+    pub fn with_is_instanced_api_traffic_blocked(
+        mut self,
+        is_instanced_api_traffic_blocked: bool,
+    ) -> Self {
+        self.is_instanced_api_traffic_blocked = Some(is_instanced_api_traffic_blocked);
+        self
+    }
+    /// Sets `logRedirections`.
+    #[must_use]
+    pub fn with_log_redirections(mut self, log_redirections: bool) -> Self {
+        self.log_redirections = Some(log_redirections);
+        self
+    }
+    /// Sets `myDomainName`.
+    #[must_use]
+    pub fn with_my_domain_name(mut self, my_domain_name: impl Into<String>) -> Self {
+        self.my_domain_name = Some(my_domain_name.into());
+        self
+    }
+    /// Sets `myDomainSuffix`.
+    #[must_use]
+    pub fn with_my_domain_suffix(mut self, my_domain_suffix: OrgDomainProdSuffix) -> Self {
+        self.my_domain_suffix = Some(my_domain_suffix);
+        self
+    }
+    /// Sets `onboardCustomerSpecificSuffix`.
+    #[must_use]
+    pub fn with_onboard_customer_specific_suffix(
+        mut self,
+        onboard_customer_specific_suffix: bool,
+    ) -> Self {
+        self.onboard_customer_specific_suffix = Some(onboard_customer_specific_suffix);
+        self
+    }
+    /// Sets `redirectForceComSiteUrls`.
+    #[must_use]
+    pub fn with_redirect_force_com_site_urls(mut self, redirect_force_com_site_urls: bool) -> Self {
+        self.redirect_force_com_site_urls = Some(redirect_force_com_site_urls);
+        self
+    }
+    /// Sets `redirectPriorMyDomain`.
+    #[must_use]
+    pub fn with_redirect_prior_my_domain(mut self, redirect_prior_my_domain: bool) -> Self {
+        self.redirect_prior_my_domain = Some(redirect_prior_my_domain);
+        self
+    }
+    /// Sets `use3rdPartyCookieBlockingCompatibleHostnames`.
+    #[must_use]
+    pub fn with_use_3_rd_party_cookie_blocking_compatible_hostnames(
+        mut self,
+        use_3_rd_party_cookie_blocking_compatible_hostnames: bool,
+    ) -> Self {
+        self.use_3_rd_party_cookie_blocking_compatible_hostnames =
+            Some(use_3_rd_party_cookie_blocking_compatible_hostnames);
+        self
+    }
+    /// Sets `useEdge`.
+    #[must_use]
+    pub fn with_use_edge(mut self, use_edge: bool) -> Self {
+        self.use_edge = Some(use_edge);
+        self
+    }
+    /// Sets `useEnhancedDomainsInSandbox`.
+    #[must_use]
+    pub fn with_use_enhanced_domains_in_sandbox(
+        mut self,
+        use_enhanced_domains_in_sandbox: bool,
+    ) -> Self {
+        self.use_enhanced_domains_in_sandbox = Some(use_enhanced_domains_in_sandbox);
+        self
+    }
+    /// Sets `useStabilizedMyDomainHostnames`.
+    #[must_use]
+    pub fn with_use_stabilized_my_domain_hostnames(
+        mut self,
+        use_stabilized_my_domain_hostnames: bool,
+    ) -> Self {
+        self.use_stabilized_my_domain_hostnames = Some(use_stabilized_my_domain_hostnames);
+        self
+    }
+    /// Sets `useStabilizedSandboxMyDomainHostnames`.
+    #[must_use]
+    pub fn with_use_stabilized_sandbox_my_domain_hostnames(
+        mut self,
+        use_stabilized_sandbox_my_domain_hostnames: bool,
+    ) -> Self {
+        self.use_stabilized_sandbox_my_domain_hostnames =
+            Some(use_stabilized_sandbox_my_domain_hostnames);
+        self
+    }
 }
 /// The descriptor of [`MyDomainSettings`].
 pub(crate) static MY_DOMAIN_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -42507,6 +59532,38 @@ pub struct NameSettings {
     )]
     pub enable_name_suffix: Option<bool>,
 }
+#[cfg(feature = "builders")]
+impl NameSettings {
+    /// Returns a `NameSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enableInformalName`.
+    #[must_use]
+    pub fn with_enable_informal_name(mut self, enable_informal_name: bool) -> Self {
+        self.enable_informal_name = Some(enable_informal_name);
+        self
+    }
+    /// Sets `enableMiddleName`.
+    #[must_use]
+    pub fn with_enable_middle_name(mut self, enable_middle_name: bool) -> Self {
+        self.enable_middle_name = Some(enable_middle_name);
+        self
+    }
+    /// Sets `enableNameSuffix`.
+    #[must_use]
+    pub fn with_enable_name_suffix(mut self, enable_name_suffix: bool) -> Self {
+        self.enable_name_suffix = Some(enable_name_suffix);
+        self
+    }
+}
 /// The descriptor of [`NameSettings`].
 pub(crate) static NAME_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -42588,6 +59645,20 @@ pub struct NetworkAccess {
     #[serde(rename = "ipRanges", default)]
     pub ip_ranges: Vec<IpRange>,
 }
+#[cfg(feature = "builders")]
+impl NetworkAccess {
+    /// Returns a `NetworkAccess` with every field absent or empty.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Adds to `ipRanges`.
+    #[must_use]
+    pub fn with_ip_ranges(mut self, ip_ranges: impl IntoIterator<Item = IpRange>) -> Self {
+        self.ip_ranges.extend(ip_ranges);
+        self
+    }
+}
 /// The descriptor of [`NetworkAccess`].
 pub(crate) static NETWORK_ACCESS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -42644,6 +59715,44 @@ pub struct NotificationsSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_notifications: Option<bool>,
+}
+#[cfg(feature = "builders")]
+impl NotificationsSettings {
+    /// Returns a `NotificationsSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enableActvityReminderBrowserNotifs`.
+    #[must_use]
+    pub fn with_enable_actvity_reminder_browser_notifs(
+        mut self,
+        enable_actvity_reminder_browser_notifs: bool,
+    ) -> Self {
+        self.enable_actvity_reminder_browser_notifs = Some(enable_actvity_reminder_browser_notifs);
+        self
+    }
+    /// Sets `enableMobileAppPushNotifications`.
+    #[must_use]
+    pub fn with_enable_mobile_app_push_notifications(
+        mut self,
+        enable_mobile_app_push_notifications: bool,
+    ) -> Self {
+        self.enable_mobile_app_push_notifications = Some(enable_mobile_app_push_notifications);
+        self
+    }
+    /// Sets `enableNotifications`.
+    #[must_use]
+    pub fn with_enable_notifications(mut self, enable_notifications: bool) -> Self {
+        self.enable_notifications = Some(enable_notifications);
+        self
+    }
 }
 /// The descriptor of [`NotificationsSettings`].
 pub(crate) static NOTIFICATIONS_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -42765,6 +59874,50 @@ pub struct OauthOidcSettings {
     )]
     pub o_auth_cd_crdt_flow_enable: Option<bool>,
 }
+#[cfg(feature = "builders")]
+impl OauthOidcSettings {
+    /// Returns a `OauthOidcSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `agentAuthLinking`.
+    #[must_use]
+    pub fn with_agent_auth_linking(mut self, agent_auth_linking: bool) -> Self {
+        self.agent_auth_linking = Some(agent_auth_linking);
+        self
+    }
+    /// Sets `blockOAuthUnPwFlow`.
+    #[must_use]
+    pub fn with_block_o_auth_un_pw_flow(mut self, block_o_auth_un_pw_flow: bool) -> Self {
+        self.block_o_auth_un_pw_flow = Some(block_o_auth_un_pw_flow);
+        self
+    }
+    /// Sets `blockOAuthUsrAgtFlow`.
+    #[must_use]
+    pub fn with_block_o_auth_usr_agt_flow(mut self, block_o_auth_usr_agt_flow: bool) -> Self {
+        self.block_o_auth_usr_agt_flow = Some(block_o_auth_usr_agt_flow);
+        self
+    }
+    /// Sets `isPkceRequired`.
+    #[must_use]
+    pub fn with_is_pkce_required(mut self, is_pkce_required: bool) -> Self {
+        self.is_pkce_required = Some(is_pkce_required);
+        self
+    }
+    /// Sets `oAuthCdCrdtFlowEnable`.
+    #[must_use]
+    pub fn with_o_auth_cd_crdt_flow_enable(mut self, o_auth_cd_crdt_flow_enable: bool) -> Self {
+        self.o_auth_cd_crdt_flow_enable = Some(o_auth_cd_crdt_flow_enable);
+        self
+    }
+}
 /// The descriptor of [`OauthOidcSettings`].
 pub(crate) static OAUTH_OIDC_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -42878,6 +60031,26 @@ pub struct ObjectLinkingSettings {
     )]
     pub enable_object_linking: Option<bool>,
 }
+#[cfg(feature = "builders")]
+impl ObjectLinkingSettings {
+    /// Returns a `ObjectLinkingSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enableObjectLinking`.
+    #[must_use]
+    pub fn with_enable_object_linking(mut self, enable_object_linking: bool) -> Self {
+        self.enable_object_linking = Some(enable_object_linking);
+        self
+    }
+}
 /// The descriptor of [`ObjectLinkingSettings`].
 pub(crate) static OBJECT_LINKING_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -42940,6 +60113,32 @@ pub struct ObjectMappingItem {
     #[serde(rename = "objectMapping", default)]
     pub object_mapping: crate::common::ObjectMapping,
 }
+#[cfg(feature = "builders")]
+impl ObjectMappingItem {
+    /// Returns a `ObjectMappingItem` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        mapping_type: impl Into<String>,
+        object_mapping: crate::common::ObjectMapping,
+    ) -> Self {
+        Self {
+            mapping_type: mapping_type.into(),
+            object_mapping,
+        }
+    }
+    /// Sets `mappingType`.
+    #[must_use]
+    pub fn with_mapping_type(mut self, mapping_type: impl Into<String>) -> Self {
+        self.mapping_type = mapping_type.into();
+        self
+    }
+    /// Sets `objectMapping`.
+    #[must_use]
+    pub fn with_object_mapping(mut self, object_mapping: crate::common::ObjectMapping) -> Self {
+        self.object_mapping = object_mapping;
+        self
+    }
+}
 /// The descriptor of [`ObjectMappingItem`].
 pub(crate) static OBJECT_MAPPING_ITEM_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -42991,6 +60190,43 @@ pub struct ObjectSearchSetting {
     pub name: String,
     #[serde(rename = "resultsPerPageCount", default)]
     pub results_per_page_count: i32,
+}
+#[cfg(feature = "builders")]
+impl ObjectSearchSetting {
+    /// Returns a `ObjectSearchSetting` with the given fields set, each required `bool` `false` and every other field absent.
+    #[must_use]
+    pub fn new(name: impl Into<String>, results_per_page_count: i32) -> Self {
+        Self {
+            enhanced_lookup_enabled: false,
+            lookup_auto_complete_enabled: false,
+            name: name.into(),
+            results_per_page_count,
+        }
+    }
+    /// Sets `enhancedLookupEnabled`.
+    #[must_use]
+    pub fn with_enhanced_lookup_enabled(mut self, enhanced_lookup_enabled: bool) -> Self {
+        self.enhanced_lookup_enabled = enhanced_lookup_enabled;
+        self
+    }
+    /// Sets `lookupAutoCompleteEnabled`.
+    #[must_use]
+    pub fn with_lookup_auto_complete_enabled(mut self, lookup_auto_complete_enabled: bool) -> Self {
+        self.lookup_auto_complete_enabled = lookup_auto_complete_enabled;
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+    /// Sets `resultsPerPageCount`.
+    #[must_use]
+    pub fn with_results_per_page_count(mut self, results_per_page_count: i32) -> Self {
+        self.results_per_page_count = results_per_page_count;
+        self
+    }
 }
 /// The descriptor of [`ObjectSearchSetting`].
 pub(crate) static OBJECT_SEARCH_SETTING_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -43132,6 +60368,26 @@ pub struct OmniChannelPricingSettings {
     )]
     pub enable_omni_channel_pricing: Option<bool>,
 }
+#[cfg(feature = "builders")]
+impl OmniChannelPricingSettings {
+    /// Returns a `OmniChannelPricingSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enableOmniChannelPricing`.
+    #[must_use]
+    pub fn with_enable_omni_channel_pricing(mut self, enable_omni_channel_pricing: bool) -> Self {
+        self.enable_omni_channel_pricing = Some(enable_omni_channel_pricing);
+        self
+    }
+}
 /// The descriptor of [`OmniChannelPricingSettings`].
 pub(crate) static OMNI_CHANNEL_PRICING_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -43236,6 +60492,65 @@ pub struct OmniChannelSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub omni_auto_login_option: Option<OmniAutoLoginOption>,
+}
+#[cfg(feature = "builders")]
+impl OmniChannelSettings {
+    /// Returns a `OmniChannelSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enableOmniAutoLoginPrompt`.
+    #[must_use]
+    pub fn with_enable_omni_auto_login_prompt(
+        mut self,
+        enable_omni_auto_login_prompt: bool,
+    ) -> Self {
+        self.enable_omni_auto_login_prompt = Some(enable_omni_auto_login_prompt);
+        self
+    }
+    /// Sets `enableOmniChannel`.
+    #[must_use]
+    pub fn with_enable_omni_channel(mut self, enable_omni_channel: bool) -> Self {
+        self.enable_omni_channel = Some(enable_omni_channel);
+        self
+    }
+    /// Sets `enableOmniSecondaryRoutingPriority`.
+    #[must_use]
+    pub fn with_enable_omni_secondary_routing_priority(
+        mut self,
+        enable_omni_secondary_routing_priority: bool,
+    ) -> Self {
+        self.enable_omni_secondary_routing_priority = Some(enable_omni_secondary_routing_priority);
+        self
+    }
+    /// Sets `enableOmniSkillsRouting`.
+    #[must_use]
+    pub fn with_enable_omni_skills_routing(mut self, enable_omni_skills_routing: bool) -> Self {
+        self.enable_omni_skills_routing = Some(enable_omni_skills_routing);
+        self
+    }
+    /// Sets `enableOmniStatusCapModel`.
+    #[must_use]
+    pub fn with_enable_omni_status_cap_model(mut self, enable_omni_status_cap_model: bool) -> Self {
+        self.enable_omni_status_cap_model = Some(enable_omni_status_cap_model);
+        self
+    }
+    /// Sets `omniAutoLoginOption`.
+    #[must_use]
+    pub fn with_omni_auto_login_option(
+        mut self,
+        omni_auto_login_option: OmniAutoLoginOption,
+    ) -> Self {
+        self.omni_auto_login_option = Some(omni_auto_login_option);
+        self
+    }
 }
 /// The descriptor of [`OmniChannelSettings`].
 pub(crate) static OMNI_CHANNEL_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -43429,6 +60744,110 @@ pub struct OmniStudioSettings {
     )]
     pub enable_standard_omni_studio_runtime: Option<bool>,
 }
+#[cfg(feature = "builders")]
+impl OmniStudioSettings {
+    /// Returns a `OmniStudioSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `disableRollbackFlagsPref`.
+    #[must_use]
+    pub fn with_disable_rollback_flags_pref(mut self, disable_rollback_flags_pref: bool) -> Self {
+        self.disable_rollback_flags_pref = Some(disable_rollback_flags_pref);
+        self
+    }
+    /// Sets `enableOaEventInternalWrites`.
+    #[must_use]
+    pub fn with_enable_oa_event_internal_writes(
+        mut self,
+        enable_oa_event_internal_writes: bool,
+    ) -> Self {
+        self.enable_oa_event_internal_writes = Some(enable_oa_event_internal_writes);
+        self
+    }
+    /// Sets `enableOaEventNotifications`.
+    #[must_use]
+    pub fn with_enable_oa_event_notifications(
+        mut self,
+        enable_oa_event_notifications: bool,
+    ) -> Self {
+        self.enable_oa_event_notifications = Some(enable_oa_event_notifications);
+        self
+    }
+    /// Sets `enableOaForCore`.
+    #[must_use]
+    pub fn with_enable_oa_for_core(mut self, enable_oa_for_core: bool) -> Self {
+        self.enable_oa_for_core = Some(enable_oa_for_core);
+        self
+    }
+    /// Sets `enableOmniCleanMetadataPref`.
+    #[must_use]
+    pub fn with_enable_omni_clean_metadata_pref(
+        mut self,
+        enable_omni_clean_metadata_pref: bool,
+    ) -> Self {
+        self.enable_omni_clean_metadata_pref = Some(enable_omni_clean_metadata_pref);
+        self
+    }
+    /// Sets `enableOmniGlobalAutoNumberPref`.
+    #[must_use]
+    pub fn with_enable_omni_global_auto_number_pref(
+        mut self,
+        enable_omni_global_auto_number_pref: bool,
+    ) -> Self {
+        self.enable_omni_global_auto_number_pref = Some(enable_omni_global_auto_number_pref);
+        self
+    }
+    /// Sets `enableOmniReplaceFileBasedApex`.
+    #[must_use]
+    pub fn with_enable_omni_replace_file_based_apex(
+        mut self,
+        enable_omni_replace_file_based_apex: bool,
+    ) -> Self {
+        self.enable_omni_replace_file_based_apex = Some(enable_omni_replace_file_based_apex);
+        self
+    }
+    /// Sets `enableOmniStudioContentTest`.
+    #[must_use]
+    pub fn with_enable_omni_studio_content_test(
+        mut self,
+        enable_omni_studio_content_test: bool,
+    ) -> Self {
+        self.enable_omni_studio_content_test = Some(enable_omni_studio_content_test);
+        self
+    }
+    /// Sets `enableOmniStudioDrVersion`.
+    #[must_use]
+    pub fn with_enable_omni_studio_dr_version(
+        mut self,
+        enable_omni_studio_dr_version: bool,
+    ) -> Self {
+        self.enable_omni_studio_dr_version = Some(enable_omni_studio_dr_version);
+        self
+    }
+    /// Sets `enableOmniStudioMetadata`.
+    #[must_use]
+    pub fn with_enable_omni_studio_metadata(mut self, enable_omni_studio_metadata: bool) -> Self {
+        self.enable_omni_studio_metadata = Some(enable_omni_studio_metadata);
+        self
+    }
+    /// Sets `enableStandardOmniStudioRuntime`.
+    #[must_use]
+    pub fn with_enable_standard_omni_studio_runtime(
+        mut self,
+        enable_standard_omni_studio_runtime: bool,
+    ) -> Self {
+        self.enable_standard_omni_studio_runtime = Some(enable_standard_omni_studio_runtime);
+        self
+    }
+}
 /// The descriptor of [`OmniStudioSettings`].
 pub(crate) static OMNI_STUDIO_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -43605,6 +61024,29 @@ pub struct OnlineSalesSettings {
     )]
     pub enable_subscription_app_enrolled: Option<bool>,
 }
+#[cfg(feature = "builders")]
+impl OnlineSalesSettings {
+    /// Returns a `OnlineSalesSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enableSubscriptionAppEnrolled`.
+    #[must_use]
+    pub fn with_enable_subscription_app_enrolled(
+        mut self,
+        enable_subscription_app_enrolled: bool,
+    ) -> Self {
+        self.enable_subscription_app_enrolled = Some(enable_subscription_app_enrolled);
+        self
+    }
+}
 /// The descriptor of [`OnlineSalesSettings`].
 pub(crate) static ONLINE_SALES_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -43667,6 +61109,29 @@ pub struct OpportunityListFieldsLabelMapping {
     #[serde(rename = "label", default)]
     pub label: String,
 }
+#[cfg(feature = "builders")]
+impl OpportunityListFieldsLabelMapping {
+    /// Returns a `OpportunityListFieldsLabelMapping` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(field: impl Into<String>, label: impl Into<String>) -> Self {
+        Self {
+            field: field.into(),
+            label: label.into(),
+        }
+    }
+    /// Sets `field`.
+    #[must_use]
+    pub fn with_field(mut self, field: impl Into<String>) -> Self {
+        self.field = field.into();
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+}
 /// The descriptor of [`OpportunityListFieldsLabelMapping`].
 pub(crate) static OPPORTUNITY_LIST_FIELDS_LABEL_MAPPING_DESCRIPTOR:
     crate::descriptor::TypeDescriptor = crate::descriptor::TypeDescriptor {
@@ -43710,6 +61175,20 @@ pub struct OpportunityListFieldsSelectedSettings {
     #[serde(rename = "field", default)]
     pub field: Vec<String>,
 }
+#[cfg(feature = "builders")]
+impl OpportunityListFieldsSelectedSettings {
+    /// Returns a `OpportunityListFieldsSelectedSettings` with every field absent or empty.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Adds to `field`.
+    #[must_use]
+    pub fn with_field(mut self, field: impl IntoIterator<Item = impl Into<String>>) -> Self {
+        self.field.extend(field.into_iter().map(Into::into));
+        self
+    }
+}
 /// The descriptor of [`OpportunityListFieldsSelectedSettings`].
 pub(crate) static OPPORTUNITY_LIST_FIELDS_SELECTED_SETTINGS_DESCRIPTOR:
     crate::descriptor::TypeDescriptor = crate::descriptor::TypeDescriptor {
@@ -43741,6 +61220,20 @@ impl crate::descriptor::Described for OpportunityListFieldsSelectedSettings {
 pub struct OpportunityListFieldsUnselectedSettings {
     #[serde(rename = "field", default)]
     pub field: Vec<String>,
+}
+#[cfg(feature = "builders")]
+impl OpportunityListFieldsUnselectedSettings {
+    /// Returns a `OpportunityListFieldsUnselectedSettings` with every field absent or empty.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Adds to `field`.
+    #[must_use]
+    pub fn with_field(mut self, field: impl IntoIterator<Item = impl Into<String>>) -> Self {
+        self.field.extend(field.into_iter().map(Into::into));
+        self
+    }
 }
 /// The descriptor of [`OpportunityListFieldsUnselectedSettings`].
 pub(crate) static OPPORTUNITY_LIST_FIELDS_UNSELECTED_SETTINGS_DESCRIPTOR:
@@ -43943,6 +61436,214 @@ pub struct OpportunitySettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub simple_opp_create_from_event: Option<bool>,
+}
+#[cfg(feature = "builders")]
+impl OpportunitySettings {
+    /// Returns a `OpportunitySettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `autoActivateNewReminders`.
+    #[must_use]
+    pub fn with_auto_activate_new_reminders(mut self, auto_activate_new_reminders: bool) -> Self {
+        self.auto_activate_new_reminders = Some(auto_activate_new_reminders);
+        self
+    }
+    /// Sets `customizableProductSchedulesEnabled`.
+    #[must_use]
+    pub fn with_customizable_product_schedules_enabled(
+        mut self,
+        customizable_product_schedules_enabled: bool,
+    ) -> Self {
+        self.customizable_product_schedules_enabled = Some(customizable_product_schedules_enabled);
+        self
+    }
+    /// Sets `doesEnforceStandardOpportunitySaveLogic`.
+    #[must_use]
+    pub fn with_does_enforce_standard_opportunity_save_logic(
+        mut self,
+        does_enforce_standard_opportunity_save_logic: bool,
+    ) -> Self {
+        self.does_enforce_standard_opportunity_save_logic =
+            Some(does_enforce_standard_opportunity_save_logic);
+        self
+    }
+    /// Sets `enableExpandedPipelineInspectionSetup`.
+    #[must_use]
+    pub fn with_enable_expanded_pipeline_inspection_setup(
+        mut self,
+        enable_expanded_pipeline_inspection_setup: bool,
+    ) -> Self {
+        self.enable_expanded_pipeline_inspection_setup =
+            Some(enable_expanded_pipeline_inspection_setup);
+        self
+    }
+    /// Sets `enableFindSimilarOpportunities`.
+    #[must_use]
+    pub fn with_enable_find_similar_opportunities(
+        mut self,
+        enable_find_similar_opportunities: bool,
+    ) -> Self {
+        self.enable_find_similar_opportunities = Some(enable_find_similar_opportunities);
+        self
+    }
+    /// Sets `enableForecastCategoryMetrics`.
+    #[must_use]
+    pub fn with_enable_forecast_category_metrics(
+        mut self,
+        enable_forecast_category_metrics: bool,
+    ) -> Self {
+        self.enable_forecast_category_metrics = Some(enable_forecast_category_metrics);
+        self
+    }
+    /// Sets `enableOpportunityFieldHistoryTracking`.
+    #[must_use]
+    pub fn with_enable_opportunity_field_history_tracking(
+        mut self,
+        enable_opportunity_field_history_tracking: bool,
+    ) -> Self {
+        self.enable_opportunity_field_history_tracking =
+            Some(enable_opportunity_field_history_tracking);
+        self
+    }
+    /// Sets `enableOpportunityInsightsInMobile`.
+    #[must_use]
+    pub fn with_enable_opportunity_insights_in_mobile(
+        mut self,
+        enable_opportunity_insights_in_mobile: bool,
+    ) -> Self {
+        self.enable_opportunity_insights_in_mobile = Some(enable_opportunity_insights_in_mobile);
+        self
+    }
+    /// Sets `enableOpportunityTeam`.
+    #[must_use]
+    pub fn with_enable_opportunity_team(mut self, enable_opportunity_team: bool) -> Self {
+        self.enable_opportunity_team = Some(enable_opportunity_team);
+        self
+    }
+    /// Sets `enablePipelineChangesMetrics`.
+    #[must_use]
+    pub fn with_enable_pipeline_changes_metrics(
+        mut self,
+        enable_pipeline_changes_metrics: bool,
+    ) -> Self {
+        self.enable_pipeline_changes_metrics = Some(enable_pipeline_changes_metrics);
+        self
+    }
+    /// Sets `enablePipelineInspection`.
+    #[must_use]
+    pub fn with_enable_pipeline_inspection(mut self, enable_pipeline_inspection: bool) -> Self {
+        self.enable_pipeline_inspection = Some(enable_pipeline_inspection);
+        self
+    }
+    /// Sets `enablePipelineInspectionFlow`.
+    #[must_use]
+    pub fn with_enable_pipeline_inspection_flow(
+        mut self,
+        enable_pipeline_inspection_flow: bool,
+    ) -> Self {
+        self.enable_pipeline_inspection_flow = Some(enable_pipeline_inspection_flow);
+        self
+    }
+    /// Sets `enablePipelineInspectionHideMyPipeline`.
+    #[must_use]
+    pub fn with_enable_pipeline_inspection_hide_my_pipeline(
+        mut self,
+        enable_pipeline_inspection_hide_my_pipeline: bool,
+    ) -> Self {
+        self.enable_pipeline_inspection_hide_my_pipeline =
+            Some(enable_pipeline_inspection_hide_my_pipeline);
+        self
+    }
+    /// Sets `enablePipelineInspectionSingleCategoryRollup`.
+    #[must_use]
+    pub fn with_enable_pipeline_inspection_single_category_rollup(
+        mut self,
+        enable_pipeline_inspection_single_category_rollup: bool,
+    ) -> Self {
+        self.enable_pipeline_inspection_single_category_rollup =
+            Some(enable_pipeline_inspection_single_category_rollup);
+        self
+    }
+    /// Sets `enableRevenueInsights`.
+    #[must_use]
+    pub fn with_enable_revenue_insights(mut self, enable_revenue_insights: bool) -> Self {
+        self.enable_revenue_insights = Some(enable_revenue_insights);
+        self
+    }
+    /// Sets `enableServiceCaseInsights`.
+    #[must_use]
+    pub fn with_enable_service_case_insights(mut self, enable_service_case_insights: bool) -> Self {
+        self.enable_service_case_insights = Some(enable_service_case_insights);
+        self
+    }
+    /// Sets `enableUpdateReminders`.
+    #[must_use]
+    pub fn with_enable_update_reminders(mut self, enable_update_reminders: bool) -> Self {
+        self.enable_update_reminders = Some(enable_update_reminders);
+        self
+    }
+    /// Sets `findSimilarOppFilter`.
+    #[must_use]
+    pub fn with_find_similar_opp_filter(
+        mut self,
+        find_similar_opp_filter: FindSimilarOppFilter,
+    ) -> Self {
+        self.find_similar_opp_filter = Some(find_similar_opp_filter);
+        self
+    }
+    /// Sets `oppAmountDealMotionEnabled`.
+    #[must_use]
+    pub fn with_opp_amount_deal_motion_enabled(
+        mut self,
+        opp_amount_deal_motion_enabled: bool,
+    ) -> Self {
+        self.opp_amount_deal_motion_enabled = Some(opp_amount_deal_motion_enabled);
+        self
+    }
+    /// Sets `oppCloseDateDealMotionEnabled`.
+    #[must_use]
+    pub fn with_opp_close_date_deal_motion_enabled(
+        mut self,
+        opp_close_date_deal_motion_enabled: bool,
+    ) -> Self {
+        self.opp_close_date_deal_motion_enabled = Some(opp_close_date_deal_motion_enabled);
+        self
+    }
+    /// Sets `promptToAddProducts`.
+    #[must_use]
+    pub fn with_prompt_to_add_products(mut self, prompt_to_add_products: bool) -> Self {
+        self.prompt_to_add_products = Some(prompt_to_add_products);
+        self
+    }
+    /// Sets `pushCountEnabled`.
+    #[must_use]
+    pub fn with_push_count_enabled(mut self, push_count_enabled: bool) -> Self {
+        self.push_count_enabled = Some(push_count_enabled);
+        self
+    }
+    /// Sets `simpleOppCreateFromContact`.
+    #[must_use]
+    pub fn with_simple_opp_create_from_contact(
+        mut self,
+        simple_opp_create_from_contact: bool,
+    ) -> Self {
+        self.simple_opp_create_from_contact = Some(simple_opp_create_from_contact);
+        self
+    }
+    /// Sets `simpleOppCreateFromEvent`.
+    #[must_use]
+    pub fn with_simple_opp_create_from_event(mut self, simple_opp_create_from_event: bool) -> Self {
+        self.simple_opp_create_from_event = Some(simple_opp_create_from_event);
+        self
+    }
 }
 /// The descriptor of [`OpportunitySettings`].
 pub(crate) static OPPORTUNITY_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -44364,6 +62065,133 @@ pub struct OrderManagementSettings {
     )]
     pub init_om_automation: Option<bool>,
 }
+#[cfg(feature = "builders")]
+impl OrderManagementSettings {
+    /// Returns a `OrderManagementSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `deliveryEstimationEnabled`.
+    #[must_use]
+    pub fn with_delivery_estimation_enabled(mut self, delivery_estimation_enabled: bool) -> Self {
+        self.delivery_estimation_enabled = Some(delivery_estimation_enabled);
+        self
+    }
+    /// Sets `enableActivityFeedPerChangeOrder`.
+    #[must_use]
+    pub fn with_enable_activity_feed_per_change_order(
+        mut self,
+        enable_activity_feed_per_change_order: bool,
+    ) -> Self {
+        self.enable_activity_feed_per_change_order = Some(enable_activity_feed_per_change_order);
+        self
+    }
+    /// Sets `enableB2CHighScaleOrders`.
+    #[must_use]
+    pub fn with_enable_b_2_c_high_scale_orders(
+        mut self,
+        enable_b_2_c_high_scale_orders: bool,
+    ) -> Self {
+        self.enable_b_2_c_high_scale_orders = Some(enable_b_2_c_high_scale_orders);
+        self
+    }
+    /// Sets `enableB2CIntegration`.
+    #[must_use]
+    pub fn with_enable_b_2_c_integration(mut self, enable_b_2_c_integration: bool) -> Self {
+        self.enable_b_2_c_integration = Some(enable_b_2_c_integration);
+        self
+    }
+    /// Sets `enableBillingTypeOrdSummCreation`.
+    #[must_use]
+    pub fn with_enable_billing_type_ord_summ_creation(
+        mut self,
+        enable_billing_type_ord_summ_creation: bool,
+    ) -> Self {
+        self.enable_billing_type_ord_summ_creation = Some(enable_billing_type_ord_summ_creation);
+        self
+    }
+    /// Sets `enableDuplicateManagement`.
+    #[must_use]
+    pub fn with_enable_duplicate_management(mut self, enable_duplicate_management: bool) -> Self {
+        self.enable_duplicate_management = Some(enable_duplicate_management);
+        self
+    }
+    /// Sets `enableHighScaleOrders`.
+    #[must_use]
+    pub fn with_enable_high_scale_orders(mut self, enable_high_scale_orders: bool) -> Self {
+        self.enable_high_scale_orders = Some(enable_high_scale_orders);
+        self
+    }
+    /// Sets `enableIndividualOrderItemTaxAdjustments`.
+    #[must_use]
+    pub fn with_enable_individual_order_item_tax_adjustments(
+        mut self,
+        enable_individual_order_item_tax_adjustments: bool,
+    ) -> Self {
+        self.enable_individual_order_item_tax_adjustments =
+            Some(enable_individual_order_item_tax_adjustments);
+        self
+    }
+    /// Sets `enableMRURecordCaching`.
+    #[must_use]
+    pub fn with_enable_mru_record_caching(mut self, enable_mru_record_caching: bool) -> Self {
+        self.enable_mru_record_caching = Some(enable_mru_record_caching);
+        self
+    }
+    /// Sets `enableNoAdjustmentConsideredForFeeTaxCalc`.
+    #[must_use]
+    pub fn with_enable_no_adjustment_considered_for_fee_tax_calc(
+        mut self,
+        enable_no_adjustment_considered_for_fee_tax_calc: bool,
+    ) -> Self {
+        self.enable_no_adjustment_considered_for_fee_tax_calc =
+            Some(enable_no_adjustment_considered_for_fee_tax_calc);
+        self
+    }
+    /// Sets `enableOMAutomation`.
+    #[must_use]
+    pub fn with_enable_om_automation(mut self, enable_om_automation: bool) -> Self {
+        self.enable_om_automation = Some(enable_om_automation);
+        self
+    }
+    /// Sets `enableOMInsightsSlackNotifications`.
+    #[must_use]
+    pub fn with_enable_om_insights_slack_notifications(
+        mut self,
+        enable_om_insights_slack_notifications: bool,
+    ) -> Self {
+        self.enable_om_insights_slack_notifications = Some(enable_om_insights_slack_notifications);
+        self
+    }
+    /// Sets `enableOrderManagement`.
+    #[must_use]
+    pub fn with_enable_order_management(mut self, enable_order_management: bool) -> Self {
+        self.enable_order_management = Some(enable_order_management);
+        self
+    }
+    /// Sets `enablePersonAccountsForShoppers`.
+    #[must_use]
+    pub fn with_enable_person_accounts_for_shoppers(
+        mut self,
+        enable_person_accounts_for_shoppers: bool,
+    ) -> Self {
+        self.enable_person_accounts_for_shoppers = Some(enable_person_accounts_for_shoppers);
+        self
+    }
+    /// Sets `initOMAutomation`.
+    #[must_use]
+    pub fn with_init_om_automation(mut self, init_om_automation: bool) -> Self {
+        self.init_om_automation = Some(init_om_automation);
+        self
+    }
+}
 /// The descriptor of [`OrderManagementSettings`].
 pub(crate) static ORDER_MANAGEMENT_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -44631,6 +62459,74 @@ pub struct OrderSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_zero_quantity: Option<bool>,
+}
+#[cfg(feature = "builders")]
+impl OrderSettings {
+    /// Returns a `OrderSettings` with each required `bool` `false` and every other field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enableEnhancedCommerceOrders`.
+    #[must_use]
+    pub fn with_enable_enhanced_commerce_orders(
+        mut self,
+        enable_enhanced_commerce_orders: bool,
+    ) -> Self {
+        self.enable_enhanced_commerce_orders = Some(enable_enhanced_commerce_orders);
+        self
+    }
+    /// Sets `enableNegativeQuantity`.
+    #[must_use]
+    pub fn with_enable_negative_quantity(mut self, enable_negative_quantity: bool) -> Self {
+        self.enable_negative_quantity = Some(enable_negative_quantity);
+        self
+    }
+    /// Sets `enableOptionalPricebook`.
+    #[must_use]
+    pub fn with_enable_optional_pricebook(mut self, enable_optional_pricebook: bool) -> Self {
+        self.enable_optional_pricebook = Some(enable_optional_pricebook);
+        self
+    }
+    /// Sets `enableOrderEvents`.
+    #[must_use]
+    pub fn with_enable_order_events(mut self, enable_order_events: bool) -> Self {
+        self.enable_order_events = Some(enable_order_events);
+        self
+    }
+    /// Sets `enableOrderWithMultiplePriceBooks`.
+    #[must_use]
+    pub fn with_enable_order_with_multiple_price_books(
+        mut self,
+        enable_order_with_multiple_price_books: bool,
+    ) -> Self {
+        self.enable_order_with_multiple_price_books = Some(enable_order_with_multiple_price_books);
+        self
+    }
+    /// Sets `enableOrders`.
+    #[must_use]
+    pub fn with_enable_orders(mut self, enable_orders: bool) -> Self {
+        self.enable_orders = enable_orders;
+        self
+    }
+    /// Sets `enableReductionOrders`.
+    #[must_use]
+    pub fn with_enable_reduction_orders(mut self, enable_reduction_orders: bool) -> Self {
+        self.enable_reduction_orders = Some(enable_reduction_orders);
+        self
+    }
+    /// Sets `enableZeroQuantity`.
+    #[must_use]
+    pub fn with_enable_zero_quantity(mut self, enable_zero_quantity: bool) -> Self {
+        self.enable_zero_quantity = Some(enable_zero_quantity);
+        self
+    }
 }
 /// The descriptor of [`OrderSettings`].
 pub(crate) static ORDER_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -45066,6 +62962,83 @@ pub struct OrgSettings {
     )]
     pub enable_reset_division_on_login: Option<bool>,
 }
+#[cfg(feature = "builders")]
+impl OrgSettings {
+    /// Returns a `OrgSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enableCustomerSuccessPortal`.
+    #[must_use]
+    pub fn with_enable_customer_success_portal(
+        mut self,
+        enable_customer_success_portal: bool,
+    ) -> Self {
+        self.enable_customer_success_portal = Some(enable_customer_success_portal);
+        self
+    }
+    /// Sets `enableIncludeContractStatus`.
+    #[must_use]
+    pub fn with_enable_include_contract_status(
+        mut self,
+        enable_include_contract_status: bool,
+    ) -> Self {
+        self.enable_include_contract_status = Some(enable_include_contract_status);
+        self
+    }
+    /// Sets `enableMakeDeploymentsMandatory`.
+    #[must_use]
+    pub fn with_enable_make_deployments_mandatory(
+        mut self,
+        enable_make_deployments_mandatory: bool,
+    ) -> Self {
+        self.enable_make_deployments_mandatory = Some(enable_make_deployments_mandatory);
+        self
+    }
+    /// Sets `enableManageSelfServiceUsers`.
+    #[must_use]
+    pub fn with_enable_manage_self_service_users(
+        mut self,
+        enable_manage_self_service_users: bool,
+    ) -> Self {
+        self.enable_manage_self_service_users = Some(enable_manage_self_service_users);
+        self
+    }
+    /// Sets `enableOrgFeedSentimentAnalysis`.
+    #[must_use]
+    pub fn with_enable_org_feed_sentiment_analysis(
+        mut self,
+        enable_org_feed_sentiment_analysis: bool,
+    ) -> Self {
+        self.enable_org_feed_sentiment_analysis = Some(enable_org_feed_sentiment_analysis);
+        self
+    }
+    /// Sets `enableRADeploymentAttributeOnly`.
+    #[must_use]
+    pub fn with_enable_ra_deployment_attribute_only(
+        mut self,
+        enable_ra_deployment_attribute_only: bool,
+    ) -> Self {
+        self.enable_ra_deployment_attribute_only = Some(enable_ra_deployment_attribute_only);
+        self
+    }
+    /// Sets `enableResetDivisionOnLogin`.
+    #[must_use]
+    pub fn with_enable_reset_division_on_login(
+        mut self,
+        enable_reset_division_on_login: bool,
+    ) -> Self {
+        self.enable_reset_division_on_login = Some(enable_reset_division_on_login);
+        self
+    }
+}
 /// The descriptor of [`OrgSettings`].
 pub(crate) static ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -45207,6 +63180,32 @@ pub struct PardotEinsteinSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_engagement_score: Option<bool>,
+}
+#[cfg(feature = "builders")]
+impl PardotEinsteinSettings {
+    /// Returns a `PardotEinsteinSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enableCampaignInsight`.
+    #[must_use]
+    pub fn with_enable_campaign_insight(mut self, enable_campaign_insight: bool) -> Self {
+        self.enable_campaign_insight = Some(enable_campaign_insight);
+        self
+    }
+    /// Sets `enableEngagementScore`.
+    #[must_use]
+    pub fn with_enable_engagement_score(mut self, enable_engagement_score: bool) -> Self {
+        self.enable_engagement_score = Some(enable_engagement_score);
+        self
+    }
 }
 /// The descriptor of [`PardotEinsteinSettings`].
 pub(crate) static PARDOT_EINSTEIN_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -45358,6 +63357,109 @@ pub struct PardotSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_unified_engagement_history_dashboards: Option<bool>,
+}
+#[cfg(feature = "builders")]
+impl PardotSettings {
+    /// Returns a `PardotSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enableAIEinsteinEngageFreq`.
+    #[must_use]
+    pub fn with_enable_ai_einstein_engage_freq(
+        mut self,
+        enable_ai_einstein_engage_freq: bool,
+    ) -> Self {
+        self.enable_ai_einstein_engage_freq = Some(enable_ai_einstein_engage_freq);
+        self
+    }
+    /// Sets `enableAIOptimizedSendTime`.
+    #[must_use]
+    pub fn with_enable_ai_optimized_send_time(
+        mut self,
+        enable_ai_optimized_send_time: bool,
+    ) -> Self {
+        self.enable_ai_optimized_send_time = Some(enable_ai_optimized_send_time);
+        self
+    }
+    /// Sets `enableAeDataConnector`.
+    #[must_use]
+    pub fn with_enable_ae_data_connector(mut self, enable_ae_data_connector: bool) -> Self {
+        self.enable_ae_data_connector = Some(enable_ae_data_connector);
+        self
+    }
+    /// Sets `enableB2bmaAppEnabled`.
+    #[must_use]
+    pub fn with_enable_b_2_bma_app_enabled(mut self, enable_b_2_bma_app_enabled: bool) -> Self {
+        self.enable_b_2_bma_app_enabled = Some(enable_b_2_bma_app_enabled);
+        self
+    }
+    /// Sets `enableEngagementHistoryDashboards`.
+    #[must_use]
+    pub fn with_enable_engagement_history_dashboards(
+        mut self,
+        enable_engagement_history_dashboards: bool,
+    ) -> Self {
+        self.enable_engagement_history_dashboards = Some(enable_engagement_history_dashboards);
+        self
+    }
+    /// Sets `enableEnhancedProspectCustomFieldsSync`.
+    #[must_use]
+    pub fn with_enable_enhanced_prospect_custom_fields_sync(
+        mut self,
+        enable_enhanced_prospect_custom_fields_sync: bool,
+    ) -> Self {
+        self.enable_enhanced_prospect_custom_fields_sync =
+            Some(enable_enhanced_prospect_custom_fields_sync);
+        self
+    }
+    /// Sets `enablePardotAppV1Enabled`.
+    #[must_use]
+    pub fn with_enable_pardot_app_v_1_enabled(
+        mut self,
+        enable_pardot_app_v_1_enabled: bool,
+    ) -> Self {
+        self.enable_pardot_app_v_1_enabled = Some(enable_pardot_app_v_1_enabled);
+        self
+    }
+    /// Sets `enablePardotEnabled`.
+    #[must_use]
+    pub fn with_enable_pardot_enabled(mut self, enable_pardot_enabled: bool) -> Self {
+        self.enable_pardot_enabled = Some(enable_pardot_enabled);
+        self
+    }
+    /// Sets `enablePardotObjectSync`.
+    #[must_use]
+    pub fn with_enable_pardot_object_sync(mut self, enable_pardot_object_sync: bool) -> Self {
+        self.enable_pardot_object_sync = Some(enable_pardot_object_sync);
+        self
+    }
+    /// Sets `enableProspectActivityDataset`.
+    #[must_use]
+    pub fn with_enable_prospect_activity_dataset(
+        mut self,
+        enable_prospect_activity_dataset: bool,
+    ) -> Self {
+        self.enable_prospect_activity_dataset = Some(enable_prospect_activity_dataset);
+        self
+    }
+    /// Sets `enableUnifiedEngagementHistoryDashboards`.
+    #[must_use]
+    pub fn with_enable_unified_engagement_history_dashboards(
+        mut self,
+        enable_unified_engagement_history_dashboards: bool,
+    ) -> Self {
+        self.enable_unified_engagement_history_dashboards =
+            Some(enable_unified_engagement_history_dashboards);
+        self
+    }
 }
 /// The descriptor of [`PardotSettings`].
 pub(crate) static PARDOT_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -45552,6 +63654,44 @@ pub struct PartyDataModelSettings {
     )]
     pub enable_individual_auto_create: Option<bool>,
 }
+#[cfg(feature = "builders")]
+impl PartyDataModelSettings {
+    /// Returns a `PartyDataModelSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enableAutoSelectIndividualOnMerge`.
+    #[must_use]
+    pub fn with_enable_auto_select_individual_on_merge(
+        mut self,
+        enable_auto_select_individual_on_merge: bool,
+    ) -> Self {
+        self.enable_auto_select_individual_on_merge = Some(enable_auto_select_individual_on_merge);
+        self
+    }
+    /// Sets `enableConsentManagement`.
+    #[must_use]
+    pub fn with_enable_consent_management(mut self, enable_consent_management: bool) -> Self {
+        self.enable_consent_management = Some(enable_consent_management);
+        self
+    }
+    /// Sets `enableIndividualAutoCreate`.
+    #[must_use]
+    pub fn with_enable_individual_auto_create(
+        mut self,
+        enable_individual_auto_create: bool,
+    ) -> Self {
+        self.enable_individual_auto_create = Some(enable_individual_auto_create);
+        self
+    }
+}
 /// The descriptor of [`PartyDataModelSettings`].
 pub(crate) static PARTY_DATA_MODEL_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -45710,6 +63850,98 @@ pub struct PasswordPolicies {
         skip_serializing_if = "Option::is_none"
     )]
     pub question_restriction: Option<QuestionRestriction>,
+}
+#[cfg(feature = "builders")]
+impl PasswordPolicies {
+    /// Returns a `PasswordPolicies` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `apiOnlyUserHomePageURL`.
+    #[must_use]
+    pub fn with_api_only_user_home_page_url(
+        mut self,
+        api_only_user_home_page_url: impl Into<String>,
+    ) -> Self {
+        self.api_only_user_home_page_url = Some(api_only_user_home_page_url.into());
+        self
+    }
+    /// Sets `complexity`.
+    #[must_use]
+    pub fn with_complexity(mut self, complexity: Complexity) -> Self {
+        self.complexity = Some(complexity);
+        self
+    }
+    /// Sets `expiration`.
+    #[must_use]
+    pub fn with_expiration(mut self, expiration: Expiration) -> Self {
+        self.expiration = Some(expiration);
+        self
+    }
+    /// Sets `historyRestriction`.
+    #[must_use]
+    pub fn with_history_restriction(mut self, history_restriction: impl Into<String>) -> Self {
+        self.history_restriction = Some(history_restriction.into());
+        self
+    }
+    /// Sets `lockoutInterval`.
+    #[must_use]
+    pub fn with_lockout_interval(mut self, lockout_interval: LockoutInterval) -> Self {
+        self.lockout_interval = Some(lockout_interval);
+        self
+    }
+    /// Sets `maxLoginAttempts`.
+    #[must_use]
+    pub fn with_max_login_attempts(mut self, max_login_attempts: MaxLoginAttempts) -> Self {
+        self.max_login_attempts = Some(max_login_attempts);
+        self
+    }
+    /// Sets `minimumPasswordLength`.
+    #[must_use]
+    pub fn with_minimum_password_length(
+        mut self,
+        minimum_password_length: impl Into<String>,
+    ) -> Self {
+        self.minimum_password_length = Some(minimum_password_length.into());
+        self
+    }
+    /// Sets `minimumPasswordLifetime`.
+    #[must_use]
+    pub fn with_minimum_password_lifetime(mut self, minimum_password_lifetime: bool) -> Self {
+        self.minimum_password_lifetime = Some(minimum_password_lifetime);
+        self
+    }
+    /// Sets `obscureSecretAnswer`.
+    #[must_use]
+    pub fn with_obscure_secret_answer(mut self, obscure_secret_answer: bool) -> Self {
+        self.obscure_secret_answer = Some(obscure_secret_answer);
+        self
+    }
+    /// Sets `passwordAssistanceMessage`.
+    #[must_use]
+    pub fn with_password_assistance_message(
+        mut self,
+        password_assistance_message: impl Into<String>,
+    ) -> Self {
+        self.password_assistance_message = Some(password_assistance_message.into());
+        self
+    }
+    /// Sets `passwordAssistanceURL`.
+    #[must_use]
+    pub fn with_password_assistance_url(
+        mut self,
+        password_assistance_url: impl Into<String>,
+    ) -> Self {
+        self.password_assistance_url = Some(password_assistance_url.into());
+        self
+    }
+    /// Sets `questionRestriction`.
+    #[must_use]
+    pub fn with_question_restriction(mut self, question_restriction: QuestionRestriction) -> Self {
+        self.question_restriction = Some(question_restriction);
+        self
+    }
 }
 /// The descriptor of [`PasswordPolicies`].
 pub(crate) static PASSWORD_POLICIES_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -45884,6 +64116,36 @@ pub struct PathAssistantSettings {
     )]
     pub path_assistant_enabled: Option<bool>,
 }
+#[cfg(feature = "builders")]
+impl PathAssistantSettings {
+    /// Returns a `PathAssistantSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `canOverrideAutoPathCollapseWithUserPref`.
+    #[must_use]
+    pub fn with_can_override_auto_path_collapse_with_user_pref(
+        mut self,
+        can_override_auto_path_collapse_with_user_pref: bool,
+    ) -> Self {
+        self.can_override_auto_path_collapse_with_user_pref =
+            Some(can_override_auto_path_collapse_with_user_pref);
+        self
+    }
+    /// Sets `pathAssistantEnabled`.
+    #[must_use]
+    pub fn with_path_assistant_enabled(mut self, path_assistant_enabled: bool) -> Self {
+        self.path_assistant_enabled = Some(path_assistant_enabled);
+        self
+    }
+}
 /// The descriptor of [`PathAssistantSettings`].
 pub(crate) static PATH_ASSISTANT_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -45962,6 +64224,26 @@ pub struct PaymentsManagementEnabledSettings {
     )]
     pub payments_management_enabled: Option<bool>,
 }
+#[cfg(feature = "builders")]
+impl PaymentsManagementEnabledSettings {
+    /// Returns a `PaymentsManagementEnabledSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `paymentsManagementEnabled`.
+    #[must_use]
+    pub fn with_payments_management_enabled(mut self, payments_management_enabled: bool) -> Self {
+        self.payments_management_enabled = Some(payments_management_enabled);
+        self
+    }
+}
 /// The descriptor of [`PaymentsManagementEnabledSettings`].
 pub(crate) static PAYMENTS_MANAGEMENT_ENABLED_SETTINGS_DESCRIPTOR:
     crate::descriptor::TypeDescriptor = crate::descriptor::TypeDescriptor {
@@ -46027,6 +64309,26 @@ pub struct PaymentsSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_payments: Option<bool>,
+}
+#[cfg(feature = "builders")]
+impl PaymentsSettings {
+    /// Returns a `PaymentsSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enablePayments`.
+    #[must_use]
+    pub fn with_enable_payments(mut self, enable_payments: bool) -> Self {
+        self.enable_payments = Some(enable_payments);
+        self
+    }
 }
 /// The descriptor of [`PaymentsSettings`].
 pub(crate) static PAYMENTS_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -46096,6 +64398,29 @@ pub struct PicklistSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub is_picklist_api_name_edit_disabled: Option<bool>,
+}
+#[cfg(feature = "builders")]
+impl PicklistSettings {
+    /// Returns a `PicklistSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `isPicklistApiNameEditDisabled`.
+    #[must_use]
+    pub fn with_is_picklist_api_name_edit_disabled(
+        mut self,
+        is_picklist_api_name_edit_disabled: bool,
+    ) -> Self {
+        self.is_picklist_api_name_edit_disabled = Some(is_picklist_api_name_edit_disabled);
+        self
+    }
 }
 /// The descriptor of [`PicklistSettings`].
 pub(crate) static PICKLIST_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -46207,6 +64532,77 @@ pub struct PlatformEncryptionSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub is_use_high_assurance_keys_required: Option<bool>,
+}
+#[cfg(feature = "builders")]
+impl PlatformEncryptionSettings {
+    /// Returns a `PlatformEncryptionSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `canEncryptManagedPackageFields`.
+    #[must_use]
+    pub fn with_can_encrypt_managed_package_fields(
+        mut self,
+        can_encrypt_managed_package_fields: bool,
+    ) -> Self {
+        self.can_encrypt_managed_package_fields = Some(can_encrypt_managed_package_fields);
+        self
+    }
+    /// Sets `enableDeterministicEncryption`.
+    #[must_use]
+    pub fn with_enable_deterministic_encryption(
+        mut self,
+        enable_deterministic_encryption: bool,
+    ) -> Self {
+        self.enable_deterministic_encryption = Some(enable_deterministic_encryption);
+        self
+    }
+    /// Sets `enableEncryptFieldHistory`.
+    #[must_use]
+    pub fn with_enable_encrypt_field_history(mut self, enable_encrypt_field_history: bool) -> Self {
+        self.enable_encrypt_field_history = Some(enable_encrypt_field_history);
+        self
+    }
+    /// Sets `enableEncryptionSearchEnabled`.
+    #[must_use]
+    pub fn with_enable_encryption_search_enabled(
+        mut self,
+        enable_encryption_search_enabled: bool,
+    ) -> Self {
+        self.enable_encryption_search_enabled = Some(enable_encryption_search_enabled);
+        self
+    }
+    /// Sets `enableEventBusEncryption`.
+    #[must_use]
+    pub fn with_enable_event_bus_encryption(mut self, enable_event_bus_encryption: bool) -> Self {
+        self.enable_event_bus_encryption = Some(enable_event_bus_encryption);
+        self
+    }
+    /// Sets `isMEKForEncryptionRequired`.
+    #[must_use]
+    pub fn with_is_mek_for_encryption_required(
+        mut self,
+        is_mek_for_encryption_required: bool,
+    ) -> Self {
+        self.is_mek_for_encryption_required = Some(is_mek_for_encryption_required);
+        self
+    }
+    /// Sets `isUseHighAssuranceKeysRequired`.
+    #[must_use]
+    pub fn with_is_use_high_assurance_keys_required(
+        mut self,
+        is_use_high_assurance_keys_required: bool,
+    ) -> Self {
+        self.is_use_high_assurance_keys_required = Some(is_use_high_assurance_keys_required);
+        self
+    }
 }
 /// The descriptor of [`PlatformEncryptionSettings`].
 pub(crate) static PLATFORM_ENCRYPTION_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -46351,6 +64747,39 @@ pub struct PlatformEventSettings {
     )]
     pub rollback_apex_trigger_on_unhandled_exception: Option<bool>,
 }
+#[cfg(feature = "builders")]
+impl PlatformEventSettings {
+    /// Returns a `PlatformEventSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enableEnhancedUsageMetrics`.
+    #[must_use]
+    pub fn with_enable_enhanced_usage_metrics(
+        mut self,
+        enable_enhanced_usage_metrics: bool,
+    ) -> Self {
+        self.enable_enhanced_usage_metrics = Some(enable_enhanced_usage_metrics);
+        self
+    }
+    /// Sets `rollbackApexTriggerOnUnhandledException`.
+    #[must_use]
+    pub fn with_rollback_apex_trigger_on_unhandled_exception(
+        mut self,
+        rollback_apex_trigger_on_unhandled_exception: bool,
+    ) -> Self {
+        self.rollback_apex_trigger_on_unhandled_exception =
+            Some(rollback_apex_trigger_on_unhandled_exception);
+        self
+    }
+}
 /// The descriptor of [`PlatformEventSettings`].
 pub(crate) static PLATFORM_EVENT_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -46442,6 +64871,38 @@ pub struct PlatformSlackSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub slack_capabilities_enabled: Option<bool>,
+}
+#[cfg(feature = "builders")]
+impl PlatformSlackSettings {
+    /// Returns a `PlatformSlackSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enableSlackService`.
+    #[must_use]
+    pub fn with_enable_slack_service(mut self, enable_slack_service: bool) -> Self {
+        self.enable_slack_service = Some(enable_slack_service);
+        self
+    }
+    /// Sets `enableSlackServiceAlerts`.
+    #[must_use]
+    pub fn with_enable_slack_service_alerts(mut self, enable_slack_service_alerts: bool) -> Self {
+        self.enable_slack_service_alerts = Some(enable_slack_service_alerts);
+        self
+    }
+    /// Sets `slackCapabilitiesEnabled`.
+    #[must_use]
+    pub fn with_slack_capabilities_enabled(mut self, slack_capabilities_enabled: bool) -> Self {
+        self.slack_capabilities_enabled = Some(slack_capabilities_enabled);
+        self
+    }
 }
 /// The descriptor of [`PlatformSlackSettings`].
 pub(crate) static PLATFORM_SLACK_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -46539,6 +65000,35 @@ pub struct PlatformWebIdeSettings {
     )]
     pub show_developer_console_with_web_ide: Option<bool>,
 }
+#[cfg(feature = "builders")]
+impl PlatformWebIdeSettings {
+    /// Returns a `PlatformWebIdeSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enablePlatformWebIde`.
+    #[must_use]
+    pub fn with_enable_platform_web_ide(mut self, enable_platform_web_ide: bool) -> Self {
+        self.enable_platform_web_ide = Some(enable_platform_web_ide);
+        self
+    }
+    /// Sets `showDeveloperConsoleWithWebIde`.
+    #[must_use]
+    pub fn with_show_developer_console_with_web_ide(
+        mut self,
+        show_developer_console_with_web_ide: bool,
+    ) -> Self {
+        self.show_developer_console_with_web_ide = Some(show_developer_console_with_web_ide);
+        self
+    }
+}
 /// The descriptor of [`PlatformWebIdeSettings`].
 pub(crate) static PLATFORM_WEB_IDE_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -46623,6 +65113,35 @@ pub struct PortalsSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub redirect_portal_login_to_https: Option<bool>,
+}
+#[cfg(feature = "builders")]
+impl PortalsSettings {
+    /// Returns a `PortalsSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `clickjackSSPLoginPage`.
+    #[must_use]
+    pub fn with_clickjack_ssp_login_page(mut self, clickjack_ssp_login_page: bool) -> Self {
+        self.clickjack_ssp_login_page = Some(clickjack_ssp_login_page);
+        self
+    }
+    /// Sets `redirectPortalLoginToHttps`.
+    #[must_use]
+    pub fn with_redirect_portal_login_to_https(
+        mut self,
+        redirect_portal_login_to_https: bool,
+    ) -> Self {
+        self.redirect_portal_login_to_https = Some(redirect_portal_login_to_https);
+        self
+    }
 }
 /// The descriptor of [`PortalsSettings`].
 pub(crate) static PORTALS_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -46711,6 +65230,35 @@ pub struct PredictionBuilderSettings {
     )]
     pub is_prediction_builder_started: Option<bool>,
 }
+#[cfg(feature = "builders")]
+impl PredictionBuilderSettings {
+    /// Returns a `PredictionBuilderSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enablePredictionBuilder`.
+    #[must_use]
+    pub fn with_enable_prediction_builder(mut self, enable_prediction_builder: bool) -> Self {
+        self.enable_prediction_builder = Some(enable_prediction_builder);
+        self
+    }
+    /// Sets `isPredictionBuilderStarted`.
+    #[must_use]
+    pub fn with_is_prediction_builder_started(
+        mut self,
+        is_prediction_builder_started: bool,
+    ) -> Self {
+        self.is_prediction_builder_started = Some(is_prediction_builder_started);
+        self
+    }
+}
 /// The descriptor of [`PredictionBuilderSettings`].
 pub(crate) static PREDICTION_BUILDER_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -46788,6 +65336,26 @@ pub struct PrivacyAgentSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub privacy_agent_scan_enabled: Option<bool>,
+}
+#[cfg(feature = "builders")]
+impl PrivacyAgentSettings {
+    /// Returns a `PrivacyAgentSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `privacyAgentScanEnabled`.
+    #[must_use]
+    pub fn with_privacy_agent_scan_enabled(mut self, privacy_agent_scan_enabled: bool) -> Self {
+        self.privacy_agent_scan_enabled = Some(privacy_agent_scan_enabled);
+        self
+    }
 }
 /// The descriptor of [`PrivacyAgentSettings`].
 pub(crate) static PRIVACY_AGENT_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -46983,6 +65551,167 @@ pub struct PrivacySettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub permission_set_override: Option<String>,
+}
+#[cfg(feature = "builders")]
+impl PrivacySettings {
+    /// Returns a `PrivacySettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `authorizationCaptureBrowser`.
+    #[must_use]
+    pub fn with_authorization_capture_browser(
+        mut self,
+        authorization_capture_browser: bool,
+    ) -> Self {
+        self.authorization_capture_browser = Some(authorization_capture_browser);
+        self
+    }
+    /// Sets `authorizationCaptureEmail`.
+    #[must_use]
+    pub fn with_authorization_capture_email(mut self, authorization_capture_email: bool) -> Self {
+        self.authorization_capture_email = Some(authorization_capture_email);
+        self
+    }
+    /// Sets `authorizationCaptureIp`.
+    #[must_use]
+    pub fn with_authorization_capture_ip(mut self, authorization_capture_ip: bool) -> Self {
+        self.authorization_capture_ip = Some(authorization_capture_ip);
+        self
+    }
+    /// Sets `authorizationCaptureLocation`.
+    #[must_use]
+    pub fn with_authorization_capture_location(
+        mut self,
+        authorization_capture_location: bool,
+    ) -> Self {
+        self.authorization_capture_location = Some(authorization_capture_location);
+        self
+    }
+    /// Sets `authorizationCustomSharing`.
+    #[must_use]
+    pub fn with_authorization_custom_sharing(mut self, authorization_custom_sharing: bool) -> Self {
+        self.authorization_custom_sharing = Some(authorization_custom_sharing);
+        self
+    }
+    /// Sets `authorizationCustomSharingPCU`.
+    #[must_use]
+    pub fn with_authorization_custom_sharing_pcu(
+        mut self,
+        authorization_custom_sharing_pcu: bool,
+    ) -> Self {
+        self.authorization_custom_sharing_pcu = Some(authorization_custom_sharing_pcu);
+        self
+    }
+    /// Sets `authorizationLockingAndVersioning`.
+    #[must_use]
+    pub fn with_authorization_locking_and_versioning(
+        mut self,
+        authorization_locking_and_versioning: bool,
+    ) -> Self {
+        self.authorization_locking_and_versioning = Some(authorization_locking_and_versioning);
+        self
+    }
+    /// Sets `enableConfigurableUserPIIActive`.
+    #[must_use]
+    pub fn with_enable_configurable_user_pii_active(
+        mut self,
+        enable_configurable_user_pii_active: bool,
+    ) -> Self {
+        self.enable_configurable_user_pii_active = Some(enable_configurable_user_pii_active);
+        self
+    }
+    /// Sets `enableConsentAuditTrail`.
+    #[must_use]
+    pub fn with_enable_consent_audit_trail(mut self, enable_consent_audit_trail: bool) -> Self {
+        self.enable_consent_audit_trail = Some(enable_consent_audit_trail);
+        self
+    }
+    /// Sets `enableConsentEventStream`.
+    #[must_use]
+    pub fn with_enable_consent_event_stream(mut self, enable_consent_event_stream: bool) -> Self {
+        self.enable_consent_event_stream = Some(enable_consent_event_stream);
+        self
+    }
+    /// Sets `enableDefaultMetadataValues`.
+    #[must_use]
+    pub fn with_enable_default_metadata_values(
+        mut self,
+        enable_default_metadata_values: bool,
+    ) -> Self {
+        self.enable_default_metadata_values = Some(enable_default_metadata_values);
+        self
+    }
+    /// Sets `enableIgnoreAssetFileDelError`.
+    #[must_use]
+    pub fn with_enable_ignore_asset_file_del_error(
+        mut self,
+        enable_ignore_asset_file_del_error: bool,
+    ) -> Self {
+        self.enable_ignore_asset_file_del_error = Some(enable_ignore_asset_file_del_error);
+        self
+    }
+    /// Sets `enablePCBypassErrors`.
+    #[must_use]
+    pub fn with_enable_pc_bypass_errors(mut self, enable_pc_bypass_errors: bool) -> Self {
+        self.enable_pc_bypass_errors = Some(enable_pc_bypass_errors);
+        self
+    }
+    /// Sets `enablePCBypassPreviewValidation`.
+    #[must_use]
+    pub fn with_enable_pc_bypass_preview_validation(
+        mut self,
+        enable_pc_bypass_preview_validation: bool,
+    ) -> Self {
+        self.enable_pc_bypass_preview_validation = Some(enable_pc_bypass_preview_validation);
+        self
+    }
+    /// Sets `enablePCDeleteRetainedData`.
+    #[must_use]
+    pub fn with_enable_pc_delete_retained_data(
+        mut self,
+        enable_pc_delete_retained_data: bool,
+    ) -> Self {
+        self.enable_pc_delete_retained_data = Some(enable_pc_delete_retained_data);
+        self
+    }
+    /// Sets `enablePCProcessedRecordIds`.
+    #[must_use]
+    pub fn with_enable_pc_processed_record_ids(
+        mut self,
+        enable_pc_processed_record_ids: bool,
+    ) -> Self {
+        self.enable_pc_processed_record_ids = Some(enable_pc_processed_record_ids);
+        self
+    }
+    /// Sets `enableSalesforceArchive`.
+    #[must_use]
+    pub fn with_enable_salesforce_archive(mut self, enable_salesforce_archive: bool) -> Self {
+        self.enable_salesforce_archive = Some(enable_salesforce_archive);
+        self
+    }
+    /// Sets `useUmaDefaultConsentRecs`.
+    #[must_use]
+    pub fn with_use_uma_default_consent_recs(mut self, use_uma_default_consent_recs: bool) -> Self {
+        self.use_uma_default_consent_recs = Some(use_uma_default_consent_recs);
+        self
+    }
+    /// Sets `permissionSetOverride`.
+    #[must_use]
+    pub fn with_permission_set_override(
+        mut self,
+        permission_set_override: impl Into<String>,
+    ) -> Self {
+        self.permission_set_override = Some(permission_set_override.into());
+        self
+    }
 }
 /// The descriptor of [`PrivacySettings`].
 pub(crate) static PRIVACY_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -47314,6 +66043,95 @@ pub struct PrmCoreSettings {
     )]
     pub enable_partner_connect_for_partners: Option<bool>,
 }
+#[cfg(feature = "builders")]
+impl PrmCoreSettings {
+    /// Returns a `PrmCoreSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enableAgentforceForPartners`.
+    #[must_use]
+    pub fn with_enable_agentforce_for_partners(
+        mut self,
+        enable_agentforce_for_partners: bool,
+    ) -> Self {
+        self.enable_agentforce_for_partners = Some(enable_agentforce_for_partners);
+        self
+    }
+    /// Sets `enableChannelMarketingEligibility`.
+    #[must_use]
+    pub fn with_enable_channel_marketing_eligibility(
+        mut self,
+        enable_channel_marketing_eligibility: bool,
+    ) -> Self {
+        self.enable_channel_marketing_eligibility = Some(enable_channel_marketing_eligibility);
+        self
+    }
+    /// Sets `enableDealRegistration`.
+    #[must_use]
+    pub fn with_enable_deal_registration(mut self, enable_deal_registration: bool) -> Self {
+        self.enable_deal_registration = Some(enable_deal_registration);
+        self
+    }
+    /// Sets `enableEnablementPRMPages`.
+    #[must_use]
+    pub fn with_enable_enablement_prm_pages(mut self, enable_enablement_prm_pages: bool) -> Self {
+        self.enable_enablement_prm_pages = Some(enable_enablement_prm_pages);
+        self
+    }
+    /// Sets `enableJointBusinessPlans`.
+    #[must_use]
+    pub fn with_enable_joint_business_plans(mut self, enable_joint_business_plans: bool) -> Self {
+        self.enable_joint_business_plans = Some(enable_joint_business_plans);
+        self
+    }
+    /// Sets `enablePartnerConnectEnhanced`.
+    #[must_use]
+    pub fn with_enable_partner_connect_enhanced(
+        mut self,
+        enable_partner_connect_enhanced: bool,
+    ) -> Self {
+        self.enable_partner_connect_enhanced = Some(enable_partner_connect_enhanced);
+        self
+    }
+    /// Sets `enablePartnerEAC`.
+    #[must_use]
+    pub fn with_enable_partner_eac(mut self, enable_partner_eac: bool) -> Self {
+        self.enable_partner_eac = Some(enable_partner_eac);
+        self
+    }
+    /// Sets `enablePartnerWhatsappAgent`.
+    #[must_use]
+    pub fn with_enable_partner_whatsapp_agent(
+        mut self,
+        enable_partner_whatsapp_agent: bool,
+    ) -> Self {
+        self.enable_partner_whatsapp_agent = Some(enable_partner_whatsapp_agent);
+        self
+    }
+    /// Sets `enableChannelManagement`.
+    #[must_use]
+    pub fn with_enable_channel_management(mut self, enable_channel_management: bool) -> Self {
+        self.enable_channel_management = Some(enable_channel_management);
+        self
+    }
+    /// Sets `enablePartnerConnectForPartners`.
+    #[must_use]
+    pub fn with_enable_partner_connect_for_partners(
+        mut self,
+        enable_partner_connect_for_partners: bool,
+    ) -> Self {
+        self.enable_partner_connect_for_partners = Some(enable_partner_connect_for_partners);
+        self
+    }
+}
 /// The descriptor of [`PrmCoreSettings`].
 pub(crate) static PRM_CORE_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -47540,6 +66358,119 @@ pub struct ProductDiscoverySettings {
     )]
     pub promo_rule_library_name_org_value: Option<String>,
 }
+#[cfg(feature = "builders")]
+impl ProductDiscoverySettings {
+    /// Returns a `ProductDiscoverySettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `discoverProductsFlowNameOrgValue`.
+    #[must_use]
+    pub fn with_discover_products_flow_name_org_value(
+        mut self,
+        discover_products_flow_name_org_value: impl Into<String>,
+    ) -> Self {
+        self.discover_products_flow_name_org_value =
+            Some(discover_products_flow_name_org_value.into());
+        self
+    }
+    /// Sets `enableGuidedSelling`.
+    #[must_use]
+    pub fn with_enable_guided_selling(mut self, enable_guided_selling: bool) -> Self {
+        self.enable_guided_selling = Some(enable_guided_selling);
+        self
+    }
+    /// Sets `enableProdDiscConstraintRules`.
+    #[must_use]
+    pub fn with_enable_prod_disc_constraint_rules(
+        mut self,
+        enable_prod_disc_constraint_rules: bool,
+    ) -> Self {
+        self.enable_prod_disc_constraint_rules = Some(enable_prod_disc_constraint_rules);
+        self
+    }
+    /// Sets `prodDiscBrowseContextDefOrgValue`.
+    #[must_use]
+    pub fn with_prod_disc_browse_context_def_org_value(
+        mut self,
+        prod_disc_browse_context_def_org_value: impl Into<String>,
+    ) -> Self {
+        self.prod_disc_browse_context_def_org_value =
+            Some(prod_disc_browse_context_def_org_value.into());
+        self
+    }
+    /// Sets `prodDiscDefaultCatalogOrgValue`.
+    #[must_use]
+    pub fn with_prod_disc_default_catalog_org_value(
+        mut self,
+        prod_disc_default_catalog_org_value: impl Into<String>,
+    ) -> Self {
+        self.prod_disc_default_catalog_org_value = Some(prod_disc_default_catalog_org_value.into());
+        self
+    }
+    /// Sets `prodDiscPricingEnabledOrgValue`.
+    #[must_use]
+    pub fn with_prod_disc_pricing_enabled_org_value(
+        mut self,
+        prod_disc_pricing_enabled_org_value: impl Into<String>,
+    ) -> Self {
+        self.prod_disc_pricing_enabled_org_value = Some(prod_disc_pricing_enabled_org_value.into());
+        self
+    }
+    /// Sets `prodDiscProcedureOrgValue`.
+    #[must_use]
+    pub fn with_prod_disc_procedure_org_value(
+        mut self,
+        prod_disc_procedure_org_value: impl Into<String>,
+    ) -> Self {
+        self.prod_disc_procedure_org_value = Some(prod_disc_procedure_org_value.into());
+        self
+    }
+    /// Sets `prodDiscQualEnabledOrgValue`.
+    #[must_use]
+    pub fn with_prod_disc_qual_enabled_org_value(
+        mut self,
+        prod_disc_qual_enabled_org_value: impl Into<String>,
+    ) -> Self {
+        self.prod_disc_qual_enabled_org_value = Some(prod_disc_qual_enabled_org_value.into());
+        self
+    }
+    /// Sets `prodDiscQualificationOrgValue`.
+    #[must_use]
+    pub fn with_prod_disc_qualification_org_value(
+        mut self,
+        prod_disc_qualification_org_value: impl Into<String>,
+    ) -> Self {
+        self.prod_disc_qualification_org_value = Some(prod_disc_qualification_org_value.into());
+        self
+    }
+    /// Sets `promoContextMappingNameOrgValue`.
+    #[must_use]
+    pub fn with_promo_context_mapping_name_org_value(
+        mut self,
+        promo_context_mapping_name_org_value: impl Into<String>,
+    ) -> Self {
+        self.promo_context_mapping_name_org_value =
+            Some(promo_context_mapping_name_org_value.into());
+        self
+    }
+    /// Sets `promoRuleLibraryNameOrgValue`.
+    #[must_use]
+    pub fn with_promo_rule_library_name_org_value(
+        mut self,
+        promo_rule_library_name_org_value: impl Into<String>,
+    ) -> Self {
+        self.promo_rule_library_name_org_value = Some(promo_rule_library_name_org_value.into());
+        self
+    }
+}
 /// The descriptor of [`ProductDiscoverySettings`].
 pub(crate) static PRODUCT_DISCOVERY_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -47741,6 +66672,48 @@ pub struct ProductSettings {
     )]
     pub enable_revenue_schedule: Option<bool>,
 }
+#[cfg(feature = "builders")]
+impl ProductSettings {
+    /// Returns a `ProductSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enableCascadeActivateToRelatedPrices`.
+    #[must_use]
+    pub fn with_enable_cascade_activate_to_related_prices(
+        mut self,
+        enable_cascade_activate_to_related_prices: bool,
+    ) -> Self {
+        self.enable_cascade_activate_to_related_prices =
+            Some(enable_cascade_activate_to_related_prices);
+        self
+    }
+    /// Sets `enableMySettings`.
+    #[must_use]
+    pub fn with_enable_my_settings(mut self, enable_my_settings: bool) -> Self {
+        self.enable_my_settings = Some(enable_my_settings);
+        self
+    }
+    /// Sets `enableQuantitySchedule`.
+    #[must_use]
+    pub fn with_enable_quantity_schedule(mut self, enable_quantity_schedule: bool) -> Self {
+        self.enable_quantity_schedule = Some(enable_quantity_schedule);
+        self
+    }
+    /// Sets `enableRevenueSchedule`.
+    #[must_use]
+    pub fn with_enable_revenue_schedule(mut self, enable_revenue_schedule: bool) -> Self {
+        self.enable_revenue_schedule = Some(enable_revenue_schedule);
+        self
+    }
+}
 /// The descriptor of [`ProductSettings`].
 pub(crate) static PRODUCT_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -47839,6 +66812,26 @@ pub struct PurchaseOrderMgmtSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_purchase_order_mgt: Option<bool>,
+}
+#[cfg(feature = "builders")]
+impl PurchaseOrderMgmtSettings {
+    /// Returns a `PurchaseOrderMgmtSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enablePurchaseOrderMgt`.
+    #[must_use]
+    pub fn with_enable_purchase_order_mgt(mut self, enable_purchase_order_mgt: bool) -> Self {
+        self.enable_purchase_order_mgt = Some(enable_purchase_order_mgt);
+        self
+    }
 }
 /// The descriptor of [`PurchaseOrderMgmtSettings`].
 pub(crate) static PURCHASE_ORDER_MGMT_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -47967,6 +66960,29 @@ pub struct QualityManagementSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_automated_quality_mgmt: Option<bool>,
+}
+#[cfg(feature = "builders")]
+impl QualityManagementSettings {
+    /// Returns a `QualityManagementSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enableAutomatedQualityMgmt`.
+    #[must_use]
+    pub fn with_enable_automated_quality_mgmt(
+        mut self,
+        enable_automated_quality_mgmt: bool,
+    ) -> Self {
+        self.enable_automated_quality_mgmt = Some(enable_automated_quality_mgmt);
+        self
+    }
 }
 /// The descriptor of [`QualityManagementSettings`].
 pub(crate) static QUALITY_MANAGEMENT_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -48110,6 +67126,38 @@ pub struct QuickTextSettings {
     )]
     pub quick_texts_in_folders: Option<bool>,
 }
+#[cfg(feature = "builders")]
+impl QuickTextSettings {
+    /// Returns a `QuickTextSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `hideQuickTextUiInLtng`.
+    #[must_use]
+    pub fn with_hide_quick_text_ui_in_ltng(mut self, hide_quick_text_ui_in_ltng: bool) -> Self {
+        self.hide_quick_text_ui_in_ltng = Some(hide_quick_text_ui_in_ltng);
+        self
+    }
+    /// Sets `lightningQuickTextEnabled`.
+    #[must_use]
+    pub fn with_lightning_quick_text_enabled(mut self, lightning_quick_text_enabled: bool) -> Self {
+        self.lightning_quick_text_enabled = Some(lightning_quick_text_enabled);
+        self
+    }
+    /// Sets `quickTextsInFolders`.
+    #[must_use]
+    pub fn with_quick_texts_in_folders(mut self, quick_texts_in_folders: bool) -> Self {
+        self.quick_texts_in_folders = Some(quick_texts_in_folders);
+        self
+    }
+}
 /// The descriptor of [`QuickTextSettings`].
 pub(crate) static QUICK_TEXT_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -48191,6 +67239,20 @@ pub struct QuotasSettings {
     #[serde(rename = "showQuotas", default)]
     pub show_quotas: bool,
 }
+#[cfg(feature = "builders")]
+impl QuotasSettings {
+    /// Returns a `QuotasSettings` with each required `bool` `false` and every other field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `showQuotas`.
+    #[must_use]
+    pub fn with_show_quotas(mut self, show_quotas: bool) -> Self {
+        self.show_quotas = show_quotas;
+        self
+    }
+}
 /// The descriptor of [`QuotasSettings`].
 pub(crate) static QUOTAS_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -48233,6 +67295,35 @@ pub struct QuoteSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_quotes_without_opp_enabled: Option<bool>,
+}
+#[cfg(feature = "builders")]
+impl QuoteSettings {
+    /// Returns a `QuoteSettings` with each required `bool` `false` and every other field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enableQuote`.
+    #[must_use]
+    pub fn with_enable_quote(mut self, enable_quote: bool) -> Self {
+        self.enable_quote = enable_quote;
+        self
+    }
+    /// Sets `enableQuotesWithoutOppEnabled`.
+    #[must_use]
+    pub fn with_enable_quotes_without_opp_enabled(
+        mut self,
+        enable_quotes_without_opp_enabled: bool,
+    ) -> Self {
+        self.enable_quotes_without_opp_enabled = Some(enable_quotes_without_opp_enabled);
+        self
+    }
 }
 /// The descriptor of [`QuoteSettings`].
 pub(crate) static QUOTE_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -48306,6 +67397,29 @@ pub struct RealTimeEvent {
     #[serde(rename = "isEnabled", default)]
     pub is_enabled: bool,
 }
+#[cfg(feature = "builders")]
+impl RealTimeEvent {
+    /// Returns a `RealTimeEvent` with the given fields set, each required `bool` `false` and every other field absent.
+    #[must_use]
+    pub fn new(entity_name: impl Into<String>) -> Self {
+        Self {
+            entity_name: entity_name.into(),
+            is_enabled: false,
+        }
+    }
+    /// Sets `entityName`.
+    #[must_use]
+    pub fn with_entity_name(mut self, entity_name: impl Into<String>) -> Self {
+        self.entity_name = entity_name.into();
+        self
+    }
+    /// Sets `isEnabled`.
+    #[must_use]
+    pub fn with_is_enabled(mut self, is_enabled: bool) -> Self {
+        self.is_enabled = is_enabled;
+        self
+    }
+}
 /// The descriptor of [`RealTimeEvent`].
 pub(crate) static REAL_TIME_EVENT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -48356,6 +67470,29 @@ pub struct RealTimeEventSettings {
     pub full_name: Option<String>,
     #[serde(rename = "realTimeEvents", default)]
     pub real_time_events: Vec<RealTimeEvent>,
+}
+#[cfg(feature = "builders")]
+impl RealTimeEventSettings {
+    /// Returns a `RealTimeEventSettings` with every field absent or empty.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Adds to `realTimeEvents`.
+    #[must_use]
+    pub fn with_real_time_events(
+        mut self,
+        real_time_events: impl IntoIterator<Item = RealTimeEvent>,
+    ) -> Self {
+        self.real_time_events.extend(real_time_events);
+        self
+    }
 }
 /// The descriptor of [`RealTimeEventSettings`].
 pub(crate) static REAL_TIME_EVENT_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -48430,6 +67567,32 @@ pub struct RecommendationBuilderSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_erb_started_pref: Option<bool>,
+}
+#[cfg(feature = "builders")]
+impl RecommendationBuilderSettings {
+    /// Returns a `RecommendationBuilderSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enableErbEnabledPref`.
+    #[must_use]
+    pub fn with_enable_erb_enabled_pref(mut self, enable_erb_enabled_pref: bool) -> Self {
+        self.enable_erb_enabled_pref = Some(enable_erb_enabled_pref);
+        self
+    }
+    /// Sets `enableErbStartedPref`.
+    #[must_use]
+    pub fn with_enable_erb_started_pref(mut self, enable_erb_started_pref: bool) -> Self {
+        self.enable_erb_started_pref = Some(enable_erb_started_pref);
+        self
+    }
 }
 /// The descriptor of [`RecommendationBuilderSettings`].
 pub(crate) static RECOMMENDATION_BUILDER_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -48509,6 +67672,26 @@ pub struct RecordCompanionSettings {
     )]
     pub enable_record_companion_mgmt: Option<bool>,
 }
+#[cfg(feature = "builders")]
+impl RecordCompanionSettings {
+    /// Returns a `RecordCompanionSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enableRecordCompanionMgmt`.
+    #[must_use]
+    pub fn with_enable_record_companion_mgmt(mut self, enable_record_companion_mgmt: bool) -> Self {
+        self.enable_record_companion_mgmt = Some(enable_record_companion_mgmt);
+        self
+    }
+}
 /// The descriptor of [`RecordCompanionSettings`].
 pub(crate) static RECORD_COMPANION_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -48585,6 +67768,32 @@ pub struct RecordPageSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_full_record_view: Option<bool>,
+}
+#[cfg(feature = "builders")]
+impl RecordPageSettings {
+    /// Returns a `RecordPageSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enableActivityRelatedList`.
+    #[must_use]
+    pub fn with_enable_activity_related_list(mut self, enable_activity_related_list: bool) -> Self {
+        self.enable_activity_related_list = Some(enable_activity_related_list);
+        self
+    }
+    /// Sets `enableFullRecordView`.
+    #[must_use]
+    pub fn with_enable_full_record_view(mut self, enable_full_record_view: bool) -> Self {
+        self.enable_full_record_view = Some(enable_full_record_view);
+        self
+    }
 }
 /// The descriptor of [`RecordPageSettings`].
 pub(crate) static RECORD_PAGE_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -48679,6 +67888,41 @@ pub struct ReferralManagementSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub referrer_auto_populate_enabled: Option<bool>,
+}
+#[cfg(feature = "builders")]
+impl ReferralManagementSettings {
+    /// Returns a `ReferralManagementSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `assignmentEnabled`.
+    #[must_use]
+    pub fn with_assignment_enabled(mut self, assignment_enabled: bool) -> Self {
+        self.assignment_enabled = Some(assignment_enabled);
+        self
+    }
+    /// Sets `intakeEnabled`.
+    #[must_use]
+    pub fn with_intake_enabled(mut self, intake_enabled: bool) -> Self {
+        self.intake_enabled = Some(intake_enabled);
+        self
+    }
+    /// Sets `referrerAutoPopulateEnabled`.
+    #[must_use]
+    pub fn with_referrer_auto_populate_enabled(
+        mut self,
+        referrer_auto_populate_enabled: bool,
+    ) -> Self {
+        self.referrer_auto_populate_enabled = Some(referrer_auto_populate_enabled);
+        self
+    }
 }
 /// The descriptor of [`ReferralManagementSettings`].
 pub(crate) static REFERRAL_MANAGEMENT_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -48792,6 +68036,50 @@ pub struct ReleaseMgmtSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_release_validations: Option<bool>,
+}
+#[cfg(feature = "builders")]
+impl ReleaseMgmtSettings {
+    /// Returns a `ReleaseMgmtSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enableITSMReleaseDashboard`.
+    #[must_use]
+    pub fn with_enable_itsm_release_dashboard(
+        mut self,
+        enable_itsm_release_dashboard: bool,
+    ) -> Self {
+        self.enable_itsm_release_dashboard = Some(enable_itsm_release_dashboard);
+        self
+    }
+    /// Sets `enableITSMReleaseMgmt`.
+    #[must_use]
+    pub fn with_enable_itsm_release_mgmt(mut self, enable_itsm_release_mgmt: bool) -> Self {
+        self.enable_itsm_release_mgmt = Some(enable_itsm_release_mgmt);
+        self
+    }
+    /// Sets `enableReleaseEventCreation`.
+    #[must_use]
+    pub fn with_enable_release_event_creation(
+        mut self,
+        enable_release_event_creation: bool,
+    ) -> Self {
+        self.enable_release_event_creation = Some(enable_release_event_creation);
+        self
+    }
+    /// Sets `enableReleaseValidations`.
+    #[must_use]
+    pub fn with_enable_release_validations(mut self, enable_release_validations: bool) -> Self {
+        self.enable_release_validations = Some(enable_release_validations);
+        self
+    }
 }
 /// The descriptor of [`ReleaseMgmtSettings`].
 pub(crate) static RELEASE_MGMT_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -48931,6 +68219,59 @@ pub struct RetailExecutionSettings {
     )]
     pub enable_retail_execution_foundation: Option<bool>,
 }
+#[cfg(feature = "builders")]
+impl RetailExecutionSettings {
+    /// Returns a `RetailExecutionSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enableCGAgents`.
+    #[must_use]
+    pub fn with_enable_cg_agents(mut self, enable_cg_agents: bool) -> Self {
+        self.enable_cg_agents = Some(enable_cg_agents);
+        self
+    }
+    /// Sets `enableCGCGenAI`.
+    #[must_use]
+    pub fn with_enable_cgc_gen_ai(mut self, enable_cgc_gen_ai: bool) -> Self {
+        self.enable_cgc_gen_ai = Some(enable_cgc_gen_ai);
+        self
+    }
+    /// Sets `enableProductHierarchy`.
+    #[must_use]
+    pub fn with_enable_product_hierarchy(mut self, enable_product_hierarchy: bool) -> Self {
+        self.enable_product_hierarchy = Some(enable_product_hierarchy);
+        self
+    }
+    /// Sets `enableRetailExecution`.
+    #[must_use]
+    pub fn with_enable_retail_execution(mut self, enable_retail_execution: bool) -> Self {
+        self.enable_retail_execution = Some(enable_retail_execution);
+        self
+    }
+    /// Sets `enableVisitSharing`.
+    #[must_use]
+    pub fn with_enable_visit_sharing(mut self, enable_visit_sharing: bool) -> Self {
+        self.enable_visit_sharing = Some(enable_visit_sharing);
+        self
+    }
+    /// Sets `enableRetailExecutionFoundation`.
+    #[must_use]
+    pub fn with_enable_retail_execution_foundation(
+        mut self,
+        enable_retail_execution_foundation: bool,
+    ) -> Self {
+        self.enable_retail_execution_foundation = Some(enable_retail_execution_foundation);
+        self
+    }
+}
 /// The descriptor of [`RetailExecutionSettings`].
 pub(crate) static RETAIL_EXECUTION_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -49067,6 +68408,41 @@ pub struct RiskMgmtSettings {
     )]
     pub enable_risk_mgmt: Option<bool>,
 }
+#[cfg(feature = "builders")]
+impl RiskMgmtSettings {
+    /// Returns a `RiskMgmtSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enableAutoResidualRiskBRE`.
+    #[must_use]
+    pub fn with_enable_auto_residual_risk_bre(
+        mut self,
+        enable_auto_residual_risk_bre: bool,
+    ) -> Self {
+        self.enable_auto_residual_risk_bre = Some(enable_auto_residual_risk_bre);
+        self
+    }
+    /// Sets `enableItCompliance`.
+    #[must_use]
+    pub fn with_enable_it_compliance(mut self, enable_it_compliance: bool) -> Self {
+        self.enable_it_compliance = Some(enable_it_compliance);
+        self
+    }
+    /// Sets `enableRiskMgmt`.
+    #[must_use]
+    pub fn with_enable_risk_mgmt(mut self, enable_risk_mgmt: bool) -> Self {
+        self.enable_risk_mgmt = Some(enable_risk_mgmt);
+        self
+    }
+}
 /// The descriptor of [`RiskMgmtSettings`].
 pub(crate) static RISK_MGMT_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -49158,6 +68534,26 @@ pub struct SalesBotsSettings {
     )]
     pub enable_sales_bots: Option<bool>,
 }
+#[cfg(feature = "builders")]
+impl SalesBotsSettings {
+    /// Returns a `SalesBotsSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enableSalesBots`.
+    #[must_use]
+    pub fn with_enable_sales_bots(mut self, enable_sales_bots: bool) -> Self {
+        self.enable_sales_bots = Some(enable_sales_bots);
+        self
+    }
+}
 /// The descriptor of [`SalesBotsSettings`].
 pub(crate) static SALES_BOTS_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -49240,6 +68636,38 @@ pub struct SalesCloudSurfacesSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_sales_cloud_slackbot: Option<bool>,
+}
+#[cfg(feature = "builders")]
+impl SalesCloudSurfacesSettings {
+    /// Returns a `SalesCloudSurfacesSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enableSalesCloudGPT`.
+    #[must_use]
+    pub fn with_enable_sales_cloud_gpt(mut self, enable_sales_cloud_gpt: bool) -> Self {
+        self.enable_sales_cloud_gpt = Some(enable_sales_cloud_gpt);
+        self
+    }
+    /// Sets `enableSalesCloudGemini`.
+    #[must_use]
+    pub fn with_enable_sales_cloud_gemini(mut self, enable_sales_cloud_gemini: bool) -> Self {
+        self.enable_sales_cloud_gemini = Some(enable_sales_cloud_gemini);
+        self
+    }
+    /// Sets `enableSalesCloudSlackbot`.
+    #[must_use]
+    pub fn with_enable_sales_cloud_slackbot(mut self, enable_sales_cloud_slackbot: bool) -> Self {
+        self.enable_sales_cloud_slackbot = Some(enable_sales_cloud_slackbot);
+        self
+    }
 }
 /// The descriptor of [`SalesCloudSurfacesSettings`].
 pub(crate) static SALES_CLOUD_SURFACES_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -49333,6 +68761,26 @@ pub struct SalesEmailAssistantSettings {
     )]
     pub only_use_builder_prompts: Option<bool>,
 }
+#[cfg(feature = "builders")]
+impl SalesEmailAssistantSettings {
+    /// Returns a `SalesEmailAssistantSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `onlyUseBuilderPrompts`.
+    #[must_use]
+    pub fn with_only_use_builder_prompts(mut self, only_use_builder_prompts: bool) -> Self {
+        self.only_use_builder_prompts = Some(only_use_builder_prompts);
+        self
+    }
+}
 /// The descriptor of [`SalesEmailAssistantSettings`].
 pub(crate) static SALES_EMAIL_ASSISTANT_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -49409,6 +68857,38 @@ pub struct SandboxSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub sandbox_detail_new_ui_opt_out: Option<bool>,
+}
+#[cfg(feature = "builders")]
+impl SandboxSettings {
+    /// Returns a `SandboxSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `disableSandboxExpirationEmails`.
+    #[must_use]
+    pub fn with_disable_sandbox_expiration_emails(
+        mut self,
+        disable_sandbox_expiration_emails: bool,
+    ) -> Self {
+        self.disable_sandbox_expiration_emails = Some(disable_sandbox_expiration_emails);
+        self
+    }
+    /// Sets `sandboxDetailNewUIOptOut`.
+    #[must_use]
+    pub fn with_sandbox_detail_new_ui_opt_out(
+        mut self,
+        sandbox_detail_new_ui_opt_out: bool,
+    ) -> Self {
+        self.sandbox_detail_new_ui_opt_out = Some(sandbox_detail_new_ui_opt_out);
+        self
+    }
 }
 /// The descriptor of [`SandboxSettings`].
 pub(crate) static SANDBOX_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -49493,6 +68973,36 @@ pub struct SceGlobalModelOptOutSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub sce_global_model_opt_out: Option<bool>,
+}
+#[cfg(feature = "builders")]
+impl SceGlobalModelOptOutSettings {
+    /// Returns a `SceGlobalModelOptOutSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enableConfigurableSceGlobalModelOptOut`.
+    #[must_use]
+    pub fn with_enable_configurable_sce_global_model_opt_out(
+        mut self,
+        enable_configurable_sce_global_model_opt_out: bool,
+    ) -> Self {
+        self.enable_configurable_sce_global_model_opt_out =
+            Some(enable_configurable_sce_global_model_opt_out);
+        self
+    }
+    /// Sets `sceGlobalModelOptOut`.
+    #[must_use]
+    pub fn with_sce_global_model_opt_out(mut self, sce_global_model_opt_out: bool) -> Self {
+        self.sce_global_model_opt_out = Some(sce_global_model_opt_out);
+        self
+    }
 }
 /// The descriptor of [`SceGlobalModelOptOutSettings`].
 pub(crate) static SCE_GLOBAL_MODEL_OPT_OUT_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -49595,6 +69105,50 @@ pub struct SchemaSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_sosl_on_custom_settings: Option<bool>,
+}
+#[cfg(feature = "builders")]
+impl SchemaSettings {
+    /// Returns a `SchemaSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enableAdvancedCMTSecurity`.
+    #[must_use]
+    pub fn with_enable_advanced_cmt_security(mut self, enable_advanced_cmt_security: bool) -> Self {
+        self.enable_advanced_cmt_security = Some(enable_advanced_cmt_security);
+        self
+    }
+    /// Sets `enableAdvancedCSSecurity`.
+    #[must_use]
+    pub fn with_enable_advanced_cs_security(mut self, enable_advanced_cs_security: bool) -> Self {
+        self.enable_advanced_cs_security = Some(enable_advanced_cs_security);
+        self
+    }
+    /// Sets `enableListCustomSettingCreation`.
+    #[must_use]
+    pub fn with_enable_list_custom_setting_creation(
+        mut self,
+        enable_list_custom_setting_creation: bool,
+    ) -> Self {
+        self.enable_list_custom_setting_creation = Some(enable_list_custom_setting_creation);
+        self
+    }
+    /// Sets `enableSOSLOnCustomSettings`.
+    #[must_use]
+    pub fn with_enable_sosl_on_custom_settings(
+        mut self,
+        enable_sosl_on_custom_settings: bool,
+    ) -> Self {
+        self.enable_sosl_on_custom_settings = Some(enable_sosl_on_custom_settings);
+        self
+    }
 }
 /// The descriptor of [`SchemaSettings`].
 pub(crate) static SCHEMA_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -49827,6 +69381,272 @@ pub struct SearchSettings {
     pub single_search_result_shortcut_enabled: bool,
     #[serde(rename = "spellCorrectKnowledgeSearchEnabled", default)]
     pub spell_correct_knowledge_search_enabled: bool,
+}
+#[cfg(feature = "builders")]
+impl SearchSettings {
+    /// Returns a `SearchSettings` with the given fields set, each required `bool` `false` and every other field absent.
+    #[must_use]
+    pub fn new(search_settings_by_object: SearchSettingsByObject) -> Self {
+        Self {
+            full_name: None,
+            document_content_search_enabled: false,
+            enable_advanced_search_in_aloha_sidebar: None,
+            enable_einstein_search_answers_gpt: None,
+            enable_einstein_search_answers_on_dmo: None,
+            enable_einstein_search_assistant_dialog: None,
+            enable_einstein_search_es_4_k_pilot: None,
+            enable_einstein_search_nls_filters: None,
+            enable_einstein_search_natural_language: None,
+            enable_einstein_search_personalization: None,
+            enable_einstein_search_qa: None,
+            enable_personal_tagging: None,
+            enable_public_tagging: None,
+            enable_query_suggestion_pig_on: None,
+            enable_salesforce_generated_synonyms: None,
+            enable_search_term_history: None,
+            enable_setup_search: None,
+            enable_suggest_articles_links_only: None,
+            enable_use_default_search_entity: None,
+            optimize_search_for_cjk_enabled: false,
+            recently_viewed_users_for_blank_lookup_enabled: false,
+            search_settings_by_object,
+            sidebar_auto_complete_enabled: false,
+            sidebar_drop_down_list_enabled: false,
+            sidebar_limit_to_items_i_own_checkbox_enabled: false,
+            single_search_result_shortcut_enabled: false,
+            spell_correct_knowledge_search_enabled: false,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `documentContentSearchEnabled`.
+    #[must_use]
+    pub fn with_document_content_search_enabled(
+        mut self,
+        document_content_search_enabled: bool,
+    ) -> Self {
+        self.document_content_search_enabled = document_content_search_enabled;
+        self
+    }
+    /// Sets `enableAdvancedSearchInAlohaSidebar`.
+    #[must_use]
+    pub fn with_enable_advanced_search_in_aloha_sidebar(
+        mut self,
+        enable_advanced_search_in_aloha_sidebar: bool,
+    ) -> Self {
+        self.enable_advanced_search_in_aloha_sidebar =
+            Some(enable_advanced_search_in_aloha_sidebar);
+        self
+    }
+    /// Sets `enableEinsteinSearchAnswersGPT`.
+    #[must_use]
+    pub fn with_enable_einstein_search_answers_gpt(
+        mut self,
+        enable_einstein_search_answers_gpt: bool,
+    ) -> Self {
+        self.enable_einstein_search_answers_gpt = Some(enable_einstein_search_answers_gpt);
+        self
+    }
+    /// Sets `enableEinsteinSearchAnswersOnDMO`.
+    #[must_use]
+    pub fn with_enable_einstein_search_answers_on_dmo(
+        mut self,
+        enable_einstein_search_answers_on_dmo: bool,
+    ) -> Self {
+        self.enable_einstein_search_answers_on_dmo = Some(enable_einstein_search_answers_on_dmo);
+        self
+    }
+    /// Sets `enableEinsteinSearchAssistantDialog`.
+    #[must_use]
+    pub fn with_enable_einstein_search_assistant_dialog(
+        mut self,
+        enable_einstein_search_assistant_dialog: bool,
+    ) -> Self {
+        self.enable_einstein_search_assistant_dialog =
+            Some(enable_einstein_search_assistant_dialog);
+        self
+    }
+    /// Sets `enableEinsteinSearchEs4kPilot`.
+    #[must_use]
+    pub fn with_enable_einstein_search_es_4_k_pilot(
+        mut self,
+        enable_einstein_search_es_4_k_pilot: bool,
+    ) -> Self {
+        self.enable_einstein_search_es_4_k_pilot = Some(enable_einstein_search_es_4_k_pilot);
+        self
+    }
+    /// Sets `enableEinsteinSearchNLSFilters`.
+    #[must_use]
+    pub fn with_enable_einstein_search_nls_filters(
+        mut self,
+        enable_einstein_search_nls_filters: bool,
+    ) -> Self {
+        self.enable_einstein_search_nls_filters = Some(enable_einstein_search_nls_filters);
+        self
+    }
+    /// Sets `enableEinsteinSearchNaturalLanguage`.
+    #[must_use]
+    pub fn with_enable_einstein_search_natural_language(
+        mut self,
+        enable_einstein_search_natural_language: bool,
+    ) -> Self {
+        self.enable_einstein_search_natural_language =
+            Some(enable_einstein_search_natural_language);
+        self
+    }
+    /// Sets `enableEinsteinSearchPersonalization`.
+    #[must_use]
+    pub fn with_enable_einstein_search_personalization(
+        mut self,
+        enable_einstein_search_personalization: bool,
+    ) -> Self {
+        self.enable_einstein_search_personalization = Some(enable_einstein_search_personalization);
+        self
+    }
+    /// Sets `enableEinsteinSearchQA`.
+    #[must_use]
+    pub fn with_enable_einstein_search_qa(mut self, enable_einstein_search_qa: bool) -> Self {
+        self.enable_einstein_search_qa = Some(enable_einstein_search_qa);
+        self
+    }
+    /// Sets `enablePersonalTagging`.
+    #[must_use]
+    pub fn with_enable_personal_tagging(mut self, enable_personal_tagging: bool) -> Self {
+        self.enable_personal_tagging = Some(enable_personal_tagging);
+        self
+    }
+    /// Sets `enablePublicTagging`.
+    #[must_use]
+    pub fn with_enable_public_tagging(mut self, enable_public_tagging: bool) -> Self {
+        self.enable_public_tagging = Some(enable_public_tagging);
+        self
+    }
+    /// Sets `enableQuerySuggestionPigOn`.
+    #[must_use]
+    pub fn with_enable_query_suggestion_pig_on(
+        mut self,
+        enable_query_suggestion_pig_on: bool,
+    ) -> Self {
+        self.enable_query_suggestion_pig_on = Some(enable_query_suggestion_pig_on);
+        self
+    }
+    /// Sets `enableSalesforceGeneratedSynonyms`.
+    #[must_use]
+    pub fn with_enable_salesforce_generated_synonyms(
+        mut self,
+        enable_salesforce_generated_synonyms: bool,
+    ) -> Self {
+        self.enable_salesforce_generated_synonyms = Some(enable_salesforce_generated_synonyms);
+        self
+    }
+    /// Sets `enableSearchTermHistory`.
+    #[must_use]
+    pub fn with_enable_search_term_history(mut self, enable_search_term_history: bool) -> Self {
+        self.enable_search_term_history = Some(enable_search_term_history);
+        self
+    }
+    /// Sets `enableSetupSearch`.
+    #[must_use]
+    pub fn with_enable_setup_search(mut self, enable_setup_search: bool) -> Self {
+        self.enable_setup_search = Some(enable_setup_search);
+        self
+    }
+    /// Sets `enableSuggestArticlesLinksOnly`.
+    #[must_use]
+    pub fn with_enable_suggest_articles_links_only(
+        mut self,
+        enable_suggest_articles_links_only: bool,
+    ) -> Self {
+        self.enable_suggest_articles_links_only = Some(enable_suggest_articles_links_only);
+        self
+    }
+    /// Sets `enableUseDefaultSearchEntity`.
+    #[must_use]
+    pub fn with_enable_use_default_search_entity(
+        mut self,
+        enable_use_default_search_entity: bool,
+    ) -> Self {
+        self.enable_use_default_search_entity = Some(enable_use_default_search_entity);
+        self
+    }
+    /// Sets `optimizeSearchForCJKEnabled`.
+    #[must_use]
+    pub fn with_optimize_search_for_cjk_enabled(
+        mut self,
+        optimize_search_for_cjk_enabled: bool,
+    ) -> Self {
+        self.optimize_search_for_cjk_enabled = optimize_search_for_cjk_enabled;
+        self
+    }
+    /// Sets `recentlyViewedUsersForBlankLookupEnabled`.
+    #[must_use]
+    pub fn with_recently_viewed_users_for_blank_lookup_enabled(
+        mut self,
+        recently_viewed_users_for_blank_lookup_enabled: bool,
+    ) -> Self {
+        self.recently_viewed_users_for_blank_lookup_enabled =
+            recently_viewed_users_for_blank_lookup_enabled;
+        self
+    }
+    /// Sets `searchSettingsByObject`.
+    #[must_use]
+    pub fn with_search_settings_by_object(
+        mut self,
+        search_settings_by_object: SearchSettingsByObject,
+    ) -> Self {
+        self.search_settings_by_object = search_settings_by_object;
+        self
+    }
+    /// Sets `sidebarAutoCompleteEnabled`.
+    #[must_use]
+    pub fn with_sidebar_auto_complete_enabled(
+        mut self,
+        sidebar_auto_complete_enabled: bool,
+    ) -> Self {
+        self.sidebar_auto_complete_enabled = sidebar_auto_complete_enabled;
+        self
+    }
+    /// Sets `sidebarDropDownListEnabled`.
+    #[must_use]
+    pub fn with_sidebar_drop_down_list_enabled(
+        mut self,
+        sidebar_drop_down_list_enabled: bool,
+    ) -> Self {
+        self.sidebar_drop_down_list_enabled = sidebar_drop_down_list_enabled;
+        self
+    }
+    /// Sets `sidebarLimitToItemsIOwnCheckboxEnabled`.
+    #[must_use]
+    pub fn with_sidebar_limit_to_items_i_own_checkbox_enabled(
+        mut self,
+        sidebar_limit_to_items_i_own_checkbox_enabled: bool,
+    ) -> Self {
+        self.sidebar_limit_to_items_i_own_checkbox_enabled =
+            sidebar_limit_to_items_i_own_checkbox_enabled;
+        self
+    }
+    /// Sets `singleSearchResultShortcutEnabled`.
+    #[must_use]
+    pub fn with_single_search_result_shortcut_enabled(
+        mut self,
+        single_search_result_shortcut_enabled: bool,
+    ) -> Self {
+        self.single_search_result_shortcut_enabled = single_search_result_shortcut_enabled;
+        self
+    }
+    /// Sets `spellCorrectKnowledgeSearchEnabled`.
+    #[must_use]
+    pub fn with_spell_correct_knowledge_search_enabled(
+        mut self,
+        spell_correct_knowledge_search_enabled: bool,
+    ) -> Self {
+        self.spell_correct_knowledge_search_enabled = spell_correct_knowledge_search_enabled;
+        self
+    }
 }
 /// The descriptor of [`SearchSettings`].
 pub(crate) static SEARCH_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -50162,6 +69982,24 @@ pub struct SearchSettingsByObject {
     #[serde(rename = "searchSettingsByObject", default)]
     pub search_settings_by_object: Vec<ObjectSearchSetting>,
 }
+#[cfg(feature = "builders")]
+impl SearchSettingsByObject {
+    /// Returns a `SearchSettingsByObject` with every field absent or empty.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Adds to `searchSettingsByObject`.
+    #[must_use]
+    pub fn with_search_settings_by_object(
+        mut self,
+        search_settings_by_object: impl IntoIterator<Item = ObjectSearchSetting>,
+    ) -> Self {
+        self.search_settings_by_object
+            .extend(search_settings_by_object);
+        self
+    }
+}
 /// The descriptor of [`SearchSettingsByObject`].
 pub(crate) static SEARCH_SETTINGS_BY_OBJECT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -50209,6 +70047,35 @@ pub struct SecurityAgentSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub security_agent_background_op: Option<bool>,
+}
+#[cfg(feature = "builders")]
+impl SecurityAgentSettings {
+    /// Returns a `SecurityAgentSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `securityAgentAgentforceEnabled`.
+    #[must_use]
+    pub fn with_security_agent_agentforce_enabled(
+        mut self,
+        security_agent_agentforce_enabled: bool,
+    ) -> Self {
+        self.security_agent_agentforce_enabled = Some(security_agent_agentforce_enabled);
+        self
+    }
+    /// Sets `securityAgentBackgroundOp`.
+    #[must_use]
+    pub fn with_security_agent_background_op(mut self, security_agent_background_op: bool) -> Self {
+        self.security_agent_background_op = Some(security_agent_background_op);
+        self
+    }
 }
 /// The descriptor of [`SecurityAgentSettings`].
 pub(crate) static SECURITY_AGENT_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -50297,6 +70164,32 @@ pub struct SecurityHubSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub sce_collection_enabled: Option<bool>,
+}
+#[cfg(feature = "builders")]
+impl SecurityHubSettings {
+    /// Returns a `SecurityHubSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `aiGatewayUsageMetric`.
+    #[must_use]
+    pub fn with_ai_gateway_usage_metric(mut self, ai_gateway_usage_metric: bool) -> Self {
+        self.ai_gateway_usage_metric = Some(ai_gateway_usage_metric);
+        self
+    }
+    /// Sets `sceCollectionEnabled`.
+    #[must_use]
+    pub fn with_sce_collection_enabled(mut self, sce_collection_enabled: bool) -> Self {
+        self.sce_collection_enabled = Some(sce_collection_enabled);
+        self
+    }
 }
 /// The descriptor of [`SecurityHubSettings`].
 pub(crate) static SECURITY_HUB_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -50481,6 +70374,134 @@ pub struct SecuritySettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub single_sign_on_settings: Option<SingleSignOnSettings>,
+}
+#[cfg(feature = "builders")]
+impl SecuritySettings {
+    /// Returns a `SecuritySettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `canUsersGrantLoginAccess`.
+    #[must_use]
+    pub fn with_can_users_grant_login_access(mut self, can_users_grant_login_access: bool) -> Self {
+        self.can_users_grant_login_access = Some(can_users_grant_login_access);
+        self
+    }
+    /// Sets `enableAdminLoginAsAnyUser`.
+    #[must_use]
+    pub fn with_enable_admin_login_as_any_user(
+        mut self,
+        enable_admin_login_as_any_user: bool,
+    ) -> Self {
+        self.enable_admin_login_as_any_user = Some(enable_admin_login_as_any_user);
+        self
+    }
+    /// Sets `enableAuditFieldsInactiveOwner`.
+    #[must_use]
+    pub fn with_enable_audit_fields_inactive_owner(
+        mut self,
+        enable_audit_fields_inactive_owner: bool,
+    ) -> Self {
+        self.enable_audit_fields_inactive_owner = Some(enable_audit_fields_inactive_owner);
+        self
+    }
+    /// Sets `enableAuraSecureEvalPref`.
+    #[must_use]
+    pub fn with_enable_aura_secure_eval_pref(mut self, enable_aura_secure_eval_pref: bool) -> Self {
+        self.enable_aura_secure_eval_pref = Some(enable_aura_secure_eval_pref);
+        self
+    }
+    /// Sets `enableCoepHeader`.
+    #[must_use]
+    pub fn with_enable_coep_header(mut self, enable_coep_header: bool) -> Self {
+        self.enable_coep_header = Some(enable_coep_header);
+        self
+    }
+    /// Sets `enableCoopHeader`.
+    #[must_use]
+    pub fn with_enable_coop_header(mut self, enable_coop_header: bool) -> Self {
+        self.enable_coop_header = Some(enable_coop_header);
+        self
+    }
+    /// Sets `enableCrossOrgRedirects`.
+    #[must_use]
+    pub fn with_enable_cross_org_redirects(mut self, enable_cross_org_redirects: bool) -> Self {
+        self.enable_cross_org_redirects = Some(enable_cross_org_redirects);
+        self
+    }
+    /// Sets `enableGraphQLApiForGuestUsers`.
+    #[must_use]
+    pub fn with_enable_graph_ql_api_for_guest_users(
+        mut self,
+        enable_graph_ql_api_for_guest_users: bool,
+    ) -> Self {
+        self.enable_graph_ql_api_for_guest_users = Some(enable_graph_ql_api_for_guest_users);
+        self
+    }
+    /// Sets `enablePermissionsPolicy`.
+    #[must_use]
+    pub fn with_enable_permissions_policy(mut self, enable_permissions_policy: bool) -> Self {
+        self.enable_permissions_policy = Some(enable_permissions_policy);
+        self
+    }
+    /// Sets `enableRequireHttpsConnection`.
+    #[must_use]
+    pub fn with_enable_require_https_connection(
+        mut self,
+        enable_require_https_connection: bool,
+    ) -> Self {
+        self.enable_require_https_connection = Some(enable_require_https_connection);
+        self
+    }
+    /// Sets `networkAccess`.
+    #[must_use]
+    pub fn with_network_access(mut self, network_access: NetworkAccess) -> Self {
+        self.network_access = Some(network_access);
+        self
+    }
+    /// Sets `passwordPolicies`.
+    #[must_use]
+    pub fn with_password_policies(mut self, password_policies: PasswordPolicies) -> Self {
+        self.password_policies = Some(password_policies);
+        self
+    }
+    /// Sets `redirectBlockModeEnabled`.
+    #[must_use]
+    pub fn with_redirect_block_mode_enabled(mut self, redirect_block_mode_enabled: bool) -> Self {
+        self.redirect_block_mode_enabled = Some(redirect_block_mode_enabled);
+        self
+    }
+    /// Sets `sendCspForUncommonClients`.
+    #[must_use]
+    pub fn with_send_csp_for_uncommon_clients(
+        mut self,
+        send_csp_for_uncommon_clients: bool,
+    ) -> Self {
+        self.send_csp_for_uncommon_clients = Some(send_csp_for_uncommon_clients);
+        self
+    }
+    /// Sets `sessionSettings`.
+    #[must_use]
+    pub fn with_session_settings(mut self, session_settings: SessionSettings) -> Self {
+        self.session_settings = Some(session_settings);
+        self
+    }
+    /// Sets `singleSignOnSettings`.
+    #[must_use]
+    pub fn with_single_sign_on_settings(
+        mut self,
+        single_sign_on_settings: SingleSignOnSettings,
+    ) -> Self {
+        self.single_sign_on_settings = Some(single_sign_on_settings);
+        self
+    }
 }
 /// The descriptor of [`SecuritySettings`].
 pub(crate) static SECURITY_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -50713,6 +70734,29 @@ pub struct SelfServiceSettings {
     )]
     pub enable_agentic_portal_enabled: Option<bool>,
 }
+#[cfg(feature = "builders")]
+impl SelfServiceSettings {
+    /// Returns a `SelfServiceSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enableAgenticPortalEnabled`.
+    #[must_use]
+    pub fn with_enable_agentic_portal_enabled(
+        mut self,
+        enable_agentic_portal_enabled: bool,
+    ) -> Self {
+        self.enable_agentic_portal_enabled = Some(enable_agentic_portal_enabled);
+        self
+    }
+}
 /// The descriptor of [`SelfServiceSettings`].
 pub(crate) static SELF_SERVICE_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -50800,6 +70844,53 @@ pub struct ServiceAIRecommendationsSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_service_recom_for_case: Option<bool>,
+}
+#[cfg(feature = "builders")]
+impl ServiceAIRecommendationsSettings {
+    /// Returns a `ServiceAIRecommendationsSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enableMultiIntentForCase`.
+    #[must_use]
+    pub fn with_enable_multi_intent_for_case(mut self, enable_multi_intent_for_case: bool) -> Self {
+        self.enable_multi_intent_for_case = Some(enable_multi_intent_for_case);
+        self
+    }
+    /// Sets `enableMultiIntentForConvo`.
+    #[must_use]
+    pub fn with_enable_multi_intent_for_convo(
+        mut self,
+        enable_multi_intent_for_convo: bool,
+    ) -> Self {
+        self.enable_multi_intent_for_convo = Some(enable_multi_intent_for_convo);
+        self
+    }
+    /// Sets `enableServiceRecomConvADLPref`.
+    #[must_use]
+    pub fn with_enable_service_recom_conv_adl_pref(
+        mut self,
+        enable_service_recom_conv_adl_pref: bool,
+    ) -> Self {
+        self.enable_service_recom_conv_adl_pref = Some(enable_service_recom_conv_adl_pref);
+        self
+    }
+    /// Sets `enableServiceRecomForCase`.
+    #[must_use]
+    pub fn with_enable_service_recom_for_case(
+        mut self,
+        enable_service_recom_for_case: bool,
+    ) -> Self {
+        self.enable_service_recom_for_case = Some(enable_service_recom_for_case);
+        self
+    }
 }
 /// The descriptor of [`ServiceAIRecommendationsSettings`].
 pub(crate) static SERVICE_AI_RECOMMENDATIONS_SETTINGS_DESCRIPTOR:
@@ -50907,6 +70998,47 @@ pub struct ServiceCatalogSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_guest_access_service_catalog: Option<bool>,
+}
+#[cfg(feature = "builders")]
+impl ServiceCatalogSettings {
+    /// Returns a `ServiceCatalogSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enableBypassGroupsCustomerUsers`.
+    #[must_use]
+    pub fn with_enable_bypass_groups_customer_users(
+        mut self,
+        enable_bypass_groups_customer_users: bool,
+    ) -> Self {
+        self.enable_bypass_groups_customer_users = Some(enable_bypass_groups_customer_users);
+        self
+    }
+    /// Sets `enableDataCategoriesEnable`.
+    #[must_use]
+    pub fn with_enable_data_categories_enable(
+        mut self,
+        enable_data_categories_enable: bool,
+    ) -> Self {
+        self.enable_data_categories_enable = Some(enable_data_categories_enable);
+        self
+    }
+    /// Sets `enableGuestAccessServiceCatalog`.
+    #[must_use]
+    pub fn with_enable_guest_access_service_catalog(
+        mut self,
+        enable_guest_access_service_catalog: bool,
+    ) -> Self {
+        self.enable_guest_access_service_catalog = Some(enable_guest_access_service_catalog);
+        self
+    }
 }
 /// The descriptor of [`ServiceCatalogSettings`].
 pub(crate) static SERVICE_CATALOG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -51104,6 +71236,146 @@ pub struct ServiceCloudVoiceSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_scv_auto_hangup: Option<bool>,
+}
+#[cfg(feature = "builders")]
+impl ServiceCloudVoiceSettings {
+    /// Returns a `ServiceCloudVoiceSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `disableSCVTaskCreationForHVS`.
+    #[must_use]
+    pub fn with_disable_scv_task_creation_for_hvs(
+        mut self,
+        disable_scv_task_creation_for_hvs: bool,
+    ) -> Self {
+        self.disable_scv_task_creation_for_hvs = Some(disable_scv_task_creation_for_hvs);
+        self
+    }
+    /// Sets `enableAFVHeaderEnhancements`.
+    #[must_use]
+    pub fn with_enable_afv_header_enhancements(
+        mut self,
+        enable_afv_header_enhancements: bool,
+    ) -> Self {
+        self.enable_afv_header_enhancements = Some(enable_afv_header_enhancements);
+        self
+    }
+    /// Sets `enableAmazonQueueManagement`.
+    #[must_use]
+    pub fn with_enable_amazon_queue_management(
+        mut self,
+        enable_amazon_queue_management: bool,
+    ) -> Self {
+        self.enable_amazon_queue_management = Some(enable_amazon_queue_management);
+        self
+    }
+    /// Sets `enableDefaultChannelForSCV`.
+    #[must_use]
+    pub fn with_enable_default_channel_for_scv(
+        mut self,
+        enable_default_channel_for_scv: bool,
+    ) -> Self {
+        self.enable_default_channel_for_scv = Some(enable_default_channel_for_scv);
+        self
+    }
+    /// Sets `enableEndUserForSCV`.
+    #[must_use]
+    pub fn with_enable_end_user_for_scv(mut self, enable_end_user_for_scv: bool) -> Self {
+        self.enable_end_user_for_scv = Some(enable_end_user_for_scv);
+        self
+    }
+    /// Sets `enableOmniCapacityForSCV`.
+    #[must_use]
+    pub fn with_enable_omni_capacity_for_scv(mut self, enable_omni_capacity_for_scv: bool) -> Self {
+        self.enable_omni_capacity_for_scv = Some(enable_omni_capacity_for_scv);
+        self
+    }
+    /// Sets `enablePTQueueManagement`.
+    #[must_use]
+    pub fn with_enable_pt_queue_management(mut self, enable_pt_queue_management: bool) -> Self {
+        self.enable_pt_queue_management = Some(enable_pt_queue_management);
+        self
+    }
+    /// Sets `enablePhoneNumberMaskingForSCV`.
+    #[must_use]
+    pub fn with_enable_phone_number_masking_for_scv(
+        mut self,
+        enable_phone_number_masking_for_scv: bool,
+    ) -> Self {
+        self.enable_phone_number_masking_for_scv = Some(enable_phone_number_masking_for_scv);
+        self
+    }
+    /// Sets `enableRZoneCloudVoiceOptIn`.
+    #[must_use]
+    pub fn with_enable_r_zone_cloud_voice_opt_in(
+        mut self,
+        enable_r_zone_cloud_voice_opt_in: bool,
+    ) -> Self {
+        self.enable_r_zone_cloud_voice_opt_in = Some(enable_r_zone_cloud_voice_opt_in);
+        self
+    }
+    /// Sets `enableSCVBYOT`.
+    #[must_use]
+    pub fn with_enable_scvbyot(mut self, enable_scvbyot: bool) -> Self {
+        self.enable_scvbyot = Some(enable_scvbyot);
+        self
+    }
+    /// Sets `enableSCVExternalTelephony`.
+    #[must_use]
+    pub fn with_enable_scv_external_telephony(
+        mut self,
+        enable_scv_external_telephony: bool,
+    ) -> Self {
+        self.enable_scv_external_telephony = Some(enable_scv_external_telephony);
+        self
+    }
+    /// Sets `enableSCVOpenVCAsNewTabHVS`.
+    #[must_use]
+    pub fn with_enable_scv_open_vc_as_new_tab_hvs(
+        mut self,
+        enable_scv_open_vc_as_new_tab_hvs: bool,
+    ) -> Self {
+        self.enable_scv_open_vc_as_new_tab_hvs = Some(enable_scv_open_vc_as_new_tab_hvs);
+        self
+    }
+    /// Sets `enableSCVSupportBannerDisplayed`.
+    #[must_use]
+    pub fn with_enable_scv_support_banner_displayed(
+        mut self,
+        enable_scv_support_banner_displayed: bool,
+    ) -> Self {
+        self.enable_scv_support_banner_displayed = Some(enable_scv_support_banner_displayed);
+        self
+    }
+    /// Sets `enableServiceCloudVoice`.
+    #[must_use]
+    pub fn with_enable_service_cloud_voice(mut self, enable_service_cloud_voice: bool) -> Self {
+        self.enable_service_cloud_voice = Some(enable_service_cloud_voice);
+        self
+    }
+    /// Sets `enableSCVASAContextLinking`.
+    #[must_use]
+    pub fn with_enable_scvasa_context_linking(
+        mut self,
+        enable_scvasa_context_linking: bool,
+    ) -> Self {
+        self.enable_scvasa_context_linking = Some(enable_scvasa_context_linking);
+        self
+    }
+    /// Sets `enableScvAutoHangup`.
+    #[must_use]
+    pub fn with_enable_scv_auto_hangup(mut self, enable_scv_auto_hangup: bool) -> Self {
+        self.enable_scv_auto_hangup = Some(enable_scv_auto_hangup);
+        self
+    }
 }
 /// The descriptor of [`ServiceCloudVoiceSettings`].
 pub(crate) static SERVICE_CLOUD_VOICE_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -51368,6 +71640,56 @@ pub struct ServiceHamSettings {
     )]
     pub enable_sourcing_recommendation: Option<bool>,
 }
+#[cfg(feature = "builders")]
+impl ServiceHamSettings {
+    /// Returns a `ServiceHamSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enableAssetDepreciation`.
+    #[must_use]
+    pub fn with_enable_asset_depreciation(mut self, enable_asset_depreciation: bool) -> Self {
+        self.enable_asset_depreciation = Some(enable_asset_depreciation);
+        self
+    }
+    /// Sets `enableAutoSourcing`.
+    #[must_use]
+    pub fn with_enable_auto_sourcing(mut self, enable_auto_sourcing: bool) -> Self {
+        self.enable_auto_sourcing = Some(enable_auto_sourcing);
+        self
+    }
+    /// Sets `enableDisposalLifecycleMgmt`.
+    #[must_use]
+    pub fn with_enable_disposal_lifecycle_mgmt(
+        mut self,
+        enable_disposal_lifecycle_mgmt: bool,
+    ) -> Self {
+        self.enable_disposal_lifecycle_mgmt = Some(enable_disposal_lifecycle_mgmt);
+        self
+    }
+    /// Sets `enableHardwareAssetMgmt`.
+    #[must_use]
+    pub fn with_enable_hardware_asset_mgmt(mut self, enable_hardware_asset_mgmt: bool) -> Self {
+        self.enable_hardware_asset_mgmt = Some(enable_hardware_asset_mgmt);
+        self
+    }
+    /// Sets `enableSourcingRecommendation`.
+    #[must_use]
+    pub fn with_enable_sourcing_recommendation(
+        mut self,
+        enable_sourcing_recommendation: bool,
+    ) -> Self {
+        self.enable_sourcing_recommendation = Some(enable_sourcing_recommendation);
+        self
+    }
+}
 /// The descriptor of [`ServiceHamSettings`].
 pub(crate) static SERVICE_HAM_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -51478,6 +71800,26 @@ pub struct ServiceHeliosSettings {
     )]
     pub enable_helios_agent_runtime: Option<bool>,
 }
+#[cfg(feature = "builders")]
+impl ServiceHeliosSettings {
+    /// Returns a `ServiceHeliosSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enableHeliosAgentRuntime`.
+    #[must_use]
+    pub fn with_enable_helios_agent_runtime(mut self, enable_helios_agent_runtime: bool) -> Self {
+        self.enable_helios_agent_runtime = Some(enable_helios_agent_runtime);
+        self
+    }
+}
 /// The descriptor of [`ServiceHeliosSettings`].
 pub(crate) static SERVICE_HELIOS_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -51544,6 +71886,26 @@ pub struct ServiceIssueManagementSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_issue_management: Option<bool>,
+}
+#[cfg(feature = "builders")]
+impl ServiceIssueManagementSettings {
+    /// Returns a `ServiceIssueManagementSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enableIssueManagement`.
+    #[must_use]
+    pub fn with_enable_issue_management(mut self, enable_issue_management: bool) -> Self {
+        self.enable_issue_management = Some(enable_issue_management);
+        self
+    }
 }
 /// The descriptor of [`ServiceIssueManagementSettings`].
 pub(crate) static SERVICE_ISSUE_MANAGEMENT_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -51614,6 +71976,26 @@ pub struct ServiceItamSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub software_asset_mgmt_enabled: Option<bool>,
+}
+#[cfg(feature = "builders")]
+impl ServiceItamSettings {
+    /// Returns a `ServiceItamSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `softwareAssetMgmtEnabled`.
+    #[must_use]
+    pub fn with_software_asset_mgmt_enabled(mut self, software_asset_mgmt_enabled: bool) -> Self {
+        self.software_asset_mgmt_enabled = Some(software_asset_mgmt_enabled);
+        self
+    }
 }
 /// The descriptor of [`ServiceItamSettings`].
 pub(crate) static SERVICE_ITAM_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -51761,6 +72143,98 @@ pub struct ServiceItomSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_automox_integration: Option<bool>,
+}
+#[cfg(feature = "builders")]
+impl ServiceItomSettings {
+    /// Returns a `ServiceItomSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enableAiReconciliationRules`.
+    #[must_use]
+    pub fn with_enable_ai_reconciliation_rules(
+        mut self,
+        enable_ai_reconciliation_rules: bool,
+    ) -> Self {
+        self.enable_ai_reconciliation_rules = Some(enable_ai_reconciliation_rules);
+        self
+    }
+    /// Sets `enableCIAutomations`.
+    #[must_use]
+    pub fn with_enable_ci_automations(mut self, enable_ci_automations: bool) -> Self {
+        self.enable_ci_automations = Some(enable_ci_automations);
+        self
+    }
+    /// Sets `enableCmdbDataSync`.
+    #[must_use]
+    pub fn with_enable_cmdb_data_sync(mut self, enable_cmdb_data_sync: bool) -> Self {
+        self.enable_cmdb_data_sync = Some(enable_cmdb_data_sync);
+        self
+    }
+    /// Sets `enableCnfgMgmtDatabase`.
+    #[must_use]
+    pub fn with_enable_cnfg_mgmt_database(mut self, enable_cnfg_mgmt_database: bool) -> Self {
+        self.enable_cnfg_mgmt_database = Some(enable_cnfg_mgmt_database);
+        self
+    }
+    /// Sets `enableCrowdStrikeIntegration`.
+    #[must_use]
+    pub fn with_enable_crowd_strike_integration(
+        mut self,
+        enable_crowd_strike_integration: bool,
+    ) -> Self {
+        self.enable_crowd_strike_integration = Some(enable_crowd_strike_integration);
+        self
+    }
+    /// Sets `enableDynamicDiscovery`.
+    #[must_use]
+    pub fn with_enable_dynamic_discovery(mut self, enable_dynamic_discovery: bool) -> Self {
+        self.enable_dynamic_discovery = Some(enable_dynamic_discovery);
+        self
+    }
+    /// Sets `enableIntuneIntegration`.
+    #[must_use]
+    pub fn with_enable_intune_integration(mut self, enable_intune_integration: bool) -> Self {
+        self.enable_intune_integration = Some(enable_intune_integration);
+        self
+    }
+    /// Sets `enableItAssetDiscovery`.
+    #[must_use]
+    pub fn with_enable_it_asset_discovery(mut self, enable_it_asset_discovery: bool) -> Self {
+        self.enable_it_asset_discovery = Some(enable_it_asset_discovery);
+        self
+    }
+    /// Sets `enableJamfIntegration`.
+    #[must_use]
+    pub fn with_enable_jamf_integration(mut self, enable_jamf_integration: bool) -> Self {
+        self.enable_jamf_integration = Some(enable_jamf_integration);
+        self
+    }
+    /// Sets `enableSplunkIntegration`.
+    #[must_use]
+    pub fn with_enable_splunk_integration(mut self, enable_splunk_integration: bool) -> Self {
+        self.enable_splunk_integration = Some(enable_splunk_integration);
+        self
+    }
+    /// Sets `enableAssetCnfgItemSync`.
+    #[must_use]
+    pub fn with_enable_asset_cnfg_item_sync(mut self, enable_asset_cnfg_item_sync: bool) -> Self {
+        self.enable_asset_cnfg_item_sync = Some(enable_asset_cnfg_item_sync);
+        self
+    }
+    /// Sets `enableAutomoxIntegration`.
+    #[must_use]
+    pub fn with_enable_automox_integration(mut self, enable_automox_integration: bool) -> Self {
+        self.enable_automox_integration = Some(enable_automox_integration);
+        self
+    }
 }
 /// The descriptor of [`ServiceItomSettings`].
 pub(crate) static SERVICE_ITOM_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -51956,6 +72430,35 @@ pub struct ServiceItsmChangeManagementSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_change_advisory_board_approvals: Option<bool>,
+}
+#[cfg(feature = "builders")]
+impl ServiceItsmChangeManagementSettings {
+    /// Returns a `ServiceItsmChangeManagementSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enableChangeAdvisoryBoard`.
+    #[must_use]
+    pub fn with_enable_change_advisory_board(mut self, enable_change_advisory_board: bool) -> Self {
+        self.enable_change_advisory_board = Some(enable_change_advisory_board);
+        self
+    }
+    /// Sets `enableChangeAdvisoryBoardApprovals`.
+    #[must_use]
+    pub fn with_enable_change_advisory_board_approvals(
+        mut self,
+        enable_change_advisory_board_approvals: bool,
+    ) -> Self {
+        self.enable_change_advisory_board_approvals = Some(enable_change_advisory_board_approvals);
+        self
+    }
 }
 /// The descriptor of [`ServiceItsmChangeManagementSettings`].
 pub(crate) static SERVICE_ITSM_CHANGE_MANAGEMENT_SETTINGS_DESCRIPTOR:
@@ -52220,6 +72723,251 @@ pub struct ServiceItsmIntelligenceUddSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_pro_actn_search_config: Option<bool>,
+}
+#[cfg(feature = "builders")]
+impl ServiceItsmIntelligenceUddSettings {
+    /// Returns a `ServiceItsmIntelligenceUddSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enableAgntActnSearchConfig`.
+    #[must_use]
+    pub fn with_enable_agnt_actn_search_config(
+        mut self,
+        enable_agnt_actn_search_config: bool,
+    ) -> Self {
+        self.enable_agnt_actn_search_config = Some(enable_agnt_actn_search_config);
+        self
+    }
+    /// Sets `enableAsgnProbWEinstein`.
+    #[must_use]
+    pub fn with_enable_asgn_prob_w_einstein(mut self, enable_asgn_prob_w_einstein: bool) -> Self {
+        self.enable_asgn_prob_w_einstein = Some(enable_asgn_prob_w_einstein);
+        self
+    }
+    /// Sets `enableAsocSmlrProbToProb`.
+    #[must_use]
+    pub fn with_enable_asoc_smlr_prob_to_prob(
+        mut self,
+        enable_asoc_smlr_prob_to_prob: bool,
+    ) -> Self {
+        self.enable_asoc_smlr_prob_to_prob = Some(enable_asoc_smlr_prob_to_prob);
+        self
+    }
+    /// Sets `enableCaseToIncidentIntend`.
+    #[must_use]
+    pub fn with_enable_case_to_incident_intend(
+        mut self,
+        enable_case_to_incident_intend: bool,
+    ) -> Self {
+        self.enable_case_to_incident_intend = Some(enable_case_to_incident_intend);
+        self
+    }
+    /// Sets `enableCheckIncAttrProactvAsst`.
+    #[must_use]
+    pub fn with_enable_check_inc_attr_proactv_asst(
+        mut self,
+        enable_check_inc_attr_proactv_asst: bool,
+    ) -> Self {
+        self.enable_check_inc_attr_proactv_asst = Some(enable_check_inc_attr_proactv_asst);
+        self
+    }
+    /// Sets `enableCheckProbmForAttr`.
+    #[must_use]
+    pub fn with_enable_check_probm_for_attr(mut self, enable_check_probm_for_attr: bool) -> Self {
+        self.enable_check_probm_for_attr = Some(enable_check_probm_for_attr);
+        self
+    }
+    /// Sets `enableCoexistFeature`.
+    #[must_use]
+    pub fn with_enable_coexist_feature(mut self, enable_coexist_feature: bool) -> Self {
+        self.enable_coexist_feature = Some(enable_coexist_feature);
+        self
+    }
+    /// Sets `enableCreaProbmForRootCseSum`.
+    #[must_use]
+    pub fn with_enable_crea_probm_for_root_cse_sum(
+        mut self,
+        enable_crea_probm_for_root_cse_sum: bool,
+    ) -> Self {
+        self.enable_crea_probm_for_root_cse_sum = Some(enable_crea_probm_for_root_cse_sum);
+        self
+    }
+    /// Sets `enableCreateChgReqWithEinstein`.
+    #[must_use]
+    pub fn with_enable_create_chg_req_with_einstein(
+        mut self,
+        enable_create_chg_req_with_einstein: bool,
+    ) -> Self {
+        self.enable_create_chg_req_with_einstein = Some(enable_create_chg_req_with_einstein);
+        self
+    }
+    /// Sets `enableEinsteinAssignGrpInc`.
+    #[must_use]
+    pub fn with_enable_einstein_assign_grp_inc(
+        mut self,
+        enable_einstein_assign_grp_inc: bool,
+    ) -> Self {
+        self.enable_einstein_assign_grp_inc = Some(enable_einstein_assign_grp_inc);
+        self
+    }
+    /// Sets `enableEinsteinProbmCreationInc`.
+    #[must_use]
+    pub fn with_enable_einstein_probm_creation_inc(
+        mut self,
+        enable_einstein_probm_creation_inc: bool,
+    ) -> Self {
+        self.enable_einstein_probm_creation_inc = Some(enable_einstein_probm_creation_inc);
+        self
+    }
+    /// Sets `enableIncAsgntProactvAsst`.
+    #[must_use]
+    pub fn with_enable_inc_asgnt_proactv_asst(
+        mut self,
+        enable_inc_asgnt_proactv_asst: bool,
+    ) -> Self {
+        self.enable_inc_asgnt_proactv_asst = Some(enable_inc_asgnt_proactv_asst);
+        self
+    }
+    /// Sets `enableIncPrpsRsolSumProactvAsst`.
+    #[must_use]
+    pub fn with_enable_inc_prps_rsol_sum_proactv_asst(
+        mut self,
+        enable_inc_prps_rsol_sum_proactv_asst: bool,
+    ) -> Self {
+        self.enable_inc_prps_rsol_sum_proactv_asst = Some(enable_inc_prps_rsol_sum_proactv_asst);
+        self
+    }
+    /// Sets `enableIncRootCseSumProactvAsst`.
+    #[must_use]
+    pub fn with_enable_inc_root_cse_sum_proactv_asst(
+        mut self,
+        enable_inc_root_cse_sum_proactv_asst: bool,
+    ) -> Self {
+        self.enable_inc_root_cse_sum_proactv_asst = Some(enable_inc_root_cse_sum_proactv_asst);
+        self
+    }
+    /// Sets `enableIncSmlrRecProactvAsst`.
+    #[must_use]
+    pub fn with_enable_inc_smlr_rec_proactv_asst(
+        mut self,
+        enable_inc_smlr_rec_proactv_asst: bool,
+    ) -> Self {
+        self.enable_inc_smlr_rec_proactv_asst = Some(enable_inc_smlr_rec_proactv_asst);
+        self
+    }
+    /// Sets `enableIncSrvcPlanProactvAsst`.
+    #[must_use]
+    pub fn with_enable_inc_srvc_plan_proactv_asst(
+        mut self,
+        enable_inc_srvc_plan_proactv_asst: bool,
+    ) -> Self {
+        self.enable_inc_srvc_plan_proactv_asst = Some(enable_inc_srvc_plan_proactv_asst);
+        self
+    }
+    /// Sets `enableIncSummaryProactvAsst`.
+    #[must_use]
+    pub fn with_enable_inc_summary_proactv_asst(
+        mut self,
+        enable_inc_summary_proactv_asst: bool,
+    ) -> Self {
+        self.enable_inc_summary_proactv_asst = Some(enable_inc_summary_proactv_asst);
+        self
+    }
+    /// Sets `enableIncidentTriageAgent`.
+    #[must_use]
+    pub fn with_enable_incident_triage_agent(mut self, enable_incident_triage_agent: bool) -> Self {
+        self.enable_incident_triage_agent = Some(enable_incident_triage_agent);
+        self
+    }
+    /// Sets `enableItSrvcsEmpSetup`.
+    #[must_use]
+    pub fn with_enable_it_srvcs_emp_setup(mut self, enable_it_srvcs_emp_setup: bool) -> Self {
+        self.enable_it_srvcs_emp_setup = Some(enable_it_srvcs_emp_setup);
+        self
+    }
+    /// Sets `enableItSrvcsEmployeeAgent`.
+    #[must_use]
+    pub fn with_enable_it_srvcs_employee_agent(
+        mut self,
+        enable_it_srvcs_employee_agent: bool,
+    ) -> Self {
+        self.enable_it_srvcs_employee_agent = Some(enable_it_srvcs_employee_agent);
+        self
+    }
+    /// Sets `enableItSrvcsFulfillerAgent`.
+    #[must_use]
+    pub fn with_enable_it_srvcs_fulfiller_agent(
+        mut self,
+        enable_it_srvcs_fulfiller_agent: bool,
+    ) -> Self {
+        self.enable_it_srvcs_fulfiller_agent = Some(enable_it_srvcs_fulfiller_agent);
+        self
+    }
+    /// Sets `enableProactivAsstForProbm`.
+    #[must_use]
+    pub fn with_enable_proactiv_asst_for_probm(
+        mut self,
+        enable_proactiv_asst_for_probm: bool,
+    ) -> Self {
+        self.enable_proactiv_asst_for_probm = Some(enable_proactiv_asst_for_probm);
+        self
+    }
+    /// Sets `enableProactvAsstforItSrvcs`.
+    #[must_use]
+    pub fn with_enable_proactv_asstfor_it_srvcs(
+        mut self,
+        enable_proactv_asstfor_it_srvcs: bool,
+    ) -> Self {
+        self.enable_proactv_asstfor_it_srvcs = Some(enable_proactv_asstfor_it_srvcs);
+        self
+    }
+    /// Sets `enableProposSumForProbm`.
+    #[must_use]
+    pub fn with_enable_propos_sum_for_probm(mut self, enable_propos_sum_for_probm: bool) -> Self {
+        self.enable_propos_sum_for_probm = Some(enable_propos_sum_for_probm);
+        self
+    }
+    /// Sets `enableQuickActnForSvcPlan`.
+    #[must_use]
+    pub fn with_enable_quick_actn_for_svc_plan(
+        mut self,
+        enable_quick_actn_for_svc_plan: bool,
+    ) -> Self {
+        self.enable_quick_actn_for_svc_plan = Some(enable_quick_actn_for_svc_plan);
+        self
+    }
+    /// Sets `enableSumForProbm`.
+    #[must_use]
+    pub fn with_enable_sum_for_probm(mut self, enable_sum_for_probm: bool) -> Self {
+        self.enable_sum_for_probm = Some(enable_sum_for_probm);
+        self
+    }
+    /// Sets `enableSvcCtlgApexTemplate`.
+    #[must_use]
+    pub fn with_enable_svc_ctlg_apex_template(
+        mut self,
+        enable_svc_ctlg_apex_template: bool,
+    ) -> Self {
+        self.enable_svc_ctlg_apex_template = Some(enable_svc_ctlg_apex_template);
+        self
+    }
+    /// Sets `enableProActnSearchConfig`.
+    #[must_use]
+    pub fn with_enable_pro_actn_search_config(
+        mut self,
+        enable_pro_actn_search_config: bool,
+    ) -> Self {
+        self.enable_pro_actn_search_config = Some(enable_pro_actn_search_config);
+        self
+    }
 }
 /// The descriptor of [`ServiceItsmIntelligenceUddSettings`].
 pub(crate) static SERVICE_ITSM_INTELLIGENCE_UDD_SETTINGS_DESCRIPTOR:
@@ -52691,6 +73439,214 @@ pub struct ServiceRepAssistantSettings {
     )]
     pub enable_voice_dynamic_plan: Option<bool>,
 }
+#[cfg(feature = "builders")]
+impl ServiceRepAssistantSettings {
+    /// Returns a `ServiceRepAssistantSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enableCaseGuidanceChat`.
+    #[must_use]
+    pub fn with_enable_case_guidance_chat(mut self, enable_case_guidance_chat: bool) -> Self {
+        self.enable_case_guidance_chat = Some(enable_case_guidance_chat);
+        self
+    }
+    /// Sets `enableCaseGuidancePlan`.
+    #[must_use]
+    pub fn with_enable_case_guidance_plan(mut self, enable_case_guidance_plan: bool) -> Self {
+        self.enable_case_guidance_plan = Some(enable_case_guidance_plan);
+        self
+    }
+    /// Sets `enableConversationCaseGrounding`.
+    #[must_use]
+    pub fn with_enable_conversation_case_grounding(
+        mut self,
+        enable_conversation_case_grounding: bool,
+    ) -> Self {
+        self.enable_conversation_case_grounding = Some(enable_conversation_case_grounding);
+        self
+    }
+    /// Sets `enableCustomerInsights`.
+    #[must_use]
+    pub fn with_enable_customer_insights(mut self, enable_customer_insights: bool) -> Self {
+        self.enable_customer_insights = Some(enable_customer_insights);
+        self
+    }
+    /// Sets `enableMsgAutoStartServicePlan`.
+    #[must_use]
+    pub fn with_enable_msg_auto_start_service_plan(
+        mut self,
+        enable_msg_auto_start_service_plan: bool,
+    ) -> Self {
+        self.enable_msg_auto_start_service_plan = Some(enable_msg_auto_start_service_plan);
+        self
+    }
+    /// Sets `enableServicePlannerCreation`.
+    #[must_use]
+    pub fn with_enable_service_planner_creation(
+        mut self,
+        enable_service_planner_creation: bool,
+    ) -> Self {
+        self.enable_service_planner_creation = Some(enable_service_planner_creation);
+        self
+    }
+    /// Sets `enableSvcAsstLanguageTranslation`.
+    #[must_use]
+    pub fn with_enable_svc_asst_language_translation(
+        mut self,
+        enable_svc_asst_language_translation: bool,
+    ) -> Self {
+        self.enable_svc_asst_language_translation = Some(enable_svc_asst_language_translation);
+        self
+    }
+    /// Sets `enableSvcPlanCustomizeMsgGround`.
+    #[must_use]
+    pub fn with_enable_svc_plan_customize_msg_ground(
+        mut self,
+        enable_svc_plan_customize_msg_ground: bool,
+    ) -> Self {
+        self.enable_svc_plan_customize_msg_ground = Some(enable_svc_plan_customize_msg_ground);
+        self
+    }
+    /// Sets `enableSvcPlanCustomizeVcGround`.
+    #[must_use]
+    pub fn with_enable_svc_plan_customize_vc_ground(
+        mut self,
+        enable_svc_plan_customize_vc_ground: bool,
+    ) -> Self {
+        self.enable_svc_plan_customize_vc_ground = Some(enable_svc_plan_customize_vc_ground);
+        self
+    }
+    /// Sets `enableAccountSummaryInsights`.
+    #[must_use]
+    pub fn with_enable_account_summary_insights(
+        mut self,
+        enable_account_summary_insights: bool,
+    ) -> Self {
+        self.enable_account_summary_insights = Some(enable_account_summary_insights);
+        self
+    }
+    /// Sets `enableAnalyticsInsights`.
+    #[must_use]
+    pub fn with_enable_analytics_insights(mut self, enable_analytics_insights: bool) -> Self {
+        self.enable_analytics_insights = Some(enable_analytics_insights);
+        self
+    }
+    /// Sets `enableCaseDynamicPlan`.
+    #[must_use]
+    pub fn with_enable_case_dynamic_plan(mut self, enable_case_dynamic_plan: bool) -> Self {
+        self.enable_case_dynamic_plan = Some(enable_case_dynamic_plan);
+        self
+    }
+    /// Sets `enableCaseDynamicPlanUpdateOnCommentChange`.
+    #[must_use]
+    pub fn with_enable_case_dynamic_plan_update_on_comment_change(
+        mut self,
+        enable_case_dynamic_plan_update_on_comment_change: bool,
+    ) -> Self {
+        self.enable_case_dynamic_plan_update_on_comment_change =
+            Some(enable_case_dynamic_plan_update_on_comment_change);
+        self
+    }
+    /// Sets `enableCaseDynamicPlanUpdateOnFieldChange`.
+    #[must_use]
+    pub fn with_enable_case_dynamic_plan_update_on_field_change(
+        mut self,
+        enable_case_dynamic_plan_update_on_field_change: bool,
+    ) -> Self {
+        self.enable_case_dynamic_plan_update_on_field_change =
+            Some(enable_case_dynamic_plan_update_on_field_change);
+        self
+    }
+    /// Sets `enableEngagementSummaryInsights`.
+    #[must_use]
+    pub fn with_enable_engagement_summary_insights(
+        mut self,
+        enable_engagement_summary_insights: bool,
+    ) -> Self {
+        self.enable_engagement_summary_insights = Some(enable_engagement_summary_insights);
+        self
+    }
+    /// Sets `enableMessagingDynamicPlan`.
+    #[must_use]
+    pub fn with_enable_messaging_dynamic_plan(
+        mut self,
+        enable_messaging_dynamic_plan: bool,
+    ) -> Self {
+        self.enable_messaging_dynamic_plan = Some(enable_messaging_dynamic_plan);
+        self
+    }
+    /// Sets `enableSentimentsInsights`.
+    #[must_use]
+    pub fn with_enable_sentiments_insights(mut self, enable_sentiments_insights: bool) -> Self {
+        self.enable_sentiments_insights = Some(enable_sentiments_insights);
+        self
+    }
+    /// Sets `enableServiceAssistantMessaging`.
+    #[must_use]
+    pub fn with_enable_service_assistant_messaging(
+        mut self,
+        enable_service_assistant_messaging: bool,
+    ) -> Self {
+        self.enable_service_assistant_messaging = Some(enable_service_assistant_messaging);
+        self
+    }
+    /// Sets `enableServiceAssistantVoice`.
+    #[must_use]
+    pub fn with_enable_service_assistant_voice(
+        mut self,
+        enable_service_assistant_voice: bool,
+    ) -> Self {
+        self.enable_service_assistant_voice = Some(enable_service_assistant_voice);
+        self
+    }
+    /// Sets `enableServicePlanQuickAction`.
+    #[must_use]
+    pub fn with_enable_service_plan_quick_action(
+        mut self,
+        enable_service_plan_quick_action: bool,
+    ) -> Self {
+        self.enable_service_plan_quick_action = Some(enable_service_plan_quick_action);
+        self
+    }
+    /// Sets `enableSimilarCases`.
+    #[must_use]
+    pub fn with_enable_similar_cases(mut self, enable_similar_cases: bool) -> Self {
+        self.enable_similar_cases = Some(enable_similar_cases);
+        self
+    }
+    /// Sets `enableSkipSummaryPlanForCase`.
+    #[must_use]
+    pub fn with_enable_skip_summary_plan_for_case(
+        mut self,
+        enable_skip_summary_plan_for_case: bool,
+    ) -> Self {
+        self.enable_skip_summary_plan_for_case = Some(enable_skip_summary_plan_for_case);
+        self
+    }
+    /// Sets `enableSkipSummaryPlanForMS`.
+    #[must_use]
+    pub fn with_enable_skip_summary_plan_for_ms(
+        mut self,
+        enable_skip_summary_plan_for_ms: bool,
+    ) -> Self {
+        self.enable_skip_summary_plan_for_ms = Some(enable_skip_summary_plan_for_ms);
+        self
+    }
+    /// Sets `enableVoiceDynamicPlan`.
+    #[must_use]
+    pub fn with_enable_voice_dynamic_plan(mut self, enable_voice_dynamic_plan: bool) -> Self {
+        self.enable_voice_dynamic_plan = Some(enable_voice_dynamic_plan);
+        self
+    }
+}
 /// The descriptor of [`ServiceRepAssistantSettings`].
 pub(crate) static SERVICE_REP_ASSISTANT_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -53013,6 +73969,29 @@ pub struct ServiceSetupAssistantSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_service_setup_assistant: Option<bool>,
+}
+#[cfg(feature = "builders")]
+impl ServiceSetupAssistantSettings {
+    /// Returns a `ServiceSetupAssistantSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enableServiceSetupAssistant`.
+    #[must_use]
+    pub fn with_enable_service_setup_assistant(
+        mut self,
+        enable_service_setup_assistant: bool,
+    ) -> Self {
+        self.enable_service_setup_assistant = Some(enable_service_setup_assistant);
+        self
+    }
 }
 /// The descriptor of [`ServiceSetupAssistantSettings`].
 pub(crate) static SERVICE_SETUP_ASSISTANT_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -53501,6 +74480,483 @@ pub struct SessionSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_xss_protection: Option<bool>,
+}
+#[cfg(feature = "builders")]
+impl SessionSettings {
+    /// Returns a `SessionSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `allowUserAuthenticationByCertificate`.
+    #[must_use]
+    pub fn with_allow_user_authentication_by_certificate(
+        mut self,
+        allow_user_authentication_by_certificate: bool,
+    ) -> Self {
+        self.allow_user_authentication_by_certificate =
+            Some(allow_user_authentication_by_certificate);
+        self
+    }
+    /// Sets `allowUserCertBasedAuthenticationWithOcspValidation`.
+    #[must_use]
+    pub fn with_allow_user_cert_based_authentication_with_ocsp_validation(
+        mut self,
+        allow_user_cert_based_authentication_with_ocsp_validation: bool,
+    ) -> Self {
+        self.allow_user_cert_based_authentication_with_ocsp_validation =
+            Some(allow_user_cert_based_authentication_with_ocsp_validation);
+        self
+    }
+    /// Sets `auraBoxcarReductionPref`.
+    #[must_use]
+    pub fn with_aura_boxcar_reduction_pref(mut self, aura_boxcar_reduction_pref: bool) -> Self {
+        self.aura_boxcar_reduction_pref = Some(aura_boxcar_reduction_pref);
+        self
+    }
+    /// Sets `canConfirmEmailChangeInLightningCommunities`.
+    #[must_use]
+    pub fn with_can_confirm_email_change_in_lightning_communities(
+        mut self,
+        can_confirm_email_change_in_lightning_communities: bool,
+    ) -> Self {
+        self.can_confirm_email_change_in_lightning_communities =
+            Some(can_confirm_email_change_in_lightning_communities);
+        self
+    }
+    /// Sets `canConfirmIdentityBySmsOnly`.
+    #[must_use]
+    pub fn with_can_confirm_identity_by_sms_only(
+        mut self,
+        can_confirm_identity_by_sms_only: bool,
+    ) -> Self {
+        self.can_confirm_identity_by_sms_only = Some(can_confirm_identity_by_sms_only);
+        self
+    }
+    /// Sets `disableTimeoutWarning`.
+    #[must_use]
+    pub fn with_disable_timeout_warning(mut self, disable_timeout_warning: bool) -> Self {
+        self.disable_timeout_warning = Some(disable_timeout_warning);
+        self
+    }
+    /// Sets `enableBuiltInAuthenticator`.
+    #[must_use]
+    pub fn with_enable_built_in_authenticator(
+        mut self,
+        enable_built_in_authenticator: bool,
+    ) -> Self {
+        self.enable_built_in_authenticator = Some(enable_built_in_authenticator);
+        self
+    }
+    /// Sets `enableCSPOnEmail`.
+    #[must_use]
+    pub fn with_enable_csp_on_email(mut self, enable_csp_on_email: bool) -> Self {
+        self.enable_csp_on_email = Some(enable_csp_on_email);
+        self
+    }
+    /// Sets `enableCSRFOnGet`.
+    #[must_use]
+    pub fn with_enable_csrf_on_get(mut self, enable_csrf_on_get: bool) -> Self {
+        self.enable_csrf_on_get = Some(enable_csrf_on_get);
+        self
+    }
+    /// Sets `enableCSRFOnPost`.
+    #[must_use]
+    pub fn with_enable_csrf_on_post(mut self, enable_csrf_on_post: bool) -> Self {
+        self.enable_csrf_on_post = Some(enable_csrf_on_post);
+        self
+    }
+    /// Sets `enableCacheAndAutocomplete`.
+    #[must_use]
+    pub fn with_enable_cache_and_autocomplete(
+        mut self,
+        enable_cache_and_autocomplete: bool,
+    ) -> Self {
+        self.enable_cache_and_autocomplete = Some(enable_cache_and_autocomplete);
+        self
+    }
+    /// Sets `enableClickjackNonsetupSFDC`.
+    #[must_use]
+    pub fn with_enable_clickjack_nonsetup_sfdc(
+        mut self,
+        enable_clickjack_nonsetup_sfdc: bool,
+    ) -> Self {
+        self.enable_clickjack_nonsetup_sfdc = Some(enable_clickjack_nonsetup_sfdc);
+        self
+    }
+    /// Sets `enableClickjackNonsetupUser`.
+    #[must_use]
+    pub fn with_enable_clickjack_nonsetup_user(
+        mut self,
+        enable_clickjack_nonsetup_user: bool,
+    ) -> Self {
+        self.enable_clickjack_nonsetup_user = Some(enable_clickjack_nonsetup_user);
+        self
+    }
+    /// Sets `enableClickjackNonsetupUserHeaderless`.
+    #[must_use]
+    pub fn with_enable_clickjack_nonsetup_user_headerless(
+        mut self,
+        enable_clickjack_nonsetup_user_headerless: bool,
+    ) -> Self {
+        self.enable_clickjack_nonsetup_user_headerless =
+            Some(enable_clickjack_nonsetup_user_headerless);
+        self
+    }
+    /// Sets `enableClickjackSetup`.
+    #[must_use]
+    pub fn with_enable_clickjack_setup(mut self, enable_clickjack_setup: bool) -> Self {
+        self.enable_clickjack_setup = Some(enable_clickjack_setup);
+        self
+    }
+    /// Sets `enableCoepHeader`.
+    #[must_use]
+    pub fn with_enable_coep_header(mut self, enable_coep_header: bool) -> Self {
+        self.enable_coep_header = Some(enable_coep_header);
+        self
+    }
+    /// Sets `enableContentSniffingProtection`.
+    #[must_use]
+    pub fn with_enable_content_sniffing_protection(
+        mut self,
+        enable_content_sniffing_protection: bool,
+    ) -> Self {
+        self.enable_content_sniffing_protection = Some(enable_content_sniffing_protection);
+        self
+    }
+    /// Sets `enableCoopHeader`.
+    #[must_use]
+    pub fn with_enable_coop_header(mut self, enable_coop_header: bool) -> Self {
+        self.enable_coop_header = Some(enable_coop_header);
+        self
+    }
+    /// Sets `enableLightningLogin`.
+    #[must_use]
+    pub fn with_enable_lightning_login(mut self, enable_lightning_login: bool) -> Self {
+        self.enable_lightning_login = Some(enable_lightning_login);
+        self
+    }
+    /// Sets `enableLightningLoginOnlyWithUserPerm`.
+    #[must_use]
+    pub fn with_enable_lightning_login_only_with_user_perm(
+        mut self,
+        enable_lightning_login_only_with_user_perm: bool,
+    ) -> Self {
+        self.enable_lightning_login_only_with_user_perm =
+            Some(enable_lightning_login_only_with_user_perm);
+        self
+    }
+    /// Sets `enableMFADirectUILoginOptIn`.
+    #[must_use]
+    pub fn with_enable_mfa_direct_ui_login_opt_in(
+        mut self,
+        enable_mfa_direct_ui_login_opt_in: bool,
+    ) -> Self {
+        self.enable_mfa_direct_ui_login_opt_in = Some(enable_mfa_direct_ui_login_opt_in);
+        self
+    }
+    /// Sets `enableOauthCorsPolicy`.
+    #[must_use]
+    pub fn with_enable_oauth_cors_policy(mut self, enable_oauth_cors_policy: bool) -> Self {
+        self.enable_oauth_cors_policy = Some(enable_oauth_cors_policy);
+        self
+    }
+    /// Sets `enablePermissionsPolicy`.
+    #[must_use]
+    pub fn with_enable_permissions_policy(mut self, enable_permissions_policy: bool) -> Self {
+        self.enable_permissions_policy = Some(enable_permissions_policy);
+        self
+    }
+    /// Sets `enablePostForSessions`.
+    #[must_use]
+    pub fn with_enable_post_for_sessions(mut self, enable_post_for_sessions: bool) -> Self {
+        self.enable_post_for_sessions = Some(enable_post_for_sessions);
+        self
+    }
+    /// Sets `enableSMSIdentity`.
+    #[must_use]
+    pub fn with_enable_sms_identity(mut self, enable_sms_identity: bool) -> Self {
+        self.enable_sms_identity = Some(enable_sms_identity);
+        self
+    }
+    /// Sets `enableU2F`.
+    #[must_use]
+    pub fn with_enable_u_2_f(mut self, enable_u_2_f: bool) -> Self {
+        self.enable_u_2_f = Some(enable_u_2_f);
+        self
+    }
+    /// Sets `enforceIpRangesEveryRequest`.
+    #[must_use]
+    pub fn with_enforce_ip_ranges_every_request(
+        mut self,
+        enforce_ip_ranges_every_request: bool,
+    ) -> Self {
+        self.enforce_ip_ranges_every_request = Some(enforce_ip_ranges_every_request);
+        self
+    }
+    /// Sets `enforceUserDeviceRevoked`.
+    #[must_use]
+    pub fn with_enforce_user_device_revoked(mut self, enforce_user_device_revoked: bool) -> Self {
+        self.enforce_user_device_revoked = Some(enforce_user_device_revoked);
+        self
+    }
+    /// Sets `forceLogoutOnSessionTimeout`.
+    #[must_use]
+    pub fn with_force_logout_on_session_timeout(
+        mut self,
+        force_logout_on_session_timeout: bool,
+    ) -> Self {
+        self.force_logout_on_session_timeout = Some(force_logout_on_session_timeout);
+        self
+    }
+    /// Sets `forceRelogin`.
+    #[must_use]
+    pub fn with_force_relogin(mut self, force_relogin: bool) -> Self {
+        self.force_relogin = Some(force_relogin);
+        self
+    }
+    /// Sets `grantCameraAccess`.
+    #[must_use]
+    pub fn with_grant_camera_access(mut self, grant_camera_access: impl Into<String>) -> Self {
+        self.grant_camera_access = Some(grant_camera_access.into());
+        self
+    }
+    /// Sets `grantMicrophoneAccess`.
+    #[must_use]
+    pub fn with_grant_microphone_access(
+        mut self,
+        grant_microphone_access: impl Into<String>,
+    ) -> Self {
+        self.grant_microphone_access = Some(grant_microphone_access.into());
+        self
+    }
+    /// Sets `hasRetainedLoginHints`.
+    #[must_use]
+    pub fn with_has_retained_login_hints(mut self, has_retained_login_hints: bool) -> Self {
+        self.has_retained_login_hints = Some(has_retained_login_hints);
+        self
+    }
+    /// Sets `hasUserSwitching`.
+    #[must_use]
+    pub fn with_has_user_switching(mut self, has_user_switching: bool) -> Self {
+        self.has_user_switching = Some(has_user_switching);
+        self
+    }
+    /// Sets `hstsOnForcecomSites`.
+    #[must_use]
+    pub fn with_hsts_on_forcecom_sites(mut self, hsts_on_forcecom_sites: bool) -> Self {
+        self.hsts_on_forcecom_sites = Some(hsts_on_forcecom_sites);
+        self
+    }
+    /// Sets `identityConfirmationOnEmailChange`.
+    #[must_use]
+    pub fn with_identity_confirmation_on_email_change(
+        mut self,
+        identity_confirmation_on_email_change: bool,
+    ) -> Self {
+        self.identity_confirmation_on_email_change = Some(identity_confirmation_on_email_change);
+        self
+    }
+    /// Sets `identityConfirmationOnTwoFactorRegistrationEnabled`.
+    #[must_use]
+    pub fn with_identity_confirmation_on_two_factor_registration_enabled(
+        mut self,
+        identity_confirmation_on_two_factor_registration_enabled: bool,
+    ) -> Self {
+        self.identity_confirmation_on_two_factor_registration_enabled =
+            Some(identity_confirmation_on_two_factor_registration_enabled);
+        self
+    }
+    /// Sets `lockSessionsToDomain`.
+    #[must_use]
+    pub fn with_lock_sessions_to_domain(mut self, lock_sessions_to_domain: bool) -> Self {
+        self.lock_sessions_to_domain = Some(lock_sessions_to_domain);
+        self
+    }
+    /// Sets `lockSessionsToIp`.
+    #[must_use]
+    pub fn with_lock_sessions_to_ip(mut self, lock_sessions_to_ip: bool) -> Self {
+        self.lock_sessions_to_ip = Some(lock_sessions_to_ip);
+        self
+    }
+    /// Sets `lockerServiceAPIVersion`.
+    #[must_use]
+    pub fn with_locker_service_api_version(
+        mut self,
+        locker_service_api_version: impl Into<String>,
+    ) -> Self {
+        self.locker_service_api_version = Some(locker_service_api_version.into());
+        self
+    }
+    /// Sets `lockerServiceCSP`.
+    #[must_use]
+    pub fn with_locker_service_csp(mut self, locker_service_csp: bool) -> Self {
+        self.locker_service_csp = Some(locker_service_csp);
+        self
+    }
+    /// Sets `lockerServiceNext`.
+    #[must_use]
+    pub fn with_locker_service_next(mut self, locker_service_next: bool) -> Self {
+        self.locker_service_next = Some(locker_service_next);
+        self
+    }
+    /// Sets `lockerServiceNextControl`.
+    #[must_use]
+    pub fn with_locker_service_next_control(mut self, locker_service_next_control: bool) -> Self {
+        self.locker_service_next_control = Some(locker_service_next_control);
+        self
+    }
+    /// Sets `lockerTrustedMode`.
+    #[must_use]
+    pub fn with_locker_trusted_mode(mut self, locker_trusted_mode: bool) -> Self {
+        self.locker_trusted_mode = Some(locker_trusted_mode);
+        self
+    }
+    /// Sets `lockerTrustedResources`.
+    #[must_use]
+    pub fn with_locker_trusted_resources(
+        mut self,
+        locker_trusted_resources: impl Into<String>,
+    ) -> Self {
+        self.locker_trusted_resources = Some(locker_trusted_resources.into());
+        self
+    }
+    /// Sets `logoutURL`.
+    #[must_use]
+    pub fn with_logout_url(mut self, logout_url: impl Into<String>) -> Self {
+        self.logout_url = Some(logout_url.into());
+        self
+    }
+    /// Sets `redirectBlockModeEnabled`.
+    #[must_use]
+    pub fn with_redirect_block_mode_enabled(mut self, redirect_block_mode_enabled: bool) -> Self {
+        self.redirect_block_mode_enabled = Some(redirect_block_mode_enabled);
+        self
+    }
+    /// Sets `redirectionWarning`.
+    #[must_use]
+    pub fn with_redirection_warning(mut self, redirection_warning: bool) -> Self {
+        self.redirection_warning = Some(redirection_warning);
+        self
+    }
+    /// Sets `referrerPolicy`.
+    #[must_use]
+    pub fn with_referrer_policy(mut self, referrer_policy: bool) -> Self {
+        self.referrer_policy = Some(referrer_policy);
+        self
+    }
+    /// Sets `referrerPolicyDirective`.
+    #[must_use]
+    pub fn with_referrer_policy_directive(
+        mut self,
+        referrer_policy_directive: impl Into<String>,
+    ) -> Self {
+        self.referrer_policy_directive = Some(referrer_policy_directive.into());
+        self
+    }
+    /// Sets `requireHttpOnly`.
+    #[must_use]
+    pub fn with_require_http_only(mut self, require_http_only: bool) -> Self {
+        self.require_http_only = Some(require_http_only);
+        self
+    }
+    /// Sets `sendCspForUncommonClients`.
+    #[must_use]
+    pub fn with_send_csp_for_uncommon_clients(
+        mut self,
+        send_csp_for_uncommon_clients: bool,
+    ) -> Self {
+        self.send_csp_for_uncommon_clients = Some(send_csp_for_uncommon_clients);
+        self
+    }
+    /// Sets `sessionTimeout`.
+    #[must_use]
+    pub fn with_session_timeout(mut self, session_timeout: SessionTimeout) -> Self {
+        self.session_timeout = Some(session_timeout);
+        self
+    }
+    /// Sets `sidToken3rdPartyAuraApp`.
+    #[must_use]
+    pub fn with_sid_token_3_rd_party_aura_app(
+        mut self,
+        sid_token_3_rd_party_aura_app: bool,
+    ) -> Self {
+        self.sid_token_3_rd_party_aura_app = Some(sid_token_3_rd_party_aura_app);
+        self
+    }
+    /// Sets `skipSFAWhenMFADirectUILogin`.
+    #[must_use]
+    pub fn with_skip_sfa_when_mfa_direct_ui_login(
+        mut self,
+        skip_sfa_when_mfa_direct_ui_login: bool,
+    ) -> Self {
+        self.skip_sfa_when_mfa_direct_ui_login = Some(skip_sfa_when_mfa_direct_ui_login);
+        self
+    }
+    /// Sets `terminateUserSessionsWhenAdminResetsPassword`.
+    #[must_use]
+    pub fn with_terminate_user_sessions_when_admin_resets_password(
+        mut self,
+        terminate_user_sessions_when_admin_resets_password: bool,
+    ) -> Self {
+        self.terminate_user_sessions_when_admin_resets_password =
+            Some(terminate_user_sessions_when_admin_resets_password);
+        self
+    }
+    /// Sets `unescapedHtmlSanitization`.
+    #[must_use]
+    pub fn with_unescaped_html_sanitization(mut self, unescaped_html_sanitization: bool) -> Self {
+        self.unescaped_html_sanitization = Some(unescaped_html_sanitization);
+        self
+    }
+    /// Sets `untrustedRedirect`.
+    #[must_use]
+    pub fn with_untrusted_redirect(mut self, untrusted_redirect: UntrustedRedirectEnum) -> Self {
+        self.untrusted_redirect = Some(untrusted_redirect);
+        self
+    }
+    /// Sets `useEAPIRateLimitForConnectAPI`.
+    #[must_use]
+    pub fn with_use_eapi_rate_limit_for_connect_api(
+        mut self,
+        use_eapi_rate_limit_for_connect_api: bool,
+    ) -> Self {
+        self.use_eapi_rate_limit_for_connect_api = Some(use_eapi_rate_limit_for_connect_api);
+        self
+    }
+    /// Sets `useLocalStorageForLogoutUrl`.
+    #[must_use]
+    pub fn with_use_local_storage_for_logout_url(
+        mut self,
+        use_local_storage_for_logout_url: bool,
+    ) -> Self {
+        self.use_local_storage_for_logout_url = Some(use_local_storage_for_logout_url);
+        self
+    }
+    /// Sets `vfInlineScriptInjection`.
+    #[must_use]
+    pub fn with_vf_inline_script_injection(
+        mut self,
+        vf_inline_script_injection: VfInlineScriptInjection,
+    ) -> Self {
+        self.vf_inline_script_injection = Some(vf_inline_script_injection);
+        self
+    }
+    /// Sets `welcomeEmailTemplateId`.
+    #[must_use]
+    pub fn with_welcome_email_template_id(
+        mut self,
+        welcome_email_template_id: impl Into<String>,
+    ) -> Self {
+        self.welcome_email_template_id = Some(welcome_email_template_id.into());
+        self
+    }
+    /// Sets `enableXssProtection`.
+    #[must_use]
+    pub fn with_enable_xss_protection(mut self, enable_xss_protection: bool) -> Self {
+        self.enable_xss_protection = Some(enable_xss_protection);
+        self
+    }
 }
 /// The descriptor of [`SessionSettings`].
 pub(crate) static SESSION_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -54318,6 +75774,26 @@ pub struct SetupCopilotSettings {
     )]
     pub enable_agent_for_setup_beta: Option<bool>,
 }
+#[cfg(feature = "builders")]
+impl SetupCopilotSettings {
+    /// Returns a `SetupCopilotSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enableAgentForSetupBeta`.
+    #[must_use]
+    pub fn with_enable_agent_for_setup_beta(mut self, enable_agent_for_setup_beta: bool) -> Self {
+        self.enable_agent_for_setup_beta = Some(enable_agent_for_setup_beta);
+        self
+    }
+}
 /// The descriptor of [`SetupCopilotSettings`].
 pub(crate) static SETUP_COPILOT_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -54506,6 +75982,167 @@ pub struct SharingSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_territory_forecast_manager: Option<bool>,
+}
+#[cfg(feature = "builders")]
+impl SharingSettings {
+    /// Returns a `SharingSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `deferGroupMembership`.
+    #[must_use]
+    pub fn with_defer_group_membership(mut self, defer_group_membership: bool) -> Self {
+        self.defer_group_membership = Some(defer_group_membership);
+        self
+    }
+    /// Sets `deferSharingRules`.
+    #[must_use]
+    pub fn with_defer_sharing_rules(mut self, defer_sharing_rules: bool) -> Self {
+        self.defer_sharing_rules = Some(defer_sharing_rules);
+        self
+    }
+    /// Sets `enableAccountRoleOptimization`.
+    #[must_use]
+    pub fn with_enable_account_role_optimization(
+        mut self,
+        enable_account_role_optimization: bool,
+    ) -> Self {
+        self.enable_account_role_optimization = Some(enable_account_role_optimization);
+        self
+    }
+    /// Sets `enableAssetSharing`.
+    #[must_use]
+    pub fn with_enable_asset_sharing(mut self, enable_asset_sharing: bool) -> Self {
+        self.enable_asset_sharing = Some(enable_asset_sharing);
+        self
+    }
+    /// Sets `enableCommunityUserVisibility`.
+    #[must_use]
+    pub fn with_enable_community_user_visibility(
+        mut self,
+        enable_community_user_visibility: bool,
+    ) -> Self {
+        self.enable_community_user_visibility = Some(enable_community_user_visibility);
+        self
+    }
+    /// Sets `enableExternalSharingModel`.
+    #[must_use]
+    pub fn with_enable_external_sharing_model(
+        mut self,
+        enable_external_sharing_model: bool,
+    ) -> Self {
+        self.enable_external_sharing_model = Some(enable_external_sharing_model);
+        self
+    }
+    /// Sets `enableKeepManualSharesOnTransfer`.
+    #[must_use]
+    pub fn with_enable_keep_manual_shares_on_transfer(
+        mut self,
+        enable_keep_manual_shares_on_transfer: bool,
+    ) -> Self {
+        self.enable_keep_manual_shares_on_transfer = Some(enable_keep_manual_shares_on_transfer);
+        self
+    }
+    /// Sets `enableManagerGroups`.
+    #[must_use]
+    pub fn with_enable_manager_groups(mut self, enable_manager_groups: bool) -> Self {
+        self.enable_manager_groups = Some(enable_manager_groups);
+        self
+    }
+    /// Sets `enableManualUserRecordSharing`.
+    #[must_use]
+    pub fn with_enable_manual_user_record_sharing(
+        mut self,
+        enable_manual_user_record_sharing: bool,
+    ) -> Self {
+        self.enable_manual_user_record_sharing = Some(enable_manual_user_record_sharing);
+        self
+    }
+    /// Sets `enablePartnerSuperUserAccess`.
+    #[must_use]
+    pub fn with_enable_partner_super_user_access(
+        mut self,
+        enable_partner_super_user_access: bool,
+    ) -> Self {
+        self.enable_partner_super_user_access = Some(enable_partner_super_user_access);
+        self
+    }
+    /// Sets `enablePortalUserCaseSharing`.
+    #[must_use]
+    pub fn with_enable_portal_user_case_sharing(
+        mut self,
+        enable_portal_user_case_sharing: bool,
+    ) -> Self {
+        self.enable_portal_user_case_sharing = Some(enable_portal_user_case_sharing);
+        self
+    }
+    /// Sets `enablePortalUserVisibility`.
+    #[must_use]
+    pub fn with_enable_portal_user_visibility(
+        mut self,
+        enable_portal_user_visibility: bool,
+    ) -> Self {
+        self.enable_portal_user_visibility = Some(enable_portal_user_visibility);
+        self
+    }
+    /// Sets `enableRemoveTMGroupMembership`.
+    #[must_use]
+    pub fn with_enable_remove_tm_group_membership(
+        mut self,
+        enable_remove_tm_group_membership: bool,
+    ) -> Self {
+        self.enable_remove_tm_group_membership = Some(enable_remove_tm_group_membership);
+        self
+    }
+    /// Sets `enableRestrictAccessLookupRecords`.
+    #[must_use]
+    pub fn with_enable_restrict_access_lookup_records(
+        mut self,
+        enable_restrict_access_lookup_records: bool,
+    ) -> Self {
+        self.enable_restrict_access_lookup_records = Some(enable_restrict_access_lookup_records);
+        self
+    }
+    /// Sets `enableSecureGuestAccess`.
+    #[must_use]
+    pub fn with_enable_secure_guest_access(mut self, enable_secure_guest_access: bool) -> Self {
+        self.enable_secure_guest_access = Some(enable_secure_guest_access);
+        self
+    }
+    /// Sets `enableShareObjectReportTypes`.
+    #[must_use]
+    pub fn with_enable_share_object_report_types(
+        mut self,
+        enable_share_object_report_types: bool,
+    ) -> Self {
+        self.enable_share_object_report_types = Some(enable_share_object_report_types);
+        self
+    }
+    /// Sets `enableStandardReportVisibility`.
+    #[must_use]
+    pub fn with_enable_standard_report_visibility(
+        mut self,
+        enable_standard_report_visibility: bool,
+    ) -> Self {
+        self.enable_standard_report_visibility = Some(enable_standard_report_visibility);
+        self
+    }
+    /// Sets `enableTerritoryForecastManager`.
+    #[must_use]
+    pub fn with_enable_territory_forecast_manager(
+        mut self,
+        enable_territory_forecast_manager: bool,
+    ) -> Self {
+        self.enable_territory_forecast_manager = Some(enable_territory_forecast_manager);
+        self
+    }
 }
 /// The descriptor of [`SharingSettings`].
 pub(crate) static SHARING_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -54793,6 +76430,60 @@ pub struct SingleSignOnSettings {
     )]
     pub is_login_with_salesforce_credentials_disabled: Option<bool>,
 }
+#[cfg(feature = "builders")]
+impl SingleSignOnSettings {
+    /// Returns a `SingleSignOnSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `enableCaseInsensitiveFederationID`.
+    #[must_use]
+    pub fn with_enable_case_insensitive_federation_id(
+        mut self,
+        enable_case_insensitive_federation_id: bool,
+    ) -> Self {
+        self.enable_case_insensitive_federation_id = Some(enable_case_insensitive_federation_id);
+        self
+    }
+    /// Sets `enableForceDelegatedCallout`.
+    #[must_use]
+    pub fn with_enable_force_delegated_callout(
+        mut self,
+        enable_force_delegated_callout: bool,
+    ) -> Self {
+        self.enable_force_delegated_callout = Some(enable_force_delegated_callout);
+        self
+    }
+    /// Sets `enableMultipleSamlConfigs`.
+    #[must_use]
+    pub fn with_enable_multiple_saml_configs(mut self, enable_multiple_saml_configs: bool) -> Self {
+        self.enable_multiple_saml_configs = Some(enable_multiple_saml_configs);
+        self
+    }
+    /// Sets `enableSamlJitProvisioning`.
+    #[must_use]
+    pub fn with_enable_saml_jit_provisioning(mut self, enable_saml_jit_provisioning: bool) -> Self {
+        self.enable_saml_jit_provisioning = Some(enable_saml_jit_provisioning);
+        self
+    }
+    /// Sets `enableSamlLogin`.
+    #[must_use]
+    pub fn with_enable_saml_login(mut self, enable_saml_login: bool) -> Self {
+        self.enable_saml_login = Some(enable_saml_login);
+        self
+    }
+    /// Sets `isLoginWithSalesforceCredentialsDisabled`.
+    #[must_use]
+    pub fn with_is_login_with_salesforce_credentials_disabled(
+        mut self,
+        is_login_with_salesforce_credentials_disabled: bool,
+    ) -> Self {
+        self.is_login_with_salesforce_credentials_disabled =
+            Some(is_login_with_salesforce_credentials_disabled);
+        self
+    }
+}
 /// The descriptor of [`SingleSignOnSettings`].
 pub(crate) static SINGLE_SIGN_ON_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -54907,6 +76598,38 @@ pub struct SiteSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_topics_in_sites: Option<bool>,
+}
+#[cfg(feature = "builders")]
+impl SiteSettings {
+    /// Returns a `SiteSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enableExpBuilderCopilot`.
+    #[must_use]
+    pub fn with_enable_exp_builder_copilot(mut self, enable_exp_builder_copilot: bool) -> Self {
+        self.enable_exp_builder_copilot = Some(enable_exp_builder_copilot);
+        self
+    }
+    /// Sets `enableProxyLoginICHeader`.
+    #[must_use]
+    pub fn with_enable_proxy_login_ic_header(mut self, enable_proxy_login_ic_header: bool) -> Self {
+        self.enable_proxy_login_ic_header = Some(enable_proxy_login_ic_header);
+        self
+    }
+    /// Sets `enableTopicsInSites`.
+    #[must_use]
+    pub fn with_enable_topics_in_sites(mut self, enable_topics_in_sites: bool) -> Self {
+        self.enable_topics_in_sites = Some(enable_topics_in_sites);
+        self
+    }
 }
 /// The descriptor of [`SiteSettings`].
 pub(crate) static SITE_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -55049,6 +76772,106 @@ pub struct SocialCustomerServiceSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_social_receive_parent_post: Option<bool>,
+}
+#[cfg(feature = "builders")]
+impl SocialCustomerServiceSettings {
+    /// Returns a `SocialCustomerServiceSettings` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(case_subject_option: CaseSubjectOption) -> Self {
+        Self {
+            full_name: None,
+            case_subject_option,
+            enable_all_fb_response_accounts: None,
+            enable_inbound_processing_concurrency: None,
+            enable_social_approvals: None,
+            enable_social_case_assignment_rules: None,
+            enable_social_customer_service: None,
+            enable_social_persona_history_tracking: None,
+            enable_social_post_history_tracking: None,
+            enable_social_receive_parent_post: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `caseSubjectOption`.
+    #[must_use]
+    pub fn with_case_subject_option(mut self, case_subject_option: CaseSubjectOption) -> Self {
+        self.case_subject_option = case_subject_option;
+        self
+    }
+    /// Sets `enableAllFBResponseAccounts`.
+    #[must_use]
+    pub fn with_enable_all_fb_response_accounts(
+        mut self,
+        enable_all_fb_response_accounts: bool,
+    ) -> Self {
+        self.enable_all_fb_response_accounts = Some(enable_all_fb_response_accounts);
+        self
+    }
+    /// Sets `enableInboundProcessingConcurrency`.
+    #[must_use]
+    pub fn with_enable_inbound_processing_concurrency(
+        mut self,
+        enable_inbound_processing_concurrency: bool,
+    ) -> Self {
+        self.enable_inbound_processing_concurrency = Some(enable_inbound_processing_concurrency);
+        self
+    }
+    /// Sets `enableSocialApprovals`.
+    #[must_use]
+    pub fn with_enable_social_approvals(mut self, enable_social_approvals: bool) -> Self {
+        self.enable_social_approvals = Some(enable_social_approvals);
+        self
+    }
+    /// Sets `enableSocialCaseAssignmentRules`.
+    #[must_use]
+    pub fn with_enable_social_case_assignment_rules(
+        mut self,
+        enable_social_case_assignment_rules: bool,
+    ) -> Self {
+        self.enable_social_case_assignment_rules = Some(enable_social_case_assignment_rules);
+        self
+    }
+    /// Sets `enableSocialCustomerService`.
+    #[must_use]
+    pub fn with_enable_social_customer_service(
+        mut self,
+        enable_social_customer_service: bool,
+    ) -> Self {
+        self.enable_social_customer_service = Some(enable_social_customer_service);
+        self
+    }
+    /// Sets `enableSocialPersonaHistoryTracking`.
+    #[must_use]
+    pub fn with_enable_social_persona_history_tracking(
+        mut self,
+        enable_social_persona_history_tracking: bool,
+    ) -> Self {
+        self.enable_social_persona_history_tracking = Some(enable_social_persona_history_tracking);
+        self
+    }
+    /// Sets `enableSocialPostHistoryTracking`.
+    #[must_use]
+    pub fn with_enable_social_post_history_tracking(
+        mut self,
+        enable_social_post_history_tracking: bool,
+    ) -> Self {
+        self.enable_social_post_history_tracking = Some(enable_social_post_history_tracking);
+        self
+    }
+    /// Sets `enableSocialReceiveParentPost`.
+    #[must_use]
+    pub fn with_enable_social_receive_parent_post(
+        mut self,
+        enable_social_receive_parent_post: bool,
+    ) -> Self {
+        self.enable_social_receive_parent_post = Some(enable_social_receive_parent_post);
+        self
+    }
 }
 /// The descriptor of [`SocialCustomerServiceSettings`].
 pub(crate) static SOCIAL_CUSTOMER_SERVICE_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -55208,6 +77031,29 @@ pub struct SourceTrackingSettings {
     )]
     pub enable_source_tracking_sandboxes: Option<bool>,
 }
+#[cfg(feature = "builders")]
+impl SourceTrackingSettings {
+    /// Returns a `SourceTrackingSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enableSourceTrackingSandboxes`.
+    #[must_use]
+    pub fn with_enable_source_tracking_sandboxes(
+        mut self,
+        enable_source_tracking_sandboxes: bool,
+    ) -> Self {
+        self.enable_source_tracking_sandboxes = Some(enable_source_tracking_sandboxes);
+        self
+    }
+}
 /// The descriptor of [`SourceTrackingSettings`].
 pub(crate) static SOURCE_TRACKING_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -55278,6 +77124,26 @@ pub struct SpiffSettings {
     )]
     pub enable_spiff_integrations: Option<bool>,
 }
+#[cfg(feature = "builders")]
+impl SpiffSettings {
+    /// Returns a `SpiffSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enableSpiffIntegrations`.
+    #[must_use]
+    pub fn with_enable_spiff_integrations(mut self, enable_spiff_integrations: bool) -> Self {
+        self.enable_spiff_integrations = Some(enable_spiff_integrations);
+        self
+    }
+}
 /// The descriptor of [`SpiffSettings`].
 pub(crate) static SPIFF_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -55346,6 +77212,61 @@ pub struct State {
     pub standard: bool,
     #[serde(rename = "visible", default)]
     pub visible: bool,
+}
+#[cfg(feature = "builders")]
+impl State {
+    /// Returns a `State` with the given fields set, each required `bool` `false` and every other field absent.
+    #[must_use]
+    pub fn new(
+        integration_value: impl Into<String>,
+        iso_code: impl Into<String>,
+        label: impl Into<String>,
+    ) -> Self {
+        Self {
+            active: false,
+            integration_value: integration_value.into(),
+            iso_code: iso_code.into(),
+            label: label.into(),
+            standard: false,
+            visible: false,
+        }
+    }
+    /// Sets `active`.
+    #[must_use]
+    pub fn with_active(mut self, active: bool) -> Self {
+        self.active = active;
+        self
+    }
+    /// Sets `integrationValue`.
+    #[must_use]
+    pub fn with_integration_value(mut self, integration_value: impl Into<String>) -> Self {
+        self.integration_value = integration_value.into();
+        self
+    }
+    /// Sets `isoCode`.
+    #[must_use]
+    pub fn with_iso_code(mut self, iso_code: impl Into<String>) -> Self {
+        self.iso_code = iso_code.into();
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Sets `standard`.
+    #[must_use]
+    pub fn with_standard(mut self, standard: bool) -> Self {
+        self.standard = standard;
+        self
+    }
+    /// Sets `visible`.
+    #[must_use]
+    pub fn with_visible(mut self, visible: bool) -> Self {
+        self.visible = visible;
+        self
+    }
 }
 /// The descriptor of [`State`].
 pub(crate) static STATE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -55444,6 +77365,29 @@ pub struct StatisticalDealInsightsSettings {
     )]
     pub enable_statistical_deal_insights: Option<bool>,
 }
+#[cfg(feature = "builders")]
+impl StatisticalDealInsightsSettings {
+    /// Returns a `StatisticalDealInsightsSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enableStatisticalDealInsights`.
+    #[must_use]
+    pub fn with_enable_statistical_deal_insights(
+        mut self,
+        enable_statistical_deal_insights: bool,
+    ) -> Self {
+        self.enable_statistical_deal_insights = Some(enable_statistical_deal_insights);
+        self
+    }
+}
 /// The descriptor of [`StatisticalDealInsightsSettings`].
 pub(crate) static STATISTICAL_DEAL_INSIGHTS_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -55541,6 +77485,63 @@ pub struct SubscriptionManagementSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_subscription_management: Option<bool>,
+}
+#[cfg(feature = "builders")]
+impl SubscriptionManagementSettings {
+    /// Returns a `SubscriptionManagementSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enableConvertNegativeInvoiceLinesToCreditMemoAndApply`.
+    #[must_use]
+    pub fn with_enable_convert_negative_invoice_lines_to_credit_memo_and_apply(
+        mut self,
+        enable_convert_negative_invoice_lines_to_credit_memo_and_apply: bool,
+    ) -> Self {
+        self.enable_convert_negative_invoice_lines_to_credit_memo_and_apply =
+            Some(enable_convert_negative_invoice_lines_to_credit_memo_and_apply);
+        self
+    }
+    /// Sets `enablePaymentScheduleAutomation`.
+    #[must_use]
+    pub fn with_enable_payment_schedule_automation(
+        mut self,
+        enable_payment_schedule_automation: bool,
+    ) -> Self {
+        self.enable_payment_schedule_automation = Some(enable_payment_schedule_automation);
+        self
+    }
+    /// Sets `enableRefundAutomation`.
+    #[must_use]
+    pub fn with_enable_refund_automation(mut self, enable_refund_automation: bool) -> Self {
+        self.enable_refund_automation = Some(enable_refund_automation);
+        self
+    }
+    /// Sets `enableRevSubMgmtBlngOptOut`.
+    #[must_use]
+    pub fn with_enable_rev_sub_mgmt_blng_opt_out(
+        mut self,
+        enable_rev_sub_mgmt_blng_opt_out: bool,
+    ) -> Self {
+        self.enable_rev_sub_mgmt_blng_opt_out = Some(enable_rev_sub_mgmt_blng_opt_out);
+        self
+    }
+    /// Sets `enableSubscriptionManagement`.
+    #[must_use]
+    pub fn with_enable_subscription_management(
+        mut self,
+        enable_subscription_management: bool,
+    ) -> Self {
+        self.enable_subscription_management = Some(enable_subscription_management);
+        self
+    }
 }
 /// The descriptor of [`SubscriptionManagementSettings`].
 pub(crate) static SUBSCRIPTION_MANAGEMENT_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -55698,6 +77699,76 @@ pub struct SurveySettings {
     )]
     pub enable_survey_scrt_2_api: Option<bool>,
 }
+#[cfg(feature = "builders")]
+impl SurveySettings {
+    /// Returns a `SurveySettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enableConversationalSurveys`.
+    #[must_use]
+    pub fn with_enable_conversational_surveys(
+        mut self,
+        enable_conversational_surveys: bool,
+    ) -> Self {
+        self.enable_conversational_surveys = Some(enable_conversational_surveys);
+        self
+    }
+    /// Sets `enableGenerativeAISurveys`.
+    #[must_use]
+    pub fn with_enable_generative_ai_surveys(mut self, enable_generative_ai_surveys: bool) -> Self {
+        self.enable_generative_ai_surveys = Some(enable_generative_ai_surveys);
+        self
+    }
+    /// Sets `enableIndustriesCxmEnabled`.
+    #[must_use]
+    pub fn with_enable_industries_cxm_enabled(
+        mut self,
+        enable_industries_cxm_enabled: bool,
+    ) -> Self {
+        self.enable_industries_cxm_enabled = Some(enable_industries_cxm_enabled);
+        self
+    }
+    /// Sets `enableSurvey`.
+    #[must_use]
+    pub fn with_enable_survey(mut self, enable_survey: bool) -> Self {
+        self.enable_survey = Some(enable_survey);
+        self
+    }
+    /// Sets `enableSurveyInvLinkWithoutAppExtension`.
+    #[must_use]
+    pub fn with_enable_survey_inv_link_without_app_extension(
+        mut self,
+        enable_survey_inv_link_without_app_extension: bool,
+    ) -> Self {
+        self.enable_survey_inv_link_without_app_extension =
+            Some(enable_survey_inv_link_without_app_extension);
+        self
+    }
+    /// Sets `enableSurveyOwnerCanManageResponse`.
+    #[must_use]
+    pub fn with_enable_survey_owner_can_manage_response(
+        mut self,
+        enable_survey_owner_can_manage_response: bool,
+    ) -> Self {
+        self.enable_survey_owner_can_manage_response =
+            Some(enable_survey_owner_can_manage_response);
+        self
+    }
+    /// Sets `enableSurveyScrt2Api`.
+    #[must_use]
+    pub fn with_enable_survey_scrt_2_api(mut self, enable_survey_scrt_2_api: bool) -> Self {
+        self.enable_survey_scrt_2_api = Some(enable_survey_scrt_2_api);
+        self
+    }
+}
 /// The descriptor of [`SurveySettings`].
 pub(crate) static SURVEY_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -55836,6 +77907,38 @@ pub struct SystemNotificationSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub disable_maintenance_notifications: Option<bool>,
+}
+#[cfg(feature = "builders")]
+impl SystemNotificationSettings {
+    /// Returns a `SystemNotificationSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `disableDowntimeNotifications`.
+    #[must_use]
+    pub fn with_disable_downtime_notifications(
+        mut self,
+        disable_downtime_notifications: bool,
+    ) -> Self {
+        self.disable_downtime_notifications = Some(disable_downtime_notifications);
+        self
+    }
+    /// Sets `disableMaintenanceNotifications`.
+    #[must_use]
+    pub fn with_disable_maintenance_notifications(
+        mut self,
+        disable_maintenance_notifications: bool,
+    ) -> Self {
+        self.disable_maintenance_notifications = Some(disable_maintenance_notifications);
+        self
+    }
 }
 /// The descriptor of [`SystemNotificationSettings`].
 pub(crate) static SYSTEM_NOTIFICATION_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -55976,6 +78079,116 @@ pub struct Territory2Settings {
         skip_serializing_if = "Option::is_none"
     )]
     pub tm_2_enable_user_assignment_log: Option<bool>,
+}
+#[cfg(feature = "builders")]
+impl Territory2Settings {
+    /// Returns a `Territory2Settings` with every field absent or empty.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `defaultAccountAccessLevel`.
+    #[must_use]
+    pub fn with_default_account_access_level(
+        mut self,
+        default_account_access_level: impl Into<String>,
+    ) -> Self {
+        self.default_account_access_level = Some(default_account_access_level.into());
+        self
+    }
+    /// Sets `defaultCaseAccessLevel`.
+    #[must_use]
+    pub fn with_default_case_access_level(
+        mut self,
+        default_case_access_level: impl Into<String>,
+    ) -> Self {
+        self.default_case_access_level = Some(default_case_access_level.into());
+        self
+    }
+    /// Sets `defaultContactAccessLevel`.
+    #[must_use]
+    pub fn with_default_contact_access_level(
+        mut self,
+        default_contact_access_level: impl Into<String>,
+    ) -> Self {
+        self.default_contact_access_level = Some(default_contact_access_level.into());
+        self
+    }
+    /// Sets `defaultOpportunityAccessLevel`.
+    #[must_use]
+    pub fn with_default_opportunity_access_level(
+        mut self,
+        default_opportunity_access_level: impl Into<String>,
+    ) -> Self {
+        self.default_opportunity_access_level = Some(default_opportunity_access_level.into());
+        self
+    }
+    /// Sets `enableTerritoryManagement2`.
+    #[must_use]
+    pub fn with_enable_territory_management_2(
+        mut self,
+        enable_territory_management_2: bool,
+    ) -> Self {
+        self.enable_territory_management_2 = Some(enable_territory_management_2);
+        self
+    }
+    /// Sets `opportunityFilterSettings`.
+    #[must_use]
+    pub fn with_opportunity_filter_settings(
+        mut self,
+        opportunity_filter_settings: Territory2SettingsOpportunityFilter,
+    ) -> Self {
+        self.opportunity_filter_settings = Some(opportunity_filter_settings);
+        self
+    }
+    /// Sets `showTM2EnabledBanner`.
+    #[must_use]
+    pub fn with_show_tm_2_enabled_banner(mut self, show_tm_2_enabled_banner: bool) -> Self {
+        self.show_tm_2_enabled_banner = Some(show_tm_2_enabled_banner);
+        self
+    }
+    /// Adds to `supportedObjects`.
+    #[must_use]
+    pub fn with_supported_objects(
+        mut self,
+        supported_objects: impl IntoIterator<Item = Territory2SupportedObject>,
+    ) -> Self {
+        self.supported_objects.extend(supported_objects);
+        self
+    }
+    /// Sets `t2ForecastAccessLevel`.
+    #[must_use]
+    pub fn with_t_2_forecast_access_level(
+        mut self,
+        t_2_forecast_access_level: impl Into<String>,
+    ) -> Self {
+        self.t_2_forecast_access_level = Some(t_2_forecast_access_level.into());
+        self
+    }
+    /// Sets `tm2BypassRealignAccInsert`.
+    #[must_use]
+    pub fn with_tm_2_bypass_realign_acc_insert(
+        mut self,
+        tm_2_bypass_realign_acc_insert: bool,
+    ) -> Self {
+        self.tm_2_bypass_realign_acc_insert = Some(tm_2_bypass_realign_acc_insert);
+        self
+    }
+    /// Sets `tm2EnableUserAssignmentLog`.
+    #[must_use]
+    pub fn with_tm_2_enable_user_assignment_log(
+        mut self,
+        tm_2_enable_user_assignment_log: bool,
+    ) -> Self {
+        self.tm_2_enable_user_assignment_log = Some(tm_2_enable_user_assignment_log);
+        self
+    }
 }
 /// The descriptor of [`Territory2Settings`].
 pub(crate) static TERRITORY_2_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -56156,6 +78369,38 @@ pub struct Territory2SettingsOpportunityFilter {
     #[serde(rename = "runOnCreate", default)]
     pub run_on_create: bool,
 }
+#[cfg(feature = "builders")]
+impl Territory2SettingsOpportunityFilter {
+    /// Returns a `Territory2SettingsOpportunityFilter` with each required `bool` `false` and every other field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `apexClassName`.
+    #[must_use]
+    pub fn with_apex_class_name(mut self, apex_class_name: impl Into<String>) -> Self {
+        self.apex_class_name = Some(apex_class_name.into());
+        self
+    }
+    /// Sets `enableFilter`.
+    #[must_use]
+    pub fn with_enable_filter(mut self, enable_filter: bool) -> Self {
+        self.enable_filter = enable_filter;
+        self
+    }
+    /// Sets `runMultiThreaded`.
+    #[must_use]
+    pub fn with_run_multi_threaded(mut self, run_multi_threaded: bool) -> Self {
+        self.run_multi_threaded = run_multi_threaded;
+        self
+    }
+    /// Sets `runOnCreate`.
+    #[must_use]
+    pub fn with_run_on_create(mut self, run_on_create: bool) -> Self {
+        self.run_on_create = run_on_create;
+        self
+    }
+}
 /// The descriptor of [`Territory2SettingsOpportunityFilter`].
 pub(crate) static TERRITORY_2_SETTINGS_OPPORTUNITY_FILTER_DESCRIPTOR:
     crate::descriptor::TypeDescriptor = crate::descriptor::TypeDescriptor {
@@ -56220,6 +78465,40 @@ pub struct Territory2SupportedObject {
     pub object_type: String,
     #[serde(rename = "state", default)]
     pub state: String,
+}
+#[cfg(feature = "builders")]
+impl Territory2SupportedObject {
+    /// Returns a `Territory2SupportedObject` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        default_access_level: impl Into<String>,
+        object_type: impl Into<String>,
+        state: impl Into<String>,
+    ) -> Self {
+        Self {
+            default_access_level: default_access_level.into(),
+            object_type: object_type.into(),
+            state: state.into(),
+        }
+    }
+    /// Sets `defaultAccessLevel`.
+    #[must_use]
+    pub fn with_default_access_level(mut self, default_access_level: impl Into<String>) -> Self {
+        self.default_access_level = default_access_level.into();
+        self
+    }
+    /// Sets `objectType`.
+    #[must_use]
+    pub fn with_object_type(mut self, object_type: impl Into<String>) -> Self {
+        self.object_type = object_type.into();
+        self
+    }
+    /// Sets `state`.
+    #[must_use]
+    pub fn with_state(mut self, state: impl Into<String>) -> Self {
+        self.state = state.into();
+        self
+    }
 }
 /// The descriptor of [`Territory2SupportedObject`].
 pub(crate) static TERRITORY_2_SUPPORTED_OBJECT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -56309,6 +78588,44 @@ pub struct ThunderbirdVoiceSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_sip_recording: Option<bool>,
+}
+#[cfg(feature = "builders")]
+impl ThunderbirdVoiceSettings {
+    /// Returns a `ThunderbirdVoiceSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enableCallRecRedaction`.
+    #[must_use]
+    pub fn with_enable_call_rec_redaction(mut self, enable_call_rec_redaction: bool) -> Self {
+        self.enable_call_rec_redaction = Some(enable_call_rec_redaction);
+        self
+    }
+    /// Sets `enableCallRecording`.
+    #[must_use]
+    pub fn with_enable_call_recording(mut self, enable_call_recording: bool) -> Self {
+        self.enable_call_recording = Some(enable_call_recording);
+        self
+    }
+    /// Sets `enableCallTranscription`.
+    #[must_use]
+    pub fn with_enable_call_transcription(mut self, enable_call_transcription: bool) -> Self {
+        self.enable_call_transcription = Some(enable_call_transcription);
+        self
+    }
+    /// Sets `enableSipRecording`.
+    #[must_use]
+    pub fn with_enable_sip_recording(mut self, enable_sip_recording: bool) -> Self {
+        self.enable_sip_recording = Some(enable_sip_recording);
+        self
+    }
 }
 /// The descriptor of [`ThunderbirdVoiceSettings`].
 pub(crate) static THUNDERBIRD_VOICE_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -56509,6 +78826,41 @@ pub struct TrailheadSettings {
     )]
     pub enable_trailhead_in_lex_terms: Option<bool>,
 }
+#[cfg(feature = "builders")]
+impl TrailheadSettings {
+    /// Returns a `TrailheadSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enableConfettiEffect`.
+    #[must_use]
+    pub fn with_enable_confetti_effect(mut self, enable_confetti_effect: bool) -> Self {
+        self.enable_confetti_effect = Some(enable_confetti_effect);
+        self
+    }
+    /// Sets `enableMyTrailheadPref`.
+    #[must_use]
+    pub fn with_enable_my_trailhead_pref(mut self, enable_my_trailhead_pref: bool) -> Self {
+        self.enable_my_trailhead_pref = Some(enable_my_trailhead_pref);
+        self
+    }
+    /// Sets `enableTrailheadInLexTerms`.
+    #[must_use]
+    pub fn with_enable_trailhead_in_lex_terms(
+        mut self,
+        enable_trailhead_in_lex_terms: bool,
+    ) -> Self {
+        self.enable_trailhead_in_lex_terms = Some(enable_trailhead_in_lex_terms);
+        self
+    }
+}
 /// The descriptor of [`TrailheadSettings`].
 pub(crate) static TRAILHEAD_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -56597,6 +78949,30 @@ pub struct TransactableMarketplacePrivateOfferSettings {
     )]
     pub enable_transactable_marketplace_receive_partner_offers: Option<bool>,
 }
+#[cfg(feature = "builders")]
+impl TransactableMarketplacePrivateOfferSettings {
+    /// Returns a `TransactableMarketplacePrivateOfferSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enableTransactableMarketplaceReceivePartnerOffers`.
+    #[must_use]
+    pub fn with_enable_transactable_marketplace_receive_partner_offers(
+        mut self,
+        enable_transactable_marketplace_receive_partner_offers: bool,
+    ) -> Self {
+        self.enable_transactable_marketplace_receive_partner_offers =
+            Some(enable_transactable_marketplace_receive_partner_offers);
+        self
+    }
+}
 /// The descriptor of [`TransactableMarketplacePrivateOfferSettings`].
 pub(crate) static TRANSACTABLE_MARKETPLACE_PRIVATE_OFFER_SETTINGS_DESCRIPTOR:
     crate::descriptor::TypeDescriptor = crate::descriptor::TypeDescriptor {
@@ -56662,6 +79038,26 @@ pub struct TrialOrgSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_sample_data_deleted: Option<bool>,
+}
+#[cfg(feature = "builders")]
+impl TrialOrgSettings {
+    /// Returns a `TrialOrgSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enableSampleDataDeleted`.
+    #[must_use]
+    pub fn with_enable_sample_data_deleted(mut self, enable_sample_data_deleted: bool) -> Self {
+        self.enable_sample_data_deleted = Some(enable_sample_data_deleted);
+        self
+    }
 }
 /// The descriptor of [`TrialOrgSettings`].
 pub(crate) static TRIAL_ORG_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -56732,6 +79128,26 @@ pub struct UIBundleSettings {
     )]
     pub salesforce_app_domain: Option<bool>,
 }
+#[cfg(feature = "builders")]
+impl UIBundleSettings {
+    /// Returns a `UIBundleSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `salesforceAppDomain`.
+    #[must_use]
+    pub fn with_salesforce_app_domain(mut self, salesforce_app_domain: bool) -> Self {
+        self.salesforce_app_domain = Some(salesforce_app_domain);
+        self
+    }
+}
 /// The descriptor of [`UIBundleSettings`].
 pub(crate) static UI_BUNDLE_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -56797,6 +79213,26 @@ pub struct UiWidgetSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub hxl_enabled: Option<bool>,
+}
+#[cfg(feature = "builders")]
+impl UiWidgetSettings {
+    /// Returns a `UiWidgetSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `hxlEnabled`.
+    #[must_use]
+    pub fn with_hxl_enabled(mut self, hxl_enabled: bool) -> Self {
+        self.hxl_enabled = Some(hxl_enabled);
+        self
+    }
 }
 /// The descriptor of [`UiWidgetSettings`].
 pub(crate) static UI_WIDGET_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -57135,6 +79571,257 @@ pub struct UserEngagementSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub suggested_for_you: Option<bool>,
+}
+#[cfg(feature = "builders")]
+impl UserEngagementSettings {
+    /// Returns a `UserEngagementSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `canUseAdoptionApps`.
+    #[must_use]
+    pub fn with_can_use_adoption_apps(mut self, can_use_adoption_apps: bool) -> Self {
+        self.can_use_adoption_apps = Some(can_use_adoption_apps);
+        self
+    }
+    /// Sets `doesScheduledSwitcherRunDaily`.
+    #[must_use]
+    pub fn with_does_scheduled_switcher_run_daily(
+        mut self,
+        does_scheduled_switcher_run_daily: bool,
+    ) -> Self {
+        self.does_scheduled_switcher_run_daily = Some(does_scheduled_switcher_run_daily);
+        self
+    }
+    /// Sets `enableCustomHelpGlobalSection`.
+    #[must_use]
+    pub fn with_enable_custom_help_global_section(
+        mut self,
+        enable_custom_help_global_section: bool,
+    ) -> Self {
+        self.enable_custom_help_global_section = Some(enable_custom_help_global_section);
+        self
+    }
+    /// Sets `enableHelpMenuShowFeedback`.
+    #[must_use]
+    pub fn with_enable_help_menu_show_feedback(
+        mut self,
+        enable_help_menu_show_feedback: bool,
+    ) -> Self {
+        self.enable_help_menu_show_feedback = Some(enable_help_menu_show_feedback);
+        self
+    }
+    /// Sets `enableHelpMenuShowHelp`.
+    #[must_use]
+    pub fn with_enable_help_menu_show_help(mut self, enable_help_menu_show_help: bool) -> Self {
+        self.enable_help_menu_show_help = Some(enable_help_menu_show_help);
+        self
+    }
+    /// Sets `enableHelpMenuShowNewUser`.
+    #[must_use]
+    pub fn with_enable_help_menu_show_new_user(
+        mut self,
+        enable_help_menu_show_new_user: bool,
+    ) -> Self {
+        self.enable_help_menu_show_new_user = Some(enable_help_menu_show_new_user);
+        self
+    }
+    /// Sets `enableHelpMenuShowSearch`.
+    #[must_use]
+    pub fn with_enable_help_menu_show_search(mut self, enable_help_menu_show_search: bool) -> Self {
+        self.enable_help_menu_show_search = Some(enable_help_menu_show_search);
+        self
+    }
+    /// Sets `enableHelpMenuShowSfdcContent`.
+    #[must_use]
+    pub fn with_enable_help_menu_show_sfdc_content(
+        mut self,
+        enable_help_menu_show_sfdc_content: bool,
+    ) -> Self {
+        self.enable_help_menu_show_sfdc_content = Some(enable_help_menu_show_sfdc_content);
+        self
+    }
+    /// Sets `enableHelpMenuShowShortcut`.
+    #[must_use]
+    pub fn with_enable_help_menu_show_shortcut(
+        mut self,
+        enable_help_menu_show_shortcut: bool,
+    ) -> Self {
+        self.enable_help_menu_show_shortcut = Some(enable_help_menu_show_shortcut);
+        self
+    }
+    /// Sets `enableHelpMenuShowSupport`.
+    #[must_use]
+    pub fn with_enable_help_menu_show_support(
+        mut self,
+        enable_help_menu_show_support: bool,
+    ) -> Self {
+        self.enable_help_menu_show_support = Some(enable_help_menu_show_support);
+        self
+    }
+    /// Sets `enableHelpMenuShowTrailhead`.
+    #[must_use]
+    pub fn with_enable_help_menu_show_trailhead(
+        mut self,
+        enable_help_menu_show_trailhead: bool,
+    ) -> Self {
+        self.enable_help_menu_show_trailhead = Some(enable_help_menu_show_trailhead);
+        self
+    }
+    /// Sets `enableIBILOptOutDashboards`.
+    #[must_use]
+    pub fn with_enable_ibil_opt_out_dashboards(
+        mut self,
+        enable_ibil_opt_out_dashboards: bool,
+    ) -> Self {
+        self.enable_ibil_opt_out_dashboards = Some(enable_ibil_opt_out_dashboards);
+        self
+    }
+    /// Sets `enableIBILOptOutEvents`.
+    #[must_use]
+    pub fn with_enable_ibil_opt_out_events(mut self, enable_ibil_opt_out_events: bool) -> Self {
+        self.enable_ibil_opt_out_events = Some(enable_ibil_opt_out_events);
+        self
+    }
+    /// Sets `enableIBILOptOutReports`.
+    #[must_use]
+    pub fn with_enable_ibil_opt_out_reports(mut self, enable_ibil_opt_out_reports: bool) -> Self {
+        self.enable_ibil_opt_out_reports = Some(enable_ibil_opt_out_reports);
+        self
+    }
+    /// Sets `enableIBILOptOutTasks`.
+    #[must_use]
+    pub fn with_enable_ibil_opt_out_tasks(mut self, enable_ibil_opt_out_tasks: bool) -> Self {
+        self.enable_ibil_opt_out_tasks = Some(enable_ibil_opt_out_tasks);
+        self
+    }
+    /// Sets `enableLexToClassicFeedbackEnable`.
+    #[must_use]
+    pub fn with_enable_lex_to_classic_feedback_enable(
+        mut self,
+        enable_lex_to_classic_feedback_enable: bool,
+    ) -> Self {
+        self.enable_lex_to_classic_feedback_enable = Some(enable_lex_to_classic_feedback_enable);
+        self
+    }
+    /// Sets `enableOrchestrationInSandbox`.
+    #[must_use]
+    pub fn with_enable_orchestration_in_sandbox(
+        mut self,
+        enable_orchestration_in_sandbox: bool,
+    ) -> Self {
+        self.enable_orchestration_in_sandbox = Some(enable_orchestration_in_sandbox);
+        self
+    }
+    /// Sets `enableOrgUserAssistEnabled`.
+    #[must_use]
+    pub fn with_enable_org_user_assist_enabled(
+        mut self,
+        enable_org_user_assist_enabled: bool,
+    ) -> Self {
+        self.enable_org_user_assist_enabled = Some(enable_org_user_assist_enabled);
+        self
+    }
+    /// Sets `enableScheduledSwitcher`.
+    #[must_use]
+    pub fn with_enable_scheduled_switcher(mut self, enable_scheduled_switcher: bool) -> Self {
+        self.enable_scheduled_switcher = Some(enable_scheduled_switcher);
+        self
+    }
+    /// Sets `enableSfdcProductFeedbackSurvey`.
+    #[must_use]
+    pub fn with_enable_sfdc_product_feedback_survey(
+        mut self,
+        enable_sfdc_product_feedback_survey: bool,
+    ) -> Self {
+        self.enable_sfdc_product_feedback_survey = Some(enable_sfdc_product_feedback_survey);
+        self
+    }
+    /// Sets `enableShowSalesforceUserAssist`.
+    #[must_use]
+    pub fn with_enable_show_salesforce_user_assist(
+        mut self,
+        enable_show_salesforce_user_assist: bool,
+    ) -> Self {
+        self.enable_show_salesforce_user_assist = Some(enable_show_salesforce_user_assist);
+        self
+    }
+    /// Sets `isAutoTransitionDelayed`.
+    #[must_use]
+    pub fn with_is_auto_transition_delayed(mut self, is_auto_transition_delayed: bool) -> Self {
+        self.is_auto_transition_delayed = Some(is_auto_transition_delayed);
+        self
+    }
+    /// Sets `isCrucNotificationDisabled`.
+    #[must_use]
+    pub fn with_is_cruc_notification_disabled(
+        mut self,
+        is_cruc_notification_disabled: bool,
+    ) -> Self {
+        self.is_cruc_notification_disabled = Some(is_cruc_notification_disabled);
+        self
+    }
+    /// Sets `isCustomProfileAutoTransitionDelayed`.
+    #[must_use]
+    pub fn with_is_custom_profile_auto_transition_delayed(
+        mut self,
+        is_custom_profile_auto_transition_delayed: bool,
+    ) -> Self {
+        self.is_custom_profile_auto_transition_delayed =
+            Some(is_custom_profile_auto_transition_delayed);
+        self
+    }
+    /// Sets `isLEXWelcomeMatDisabled`.
+    #[must_use]
+    pub fn with_is_lex_welcome_mat_disabled(mut self, is_lex_welcome_mat_disabled: bool) -> Self {
+        self.is_lex_welcome_mat_disabled = Some(is_lex_welcome_mat_disabled);
+        self
+    }
+    /// Sets `isMeetTheAssistantDisabledInClassic`.
+    #[must_use]
+    pub fn with_is_meet_the_assistant_disabled_in_classic(
+        mut self,
+        is_meet_the_assistant_disabled_in_classic: bool,
+    ) -> Self {
+        self.is_meet_the_assistant_disabled_in_classic =
+            Some(is_meet_the_assistant_disabled_in_classic);
+        self
+    }
+    /// Sets `isMeetTheAssistantDisabledInLightning`.
+    #[must_use]
+    pub fn with_is_meet_the_assistant_disabled_in_lightning(
+        mut self,
+        is_meet_the_assistant_disabled_in_lightning: bool,
+    ) -> Self {
+        self.is_meet_the_assistant_disabled_in_lightning =
+            Some(is_meet_the_assistant_disabled_in_lightning);
+        self
+    }
+    /// Sets `isSmartNudgesDisabled`.
+    #[must_use]
+    pub fn with_is_smart_nudges_disabled(mut self, is_smart_nudges_disabled: bool) -> Self {
+        self.is_smart_nudges_disabled = Some(is_smart_nudges_disabled);
+        self
+    }
+    /// Sets `optimizerAppEnabled`.
+    #[must_use]
+    pub fn with_optimizer_app_enabled(mut self, optimizer_app_enabled: bool) -> Self {
+        self.optimizer_app_enabled = Some(optimizer_app_enabled);
+        self
+    }
+    /// Sets `suggestedForYou`.
+    #[must_use]
+    pub fn with_suggested_for_you(mut self, suggested_for_you: bool) -> Self {
+        self.suggested_for_you = Some(suggested_for_you);
+        self
+    }
 }
 /// The descriptor of [`UserEngagementSettings`].
 pub(crate) static USER_ENGAGEMENT_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -57749,6 +80436,256 @@ pub struct UserInterfaceSettings {
     )]
     pub users_edit_shared_list_views: Option<bool>,
 }
+#[cfg(feature = "builders")]
+impl UserInterfaceSettings {
+    /// Returns a `UserInterfaceSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `alternateAlohaListView`.
+    #[must_use]
+    pub fn with_alternate_aloha_list_view(mut self, alternate_aloha_list_view: bool) -> Self {
+        self.alternate_aloha_list_view = Some(alternate_aloha_list_view);
+        self
+    }
+    /// Sets `dynamicMruActionsOff`.
+    #[must_use]
+    pub fn with_dynamic_mru_actions_off(mut self, dynamic_mru_actions_off: bool) -> Self {
+        self.dynamic_mru_actions_off = Some(dynamic_mru_actions_off);
+        self
+    }
+    /// Sets `enableAsyncRelatedLists`.
+    #[must_use]
+    pub fn with_enable_async_related_lists(mut self, enable_async_related_lists: bool) -> Self {
+        self.enable_async_related_lists = Some(enable_async_related_lists);
+        self
+    }
+    /// Sets `enableClickjackUserPageHeaderless`.
+    #[must_use]
+    pub fn with_enable_clickjack_user_page_headerless(
+        mut self,
+        enable_clickjack_user_page_headerless: bool,
+    ) -> Self {
+        self.enable_clickjack_user_page_headerless = Some(enable_clickjack_user_page_headerless);
+        self
+    }
+    /// Sets `enableCollapsibleSections`.
+    #[must_use]
+    pub fn with_enable_collapsible_sections(mut self, enable_collapsible_sections: bool) -> Self {
+        self.enable_collapsible_sections = Some(enable_collapsible_sections);
+        self
+    }
+    /// Sets `enableCollapsibleSideBar`.
+    #[must_use]
+    pub fn with_enable_collapsible_side_bar(mut self, enable_collapsible_side_bar: bool) -> Self {
+        self.enable_collapsible_side_bar = Some(enable_collapsible_side_bar);
+        self
+    }
+    /// Sets `enableCustomObjectTruncate`.
+    #[must_use]
+    pub fn with_enable_custom_object_truncate(
+        mut self,
+        enable_custom_object_truncate: bool,
+    ) -> Self {
+        self.enable_custom_object_truncate = Some(enable_custom_object_truncate);
+        self
+    }
+    /// Sets `enableCustomeSideBarOnAllPages`.
+    #[must_use]
+    pub fn with_enable_custome_side_bar_on_all_pages(
+        mut self,
+        enable_custome_side_bar_on_all_pages: bool,
+    ) -> Self {
+        self.enable_custome_side_bar_on_all_pages = Some(enable_custome_side_bar_on_all_pages);
+        self
+    }
+    /// Sets `enableDeleteFieldHistory`.
+    #[must_use]
+    pub fn with_enable_delete_field_history(mut self, enable_delete_field_history: bool) -> Self {
+        self.enable_delete_field_history = Some(enable_delete_field_history);
+        self
+    }
+    /// Sets `enableEinsteinCopilotSetupCompleted`.
+    #[must_use]
+    pub fn with_enable_einstein_copilot_setup_completed(
+        mut self,
+        enable_einstein_copilot_setup_completed: bool,
+    ) -> Self {
+        self.enable_einstein_copilot_setup_completed =
+            Some(enable_einstein_copilot_setup_completed);
+        self
+    }
+    /// Sets `enableExternalObjectAsyncRelatedLists`.
+    #[must_use]
+    pub fn with_enable_external_object_async_related_lists(
+        mut self,
+        enable_external_object_async_related_lists: bool,
+    ) -> Self {
+        self.enable_external_object_async_related_lists =
+            Some(enable_external_object_async_related_lists);
+        self
+    }
+    /// Sets `enableHoverDetails`.
+    #[must_use]
+    pub fn with_enable_hover_details(mut self, enable_hover_details: bool) -> Self {
+        self.enable_hover_details = Some(enable_hover_details);
+        self
+    }
+    /// Sets `enableInlineEdit`.
+    #[must_use]
+    pub fn with_enable_inline_edit(mut self, enable_inline_edit: bool) -> Self {
+        self.enable_inline_edit = Some(enable_inline_edit);
+        self
+    }
+    /// Sets `enableLightningVerticalNav`.
+    #[must_use]
+    pub fn with_enable_lightning_vertical_nav(
+        mut self,
+        enable_lightning_vertical_nav: bool,
+    ) -> Self {
+        self.enable_lightning_vertical_nav = Some(enable_lightning_vertical_nav);
+        self
+    }
+    /// Sets `enableNewPageLayoutEditor`.
+    #[must_use]
+    pub fn with_enable_new_page_layout_editor(
+        mut self,
+        enable_new_page_layout_editor: bool,
+    ) -> Self {
+        self.enable_new_page_layout_editor = Some(enable_new_page_layout_editor);
+        self
+    }
+    /// Sets `enablePersonalCanvas`.
+    #[must_use]
+    pub fn with_enable_personal_canvas(mut self, enable_personal_canvas: bool) -> Self {
+        self.enable_personal_canvas = Some(enable_personal_canvas);
+        self
+    }
+    /// Sets `enablePrintableListViews`.
+    #[must_use]
+    pub fn with_enable_printable_list_views(mut self, enable_printable_list_views: bool) -> Self {
+        self.enable_printable_list_views = Some(enable_printable_list_views);
+        self
+    }
+    /// Sets `enableProfileCustomTabsets`.
+    #[must_use]
+    pub fn with_enable_profile_custom_tabsets(
+        mut self,
+        enable_profile_custom_tabsets: bool,
+    ) -> Self {
+        self.enable_profile_custom_tabsets = Some(enable_profile_custom_tabsets);
+        self
+    }
+    /// Sets `enableQuickCreate`.
+    #[must_use]
+    pub fn with_enable_quick_create(mut self, enable_quick_create: bool) -> Self {
+        self.enable_quick_create = Some(enable_quick_create);
+        self
+    }
+    /// Sets `enableQuickSetupPanel`.
+    #[must_use]
+    pub fn with_enable_quick_setup_panel(mut self, enable_quick_setup_panel: bool) -> Self {
+        self.enable_quick_setup_panel = Some(enable_quick_setup_panel);
+        self
+    }
+    /// Sets `enableRelatedListHovers`.
+    #[must_use]
+    pub fn with_enable_related_list_hovers(mut self, enable_related_list_hovers: bool) -> Self {
+        self.enable_related_list_hovers = Some(enable_related_list_hovers);
+        self
+    }
+    /// Sets `enableSldsV2DarkModeInCosmos`.
+    #[must_use]
+    pub fn with_enable_slds_v_2_dark_mode_in_cosmos(
+        mut self,
+        enable_slds_v_2_dark_mode_in_cosmos: bool,
+    ) -> Self {
+        self.enable_slds_v_2_dark_mode_in_cosmos = Some(enable_slds_v_2_dark_mode_in_cosmos);
+        self
+    }
+    /// Sets `enableSldsV2PearlTheme`.
+    #[must_use]
+    pub fn with_enable_slds_v_2_pearl_theme(mut self, enable_slds_v_2_pearl_theme: bool) -> Self {
+        self.enable_slds_v_2_pearl_theme = Some(enable_slds_v_2_pearl_theme);
+        self
+    }
+    /// Sets `enableSpotlight`.
+    #[must_use]
+    pub fn with_enable_spotlight(mut self, enable_spotlight: bool) -> Self {
+        self.enable_spotlight = Some(enable_spotlight);
+        self
+    }
+    /// Sets `enableTabOrganizer`.
+    #[must_use]
+    pub fn with_enable_tab_organizer(mut self, enable_tab_organizer: bool) -> Self {
+        self.enable_tab_organizer = Some(enable_tab_organizer);
+        self
+    }
+    /// Sets `enableVertNavThemedIconsEnabled`.
+    #[must_use]
+    pub fn with_enable_vert_nav_themed_icons_enabled(
+        mut self,
+        enable_vert_nav_themed_icons_enabled: bool,
+    ) -> Self {
+        self.enable_vert_nav_themed_icons_enabled = Some(enable_vert_nav_themed_icons_enabled);
+        self
+    }
+    /// Sets `enableVerticalNavSeamlessSwitching`.
+    #[must_use]
+    pub fn with_enable_vertical_nav_seamless_switching(
+        mut self,
+        enable_vertical_nav_seamless_switching: bool,
+    ) -> Self {
+        self.enable_vertical_nav_seamless_switching = Some(enable_vertical_nav_seamless_switching);
+        self
+    }
+    /// Sets `listViewIleBypassLayout`.
+    #[must_use]
+    pub fn with_list_view_ile_bypass_layout(mut self, list_view_ile_bypass_layout: bool) -> Self {
+        self.list_view_ile_bypass_layout = Some(list_view_ile_bypass_layout);
+        self
+    }
+    /// Sets `listViewIleMultiRecordType`.
+    #[must_use]
+    pub fn with_list_view_ile_multi_record_type(
+        mut self,
+        list_view_ile_multi_record_type: bool,
+    ) -> Self {
+        self.list_view_ile_multi_record_type = Some(list_view_ile_multi_record_type);
+        self
+    }
+    /// Sets `multiColumnSort`.
+    #[must_use]
+    pub fn with_multi_column_sort(mut self, multi_column_sort: bool) -> Self {
+        self.multi_column_sort = Some(multi_column_sort);
+        self
+    }
+    /// Sets `multiColumnSortLv`.
+    #[must_use]
+    pub fn with_multi_column_sort_lv(mut self, multi_column_sort_lv: bool) -> Self {
+        self.multi_column_sort_lv = Some(multi_column_sort_lv);
+        self
+    }
+    /// Sets `multiColumnSortRl`.
+    #[must_use]
+    pub fn with_multi_column_sort_rl(mut self, multi_column_sort_rl: bool) -> Self {
+        self.multi_column_sort_rl = Some(multi_column_sort_rl);
+        self
+    }
+    /// Sets `usersEditSharedListViews`.
+    #[must_use]
+    pub fn with_users_edit_shared_list_views(mut self, users_edit_shared_list_views: bool) -> Self {
+        self.users_edit_shared_list_views = Some(users_edit_shared_list_views);
+        self
+    }
+}
 /// The descriptor of [`UserInterfaceSettings`].
 pub(crate) static USER_INTERFACE_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -58325,6 +81262,181 @@ pub struct UserManagementSettings {
     )]
     pub user_field_history_tracking: Option<bool>,
 }
+#[cfg(feature = "builders")]
+impl UserManagementSettings {
+    /// Returns a `UserManagementSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enableCanAnswerContainUsername`.
+    #[must_use]
+    pub fn with_enable_can_answer_contain_username(
+        mut self,
+        enable_can_answer_contain_username: bool,
+    ) -> Self {
+        self.enable_can_answer_contain_username = Some(enable_can_answer_contain_username);
+        self
+    }
+    /// Sets `enableConcealPersonalInfo`.
+    #[must_use]
+    pub fn with_enable_conceal_personal_info(mut self, enable_conceal_personal_info: bool) -> Self {
+        self.enable_conceal_personal_info = Some(enable_conceal_personal_info);
+        self
+    }
+    /// Sets `enableContactlessExternalIdentityUsers`.
+    #[must_use]
+    pub fn with_enable_contactless_external_identity_users(
+        mut self,
+        enable_contactless_external_identity_users: bool,
+    ) -> Self {
+        self.enable_contactless_external_identity_users =
+            Some(enable_contactless_external_identity_users);
+        self
+    }
+    /// Sets `enableEnhancedConcealPersonalInfo`.
+    #[must_use]
+    pub fn with_enable_enhanced_conceal_personal_info(
+        mut self,
+        enable_enhanced_conceal_personal_info: bool,
+    ) -> Self {
+        self.enable_enhanced_conceal_personal_info = Some(enable_enhanced_conceal_personal_info);
+        self
+    }
+    /// Sets `enableEnhancedConcealPersonalInfoForGuest`.
+    #[must_use]
+    pub fn with_enable_enhanced_conceal_personal_info_for_guest(
+        mut self,
+        enable_enhanced_conceal_personal_info_for_guest: bool,
+    ) -> Self {
+        self.enable_enhanced_conceal_personal_info_for_guest =
+            Some(enable_enhanced_conceal_personal_info_for_guest);
+        self
+    }
+    /// Sets `enableEnhancedPermsetMgmt`.
+    #[must_use]
+    pub fn with_enable_enhanced_permset_mgmt(mut self, enable_enhanced_permset_mgmt: bool) -> Self {
+        self.enable_enhanced_permset_mgmt = Some(enable_enhanced_permset_mgmt);
+        self
+    }
+    /// Sets `enableEnhancedProfileMgmt`.
+    #[must_use]
+    pub fn with_enable_enhanced_profile_mgmt(mut self, enable_enhanced_profile_mgmt: bool) -> Self {
+        self.enable_enhanced_profile_mgmt = Some(enable_enhanced_profile_mgmt);
+        self
+    }
+    /// Sets `enableEnhcUiUserAccessPolicies`.
+    #[must_use]
+    pub fn with_enable_enhc_ui_user_access_policies(
+        mut self,
+        enable_enhc_ui_user_access_policies: bool,
+    ) -> Self {
+        self.enable_enhc_ui_user_access_policies = Some(enable_enhc_ui_user_access_policies);
+        self
+    }
+    /// Sets `enableNewProfileUI`.
+    #[must_use]
+    pub fn with_enable_new_profile_ui(mut self, enable_new_profile_ui: bool) -> Self {
+        self.enable_new_profile_ui = Some(enable_new_profile_ui);
+        self
+    }
+    /// Sets `enableProfileFiltering`.
+    #[must_use]
+    pub fn with_enable_profile_filtering(mut self, enable_profile_filtering: bool) -> Self {
+        self.enable_profile_filtering = Some(enable_profile_filtering);
+        self
+    }
+    /// Sets `enableRestrictEmailDomains`.
+    #[must_use]
+    pub fn with_enable_restrict_email_domains(
+        mut self,
+        enable_restrict_email_domains: bool,
+    ) -> Self {
+        self.enable_restrict_email_domains = Some(enable_restrict_email_domains);
+        self
+    }
+    /// Sets `enableScrambleUserData`.
+    #[must_use]
+    pub fn with_enable_scramble_user_data(mut self, enable_scramble_user_data: bool) -> Self {
+        self.enable_scramble_user_data = Some(enable_scramble_user_data);
+        self
+    }
+    /// Sets `enableUserSelfDeactivate`.
+    #[must_use]
+    pub fn with_enable_user_self_deactivate(mut self, enable_user_self_deactivate: bool) -> Self {
+        self.enable_user_self_deactivate = Some(enable_user_self_deactivate);
+        self
+    }
+    /// Sets `enhancedPermSetList`.
+    #[must_use]
+    pub fn with_enhanced_perm_set_list(mut self, enhanced_perm_set_list: bool) -> Self {
+        self.enhanced_perm_set_list = Some(enhanced_perm_set_list);
+        self
+    }
+    /// Sets `enhancedUserListView`.
+    #[must_use]
+    pub fn with_enhanced_user_list_view(mut self, enhanced_user_list_view: bool) -> Self {
+        self.enhanced_user_list_view = Some(enhanced_user_list_view);
+        self
+    }
+    /// Sets `enhancedUserRoleListView`.
+    #[must_use]
+    pub fn with_enhanced_user_role_list_view(mut self, enhanced_user_role_list_view: bool) -> Self {
+        self.enhanced_user_role_list_view = Some(enhanced_user_role_list_view);
+        self
+    }
+    /// Sets `groupSummaryUIEnhancement`.
+    #[must_use]
+    pub fn with_group_summary_ui_enhancement(mut self, group_summary_ui_enhancement: bool) -> Self {
+        self.group_summary_ui_enhancement = Some(group_summary_ui_enhancement);
+        self
+    }
+    /// Sets `permsetsInFieldCreation`.
+    #[must_use]
+    pub fn with_permsets_in_field_creation(mut self, permsets_in_field_creation: bool) -> Self {
+        self.permsets_in_field_creation = Some(permsets_in_field_creation);
+        self
+    }
+    /// Sets `personalScopeAccessEnabled`.
+    #[must_use]
+    pub fn with_personal_scope_access_enabled(
+        mut self,
+        personal_scope_access_enabled: bool,
+    ) -> Self {
+        self.personal_scope_access_enabled = Some(personal_scope_access_enabled);
+        self
+    }
+    /// Sets `psaExpirationUIEnabled`.
+    #[must_use]
+    pub fn with_psa_expiration_ui_enabled(mut self, psa_expiration_ui_enabled: bool) -> Self {
+        self.psa_expiration_ui_enabled = Some(psa_expiration_ui_enabled);
+        self
+    }
+    /// Sets `restrictedProfileCloning`.
+    #[must_use]
+    pub fn with_restricted_profile_cloning(mut self, restricted_profile_cloning: bool) -> Self {
+        self.restricted_profile_cloning = Some(restricted_profile_cloning);
+        self
+    }
+    /// Sets `userAccessPoliciesEnabled`.
+    #[must_use]
+    pub fn with_user_access_policies_enabled(mut self, user_access_policies_enabled: bool) -> Self {
+        self.user_access_policies_enabled = Some(user_access_policies_enabled);
+        self
+    }
+    /// Sets `userFieldHistoryTracking`.
+    #[must_use]
+    pub fn with_user_field_history_tracking(mut self, user_field_history_tracking: bool) -> Self {
+        self.user_field_history_tracking = Some(user_field_history_tracking);
+        self
+    }
+}
 /// The descriptor of [`UserManagementSettings`].
 pub(crate) static USER_MANAGEMENT_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -58829,6 +81941,80 @@ pub struct VoiceSettings {
     )]
     pub enable_voice_mail_drop: Option<bool>,
 }
+#[cfg(feature = "builders")]
+impl VoiceSettings {
+    /// Returns a `VoiceSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enableCallDisposition`.
+    #[must_use]
+    pub fn with_enable_call_disposition(mut self, enable_call_disposition: bool) -> Self {
+        self.enable_call_disposition = Some(enable_call_disposition);
+        self
+    }
+    /// Sets `enableConsentReminder`.
+    #[must_use]
+    pub fn with_enable_consent_reminder(mut self, enable_consent_reminder: bool) -> Self {
+        self.enable_consent_reminder = Some(enable_consent_reminder);
+        self
+    }
+    /// Sets `enableDefaultRecording`.
+    #[must_use]
+    pub fn with_enable_default_recording(mut self, enable_default_recording: bool) -> Self {
+        self.enable_default_recording = Some(enable_default_recording);
+        self
+    }
+    /// Sets `enableVoiceCallList`.
+    #[must_use]
+    pub fn with_enable_voice_call_list(mut self, enable_voice_call_list: bool) -> Self {
+        self.enable_voice_call_list = Some(enable_voice_call_list);
+        self
+    }
+    /// Sets `enableVoiceCallRecording`.
+    #[must_use]
+    pub fn with_enable_voice_call_recording(mut self, enable_voice_call_recording: bool) -> Self {
+        self.enable_voice_call_recording = Some(enable_voice_call_recording);
+        self
+    }
+    /// Sets `enableVoiceCoaching`.
+    #[must_use]
+    pub fn with_enable_voice_coaching(mut self, enable_voice_coaching: bool) -> Self {
+        self.enable_voice_coaching = Some(enable_voice_coaching);
+        self
+    }
+    /// Sets `enableVoiceConferencing`.
+    #[must_use]
+    pub fn with_enable_voice_conferencing(mut self, enable_voice_conferencing: bool) -> Self {
+        self.enable_voice_conferencing = Some(enable_voice_conferencing);
+        self
+    }
+    /// Sets `enableVoiceLocalPresence`.
+    #[must_use]
+    pub fn with_enable_voice_local_presence(mut self, enable_voice_local_presence: bool) -> Self {
+        self.enable_voice_local_presence = Some(enable_voice_local_presence);
+        self
+    }
+    /// Sets `enableVoiceMail`.
+    #[must_use]
+    pub fn with_enable_voice_mail(mut self, enable_voice_mail: bool) -> Self {
+        self.enable_voice_mail = Some(enable_voice_mail);
+        self
+    }
+    /// Sets `enableVoiceMailDrop`.
+    #[must_use]
+    pub fn with_enable_voice_mail_drop(mut self, enable_voice_mail_drop: bool) -> Self {
+        self.enable_voice_mail_drop = Some(enable_voice_mail_drop);
+        self
+    }
+}
 /// The descriptor of [`VoiceSettings`].
 pub(crate) static VOICE_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -59004,6 +82190,35 @@ pub struct WebToCaseSettings {
     )]
     pub enable_web_to_case: Option<bool>,
 }
+#[cfg(feature = "builders")]
+impl WebToCaseSettings {
+    /// Returns a `WebToCaseSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `caseOrigin`.
+    #[must_use]
+    pub fn with_case_origin(mut self, case_origin: impl Into<String>) -> Self {
+        self.case_origin = Some(case_origin.into());
+        self
+    }
+    /// Sets `defaultResponseTemplate`.
+    #[must_use]
+    pub fn with_default_response_template(
+        mut self,
+        default_response_template: impl Into<String>,
+    ) -> Self {
+        self.default_response_template = Some(default_response_template.into());
+        self
+    }
+    /// Sets `enableWebToCase`.
+    #[must_use]
+    pub fn with_enable_web_to_case(mut self, enable_web_to_case: bool) -> Self {
+        self.enable_web_to_case = Some(enable_web_to_case);
+        self
+    }
+}
 /// The descriptor of [`WebToCaseSettings`].
 pub(crate) static WEB_TO_CASE_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -59088,6 +82303,50 @@ pub struct WebToXSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub web_to_lead_spam_filter: Option<bool>,
+}
+#[cfg(feature = "builders")]
+impl WebToXSettings {
+    /// Returns a `WebToXSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `optOutEmailForInactiveWebToCase`.
+    #[must_use]
+    pub fn with_opt_out_email_for_inactive_web_to_case(
+        mut self,
+        opt_out_email_for_inactive_web_to_case: bool,
+    ) -> Self {
+        self.opt_out_email_for_inactive_web_to_case = Some(opt_out_email_for_inactive_web_to_case);
+        self
+    }
+    /// Sets `shouldHideRecordInfoInEmail`.
+    #[must_use]
+    pub fn with_should_hide_record_info_in_email(
+        mut self,
+        should_hide_record_info_in_email: bool,
+    ) -> Self {
+        self.should_hide_record_info_in_email = Some(should_hide_record_info_in_email);
+        self
+    }
+    /// Sets `webToCaseSpamFilter`.
+    #[must_use]
+    pub fn with_web_to_case_spam_filter(mut self, web_to_case_spam_filter: bool) -> Self {
+        self.web_to_case_spam_filter = Some(web_to_case_spam_filter);
+        self
+    }
+    /// Sets `webToLeadSpamFilter`.
+    #[must_use]
+    pub fn with_web_to_lead_spam_filter(mut self, web_to_lead_spam_filter: bool) -> Self {
+        self.web_to_lead_spam_filter = Some(web_to_lead_spam_filter);
+        self
+    }
 }
 /// The descriptor of [`WebToXSettings`].
 pub(crate) static WEB_TO_X_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -59189,6 +82448,32 @@ pub struct WeightedSourceCategory {
         )
     )]
     pub weight: crate::Decimal,
+}
+#[cfg(feature = "builders")]
+impl WeightedSourceCategory {
+    /// Returns a `WeightedSourceCategory` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(source_category_api_name: impl Into<String>, weight: crate::Decimal) -> Self {
+        Self {
+            source_category_api_name: source_category_api_name.into(),
+            weight,
+        }
+    }
+    /// Sets `sourceCategoryApiName`.
+    #[must_use]
+    pub fn with_source_category_api_name(
+        mut self,
+        source_category_api_name: impl Into<String>,
+    ) -> Self {
+        self.source_category_api_name = source_category_api_name.into();
+        self
+    }
+    /// Sets `weight`.
+    #[must_use]
+    pub fn with_weight(mut self, weight: crate::Decimal) -> Self {
+        self.weight = weight;
+        self
+    }
 }
 /// The descriptor of [`WeightedSourceCategory`].
 pub(crate) static WEIGHTED_SOURCE_CATEGORY_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -59337,6 +82622,128 @@ pub struct WorkDotComSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_work_use_objectives_for_goals: Option<bool>,
+}
+#[cfg(feature = "builders")]
+impl WorkDotComSettings {
+    /// Returns a `WorkDotComSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enableCoachingManagerGroupAccess`.
+    #[must_use]
+    pub fn with_enable_coaching_manager_group_access(
+        mut self,
+        enable_coaching_manager_group_access: bool,
+    ) -> Self {
+        self.enable_coaching_manager_group_access = Some(enable_coaching_manager_group_access);
+        self
+    }
+    /// Sets `enableGoalManagerGroupAccess`.
+    #[must_use]
+    pub fn with_enable_goal_manager_group_access(
+        mut self,
+        enable_goal_manager_group_access: bool,
+    ) -> Self {
+        self.enable_goal_manager_group_access = Some(enable_goal_manager_group_access);
+        self
+    }
+    /// Sets `enableProfileSkills`.
+    #[must_use]
+    pub fn with_enable_profile_skills(mut self, enable_profile_skills: bool) -> Self {
+        self.enable_profile_skills = Some(enable_profile_skills);
+        self
+    }
+    /// Sets `enableProfileSkillsAddFeedPost`.
+    #[must_use]
+    pub fn with_enable_profile_skills_add_feed_post(
+        mut self,
+        enable_profile_skills_add_feed_post: bool,
+    ) -> Self {
+        self.enable_profile_skills_add_feed_post = Some(enable_profile_skills_add_feed_post);
+        self
+    }
+    /// Sets `enableProfileSkillsAutoSuggest`.
+    #[must_use]
+    pub fn with_enable_profile_skills_auto_suggest(
+        mut self,
+        enable_profile_skills_auto_suggest: bool,
+    ) -> Self {
+        self.enable_profile_skills_auto_suggest = Some(enable_profile_skills_auto_suggest);
+        self
+    }
+    /// Sets `enableProfileSkillsUsePlatform`.
+    #[must_use]
+    pub fn with_enable_profile_skills_use_platform(
+        mut self,
+        enable_profile_skills_use_platform: bool,
+    ) -> Self {
+        self.enable_profile_skills_use_platform = Some(enable_profile_skills_use_platform);
+        self
+    }
+    /// Sets `enableWorkBadgeDefRestrictPref`.
+    #[must_use]
+    pub fn with_enable_work_badge_def_restrict_pref(
+        mut self,
+        enable_work_badge_def_restrict_pref: bool,
+    ) -> Self {
+        self.enable_work_badge_def_restrict_pref = Some(enable_work_badge_def_restrict_pref);
+        self
+    }
+    /// Sets `enableWorkCalibration`.
+    #[must_use]
+    pub fn with_enable_work_calibration(mut self, enable_work_calibration: bool) -> Self {
+        self.enable_work_calibration = Some(enable_work_calibration);
+        self
+    }
+    /// Sets `enableWorkCanvasPref`.
+    #[must_use]
+    pub fn with_enable_work_canvas_pref(mut self, enable_work_canvas_pref: bool) -> Self {
+        self.enable_work_canvas_pref = Some(enable_work_canvas_pref);
+        self
+    }
+    /// Sets `enableWorkCertification`.
+    #[must_use]
+    pub fn with_enable_work_certification(mut self, enable_work_certification: bool) -> Self {
+        self.enable_work_certification = Some(enable_work_certification);
+        self
+    }
+    /// Sets `enableWorkCertificationNotification`.
+    #[must_use]
+    pub fn with_enable_work_certification_notification(
+        mut self,
+        enable_work_certification_notification: bool,
+    ) -> Self {
+        self.enable_work_certification_notification = Some(enable_work_certification_notification);
+        self
+    }
+    /// Sets `enableWorkRewardsPref`.
+    #[must_use]
+    pub fn with_enable_work_rewards_pref(mut self, enable_work_rewards_pref: bool) -> Self {
+        self.enable_work_rewards_pref = Some(enable_work_rewards_pref);
+        self
+    }
+    /// Sets `enableWorkThanksPref`.
+    #[must_use]
+    pub fn with_enable_work_thanks_pref(mut self, enable_work_thanks_pref: bool) -> Self {
+        self.enable_work_thanks_pref = Some(enable_work_thanks_pref);
+        self
+    }
+    /// Sets `enableWorkUseObjectivesForGoals`.
+    #[must_use]
+    pub fn with_enable_work_use_objectives_for_goals(
+        mut self,
+        enable_work_use_objectives_for_goals: bool,
+    ) -> Self {
+        self.enable_work_use_objectives_for_goals = Some(enable_work_use_objectives_for_goals);
+        self
+    }
 }
 /// The descriptor of [`WorkDotComSettings`].
 pub(crate) static WORK_DOT_COM_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -59630,6 +83037,48 @@ pub struct WorkforceManagementSettings {
     )]
     pub enable_workforce_management_notifications: Option<bool>,
 }
+#[cfg(feature = "builders")]
+impl WorkforceManagementSettings {
+    /// Returns a `WorkforceManagementSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enableFrontlineWorkforceManagement`.
+    #[must_use]
+    pub fn with_enable_frontline_workforce_management(
+        mut self,
+        enable_frontline_workforce_management: bool,
+    ) -> Self {
+        self.enable_frontline_workforce_management = Some(enable_frontline_workforce_management);
+        self
+    }
+    /// Sets `enableUnifiedWorkforceManagement`.
+    #[must_use]
+    pub fn with_enable_unified_workforce_management(
+        mut self,
+        enable_unified_workforce_management: bool,
+    ) -> Self {
+        self.enable_unified_workforce_management = Some(enable_unified_workforce_management);
+        self
+    }
+    /// Sets `enableWorkforceManagementNotifications`.
+    #[must_use]
+    pub fn with_enable_workforce_management_notifications(
+        mut self,
+        enable_workforce_management_notifications: bool,
+    ) -> Self {
+        self.enable_workforce_management_notifications =
+            Some(enable_workforce_management_notifications);
+        self
+    }
+}
 /// The descriptor of [`WorkforceManagementSettings`].
 pub(crate) static WORKFORCE_MANAGEMENT_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -59746,6 +83195,76 @@ pub struct WorkforceSchedulingSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_workforce_schd_sa_sharing_pref: Option<bool>,
+}
+#[cfg(feature = "builders")]
+impl WorkforceSchedulingSettings {
+    /// Returns a `WorkforceSchedulingSettings` with every field absent or empty.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Adds to `activeInfieldStatusCategories`.
+    #[must_use]
+    pub fn with_active_infield_status_categories(
+        mut self,
+        active_infield_status_categories: impl IntoIterator<Item = impl Into<String>>,
+    ) -> Self {
+        self.active_infield_status_categories
+            .extend(active_infield_status_categories.into_iter().map(Into::into));
+        self
+    }
+    /// Adds to `activeOnsiteStatusCategories`.
+    #[must_use]
+    pub fn with_active_onsite_status_categories(
+        mut self,
+        active_onsite_status_categories: impl IntoIterator<Item = impl Into<String>>,
+    ) -> Self {
+        self.active_onsite_status_categories
+            .extend(active_onsite_status_categories.into_iter().map(Into::into));
+        self
+    }
+    /// Sets `enableGeolocationServicesEnabled`.
+    #[must_use]
+    pub fn with_enable_geolocation_services_enabled(
+        mut self,
+        enable_geolocation_services_enabled: bool,
+    ) -> Self {
+        self.enable_geolocation_services_enabled = Some(enable_geolocation_services_enabled);
+        self
+    }
+    /// Sets `enableWorkforceSchdEventMgmtPref`.
+    #[must_use]
+    pub fn with_enable_workforce_schd_event_mgmt_pref(
+        mut self,
+        enable_workforce_schd_event_mgmt_pref: bool,
+    ) -> Self {
+        self.enable_workforce_schd_event_mgmt_pref = Some(enable_workforce_schd_event_mgmt_pref);
+        self
+    }
+    /// Sets `enableWorkforceSchdRAApprovalPref`.
+    #[must_use]
+    pub fn with_enable_workforce_schd_ra_approval_pref(
+        mut self,
+        enable_workforce_schd_ra_approval_pref: bool,
+    ) -> Self {
+        self.enable_workforce_schd_ra_approval_pref = Some(enable_workforce_schd_ra_approval_pref);
+        self
+    }
+    /// Sets `enableWorkforceSchdSASharingPref`.
+    #[must_use]
+    pub fn with_enable_workforce_schd_sa_sharing_pref(
+        mut self,
+        enable_workforce_schd_sa_sharing_pref: bool,
+    ) -> Self {
+        self.enable_workforce_schd_sa_sharing_pref = Some(enable_workforce_schd_sa_sharing_pref);
+        self
+    }
 }
 /// The descriptor of [`WorkforceSchedulingSettings`].
 pub(crate) static WORKFORCE_SCHEDULING_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =

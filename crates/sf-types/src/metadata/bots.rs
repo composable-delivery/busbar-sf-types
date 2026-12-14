@@ -12,6 +12,43 @@ pub struct AnlytAgntFlbkSmntcModel {
     #[serde(rename = "semanticModel", default)]
     pub semantic_model: String,
 }
+#[cfg(feature = "builders")]
+impl AnlytAgntFlbkSmntcModel {
+    /// Returns a `AnlytAgntFlbkSmntcModel` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(label: impl Into<String>, semantic_model: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            bot: None,
+            label: label.into(),
+            semantic_model: semantic_model.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `bot`.
+    #[must_use]
+    pub fn with_bot(mut self, bot: impl Into<String>) -> Self {
+        self.bot = Some(bot.into());
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Sets `semanticModel`.
+    #[must_use]
+    pub fn with_semantic_model(mut self, semantic_model: impl Into<String>) -> Self {
+        self.semantic_model = semantic_model.into();
+        self
+    }
+}
 /// The descriptor of [`AnlytAgntFlbkSmntcModel`].
 pub(crate) static ANLYT_AGNT_FLBK_SMNTC_MODEL_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -103,6 +140,70 @@ pub struct BotEmailDefinition {
     pub reply_all: bool,
     #[serde(rename = "signature", default)]
     pub signature: String,
+}
+#[cfg(feature = "builders")]
+impl BotEmailDefinition {
+    /// Returns a `BotEmailDefinition` with the given fields set, each required `bool` `false` and every other field absent.
+    #[must_use]
+    pub fn new(
+        bot_definition: impl Into<String>,
+        email_template: impl Into<String>,
+        label: impl Into<String>,
+        legal_disclaimer: impl Into<String>,
+        signature: impl Into<String>,
+    ) -> Self {
+        Self {
+            full_name: None,
+            bot_definition: bot_definition.into(),
+            email_template: email_template.into(),
+            label: label.into(),
+            legal_disclaimer: legal_disclaimer.into(),
+            reply_all: false,
+            signature: signature.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `botDefinition`.
+    #[must_use]
+    pub fn with_bot_definition(mut self, bot_definition: impl Into<String>) -> Self {
+        self.bot_definition = bot_definition.into();
+        self
+    }
+    /// Sets `emailTemplate`.
+    #[must_use]
+    pub fn with_email_template(mut self, email_template: impl Into<String>) -> Self {
+        self.email_template = email_template.into();
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Sets `legalDisclaimer`.
+    #[must_use]
+    pub fn with_legal_disclaimer(mut self, legal_disclaimer: impl Into<String>) -> Self {
+        self.legal_disclaimer = legal_disclaimer.into();
+        self
+    }
+    /// Sets `replyAll`.
+    #[must_use]
+    pub fn with_reply_all(mut self, reply_all: bool) -> Self {
+        self.reply_all = reply_all;
+        self
+    }
+    /// Sets `signature`.
+    #[must_use]
+    pub fn with_signature(mut self, signature: impl Into<String>) -> Self {
+        self.signature = signature.into();
+        self
+    }
 }
 /// The descriptor of [`BotEmailDefinition`].
 pub(crate) static BOT_EMAIL_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescriptor =

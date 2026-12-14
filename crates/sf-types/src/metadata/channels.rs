@@ -127,6 +127,71 @@ pub struct ChannelLayout {
     )]
     pub record_type: Option<String>,
 }
+#[cfg(feature = "builders")]
+impl ChannelLayout {
+    /// Returns a `ChannelLayout` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(label: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            does_exclude_field_labels: None,
+            does_exclude_files: None,
+            enabled_channels: Vec::new(),
+            label: label.into(),
+            layout_items: Vec::new(),
+            record_type: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `doesExcludeFieldLabels`.
+    #[must_use]
+    pub fn with_does_exclude_field_labels(mut self, does_exclude_field_labels: bool) -> Self {
+        self.does_exclude_field_labels = Some(does_exclude_field_labels);
+        self
+    }
+    /// Sets `doesExcludeFiles`.
+    #[must_use]
+    pub fn with_does_exclude_files(mut self, does_exclude_files: bool) -> Self {
+        self.does_exclude_files = Some(does_exclude_files);
+        self
+    }
+    /// Adds to `enabledChannels`.
+    #[must_use]
+    pub fn with_enabled_channels(
+        mut self,
+        enabled_channels: impl IntoIterator<Item = impl Into<String>>,
+    ) -> Self {
+        self.enabled_channels
+            .extend(enabled_channels.into_iter().map(Into::into));
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Adds to `layoutItems`.
+    #[must_use]
+    pub fn with_layout_items(
+        mut self,
+        layout_items: impl IntoIterator<Item = ChannelLayoutItem>,
+    ) -> Self {
+        self.layout_items.extend(layout_items);
+        self
+    }
+    /// Sets `recordType`.
+    #[must_use]
+    pub fn with_record_type(mut self, record_type: impl Into<String>) -> Self {
+        self.record_type = Some(record_type.into());
+        self
+    }
+}
 /// The descriptor of [`ChannelLayout`].
 pub(crate) static CHANNEL_LAYOUT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -235,6 +300,22 @@ impl crate::component::MetadataType for ChannelLayout {
 pub struct ChannelLayoutItem {
     #[serde(rename = "field", default)]
     pub field: String,
+}
+#[cfg(feature = "builders")]
+impl ChannelLayoutItem {
+    /// Returns a `ChannelLayoutItem` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(field: impl Into<String>) -> Self {
+        Self {
+            field: field.into(),
+        }
+    }
+    /// Sets `field`.
+    #[must_use]
+    pub fn with_field(mut self, field: impl Into<String>) -> Self {
+        self.field = field.into();
+        self
+    }
 }
 /// The descriptor of [`ChannelLayoutItem`].
 pub(crate) static CHANNEL_LAYOUT_ITEM_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -848,6 +929,108 @@ pub struct CommBlockOutTime {
     #[serde(rename = "timezoneCalculationMethod", default)]
     pub timezone_calculation_method: String,
 }
+#[cfg(feature = "builders")]
+impl CommBlockOutTime {
+    /// Returns a `CommBlockOutTime` with the given fields set, each required `bool` `false` and every other field absent.
+    #[must_use]
+    pub fn new(
+        blockout_end_time: impl Into<String>,
+        blockout_name: impl Into<String>,
+        blockout_start_time: impl Into<String>,
+        engagement_channel_type: impl Into<String>,
+        label: impl Into<String>,
+        timezone_calculation_method: impl Into<String>,
+    ) -> Self {
+        Self {
+            full_name: None,
+            blockout_end_time: blockout_end_time.into(),
+            blockout_name: blockout_name.into(),
+            blockout_start_time: blockout_start_time.into(),
+            communication_subscription: None,
+            engagement_channel_type: engagement_channel_type.into(),
+            is_active: false,
+            label: label.into(),
+            message_purpose: None,
+            time_zone_sid_key: None,
+            timezone_calculation_method: timezone_calculation_method.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `blockoutEndTime`.
+    #[must_use]
+    pub fn with_blockout_end_time(mut self, blockout_end_time: impl Into<String>) -> Self {
+        self.blockout_end_time = blockout_end_time.into();
+        self
+    }
+    /// Sets `blockoutName`.
+    #[must_use]
+    pub fn with_blockout_name(mut self, blockout_name: impl Into<String>) -> Self {
+        self.blockout_name = blockout_name.into();
+        self
+    }
+    /// Sets `blockoutStartTime`.
+    #[must_use]
+    pub fn with_blockout_start_time(mut self, blockout_start_time: impl Into<String>) -> Self {
+        self.blockout_start_time = blockout_start_time.into();
+        self
+    }
+    /// Sets `communicationSubscription`.
+    #[must_use]
+    pub fn with_communication_subscription(
+        mut self,
+        communication_subscription: impl Into<String>,
+    ) -> Self {
+        self.communication_subscription = Some(communication_subscription.into());
+        self
+    }
+    /// Sets `engagementChannelType`.
+    #[must_use]
+    pub fn with_engagement_channel_type(
+        mut self,
+        engagement_channel_type: impl Into<String>,
+    ) -> Self {
+        self.engagement_channel_type = engagement_channel_type.into();
+        self
+    }
+    /// Sets `isActive`.
+    #[must_use]
+    pub fn with_is_active(mut self, is_active: bool) -> Self {
+        self.is_active = is_active;
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Sets `messagePurpose`.
+    #[must_use]
+    pub fn with_message_purpose(mut self, message_purpose: impl Into<String>) -> Self {
+        self.message_purpose = Some(message_purpose.into());
+        self
+    }
+    /// Sets `timeZoneSidKey`.
+    #[must_use]
+    pub fn with_time_zone_sid_key(mut self, time_zone_sid_key: impl Into<String>) -> Self {
+        self.time_zone_sid_key = Some(time_zone_sid_key.into());
+        self
+    }
+    /// Sets `timezoneCalculationMethod`.
+    #[must_use]
+    pub fn with_timezone_calculation_method(
+        mut self,
+        timezone_calculation_method: impl Into<String>,
+    ) -> Self {
+        self.timezone_calculation_method = timezone_calculation_method.into();
+        self
+    }
+}
 /// The descriptor of [`CommBlockOutTime`].
 pub(crate) static COMM_BLOCK_OUT_TIME_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -1234,6 +1417,278 @@ pub struct CommunicationChannelLine {
         skip_serializing_if = "Option::is_none"
     )]
     pub whatsapp_voice_enabled: Option<bool>,
+}
+#[cfg(feature = "builders")]
+impl CommunicationChannelLine {
+    /// Returns a `CommunicationChannelLine` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `aggregatorName`.
+    #[must_use]
+    pub fn with_aggregator_name(mut self, aggregator_name: AggregatorName) -> Self {
+        self.aggregator_name = Some(aggregator_name);
+        self
+    }
+    /// Sets `brandName`.
+    #[must_use]
+    pub fn with_brand_name(mut self, brand_name: impl Into<String>) -> Self {
+        self.brand_name = Some(brand_name.into());
+        self
+    }
+    /// Sets `campaignName`.
+    #[must_use]
+    pub fn with_campaign_name(mut self, campaign_name: impl Into<String>) -> Self {
+        self.campaign_name = Some(campaign_name.into());
+        self
+    }
+    /// Sets `cliStatus`.
+    #[must_use]
+    pub fn with_cli_status(mut self, cli_status: CliStatus) -> Self {
+        self.cli_status = Some(cli_status);
+        self
+    }
+    /// Sets `code`.
+    #[must_use]
+    pub fn with_code(mut self, code: impl Into<String>) -> Self {
+        self.code = Some(code.into());
+        self
+    }
+    /// Sets `codeAcquisitionType`.
+    #[must_use]
+    pub fn with_code_acquisition_type(
+        mut self,
+        code_acquisition_type: CodeAcquisitionType,
+    ) -> Self {
+        self.code_acquisition_type = Some(code_acquisition_type);
+        self
+    }
+    /// Sets `codeFeature`.
+    #[must_use]
+    pub fn with_code_feature(mut self, code_feature: CodeFeature) -> Self {
+        self.code_feature = Some(code_feature);
+        self
+    }
+    /// Sets `codeOrderNumber`.
+    #[must_use]
+    pub fn with_code_order_number(mut self, code_order_number: impl Into<String>) -> Self {
+        self.code_order_number = Some(code_order_number.into());
+        self
+    }
+    /// Sets `codePrefix`.
+    #[must_use]
+    pub fn with_code_prefix(mut self, code_prefix: impl Into<String>) -> Self {
+        self.code_prefix = Some(code_prefix.into());
+        self
+    }
+    /// Sets `codeProvider`.
+    #[must_use]
+    pub fn with_code_provider(mut self, code_provider: CodeProvider) -> Self {
+        self.code_provider = Some(code_provider);
+        self
+    }
+    /// Sets `codeProvisioningStatus`.
+    #[must_use]
+    pub fn with_code_provisioning_status(
+        mut self,
+        code_provisioning_status: CodeProvisioningStatus,
+    ) -> Self {
+        self.code_provisioning_status = Some(code_provisioning_status);
+        self
+    }
+    /// Sets `codeStatus`.
+    #[must_use]
+    pub fn with_code_status(mut self, code_status: CodeStatus) -> Self {
+        self.code_status = Some(code_status);
+        self
+    }
+    /// Sets `codeSubType`.
+    #[must_use]
+    pub fn with_code_sub_type(mut self, code_sub_type: CodeSubType) -> Self {
+        self.code_sub_type = Some(code_sub_type);
+        self
+    }
+    /// Sets `communicationChannelLineType`.
+    #[must_use]
+    pub fn with_communication_channel_line_type(
+        mut self,
+        communication_channel_line_type: CommunicationChannelLineType,
+    ) -> Self {
+        self.communication_channel_line_type = Some(communication_channel_line_type);
+        self
+    }
+    /// Sets `country`.
+    #[must_use]
+    pub fn with_country(mut self, country: impl Into<String>) -> Self {
+        self.country = Some(country.into());
+        self
+    }
+    /// Sets `externalCampaignIdentifier`.
+    #[must_use]
+    pub fn with_external_campaign_identifier(
+        mut self,
+        external_campaign_identifier: impl Into<String>,
+    ) -> Self {
+        self.external_campaign_identifier = Some(external_campaign_identifier.into());
+        self
+    }
+    /// Sets `externalCodeIdentifier`.
+    #[must_use]
+    pub fn with_external_code_identifier(
+        mut self,
+        external_code_identifier: impl Into<String>,
+    ) -> Self {
+        self.external_code_identifier = Some(external_code_identifier.into());
+        self
+    }
+    /// Sets `id`.
+    #[must_use]
+    pub fn with_id(mut self, id: impl Into<String>) -> Self {
+        self.id = Some(id.into());
+        self
+    }
+    /// Sets `inboundCallDirection`.
+    #[must_use]
+    pub fn with_inbound_call_direction(mut self, inbound_call_direction: bool) -> Self {
+        self.inbound_call_direction = Some(inbound_call_direction);
+        self
+    }
+    /// Sets `isChannelCreationLaunchPoint`.
+    #[must_use]
+    pub fn with_is_channel_creation_launch_point(
+        mut self,
+        is_channel_creation_launch_point: bool,
+    ) -> Self {
+        self.is_channel_creation_launch_point = Some(is_channel_creation_launch_point);
+        self
+    }
+    /// Sets `isCliMaskingEnabled`.
+    #[must_use]
+    pub fn with_is_cli_masking_enabled(mut self, is_cli_masking_enabled: bool) -> Self {
+        self.is_cli_masking_enabled = Some(is_cli_masking_enabled);
+        self
+    }
+    /// Sets `isDefaultForOutbound`.
+    #[must_use]
+    pub fn with_is_default_for_outbound(mut self, is_default_for_outbound: bool) -> Self {
+        self.is_default_for_outbound = Some(is_default_for_outbound);
+        self
+    }
+    /// Sets `isExternallyProcured`.
+    #[must_use]
+    pub fn with_is_externally_procured(mut self, is_externally_procured: bool) -> Self {
+        self.is_externally_procured = Some(is_externally_procured);
+        self
+    }
+    /// Sets `isMigrationComplete`.
+    #[must_use]
+    pub fn with_is_migration_complete(mut self, is_migration_complete: bool) -> Self {
+        self.is_migration_complete = Some(is_migration_complete);
+        self
+    }
+    /// Sets `isSyncGlobalDataStore`.
+    #[must_use]
+    pub fn with_is_sync_global_data_store(mut self, is_sync_global_data_store: bool) -> Self {
+        self.is_sync_global_data_store = Some(is_sync_global_data_store);
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = Some(master_label.into());
+        self
+    }
+    /// Sets `notes`.
+    #[must_use]
+    pub fn with_notes(mut self, notes: impl Into<String>) -> Self {
+        self.notes = Some(notes.into());
+        self
+    }
+    /// Sets `outboundCallDirection`.
+    #[must_use]
+    pub fn with_outbound_call_direction(mut self, outbound_call_direction: bool) -> Self {
+        self.outbound_call_direction = Some(outbound_call_direction);
+        self
+    }
+    /// Sets `platform`.
+    #[must_use]
+    pub fn with_platform(mut self, platform: impl Into<String>) -> Self {
+        self.platform = Some(platform.into());
+        self
+    }
+    /// Sets `primarySubTenantIdentifier`.
+    #[must_use]
+    pub fn with_primary_sub_tenant_identifier(
+        mut self,
+        primary_sub_tenant_identifier: impl Into<String>,
+    ) -> Self {
+        self.primary_sub_tenant_identifier = Some(primary_sub_tenant_identifier.into());
+        self
+    }
+    /// Sets `primaryTenantIdentifier`.
+    #[must_use]
+    pub fn with_primary_tenant_identifier(
+        mut self,
+        primary_tenant_identifier: impl Into<String>,
+    ) -> Self {
+        self.primary_tenant_identifier = Some(primary_tenant_identifier.into());
+        self
+    }
+    /// Sets `pstnVoiceEnabled`.
+    #[must_use]
+    pub fn with_pstn_voice_enabled(mut self, pstn_voice_enabled: bool) -> Self {
+        self.pstn_voice_enabled = Some(pstn_voice_enabled);
+        self
+    }
+    /// Sets `regulatoryStatus`.
+    #[must_use]
+    pub fn with_regulatory_status(mut self, regulatory_status: RegulatoryStatus) -> Self {
+        self.regulatory_status = Some(regulatory_status);
+        self
+    }
+    /// Sets `smsEnabled`.
+    #[must_use]
+    pub fn with_sms_enabled(mut self, sms_enabled: bool) -> Self {
+        self.sms_enabled = Some(sms_enabled);
+        self
+    }
+    /// Sets `sourceCountryCode`.
+    #[must_use]
+    pub fn with_source_country_code(mut self, source_country_code: SourceCountryCode) -> Self {
+        self.source_country_code = Some(source_country_code);
+        self
+    }
+    /// Sets `vendorRetry`.
+    #[must_use]
+    pub fn with_vendor_retry(mut self, vendor_retry: i32) -> Self {
+        self.vendor_retry = Some(vendor_retry);
+        self
+    }
+    /// Sets `voiceEdgeLocation`.
+    #[must_use]
+    pub fn with_voice_edge_location(mut self, voice_edge_location: impl Into<String>) -> Self {
+        self.voice_edge_location = Some(voice_edge_location.into());
+        self
+    }
+    /// Sets `whatsappMessagingEnabled`.
+    #[must_use]
+    pub fn with_whatsapp_messaging_enabled(mut self, whatsapp_messaging_enabled: bool) -> Self {
+        self.whatsapp_messaging_enabled = Some(whatsapp_messaging_enabled);
+        self
+    }
+    /// Sets `whatsappVoiceEnabled`.
+    #[must_use]
+    pub fn with_whatsapp_voice_enabled(mut self, whatsapp_voice_enabled: bool) -> Self {
+        self.whatsapp_voice_enabled = Some(whatsapp_voice_enabled);
+        self
+    }
 }
 /// The descriptor of [`CommunicationChannelLine`].
 pub(crate) static COMMUNICATION_CHANNEL_LINE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1779,6 +2234,58 @@ pub struct EngmtChannelTypeConfig {
     pub label: String,
     #[serde(rename = "settingKey", default)]
     pub setting_key: String,
+}
+#[cfg(feature = "builders")]
+impl EngmtChannelTypeConfig {
+    /// Returns a `EngmtChannelTypeConfig` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        engagement_channel_type: impl Into<String>,
+        is_setting_enabled: impl Into<String>,
+        label: impl Into<String>,
+        setting_key: impl Into<String>,
+    ) -> Self {
+        Self {
+            full_name: None,
+            engagement_channel_type: engagement_channel_type.into(),
+            is_setting_enabled: is_setting_enabled.into(),
+            label: label.into(),
+            setting_key: setting_key.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `engagementChannelType`.
+    #[must_use]
+    pub fn with_engagement_channel_type(
+        mut self,
+        engagement_channel_type: impl Into<String>,
+    ) -> Self {
+        self.engagement_channel_type = engagement_channel_type.into();
+        self
+    }
+    /// Sets `isSettingEnabled`.
+    #[must_use]
+    pub fn with_is_setting_enabled(mut self, is_setting_enabled: impl Into<String>) -> Self {
+        self.is_setting_enabled = is_setting_enabled.into();
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Sets `settingKey`.
+    #[must_use]
+    pub fn with_setting_key(mut self, setting_key: impl Into<String>) -> Self {
+        self.setting_key = setting_key.into();
+        self
+    }
 }
 /// The descriptor of [`EngmtChannelTypeConfig`].
 pub(crate) static ENGMT_CHANNEL_TYPE_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescriptor =

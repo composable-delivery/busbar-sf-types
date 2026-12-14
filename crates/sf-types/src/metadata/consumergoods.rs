@@ -153,6 +153,144 @@ pub struct SalesAgreementSettings {
     )]
     pub transaction_grace_day: Option<i32>,
 }
+#[cfg(feature = "builders")]
+impl SalesAgreementSettings {
+    /// Returns a `SalesAgreementSettings` with the given fields set, each required `bool` `false` and every other field absent.
+    #[must_use]
+    pub fn new(
+        actuals_calculation_mode: ActualsCalculationMode,
+        displayed_agreement_terms_metrics: impl Into<String>,
+    ) -> Self {
+        Self {
+            full_name: None,
+            actuals_calculation_mode,
+            are_predfnd_status_val_overide: None,
+            decimal_scale: None,
+            display_groups: None,
+            displayed_agreement_terms_metrics: displayed_agreement_terms_metrics.into(),
+            future_act_calc_schedules: None,
+            is_only_approval_process_used: false,
+            measure_definitions: None,
+            object_mapping: None,
+            primary_notif_email_address: None,
+            renewal_period_day_count: None,
+            secondary_notif_email_address: None,
+            transaction_grace_day: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `actualsCalculationMode`.
+    #[must_use]
+    pub fn with_actuals_calculation_mode(
+        mut self,
+        actuals_calculation_mode: ActualsCalculationMode,
+    ) -> Self {
+        self.actuals_calculation_mode = actuals_calculation_mode;
+        self
+    }
+    /// Sets `arePredfndStatusValOveride`.
+    #[must_use]
+    pub fn with_are_predfnd_status_val_overide(
+        mut self,
+        are_predfnd_status_val_overide: bool,
+    ) -> Self {
+        self.are_predfnd_status_val_overide = Some(are_predfnd_status_val_overide);
+        self
+    }
+    /// Sets `decimalScale`.
+    #[must_use]
+    pub fn with_decimal_scale(mut self, decimal_scale: i32) -> Self {
+        self.decimal_scale = Some(decimal_scale);
+        self
+    }
+    /// Adds to `displayGroups`.
+    #[must_use]
+    pub fn with_display_groups(
+        mut self,
+        display_groups: impl IntoIterator<Item = crate::common::AdvAcctFrcstDisplayGroup>,
+    ) -> Self {
+        self.display_groups
+            .get_or_insert_with(Vec::new)
+            .extend(display_groups);
+        self
+    }
+    /// Sets `displayedAgreementTermsMetrics`.
+    #[must_use]
+    pub fn with_displayed_agreement_terms_metrics(
+        mut self,
+        displayed_agreement_terms_metrics: impl Into<String>,
+    ) -> Self {
+        self.displayed_agreement_terms_metrics = displayed_agreement_terms_metrics.into();
+        self
+    }
+    /// Sets `futureActCalcSchedules`.
+    #[must_use]
+    pub fn with_future_act_calc_schedules(mut self, future_act_calc_schedules: i32) -> Self {
+        self.future_act_calc_schedules = Some(future_act_calc_schedules);
+        self
+    }
+    /// Sets `isOnlyApprovalProcessUsed`.
+    #[must_use]
+    pub fn with_is_only_approval_process_used(
+        mut self,
+        is_only_approval_process_used: bool,
+    ) -> Self {
+        self.is_only_approval_process_used = is_only_approval_process_used;
+        self
+    }
+    /// Adds to `measureDefinitions`.
+    #[must_use]
+    pub fn with_measure_definitions(
+        mut self,
+        measure_definitions: impl IntoIterator<Item = crate::common::AdvAcctForecastMeasureDef>,
+    ) -> Self {
+        self.measure_definitions
+            .get_or_insert_with(Vec::new)
+            .extend(measure_definitions);
+        self
+    }
+    /// Sets `objectMapping`.
+    #[must_use]
+    pub fn with_object_mapping(mut self, object_mapping: crate::common::ObjectMapping) -> Self {
+        self.object_mapping = Some(object_mapping);
+        self
+    }
+    /// Sets `primaryNotifEmailAddress`.
+    #[must_use]
+    pub fn with_primary_notif_email_address(
+        mut self,
+        primary_notif_email_address: impl Into<String>,
+    ) -> Self {
+        self.primary_notif_email_address = Some(primary_notif_email_address.into());
+        self
+    }
+    /// Sets `renewalPeriodDayCount`.
+    #[must_use]
+    pub fn with_renewal_period_day_count(mut self, renewal_period_day_count: i32) -> Self {
+        self.renewal_period_day_count = Some(renewal_period_day_count);
+        self
+    }
+    /// Sets `secondaryNotifEmailAddress`.
+    #[must_use]
+    pub fn with_secondary_notif_email_address(
+        mut self,
+        secondary_notif_email_address: impl Into<String>,
+    ) -> Self {
+        self.secondary_notif_email_address = Some(secondary_notif_email_address.into());
+        self
+    }
+    /// Sets `transactionGraceDay`.
+    #[must_use]
+    pub fn with_transaction_grace_day(mut self, transaction_grace_day: i32) -> Self {
+        self.transaction_grace_day = Some(transaction_grace_day);
+        self
+    }
+}
 /// The descriptor of [`SalesAgreementSettings`].
 pub(crate) static SALES_AGREEMENT_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {

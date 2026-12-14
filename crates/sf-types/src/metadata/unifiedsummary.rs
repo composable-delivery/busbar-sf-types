@@ -24,6 +24,71 @@ pub struct GenComputingSummaryDef {
     )]
     pub related_object: Option<String>,
 }
+#[cfg(feature = "builders")]
+impl GenComputingSummaryDef {
+    /// Returns a `GenComputingSummaryDef` with the given fields set, each required `bool` `false` and every other field absent.
+    #[must_use]
+    pub fn new(master_label: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            is_active: false,
+            is_comment_post_enabled: false,
+            is_feed_post_enabled: false,
+            is_public: false,
+            master_label: master_label.into(),
+            prompt: None,
+            related_object: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `isActive`.
+    #[must_use]
+    pub fn with_is_active(mut self, is_active: bool) -> Self {
+        self.is_active = is_active;
+        self
+    }
+    /// Sets `isCommentPostEnabled`.
+    #[must_use]
+    pub fn with_is_comment_post_enabled(mut self, is_comment_post_enabled: bool) -> Self {
+        self.is_comment_post_enabled = is_comment_post_enabled;
+        self
+    }
+    /// Sets `isFeedPostEnabled`.
+    #[must_use]
+    pub fn with_is_feed_post_enabled(mut self, is_feed_post_enabled: bool) -> Self {
+        self.is_feed_post_enabled = is_feed_post_enabled;
+        self
+    }
+    /// Sets `isPublic`.
+    #[must_use]
+    pub fn with_is_public(mut self, is_public: bool) -> Self {
+        self.is_public = is_public;
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `prompt`.
+    #[must_use]
+    pub fn with_prompt(mut self, prompt: impl Into<String>) -> Self {
+        self.prompt = Some(prompt.into());
+        self
+    }
+    /// Sets `relatedObject`.
+    #[must_use]
+    pub fn with_related_object(mut self, related_object: impl Into<String>) -> Self {
+        self.related_object = Some(related_object.into());
+        self
+    }
+}
 /// The descriptor of [`GenComputingSummaryDef`].
 pub(crate) static GEN_COMPUTING_SUMMARY_DEF_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {

@@ -40,6 +40,84 @@ pub struct ForecastingFilter {
     #[serde(rename = "masterLabel", default)]
     pub master_label: String,
 }
+#[cfg(feature = "builders")]
+impl ForecastingFilter {
+    /// Returns a `ForecastingFilter` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        forecasting_type: impl Into<String>,
+        forecasting_type_source: impl Into<String>,
+        master_label: impl Into<String>,
+    ) -> Self {
+        Self {
+            full_name: None,
+            filter_logic: None,
+            forecasting_custom_category: None,
+            forecasting_type: forecasting_type.into(),
+            forecasting_type_source: forecasting_type_source.into(),
+            forecasting_type_source_category: None,
+            is_protected: None,
+            master_label: master_label.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `filterLogic`.
+    #[must_use]
+    pub fn with_filter_logic(mut self, filter_logic: impl Into<String>) -> Self {
+        self.filter_logic = Some(filter_logic.into());
+        self
+    }
+    /// Sets `forecastingCustomCategory`.
+    #[must_use]
+    pub fn with_forecasting_custom_category(
+        mut self,
+        forecasting_custom_category: impl Into<String>,
+    ) -> Self {
+        self.forecasting_custom_category = Some(forecasting_custom_category.into());
+        self
+    }
+    /// Sets `forecastingType`.
+    #[must_use]
+    pub fn with_forecasting_type(mut self, forecasting_type: impl Into<String>) -> Self {
+        self.forecasting_type = forecasting_type.into();
+        self
+    }
+    /// Sets `forecastingTypeSource`.
+    #[must_use]
+    pub fn with_forecasting_type_source(
+        mut self,
+        forecasting_type_source: impl Into<String>,
+    ) -> Self {
+        self.forecasting_type_source = forecasting_type_source.into();
+        self
+    }
+    /// Sets `forecastingTypeSourceCategory`.
+    #[must_use]
+    pub fn with_forecasting_type_source_category(
+        mut self,
+        forecasting_type_source_category: impl Into<String>,
+    ) -> Self {
+        self.forecasting_type_source_category = Some(forecasting_type_source_category.into());
+        self
+    }
+    /// Sets `isProtected`.
+    #[must_use]
+    pub fn with_is_protected(mut self, is_protected: bool) -> Self {
+        self.is_protected = Some(is_protected);
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+}
 /// The descriptor of [`ForecastingFilter`].
 pub(crate) static FORECASTING_FILTER_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -189,6 +267,94 @@ pub struct ForecastingFilterCondition {
     pub sort_order: i32,
     #[serde(rename = "value", default, skip_serializing_if = "Option::is_none")]
     pub value: Option<String>,
+}
+#[cfg(feature = "builders")]
+impl ForecastingFilterCondition {
+    /// Returns a `ForecastingFilterCondition` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        field_name: impl Into<String>,
+        forecasting_filter: impl Into<String>,
+        master_label: impl Into<String>,
+        operation: crate::common::FilterOperation,
+        sort_order: i32,
+    ) -> Self {
+        Self {
+            full_name: None,
+            col_name: None,
+            field_name: field_name.into(),
+            forecasting_filter: forecasting_filter.into(),
+            forecasting_source_definition: None,
+            is_protected: None,
+            master_label: master_label.into(),
+            operation,
+            sort_order,
+            value: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `colName`.
+    #[must_use]
+    pub fn with_col_name(mut self, col_name: impl Into<String>) -> Self {
+        self.col_name = Some(col_name.into());
+        self
+    }
+    /// Sets `fieldName`.
+    #[must_use]
+    pub fn with_field_name(mut self, field_name: impl Into<String>) -> Self {
+        self.field_name = field_name.into();
+        self
+    }
+    /// Sets `forecastingFilter`.
+    #[must_use]
+    pub fn with_forecasting_filter(mut self, forecasting_filter: impl Into<String>) -> Self {
+        self.forecasting_filter = forecasting_filter.into();
+        self
+    }
+    /// Sets `forecastingSourceDefinition`.
+    #[must_use]
+    pub fn with_forecasting_source_definition(
+        mut self,
+        forecasting_source_definition: impl Into<String>,
+    ) -> Self {
+        self.forecasting_source_definition = Some(forecasting_source_definition.into());
+        self
+    }
+    /// Sets `isProtected`.
+    #[must_use]
+    pub fn with_is_protected(mut self, is_protected: bool) -> Self {
+        self.is_protected = Some(is_protected);
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `operation`.
+    #[must_use]
+    pub fn with_operation(mut self, operation: crate::common::FilterOperation) -> Self {
+        self.operation = operation;
+        self
+    }
+    /// Sets `sortOrder`.
+    #[must_use]
+    pub fn with_sort_order(mut self, sort_order: i32) -> Self {
+        self.sort_order = sort_order;
+        self
+    }
+    /// Sets `value`.
+    #[must_use]
+    pub fn with_value(mut self, value: impl Into<String>) -> Self {
+        self.value = Some(value.into());
+        self
+    }
 }
 /// The descriptor of [`ForecastingFilterCondition`].
 pub(crate) static FORECASTING_FILTER_CONDITION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -341,6 +507,65 @@ pub struct ForecastingGroup {
     #[serde(rename = "sourceObject", default)]
     pub source_object: String,
 }
+#[cfg(feature = "builders")]
+impl ForecastingGroup {
+    /// Returns a `ForecastingGroup` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(
+        developer_name: impl Into<String>,
+        group_field: impl Into<String>,
+        master_label: impl Into<String>,
+        source_object: impl Into<String>,
+    ) -> Self {
+        Self {
+            full_name: None,
+            developer_name: developer_name.into(),
+            forecasting_group_items: Vec::new(),
+            group_field: group_field.into(),
+            master_label: master_label.into(),
+            source_object: source_object.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `developerName`.
+    #[must_use]
+    pub fn with_developer_name(mut self, developer_name: impl Into<String>) -> Self {
+        self.developer_name = developer_name.into();
+        self
+    }
+    /// Adds to `forecastingGroupItems`.
+    #[must_use]
+    pub fn with_forecasting_group_items(
+        mut self,
+        forecasting_group_items: impl IntoIterator<Item = ForecastingGroupItem>,
+    ) -> Self {
+        self.forecasting_group_items.extend(forecasting_group_items);
+        self
+    }
+    /// Sets `groupField`.
+    #[must_use]
+    pub fn with_group_field(mut self, group_field: impl Into<String>) -> Self {
+        self.group_field = group_field.into();
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `sourceObject`.
+    #[must_use]
+    pub fn with_source_object(mut self, source_object: impl Into<String>) -> Self {
+        self.source_object = source_object.into();
+        self
+    }
+}
 /// The descriptor of [`ForecastingGroup`].
 pub(crate) static FORECASTING_GROUP_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -445,6 +670,29 @@ pub struct ForecastingGroupItem {
     )]
     pub source_api_value: Option<String>,
 }
+#[cfg(feature = "builders")]
+impl ForecastingGroupItem {
+    /// Returns a `ForecastingGroupItem` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(display_position: i32) -> Self {
+        Self {
+            display_position,
+            source_api_value: None,
+        }
+    }
+    /// Sets `displayPosition`.
+    #[must_use]
+    pub fn with_display_position(mut self, display_position: i32) -> Self {
+        self.display_position = display_position;
+        self
+    }
+    /// Sets `sourceApiValue`.
+    #[must_use]
+    pub fn with_source_api_value(mut self, source_api_value: impl Into<String>) -> Self {
+        self.source_api_value = Some(source_api_value.into());
+        self
+    }
+}
 /// The descriptor of [`ForecastingGroupItem`].
 pub(crate) static FORECASTING_GROUP_ITEM_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -547,6 +795,102 @@ pub struct ForecastingSourceDefinition {
     pub territory_2_field: Option<String>,
     #[serde(rename = "userField", default, skip_serializing_if = "Option::is_none")]
     pub user_field: Option<String>,
+}
+#[cfg(feature = "builders")]
+impl ForecastingSourceDefinition {
+    /// Returns a `ForecastingSourceDefinition` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(master_label: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            category_field: None,
+            cdp_dataspace: None,
+            date_field: None,
+            external_source_object: None,
+            family_field: None,
+            is_protected: None,
+            master_label: master_label.into(),
+            measure_field: None,
+            source_object: None,
+            territory_2_field: None,
+            user_field: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `categoryField`.
+    #[must_use]
+    pub fn with_category_field(mut self, category_field: impl Into<String>) -> Self {
+        self.category_field = Some(category_field.into());
+        self
+    }
+    /// Sets `cdpDataspace`.
+    #[must_use]
+    pub fn with_cdp_dataspace(mut self, cdp_dataspace: impl Into<String>) -> Self {
+        self.cdp_dataspace = Some(cdp_dataspace.into());
+        self
+    }
+    /// Sets `dateField`.
+    #[must_use]
+    pub fn with_date_field(mut self, date_field: impl Into<String>) -> Self {
+        self.date_field = Some(date_field.into());
+        self
+    }
+    /// Sets `externalSourceObject`.
+    #[must_use]
+    pub fn with_external_source_object(
+        mut self,
+        external_source_object: impl Into<String>,
+    ) -> Self {
+        self.external_source_object = Some(external_source_object.into());
+        self
+    }
+    /// Sets `familyField`.
+    #[must_use]
+    pub fn with_family_field(mut self, family_field: impl Into<String>) -> Self {
+        self.family_field = Some(family_field.into());
+        self
+    }
+    /// Sets `isProtected`.
+    #[must_use]
+    pub fn with_is_protected(mut self, is_protected: bool) -> Self {
+        self.is_protected = Some(is_protected);
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `measureField`.
+    #[must_use]
+    pub fn with_measure_field(mut self, measure_field: impl Into<String>) -> Self {
+        self.measure_field = Some(measure_field.into());
+        self
+    }
+    /// Sets `sourceObject`.
+    #[must_use]
+    pub fn with_source_object(mut self, source_object: impl Into<String>) -> Self {
+        self.source_object = Some(source_object.into());
+        self
+    }
+    /// Sets `territory2Field`.
+    #[must_use]
+    pub fn with_territory_2_field(mut self, territory_2_field: impl Into<String>) -> Self {
+        self.territory_2_field = Some(territory_2_field.into());
+        self
+    }
+    /// Sets `userField`.
+    #[must_use]
+    pub fn with_user_field(mut self, user_field: impl Into<String>) -> Self {
+        self.user_field = Some(user_field.into());
+        self
+    }
 }
 /// The descriptor of [`ForecastingSourceDefinition`].
 pub(crate) static FORECASTING_SOURCE_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -762,6 +1106,127 @@ pub struct ForecastingType {
         skip_serializing_if = "Option::is_none"
     )]
     pub territory_2_model: Option<String>,
+}
+#[cfg(feature = "builders")]
+impl ForecastingType {
+    /// Returns a `ForecastingType` with the given fields set, each required `bool` `false` and every other field absent.
+    #[must_use]
+    pub fn new(
+        date_type: impl Into<String>,
+        developer_name: impl Into<String>,
+        master_label: impl Into<String>,
+        role_type: impl Into<String>,
+    ) -> Self {
+        Self {
+            full_name: None,
+            active: false,
+            amount: false,
+            date_type: date_type.into(),
+            developer_name: developer_name.into(),
+            forecasting_group_developer_name: None,
+            has_custom_group: None,
+            has_product_family: false,
+            master_label: master_label.into(),
+            opportunity_split_type: None,
+            oppty_line_item_split_type: None,
+            quantity: false,
+            role_type: role_type.into(),
+            territory_2_model: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `active`.
+    #[must_use]
+    pub fn with_active(mut self, active: bool) -> Self {
+        self.active = active;
+        self
+    }
+    /// Sets `amount`.
+    #[must_use]
+    pub fn with_amount(mut self, amount: bool) -> Self {
+        self.amount = amount;
+        self
+    }
+    /// Sets `dateType`.
+    #[must_use]
+    pub fn with_date_type(mut self, date_type: impl Into<String>) -> Self {
+        self.date_type = date_type.into();
+        self
+    }
+    /// Sets `developerName`.
+    #[must_use]
+    pub fn with_developer_name(mut self, developer_name: impl Into<String>) -> Self {
+        self.developer_name = developer_name.into();
+        self
+    }
+    /// Sets `forecastingGroupDeveloperName`.
+    #[must_use]
+    pub fn with_forecasting_group_developer_name(
+        mut self,
+        forecasting_group_developer_name: impl Into<String>,
+    ) -> Self {
+        self.forecasting_group_developer_name = Some(forecasting_group_developer_name.into());
+        self
+    }
+    /// Sets `hasCustomGroup`.
+    #[must_use]
+    pub fn with_has_custom_group(mut self, has_custom_group: bool) -> Self {
+        self.has_custom_group = Some(has_custom_group);
+        self
+    }
+    /// Sets `hasProductFamily`.
+    #[must_use]
+    pub fn with_has_product_family(mut self, has_product_family: bool) -> Self {
+        self.has_product_family = has_product_family;
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `opportunitySplitType`.
+    #[must_use]
+    pub fn with_opportunity_split_type(
+        mut self,
+        opportunity_split_type: impl Into<String>,
+    ) -> Self {
+        self.opportunity_split_type = Some(opportunity_split_type.into());
+        self
+    }
+    /// Sets `opptyLineItemSplitType`.
+    #[must_use]
+    pub fn with_oppty_line_item_split_type(
+        mut self,
+        oppty_line_item_split_type: impl Into<String>,
+    ) -> Self {
+        self.oppty_line_item_split_type = Some(oppty_line_item_split_type.into());
+        self
+    }
+    /// Sets `quantity`.
+    #[must_use]
+    pub fn with_quantity(mut self, quantity: bool) -> Self {
+        self.quantity = quantity;
+        self
+    }
+    /// Sets `roleType`.
+    #[must_use]
+    pub fn with_role_type(mut self, role_type: impl Into<String>) -> Self {
+        self.role_type = role_type.into();
+        self
+    }
+    /// Sets `territory2Model`.
+    #[must_use]
+    pub fn with_territory_2_model(mut self, territory_2_model: impl Into<String>) -> Self {
+        self.territory_2_model = Some(territory_2_model.into());
+        self
+    }
 }
 /// The descriptor of [`ForecastingType`].
 pub(crate) static FORECASTING_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -979,6 +1444,82 @@ pub struct ForecastingTypeSource {
     #[serde(rename = "sourceGroup", default)]
     pub source_group: i32,
 }
+#[cfg(feature = "builders")]
+impl ForecastingTypeSource {
+    /// Returns a `ForecastingTypeSource` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        forecasting_source_definition: impl Into<String>,
+        forecasting_type: impl Into<String>,
+        master_label: impl Into<String>,
+        source_group: i32,
+    ) -> Self {
+        Self {
+            full_name: None,
+            forecasting_source_definition: forecasting_source_definition.into(),
+            forecasting_type: forecasting_type.into(),
+            is_protected: None,
+            master_label: master_label.into(),
+            parent_source_definition: None,
+            relation_field: None,
+            source_group,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `forecastingSourceDefinition`.
+    #[must_use]
+    pub fn with_forecasting_source_definition(
+        mut self,
+        forecasting_source_definition: impl Into<String>,
+    ) -> Self {
+        self.forecasting_source_definition = forecasting_source_definition.into();
+        self
+    }
+    /// Sets `forecastingType`.
+    #[must_use]
+    pub fn with_forecasting_type(mut self, forecasting_type: impl Into<String>) -> Self {
+        self.forecasting_type = forecasting_type.into();
+        self
+    }
+    /// Sets `isProtected`.
+    #[must_use]
+    pub fn with_is_protected(mut self, is_protected: bool) -> Self {
+        self.is_protected = Some(is_protected);
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `parentSourceDefinition`.
+    #[must_use]
+    pub fn with_parent_source_definition(
+        mut self,
+        parent_source_definition: impl Into<String>,
+    ) -> Self {
+        self.parent_source_definition = Some(parent_source_definition.into());
+        self
+    }
+    /// Sets `relationField`.
+    #[must_use]
+    pub fn with_relation_field(mut self, relation_field: impl Into<String>) -> Self {
+        self.relation_field = Some(relation_field.into());
+        self
+    }
+    /// Sets `sourceGroup`.
+    #[must_use]
+    pub fn with_source_group(mut self, source_group: i32) -> Self {
+        self.source_group = source_group;
+        self
+    }
+}
 /// The descriptor of [`ForecastingTypeSource`].
 pub(crate) static FORECASTING_TYPE_SOURCE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -1121,6 +1662,50 @@ pub struct WinProbabilityScoringSetup {
         skip_serializing_if = "Option::is_none"
     )]
     pub status: Option<WinProbabilityScoringStatus>,
+}
+#[cfg(feature = "builders")]
+impl WinProbabilityScoringSetup {
+    /// Returns a `WinProbabilityScoringSetup` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(label: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            config_developer_name: None,
+            configuration_label: None,
+            label: label.into(),
+            status: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `configDeveloperName`.
+    #[must_use]
+    pub fn with_config_developer_name(mut self, config_developer_name: impl Into<String>) -> Self {
+        self.config_developer_name = Some(config_developer_name.into());
+        self
+    }
+    /// Sets `configurationLabel`.
+    #[must_use]
+    pub fn with_configuration_label(mut self, configuration_label: impl Into<String>) -> Self {
+        self.configuration_label = Some(configuration_label.into());
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Sets `status`.
+    #[must_use]
+    pub fn with_status(mut self, status: WinProbabilityScoringStatus) -> Self {
+        self.status = Some(status);
+        self
+    }
 }
 /// The descriptor of [`WinProbabilityScoringSetup`].
 pub(crate) static WIN_PROBABILITY_SCORING_SETUP_DESCRIPTOR: crate::descriptor::TypeDescriptor =

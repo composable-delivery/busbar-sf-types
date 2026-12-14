@@ -19,6 +19,65 @@ pub struct InboundCertificate {
     #[serde(rename = "serialId", default)]
     pub serial_id: String,
 }
+#[cfg(feature = "builders")]
+impl InboundCertificate {
+    /// Returns a `InboundCertificate` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        expiration_date: crate::temporal_value::TemporalValue,
+        issuer: impl Into<String>,
+        master_label: impl Into<String>,
+        serial_id: impl Into<String>,
+    ) -> Self {
+        Self {
+            full_name: None,
+            content: None,
+            expiration_date,
+            issuer: issuer.into(),
+            master_label: master_label.into(),
+            serial_id: serial_id.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `content`.
+    #[must_use]
+    pub fn with_content(mut self, content: impl Into<String>) -> Self {
+        self.content = Some(content.into());
+        self
+    }
+    /// Sets `expirationDate`.
+    #[must_use]
+    pub fn with_expiration_date(
+        mut self,
+        expiration_date: crate::temporal_value::TemporalValue,
+    ) -> Self {
+        self.expiration_date = expiration_date;
+        self
+    }
+    /// Sets `issuer`.
+    #[must_use]
+    pub fn with_issuer(mut self, issuer: impl Into<String>) -> Self {
+        self.issuer = issuer.into();
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `serialId`.
+    #[must_use]
+    pub fn with_serial_id(mut self, serial_id: impl Into<String>) -> Self {
+        self.serial_id = serial_id.into();
+        self
+    }
+}
 /// The descriptor of [`InboundCertificate`].
 pub(crate) static INBOUND_CERTIFICATE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {

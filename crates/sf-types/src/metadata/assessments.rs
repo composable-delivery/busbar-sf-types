@@ -21,6 +21,62 @@ pub struct AssessmentConfiguration {
     #[serde(rename = "type")]
     pub r#type: AssessmentType,
 }
+#[cfg(feature = "builders")]
+impl AssessmentConfiguration {
+    /// Returns a `AssessmentConfiguration` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        configuration: AssessmentConfigurationOption,
+        master_label: impl Into<String>,
+        resolution: impl Into<String>,
+        r#type: AssessmentType,
+    ) -> Self {
+        Self {
+            full_name: None,
+            configuration,
+            is_protected: None,
+            master_label: master_label.into(),
+            resolution: resolution.into(),
+            r#type,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `configuration`.
+    #[must_use]
+    pub fn with_configuration(mut self, configuration: AssessmentConfigurationOption) -> Self {
+        self.configuration = configuration;
+        self
+    }
+    /// Sets `isProtected`.
+    #[must_use]
+    pub fn with_is_protected(mut self, is_protected: bool) -> Self {
+        self.is_protected = Some(is_protected);
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `resolution`.
+    #[must_use]
+    pub fn with_resolution(mut self, resolution: impl Into<String>) -> Self {
+        self.resolution = resolution.into();
+        self
+    }
+    /// Sets `type`.
+    #[must_use]
+    pub fn with_type(mut self, r#type: AssessmentType) -> Self {
+        self.r#type = r#type;
+        self
+    }
+}
 /// The descriptor of [`AssessmentConfiguration`].
 pub(crate) static ASSESSMENT_CONFIGURATION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {

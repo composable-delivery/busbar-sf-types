@@ -23,6 +23,57 @@ pub struct Tag {
     #[serde(rename = "properties", default)]
     pub properties: Vec<TagProperty>,
 }
+#[cfg(feature = "builders")]
+impl Tag {
+    /// Returns a `Tag` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(label: impl Into<String>, name: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            description: None,
+            label: label.into(),
+            name: name.into(),
+            options: Vec::new(),
+            properties: Vec::new(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+    /// Adds to `options`.
+    #[must_use]
+    pub fn with_options(mut self, options: impl IntoIterator<Item = TagOption>) -> Self {
+        self.options.extend(options);
+        self
+    }
+    /// Adds to `properties`.
+    #[must_use]
+    pub fn with_properties(mut self, properties: impl IntoIterator<Item = TagProperty>) -> Self {
+        self.properties.extend(properties);
+        self
+    }
+}
 /// The descriptor of [`Tag`].
 pub(crate) static TAG_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -123,6 +174,29 @@ pub struct TagOption {
     #[serde(rename = "value", default)]
     pub value: bool,
 }
+#[cfg(feature = "builders")]
+impl TagOption {
+    /// Returns a `TagOption` with the given fields set, each required `bool` `false` and every other field absent.
+    #[must_use]
+    pub fn new(name: impl Into<String>) -> Self {
+        Self {
+            name: name.into(),
+            value: false,
+        }
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+    /// Sets `value`.
+    #[must_use]
+    pub fn with_value(mut self, value: bool) -> Self {
+        self.value = value;
+        self
+    }
+}
 /// The descriptor of [`TagOption`].
 pub(crate) static TAG_OPTION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -170,6 +244,29 @@ pub struct TagProperty {
     pub name: String,
     #[serde(rename = "value", default)]
     pub value: String,
+}
+#[cfg(feature = "builders")]
+impl TagProperty {
+    /// Returns a `TagProperty` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(name: impl Into<String>, value: impl Into<String>) -> Self {
+        Self {
+            name: name.into(),
+            value: value.into(),
+        }
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+    /// Sets `value`.
+    #[must_use]
+    pub fn with_value(mut self, value: impl Into<String>) -> Self {
+        self.value = value.into();
+        self
+    }
 }
 /// The descriptor of [`TagProperty`].
 pub(crate) static TAG_PROPERTY_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -235,6 +332,64 @@ pub struct TagSet {
     pub properties: Vec<TagProperty>,
     #[serde(rename = "tags", default)]
     pub tags: Vec<Tag>,
+}
+#[cfg(feature = "builders")]
+impl TagSet {
+    /// Returns a `TagSet` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(label: impl Into<String>, name: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            description: None,
+            label: label.into(),
+            name: name.into(),
+            options: Vec::new(),
+            properties: Vec::new(),
+            tags: Vec::new(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+    /// Adds to `options`.
+    #[must_use]
+    pub fn with_options(mut self, options: impl IntoIterator<Item = TagOption>) -> Self {
+        self.options.extend(options);
+        self
+    }
+    /// Adds to `properties`.
+    #[must_use]
+    pub fn with_properties(mut self, properties: impl IntoIterator<Item = TagProperty>) -> Self {
+        self.properties.extend(properties);
+        self
+    }
+    /// Adds to `tags`.
+    #[must_use]
+    pub fn with_tags(mut self, tags: impl IntoIterator<Item = Tag>) -> Self {
+        self.tags.extend(tags);
+        self
+    }
 }
 /// The descriptor of [`TagSet`].
 pub(crate) static TAG_SET_DESCRIPTOR: crate::descriptor::TypeDescriptor =

@@ -72,6 +72,80 @@ pub struct EinsteinAgentSettings {
     )]
     pub voice_wrap_up_recs: Option<bool>,
 }
+#[cfg(feature = "builders")]
+impl EinsteinAgentSettings {
+    /// Returns a `EinsteinAgentSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `einsteinAgentRecommendations`.
+    #[must_use]
+    pub fn with_einstein_agent_recommendations(
+        mut self,
+        einstein_agent_recommendations: bool,
+    ) -> Self {
+        self.einstein_agent_recommendations = Some(einstein_agent_recommendations);
+        self
+    }
+    /// Sets `reRunAttributeBasedRules`.
+    #[must_use]
+    pub fn with_re_run_attribute_based_rules(mut self, re_run_attribute_based_rules: bool) -> Self {
+        self.re_run_attribute_based_rules = Some(re_run_attribute_based_rules);
+        self
+    }
+    /// Sets `realTimeClassificationEnabled`.
+    #[must_use]
+    pub fn with_real_time_classification_enabled(
+        mut self,
+        real_time_classification_enabled: bool,
+    ) -> Self {
+        self.real_time_classification_enabled = Some(real_time_classification_enabled);
+        self
+    }
+    /// Sets `runAssignmentRules`.
+    #[must_use]
+    pub fn with_run_assignment_rules(mut self, run_assignment_rules: bool) -> Self {
+        self.run_assignment_rules = Some(run_assignment_rules);
+        self
+    }
+    /// Sets `summariesUserLanguage`.
+    #[must_use]
+    pub fn with_summaries_user_language(mut self, summaries_user_language: bool) -> Self {
+        self.summaries_user_language = Some(summaries_user_language);
+        self
+    }
+    /// Sets `summarizationCopilot`.
+    #[must_use]
+    pub fn with_summarization_copilot(mut self, summarization_copilot: bool) -> Self {
+        self.summarization_copilot = Some(summarization_copilot);
+        self
+    }
+    /// Sets `summarizationRecs`.
+    #[must_use]
+    pub fn with_summarization_recs(mut self, summarization_recs: bool) -> Self {
+        self.summarization_recs = Some(summarization_recs);
+        self
+    }
+    /// Sets `unifiedSummarization`.
+    #[must_use]
+    pub fn with_unified_summarization(mut self, unified_summarization: bool) -> Self {
+        self.unified_summarization = Some(unified_summarization);
+        self
+    }
+    /// Sets `voiceWrapUpRecs`.
+    #[must_use]
+    pub fn with_voice_wrap_up_recs(mut self, voice_wrap_up_recs: bool) -> Self {
+        self.voice_wrap_up_recs = Some(voice_wrap_up_recs);
+        self
+    }
+}
 /// The descriptor of [`EinsteinAgentSettings`].
 pub(crate) static EINSTEIN_AGENT_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {

@@ -20,6 +20,39 @@ pub struct IndustriesFieldServiceSettings {
     )]
     pub enable_industries_field_service: Option<bool>,
 }
+#[cfg(feature = "builders")]
+impl IndustriesFieldServiceSettings {
+    /// Returns a `IndustriesFieldServiceSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enableAutomotiveServiceCampaignManagement`.
+    #[must_use]
+    pub fn with_enable_automotive_service_campaign_management(
+        mut self,
+        enable_automotive_service_campaign_management: bool,
+    ) -> Self {
+        self.enable_automotive_service_campaign_management =
+            Some(enable_automotive_service_campaign_management);
+        self
+    }
+    /// Sets `enableIndustriesFieldService`.
+    #[must_use]
+    pub fn with_enable_industries_field_service(
+        mut self,
+        enable_industries_field_service: bool,
+    ) -> Self {
+        self.enable_industries_field_service = Some(enable_industries_field_service);
+        self
+    }
+}
 /// The descriptor of [`IndustriesFieldServiceSettings`].
 pub(crate) static INDUSTRIES_FIELD_SERVICE_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {

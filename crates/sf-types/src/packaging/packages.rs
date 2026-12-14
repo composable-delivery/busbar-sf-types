@@ -69,6 +69,29 @@ pub struct Attributes {
     #[serde(rename = "url", default)]
     pub url: String,
 }
+#[cfg(feature = "builders")]
+impl Attributes {
+    /// Returns a `Attributes` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(r#type: impl Into<String>, url: impl Into<String>) -> Self {
+        Self {
+            r#type: r#type.into(),
+            url: url.into(),
+        }
+    }
+    /// Sets `type`.
+    #[must_use]
+    pub fn with_type(mut self, r#type: impl Into<String>) -> Self {
+        self.r#type = r#type.into();
+        self
+    }
+    /// Sets `url`.
+    #[must_use]
+    pub fn with_url(mut self, url: impl Into<String>) -> Self {
+        self.url = url.into();
+        self
+    }
+}
 /// The descriptor of [`Attributes`].
 pub(crate) static ATTRIBUTES_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -268,6 +291,50 @@ pub struct InstalledPackage {
     #[serde(rename = "versionNumber", default)]
     pub version_number: String,
 }
+#[cfg(feature = "builders")]
+impl InstalledPackage {
+    /// Returns a `InstalledPackage` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(version_number: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            activate_rss: None,
+            password: None,
+            security_type: None,
+            version_number: version_number.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `activateRSS`.
+    #[must_use]
+    pub fn with_activate_rss(mut self, activate_rss: bool) -> Self {
+        self.activate_rss = Some(activate_rss);
+        self
+    }
+    /// Sets `password`.
+    #[must_use]
+    pub fn with_password(mut self, password: impl Into<String>) -> Self {
+        self.password = Some(password.into());
+        self
+    }
+    /// Sets `securityType`.
+    #[must_use]
+    pub fn with_security_type(mut self, security_type: impl Into<String>) -> Self {
+        self.security_type = Some(security_type.into());
+        self
+    }
+    /// Sets `versionNumber`.
+    #[must_use]
+    pub fn with_version_number(mut self, version_number: impl Into<String>) -> Self {
+        self.version_number = version_number.into();
+        self
+    }
+}
 /// The descriptor of [`InstalledPackage`].
 pub(crate) static INSTALLED_PACKAGE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -374,6 +441,78 @@ pub struct InstalledPackageBundleVersion {
     pub last_upgraded_date: String,
     #[serde(rename = "Components", default)]
     pub components: Vec<InstalledPackageBundleVersionComponent>,
+}
+#[cfg(feature = "builders")]
+impl InstalledPackageBundleVersion {
+    /// Sets `Id`.
+    #[must_use]
+    pub fn with_id(mut self, id: impl Into<String>) -> Self {
+        self.id = id.into();
+        self
+    }
+    /// Sets `BundleName`.
+    #[must_use]
+    pub fn with_bundle_name(mut self, bundle_name: impl Into<String>) -> Self {
+        self.bundle_name = bundle_name.into();
+        self
+    }
+    /// Sets `BundleId`.
+    #[must_use]
+    pub fn with_bundle_id(mut self, bundle_id: impl Into<String>) -> Self {
+        self.bundle_id = bundle_id.into();
+        self
+    }
+    /// Sets `BundleVersionId`.
+    #[must_use]
+    pub fn with_bundle_version_id(mut self, bundle_version_id: impl Into<String>) -> Self {
+        self.bundle_version_id = bundle_version_id.into();
+        self
+    }
+    /// Sets `BundleVersionName`.
+    #[must_use]
+    pub fn with_bundle_version_name(mut self, bundle_version_name: impl Into<String>) -> Self {
+        self.bundle_version_name = bundle_version_name.into();
+        self
+    }
+    /// Sets `MajorVersion`.
+    #[must_use]
+    pub fn with_major_version(mut self, major_version: f64) -> Self {
+        self.major_version = major_version;
+        self
+    }
+    /// Sets `MinorVersion`.
+    #[must_use]
+    pub fn with_minor_version(mut self, minor_version: f64) -> Self {
+        self.minor_version = minor_version;
+        self
+    }
+    /// Sets `Description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = description.into();
+        self
+    }
+    /// Sets `InstalledDate`.
+    #[must_use]
+    pub fn with_installed_date(mut self, installed_date: impl Into<String>) -> Self {
+        self.installed_date = installed_date.into();
+        self
+    }
+    /// Sets `LastUpgradedDate`.
+    #[must_use]
+    pub fn with_last_upgraded_date(mut self, last_upgraded_date: impl Into<String>) -> Self {
+        self.last_upgraded_date = last_upgraded_date.into();
+        self
+    }
+    /// Adds to `Components`.
+    #[must_use]
+    pub fn with_components(
+        mut self,
+        components: impl IntoIterator<Item = InstalledPackageBundleVersionComponent>,
+    ) -> Self {
+        self.components.extend(components);
+        self
+    }
 }
 /// The descriptor of [`InstalledPackageBundleVersion`].
 pub(crate) static INSTALLED_PACKAGE_BUNDLE_VERSION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -531,6 +670,54 @@ pub struct InstalledPackageBundleVersionComponent {
     #[serde(rename = "ActualPackageVersionNumber", default)]
     pub actual_package_version_number: String,
 }
+#[cfg(feature = "builders")]
+impl InstalledPackageBundleVersionComponent {
+    /// Returns a `InstalledPackageBundleVersionComponent` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        expected_package_name: impl Into<String>,
+        expected_package_version_number: impl Into<String>,
+        actual_package_name: impl Into<String>,
+        actual_package_version_number: impl Into<String>,
+    ) -> Self {
+        Self {
+            expected_package_name: expected_package_name.into(),
+            expected_package_version_number: expected_package_version_number.into(),
+            actual_package_name: actual_package_name.into(),
+            actual_package_version_number: actual_package_version_number.into(),
+        }
+    }
+    /// Sets `ExpectedPackageName`.
+    #[must_use]
+    pub fn with_expected_package_name(mut self, expected_package_name: impl Into<String>) -> Self {
+        self.expected_package_name = expected_package_name.into();
+        self
+    }
+    /// Sets `ExpectedPackageVersionNumber`.
+    #[must_use]
+    pub fn with_expected_package_version_number(
+        mut self,
+        expected_package_version_number: impl Into<String>,
+    ) -> Self {
+        self.expected_package_version_number = expected_package_version_number.into();
+        self
+    }
+    /// Sets `ActualPackageName`.
+    #[must_use]
+    pub fn with_actual_package_name(mut self, actual_package_name: impl Into<String>) -> Self {
+        self.actual_package_name = actual_package_name.into();
+        self
+    }
+    /// Sets `ActualPackageVersionNumber`.
+    #[must_use]
+    pub fn with_actual_package_version_number(
+        mut self,
+        actual_package_version_number: impl Into<String>,
+    ) -> Self {
+        self.actual_package_version_number = actual_package_version_number.into();
+        self
+    }
+}
 /// The descriptor of [`InstalledPackageBundleVersionComponent`].
 pub(crate) static INSTALLED_PACKAGE_BUNDLE_VERSION_COMPONENT_DESCRIPTOR:
     crate::descriptor::TypeDescriptor = crate::descriptor::TypeDescriptor {
@@ -613,6 +800,71 @@ pub struct InstalledPackages {
         skip_serializing_if = "Option::is_none"
     )]
     pub subscriber_package_version: Option<SubscriberPackageVersion>,
+}
+#[cfg(feature = "builders")]
+impl InstalledPackages {
+    /// Returns a `InstalledPackages` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        id: impl Into<String>,
+        subscriber_package_id: impl Into<String>,
+        subscriber_package_version_id: impl Into<String>,
+        min_package_version_id: impl Into<String>,
+    ) -> Self {
+        Self {
+            id: id.into(),
+            subscriber_package_id: subscriber_package_id.into(),
+            subscriber_package_version_id: subscriber_package_version_id.into(),
+            min_package_version_id: min_package_version_id.into(),
+            subscriber_package: None,
+            subscriber_package_version: None,
+        }
+    }
+    /// Sets `Id`.
+    #[must_use]
+    pub fn with_id(mut self, id: impl Into<String>) -> Self {
+        self.id = id.into();
+        self
+    }
+    /// Sets `SubscriberPackageId`.
+    #[must_use]
+    pub fn with_subscriber_package_id(mut self, subscriber_package_id: impl Into<String>) -> Self {
+        self.subscriber_package_id = subscriber_package_id.into();
+        self
+    }
+    /// Sets `SubscriberPackageVersionId`.
+    #[must_use]
+    pub fn with_subscriber_package_version_id(
+        mut self,
+        subscriber_package_version_id: impl Into<String>,
+    ) -> Self {
+        self.subscriber_package_version_id = subscriber_package_version_id.into();
+        self
+    }
+    /// Sets `MinPackageVersionId`.
+    #[must_use]
+    pub fn with_min_package_version_id(
+        mut self,
+        min_package_version_id: impl Into<String>,
+    ) -> Self {
+        self.min_package_version_id = min_package_version_id.into();
+        self
+    }
+    /// Sets `SubscriberPackage`.
+    #[must_use]
+    pub fn with_subscriber_package(mut self, subscriber_package: SubscriberPackage) -> Self {
+        self.subscriber_package = Some(subscriber_package);
+        self
+    }
+    /// Sets `SubscriberPackageVersion`.
+    #[must_use]
+    pub fn with_subscriber_package_version(
+        mut self,
+        subscriber_package_version: SubscriberPackageVersion,
+    ) -> Self {
+        self.subscriber_package_version = Some(subscriber_package_version);
+        self
+    }
 }
 /// The descriptor of [`InstalledPackages`].
 pub(crate) static INSTALLED_PACKAGES_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -713,6 +965,54 @@ pub struct InstalledSubscriberPackage {
     pub subscriber_package_version_id: String,
     #[serde(rename = "MinPackageVersionId", default)]
     pub min_package_version_id: String,
+}
+#[cfg(feature = "builders")]
+impl InstalledSubscriberPackage {
+    /// Returns a `InstalledSubscriberPackage` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        id: impl Into<String>,
+        subscriber_package_id: impl Into<String>,
+        subscriber_package_version_id: impl Into<String>,
+        min_package_version_id: impl Into<String>,
+    ) -> Self {
+        Self {
+            id: id.into(),
+            subscriber_package_id: subscriber_package_id.into(),
+            subscriber_package_version_id: subscriber_package_version_id.into(),
+            min_package_version_id: min_package_version_id.into(),
+        }
+    }
+    /// Sets `Id`.
+    #[must_use]
+    pub fn with_id(mut self, id: impl Into<String>) -> Self {
+        self.id = id.into();
+        self
+    }
+    /// Sets `SubscriberPackageId`.
+    #[must_use]
+    pub fn with_subscriber_package_id(mut self, subscriber_package_id: impl Into<String>) -> Self {
+        self.subscriber_package_id = subscriber_package_id.into();
+        self
+    }
+    /// Sets `SubscriberPackageVersionId`.
+    #[must_use]
+    pub fn with_subscriber_package_version_id(
+        mut self,
+        subscriber_package_version_id: impl Into<String>,
+    ) -> Self {
+        self.subscriber_package_version_id = subscriber_package_version_id.into();
+        self
+    }
+    /// Sets `MinPackageVersionId`.
+    #[must_use]
+    pub fn with_min_package_version_id(
+        mut self,
+        min_package_version_id: impl Into<String>,
+    ) -> Self {
+        self.min_package_version_id = min_package_version_id.into();
+        self
+    }
 }
 /// The descriptor of [`InstalledSubscriberPackage`].
 pub(crate) static INSTALLED_SUBSCRIBER_PACKAGE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -840,6 +1140,192 @@ pub struct InstalledSubscriberPackageVersion {
     pub dependencies: serde_json::Value,
     #[serde(rename = "InstallValidationStatus", default)]
     pub install_validation_status: String,
+}
+#[cfg(feature = "builders")]
+impl InstalledSubscriberPackageVersion {
+    /// Sets `Id`.
+    #[must_use]
+    pub fn with_id(mut self, id: impl Into<String>) -> Self {
+        self.id = id.into();
+        self
+    }
+    /// Sets `SubscriberPackageId`.
+    #[must_use]
+    pub fn with_subscriber_package_id(mut self, subscriber_package_id: impl Into<String>) -> Self {
+        self.subscriber_package_id = subscriber_package_id.into();
+        self
+    }
+    /// Sets `Name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+    /// Sets `Description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = description.into();
+        self
+    }
+    /// Sets `PublisherName`.
+    #[must_use]
+    pub fn with_publisher_name(mut self, publisher_name: impl Into<String>) -> Self {
+        self.publisher_name = publisher_name.into();
+        self
+    }
+    /// Sets `MajorVersion`.
+    #[must_use]
+    pub fn with_major_version(mut self, major_version: f64) -> Self {
+        self.major_version = major_version;
+        self
+    }
+    /// Sets `MinorVersion`.
+    #[must_use]
+    pub fn with_minor_version(mut self, minor_version: f64) -> Self {
+        self.minor_version = minor_version;
+        self
+    }
+    /// Sets `PatchVersion`.
+    #[must_use]
+    pub fn with_patch_version(mut self, patch_version: f64) -> Self {
+        self.patch_version = patch_version;
+        self
+    }
+    /// Sets `BuildNumber`.
+    #[must_use]
+    pub fn with_build_number(mut self, build_number: f64) -> Self {
+        self.build_number = build_number;
+        self
+    }
+    /// Sets `ReleaseState`.
+    #[must_use]
+    pub fn with_release_state(mut self, release_state: impl Into<String>) -> Self {
+        self.release_state = release_state.into();
+        self
+    }
+    /// Sets `IsManaged`.
+    #[must_use]
+    pub fn with_is_managed(mut self, is_managed: bool) -> Self {
+        self.is_managed = is_managed;
+        self
+    }
+    /// Sets `IsDeprecated`.
+    #[must_use]
+    pub fn with_is_deprecated(mut self, is_deprecated: bool) -> Self {
+        self.is_deprecated = is_deprecated;
+        self
+    }
+    /// Sets `IsPasswordProtected`.
+    #[must_use]
+    pub fn with_is_password_protected(mut self, is_password_protected: bool) -> Self {
+        self.is_password_protected = is_password_protected;
+        self
+    }
+    /// Sets `IsBeta`.
+    #[must_use]
+    pub fn with_is_beta(mut self, is_beta: bool) -> Self {
+        self.is_beta = is_beta;
+        self
+    }
+    /// Sets `Package2ContainerOptions`.
+    #[must_use]
+    pub fn with_package_2_container_options(
+        mut self,
+        package_2_container_options: impl Into<String>,
+    ) -> Self {
+        self.package_2_container_options = package_2_container_options.into();
+        self
+    }
+    /// Sets `IsSecurityReviewed`.
+    #[must_use]
+    pub fn with_is_security_reviewed(mut self, is_security_reviewed: bool) -> Self {
+        self.is_security_reviewed = is_security_reviewed;
+        self
+    }
+    /// Sets `IsOrgDependent`.
+    #[must_use]
+    pub fn with_is_org_dependent(mut self, is_org_dependent: bool) -> Self {
+        self.is_org_dependent = is_org_dependent;
+        self
+    }
+    /// Sets `AppExchangePackageName`.
+    #[must_use]
+    pub fn with_app_exchange_package_name(
+        mut self,
+        app_exchange_package_name: impl Into<String>,
+    ) -> Self {
+        self.app_exchange_package_name = app_exchange_package_name.into();
+        self
+    }
+    /// Sets `AppExchangeDescription`.
+    #[must_use]
+    pub fn with_app_exchange_description(
+        mut self,
+        app_exchange_description: impl Into<String>,
+    ) -> Self {
+        self.app_exchange_description = app_exchange_description.into();
+        self
+    }
+    /// Sets `AppExchangePublisherName`.
+    #[must_use]
+    pub fn with_app_exchange_publisher_name(
+        mut self,
+        app_exchange_publisher_name: impl Into<String>,
+    ) -> Self {
+        self.app_exchange_publisher_name = app_exchange_publisher_name.into();
+        self
+    }
+    /// Sets `AppExchangeLogoUrl`.
+    #[must_use]
+    pub fn with_app_exchange_logo_url(mut self, app_exchange_logo_url: impl Into<String>) -> Self {
+        self.app_exchange_logo_url = app_exchange_logo_url.into();
+        self
+    }
+    /// Sets `ReleaseNotesUrl`.
+    #[must_use]
+    pub fn with_release_notes_url(mut self, release_notes_url: impl Into<String>) -> Self {
+        self.release_notes_url = release_notes_url.into();
+        self
+    }
+    /// Sets `PostInstallUrl`.
+    #[must_use]
+    pub fn with_post_install_url(mut self, post_install_url: impl Into<String>) -> Self {
+        self.post_install_url = post_install_url.into();
+        self
+    }
+    /// Sets `RemoteSiteSettings`.
+    #[must_use]
+    pub fn with_remote_site_settings(mut self, remote_site_settings: serde_json::Value) -> Self {
+        self.remote_site_settings = remote_site_settings;
+        self
+    }
+    /// Sets `CspTrustedSites`.
+    #[must_use]
+    pub fn with_csp_trusted_sites(mut self, csp_trusted_sites: serde_json::Value) -> Self {
+        self.csp_trusted_sites = csp_trusted_sites;
+        self
+    }
+    /// Sets `Profiles`.
+    #[must_use]
+    pub fn with_profiles(mut self, profiles: serde_json::Value) -> Self {
+        self.profiles = profiles;
+        self
+    }
+    /// Sets `Dependencies`.
+    #[must_use]
+    pub fn with_dependencies(mut self, dependencies: serde_json::Value) -> Self {
+        self.dependencies = dependencies;
+        self
+    }
+    /// Sets `InstallValidationStatus`.
+    #[must_use]
+    pub fn with_install_validation_status(
+        mut self,
+        install_validation_status: impl Into<String>,
+    ) -> Self {
+        self.install_validation_status = install_validation_status.into();
+        self
+    }
 }
 /// The descriptor of [`InstalledSubscriberPackageVersion`].
 pub(crate) static INSTALLED_SUBSCRIBER_PACKAGE_VERSION_DESCRIPTOR:
@@ -1174,6 +1660,95 @@ pub struct Package {
     #[serde(rename = "version", default)]
     pub version: String,
 }
+#[cfg(feature = "builders")]
+impl Package {
+    /// Returns a `Package` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(version: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            api_access_level: None,
+            description: None,
+            namespace_prefix: None,
+            object_permissions: Vec::new(),
+            package_type: None,
+            post_install_class: None,
+            setup_weblink: None,
+            types: Vec::new(),
+            uninstall_class: None,
+            version: version.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `apiAccessLevel`.
+    #[must_use]
+    pub fn with_api_access_level(mut self, api_access_level: APIAccessLevel) -> Self {
+        self.api_access_level = Some(api_access_level);
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `namespacePrefix`.
+    #[must_use]
+    pub fn with_namespace_prefix(mut self, namespace_prefix: impl Into<String>) -> Self {
+        self.namespace_prefix = Some(namespace_prefix.into());
+        self
+    }
+    /// Adds to `objectPermissions`.
+    #[must_use]
+    pub fn with_object_permissions(
+        mut self,
+        object_permissions: impl IntoIterator<Item = crate::common::ProfileObjectPermissions>,
+    ) -> Self {
+        self.object_permissions.extend(object_permissions);
+        self
+    }
+    /// Sets `packageType`.
+    #[must_use]
+    pub fn with_package_type(mut self, package_type: impl Into<String>) -> Self {
+        self.package_type = Some(package_type.into());
+        self
+    }
+    /// Sets `postInstallClass`.
+    #[must_use]
+    pub fn with_post_install_class(mut self, post_install_class: impl Into<String>) -> Self {
+        self.post_install_class = Some(post_install_class.into());
+        self
+    }
+    /// Sets `setupWeblink`.
+    #[must_use]
+    pub fn with_setup_weblink(mut self, setup_weblink: impl Into<String>) -> Self {
+        self.setup_weblink = Some(setup_weblink.into());
+        self
+    }
+    /// Adds to `types`.
+    #[must_use]
+    pub fn with_types(mut self, types: impl IntoIterator<Item = PackageTypeMembers>) -> Self {
+        self.types.extend(types);
+        self
+    }
+    /// Sets `uninstallClass`.
+    #[must_use]
+    pub fn with_uninstall_class(mut self, uninstall_class: impl Into<String>) -> Self {
+        self.uninstall_class = Some(uninstall_class.into());
+        self
+    }
+    /// Sets `version`.
+    #[must_use]
+    pub fn with_version(mut self, version: impl Into<String>) -> Self {
+        self.version = version.into();
+        self
+    }
+}
 /// The descriptor of [`Package`].
 pub(crate) static PACKAGE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -1337,6 +1912,67 @@ pub struct Package1Display {
     #[serde(rename = "BuildNumber", default)]
     pub build_number: f64,
 }
+#[cfg(feature = "builders")]
+impl Package1Display {
+    /// Returns a `Package1Display` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        metadata_package_version_id: impl Into<String>,
+        metadata_package_id: impl Into<String>,
+        name: impl Into<String>,
+        version: impl Into<String>,
+        release_state: impl Into<String>,
+        build_number: f64,
+    ) -> Self {
+        Self {
+            metadata_package_version_id: metadata_package_version_id.into(),
+            metadata_package_id: metadata_package_id.into(),
+            name: name.into(),
+            version: version.into(),
+            release_state: release_state.into(),
+            build_number,
+        }
+    }
+    /// Sets `MetadataPackageVersionId`.
+    #[must_use]
+    pub fn with_metadata_package_version_id(
+        mut self,
+        metadata_package_version_id: impl Into<String>,
+    ) -> Self {
+        self.metadata_package_version_id = metadata_package_version_id.into();
+        self
+    }
+    /// Sets `MetadataPackageId`.
+    #[must_use]
+    pub fn with_metadata_package_id(mut self, metadata_package_id: impl Into<String>) -> Self {
+        self.metadata_package_id = metadata_package_id.into();
+        self
+    }
+    /// Sets `Name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+    /// Sets `Version`.
+    #[must_use]
+    pub fn with_version(mut self, version: impl Into<String>) -> Self {
+        self.version = version.into();
+        self
+    }
+    /// Sets `ReleaseState`.
+    #[must_use]
+    pub fn with_release_state(mut self, release_state: impl Into<String>) -> Self {
+        self.release_state = release_state.into();
+        self
+    }
+    /// Sets `BuildNumber`.
+    #[must_use]
+    pub fn with_build_number(mut self, build_number: f64) -> Self {
+        self.build_number = build_number;
+        self
+    }
+}
 /// The descriptor of [`Package1Display`].
 pub(crate) static PACKAGE_1_DISPLAY_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -1473,6 +2109,126 @@ pub struct Package2 {
         skip_serializing_if = "Option::is_none"
     )]
     pub recommended_version_id: Option<String>,
+}
+#[cfg(feature = "builders")]
+impl Package2 {
+    /// Sets `Id`.
+    #[must_use]
+    pub fn with_id(mut self, id: impl Into<String>) -> Self {
+        self.id = id.into();
+        self
+    }
+    /// Sets `IsDeleted`.
+    #[must_use]
+    pub fn with_is_deleted(mut self, is_deleted: bool) -> Self {
+        self.is_deleted = is_deleted;
+        self
+    }
+    /// Sets `CreatedDate`.
+    #[must_use]
+    pub fn with_created_date(mut self, created_date: f64) -> Self {
+        self.created_date = created_date;
+        self
+    }
+    /// Sets `CreatedById`.
+    #[must_use]
+    pub fn with_created_by_id(mut self, created_by_id: impl Into<String>) -> Self {
+        self.created_by_id = created_by_id.into();
+        self
+    }
+    /// Sets `LastModifiedDate`.
+    #[must_use]
+    pub fn with_last_modified_date(mut self, last_modified_date: f64) -> Self {
+        self.last_modified_date = last_modified_date;
+        self
+    }
+    /// Sets `LastModifiedById`.
+    #[must_use]
+    pub fn with_last_modified_by_id(mut self, last_modified_by_id: impl Into<String>) -> Self {
+        self.last_modified_by_id = last_modified_by_id.into();
+        self
+    }
+    /// Sets `SystemModstamp`.
+    #[must_use]
+    pub fn with_system_modstamp(mut self, system_modstamp: f64) -> Self {
+        self.system_modstamp = system_modstamp;
+        self
+    }
+    /// Sets `SubscriberPackageId`.
+    #[must_use]
+    pub fn with_subscriber_package_id(mut self, subscriber_package_id: impl Into<String>) -> Self {
+        self.subscriber_package_id = subscriber_package_id.into();
+        self
+    }
+    /// Sets `Name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+    /// Sets `Description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = description.into();
+        self
+    }
+    /// Sets `NamespacePrefix`.
+    #[must_use]
+    pub fn with_namespace_prefix(mut self, namespace_prefix: impl Into<String>) -> Self {
+        self.namespace_prefix = namespace_prefix.into();
+        self
+    }
+    /// Sets `ContainerOptions`.
+    #[must_use]
+    pub fn with_container_options(mut self, container_options: PackageType) -> Self {
+        self.container_options = container_options;
+        self
+    }
+    /// Sets `IsDeprecated`.
+    #[must_use]
+    pub fn with_is_deprecated(mut self, is_deprecated: bool) -> Self {
+        self.is_deprecated = is_deprecated;
+        self
+    }
+    /// Sets `IsOrgDependent`.
+    #[must_use]
+    pub fn with_is_org_dependent(mut self, is_org_dependent: bool) -> Self {
+        self.is_org_dependent = is_org_dependent;
+        self
+    }
+    /// Sets `ConvertedFromPackageId`.
+    #[must_use]
+    pub fn with_converted_from_package_id(
+        mut self,
+        converted_from_package_id: impl Into<String>,
+    ) -> Self {
+        self.converted_from_package_id = converted_from_package_id.into();
+        self
+    }
+    /// Sets `PackageErrorUsername`.
+    #[must_use]
+    pub fn with_package_error_username(
+        mut self,
+        package_error_username: impl Into<String>,
+    ) -> Self {
+        self.package_error_username = package_error_username.into();
+        self
+    }
+    /// Sets `AppAnalyticsEnabled`.
+    #[must_use]
+    pub fn with_app_analytics_enabled(mut self, app_analytics_enabled: bool) -> Self {
+        self.app_analytics_enabled = Some(app_analytics_enabled);
+        self
+    }
+    /// Sets `RecommendedVersionId`.
+    #[must_use]
+    pub fn with_recommended_version_id(
+        mut self,
+        recommended_version_id: impl Into<String>,
+    ) -> Self {
+        self.recommended_version_id = Some(recommended_version_id.into());
+        self
+    }
 }
 /// The descriptor of [`Package2`].
 pub(crate) static PACKAGE_2_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1798,6 +2554,249 @@ pub struct Package2Version {
         skip_serializing_if = "Option::is_none"
     )]
     pub has_vpi: Option<bool>,
+}
+#[cfg(feature = "builders")]
+impl Package2Version {
+    /// Sets `Id`.
+    #[must_use]
+    pub fn with_id(mut self, id: impl Into<String>) -> Self {
+        self.id = id.into();
+        self
+    }
+    /// Sets `IsDeleted`.
+    #[must_use]
+    pub fn with_is_deleted(mut self, is_deleted: bool) -> Self {
+        self.is_deleted = is_deleted;
+        self
+    }
+    /// Sets `CreatedDate`.
+    #[must_use]
+    pub fn with_created_date(mut self, created_date: f64) -> Self {
+        self.created_date = created_date;
+        self
+    }
+    /// Sets `CreatedById`.
+    #[must_use]
+    pub fn with_created_by_id(mut self, created_by_id: impl Into<String>) -> Self {
+        self.created_by_id = created_by_id.into();
+        self
+    }
+    /// Sets `LastModifiedDate`.
+    #[must_use]
+    pub fn with_last_modified_date(mut self, last_modified_date: f64) -> Self {
+        self.last_modified_date = last_modified_date;
+        self
+    }
+    /// Sets `LastModifiedById`.
+    #[must_use]
+    pub fn with_last_modified_by_id(mut self, last_modified_by_id: impl Into<String>) -> Self {
+        self.last_modified_by_id = last_modified_by_id.into();
+        self
+    }
+    /// Sets `SystemModstamp`.
+    #[must_use]
+    pub fn with_system_modstamp(mut self, system_modstamp: f64) -> Self {
+        self.system_modstamp = system_modstamp;
+        self
+    }
+    /// Sets `Package2Id`.
+    #[must_use]
+    pub fn with_package_2_id(mut self, package_2_id: impl Into<String>) -> Self {
+        self.package_2_id = package_2_id.into();
+        self
+    }
+    /// Sets `SubscriberPackageVersionId`.
+    #[must_use]
+    pub fn with_subscriber_package_version_id(
+        mut self,
+        subscriber_package_version_id: impl Into<String>,
+    ) -> Self {
+        self.subscriber_package_version_id = subscriber_package_version_id.into();
+        self
+    }
+    /// Sets `Tag`.
+    #[must_use]
+    pub fn with_tag(mut self, tag: impl Into<String>) -> Self {
+        self.tag = tag.into();
+        self
+    }
+    /// Sets `Branch`.
+    #[must_use]
+    pub fn with_branch(mut self, branch: impl Into<String>) -> Self {
+        self.branch = branch.into();
+        self
+    }
+    /// Sets `AncestorId`.
+    #[must_use]
+    pub fn with_ancestor_id(mut self, ancestor_id: impl Into<String>) -> Self {
+        self.ancestor_id = ancestor_id.into();
+        self
+    }
+    /// Sets `ValidationSkipped`.
+    #[must_use]
+    pub fn with_validation_skipped(mut self, validation_skipped: bool) -> Self {
+        self.validation_skipped = validation_skipped;
+        self
+    }
+    /// Sets `ValidatedAsync`.
+    #[must_use]
+    pub fn with_validated_async(mut self, validated_async: bool) -> Self {
+        self.validated_async = Some(validated_async);
+        self
+    }
+    /// Sets `Name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+    /// Sets `Description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = description.into();
+        self
+    }
+    /// Sets `MajorVersion`.
+    #[must_use]
+    pub fn with_major_version(mut self, major_version: f64) -> Self {
+        self.major_version = major_version;
+        self
+    }
+    /// Sets `MinorVersion`.
+    #[must_use]
+    pub fn with_minor_version(mut self, minor_version: f64) -> Self {
+        self.minor_version = minor_version;
+        self
+    }
+    /// Sets `PatchVersion`.
+    #[must_use]
+    pub fn with_patch_version(mut self, patch_version: f64) -> Self {
+        self.patch_version = patch_version;
+        self
+    }
+    /// Sets `BuildNumber`.
+    #[must_use]
+    pub fn with_build_number(mut self, build_number: f64) -> Self {
+        self.build_number = build_number;
+        self
+    }
+    /// Sets `IsDeprecated`.
+    #[must_use]
+    pub fn with_is_deprecated(mut self, is_deprecated: bool) -> Self {
+        self.is_deprecated = is_deprecated;
+        self
+    }
+    /// Sets `IsPasswordProtected`.
+    #[must_use]
+    pub fn with_is_password_protected(mut self, is_password_protected: bool) -> Self {
+        self.is_password_protected = is_password_protected;
+        self
+    }
+    /// Sets `CodeCoverage`.
+    #[must_use]
+    pub fn with_code_coverage(mut self, code_coverage: Package2VersionCodeCoverage) -> Self {
+        self.code_coverage = Some(code_coverage);
+        self
+    }
+    /// Sets `CodeCoveragePercentages`.
+    #[must_use]
+    pub fn with_code_coverage_percentages(
+        mut self,
+        code_coverage_percentages: Package2VersionCodeCoveragePercentages,
+    ) -> Self {
+        self.code_coverage_percentages = Some(code_coverage_percentages);
+        self
+    }
+    /// Sets `HasPassedCodeCoverageCheck`.
+    #[must_use]
+    pub fn with_has_passed_code_coverage_check(
+        mut self,
+        has_passed_code_coverage_check: bool,
+    ) -> Self {
+        self.has_passed_code_coverage_check = has_passed_code_coverage_check;
+        self
+    }
+    /// Sets `InstallKey`.
+    #[must_use]
+    pub fn with_install_key(mut self, install_key: impl Into<String>) -> Self {
+        self.install_key = install_key.into();
+        self
+    }
+    /// Sets `IsReleased`.
+    #[must_use]
+    pub fn with_is_released(mut self, is_released: bool) -> Self {
+        self.is_released = is_released;
+        self
+    }
+    /// Sets `ConvertedFromVersionId`.
+    #[must_use]
+    pub fn with_converted_from_version_id(
+        mut self,
+        converted_from_version_id: impl Into<String>,
+    ) -> Self {
+        self.converted_from_version_id = converted_from_version_id.into();
+        self
+    }
+    /// Sets `ReleaseVersion`.
+    #[must_use]
+    pub fn with_release_version(mut self, release_version: f64) -> Self {
+        self.release_version = release_version;
+        self
+    }
+    /// Sets `BuildDurationInSeconds`.
+    #[must_use]
+    pub fn with_build_duration_in_seconds(mut self, build_duration_in_seconds: f64) -> Self {
+        self.build_duration_in_seconds = build_duration_in_seconds;
+        self
+    }
+    /// Sets `HasMetadataRemoved`.
+    #[must_use]
+    pub fn with_has_metadata_removed(mut self, has_metadata_removed: bool) -> Self {
+        self.has_metadata_removed = has_metadata_removed;
+        self
+    }
+    /// Sets `Language`.
+    #[must_use]
+    pub fn with_language(mut self, language: impl Into<String>) -> Self {
+        self.language = language.into();
+        self
+    }
+    /// Sets `EndToEndBuildDurationInSeconds`.
+    #[must_use]
+    pub fn with_end_to_end_build_duration_in_seconds(
+        mut self,
+        end_to_end_build_duration_in_seconds: f64,
+    ) -> Self {
+        self.end_to_end_build_duration_in_seconds = Some(end_to_end_build_duration_in_seconds);
+        self
+    }
+    /// Sets `TotalNumberOfMetadataFiles`.
+    #[must_use]
+    pub fn with_total_number_of_metadata_files(
+        mut self,
+        total_number_of_metadata_files: f64,
+    ) -> Self {
+        self.total_number_of_metadata_files = total_number_of_metadata_files;
+        self
+    }
+    /// Sets `TotalSizeOfMetadataFiles`.
+    #[must_use]
+    pub fn with_total_size_of_metadata_files(mut self, total_size_of_metadata_files: f64) -> Self {
+        self.total_size_of_metadata_files = total_size_of_metadata_files;
+        self
+    }
+    /// Sets `DeveloperUsePkgZip`.
+    #[must_use]
+    pub fn with_developer_use_pkg_zip(mut self, developer_use_pkg_zip: impl Into<String>) -> Self {
+        self.developer_use_pkg_zip = Some(developer_use_pkg_zip.into());
+        self
+    }
+    /// Sets `HasVpi`.
+    #[must_use]
+    pub fn with_has_vpi(mut self, has_vpi: bool) -> Self {
+        self.has_vpi = Some(has_vpi);
+        self
+    }
 }
 /// The descriptor of [`Package2Version`].
 pub(crate) static PACKAGE_2_VERSION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -2234,6 +3233,25 @@ pub struct Package2VersionCodeCoverage {
     #[serde(rename = "apexCodeCoveragePercentage", default)]
     pub apex_code_coverage_percentage: f64,
 }
+#[cfg(feature = "builders")]
+impl Package2VersionCodeCoverage {
+    /// Returns a `Package2VersionCodeCoverage` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(apex_code_coverage_percentage: f64) -> Self {
+        Self {
+            apex_code_coverage_percentage,
+        }
+    }
+    /// Sets `apexCodeCoveragePercentage`.
+    #[must_use]
+    pub fn with_apex_code_coverage_percentage(
+        mut self,
+        apex_code_coverage_percentage: f64,
+    ) -> Self {
+        self.apex_code_coverage_percentage = apex_code_coverage_percentage;
+        self
+    }
+}
 /// The descriptor of [`Package2VersionCodeCoverage`].
 pub(crate) static PACKAGE_2_VERSION_CODE_COVERAGE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -2265,6 +3283,22 @@ impl crate::descriptor::Described for Package2VersionCodeCoverage {
 pub struct Package2VersionCodeCoveragePercentages {
     #[serde(rename = "codeCovPercentages", default)]
     pub code_cov_percentages: serde_json::Value,
+}
+#[cfg(feature = "builders")]
+impl Package2VersionCodeCoveragePercentages {
+    /// Returns a `Package2VersionCodeCoveragePercentages` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(code_cov_percentages: serde_json::Value) -> Self {
+        Self {
+            code_cov_percentages,
+        }
+    }
+    /// Sets `codeCovPercentages`.
+    #[must_use]
+    pub fn with_code_cov_percentages(mut self, code_cov_percentages: serde_json::Value) -> Self {
+        self.code_cov_percentages = code_cov_percentages;
+        self
+    }
 }
 /// The descriptor of [`Package2VersionCodeCoveragePercentages`].
 pub(crate) static PACKAGE_2_VERSION_CODE_COVERAGE_PERCENTAGES_DESCRIPTOR:
@@ -2335,6 +3369,129 @@ pub struct Package2VersionCreateRequest {
     pub version_info: String,
     #[serde(rename = "Language", default)]
     pub language: String,
+}
+#[cfg(feature = "builders")]
+impl Package2VersionCreateRequest {
+    /// Sets `Id`.
+    #[must_use]
+    pub fn with_id(mut self, id: impl Into<String>) -> Self {
+        self.id = id.into();
+        self
+    }
+    /// Sets `IsDeleted`.
+    #[must_use]
+    pub fn with_is_deleted(mut self, is_deleted: bool) -> Self {
+        self.is_deleted = is_deleted;
+        self
+    }
+    /// Sets `CreatedDate`.
+    #[must_use]
+    pub fn with_created_date(mut self, created_date: f64) -> Self {
+        self.created_date = created_date;
+        self
+    }
+    /// Sets `CreatedById`.
+    #[must_use]
+    pub fn with_created_by_id(mut self, created_by_id: impl Into<String>) -> Self {
+        self.created_by_id = created_by_id.into();
+        self
+    }
+    /// Sets `LastModifiedDate`.
+    #[must_use]
+    pub fn with_last_modified_date(mut self, last_modified_date: f64) -> Self {
+        self.last_modified_date = last_modified_date;
+        self
+    }
+    /// Sets `LastModifiedById`.
+    #[must_use]
+    pub fn with_last_modified_by_id(mut self, last_modified_by_id: impl Into<String>) -> Self {
+        self.last_modified_by_id = last_modified_by_id.into();
+        self
+    }
+    /// Sets `SystemModstamp`.
+    #[must_use]
+    pub fn with_system_modstamp(mut self, system_modstamp: f64) -> Self {
+        self.system_modstamp = system_modstamp;
+        self
+    }
+    /// Sets `Package2Id`.
+    #[must_use]
+    pub fn with_package_2_id(mut self, package_2_id: impl Into<String>) -> Self {
+        self.package_2_id = package_2_id.into();
+        self
+    }
+    /// Sets `Package2VersionId`.
+    #[must_use]
+    pub fn with_package_2_version_id(mut self, package_2_version_id: impl Into<String>) -> Self {
+        self.package_2_version_id = package_2_version_id.into();
+        self
+    }
+    /// Sets `Tag`.
+    #[must_use]
+    pub fn with_tag(mut self, tag: impl Into<String>) -> Self {
+        self.tag = tag.into();
+        self
+    }
+    /// Sets `Branch`.
+    #[must_use]
+    pub fn with_branch(mut self, branch: impl Into<String>) -> Self {
+        self.branch = branch.into();
+        self
+    }
+    /// Sets `Status`.
+    #[must_use]
+    pub fn with_status(mut self, status: serde_json::Value) -> Self {
+        self.status = status;
+        self
+    }
+    /// Sets `Instance`.
+    #[must_use]
+    pub fn with_instance(mut self, instance: impl Into<String>) -> Self {
+        self.instance = instance.into();
+        self
+    }
+    /// Sets `IsPasswordProtected`.
+    #[must_use]
+    pub fn with_is_password_protected(mut self, is_password_protected: bool) -> Self {
+        self.is_password_protected = is_password_protected;
+        self
+    }
+    /// Sets `InstallKey`.
+    #[must_use]
+    pub fn with_install_key(mut self, install_key: impl Into<String>) -> Self {
+        self.install_key = install_key.into();
+        self
+    }
+    /// Sets `CalculateCodeCoverage`.
+    #[must_use]
+    pub fn with_calculate_code_coverage(mut self, calculate_code_coverage: bool) -> Self {
+        self.calculate_code_coverage = calculate_code_coverage;
+        self
+    }
+    /// Sets `SkipValidation`.
+    #[must_use]
+    pub fn with_skip_validation(mut self, skip_validation: bool) -> Self {
+        self.skip_validation = skip_validation;
+        self
+    }
+    /// Sets `IsConversionRequest`.
+    #[must_use]
+    pub fn with_is_conversion_request(mut self, is_conversion_request: bool) -> Self {
+        self.is_conversion_request = is_conversion_request;
+        self
+    }
+    /// Sets `VersionInfo`.
+    #[must_use]
+    pub fn with_version_info(mut self, version_info: impl Into<String>) -> Self {
+        self.version_info = version_info.into();
+        self
+    }
+    /// Sets `Language`.
+    #[must_use]
+    pub fn with_language(mut self, language: impl Into<String>) -> Self {
+        self.language = language.into();
+        self
+    }
 }
 /// The descriptor of [`Package2VersionCreateRequest`].
 pub(crate) static PACKAGE_2_VERSION_CREATE_REQUEST_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -2599,6 +3756,63 @@ pub struct Package2VersionCreateRequestError {
     #[serde(rename = "Message", default)]
     pub message: String,
 }
+#[cfg(feature = "builders")]
+impl Package2VersionCreateRequestError {
+    /// Sets `Id`.
+    #[must_use]
+    pub fn with_id(mut self, id: impl Into<String>) -> Self {
+        self.id = id.into();
+        self
+    }
+    /// Sets `IsDeleted`.
+    #[must_use]
+    pub fn with_is_deleted(mut self, is_deleted: bool) -> Self {
+        self.is_deleted = is_deleted;
+        self
+    }
+    /// Sets `CreatedDate`.
+    #[must_use]
+    pub fn with_created_date(mut self, created_date: f64) -> Self {
+        self.created_date = created_date;
+        self
+    }
+    /// Sets `CreatedById`.
+    #[must_use]
+    pub fn with_created_by_id(mut self, created_by_id: impl Into<String>) -> Self {
+        self.created_by_id = created_by_id.into();
+        self
+    }
+    /// Sets `LastModifiedDate`.
+    #[must_use]
+    pub fn with_last_modified_date(mut self, last_modified_date: f64) -> Self {
+        self.last_modified_date = last_modified_date;
+        self
+    }
+    /// Sets `LastModifiedById`.
+    #[must_use]
+    pub fn with_last_modified_by_id(mut self, last_modified_by_id: impl Into<String>) -> Self {
+        self.last_modified_by_id = last_modified_by_id.into();
+        self
+    }
+    /// Sets `SystemModstamp`.
+    #[must_use]
+    pub fn with_system_modstamp(mut self, system_modstamp: f64) -> Self {
+        self.system_modstamp = system_modstamp;
+        self
+    }
+    /// Sets `ParentRequestId`.
+    #[must_use]
+    pub fn with_parent_request_id(mut self, parent_request_id: impl Into<String>) -> Self {
+        self.parent_request_id = parent_request_id.into();
+        self
+    }
+    /// Sets `Message`.
+    #[must_use]
+    pub fn with_message(mut self, message: impl Into<String>) -> Self {
+        self.message = message.into();
+        self
+    }
+}
 /// The descriptor of [`Package2VersionCreateRequestError`].
 pub(crate) static PACKAGE_2_VERSION_CREATE_REQUEST_ERROR_DESCRIPTOR:
     crate::descriptor::TypeDescriptor = crate::descriptor::TypeDescriptor {
@@ -2711,6 +3925,32 @@ pub struct PackageAncestryNodeData {
     #[serde(rename = "children", default)]
     pub children: Vec<PackageAncestryNodeData>,
 }
+#[cfg(feature = "builders")]
+impl PackageAncestryNodeData {
+    /// Returns a `PackageAncestryNodeData` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(data: serde_json::Value) -> Self {
+        Self {
+            data,
+            children: Vec::new(),
+        }
+    }
+    /// Sets `data`.
+    #[must_use]
+    pub fn with_data(mut self, data: serde_json::Value) -> Self {
+        self.data = data;
+        self
+    }
+    /// Adds to `children`.
+    #[must_use]
+    pub fn with_children(
+        mut self,
+        children: impl IntoIterator<Item = PackageAncestryNodeData>,
+    ) -> Self {
+        self.children.extend(children);
+        self
+    }
+}
 /// The descriptor of [`PackageAncestryNodeData`].
 pub(crate) static PACKAGE_ANCESTRY_NODE_DATA_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -2763,6 +4003,36 @@ pub struct PackageAncestryOptions {
     pub project: Option<serde_json::Value>,
     #[serde(rename = "connection", default)]
     pub connection: serde_json::Value,
+}
+#[cfg(feature = "builders")]
+impl PackageAncestryOptions {
+    /// Returns a `PackageAncestryOptions` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(package_id: impl Into<String>, connection: serde_json::Value) -> Self {
+        Self {
+            package_id: package_id.into(),
+            project: None,
+            connection,
+        }
+    }
+    /// Sets `packageId`.
+    #[must_use]
+    pub fn with_package_id(mut self, package_id: impl Into<String>) -> Self {
+        self.package_id = package_id.into();
+        self
+    }
+    /// Sets `project`.
+    #[must_use]
+    pub fn with_project(mut self, project: serde_json::Value) -> Self {
+        self.project = Some(project);
+        self
+    }
+    /// Sets `connection`.
+    #[must_use]
+    pub fn with_connection(mut self, connection: serde_json::Value) -> Self {
+        self.connection = connection;
+        self
+    }
 }
 /// The descriptor of [`PackageAncestryOptions`].
 pub(crate) static PACKAGE_ANCESTRY_OPTIONS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -2849,6 +4119,95 @@ pub struct PackageBundleVersionCreateRequestResult {
         skip_serializing_if = "Option::is_none"
     )]
     pub validation_error: Option<String>,
+}
+#[cfg(feature = "builders")]
+impl PackageBundleVersionCreateRequestResult {
+    /// Sets `PackageBundleId`.
+    #[must_use]
+    pub fn with_package_bundle_id(mut self, package_bundle_id: impl Into<String>) -> Self {
+        self.package_bundle_id = package_bundle_id.into();
+        self
+    }
+    /// Sets `VersionName`.
+    #[must_use]
+    pub fn with_version_name(mut self, version_name: impl Into<String>) -> Self {
+        self.version_name = version_name.into();
+        self
+    }
+    /// Sets `MajorVersion`.
+    #[must_use]
+    pub fn with_major_version(mut self, major_version: impl Into<String>) -> Self {
+        self.major_version = major_version.into();
+        self
+    }
+    /// Sets `MinorVersion`.
+    #[must_use]
+    pub fn with_minor_version(mut self, minor_version: impl Into<String>) -> Self {
+        self.minor_version = minor_version.into();
+        self
+    }
+    /// Sets `BundleVersionComponents`.
+    #[must_use]
+    pub fn with_bundle_version_components(
+        mut self,
+        bundle_version_components: impl Into<String>,
+    ) -> Self {
+        self.bundle_version_components = bundle_version_components.into();
+        self
+    }
+    /// Sets `Ancestor`.
+    #[must_use]
+    pub fn with_ancestor(mut self, ancestor: impl Into<String>) -> Self {
+        self.ancestor = Some(ancestor.into());
+        self
+    }
+    /// Sets `Id`.
+    #[must_use]
+    pub fn with_id(mut self, id: impl Into<String>) -> Self {
+        self.id = id.into();
+        self
+    }
+    /// Sets `PackageBundleVersionId`.
+    #[must_use]
+    pub fn with_package_bundle_version_id(
+        mut self,
+        package_bundle_version_id: impl Into<String>,
+    ) -> Self {
+        self.package_bundle_version_id = package_bundle_version_id.into();
+        self
+    }
+    /// Sets `RequestStatus`.
+    #[must_use]
+    pub fn with_request_status(mut self, request_status: serde_json::Value) -> Self {
+        self.request_status = request_status;
+        self
+    }
+    /// Sets `CreatedDate`.
+    #[must_use]
+    pub fn with_created_date(mut self, created_date: impl Into<String>) -> Self {
+        self.created_date = created_date.into();
+        self
+    }
+    /// Sets `CreatedById`.
+    #[must_use]
+    pub fn with_created_by_id(mut self, created_by_id: impl Into<String>) -> Self {
+        self.created_by_id = created_by_id.into();
+        self
+    }
+    /// Adds to `Error`.
+    #[must_use]
+    pub fn with_error(mut self, error: impl IntoIterator<Item = impl Into<String>>) -> Self {
+        self.error
+            .get_or_insert_with(Vec::new)
+            .extend(error.into_iter().map(Into::into));
+        self
+    }
+    /// Sets `ValidationError`.
+    #[must_use]
+    pub fn with_validation_error(mut self, validation_error: impl Into<String>) -> Self {
+        self.validation_error = Some(validation_error.into());
+        self
+    }
 }
 /// The descriptor of [`PackageBundleVersionCreateRequestResult`].
 pub(crate) static PACKAGE_BUNDLE_VERSION_CREATE_REQUEST_RESULT_DESCRIPTOR:
@@ -3009,6 +4368,73 @@ pub struct PackageCreateOptions {
     pub error_notification_username: String,
     #[serde(rename = "path", default)]
     pub path: String,
+}
+#[cfg(feature = "builders")]
+impl PackageCreateOptions {
+    /// Returns a `PackageCreateOptions` with the given fields set, each required `bool` `false` and every other field absent.
+    #[must_use]
+    pub fn new(
+        name: impl Into<String>,
+        description: impl Into<String>,
+        package_type: PackageType,
+        error_notification_username: impl Into<String>,
+        path: impl Into<String>,
+    ) -> Self {
+        Self {
+            name: name.into(),
+            description: description.into(),
+            no_namespace: false,
+            org_dependent: false,
+            package_type,
+            error_notification_username: error_notification_username.into(),
+            path: path.into(),
+        }
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = description.into();
+        self
+    }
+    /// Sets `noNamespace`.
+    #[must_use]
+    pub fn with_no_namespace(mut self, no_namespace: bool) -> Self {
+        self.no_namespace = no_namespace;
+        self
+    }
+    /// Sets `orgDependent`.
+    #[must_use]
+    pub fn with_org_dependent(mut self, org_dependent: bool) -> Self {
+        self.org_dependent = org_dependent;
+        self
+    }
+    /// Sets `packageType`.
+    #[must_use]
+    pub fn with_package_type(mut self, package_type: PackageType) -> Self {
+        self.package_type = package_type;
+        self
+    }
+    /// Sets `errorNotificationUsername`.
+    #[must_use]
+    pub fn with_error_notification_username(
+        mut self,
+        error_notification_username: impl Into<String>,
+    ) -> Self {
+        self.error_notification_username = error_notification_username.into();
+        self
+    }
+    /// Sets `path`.
+    #[must_use]
+    pub fn with_path(mut self, path: impl Into<String>) -> Self {
+        self.path = path.into();
+        self
+    }
 }
 /// The descriptor of [`PackageCreateOptions`].
 pub(crate) static PACKAGE_CREATE_OPTIONS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -3237,6 +4663,96 @@ pub struct PackageInstallCreateRequest {
         skip_serializing_if = "Option::is_none"
     )]
     pub skip_handlers: Option<String>,
+}
+#[cfg(feature = "builders")]
+impl PackageInstallCreateRequest {
+    /// Returns a `PackageInstallCreateRequest` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(subscriber_package_version_key: impl Into<String>) -> Self {
+        Self {
+            subscriber_package_version_key: subscriber_package_version_key.into(),
+            name_conflict_resolution: None,
+            security_type: None,
+            package_install_source: None,
+            password: None,
+            enable_rss: None,
+            upgrade_type: None,
+            apex_compile_type: None,
+            skip_handlers: None,
+        }
+    }
+    /// Sets `SubscriberPackageVersionKey`.
+    #[must_use]
+    pub fn with_subscriber_package_version_key(
+        mut self,
+        subscriber_package_version_key: impl Into<String>,
+    ) -> Self {
+        self.subscriber_package_version_key = subscriber_package_version_key.into();
+        self
+    }
+    /// Sets `NameConflictResolution`.
+    #[must_use]
+    pub fn with_name_conflict_resolution(
+        mut self,
+        name_conflict_resolution: PackageInstallCreateRequestNameConflictResolution,
+    ) -> Self {
+        self.name_conflict_resolution = Some(name_conflict_resolution);
+        self
+    }
+    /// Sets `SecurityType`.
+    #[must_use]
+    pub fn with_security_type(
+        mut self,
+        security_type: PackageInstallCreateRequestSecurityType,
+    ) -> Self {
+        self.security_type = Some(security_type);
+        self
+    }
+    /// Sets `PackageInstallSource`.
+    #[must_use]
+    pub fn with_package_install_source(
+        mut self,
+        package_install_source: impl Into<String>,
+    ) -> Self {
+        self.package_install_source = Some(package_install_source.into());
+        self
+    }
+    /// Sets `Password`.
+    #[must_use]
+    pub fn with_password(mut self, password: impl Into<String>) -> Self {
+        self.password = Some(password.into());
+        self
+    }
+    /// Sets `EnableRss`.
+    #[must_use]
+    pub fn with_enable_rss(mut self, enable_rss: bool) -> Self {
+        self.enable_rss = Some(enable_rss);
+        self
+    }
+    /// Sets `UpgradeType`.
+    #[must_use]
+    pub fn with_upgrade_type(
+        mut self,
+        upgrade_type: PackageInstallCreateRequestUpgradeType,
+    ) -> Self {
+        self.upgrade_type = Some(upgrade_type);
+        self
+    }
+    /// Sets `ApexCompileType`.
+    #[must_use]
+    pub fn with_apex_compile_type(
+        mut self,
+        apex_compile_type: PackageInstallCreateRequestApexCompileType,
+    ) -> Self {
+        self.apex_compile_type = Some(apex_compile_type);
+        self
+    }
+    /// Sets `SkipHandlers`.
+    #[must_use]
+    pub fn with_skip_handlers(mut self, skip_handlers: impl Into<String>) -> Self {
+        self.skip_handlers = Some(skip_handlers.into());
+        self
+    }
 }
 /// The descriptor of [`PackageInstallCreateRequest`].
 pub(crate) static PACKAGE_INSTALL_CREATE_REQUEST_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -3651,6 +5167,38 @@ pub struct PackageInstallOptions {
         skip_serializing_if = "Option::is_none"
     )]
     pub polling_timeout: Option<serde_json::Value>,
+}
+#[cfg(feature = "builders")]
+impl PackageInstallOptions {
+    /// Returns a `PackageInstallOptions` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `publishFrequency`.
+    #[must_use]
+    pub fn with_publish_frequency(mut self, publish_frequency: serde_json::Value) -> Self {
+        self.publish_frequency = Some(publish_frequency);
+        self
+    }
+    /// Sets `publishTimeout`.
+    #[must_use]
+    pub fn with_publish_timeout(mut self, publish_timeout: serde_json::Value) -> Self {
+        self.publish_timeout = Some(publish_timeout);
+        self
+    }
+    /// Sets `pollingFrequency`.
+    #[must_use]
+    pub fn with_polling_frequency(mut self, polling_frequency: serde_json::Value) -> Self {
+        self.polling_frequency = Some(polling_frequency);
+        self
+    }
+    /// Sets `pollingTimeout`.
+    #[must_use]
+    pub fn with_polling_timeout(mut self, polling_timeout: serde_json::Value) -> Self {
+        self.polling_timeout = Some(polling_timeout);
+        self
+    }
 }
 /// The descriptor of [`PackageInstallOptions`].
 pub(crate) static PACKAGE_INSTALL_OPTIONS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -4553,6 +6101,36 @@ pub struct PackageOptions {
     #[serde(rename = "packageAliasOrId", default)]
     pub package_alias_or_id: String,
 }
+#[cfg(feature = "builders")]
+impl PackageOptions {
+    /// Returns a `PackageOptions` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(connection: serde_json::Value, package_alias_or_id: impl Into<String>) -> Self {
+        Self {
+            connection,
+            project: None,
+            package_alias_or_id: package_alias_or_id.into(),
+        }
+    }
+    /// Sets `connection`.
+    #[must_use]
+    pub fn with_connection(mut self, connection: serde_json::Value) -> Self {
+        self.connection = connection;
+        self
+    }
+    /// Sets `project`.
+    #[must_use]
+    pub fn with_project(mut self, project: serde_json::Value) -> Self {
+        self.project = Some(project);
+        self
+    }
+    /// Sets `packageAliasOrId`.
+    #[must_use]
+    pub fn with_package_alias_or_id(mut self, package_alias_or_id: impl Into<String>) -> Self {
+        self.package_alias_or_id = package_alias_or_id.into();
+        self
+    }
+}
 /// The descriptor of [`PackageOptions`].
 pub(crate) static PACKAGE_OPTIONS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -4610,6 +6188,25 @@ pub struct PackagePushRequestAbortQueryOptions {
     #[serde(rename = "packagePushRequestId", default)]
     pub package_push_request_id: String,
 }
+#[cfg(feature = "builders")]
+impl PackagePushRequestAbortQueryOptions {
+    /// Returns a `PackagePushRequestAbortQueryOptions` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(package_push_request_id: impl Into<String>) -> Self {
+        Self {
+            package_push_request_id: package_push_request_id.into(),
+        }
+    }
+    /// Sets `packagePushRequestId`.
+    #[must_use]
+    pub fn with_package_push_request_id(
+        mut self,
+        package_push_request_id: impl Into<String>,
+    ) -> Self {
+        self.package_push_request_id = package_push_request_id.into();
+        self
+    }
+}
 /// The descriptor of [`PackagePushRequestAbortQueryOptions`].
 pub(crate) static PACKAGE_PUSH_REQUEST_ABORT_QUERY_OPTIONS_DESCRIPTOR:
     crate::descriptor::TypeDescriptor = crate::descriptor::TypeDescriptor {
@@ -4645,6 +6242,20 @@ impl crate::traits::JsonSerializable for PackagePushRequestAbortQueryOptions {}
 pub struct PackagePushRequestJobCountByStatusResult {
     #[serde(rename = "expr0", default)]
     pub expr_0: f64,
+}
+#[cfg(feature = "builders")]
+impl PackagePushRequestJobCountByStatusResult {
+    /// Returns a `PackagePushRequestJobCountByStatusResult` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(expr_0: f64) -> Self {
+        Self { expr_0 }
+    }
+    /// Sets `expr0`.
+    #[must_use]
+    pub fn with_expr_0(mut self, expr_0: f64) -> Self {
+        self.expr_0 = expr_0;
+        self
+    }
 }
 /// The descriptor of [`PackagePushRequestJobCountByStatusResult`].
 pub(crate) static PACKAGE_PUSH_REQUEST_JOB_COUNT_BY_STATUS_RESULT_DESCRIPTOR:
@@ -4702,6 +6313,43 @@ pub struct PackagePushRequestListQueryOptions {
         skip_serializing_if = "Option::is_none"
     )]
     pub is_migration: Option<bool>,
+}
+#[cfg(feature = "builders")]
+impl PackagePushRequestListQueryOptions {
+    /// Returns a `PackagePushRequestListQueryOptions` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(package_id: impl Into<String>) -> Self {
+        Self {
+            package_id: package_id.into(),
+            scheduled_last_days: None,
+            status: None,
+            is_migration: None,
+        }
+    }
+    /// Sets `packageId`.
+    #[must_use]
+    pub fn with_package_id(mut self, package_id: impl Into<String>) -> Self {
+        self.package_id = package_id.into();
+        self
+    }
+    /// Sets `scheduledLastDays`.
+    #[must_use]
+    pub fn with_scheduled_last_days(mut self, scheduled_last_days: f64) -> Self {
+        self.scheduled_last_days = Some(scheduled_last_days);
+        self
+    }
+    /// Sets `status`.
+    #[must_use]
+    pub fn with_status(mut self, status: PackagePushRequestListQueryOptionsStatus) -> Self {
+        self.status = Some(status);
+        self
+    }
+    /// Sets `isMigration`.
+    #[must_use]
+    pub fn with_is_migration(mut self, is_migration: bool) -> Self {
+        self.is_migration = Some(is_migration);
+        self
+    }
 }
 /// The descriptor of [`PackagePushRequestListQueryOptions`].
 pub(crate) static PACKAGE_PUSH_REQUEST_LIST_QUERY_OPTIONS_DESCRIPTOR:
@@ -4870,6 +6518,72 @@ pub struct PackagePushRequestListResult {
     #[serde(rename = "OrgsUpgradeFailed", default)]
     pub orgs_upgrade_failed: f64,
 }
+#[cfg(feature = "builders")]
+impl PackagePushRequestListResult {
+    /// Sets `Id`.
+    #[must_use]
+    pub fn with_id(mut self, id: impl Into<String>) -> Self {
+        self.id = id.into();
+        self
+    }
+    /// Sets `PackageVersionId`.
+    #[must_use]
+    pub fn with_package_version_id(mut self, package_version_id: impl Into<String>) -> Self {
+        self.package_version_id = package_version_id.into();
+        self
+    }
+    /// Sets `PackageVersion`.
+    #[must_use]
+    pub fn with_package_version(
+        mut self,
+        package_version: PackagePushRequestListResultPackageVersion,
+    ) -> Self {
+        self.package_version = package_version;
+        self
+    }
+    /// Sets `Status`.
+    #[must_use]
+    pub fn with_status(mut self, status: impl Into<String>) -> Self {
+        self.status = status.into();
+        self
+    }
+    /// Sets `ScheduledStartTime`.
+    #[must_use]
+    pub fn with_scheduled_start_time(mut self, scheduled_start_time: impl Into<String>) -> Self {
+        self.scheduled_start_time = scheduled_start_time.into();
+        self
+    }
+    /// Sets `StartTime`.
+    #[must_use]
+    pub fn with_start_time(mut self, start_time: impl Into<String>) -> Self {
+        self.start_time = start_time.into();
+        self
+    }
+    /// Sets `EndTime`.
+    #[must_use]
+    pub fn with_end_time(mut self, end_time: impl Into<String>) -> Self {
+        self.end_time = end_time.into();
+        self
+    }
+    /// Sets `OrgsScheduled`.
+    #[must_use]
+    pub fn with_orgs_scheduled(mut self, orgs_scheduled: f64) -> Self {
+        self.orgs_scheduled = orgs_scheduled;
+        self
+    }
+    /// Sets `OrgsUpgradeSucceeded`.
+    #[must_use]
+    pub fn with_orgs_upgrade_succeeded(mut self, orgs_upgrade_succeeded: f64) -> Self {
+        self.orgs_upgrade_succeeded = orgs_upgrade_succeeded;
+        self
+    }
+    /// Sets `OrgsUpgradeFailed`.
+    #[must_use]
+    pub fn with_orgs_upgrade_failed(mut self, orgs_upgrade_failed: f64) -> Self {
+        self.orgs_upgrade_failed = orgs_upgrade_failed;
+        self
+    }
+}
 /// The descriptor of [`PackagePushRequestListResult`].
 pub(crate) static PACKAGE_PUSH_REQUEST_LIST_RESULT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -5013,6 +6727,40 @@ pub struct PackagePushRequestListResultPackageVersion {
     #[serde(rename = "MinorVersion", default)]
     pub minor_version: String,
 }
+#[cfg(feature = "builders")]
+impl PackagePushRequestListResultPackageVersion {
+    /// Returns a `PackagePushRequestListResultPackageVersion` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        name: impl Into<String>,
+        major_version: impl Into<String>,
+        minor_version: impl Into<String>,
+    ) -> Self {
+        Self {
+            name: name.into(),
+            major_version: major_version.into(),
+            minor_version: minor_version.into(),
+        }
+    }
+    /// Sets `Name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+    /// Sets `MajorVersion`.
+    #[must_use]
+    pub fn with_major_version(mut self, major_version: impl Into<String>) -> Self {
+        self.major_version = major_version.into();
+        self
+    }
+    /// Sets `MinorVersion`.
+    #[must_use]
+    pub fn with_minor_version(mut self, minor_version: impl Into<String>) -> Self {
+        self.minor_version = minor_version.into();
+        self
+    }
+}
 /// The descriptor of [`PackagePushRequestListResultPackageVersion`].
 pub(crate) static PACKAGE_PUSH_REQUEST_LIST_RESULT_PACKAGE_VERSION_DESCRIPTOR:
     crate::descriptor::TypeDescriptor = crate::descriptor::TypeDescriptor {
@@ -5074,6 +6822,64 @@ pub struct PackagePushRequestReportJobFailuresResult {
     pub error_type: String,
     #[serde(rename = "PackagePushJobId", default)]
     pub package_push_job_id: String,
+}
+#[cfg(feature = "builders")]
+impl PackagePushRequestReportJobFailuresResult {
+    /// Returns a `PackagePushRequestReportJobFailuresResult` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        error_message: impl Into<String>,
+        error_details: impl Into<String>,
+        error_title: impl Into<String>,
+        error_severity: impl Into<String>,
+        error_type: impl Into<String>,
+        package_push_job_id: impl Into<String>,
+    ) -> Self {
+        Self {
+            error_message: error_message.into(),
+            error_details: error_details.into(),
+            error_title: error_title.into(),
+            error_severity: error_severity.into(),
+            error_type: error_type.into(),
+            package_push_job_id: package_push_job_id.into(),
+        }
+    }
+    /// Sets `ErrorMessage`.
+    #[must_use]
+    pub fn with_error_message(mut self, error_message: impl Into<String>) -> Self {
+        self.error_message = error_message.into();
+        self
+    }
+    /// Sets `ErrorDetails`.
+    #[must_use]
+    pub fn with_error_details(mut self, error_details: impl Into<String>) -> Self {
+        self.error_details = error_details.into();
+        self
+    }
+    /// Sets `ErrorTitle`.
+    #[must_use]
+    pub fn with_error_title(mut self, error_title: impl Into<String>) -> Self {
+        self.error_title = error_title.into();
+        self
+    }
+    /// Sets `ErrorSeverity`.
+    #[must_use]
+    pub fn with_error_severity(mut self, error_severity: impl Into<String>) -> Self {
+        self.error_severity = error_severity.into();
+        self
+    }
+    /// Sets `ErrorType`.
+    #[must_use]
+    pub fn with_error_type(mut self, error_type: impl Into<String>) -> Self {
+        self.error_type = error_type.into();
+        self
+    }
+    /// Sets `PackagePushJobId`.
+    #[must_use]
+    pub fn with_package_push_job_id(mut self, package_push_job_id: impl Into<String>) -> Self {
+        self.package_push_job_id = package_push_job_id.into();
+        self
+    }
 }
 /// The descriptor of [`PackagePushRequestReportJobFailuresResult`].
 pub(crate) static PACKAGE_PUSH_REQUEST_REPORT_JOB_FAILURES_RESULT_DESCRIPTOR:
@@ -5158,6 +6964,25 @@ pub struct PackagePushRequestReportQueryOptions {
     #[serde(rename = "packagePushRequestId", default)]
     pub package_push_request_id: String,
 }
+#[cfg(feature = "builders")]
+impl PackagePushRequestReportQueryOptions {
+    /// Returns a `PackagePushRequestReportQueryOptions` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(package_push_request_id: impl Into<String>) -> Self {
+        Self {
+            package_push_request_id: package_push_request_id.into(),
+        }
+    }
+    /// Sets `packagePushRequestId`.
+    #[must_use]
+    pub fn with_package_push_request_id(
+        mut self,
+        package_push_request_id: impl Into<String>,
+    ) -> Self {
+        self.package_push_request_id = package_push_request_id.into();
+        self
+    }
+}
 /// The descriptor of [`PackagePushRequestReportQueryOptions`].
 pub(crate) static PACKAGE_PUSH_REQUEST_REPORT_QUERY_OPTIONS_DESCRIPTOR:
     crate::descriptor::TypeDescriptor = crate::descriptor::TypeDescriptor {
@@ -5216,6 +7041,79 @@ pub struct PackagePushRequestReportResult {
         skip_serializing_if = "Option::is_none"
     )]
     pub duration_seconds: Option<f64>,
+}
+#[cfg(feature = "builders")]
+impl PackagePushRequestReportResult {
+    /// Returns a `PackagePushRequestReportResult` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        package_version: PackagePushRequestReportResultPackageVersion,
+        id: impl Into<String>,
+        package_version_id: impl Into<String>,
+        status: impl Into<String>,
+    ) -> Self {
+        Self {
+            package_version,
+            id: id.into(),
+            package_version_id: package_version_id.into(),
+            status: status.into(),
+            scheduled_start_time: None,
+            start_time: None,
+            end_time: None,
+            duration_seconds: None,
+        }
+    }
+    /// Sets `PackageVersion`.
+    #[must_use]
+    pub fn with_package_version(
+        mut self,
+        package_version: PackagePushRequestReportResultPackageVersion,
+    ) -> Self {
+        self.package_version = package_version;
+        self
+    }
+    /// Sets `Id`.
+    #[must_use]
+    pub fn with_id(mut self, id: impl Into<String>) -> Self {
+        self.id = id.into();
+        self
+    }
+    /// Sets `PackageVersionId`.
+    #[must_use]
+    pub fn with_package_version_id(mut self, package_version_id: impl Into<String>) -> Self {
+        self.package_version_id = package_version_id.into();
+        self
+    }
+    /// Sets `Status`.
+    #[must_use]
+    pub fn with_status(mut self, status: impl Into<String>) -> Self {
+        self.status = status.into();
+        self
+    }
+    /// Sets `ScheduledStartTime`.
+    #[must_use]
+    pub fn with_scheduled_start_time(mut self, scheduled_start_time: impl Into<String>) -> Self {
+        self.scheduled_start_time = Some(scheduled_start_time.into());
+        self
+    }
+    /// Sets `StartTime`.
+    #[must_use]
+    pub fn with_start_time(mut self, start_time: impl Into<String>) -> Self {
+        self.start_time = Some(start_time.into());
+        self
+    }
+    /// Sets `EndTime`.
+    #[must_use]
+    pub fn with_end_time(mut self, end_time: impl Into<String>) -> Self {
+        self.end_time = Some(end_time.into());
+        self
+    }
+    /// Sets `DurationSeconds`.
+    #[must_use]
+    pub fn with_duration_seconds(mut self, duration_seconds: f64) -> Self {
+        self.duration_seconds = Some(duration_seconds);
+        self
+    }
 }
 /// The descriptor of [`PackagePushRequestReportResult`].
 pub(crate) static PACKAGE_PUSH_REQUEST_REPORT_RESULT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -5342,6 +7240,59 @@ pub struct PackagePushRequestReportResultPackageVersion {
     #[serde(rename = "MinorVersion", default)]
     pub minor_version: String,
 }
+#[cfg(feature = "builders")]
+impl PackagePushRequestReportResultPackageVersion {
+    /// Returns a `PackagePushRequestReportResultPackageVersion` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        metadata_package: PackagePushRequestReportResultPackageVersionMetadataPackage,
+        metadata_package_id: impl Into<String>,
+        name: impl Into<String>,
+        major_version: impl Into<String>,
+        minor_version: impl Into<String>,
+    ) -> Self {
+        Self {
+            metadata_package,
+            metadata_package_id: metadata_package_id.into(),
+            name: name.into(),
+            major_version: major_version.into(),
+            minor_version: minor_version.into(),
+        }
+    }
+    /// Sets `MetadataPackage`.
+    #[must_use]
+    pub fn with_metadata_package(
+        mut self,
+        metadata_package: PackagePushRequestReportResultPackageVersionMetadataPackage,
+    ) -> Self {
+        self.metadata_package = metadata_package;
+        self
+    }
+    /// Sets `MetadataPackageId`.
+    #[must_use]
+    pub fn with_metadata_package_id(mut self, metadata_package_id: impl Into<String>) -> Self {
+        self.metadata_package_id = metadata_package_id.into();
+        self
+    }
+    /// Sets `Name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+    /// Sets `MajorVersion`.
+    #[must_use]
+    pub fn with_major_version(mut self, major_version: impl Into<String>) -> Self {
+        self.major_version = major_version.into();
+        self
+    }
+    /// Sets `MinorVersion`.
+    #[must_use]
+    pub fn with_minor_version(mut self, minor_version: impl Into<String>) -> Self {
+        self.minor_version = minor_version.into();
+        self
+    }
+}
 /// The descriptor of [`PackagePushRequestReportResultPackageVersion`].
 pub(crate) static PACKAGE_PUSH_REQUEST_REPORT_RESULT_PACKAGE_VERSION_DESCRIPTOR:
     crate::descriptor::TypeDescriptor = crate::descriptor::TypeDescriptor {
@@ -5416,6 +7367,29 @@ pub struct PackagePushRequestReportResultPackageVersionMetadataPackage {
     #[serde(rename = "NamespacePrefix", default)]
     pub namespace_prefix: String,
 }
+#[cfg(feature = "builders")]
+impl PackagePushRequestReportResultPackageVersionMetadataPackage {
+    /// Returns a `PackagePushRequestReportResultPackageVersionMetadataPackage` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(name: impl Into<String>, namespace_prefix: impl Into<String>) -> Self {
+        Self {
+            name: name.into(),
+            namespace_prefix: namespace_prefix.into(),
+        }
+    }
+    /// Sets `Name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+    /// Sets `NamespacePrefix`.
+    #[must_use]
+    pub fn with_namespace_prefix(mut self, namespace_prefix: impl Into<String>) -> Self {
+        self.namespace_prefix = namespace_prefix.into();
+        self
+    }
+}
 /// The descriptor of [`PackagePushRequestReportResultPackageVersionMetadataPackage`].
 pub(crate) static PACKAGE_PUSH_REQUEST_REPORT_RESULT_PACKAGE_VERSION_METADATA_PACKAGE_DESCRIPTOR:
     crate::descriptor::TypeDescriptor = crate::descriptor::TypeDescriptor {
@@ -5466,6 +7440,36 @@ pub struct PackagePushScheduleQueryOptions {
     pub scheduled_start_time: Option<String>,
     #[serde(rename = "orgList", default)]
     pub org_list: String,
+}
+#[cfg(feature = "builders")]
+impl PackagePushScheduleQueryOptions {
+    /// Returns a `PackagePushScheduleQueryOptions` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(package_version_id: impl Into<String>, org_list: impl Into<String>) -> Self {
+        Self {
+            package_version_id: package_version_id.into(),
+            scheduled_start_time: None,
+            org_list: org_list.into(),
+        }
+    }
+    /// Sets `packageVersionId`.
+    #[must_use]
+    pub fn with_package_version_id(mut self, package_version_id: impl Into<String>) -> Self {
+        self.package_version_id = package_version_id.into();
+        self
+    }
+    /// Sets `scheduledStartTime`.
+    #[must_use]
+    pub fn with_scheduled_start_time(mut self, scheduled_start_time: impl Into<String>) -> Self {
+        self.scheduled_start_time = Some(scheduled_start_time.into());
+        self
+    }
+    /// Sets `orgList`.
+    #[must_use]
+    pub fn with_org_list(mut self, org_list: impl Into<String>) -> Self {
+        self.org_list = org_list.into();
+        self
+    }
 }
 /// The descriptor of [`PackagePushScheduleQueryOptions`].
 pub(crate) static PACKAGE_PUSH_SCHEDULE_QUERY_OPTIONS_DESCRIPTOR:
@@ -5530,6 +7534,36 @@ pub struct PackagePushScheduleResult {
     pub scheduled_start_time: Option<String>,
     #[serde(rename = "Status", default)]
     pub status: String,
+}
+#[cfg(feature = "builders")]
+impl PackagePushScheduleResult {
+    /// Returns a `PackagePushScheduleResult` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(push_request_id: impl Into<String>, status: impl Into<String>) -> Self {
+        Self {
+            push_request_id: push_request_id.into(),
+            scheduled_start_time: None,
+            status: status.into(),
+        }
+    }
+    /// Sets `PushRequestId`.
+    #[must_use]
+    pub fn with_push_request_id(mut self, push_request_id: impl Into<String>) -> Self {
+        self.push_request_id = push_request_id.into();
+        self
+    }
+    /// Sets `ScheduledStartTime`.
+    #[must_use]
+    pub fn with_scheduled_start_time(mut self, scheduled_start_time: impl Into<String>) -> Self {
+        self.scheduled_start_time = Some(scheduled_start_time.into());
+        self
+    }
+    /// Sets `Status`.
+    #[must_use]
+    pub fn with_status(mut self, status: impl Into<String>) -> Self {
+        self.status = status.into();
+        self
+    }
 }
 /// The descriptor of [`PackagePushScheduleResult`].
 pub(crate) static PACKAGE_PUSH_SCHEDULE_RESULT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -5656,6 +7690,29 @@ pub struct PackageTypeMembers {
     #[serde(rename = "name", default)]
     pub name: String,
 }
+#[cfg(feature = "builders")]
+impl PackageTypeMembers {
+    /// Returns a `PackageTypeMembers` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(name: impl Into<String>) -> Self {
+        Self {
+            members: Vec::new(),
+            name: name.into(),
+        }
+    }
+    /// Adds to `members`.
+    #[must_use]
+    pub fn with_members(mut self, members: impl IntoIterator<Item = impl Into<String>>) -> Self {
+        self.members.extend(members.into_iter().map(Into::into));
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+}
 /// The descriptor of [`PackageTypeMembers`].
 pub(crate) static PACKAGE_TYPE_MEMBERS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -5732,6 +7789,63 @@ pub struct PackageUpdateOptions {
         skip_serializing_if = "Option::is_none"
     )]
     pub recommended_version_id: Option<String>,
+}
+#[cfg(feature = "builders")]
+impl PackageUpdateOptions {
+    /// Returns a `PackageUpdateOptions` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(id: impl Into<String>) -> Self {
+        Self {
+            id: id.into(),
+            name: None,
+            description: None,
+            package_error_username: None,
+            app_analytics_enabled: None,
+            recommended_version_id: None,
+        }
+    }
+    /// Sets `Id`.
+    #[must_use]
+    pub fn with_id(mut self, id: impl Into<String>) -> Self {
+        self.id = id.into();
+        self
+    }
+    /// Sets `Name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = Some(name.into());
+        self
+    }
+    /// Sets `Description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `PackageErrorUsername`.
+    #[must_use]
+    pub fn with_package_error_username(
+        mut self,
+        package_error_username: impl Into<String>,
+    ) -> Self {
+        self.package_error_username = Some(package_error_username.into());
+        self
+    }
+    /// Sets `AppAnalyticsEnabled`.
+    #[must_use]
+    pub fn with_app_analytics_enabled(mut self, app_analytics_enabled: bool) -> Self {
+        self.app_analytics_enabled = Some(app_analytics_enabled);
+        self
+    }
+    /// Sets `RecommendedVersionId`.
+    #[must_use]
+    pub fn with_recommended_version_id(
+        mut self,
+        recommended_version_id: impl Into<String>,
+    ) -> Self {
+        self.recommended_version_id = Some(recommended_version_id.into());
+        self
+    }
 }
 /// The descriptor of [`PackageUpdateOptions`].
 pub(crate) static PACKAGE_UPDATE_OPTIONS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -5863,6 +7977,126 @@ pub struct PackageUploadRequest {
     pub status: String,
     #[serde(rename = "Errors", default)]
     pub errors: serde_json::Value,
+}
+#[cfg(feature = "builders")]
+impl PackageUploadRequest {
+    /// Sets `Id`.
+    #[must_use]
+    pub fn with_id(mut self, id: impl Into<String>) -> Self {
+        self.id = id.into();
+        self
+    }
+    /// Sets `IsDeleted`.
+    #[must_use]
+    pub fn with_is_deleted(mut self, is_deleted: bool) -> Self {
+        self.is_deleted = is_deleted;
+        self
+    }
+    /// Sets `CreatedDate`.
+    #[must_use]
+    pub fn with_created_date(mut self, created_date: f64) -> Self {
+        self.created_date = created_date;
+        self
+    }
+    /// Sets `CreatedById`.
+    #[must_use]
+    pub fn with_created_by_id(mut self, created_by_id: impl Into<String>) -> Self {
+        self.created_by_id = created_by_id.into();
+        self
+    }
+    /// Sets `LastModifiedDate`.
+    #[must_use]
+    pub fn with_last_modified_date(mut self, last_modified_date: f64) -> Self {
+        self.last_modified_date = last_modified_date;
+        self
+    }
+    /// Sets `LastModifiedById`.
+    #[must_use]
+    pub fn with_last_modified_by_id(mut self, last_modified_by_id: impl Into<String>) -> Self {
+        self.last_modified_by_id = last_modified_by_id.into();
+        self
+    }
+    /// Sets `SystemModstamp`.
+    #[must_use]
+    pub fn with_system_modstamp(mut self, system_modstamp: f64) -> Self {
+        self.system_modstamp = system_modstamp;
+        self
+    }
+    /// Sets `MetadataPackageId`.
+    #[must_use]
+    pub fn with_metadata_package_id(mut self, metadata_package_id: impl Into<String>) -> Self {
+        self.metadata_package_id = metadata_package_id.into();
+        self
+    }
+    /// Sets `MetadataPackageVersionId`.
+    #[must_use]
+    pub fn with_metadata_package_version_id(
+        mut self,
+        metadata_package_version_id: impl Into<String>,
+    ) -> Self {
+        self.metadata_package_version_id = metadata_package_version_id.into();
+        self
+    }
+    /// Sets `IsReleaseVersion`.
+    #[must_use]
+    pub fn with_is_release_version(mut self, is_release_version: bool) -> Self {
+        self.is_release_version = is_release_version;
+        self
+    }
+    /// Sets `VersionName`.
+    #[must_use]
+    pub fn with_version_name(mut self, version_name: impl Into<String>) -> Self {
+        self.version_name = version_name.into();
+        self
+    }
+    /// Sets `Description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = description.into();
+        self
+    }
+    /// Sets `MajorVersion`.
+    #[must_use]
+    pub fn with_major_version(mut self, major_version: f64) -> Self {
+        self.major_version = major_version;
+        self
+    }
+    /// Sets `MinorVersion`.
+    #[must_use]
+    pub fn with_minor_version(mut self, minor_version: f64) -> Self {
+        self.minor_version = minor_version;
+        self
+    }
+    /// Sets `ReleaseNotesUrl`.
+    #[must_use]
+    pub fn with_release_notes_url(mut self, release_notes_url: impl Into<String>) -> Self {
+        self.release_notes_url = release_notes_url.into();
+        self
+    }
+    /// Sets `PostInstallUrl`.
+    #[must_use]
+    pub fn with_post_install_url(mut self, post_install_url: impl Into<String>) -> Self {
+        self.post_install_url = post_install_url.into();
+        self
+    }
+    /// Sets `Password`.
+    #[must_use]
+    pub fn with_password(mut self, password: impl Into<String>) -> Self {
+        self.password = password.into();
+        self
+    }
+    /// Sets `Status`.
+    #[must_use]
+    pub fn with_status(mut self, status: impl Into<String>) -> Self {
+        self.status = status.into();
+        self
+    }
+    /// Sets `Errors`.
+    #[must_use]
+    pub fn with_errors(mut self, errors: serde_json::Value) -> Self {
+        self.errors = errors;
+        self
+    }
 }
 /// The descriptor of [`PackageUploadRequest`].
 pub(crate) static PACKAGE_UPLOAD_REQUEST_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -6106,6 +8340,43 @@ pub struct PackageVersion {
     #[serde(rename = "packageId", default, skip_serializing_if = "Option::is_none")]
     pub package_id: Option<String>,
 }
+#[cfg(feature = "builders")]
+impl PackageVersion {
+    /// Returns a `PackageVersion` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(major_number: i32, minor_number: i32) -> Self {
+        Self {
+            major_number,
+            minor_number,
+            namespace: None,
+            package_id: None,
+        }
+    }
+    /// Sets `majorNumber`.
+    #[must_use]
+    pub fn with_major_number(mut self, major_number: i32) -> Self {
+        self.major_number = major_number;
+        self
+    }
+    /// Sets `minorNumber`.
+    #[must_use]
+    pub fn with_minor_number(mut self, minor_number: i32) -> Self {
+        self.minor_number = minor_number;
+        self
+    }
+    /// Sets `namespace`.
+    #[must_use]
+    pub fn with_namespace(mut self, namespace: impl Into<String>) -> Self {
+        self.namespace = Some(namespace.into());
+        self
+    }
+    /// Sets `packageId`.
+    #[must_use]
+    pub fn with_package_id(mut self, package_id: impl Into<String>) -> Self {
+        self.package_id = Some(package_id.into());
+        self
+    }
+}
 /// The descriptor of [`PackageVersion`].
 pub(crate) static PACKAGE_VERSION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -6190,6 +8461,56 @@ pub struct PackageVersionCreateEventData {
         skip_serializing_if = "Option::is_none"
     )]
     pub time_remaining: Option<serde_json::Value>,
+}
+#[cfg(feature = "builders")]
+impl PackageVersionCreateEventData {
+    /// Returns a `PackageVersionCreateEventData` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        id: impl Into<String>,
+        package_version_create_request_result: PackageVersionCreateRequestResult,
+    ) -> Self {
+        Self {
+            id: id.into(),
+            package_updated: None,
+            package_version_create_request_result,
+            message: None,
+            time_remaining: None,
+        }
+    }
+    /// Sets `id`.
+    #[must_use]
+    pub fn with_id(mut self, id: impl Into<String>) -> Self {
+        self.id = id.into();
+        self
+    }
+    /// Sets `packageUpdated`.
+    #[must_use]
+    pub fn with_package_updated(mut self, package_updated: bool) -> Self {
+        self.package_updated = Some(package_updated);
+        self
+    }
+    /// Sets `packageVersionCreateRequestResult`.
+    #[must_use]
+    pub fn with_package_version_create_request_result(
+        mut self,
+        package_version_create_request_result: PackageVersionCreateRequestResult,
+    ) -> Self {
+        self.package_version_create_request_result = package_version_create_request_result;
+        self
+    }
+    /// Sets `message`.
+    #[must_use]
+    pub fn with_message(mut self, message: impl Into<String>) -> Self {
+        self.message = Some(message.into());
+        self
+    }
+    /// Sets `timeRemaining`.
+    #[must_use]
+    pub fn with_time_remaining(mut self, time_remaining: serde_json::Value) -> Self {
+        self.time_remaining = Some(time_remaining);
+        self
+    }
 }
 /// The descriptor of [`PackageVersionCreateEventData`].
 pub(crate) static PACKAGE_VERSION_CREATE_EVENT_DATA_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -6349,6 +8670,135 @@ pub struct PackageVersionCreateReportProgress {
     pub total_size_of_metadata_files: Option<f64>,
     #[serde(rename = "remainingWaitTime", default)]
     pub remaining_wait_time: serde_json::Value,
+}
+#[cfg(feature = "builders")]
+impl PackageVersionCreateReportProgress {
+    /// Sets `Id`.
+    #[must_use]
+    pub fn with_id(mut self, id: impl Into<String>) -> Self {
+        self.id = id.into();
+        self
+    }
+    /// Sets `Status`.
+    #[must_use]
+    pub fn with_status(mut self, status: serde_json::Value) -> Self {
+        self.status = status;
+        self
+    }
+    /// Sets `Package2Id`.
+    #[must_use]
+    pub fn with_package_2_id(mut self, package_2_id: impl Into<String>) -> Self {
+        self.package_2_id = package_2_id.into();
+        self
+    }
+    /// Sets `Package2Name`.
+    #[must_use]
+    pub fn with_package_2_name(mut self, package_2_name: impl Into<String>) -> Self {
+        self.package_2_name = Some(package_2_name.into());
+        self
+    }
+    /// Sets `Package2VersionId`.
+    #[must_use]
+    pub fn with_package_2_version_id(mut self, package_2_version_id: impl Into<String>) -> Self {
+        self.package_2_version_id = package_2_version_id.into();
+        self
+    }
+    /// Sets `SubscriberPackageVersionId`.
+    #[must_use]
+    pub fn with_subscriber_package_version_id(
+        mut self,
+        subscriber_package_version_id: impl Into<String>,
+    ) -> Self {
+        self.subscriber_package_version_id = Some(subscriber_package_version_id.into());
+        self
+    }
+    /// Sets `Tag`.
+    #[must_use]
+    pub fn with_tag(mut self, tag: impl Into<String>) -> Self {
+        self.tag = tag.into();
+        self
+    }
+    /// Sets `Branch`.
+    #[must_use]
+    pub fn with_branch(mut self, branch: impl Into<String>) -> Self {
+        self.branch = branch.into();
+        self
+    }
+    /// Sets `Error`.
+    #[must_use]
+    pub fn with_error(mut self, error: serde_json::Value) -> Self {
+        self.error = error;
+        self
+    }
+    /// Sets `CreatedDate`.
+    #[must_use]
+    pub fn with_created_date(mut self, created_date: impl Into<String>) -> Self {
+        self.created_date = created_date.into();
+        self
+    }
+    /// Sets `HasMetadataRemoved`.
+    #[must_use]
+    pub fn with_has_metadata_removed(mut self, has_metadata_removed: bool) -> Self {
+        self.has_metadata_removed = Some(has_metadata_removed);
+        self
+    }
+    /// Sets `HasPassedCodeCoverageCheck`.
+    #[must_use]
+    pub fn with_has_passed_code_coverage_check(
+        mut self,
+        has_passed_code_coverage_check: bool,
+    ) -> Self {
+        self.has_passed_code_coverage_check = Some(has_passed_code_coverage_check);
+        self
+    }
+    /// Sets `CodeCoverage`.
+    #[must_use]
+    pub fn with_code_coverage(mut self, code_coverage: f64) -> Self {
+        self.code_coverage = Some(code_coverage);
+        self
+    }
+    /// Sets `VersionNumber`.
+    #[must_use]
+    pub fn with_version_number(mut self, version_number: impl Into<String>) -> Self {
+        self.version_number = Some(version_number.into());
+        self
+    }
+    /// Sets `CreatedBy`.
+    #[must_use]
+    pub fn with_created_by(mut self, created_by: impl Into<String>) -> Self {
+        self.created_by = created_by.into();
+        self
+    }
+    /// Sets `ConvertedFromVersionId`.
+    #[must_use]
+    pub fn with_converted_from_version_id(
+        mut self,
+        converted_from_version_id: impl Into<String>,
+    ) -> Self {
+        self.converted_from_version_id = Some(converted_from_version_id.into());
+        self
+    }
+    /// Sets `TotalNumberOfMetadataFiles`.
+    #[must_use]
+    pub fn with_total_number_of_metadata_files(
+        mut self,
+        total_number_of_metadata_files: f64,
+    ) -> Self {
+        self.total_number_of_metadata_files = Some(total_number_of_metadata_files);
+        self
+    }
+    /// Sets `TotalSizeOfMetadataFiles`.
+    #[must_use]
+    pub fn with_total_size_of_metadata_files(mut self, total_size_of_metadata_files: f64) -> Self {
+        self.total_size_of_metadata_files = Some(total_size_of_metadata_files);
+        self
+    }
+    /// Sets `remainingWaitTime`.
+    #[must_use]
+    pub fn with_remaining_wait_time(mut self, remaining_wait_time: serde_json::Value) -> Self {
+        self.remaining_wait_time = remaining_wait_time;
+        self
+    }
 }
 /// The descriptor of [`PackageVersionCreateReportProgress`].
 pub(crate) static PACKAGE_VERSION_CREATE_REPORT_PROGRESS_DESCRIPTOR:
@@ -6595,6 +9045,106 @@ pub struct PackageVersionCreateRequest {
     )]
     pub calc_transitive_dependencies: Option<bool>,
 }
+#[cfg(feature = "builders")]
+impl PackageVersionCreateRequest {
+    /// Returns a `PackageVersionCreateRequest` with the given fields set, each required `bool` `false` and every other field absent.
+    #[must_use]
+    pub fn new(package_2_id: impl Into<String>, version_info: impl Into<String>) -> Self {
+        Self {
+            package_2_id: package_2_id.into(),
+            version_info: version_info.into(),
+            tag: None,
+            branch: None,
+            install_key: None,
+            instance: None,
+            source_org: None,
+            language: None,
+            calculate_code_coverage: false,
+            skip_validation: false,
+            async_validation: None,
+            is_dev_use_pkg_zip_requested: None,
+            calc_transitive_dependencies: None,
+        }
+    }
+    /// Sets `Package2Id`.
+    #[must_use]
+    pub fn with_package_2_id(mut self, package_2_id: impl Into<String>) -> Self {
+        self.package_2_id = package_2_id.into();
+        self
+    }
+    /// Sets `VersionInfo`.
+    #[must_use]
+    pub fn with_version_info(mut self, version_info: impl Into<String>) -> Self {
+        self.version_info = version_info.into();
+        self
+    }
+    /// Sets `Tag`.
+    #[must_use]
+    pub fn with_tag(mut self, tag: impl Into<String>) -> Self {
+        self.tag = Some(tag.into());
+        self
+    }
+    /// Sets `Branch`.
+    #[must_use]
+    pub fn with_branch(mut self, branch: impl Into<String>) -> Self {
+        self.branch = Some(branch.into());
+        self
+    }
+    /// Sets `InstallKey`.
+    #[must_use]
+    pub fn with_install_key(mut self, install_key: impl Into<String>) -> Self {
+        self.install_key = Some(install_key.into());
+        self
+    }
+    /// Sets `Instance`.
+    #[must_use]
+    pub fn with_instance(mut self, instance: impl Into<String>) -> Self {
+        self.instance = Some(instance.into());
+        self
+    }
+    /// Sets `SourceOrg`.
+    #[must_use]
+    pub fn with_source_org(mut self, source_org: impl Into<String>) -> Self {
+        self.source_org = Some(source_org.into());
+        self
+    }
+    /// Sets `Language`.
+    #[must_use]
+    pub fn with_language(mut self, language: impl Into<String>) -> Self {
+        self.language = Some(language.into());
+        self
+    }
+    /// Sets `CalculateCodeCoverage`.
+    #[must_use]
+    pub fn with_calculate_code_coverage(mut self, calculate_code_coverage: bool) -> Self {
+        self.calculate_code_coverage = calculate_code_coverage;
+        self
+    }
+    /// Sets `SkipValidation`.
+    #[must_use]
+    pub fn with_skip_validation(mut self, skip_validation: bool) -> Self {
+        self.skip_validation = skip_validation;
+        self
+    }
+    /// Sets `AsyncValidation`.
+    #[must_use]
+    pub fn with_async_validation(mut self, async_validation: bool) -> Self {
+        self.async_validation = Some(async_validation);
+        self
+    }
+    /// Sets `IsDevUsePkgZipRequested`.
+    #[must_use]
+    pub fn with_is_dev_use_pkg_zip_requested(mut self, is_dev_use_pkg_zip_requested: bool) -> Self {
+        self.is_dev_use_pkg_zip_requested = Some(is_dev_use_pkg_zip_requested);
+        self
+    }
+    /// Sets `CalcTransitiveDependencies`.
+    #[must_use]
+    pub fn with_calc_transitive_dependencies(mut self, calc_transitive_dependencies: bool) -> Self {
+        self.calc_transitive_dependencies = Some(calc_transitive_dependencies);
+        self
+    }
+}
 /// The descriptor of [`PackageVersionCreateRequest`].
 pub(crate) static PACKAGE_VERSION_CREATE_REQUEST_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -6767,6 +9317,22 @@ pub struct PackageVersionCreateRequestError {
     #[serde(rename = "Message", default)]
     pub message: String,
 }
+#[cfg(feature = "builders")]
+impl PackageVersionCreateRequestError {
+    /// Returns a `PackageVersionCreateRequestError` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(message: impl Into<String>) -> Self {
+        Self {
+            message: message.into(),
+        }
+    }
+    /// Sets `Message`.
+    #[must_use]
+    pub fn with_message(mut self, message: impl Into<String>) -> Self {
+        self.message = message.into();
+        self
+    }
+}
 /// The descriptor of [`PackageVersionCreateRequestError`].
 pub(crate) static PACKAGE_VERSION_CREATE_REQUEST_ERROR_DESCRIPTOR:
     crate::descriptor::TypeDescriptor = crate::descriptor::TypeDescriptor {
@@ -6826,6 +9392,57 @@ pub struct PackageVersionCreateRequestOptions {
         skip_serializing_if = "Option::is_none"
     )]
     pub skipancestorcheck: Option<bool>,
+}
+#[cfg(feature = "builders")]
+impl PackageVersionCreateRequestOptions {
+    /// Returns a `PackageVersionCreateRequestOptions` with the given fields set, each required `bool` `false` and every other field absent.
+    #[must_use]
+    pub fn new(path: impl Into<String>) -> Self {
+        Self {
+            path: path.into(),
+            preserve: false,
+            definitionfile: None,
+            codecoverage: None,
+            branch: None,
+            skipancestorcheck: None,
+        }
+    }
+    /// Sets `path`.
+    #[must_use]
+    pub fn with_path(mut self, path: impl Into<String>) -> Self {
+        self.path = path.into();
+        self
+    }
+    /// Sets `preserve`.
+    #[must_use]
+    pub fn with_preserve(mut self, preserve: bool) -> Self {
+        self.preserve = preserve;
+        self
+    }
+    /// Sets `definitionfile`.
+    #[must_use]
+    pub fn with_definitionfile(mut self, definitionfile: impl Into<String>) -> Self {
+        self.definitionfile = Some(definitionfile.into());
+        self
+    }
+    /// Sets `codecoverage`.
+    #[must_use]
+    pub fn with_codecoverage(mut self, codecoverage: bool) -> Self {
+        self.codecoverage = Some(codecoverage);
+        self
+    }
+    /// Sets `branch`.
+    #[must_use]
+    pub fn with_branch(mut self, branch: impl Into<String>) -> Self {
+        self.branch = Some(branch.into());
+        self
+    }
+    /// Sets `skipancestorcheck`.
+    #[must_use]
+    pub fn with_skipancestorcheck(mut self, skipancestorcheck: bool) -> Self {
+        self.skipancestorcheck = Some(skipancestorcheck);
+        self
+    }
 }
 /// The descriptor of [`PackageVersionCreateRequestOptions`].
 pub(crate) static PACKAGE_VERSION_CREATE_REQUEST_OPTIONS_DESCRIPTOR:
@@ -6930,6 +9547,38 @@ pub struct PackageVersionCreateRequestQueryOptions {
         skip_serializing_if = "Option::is_none"
     )]
     pub show_conversions_only: Option<bool>,
+}
+#[cfg(feature = "builders")]
+impl PackageVersionCreateRequestQueryOptions {
+    /// Returns a `PackageVersionCreateRequestQueryOptions` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `createdlastdays`.
+    #[must_use]
+    pub fn with_createdlastdays(mut self, createdlastdays: f64) -> Self {
+        self.createdlastdays = Some(createdlastdays);
+        self
+    }
+    /// Sets `status`.
+    #[must_use]
+    pub fn with_status(mut self, status: PackageVersionCreateRequestQueryOptionsStatus) -> Self {
+        self.status = Some(status);
+        self
+    }
+    /// Sets `id`.
+    #[must_use]
+    pub fn with_id(mut self, id: impl Into<String>) -> Self {
+        self.id = Some(id.into());
+        self
+    }
+    /// Sets `showConversionsOnly`.
+    #[must_use]
+    pub fn with_show_conversions_only(mut self, show_conversions_only: bool) -> Self {
+        self.show_conversions_only = Some(show_conversions_only);
+        self
+    }
 }
 /// The descriptor of [`PackageVersionCreateRequestQueryOptions`].
 pub(crate) static PACKAGE_VERSION_CREATE_REQUEST_QUERY_OPTIONS_DESCRIPTOR:
@@ -7144,6 +9793,129 @@ pub struct PackageVersionCreateRequestResult {
     )]
     pub total_size_of_metadata_files: Option<f64>,
 }
+#[cfg(feature = "builders")]
+impl PackageVersionCreateRequestResult {
+    /// Sets `Id`.
+    #[must_use]
+    pub fn with_id(mut self, id: impl Into<String>) -> Self {
+        self.id = id.into();
+        self
+    }
+    /// Sets `Status`.
+    #[must_use]
+    pub fn with_status(mut self, status: serde_json::Value) -> Self {
+        self.status = status;
+        self
+    }
+    /// Sets `Package2Id`.
+    #[must_use]
+    pub fn with_package_2_id(mut self, package_2_id: impl Into<String>) -> Self {
+        self.package_2_id = package_2_id.into();
+        self
+    }
+    /// Sets `Package2Name`.
+    #[must_use]
+    pub fn with_package_2_name(mut self, package_2_name: impl Into<String>) -> Self {
+        self.package_2_name = Some(package_2_name.into());
+        self
+    }
+    /// Sets `Package2VersionId`.
+    #[must_use]
+    pub fn with_package_2_version_id(mut self, package_2_version_id: impl Into<String>) -> Self {
+        self.package_2_version_id = package_2_version_id.into();
+        self
+    }
+    /// Sets `SubscriberPackageVersionId`.
+    #[must_use]
+    pub fn with_subscriber_package_version_id(
+        mut self,
+        subscriber_package_version_id: impl Into<String>,
+    ) -> Self {
+        self.subscriber_package_version_id = Some(subscriber_package_version_id.into());
+        self
+    }
+    /// Sets `Tag`.
+    #[must_use]
+    pub fn with_tag(mut self, tag: impl Into<String>) -> Self {
+        self.tag = tag.into();
+        self
+    }
+    /// Sets `Branch`.
+    #[must_use]
+    pub fn with_branch(mut self, branch: impl Into<String>) -> Self {
+        self.branch = branch.into();
+        self
+    }
+    /// Sets `Error`.
+    #[must_use]
+    pub fn with_error(mut self, error: serde_json::Value) -> Self {
+        self.error = error;
+        self
+    }
+    /// Sets `CreatedDate`.
+    #[must_use]
+    pub fn with_created_date(mut self, created_date: impl Into<String>) -> Self {
+        self.created_date = created_date.into();
+        self
+    }
+    /// Sets `HasMetadataRemoved`.
+    #[must_use]
+    pub fn with_has_metadata_removed(mut self, has_metadata_removed: bool) -> Self {
+        self.has_metadata_removed = Some(has_metadata_removed);
+        self
+    }
+    /// Sets `HasPassedCodeCoverageCheck`.
+    #[must_use]
+    pub fn with_has_passed_code_coverage_check(
+        mut self,
+        has_passed_code_coverage_check: bool,
+    ) -> Self {
+        self.has_passed_code_coverage_check = Some(has_passed_code_coverage_check);
+        self
+    }
+    /// Sets `CodeCoverage`.
+    #[must_use]
+    pub fn with_code_coverage(mut self, code_coverage: f64) -> Self {
+        self.code_coverage = Some(code_coverage);
+        self
+    }
+    /// Sets `VersionNumber`.
+    #[must_use]
+    pub fn with_version_number(mut self, version_number: impl Into<String>) -> Self {
+        self.version_number = Some(version_number.into());
+        self
+    }
+    /// Sets `CreatedBy`.
+    #[must_use]
+    pub fn with_created_by(mut self, created_by: impl Into<String>) -> Self {
+        self.created_by = created_by.into();
+        self
+    }
+    /// Sets `ConvertedFromVersionId`.
+    #[must_use]
+    pub fn with_converted_from_version_id(
+        mut self,
+        converted_from_version_id: impl Into<String>,
+    ) -> Self {
+        self.converted_from_version_id = Some(converted_from_version_id.into());
+        self
+    }
+    /// Sets `TotalNumberOfMetadataFiles`.
+    #[must_use]
+    pub fn with_total_number_of_metadata_files(
+        mut self,
+        total_number_of_metadata_files: f64,
+    ) -> Self {
+        self.total_number_of_metadata_files = Some(total_number_of_metadata_files);
+        self
+    }
+    /// Sets `TotalSizeOfMetadataFiles`.
+    #[must_use]
+    pub fn with_total_size_of_metadata_files(mut self, total_size_of_metadata_files: f64) -> Self {
+        self.total_size_of_metadata_files = Some(total_size_of_metadata_files);
+        self
+    }
+}
 /// The descriptor of [`PackageVersionCreateRequestResult`].
 pub(crate) static PACKAGE_VERSION_CREATE_REQUEST_RESULT_DESCRIPTOR:
     crate::descriptor::TypeDescriptor = crate::descriptor::TypeDescriptor {
@@ -7353,6 +10125,53 @@ pub struct PackageVersionDependencyOptions {
     )]
     pub edge_direction: Option<PackageVersionDependencyOptionsEdgeDirection>,
 }
+#[cfg(feature = "builders")]
+impl PackageVersionDependencyOptions {
+    /// Returns a `PackageVersionDependencyOptions` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(package_version_id: impl Into<String>, connection: serde_json::Value) -> Self {
+        Self {
+            package_version_id: package_version_id.into(),
+            project: None,
+            connection,
+            verbose: None,
+            edge_direction: None,
+        }
+    }
+    /// Sets `packageVersionId`.
+    #[must_use]
+    pub fn with_package_version_id(mut self, package_version_id: impl Into<String>) -> Self {
+        self.package_version_id = package_version_id.into();
+        self
+    }
+    /// Sets `project`.
+    #[must_use]
+    pub fn with_project(mut self, project: serde_json::Value) -> Self {
+        self.project = Some(project);
+        self
+    }
+    /// Sets `connection`.
+    #[must_use]
+    pub fn with_connection(mut self, connection: serde_json::Value) -> Self {
+        self.connection = connection;
+        self
+    }
+    /// Sets `verbose`.
+    #[must_use]
+    pub fn with_verbose(mut self, verbose: bool) -> Self {
+        self.verbose = Some(verbose);
+        self
+    }
+    /// Sets `edgeDirection`.
+    #[must_use]
+    pub fn with_edge_direction(
+        mut self,
+        edge_direction: PackageVersionDependencyOptionsEdgeDirection,
+    ) -> Self {
+        self.edge_direction = Some(edge_direction);
+        self
+    }
+}
 /// The descriptor of [`PackageVersionDependencyOptions`].
 pub(crate) static PACKAGE_VERSION_DEPENDENCY_OPTIONS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -7543,6 +10362,70 @@ pub struct PackageVersionListOptions {
     pub show_conversions_only: Option<bool>,
     #[serde(rename = "branch", default, skip_serializing_if = "Option::is_none")]
     pub branch: Option<String>,
+}
+#[cfg(feature = "builders")]
+impl PackageVersionListOptions {
+    /// Returns a `PackageVersionListOptions` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `orderBy`.
+    #[must_use]
+    pub fn with_order_by(mut self, order_by: impl Into<String>) -> Self {
+        self.order_by = Some(order_by.into());
+        self
+    }
+    /// Sets `modifiedLastDays`.
+    #[must_use]
+    pub fn with_modified_last_days(mut self, modified_last_days: f64) -> Self {
+        self.modified_last_days = Some(modified_last_days);
+        self
+    }
+    /// Sets `createdLastDays`.
+    #[must_use]
+    pub fn with_created_last_days(mut self, created_last_days: f64) -> Self {
+        self.created_last_days = Some(created_last_days);
+        self
+    }
+    /// Adds to `packages`.
+    #[must_use]
+    pub fn with_packages(mut self, packages: impl IntoIterator<Item = impl Into<String>>) -> Self {
+        self.packages
+            .get_or_insert_with(Vec::new)
+            .extend(packages.into_iter().map(Into::into));
+        self
+    }
+    /// Sets `verbose`.
+    #[must_use]
+    pub fn with_verbose(mut self, verbose: bool) -> Self {
+        self.verbose = Some(verbose);
+        self
+    }
+    /// Sets `concise`.
+    #[must_use]
+    pub fn with_concise(mut self, concise: bool) -> Self {
+        self.concise = Some(concise);
+        self
+    }
+    /// Sets `isReleased`.
+    #[must_use]
+    pub fn with_is_released(mut self, is_released: bool) -> Self {
+        self.is_released = Some(is_released);
+        self
+    }
+    /// Sets `showConversionsOnly`.
+    #[must_use]
+    pub fn with_show_conversions_only(mut self, show_conversions_only: bool) -> Self {
+        self.show_conversions_only = Some(show_conversions_only);
+        self
+    }
+    /// Sets `branch`.
+    #[must_use]
+    pub fn with_branch(mut self, branch: impl Into<String>) -> Self {
+        self.branch = Some(branch.into());
+        self
+    }
 }
 /// The descriptor of [`PackageVersionListOptions`].
 pub(crate) static PACKAGE_VERSION_LIST_OPTIONS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -7762,6 +10645,189 @@ pub struct PackageVersionListResult {
         skip_serializing_if = "Option::is_none"
     )]
     pub has_vpi: Option<bool>,
+}
+#[cfg(feature = "builders")]
+impl PackageVersionListResult {
+    /// Sets `Id`.
+    #[must_use]
+    pub fn with_id(mut self, id: impl Into<String>) -> Self {
+        self.id = id.into();
+        self
+    }
+    /// Sets `Package2Id`.
+    #[must_use]
+    pub fn with_package_2_id(mut self, package_2_id: impl Into<String>) -> Self {
+        self.package_2_id = package_2_id.into();
+        self
+    }
+    /// Sets `SubscriberPackageVersionId`.
+    #[must_use]
+    pub fn with_subscriber_package_version_id(
+        mut self,
+        subscriber_package_version_id: impl Into<String>,
+    ) -> Self {
+        self.subscriber_package_version_id = subscriber_package_version_id.into();
+        self
+    }
+    /// Sets `Name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+    /// Sets `Package2`.
+    #[must_use]
+    pub fn with_package_2(mut self, package_2: PackageVersionListResultPackage2) -> Self {
+        self.package_2 = package_2;
+        self
+    }
+    /// Sets `Description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = description.into();
+        self
+    }
+    /// Sets `Tag`.
+    #[must_use]
+    pub fn with_tag(mut self, tag: impl Into<String>) -> Self {
+        self.tag = tag.into();
+        self
+    }
+    /// Sets `Branch`.
+    #[must_use]
+    pub fn with_branch(mut self, branch: impl Into<String>) -> Self {
+        self.branch = branch.into();
+        self
+    }
+    /// Sets `MajorVersion`.
+    #[must_use]
+    pub fn with_major_version(mut self, major_version: impl Into<String>) -> Self {
+        self.major_version = major_version.into();
+        self
+    }
+    /// Sets `MinorVersion`.
+    #[must_use]
+    pub fn with_minor_version(mut self, minor_version: impl Into<String>) -> Self {
+        self.minor_version = minor_version.into();
+        self
+    }
+    /// Sets `PatchVersion`.
+    #[must_use]
+    pub fn with_patch_version(mut self, patch_version: impl Into<String>) -> Self {
+        self.patch_version = patch_version.into();
+        self
+    }
+    /// Sets `BuildNumber`.
+    #[must_use]
+    pub fn with_build_number(mut self, build_number: impl Into<String>) -> Self {
+        self.build_number = build_number.into();
+        self
+    }
+    /// Sets `IsReleased`.
+    #[must_use]
+    pub fn with_is_released(mut self, is_released: bool) -> Self {
+        self.is_released = is_released;
+        self
+    }
+    /// Sets `CreatedDate`.
+    #[must_use]
+    pub fn with_created_date(mut self, created_date: impl Into<String>) -> Self {
+        self.created_date = created_date.into();
+        self
+    }
+    /// Sets `LastModifiedDate`.
+    #[must_use]
+    pub fn with_last_modified_date(mut self, last_modified_date: impl Into<String>) -> Self {
+        self.last_modified_date = last_modified_date.into();
+        self
+    }
+    /// Sets `IsPasswordProtected`.
+    #[must_use]
+    pub fn with_is_password_protected(mut self, is_password_protected: bool) -> Self {
+        self.is_password_protected = is_password_protected;
+        self
+    }
+    /// Sets `AncestorId`.
+    #[must_use]
+    pub fn with_ancestor_id(mut self, ancestor_id: impl Into<String>) -> Self {
+        self.ancestor_id = ancestor_id.into();
+        self
+    }
+    /// Sets `ValidationSkipped`.
+    #[must_use]
+    pub fn with_validation_skipped(mut self, validation_skipped: bool) -> Self {
+        self.validation_skipped = validation_skipped;
+        self
+    }
+    /// Sets `ValidatedAsync`.
+    #[must_use]
+    pub fn with_validated_async(mut self, validated_async: bool) -> Self {
+        self.validated_async = Some(validated_async);
+        self
+    }
+    /// Sets `CreatedById`.
+    #[must_use]
+    pub fn with_created_by_id(mut self, created_by_id: impl Into<String>) -> Self {
+        self.created_by_id = created_by_id.into();
+        self
+    }
+    /// Sets `CodeCoverage`.
+    #[must_use]
+    pub fn with_code_coverage(
+        mut self,
+        code_coverage: PackageVersionListResultCodeCoverage,
+    ) -> Self {
+        self.code_coverage = Some(code_coverage);
+        self
+    }
+    /// Sets `HasPassedCodeCoverageCheck`.
+    #[must_use]
+    pub fn with_has_passed_code_coverage_check(
+        mut self,
+        has_passed_code_coverage_check: bool,
+    ) -> Self {
+        self.has_passed_code_coverage_check = Some(has_passed_code_coverage_check);
+        self
+    }
+    /// Sets `ConvertedFromVersionId`.
+    #[must_use]
+    pub fn with_converted_from_version_id(
+        mut self,
+        converted_from_version_id: impl Into<String>,
+    ) -> Self {
+        self.converted_from_version_id = Some(converted_from_version_id.into());
+        self
+    }
+    /// Sets `ReleaseVersion`.
+    #[must_use]
+    pub fn with_release_version(mut self, release_version: impl Into<String>) -> Self {
+        self.release_version = Some(release_version.into());
+        self
+    }
+    /// Sets `BuildDurationInSeconds`.
+    #[must_use]
+    pub fn with_build_duration_in_seconds(mut self, build_duration_in_seconds: f64) -> Self {
+        self.build_duration_in_seconds = Some(build_duration_in_seconds);
+        self
+    }
+    /// Sets `HasMetadataRemoved`.
+    #[must_use]
+    pub fn with_has_metadata_removed(mut self, has_metadata_removed: bool) -> Self {
+        self.has_metadata_removed = Some(has_metadata_removed);
+        self
+    }
+    /// Sets `Language`.
+    #[must_use]
+    pub fn with_language(mut self, language: impl Into<String>) -> Self {
+        self.language = Some(language.into());
+        self
+    }
+    /// Sets `HasVpi`.
+    #[must_use]
+    pub fn with_has_vpi(mut self, has_vpi: bool) -> Self {
+        self.has_vpi = Some(has_vpi);
+        self
+    }
 }
 /// The descriptor of [`PackageVersionListResult`].
 pub(crate) static PACKAGE_VERSION_LIST_RESULT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -8100,6 +11166,25 @@ pub struct PackageVersionListResultCodeCoverage {
     #[serde(rename = "apexCodeCoveragePercentage", default)]
     pub apex_code_coverage_percentage: f64,
 }
+#[cfg(feature = "builders")]
+impl PackageVersionListResultCodeCoverage {
+    /// Returns a `PackageVersionListResultCodeCoverage` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(apex_code_coverage_percentage: f64) -> Self {
+        Self {
+            apex_code_coverage_percentage,
+        }
+    }
+    /// Sets `apexCodeCoveragePercentage`.
+    #[must_use]
+    pub fn with_apex_code_coverage_percentage(
+        mut self,
+        apex_code_coverage_percentage: f64,
+    ) -> Self {
+        self.apex_code_coverage_percentage = apex_code_coverage_percentage;
+        self
+    }
+}
 /// The descriptor of [`PackageVersionListResultCodeCoverage`].
 pub(crate) static PACKAGE_VERSION_LIST_RESULT_CODE_COVERAGE_DESCRIPTOR:
     crate::descriptor::TypeDescriptor = crate::descriptor::TypeDescriptor {
@@ -8140,6 +11225,36 @@ pub struct PackageVersionListResultPackage2 {
         skip_serializing_if = "Option::is_none"
     )]
     pub is_org_dependent: Option<bool>,
+}
+#[cfg(feature = "builders")]
+impl PackageVersionListResultPackage2 {
+    /// Returns a `PackageVersionListResultPackage2` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(name: impl Into<String>, namespace_prefix: impl Into<String>) -> Self {
+        Self {
+            name: name.into(),
+            namespace_prefix: namespace_prefix.into(),
+            is_org_dependent: None,
+        }
+    }
+    /// Sets `Name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+    /// Sets `NamespacePrefix`.
+    #[must_use]
+    pub fn with_namespace_prefix(mut self, namespace_prefix: impl Into<String>) -> Self {
+        self.namespace_prefix = namespace_prefix.into();
+        self
+    }
+    /// Sets `IsOrgDependent`.
+    #[must_use]
+    pub fn with_is_org_dependent(mut self, is_org_dependent: bool) -> Self {
+        self.is_org_dependent = Some(is_org_dependent);
+        self
+    }
 }
 /// The descriptor of [`PackageVersionListResultPackage2`].
 pub(crate) static PACKAGE_VERSION_LIST_RESULT_PACKAGE_2_DESCRIPTOR:
@@ -8199,6 +11314,32 @@ pub struct PackageVersionMetadataDownloadOptions {
     )]
     pub destination_folder: Option<String>,
 }
+#[cfg(feature = "builders")]
+impl PackageVersionMetadataDownloadOptions {
+    /// Returns a `PackageVersionMetadataDownloadOptions` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(subscriber_package_version_id: impl Into<String>) -> Self {
+        Self {
+            subscriber_package_version_id: subscriber_package_version_id.into(),
+            destination_folder: None,
+        }
+    }
+    /// Sets `subscriberPackageVersionId`.
+    #[must_use]
+    pub fn with_subscriber_package_version_id(
+        mut self,
+        subscriber_package_version_id: impl Into<String>,
+    ) -> Self {
+        self.subscriber_package_version_id = subscriber_package_version_id.into();
+        self
+    }
+    /// Sets `destinationFolder`.
+    #[must_use]
+    pub fn with_destination_folder(mut self, destination_folder: impl Into<String>) -> Self {
+        self.destination_folder = Some(destination_folder.into());
+        self
+    }
+}
 /// The descriptor of [`PackageVersionMetadataDownloadOptions`].
 pub(crate) static PACKAGE_VERSION_METADATA_DOWNLOAD_OPTIONS_DESCRIPTOR:
     crate::descriptor::TypeDescriptor = crate::descriptor::TypeDescriptor {
@@ -8249,6 +11390,36 @@ pub struct PackageVersionOptions {
     pub id_or_alias: String,
     #[serde(rename = "project", default, skip_serializing_if = "Option::is_none")]
     pub project: Option<serde_json::Value>,
+}
+#[cfg(feature = "builders")]
+impl PackageVersionOptions {
+    /// Returns a `PackageVersionOptions` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(connection: serde_json::Value, id_or_alias: impl Into<String>) -> Self {
+        Self {
+            connection,
+            id_or_alias: id_or_alias.into(),
+            project: None,
+        }
+    }
+    /// Sets `connection`.
+    #[must_use]
+    pub fn with_connection(mut self, connection: serde_json::Value) -> Self {
+        self.connection = connection;
+        self
+    }
+    /// Sets `idOrAlias`.
+    #[must_use]
+    pub fn with_id_or_alias(mut self, id_or_alias: impl Into<String>) -> Self {
+        self.id_or_alias = id_or_alias.into();
+        self
+    }
+    /// Sets `project`.
+    #[must_use]
+    pub fn with_project(mut self, project: serde_json::Value) -> Self {
+        self.project = Some(project);
+        self
+    }
 }
 /// The descriptor of [`PackageVersionOptions`].
 pub(crate) static PACKAGE_VERSION_OPTIONS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -8323,6 +11494,66 @@ pub struct PackageVersionUninstallRequestError {
     pub subscriber_package_version_id: String,
     #[serde(rename = "Status", default)]
     pub status: String,
+}
+#[cfg(feature = "builders")]
+impl PackageVersionUninstallRequestError {
+    /// Sets `Id`.
+    #[must_use]
+    pub fn with_id(mut self, id: impl Into<String>) -> Self {
+        self.id = id.into();
+        self
+    }
+    /// Sets `IsDeleted`.
+    #[must_use]
+    pub fn with_is_deleted(mut self, is_deleted: bool) -> Self {
+        self.is_deleted = is_deleted;
+        self
+    }
+    /// Sets `CreatedDate`.
+    #[must_use]
+    pub fn with_created_date(mut self, created_date: f64) -> Self {
+        self.created_date = created_date;
+        self
+    }
+    /// Sets `CreatedById`.
+    #[must_use]
+    pub fn with_created_by_id(mut self, created_by_id: impl Into<String>) -> Self {
+        self.created_by_id = created_by_id.into();
+        self
+    }
+    /// Sets `LastModifiedDate`.
+    #[must_use]
+    pub fn with_last_modified_date(mut self, last_modified_date: f64) -> Self {
+        self.last_modified_date = last_modified_date;
+        self
+    }
+    /// Sets `LastModifiedById`.
+    #[must_use]
+    pub fn with_last_modified_by_id(mut self, last_modified_by_id: impl Into<String>) -> Self {
+        self.last_modified_by_id = last_modified_by_id.into();
+        self
+    }
+    /// Sets `SystemModstamp`.
+    #[must_use]
+    pub fn with_system_modstamp(mut self, system_modstamp: f64) -> Self {
+        self.system_modstamp = system_modstamp;
+        self
+    }
+    /// Sets `SubscriberPackageVersionId`.
+    #[must_use]
+    pub fn with_subscriber_package_version_id(
+        mut self,
+        subscriber_package_version_id: impl Into<String>,
+    ) -> Self {
+        self.subscriber_package_version_id = subscriber_package_version_id.into();
+        self
+    }
+    /// Sets `Status`.
+    #[must_use]
+    pub fn with_status(mut self, status: impl Into<String>) -> Self {
+        self.status = status.into();
+        self
+    }
 }
 /// The descriptor of [`PackageVersionUninstallRequestError`].
 pub(crate) static PACKAGE_VERSION_UNINSTALL_REQUEST_ERROR_DESCRIPTOR:
@@ -8454,6 +11685,44 @@ pub struct PackageVersionUpdateOptions {
     #[serde(rename = "Tag", default, skip_serializing_if = "Option::is_none")]
     pub tag: Option<String>,
 }
+#[cfg(feature = "builders")]
+impl PackageVersionUpdateOptions {
+    /// Returns a `PackageVersionUpdateOptions` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `InstallKey`.
+    #[must_use]
+    pub fn with_install_key(mut self, install_key: impl Into<String>) -> Self {
+        self.install_key = Some(install_key.into());
+        self
+    }
+    /// Sets `VersionName`.
+    #[must_use]
+    pub fn with_version_name(mut self, version_name: impl Into<String>) -> Self {
+        self.version_name = Some(version_name.into());
+        self
+    }
+    /// Sets `VersionDescription`.
+    #[must_use]
+    pub fn with_version_description(mut self, version_description: impl Into<String>) -> Self {
+        self.version_description = Some(version_description.into());
+        self
+    }
+    /// Sets `Branch`.
+    #[must_use]
+    pub fn with_branch(mut self, branch: impl Into<String>) -> Self {
+        self.branch = Some(branch.into());
+        self
+    }
+    /// Sets `Tag`.
+    #[must_use]
+    pub fn with_tag(mut self, tag: impl Into<String>) -> Self {
+        self.tag = Some(tag.into());
+        self
+    }
+}
 /// The descriptor of [`PackageVersionUpdateOptions`].
 pub(crate) static PACKAGE_VERSION_UPDATE_OPTIONS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -8547,6 +11816,66 @@ pub struct PkgBundleVersionCreateReq {
     pub bundle_version_components: String,
     #[serde(rename = "Ancestor", default, skip_serializing_if = "Option::is_none")]
     pub ancestor: Option<String>,
+}
+#[cfg(feature = "builders")]
+impl PkgBundleVersionCreateReq {
+    /// Returns a `PkgBundleVersionCreateReq` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        package_bundle_id: impl Into<String>,
+        version_name: impl Into<String>,
+        major_version: impl Into<String>,
+        minor_version: impl Into<String>,
+        bundle_version_components: impl Into<String>,
+    ) -> Self {
+        Self {
+            package_bundle_id: package_bundle_id.into(),
+            version_name: version_name.into(),
+            major_version: major_version.into(),
+            minor_version: minor_version.into(),
+            bundle_version_components: bundle_version_components.into(),
+            ancestor: None,
+        }
+    }
+    /// Sets `PackageBundleId`.
+    #[must_use]
+    pub fn with_package_bundle_id(mut self, package_bundle_id: impl Into<String>) -> Self {
+        self.package_bundle_id = package_bundle_id.into();
+        self
+    }
+    /// Sets `VersionName`.
+    #[must_use]
+    pub fn with_version_name(mut self, version_name: impl Into<String>) -> Self {
+        self.version_name = version_name.into();
+        self
+    }
+    /// Sets `MajorVersion`.
+    #[must_use]
+    pub fn with_major_version(mut self, major_version: impl Into<String>) -> Self {
+        self.major_version = major_version.into();
+        self
+    }
+    /// Sets `MinorVersion`.
+    #[must_use]
+    pub fn with_minor_version(mut self, minor_version: impl Into<String>) -> Self {
+        self.minor_version = minor_version.into();
+        self
+    }
+    /// Sets `BundleVersionComponents`.
+    #[must_use]
+    pub fn with_bundle_version_components(
+        mut self,
+        bundle_version_components: impl Into<String>,
+    ) -> Self {
+        self.bundle_version_components = bundle_version_components.into();
+        self
+    }
+    /// Sets `Ancestor`.
+    #[must_use]
+    pub fn with_ancestor(mut self, ancestor: impl Into<String>) -> Self {
+        self.ancestor = Some(ancestor.into());
+        self
+    }
 }
 /// The descriptor of [`PkgBundleVersionCreateReq`].
 pub(crate) static PKG_BUNDLE_VERSION_CREATE_REQ_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -8647,6 +11976,55 @@ pub struct SubscriberPackage {
     #[serde(rename = "IsPackageValid", default)]
     pub is_package_valid: bool,
 }
+#[cfg(feature = "builders")]
+impl SubscriberPackage {
+    /// Returns a `SubscriberPackage` with the given fields set, each required `bool` `false` and every other field absent.
+    #[must_use]
+    pub fn new(
+        id: impl Into<String>,
+        name: impl Into<String>,
+        namespace_prefix: impl Into<String>,
+        description: impl Into<String>,
+    ) -> Self {
+        Self {
+            id: id.into(),
+            name: name.into(),
+            namespace_prefix: namespace_prefix.into(),
+            description: description.into(),
+            is_package_valid: false,
+        }
+    }
+    /// Sets `Id`.
+    #[must_use]
+    pub fn with_id(mut self, id: impl Into<String>) -> Self {
+        self.id = id.into();
+        self
+    }
+    /// Sets `Name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+    /// Sets `NamespacePrefix`.
+    #[must_use]
+    pub fn with_namespace_prefix(mut self, namespace_prefix: impl Into<String>) -> Self {
+        self.namespace_prefix = namespace_prefix.into();
+        self
+    }
+    /// Sets `Description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = description.into();
+        self
+    }
+    /// Sets `IsPackageValid`.
+    #[must_use]
+    pub fn with_is_package_valid(mut self, is_package_valid: bool) -> Self {
+        self.is_package_valid = is_package_valid;
+        self
+    }
+}
 /// The descriptor of [`SubscriberPackage`].
 pub(crate) static SUBSCRIBER_PACKAGE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -8730,6 +12108,22 @@ pub struct SubscriberPackageCspTrustedSite {
     #[serde(rename = "endpointUrl", default)]
     pub endpoint_url: String,
 }
+#[cfg(feature = "builders")]
+impl SubscriberPackageCspTrustedSite {
+    /// Returns a `SubscriberPackageCspTrustedSite` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(endpoint_url: impl Into<String>) -> Self {
+        Self {
+            endpoint_url: endpoint_url.into(),
+        }
+    }
+    /// Sets `endpointUrl`.
+    #[must_use]
+    pub fn with_endpoint_url(mut self, endpoint_url: impl Into<String>) -> Self {
+        self.endpoint_url = endpoint_url.into();
+        self
+    }
+}
 /// The descriptor of [`SubscriberPackageCspTrustedSite`].
 pub(crate) static SUBSCRIBER_PACKAGE_CSP_TRUSTED_SITE_DESCRIPTOR:
     crate::descriptor::TypeDescriptor = crate::descriptor::TypeDescriptor {
@@ -8765,6 +12159,23 @@ impl crate::traits::JsonSerializable for SubscriberPackageCspTrustedSite {}
 pub struct SubscriberPackageCspTrustedSites {
     #[serde(rename = "settings", default)]
     pub settings: Vec<SubscriberPackageCspTrustedSite>,
+}
+#[cfg(feature = "builders")]
+impl SubscriberPackageCspTrustedSites {
+    /// Returns a `SubscriberPackageCspTrustedSites` with every field absent or empty.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Adds to `settings`.
+    #[must_use]
+    pub fn with_settings(
+        mut self,
+        settings: impl IntoIterator<Item = SubscriberPackageCspTrustedSite>,
+    ) -> Self {
+        self.settings.extend(settings);
+        self
+    }
 }
 /// The descriptor of [`SubscriberPackageCspTrustedSites`].
 pub(crate) static SUBSCRIBER_PACKAGE_CSP_TRUSTED_SITES_DESCRIPTOR:
@@ -8804,6 +12215,23 @@ pub struct SubscriberPackageDependencies {
     #[serde(rename = "ids", default)]
     pub ids: Vec<SubscriberPackageDependenciesIds>,
 }
+#[cfg(feature = "builders")]
+impl SubscriberPackageDependencies {
+    /// Returns a `SubscriberPackageDependencies` with every field absent or empty.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Adds to `ids`.
+    #[must_use]
+    pub fn with_ids(
+        mut self,
+        ids: impl IntoIterator<Item = SubscriberPackageDependenciesIds>,
+    ) -> Self {
+        self.ids.extend(ids);
+        self
+    }
+}
 /// The descriptor of [`SubscriberPackageDependencies`].
 pub(crate) static SUBSCRIBER_PACKAGE_DEPENDENCIES_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -8841,6 +12269,25 @@ impl crate::traits::JsonSerializable for SubscriberPackageDependencies {}
 pub struct SubscriberPackageDependenciesIds {
     #[serde(rename = "subscriberPackageVersionId", default)]
     pub subscriber_package_version_id: String,
+}
+#[cfg(feature = "builders")]
+impl SubscriberPackageDependenciesIds {
+    /// Returns a `SubscriberPackageDependenciesIds` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(subscriber_package_version_id: impl Into<String>) -> Self {
+        Self {
+            subscriber_package_version_id: subscriber_package_version_id.into(),
+        }
+    }
+    /// Sets `subscriberPackageVersionId`.
+    #[must_use]
+    pub fn with_subscriber_package_version_id(
+        mut self,
+        subscriber_package_version_id: impl Into<String>,
+    ) -> Self {
+        self.subscriber_package_version_id = subscriber_package_version_id.into();
+        self
+    }
 }
 /// The descriptor of [`SubscriberPackageDependenciesIds`].
 pub(crate) static SUBSCRIBER_PACKAGE_DEPENDENCIES_IDS_DESCRIPTOR:
@@ -8883,6 +12330,63 @@ pub struct SubscriberPackageDestinationProfile {
     pub profile_id: String,
     #[serde(rename = "type", default)]
     pub r#type: String,
+}
+#[cfg(feature = "builders")]
+impl SubscriberPackageDestinationProfile {
+    /// Returns a `SubscriberPackageDestinationProfile` with the given fields set, each required `bool` `false` and every other field absent.
+    #[must_use]
+    pub fn new(
+        description: impl Into<String>,
+        display_name: impl Into<String>,
+        name: impl Into<String>,
+        profile_id: impl Into<String>,
+        r#type: impl Into<String>,
+    ) -> Self {
+        Self {
+            description: description.into(),
+            display_name: display_name.into(),
+            name: name.into(),
+            no_access: false,
+            profile_id: profile_id.into(),
+            r#type: r#type.into(),
+        }
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = description.into();
+        self
+    }
+    /// Sets `displayName`.
+    #[must_use]
+    pub fn with_display_name(mut self, display_name: impl Into<String>) -> Self {
+        self.display_name = display_name.into();
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+    /// Sets `noAccess`.
+    #[must_use]
+    pub fn with_no_access(mut self, no_access: bool) -> Self {
+        self.no_access = no_access;
+        self
+    }
+    /// Sets `profileId`.
+    #[must_use]
+    pub fn with_profile_id(mut self, profile_id: impl Into<String>) -> Self {
+        self.profile_id = profile_id.into();
+        self
+    }
+    /// Sets `type`.
+    #[must_use]
+    pub fn with_type(mut self, r#type: impl Into<String>) -> Self {
+        self.r#type = r#type.into();
+        self
+    }
 }
 /// The descriptor of [`SubscriberPackageDestinationProfile`].
 pub(crate) static SUBSCRIBER_PACKAGE_DESTINATION_PROFILE_DESCRIPTOR:
@@ -8967,6 +12471,22 @@ pub struct SubscriberPackageInstallError {
     #[serde(rename = "message", default)]
     pub message: String,
 }
+#[cfg(feature = "builders")]
+impl SubscriberPackageInstallError {
+    /// Returns a `SubscriberPackageInstallError` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(message: impl Into<String>) -> Self {
+        Self {
+            message: message.into(),
+        }
+    }
+    /// Sets `message`.
+    #[must_use]
+    pub fn with_message(mut self, message: impl Into<String>) -> Self {
+        self.message = message.into();
+        self
+    }
+}
 /// The descriptor of [`SubscriberPackageInstallError`].
 pub(crate) static SUBSCRIBER_PACKAGE_INSTALL_ERROR_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -9002,6 +12522,23 @@ impl crate::traits::JsonSerializable for SubscriberPackageInstallError {}
 pub struct SubscriberPackageInstallErrors {
     #[serde(rename = "errors", default)]
     pub errors: Vec<SubscriberPackageInstallError>,
+}
+#[cfg(feature = "builders")]
+impl SubscriberPackageInstallErrors {
+    /// Returns a `SubscriberPackageInstallErrors` with every field absent or empty.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Adds to `errors`.
+    #[must_use]
+    pub fn with_errors(
+        mut self,
+        errors: impl IntoIterator<Item = SubscriberPackageInstallError>,
+    ) -> Self {
+        self.errors.extend(errors);
+        self
+    }
 }
 /// The descriptor of [`SubscriberPackageInstallErrors`].
 pub(crate) static SUBSCRIBER_PACKAGE_INSTALL_ERRORS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -9042,6 +12579,29 @@ pub struct SubscriberPackageProfileMapping {
     pub source: String,
     #[serde(rename = "target", default)]
     pub target: String,
+}
+#[cfg(feature = "builders")]
+impl SubscriberPackageProfileMapping {
+    /// Returns a `SubscriberPackageProfileMapping` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(source: impl Into<String>, target: impl Into<String>) -> Self {
+        Self {
+            source: source.into(),
+            target: target.into(),
+        }
+    }
+    /// Sets `source`.
+    #[must_use]
+    pub fn with_source(mut self, source: impl Into<String>) -> Self {
+        self.source = source.into();
+        self
+    }
+    /// Sets `target`.
+    #[must_use]
+    pub fn with_target(mut self, target: impl Into<String>) -> Self {
+        self.target = target.into();
+        self
+    }
 }
 /// The descriptor of [`SubscriberPackageProfileMapping`].
 pub(crate) static SUBSCRIBER_PACKAGE_PROFILE_MAPPING_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -9094,6 +12654,23 @@ pub struct SubscriberPackageProfileMappings {
     #[serde(rename = "profileMappings", default)]
     pub profile_mappings: Vec<SubscriberPackageProfileMapping>,
 }
+#[cfg(feature = "builders")]
+impl SubscriberPackageProfileMappings {
+    /// Returns a `SubscriberPackageProfileMappings` with every field absent or empty.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Adds to `profileMappings`.
+    #[must_use]
+    pub fn with_profile_mappings(
+        mut self,
+        profile_mappings: impl IntoIterator<Item = SubscriberPackageProfileMapping>,
+    ) -> Self {
+        self.profile_mappings.extend(profile_mappings);
+        self
+    }
+}
 /// The descriptor of [`SubscriberPackageProfileMappings`].
 pub(crate) static SUBSCRIBER_PACKAGE_PROFILE_MAPPINGS_DESCRIPTOR:
     crate::descriptor::TypeDescriptor = crate::descriptor::TypeDescriptor {
@@ -9133,6 +12710,32 @@ pub struct SubscriberPackageProfiles {
     pub destination_profiles: Vec<SubscriberPackageDestinationProfile>,
     #[serde(rename = "sourceProfiles", default)]
     pub source_profiles: Vec<SubscriberPackageSourceProfile>,
+}
+#[cfg(feature = "builders")]
+impl SubscriberPackageProfiles {
+    /// Returns a `SubscriberPackageProfiles` with every field absent or empty.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Adds to `destinationProfiles`.
+    #[must_use]
+    pub fn with_destination_profiles(
+        mut self,
+        destination_profiles: impl IntoIterator<Item = SubscriberPackageDestinationProfile>,
+    ) -> Self {
+        self.destination_profiles.extend(destination_profiles);
+        self
+    }
+    /// Adds to `sourceProfiles`.
+    #[must_use]
+    pub fn with_source_profiles(
+        mut self,
+        source_profiles: impl IntoIterator<Item = SubscriberPackageSourceProfile>,
+    ) -> Self {
+        self.source_profiles.extend(source_profiles);
+        self
+    }
 }
 /// The descriptor of [`SubscriberPackageProfiles`].
 pub(crate) static SUBSCRIBER_PACKAGE_PROFILES_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -9187,6 +12790,29 @@ pub struct SubscriberPackageRemoteSiteSetting {
     #[serde(rename = "url", default)]
     pub url: String,
 }
+#[cfg(feature = "builders")]
+impl SubscriberPackageRemoteSiteSetting {
+    /// Returns a `SubscriberPackageRemoteSiteSetting` with the given fields set, each required `bool` `false` and every other field absent.
+    #[must_use]
+    pub fn new(url: impl Into<String>) -> Self {
+        Self {
+            secure: false,
+            url: url.into(),
+        }
+    }
+    /// Sets `secure`.
+    #[must_use]
+    pub fn with_secure(mut self, secure: bool) -> Self {
+        self.secure = secure;
+        self
+    }
+    /// Sets `url`.
+    #[must_use]
+    pub fn with_url(mut self, url: impl Into<String>) -> Self {
+        self.url = url.into();
+        self
+    }
+}
 /// The descriptor of [`SubscriberPackageRemoteSiteSetting`].
 pub(crate) static SUBSCRIBER_PACKAGE_REMOTE_SITE_SETTING_DESCRIPTOR:
     crate::descriptor::TypeDescriptor = crate::descriptor::TypeDescriptor {
@@ -9234,6 +12860,23 @@ pub struct SubscriberPackageRemoteSiteSettings {
     #[serde(rename = "settings", default)]
     pub settings: Vec<SubscriberPackageRemoteSiteSetting>,
 }
+#[cfg(feature = "builders")]
+impl SubscriberPackageRemoteSiteSettings {
+    /// Returns a `SubscriberPackageRemoteSiteSettings` with every field absent or empty.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Adds to `settings`.
+    #[must_use]
+    pub fn with_settings(
+        mut self,
+        settings: impl IntoIterator<Item = SubscriberPackageRemoteSiteSetting>,
+    ) -> Self {
+        self.settings.extend(settings);
+        self
+    }
+}
 /// The descriptor of [`SubscriberPackageRemoteSiteSettings`].
 pub(crate) static SUBSCRIBER_PACKAGE_REMOTE_SITE_SETTINGS_DESCRIPTOR:
     crate::descriptor::TypeDescriptor = crate::descriptor::TypeDescriptor {
@@ -9269,6 +12912,29 @@ pub struct SubscriberPackageSourceProfile {
     pub label: String,
     #[serde(rename = "value", default)]
     pub value: String,
+}
+#[cfg(feature = "builders")]
+impl SubscriberPackageSourceProfile {
+    /// Returns a `SubscriberPackageSourceProfile` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(label: impl Into<String>, value: impl Into<String>) -> Self {
+        Self {
+            label: label.into(),
+            value: value.into(),
+        }
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Sets `value`.
+    #[must_use]
+    pub fn with_value(mut self, value: impl Into<String>) -> Self {
+        self.value = value.into();
+        self
+    }
 }
 /// The descriptor of [`SubscriberPackageSourceProfile`].
 pub(crate) static SUBSCRIBER_PACKAGE_SOURCE_PROFILE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -10054,6 +13720,40 @@ pub struct SubscriberPackageVersionOptions {
     #[serde(rename = "password", default)]
     pub password: serde_json::Value,
 }
+#[cfg(feature = "builders")]
+impl SubscriberPackageVersionOptions {
+    /// Returns a `SubscriberPackageVersionOptions` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        connection: serde_json::Value,
+        alias_or_id: impl Into<String>,
+        password: serde_json::Value,
+    ) -> Self {
+        Self {
+            connection,
+            alias_or_id: alias_or_id.into(),
+            password,
+        }
+    }
+    /// Sets `connection`.
+    #[must_use]
+    pub fn with_connection(mut self, connection: serde_json::Value) -> Self {
+        self.connection = connection;
+        self
+    }
+    /// Sets `aliasOrId`.
+    #[must_use]
+    pub fn with_alias_or_id(mut self, alias_or_id: impl Into<String>) -> Self {
+        self.alias_or_id = alias_or_id.into();
+        self
+    }
+    /// Sets `password`.
+    #[must_use]
+    pub fn with_password(mut self, password: serde_json::Value) -> Self {
+        self.password = password;
+        self
+    }
+}
 /// The descriptor of [`SubscriberPackageVersionOptions`].
 pub(crate) static SUBSCRIBER_PACKAGE_VERSION_OPTIONS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -10127,6 +13827,66 @@ pub struct SubscriberPackageVersionUninstallRequest {
     pub subscriber_package_version_id: String,
     #[serde(rename = "Status")]
     pub status: SubscriberPackageVersionUninstallRequestStatus,
+}
+#[cfg(feature = "builders")]
+impl SubscriberPackageVersionUninstallRequest {
+    /// Sets `Id`.
+    #[must_use]
+    pub fn with_id(mut self, id: impl Into<String>) -> Self {
+        self.id = id.into();
+        self
+    }
+    /// Sets `IsDeleted`.
+    #[must_use]
+    pub fn with_is_deleted(mut self, is_deleted: bool) -> Self {
+        self.is_deleted = is_deleted;
+        self
+    }
+    /// Sets `CreatedDate`.
+    #[must_use]
+    pub fn with_created_date(mut self, created_date: f64) -> Self {
+        self.created_date = created_date;
+        self
+    }
+    /// Sets `CreatedById`.
+    #[must_use]
+    pub fn with_created_by_id(mut self, created_by_id: impl Into<String>) -> Self {
+        self.created_by_id = created_by_id.into();
+        self
+    }
+    /// Sets `LastModifiedDate`.
+    #[must_use]
+    pub fn with_last_modified_date(mut self, last_modified_date: f64) -> Self {
+        self.last_modified_date = last_modified_date;
+        self
+    }
+    /// Sets `LastModifiedById`.
+    #[must_use]
+    pub fn with_last_modified_by_id(mut self, last_modified_by_id: impl Into<String>) -> Self {
+        self.last_modified_by_id = last_modified_by_id.into();
+        self
+    }
+    /// Sets `SystemModstamp`.
+    #[must_use]
+    pub fn with_system_modstamp(mut self, system_modstamp: f64) -> Self {
+        self.system_modstamp = system_modstamp;
+        self
+    }
+    /// Sets `SubscriberPackageVersionId`.
+    #[must_use]
+    pub fn with_subscriber_package_version_id(
+        mut self,
+        subscriber_package_version_id: impl Into<String>,
+    ) -> Self {
+        self.subscriber_package_version_id = subscriber_package_version_id.into();
+        self
+    }
+    /// Sets `Status`.
+    #[must_use]
+    pub fn with_status(mut self, status: SubscriberPackageVersionUninstallRequestStatus) -> Self {
+        self.status = status;
+        self
+    }
 }
 /// The descriptor of [`SubscriberPackageVersionUninstallRequest`].
 pub(crate) static SUBSCRIBER_PACKAGE_VERSION_UNINSTALL_REQUEST_DESCRIPTOR:

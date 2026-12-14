@@ -5336,6 +5336,23460 @@ pub struct ApiSchemaTypes {
     #[serde(rename = "LogInfo", default)]
     pub log_info: crate::metadata::metadata_api::LogInfo,
 }
+#[cfg(feature = "builders")]
+impl ApiSchemaTypes {
+    /// Sets `DeployExtensionStatus`.
+    #[must_use]
+    pub fn with_deploy_extension_status(
+        mut self,
+        deploy_extension_status: crate::metadata::metadata_api::DeployExtensionStatus,
+    ) -> Self {
+        self.deploy_extension_status = deploy_extension_status;
+        self
+    }
+    /// Sets `DeployProblemType`.
+    #[must_use]
+    pub fn with_deploy_problem_type(
+        mut self,
+        deploy_problem_type: crate::metadata::metadata_api::DeployProblemType,
+    ) -> Self {
+        self.deploy_problem_type = deploy_problem_type;
+        self
+    }
+    /// Sets `ManageableState`.
+    #[must_use]
+    pub fn with_manageable_state(
+        mut self,
+        manageable_state: crate::metadata::metadata_api::ManageableState,
+    ) -> Self {
+        self.manageable_state = manageable_state;
+        self
+    }
+    /// Sets `RetrieveStatus`.
+    #[must_use]
+    pub fn with_retrieve_status(
+        mut self,
+        retrieve_status: crate::metadata::metadata_api::RetrieveStatus,
+    ) -> Self {
+        self.retrieve_status = retrieve_status;
+        self
+    }
+    /// Sets `FlowProcessType`.
+    #[must_use]
+    pub fn with_flow_process_type(
+        mut self,
+        flow_process_type: crate::common::FlowProcessType,
+    ) -> Self {
+        self.flow_process_type = flow_process_type;
+        self
+    }
+    /// Sets `DeployStatus`.
+    #[must_use]
+    pub fn with_deploy_status(
+        mut self,
+        deploy_status: crate::metadata::metadata_api::DeployStatus,
+    ) -> Self {
+        self.deploy_status = deploy_status;
+        self
+    }
+    /// Sets `AIApplicationStatus`.
+    #[must_use]
+    pub fn with_ai_application_status(
+        mut self,
+        ai_application_status: crate::metadata::ai::AIApplicationStatus,
+    ) -> Self {
+        self.ai_application_status = ai_application_status;
+        self
+    }
+    /// Sets `AIApplicationType`.
+    #[must_use]
+    pub fn with_ai_application_type(
+        mut self,
+        ai_application_type: crate::metadata::ai::AIApplicationType,
+    ) -> Self {
+        self.ai_application_type = ai_application_type;
+        self
+    }
+    /// Sets `AIScoringMode`.
+    #[must_use]
+    pub fn with_ai_scoring_mode(
+        mut self,
+        ai_scoring_mode: crate::metadata::ai::AIScoringMode,
+    ) -> Self {
+        self.ai_scoring_mode = ai_scoring_mode;
+        self
+    }
+    /// Sets `AIScoringModelDefVersionMode`.
+    #[must_use]
+    pub fn with_ai_scoring_model_def_version_mode(
+        mut self,
+        ai_scoring_model_def_version_mode: crate::metadata::ai::AIScoringModelDefVersionMode,
+    ) -> Self {
+        self.ai_scoring_model_def_version_mode = ai_scoring_model_def_version_mode;
+        self
+    }
+    /// Sets `AIScoringModelVersionStatus`.
+    #[must_use]
+    pub fn with_ai_scoring_model_version_status(
+        mut self,
+        ai_scoring_model_version_status: crate::metadata::ai::AIScoringModelVersionStatus,
+    ) -> Self {
+        self.ai_scoring_model_version_status = ai_scoring_model_version_status;
+        self
+    }
+    /// Sets `MappedFieldType`.
+    #[must_use]
+    pub fn with_mapped_field_type(
+        mut self,
+        mapped_field_type: crate::metadata::ai::MappedFieldType,
+    ) -> Self {
+        self.mapped_field_type = mapped_field_type;
+        self
+    }
+    /// Sets `BatchInputSourceType`.
+    #[must_use]
+    pub fn with_batch_input_source_type(
+        mut self,
+        batch_input_source_type: crate::metadata::ai::BatchInputSourceType,
+    ) -> Self {
+        self.batch_input_source_type = batch_input_source_type;
+        self
+    }
+    /// Sets `ExtractorType`.
+    #[must_use]
+    pub fn with_extractor_type(
+        mut self,
+        extractor_type: crate::metadata::ai::ExtractorType,
+    ) -> Self {
+        self.extractor_type = extractor_type;
+        self
+    }
+    /// Sets `FeatureInputType`.
+    #[must_use]
+    pub fn with_feature_input_type(
+        mut self,
+        feature_input_type: crate::metadata::ai::FeatureInputType,
+    ) -> Self {
+        self.feature_input_type = feature_input_type;
+        self
+    }
+    /// Sets `PredictionPlatform`.
+    #[must_use]
+    pub fn with_prediction_platform(
+        mut self,
+        prediction_platform: crate::metadata::ai::PredictionPlatform,
+    ) -> Self {
+        self.prediction_platform = prediction_platform;
+        self
+    }
+    /// Sets `CreatorType`.
+    #[must_use]
+    pub fn with_creator_type(mut self, creator_type: crate::metadata::ai::CreatorType) -> Self {
+        self.creator_type = creator_type;
+        self
+    }
+    /// Sets `RcmdSourceType`.
+    #[must_use]
+    pub fn with_rcmd_source_type(
+        mut self,
+        rcmd_source_type: crate::metadata::ai::RcmdSourceType,
+    ) -> Self {
+        self.rcmd_source_type = rcmd_source_type;
+        self
+    }
+    /// Sets `AIWorksheetTemplateCategory`.
+    #[must_use]
+    pub fn with_ai_worksheet_template_category(
+        mut self,
+        ai_worksheet_template_category: crate::metadata::ai::AIWorksheetTemplateCategory,
+    ) -> Self {
+        self.ai_worksheet_template_category = ai_worksheet_template_category;
+        self
+    }
+    /// Sets `AIWorksheetColumnType`.
+    #[must_use]
+    pub fn with_ai_worksheet_column_type(
+        mut self,
+        ai_worksheet_column_type: crate::metadata::ai::AIWorksheetColumnType,
+    ) -> Self {
+        self.ai_worksheet_column_type = ai_worksheet_column_type;
+        self
+    }
+    /// Sets `AIWorksheetTemplateSource`.
+    #[must_use]
+    pub fn with_ai_worksheet_template_source(
+        mut self,
+        ai_worksheet_template_source: crate::metadata::ai::AIWorksheetTemplateSource,
+    ) -> Self {
+        self.ai_worksheet_template_source = ai_worksheet_template_source;
+        self
+    }
+    /// Sets `UpdateMode`.
+    #[must_use]
+    pub fn with_update_mode(mut self, update_mode: crate::metadata::ai::UpdateMode) -> Self {
+        self.update_mode = update_mode;
+        self
+    }
+    /// Sets `ItemActionType`.
+    #[must_use]
+    pub fn with_item_action_type(
+        mut self,
+        item_action_type: crate::metadata::quickactions::ItemActionType,
+    ) -> Self {
+        self.item_action_type = item_action_type;
+        self
+    }
+    /// Sets `ItemCategory`.
+    #[must_use]
+    pub fn with_item_category(
+        mut self,
+        item_category: crate::metadata::quickactions::ItemCategory,
+    ) -> Self {
+        self.item_category = item_category;
+        self
+    }
+    /// Sets `ActionLinkType`.
+    #[must_use]
+    pub fn with_action_link_type(
+        mut self,
+        action_link_type: crate::metadata::quickactions::ActionLinkType,
+    ) -> Self {
+        self.action_link_type = action_link_type;
+        self
+    }
+    /// Sets `ActionLinkHttpMethod`.
+    #[must_use]
+    pub fn with_action_link_http_method(
+        mut self,
+        action_link_http_method: crate::metadata::quickactions::ActionLinkHttpMethod,
+    ) -> Self {
+        self.action_link_http_method = action_link_http_method;
+        self
+    }
+    /// Sets `ActionLinkUserVisibility`.
+    #[must_use]
+    pub fn with_action_link_user_visibility(
+        mut self,
+        action_link_user_visibility: crate::metadata::quickactions::ActionLinkUserVisibility,
+    ) -> Self {
+        self.action_link_user_visibility = action_link_user_visibility;
+        self
+    }
+    /// Sets `PlatformActionGroupCategory`.
+    #[must_use]
+    pub fn with_platform_action_group_category(
+        mut self,
+        platform_action_group_category: crate::metadata::quickactions::PlatformActionGroupCategory,
+    ) -> Self {
+        self.platform_action_group_category = platform_action_group_category;
+        self
+    }
+    /// Sets `ActionLinkExecutionsAllowed`.
+    #[must_use]
+    pub fn with_action_link_executions_allowed(
+        mut self,
+        action_link_executions_allowed: crate::metadata::quickactions::ActionLinkExecutionsAllowed,
+    ) -> Self {
+        self.action_link_executions_allowed = action_link_executions_allowed;
+        self
+    }
+    /// Sets `ActionPlanTemplateType`.
+    #[must_use]
+    pub fn with_action_plan_template_type(
+        mut self,
+        action_plan_template_type: crate::metadata::admissionsconnectuser::ActionPlanTemplateType,
+    ) -> Self {
+        self.action_plan_template_type = action_plan_template_type;
+        self
+    }
+    /// Sets `ActivationFlowType`.
+    #[must_use]
+    pub fn with_activation_flow_type(
+        mut self,
+        activation_flow_type: crate::metadata::activation::ActivationFlowType,
+    ) -> Self {
+        self.activation_flow_type = activation_flow_type;
+        self
+    }
+    /// Sets `ActivationPlatformConnectorType`.
+    #[must_use]
+    pub fn with_activation_platform_connector_type(
+        mut self,
+        activation_platform_connector_type: crate::metadata::activation::ActivationPlatformConnectorType,
+    ) -> Self {
+        self.activation_platform_connector_type = activation_platform_connector_type;
+        self
+    }
+    /// Sets `ActivationPlatformCreationType`.
+    #[must_use]
+    pub fn with_activation_platform_creation_type(
+        mut self,
+        activation_platform_creation_type: crate::metadata::activation::ActivationPlatformCreationType,
+    ) -> Self {
+        self.activation_platform_creation_type = activation_platform_creation_type;
+        self
+    }
+    /// Sets `ActivationPlatformFileOutputFormat`.
+    #[must_use]
+    pub fn with_activation_platform_file_output_format(
+        mut self,
+        activation_platform_file_output_format: crate::metadata::activation::ActivationPlatformFileOutputFormat,
+    ) -> Self {
+        self.activation_platform_file_output_format = activation_platform_file_output_format;
+        self
+    }
+    /// Sets `ActivationPlatformFileOutputGrouping`.
+    #[must_use]
+    pub fn with_activation_platform_file_output_grouping(
+        mut self,
+        activation_platform_file_output_grouping: crate::metadata::activation::ActivationPlatformFileOutputGrouping,
+    ) -> Self {
+        self.activation_platform_file_output_grouping = activation_platform_file_output_grouping;
+        self
+    }
+    /// Sets `ActivationPlatformPeriodicFullRefresh`.
+    #[must_use]
+    pub fn with_activation_platform_periodic_full_refresh(
+        mut self,
+        activation_platform_periodic_full_refresh: crate::metadata::activation::ActivationPlatformPeriodicFullRefresh,
+    ) -> Self {
+        self.activation_platform_periodic_full_refresh = activation_platform_periodic_full_refresh;
+        self
+    }
+    /// Sets `ActivationPlatformProcessingType`.
+    #[must_use]
+    pub fn with_activation_platform_processing_type(
+        mut self,
+        activation_platform_processing_type: crate::metadata::activation::ActivationPlatformProcessingType,
+    ) -> Self {
+        self.activation_platform_processing_type = activation_platform_processing_type;
+        self
+    }
+    /// Sets `ActivationPlatformType`.
+    #[must_use]
+    pub fn with_activation_platform_type(
+        mut self,
+        activation_platform_type: crate::metadata::activation::ActivationPlatformType,
+    ) -> Self {
+        self.activation_platform_type = activation_platform_type;
+        self
+    }
+    /// Sets `ActivationPlatformRefreshFrequency`.
+    #[must_use]
+    pub fn with_activation_platform_refresh_frequency(
+        mut self,
+        activation_platform_refresh_frequency: crate::metadata::activation::ActivationPlatformRefreshFrequency,
+    ) -> Self {
+        self.activation_platform_refresh_frequency = activation_platform_refresh_frequency;
+        self
+    }
+    /// Sets `ActivationPlatformRefreshMode`.
+    #[must_use]
+    pub fn with_activation_platform_refresh_mode(
+        mut self,
+        activation_platform_refresh_mode: crate::metadata::activation::ActivationPlatformRefreshMode,
+    ) -> Self {
+        self.activation_platform_refresh_mode = activation_platform_refresh_mode;
+        self
+    }
+    /// Sets `ActivationPlatformFieldDataType`.
+    #[must_use]
+    pub fn with_activation_platform_field_data_type(
+        mut self,
+        activation_platform_field_data_type: crate::metadata::activation::ActivationPlatformFieldDataType,
+    ) -> Self {
+        self.activation_platform_field_data_type = activation_platform_field_data_type;
+        self
+    }
+    /// Sets `ActionableListKPIAggType`.
+    #[must_use]
+    pub fn with_actionable_list_kpi_agg_type(
+        mut self,
+        actionable_list_kpi_agg_type: crate::metadata::consentbannersettings::ActionableListKPIAggType,
+    ) -> Self {
+        self.actionable_list_kpi_agg_type = actionable_list_kpi_agg_type;
+        self
+    }
+    /// Sets `ActionableListKPIStType`.
+    #[must_use]
+    pub fn with_actionable_list_kpi_st_type(
+        mut self,
+        actionable_list_kpi_st_type: crate::metadata::consentbannersettings::ActionableListKPIStType,
+    ) -> Self {
+        self.actionable_list_kpi_st_type = actionable_list_kpi_st_type;
+        self
+    }
+    /// Sets `ActivationPlatformIdentifierHashMethod`.
+    #[must_use]
+    pub fn with_activation_platform_identifier_hash_method(
+        mut self,
+        activation_platform_identifier_hash_method: crate::metadata::activation::ActivationPlatformIdentifierHashMethod,
+    ) -> Self {
+        self.activation_platform_identifier_hash_method =
+            activation_platform_identifier_hash_method;
+        self
+    }
+    /// Sets `ActivationPlatformIdentifierType`.
+    #[must_use]
+    pub fn with_activation_platform_identifier_type(
+        mut self,
+        activation_platform_identifier_type: crate::metadata::activation::ActivationPlatformIdentifierType,
+    ) -> Self {
+        self.activation_platform_identifier_type = activation_platform_identifier_type;
+        self
+    }
+    /// Sets `OAuthProviderType`.
+    #[must_use]
+    pub fn with_o_auth_provider_type(
+        mut self,
+        o_auth_provider_type: crate::metadata::activation::OAuthProviderType,
+    ) -> Self {
+        self.o_auth_provider_type = o_auth_provider_type;
+        self
+    }
+    /// Sets `AgenticContextDecoratorType`.
+    #[must_use]
+    pub fn with_agentic_context_decorator_type(
+        mut self,
+        agentic_context_decorator_type: crate::metadata::benefitmanagement::AgenticContextDecoratorType,
+    ) -> Self {
+        self.agentic_context_decorator_type = agentic_context_decorator_type;
+        self
+    }
+    /// Sets `AgenticCtxtDecorDefinitionStatus`.
+    #[must_use]
+    pub fn with_agentic_ctxt_decor_definition_status(
+        mut self,
+        agentic_ctxt_decor_definition_status: crate::metadata::benefitmanagement::AgenticCtxtDecorDefinitionStatus,
+    ) -> Self {
+        self.agentic_ctxt_decor_definition_status = agentic_ctxt_decor_definition_status;
+        self
+    }
+    /// Sets `GenAiAgentType`.
+    #[must_use]
+    pub fn with_gen_ai_agent_type(mut self, gen_ai_agent_type: impl Into<String>) -> Self {
+        self.gen_ai_agent_type = gen_ai_agent_type.into();
+        self
+    }
+    /// Sets `MessageType`.
+    #[must_use]
+    pub fn with_message_type(mut self, message_type: crate::common::MessageType) -> Self {
+        self.message_type = message_type;
+        self
+    }
+    /// Sets `ConversationDataType`.
+    #[must_use]
+    pub fn with_conversation_data_type(
+        mut self,
+        conversation_data_type: crate::common::ConversationDataType,
+    ) -> Self {
+        self.conversation_data_type = conversation_data_type;
+        self
+    }
+    /// Sets `BotType`.
+    #[must_use]
+    pub fn with_bot_type(mut self, bot_type: crate::common::BotType) -> Self {
+        self.bot_type = bot_type;
+        self
+    }
+    /// Sets `AttributeType`.
+    #[must_use]
+    pub fn with_attribute_type(
+        mut self,
+        attribute_type: crate::metadata::ai::AttributeType,
+    ) -> Self {
+        self.attribute_type = attribute_type;
+        self
+    }
+    /// Sets `AttributeMappingType`.
+    #[must_use]
+    pub fn with_attribute_mapping_type(
+        mut self,
+        attribute_mapping_type: crate::metadata::ai::AttributeMappingType,
+    ) -> Self {
+        self.attribute_mapping_type = attribute_mapping_type;
+        self
+    }
+    /// Sets `PluginType`.
+    #[must_use]
+    pub fn with_plugin_type(mut self, plugin_type: crate::metadata::ai::PluginType) -> Self {
+        self.plugin_type = plugin_type;
+        self
+    }
+    /// Sets `OutboundRouteType`.
+    #[must_use]
+    pub fn with_outbound_route_type(
+        mut self,
+        outbound_route_type: crate::metadata::ai::OutboundRouteType,
+    ) -> Self {
+        self.outbound_route_type = outbound_route_type;
+        self
+    }
+    /// Sets `SurfaceType`.
+    #[must_use]
+    pub fn with_surface_type(mut self, surface_type: crate::metadata::ai::SurfaceType) -> Self {
+        self.surface_type = surface_type;
+        self
+    }
+    /// Sets `PlannerType`.
+    #[must_use]
+    pub fn with_planner_type(mut self, planner_type: crate::metadata::ai::PlannerType) -> Self {
+        self.planner_type = planner_type;
+        self
+    }
+    /// Sets `GenAiAgentVariableType`.
+    #[must_use]
+    pub fn with_gen_ai_agent_variable_type(
+        mut self,
+        gen_ai_agent_variable_type: crate::metadata::ai::GenAiAgentVariableType,
+    ) -> Self {
+        self.gen_ai_agent_variable_type = gen_ai_agent_variable_type;
+        self
+    }
+    /// Sets `GenAiRuleExpressionOperator`.
+    #[must_use]
+    pub fn with_gen_ai_rule_expression_operator(
+        mut self,
+        gen_ai_rule_expression_operator: impl Into<String>,
+    ) -> Self {
+        self.gen_ai_rule_expression_operator = gen_ai_rule_expression_operator.into();
+        self
+    }
+    /// Sets `ExpressionType`.
+    #[must_use]
+    pub fn with_expression_type(
+        mut self,
+        expression_type: crate::metadata::ai::ExpressionType,
+    ) -> Self {
+        self.expression_type = expression_type;
+        self
+    }
+    /// Sets `AiAgentRecordAccessLevel`.
+    #[must_use]
+    pub fn with_ai_agent_record_access_level(
+        mut self,
+        ai_agent_record_access_level: crate::metadata::ai::AiAgentRecordAccessLevel,
+    ) -> Self {
+        self.ai_agent_record_access_level = ai_agent_record_access_level;
+        self
+    }
+    /// Sets `AgentBillingMode`.
+    #[must_use]
+    pub fn with_agent_billing_mode(
+        mut self,
+        agent_billing_mode: crate::metadata::ai::AgentBillingMode,
+    ) -> Self {
+        self.agent_billing_mode = agent_billing_mode;
+        self
+    }
+    /// Sets `ConversationInvocableTargetType`.
+    #[must_use]
+    pub fn with_conversation_invocable_target_type(
+        mut self,
+        conversation_invocable_target_type: crate::common::ConversationInvocableTargetType,
+    ) -> Self {
+        self.conversation_invocable_target_type = conversation_invocable_target_type;
+        self
+    }
+    /// Sets `BotInvocationMappingType`.
+    #[must_use]
+    pub fn with_bot_invocation_mapping_type(
+        mut self,
+        bot_invocation_mapping_type: crate::common::BotInvocationMappingType,
+    ) -> Self {
+        self.bot_invocation_mapping_type = bot_invocation_mapping_type;
+        self
+    }
+    /// Sets `ConversationVariableType`.
+    #[must_use]
+    pub fn with_conversation_variable_type(
+        mut self,
+        conversation_variable_type: crate::common::ConversationVariableType,
+    ) -> Self {
+        self.conversation_variable_type = conversation_variable_type;
+        self
+    }
+    /// Sets `BotNavigationType`.
+    #[must_use]
+    pub fn with_bot_navigation_type(
+        mut self,
+        bot_navigation_type: crate::common::BotNavigationType,
+    ) -> Self {
+        self.bot_navigation_type = bot_navigation_type;
+        self
+    }
+    /// Sets `BotStepConditionOperatorType`.
+    #[must_use]
+    pub fn with_bot_step_condition_operator_type(
+        mut self,
+        bot_step_condition_operator_type: crate::common::BotStepConditionOperatorType,
+    ) -> Self {
+        self.bot_step_condition_operator_type = bot_step_condition_operator_type;
+        self
+    }
+    /// Sets `ConversationVariableOperandSourceType`.
+    #[must_use]
+    pub fn with_conversation_variable_operand_source_type(
+        mut self,
+        conversation_variable_operand_source_type: crate::common::ConversationVariableOperandSourceType,
+    ) -> Self {
+        self.conversation_variable_operand_source_type = conversation_variable_operand_source_type;
+        self
+    }
+    /// Sets `ConversationMessageExecutionType`.
+    #[must_use]
+    pub fn with_conversation_message_execution_type(
+        mut self,
+        conversation_message_execution_type: crate::common::ConversationMessageExecutionType,
+    ) -> Self {
+        self.conversation_message_execution_type = conversation_message_execution_type;
+        self
+    }
+    /// Sets `BotQuickReplyType`.
+    #[must_use]
+    pub fn with_bot_quick_reply_type(
+        mut self,
+        bot_quick_reply_type: crate::common::BotQuickReplyType,
+    ) -> Self {
+        self.bot_quick_reply_type = bot_quick_reply_type;
+        self
+    }
+    /// Sets `BotWidgetType`.
+    #[must_use]
+    pub fn with_bot_widget_type(mut self, bot_widget_type: crate::common::BotWidgetType) -> Self {
+        self.bot_widget_type = bot_widget_type;
+        self
+    }
+    /// Sets `BotVariableOperationType`.
+    #[must_use]
+    pub fn with_bot_variable_operation_type(
+        mut self,
+        bot_variable_operation_type: crate::common::BotVariableOperationType,
+    ) -> Self {
+        self.bot_variable_operation_type = bot_variable_operation_type;
+        self
+    }
+    /// Sets `ConversationDefinitionLogicalOperatorType`.
+    #[must_use]
+    pub fn with_conversation_definition_logical_operator_type(
+        mut self,
+        conversation_definition_logical_operator_type: crate::common::ConversationDefinitionLogicalOperatorType,
+    ) -> Self {
+        self.conversation_definition_logical_operator_type =
+            conversation_definition_logical_operator_type;
+        self
+    }
+    /// Sets `SortOrder`.
+    #[must_use]
+    pub fn with_sort_order(mut self, sort_order: crate::common::SortOrder) -> Self {
+        self.sort_order = sort_order;
+        self
+    }
+    /// Sets `ConversationMappingType`.
+    #[must_use]
+    pub fn with_conversation_mapping_type(
+        mut self,
+        conversation_mapping_type: crate::common::ConversationMappingType,
+    ) -> Self {
+        self.conversation_mapping_type = conversation_mapping_type;
+        self
+    }
+    /// Sets `ConversationSystemMessageParamType`.
+    #[must_use]
+    pub fn with_conversation_system_message_param_type(
+        mut self,
+        conversation_system_message_param_type: crate::common::ConversationSystemMessageParamType,
+    ) -> Self {
+        self.conversation_system_message_param_type = conversation_system_message_param_type;
+        self
+    }
+    /// Sets `ConversationSystemMessageType`.
+    #[must_use]
+    pub fn with_conversation_system_message_type(
+        mut self,
+        conversation_system_message_type: crate::common::ConversationSystemMessageType,
+    ) -> Self {
+        self.conversation_system_message_type = conversation_system_message_type;
+        self
+    }
+    /// Sets `BotStepType`.
+    #[must_use]
+    pub fn with_bot_step_type(mut self, bot_step_type: crate::common::BotStepType) -> Self {
+        self.bot_step_type = bot_step_type;
+        self
+    }
+    /// Sets `ConversationVariableCollectionType`.
+    #[must_use]
+    pub fn with_conversation_variable_collection_type(
+        mut self,
+        conversation_variable_collection_type: crate::common::ConversationVariableCollectionType,
+    ) -> Self {
+        self.conversation_variable_collection_type = conversation_variable_collection_type;
+        self
+    }
+    /// Sets `ConversationVariableVisibilityType`.
+    #[must_use]
+    pub fn with_conversation_variable_visibility_type(
+        mut self,
+        conversation_variable_visibility_type: crate::common::ConversationVariableVisibilityType,
+    ) -> Self {
+        self.conversation_variable_visibility_type = conversation_variable_visibility_type;
+        self
+    }
+    /// Sets `Language`.
+    #[must_use]
+    pub fn with_language(mut self, language: crate::common::Language) -> Self {
+        self.language = language;
+        self
+    }
+    /// Sets `BotStatusCode`.
+    #[must_use]
+    pub fn with_bot_status_code(
+        mut self,
+        bot_status_code: crate::metadata::ai::BotStatusCode,
+    ) -> Self {
+        self.bot_status_code = bot_status_code;
+        self
+    }
+    /// Sets `GenAiBotToneType`.
+    #[must_use]
+    pub fn with_gen_ai_bot_tone_type(
+        mut self,
+        gen_ai_bot_tone_type: crate::common::GenAiBotToneType,
+    ) -> Self {
+        self.gen_ai_bot_tone_type = gen_ai_bot_tone_type;
+        self
+    }
+    /// Sets `AiAuthoringBundleType`.
+    #[must_use]
+    pub fn with_ai_authoring_bundle_type(
+        mut self,
+        ai_authoring_bundle_type: impl Into<String>,
+    ) -> Self {
+        self.ai_authoring_bundle_type = ai_authoring_bundle_type.into();
+        self
+    }
+    /// Sets `AvatarReplicaKeyType`.
+    #[must_use]
+    pub fn with_avatar_replica_key_type(
+        mut self,
+        avatar_replica_key_type: crate::metadata::ai::AvatarReplicaKeyType,
+    ) -> Self {
+        self.avatar_replica_key_type = avatar_replica_key_type;
+        self
+    }
+    /// Sets `ResponseFormatInvocableActionType`.
+    #[must_use]
+    pub fn with_response_format_invocable_action_type(
+        mut self,
+        response_format_invocable_action_type: crate::metadata::ai::ResponseFormatInvocableActionType,
+    ) -> Self {
+        self.response_format_invocable_action_type = response_format_invocable_action_type;
+        self
+    }
+    /// Sets `ReportSummaryType`.
+    #[must_use]
+    pub fn with_report_summary_type(
+        mut self,
+        report_summary_type: crate::common::ReportSummaryType,
+    ) -> Self {
+        self.report_summary_type = report_summary_type;
+        self
+    }
+    /// Sets `ReportJobSourceTypes`.
+    #[must_use]
+    pub fn with_report_job_source_types(
+        mut self,
+        report_job_source_types: crate::metadata::analytics::ReportJobSourceTypes,
+    ) -> Self {
+        self.report_job_source_types = report_job_source_types;
+        self
+    }
+    /// Sets `AnalyticsAgentDefinitionMode`.
+    #[must_use]
+    pub fn with_analytics_agent_definition_mode(
+        mut self,
+        analytics_agent_definition_mode: crate::metadata::analytics::AnalyticsAgentDefinitionMode,
+    ) -> Self {
+        self.analytics_agent_definition_mode = analytics_agent_definition_mode;
+        self
+    }
+    /// Sets `AnalyticsAgentDefinitionType`.
+    #[must_use]
+    pub fn with_analytics_agent_definition_type(
+        mut self,
+        analytics_agent_definition_type: crate::metadata::analytics::AnalyticsAgentDefinitionType,
+    ) -> Self {
+        self.analytics_agent_definition_type = analytics_agent_definition_type;
+        self
+    }
+    /// Sets `AnalyticsDynamicTokenType`.
+    #[must_use]
+    pub fn with_analytics_dynamic_token_type(
+        mut self,
+        analytics_dynamic_token_type: crate::metadata::analytics::AnalyticsDynamicTokenType,
+    ) -> Self {
+        self.analytics_dynamic_token_type = analytics_dynamic_token_type;
+        self
+    }
+    /// Sets `AnalyticsWidgetType`.
+    #[must_use]
+    pub fn with_analytics_widget_type(
+        mut self,
+        analytics_widget_type: crate::metadata::analytics::AnalyticsWidgetType,
+    ) -> Self {
+        self.analytics_widget_type = analytics_widget_type;
+        self
+    }
+    /// Sets `AnalyticsActionType`.
+    #[must_use]
+    pub fn with_analytics_action_type(
+        mut self,
+        analytics_action_type: crate::metadata::analytics::AnalyticsActionType,
+    ) -> Self {
+        self.analytics_action_type = analytics_action_type;
+        self
+    }
+    /// Sets `AnalyticsActionEventType`.
+    #[must_use]
+    pub fn with_analytics_action_event_type(
+        mut self,
+        analytics_action_event_type: crate::metadata::analytics::AnalyticsActionEventType,
+    ) -> Self {
+        self.analytics_action_event_type = analytics_action_event_type;
+        self
+    }
+    /// Sets `AnalyticsWorkspaceAssetType`.
+    #[must_use]
+    pub fn with_analytics_workspace_asset_type(
+        mut self,
+        analytics_workspace_asset_type: crate::metadata::analytics::AnalyticsWorkspaceAssetType,
+    ) -> Self {
+        self.analytics_workspace_asset_type = analytics_workspace_asset_type;
+        self
+    }
+    /// Sets `AnalyticsWorkspaceAssetUsageType`.
+    #[must_use]
+    pub fn with_analytics_workspace_asset_usage_type(
+        mut self,
+        analytics_workspace_asset_usage_type: crate::metadata::analytics::AnalyticsWorkspaceAssetUsageType,
+    ) -> Self {
+        self.analytics_workspace_asset_usage_type = analytics_workspace_asset_usage_type;
+        self
+    }
+    /// Sets `AnalyticsWorkspaceAssetMetadataSourceType`.
+    #[must_use]
+    pub fn with_analytics_workspace_asset_metadata_source_type(
+        mut self,
+        analytics_workspace_asset_metadata_source_type: crate::metadata::analytics::AnalyticsWorkspaceAssetMetadataSourceType,
+    ) -> Self {
+        self.analytics_workspace_asset_metadata_source_type =
+            analytics_workspace_asset_metadata_source_type;
+        self
+    }
+    /// Sets `AnalyticsVizCreationSource`.
+    #[must_use]
+    pub fn with_analytics_viz_creation_source(
+        mut self,
+        analytics_viz_creation_source: impl Into<String>,
+    ) -> Self {
+        self.analytics_viz_creation_source = analytics_viz_creation_source.into();
+        self
+    }
+    /// Sets `VisualizationFieldDisplayCategoryType`.
+    #[must_use]
+    pub fn with_visualization_field_display_category_type(
+        mut self,
+        visualization_field_display_category_type: crate::metadata::analytics::VisualizationFieldDisplayCategoryType,
+    ) -> Self {
+        self.visualization_field_display_category_type = visualization_field_display_category_type;
+        self
+    }
+    /// Sets `VisualizationFieldFunctionType`.
+    #[must_use]
+    pub fn with_visualization_field_function_type(
+        mut self,
+        visualization_field_function_type: crate::metadata::analytics::VisualizationFieldFunctionType,
+    ) -> Self {
+        self.visualization_field_function_type = visualization_field_function_type;
+        self
+    }
+    /// Sets `VisualizationFieldRoleType`.
+    #[must_use]
+    pub fn with_visualization_field_role_type(
+        mut self,
+        visualization_field_role_type: crate::metadata::analytics::VisualizationFieldRoleType,
+    ) -> Self {
+        self.visualization_field_role_type = visualization_field_role_type;
+        self
+    }
+    /// Sets `VisualizationFieldType`.
+    #[must_use]
+    pub fn with_visualization_field_type(
+        mut self,
+        visualization_field_type: crate::metadata::analytics::VisualizationFieldType,
+    ) -> Self {
+        self.visualization_field_type = visualization_field_type;
+        self
+    }
+    /// Sets `PolicyApplicableDuration`.
+    #[must_use]
+    pub fn with_policy_applicable_duration(
+        mut self,
+        policy_applicable_duration: crate::metadata::assetscheduling::PolicyApplicableDuration,
+    ) -> Self {
+        self.policy_applicable_duration = policy_applicable_duration;
+        self
+    }
+    /// Sets `AssignmentPolicyType`.
+    #[must_use]
+    pub fn with_assignment_policy_type(
+        mut self,
+        assignment_policy_type: crate::metadata::assetscheduling::AssignmentPolicyType,
+    ) -> Self {
+        self.assignment_policy_type = assignment_policy_type;
+        self
+    }
+    /// Sets `UtilizationFactor`.
+    #[must_use]
+    pub fn with_utilization_factor(
+        mut self,
+        utilization_factor: crate::metadata::assetscheduling::UtilizationFactor,
+    ) -> Self {
+        self.utilization_factor = utilization_factor;
+        self
+    }
+    /// Sets `ProcessSubmitterType`.
+    #[must_use]
+    pub fn with_process_submitter_type(
+        mut self,
+        process_submitter_type: crate::metadata::automation::ProcessSubmitterType,
+    ) -> Self {
+        self.process_submitter_type = process_submitter_type;
+        self
+    }
+    /// Sets `WorkflowActionType`.
+    #[must_use]
+    pub fn with_workflow_action_type(
+        mut self,
+        workflow_action_type: crate::common::WorkflowActionType,
+    ) -> Self {
+        self.workflow_action_type = workflow_action_type;
+        self
+    }
+    /// Sets `NextOwnerType`.
+    #[must_use]
+    pub fn with_next_owner_type(
+        mut self,
+        next_owner_type: crate::metadata::automation::NextOwnerType,
+    ) -> Self {
+        self.next_owner_type = next_owner_type;
+        self
+    }
+    /// Sets `RoutingType`.
+    #[must_use]
+    pub fn with_routing_type(
+        mut self,
+        routing_type: crate::metadata::automation::RoutingType,
+    ) -> Self {
+        self.routing_type = routing_type;
+        self
+    }
+    /// Sets `FilterOperation`.
+    #[must_use]
+    pub fn with_filter_operation(
+        mut self,
+        filter_operation: crate::common::FilterOperation,
+    ) -> Self {
+        self.filter_operation = filter_operation;
+        self
+    }
+    /// Sets `StepCriteriaNotMetType`.
+    #[must_use]
+    pub fn with_step_criteria_not_met_type(
+        mut self,
+        step_criteria_not_met_type: crate::metadata::automation::StepCriteriaNotMetType,
+    ) -> Self {
+        self.step_criteria_not_met_type = step_criteria_not_met_type;
+        self
+    }
+    /// Sets `StepRejectBehaviorType`.
+    #[must_use]
+    pub fn with_step_reject_behavior_type(
+        mut self,
+        step_reject_behavior_type: crate::metadata::automation::StepRejectBehaviorType,
+    ) -> Self {
+        self.step_reject_behavior_type = step_reject_behavior_type;
+        self
+    }
+    /// Sets `RecordEditabilityType`.
+    #[must_use]
+    pub fn with_record_editability_type(
+        mut self,
+        record_editability_type: crate::metadata::automation::RecordEditabilityType,
+    ) -> Self {
+        self.record_editability_type = record_editability_type;
+        self
+    }
+    /// Sets `AppointmentEndpointName`.
+    #[must_use]
+    pub fn with_appointment_endpoint_name(
+        mut self,
+        appointment_endpoint_name: crate::metadata::applications::AppointmentEndpointName,
+    ) -> Self {
+        self.appointment_endpoint_name = appointment_endpoint_name;
+        self
+    }
+    /// Sets `AssignToLookupValueType`.
+    #[must_use]
+    pub fn with_assign_to_lookup_value_type(
+        mut self,
+        assign_to_lookup_value_type: crate::metadata::automation::AssignToLookupValueType,
+    ) -> Self {
+        self.assign_to_lookup_value_type = assign_to_lookup_value_type;
+        self
+    }
+    /// Sets `BusinessHoursSourceType`.
+    #[must_use]
+    pub fn with_business_hours_source_type(
+        mut self,
+        business_hours_source_type: crate::metadata::automation::BusinessHoursSourceType,
+    ) -> Self {
+        self.business_hours_source_type = business_hours_source_type;
+        self
+    }
+    /// Sets `EscalationStartTimeType`.
+    #[must_use]
+    pub fn with_escalation_start_time_type(
+        mut self,
+        escalation_start_time_type: crate::metadata::automation::EscalationStartTimeType,
+    ) -> Self {
+        self.escalation_start_time_type = escalation_start_time_type;
+        self
+    }
+    /// Sets `AudienceCriterionOperator`.
+    #[must_use]
+    pub fn with_audience_criterion_operator(
+        mut self,
+        audience_criterion_operator: crate::metadata::communities::AudienceCriterionOperator,
+    ) -> Self {
+        self.audience_criterion_operator = audience_criterion_operator;
+        self
+    }
+    /// Sets `AudienceCriterionType`.
+    #[must_use]
+    pub fn with_audience_criterion_type(
+        mut self,
+        audience_criterion_type: crate::metadata::communities::AudienceCriterionType,
+    ) -> Self {
+        self.audience_criterion_type = audience_criterion_type;
+        self
+    }
+    /// Sets `FormulaFilterType`.
+    #[must_use]
+    pub fn with_formula_filter_type(
+        mut self,
+        formula_filter_type: crate::metadata::communities::FormulaFilterType,
+    ) -> Self {
+        self.formula_filter_type = formula_filter_type;
+        self
+    }
+    /// Sets `AuraBundleType`.
+    #[must_use]
+    pub fn with_aura_bundle_type(
+        mut self,
+        aura_bundle_type: crate::metadata::lwc::AuraBundleType,
+    ) -> Self {
+        self.aura_bundle_type = aura_bundle_type;
+        self
+    }
+    /// Sets `MuleSoftControlPlane`.
+    #[must_use]
+    pub fn with_mule_soft_control_plane(
+        mut self,
+        mule_soft_control_plane: crate::metadata::identity::MuleSoftControlPlane,
+    ) -> Self {
+        self.mule_soft_control_plane = mule_soft_control_plane;
+        self
+    }
+    /// Sets `AuthProviderType`.
+    #[must_use]
+    pub fn with_auth_provider_type(
+        mut self,
+        auth_provider_type: crate::metadata::identity::AuthProviderType,
+    ) -> Self {
+        self.auth_provider_type = auth_provider_type;
+        self
+    }
+    /// Sets `AutomationPipelineStatus`.
+    #[must_use]
+    pub fn with_automation_pipeline_status(
+        mut self,
+        automation_pipeline_status: crate::metadata::automation::AutomationPipelineStatus,
+    ) -> Self {
+        self.automation_pipeline_status = automation_pipeline_status;
+        self
+    }
+    /// Sets `AutomationPipelineTrigType`.
+    #[must_use]
+    pub fn with_automation_pipeline_trig_type(
+        mut self,
+        automation_pipeline_trig_type: crate::metadata::automation::AutomationPipelineTrigType,
+    ) -> Self {
+        self.automation_pipeline_trig_type = automation_pipeline_trig_type;
+        self
+    }
+    /// Sets `MlSlotClassDataType`.
+    #[must_use]
+    pub fn with_ml_slot_class_data_type(
+        mut self,
+        ml_slot_class_data_type: crate::metadata::chatbot::MlSlotClassDataType,
+    ) -> Self {
+        self.ml_slot_class_data_type = ml_slot_class_data_type;
+        self
+    }
+    /// Sets `MlSlotClassExtractionType`.
+    #[must_use]
+    pub fn with_ml_slot_class_extraction_type(
+        mut self,
+        ml_slot_class_extraction_type: crate::metadata::chatbot::MlSlotClassExtractionType,
+    ) -> Self {
+        self.ml_slot_class_extraction_type = ml_slot_class_extraction_type;
+        self
+    }
+    /// Sets `BotSourceType`.
+    #[must_use]
+    pub fn with_bot_source_type(
+        mut self,
+        bot_source_type: crate::metadata::chatbot::BotSourceType,
+    ) -> Self {
+        self.bot_source_type = bot_source_type;
+        self
+    }
+    /// Sets `ConversationSystemDialogType`.
+    #[must_use]
+    pub fn with_conversation_system_dialog_type(
+        mut self,
+        conversation_system_dialog_type: crate::metadata::chatbot::ConversationSystemDialogType,
+    ) -> Self {
+        self.conversation_system_dialog_type = conversation_system_dialog_type;
+        self
+    }
+    /// Sets `ConversationDefinitionNlpProviderType`.
+    #[must_use]
+    pub fn with_conversation_definition_nlp_provider_type(
+        mut self,
+        conversation_definition_nlp_provider_type: crate::metadata::chatbot::ConversationDefinitionNlpProviderType,
+    ) -> Self {
+        self.conversation_definition_nlp_provider_type = conversation_definition_nlp_provider_type;
+        self
+    }
+    /// Sets `ConvDefBlockVersionStatus`.
+    #[must_use]
+    pub fn with_conv_def_block_version_status(
+        mut self,
+        conv_def_block_version_status: crate::metadata::chatbot::ConvDefBlockVersionStatus,
+    ) -> Self {
+        self.conv_def_block_version_status = conv_def_block_version_status;
+        self
+    }
+    /// Sets `BriefcaseFilterOperator`.
+    #[must_use]
+    pub fn with_briefcase_filter_operator(
+        mut self,
+        briefcase_filter_operator: crate::metadata::briefcase::BriefcaseFilterOperator,
+    ) -> Self {
+        self.briefcase_filter_operator = briefcase_filter_operator;
+        self
+    }
+    /// Sets `FilterScope`.
+    #[must_use]
+    pub fn with_filter_scope(mut self, filter_scope: crate::common::FilterScope) -> Self {
+        self.filter_scope = filter_scope;
+        self
+    }
+    /// Sets `BriefcaseRuleRelationshipType`.
+    #[must_use]
+    pub fn with_briefcase_rule_relationship_type(
+        mut self,
+        briefcase_rule_relationship_type: crate::metadata::briefcase::BriefcaseRuleRelationshipType,
+    ) -> Self {
+        self.briefcase_rule_relationship_type = briefcase_rule_relationship_type;
+        self
+    }
+    /// Sets `ForecastCategories`.
+    #[must_use]
+    pub fn with_forecast_categories(
+        mut self,
+        forecast_categories: crate::common::ForecastCategories,
+    ) -> Self {
+        self.forecast_categories = forecast_categories;
+        self
+    }
+    /// Sets `ExpFeedbackCollType`.
+    #[must_use]
+    pub fn with_exp_feedback_coll_type(
+        mut self,
+        exp_feedback_coll_type: crate::metadata::surveyadvancedfeatures::ExpFeedbackCollType,
+    ) -> Self {
+        self.exp_feedback_coll_type = exp_feedback_coll_type;
+        self
+    }
+    /// Sets `SurveyQuestionType`.
+    #[must_use]
+    pub fn with_survey_question_type(
+        mut self,
+        survey_question_type: crate::metadata::surveyadvancedfeatures::SurveyQuestionType,
+    ) -> Self {
+        self.survey_question_type = survey_question_type;
+        self
+    }
+    /// Sets `CMSSourceConnectionType`.
+    #[must_use]
+    pub fn with_cms_source_connection_type(
+        mut self,
+        cms_source_connection_type: crate::metadata::communities::CMSSourceConnectionType,
+    ) -> Self {
+        self.cms_source_connection_type = cms_source_connection_type;
+        self
+    }
+    /// Sets `CMSConnectionStatus`.
+    #[must_use]
+    pub fn with_cms_connection_status(
+        mut self,
+        cms_connection_status: crate::metadata::communities::CMSConnectionStatus,
+    ) -> Self {
+        self.cms_connection_status = cms_connection_status;
+        self
+    }
+    /// Sets `CMSConnectionSourceType`.
+    #[must_use]
+    pub fn with_cms_connection_source_type(
+        mut self,
+        cms_connection_source_type: crate::metadata::communities::CMSConnectionSourceType,
+    ) -> Self {
+        self.cms_connection_source_type = cms_connection_source_type;
+        self
+    }
+    /// Sets `FeedItemDisplayFormat`.
+    #[must_use]
+    pub fn with_feed_item_display_format(
+        mut self,
+        feed_item_display_format: crate::settings::org_settings::FeedItemDisplayFormat,
+    ) -> Self {
+        self.feed_item_display_format = feed_item_display_format;
+        self
+    }
+    /// Sets `FeedItemType`.
+    #[must_use]
+    pub fn with_feed_item_type(mut self, feed_item_type: crate::common::FeedItemType) -> Self {
+        self.feed_item_type = feed_item_type;
+        self
+    }
+    /// Sets `EmailToCaseOnFailureActionType`.
+    #[must_use]
+    pub fn with_email_to_case_on_failure_action_type(
+        mut self,
+        email_to_case_on_failure_action_type: crate::settings::org_settings::EmailToCaseOnFailureActionType,
+    ) -> Self {
+        self.email_to_case_on_failure_action_type = email_to_case_on_failure_action_type;
+        self
+    }
+    /// Sets `EmailToCaseRoutingAddressType`.
+    #[must_use]
+    pub fn with_email_to_case_routing_address_type(
+        mut self,
+        email_to_case_routing_address_type: crate::settings::org_settings::EmailToCaseRoutingAddressType,
+    ) -> Self {
+        self.email_to_case_routing_address_type = email_to_case_routing_address_type;
+        self
+    }
+    /// Sets `CaseSubjectParticleType`.
+    #[must_use]
+    pub fn with_case_subject_particle_type(
+        mut self,
+        case_subject_particle_type: crate::metadata::servicecloud::CaseSubjectParticleType,
+    ) -> Self {
+        self.case_subject_particle_type = case_subject_particle_type;
+        self
+    }
+    /// Sets `APIInstanceAccessStatus`.
+    #[must_use]
+    pub fn with_api_instance_access_status(
+        mut self,
+        api_instance_access_status: crate::metadata::integration::APIInstanceAccessStatus,
+    ) -> Self {
+        self.api_instance_access_status = api_instance_access_status;
+        self
+    }
+    /// Sets `APIInstanceApprovalType`.
+    #[must_use]
+    pub fn with_api_instance_approval_type(
+        mut self,
+        api_instance_approval_type: crate::metadata::integration::APIInstanceApprovalType,
+    ) -> Self {
+        self.api_instance_approval_type = api_instance_approval_type;
+        self
+    }
+    /// Sets `APIInstanceEndpointType`.
+    #[must_use]
+    pub fn with_api_instance_endpoint_type(
+        mut self,
+        api_instance_endpoint_type: crate::metadata::integration::APIInstanceEndpointType,
+    ) -> Self {
+        self.api_instance_endpoint_type = api_instance_endpoint_type;
+        self
+    }
+    /// Sets `ExternalServiceRegistrationProviderType`.
+    #[must_use]
+    pub fn with_external_service_registration_provider_type(
+        mut self,
+        external_service_registration_provider_type: crate::metadata::integration::ExternalServiceRegistrationProviderType,
+    ) -> Self {
+        self.external_service_registration_provider_type =
+            external_service_registration_provider_type;
+        self
+    }
+    /// Sets `APIType`.
+    #[must_use]
+    pub fn with_api_type(mut self, api_type: crate::metadata::integration::APIType) -> Self {
+        self.api_type = api_type;
+        self
+    }
+    /// Sets `ActionForNoRecordFound`.
+    #[must_use]
+    pub fn with_action_for_no_record_found(
+        mut self,
+        action_for_no_record_found: crate::metadata::objectlinking::ActionForNoRecordFound,
+    ) -> Self {
+        self.action_for_no_record_found = action_for_no_record_found;
+        self
+    }
+    /// Sets `ActionForSingleRecordFound`.
+    #[must_use]
+    pub fn with_action_for_single_record_found(
+        mut self,
+        action_for_single_record_found: crate::metadata::objectlinking::ActionForSingleRecordFound,
+    ) -> Self {
+        self.action_for_single_record_found = action_for_single_record_found;
+        self
+    }
+    /// Sets `ChannelType`.
+    #[must_use]
+    pub fn with_channel_type(
+        mut self,
+        channel_type: crate::metadata::objectlinking::ChannelType,
+    ) -> Self {
+        self.channel_type = channel_type;
+        self
+    }
+    /// Sets `ObjectToLink`.
+    #[must_use]
+    pub fn with_object_to_link(
+        mut self,
+        object_to_link: crate::metadata::objectlinking::ObjectToLink,
+    ) -> Self {
+        self.object_to_link = object_to_link;
+        self
+    }
+    /// Sets `ChatterExtensionType`.
+    #[must_use]
+    pub fn with_chatter_extension_type(
+        mut self,
+        chatter_extension_type: crate::metadata::messaging::ChatterExtensionType,
+    ) -> Self {
+        self.chatter_extension_type = chatter_extension_type;
+        self
+    }
+    /// Sets `EmbeddedServiceFeature`.
+    #[must_use]
+    pub fn with_embedded_service_feature(
+        mut self,
+        embedded_service_feature: crate::common::EmbeddedServiceFeature,
+    ) -> Self {
+        self.embedded_service_feature = embedded_service_feature;
+        self
+    }
+    /// Sets `EmbeddedServiceLabelKey`.
+    #[must_use]
+    pub fn with_embedded_service_label_key(
+        mut self,
+        embedded_service_label_key: crate::common::EmbeddedServiceLabelKey,
+    ) -> Self {
+        self.embedded_service_label_key = embedded_service_label_key;
+        self
+    }
+    /// Sets `MappingOperation`.
+    #[must_use]
+    pub fn with_mapping_operation(
+        mut self,
+        mapping_operation: crate::metadata::automation::MappingOperation,
+    ) -> Self {
+        self.mapping_operation = mapping_operation;
+        self
+    }
+    /// Sets `CleanRuleStatus`.
+    #[must_use]
+    pub fn with_clean_rule_status(
+        mut self,
+        clean_rule_status: crate::metadata::automation::CleanRuleStatus,
+    ) -> Self {
+        self.clean_rule_status = clean_rule_status;
+        self
+    }
+    /// Sets `CIAttributeDataType`.
+    #[must_use]
+    pub fn with_ci_attribute_data_type(
+        mut self,
+        ci_attribute_data_type: crate::metadata::configmanagement::CIAttributeDataType,
+    ) -> Self {
+        self.ci_attribute_data_type = ci_attribute_data_type;
+        self
+    }
+    /// Sets `CnfgUsageStatus`.
+    #[must_use]
+    pub fn with_cnfg_usage_status(
+        mut self,
+        cnfg_usage_status: crate::metadata::configmanagement::CnfgUsageStatus,
+    ) -> Self {
+        self.cnfg_usage_status = cnfg_usage_status;
+        self
+    }
+    /// Sets `IdentificationRuleAttributePurpose`.
+    #[must_use]
+    pub fn with_identification_rule_attribute_purpose(
+        mut self,
+        identification_rule_attribute_purpose: crate::metadata::configmanagement::IdentificationRuleAttributePurpose,
+    ) -> Self {
+        self.identification_rule_attribute_purpose = identification_rule_attribute_purpose;
+        self
+    }
+    /// Sets `CnfgComplianceCondType`.
+    #[must_use]
+    pub fn with_cnfg_compliance_cond_type(
+        mut self,
+        cnfg_compliance_cond_type: crate::metadata::configmanagement::CnfgComplianceCondType,
+    ) -> Self {
+        self.cnfg_compliance_cond_type = cnfg_compliance_cond_type;
+        self
+    }
+    /// Sets `CnfgComplianceCondOperator`.
+    #[must_use]
+    pub fn with_cnfg_compliance_cond_operator(
+        mut self,
+        cnfg_compliance_cond_operator: crate::metadata::configmanagement::CnfgComplianceCondOperator,
+    ) -> Self {
+        self.cnfg_compliance_cond_operator = cnfg_compliance_cond_operator;
+        self
+    }
+    /// Sets `CnfgComplianceRuleLogic`.
+    #[must_use]
+    pub fn with_cnfg_compliance_rule_logic(
+        mut self,
+        cnfg_compliance_rule_logic: crate::metadata::configmanagement::CnfgComplianceRuleLogic,
+    ) -> Self {
+        self.cnfg_compliance_rule_logic = cnfg_compliance_rule_logic;
+        self
+    }
+    /// Sets `CnfgComplianceRuleStatus`.
+    #[must_use]
+    pub fn with_cnfg_compliance_rule_status(
+        mut self,
+        cnfg_compliance_rule_status: crate::metadata::configmanagement::CnfgComplianceRuleStatus,
+    ) -> Self {
+        self.cnfg_compliance_rule_status = cnfg_compliance_rule_status;
+        self
+    }
+    /// Sets `CnfgMgmtDataBndlType`.
+    #[must_use]
+    pub fn with_cnfg_mgmt_data_bndl_type(
+        mut self,
+        cnfg_mgmt_data_bndl_type: crate::metadata::configmanagement::CnfgMgmtDataBndlType,
+    ) -> Self {
+        self.cnfg_mgmt_data_bndl_type = cnfg_mgmt_data_bndl_type;
+        self
+    }
+    /// Sets `CnfgMgmtDataBndlNonBaseType`.
+    #[must_use]
+    pub fn with_cnfg_mgmt_data_bndl_non_base_type(
+        mut self,
+        cnfg_mgmt_data_bndl_non_base_type: crate::metadata::configmanagement::CnfgMgmtDataBndlNonBaseType,
+    ) -> Self {
+        self.cnfg_mgmt_data_bndl_non_base_type = cnfg_mgmt_data_bndl_non_base_type;
+        self
+    }
+    /// Sets `CnfgItmSyncObjectType`.
+    #[must_use]
+    pub fn with_cnfg_itm_sync_object_type(
+        mut self,
+        cnfg_itm_sync_object_type: crate::metadata::configmanagement::CnfgItmSyncObjectType,
+    ) -> Self {
+        self.cnfg_itm_sync_object_type = cnfg_itm_sync_object_type;
+        self
+    }
+    /// Sets `CnfgItmObjSourceOfTruthType`.
+    #[must_use]
+    pub fn with_cnfg_itm_obj_source_of_truth_type(
+        mut self,
+        cnfg_itm_obj_source_of_truth_type: crate::metadata::configmanagement::CnfgItmObjSourceOfTruthType,
+    ) -> Self {
+        self.cnfg_itm_obj_source_of_truth_type = cnfg_itm_obj_source_of_truth_type;
+        self
+    }
+    /// Sets `AggregatorName`.
+    #[must_use]
+    pub fn with_aggregator_name(
+        mut self,
+        aggregator_name: crate::metadata::channels::AggregatorName,
+    ) -> Self {
+        self.aggregator_name = aggregator_name;
+        self
+    }
+    /// Sets `CliStatus`.
+    #[must_use]
+    pub fn with_cli_status(mut self, cli_status: crate::metadata::channels::CliStatus) -> Self {
+        self.cli_status = cli_status;
+        self
+    }
+    /// Sets `CodeAcquisitionType`.
+    #[must_use]
+    pub fn with_code_acquisition_type(
+        mut self,
+        code_acquisition_type: crate::metadata::channels::CodeAcquisitionType,
+    ) -> Self {
+        self.code_acquisition_type = code_acquisition_type;
+        self
+    }
+    /// Sets `CodeFeature`.
+    #[must_use]
+    pub fn with_code_feature(
+        mut self,
+        code_feature: crate::metadata::channels::CodeFeature,
+    ) -> Self {
+        self.code_feature = code_feature;
+        self
+    }
+    /// Sets `CodeProvider`.
+    #[must_use]
+    pub fn with_code_provider(
+        mut self,
+        code_provider: crate::metadata::channels::CodeProvider,
+    ) -> Self {
+        self.code_provider = code_provider;
+        self
+    }
+    /// Sets `CodeProvisioningStatus`.
+    #[must_use]
+    pub fn with_code_provisioning_status(
+        mut self,
+        code_provisioning_status: crate::metadata::channels::CodeProvisioningStatus,
+    ) -> Self {
+        self.code_provisioning_status = code_provisioning_status;
+        self
+    }
+    /// Sets `CodeStatus`.
+    #[must_use]
+    pub fn with_code_status(mut self, code_status: crate::metadata::channels::CodeStatus) -> Self {
+        self.code_status = code_status;
+        self
+    }
+    /// Sets `CodeSubType`.
+    #[must_use]
+    pub fn with_code_sub_type(
+        mut self,
+        code_sub_type: crate::metadata::channels::CodeSubType,
+    ) -> Self {
+        self.code_sub_type = code_sub_type;
+        self
+    }
+    /// Sets `CommunicationChannelLineType`.
+    #[must_use]
+    pub fn with_communication_channel_line_type(
+        mut self,
+        communication_channel_line_type: crate::metadata::channels::CommunicationChannelLineType,
+    ) -> Self {
+        self.communication_channel_line_type = communication_channel_line_type;
+        self
+    }
+    /// Sets `RegulatoryStatus`.
+    #[must_use]
+    pub fn with_regulatory_status(
+        mut self,
+        regulatory_status: crate::metadata::channels::RegulatoryStatus,
+    ) -> Self {
+        self.regulatory_status = regulatory_status;
+        self
+    }
+    /// Sets `SourceCountryCode`.
+    #[must_use]
+    pub fn with_source_country_code(
+        mut self,
+        source_country_code: crate::metadata::channels::SourceCountryCode,
+    ) -> Self {
+        self.source_country_code = source_country_code;
+        self
+    }
+    /// Sets `CommunityBaseTemplate`.
+    #[must_use]
+    pub fn with_community_base_template(
+        mut self,
+        community_base_template: crate::metadata::communities::CommunityBaseTemplate,
+    ) -> Self {
+        self.community_base_template = community_base_template;
+        self
+    }
+    /// Sets `CommunityTemplateBundleInfoType`.
+    #[must_use]
+    pub fn with_community_template_bundle_info_type(
+        mut self,
+        community_template_bundle_info_type: crate::metadata::communities::CommunityTemplateBundleInfoType,
+    ) -> Self {
+        self.community_template_bundle_info_type = community_template_bundle_info_type;
+        self
+    }
+    /// Sets `CommunityTemplateCategory`.
+    #[must_use]
+    pub fn with_community_template_category(
+        mut self,
+        community_template_category: crate::metadata::communities::CommunityTemplateCategory,
+    ) -> Self {
+        self.community_template_category = community_template_category;
+        self
+    }
+    /// Sets `CommunityThemeLayoutType`.
+    #[must_use]
+    pub fn with_community_theme_layout_type(
+        mut self,
+        community_theme_layout_type: crate::metadata::communities::CommunityThemeLayoutType,
+    ) -> Self {
+        self.community_theme_layout_type = community_theme_layout_type;
+        self
+    }
+    /// Sets `AccessMethod`.
+    #[must_use]
+    pub fn with_access_method(mut self, access_method: crate::common::AccessMethod) -> Self {
+        self.access_method = access_method;
+        self
+    }
+    /// Sets `CanvasLocationOptions`.
+    #[must_use]
+    pub fn with_canvas_location_options(
+        mut self,
+        canvas_location_options: crate::common::CanvasLocationOptions,
+    ) -> Self {
+        self.canvas_location_options = canvas_location_options;
+        self
+    }
+    /// Sets `CanvasOptions`.
+    #[must_use]
+    pub fn with_canvas_options(mut self, canvas_options: crate::common::CanvasOptions) -> Self {
+        self.canvas_options = canvas_options;
+        self
+    }
+    /// Sets `SamlInitiationMethod`.
+    #[must_use]
+    pub fn with_saml_initiation_method(
+        mut self,
+        saml_initiation_method: crate::common::SamlInitiationMethod,
+    ) -> Self {
+        self.saml_initiation_method = saml_initiation_method;
+        self
+    }
+    /// Sets `DevicePlatformType`.
+    #[must_use]
+    pub fn with_device_platform_type(
+        mut self,
+        device_platform_type: crate::common::DevicePlatformType,
+    ) -> Self {
+        self.device_platform_type = device_platform_type;
+        self
+    }
+    /// Sets `DeviceType`.
+    #[must_use]
+    pub fn with_device_type(
+        mut self,
+        device_type: crate::metadata::integration::DeviceType,
+    ) -> Self {
+        self.device_type = device_type;
+        self
+    }
+    /// Sets `ConnectedAppOauthAccessScope`.
+    #[must_use]
+    pub fn with_connected_app_oauth_access_scope(
+        mut self,
+        connected_app_oauth_access_scope: crate::metadata::integration::ConnectedAppOauthAccessScope,
+    ) -> Self {
+        self.connected_app_oauth_access_scope = connected_app_oauth_access_scope;
+        self
+    }
+    /// Sets `SamlEncryptionType`.
+    #[must_use]
+    pub fn with_saml_encryption_type(
+        mut self,
+        saml_encryption_type: crate::metadata::integration::SamlEncryptionType,
+    ) -> Self {
+        self.saml_encryption_type = saml_encryption_type;
+        self
+    }
+    /// Sets `SamlIdpSLOBinding`.
+    #[must_use]
+    pub fn with_saml_idp_slo_binding(
+        mut self,
+        saml_idp_slo_binding: crate::metadata::integration::SamlIdpSLOBinding,
+    ) -> Self {
+        self.saml_idp_slo_binding = saml_idp_slo_binding;
+        self
+    }
+    /// Sets `SamlNameIdFormatType`.
+    #[must_use]
+    pub fn with_saml_name_id_format_type(
+        mut self,
+        saml_name_id_format_type: crate::metadata::integration::SamlNameIdFormatType,
+    ) -> Self {
+        self.saml_name_id_format_type = saml_name_id_format_type;
+        self
+    }
+    /// Sets `SamlSigningAlgoType`.
+    #[must_use]
+    pub fn with_saml_signing_algo_type(
+        mut self,
+        saml_signing_algo_type: crate::metadata::integration::SamlSigningAlgoType,
+    ) -> Self {
+        self.saml_signing_algo_type = saml_signing_algo_type;
+        self
+    }
+    /// Sets `SamlSubjectType`.
+    #[must_use]
+    pub fn with_saml_subject_type(
+        mut self,
+        saml_subject_type: crate::metadata::integration::SamlSubjectType,
+    ) -> Self {
+        self.saml_subject_type = saml_subject_type;
+        self
+    }
+    /// Sets `ConsentTemplateFilterOperator`.
+    #[must_use]
+    pub fn with_consent_template_filter_operator(
+        mut self,
+        consent_template_filter_operator: crate::metadata::dataprivacy::ConsentTemplateFilterOperator,
+    ) -> Self {
+        self.consent_template_filter_operator = consent_template_filter_operator;
+        self
+    }
+    /// Sets `ContactPointEntityType`.
+    #[must_use]
+    pub fn with_contact_point_entity_type(
+        mut self,
+        contact_point_entity_type: crate::metadata::dataprivacy::ContactPointEntityType,
+    ) -> Self {
+        self.contact_point_entity_type = contact_point_entity_type;
+        self
+    }
+    /// Sets `ConsentTemplateType`.
+    #[must_use]
+    pub fn with_consent_template_type(
+        mut self,
+        consent_template_type: crate::metadata::dataprivacy::ConsentTemplateType,
+    ) -> Self {
+        self.consent_template_type = consent_template_type;
+        self
+    }
+    /// Sets `ConstraintOptIOType`.
+    #[must_use]
+    pub fn with_constraint_opt_io_type(
+        mut self,
+        constraint_opt_io_type: crate::metadata::ai::ConstraintOptIOType,
+    ) -> Self {
+        self.constraint_opt_io_type = constraint_opt_io_type;
+        self
+    }
+    /// Sets `ConstraintOptSolverType`.
+    #[must_use]
+    pub fn with_constraint_opt_solver_type(
+        mut self,
+        constraint_opt_solver_type: crate::metadata::ai::ConstraintOptSolverType,
+    ) -> Self {
+        self.constraint_opt_solver_type = constraint_opt_solver_type;
+        self
+    }
+    /// Sets `WsPermType`.
+    #[must_use]
+    pub fn with_ws_perm_type(
+        mut self,
+        ws_perm_type: crate::metadata::documents::WsPermType,
+    ) -> Self {
+        self.ws_perm_type = ws_perm_type;
+        self
+    }
+    /// Sets `ConvIntelligenceActionType`.
+    #[must_use]
+    pub fn with_conv_intelligence_action_type(
+        mut self,
+        conv_intelligence_action_type: crate::metadata::messaging::ConvIntelligenceActionType,
+    ) -> Self {
+        self.conv_intelligence_action_type = conv_intelligence_action_type;
+        self
+    }
+    /// Sets `ConvParticipantRole`.
+    #[must_use]
+    pub fn with_conv_participant_role(
+        mut self,
+        conv_participant_role: crate::metadata::messaging::ConvParticipantRole,
+    ) -> Self {
+        self.conv_participant_role = conv_participant_role;
+        self
+    }
+    /// Sets `ConvIntelligenceService`.
+    #[must_use]
+    pub fn with_conv_intelligence_service(
+        mut self,
+        conv_intelligence_service: crate::metadata::messaging::ConvIntelligenceService,
+    ) -> Self {
+        self.conv_intelligence_service = conv_intelligence_service;
+        self
+    }
+    /// Sets `ConvIntelligenceOperator`.
+    #[must_use]
+    pub fn with_conv_intelligence_operator(
+        mut self,
+        conv_intelligence_operator: crate::metadata::messaging::ConvIntelligenceOperator,
+    ) -> Self {
+        self.conv_intelligence_operator = conv_intelligence_operator;
+        self
+    }
+    /// Sets `ConvIntelligenceType`.
+    #[must_use]
+    pub fn with_conv_intelligence_type(
+        mut self,
+        conv_intelligence_type: crate::metadata::messaging::ConvIntelligenceType,
+    ) -> Self {
+        self.conv_intelligence_type = conv_intelligence_type;
+        self
+    }
+    /// Sets `CustomChannelConnectedAppType`.
+    #[must_use]
+    pub fn with_custom_channel_connected_app_type(
+        mut self,
+        custom_channel_connected_app_type: crate::metadata::agentforceforpartnersonwhatsapp::CustomChannelConnectedAppType,
+    ) -> Self {
+        self.custom_channel_connected_app_type = custom_channel_connected_app_type;
+        self
+    }
+    /// Sets `ConsentOwner`.
+    #[must_use]
+    pub fn with_consent_owner(
+        mut self,
+        consent_owner: crate::metadata::agentforceforpartnersonwhatsapp::ConsentOwner,
+    ) -> Self {
+        self.consent_owner = consent_owner;
+        self
+    }
+    /// Sets `RoutingOwner`.
+    #[must_use]
+    pub fn with_routing_owner(
+        mut self,
+        routing_owner: crate::metadata::agentforceforpartnersonwhatsapp::RoutingOwner,
+    ) -> Self {
+        self.routing_owner = routing_owner;
+        self
+    }
+    /// Sets `ConversationMessageConstantType`.
+    #[must_use]
+    pub fn with_conversation_message_constant_type(
+        mut self,
+        conversation_message_constant_type: crate::metadata::messaging::ConversationMessageConstantType,
+    ) -> Self {
+        self.conversation_message_constant_type = conversation_message_constant_type;
+        self
+    }
+    /// Sets `ConversationMessageConstantValueType`.
+    #[must_use]
+    pub fn with_conversation_message_constant_value_type(
+        mut self,
+        conversation_message_constant_value_type: crate::metadata::messaging::ConversationMessageConstantValueType,
+    ) -> Self {
+        self.conversation_message_constant_value_type = conversation_message_constant_value_type;
+        self
+    }
+    /// Sets `ConversationMessageValueType`.
+    #[must_use]
+    pub fn with_conversation_message_value_type(
+        mut self,
+        conversation_message_value_type: crate::metadata::messaging::ConversationMessageValueType,
+    ) -> Self {
+        self.conversation_message_value_type = conversation_message_value_type;
+        self
+    }
+    /// Sets `ConversationMessageContentCategory`.
+    #[must_use]
+    pub fn with_conversation_message_content_category(
+        mut self,
+        conversation_message_content_category: crate::metadata::messaging::ConversationMessageContentCategory,
+    ) -> Self {
+        self.conversation_message_content_category = conversation_message_content_category;
+        self
+    }
+    /// Sets `ConversationMessageHandlerType`.
+    #[must_use]
+    pub fn with_conversation_message_handler_type(
+        mut self,
+        conversation_message_handler_type: crate::metadata::messaging::ConversationMessageHandlerType,
+    ) -> Self {
+        self.conversation_message_handler_type = conversation_message_handler_type;
+        self
+    }
+    /// Sets `ConvMsgExternalErrorCode`.
+    #[must_use]
+    pub fn with_conv_msg_external_error_code(
+        mut self,
+        conv_msg_external_error_code: crate::metadata::messaging::ConvMsgExternalErrorCode,
+    ) -> Self {
+        self.conv_msg_external_error_code = conv_msg_external_error_code;
+        self
+    }
+    /// Sets `ConvMsgExternalRejectionReason`.
+    #[must_use]
+    pub fn with_conv_msg_external_rejection_reason(
+        mut self,
+        conv_msg_external_rejection_reason: crate::metadata::messaging::ConvMsgExternalRejectionReason,
+    ) -> Self {
+        self.conv_msg_external_rejection_reason = conv_msg_external_rejection_reason;
+        self
+    }
+    /// Sets `ConvMsgExternalTemplateVersionStatus`.
+    #[must_use]
+    pub fn with_conv_msg_external_template_version_status(
+        mut self,
+        conv_msg_external_template_version_status: crate::metadata::messaging::ConvMsgExternalTemplateVersionStatus,
+    ) -> Self {
+        self.conv_msg_external_template_version_status = conv_msg_external_template_version_status;
+        self
+    }
+    /// Sets `ConvMsgExternalTemplateVersionType`.
+    #[must_use]
+    pub fn with_conv_msg_external_template_version_type(
+        mut self,
+        conv_msg_external_template_version_type: crate::metadata::messaging::ConvMsgExternalTemplateVersionType,
+    ) -> Self {
+        self.conv_msg_external_template_version_type = conv_msg_external_template_version_type;
+        self
+    }
+    /// Sets `ConversationMessageFormatType`.
+    #[must_use]
+    pub fn with_conversation_message_format_type(
+        mut self,
+        conversation_message_format_type: crate::metadata::messaging::ConversationMessageFormatType,
+    ) -> Self {
+        self.conversation_message_format_type = conversation_message_format_type;
+        self
+    }
+    /// Sets `ConversationMessageCollectionType`.
+    #[must_use]
+    pub fn with_conversation_message_collection_type(
+        mut self,
+        conversation_message_collection_type: crate::metadata::messaging::ConversationMessageCollectionType,
+    ) -> Self {
+        self.conversation_message_collection_type = conversation_message_collection_type;
+        self
+    }
+    /// Sets `ConversationMessageMergeFieldType`.
+    #[must_use]
+    pub fn with_conversation_message_merge_field_type(
+        mut self,
+        conversation_message_merge_field_type: crate::metadata::messaging::ConversationMessageMergeFieldType,
+    ) -> Self {
+        self.conversation_message_merge_field_type = conversation_message_merge_field_type;
+        self
+    }
+    /// Sets `ConversationMessageLayoutValueType`.
+    #[must_use]
+    pub fn with_conversation_message_layout_value_type(
+        mut self,
+        conversation_message_layout_value_type: crate::metadata::messaging::ConversationMessageLayoutValueType,
+    ) -> Self {
+        self.conversation_message_layout_value_type = conversation_message_layout_value_type;
+        self
+    }
+    /// Sets `ConversationMessageLayoutVariant`.
+    #[must_use]
+    pub fn with_conversation_message_layout_variant(
+        mut self,
+        conversation_message_layout_variant: crate::metadata::messaging::ConversationMessageLayoutVariant,
+    ) -> Self {
+        self.conversation_message_layout_variant = conversation_message_layout_variant;
+        self
+    }
+    /// Sets `ConversationMessageType`.
+    #[must_use]
+    pub fn with_conversation_message_type(
+        mut self,
+        conversation_message_type: crate::metadata::messaging::ConversationMessageType,
+    ) -> Self {
+        self.conversation_message_type = conversation_message_type;
+        self
+    }
+    /// Sets `ConversationMessageOptionsParameterType`.
+    #[must_use]
+    pub fn with_conversation_message_options_parameter_type(
+        mut self,
+        conversation_message_options_parameter_type: crate::metadata::messaging::ConversationMessageOptionsParameterType,
+    ) -> Self {
+        self.conversation_message_options_parameter_type =
+            conversation_message_options_parameter_type;
+        self
+    }
+    /// Sets `ConversationMessageParameterType`.
+    #[must_use]
+    pub fn with_conversation_message_parameter_type(
+        mut self,
+        conversation_message_parameter_type: crate::metadata::messaging::ConversationMessageParameterType,
+    ) -> Self {
+        self.conversation_message_parameter_type = conversation_message_parameter_type;
+        self
+    }
+    /// Sets `ConversationMessageDefinitionType`.
+    #[must_use]
+    pub fn with_conversation_message_definition_type(
+        mut self,
+        conversation_message_definition_type: crate::metadata::messaging::ConversationMessageDefinitionType,
+    ) -> Self {
+        self.conversation_message_definition_type = conversation_message_definition_type;
+        self
+    }
+    /// Sets `ClientAuthMode`.
+    #[must_use]
+    pub fn with_client_auth_mode(
+        mut self,
+        client_auth_mode: crate::metadata::agentforceforpartnersonwhatsapp::ClientAuthMode,
+    ) -> Self {
+        self.client_auth_mode = client_auth_mode;
+        self
+    }
+    /// Sets `ServerAuthMode`.
+    #[must_use]
+    pub fn with_server_auth_mode(
+        mut self,
+        server_auth_mode: crate::metadata::agentforceforpartnersonwhatsapp::ServerAuthMode,
+    ) -> Self {
+        self.server_auth_mode = server_auth_mode;
+        self
+    }
+    /// Sets `ConversationVendorType`.
+    #[must_use]
+    pub fn with_conversation_vendor_type(
+        mut self,
+        conversation_vendor_type: crate::metadata::agentforceforpartnersonwhatsapp::ConversationVendorType,
+    ) -> Self {
+        self.conversation_vendor_type = conversation_vendor_type;
+        self
+    }
+    /// Sets `CourseWaitlistConfigSortOrder`.
+    #[must_use]
+    pub fn with_course_waitlist_config_sort_order(
+        mut self,
+        course_waitlist_config_sort_order: crate::metadata::educationcloud::CourseWaitlistConfigSortOrder,
+    ) -> Self {
+        self.course_waitlist_config_sort_order = course_waitlist_config_sort_order;
+        self
+    }
+    /// Sets `CourseWaitlistConfigType`.
+    #[must_use]
+    pub fn with_course_waitlist_config_type(
+        mut self,
+        course_waitlist_config_type: crate::metadata::educationcloud::CourseWaitlistConfigType,
+    ) -> Self {
+        self.course_waitlist_config_type = course_waitlist_config_type;
+        self
+    }
+    /// Sets `CspTrustedSiteContext`.
+    #[must_use]
+    pub fn with_csp_trusted_site_context(
+        mut self,
+        csp_trusted_site_context: crate::metadata::integration::CspTrustedSiteContext,
+    ) -> Self {
+        self.csp_trusted_site_context = csp_trusted_site_context;
+        self
+    }
+    /// Sets `FormFactor`.
+    #[must_use]
+    pub fn with_form_factor(mut self, form_factor: crate::common::FormFactor) -> Self {
+        self.form_factor = form_factor;
+        self
+    }
+    /// Sets `ActionOverrideType`.
+    #[must_use]
+    pub fn with_action_override_type(
+        mut self,
+        action_override_type: crate::common::ActionOverrideType,
+    ) -> Self {
+        self.action_override_type = action_override_type;
+        self
+    }
+    /// Sets `NavType`.
+    #[must_use]
+    pub fn with_nav_type(mut self, nav_type: crate::metadata::applications::NavType) -> Self {
+        self.nav_type = nav_type;
+        self
+    }
+    /// Sets `UiType`.
+    #[must_use]
+    pub fn with_ui_type(mut self, ui_type: crate::metadata::applications::UiType) -> Self {
+        self.ui_type = ui_type;
+        self
+    }
+    /// Sets `FeedItemVisibility`.
+    #[must_use]
+    pub fn with_feed_item_visibility(
+        mut self,
+        feed_item_visibility: crate::metadata::feed::FeedItemVisibility,
+    ) -> Self {
+        self.feed_item_visibility = feed_item_visibility;
+        self
+    }
+    /// Sets `DeleteConstraint`.
+    #[must_use]
+    pub fn with_delete_constraint(
+        mut self,
+        delete_constraint: crate::metadata::objects::DeleteConstraint,
+    ) -> Self {
+        self.delete_constraint = delete_constraint;
+        self
+    }
+    /// Sets `ElementType`.
+    #[must_use]
+    pub fn with_element_type(
+        mut self,
+        element_type: crate::metadata::objects::ElementType,
+    ) -> Self {
+        self.element_type = element_type;
+        self
+    }
+    /// Sets `EncryptionScheme`.
+    #[must_use]
+    pub fn with_encryption_scheme(
+        mut self,
+        encryption_scheme: crate::metadata::objects::EncryptionScheme,
+    ) -> Self {
+        self.encryption_scheme = encryption_scheme;
+        self
+    }
+    /// Sets `FieldManageability`.
+    #[must_use]
+    pub fn with_field_manageability(
+        mut self,
+        field_manageability: crate::metadata::objects::FieldManageability,
+    ) -> Self {
+        self.field_manageability = field_manageability;
+        self
+    }
+    /// Sets `TreatBlanksAs`.
+    #[must_use]
+    pub fn with_treat_blanks_as(
+        mut self,
+        treat_blanks_as: crate::metadata::objects::TreatBlanksAs,
+    ) -> Self {
+        self.treat_blanks_as = treat_blanks_as;
+        self
+    }
+    /// Sets `EncryptedFieldMaskChar`.
+    #[must_use]
+    pub fn with_encrypted_field_mask_char(
+        mut self,
+        encrypted_field_mask_char: crate::metadata::objects::EncryptedFieldMaskChar,
+    ) -> Self {
+        self.encrypted_field_mask_char = encrypted_field_mask_char;
+        self
+    }
+    /// Sets `EncryptedFieldMaskType`.
+    #[must_use]
+    pub fn with_encrypted_field_mask_type(
+        mut self,
+        encrypted_field_mask_type: crate::metadata::objects::EncryptedFieldMaskType,
+    ) -> Self {
+        self.encrypted_field_mask_type = encrypted_field_mask_type;
+        self
+    }
+    /// Sets `DefinitionCreationType`.
+    #[must_use]
+    pub fn with_definition_creation_type(
+        mut self,
+        definition_creation_type: crate::common::DefinitionCreationType,
+    ) -> Self {
+        self.definition_creation_type = definition_creation_type;
+        self
+    }
+    /// Sets `UsageTag`.
+    #[must_use]
+    pub fn with_usage_tag(mut self, usage_tag: crate::common::UsageTag) -> Self {
+        self.usage_tag = usage_tag;
+        self
+    }
+    /// Sets `InvalidMergeActionType`.
+    #[must_use]
+    pub fn with_invalid_merge_action_type(
+        mut self,
+        invalid_merge_action_type: crate::metadata::objects::InvalidMergeActionType,
+    ) -> Self {
+        self.invalid_merge_action_type = invalid_merge_action_type;
+        self
+    }
+    /// Sets `MappingAlertType`.
+    #[must_use]
+    pub fn with_mapping_alert_type(
+        mut self,
+        mapping_alert_type: crate::metadata::objects::MappingAlertType,
+    ) -> Self {
+        self.mapping_alert_type = mapping_alert_type;
+        self
+    }
+    /// Sets `MktDataModelFieldUsageTag`.
+    #[must_use]
+    pub fn with_mkt_data_model_field_usage_tag(
+        mut self,
+        mkt_data_model_field_usage_tag: crate::metadata::objects::MktDataModelFieldUsageTag,
+    ) -> Self {
+        self.mkt_data_model_field_usage_tag = mkt_data_model_field_usage_tag;
+        self
+    }
+    /// Sets `SummaryOperations`.
+    #[must_use]
+    pub fn with_summary_operations(
+        mut self,
+        summary_operations: crate::metadata::objects::SummaryOperations,
+    ) -> Self {
+        self.summary_operations = summary_operations;
+        self
+    }
+    /// Sets `FieldType`.
+    #[must_use]
+    pub fn with_field_type(mut self, field_type: crate::metadata::objects::FieldType) -> Self {
+        self.field_type = field_type;
+        self
+    }
+    /// Sets `NotificationActionType`.
+    #[must_use]
+    pub fn with_notification_action_type(
+        mut self,
+        notification_action_type: crate::metadata::custommetadata::NotificationActionType,
+    ) -> Self {
+        self.notification_action_type = notification_action_type;
+        self
+    }
+    /// Sets `Channel`.
+    #[must_use]
+    pub fn with_channel(mut self, channel: crate::metadata::objects::Channel) -> Self {
+        self.channel = channel;
+        self
+    }
+    /// Sets `Template`.
+    #[must_use]
+    pub fn with_template(mut self, template: crate::metadata::objects::Template) -> Self {
+        self.template = template;
+        self
+    }
+    /// Sets `CustomSettingsType`.
+    #[must_use]
+    pub fn with_custom_settings_type(
+        mut self,
+        custom_settings_type: crate::metadata::objects::CustomSettingsType,
+    ) -> Self {
+        self.custom_settings_type = custom_settings_type;
+        self
+    }
+    /// Sets `DeploymentStatus`.
+    #[must_use]
+    pub fn with_deployment_status(
+        mut self,
+        deployment_status: crate::metadata::objects::DeploymentStatus,
+    ) -> Self {
+        self.deployment_status = deployment_status;
+        self
+    }
+    /// Sets `PlatformEventType`.
+    #[must_use]
+    pub fn with_platform_event_type(
+        mut self,
+        platform_event_type: crate::metadata::objects::PlatformEventType,
+    ) -> Self {
+        self.platform_event_type = platform_event_type;
+        self
+    }
+    /// Sets `SharingModel`.
+    #[must_use]
+    pub fn with_sharing_model(
+        mut self,
+        sharing_model: crate::metadata::objects::SharingModel,
+    ) -> Self {
+        self.sharing_model = sharing_model;
+        self
+    }
+    /// Sets `Gender`.
+    #[must_use]
+    pub fn with_gender(mut self, gender: crate::metadata::objects::Gender) -> Self {
+        self.gender = gender;
+        self
+    }
+    /// Sets `PlatformEventPublishBehavior`.
+    #[must_use]
+    pub fn with_platform_event_publish_behavior(
+        mut self,
+        platform_event_publish_behavior: crate::metadata::objects::PlatformEventPublishBehavior,
+    ) -> Self {
+        self.platform_event_publish_behavior = platform_event_publish_behavior;
+        self
+    }
+    /// Sets `StartsWith`.
+    #[must_use]
+    pub fn with_starts_with(mut self, starts_with: crate::metadata::objects::StartsWith) -> Self {
+        self.starts_with = starts_with;
+        self
+    }
+    /// Sets `SetupObjectVisibility`.
+    #[must_use]
+    pub fn with_setup_object_visibility(
+        mut self,
+        setup_object_visibility: crate::metadata::objects::SetupObjectVisibility,
+    ) -> Self {
+        self.setup_object_visibility = setup_object_visibility;
+        self
+    }
+    /// Sets `WebLinkAvailability`.
+    #[must_use]
+    pub fn with_web_link_availability(
+        mut self,
+        web_link_availability: crate::common::WebLinkAvailability,
+    ) -> Self {
+        self.web_link_availability = web_link_availability;
+        self
+    }
+    /// Sets `WebLinkDisplayType`.
+    #[must_use]
+    pub fn with_web_link_display_type(
+        mut self,
+        web_link_display_type: crate::common::WebLinkDisplayType,
+    ) -> Self {
+        self.web_link_display_type = web_link_display_type;
+        self
+    }
+    /// Sets `Encoding`.
+    #[must_use]
+    pub fn with_encoding(mut self, encoding: crate::common::Encoding) -> Self {
+        self.encoding = encoding;
+        self
+    }
+    /// Sets `WebLinkType`.
+    #[must_use]
+    pub fn with_web_link_type(mut self, web_link_type: crate::common::WebLinkType) -> Self {
+        self.web_link_type = web_link_type;
+        self
+    }
+    /// Sets `WebLinkWindowType`.
+    #[must_use]
+    pub fn with_web_link_window_type(
+        mut self,
+        web_link_window_type: crate::common::WebLinkWindowType,
+    ) -> Self {
+        self.web_link_window_type = web_link_window_type;
+        self
+    }
+    /// Sets `WebLinkPosition`.
+    #[must_use]
+    pub fn with_web_link_position(
+        mut self,
+        web_link_position: crate::common::WebLinkPosition,
+    ) -> Self {
+        self.web_link_position = web_link_position;
+        self
+    }
+    /// Sets `Article`.
+    #[must_use]
+    pub fn with_article(mut self, article: crate::metadata::objects::Article) -> Self {
+        self.article = article;
+        self
+    }
+    /// Sets `CaseType`.
+    #[must_use]
+    pub fn with_case_type(mut self, case_type: crate::metadata::objects::CaseType) -> Self {
+        self.case_type = case_type;
+        self
+    }
+    /// Sets `Possessive`.
+    #[must_use]
+    pub fn with_possessive(mut self, possessive: crate::metadata::objects::Possessive) -> Self {
+        self.possessive = possessive;
+        self
+    }
+    /// Sets `SiteClickjackProtectionLevel`.
+    #[must_use]
+    pub fn with_site_clickjack_protection_level(
+        mut self,
+        site_clickjack_protection_level: crate::metadata::experience::SiteClickjackProtectionLevel,
+    ) -> Self {
+        self.site_clickjack_protection_level = site_clickjack_protection_level;
+        self
+    }
+    /// Sets `SiteRedirect`.
+    #[must_use]
+    pub fn with_site_redirect(
+        mut self,
+        site_redirect: crate::metadata::experience::SiteRedirect,
+    ) -> Self {
+        self.site_redirect = site_redirect;
+        self
+    }
+    /// Sets `SiteType`.
+    #[must_use]
+    pub fn with_site_type(mut self, site_type: crate::common::SiteType) -> Self {
+        self.site_type = site_type;
+        self
+    }
+    /// Sets `ChartBackgroundDirection`.
+    #[must_use]
+    pub fn with_chart_background_direction(
+        mut self,
+        chart_background_direction: crate::metadata::reports::ChartBackgroundDirection,
+    ) -> Self {
+        self.chart_background_direction = chart_background_direction;
+        self
+    }
+    /// Sets `ChartTheme`.
+    #[must_use]
+    pub fn with_chart_theme(mut self, chart_theme: crate::metadata::reports::ChartTheme) -> Self {
+        self.chart_theme = chart_theme;
+        self
+    }
+    /// Sets `ChartColorPalettes`.
+    #[must_use]
+    pub fn with_chart_color_palettes(
+        mut self,
+        chart_color_palettes: crate::metadata::reports::ChartColorPalettes,
+    ) -> Self {
+        self.chart_color_palettes = chart_color_palettes;
+        self
+    }
+    /// Sets `DashboardFilterOperation`.
+    #[must_use]
+    pub fn with_dashboard_filter_operation(
+        mut self,
+        dashboard_filter_operation: crate::metadata::reports::DashboardFilterOperation,
+    ) -> Self {
+        self.dashboard_filter_operation = dashboard_filter_operation;
+        self
+    }
+    /// Sets `ChartRangeType`.
+    #[must_use]
+    pub fn with_chart_range_type(
+        mut self,
+        chart_range_type: crate::metadata::reports::ChartRangeType,
+    ) -> Self {
+        self.chart_range_type = chart_range_type;
+        self
+    }
+    /// Sets `ChartAxis`.
+    #[must_use]
+    pub fn with_chart_axis(mut self, chart_axis: crate::metadata::reports::ChartAxis) -> Self {
+        self.chart_axis = chart_axis;
+        self
+    }
+    /// Sets `DashboardComponentType`.
+    #[must_use]
+    pub fn with_dashboard_component_type(
+        mut self,
+        dashboard_component_type: crate::metadata::reports::DashboardComponentType,
+    ) -> Self {
+        self.dashboard_component_type = dashboard_component_type;
+        self
+    }
+    /// Sets `Fit`.
+    #[must_use]
+    pub fn with_fit(mut self, fit: impl Into<String>) -> Self {
+        self.fit = fit.into();
+        self
+    }
+    /// Sets `HorizontalAlignment`.
+    #[must_use]
+    pub fn with_horizontal_alignment(mut self, horizontal_alignment: impl Into<String>) -> Self {
+        self.horizontal_alignment = horizontal_alignment.into();
+        self
+    }
+    /// Sets `VerticalAlignment`.
+    #[must_use]
+    pub fn with_vertical_alignment(mut self, vertical_alignment: impl Into<String>) -> Self {
+        self.vertical_alignment = vertical_alignment.into();
+        self
+    }
+    /// Sets `DashboardComponentFilter`.
+    #[must_use]
+    pub fn with_dashboard_component_filter(
+        mut self,
+        dashboard_component_filter: crate::metadata::reports::DashboardComponentFilter,
+    ) -> Self {
+        self.dashboard_component_filter = dashboard_component_filter;
+        self
+    }
+    /// Sets `ChartUnits`.
+    #[must_use]
+    pub fn with_chart_units(mut self, chart_units: crate::metadata::reports::ChartUnits) -> Self {
+        self.chart_units = chart_units;
+        self
+    }
+    /// Sets `DashboardComponentColumnType`.
+    #[must_use]
+    pub fn with_dashboard_component_column_type(
+        mut self,
+        dashboard_component_column_type: impl Into<String>,
+    ) -> Self {
+        self.dashboard_component_column_type = dashboard_component_column_type.into();
+        self
+    }
+    /// Sets `ChartLegendPosition`.
+    #[must_use]
+    pub fn with_chart_legend_position(
+        mut self,
+        chart_legend_position: crate::metadata::reports::ChartLegendPosition,
+    ) -> Self {
+        self.chart_legend_position = chart_legend_position;
+        self
+    }
+    /// Sets `DashboardType`.
+    #[must_use]
+    pub fn with_dashboard_type(
+        mut self,
+        dashboard_type: crate::metadata::reports::DashboardType,
+    ) -> Self {
+        self.dashboard_type = dashboard_type;
+        self
+    }
+    /// Sets `DashboardComponentSize`.
+    #[must_use]
+    pub fn with_dashboard_component_size(
+        mut self,
+        dashboard_component_size: crate::metadata::reports::DashboardComponentSize,
+    ) -> Self {
+        self.dashboard_component_size = dashboard_component_size;
+        self
+    }
+    /// Sets `CalculatedInsightCreationType`.
+    #[must_use]
+    pub fn with_calculated_insight_creation_type(
+        mut self,
+        calculated_insight_creation_type: crate::common::CalculatedInsightCreationType,
+    ) -> Self {
+        self.calculated_insight_creation_type = calculated_insight_creation_type;
+        self
+    }
+    /// Sets `CalculatedInsightDefinitionType`.
+    #[must_use]
+    pub fn with_calculated_insight_definition_type(
+        mut self,
+        calculated_insight_definition_type: crate::metadata::datacloud::CalculatedInsightDefinitionType,
+    ) -> Self {
+        self.calculated_insight_definition_type = calculated_insight_definition_type;
+        self
+    }
+    /// Sets `DataConnectorCapability`.
+    #[must_use]
+    pub fn with_data_connector_capability(
+        mut self,
+        data_connector_capability: crate::metadata::datacloud::DataConnectorCapability,
+    ) -> Self {
+        self.data_connector_capability = data_connector_capability;
+        self
+    }
+    /// Sets `DataConnectorDataType`.
+    #[must_use]
+    pub fn with_data_connector_data_type(
+        mut self,
+        data_connector_data_type: crate::metadata::datacloud::DataConnectorDataType,
+    ) -> Self {
+        self.data_connector_data_type = data_connector_data_type;
+        self
+    }
+    /// Sets `TranslationAspect`.
+    #[must_use]
+    pub fn with_translation_aspect(
+        mut self,
+        translation_aspect: crate::metadata::datacloud::TranslationAspect,
+    ) -> Self {
+        self.translation_aspect = translation_aspect;
+        self
+    }
+    /// Sets `DataConnectorFeature`.
+    #[must_use]
+    pub fn with_data_connector_feature(
+        mut self,
+        data_connector_feature: crate::metadata::datacloud::DataConnectorFeature,
+    ) -> Self {
+        self.data_connector_feature = data_connector_feature;
+        self
+    }
+    /// Sets `DataConnectorReleaseLevel`.
+    #[must_use]
+    pub fn with_data_connector_release_level(
+        mut self,
+        data_connector_release_level: crate::metadata::datacloud::DataConnectorReleaseLevel,
+    ) -> Self {
+        self.data_connector_release_level = data_connector_release_level;
+        self
+    }
+    /// Sets `CleanResponseCacheType`.
+    #[must_use]
+    pub fn with_clean_response_cache_type(
+        mut self,
+        clean_response_cache_type: impl Into<String>,
+    ) -> Self {
+        self.clean_response_cache_type = clean_response_cache_type.into();
+        self
+    }
+    /// Sets `DMItemFilterDataType`.
+    #[must_use]
+    pub fn with_dm_item_filter_data_type(
+        mut self,
+        dm_item_filter_data_type: crate::metadata::interactionplatformpilot::DMItemFilterDataType,
+    ) -> Self {
+        self.dm_item_filter_data_type = dm_item_filter_data_type;
+        self
+    }
+    /// Sets `DMItemFilterOperator`.
+    #[must_use]
+    pub fn with_dm_item_filter_operator(
+        mut self,
+        dm_item_filter_operator: crate::metadata::interactionplatformpilot::DMItemFilterOperator,
+    ) -> Self {
+        self.dm_item_filter_operator = dm_item_filter_operator;
+        self
+    }
+    /// Sets `DataMapperInputType`.
+    #[must_use]
+    pub fn with_data_mapper_input_type(
+        mut self,
+        data_mapper_input_type: crate::metadata::interactionplatformpilot::DataMapperInputType,
+    ) -> Self {
+        self.data_mapper_input_type = data_mapper_input_type;
+        self
+    }
+    /// Sets `DataMapperOutputType`.
+    #[must_use]
+    pub fn with_data_mapper_output_type(
+        mut self,
+        data_mapper_output_type: crate::metadata::interactionplatformpilot::DataMapperOutputType,
+    ) -> Self {
+        self.data_mapper_output_type = data_mapper_output_type;
+        self
+    }
+    /// Sets `DataMapperType`.
+    #[must_use]
+    pub fn with_data_mapper_type(
+        mut self,
+        data_mapper_type: crate::metadata::interactionplatformpilot::DataMapperType,
+    ) -> Self {
+        self.data_mapper_type = data_mapper_type;
+        self
+    }
+    /// Sets `DataMaskLocale`.
+    #[must_use]
+    pub fn with_data_mask_locale(
+        mut self,
+        data_mask_locale: crate::metadata::datamaskuser::DataMaskLocale,
+    ) -> Self {
+        self.data_mask_locale = data_mask_locale;
+        self
+    }
+    /// Sets `DataMaskPolicyType`.
+    #[must_use]
+    pub fn with_data_mask_policy_type(
+        mut self,
+        data_mask_policy_type: crate::metadata::datamaskuser::DataMaskPolicyType,
+    ) -> Self {
+        self.data_mask_policy_type = data_mask_policy_type;
+        self
+    }
+    /// Sets `DataMaskRunFrequency`.
+    #[must_use]
+    pub fn with_data_mask_run_frequency(
+        mut self,
+        data_mask_run_frequency: crate::metadata::datamaskuser::DataMaskRunFrequency,
+    ) -> Self {
+        self.data_mask_run_frequency = data_mask_run_frequency;
+        self
+    }
+    /// Sets `AccelerationEnabled`.
+    #[must_use]
+    pub fn with_acceleration_enabled(
+        mut self,
+        acceleration_enabled: crate::metadata::datacloud::AccelerationEnabled,
+    ) -> Self {
+        self.acceleration_enabled = acceleration_enabled;
+        self
+    }
+    /// Sets `DataObjectType`.
+    #[must_use]
+    pub fn with_data_object_type(
+        mut self,
+        data_object_type: crate::metadata::datacloud::DataObjectType,
+    ) -> Self {
+        self.data_object_type = data_object_type;
+        self
+    }
+    /// Sets `StorageType`.
+    #[must_use]
+    pub fn with_storage_type(
+        mut self,
+        storage_type: crate::metadata::datacloud::StorageType,
+    ) -> Self {
+        self.storage_type = storage_type;
+        self
+    }
+    /// Sets `DataImportDataExtractMethods`.
+    #[must_use]
+    pub fn with_data_import_data_extract_methods(
+        mut self,
+        data_import_data_extract_methods: crate::metadata::datacloud::DataImportDataExtractMethods,
+    ) -> Self {
+        self.data_import_data_extract_methods = data_import_data_extract_methods;
+        self
+    }
+    /// Sets `FullRefreshIntervalDays`.
+    #[must_use]
+    pub fn with_full_refresh_interval_days(
+        mut self,
+        full_refresh_interval_days: crate::metadata::datacloud::FullRefreshIntervalDays,
+    ) -> Self {
+        self.full_refresh_interval_days = full_refresh_interval_days;
+        self
+    }
+    /// Sets `DataImportRefreshFrequency`.
+    #[must_use]
+    pub fn with_data_import_refresh_frequency(
+        mut self,
+        data_import_refresh_frequency: crate::metadata::datacloud::DataImportRefreshFrequency,
+    ) -> Self {
+        self.data_import_refresh_frequency = data_import_refresh_frequency;
+        self
+    }
+    /// Sets `DataImportRefreshMode`.
+    #[must_use]
+    pub fn with_data_import_refresh_mode(
+        mut self,
+        data_import_refresh_mode: crate::metadata::datacloud::DataImportRefreshMode,
+    ) -> Self {
+        self.data_import_refresh_mode = data_import_refresh_mode;
+        self
+    }
+    /// Sets `StreamType`.
+    #[must_use]
+    pub fn with_stream_type(mut self, stream_type: crate::metadata::datacloud::StreamType) -> Self {
+        self.stream_type = stream_type;
+        self
+    }
+    /// Sets `StreamingAppDataConnectorType`.
+    #[must_use]
+    pub fn with_streaming_app_data_connector_type(
+        mut self,
+        streaming_app_data_connector_type: crate::metadata::datacloud::StreamingAppDataConnectorType,
+    ) -> Self {
+        self.streaming_app_data_connector_type = streaming_app_data_connector_type;
+        self
+    }
+    /// Sets `ApexLogLevel`.
+    #[must_use]
+    pub fn with_apex_log_level(
+        mut self,
+        apex_log_level: crate::metadata::apex::ApexLogLevel,
+    ) -> Self {
+        self.apex_log_level = apex_log_level;
+        self
+    }
+    /// Sets `PipelineInspectionMetric`.
+    #[must_use]
+    pub fn with_pipeline_inspection_metric(
+        mut self,
+        pipeline_inspection_metric: crate::metadata::mediaanalytics::PipelineInspectionMetric,
+    ) -> Self {
+        self.pipeline_inspection_metric = pipeline_inspection_metric;
+        self
+    }
+    /// Sets `VirtualVisitComprehendServiceType`.
+    #[must_use]
+    pub fn with_virtual_visit_comprehend_service_type(
+        mut self,
+        virtual_visit_comprehend_service_type: crate::metadata::einsteindocreader::VirtualVisitComprehendServiceType,
+    ) -> Self {
+        self.virtual_visit_comprehend_service_type = virtual_visit_comprehend_service_type;
+        self
+    }
+    /// Sets `VirtualVisitUsageType`.
+    #[must_use]
+    pub fn with_virtual_visit_usage_type(
+        mut self,
+        virtual_visit_usage_type: crate::metadata::einsteindocreader::VirtualVisitUsageType,
+    ) -> Self {
+        self.virtual_visit_usage_type = virtual_visit_usage_type;
+        self
+    }
+    /// Sets `VirtualVisitVisitRegion`.
+    #[must_use]
+    pub fn with_virtual_visit_visit_region(
+        mut self,
+        virtual_visit_visit_region: crate::metadata::einsteindocreader::VirtualVisitVisitRegion,
+    ) -> Self {
+        self.virtual_visit_visit_region = virtual_visit_visit_region;
+        self
+    }
+    /// Sets `MobileSecurityMobilePlatform`.
+    #[must_use]
+    pub fn with_mobile_security_mobile_platform(
+        mut self,
+        mobile_security_mobile_platform: crate::metadata::mobilesecurity::MobileSecurityMobilePlatform,
+    ) -> Self {
+        self.mobile_security_mobile_platform = mobile_security_mobile_platform;
+        self
+    }
+    /// Sets `MobileSecurityPolicyRuleValueType`.
+    #[must_use]
+    pub fn with_mobile_security_policy_rule_value_type(
+        mut self,
+        mobile_security_policy_rule_value_type: crate::metadata::mobilesecurity::MobileSecurityPolicyRuleValueType,
+    ) -> Self {
+        self.mobile_security_policy_rule_value_type = mobile_security_policy_rule_value_type;
+        self
+    }
+    /// Sets `MobileSecurityPolicySeverityLevel`.
+    #[must_use]
+    pub fn with_mobile_security_policy_severity_level(
+        mut self,
+        mobile_security_policy_severity_level: crate::metadata::mobilesecurity::MobileSecurityPolicySeverityLevel,
+    ) -> Self {
+        self.mobile_security_policy_severity_level = mobile_security_policy_severity_level;
+        self
+    }
+    /// Sets `MobileSecurityPolicyType`.
+    #[must_use]
+    pub fn with_mobile_security_policy_type(
+        mut self,
+        mobile_security_policy_type: crate::metadata::mobilesecurity::MobileSecurityPolicyType,
+    ) -> Self {
+        self.mobile_security_policy_type = mobile_security_policy_type;
+        self
+    }
+    /// Sets `LearningAchievementType`.
+    #[must_use]
+    pub fn with_learning_achievement_type(
+        mut self,
+        learning_achievement_type: crate::metadata::educationcloud::LearningAchievementType,
+    ) -> Self {
+        self.learning_achievement_type = learning_achievement_type;
+        self
+    }
+    /// Sets `RecordAlertDataSourceType`.
+    #[must_use]
+    pub fn with_record_alert_data_source_type(
+        mut self,
+        record_alert_data_source_type: crate::metadata::associationengine::RecordAlertDataSourceType,
+    ) -> Self {
+        self.record_alert_data_source_type = record_alert_data_source_type;
+        self
+    }
+    /// Sets `ServicePlanSourceType`.
+    #[must_use]
+    pub fn with_service_plan_source_type(
+        mut self,
+        service_plan_source_type: impl Into<String>,
+    ) -> Self {
+        self.service_plan_source_type = service_plan_source_type.into();
+        self
+    }
+    /// Sets `ExtensionPointName`.
+    #[must_use]
+    pub fn with_extension_point_name(
+        mut self,
+        extension_point_name: crate::metadata::highscaleorders::ExtensionPointName,
+    ) -> Self {
+        self.extension_point_name = extension_point_name;
+        self
+    }
+    /// Sets `RegistryProviderType`.
+    #[must_use]
+    pub fn with_registry_provider_type(
+        mut self,
+        registry_provider_type: crate::metadata::highscaleorders::RegistryProviderType,
+    ) -> Self {
+        self.registry_provider_type = registry_provider_type;
+        self
+    }
+    /// Sets `CustomFieldDisplayType`.
+    #[must_use]
+    pub fn with_custom_field_display_type(
+        mut self,
+        custom_field_display_type: crate::metadata::b2ccommercegmv::CustomFieldDisplayType,
+    ) -> Self {
+        self.custom_field_display_type = custom_field_display_type;
+        self
+    }
+    /// Sets `SupportedChannel`.
+    #[must_use]
+    pub fn with_supported_channel(
+        mut self,
+        supported_channel: crate::metadata::commercebuyermessaging::SupportedChannel,
+    ) -> Self {
+        self.supported_channel = supported_channel;
+        self
+    }
+    /// Sets `MappingBehaviorType`.
+    #[must_use]
+    pub fn with_mapping_behavior_type(
+        mut self,
+        mapping_behavior_type: crate::metadata::accountingsubledgergrowthedition::MappingBehaviorType,
+    ) -> Self {
+        self.mapping_behavior_type = mapping_behavior_type;
+        self
+    }
+    /// Sets `RRADJctObjFilterLogic`.
+    #[must_use]
+    pub fn with_rrad_jct_obj_filter_logic(
+        mut self,
+        rrad_jct_obj_filter_logic: crate::metadata::accesspropagation::RRADJctObjFilterLogic,
+    ) -> Self {
+        self.rrad_jct_obj_filter_logic = rrad_jct_obj_filter_logic;
+        self
+    }
+    /// Sets `RelatedRecordAccessDefShareTo`.
+    #[must_use]
+    pub fn with_related_record_access_def_share_to(
+        mut self,
+        related_record_access_def_share_to: crate::metadata::accesspropagation::RelatedRecordAccessDefShareTo,
+    ) -> Self {
+        self.related_record_access_def_share_to = related_record_access_def_share_to;
+        self
+    }
+    /// Sets `RRADSourceObjFilterLogic`.
+    #[must_use]
+    pub fn with_rrad_source_obj_filter_logic(
+        mut self,
+        rrad_source_obj_filter_logic: crate::metadata::accesspropagation::RRADSourceObjFilterLogic,
+    ) -> Self {
+        self.rrad_source_obj_filter_logic = rrad_source_obj_filter_logic;
+        self
+    }
+    /// Sets `RelatedRecordAccessDefStatus`.
+    #[must_use]
+    pub fn with_related_record_access_def_status(
+        mut self,
+        related_record_access_def_status: crate::metadata::accesspropagation::RelatedRecordAccessDefStatus,
+    ) -> Self {
+        self.related_record_access_def_status = related_record_access_def_status;
+        self
+    }
+    /// Sets `RRADTargetObjFilterLogic`.
+    #[must_use]
+    pub fn with_rrad_target_obj_filter_logic(
+        mut self,
+        rrad_target_obj_filter_logic: crate::metadata::accesspropagation::RRADTargetObjFilterLogic,
+    ) -> Self {
+        self.rrad_target_obj_filter_logic = rrad_target_obj_filter_logic;
+        self
+    }
+    /// Sets `RRAFObjectType`.
+    #[must_use]
+    pub fn with_rraf_object_type(
+        mut self,
+        rraf_object_type: crate::metadata::accesspropagation::RRAFObjectType,
+    ) -> Self {
+        self.rraf_object_type = rraf_object_type;
+        self
+    }
+    /// Sets `RRAFOperator`.
+    #[must_use]
+    pub fn with_rraf_operator(
+        mut self,
+        rraf_operator: crate::metadata::accesspropagation::RRAFOperator,
+    ) -> Self {
+        self.rraf_operator = rraf_operator;
+        self
+    }
+    /// Sets `ObjectAccessLevel`.
+    #[must_use]
+    pub fn with_object_access_level(
+        mut self,
+        object_access_level: crate::metadata::accesspropagation::ObjectAccessLevel,
+    ) -> Self {
+        self.object_access_level = object_access_level;
+        self
+    }
+    /// Sets `MobileSecurityCertPinType`.
+    #[must_use]
+    pub fn with_mobile_security_cert_pin_type(
+        mut self,
+        mobile_security_cert_pin_type: crate::metadata::mobilesecurity::MobileSecurityCertPinType,
+    ) -> Self {
+        self.mobile_security_cert_pin_type = mobile_security_cert_pin_type;
+        self
+    }
+    /// Sets `ActionableListSourceType`.
+    #[must_use]
+    pub fn with_actionable_list_source_type(
+        mut self,
+        actionable_list_source_type: crate::metadata::consentbannersettings::ActionableListSourceType,
+    ) -> Self {
+        self.actionable_list_source_type = actionable_list_source_type;
+        self
+    }
+    /// Sets `ActionableListType`.
+    #[must_use]
+    pub fn with_actionable_list_type(
+        mut self,
+        actionable_list_type: crate::metadata::consentbannersettings::ActionableListType,
+    ) -> Self {
+        self.actionable_list_type = actionable_list_type;
+        self
+    }
+    /// Sets `DatasetColumnDataType`.
+    #[must_use]
+    pub fn with_dataset_column_data_type(
+        mut self,
+        dataset_column_data_type: crate::metadata::consentbannersettings::DatasetColumnDataType,
+    ) -> Self {
+        self.dataset_column_data_type = dataset_column_data_type;
+        self
+    }
+    /// Sets `DatatableDataType`.
+    #[must_use]
+    pub fn with_datatable_data_type(
+        mut self,
+        datatable_data_type: crate::metadata::consentbannersettings::DatatableDataType,
+    ) -> Self {
+        self.datatable_data_type = datatable_data_type;
+        self
+    }
+    /// Sets `ProviderSearchObjectMapping`.
+    #[must_use]
+    pub fn with_provider_search_object_mapping(
+        mut self,
+        provider_search_object_mapping: crate::metadata::genaiassessmentquestions::ProviderSearchObjectMapping,
+    ) -> Self {
+        self.provider_search_object_mapping = provider_search_object_mapping;
+        self
+    }
+    /// Sets `SourceSystemFieldRole`.
+    #[must_use]
+    pub fn with_source_system_field_role(
+        mut self,
+        source_system_field_role: crate::metadata::genaiassessmentquestions::SourceSystemFieldRole,
+    ) -> Self {
+        self.source_system_field_role = source_system_field_role;
+        self
+    }
+    /// Sets `CareLimitTypeMetricType`.
+    #[must_use]
+    pub fn with_care_limit_type_metric_type(
+        mut self,
+        care_limit_type_metric_type: crate::metadata::genaiassessmentquestions::CareLimitTypeMetricType,
+    ) -> Self {
+        self.care_limit_type_metric_type = care_limit_type_metric_type;
+        self
+    }
+    /// Sets `AssessmentConfigurationOption`.
+    #[must_use]
+    pub fn with_assessment_configuration_option(
+        mut self,
+        assessment_configuration_option: crate::metadata::assessments::AssessmentConfigurationOption,
+    ) -> Self {
+        self.assessment_configuration_option = assessment_configuration_option;
+        self
+    }
+    /// Sets `AssessmentType`.
+    #[must_use]
+    pub fn with_assessment_type(
+        mut self,
+        assessment_type: crate::metadata::assessments::AssessmentType,
+    ) -> Self {
+        self.assessment_type = assessment_type;
+        self
+    }
+    /// Sets `CareProviderAfflType`.
+    #[must_use]
+    pub fn with_care_provider_affl_type(
+        mut self,
+        care_provider_affl_type: crate::metadata::genaiassessmentquestions::CareProviderAfflType,
+    ) -> Self {
+        self.care_provider_affl_type = care_provider_affl_type;
+        self
+    }
+    /// Sets `AssociationType`.
+    #[must_use]
+    pub fn with_association_type(
+        mut self,
+        association_type: crate::metadata::actionableeventorchestration::AssociationType,
+    ) -> Self {
+        self.association_type = association_type;
+        self
+    }
+    /// Sets `AssociationEventType`.
+    #[must_use]
+    pub fn with_association_event_type(
+        mut self,
+        association_event_type: crate::metadata::actionableeventorchestration::AssociationEventType,
+    ) -> Self {
+        self.association_event_type = association_event_type;
+        self
+    }
+    /// Sets `AssociationStatusType`.
+    #[must_use]
+    pub fn with_association_status_type(
+        mut self,
+        association_status_type: crate::metadata::actionableeventorchestration::AssociationStatusType,
+    ) -> Self {
+        self.association_status_type = association_status_type;
+        self
+    }
+    /// Sets `DelegateAccessDataSetUsageType`.
+    #[must_use]
+    pub fn with_delegate_access_data_set_usage_type(
+        mut self,
+        delegate_access_data_set_usage_type: impl Into<String>,
+    ) -> Self {
+        self.delegate_access_data_set_usage_type = delegate_access_data_set_usage_type.into();
+        self
+    }
+    /// Sets `DelegateAccessDefStatus`.
+    #[must_use]
+    pub fn with_delegate_access_def_status(
+        mut self,
+        delegate_access_def_status: crate::metadata::educationcloud::DelegateAccessDefStatus,
+    ) -> Self {
+        self.delegate_access_def_status = delegate_access_def_status;
+        self
+    }
+    /// Sets `DelegateAccsDataSetObjAccessLevel`.
+    #[must_use]
+    pub fn with_delegate_accs_data_set_obj_access_level(
+        mut self,
+        delegate_accs_data_set_obj_access_level: crate::metadata::educationcloud::DelegateAccsDataSetObjAccessLevel,
+    ) -> Self {
+        self.delegate_accs_data_set_obj_access_level = delegate_accs_data_set_obj_access_level;
+        self
+    }
+    /// Sets `DelegateAccsDataSetObjFieldType`.
+    #[must_use]
+    pub fn with_delegate_accs_data_set_obj_field_type(
+        mut self,
+        delegate_accs_data_set_obj_field_type: crate::metadata::educationcloud::DelegateAccsDataSetObjFieldType,
+    ) -> Self {
+        self.delegate_accs_data_set_obj_field_type = delegate_accs_data_set_obj_field_type;
+        self
+    }
+    /// Sets `DgtAssetMgmtPrvdLghtCpntType`.
+    #[must_use]
+    pub fn with_dgt_asset_mgmt_prvd_lght_cpnt_type(
+        mut self,
+        dgt_asset_mgmt_prvd_lght_cpnt_type: crate::metadata::digitalassetmanagement::DgtAssetMgmtPrvdLghtCpntType,
+    ) -> Self {
+        self.dgt_asset_mgmt_prvd_lght_cpnt_type = dgt_asset_mgmt_prvd_lght_cpnt_type;
+        self
+    }
+    /// Sets `ManagedContentSpaceModuleStatusEnum`.
+    #[must_use]
+    pub fn with_managed_content_space_module_status_enum(
+        mut self,
+        managed_content_space_module_status_enum: crate::metadata::digitalexperience::ManagedContentSpaceModuleStatusEnum,
+    ) -> Self {
+        self.managed_content_space_module_status_enum = managed_content_space_module_status_enum;
+        self
+    }
+    /// Sets `ApexCodeUnitStatus`.
+    #[must_use]
+    pub fn with_apex_code_unit_status(
+        mut self,
+        apex_code_unit_status: crate::metadata::apex::ApexCodeUnitStatus,
+    ) -> Self {
+        self.apex_code_unit_status = apex_code_unit_status;
+        self
+    }
+    /// Sets `ContentAssetFormat`.
+    #[must_use]
+    pub fn with_content_asset_format(
+        mut self,
+        content_asset_format: crate::metadata::documents::ContentAssetFormat,
+    ) -> Self {
+        self.content_asset_format = content_asset_format;
+        self
+    }
+    /// Sets `ContentAssetAccess`.
+    #[must_use]
+    pub fn with_content_asset_access(
+        mut self,
+        content_asset_access: crate::metadata::documents::ContentAssetAccess,
+    ) -> Self {
+        self.content_asset_access = content_asset_access;
+        self
+    }
+    /// Sets `DiscoveryAlgorithmType`.
+    #[must_use]
+    pub fn with_discovery_algorithm_type(
+        mut self,
+        discovery_algorithm_type: crate::metadata::cganalytics::DiscoveryAlgorithmType,
+    ) -> Self {
+        self.discovery_algorithm_type = discovery_algorithm_type;
+        self
+    }
+    /// Sets `DiscoveryModelFieldType`.
+    #[must_use]
+    pub fn with_discovery_model_field_type(
+        mut self,
+        discovery_model_field_type: crate::metadata::cganalytics::DiscoveryModelFieldType,
+    ) -> Self {
+        self.discovery_model_field_type = discovery_model_field_type;
+        self
+    }
+    /// Sets `DiscoveryModelRuntimeType`.
+    #[must_use]
+    pub fn with_discovery_model_runtime_type(
+        mut self,
+        discovery_model_runtime_type: crate::metadata::cganalytics::DiscoveryModelRuntimeType,
+    ) -> Self {
+        self.discovery_model_runtime_type = discovery_model_runtime_type;
+        self
+    }
+    /// Sets `DiscoveryPredictionType`.
+    #[must_use]
+    pub fn with_discovery_prediction_type(
+        mut self,
+        discovery_prediction_type: crate::metadata::cganalytics::DiscoveryPredictionType,
+    ) -> Self {
+        self.discovery_prediction_type = discovery_prediction_type;
+        self
+    }
+    /// Sets `DiscoveryModelSourceType`.
+    #[must_use]
+    pub fn with_discovery_model_source_type(
+        mut self,
+        discovery_model_source_type: crate::metadata::cganalytics::DiscoveryModelSourceType,
+    ) -> Self {
+        self.discovery_model_source_type = discovery_model_source_type;
+        self
+    }
+    /// Sets `DiscoveryAIModelStatus`.
+    #[must_use]
+    pub fn with_discovery_ai_model_status(
+        mut self,
+        discovery_ai_model_status: crate::metadata::cganalytics::DiscoveryAIModelStatus,
+    ) -> Self {
+        self.discovery_ai_model_status = discovery_ai_model_status;
+        self
+    }
+    /// Sets `DiscoveryAIModelTransformationType`.
+    #[must_use]
+    pub fn with_discovery_ai_model_transformation_type(
+        mut self,
+        discovery_ai_model_transformation_type: impl Into<String>,
+    ) -> Self {
+        self.discovery_ai_model_transformation_type = discovery_ai_model_transformation_type.into();
+        self
+    }
+    /// Sets `DiscoveryStoryAutopilotStatus`.
+    #[must_use]
+    pub fn with_discovery_story_autopilot_status(
+        mut self,
+        discovery_story_autopilot_status: impl Into<String>,
+    ) -> Self {
+        self.discovery_story_autopilot_status = discovery_story_autopilot_status.into();
+        self
+    }
+    /// Sets `DiscoveryStoryOutcomeGoal`.
+    #[must_use]
+    pub fn with_discovery_story_outcome_goal(
+        mut self,
+        discovery_story_outcome_goal: impl Into<String>,
+    ) -> Self {
+        self.discovery_story_outcome_goal = discovery_story_outcome_goal.into();
+        self
+    }
+    /// Sets `DiscoveryStoryOutcomeType`.
+    #[must_use]
+    pub fn with_discovery_story_outcome_type(
+        mut self,
+        discovery_story_outcome_type: impl Into<String>,
+    ) -> Self {
+        self.discovery_story_outcome_type = discovery_story_outcome_type.into();
+        self
+    }
+    /// Sets `DiscoveryStorySourceType`.
+    #[must_use]
+    pub fn with_discovery_story_source_type(
+        mut self,
+        discovery_story_source_type: impl Into<String>,
+    ) -> Self {
+        self.discovery_story_source_type = discovery_story_source_type.into();
+        self
+    }
+    /// Sets `EmailTemplateStyle`.
+    #[must_use]
+    pub fn with_email_template_style(
+        mut self,
+        email_template_style: crate::metadata::email::EmailTemplateStyle,
+    ) -> Self {
+        self.email_template_style = email_template_style;
+        self
+    }
+    /// Sets `EmailTemplateType`.
+    #[must_use]
+    pub fn with_email_template_type(
+        mut self,
+        email_template_type: crate::metadata::email::EmailTemplateType,
+    ) -> Self {
+        self.email_template_type = email_template_type;
+        self
+    }
+    /// Sets `EmailTemplateUiType`.
+    #[must_use]
+    pub fn with_email_template_ui_type(
+        mut self,
+        email_template_ui_type: crate::metadata::email::EmailTemplateUiType,
+    ) -> Self {
+        self.email_template_ui_type = email_template_ui_type;
+        self
+    }
+    /// Sets `SControlContentSource`.
+    #[must_use]
+    pub fn with_s_control_content_source(
+        mut self,
+        s_control_content_source: crate::metadata::apex::SControlContentSource,
+    ) -> Self {
+        self.s_control_content_source = s_control_content_source;
+        self
+    }
+    /// Sets `StaticResourceCacheControl`.
+    #[must_use]
+    pub fn with_static_resource_cache_control(
+        mut self,
+        static_resource_cache_control: crate::metadata::apex::StaticResourceCacheControl,
+    ) -> Self {
+        self.static_resource_cache_control = static_resource_cache_control;
+        self
+    }
+    /// Sets `DiscoveryFieldMapSourceType`.
+    #[must_use]
+    pub fn with_discovery_field_map_source_type(
+        mut self,
+        discovery_field_map_source_type: crate::metadata::cganalytics::DiscoveryFieldMapSourceType,
+    ) -> Self {
+        self.discovery_field_map_source_type = discovery_field_map_source_type;
+        self
+    }
+    /// Sets `DiscoveryFilterOperator`.
+    #[must_use]
+    pub fn with_discovery_filter_operator(
+        mut self,
+        discovery_filter_operator: crate::metadata::cganalytics::DiscoveryFilterOperator,
+    ) -> Self {
+        self.discovery_filter_operator = discovery_filter_operator;
+        self
+    }
+    /// Sets `DiscoveryFilterFieldType`.
+    #[must_use]
+    pub fn with_discovery_filter_field_type(
+        mut self,
+        discovery_filter_field_type: crate::metadata::cganalytics::DiscoveryFilterFieldType,
+    ) -> Self {
+        self.discovery_filter_field_type = discovery_filter_field_type;
+        self
+    }
+    /// Sets `DiscoveryFilterValueType`.
+    #[must_use]
+    pub fn with_discovery_filter_value_type(
+        mut self,
+        discovery_filter_value_type: crate::metadata::cganalytics::DiscoveryFilterValueType,
+    ) -> Self {
+        self.discovery_filter_value_type = discovery_filter_value_type;
+        self
+    }
+    /// Sets `DiscoveryOutcomeGoal`.
+    #[must_use]
+    pub fn with_discovery_outcome_goal(
+        mut self,
+        discovery_outcome_goal: crate::metadata::cganalytics::DiscoveryOutcomeGoal,
+    ) -> Self {
+        self.discovery_outcome_goal = discovery_outcome_goal;
+        self
+    }
+    /// Sets `DiscoveryPushbackType`.
+    #[must_use]
+    pub fn with_discovery_pushback_type(
+        mut self,
+        discovery_pushback_type: crate::metadata::cganalytics::DiscoveryPushbackType,
+    ) -> Self {
+        self.discovery_pushback_type = discovery_pushback_type;
+        self
+    }
+    /// Sets `DocProcDefinitionVerStatus`.
+    #[must_use]
+    pub fn with_doc_proc_definition_ver_status(
+        mut self,
+        doc_proc_definition_ver_status: crate::metadata::documents::DocProcDefinitionVerStatus,
+    ) -> Self {
+        self.doc_proc_definition_ver_status = doc_proc_definition_ver_status;
+        self
+    }
+    /// Sets `DocProcDefinitionType`.
+    #[must_use]
+    pub fn with_doc_proc_definition_type(
+        mut self,
+        doc_proc_definition_type: crate::metadata::documents::DocProcDefinitionType,
+    ) -> Self {
+        self.doc_proc_definition_type = doc_proc_definition_type;
+        self
+    }
+    /// Sets `DocExtractReqStepType`.
+    #[must_use]
+    pub fn with_doc_extract_req_step_type(
+        mut self,
+        doc_extract_req_step_type: crate::metadata::agentforceforhealthcloudaddon::DocExtractReqStepType,
+    ) -> Self {
+        self.doc_extract_req_step_type = doc_extract_req_step_type;
+        self
+    }
+    /// Sets `DocExtractDefFldrType`.
+    #[must_use]
+    pub fn with_doc_extract_def_fldr_type(
+        mut self,
+        doc_extract_def_fldr_type: crate::metadata::agentforceforhealthcloudaddon::DocExtractDefFldrType,
+    ) -> Self {
+        self.doc_extract_def_fldr_type = doc_extract_def_fldr_type;
+        self
+    }
+    /// Sets `DocumentExtractionDefStatus`.
+    #[must_use]
+    pub fn with_document_extraction_def_status(
+        mut self,
+        document_extraction_def_status: crate::metadata::agentforceforhealthcloudaddon::DocumentExtractionDefStatus,
+    ) -> Self {
+        self.document_extraction_def_status = document_extraction_def_status;
+        self
+    }
+    /// Sets `DocumentExtractionDefType`.
+    #[must_use]
+    pub fn with_document_extraction_def_type(
+        mut self,
+        document_extraction_def_type: crate::metadata::agentforceforhealthcloudaddon::DocumentExtractionDefType,
+    ) -> Self {
+        self.document_extraction_def_type = document_extraction_def_type;
+        self
+    }
+    /// Sets `DupeActionType`.
+    #[must_use]
+    pub fn with_dupe_action_type(
+        mut self,
+        dupe_action_type: crate::metadata::automation::DupeActionType,
+    ) -> Self {
+        self.dupe_action_type = dupe_action_type;
+        self
+    }
+    /// Sets `DupeSecurityOptionType`.
+    #[must_use]
+    pub fn with_dupe_security_option_type(
+        mut self,
+        dupe_security_option_type: crate::metadata::automation::DupeSecurityOptionType,
+    ) -> Self {
+        self.dupe_security_option_type = dupe_security_option_type;
+        self
+    }
+    /// Sets `DynamicUiCardDatasourceType`.
+    #[must_use]
+    pub fn with_dynamic_ui_card_datasource_type(
+        mut self,
+        dynamic_ui_card_datasource_type: crate::metadata::uiconfig::DynamicUiCardDatasourceType,
+    ) -> Self {
+        self.dynamic_ui_card_datasource_type = dynamic_ui_card_datasource_type;
+        self
+    }
+    /// Sets `DynamicUiCardBaseElementType`.
+    #[must_use]
+    pub fn with_dynamic_ui_card_base_element_type(
+        mut self,
+        dynamic_ui_card_base_element_type: crate::metadata::uiconfig::DynamicUiCardBaseElementType,
+    ) -> Self {
+        self.dynamic_ui_card_base_element_type = dynamic_ui_card_base_element_type;
+        self
+    }
+    /// Sets `DynamicUiCardActionType`.
+    #[must_use]
+    pub fn with_dynamic_ui_card_action_type(
+        mut self,
+        dynamic_ui_card_action_type: crate::metadata::uiconfig::DynamicUiCardActionType,
+    ) -> Self {
+        self.dynamic_ui_card_action_type = dynamic_ui_card_action_type;
+        self
+    }
+    /// Sets `DynamicUiCardActionOpenIn`.
+    #[must_use]
+    pub fn with_dynamic_ui_card_action_open_in(
+        mut self,
+        dynamic_ui_card_action_open_in: crate::metadata::uiconfig::DynamicUiCardActionOpenIn,
+    ) -> Self {
+        self.dynamic_ui_card_action_open_in = dynamic_ui_card_action_open_in;
+        self
+    }
+    /// Sets `DynamicUiCardEventType`.
+    #[must_use]
+    pub fn with_dynamic_ui_card_event_type(
+        mut self,
+        dynamic_ui_card_event_type: crate::metadata::uiconfig::DynamicUiCardEventType,
+    ) -> Self {
+        self.dynamic_ui_card_event_type = dynamic_ui_card_event_type;
+        self
+    }
+    /// Sets `DynamicUiCardTargetType`.
+    #[must_use]
+    pub fn with_dynamic_ui_card_target_type(
+        mut self,
+        dynamic_ui_card_target_type: crate::metadata::uiconfig::DynamicUiCardTargetType,
+    ) -> Self {
+        self.dynamic_ui_card_target_type = dynamic_ui_card_target_type;
+        self
+    }
+    /// Sets `DynamicUiCardSelectableMode`.
+    #[must_use]
+    pub fn with_dynamic_ui_card_selectable_mode(
+        mut self,
+        dynamic_ui_card_selectable_mode: crate::metadata::uiconfig::DynamicUiCardSelectableMode,
+    ) -> Self {
+        self.dynamic_ui_card_selectable_mode = dynamic_ui_card_selectable_mode;
+        self
+    }
+    /// Sets `DynamicUiCardType`.
+    #[must_use]
+    pub fn with_dynamic_ui_card_type(
+        mut self,
+        dynamic_ui_card_type: crate::metadata::uiconfig::DynamicUiCardType,
+    ) -> Self {
+        self.dynamic_ui_card_type = dynamic_ui_card_type;
+        self
+    }
+    /// Sets `EmailServicesAttOptions`.
+    #[must_use]
+    pub fn with_email_services_att_options(
+        mut self,
+        email_services_att_options: crate::metadata::email::EmailServicesAttOptions,
+    ) -> Self {
+        self.email_services_att_options = email_services_att_options;
+        self
+    }
+    /// Sets `EmailServicesErrorAction`.
+    #[must_use]
+    pub fn with_email_services_error_action(
+        mut self,
+        email_services_error_action: crate::metadata::email::EmailServicesErrorAction,
+    ) -> Self {
+        self.email_services_error_action = email_services_error_action;
+        self
+    }
+    /// Sets `EmbeddedServiceAuthMethod`.
+    #[must_use]
+    pub fn with_embedded_service_auth_method(
+        mut self,
+        embedded_service_auth_method: crate::metadata::servicecloud::EmbeddedServiceAuthMethod,
+    ) -> Self {
+        self.embedded_service_auth_method = embedded_service_auth_method;
+        self
+    }
+    /// Sets `EmbeddedServiceClientVersion`.
+    #[must_use]
+    pub fn with_embedded_service_client_version(
+        mut self,
+        embedded_service_client_version: crate::metadata::servicecloud::EmbeddedServiceClientVersion,
+    ) -> Self {
+        self.embedded_service_client_version = embedded_service_client_version;
+        self
+    }
+    /// Sets `EmbeddedServiceDeploymentFeature`.
+    #[must_use]
+    pub fn with_embedded_service_deployment_feature(
+        mut self,
+        embedded_service_deployment_feature: crate::metadata::servicecloud::EmbeddedServiceDeploymentFeature,
+    ) -> Self {
+        self.embedded_service_deployment_feature = embedded_service_deployment_feature;
+        self
+    }
+    /// Sets `EmbeddedServiceDeploymentType`.
+    #[must_use]
+    pub fn with_embedded_service_deployment_type(
+        mut self,
+        embedded_service_deployment_type: crate::metadata::servicecloud::EmbeddedServiceDeploymentType,
+    ) -> Self {
+        self.embedded_service_deployment_type = embedded_service_deployment_type;
+        self
+    }
+    /// Sets `EmbeddedServiceComponentBundleType`.
+    #[must_use]
+    pub fn with_embedded_service_component_bundle_type(
+        mut self,
+        embedded_service_component_bundle_type: crate::metadata::servicecloud::EmbeddedServiceComponentBundleType,
+    ) -> Self {
+        self.embedded_service_component_bundle_type = embedded_service_component_bundle_type;
+        self
+    }
+    /// Sets `EmbeddedServiceCustomComponentType`.
+    #[must_use]
+    pub fn with_embedded_service_custom_component_type(
+        mut self,
+        embedded_service_custom_component_type: crate::metadata::servicecloud::EmbeddedServiceCustomComponentType,
+    ) -> Self {
+        self.embedded_service_custom_component_type = embedded_service_custom_component_type;
+        self
+    }
+    /// Sets `EmbeddedServiceResourceType`.
+    #[must_use]
+    pub fn with_embedded_service_resource_type(
+        mut self,
+        embedded_service_resource_type: crate::common::EmbeddedServiceResourceType,
+    ) -> Self {
+        self.embedded_service_resource_type = embedded_service_resource_type;
+        self
+    }
+    /// Sets `EmbeddedServiceFlowType`.
+    #[must_use]
+    pub fn with_embedded_service_flow_type(
+        mut self,
+        embedded_service_flow_type: crate::metadata::servicecloud::EmbeddedServiceFlowType,
+    ) -> Self {
+        self.embedded_service_flow_type = embedded_service_flow_type;
+        self
+    }
+    /// Sets `EmbeddedServiceFormDisplayContext`.
+    #[must_use]
+    pub fn with_embedded_service_form_display_context(
+        mut self,
+        embedded_service_form_display_context: crate::metadata::servicecloud::EmbeddedServiceFormDisplayContext,
+    ) -> Self {
+        self.embedded_service_form_display_context = embedded_service_form_display_context;
+        self
+    }
+    /// Sets `EmbeddedServiceFormFieldType`.
+    #[must_use]
+    pub fn with_embedded_service_form_field_type(
+        mut self,
+        embedded_service_form_field_type: crate::metadata::servicecloud::EmbeddedServiceFormFieldType,
+    ) -> Self {
+        self.embedded_service_form_field_type = embedded_service_form_field_type;
+        self
+    }
+    /// Sets `MessagingChannelParameterType`.
+    #[must_use]
+    pub fn with_messaging_channel_parameter_type(
+        mut self,
+        messaging_channel_parameter_type: crate::metadata::servicecloud::MessagingChannelParameterType,
+    ) -> Self {
+        self.messaging_channel_parameter_type = messaging_channel_parameter_type;
+        self
+    }
+    /// Sets `EmbeddedServiceFormType`.
+    #[must_use]
+    pub fn with_embedded_service_form_type(
+        mut self,
+        embedded_service_form_type: crate::metadata::servicecloud::EmbeddedServiceFormType,
+    ) -> Self {
+        self.embedded_service_form_type = embedded_service_form_type;
+        self
+    }
+    /// Sets `EmbeddedServiceLayoutType`.
+    #[must_use]
+    pub fn with_embedded_service_layout_type(
+        mut self,
+        embedded_service_layout_type: crate::metadata::servicecloud::EmbeddedServiceLayoutType,
+    ) -> Self {
+        self.embedded_service_layout_type = embedded_service_layout_type;
+        self
+    }
+    /// Sets `EswInvitationConditionResource`.
+    #[must_use]
+    pub fn with_esw_invitation_condition_resource(
+        mut self,
+        esw_invitation_condition_resource: crate::metadata::servicecloud::EswInvitationConditionResource,
+    ) -> Self {
+        self.esw_invitation_condition_resource = esw_invitation_condition_resource;
+        self
+    }
+    /// Sets `EswInvitationConditionOperator`.
+    #[must_use]
+    pub fn with_esw_invitation_condition_operator(
+        mut self,
+        esw_invitation_condition_operator: crate::metadata::servicecloud::EswInvitationConditionOperator,
+    ) -> Self {
+        self.esw_invitation_condition_operator = esw_invitation_condition_operator;
+        self
+    }
+    /// Sets `EmbeddedServiceQuickActionType`.
+    #[must_use]
+    pub fn with_embedded_service_quick_action_type(
+        mut self,
+        embedded_service_quick_action_type: crate::metadata::liveagent::EmbeddedServiceQuickActionType,
+    ) -> Self {
+        self.embedded_service_quick_action_type = embedded_service_quick_action_type;
+        self
+    }
+    /// Sets `EmbeddedServiceFontSize`.
+    #[must_use]
+    pub fn with_embedded_service_font_size(
+        mut self,
+        embedded_service_font_size: crate::metadata::liveagent::EmbeddedServiceFontSize,
+    ) -> Self {
+        self.embedded_service_font_size = embedded_service_font_size;
+        self
+    }
+    /// Sets `EmbeddedServiceScenario`.
+    #[must_use]
+    pub fn with_embedded_service_scenario(
+        mut self,
+        embedded_service_scenario: crate::metadata::liveagent::EmbeddedServiceScenario,
+    ) -> Self {
+        self.embedded_service_scenario = embedded_service_scenario;
+        self
+    }
+    /// Sets `EmbeddedServiceChannelType`.
+    #[must_use]
+    pub fn with_embedded_service_channel_type(
+        mut self,
+        embedded_service_channel_type: crate::settings::org_settings::EmbeddedServiceChannelType,
+    ) -> Self {
+        self.embedded_service_channel_type = embedded_service_channel_type;
+        self
+    }
+    /// Sets `EmployeeUseCaseMethod`.
+    #[must_use]
+    pub fn with_employee_use_case_method(
+        mut self,
+        employee_use_case_method: crate::metadata::invocable::EmployeeUseCaseMethod,
+    ) -> Self {
+        self.employee_use_case_method = employee_use_case_method;
+        self
+    }
+    /// Sets `EmployeeUseCaseStatus`.
+    #[must_use]
+    pub fn with_employee_use_case_status(
+        mut self,
+        employee_use_case_status: crate::metadata::invocable::EmployeeUseCaseStatus,
+    ) -> Self {
+        self.employee_use_case_status = employee_use_case_status;
+        self
+    }
+    /// Sets `MilestoneTimeUnits`.
+    #[must_use]
+    pub fn with_milestone_time_units(
+        mut self,
+        milestone_time_units: crate::metadata::servicecloud::MilestoneTimeUnits,
+    ) -> Self {
+        self.milestone_time_units = milestone_time_units;
+        self
+    }
+    /// Sets `EventRelayAdminState`.
+    #[must_use]
+    pub fn with_event_relay_admin_state(
+        mut self,
+        event_relay_admin_state: crate::metadata::integration::EventRelayAdminState,
+    ) -> Self {
+        self.event_relay_admin_state = event_relay_admin_state;
+        self
+    }
+    /// Sets `EventRelayUsageType`.
+    #[must_use]
+    pub fn with_event_relay_usage_type(
+        mut self,
+        event_relay_usage_type: crate::metadata::integration::EventRelayUsageType,
+    ) -> Self {
+        self.event_relay_usage_type = event_relay_usage_type;
+        self
+    }
+    /// Sets `ExperienceContainerType`.
+    #[must_use]
+    pub fn with_experience_container_type(
+        mut self,
+        experience_container_type: crate::metadata::experience::ExperienceContainerType,
+    ) -> Self {
+        self.experience_container_type = experience_container_type;
+        self
+    }
+    /// Sets `BotProvider`.
+    #[must_use]
+    pub fn with_bot_provider(
+        mut self,
+        bot_provider: crate::metadata::messaging::BotProvider,
+    ) -> Self {
+        self.bot_provider = bot_provider;
+        self
+    }
+    /// Sets `ChannelMode`.
+    #[must_use]
+    pub fn with_channel_mode(
+        mut self,
+        channel_mode: crate::metadata::messaging::ChannelMode,
+    ) -> Self {
+        self.channel_mode = channel_mode;
+        self
+    }
+    /// Sets `ExternalBotType`.
+    #[must_use]
+    pub fn with_external_bot_type(
+        mut self,
+        external_bot_type: crate::metadata::messaging::ExternalBotType,
+    ) -> Self {
+        self.external_bot_type = external_bot_type;
+        self
+    }
+    /// Sets `ExtConvParticipantIntegDefStatus`.
+    #[must_use]
+    pub fn with_ext_conv_participant_integ_def_status(
+        mut self,
+        ext_conv_participant_integ_def_status: crate::metadata::messaging::ExtConvParticipantIntegDefStatus,
+    ) -> Self {
+        self.ext_conv_participant_integ_def_status = ext_conv_participant_integ_def_status;
+        self
+    }
+    /// Sets `IdentityProviderAuthFlow`.
+    #[must_use]
+    pub fn with_identity_provider_auth_flow(
+        mut self,
+        identity_provider_auth_flow: crate::metadata::externalapps::IdentityProviderAuthFlow,
+    ) -> Self {
+        self.identity_provider_auth_flow = identity_provider_auth_flow;
+        self
+    }
+    /// Sets `IdentityProviderAuthProtocol`.
+    #[must_use]
+    pub fn with_identity_provider_auth_protocol(
+        mut self,
+        identity_provider_auth_protocol: crate::metadata::externalapps::IdentityProviderAuthProtocol,
+    ) -> Self {
+        self.identity_provider_auth_protocol = identity_provider_auth_protocol;
+        self
+    }
+    /// Sets `ExtlIdentityProviderParmType`.
+    #[must_use]
+    pub fn with_extl_identity_provider_parm_type(
+        mut self,
+        extl_identity_provider_parm_type: crate::metadata::externalapps::ExtlIdentityProviderParmType,
+    ) -> Self {
+        self.extl_identity_provider_parm_type = extl_identity_provider_parm_type;
+        self
+    }
+    /// Sets `ExtlClntAppDistState`.
+    #[must_use]
+    pub fn with_extl_clnt_app_dist_state(
+        mut self,
+        extl_clnt_app_dist_state: crate::metadata::externalapps::ExtlClntAppDistState,
+    ) -> Self {
+        self.extl_clnt_app_dist_state = extl_clnt_app_dist_state;
+        self
+    }
+    /// Sets `ExtlClntAppManagedType`.
+    #[must_use]
+    pub fn with_extl_clnt_app_managed_type(
+        mut self,
+        extl_clnt_app_managed_type: crate::metadata::externalapps::ExtlClntAppManagedType,
+    ) -> Self {
+        self.extl_clnt_app_managed_type = extl_clnt_app_managed_type;
+        self
+    }
+    /// Sets `AuthenticationProtocol`.
+    #[must_use]
+    pub fn with_authentication_protocol(
+        mut self,
+        authentication_protocol: crate::metadata::integration::AuthenticationProtocol,
+    ) -> Self {
+        self.authentication_protocol = authentication_protocol;
+        self
+    }
+    /// Sets `ExternalCredentialParamType`.
+    #[must_use]
+    pub fn with_external_credential_param_type(
+        mut self,
+        external_credential_param_type: crate::metadata::integration::ExternalCredentialParamType,
+    ) -> Self {
+        self.external_credential_param_type = external_credential_param_type;
+        self
+    }
+    /// Sets `DataConnectionStatus`.
+    #[must_use]
+    pub fn with_data_connection_status(
+        mut self,
+        data_connection_status: crate::common::DataConnectionStatus,
+    ) -> Self {
+        self.data_connection_status = data_connection_status;
+        self
+    }
+    /// Sets `DataConnectorType`.
+    #[must_use]
+    pub fn with_data_connector_type(
+        mut self,
+        data_connector_type: crate::common::DataConnectorType,
+    ) -> Self {
+        self.data_connector_type = data_connector_type;
+        self
+    }
+    /// Sets `AvailabilityStatus`.
+    #[must_use]
+    pub fn with_availability_status(
+        mut self,
+        availability_status: crate::metadata::externalapps::AvailabilityStatus,
+    ) -> Self {
+        self.availability_status = availability_status;
+        self
+    }
+    /// Sets `ExternalDataSrcDescSubtype`.
+    #[must_use]
+    pub fn with_external_data_src_desc_subtype(
+        mut self,
+        external_data_src_desc_subtype: crate::metadata::externalapps::ExternalDataSrcDescSubtype,
+    ) -> Self {
+        self.external_data_src_desc_subtype = external_data_src_desc_subtype;
+        self
+    }
+    /// Sets `ExternalDataSrcDescType`.
+    #[must_use]
+    pub fn with_external_data_src_desc_type(
+        mut self,
+        external_data_src_desc_type: crate::metadata::externalapps::ExternalDataSrcDescType,
+    ) -> Self {
+        self.external_data_src_desc_type = external_data_src_desc_type;
+        self
+    }
+    /// Sets `ExternalPrincipalType`.
+    #[must_use]
+    pub fn with_external_principal_type(
+        mut self,
+        external_principal_type: crate::metadata::integration::ExternalPrincipalType,
+    ) -> Self {
+        self.external_principal_type = external_principal_type;
+        self
+    }
+    /// Sets `ExternalDataSourceType`.
+    #[must_use]
+    pub fn with_external_data_source_type(
+        mut self,
+        external_data_source_type: crate::metadata::integration::ExternalDataSourceType,
+    ) -> Self {
+        self.external_data_source_type = external_data_source_type;
+        self
+    }
+    /// Sets `ExtlClntAppStartPage`.
+    #[must_use]
+    pub fn with_extl_clnt_app_start_page(
+        mut self,
+        extl_clnt_app_start_page: crate::metadata::externalapps::ExtlClntAppStartPage,
+    ) -> Self {
+        self.extl_clnt_app_start_page = extl_clnt_app_start_page;
+        self
+    }
+    /// Sets `ScreenLockTimeout`.
+    #[must_use]
+    pub fn with_screen_lock_timeout(
+        mut self,
+        screen_lock_timeout: crate::metadata::externalapps::ScreenLockTimeout,
+    ) -> Self {
+        self.screen_lock_timeout = screen_lock_timeout;
+        self
+    }
+    /// Sets `JWTSessionTimeoutType`.
+    #[must_use]
+    pub fn with_jwt_session_timeout_type(
+        mut self,
+        jwt_session_timeout_type: crate::metadata::externalapps::JWTSessionTimeoutType,
+    ) -> Self {
+        self.jwt_session_timeout_type = jwt_session_timeout_type;
+        self
+    }
+    /// Sets `PermittedUsersPolicyType`.
+    #[must_use]
+    pub fn with_permitted_users_policy_type(
+        mut self,
+        permitted_users_policy_type: crate::metadata::externalapps::PermittedUsersPolicyType,
+    ) -> Self {
+        self.permitted_users_policy_type = permitted_users_policy_type;
+        self
+    }
+    /// Sets `PolicyAction`.
+    #[must_use]
+    pub fn with_policy_action(
+        mut self,
+        policy_action: crate::metadata::externalapps::PolicyAction,
+    ) -> Self {
+        self.policy_action = policy_action;
+        self
+    }
+    /// Sets `RefreshTokenPolicyType`.
+    #[must_use]
+    pub fn with_refresh_token_policy_type(
+        mut self,
+        refresh_token_policy_type: crate::metadata::externalapps::RefreshTokenPolicyType,
+    ) -> Self {
+        self.refresh_token_policy_type = refresh_token_policy_type;
+        self
+    }
+    /// Sets `SessionSecurityLevel`.
+    #[must_use]
+    pub fn with_session_security_level(
+        mut self,
+        session_security_level: crate::common::SessionSecurityLevel,
+    ) -> Self {
+        self.session_security_level = session_security_level;
+        self
+    }
+    /// Sets `TlsClientAuthCertParamType`.
+    #[must_use]
+    pub fn with_tls_client_auth_cert_param_type(
+        mut self,
+        tls_client_auth_cert_param_type: crate::settings::org_settings::TlsClientAuthCertParamType,
+    ) -> Self {
+        self.tls_client_auth_cert_param_type = tls_client_auth_cert_param_type;
+        self
+    }
+    /// Sets `ApplePushEnvironmentType`.
+    #[must_use]
+    pub fn with_apple_push_environment_type(
+        mut self,
+        apple_push_environment_type: crate::settings::org_settings::ApplePushEnvironmentType,
+    ) -> Self {
+        self.apple_push_environment_type = apple_push_environment_type;
+        self
+    }
+    /// Sets `PushServiceType`.
+    #[must_use]
+    pub fn with_push_service_type(
+        mut self,
+        push_service_type: crate::settings::org_settings::PushServiceType,
+    ) -> Self {
+        self.push_service_type = push_service_type;
+        self
+    }
+    /// Sets `ExtlClntAppSamlEncryptType`.
+    #[must_use]
+    pub fn with_extl_clnt_app_saml_encrypt_type(
+        mut self,
+        extl_clnt_app_saml_encrypt_type: crate::metadata::externalapps::ExtlClntAppSamlEncryptType,
+    ) -> Self {
+        self.extl_clnt_app_saml_encrypt_type = extl_clnt_app_saml_encrypt_type;
+        self
+    }
+    /// Sets `ExtlClntAppNameIdFormatType`.
+    #[must_use]
+    pub fn with_extl_clnt_app_name_id_format_type(
+        mut self,
+        extl_clnt_app_name_id_format_type: crate::metadata::externalapps::ExtlClntAppNameIdFormatType,
+    ) -> Self {
+        self.extl_clnt_app_name_id_format_type = extl_clnt_app_name_id_format_type;
+        self
+    }
+    /// Sets `ExtlClntAppSamlSignAlgoType`.
+    #[must_use]
+    pub fn with_extl_clnt_app_saml_sign_algo_type(
+        mut self,
+        extl_clnt_app_saml_sign_algo_type: crate::metadata::externalapps::ExtlClntAppSamlSignAlgoType,
+    ) -> Self {
+        self.extl_clnt_app_saml_sign_algo_type = extl_clnt_app_saml_sign_algo_type;
+        self
+    }
+    /// Sets `ExtlClntAppSamlBindingType`.
+    #[must_use]
+    pub fn with_extl_clnt_app_saml_binding_type(
+        mut self,
+        extl_clnt_app_saml_binding_type: crate::metadata::externalapps::ExtlClntAppSamlBindingType,
+    ) -> Self {
+        self.extl_clnt_app_saml_binding_type = extl_clnt_app_saml_binding_type;
+        self
+    }
+    /// Sets `ExtlClntAppSamlSubjectType`.
+    #[must_use]
+    pub fn with_extl_clnt_app_saml_subject_type(
+        mut self,
+        extl_clnt_app_saml_subject_type: crate::metadata::externalapps::ExtlClntAppSamlSubjectType,
+    ) -> Self {
+        self.extl_clnt_app_saml_subject_type = extl_clnt_app_saml_subject_type;
+        self
+    }
+    /// Sets `ClassificationType`.
+    #[must_use]
+    pub fn with_classification_type(
+        mut self,
+        classification_type: crate::metadata::fieldmappings::ClassificationType,
+    ) -> Self {
+        self.classification_type = classification_type;
+        self
+    }
+    /// Sets `EnforcementType`.
+    #[must_use]
+    pub fn with_enforcement_type(
+        mut self,
+        enforcement_type: crate::common::EnforcementType,
+    ) -> Self {
+        self.enforcement_type = enforcement_type;
+        self
+    }
+    /// Sets `AscAutomaticMode`.
+    #[must_use]
+    pub fn with_asc_automatic_mode(
+        mut self,
+        asc_automatic_mode: crate::metadata::scheduling::AscAutomaticMode,
+    ) -> Self {
+        self.asc_automatic_mode = asc_automatic_mode;
+        self
+    }
+    /// Sets `BgGeoLocationAccuracy`.
+    #[must_use]
+    pub fn with_bg_geo_location_accuracy(
+        mut self,
+        bg_geo_location_accuracy: crate::metadata::scheduling::BgGeoLocationAccuracy,
+    ) -> Self {
+        self.bg_geo_location_accuracy = bg_geo_location_accuracy;
+        self
+    }
+    /// Sets `DestinationTypeForMetadata`.
+    #[must_use]
+    pub fn with_destination_type_for_metadata(
+        mut self,
+        destination_type_for_metadata: crate::metadata::scheduling::DestinationTypeForMetadata,
+    ) -> Self {
+        self.destination_type_for_metadata = destination_type_for_metadata;
+        self
+    }
+    /// Sets `GeoLocationAccuracy`.
+    #[must_use]
+    pub fn with_geo_location_accuracy(
+        mut self,
+        geo_location_accuracy: crate::metadata::scheduling::GeoLocationAccuracy,
+    ) -> Self {
+        self.geo_location_accuracy = geo_location_accuracy;
+        self
+    }
+    /// Sets `TimeIntervalSetupForMetadata`.
+    #[must_use]
+    pub fn with_time_interval_setup_for_metadata(
+        mut self,
+        time_interval_setup_for_metadata: crate::metadata::scheduling::TimeIntervalSetupForMetadata,
+    ) -> Self {
+        self.time_interval_setup_for_metadata = time_interval_setup_for_metadata;
+        self
+    }
+    /// Sets `ApptAssistantRadiusUnit`.
+    #[must_use]
+    pub fn with_appt_assistant_radius_unit(
+        mut self,
+        appt_assistant_radius_unit: crate::settings::org_settings::ApptAssistantRadiusUnit,
+    ) -> Self {
+        self.appt_assistant_radius_unit = appt_assistant_radius_unit;
+        self
+    }
+    /// Sets `MappingType`.
+    #[must_use]
+    pub fn with_mapping_type(mut self, mapping_type: impl Into<String>) -> Self {
+        self.mapping_type = mapping_type.into();
+        self
+    }
+    /// Sets `WorkOrderDurationSource`.
+    #[must_use]
+    pub fn with_work_order_duration_source(
+        mut self,
+        work_order_duration_source: crate::settings::org_settings::WorkOrderDurationSource,
+    ) -> Self {
+        self.work_order_duration_source = work_order_duration_source;
+        self
+    }
+    /// Sets `FieldSrcTrgtRelationshipOwner`.
+    #[must_use]
+    pub fn with_field_src_trgt_relationship_owner(
+        mut self,
+        field_src_trgt_relationship_owner: crate::metadata::fieldmappings::FieldSrcTrgtRelationshipOwner,
+    ) -> Self {
+        self.field_src_trgt_relationship_owner = field_src_trgt_relationship_owner;
+        self
+    }
+    /// Sets `RelationshipCardinality`.
+    #[must_use]
+    pub fn with_relationship_cardinality(
+        mut self,
+        relationship_cardinality: crate::metadata::fieldmappings::RelationshipCardinality,
+    ) -> Self {
+        self.relationship_cardinality = relationship_cardinality;
+        self
+    }
+    /// Sets `FileDownloadBehavior`.
+    #[must_use]
+    pub fn with_file_download_behavior(
+        mut self,
+        file_download_behavior: crate::settings::org_settings::FileDownloadBehavior,
+    ) -> Self {
+        self.file_download_behavior = file_download_behavior;
+        self
+    }
+    /// Sets `FileType`.
+    #[must_use]
+    pub fn with_file_type(mut self, file_type: crate::settings::org_settings::FileType) -> Self {
+        self.file_type = file_type;
+        self
+    }
+    /// Sets `FinancialAppDomain`.
+    #[must_use]
+    pub fn with_financial_app_domain(
+        mut self,
+        financial_app_domain: crate::metadata::financialservices::FinancialAppDomain,
+    ) -> Self {
+        self.financial_app_domain = financial_app_domain;
+        self
+    }
+    /// Sets `FinancialAppPlatformType`.
+    #[must_use]
+    pub fn with_financial_app_platform_type(
+        mut self,
+        financial_app_platform_type: crate::metadata::financialservices::FinancialAppPlatformType,
+    ) -> Self {
+        self.financial_app_platform_type = financial_app_platform_type;
+        self
+    }
+    /// Sets `FinancialAppComponentType`.
+    #[must_use]
+    pub fn with_financial_app_component_type(
+        mut self,
+        financial_app_component_type: crate::metadata::financialservices::FinancialAppComponentType,
+    ) -> Self {
+        self.financial_app_component_type = financial_app_component_type;
+        self
+    }
+    /// Sets `FinancialAppTabLevel`.
+    #[must_use]
+    pub fn with_financial_app_tab_level(
+        mut self,
+        financial_app_tab_level: crate::metadata::financialservices::FinancialAppTabLevel,
+    ) -> Self {
+        self.financial_app_tab_level = financial_app_tab_level;
+        self
+    }
+    /// Sets `FinancialAppTabType`.
+    #[must_use]
+    pub fn with_financial_app_tab_type(
+        mut self,
+        financial_app_tab_type: crate::metadata::financialservices::FinancialAppTabType,
+    ) -> Self {
+        self.financial_app_tab_type = financial_app_tab_type;
+        self
+    }
+    /// Sets `FlexcardType`.
+    #[must_use]
+    pub fn with_flexcard_type(
+        mut self,
+        flexcard_type: crate::metadata::interactionplatformpilot::FlexcardType,
+    ) -> Self {
+        self.flexcard_type = flexcard_type;
+        self
+    }
+    /// Sets `FlexipageEventSourceTypeEnum`.
+    #[must_use]
+    pub fn with_flexipage_event_source_type_enum(
+        mut self,
+        flexipage_event_source_type_enum: crate::metadata::omnistudio::FlexipageEventSourceTypeEnum,
+    ) -> Self {
+        self.flexipage_event_source_type_enum = flexipage_event_source_type_enum;
+        self
+    }
+    /// Sets `FlexipageEventTargetTypeEnum`.
+    #[must_use]
+    pub fn with_flexipage_event_target_type_enum(
+        mut self,
+        flexipage_event_target_type_enum: crate::metadata::omnistudio::FlexipageEventTargetTypeEnum,
+    ) -> Self {
+        self.flexipage_event_target_type_enum = flexipage_event_target_type_enum;
+        self
+    }
+    /// Sets `RegionFlagStatus`.
+    #[must_use]
+    pub fn with_region_flag_status(
+        mut self,
+        region_flag_status: crate::metadata::omnistudio::RegionFlagStatus,
+    ) -> Self {
+        self.region_flag_status = region_flag_status;
+        self
+    }
+    /// Sets `ComponentInstancePropertyTypeEnum`.
+    #[must_use]
+    pub fn with_component_instance_property_type_enum(
+        mut self,
+        component_instance_property_type_enum: crate::metadata::omnistudio::ComponentInstancePropertyTypeEnum,
+    ) -> Self {
+        self.component_instance_property_type_enum = component_instance_property_type_enum;
+        self
+    }
+    /// Sets `FlexiPageRegionMode`.
+    #[must_use]
+    pub fn with_flexi_page_region_mode(
+        mut self,
+        flexi_page_region_mode: crate::metadata::omnistudio::FlexiPageRegionMode,
+    ) -> Self {
+        self.flexi_page_region_mode = flexi_page_region_mode;
+        self
+    }
+    /// Sets `FlexiPageRegionType`.
+    #[must_use]
+    pub fn with_flexi_page_region_type(
+        mut self,
+        flexi_page_region_type: crate::metadata::omnistudio::FlexiPageRegionType,
+    ) -> Self {
+        self.flexi_page_region_type = flexi_page_region_type;
+        self
+    }
+    /// Sets `PlatformActionListContext`.
+    #[must_use]
+    pub fn with_platform_action_list_context(
+        mut self,
+        platform_action_list_context: crate::common::PlatformActionListContext,
+    ) -> Self {
+        self.platform_action_list_context = platform_action_list_context;
+        self
+    }
+    /// Sets `PlatformActionType`.
+    #[must_use]
+    pub fn with_platform_action_type(
+        mut self,
+        platform_action_type: crate::common::PlatformActionType,
+    ) -> Self {
+        self.platform_action_type = platform_action_type;
+        self
+    }
+    /// Sets `FlexiPageType`.
+    #[must_use]
+    pub fn with_flexi_page_type(
+        mut self,
+        flexi_page_type: crate::metadata::omnistudio::FlexiPageType,
+    ) -> Self {
+        self.flexi_page_type = flexi_page_type;
+        self
+    }
+    /// Sets `FlowAccessType`.
+    #[must_use]
+    pub fn with_flow_access_type(
+        mut self,
+        flow_access_type: crate::metadata::flows::FlowAccessType,
+    ) -> Self {
+        self.flow_access_type = flow_access_type;
+        self
+    }
+    /// Sets `FlowComplexValueType`.
+    #[must_use]
+    pub fn with_flow_complex_value_type(
+        mut self,
+        flow_complex_value_type: crate::metadata::flows::FlowComplexValueType,
+    ) -> Self {
+        self.flow_complex_value_type = flow_complex_value_type;
+        self
+    }
+    /// Sets `FlowDataType`.
+    #[must_use]
+    pub fn with_flow_data_type(mut self, flow_data_type: crate::common::FlowDataType) -> Self {
+        self.flow_data_type = flow_data_type;
+        self
+    }
+    /// Sets `FlowInputConfiguratorMode`.
+    #[must_use]
+    pub fn with_flow_input_configurator_mode(
+        mut self,
+        flow_input_configurator_mode: crate::metadata::flows::FlowInputConfiguratorMode,
+    ) -> Self {
+        self.flow_input_configurator_mode = flow_input_configurator_mode;
+        self
+    }
+    /// Sets `InvocableActionType`.
+    #[must_use]
+    pub fn with_invocable_action_type(
+        mut self,
+        invocable_action_type: crate::common::InvocableActionType,
+    ) -> Self {
+        self.invocable_action_type = invocable_action_type;
+        self
+    }
+    /// Sets `FlowTransformValueActionType`.
+    #[must_use]
+    pub fn with_flow_transform_value_action_type(
+        mut self,
+        flow_transform_value_action_type: crate::metadata::flows::FlowTransformValueActionType,
+    ) -> Self {
+        self.flow_transform_value_action_type = flow_transform_value_action_type;
+        self
+    }
+    /// Sets `FlowAssignmentOperator`.
+    #[must_use]
+    pub fn with_flow_assignment_operator(
+        mut self,
+        flow_assignment_operator: crate::metadata::flows::FlowAssignmentOperator,
+    ) -> Self {
+        self.flow_assignment_operator = flow_assignment_operator;
+        self
+    }
+    /// Sets `FlowAttributeType`.
+    #[must_use]
+    pub fn with_flow_attribute_type(
+        mut self,
+        flow_attribute_type: crate::metadata::flows::FlowAttributeType,
+    ) -> Self {
+        self.flow_attribute_type = flow_attribute_type;
+        self
+    }
+    /// Sets `FlowComparisonOperator`.
+    #[must_use]
+    pub fn with_flow_comparison_operator(
+        mut self,
+        flow_comparison_operator: crate::metadata::flows::FlowComparisonOperator,
+    ) -> Self {
+        self.flow_comparison_operator = flow_comparison_operator;
+        self
+    }
+    /// Sets `FlowValueMappingType`.
+    #[must_use]
+    pub fn with_flow_value_mapping_type(
+        mut self,
+        flow_value_mapping_type: crate::metadata::flows::FlowValueMappingType,
+    ) -> Self {
+        self.flow_value_mapping_type = flow_value_mapping_type;
+        self
+    }
+    /// Sets `FlowRecordFilterOperator`.
+    #[must_use]
+    pub fn with_flow_record_filter_operator(
+        mut self,
+        flow_record_filter_operator: crate::metadata::flows::FlowRecordFilterOperator,
+    ) -> Self {
+        self.flow_record_filter_operator = flow_record_filter_operator;
+        self
+    }
+    /// Sets `FlowStageStepAssigneeType`.
+    #[must_use]
+    pub fn with_flow_stage_step_assignee_type(
+        mut self,
+        flow_stage_step_assignee_type: crate::metadata::flows::FlowStageStepAssigneeType,
+    ) -> Self {
+        self.flow_stage_step_assignee_type = flow_stage_step_assignee_type;
+        self
+    }
+    /// Sets `FlowScheduledPathOffsetUnit`.
+    #[must_use]
+    pub fn with_flow_scheduled_path_offset_unit(
+        mut self,
+        flow_scheduled_path_offset_unit: crate::metadata::flows::FlowScheduledPathOffsetUnit,
+    ) -> Self {
+        self.flow_scheduled_path_offset_unit = flow_scheduled_path_offset_unit;
+        self
+    }
+    /// Sets `FlowScheduledPathType`.
+    #[must_use]
+    pub fn with_flow_scheduled_path_type(
+        mut self,
+        flow_scheduled_path_type: crate::metadata::flows::FlowScheduledPathType,
+    ) -> Self {
+        self.flow_scheduled_path_type = flow_scheduled_path_type;
+        self
+    }
+    /// Sets `FlowScheduledPathTimeSource`.
+    #[must_use]
+    pub fn with_flow_scheduled_path_time_source(
+        mut self,
+        flow_scheduled_path_time_source: crate::metadata::flows::FlowScheduledPathTimeSource,
+    ) -> Self {
+        self.flow_scheduled_path_time_source = flow_scheduled_path_time_source;
+        self
+    }
+    /// Sets `FlowScreenFieldType`.
+    #[must_use]
+    pub fn with_flow_screen_field_type(
+        mut self,
+        flow_screen_field_type: crate::metadata::flows::FlowScreenFieldType,
+    ) -> Self {
+        self.flow_screen_field_type = flow_screen_field_type;
+        self
+    }
+    /// Sets `FlowScreenFieldInputsRevisited`.
+    #[must_use]
+    pub fn with_flow_screen_field_inputs_revisited(
+        mut self,
+        flow_screen_field_inputs_revisited: crate::metadata::flows::FlowScreenFieldInputsRevisited,
+    ) -> Self {
+        self.flow_screen_field_inputs_revisited = flow_screen_field_inputs_revisited;
+        self
+    }
+    /// Sets `FlowRegionContainerType`.
+    #[must_use]
+    pub fn with_flow_region_container_type(
+        mut self,
+        flow_region_container_type: crate::metadata::flows::FlowRegionContainerType,
+    ) -> Self {
+        self.flow_region_container_type = flow_region_container_type;
+        self
+    }
+    /// Sets `FlowElementSubtype`.
+    #[must_use]
+    pub fn with_flow_element_subtype(
+        mut self,
+        flow_element_subtype: crate::metadata::flows::FlowElementSubtype,
+    ) -> Self {
+        self.flow_element_subtype = flow_element_subtype;
+        self
+    }
+    /// Sets `FlowWaitInteractionType`.
+    #[must_use]
+    pub fn with_flow_wait_interaction_type(
+        mut self,
+        flow_wait_interaction_type: crate::metadata::flows::FlowWaitInteractionType,
+    ) -> Self {
+        self.flow_wait_interaction_type = flow_wait_interaction_type;
+        self
+    }
+    /// Sets `RecordTriggerType`.
+    #[must_use]
+    pub fn with_record_trigger_type(
+        mut self,
+        record_trigger_type: crate::metadata::flows::RecordTriggerType,
+    ) -> Self {
+        self.record_trigger_type = record_trigger_type;
+        self
+    }
+    /// Sets `FlowCollectionProcessorType`.
+    #[must_use]
+    pub fn with_flow_collection_processor_type(
+        mut self,
+        flow_collection_processor_type: crate::metadata::flows::FlowCollectionProcessorType,
+    ) -> Self {
+        self.flow_collection_processor_type = flow_collection_processor_type;
+        self
+    }
+    /// Sets `FlowExperimentFallbackMode`.
+    #[must_use]
+    pub fn with_flow_experiment_fallback_mode(
+        mut self,
+        flow_experiment_fallback_mode: crate::metadata::flows::FlowExperimentFallbackMode,
+    ) -> Self {
+        self.flow_experiment_fallback_mode = flow_experiment_fallback_mode;
+        self
+    }
+    /// Sets `FlowExperimentType`.
+    #[must_use]
+    pub fn with_flow_experiment_type(mut self, flow_experiment_type: impl Into<String>) -> Self {
+        self.flow_experiment_type = flow_experiment_type.into();
+        self
+    }
+    /// Sets `IterationOrder`.
+    #[must_use]
+    pub fn with_iteration_order(
+        mut self,
+        iteration_order: crate::metadata::flows::IterationOrder,
+    ) -> Self {
+        self.iteration_order = iteration_order;
+        self
+    }
+    /// Sets `FlowNodeGroupType`.
+    #[must_use]
+    pub fn with_flow_node_group_type(
+        mut self,
+        flow_node_group_type: crate::metadata::flows::FlowNodeGroupType,
+    ) -> Self {
+        self.flow_node_group_type = flow_node_group_type;
+        self
+    }
+    /// Sets `FlowEntryType`.
+    #[must_use]
+    pub fn with_flow_entry_type(
+        mut self,
+        flow_entry_type: crate::metadata::flows::FlowEntryType,
+    ) -> Self {
+        self.flow_entry_type = flow_entry_type;
+        self
+    }
+    /// Sets `FlowRunAsUser`.
+    #[must_use]
+    pub fn with_flow_run_as_user(
+        mut self,
+        flow_run_as_user: crate::metadata::flows::FlowRunAsUser,
+    ) -> Self {
+        self.flow_run_as_user = flow_run_as_user;
+        self
+    }
+    /// Sets `FlowReentryMode`.
+    #[must_use]
+    pub fn with_flow_reentry_mode(
+        mut self,
+        flow_reentry_mode: crate::metadata::flows::FlowReentryMode,
+    ) -> Self {
+        self.flow_reentry_mode = flow_reentry_mode;
+        self
+    }
+    /// Sets `FlowStartFrequency`.
+    #[must_use]
+    pub fn with_flow_start_frequency(
+        mut self,
+        flow_start_frequency: crate::metadata::flows::FlowStartFrequency,
+    ) -> Self {
+        self.flow_start_frequency = flow_start_frequency;
+        self
+    }
+    /// Sets `FlowTriggerType`.
+    #[must_use]
+    pub fn with_flow_trigger_type(
+        mut self,
+        flow_trigger_type: crate::metadata::flows::FlowTriggerType,
+    ) -> Self {
+        self.flow_trigger_type = flow_trigger_type;
+        self
+    }
+    /// Sets `FlowTransactionModel`.
+    #[must_use]
+    pub fn with_flow_transaction_model(
+        mut self,
+        flow_transaction_model: crate::metadata::flows::FlowTransactionModel,
+    ) -> Self {
+        self.flow_transaction_model = flow_transaction_model;
+        self
+    }
+    /// Sets `FlowActionCallTimeoutPath`.
+    #[must_use]
+    pub fn with_flow_action_call_timeout_path(
+        mut self,
+        flow_action_call_timeout_path: crate::metadata::flows::FlowActionCallTimeoutPath,
+    ) -> Self {
+        self.flow_action_call_timeout_path = flow_action_call_timeout_path;
+        self
+    }
+    /// Sets `FlowEnvironment`.
+    #[must_use]
+    pub fn with_flow_environment(
+        mut self,
+        flow_environment: crate::metadata::flows::FlowEnvironment,
+    ) -> Self {
+        self.flow_environment = flow_environment;
+        self
+    }
+    /// Sets `FlowRunInMode`.
+    #[must_use]
+    pub fn with_flow_run_in_mode(
+        mut self,
+        flow_run_in_mode: crate::metadata::flows::FlowRunInMode,
+    ) -> Self {
+        self.flow_run_in_mode = flow_run_in_mode;
+        self
+    }
+    /// Sets `FlowVersionStatus`.
+    #[must_use]
+    pub fn with_flow_version_status(
+        mut self,
+        flow_version_status: crate::metadata::flows::FlowVersionStatus,
+    ) -> Self {
+        self.flow_version_status = flow_version_status;
+        self
+    }
+    /// Sets `FlowTestDataSourceType`.
+    #[must_use]
+    pub fn with_flow_test_data_source_type(
+        mut self,
+        flow_test_data_source_type: crate::metadata::flows::FlowTestDataSourceType,
+    ) -> Self {
+        self.flow_test_data_source_type = flow_test_data_source_type;
+        self
+    }
+    /// Sets `FlowTestParameterType`.
+    #[must_use]
+    pub fn with_flow_test_parameter_type(
+        mut self,
+        flow_test_parameter_type: crate::metadata::flows::FlowTestParameterType,
+    ) -> Self {
+        self.flow_test_parameter_type = flow_test_parameter_type;
+        self
+    }
+    /// Sets `FlowTestType`.
+    #[must_use]
+    pub fn with_flow_test_type(
+        mut self,
+        flow_test_type: crate::metadata::flows::FlowTestType,
+    ) -> Self {
+        self.flow_test_type = flow_test_type;
+        self
+    }
+    /// Sets `FlowValueMapDefaultStrategy`.
+    #[must_use]
+    pub fn with_flow_value_map_default_strategy(
+        mut self,
+        flow_value_map_default_strategy: crate::metadata::flows::FlowValueMapDefaultStrategy,
+    ) -> Self {
+        self.flow_value_map_default_strategy = flow_value_map_default_strategy;
+        self
+    }
+    /// Sets `FlowValueMapDataType`.
+    #[must_use]
+    pub fn with_flow_value_map_data_type(
+        mut self,
+        flow_value_map_data_type: crate::metadata::flows::FlowValueMapDataType,
+    ) -> Self {
+        self.flow_value_map_data_type = flow_value_map_data_type;
+        self
+    }
+    /// Sets `FolderAccessTypes`.
+    #[must_use]
+    pub fn with_folder_access_types(
+        mut self,
+        folder_access_types: crate::common::FolderAccessTypes,
+    ) -> Self {
+        self.folder_access_types = folder_access_types;
+        self
+    }
+    /// Sets `FolderShareAccessLevel`.
+    #[must_use]
+    pub fn with_folder_share_access_level(
+        mut self,
+        folder_share_access_level: crate::common::FolderShareAccessLevel,
+    ) -> Self {
+        self.folder_share_access_level = folder_share_access_level;
+        self
+    }
+    /// Sets `FolderSharedToType`.
+    #[must_use]
+    pub fn with_folder_shared_to_type(
+        mut self,
+        folder_shared_to_type: crate::common::FolderSharedToType,
+    ) -> Self {
+        self.folder_shared_to_type = folder_shared_to_type;
+        self
+    }
+    /// Sets `PublicFolderAccess`.
+    #[must_use]
+    pub fn with_public_folder_access(
+        mut self,
+        public_folder_access: crate::common::PublicFolderAccess,
+    ) -> Self {
+        self.public_folder_access = public_folder_access;
+        self
+    }
+    /// Sets `ForecastingDateType`.
+    #[must_use]
+    pub fn with_forecasting_date_type(
+        mut self,
+        forecasting_date_type: crate::settings::org_settings::ForecastingDateType,
+    ) -> Self {
+        self.forecasting_date_type = forecasting_date_type;
+        self
+    }
+    /// Sets `PeriodTypes`.
+    #[must_use]
+    pub fn with_period_types(mut self, period_types: crate::common::PeriodTypes) -> Self {
+        self.period_types = period_types;
+        self
+    }
+    /// Sets `PlannerFunctionInvocableTargetType`.
+    #[must_use]
+    pub fn with_planner_function_invocable_target_type(
+        mut self,
+        planner_function_invocable_target_type: crate::metadata::ai::PlannerFunctionInvocableTargetType,
+    ) -> Self {
+        self.planner_function_invocable_target_type = planner_function_invocable_target_type;
+        self
+    }
+    /// Sets `PlannerAttrMappingType`.
+    #[must_use]
+    pub fn with_planner_attr_mapping_type(
+        mut self,
+        planner_attr_mapping_type: crate::metadata::ai::PlannerAttrMappingType,
+    ) -> Self {
+        self.planner_attr_mapping_type = planner_attr_mapping_type;
+        self
+    }
+    /// Sets `GenOpFeature`.
+    #[must_use]
+    pub fn with_gen_op_feature(
+        mut self,
+        gen_op_feature: crate::metadata::serviceplanner::GenOpFeature,
+    ) -> Self {
+        self.gen_op_feature = gen_op_feature;
+        self
+    }
+    /// Sets `HealthInsExecutionType`.
+    #[must_use]
+    pub fn with_health_ins_execution_type(
+        mut self,
+        health_ins_execution_type: crate::metadata::industries::HealthInsExecutionType,
+    ) -> Self {
+        self.health_ins_execution_type = health_ins_execution_type;
+        self
+    }
+    /// Sets `HealthInsDataSyncDefnStatus`.
+    #[must_use]
+    pub fn with_health_ins_data_sync_defn_status(
+        mut self,
+        health_ins_data_sync_defn_status: crate::metadata::industries::HealthInsDataSyncDefnStatus,
+    ) -> Self {
+        self.health_ins_data_sync_defn_status = health_ins_data_sync_defn_status;
+        self
+    }
+    /// Sets `HealthInsSyncMode`.
+    #[must_use]
+    pub fn with_health_ins_sync_mode(
+        mut self,
+        health_ins_sync_mode: crate::metadata::industries::HealthInsSyncMode,
+    ) -> Self {
+        self.health_ins_sync_mode = health_ins_sync_mode;
+        self
+    }
+    /// Sets `PageComponentType`.
+    #[must_use]
+    pub fn with_page_component_type(
+        mut self,
+        page_component_type: crate::metadata::homepage::PageComponentType,
+    ) -> Self {
+        self.page_component_type = page_component_type;
+        self
+    }
+    /// Sets `PageComponentWidth`.
+    #[must_use]
+    pub fn with_page_component_width(
+        mut self,
+        page_component_width: crate::metadata::homepage::PageComponentWidth,
+    ) -> Self {
+        self.page_component_width = page_component_width;
+        self
+    }
+    /// Sets `IPAddressFeature`.
+    #[must_use]
+    pub fn with_ip_address_feature(
+        mut self,
+        ip_address_feature: crate::metadata::networksecurity::IPAddressFeature,
+    ) -> Self {
+        self.ip_address_feature = ip_address_feature;
+        self
+    }
+    /// Sets `IPAddressUsageScope`.
+    #[must_use]
+    pub fn with_ip_address_usage_scope(
+        mut self,
+        ip_address_usage_scope: crate::metadata::networksecurity::IPAddressUsageScope,
+    ) -> Self {
+        self.ip_address_usage_scope = ip_address_usage_scope;
+        self
+    }
+    /// Sets `IntegrationDataObjectType`.
+    #[must_use]
+    pub fn with_integration_data_object_type(
+        mut self,
+        integration_data_object_type: crate::metadata::einsteinforfinancialservices::IntegrationDataObjectType,
+    ) -> Self {
+        self.integration_data_object_type = integration_data_object_type;
+        self
+    }
+    /// Sets `IntegrationDataProcessorType`.
+    #[must_use]
+    pub fn with_integration_data_processor_type(
+        mut self,
+        integration_data_processor_type: crate::metadata::einsteinforfinancialservices::IntegrationDataProcessorType,
+    ) -> Self {
+        self.integration_data_processor_type = integration_data_processor_type;
+        self
+    }
+    /// Sets `IntegrationDataStatus`.
+    #[must_use]
+    pub fn with_integration_data_status(
+        mut self,
+        integration_data_status: crate::metadata::einsteinforfinancialservices::IntegrationDataStatus,
+    ) -> Self {
+        self.integration_data_status = integration_data_status;
+        self
+    }
+    /// Sets `IdentityVerificationDataSourceType`.
+    #[must_use]
+    pub fn with_identity_verification_data_source_type(
+        mut self,
+        identity_verification_data_source_type: crate::metadata::identity::IdentityVerificationDataSourceType,
+    ) -> Self {
+        self.identity_verification_data_source_type = identity_verification_data_source_type;
+        self
+    }
+    /// Sets `IdentityVerificationProcFldDataSourceType`.
+    #[must_use]
+    pub fn with_identity_verification_proc_fld_data_source_type(
+        mut self,
+        identity_verification_proc_fld_data_source_type: crate::metadata::identity::IdentityVerificationProcFldDataSourceType,
+    ) -> Self {
+        self.identity_verification_proc_fld_data_source_type =
+            identity_verification_proc_fld_data_source_type;
+        self
+    }
+    /// Sets `IdentityVerificationProcFldFieldDataType`.
+    #[must_use]
+    pub fn with_identity_verification_proc_fld_field_data_type(
+        mut self,
+        identity_verification_proc_fld_field_data_type: crate::metadata::identity::IdentityVerificationProcFldFieldDataType,
+    ) -> Self {
+        self.identity_verification_proc_fld_field_data_type =
+            identity_verification_proc_fld_field_data_type;
+        self
+    }
+    /// Sets `IdentityVerificationProcFldFieldType`.
+    #[must_use]
+    pub fn with_identity_verification_proc_fld_field_type(
+        mut self,
+        identity_verification_proc_fld_field_type: crate::metadata::identity::IdentityVerificationProcFldFieldType,
+    ) -> Self {
+        self.identity_verification_proc_fld_field_type = identity_verification_proc_fld_field_type;
+        self
+    }
+    /// Sets `IdentityVerificationSearchType`.
+    #[must_use]
+    pub fn with_identity_verification_search_type(
+        mut self,
+        identity_verification_search_type: crate::metadata::identity::IdentityVerificationSearchType,
+    ) -> Self {
+        self.identity_verification_search_type = identity_verification_search_type;
+        self
+    }
+    /// Sets `IdentityVerificationSearchLayoutType`.
+    #[must_use]
+    pub fn with_identity_verification_search_layout_type(
+        mut self,
+        identity_verification_search_layout_type: crate::metadata::b2cloyaltymanagementplus::IdentityVerificationSearchLayoutType,
+    ) -> Self {
+        self.identity_verification_search_layout_type = identity_verification_search_layout_type;
+        self
+    }
+    /// Sets `IdpConfigurationStatus`.
+    #[must_use]
+    pub fn with_idp_configuration_status(
+        mut self,
+        idp_configuration_status: crate::metadata::datacloud::IdpConfigurationStatus,
+    ) -> Self {
+        self.idp_configuration_status = idp_configuration_status;
+        self
+    }
+    /// Sets `CDPEntityOffCoreSyncStatus`.
+    #[must_use]
+    pub fn with_cdp_entity_off_core_sync_status(
+        mut self,
+        cdp_entity_off_core_sync_status: crate::metadata::datacloud::CDPEntityOffCoreSyncStatus,
+    ) -> Self {
+        self.cdp_entity_off_core_sync_status = cdp_entity_off_core_sync_status;
+        self
+    }
+    /// Sets `RuntimeStatus`.
+    #[must_use]
+    pub fn with_runtime_status(
+        mut self,
+        runtime_status: crate::metadata::datacloud::RuntimeStatus,
+    ) -> Self {
+        self.runtime_status = runtime_status;
+        self
+    }
+    /// Sets `IFrameWhitelistContext`.
+    #[must_use]
+    pub fn with_i_frame_whitelist_context(
+        mut self,
+        i_frame_whitelist_context: crate::settings::org_settings::IFrameWhitelistContext,
+    ) -> Self {
+        self.i_frame_whitelist_context = i_frame_whitelist_context;
+        self
+    }
+    /// Sets `ExternalConnectionType`.
+    #[must_use]
+    pub fn with_external_connection_type(
+        mut self,
+        external_connection_type: crate::metadata::networksecurity::ExternalConnectionType,
+    ) -> Self {
+        self.external_connection_type = external_connection_type;
+        self
+    }
+    /// Sets `InboundConnPropertyName`.
+    #[must_use]
+    pub fn with_inbound_conn_property_name(
+        mut self,
+        inbound_conn_property_name: crate::metadata::networksecurity::InboundConnPropertyName,
+    ) -> Self {
+        self.inbound_conn_property_name = inbound_conn_property_name;
+        self
+    }
+    /// Sets `ExternalConnectionStatus`.
+    #[must_use]
+    pub fn with_external_connection_status(
+        mut self,
+        external_connection_status: crate::metadata::networksecurity::ExternalConnectionStatus,
+    ) -> Self {
+        self.external_connection_status = external_connection_status;
+        self
+    }
+    /// Sets `RecordSourceType`.
+    #[must_use]
+    pub fn with_record_source_type(
+        mut self,
+        record_source_type: crate::metadata::associationengine::RecordSourceType,
+    ) -> Self {
+        self.record_source_type = record_source_type;
+        self
+    }
+    /// Sets `InsPolicyLifecycleProcess`.
+    #[must_use]
+    pub fn with_ins_policy_lifecycle_process(
+        mut self,
+        ins_policy_lifecycle_process: crate::metadata::contextservice::InsPolicyLifecycleProcess,
+    ) -> Self {
+        self.ins_policy_lifecycle_process = ins_policy_lifecycle_process;
+        self
+    }
+    /// Sets `InsRatePlanCmsnConfigCalcType`.
+    #[must_use]
+    pub fn with_ins_rate_plan_cmsn_config_calc_type(
+        mut self,
+        ins_rate_plan_cmsn_config_calc_type: crate::metadata::insurancebrokerage::InsRatePlanCmsnConfigCalcType,
+    ) -> Self {
+        self.ins_rate_plan_cmsn_config_calc_type = ins_rate_plan_cmsn_config_calc_type;
+        self
+    }
+    /// Sets `IntegProcdElementType`.
+    #[must_use]
+    pub fn with_integ_procd_element_type(
+        mut self,
+        integ_procd_element_type: impl Into<String>,
+    ) -> Self {
+        self.integ_procd_element_type = integ_procd_element_type.into();
+        self
+    }
+    /// Sets `IntegrationProcedureType`.
+    #[must_use]
+    pub fn with_integration_procedure_type(
+        mut self,
+        integration_procedure_type: impl Into<String>,
+    ) -> Self {
+        self.integration_procedure_type = integration_procedure_type.into();
+        self
+    }
+    /// Sets `InvocableActionExtAttributeDataType`.
+    #[must_use]
+    pub fn with_invocable_action_ext_attribute_data_type(
+        mut self,
+        invocable_action_ext_attribute_data_type: crate::metadata::invocable::InvocableActionExtAttributeDataType,
+    ) -> Self {
+        self.invocable_action_ext_attribute_data_type = invocable_action_ext_attribute_data_type;
+        self
+    }
+    /// Sets `InvocableActionExtTargetType`.
+    #[must_use]
+    pub fn with_invocable_action_ext_target_type(
+        mut self,
+        invocable_action_ext_target_type: crate::metadata::invocable::InvocableActionExtTargetType,
+    ) -> Self {
+        self.invocable_action_ext_target_type = invocable_action_ext_target_type;
+        self
+    }
+    /// Sets `KnowledgeCaseEditor`.
+    #[must_use]
+    pub fn with_knowledge_case_editor(
+        mut self,
+        knowledge_case_editor: crate::settings::org_settings::KnowledgeCaseEditor,
+    ) -> Self {
+        self.knowledge_case_editor = knowledge_case_editor;
+        self
+    }
+    /// Sets `KnowledgeLanguageLookupValueType`.
+    #[must_use]
+    pub fn with_knowledge_language_lookup_value_type(
+        mut self,
+        knowledge_language_lookup_value_type: crate::settings::org_settings::KnowledgeLanguageLookupValueType,
+    ) -> Self {
+        self.knowledge_language_lookup_value_type = knowledge_language_lookup_value_type;
+        self
+    }
+    /// Sets `FeedLayoutFilterPosition`.
+    #[must_use]
+    pub fn with_feed_layout_filter_position(
+        mut self,
+        feed_layout_filter_position: crate::metadata::layouts::FeedLayoutFilterPosition,
+    ) -> Self {
+        self.feed_layout_filter_position = feed_layout_filter_position;
+        self
+    }
+    /// Sets `FeedLayoutFilterType`.
+    #[must_use]
+    pub fn with_feed_layout_filter_type(
+        mut self,
+        feed_layout_filter_type: crate::metadata::layouts::FeedLayoutFilterType,
+    ) -> Self {
+        self.feed_layout_filter_type = feed_layout_filter_type;
+        self
+    }
+    /// Sets `FeedLayoutComponentType`.
+    #[must_use]
+    pub fn with_feed_layout_component_type(
+        mut self,
+        feed_layout_component_type: crate::metadata::layouts::FeedLayoutComponentType,
+    ) -> Self {
+        self.feed_layout_component_type = feed_layout_component_type;
+        self
+    }
+    /// Sets `LayoutHeader`.
+    #[must_use]
+    pub fn with_layout_header(
+        mut self,
+        layout_header: crate::metadata::layouts::LayoutHeader,
+    ) -> Self {
+        self.layout_header = layout_header;
+        self
+    }
+    /// Sets `UiBehavior`.
+    #[must_use]
+    pub fn with_ui_behavior(mut self, ui_behavior: crate::common::UiBehavior) -> Self {
+        self.ui_behavior = ui_behavior;
+        self
+    }
+    /// Sets `ReportChartComponentSize`.
+    #[must_use]
+    pub fn with_report_chart_component_size(
+        mut self,
+        report_chart_component_size: crate::metadata::layouts::ReportChartComponentSize,
+    ) -> Self {
+        self.report_chart_component_size = report_chart_component_size;
+        self
+    }
+    /// Sets `LayoutSectionStyle`.
+    #[must_use]
+    pub fn with_layout_section_style(
+        mut self,
+        layout_section_style: crate::common::LayoutSectionStyle,
+    ) -> Self {
+        self.layout_section_style = layout_section_style;
+        self
+    }
+    /// Sets `SummaryLayoutStyle`.
+    #[must_use]
+    pub fn with_summary_layout_style(
+        mut self,
+        summary_layout_style: crate::metadata::layouts::SummaryLayoutStyle,
+    ) -> Self {
+        self.summary_layout_style = summary_layout_style;
+        self
+    }
+    /// Sets `VisibleOrRequired`.
+    #[must_use]
+    pub fn with_visible_or_required(
+        mut self,
+        visible_or_required: crate::settings::org_settings::VisibleOrRequired,
+    ) -> Self {
+        self.visible_or_required = visible_or_required;
+        self
+    }
+    /// Sets `LetterheadHorizontalAlignment`.
+    #[must_use]
+    pub fn with_letterhead_horizontal_alignment(
+        mut self,
+        letterhead_horizontal_alignment: crate::metadata::email::LetterheadHorizontalAlignment,
+    ) -> Self {
+        self.letterhead_horizontal_alignment = letterhead_horizontal_alignment;
+        self
+    }
+    /// Sets `LetterheadVerticalAlignment`.
+    #[must_use]
+    pub fn with_letterhead_vertical_alignment(
+        mut self,
+        letterhead_vertical_alignment: crate::metadata::email::LetterheadVerticalAlignment,
+    ) -> Self {
+        self.letterhead_vertical_alignment = letterhead_vertical_alignment;
+        self
+    }
+    /// Sets `LightningBoltCategory`.
+    #[must_use]
+    pub fn with_lightning_bolt_category(
+        mut self,
+        lightning_bolt_category: crate::metadata::lightning::LightningBoltCategory,
+    ) -> Self {
+        self.lightning_bolt_category = lightning_bolt_category;
+        self
+    }
+    /// Sets `LightningDesignSystemVersion`.
+    #[must_use]
+    pub fn with_lightning_design_system_version(
+        mut self,
+        lightning_design_system_version: impl Into<String>,
+    ) -> Self {
+        self.lightning_design_system_version = lightning_design_system_version.into();
+        self
+    }
+    /// Sets `LightningOutAppRuntimeType`.
+    #[must_use]
+    pub fn with_lightning_out_app_runtime_type(
+        mut self,
+        lightning_out_app_runtime_type: crate::metadata::lightning::LightningOutAppRuntimeType,
+    ) -> Self {
+        self.lightning_out_app_runtime_type = lightning_out_app_runtime_type;
+        self
+    }
+    /// Sets `SupervisorAgentStatusFilter`.
+    #[must_use]
+    pub fn with_supervisor_agent_status_filter(
+        mut self,
+        supervisor_agent_status_filter: crate::metadata::liveagent::SupervisorAgentStatusFilter,
+    ) -> Self {
+        self.supervisor_agent_status_filter = supervisor_agent_status_filter;
+        self
+    }
+    /// Sets `LiveChatButtonPresentation`.
+    #[must_use]
+    pub fn with_live_chat_button_presentation(
+        mut self,
+        live_chat_button_presentation: crate::metadata::liveagent::LiveChatButtonPresentation,
+    ) -> Self {
+        self.live_chat_button_presentation = live_chat_button_presentation;
+        self
+    }
+    /// Sets `LiveChatButtonInviteEndPosition`.
+    #[must_use]
+    pub fn with_live_chat_button_invite_end_position(
+        mut self,
+        live_chat_button_invite_end_position: crate::metadata::liveagent::LiveChatButtonInviteEndPosition,
+    ) -> Self {
+        self.live_chat_button_invite_end_position = live_chat_button_invite_end_position;
+        self
+    }
+    /// Sets `LiveChatButtonInviteStartPosition`.
+    #[must_use]
+    pub fn with_live_chat_button_invite_start_position(
+        mut self,
+        live_chat_button_invite_start_position: crate::metadata::liveagent::LiveChatButtonInviteStartPosition,
+    ) -> Self {
+        self.live_chat_button_invite_start_position = live_chat_button_invite_start_position;
+        self
+    }
+    /// Sets `LiveChatButtonRoutingType`.
+    #[must_use]
+    pub fn with_live_chat_button_routing_type(
+        mut self,
+        live_chat_button_routing_type: crate::metadata::liveagent::LiveChatButtonRoutingType,
+    ) -> Self {
+        self.live_chat_button_routing_type = live_chat_button_routing_type;
+        self
+    }
+    /// Sets `LiveChatButtonType`.
+    #[must_use]
+    pub fn with_live_chat_button_type(
+        mut self,
+        live_chat_button_type: crate::metadata::liveagent::LiveChatButtonType,
+    ) -> Self {
+        self.live_chat_button_type = live_chat_button_type;
+        self
+    }
+    /// Sets `SensitiveDataActionType`.
+    #[must_use]
+    pub fn with_sensitive_data_action_type(
+        mut self,
+        sensitive_data_action_type: crate::metadata::servicecloud::SensitiveDataActionType,
+    ) -> Self {
+        self.sensitive_data_action_type = sensitive_data_action_type;
+        self
+    }
+    /// Sets `SensitiveDataRuleProcessing`.
+    #[must_use]
+    pub fn with_sensitive_data_rule_processing(
+        mut self,
+        sensitive_data_rule_processing: crate::metadata::servicecloud::SensitiveDataRuleProcessing,
+    ) -> Self {
+        self.sensitive_data_rule_processing = sensitive_data_rule_processing;
+        self
+    }
+    /// Sets `SensitiveDataRuleVersion`.
+    #[must_use]
+    pub fn with_sensitive_data_rule_version(
+        mut self,
+        sensitive_data_rule_version: crate::metadata::servicecloud::SensitiveDataRuleVersion,
+    ) -> Self {
+        self.sensitive_data_rule_version = sensitive_data_rule_version;
+        self
+    }
+    /// Sets `MLRelationType`.
+    #[must_use]
+    pub fn with_ml_relation_type(
+        mut self,
+        ml_relation_type: crate::metadata::ai::MLRelationType,
+    ) -> Self {
+        self.ml_relation_type = ml_relation_type;
+        self
+    }
+    /// Sets `MLFieldType`.
+    #[must_use]
+    pub fn with_ml_field_type(mut self, ml_field_type: crate::metadata::ai::MLFieldType) -> Self {
+        self.ml_field_type = ml_field_type;
+        self
+    }
+    /// Sets `AIValueType`.
+    #[must_use]
+    pub fn with_ai_value_type(mut self, ai_value_type: crate::metadata::ai::AIValueType) -> Self {
+        self.ai_value_type = ai_value_type;
+        self
+    }
+    /// Sets `AIFilterUnit`.
+    #[must_use]
+    pub fn with_ai_filter_unit(
+        mut self,
+        ai_filter_unit: crate::metadata::ai::AIFilterUnit,
+    ) -> Self {
+        self.ai_filter_unit = ai_filter_unit;
+        self
+    }
+    /// Sets `AIFilterOperation`.
+    #[must_use]
+    pub fn with_ai_filter_operation(
+        mut self,
+        ai_filter_operation: crate::metadata::ai::AIFilterOperation,
+    ) -> Self {
+        self.ai_filter_operation = ai_filter_operation;
+        self
+    }
+    /// Sets `MLDataDefinitionType`.
+    #[must_use]
+    pub fn with_ml_data_definition_type(
+        mut self,
+        ml_data_definition_type: crate::metadata::ai::MLDataDefinitionType,
+    ) -> Self {
+        self.ml_data_definition_type = ml_data_definition_type;
+        self
+    }
+    /// Sets `MLPredictionDefinitionStatus`.
+    #[must_use]
+    pub fn with_ml_prediction_definition_status(
+        mut self,
+        ml_prediction_definition_status: crate::metadata::ai::MLPredictionDefinitionStatus,
+    ) -> Self {
+        self.ml_prediction_definition_status = ml_prediction_definition_status;
+        self
+    }
+    /// Sets `AIPredictionType`.
+    #[must_use]
+    pub fn with_ai_prediction_type(
+        mut self,
+        ai_prediction_type: crate::metadata::ai::AIPredictionType,
+    ) -> Self {
+        self.ai_prediction_type = ai_prediction_type;
+        self
+    }
+    /// Sets `MLRecommendationDefinitionStatus`.
+    #[must_use]
+    pub fn with_ml_recommendation_definition_status(
+        mut self,
+        ml_recommendation_definition_status: crate::metadata::ai::MLRecommendationDefinitionStatus,
+    ) -> Self {
+        self.ml_recommendation_definition_status = ml_recommendation_definition_status;
+        self
+    }
+    /// Sets `MCNodeType`.
+    #[must_use]
+    pub fn with_mc_node_type(
+        mut self,
+        mc_node_type: crate::metadata::managedcontent::MCNodeType,
+    ) -> Self {
+        self.mc_node_type = mc_node_type;
+        self
+    }
+    /// Sets `EventSubscriptionReplayPreset`.
+    #[must_use]
+    pub fn with_event_subscription_replay_preset(
+        mut self,
+        event_subscription_replay_preset: crate::metadata::managedcontent::EventSubscriptionReplayPreset,
+    ) -> Self {
+        self.event_subscription_replay_preset = event_subscription_replay_preset;
+        self
+    }
+    /// Sets `EventSubscriptionAdminState`.
+    #[must_use]
+    pub fn with_event_subscription_admin_state(
+        mut self,
+        event_subscription_admin_state: crate::metadata::managedcontent::EventSubscriptionAdminState,
+    ) -> Self {
+        self.event_subscription_admin_state = event_subscription_admin_state;
+        self
+    }
+    /// Sets `MarketSegmentType`.
+    #[must_use]
+    pub fn with_market_segment_type(
+        mut self,
+        market_segment_type: crate::metadata::marketing::MarketSegmentType,
+    ) -> Self {
+        self.market_segment_type = market_segment_type;
+        self
+    }
+    /// Sets `MktHierarchyGroupUsageType`.
+    #[must_use]
+    pub fn with_mkt_hierarchy_group_usage_type(
+        mut self,
+        mkt_hierarchy_group_usage_type: crate::metadata::marketing::MktHierarchyGroupUsageType,
+    ) -> Self {
+        self.mkt_hierarchy_group_usage_type = mkt_hierarchy_group_usage_type;
+        self
+    }
+    /// Sets `BlankValueBehavior`.
+    #[must_use]
+    pub fn with_blank_value_behavior(
+        mut self,
+        blank_value_behavior: crate::metadata::automation::BlankValueBehavior,
+    ) -> Self {
+        self.blank_value_behavior = blank_value_behavior;
+        self
+    }
+    /// Sets `MatchingMethod`.
+    #[must_use]
+    pub fn with_matching_method(
+        mut self,
+        matching_method: crate::metadata::automation::MatchingMethod,
+    ) -> Self {
+        self.matching_method = matching_method;
+        self
+    }
+    /// Sets `MatchingRuleStatus`.
+    #[must_use]
+    pub fn with_matching_rule_status(
+        mut self,
+        matching_rule_status: crate::metadata::automation::MatchingRuleStatus,
+    ) -> Self {
+        self.matching_rule_status = matching_rule_status;
+        self
+    }
+    /// Sets `ApiSource`.
+    #[must_use]
+    pub fn with_api_source(mut self, api_source: crate::metadata::ai::ApiSource) -> Self {
+        self.api_source = api_source;
+        self
+    }
+    /// Sets `MeetingPlaybookStageTextType`.
+    #[must_use]
+    pub fn with_meeting_playbook_stage_text_type(
+        mut self,
+        meeting_playbook_stage_text_type: crate::metadata::einsteinforfinancialservices::MeetingPlaybookStageTextType,
+    ) -> Self {
+        self.meeting_playbook_stage_text_type = meeting_playbook_stage_text_type;
+        self
+    }
+    /// Sets `MeetingPlaybookStageType`.
+    #[must_use]
+    pub fn with_meeting_playbook_stage_type(
+        mut self,
+        meeting_playbook_stage_type: crate::metadata::einsteinforfinancialservices::MeetingPlaybookStageType,
+    ) -> Self {
+        self.meeting_playbook_stage_type = meeting_playbook_stage_type;
+        self
+    }
+    /// Sets `AutoResponseContentType`.
+    #[must_use]
+    pub fn with_auto_response_content_type(
+        mut self,
+        auto_response_content_type: crate::metadata::messaging::AutoResponseContentType,
+    ) -> Self {
+        self.auto_response_content_type = auto_response_content_type;
+        self
+    }
+    /// Sets `MessagingAutoResponseType`.
+    #[must_use]
+    pub fn with_messaging_auto_response_type(
+        mut self,
+        messaging_auto_response_type: crate::metadata::messaging::MessagingAutoResponseType,
+    ) -> Self {
+        self.messaging_auto_response_type = messaging_auto_response_type;
+        self
+    }
+    /// Sets `MessagingChannelConsentType`.
+    #[must_use]
+    pub fn with_messaging_channel_consent_type(
+        mut self,
+        messaging_channel_consent_type: crate::metadata::messaging::MessagingChannelConsentType,
+    ) -> Self {
+        self.messaging_channel_consent_type = messaging_channel_consent_type;
+        self
+    }
+    /// Sets `MessagingChannelUsageDeploymentType`.
+    #[must_use]
+    pub fn with_messaging_channel_usage_deployment_type(
+        mut self,
+        messaging_channel_usage_deployment_type: crate::metadata::messaging::MessagingChannelUsageDeploymentType,
+    ) -> Self {
+        self.messaging_channel_usage_deployment_type = messaging_channel_usage_deployment_type;
+        self
+    }
+    /// Sets `EmbeddedServiceAuthModeType`.
+    #[must_use]
+    pub fn with_embedded_service_auth_mode_type(
+        mut self,
+        embedded_service_auth_mode_type: impl Into<String>,
+    ) -> Self {
+        self.embedded_service_auth_mode_type = embedded_service_auth_mode_type.into();
+        self
+    }
+    /// Sets `MessagingAuthorizationType`.
+    #[must_use]
+    pub fn with_messaging_authorization_type(
+        mut self,
+        messaging_authorization_type: crate::metadata::messaging::MessagingAuthorizationType,
+    ) -> Self {
+        self.messaging_authorization_type = messaging_authorization_type;
+        self
+    }
+    /// Sets `EmbeddedMsgQueueLimitType`.
+    #[must_use]
+    pub fn with_embedded_msg_queue_limit_type(
+        mut self,
+        embedded_msg_queue_limit_type: impl Into<String>,
+    ) -> Self {
+        self.embedded_msg_queue_limit_type = embedded_msg_queue_limit_type.into();
+        self
+    }
+    /// Sets `EndUserIdleAction`.
+    #[must_use]
+    pub fn with_end_user_idle_action(
+        mut self,
+        end_user_idle_action: crate::metadata::messaging::EndUserIdleAction,
+    ) -> Self {
+        self.end_user_idle_action = end_user_idle_action;
+        self
+    }
+    /// Sets `MessagingChannelType`.
+    #[must_use]
+    pub fn with_messaging_channel_type(
+        mut self,
+        messaging_channel_type: crate::metadata::messaging::MessagingChannelType,
+    ) -> Self {
+        self.messaging_channel_type = messaging_channel_type;
+        self
+    }
+    /// Sets `MessagingKeywordType`.
+    #[must_use]
+    pub fn with_messaging_keyword_type(
+        mut self,
+        messaging_keyword_type: crate::metadata::messaging::MessagingKeywordType,
+    ) -> Self {
+        self.messaging_keyword_type = messaging_keyword_type;
+        self
+    }
+    /// Sets `MessagingSessionHandlerType`.
+    #[must_use]
+    pub fn with_messaging_session_handler_type(
+        mut self,
+        messaging_session_handler_type: crate::metadata::messaging::MessagingSessionHandlerType,
+    ) -> Self {
+        self.messaging_session_handler_type = messaging_session_handler_type;
+        self
+    }
+    /// Sets `MessagingChannelStandardParameterType`.
+    #[must_use]
+    pub fn with_messaging_channel_standard_parameter_type(
+        mut self,
+        messaging_channel_standard_parameter_type: crate::metadata::messaging::MessagingChannelStandardParameterType,
+    ) -> Self {
+        self.messaging_channel_standard_parameter_type = messaging_channel_standard_parameter_type;
+        self
+    }
+    /// Sets `MilestoneTypeRecurrenceType`.
+    #[must_use]
+    pub fn with_milestone_type_recurrence_type(
+        mut self,
+        milestone_type_recurrence_type: crate::metadata::servicecloud::MilestoneTypeRecurrenceType,
+    ) -> Self {
+        self.milestone_type_recurrence_type = milestone_type_recurrence_type;
+        self
+    }
+    /// Sets `MktDataConnectionAccessType`.
+    #[must_use]
+    pub fn with_mkt_data_connection_access_type(
+        mut self,
+        mkt_data_connection_access_type: crate::metadata::marketing::MktDataConnectionAccessType,
+    ) -> Self {
+        self.mkt_data_connection_access_type = mkt_data_connection_access_type;
+        self
+    }
+    /// Sets `MktDataConnectionMethod`.
+    #[must_use]
+    pub fn with_mkt_data_connection_method(
+        mut self,
+        mkt_data_connection_method: crate::metadata::marketing::MktDataConnectionMethod,
+    ) -> Self {
+        self.mkt_data_connection_method = mkt_data_connection_method;
+        self
+    }
+    /// Sets `MktDataConnectionStatus`.
+    #[must_use]
+    pub fn with_mkt_data_connection_status(
+        mut self,
+        mkt_data_connection_status: crate::metadata::marketing::MktDataConnectionStatus,
+    ) -> Self {
+        self.mkt_data_connection_status = mkt_data_connection_status;
+        self
+    }
+    /// Sets `MlModelDeployStatus`.
+    #[must_use]
+    pub fn with_ml_model_deploy_status(
+        mut self,
+        ml_model_deploy_status: crate::metadata::ai::MlModelDeployStatus,
+    ) -> Self {
+        self.ml_model_deploy_status = ml_model_deploy_status;
+        self
+    }
+    /// Sets `MlModelEndpointType`.
+    #[must_use]
+    pub fn with_ml_model_endpoint_type(
+        mut self,
+        ml_model_endpoint_type: crate::metadata::ai::MlModelEndpointType,
+    ) -> Self {
+        self.ml_model_endpoint_type = ml_model_endpoint_type;
+        self
+    }
+    /// Sets `MlModelConnectorType`.
+    #[must_use]
+    pub fn with_ml_model_connector_type(
+        mut self,
+        ml_model_connector_type: crate::metadata::ai::MlModelConnectorType,
+    ) -> Self {
+        self.ml_model_connector_type = ml_model_connector_type;
+        self
+    }
+    /// Sets `MlInferenceFormat`.
+    #[must_use]
+    pub fn with_ml_inference_format(
+        mut self,
+        ml_inference_format: crate::metadata::ai::MlInferenceFormat,
+    ) -> Self {
+        self.ml_inference_format = ml_inference_format;
+        self
+    }
+    /// Sets `ModerationRuleAction`.
+    #[must_use]
+    pub fn with_moderation_rule_action(
+        mut self,
+        moderation_rule_action: crate::metadata::communities::ModerationRuleAction,
+    ) -> Self {
+        self.moderation_rule_action = moderation_rule_action;
+        self
+    }
+    /// Sets `RateLimitTimePeriod`.
+    #[must_use]
+    pub fn with_rate_limit_time_period(
+        mut self,
+        rate_limit_time_period: crate::metadata::communities::RateLimitTimePeriod,
+    ) -> Self {
+        self.rate_limit_time_period = rate_limit_time_period;
+        self
+    }
+    /// Sets `ModerationRuleType`.
+    #[must_use]
+    pub fn with_moderation_rule_type(
+        mut self,
+        moderation_rule_type: crate::metadata::communities::ModerationRuleType,
+    ) -> Self {
+        self.moderation_rule_type = moderation_rule_type;
+        self
+    }
+    /// Sets `OrgDomainShard`.
+    #[must_use]
+    pub fn with_org_domain_shard(
+        mut self,
+        org_domain_shard: crate::settings::org_settings::OrgDomainShard,
+    ) -> Self {
+        self.org_domain_shard = org_domain_shard;
+        self
+    }
+    /// Sets `EdgeRoutingOption`.
+    #[must_use]
+    pub fn with_edge_routing_option(
+        mut self,
+        edge_routing_option: crate::settings::org_settings::EdgeRoutingOption,
+    ) -> Self {
+        self.edge_routing_option = edge_routing_option;
+        self
+    }
+    /// Sets `OrgDomainRedirectOption`.
+    #[must_use]
+    pub fn with_org_domain_redirect_option(
+        mut self,
+        org_domain_redirect_option: crate::settings::org_settings::OrgDomainRedirectOption,
+    ) -> Self {
+        self.org_domain_redirect_option = org_domain_redirect_option;
+        self
+    }
+    /// Sets `OrgDomainProdSuffix`.
+    #[must_use]
+    pub fn with_org_domain_prod_suffix(
+        mut self,
+        org_domain_prod_suffix: crate::settings::org_settings::OrgDomainProdSuffix,
+    ) -> Self {
+        self.org_domain_prod_suffix = org_domain_prod_suffix;
+        self
+    }
+    /// Sets `CalloutStatus`.
+    #[must_use]
+    pub fn with_callout_status(
+        mut self,
+        callout_status: crate::metadata::integration::CalloutStatus,
+    ) -> Self {
+        self.callout_status = callout_status;
+        self
+    }
+    /// Sets `NamedCredentialParamType`.
+    #[must_use]
+    pub fn with_named_credential_param_type(
+        mut self,
+        named_credential_param_type: crate::metadata::integration::NamedCredentialParamType,
+    ) -> Self {
+        self.named_credential_param_type = named_credential_param_type;
+        self
+    }
+    /// Sets `NamedCredentialType`.
+    #[must_use]
+    pub fn with_named_credential_type(
+        mut self,
+        named_credential_type: crate::metadata::integration::NamedCredentialType,
+    ) -> Self {
+        self.named_credential_type = named_credential_type;
+        self
+    }
+    /// Sets `NetworkPageOverrideSetting`.
+    #[must_use]
+    pub fn with_network_page_override_setting(
+        mut self,
+        network_page_override_setting: crate::metadata::communities::NetworkPageOverrideSetting,
+    ) -> Self {
+        self.network_page_override_setting = network_page_override_setting;
+        self
+    }
+    /// Sets `AudienceCriteriaType`.
+    #[must_use]
+    pub fn with_audience_criteria_type(
+        mut self,
+        audience_criteria_type: crate::metadata::communities::AudienceCriteriaType,
+    ) -> Self {
+        self.audience_criteria_type = audience_criteria_type;
+        self
+    }
+    /// Sets `RecommendationChannel`.
+    #[must_use]
+    pub fn with_recommendation_channel(
+        mut self,
+        recommendation_channel: crate::metadata::communities::RecommendationChannel,
+    ) -> Self {
+        self.recommendation_channel = recommendation_channel;
+        self
+    }
+    /// Sets `SitesArchiveStatus`.
+    #[must_use]
+    pub fn with_sites_archive_status(
+        mut self,
+        sites_archive_status: crate::metadata::communities::SitesArchiveStatus,
+    ) -> Self {
+        self.sites_archive_status = sites_archive_status;
+        self
+    }
+    /// Sets `NetworkStatus`.
+    #[must_use]
+    pub fn with_network_status(
+        mut self,
+        network_status: crate::metadata::communities::NetworkStatus,
+    ) -> Self {
+        self.network_status = network_status;
+        self
+    }
+    /// Sets `ConnectedAppType`.
+    #[must_use]
+    pub fn with_connected_app_type(
+        mut self,
+        connected_app_type: crate::metadata::platformevents::ConnectedAppType,
+    ) -> Self {
+        self.connected_app_type = connected_app_type;
+        self
+    }
+    /// Sets `OmniAutoLoginOption`.
+    #[must_use]
+    pub fn with_omni_auto_login_option(
+        mut self,
+        omni_auto_login_option: crate::settings::org_settings::OmniAutoLoginOption,
+    ) -> Self {
+        self.omni_auto_login_option = omni_auto_login_option;
+        self
+    }
+    /// Sets `OmniDataTransformInputType`.
+    #[must_use]
+    pub fn with_omni_data_transform_input_type(
+        mut self,
+        omni_data_transform_input_type: crate::metadata::omnistudioorgperm::OmniDataTransformInputType,
+    ) -> Self {
+        self.omni_data_transform_input_type = omni_data_transform_input_type;
+        self
+    }
+    /// Sets `ODTItemFilterDataType`.
+    #[must_use]
+    pub fn with_odt_item_filter_data_type(
+        mut self,
+        odt_item_filter_data_type: crate::metadata::omnistudioorgperm::ODTItemFilterDataType,
+    ) -> Self {
+        self.odt_item_filter_data_type = odt_item_filter_data_type;
+        self
+    }
+    /// Sets `OmniAnalyticsComponentType`.
+    #[must_use]
+    pub fn with_omni_analytics_component_type(
+        mut self,
+        omni_analytics_component_type: crate::metadata::omnistudio::OmniAnalyticsComponentType,
+    ) -> Self {
+        self.omni_analytics_component_type = omni_analytics_component_type;
+        self
+    }
+    /// Sets `ExternalTrackingVendor`.
+    #[must_use]
+    pub fn with_external_tracking_vendor(
+        mut self,
+        external_tracking_vendor: crate::metadata::admissionsconnectuser::ExternalTrackingVendor,
+    ) -> Self {
+        self.external_tracking_vendor = external_tracking_vendor;
+        self
+    }
+    /// Sets `OmniProcessType`.
+    #[must_use]
+    pub fn with_omni_process_type(
+        mut self,
+        omni_process_type: crate::metadata::omnistudioorgperm::OmniProcessType,
+    ) -> Self {
+        self.omni_process_type = omni_process_type;
+        self
+    }
+    /// Sets `OmniSupervisorActionName`.
+    #[must_use]
+    pub fn with_omni_supervisor_action_name(
+        mut self,
+        omni_supervisor_action_name: crate::metadata::eanduagentforce::OmniSupervisorActionName,
+    ) -> Self {
+        self.omni_supervisor_action_name = omni_supervisor_action_name;
+        self
+    }
+    /// Sets `OmniSupervisorActionTab`.
+    #[must_use]
+    pub fn with_omni_supervisor_action_tab(
+        mut self,
+        omni_supervisor_action_tab: crate::metadata::eanduagentforce::OmniSupervisorActionTab,
+    ) -> Self {
+        self.omni_supervisor_action_tab = omni_supervisor_action_tab;
+        self
+    }
+    /// Sets `OmniSupervisorTabType`.
+    #[must_use]
+    pub fn with_omni_supervisor_tab_type(
+        mut self,
+        omni_supervisor_tab_type: crate::metadata::eanduagentforce::OmniSupervisorTabType,
+    ) -> Self {
+        self.omni_supervisor_tab_type = omni_supervisor_tab_type;
+        self
+    }
+    /// Sets `OmniSuperSkillVisibilityType`.
+    #[must_use]
+    pub fn with_omni_super_skill_visibility_type(
+        mut self,
+        omni_super_skill_visibility_type: crate::metadata::eanduagentforce::OmniSuperSkillVisibilityType,
+    ) -> Self {
+        self.omni_super_skill_visibility_type = omni_super_skill_visibility_type;
+        self
+    }
+    /// Sets `OmniTrackingGroupType`.
+    #[must_use]
+    pub fn with_omni_tracking_group_type(
+        mut self,
+        omni_tracking_group_type: crate::metadata::admissionsconnectuser::OmniTrackingGroupType,
+    ) -> Self {
+        self.omni_tracking_group_type = omni_tracking_group_type;
+        self
+    }
+    /// Sets `OmniUiCardType`.
+    #[must_use]
+    pub fn with_omni_ui_card_type(
+        mut self,
+        omni_ui_card_type: crate::metadata::omnistudioorgperm::OmniUiCardType,
+    ) -> Self {
+        self.omni_ui_card_type = omni_ui_card_type;
+        self
+    }
+    /// Sets `OmniscriptElementType`.
+    #[must_use]
+    pub fn with_omniscript_element_type(
+        mut self,
+        omniscript_element_type: crate::metadata::financialservicesuser::OmniscriptElementType,
+    ) -> Self {
+        self.omniscript_element_type = omniscript_element_type;
+        self
+    }
+    /// Sets `OmniscriptUsageType`.
+    #[must_use]
+    pub fn with_omniscript_usage_type(
+        mut self,
+        omniscript_usage_type: crate::metadata::financialservicesuser::OmniscriptUsageType,
+    ) -> Self {
+        self.omniscript_usage_type = omniscript_usage_type;
+        self
+    }
+    /// Sets `PlanUsageType`.
+    #[must_use]
+    pub fn with_plan_usage_type(
+        mut self,
+        plan_usage_type: crate::metadata::billingadvanced::PlanUsageType,
+    ) -> Self {
+        self.plan_usage_type = plan_usage_type;
+        self
+    }
+    /// Sets `OutboundConnPropertyName`.
+    #[must_use]
+    pub fn with_outbound_conn_property_name(
+        mut self,
+        outbound_conn_property_name: crate::metadata::networksecurity::OutboundConnPropertyName,
+    ) -> Self {
+        self.outbound_conn_property_name = outbound_conn_property_name;
+        self
+    }
+    /// Sets `APIAccessLevel`.
+    #[must_use]
+    pub fn with_api_access_level(
+        mut self,
+        api_access_level: crate::packaging::packages::APIAccessLevel,
+    ) -> Self {
+        self.api_access_level = api_access_level;
+        self
+    }
+    /// Sets `ParticipantRoleAccessLevel`.
+    #[must_use]
+    pub fn with_participant_role_access_level(
+        mut self,
+        participant_role_access_level: crate::metadata::actionableeventorchestration::ParticipantRoleAccessLevel,
+    ) -> Self {
+        self.participant_role_access_level = participant_role_access_level;
+        self
+    }
+    /// Sets `GatewayType`.
+    #[must_use]
+    pub fn with_gateway_type(
+        mut self,
+        gateway_type: crate::metadata::commerce::GatewayType,
+    ) -> Self {
+        self.gateway_type = gateway_type;
+        self
+    }
+    /// Sets `IdempotencySupportStatus`.
+    #[must_use]
+    pub fn with_idempotency_support_status(
+        mut self,
+        idempotency_support_status: crate::metadata::commerce::IdempotencySupportStatus,
+    ) -> Self {
+        self.idempotency_support_status = idempotency_support_status;
+        self
+    }
+    /// Sets `PermissionSetTabVisibility`.
+    #[must_use]
+    pub fn with_permission_set_tab_visibility(
+        mut self,
+        permission_set_tab_visibility: crate::metadata::permissions::PermissionSetTabVisibility,
+    ) -> Self {
+        self.permission_set_tab_visibility = permission_set_tab_visibility;
+        self
+    }
+    /// Sets `PsldComponentAccess`.
+    #[must_use]
+    pub fn with_psld_component_access(
+        mut self,
+        psld_component_access: crate::metadata::permissions::PsldComponentAccess,
+    ) -> Self {
+        self.psld_component_access = psld_component_access;
+        self
+    }
+    /// Sets `PlatformCacheType`.
+    #[must_use]
+    pub fn with_platform_cache_type(
+        mut self,
+        platform_cache_type: crate::metadata::platformevents::PlatformCacheType,
+    ) -> Self {
+        self.platform_cache_type = platform_cache_type;
+        self
+    }
+    /// Sets `PlatformEventChannelType`.
+    #[must_use]
+    pub fn with_platform_event_channel_type(
+        mut self,
+        platform_event_channel_type: crate::metadata::integration::PlatformEventChannelType,
+    ) -> Self {
+        self.platform_event_channel_type = platform_event_channel_type;
+        self
+    }
+    /// Sets `PlatformEventChannelEventType`.
+    #[must_use]
+    pub fn with_platform_event_channel_event_type(
+        mut self,
+        platform_event_channel_event_type: crate::metadata::integration::PlatformEventChannelEventType,
+    ) -> Self {
+        self.platform_event_channel_event_type = platform_event_channel_event_type;
+        self
+    }
+    /// Sets `PlatformEventsMigrationStatus`.
+    #[must_use]
+    pub fn with_platform_events_migration_status(
+        mut self,
+        platform_events_migration_status: crate::metadata::platformevents::PlatformEventsMigrationStatus,
+    ) -> Self {
+        self.platform_events_migration_status = platform_events_migration_status;
+        self
+    }
+    /// Sets `Category`.
+    #[must_use]
+    pub fn with_category(mut self, category: crate::metadata::enforceomatic::Category) -> Self {
+        self.category = category;
+        self
+    }
+    /// Sets `Effect`.
+    #[must_use]
+    pub fn with_effect(mut self, effect: crate::metadata::enforceomatic::Effect) -> Self {
+        self.effect = effect;
+        self
+    }
+    /// Sets `PrincipalAuthenticationLevel`.
+    #[must_use]
+    pub fn with_principal_authentication_level(
+        mut self,
+        principal_authentication_level: crate::metadata::enforceomatic::PrincipalAuthenticationLevel,
+    ) -> Self {
+        self.principal_authentication_level = principal_authentication_level;
+        self
+    }
+    /// Sets `RulePrincipalScopeType`.
+    #[must_use]
+    pub fn with_rule_principal_scope_type(
+        mut self,
+        rule_principal_scope_type: crate::metadata::enforceomatic::RulePrincipalScopeType,
+    ) -> Self {
+        self.rule_principal_scope_type = rule_principal_scope_type;
+        self
+    }
+    /// Sets `RuleResourceScopeType`.
+    #[must_use]
+    pub fn with_rule_resource_scope_type(
+        mut self,
+        rule_resource_scope_type: crate::metadata::enforceomatic::RuleResourceScopeType,
+    ) -> Self {
+        self.rule_resource_scope_type = rule_resource_scope_type;
+        self
+    }
+    /// Sets `ResourceTransform`.
+    #[must_use]
+    pub fn with_resource_transform(
+        mut self,
+        resource_transform: crate::metadata::enforceomatic::ResourceTransform,
+    ) -> Self {
+        self.resource_transform = resource_transform;
+        self
+    }
+    /// Sets `RuleConsumer`.
+    #[must_use]
+    pub fn with_rule_consumer(
+        mut self,
+        rule_consumer: crate::metadata::enforceomatic::RuleConsumer,
+    ) -> Self {
+        self.rule_consumer = rule_consumer;
+        self
+    }
+    /// Sets `PortalRoles`.
+    #[must_use]
+    pub fn with_portal_roles(
+        mut self,
+        portal_roles: crate::metadata::portals::PortalRoles,
+    ) -> Self {
+        self.portal_roles = portal_roles;
+        self
+    }
+    /// Sets `PortalType`.
+    #[must_use]
+    pub fn with_portal_type(mut self, portal_type: crate::metadata::portals::PortalType) -> Self {
+        self.portal_type = portal_type;
+        self
+    }
+    /// Sets `ConditionLogic`.
+    #[must_use]
+    pub fn with_condition_logic(
+        mut self,
+        condition_logic: crate::metadata::cpq::ConditionLogic,
+    ) -> Self {
+        self.condition_logic = condition_logic;
+        self
+    }
+    /// Sets `InputValueType`.
+    #[must_use]
+    pub fn with_input_value_type(
+        mut self,
+        input_value_type: crate::metadata::cpq::InputValueType,
+    ) -> Self {
+        self.input_value_type = input_value_type;
+        self
+    }
+    /// Sets `TypeOfAction`.
+    #[must_use]
+    pub fn with_type_of_action(
+        mut self,
+        type_of_action: crate::metadata::cpq::TypeOfAction,
+    ) -> Self {
+        self.type_of_action = type_of_action;
+        self
+    }
+    /// Sets `AccumulateResultCondInputType`.
+    #[must_use]
+    pub fn with_accumulate_result_cond_input_type(
+        mut self,
+        accumulate_result_cond_input_type: crate::metadata::cpq::AccumulateResultCondInputType,
+    ) -> Self {
+        self.accumulate_result_cond_input_type = accumulate_result_cond_input_type;
+        self
+    }
+    /// Sets `AccumulateResultOperator`.
+    #[must_use]
+    pub fn with_accumulate_result_operator(
+        mut self,
+        accumulate_result_operator: crate::metadata::cpq::AccumulateResultOperator,
+    ) -> Self {
+        self.accumulate_result_operator = accumulate_result_operator;
+        self
+    }
+    /// Sets `ConditionAggregationFunction`.
+    #[must_use]
+    pub fn with_condition_aggregation_function(
+        mut self,
+        condition_aggregation_function: crate::metadata::cpq::ConditionAggregationFunction,
+    ) -> Self {
+        self.condition_aggregation_function = condition_aggregation_function;
+        self
+    }
+    /// Sets `TargetEntityMatchType`.
+    #[must_use]
+    pub fn with_target_entity_match_type(
+        mut self,
+        target_entity_match_type: crate::metadata::cpq::TargetEntityMatchType,
+    ) -> Self {
+        self.target_entity_match_type = target_entity_match_type;
+        self
+    }
+    /// Sets `ConditionFilterInputValueType`.
+    #[must_use]
+    pub fn with_condition_filter_input_value_type(
+        mut self,
+        condition_filter_input_value_type: crate::metadata::cpq::ConditionFilterInputValueType,
+    ) -> Self {
+        self.condition_filter_input_value_type = condition_filter_input_value_type;
+        self
+    }
+    /// Sets `ConditionFilterOperator`.
+    #[must_use]
+    pub fn with_condition_filter_operator(
+        mut self,
+        condition_filter_operator: crate::metadata::cpq::ConditionFilterOperator,
+    ) -> Self {
+        self.condition_filter_operator = condition_filter_operator;
+        self
+    }
+    /// Sets `ConditionType`.
+    #[must_use]
+    pub fn with_condition_type(
+        mut self,
+        condition_type: crate::metadata::cpq::ConditionType,
+    ) -> Self {
+        self.condition_type = condition_type;
+        self
+    }
+    /// Sets `ExecutionStageOfPriceRule`.
+    #[must_use]
+    pub fn with_execution_stage_of_price_rule(
+        mut self,
+        execution_stage_of_price_rule: impl Into<String>,
+    ) -> Self {
+        self.execution_stage_of_price_rule = execution_stage_of_price_rule.into();
+        self
+    }
+    /// Sets `RuleStatus`.
+    #[must_use]
+    pub fn with_rule_status(mut self, rule_status: crate::metadata::cpq::RuleStatus) -> Self {
+        self.rule_status = rule_status;
+        self
+    }
+    /// Sets `PrivacyOrgConfigType`.
+    #[must_use]
+    pub fn with_privacy_org_config_type(
+        mut self,
+        privacy_org_config_type: crate::metadata::dataprivacy::PrivacyOrgConfigType,
+    ) -> Self {
+        self.privacy_org_config_type = privacy_org_config_type;
+        self
+    }
+    /// Sets `CategoryGroupVisibility`.
+    #[must_use]
+    pub fn with_category_group_visibility(
+        mut self,
+        category_group_visibility: crate::metadata::permissions::CategoryGroupVisibility,
+    ) -> Self {
+        self.category_group_visibility = category_group_visibility;
+        self
+    }
+    /// Sets `LoginFlowType`.
+    #[must_use]
+    pub fn with_login_flow_type(
+        mut self,
+        login_flow_type: crate::metadata::permissions::LoginFlowType,
+    ) -> Self {
+        self.login_flow_type = login_flow_type;
+        self
+    }
+    /// Sets `UiLoginFlowType`.
+    #[must_use]
+    pub fn with_ui_login_flow_type(
+        mut self,
+        ui_login_flow_type: crate::metadata::permissions::UiLoginFlowType,
+    ) -> Self {
+        self.ui_login_flow_type = ui_login_flow_type;
+        self
+    }
+    /// Sets `TabVisibility`.
+    #[must_use]
+    pub fn with_tab_visibility(
+        mut self,
+        tab_visibility: crate::metadata::permissions::TabVisibility,
+    ) -> Self {
+        self.tab_visibility = tab_visibility;
+        self
+    }
+    /// Sets `PromptDisplayPosition`.
+    #[must_use]
+    pub fn with_prompt_display_position(
+        mut self,
+        prompt_display_position: crate::metadata::ai::PromptDisplayPosition,
+    ) -> Self {
+        self.prompt_display_position = prompt_display_position;
+        self
+    }
+    /// Sets `PromptDisplayType`.
+    #[must_use]
+    pub fn with_prompt_display_type(
+        mut self,
+        prompt_display_type: crate::metadata::ai::PromptDisplayType,
+    ) -> Self {
+        self.prompt_display_type = prompt_display_type;
+        self
+    }
+    /// Sets `PromptElementRelativePosition`.
+    #[must_use]
+    pub fn with_prompt_element_relative_position(
+        mut self,
+        prompt_element_relative_position: crate::metadata::ai::PromptElementRelativePosition,
+    ) -> Self {
+        self.prompt_element_relative_position = prompt_element_relative_position;
+        self
+    }
+    /// Sets `PromptExperience`.
+    #[must_use]
+    pub fn with_prompt_experience(
+        mut self,
+        prompt_experience: crate::metadata::ai::PromptExperience,
+    ) -> Self {
+        self.prompt_experience = prompt_experience;
+        self
+    }
+    /// Sets `PromptImageLocation`.
+    #[must_use]
+    pub fn with_prompt_image_location(
+        mut self,
+        prompt_image_location: crate::metadata::ai::PromptImageLocation,
+    ) -> Self {
+        self.prompt_image_location = prompt_image_location;
+        self
+    }
+    /// Sets `PromptThemeColor`.
+    #[must_use]
+    pub fn with_prompt_theme_color(
+        mut self,
+        prompt_theme_color: crate::metadata::ai::PromptThemeColor,
+    ) -> Self {
+        self.prompt_theme_color = prompt_theme_color;
+        self
+    }
+    /// Sets `PromptThemeSaturation`.
+    #[must_use]
+    pub fn with_prompt_theme_saturation(
+        mut self,
+        prompt_theme_saturation: crate::metadata::ai::PromptThemeSaturation,
+    ) -> Self {
+        self.prompt_theme_saturation = prompt_theme_saturation;
+        self
+    }
+    /// Sets `PromptUserAccess`.
+    #[must_use]
+    pub fn with_prompt_user_access(
+        mut self,
+        prompt_user_access: crate::metadata::ai::PromptUserAccess,
+    ) -> Self {
+        self.prompt_user_access = prompt_user_access;
+        self
+    }
+    /// Sets `PromptUserProfileAccess`.
+    #[must_use]
+    pub fn with_prompt_user_profile_access(
+        mut self,
+        prompt_user_profile_access: crate::metadata::ai::PromptUserProfileAccess,
+    ) -> Self {
+        self.prompt_user_profile_access = prompt_user_profile_access;
+        self
+    }
+    /// Sets `SampleLimitDiscAlertType`.
+    #[must_use]
+    pub fn with_sample_limit_disc_alert_type(
+        mut self,
+        sample_limit_disc_alert_type: crate::metadata::industriesunifiedinventory::SampleLimitDiscAlertType,
+    ) -> Self {
+        self.sample_limit_disc_alert_type = sample_limit_disc_alert_type;
+        self
+    }
+    /// Sets `PublicKeyCertificateSetType`.
+    #[must_use]
+    pub fn with_public_key_certificate_set_type(
+        mut self,
+        public_key_certificate_set_type: crate::metadata::folders::PublicKeyCertificateSetType,
+    ) -> Self {
+        self.public_key_certificate_set_type = public_key_certificate_set_type;
+        self
+    }
+    /// Sets `CapacityType`.
+    #[must_use]
+    pub fn with_capacity_type(
+        mut self,
+        capacity_type: crate::metadata::batch::CapacityType,
+    ) -> Self {
+        self.capacity_type = capacity_type;
+        self
+    }
+    /// Sets `RoutingModel`.
+    #[must_use]
+    pub fn with_routing_model(
+        mut self,
+        routing_model: crate::metadata::batch::RoutingModel,
+    ) -> Self {
+        self.routing_model = routing_model;
+        self
+    }
+    /// Sets `ActionSubtype`.
+    #[must_use]
+    pub fn with_action_subtype(
+        mut self,
+        action_subtype: crate::metadata::quickactions::ActionSubtype,
+    ) -> Self {
+        self.action_subtype = action_subtype;
+        self
+    }
+    /// Sets `QuickActionModalSize`.
+    #[must_use]
+    pub fn with_quick_action_modal_size(
+        mut self,
+        quick_action_modal_size: crate::metadata::quickactions::QuickActionModalSize,
+    ) -> Self {
+        self.quick_action_modal_size = quick_action_modal_size;
+        self
+    }
+    /// Sets `QuickActionLabel`.
+    #[must_use]
+    pub fn with_quick_action_label(
+        mut self,
+        quick_action_label: crate::metadata::quickactions::QuickActionLabel,
+    ) -> Self {
+        self.quick_action_label = quick_action_label;
+        self
+    }
+    /// Sets `QuickActionType`.
+    #[must_use]
+    pub fn with_quick_action_type(
+        mut self,
+        quick_action_type: crate::metadata::quickactions::QuickActionType,
+    ) -> Self {
+        self.quick_action_type = quick_action_type;
+        self
+    }
+    /// Sets `StrategyReactionType`.
+    #[must_use]
+    pub fn with_strategy_reaction_type(
+        mut self,
+        strategy_reaction_type: crate::metadata::nba::StrategyReactionType,
+    ) -> Self {
+        self.strategy_reaction_type = strategy_reaction_type;
+        self
+    }
+    /// Sets `RecommendationConditionOperator`.
+    #[must_use]
+    pub fn with_recommendation_condition_operator(
+        mut self,
+        recommendation_condition_operator: crate::metadata::nba::RecommendationConditionOperator,
+    ) -> Self {
+        self.recommendation_condition_operator = recommendation_condition_operator;
+        self
+    }
+    /// Sets `RecommendationConditionValueType`.
+    #[must_use]
+    pub fn with_recommendation_condition_value_type(
+        mut self,
+        recommendation_condition_value_type: crate::metadata::nba::RecommendationConditionValueType,
+    ) -> Self {
+        self.recommendation_condition_value_type = recommendation_condition_value_type;
+        self
+    }
+    /// Sets `ChannelSource`.
+    #[must_use]
+    pub fn with_channel_source(
+        mut self,
+        channel_source: crate::metadata::recordactions::ChannelSource,
+    ) -> Self {
+        self.channel_source = channel_source;
+        self
+    }
+    /// Sets `PinnedAction`.
+    #[must_use]
+    pub fn with_pinned_action(
+        mut self,
+        pinned_action: crate::metadata::recordactions::PinnedAction,
+    ) -> Self {
+        self.pinned_action = pinned_action;
+        self
+    }
+    /// Sets `RecordActionType`.
+    #[must_use]
+    pub fn with_record_action_type(
+        mut self,
+        record_action_type: crate::metadata::recordactions::RecordActionType,
+    ) -> Self {
+        self.record_action_type = record_action_type;
+        self
+    }
+    /// Sets `ComponentName`.
+    #[must_use]
+    pub fn with_component_name(
+        mut self,
+        component_name: crate::metadata::recordactions::ComponentName,
+    ) -> Self {
+        self.component_name = component_name;
+        self
+    }
+    /// Sets `ReportAggregateDatatype`.
+    #[must_use]
+    pub fn with_report_aggregate_datatype(
+        mut self,
+        report_aggregate_datatype: crate::metadata::reports::ReportAggregateDatatype,
+    ) -> Self {
+        self.report_aggregate_datatype = report_aggregate_datatype;
+        self
+    }
+    /// Sets `ReportBucketFieldType`.
+    #[must_use]
+    pub fn with_report_bucket_field_type(
+        mut self,
+        report_bucket_field_type: crate::metadata::reports::ReportBucketFieldType,
+    ) -> Self {
+        self.report_bucket_field_type = report_bucket_field_type;
+        self
+    }
+    /// Sets `ReportFormulaNullTreatment`.
+    #[must_use]
+    pub fn with_report_formula_null_treatment(
+        mut self,
+        report_formula_null_treatment: crate::metadata::reports::ReportFormulaNullTreatment,
+    ) -> Self {
+        self.report_formula_null_treatment = report_formula_null_treatment;
+        self
+    }
+    /// Sets `ChartType`.
+    #[must_use]
+    pub fn with_chart_type(mut self, chart_type: crate::metadata::reports::ChartType) -> Self {
+        self.chart_type = chart_type;
+        self
+    }
+    /// Sets `ChartPosition`.
+    #[must_use]
+    pub fn with_chart_position(
+        mut self,
+        chart_position: crate::metadata::reports::ChartPosition,
+    ) -> Self {
+        self.chart_position = chart_position;
+        self
+    }
+    /// Sets `ReportChartSize`.
+    #[must_use]
+    pub fn with_report_chart_size(
+        mut self,
+        report_chart_size: crate::metadata::reports::ReportChartSize,
+    ) -> Self {
+        self.report_chart_size = report_chart_size;
+        self
+    }
+    /// Sets `ObjectFilterOperator`.
+    #[must_use]
+    pub fn with_object_filter_operator(
+        mut self,
+        object_filter_operator: crate::metadata::reports::ObjectFilterOperator,
+    ) -> Self {
+        self.object_filter_operator = object_filter_operator;
+        self
+    }
+    /// Sets `CurrencyIsoCode`.
+    #[must_use]
+    pub fn with_currency_iso_code(
+        mut self,
+        currency_iso_code: crate::common::CurrencyIsoCode,
+    ) -> Self {
+        self.currency_iso_code = currency_iso_code;
+        self
+    }
+    /// Sets `DataCategoryFilterOperation`.
+    #[must_use]
+    pub fn with_data_category_filter_operation(
+        mut self,
+        data_category_filter_operation: crate::metadata::reports::DataCategoryFilterOperation,
+    ) -> Self {
+        self.data_category_filter_operation = data_category_filter_operation;
+        self
+    }
+    /// Sets `ReportFormat`.
+    #[must_use]
+    pub fn with_report_format(
+        mut self,
+        report_format: crate::metadata::reports::ReportFormat,
+    ) -> Self {
+        self.report_format = report_format;
+        self
+    }
+    /// Sets `ReportAggrType`.
+    #[must_use]
+    pub fn with_report_aggr_type(
+        mut self,
+        report_aggr_type: crate::metadata::reports::ReportAggrType,
+    ) -> Self {
+        self.report_aggr_type = report_aggr_type;
+        self
+    }
+    /// Sets `UserDateGranularity`.
+    #[must_use]
+    pub fn with_user_date_granularity(
+        mut self,
+        user_date_granularity: crate::metadata::reports::UserDateGranularity,
+    ) -> Self {
+        self.user_date_granularity = user_date_granularity;
+        self
+    }
+    /// Sets `ReportSortType`.
+    #[must_use]
+    pub fn with_report_sort_type(
+        mut self,
+        report_sort_type: crate::metadata::reports::ReportSortType,
+    ) -> Self {
+        self.report_sort_type = report_sort_type;
+        self
+    }
+    /// Sets `ReportHierarchyScopeType`.
+    #[must_use]
+    pub fn with_report_hierarchy_scope_type(
+        mut self,
+        report_hierarchy_scope_type: crate::metadata::reports::ReportHierarchyScopeType,
+    ) -> Self {
+        self.report_hierarchy_scope_type = report_hierarchy_scope_type;
+        self
+    }
+    /// Sets `UserDateInterval`.
+    #[must_use]
+    pub fn with_user_date_interval(
+        mut self,
+        user_date_interval: crate::metadata::reports::UserDateInterval,
+    ) -> Self {
+        self.user_date_interval = user_date_interval;
+        self
+    }
+    /// Sets `ReportTypeCategory`.
+    #[must_use]
+    pub fn with_report_type_category(
+        mut self,
+        report_type_category: crate::metadata::reports::ReportTypeCategory,
+    ) -> Self {
+        self.report_type_category = report_type_category;
+        self
+    }
+    /// Sets `ContextRuleStatus`.
+    #[must_use]
+    pub fn with_context_rule_status(
+        mut self,
+        context_rule_status: crate::metadata::businessrules::ContextRuleStatus,
+    ) -> Self {
+        self.context_rule_status = context_rule_status;
+        self
+    }
+    /// Sets `ExecutionType`.
+    #[must_use]
+    pub fn with_execution_type(
+        mut self,
+        execution_type: crate::metadata::businessrules::ExecutionType,
+    ) -> Self {
+        self.execution_type = execution_type;
+        self
+    }
+    /// Sets `ContextRuleUsageType`.
+    #[must_use]
+    pub fn with_context_rule_usage_type(
+        mut self,
+        context_rule_usage_type: crate::metadata::businessrules::ContextRuleUsageType,
+    ) -> Self {
+        self.context_rule_usage_type = context_rule_usage_type;
+        self
+    }
+    /// Sets `SamlIdentityLocationType`.
+    #[must_use]
+    pub fn with_saml_identity_location_type(
+        mut self,
+        saml_identity_location_type: crate::metadata::identity::SamlIdentityLocationType,
+    ) -> Self {
+        self.saml_identity_location_type = saml_identity_location_type;
+        self
+    }
+    /// Sets `SamlIdentityType`.
+    #[must_use]
+    pub fn with_saml_identity_type(
+        mut self,
+        saml_identity_type: crate::metadata::identity::SamlIdentityType,
+    ) -> Self {
+        self.saml_identity_type = saml_identity_type;
+        self
+    }
+    /// Sets `SamlType`.
+    #[must_use]
+    pub fn with_saml_type(mut self, saml_type: crate::metadata::identity::SamlType) -> Self {
+        self.saml_type = saml_type;
+        self
+    }
+    /// Sets `SamlSpSLOBinding`.
+    #[must_use]
+    pub fn with_saml_sp_slo_binding(
+        mut self,
+        saml_sp_slo_binding: crate::metadata::identity::SamlSpSLOBinding,
+    ) -> Self {
+        self.saml_sp_slo_binding = saml_sp_slo_binding;
+        self
+    }
+    /// Sets `SchedulingCategory`.
+    #[must_use]
+    pub fn with_scheduling_category(
+        mut self,
+        scheduling_category: crate::metadata::scheduling::SchedulingCategory,
+    ) -> Self {
+        self.scheduling_category = scheduling_category;
+        self
+    }
+    /// Sets `ObjectiveParameterKey`.
+    #[must_use]
+    pub fn with_objective_parameter_key(
+        mut self,
+        objective_parameter_key: crate::metadata::scheduling::ObjectiveParameterKey,
+    ) -> Self {
+        self.objective_parameter_key = objective_parameter_key;
+        self
+    }
+    /// Sets `SchedulingObjectiveType`.
+    #[must_use]
+    pub fn with_scheduling_objective_type(
+        mut self,
+        scheduling_objective_type: crate::metadata::scheduling::SchedulingObjectiveType,
+    ) -> Self {
+        self.scheduling_objective_type = scheduling_objective_type;
+        self
+    }
+    /// Sets `SchedulingParameterKey`.
+    #[must_use]
+    pub fn with_scheduling_parameter_key(
+        mut self,
+        scheduling_parameter_key: crate::metadata::scheduling::SchedulingParameterKey,
+    ) -> Self {
+        self.scheduling_parameter_key = scheduling_parameter_key;
+        self
+    }
+    /// Sets `SchedulingRuleType`.
+    #[must_use]
+    pub fn with_scheduling_rule_type(
+        mut self,
+        scheduling_rule_type: crate::metadata::scheduling::SchedulingRuleType,
+    ) -> Self {
+        self.scheduling_rule_type = scheduling_rule_type;
+        self
+    }
+    /// Sets `SearchCriteriaConfigurationConfigurationType`.
+    #[must_use]
+    pub fn with_search_criteria_configuration_configuration_type(
+        mut self,
+        search_criteria_configuration_configuration_type: crate::metadata::search::SearchCriteriaConfigurationConfigurationType,
+    ) -> Self {
+        self.search_criteria_configuration_configuration_type =
+            search_criteria_configuration_configuration_type;
+        self
+    }
+    /// Sets `SearchCriteriaConfigurationFilterType`.
+    #[must_use]
+    pub fn with_search_criteria_configuration_filter_type(
+        mut self,
+        search_criteria_configuration_filter_type: crate::metadata::search::SearchCriteriaConfigurationFilterType,
+    ) -> Self {
+        self.search_criteria_configuration_filter_type = search_criteria_configuration_filter_type;
+        self
+    }
+    /// Sets `SearchCriteriaConfigurationResultDisplayFormat`.
+    #[must_use]
+    pub fn with_search_criteria_configuration_result_display_format(
+        mut self,
+        search_criteria_configuration_result_display_format: crate::metadata::search::SearchCriteriaConfigurationResultDisplayFormat,
+    ) -> Self {
+        self.search_criteria_configuration_result_display_format =
+            search_criteria_configuration_result_display_format;
+        self
+    }
+    /// Sets `Complexity`.
+    #[must_use]
+    pub fn with_complexity(
+        mut self,
+        complexity: crate::settings::org_settings::Complexity,
+    ) -> Self {
+        self.complexity = complexity;
+        self
+    }
+    /// Sets `Expiration`.
+    #[must_use]
+    pub fn with_expiration(
+        mut self,
+        expiration: crate::settings::org_settings::Expiration,
+    ) -> Self {
+        self.expiration = expiration;
+        self
+    }
+    /// Sets `LockoutInterval`.
+    #[must_use]
+    pub fn with_lockout_interval(
+        mut self,
+        lockout_interval: crate::settings::org_settings::LockoutInterval,
+    ) -> Self {
+        self.lockout_interval = lockout_interval;
+        self
+    }
+    /// Sets `MaxLoginAttempts`.
+    #[must_use]
+    pub fn with_max_login_attempts(
+        mut self,
+        max_login_attempts: crate::settings::org_settings::MaxLoginAttempts,
+    ) -> Self {
+        self.max_login_attempts = max_login_attempts;
+        self
+    }
+    /// Sets `QuestionRestriction`.
+    #[must_use]
+    pub fn with_question_restriction(
+        mut self,
+        question_restriction: crate::settings::org_settings::QuestionRestriction,
+    ) -> Self {
+        self.question_restriction = question_restriction;
+        self
+    }
+    /// Sets `SessionTimeout`.
+    #[must_use]
+    pub fn with_session_timeout(
+        mut self,
+        session_timeout: crate::settings::org_settings::SessionTimeout,
+    ) -> Self {
+        self.session_timeout = session_timeout;
+        self
+    }
+    /// Sets `UntrustedRedirectEnum`.
+    #[must_use]
+    pub fn with_untrusted_redirect_enum(
+        mut self,
+        untrusted_redirect_enum: crate::settings::org_settings::UntrustedRedirectEnum,
+    ) -> Self {
+        self.untrusted_redirect_enum = untrusted_redirect_enum;
+        self
+    }
+    /// Sets `VfInlineScriptInjection`.
+    #[must_use]
+    pub fn with_vf_inline_script_injection(
+        mut self,
+        vf_inline_script_injection: crate::settings::org_settings::VfInlineScriptInjection,
+    ) -> Self {
+        self.vf_inline_script_injection = vf_inline_script_injection;
+        self
+    }
+    /// Sets `SecuritySignalStatus`.
+    #[must_use]
+    pub fn with_security_signal_status(
+        mut self,
+        security_signal_status: crate::metadata::securitycenter::SecuritySignalStatus,
+    ) -> Self {
+        self.security_signal_status = security_signal_status;
+        self
+    }
+    /// Sets `ApplicationSourceType`.
+    #[must_use]
+    pub fn with_application_source_type(
+        mut self,
+        application_source_type: crate::common::ApplicationSourceType,
+    ) -> Self {
+        self.application_source_type = application_source_type;
+        self
+    }
+    /// Sets `ServiceAISetupDefStatus`.
+    #[must_use]
+    pub fn with_service_ai_setup_def_status(
+        mut self,
+        service_ai_setup_def_status: crate::metadata::servicecatalog::ServiceAISetupDefStatus,
+    ) -> Self {
+        self.service_ai_setup_def_status = service_ai_setup_def_status;
+        self
+    }
+    /// Sets `ServiceAISetupFieldType`.
+    #[must_use]
+    pub fn with_service_ai_setup_field_type(
+        mut self,
+        service_ai_setup_field_type: crate::metadata::servicecatalog::ServiceAISetupFieldType,
+    ) -> Self {
+        self.service_ai_setup_field_type = service_ai_setup_field_type;
+        self
+    }
+    /// Sets `CapacityModel`.
+    #[must_use]
+    pub fn with_capacity_model(
+        mut self,
+        capacity_model: crate::metadata::servicecatalog::CapacityModel,
+    ) -> Self {
+        self.capacity_model = capacity_model;
+        self
+    }
+    /// Sets `StatusFieldMappingType`.
+    #[must_use]
+    pub fn with_status_field_mapping_type(
+        mut self,
+        status_field_mapping_type: crate::metadata::servicecatalog::StatusFieldMappingType,
+    ) -> Self {
+        self.status_field_mapping_type = status_field_mapping_type;
+        self
+    }
+    /// Sets `CaseSubjectOption`.
+    #[must_use]
+    pub fn with_case_subject_option(
+        mut self,
+        case_subject_option: crate::settings::org_settings::CaseSubjectOption,
+    ) -> Self {
+        self.case_subject_option = case_subject_option;
+        self
+    }
+    /// Sets `CriterionOperator`.
+    #[must_use]
+    pub fn with_criterion_operator(
+        mut self,
+        criterion_operator: crate::metadata::customerservicecatalog::CriterionOperator,
+    ) -> Self {
+        self.criterion_operator = criterion_operator;
+        self
+    }
+    /// Sets `CriteriaRelationshipType`.
+    #[must_use]
+    pub fn with_criteria_relationship_type(
+        mut self,
+        criteria_relationship_type: crate::metadata::customerservicecatalog::CriteriaRelationshipType,
+    ) -> Self {
+        self.criteria_relationship_type = criteria_relationship_type;
+        self
+    }
+    /// Sets `PropertyDisplayType`.
+    #[must_use]
+    pub fn with_property_display_type(
+        mut self,
+        property_display_type: crate::metadata::customerservicecatalog::PropertyDisplayType,
+    ) -> Self {
+        self.property_display_type = property_display_type;
+        self
+    }
+    /// Sets `TelemetryActnDefStepOpType`.
+    #[must_use]
+    pub fn with_telemetry_actn_def_step_op_type(
+        mut self,
+        telemetry_actn_def_step_op_type: crate::metadata::assetconnectedservices::TelemetryActnDefStepOpType,
+    ) -> Self {
+        self.telemetry_actn_def_step_op_type = telemetry_actn_def_step_op_type;
+        self
+    }
+    /// Sets `TelActnDefStepAttrDataType`.
+    #[must_use]
+    pub fn with_tel_actn_def_step_attr_data_type(
+        mut self,
+        tel_actn_def_step_attr_data_type: crate::metadata::assetconnectedservices::TelActnDefStepAttrDataType,
+    ) -> Self {
+        self.tel_actn_def_step_attr_data_type = tel_actn_def_step_attr_data_type;
+        self
+    }
+    /// Sets `TelemetryActnDefStepAttrType`.
+    #[must_use]
+    pub fn with_telemetry_actn_def_step_attr_type(
+        mut self,
+        telemetry_actn_def_step_attr_type: crate::metadata::assetconnectedservices::TelemetryActnDefStepAttrType,
+    ) -> Self {
+        self.telemetry_actn_def_step_attr_type = telemetry_actn_def_step_attr_type;
+        self
+    }
+    /// Sets `TelemetryDefinitionUsageType`.
+    #[must_use]
+    pub fn with_telemetry_definition_usage_type(
+        mut self,
+        telemetry_definition_usage_type: impl Into<String>,
+    ) -> Self {
+        self.telemetry_definition_usage_type = telemetry_definition_usage_type.into();
+        self
+    }
+    /// Sets `ByocCountryCode`.
+    #[must_use]
+    pub fn with_byoc_country_code(
+        mut self,
+        byoc_country_code: crate::metadata::callcenter::ByocCountryCode,
+    ) -> Self {
+        self.byoc_country_code = byoc_country_code;
+        self
+    }
+    /// Sets `TrunkType`.
+    #[must_use]
+    pub fn with_trunk_type(mut self, trunk_type: crate::metadata::callcenter::TrunkType) -> Self {
+        self.trunk_type = trunk_type;
+        self
+    }
+    /// Sets `PlaybookDefVersionStatus`.
+    #[must_use]
+    pub fn with_playbook_def_version_status(
+        mut self,
+        playbook_def_version_status: crate::metadata::tenantsecurity::PlaybookDefVersionStatus,
+    ) -> Self {
+        self.playbook_def_version_status = playbook_def_version_status;
+        self
+    }
+    /// Sets `StepDefType`.
+    #[must_use]
+    pub fn with_step_def_type(
+        mut self,
+        step_def_type: crate::metadata::tenantsecurity::StepDefType,
+    ) -> Self {
+        self.step_def_type = step_def_type;
+        self
+    }
+    /// Sets `StepDefActionType`.
+    #[must_use]
+    pub fn with_step_def_action_type(
+        mut self,
+        step_def_action_type: crate::metadata::tenantsecurity::StepDefActionType,
+    ) -> Self {
+        self.step_def_action_type = step_def_action_type;
+        self
+    }
+    /// Sets `StepStandardActionType`.
+    #[must_use]
+    pub fn with_step_standard_action_type(
+        mut self,
+        step_standard_action_type: crate::metadata::tenantsecurity::StepStandardActionType,
+    ) -> Self {
+        self.step_standard_action_type = step_standard_action_type;
+        self
+    }
+    /// Sets `TimeSheetFrequency`.
+    #[must_use]
+    pub fn with_time_sheet_frequency(
+        mut self,
+        time_sheet_frequency: crate::metadata::scheduling::TimeSheetFrequency,
+    ) -> Self {
+        self.time_sheet_frequency = time_sheet_frequency;
+        self
+    }
+    /// Sets `DaysOfWeek`.
+    #[must_use]
+    pub fn with_days_of_week(
+        mut self,
+        days_of_week: crate::metadata::scheduling::DaysOfWeek,
+    ) -> Self {
+        self.days_of_week = days_of_week;
+        self
+    }
+    /// Sets `TransactionSecurityEventName`.
+    #[must_use]
+    pub fn with_transaction_security_event_name(
+        mut self,
+        transaction_security_event_name: crate::metadata::transactionsecurity::TransactionSecurityEventName,
+    ) -> Self {
+        self.transaction_security_event_name = transaction_security_event_name;
+        self
+    }
+    /// Sets `MonitoredEvents`.
+    #[must_use]
+    pub fn with_monitored_events(
+        mut self,
+        monitored_events: crate::metadata::transactionsecurity::MonitoredEvents,
+    ) -> Self {
+        self.monitored_events = monitored_events;
+        self
+    }
+    /// Sets `TxnSecurityPolicyType`.
+    #[must_use]
+    pub fn with_txn_security_policy_type(
+        mut self,
+        txn_security_policy_type: crate::metadata::transactionsecurity::TxnSecurityPolicyType,
+    ) -> Self {
+        self.txn_security_policy_type = txn_security_policy_type;
+        self
+    }
+    /// Sets `ByocTrustedAggregator`.
+    #[must_use]
+    pub fn with_byoc_trusted_aggregator(
+        mut self,
+        byoc_trusted_aggregator: crate::metadata::callcenter::ByocTrustedAggregator,
+    ) -> Self {
+        self.byoc_trusted_aggregator = byoc_trusted_aggregator;
+        self
+    }
+    /// Sets `ObjectRelationshipType`.
+    #[must_use]
+    pub fn with_object_relationship_type(
+        mut self,
+        object_relationship_type: crate::metadata::genaiassessmentquestions::ObjectRelationshipType,
+    ) -> Self {
+        self.object_relationship_type = object_relationship_type;
+        self
+    }
+    /// Sets `FormatType`.
+    #[must_use]
+    pub fn with_format_type(mut self, format_type: crate::metadata::uiconfig::FormatType) -> Self {
+        self.format_type = format_type;
+        self
+    }
+    /// Sets `NetworkUserType`.
+    #[must_use]
+    pub fn with_network_user_type(
+        mut self,
+        network_user_type: crate::metadata::communities::NetworkUserType,
+    ) -> Self {
+        self.network_user_type = network_user_type;
+        self
+    }
+    /// Sets `UploadStatus`.
+    #[must_use]
+    pub fn with_upload_status(
+        mut self,
+        upload_status: crate::metadata::voice::UploadStatus,
+    ) -> Self {
+        self.upload_status = upload_status;
+        self
+    }
+    /// Sets `AssignmentType`.
+    #[must_use]
+    pub fn with_assignment_type(
+        mut self,
+        assignment_type: crate::metadata::voice::AssignmentType,
+    ) -> Self {
+        self.assignment_type = assignment_type;
+        self
+    }
+    /// Sets `CountryIsoCode`.
+    #[must_use]
+    pub fn with_country_iso_code(
+        mut self,
+        country_iso_code: crate::common::CountryIsoCode,
+    ) -> Self {
+        self.country_iso_code = country_iso_code;
+        self
+    }
+    /// Sets `TaxLocaleType`.
+    #[must_use]
+    pub fn with_tax_locale_type(mut self, tax_locale_type: crate::common::TaxLocaleType) -> Self {
+        self.tax_locale_type = tax_locale_type;
+        self
+    }
+    /// Sets `OrderLifeCycleType`.
+    #[must_use]
+    pub fn with_order_life_cycle_type(
+        mut self,
+        order_life_cycle_type: crate::common::OrderLifeCycleType,
+    ) -> Self {
+        self.order_life_cycle_type = order_life_cycle_type;
+        self
+    }
+    /// Sets `PricingStrategy`.
+    #[must_use]
+    pub fn with_pricing_strategy(
+        mut self,
+        pricing_strategy: crate::common::PricingStrategy,
+    ) -> Self {
+        self.pricing_strategy = pricing_strategy;
+        self
+    }
+    /// Sets `ProductGrouping`.
+    #[must_use]
+    pub fn with_product_grouping(
+        mut self,
+        product_grouping: crate::common::ProductGrouping,
+    ) -> Self {
+        self.product_grouping = product_grouping;
+        self
+    }
+    /// Sets `WebStoreType`.
+    #[must_use]
+    pub fn with_web_store_type(mut self, web_store_type: crate::common::WebStoreType) -> Self {
+        self.web_store_type = web_store_type;
+        self
+    }
+    /// Sets `WinProbabilityScoringStatus`.
+    #[must_use]
+    pub fn with_win_probability_scoring_status(
+        mut self,
+        win_probability_scoring_status: crate::metadata::forecasting::WinProbabilityScoringStatus,
+    ) -> Self {
+        self.win_probability_scoring_status = win_probability_scoring_status;
+        self
+    }
+    /// Sets `LookupValueType`.
+    #[must_use]
+    pub fn with_lookup_value_type(
+        mut self,
+        lookup_value_type: crate::metadata::automation::LookupValueType,
+    ) -> Self {
+        self.lookup_value_type = lookup_value_type;
+        self
+    }
+    /// Sets `FieldUpdateOperation`.
+    #[must_use]
+    pub fn with_field_update_operation(
+        mut self,
+        field_update_operation: crate::metadata::automation::FieldUpdateOperation,
+    ) -> Self {
+        self.field_update_operation = field_update_operation;
+        self
+    }
+    /// Sets `KnowledgeWorkflowAction`.
+    #[must_use]
+    pub fn with_knowledge_workflow_action(
+        mut self,
+        knowledge_workflow_action: crate::metadata::automation::KnowledgeWorkflowAction,
+    ) -> Self {
+        self.knowledge_workflow_action = knowledge_workflow_action;
+        self
+    }
+    /// Sets `NotificationDefinitionType`.
+    #[must_use]
+    pub fn with_notification_definition_type(
+        mut self,
+        notification_definition_type: crate::metadata::automation::NotificationDefinitionType,
+    ) -> Self {
+        self.notification_definition_type = notification_definition_type;
+        self
+    }
+    /// Sets `NotificationTriggerObject`.
+    #[must_use]
+    pub fn with_notification_trigger_object(
+        mut self,
+        notification_trigger_object: crate::metadata::automation::NotificationTriggerObject,
+    ) -> Self {
+        self.notification_trigger_object = notification_trigger_object;
+        self
+    }
+    /// Sets `NotificationStatus`.
+    #[must_use]
+    pub fn with_notification_status(
+        mut self,
+        notification_status: crate::metadata::automation::NotificationStatus,
+    ) -> Self {
+        self.notification_status = notification_status;
+        self
+    }
+    /// Sets `NotificationTriggerType`.
+    #[must_use]
+    pub fn with_notification_trigger_type(
+        mut self,
+        notification_trigger_type: crate::metadata::automation::NotificationTriggerType,
+    ) -> Self {
+        self.notification_trigger_type = notification_trigger_type;
+        self
+    }
+    /// Sets `NotificationUsageType`.
+    #[must_use]
+    pub fn with_notification_usage_type(
+        mut self,
+        notification_usage_type: crate::metadata::automation::NotificationUsageType,
+    ) -> Self {
+        self.notification_usage_type = notification_usage_type;
+        self
+    }
+    /// Sets `SendAction`.
+    #[must_use]
+    pub fn with_send_action(
+        mut self,
+        send_action: crate::metadata::automation::SendAction,
+    ) -> Self {
+        self.send_action = send_action;
+        self
+    }
+    /// Sets `ActionTaskAssignedToTypes`.
+    #[must_use]
+    pub fn with_action_task_assigned_to_types(
+        mut self,
+        action_task_assigned_to_types: crate::metadata::automation::ActionTaskAssignedToTypes,
+    ) -> Self {
+        self.action_task_assigned_to_types = action_task_assigned_to_types;
+        self
+    }
+    /// Sets `ActionEmailRecipientTypes`.
+    #[must_use]
+    pub fn with_action_email_recipient_types(
+        mut self,
+        action_email_recipient_types: crate::metadata::automation::ActionEmailRecipientTypes,
+    ) -> Self {
+        self.action_email_recipient_types = action_email_recipient_types;
+        self
+    }
+    /// Sets `ActionEmailSenderType`.
+    #[must_use]
+    pub fn with_action_email_sender_type(
+        mut self,
+        action_email_sender_type: crate::metadata::automation::ActionEmailSenderType,
+    ) -> Self {
+        self.action_email_sender_type = action_email_sender_type;
+        self
+    }
+    /// Sets `WorkflowTriggerTypes`.
+    #[must_use]
+    pub fn with_workflow_trigger_types(
+        mut self,
+        workflow_trigger_types: crate::metadata::automation::WorkflowTriggerTypes,
+    ) -> Self {
+        self.workflow_trigger_types = workflow_trigger_types;
+        self
+    }
+    /// Sets `WorkflowTimeUnits`.
+    #[must_use]
+    pub fn with_workflow_time_units(
+        mut self,
+        workflow_time_units: crate::metadata::automation::WorkflowTimeUnits,
+    ) -> Self {
+        self.workflow_time_units = workflow_time_units;
+        self
+    }
+    /// Sets `ExtendedErrorCode`.
+    #[must_use]
+    pub fn with_extended_error_code(
+        mut self,
+        extended_error_code: crate::metadata::metadata_api::ExtendedErrorCode,
+    ) -> Self {
+        self.extended_error_code = extended_error_code;
+        self
+    }
+    /// Sets `TestLevel`.
+    #[must_use]
+    pub fn with_test_level(mut self, test_level: crate::metadata::deploy::TestLevel) -> Self {
+        self.test_level = test_level;
+        self
+    }
+    /// Sets `AsyncRequestState`.
+    #[must_use]
+    pub fn with_async_request_state(
+        mut self,
+        async_request_state: crate::metadata::metadata_api::AsyncRequestState,
+    ) -> Self {
+        self.async_request_state = async_request_state;
+        self
+    }
+    /// Sets `LogCategory`.
+    #[must_use]
+    pub fn with_log_category(
+        mut self,
+        log_category: crate::metadata::metadata_api::LogCategory,
+    ) -> Self {
+        self.log_category = log_category;
+        self
+    }
+    /// Sets `LogCategoryLevel`.
+    #[must_use]
+    pub fn with_log_category_level(
+        mut self,
+        log_category_level: crate::metadata::metadata_api::LogCategoryLevel,
+    ) -> Self {
+        self.log_category_level = log_category_level;
+        self
+    }
+    /// Sets `LogType`.
+    #[must_use]
+    pub fn with_log_type(mut self, log_type: crate::metadata::apex::LogType) -> Self {
+        self.log_type = log_type;
+        self
+    }
+    /// Sets `ID`.
+    #[must_use]
+    pub fn with_id(mut self, id: impl Into<String>) -> Self {
+        self.id = id.into();
+        self
+    }
+    /// Sets `StatusCode`.
+    #[must_use]
+    pub fn with_status_code(
+        mut self,
+        status_code: crate::metadata::metadata_api::StatusCode,
+    ) -> Self {
+        self.status_code = status_code;
+        self
+    }
+    /// Sets `AllOrNoneHeader`.
+    #[must_use]
+    pub fn with_all_or_none_header(mut self, all_or_none_header: impl Into<String>) -> Self {
+        self.all_or_none_header = all_or_none_header.into();
+        self
+    }
+    /// Sets `CallOptions`.
+    #[must_use]
+    pub fn with_call_options(mut self, call_options: impl Into<String>) -> Self {
+        self.call_options = call_options.into();
+        self
+    }
+    /// Sets `DebuggingHeader`.
+    #[must_use]
+    pub fn with_debugging_header(mut self, debugging_header: impl Into<String>) -> Self {
+        self.debugging_header = debugging_header.into();
+        self
+    }
+    /// Sets `DebuggingInfo`.
+    #[must_use]
+    pub fn with_debugging_info(mut self, debugging_info: impl Into<String>) -> Self {
+        self.debugging_info = debugging_info.into();
+        self
+    }
+    /// Sets `DpopProofHeader`.
+    #[must_use]
+    pub fn with_dpop_proof_header(mut self, dpop_proof_header: impl Into<String>) -> Self {
+        self.dpop_proof_header = dpop_proof_header.into();
+        self
+    }
+    /// Sets `SessionHeader`.
+    #[must_use]
+    pub fn with_session_header(mut self, session_header: impl Into<String>) -> Self {
+        self.session_header = session_header.into();
+        self
+    }
+    /// Sets `cancelDeploy`.
+    #[must_use]
+    pub fn with_cancel_deploy(mut self, cancel_deploy: impl Into<String>) -> Self {
+        self.cancel_deploy = cancel_deploy.into();
+        self
+    }
+    /// Sets `cancelDeployResponse`.
+    #[must_use]
+    pub fn with_cancel_deploy_response(
+        mut self,
+        cancel_deploy_response: impl Into<String>,
+    ) -> Self {
+        self.cancel_deploy_response = cancel_deploy_response.into();
+        self
+    }
+    /// Sets `checkDeployStatus`.
+    #[must_use]
+    pub fn with_check_deploy_status(mut self, check_deploy_status: impl Into<String>) -> Self {
+        self.check_deploy_status = check_deploy_status.into();
+        self
+    }
+    /// Sets `checkDeployStatusResponse`.
+    #[must_use]
+    pub fn with_check_deploy_status_response(
+        mut self,
+        check_deploy_status_response: impl Into<String>,
+    ) -> Self {
+        self.check_deploy_status_response = check_deploy_status_response.into();
+        self
+    }
+    /// Sets `checkRetrieveStatus`.
+    #[must_use]
+    pub fn with_check_retrieve_status(mut self, check_retrieve_status: impl Into<String>) -> Self {
+        self.check_retrieve_status = check_retrieve_status.into();
+        self
+    }
+    /// Sets `checkRetrieveStatusResponse`.
+    #[must_use]
+    pub fn with_check_retrieve_status_response(
+        mut self,
+        check_retrieve_status_response: impl Into<String>,
+    ) -> Self {
+        self.check_retrieve_status_response = check_retrieve_status_response.into();
+        self
+    }
+    /// Sets `createMetadata`.
+    #[must_use]
+    pub fn with_create_metadata(mut self, create_metadata: impl Into<String>) -> Self {
+        self.create_metadata = create_metadata.into();
+        self
+    }
+    /// Sets `createMetadataResponse`.
+    #[must_use]
+    pub fn with_create_metadata_response(
+        mut self,
+        create_metadata_response: impl Into<String>,
+    ) -> Self {
+        self.create_metadata_response = create_metadata_response.into();
+        self
+    }
+    /// Sets `deleteMetadata`.
+    #[must_use]
+    pub fn with_delete_metadata(mut self, delete_metadata: impl Into<String>) -> Self {
+        self.delete_metadata = delete_metadata.into();
+        self
+    }
+    /// Sets `deleteMetadataResponse`.
+    #[must_use]
+    pub fn with_delete_metadata_response(
+        mut self,
+        delete_metadata_response: impl Into<String>,
+    ) -> Self {
+        self.delete_metadata_response = delete_metadata_response.into();
+        self
+    }
+    /// Sets `deploy`.
+    #[must_use]
+    pub fn with_deploy(mut self, deploy: impl Into<String>) -> Self {
+        self.deploy = deploy.into();
+        self
+    }
+    /// Sets `deployResponse`.
+    #[must_use]
+    pub fn with_deploy_response(mut self, deploy_response: impl Into<String>) -> Self {
+        self.deploy_response = deploy_response.into();
+        self
+    }
+    /// Sets `deployRecentValidation`.
+    #[must_use]
+    pub fn with_deploy_recent_validation(
+        mut self,
+        deploy_recent_validation: impl Into<String>,
+    ) -> Self {
+        self.deploy_recent_validation = deploy_recent_validation.into();
+        self
+    }
+    /// Sets `deployRecentValidationResponse`.
+    #[must_use]
+    pub fn with_deploy_recent_validation_response(
+        mut self,
+        deploy_recent_validation_response: impl Into<String>,
+    ) -> Self {
+        self.deploy_recent_validation_response = deploy_recent_validation_response.into();
+        self
+    }
+    /// Sets `describeMetadata`.
+    #[must_use]
+    pub fn with_describe_metadata(mut self, describe_metadata: impl Into<String>) -> Self {
+        self.describe_metadata = describe_metadata.into();
+        self
+    }
+    /// Sets `describeMetadataResponse`.
+    #[must_use]
+    pub fn with_describe_metadata_response(
+        mut self,
+        describe_metadata_response: impl Into<String>,
+    ) -> Self {
+        self.describe_metadata_response = describe_metadata_response.into();
+        self
+    }
+    /// Sets `describeValueType`.
+    #[must_use]
+    pub fn with_describe_value_type(mut self, describe_value_type: impl Into<String>) -> Self {
+        self.describe_value_type = describe_value_type.into();
+        self
+    }
+    /// Sets `describeValueTypeResponse`.
+    #[must_use]
+    pub fn with_describe_value_type_response(
+        mut self,
+        describe_value_type_response: impl Into<String>,
+    ) -> Self {
+        self.describe_value_type_response = describe_value_type_response.into();
+        self
+    }
+    /// Sets `listMetadata`.
+    #[must_use]
+    pub fn with_list_metadata(mut self, list_metadata: impl Into<String>) -> Self {
+        self.list_metadata = list_metadata.into();
+        self
+    }
+    /// Sets `listMetadataResponse`.
+    #[must_use]
+    pub fn with_list_metadata_response(
+        mut self,
+        list_metadata_response: impl Into<String>,
+    ) -> Self {
+        self.list_metadata_response = list_metadata_response.into();
+        self
+    }
+    /// Sets `readMetadata`.
+    #[must_use]
+    pub fn with_read_metadata(mut self, read_metadata: impl Into<String>) -> Self {
+        self.read_metadata = read_metadata.into();
+        self
+    }
+    /// Sets `readMetadataResponse`.
+    #[must_use]
+    pub fn with_read_metadata_response(
+        mut self,
+        read_metadata_response: impl Into<String>,
+    ) -> Self {
+        self.read_metadata_response = read_metadata_response.into();
+        self
+    }
+    /// Sets `renameMetadata`.
+    #[must_use]
+    pub fn with_rename_metadata(mut self, rename_metadata: impl Into<String>) -> Self {
+        self.rename_metadata = rename_metadata.into();
+        self
+    }
+    /// Sets `renameMetadataResponse`.
+    #[must_use]
+    pub fn with_rename_metadata_response(
+        mut self,
+        rename_metadata_response: impl Into<String>,
+    ) -> Self {
+        self.rename_metadata_response = rename_metadata_response.into();
+        self
+    }
+    /// Sets `retrieve`.
+    #[must_use]
+    pub fn with_retrieve(mut self, retrieve: impl Into<String>) -> Self {
+        self.retrieve = retrieve.into();
+        self
+    }
+    /// Sets `retrieveResponse`.
+    #[must_use]
+    pub fn with_retrieve_response(mut self, retrieve_response: impl Into<String>) -> Self {
+        self.retrieve_response = retrieve_response.into();
+        self
+    }
+    /// Sets `updateMetadata`.
+    #[must_use]
+    pub fn with_update_metadata(mut self, update_metadata: impl Into<String>) -> Self {
+        self.update_metadata = update_metadata.into();
+        self
+    }
+    /// Sets `updateMetadataResponse`.
+    #[must_use]
+    pub fn with_update_metadata_response(
+        mut self,
+        update_metadata_response: impl Into<String>,
+    ) -> Self {
+        self.update_metadata_response = update_metadata_response.into();
+        self
+    }
+    /// Sets `upsertMetadata`.
+    #[must_use]
+    pub fn with_upsert_metadata(mut self, upsert_metadata: impl Into<String>) -> Self {
+        self.upsert_metadata = upsert_metadata.into();
+        self
+    }
+    /// Sets `upsertMetadataResponse`.
+    #[must_use]
+    pub fn with_upsert_metadata_response(
+        mut self,
+        upsert_metadata_response: impl Into<String>,
+    ) -> Self {
+        self.upsert_metadata_response = upsert_metadata_response.into();
+        self
+    }
+    /// Sets `CancelDeployResult`.
+    #[must_use]
+    pub fn with_cancel_deploy_result(
+        mut self,
+        cancel_deploy_result: crate::metadata::metadata_api::CancelDeployResult,
+    ) -> Self {
+        self.cancel_deploy_result = cancel_deploy_result;
+        self
+    }
+    /// Sets `DeployResult`.
+    #[must_use]
+    pub fn with_deploy_result(
+        mut self,
+        deploy_result: crate::metadata::metadata_api::DeployResult,
+    ) -> Self {
+        self.deploy_result = deploy_result;
+        self
+    }
+    /// Sets `DeployExtensionResult`.
+    #[must_use]
+    pub fn with_deploy_extension_result(
+        mut self,
+        deploy_extension_result: crate::metadata::metadata_api::DeployExtensionResult,
+    ) -> Self {
+        self.deploy_extension_result = deploy_extension_result;
+        self
+    }
+    /// Sets `DeployDetails`.
+    #[must_use]
+    pub fn with_deploy_details(
+        mut self,
+        deploy_details: crate::metadata::metadata_api::DeployDetails,
+    ) -> Self {
+        self.deploy_details = deploy_details;
+        self
+    }
+    /// Sets `DeployMessage`.
+    #[must_use]
+    pub fn with_deploy_message(
+        mut self,
+        deploy_message: crate::metadata::metadata_api::DeployMessage,
+    ) -> Self {
+        self.deploy_message = deploy_message;
+        self
+    }
+    /// Sets `RetrieveResult`.
+    #[must_use]
+    pub fn with_retrieve_result(
+        mut self,
+        retrieve_result: crate::metadata::metadata_api::RetrieveResult,
+    ) -> Self {
+        self.retrieve_result = retrieve_result;
+        self
+    }
+    /// Sets `FileProperties`.
+    #[must_use]
+    pub fn with_file_properties(
+        mut self,
+        file_properties: crate::metadata::metadata_api::FileProperties,
+    ) -> Self {
+        self.file_properties = file_properties;
+        self
+    }
+    /// Sets `RetrieveMessage`.
+    #[must_use]
+    pub fn with_retrieve_message(
+        mut self,
+        retrieve_message: crate::metadata::metadata_api::RetrieveMessage,
+    ) -> Self {
+        self.retrieve_message = retrieve_message;
+        self
+    }
+    /// Sets `RunTestsResult`.
+    #[must_use]
+    pub fn with_run_tests_result(
+        mut self,
+        run_tests_result: crate::metadata::metadata_api::RunTestsResult,
+    ) -> Self {
+        self.run_tests_result = run_tests_result;
+        self
+    }
+    /// Sets `CodeCoverageResult`.
+    #[must_use]
+    pub fn with_code_coverage_result(
+        mut self,
+        code_coverage_result: crate::metadata::metadata_api::CodeCoverageResult,
+    ) -> Self {
+        self.code_coverage_result = code_coverage_result;
+        self
+    }
+    /// Sets `CodeLocation`.
+    #[must_use]
+    pub fn with_code_location(
+        mut self,
+        code_location: crate::metadata::metadata_api::CodeLocation,
+    ) -> Self {
+        self.code_location = code_location;
+        self
+    }
+    /// Sets `CodeCoverageWarning`.
+    #[must_use]
+    pub fn with_code_coverage_warning(
+        mut self,
+        code_coverage_warning: crate::metadata::metadata_api::CodeCoverageWarning,
+    ) -> Self {
+        self.code_coverage_warning = code_coverage_warning;
+        self
+    }
+    /// Sets `RunTestFailure`.
+    #[must_use]
+    pub fn with_run_test_failure(
+        mut self,
+        run_test_failure: crate::metadata::metadata_api::RunTestFailure,
+    ) -> Self {
+        self.run_test_failure = run_test_failure;
+        self
+    }
+    /// Sets `FlowCoverageResult`.
+    #[must_use]
+    pub fn with_flow_coverage_result(
+        mut self,
+        flow_coverage_result: crate::metadata::metadata_api::FlowCoverageResult,
+    ) -> Self {
+        self.flow_coverage_result = flow_coverage_result;
+        self
+    }
+    /// Sets `FlowCoverageWarning`.
+    #[must_use]
+    pub fn with_flow_coverage_warning(
+        mut self,
+        flow_coverage_warning: crate::metadata::metadata_api::FlowCoverageWarning,
+    ) -> Self {
+        self.flow_coverage_warning = flow_coverage_warning;
+        self
+    }
+    /// Sets `RunTestSuccess`.
+    #[must_use]
+    pub fn with_run_test_success(
+        mut self,
+        run_test_success: crate::metadata::metadata_api::RunTestSuccess,
+    ) -> Self {
+        self.run_test_success = run_test_success;
+        self
+    }
+    /// Sets `DeployNotification`.
+    #[must_use]
+    pub fn with_deploy_notification(
+        mut self,
+        deploy_notification: crate::metadata::metadata_api::DeployNotification,
+    ) -> Self {
+        self.deploy_notification = deploy_notification;
+        self
+    }
+    /// Sets `Metadata`.
+    #[must_use]
+    pub fn with_metadata(mut self, metadata: crate::common::Metadata) -> Self {
+        self.metadata = metadata;
+        self
+    }
+    /// Sets `AIApplication`.
+    #[must_use]
+    pub fn with_ai_application(
+        mut self,
+        ai_application: crate::metadata::ai::AIApplication,
+    ) -> Self {
+        self.ai_application = ai_application;
+        self
+    }
+    /// Sets `AIApplicationConfig`.
+    #[must_use]
+    pub fn with_ai_application_config(
+        mut self,
+        ai_application_config: crate::metadata::ai::AIApplicationConfig,
+    ) -> Self {
+        self.ai_application_config = ai_application_config;
+        self
+    }
+    /// Sets `AIReplyRecommendationsSettings`.
+    #[must_use]
+    pub fn with_ai_reply_recommendations_settings(
+        mut self,
+        ai_reply_recommendations_settings: crate::metadata::genreplyrecommendations::AIReplyRecommendationsSettings,
+    ) -> Self {
+        self.ai_reply_recommendations_settings = ai_reply_recommendations_settings;
+        self
+    }
+    /// Sets `AIScoringModelDefVersion`.
+    #[must_use]
+    pub fn with_ai_scoring_model_def_version(
+        mut self,
+        ai_scoring_model_def_version: crate::metadata::ai::AIScoringModelDefVersion,
+    ) -> Self {
+        self.ai_scoring_model_def_version = ai_scoring_model_def_version;
+        self
+    }
+    /// Sets `AIScoringStep`.
+    #[must_use]
+    pub fn with_ai_scoring_step(
+        mut self,
+        ai_scoring_step: crate::metadata::ai::AIScoringStep,
+    ) -> Self {
+        self.ai_scoring_step = ai_scoring_step;
+        self
+    }
+    /// Sets `AIScoringModelDefinition`.
+    #[must_use]
+    pub fn with_ai_scoring_model_definition(
+        mut self,
+        ai_scoring_model_definition: crate::metadata::ai::AIScoringModelDefinition,
+    ) -> Self {
+        self.ai_scoring_model_definition = ai_scoring_model_definition;
+        self
+    }
+    /// Sets `AIUsecaseDefinition`.
+    #[must_use]
+    pub fn with_ai_usecase_definition(
+        mut self,
+        ai_usecase_definition: crate::metadata::ai::AIUsecaseDefinition,
+    ) -> Self {
+        self.ai_usecase_definition = ai_usecase_definition;
+        self
+    }
+    /// Sets `AIUsecaseFieldMapping`.
+    #[must_use]
+    pub fn with_ai_usecase_field_mapping(
+        mut self,
+        ai_usecase_field_mapping: crate::metadata::ai::AIUsecaseFieldMapping,
+    ) -> Self {
+        self.ai_usecase_field_mapping = ai_usecase_field_mapping;
+        self
+    }
+    /// Sets `AIUsecaseModel`.
+    #[must_use]
+    pub fn with_ai_usecase_model(
+        mut self,
+        ai_usecase_model: crate::metadata::ai::AIUsecaseModel,
+    ) -> Self {
+        self.ai_usecase_model = ai_usecase_model;
+        self
+    }
+    /// Sets `AIFeatureExtractor`.
+    #[must_use]
+    pub fn with_ai_feature_extractor(
+        mut self,
+        ai_feature_extractor: crate::metadata::ai::AIFeatureExtractor,
+    ) -> Self {
+        self.ai_feature_extractor = ai_feature_extractor;
+        self
+    }
+    /// Sets `AIWorksheetTemplate`.
+    #[must_use]
+    pub fn with_ai_worksheet_template(
+        mut self,
+        ai_worksheet_template: crate::metadata::ai::AIWorksheetTemplate,
+    ) -> Self {
+        self.ai_worksheet_template = ai_worksheet_template;
+        self
+    }
+    /// Sets `AIWorksheetTemplateColumn`.
+    #[must_use]
+    pub fn with_ai_worksheet_template_column(
+        mut self,
+        ai_worksheet_template_column: crate::metadata::ai::AIWorksheetTemplateColumn,
+    ) -> Self {
+        self.ai_worksheet_template_column = ai_worksheet_template_column;
+        self
+    }
+    /// Sets `AccountIntelligenceSettings`.
+    #[must_use]
+    pub fn with_account_intelligence_settings(
+        mut self,
+        account_intelligence_settings: crate::settings::org_settings::AccountIntelligenceSettings,
+    ) -> Self {
+        self.account_intelligence_settings = account_intelligence_settings;
+        self
+    }
+    /// Sets `AccountPlanObjMeasCalcDef`.
+    #[must_use]
+    pub fn with_account_plan_obj_meas_calc_def(
+        mut self,
+        account_plan_obj_meas_calc_def: crate::metadata::accountplans::AccountPlanObjMeasCalcDef,
+    ) -> Self {
+        self.account_plan_obj_meas_calc_def = account_plan_obj_meas_calc_def;
+        self
+    }
+    /// Sets `AccountPlanObjMeasCalcCond`.
+    #[must_use]
+    pub fn with_account_plan_obj_meas_calc_cond(
+        mut self,
+        account_plan_obj_meas_calc_cond: crate::metadata::accountplans::AccountPlanObjMeasCalcCond,
+    ) -> Self {
+        self.account_plan_obj_meas_calc_cond = account_plan_obj_meas_calc_cond;
+        self
+    }
+    /// Sets `AccountRelationshipShareRule`.
+    #[must_use]
+    pub fn with_account_relationship_share_rule(
+        mut self,
+        account_relationship_share_rule: crate::metadata::commonprm::AccountRelationshipShareRule,
+    ) -> Self {
+        self.account_relationship_share_rule = account_relationship_share_rule;
+        self
+    }
+    /// Sets `AccountSettings`.
+    #[must_use]
+    pub fn with_account_settings(
+        mut self,
+        account_settings: crate::settings::org_settings::AccountSettings,
+    ) -> Self {
+        self.account_settings = account_settings;
+        self
+    }
+    /// Sets `ActionLauncherItemDef`.
+    #[must_use]
+    pub fn with_action_launcher_item_def(
+        mut self,
+        action_launcher_item_def: crate::metadata::quickactions::ActionLauncherItemDef,
+    ) -> Self {
+        self.action_launcher_item_def = action_launcher_item_def;
+        self
+    }
+    /// Sets `ActionLinkGroupTemplate`.
+    #[must_use]
+    pub fn with_action_link_group_template(
+        mut self,
+        action_link_group_template: crate::metadata::quickactions::ActionLinkGroupTemplate,
+    ) -> Self {
+        self.action_link_group_template = action_link_group_template;
+        self
+    }
+    /// Sets `ActionLinkTemplate`.
+    #[must_use]
+    pub fn with_action_link_template(
+        mut self,
+        action_link_template: crate::metadata::quickactions::ActionLinkTemplate,
+    ) -> Self {
+        self.action_link_template = action_link_template;
+        self
+    }
+    /// Sets `ActionPlanTemplate`.
+    #[must_use]
+    pub fn with_action_plan_template(
+        mut self,
+        action_plan_template: crate::metadata::admissionsconnectuser::ActionPlanTemplate,
+    ) -> Self {
+        self.action_plan_template = action_plan_template;
+        self
+    }
+    /// Sets `ActionPlanTemplateItem`.
+    #[must_use]
+    pub fn with_action_plan_template_item(
+        mut self,
+        action_plan_template_item: crate::metadata::admissionsconnectuser::ActionPlanTemplateItem,
+    ) -> Self {
+        self.action_plan_template_item = action_plan_template_item;
+        self
+    }
+    /// Sets `ActionPlanTemplateItemValue`.
+    #[must_use]
+    pub fn with_action_plan_template_item_value(
+        mut self,
+        action_plan_template_item_value: crate::metadata::admissionsconnectuser::ActionPlanTemplateItemValue,
+    ) -> Self {
+        self.action_plan_template_item_value = action_plan_template_item_value;
+        self
+    }
+    /// Sets `ActionPlanTemplateItemDependency`.
+    #[must_use]
+    pub fn with_action_plan_template_item_dependency(
+        mut self,
+        action_plan_template_item_dependency: crate::metadata::admissionsconnectuser::ActionPlanTemplateItemDependency,
+    ) -> Self {
+        self.action_plan_template_item_dependency = action_plan_template_item_dependency;
+        self
+    }
+    /// Sets `ActionsSettings`.
+    #[must_use]
+    pub fn with_actions_settings(
+        mut self,
+        actions_settings: crate::settings::org_settings::ActionsSettings,
+    ) -> Self {
+        self.actions_settings = actions_settings;
+        self
+    }
+    /// Sets `ActivationPlatform`.
+    #[must_use]
+    pub fn with_activation_platform(
+        mut self,
+        activation_platform: crate::metadata::activation::ActivationPlatform,
+    ) -> Self {
+        self.activation_platform = activation_platform;
+        self
+    }
+    /// Sets `ActivationPlatformActvAttr`.
+    #[must_use]
+    pub fn with_activation_platform_actv_attr(
+        mut self,
+        activation_platform_actv_attr: crate::metadata::activation::ActivationPlatformActvAttr,
+    ) -> Self {
+        self.activation_platform_actv_attr = activation_platform_actv_attr;
+        self
+    }
+    /// Sets `ActivationPlatformField`.
+    #[must_use]
+    pub fn with_activation_platform_field(
+        mut self,
+        activation_platform_field: crate::metadata::activation::ActivationPlatformField,
+    ) -> Self {
+        self.activation_platform_field = activation_platform_field;
+        self
+    }
+    /// Sets `ActivitiesSettings`.
+    #[must_use]
+    pub fn with_activities_settings(
+        mut self,
+        activities_settings: crate::settings::org_settings::ActivitiesSettings,
+    ) -> Self {
+        self.activities_settings = activities_settings;
+        self
+    }
+    /// Sets `ActnblListKeyPrfmIndDef`.
+    #[must_use]
+    pub fn with_actnbl_list_key_prfm_ind_def(
+        mut self,
+        actnbl_list_key_prfm_ind_def: crate::metadata::consentbannersettings::ActnblListKeyPrfmIndDef,
+    ) -> Self {
+        self.actnbl_list_key_prfm_ind_def = actnbl_list_key_prfm_ind_def;
+        self
+    }
+    /// Sets `ActvPfrmDataConnectorS3`.
+    #[must_use]
+    pub fn with_actv_pfrm_data_connector_s_3(
+        mut self,
+        actv_pfrm_data_connector_s_3: crate::metadata::activation::ActvPfrmDataConnectorS3,
+    ) -> Self {
+        self.actv_pfrm_data_connector_s_3 = actv_pfrm_data_connector_s_3;
+        self
+    }
+    /// Sets `ActvPlatformAdncIdentifier`.
+    #[must_use]
+    pub fn with_actv_platform_adnc_identifier(
+        mut self,
+        actv_platform_adnc_identifier: crate::metadata::activation::ActvPlatformAdncIdentifier,
+    ) -> Self {
+        self.actv_platform_adnc_identifier = actv_platform_adnc_identifier;
+        self
+    }
+    /// Sets `ActvPlatformFieldValue`.
+    #[must_use]
+    pub fn with_actv_platform_field_value(
+        mut self,
+        actv_platform_field_value: crate::metadata::activation::ActvPlatformFieldValue,
+    ) -> Self {
+        self.actv_platform_field_value = actv_platform_field_value;
+        self
+    }
+    /// Sets `ActvPlatformOAuthConnector`.
+    #[must_use]
+    pub fn with_actv_platform_o_auth_connector(
+        mut self,
+        actv_platform_o_auth_connector: crate::metadata::activation::ActvPlatformOAuthConnector,
+    ) -> Self {
+        self.actv_platform_o_auth_connector = actv_platform_o_auth_connector;
+        self
+    }
+    /// Sets `AddressSettings`.
+    #[must_use]
+    pub fn with_address_settings(
+        mut self,
+        address_settings: crate::settings::org_settings::AddressSettings,
+    ) -> Self {
+        self.address_settings = address_settings;
+        self
+    }
+    /// Sets `CountriesAndStates`.
+    #[must_use]
+    pub fn with_countries_and_states(
+        mut self,
+        countries_and_states: crate::settings::org_settings::CountriesAndStates,
+    ) -> Self {
+        self.countries_and_states = countries_and_states;
+        self
+    }
+    /// Sets `Country`.
+    #[must_use]
+    pub fn with_country(mut self, country: crate::settings::org_settings::Country) -> Self {
+        self.country = country;
+        self
+    }
+    /// Sets `State`.
+    #[must_use]
+    pub fn with_state(mut self, state: crate::settings::org_settings::State) -> Self {
+        self.state = state;
+        self
+    }
+    /// Sets `AgentforcePlatformTracingSettings`.
+    #[must_use]
+    pub fn with_agentforce_platform_tracing_settings(
+        mut self,
+        agentforce_platform_tracing_settings: crate::settings::org_settings::AgentforcePlatformTracingSettings,
+    ) -> Self {
+        self.agentforce_platform_tracing_settings = agentforce_platform_tracing_settings;
+        self
+    }
+    /// Sets `AgentforceProspectingSettings`.
+    #[must_use]
+    pub fn with_agentforce_prospecting_settings(
+        mut self,
+        agentforce_prospecting_settings: crate::settings::org_settings::AgentforceProspectingSettings,
+    ) -> Self {
+        self.agentforce_prospecting_settings = agentforce_prospecting_settings;
+        self
+    }
+    /// Sets `AgentforceSessionTracingSettings`.
+    #[must_use]
+    pub fn with_agentforce_session_tracing_settings(
+        mut self,
+        agentforce_session_tracing_settings: crate::settings::org_settings::AgentforceSessionTracingSettings,
+    ) -> Self {
+        self.agentforce_session_tracing_settings = agentforce_session_tracing_settings;
+        self
+    }
+    /// Sets `AgenticCtxtDecorDefinition`.
+    #[must_use]
+    pub fn with_agentic_ctxt_decor_definition(
+        mut self,
+        agentic_ctxt_decor_definition: crate::metadata::benefitmanagement::AgenticCtxtDecorDefinition,
+    ) -> Self {
+        self.agentic_ctxt_decor_definition = agentic_ctxt_decor_definition;
+        self
+    }
+    /// Sets `Ai4mSettings`.
+    #[must_use]
+    pub fn with_ai_4_m_settings(
+        mut self,
+        ai_4_m_settings: crate::settings::org_settings::Ai4mSettings,
+    ) -> Self {
+        self.ai_4_m_settings = ai_4_m_settings;
+        self
+    }
+    /// Sets `AiAgentDefinition`.
+    #[must_use]
+    pub fn with_ai_agent_definition(
+        mut self,
+        ai_agent_definition: crate::metadata::ai::AiAgentDefinition,
+    ) -> Self {
+        self.ai_agent_definition = ai_agent_definition;
+        self
+    }
+    /// Sets `ConversationContextVariable`.
+    #[must_use]
+    pub fn with_conversation_context_variable(
+        mut self,
+        conversation_context_variable: crate::common::ConversationContextVariable,
+    ) -> Self {
+        self.conversation_context_variable = conversation_context_variable;
+        self
+    }
+    /// Sets `ConversationContextVariableMapping`.
+    #[must_use]
+    pub fn with_conversation_context_variable_mapping(
+        mut self,
+        conversation_context_variable_mapping: crate::common::ConversationContextVariableMapping,
+    ) -> Self {
+        self.conversation_context_variable_mapping = conversation_context_variable_mapping;
+        self
+    }
+    /// Sets `AiAgentDefinitionPlanner`.
+    #[must_use]
+    pub fn with_ai_agent_definition_planner(
+        mut self,
+        ai_agent_definition_planner: crate::metadata::ai::AiAgentDefinitionPlanner,
+    ) -> Self {
+        self.ai_agent_definition_planner = ai_agent_definition_planner;
+        self
+    }
+    /// Sets `GenAiPlannerAttrMapping`.
+    #[must_use]
+    pub fn with_gen_ai_planner_attr_mapping(
+        mut self,
+        gen_ai_planner_attr_mapping: crate::metadata::ai::GenAiPlannerAttrMapping,
+    ) -> Self {
+        self.gen_ai_planner_attr_mapping = gen_ai_planner_attr_mapping;
+        self
+    }
+    /// Sets `GenAiPlannerFunctionDef`.
+    #[must_use]
+    pub fn with_gen_ai_planner_function_def(
+        mut self,
+        gen_ai_planner_function_def: crate::metadata::ai::GenAiPlannerFunctionDef,
+    ) -> Self {
+        self.gen_ai_planner_function_def = gen_ai_planner_function_def;
+        self
+    }
+    /// Sets `GenAiLocalPlugin`.
+    #[must_use]
+    pub fn with_gen_ai_local_plugin(
+        mut self,
+        gen_ai_local_plugin: crate::metadata::ai::GenAiLocalPlugin,
+    ) -> Self {
+        self.gen_ai_local_plugin = gen_ai_local_plugin;
+        self
+    }
+    /// Sets `AiPluginUtteranceDef`.
+    #[must_use]
+    pub fn with_ai_plugin_utterance_def(
+        mut self,
+        ai_plugin_utterance_def: crate::metadata::ai::AiPluginUtteranceDef,
+    ) -> Self {
+        self.ai_plugin_utterance_def = ai_plugin_utterance_def;
+        self
+    }
+    /// Sets `GenAiPluginFunctionDef`.
+    #[must_use]
+    pub fn with_gen_ai_plugin_function_def(
+        mut self,
+        gen_ai_plugin_function_def: crate::metadata::ai::GenAiPluginFunctionDef,
+    ) -> Self {
+        self.gen_ai_plugin_function_def = gen_ai_plugin_function_def;
+        self
+    }
+    /// Sets `GenAiPluginInstructionDef`.
+    #[must_use]
+    pub fn with_gen_ai_plugin_instruction_def(
+        mut self,
+        gen_ai_plugin_instruction_def: crate::metadata::ai::GenAiPluginInstructionDef,
+    ) -> Self {
+        self.gen_ai_plugin_instruction_def = gen_ai_plugin_instruction_def;
+        self
+    }
+    /// Sets `AiPlannerSurfaceDef`.
+    #[must_use]
+    pub fn with_ai_planner_surface_def(
+        mut self,
+        ai_planner_surface_def: crate::metadata::ai::AiPlannerSurfaceDef,
+    ) -> Self {
+        self.ai_planner_surface_def = ai_planner_surface_def;
+        self
+    }
+    /// Sets `AiPlannerSurfOtbdRouteDef`.
+    #[must_use]
+    pub fn with_ai_planner_surf_otbd_route_def(
+        mut self,
+        ai_planner_surf_otbd_route_def: crate::metadata::ai::AiPlannerSurfOtbdRouteDef,
+    ) -> Self {
+        self.ai_planner_surf_otbd_route_def = ai_planner_surf_otbd_route_def;
+        self
+    }
+    /// Sets `GenAiPlannerRuleExprAsgn`.
+    #[must_use]
+    pub fn with_gen_ai_planner_rule_expr_asgn(
+        mut self,
+        gen_ai_planner_rule_expr_asgn: crate::metadata::ai::GenAiPlannerRuleExprAsgn,
+    ) -> Self {
+        self.gen_ai_planner_rule_expr_asgn = gen_ai_planner_rule_expr_asgn;
+        self
+    }
+    /// Sets `GenAiPlannerRuleExprDef`.
+    #[must_use]
+    pub fn with_gen_ai_planner_rule_expr_def(
+        mut self,
+        gen_ai_planner_rule_expr_def: crate::metadata::ai::GenAiPlannerRuleExprDef,
+    ) -> Self {
+        self.gen_ai_planner_rule_expr_def = gen_ai_planner_rule_expr_def;
+        self
+    }
+    /// Sets `GenAiPlannerRuleExprCondition`.
+    #[must_use]
+    pub fn with_gen_ai_planner_rule_expr_condition(
+        mut self,
+        gen_ai_planner_rule_expr_condition: crate::metadata::ai::GenAiPlannerRuleExprCondition,
+    ) -> Self {
+        self.gen_ai_planner_rule_expr_condition = gen_ai_planner_rule_expr_condition;
+        self
+    }
+    /// Sets `AiAgentDefinitionVersion`.
+    #[must_use]
+    pub fn with_ai_agent_definition_version(
+        mut self,
+        ai_agent_definition_version: crate::metadata::ai::AiAgentDefinitionVersion,
+    ) -> Self {
+        self.ai_agent_definition_version = ai_agent_definition_version;
+        self
+    }
+    /// Sets `AiAgentDefinitionFieldLevelRecordAccess`.
+    #[must_use]
+    pub fn with_ai_agent_definition_field_level_record_access(
+        mut self,
+        ai_agent_definition_field_level_record_access: crate::metadata::ai::AiAgentDefinitionFieldLevelRecordAccess,
+    ) -> Self {
+        self.ai_agent_definition_field_level_record_access =
+            ai_agent_definition_field_level_record_access;
+        self
+    }
+    /// Sets `BotDialog`.
+    #[must_use]
+    pub fn with_bot_dialog(mut self, bot_dialog: crate::common::BotDialog) -> Self {
+        self.bot_dialog = bot_dialog;
+        self
+    }
+    /// Sets `BotStep`.
+    #[must_use]
+    pub fn with_bot_step(mut self, bot_step: crate::common::BotStep) -> Self {
+        self.bot_step = bot_step;
+        self
+    }
+    /// Sets `BotInvocation`.
+    #[must_use]
+    pub fn with_bot_invocation(mut self, bot_invocation: crate::common::BotInvocation) -> Self {
+        self.bot_invocation = bot_invocation;
+        self
+    }
+    /// Sets `BotInvocationMapping`.
+    #[must_use]
+    pub fn with_bot_invocation_mapping(
+        mut self,
+        bot_invocation_mapping: crate::common::BotInvocationMapping,
+    ) -> Self {
+        self.bot_invocation_mapping = bot_invocation_mapping;
+        self
+    }
+    /// Sets `BotMessage`.
+    #[must_use]
+    pub fn with_bot_message(mut self, bot_message: crate::common::BotMessage) -> Self {
+        self.bot_message = bot_message;
+        self
+    }
+    /// Sets `BotNavigation`.
+    #[must_use]
+    pub fn with_bot_navigation(mut self, bot_navigation: crate::common::BotNavigation) -> Self {
+        self.bot_navigation = bot_navigation;
+        self
+    }
+    /// Sets `BotNavigationLink`.
+    #[must_use]
+    pub fn with_bot_navigation_link(
+        mut self,
+        bot_navigation_link: crate::common::BotNavigationLink,
+    ) -> Self {
+        self.bot_navigation_link = bot_navigation_link;
+        self
+    }
+    /// Sets `BotStepCondition`.
+    #[must_use]
+    pub fn with_bot_step_condition(
+        mut self,
+        bot_step_condition: crate::common::BotStepCondition,
+    ) -> Self {
+        self.bot_step_condition = bot_step_condition;
+        self
+    }
+    /// Sets `BotVariableOperation`.
+    #[must_use]
+    pub fn with_bot_variable_operation(
+        mut self,
+        bot_variable_operation: crate::common::BotVariableOperation,
+    ) -> Self {
+        self.bot_variable_operation = bot_variable_operation;
+        self
+    }
+    /// Sets `BotQuickReplyOption`.
+    #[must_use]
+    pub fn with_bot_quick_reply_option(
+        mut self,
+        bot_quick_reply_option: crate::common::BotQuickReplyOption,
+    ) -> Self {
+        self.bot_quick_reply_option = bot_quick_reply_option;
+        self
+    }
+    /// Sets `BotVariableOperand`.
+    #[must_use]
+    pub fn with_bot_variable_operand(
+        mut self,
+        bot_variable_operand: crate::common::BotVariableOperand,
+    ) -> Self {
+        self.bot_variable_operand = bot_variable_operand;
+        self
+    }
+    /// Sets `ConversationDefinitionRichMessage`.
+    #[must_use]
+    pub fn with_conversation_definition_rich_message(
+        mut self,
+        conversation_definition_rich_message: crate::common::ConversationDefinitionRichMessage,
+    ) -> Self {
+        self.conversation_definition_rich_message = conversation_definition_rich_message;
+        self
+    }
+    /// Sets `ConversationRecordLookup`.
+    #[must_use]
+    pub fn with_conversation_record_lookup(
+        mut self,
+        conversation_record_lookup: crate::common::ConversationRecordLookup,
+    ) -> Self {
+        self.conversation_record_lookup = conversation_record_lookup;
+        self
+    }
+    /// Sets `ConversationRecordLookupCondition`.
+    #[must_use]
+    pub fn with_conversation_record_lookup_condition(
+        mut self,
+        conversation_record_lookup_condition: crate::common::ConversationRecordLookupCondition,
+    ) -> Self {
+        self.conversation_record_lookup_condition = conversation_record_lookup_condition;
+        self
+    }
+    /// Sets `ConversationRecordLookupField`.
+    #[must_use]
+    pub fn with_conversation_record_lookup_field(
+        mut self,
+        conversation_record_lookup_field: crate::common::ConversationRecordLookupField,
+    ) -> Self {
+        self.conversation_record_lookup_field = conversation_record_lookup_field;
+        self
+    }
+    /// Sets `ConversationDefinitionStepGoalMapping`.
+    #[must_use]
+    pub fn with_conversation_definition_step_goal_mapping(
+        mut self,
+        conversation_definition_step_goal_mapping: crate::common::ConversationDefinitionStepGoalMapping,
+    ) -> Self {
+        self.conversation_definition_step_goal_mapping = conversation_definition_step_goal_mapping;
+        self
+    }
+    /// Sets `ConversationSystemMessage`.
+    #[must_use]
+    pub fn with_conversation_system_message(
+        mut self,
+        conversation_system_message: crate::common::ConversationSystemMessage,
+    ) -> Self {
+        self.conversation_system_message = conversation_system_message;
+        self
+    }
+    /// Sets `ConversationSystemMessageMapping`.
+    #[must_use]
+    pub fn with_conversation_system_message_mapping(
+        mut self,
+        conversation_system_message_mapping: crate::common::ConversationSystemMessageMapping,
+    ) -> Self {
+        self.conversation_system_message_mapping = conversation_system_message_mapping;
+        self
+    }
+    /// Sets `ConversationVariable`.
+    #[must_use]
+    pub fn with_conversation_variable(
+        mut self,
+        conversation_variable: crate::common::ConversationVariable,
+    ) -> Self {
+        self.conversation_variable = conversation_variable;
+        self
+    }
+    /// Sets `AiAuthoringBundle`.
+    #[must_use]
+    pub fn with_ai_authoring_bundle(
+        mut self,
+        ai_authoring_bundle: crate::metadata::ai::AiAuthoringBundle,
+    ) -> Self {
+        self.ai_authoring_bundle = ai_authoring_bundle;
+        self
+    }
+    /// Sets `AiPlannerVoiceAvatarDef`.
+    #[must_use]
+    pub fn with_ai_planner_voice_avatar_def(
+        mut self,
+        ai_planner_voice_avatar_def: crate::metadata::ai::AiPlannerVoiceAvatarDef,
+    ) -> Self {
+        self.ai_planner_voice_avatar_def = ai_planner_voice_avatar_def;
+        self
+    }
+    /// Sets `AiPlannerVoiceDef`.
+    #[must_use]
+    pub fn with_ai_planner_voice_def(
+        mut self,
+        ai_planner_voice_def: crate::metadata::ai::AiPlannerVoiceDef,
+    ) -> Self {
+        self.ai_planner_voice_def = ai_planner_voice_def;
+        self
+    }
+    /// Sets `AiResponseFormat`.
+    #[must_use]
+    pub fn with_ai_response_format(
+        mut self,
+        ai_response_format: crate::metadata::ai::AiResponseFormat,
+    ) -> Self {
+        self.ai_response_format = ai_response_format;
+        self
+    }
+    /// Sets `AiResponseFormatIstr`.
+    #[must_use]
+    pub fn with_ai_response_format_istr(
+        mut self,
+        ai_response_format_istr: crate::metadata::ai::AiResponseFormatIstr,
+    ) -> Self {
+        self.ai_response_format_istr = ai_response_format_istr;
+        self
+    }
+    /// Sets `AiSurface`.
+    #[must_use]
+    pub fn with_ai_surface(mut self, ai_surface: crate::metadata::ai::AiSurface) -> Self {
+        self.ai_surface = ai_surface;
+        self
+    }
+    /// Sets `AiSurfaceInput`.
+    #[must_use]
+    pub fn with_ai_surface_input(
+        mut self,
+        ai_surface_input: crate::metadata::ai::AiSurfaceInput,
+    ) -> Self {
+        self.ai_surface_input = ai_surface_input;
+        self
+    }
+    /// Sets `AiSurfaceInstruction`.
+    #[must_use]
+    pub fn with_ai_surface_instruction(
+        mut self,
+        ai_surface_instruction: crate::metadata::ai::AiSurfaceInstruction,
+    ) -> Self {
+        self.ai_surface_instruction = ai_surface_instruction;
+        self
+    }
+    /// Sets `AiSurfaceResponseFormat`.
+    #[must_use]
+    pub fn with_ai_surface_response_format(
+        mut self,
+        ai_surface_response_format: crate::metadata::ai::AiSurfaceResponseFormat,
+    ) -> Self {
+        self.ai_surface_response_format = ai_surface_response_format;
+        self
+    }
+    /// Sets `AnalyticSnapshot`.
+    #[must_use]
+    pub fn with_analytic_snapshot(
+        mut self,
+        analytic_snapshot: crate::metadata::analytics::AnalyticSnapshot,
+    ) -> Self {
+        self.analytic_snapshot = analytic_snapshot;
+        self
+    }
+    /// Sets `AnalyticSnapshotMapping`.
+    #[must_use]
+    pub fn with_analytic_snapshot_mapping(
+        mut self,
+        analytic_snapshot_mapping: crate::metadata::analytics::AnalyticSnapshotMapping,
+    ) -> Self {
+        self.analytic_snapshot_mapping = analytic_snapshot_mapping;
+        self
+    }
+    /// Sets `AnalyticsAgentDefinition`.
+    #[must_use]
+    pub fn with_analytics_agent_definition(
+        mut self,
+        analytics_agent_definition: crate::metadata::analytics::AnalyticsAgentDefinition,
+    ) -> Self {
+        self.analytics_agent_definition = analytics_agent_definition;
+        self
+    }
+    /// Sets `AnalyticsDashboard`.
+    #[must_use]
+    pub fn with_analytics_dashboard(
+        mut self,
+        analytics_dashboard: crate::metadata::analytics::AnalyticsDashboard,
+    ) -> Self {
+        self.analytics_dashboard = analytics_dashboard;
+        self
+    }
+    /// Sets `AnalyticsDashboardLayout`.
+    #[must_use]
+    pub fn with_analytics_dashboard_layout(
+        mut self,
+        analytics_dashboard_layout: crate::metadata::analytics::AnalyticsDashboardLayout,
+    ) -> Self {
+        self.analytics_dashboard_layout = analytics_dashboard_layout;
+        self
+    }
+    /// Sets `AnalyticsDashboardPage`.
+    #[must_use]
+    pub fn with_analytics_dashboard_page(
+        mut self,
+        analytics_dashboard_page: crate::metadata::analytics::AnalyticsDashboardPage,
+    ) -> Self {
+        self.analytics_dashboard_page = analytics_dashboard_page;
+        self
+    }
+    /// Sets `AnalyticsDashPageWidget`.
+    #[must_use]
+    pub fn with_analytics_dash_page_widget(
+        mut self,
+        analytics_dash_page_widget: crate::metadata::analytics::AnalyticsDashPageWidget,
+    ) -> Self {
+        self.analytics_dash_page_widget = analytics_dash_page_widget;
+        self
+    }
+    /// Sets `AnalyticsDashboardWidget`.
+    #[must_use]
+    pub fn with_analytics_dashboard_widget(
+        mut self,
+        analytics_dashboard_widget: crate::metadata::analytics::AnalyticsDashboardWidget,
+    ) -> Self {
+        self.analytics_dashboard_widget = analytics_dashboard_widget;
+        self
+    }
+    /// Sets `AnalyticsButtonWidgetDef`.
+    #[must_use]
+    pub fn with_analytics_button_widget_def(
+        mut self,
+        analytics_button_widget_def: crate::metadata::analytics::AnalyticsButtonWidgetDef,
+    ) -> Self {
+        self.analytics_button_widget_def = analytics_button_widget_def;
+        self
+    }
+    /// Sets `AnalyticsContainerWidgetDef`.
+    #[must_use]
+    pub fn with_analytics_container_widget_def(
+        mut self,
+        analytics_container_widget_def: crate::metadata::analytics::AnalyticsContainerWidgetDef,
+    ) -> Self {
+        self.analytics_container_widget_def = analytics_container_widget_def;
+        self
+    }
+    /// Sets `AnlytDshbrdWdgtDynamicTkn`.
+    #[must_use]
+    pub fn with_anlyt_dshbrd_wdgt_dynamic_tkn(
+        mut self,
+        anlyt_dshbrd_wdgt_dynamic_tkn: crate::metadata::analytics::AnlytDshbrdWdgtDynamicTkn,
+    ) -> Self {
+        self.anlyt_dshbrd_wdgt_dynamic_tkn = anlyt_dshbrd_wdgt_dynamic_tkn;
+        self
+    }
+    /// Sets `AnalyticsFilterWidgetDef`.
+    #[must_use]
+    pub fn with_analytics_filter_widget_def(
+        mut self,
+        analytics_filter_widget_def: crate::metadata::analytics::AnalyticsFilterWidgetDef,
+    ) -> Self {
+        self.analytics_filter_widget_def = analytics_filter_widget_def;
+        self
+    }
+    /// Sets `AnalyticsImageWidgetDef`.
+    #[must_use]
+    pub fn with_analytics_image_widget_def(
+        mut self,
+        analytics_image_widget_def: crate::metadata::analytics::AnalyticsImageWidgetDef,
+    ) -> Self {
+        self.analytics_image_widget_def = analytics_image_widget_def;
+        self
+    }
+    /// Sets `AnalyticsMetricWidgetDef`.
+    #[must_use]
+    pub fn with_analytics_metric_widget_def(
+        mut self,
+        analytics_metric_widget_def: crate::metadata::analytics::AnalyticsMetricWidgetDef,
+    ) -> Self {
+        self.analytics_metric_widget_def = analytics_metric_widget_def;
+        self
+    }
+    /// Sets `AnalyticsNavWidgetDef`.
+    #[must_use]
+    pub fn with_analytics_nav_widget_def(
+        mut self,
+        analytics_nav_widget_def: crate::metadata::analytics::AnalyticsNavWidgetDef,
+    ) -> Self {
+        self.analytics_nav_widget_def = analytics_nav_widget_def;
+        self
+    }
+    /// Sets `AnalyticsParamWidgetDef`.
+    #[must_use]
+    pub fn with_analytics_param_widget_def(
+        mut self,
+        analytics_param_widget_def: crate::metadata::analytics::AnalyticsParamWidgetDef,
+    ) -> Self {
+        self.analytics_param_widget_def = analytics_param_widget_def;
+        self
+    }
+    /// Sets `AnalyticsTextWidgetDef`.
+    #[must_use]
+    pub fn with_analytics_text_widget_def(
+        mut self,
+        analytics_text_widget_def: crate::metadata::analytics::AnalyticsTextWidgetDef,
+    ) -> Self {
+        self.analytics_text_widget_def = analytics_text_widget_def;
+        self
+    }
+    /// Sets `AnalyticsVizWidgetDef`.
+    #[must_use]
+    pub fn with_analytics_viz_widget_def(
+        mut self,
+        analytics_viz_widget_def: crate::metadata::analytics::AnalyticsVizWidgetDef,
+    ) -> Self {
+        self.analytics_viz_widget_def = analytics_viz_widget_def;
+        self
+    }
+    /// Sets `AnalyticsAssetAction`.
+    #[must_use]
+    pub fn with_analytics_asset_action(
+        mut self,
+        analytics_asset_action: crate::metadata::analytics::AnalyticsAssetAction,
+    ) -> Self {
+        self.analytics_asset_action = analytics_asset_action;
+        self
+    }
+    /// Sets `AnalyticsWorkspaceAsset`.
+    #[must_use]
+    pub fn with_analytics_workspace_asset(
+        mut self,
+        analytics_workspace_asset: crate::metadata::analytics::AnalyticsWorkspaceAsset,
+    ) -> Self {
+        self.analytics_workspace_asset = analytics_workspace_asset;
+        self
+    }
+    /// Sets `AnalyticsDatasetDefinition`.
+    #[must_use]
+    pub fn with_analytics_dataset_definition(
+        mut self,
+        analytics_dataset_definition: crate::metadata::cganalytics::AnalyticsDatasetDefinition,
+    ) -> Self {
+        self.analytics_dataset_definition = analytics_dataset_definition;
+        self
+    }
+    /// Sets `AnalyticsLlmOverride`.
+    #[must_use]
+    pub fn with_analytics_llm_override(
+        mut self,
+        analytics_llm_override: crate::metadata::analytics::AnalyticsLlmOverride,
+    ) -> Self {
+        self.analytics_llm_override = analytics_llm_override;
+        self
+    }
+    /// Sets `AnalyticsSettings`.
+    #[must_use]
+    pub fn with_analytics_settings(
+        mut self,
+        analytics_settings: crate::settings::org_settings::AnalyticsSettings,
+    ) -> Self {
+        self.analytics_settings = analytics_settings;
+        self
+    }
+    /// Sets `AnalyticsVisualization`.
+    #[must_use]
+    pub fn with_analytics_visualization(
+        mut self,
+        analytics_visualization: crate::metadata::analytics::AnalyticsVisualization,
+    ) -> Self {
+        self.analytics_visualization = analytics_visualization;
+        self
+    }
+    /// Sets `AnalyticsVizField`.
+    #[must_use]
+    pub fn with_analytics_viz_field(
+        mut self,
+        analytics_viz_field: crate::metadata::analytics::AnalyticsVizField,
+    ) -> Self {
+        self.analytics_viz_field = analytics_viz_field;
+        self
+    }
+    /// Sets `AnalyticsVizViewDef`.
+    #[must_use]
+    pub fn with_analytics_viz_view_def(
+        mut self,
+        analytics_viz_view_def: crate::metadata::analytics::AnalyticsVizViewDef,
+    ) -> Self {
+        self.analytics_viz_view_def = analytics_viz_view_def;
+        self
+    }
+    /// Sets `AnalyticsWorkspace`.
+    #[must_use]
+    pub fn with_analytics_workspace(
+        mut self,
+        analytics_workspace: crate::metadata::analytics::AnalyticsWorkspace,
+    ) -> Self {
+        self.analytics_workspace = analytics_workspace;
+        self
+    }
+    /// Sets `AnimationRule`.
+    #[must_use]
+    pub fn with_animation_rule(
+        mut self,
+        animation_rule: crate::metadata::stages::AnimationRule,
+    ) -> Self {
+        self.animation_rule = animation_rule;
+        self
+    }
+    /// Sets `AnlytAgntFlbkSmntcModel`.
+    #[must_use]
+    pub fn with_anlyt_agnt_flbk_smntc_model(
+        mut self,
+        anlyt_agnt_flbk_smntc_model: crate::metadata::bots::AnlytAgntFlbkSmntcModel,
+    ) -> Self {
+        self.anlyt_agnt_flbk_smntc_model = anlyt_agnt_flbk_smntc_model;
+        self
+    }
+    /// Sets `ApexEmailNotifications`.
+    #[must_use]
+    pub fn with_apex_email_notifications(
+        mut self,
+        apex_email_notifications: crate::metadata::apex::ApexEmailNotifications,
+    ) -> Self {
+        self.apex_email_notifications = apex_email_notifications;
+        self
+    }
+    /// Sets `ApexEmailNotification`.
+    #[must_use]
+    pub fn with_apex_email_notification(
+        mut self,
+        apex_email_notification: crate::metadata::apex::ApexEmailNotification,
+    ) -> Self {
+        self.apex_email_notification = apex_email_notification;
+        self
+    }
+    /// Sets `ApexLimitSettings`.
+    #[must_use]
+    pub fn with_apex_limit_settings(
+        mut self,
+        apex_limit_settings: crate::metadata::fslmpsettingsdeployment::ApexLimitSettings,
+    ) -> Self {
+        self.apex_limit_settings = apex_limit_settings;
+        self
+    }
+    /// Sets `ApexLimit`.
+    #[must_use]
+    pub fn with_apex_limit(
+        mut self,
+        apex_limit: crate::metadata::fslmpsettingsdeployment::ApexLimit,
+    ) -> Self {
+        self.apex_limit = apex_limit;
+        self
+    }
+    /// Sets `ApexSettings`.
+    #[must_use]
+    pub fn with_apex_settings(
+        mut self,
+        apex_settings: crate::settings::org_settings::ApexSettings,
+    ) -> Self {
+        self.apex_settings = apex_settings;
+        self
+    }
+    /// Sets `ApexTestSuite`.
+    #[must_use]
+    pub fn with_apex_test_suite(
+        mut self,
+        apex_test_suite: crate::metadata::apex::ApexTestSuite,
+    ) -> Self {
+        self.apex_test_suite = apex_test_suite;
+        self
+    }
+    /// Sets `ApiNamedQuery`.
+    #[must_use]
+    pub fn with_api_named_query(
+        mut self,
+        api_named_query: crate::metadata::integration::ApiNamedQuery,
+    ) -> Self {
+        self.api_named_query = api_named_query;
+        self
+    }
+    /// Sets `ApiNamedQueryParameter`.
+    #[must_use]
+    pub fn with_api_named_query_parameter(
+        mut self,
+        api_named_query_parameter: crate::metadata::integration::ApiNamedQueryParameter,
+    ) -> Self {
+        self.api_named_query_parameter = api_named_query_parameter;
+        self
+    }
+    /// Sets `AppExperienceSettings`.
+    #[must_use]
+    pub fn with_app_experience_settings(
+        mut self,
+        app_experience_settings: crate::settings::org_settings::AppExperienceSettings,
+    ) -> Self {
+        self.app_experience_settings = app_experience_settings;
+        self
+    }
+    /// Sets `AppFrameworkApp`.
+    #[must_use]
+    pub fn with_app_framework_app(
+        mut self,
+        app_framework_app: crate::metadata::applications::AppFrameworkApp,
+    ) -> Self {
+        self.app_framework_app = app_framework_app;
+        self
+    }
+    /// Sets `AppFrameworkInstalledAsset`.
+    #[must_use]
+    pub fn with_app_framework_installed_asset(
+        mut self,
+        app_framework_installed_asset: crate::metadata::applications::AppFrameworkInstalledAsset,
+    ) -> Self {
+        self.app_framework_installed_asset = app_framework_installed_asset;
+        self
+    }
+    /// Sets `AppFrameworkTemplateBundle`.
+    #[must_use]
+    pub fn with_app_framework_template_bundle(
+        mut self,
+        app_framework_template_bundle: crate::metadata::applications::AppFrameworkTemplateBundle,
+    ) -> Self {
+        self.app_framework_template_bundle = app_framework_template_bundle;
+        self
+    }
+    /// Sets `AppMenu`.
+    #[must_use]
+    pub fn with_app_menu(mut self, app_menu: crate::metadata::applications::AppMenu) -> Self {
+        self.app_menu = app_menu;
+        self
+    }
+    /// Sets `AppMenuItem`.
+    #[must_use]
+    pub fn with_app_menu_item(
+        mut self,
+        app_menu_item: crate::metadata::applications::AppMenuItem,
+    ) -> Self {
+        self.app_menu_item = app_menu_item;
+        self
+    }
+    /// Sets `AppointmentAssignmentPolicy`.
+    #[must_use]
+    pub fn with_appointment_assignment_policy(
+        mut self,
+        appointment_assignment_policy: crate::metadata::assetscheduling::AppointmentAssignmentPolicy,
+    ) -> Self {
+        self.appointment_assignment_policy = appointment_assignment_policy;
+        self
+    }
+    /// Sets `AppointmentBookingSettings`.
+    #[must_use]
+    pub fn with_appointment_booking_settings(
+        mut self,
+        appointment_booking_settings: crate::metadata::fslmpsettingsdeployment::AppointmentBookingSettings,
+    ) -> Self {
+        self.appointment_booking_settings = appointment_booking_settings;
+        self
+    }
+    /// Sets `AppointmentSchedulingPolicy`.
+    #[must_use]
+    pub fn with_appointment_scheduling_policy(
+        mut self,
+        appointment_scheduling_policy: crate::metadata::assetscheduling::AppointmentSchedulingPolicy,
+    ) -> Self {
+        self.appointment_scheduling_policy = appointment_scheduling_policy;
+        self
+    }
+    /// Sets `ApprovalProcess`.
+    #[must_use]
+    pub fn with_approval_process(
+        mut self,
+        approval_process: crate::metadata::automation::ApprovalProcess,
+    ) -> Self {
+        self.approval_process = approval_process;
+        self
+    }
+    /// Sets `ApprovalSubmitter`.
+    #[must_use]
+    pub fn with_approval_submitter(
+        mut self,
+        approval_submitter: crate::metadata::automation::ApprovalSubmitter,
+    ) -> Self {
+        self.approval_submitter = approval_submitter;
+        self
+    }
+    /// Sets `ApprovalPageField`.
+    #[must_use]
+    pub fn with_approval_page_field(
+        mut self,
+        approval_page_field: crate::metadata::automation::ApprovalPageField,
+    ) -> Self {
+        self.approval_page_field = approval_page_field;
+        self
+    }
+    /// Sets `ApprovalStep`.
+    #[must_use]
+    pub fn with_approval_step(
+        mut self,
+        approval_step: crate::metadata::automation::ApprovalStep,
+    ) -> Self {
+        self.approval_step = approval_step;
+        self
+    }
+    /// Sets `ApprovalAction`.
+    #[must_use]
+    pub fn with_approval_action(
+        mut self,
+        approval_action: crate::metadata::automation::ApprovalAction,
+    ) -> Self {
+        self.approval_action = approval_action;
+        self
+    }
+    /// Sets `WorkflowActionReference`.
+    #[must_use]
+    pub fn with_workflow_action_reference(
+        mut self,
+        workflow_action_reference: crate::common::WorkflowActionReference,
+    ) -> Self {
+        self.workflow_action_reference = workflow_action_reference;
+        self
+    }
+    /// Sets `ApprovalStepApprover`.
+    #[must_use]
+    pub fn with_approval_step_approver(
+        mut self,
+        approval_step_approver: crate::metadata::automation::ApprovalStepApprover,
+    ) -> Self {
+        self.approval_step_approver = approval_step_approver;
+        self
+    }
+    /// Sets `Approver`.
+    #[must_use]
+    pub fn with_approver(mut self, approver: crate::metadata::automation::Approver) -> Self {
+        self.approver = approver;
+        self
+    }
+    /// Sets `ApprovalEntryCriteria`.
+    #[must_use]
+    pub fn with_approval_entry_criteria(
+        mut self,
+        approval_entry_criteria: crate::metadata::automation::ApprovalEntryCriteria,
+    ) -> Self {
+        self.approval_entry_criteria = approval_entry_criteria;
+        self
+    }
+    /// Sets `FilterItem`.
+    #[must_use]
+    pub fn with_filter_item(mut self, filter_item: crate::common::FilterItem) -> Self {
+        self.filter_item = filter_item;
+        self
+    }
+    /// Sets `DuplicateRuleFilterItem`.
+    #[must_use]
+    pub fn with_duplicate_rule_filter_item(
+        mut self,
+        duplicate_rule_filter_item: crate::metadata::automation::DuplicateRuleFilterItem,
+    ) -> Self {
+        self.duplicate_rule_filter_item = duplicate_rule_filter_item;
+        self
+    }
+    /// Sets `ApprovalStepRejectBehavior`.
+    #[must_use]
+    pub fn with_approval_step_reject_behavior(
+        mut self,
+        approval_step_reject_behavior: crate::metadata::automation::ApprovalStepRejectBehavior,
+    ) -> Self {
+        self.approval_step_reject_behavior = approval_step_reject_behavior;
+        self
+    }
+    /// Sets `NextAutomatedApprover`.
+    #[must_use]
+    pub fn with_next_automated_approver(
+        mut self,
+        next_automated_approver: crate::metadata::automation::NextAutomatedApprover,
+    ) -> Self {
+        self.next_automated_approver = next_automated_approver;
+        self
+    }
+    /// Sets `ApptBookingConfig`.
+    #[must_use]
+    pub fn with_appt_booking_config(
+        mut self,
+        appt_booking_config: crate::metadata::applications::ApptBookingConfig,
+    ) -> Self {
+        self.appt_booking_config = appt_booking_config;
+        self
+    }
+    /// Sets `ApptBookingUrlConfig`.
+    #[must_use]
+    pub fn with_appt_booking_url_config(
+        mut self,
+        appt_booking_url_config: crate::metadata::applications::ApptBookingUrlConfig,
+    ) -> Self {
+        self.appt_booking_url_config = appt_booking_url_config;
+        self
+    }
+    /// Sets `AssignmentRule`.
+    #[must_use]
+    pub fn with_assignment_rule(
+        mut self,
+        assignment_rule: crate::metadata::automation::AssignmentRule,
+    ) -> Self {
+        self.assignment_rule = assignment_rule;
+        self
+    }
+    /// Sets `RuleEntry`.
+    #[must_use]
+    pub fn with_rule_entry(mut self, rule_entry: crate::metadata::automation::RuleEntry) -> Self {
+        self.rule_entry = rule_entry;
+        self
+    }
+    /// Sets `EscalationAction`.
+    #[must_use]
+    pub fn with_escalation_action(
+        mut self,
+        escalation_action: crate::metadata::automation::EscalationAction,
+    ) -> Self {
+        self.escalation_action = escalation_action;
+        self
+    }
+    /// Sets `AssignmentRules`.
+    #[must_use]
+    pub fn with_assignment_rules(
+        mut self,
+        assignment_rules: crate::metadata::automation::AssignmentRules,
+    ) -> Self {
+        self.assignment_rules = assignment_rules;
+        self
+    }
+    /// Sets `Audience`.
+    #[must_use]
+    pub fn with_audience(mut self, audience: crate::metadata::communities::Audience) -> Self {
+        self.audience = audience;
+        self
+    }
+    /// Sets `AudienceCriteria`.
+    #[must_use]
+    pub fn with_audience_criteria(
+        mut self,
+        audience_criteria: crate::metadata::communities::AudienceCriteria,
+    ) -> Self {
+        self.audience_criteria = audience_criteria;
+        self
+    }
+    /// Sets `AudienceCriterion`.
+    #[must_use]
+    pub fn with_audience_criterion(
+        mut self,
+        audience_criterion: crate::metadata::communities::AudienceCriterion,
+    ) -> Self {
+        self.audience_criterion = audience_criterion;
+        self
+    }
+    /// Sets `AudienceCriteriaValue`.
+    #[must_use]
+    pub fn with_audience_criteria_value(
+        mut self,
+        audience_criteria_value: crate::metadata::communities::AudienceCriteriaValue,
+    ) -> Self {
+        self.audience_criteria_value = audience_criteria_value;
+        self
+    }
+    /// Sets `AuraDefinitionBundle`.
+    #[must_use]
+    pub fn with_aura_definition_bundle(
+        mut self,
+        aura_definition_bundle: crate::metadata::lwc::AuraDefinitionBundle,
+    ) -> Self {
+        self.aura_definition_bundle = aura_definition_bundle;
+        self
+    }
+    /// Sets `AuraDefinitions`.
+    #[must_use]
+    pub fn with_aura_definitions(
+        mut self,
+        aura_definitions: crate::metadata::lwc::AuraDefinitions,
+    ) -> Self {
+        self.aura_definitions = aura_definitions;
+        self
+    }
+    /// Sets `AuraDefinition`.
+    #[must_use]
+    pub fn with_aura_definition(
+        mut self,
+        aura_definition: crate::metadata::lwc::AuraDefinition,
+    ) -> Self {
+        self.aura_definition = aura_definition;
+        self
+    }
+    /// Sets `PackageVersion`.
+    #[must_use]
+    pub fn with_package_version(
+        mut self,
+        package_version: crate::packaging::packages::PackageVersion,
+    ) -> Self {
+        self.package_version = package_version;
+        self
+    }
+    /// Sets `AuthProvider`.
+    #[must_use]
+    pub fn with_auth_provider(
+        mut self,
+        auth_provider: crate::metadata::identity::AuthProvider,
+    ) -> Self {
+        self.auth_provider = auth_provider;
+        self
+    }
+    /// Sets `AuthProvParamFwdAllowlist`.
+    #[must_use]
+    pub fn with_auth_prov_param_fwd_allowlist(
+        mut self,
+        auth_prov_param_fwd_allowlist: crate::metadata::identity::AuthProvParamFwdAllowlist,
+    ) -> Self {
+        self.auth_prov_param_fwd_allowlist = auth_prov_param_fwd_allowlist;
+        self
+    }
+    /// Sets `AutoResponseRule`.
+    #[must_use]
+    pub fn with_auto_response_rule(
+        mut self,
+        auto_response_rule: crate::metadata::automation::AutoResponseRule,
+    ) -> Self {
+        self.auto_response_rule = auto_response_rule;
+        self
+    }
+    /// Sets `AutoResponseRules`.
+    #[must_use]
+    pub fn with_auto_response_rules(
+        mut self,
+        auto_response_rules: crate::metadata::automation::AutoResponseRules,
+    ) -> Self {
+        self.auto_response_rules = auto_response_rules;
+        self
+    }
+    /// Sets `AutomatedContactsSettings`.
+    #[must_use]
+    pub fn with_automated_contacts_settings(
+        mut self,
+        automated_contacts_settings: crate::settings::org_settings::AutomatedContactsSettings,
+    ) -> Self {
+        self.automated_contacts_settings = automated_contacts_settings;
+        self
+    }
+    /// Sets `AutomationPipeline`.
+    #[must_use]
+    pub fn with_automation_pipeline(
+        mut self,
+        automation_pipeline: crate::metadata::automation::AutomationPipeline,
+    ) -> Self {
+        self.automation_pipeline = automation_pipeline;
+        self
+    }
+    /// Sets `AutomatorConfigSettings`.
+    #[must_use]
+    pub fn with_automator_config_settings(
+        mut self,
+        automator_config_settings: crate::metadata::fslmpsettingsdeployment::AutomatorConfigSettings,
+    ) -> Self {
+        self.automator_config_settings = automator_config_settings;
+        self
+    }
+    /// Sets `AutomatorConfig`.
+    #[must_use]
+    pub fn with_automator_config(
+        mut self,
+        automator_config: crate::metadata::fslmpsettingsdeployment::AutomatorConfig,
+    ) -> Self {
+        self.automator_config = automator_config;
+        self
+    }
+    /// Sets `BillingSettings`.
+    #[must_use]
+    pub fn with_billing_settings(
+        mut self,
+        billing_settings: crate::metadata::billingadvanced::BillingSettings,
+    ) -> Self {
+        self.billing_settings = billing_settings;
+        self
+    }
+    /// Sets `BlacklistedConsumer`.
+    #[must_use]
+    pub fn with_blacklisted_consumer(
+        mut self,
+        blacklisted_consumer: crate::metadata::networksecurity::BlacklistedConsumer,
+    ) -> Self {
+        self.blacklisted_consumer = blacklisted_consumer;
+        self
+    }
+    /// Sets `BlockchainSettings`.
+    #[must_use]
+    pub fn with_blockchain_settings(
+        mut self,
+        blockchain_settings: crate::settings::org_settings::BlockchainSettings,
+    ) -> Self {
+        self.blockchain_settings = blockchain_settings;
+        self
+    }
+    /// Sets `Bot`.
+    #[must_use]
+    pub fn with_bot(mut self, bot: crate::metadata::chatbot::Bot) -> Self {
+        self.bot = bot;
+        self
+    }
+    /// Sets `LocalMlDomain`.
+    #[must_use]
+    pub fn with_local_ml_domain(
+        mut self,
+        local_ml_domain: crate::metadata::chatbot::LocalMlDomain,
+    ) -> Self {
+        self.local_ml_domain = local_ml_domain;
+        self
+    }
+    /// Sets `MlIntent`.
+    #[must_use]
+    pub fn with_ml_intent(mut self, ml_intent: crate::metadata::chatbot::MlIntent) -> Self {
+        self.ml_intent = ml_intent;
+        self
+    }
+    /// Sets `MlIntentUtterance`.
+    #[must_use]
+    pub fn with_ml_intent_utterance(
+        mut self,
+        ml_intent_utterance: crate::metadata::chatbot::MlIntentUtterance,
+    ) -> Self {
+        self.ml_intent_utterance = ml_intent_utterance;
+        self
+    }
+    /// Sets `MlRelatedIntent`.
+    #[must_use]
+    pub fn with_ml_related_intent(
+        mut self,
+        ml_related_intent: crate::metadata::chatbot::MlRelatedIntent,
+    ) -> Self {
+        self.ml_related_intent = ml_related_intent;
+        self
+    }
+    /// Sets `MlSlotClass`.
+    #[must_use]
+    pub fn with_ml_slot_class(
+        mut self,
+        ml_slot_class: crate::metadata::chatbot::MlSlotClass,
+    ) -> Self {
+        self.ml_slot_class = ml_slot_class;
+        self
+    }
+    /// Sets `MlSlotClassValue`.
+    #[must_use]
+    pub fn with_ml_slot_class_value(
+        mut self,
+        ml_slot_class_value: crate::metadata::chatbot::MlSlotClassValue,
+    ) -> Self {
+        self.ml_slot_class_value = ml_slot_class_value;
+        self
+    }
+    /// Sets `SynonymGroup`.
+    #[must_use]
+    pub fn with_synonym_group(mut self, synonym_group: crate::common::SynonymGroup) -> Self {
+        self.synonym_group = synonym_group;
+        self
+    }
+    /// Sets `BotVersion`.
+    #[must_use]
+    pub fn with_bot_version(mut self, bot_version: crate::metadata::chatbot::BotVersion) -> Self {
+        self.bot_version = bot_version;
+        self
+    }
+    /// Sets `BotDialogGroup`.
+    #[must_use]
+    pub fn with_bot_dialog_group(
+        mut self,
+        bot_dialog_group: crate::metadata::chatbot::BotDialogGroup,
+    ) -> Self {
+        self.bot_dialog_group = bot_dialog_group;
+        self
+    }
+    /// Sets `ConversationDefinitionPlanner`.
+    #[must_use]
+    pub fn with_conversation_definition_planner(
+        mut self,
+        conversation_definition_planner: crate::metadata::chatbot::ConversationDefinitionPlanner,
+    ) -> Self {
+        self.conversation_definition_planner = conversation_definition_planner;
+        self
+    }
+    /// Sets `ConversationDefinitionGoal`.
+    #[must_use]
+    pub fn with_conversation_definition_goal(
+        mut self,
+        conversation_definition_goal: crate::metadata::chatbot::ConversationDefinitionGoal,
+    ) -> Self {
+        self.conversation_definition_goal = conversation_definition_goal;
+        self
+    }
+    /// Sets `ConversationSystemDialog`.
+    #[must_use]
+    pub fn with_conversation_system_dialog(
+        mut self,
+        conversation_system_dialog: crate::metadata::chatbot::ConversationSystemDialog,
+    ) -> Self {
+        self.conversation_system_dialog = conversation_system_dialog;
+        self
+    }
+    /// Sets `ConversationDefinitionNlpProvider`.
+    #[must_use]
+    pub fn with_conversation_definition_nlp_provider(
+        mut self,
+        conversation_definition_nlp_provider: crate::metadata::chatbot::ConversationDefinitionNlpProvider,
+    ) -> Self {
+        self.conversation_definition_nlp_provider = conversation_definition_nlp_provider;
+        self
+    }
+    /// Sets `WelcomeRecommendation`.
+    #[must_use]
+    pub fn with_welcome_recommendation(
+        mut self,
+        welcome_recommendation: crate::metadata::chatbot::WelcomeRecommendation,
+    ) -> Self {
+        self.welcome_recommendation = welcome_recommendation;
+        self
+    }
+    /// Sets `ConversationDefinitionChannelProvider`.
+    #[must_use]
+    pub fn with_conversation_definition_channel_provider(
+        mut self,
+        conversation_definition_channel_provider: crate::metadata::chatbot::ConversationDefinitionChannelProvider,
+    ) -> Self {
+        self.conversation_definition_channel_provider = conversation_definition_channel_provider;
+        self
+    }
+    /// Sets `PageContextVariable`.
+    #[must_use]
+    pub fn with_page_context_variable(
+        mut self,
+        page_context_variable: crate::metadata::chatbot::PageContextVariable,
+    ) -> Self {
+        self.page_context_variable = page_context_variable;
+        self
+    }
+    /// Sets `BotBlock`.
+    #[must_use]
+    pub fn with_bot_block(mut self, bot_block: crate::metadata::chatbot::BotBlock) -> Self {
+        self.bot_block = bot_block;
+        self
+    }
+    /// Sets `BotBlockVersion`.
+    #[must_use]
+    pub fn with_bot_block_version(
+        mut self,
+        bot_block_version: crate::metadata::chatbot::BotBlockVersion,
+    ) -> Self {
+        self.bot_block_version = bot_block_version;
+        self
+    }
+    /// Sets `BotEmailDefinition`.
+    #[must_use]
+    pub fn with_bot_email_definition(
+        mut self,
+        bot_email_definition: crate::metadata::bots::BotEmailDefinition,
+    ) -> Self {
+        self.bot_email_definition = bot_email_definition;
+        self
+    }
+    /// Sets `BotSettings`.
+    #[must_use]
+    pub fn with_bot_settings(
+        mut self,
+        bot_settings: crate::settings::org_settings::BotSettings,
+    ) -> Self {
+        self.bot_settings = bot_settings;
+        self
+    }
+    /// Sets `BotTemplate`.
+    #[must_use]
+    pub fn with_bot_template(
+        mut self,
+        bot_template: crate::metadata::chatbot::BotTemplate,
+    ) -> Self {
+        self.bot_template = bot_template;
+        self
+    }
+    /// Sets `BrandingSet`.
+    #[must_use]
+    pub fn with_branding_set(
+        mut self,
+        branding_set: crate::metadata::experience::BrandingSet,
+    ) -> Self {
+        self.branding_set = branding_set;
+        self
+    }
+    /// Sets `BrandingSetProperty`.
+    #[must_use]
+    pub fn with_branding_set_property(
+        mut self,
+        branding_set_property: crate::metadata::experience::BrandingSetProperty,
+    ) -> Self {
+        self.branding_set_property = branding_set_property;
+        self
+    }
+    /// Sets `BriefcaseDefinition`.
+    #[must_use]
+    pub fn with_briefcase_definition(
+        mut self,
+        briefcase_definition: crate::metadata::briefcase::BriefcaseDefinition,
+    ) -> Self {
+        self.briefcase_definition = briefcase_definition;
+        self
+    }
+    /// Sets `BriefcaseRule`.
+    #[must_use]
+    pub fn with_briefcase_rule(
+        mut self,
+        briefcase_rule: crate::metadata::briefcase::BriefcaseRule,
+    ) -> Self {
+        self.briefcase_rule = briefcase_rule;
+        self
+    }
+    /// Sets `BriefcaseRuleFilter`.
+    #[must_use]
+    pub fn with_briefcase_rule_filter(
+        mut self,
+        briefcase_rule_filter: crate::metadata::briefcase::BriefcaseRuleFilter,
+    ) -> Self {
+        self.briefcase_rule_filter = briefcase_rule_filter;
+        self
+    }
+    /// Sets `BusinessHoursEntry`.
+    #[must_use]
+    pub fn with_business_hours_entry(
+        mut self,
+        business_hours_entry: crate::metadata::businessrules::BusinessHoursEntry,
+    ) -> Self {
+        self.business_hours_entry = business_hours_entry;
+        self
+    }
+    /// Sets `BusinessHoursSettings`.
+    #[must_use]
+    pub fn with_business_hours_settings(
+        mut self,
+        business_hours_settings: crate::settings::org_settings::BusinessHoursSettings,
+    ) -> Self {
+        self.business_hours_settings = business_hours_settings;
+        self
+    }
+    /// Sets `Holiday`.
+    #[must_use]
+    pub fn with_holiday(mut self, holiday: crate::settings::org_settings::Holiday) -> Self {
+        self.holiday = holiday;
+        self
+    }
+    /// Sets `BusinessProcess`.
+    #[must_use]
+    pub fn with_business_process(
+        mut self,
+        business_process: crate::metadata::objects::BusinessProcess,
+    ) -> Self {
+        self.business_process = business_process;
+        self
+    }
+    /// Sets `PicklistValue`.
+    #[must_use]
+    pub fn with_picklist_value(
+        mut self,
+        picklist_value: crate::metadata::picklists::PicklistValue,
+    ) -> Self {
+        self.picklist_value = picklist_value;
+        self
+    }
+    /// Sets `BusinessProcessGroup`.
+    #[must_use]
+    pub fn with_business_process_group(
+        mut self,
+        business_process_group: crate::metadata::surveyadvancedfeatures::BusinessProcessGroup,
+    ) -> Self {
+        self.business_process_group = business_process_group;
+        self
+    }
+    /// Sets `BusinessProcessDefinition`.
+    #[must_use]
+    pub fn with_business_process_definition(
+        mut self,
+        business_process_definition: crate::metadata::surveyadvancedfeatures::BusinessProcessDefinition,
+    ) -> Self {
+        self.business_process_definition = business_process_definition;
+        self
+    }
+    /// Sets `BusinessProcessFeedback`.
+    #[must_use]
+    pub fn with_business_process_feedback(
+        mut self,
+        business_process_feedback: crate::metadata::surveyadvancedfeatures::BusinessProcessFeedback,
+    ) -> Self {
+        self.business_process_feedback = business_process_feedback;
+        self
+    }
+    /// Sets `BusinessValueMetricsSettings`.
+    #[must_use]
+    pub fn with_business_value_metrics_settings(
+        mut self,
+        business_value_metrics_settings: crate::settings::org_settings::BusinessValueMetricsSettings,
+    ) -> Self {
+        self.business_value_metrics_settings = business_value_metrics_settings;
+        self
+    }
+    /// Sets `CMSConnectSource`.
+    #[must_use]
+    pub fn with_cms_connect_source(
+        mut self,
+        cms_connect_source: crate::metadata::communities::CMSConnectSource,
+    ) -> Self {
+        self.cms_connect_source = cms_connect_source;
+        self
+    }
+    /// Sets `CMSConnectAsset`.
+    #[must_use]
+    pub fn with_cms_connect_asset(
+        mut self,
+        cms_connect_asset: crate::metadata::communities::CMSConnectAsset,
+    ) -> Self {
+        self.cms_connect_asset = cms_connect_asset;
+        self
+    }
+    /// Sets `CMSConnectLanguage`.
+    #[must_use]
+    pub fn with_cms_connect_language(
+        mut self,
+        cms_connect_language: crate::metadata::communities::CMSConnectLanguage,
+    ) -> Self {
+        self.cms_connect_language = cms_connect_language;
+        self
+    }
+    /// Sets `CMSConnectPersonalization`.
+    #[must_use]
+    pub fn with_cms_connect_personalization(
+        mut self,
+        cms_connect_personalization: crate::metadata::communities::CMSConnectPersonalization,
+    ) -> Self {
+        self.cms_connect_personalization = cms_connect_personalization;
+        self
+    }
+    /// Sets `CMSConnectResourceType`.
+    #[must_use]
+    pub fn with_cms_connect_resource_type(
+        mut self,
+        cms_connect_resource_type: crate::metadata::communities::CMSConnectResourceType,
+    ) -> Self {
+        self.cms_connect_resource_type = cms_connect_resource_type;
+        self
+    }
+    /// Sets `CMSConnectResourceDefinition`.
+    #[must_use]
+    pub fn with_cms_connect_resource_definition(
+        mut self,
+        cms_connect_resource_definition: crate::metadata::communities::CMSConnectResourceDefinition,
+    ) -> Self {
+        self.cms_connect_resource_definition = cms_connect_resource_definition;
+        self
+    }
+    /// Sets `CallCenter`.
+    #[must_use]
+    pub fn with_call_center(
+        mut self,
+        call_center: crate::metadata::callcenter::CallCenter,
+    ) -> Self {
+        self.call_center = call_center;
+        self
+    }
+    /// Sets `ContactCenterChannel`.
+    #[must_use]
+    pub fn with_contact_center_channel(
+        mut self,
+        contact_center_channel: crate::metadata::callcenter::ContactCenterChannel,
+    ) -> Self {
+        self.contact_center_channel = contact_center_channel;
+        self
+    }
+    /// Sets `CallCenterSection`.
+    #[must_use]
+    pub fn with_call_center_section(
+        mut self,
+        call_center_section: crate::metadata::callcenter::CallCenterSection,
+    ) -> Self {
+        self.call_center_section = call_center_section;
+        self
+    }
+    /// Sets `CallCenterItem`.
+    #[must_use]
+    pub fn with_call_center_item(
+        mut self,
+        call_center_item: crate::metadata::callcenter::CallCenterItem,
+    ) -> Self {
+        self.call_center_item = call_center_item;
+        self
+    }
+    /// Sets `VendorCallCenterStatusMap`.
+    #[must_use]
+    pub fn with_vendor_call_center_status_map(
+        mut self,
+        vendor_call_center_status_map: crate::metadata::callcenter::VendorCallCenterStatusMap,
+    ) -> Self {
+        self.vendor_call_center_status_map = vendor_call_center_status_map;
+        self
+    }
+    /// Sets `CallCenterRoutingMap`.
+    #[must_use]
+    pub fn with_call_center_routing_map(
+        mut self,
+        call_center_routing_map: crate::metadata::byotexternaltelephonyplatformlicense::CallCenterRoutingMap,
+    ) -> Self {
+        self.call_center_routing_map = call_center_routing_map;
+        self
+    }
+    /// Sets `CallCoachingMediaProvider`.
+    #[must_use]
+    pub fn with_call_coaching_media_provider(
+        mut self,
+        call_coaching_media_provider: crate::metadata::callcenter::CallCoachingMediaProvider,
+    ) -> Self {
+        self.call_coaching_media_provider = call_coaching_media_provider;
+        self
+    }
+    /// Sets `CallCtrAgentFavTrfrDest`.
+    #[must_use]
+    pub fn with_call_ctr_agent_fav_trfr_dest(
+        mut self,
+        call_ctr_agent_fav_trfr_dest: crate::metadata::callcenter::CallCtrAgentFavTrfrDest,
+    ) -> Self {
+        self.call_ctr_agent_fav_trfr_dest = call_ctr_agent_fav_trfr_dest;
+        self
+    }
+    /// Sets `CampaignInfluenceModel`.
+    #[must_use]
+    pub fn with_campaign_influence_model(
+        mut self,
+        campaign_influence_model: crate::metadata::marketing::CampaignInfluenceModel,
+    ) -> Self {
+        self.campaign_influence_model = campaign_influence_model;
+        self
+    }
+    /// Sets `CampaignSettings`.
+    #[must_use]
+    pub fn with_campaign_settings(
+        mut self,
+        campaign_settings: crate::settings::org_settings::CampaignSettings,
+    ) -> Self {
+        self.campaign_settings = campaign_settings;
+        self
+    }
+    /// Sets `CanvasMetadata`.
+    #[must_use]
+    pub fn with_canvas_metadata(
+        mut self,
+        canvas_metadata: crate::metadata::externalapps::CanvasMetadata,
+    ) -> Self {
+        self.canvas_metadata = canvas_metadata;
+        self
+    }
+    /// Sets `CareBenefitVerifySettings`.
+    #[must_use]
+    pub fn with_care_benefit_verify_settings(
+        mut self,
+        care_benefit_verify_settings: crate::metadata::genaiassessmentquestions::CareBenefitVerifySettings,
+    ) -> Self {
+        self.care_benefit_verify_settings = care_benefit_verify_settings;
+        self
+    }
+    /// Sets `CareRequestConfiguration`.
+    #[must_use]
+    pub fn with_care_request_configuration(
+        mut self,
+        care_request_configuration: crate::metadata::healthcloudstarter::CareRequestConfiguration,
+    ) -> Self {
+        self.care_request_configuration = care_request_configuration;
+        self
+    }
+    /// Sets `CareRequestRecords`.
+    #[must_use]
+    pub fn with_care_request_records(
+        mut self,
+        care_request_records: crate::metadata::healthcloudstarter::CareRequestRecords,
+    ) -> Self {
+        self.care_request_records = care_request_records;
+        self
+    }
+    /// Sets `CaseSettings`.
+    #[must_use]
+    pub fn with_case_settings(
+        mut self,
+        case_settings: crate::settings::org_settings::CaseSettings,
+    ) -> Self {
+        self.case_settings = case_settings;
+        self
+    }
+    /// Sets `FeedItemSettings`.
+    #[must_use]
+    pub fn with_feed_item_settings(
+        mut self,
+        feed_item_settings: crate::settings::org_settings::FeedItemSettings,
+    ) -> Self {
+        self.feed_item_settings = feed_item_settings;
+        self
+    }
+    /// Sets `EmailToCaseSettings`.
+    #[must_use]
+    pub fn with_email_to_case_settings(
+        mut self,
+        email_to_case_settings: crate::settings::org_settings::EmailToCaseSettings,
+    ) -> Self {
+        self.email_to_case_settings = email_to_case_settings;
+        self
+    }
+    /// Sets `EmailToCaseRoutingAddress`.
+    #[must_use]
+    pub fn with_email_to_case_routing_address(
+        mut self,
+        email_to_case_routing_address: crate::settings::org_settings::EmailToCaseRoutingAddress,
+    ) -> Self {
+        self.email_to_case_routing_address = email_to_case_routing_address;
+        self
+    }
+    /// Sets `WebToCaseSettings`.
+    #[must_use]
+    pub fn with_web_to_case_settings(
+        mut self,
+        web_to_case_settings: crate::settings::org_settings::WebToCaseSettings,
+    ) -> Self {
+        self.web_to_case_settings = web_to_case_settings;
+        self
+    }
+    /// Sets `CaseSubjectParticle`.
+    #[must_use]
+    pub fn with_case_subject_particle(
+        mut self,
+        case_subject_particle: crate::metadata::servicecloud::CaseSubjectParticle,
+    ) -> Self {
+        self.case_subject_particle = case_subject_particle;
+        self
+    }
+    /// Sets `CatalogedApi`.
+    #[must_use]
+    pub fn with_cataloged_api(
+        mut self,
+        cataloged_api: crate::metadata::integration::CatalogedApi,
+    ) -> Self {
+        self.cataloged_api = cataloged_api;
+        self
+    }
+    /// Sets `CatalogedApiInstance`.
+    #[must_use]
+    pub fn with_cataloged_api_instance(
+        mut self,
+        cataloged_api_instance: crate::metadata::integration::CatalogedApiInstance,
+    ) -> Self {
+        self.cataloged_api_instance = cataloged_api_instance;
+        self
+    }
+    /// Sets `CatalogedApiArtifactVersionInfo`.
+    #[must_use]
+    pub fn with_cataloged_api_artifact_version_info(
+        mut self,
+        cataloged_api_artifact_version_info: crate::metadata::integration::CatalogedApiArtifactVersionInfo,
+    ) -> Self {
+        self.cataloged_api_artifact_version_info = cataloged_api_artifact_version_info;
+        self
+    }
+    /// Sets `CatalogedApiVersion`.
+    #[must_use]
+    pub fn with_cataloged_api_version(
+        mut self,
+        cataloged_api_version: crate::metadata::integration::CatalogedApiVersion,
+    ) -> Self {
+        self.cataloged_api_version = cataloged_api_version;
+        self
+    }
+    /// Sets `ChannelLayout`.
+    #[must_use]
+    pub fn with_channel_layout(
+        mut self,
+        channel_layout: crate::metadata::channels::ChannelLayout,
+    ) -> Self {
+        self.channel_layout = channel_layout;
+        self
+    }
+    /// Sets `ChannelLayoutItem`.
+    #[must_use]
+    pub fn with_channel_layout_item(
+        mut self,
+        channel_layout_item: crate::metadata::channels::ChannelLayoutItem,
+    ) -> Self {
+        self.channel_layout_item = channel_layout_item;
+        self
+    }
+    /// Sets `ChannelObjectLinkingRule`.
+    #[must_use]
+    pub fn with_channel_object_linking_rule(
+        mut self,
+        channel_object_linking_rule: crate::metadata::objectlinking::ChannelObjectLinkingRule,
+    ) -> Self {
+        self.channel_object_linking_rule = channel_object_linking_rule;
+        self
+    }
+    /// Sets `ChannelRevMgmtSettings`.
+    #[must_use]
+    pub fn with_channel_rev_mgmt_settings(
+        mut self,
+        channel_rev_mgmt_settings: crate::metadata::industriesmanufacturing::ChannelRevMgmtSettings,
+    ) -> Self {
+        self.channel_rev_mgmt_settings = channel_rev_mgmt_settings;
+        self
+    }
+    /// Sets `ChatterAnswersSettings`.
+    #[must_use]
+    pub fn with_chatter_answers_settings(
+        mut self,
+        chatter_answers_settings: crate::metadata::chatteranswers::ChatterAnswersSettings,
+    ) -> Self {
+        self.chatter_answers_settings = chatter_answers_settings;
+        self
+    }
+    /// Sets `ChatterEmailsMDSettings`.
+    #[must_use]
+    pub fn with_chatter_emails_md_settings(
+        mut self,
+        chatter_emails_md_settings: crate::settings::org_settings::ChatterEmailsMDSettings,
+    ) -> Self {
+        self.chatter_emails_md_settings = chatter_emails_md_settings;
+        self
+    }
+    /// Sets `ChatterExtension`.
+    #[must_use]
+    pub fn with_chatter_extension(
+        mut self,
+        chatter_extension: crate::metadata::messaging::ChatterExtension,
+    ) -> Self {
+        self.chatter_extension = chatter_extension;
+        self
+    }
+    /// Sets `ChatterSettings`.
+    #[must_use]
+    pub fn with_chatter_settings(
+        mut self,
+        chatter_settings: crate::settings::org_settings::ChatterSettings,
+    ) -> Self {
+        self.chatter_settings = chatter_settings;
+        self
+    }
+    /// Sets `ChoiceList`.
+    #[must_use]
+    pub fn with_choice_list(
+        mut self,
+        choice_list: crate::metadata::servicecloud::ChoiceList,
+    ) -> Self {
+        self.choice_list = choice_list;
+        self
+    }
+    /// Sets `ChoiceListValue`.
+    #[must_use]
+    pub fn with_choice_list_value(
+        mut self,
+        choice_list_value: crate::metadata::servicecloud::ChoiceListValue,
+    ) -> Self {
+        self.choice_list_value = choice_list_value;
+        self
+    }
+    /// Sets `EmbeddedServiceCustomLabel`.
+    #[must_use]
+    pub fn with_embedded_service_custom_label(
+        mut self,
+        embedded_service_custom_label: crate::common::EmbeddedServiceCustomLabel,
+    ) -> Self {
+        self.embedded_service_custom_label = embedded_service_custom_label;
+        self
+    }
+    /// Sets `CleanDataService`.
+    #[must_use]
+    pub fn with_clean_data_service(
+        mut self,
+        clean_data_service: crate::metadata::automation::CleanDataService,
+    ) -> Self {
+        self.clean_data_service = clean_data_service;
+        self
+    }
+    /// Sets `CleanRule`.
+    #[must_use]
+    pub fn with_clean_rule(mut self, clean_rule: crate::metadata::automation::CleanRule) -> Self {
+        self.clean_rule = clean_rule;
+        self
+    }
+    /// Sets `FieldMapping`.
+    #[must_use]
+    pub fn with_field_mapping(
+        mut self,
+        field_mapping: crate::metadata::automation::FieldMapping,
+    ) -> Self {
+        self.field_mapping = field_mapping;
+        self
+    }
+    /// Sets `FieldMappingRow`.
+    #[must_use]
+    pub fn with_field_mapping_row(
+        mut self,
+        field_mapping_row: crate::metadata::automation::FieldMappingRow,
+    ) -> Self {
+        self.field_mapping_row = field_mapping_row;
+        self
+    }
+    /// Sets `FieldMappingField`.
+    #[must_use]
+    pub fn with_field_mapping_field(
+        mut self,
+        field_mapping_field: crate::metadata::automation::FieldMappingField,
+    ) -> Self {
+        self.field_mapping_field = field_mapping_field;
+        self
+    }
+    /// Sets `CmsnStmtLineItemConfig`.
+    #[must_use]
+    pub fn with_cmsn_stmt_line_item_config(
+        mut self,
+        cmsn_stmt_line_item_config: crate::metadata::insurancebrokerage::CmsnStmtLineItemConfig,
+    ) -> Self {
+        self.cmsn_stmt_line_item_config = cmsn_stmt_line_item_config;
+        self
+    }
+    /// Sets `CmsnStmtLineItemTypConfig`.
+    #[must_use]
+    pub fn with_cmsn_stmt_line_item_typ_config(
+        mut self,
+        cmsn_stmt_line_item_typ_config: crate::metadata::insurancebrokerage::CmsnStmtLineItemTypConfig,
+    ) -> Self {
+        self.cmsn_stmt_line_item_typ_config = cmsn_stmt_line_item_typ_config;
+        self
+    }
+    /// Sets `CnfgItemAttrDef`.
+    #[must_use]
+    pub fn with_cnfg_item_attr_def(
+        mut self,
+        cnfg_item_attr_def: crate::metadata::configmanagement::CnfgItemAttrDef,
+    ) -> Self {
+        self.cnfg_item_attr_def = cnfg_item_attr_def;
+        self
+    }
+    /// Sets `CnfgItemAttrPcklstValDef`.
+    #[must_use]
+    pub fn with_cnfg_item_attr_pcklst_val_def(
+        mut self,
+        cnfg_item_attr_pcklst_val_def: crate::metadata::configmanagement::CnfgItemAttrPcklstValDef,
+    ) -> Self {
+        self.cnfg_item_attr_pcklst_val_def = cnfg_item_attr_pcklst_val_def;
+        self
+    }
+    /// Sets `CnfgItemAttrPicklistDef`.
+    #[must_use]
+    pub fn with_cnfg_item_attr_picklist_def(
+        mut self,
+        cnfg_item_attr_picklist_def: crate::metadata::configmanagement::CnfgItemAttrPicklistDef,
+    ) -> Self {
+        self.cnfg_item_attr_picklist_def = cnfg_item_attr_picklist_def;
+        self
+    }
+    /// Sets `CnfgItemAttrSetAttr`.
+    #[must_use]
+    pub fn with_cnfg_item_attr_set_attr(
+        mut self,
+        cnfg_item_attr_set_attr: crate::metadata::configmanagement::CnfgItemAttrSetAttr,
+    ) -> Self {
+        self.cnfg_item_attr_set_attr = cnfg_item_attr_set_attr;
+        self
+    }
+    /// Sets `CnfgItemAttrSetDef`.
+    #[must_use]
+    pub fn with_cnfg_item_attr_set_def(
+        mut self,
+        cnfg_item_attr_set_def: crate::metadata::configmanagement::CnfgItemAttrSetDef,
+    ) -> Self {
+        self.cnfg_item_attr_set_def = cnfg_item_attr_set_def;
+        self
+    }
+    /// Sets `CnfgItemSourceDefinition`.
+    #[must_use]
+    pub fn with_cnfg_item_source_definition(
+        mut self,
+        cnfg_item_source_definition: crate::metadata::configmanagement::CnfgItemSourceDefinition,
+    ) -> Self {
+        self.cnfg_item_source_definition = cnfg_item_source_definition;
+        self
+    }
+    /// Sets `CnfgItemTypeAttrRelDef`.
+    #[must_use]
+    pub fn with_cnfg_item_type_attr_rel_def(
+        mut self,
+        cnfg_item_type_attr_rel_def: crate::metadata::configmanagement::CnfgItemTypeAttrRelDef,
+    ) -> Self {
+        self.cnfg_item_type_attr_rel_def = cnfg_item_type_attr_rel_def;
+        self
+    }
+    /// Sets `CnfgItemTypeDef`.
+    #[must_use]
+    pub fn with_cnfg_item_type_def(
+        mut self,
+        cnfg_item_type_def: crate::metadata::configmanagement::CnfgItemTypeDef,
+    ) -> Self {
+        self.cnfg_item_type_def = cnfg_item_type_def;
+        self
+    }
+    /// Sets `CnfgItemTypeIdentFieldMap`.
+    #[must_use]
+    pub fn with_cnfg_item_type_ident_field_map(
+        mut self,
+        cnfg_item_type_ident_field_map: crate::metadata::configmanagement::CnfgItemTypeIdentFieldMap,
+    ) -> Self {
+        self.cnfg_item_type_ident_field_map = cnfg_item_type_ident_field_map;
+        self
+    }
+    /// Sets `CnfgItemTypeIdentRule`.
+    #[must_use]
+    pub fn with_cnfg_item_type_ident_rule(
+        mut self,
+        cnfg_item_type_ident_rule: crate::metadata::configmanagement::CnfgItemTypeIdentRule,
+    ) -> Self {
+        self.cnfg_item_type_ident_rule = cnfg_item_type_ident_rule;
+        self
+    }
+    /// Sets `CnfgItemTypeRelationDef`.
+    #[must_use]
+    pub fn with_cnfg_item_type_relation_def(
+        mut self,
+        cnfg_item_type_relation_def: crate::metadata::configmanagement::CnfgItemTypeRelationDef,
+    ) -> Self {
+        self.cnfg_item_type_relation_def = cnfg_item_type_relation_def;
+        self
+    }
+    /// Sets `CnfgItmTypAttrSrcRcnRule`.
+    #[must_use]
+    pub fn with_cnfg_itm_typ_attr_src_rcn_rule(
+        mut self,
+        cnfg_itm_typ_attr_src_rcn_rule: crate::metadata::configmanagement::CnfgItmTypAttrSrcRcnRule,
+    ) -> Self {
+        self.cnfg_itm_typ_attr_src_rcn_rule = cnfg_itm_typ_attr_src_rcn_rule;
+        self
+    }
+    /// Sets `CnfgItmTypCmplCond`.
+    #[must_use]
+    pub fn with_cnfg_itm_typ_cmpl_cond(
+        mut self,
+        cnfg_itm_typ_cmpl_cond: crate::metadata::configmanagement::CnfgItmTypCmplCond,
+    ) -> Self {
+        self.cnfg_itm_typ_cmpl_cond = cnfg_itm_typ_cmpl_cond;
+        self
+    }
+    /// Sets `CnfgItmTypCmplCrit`.
+    #[must_use]
+    pub fn with_cnfg_itm_typ_cmpl_crit(
+        mut self,
+        cnfg_itm_typ_cmpl_crit: crate::metadata::configmanagement::CnfgItmTypCmplCrit,
+    ) -> Self {
+        self.cnfg_itm_typ_cmpl_crit = cnfg_itm_typ_cmpl_crit;
+        self
+    }
+    /// Sets `CnfgItmTypDefCmplCrit`.
+    #[must_use]
+    pub fn with_cnfg_itm_typ_def_cmpl_crit(
+        mut self,
+        cnfg_itm_typ_def_cmpl_crit: crate::metadata::configmanagement::CnfgItmTypDefCmplCrit,
+    ) -> Self {
+        self.cnfg_itm_typ_def_cmpl_crit = cnfg_itm_typ_def_cmpl_crit;
+        self
+    }
+    /// Sets `CnfgItmTypSrcRcnRule`.
+    #[must_use]
+    pub fn with_cnfg_itm_typ_src_rcn_rule(
+        mut self,
+        cnfg_itm_typ_src_rcn_rule: crate::metadata::configmanagement::CnfgItmTypSrcRcnRule,
+    ) -> Self {
+        self.cnfg_itm_typ_src_rcn_rule = cnfg_itm_typ_src_rcn_rule;
+        self
+    }
+    /// Sets `CnfgMgmtDataBndl`.
+    #[must_use]
+    pub fn with_cnfg_mgmt_data_bndl(
+        mut self,
+        cnfg_mgmt_data_bndl: crate::metadata::configmanagement::CnfgMgmtDataBndl,
+    ) -> Self {
+        self.cnfg_mgmt_data_bndl = cnfg_mgmt_data_bndl;
+        self
+    }
+    /// Sets `CnfgMgmtItemFieldMap`.
+    #[must_use]
+    pub fn with_cnfg_mgmt_item_field_map(
+        mut self,
+        cnfg_mgmt_item_field_map: crate::metadata::configmanagement::CnfgMgmtItemFieldMap,
+    ) -> Self {
+        self.cnfg_mgmt_item_field_map = cnfg_mgmt_item_field_map;
+        self
+    }
+    /// Sets `CnfgMgmtItemValueMap`.
+    #[must_use]
+    pub fn with_cnfg_mgmt_item_value_map(
+        mut self,
+        cnfg_mgmt_item_value_map: crate::metadata::configmanagement::CnfgMgmtItemValueMap,
+    ) -> Self {
+        self.cnfg_mgmt_item_value_map = cnfg_mgmt_item_value_map;
+        self
+    }
+    /// Sets `CnfgMgmtRcnRuleSugg`.
+    #[must_use]
+    pub fn with_cnfg_mgmt_rcn_rule_sugg(
+        mut self,
+        cnfg_mgmt_rcn_rule_sugg: crate::metadata::configmanagement::CnfgMgmtRcnRuleSugg,
+    ) -> Self {
+        self.cnfg_mgmt_rcn_rule_sugg = cnfg_mgmt_rcn_rule_sugg;
+        self
+    }
+    /// Sets `CnfgMgmtRelationTypeDef`.
+    #[must_use]
+    pub fn with_cnfg_mgmt_relation_type_def(
+        mut self,
+        cnfg_mgmt_relation_type_def: crate::metadata::configmanagement::CnfgMgmtRelationTypeDef,
+    ) -> Self {
+        self.cnfg_mgmt_relation_type_def = cnfg_mgmt_relation_type_def;
+        self
+    }
+    /// Sets `CnfgMgmtSvcMapLyot`.
+    #[must_use]
+    pub fn with_cnfg_mgmt_svc_map_lyot(
+        mut self,
+        cnfg_mgmt_svc_map_lyot: crate::metadata::configmanagement::CnfgMgmtSvcMapLyot,
+    ) -> Self {
+        self.cnfg_mgmt_svc_map_lyot = cnfg_mgmt_svc_map_lyot;
+        self
+    }
+    /// Sets `CommandAction`.
+    #[must_use]
+    pub fn with_command_action(
+        mut self,
+        command_action: crate::metadata::einsteincommanderpilotfeature::CommandAction,
+    ) -> Self {
+        self.command_action = command_action;
+        self
+    }
+    /// Sets `CommandActionIntent`.
+    #[must_use]
+    pub fn with_command_action_intent(
+        mut self,
+        command_action_intent: crate::metadata::einsteincommanderpilotfeature::CommandActionIntent,
+    ) -> Self {
+        self.command_action_intent = command_action_intent;
+        self
+    }
+    /// Sets `CommandActionResponse`.
+    #[must_use]
+    pub fn with_command_action_response(
+        mut self,
+        command_action_response: crate::metadata::einsteincommanderpilotfeature::CommandActionResponse,
+    ) -> Self {
+        self.command_action_response = command_action_response;
+        self
+    }
+    /// Sets `CommandActionParam`.
+    #[must_use]
+    pub fn with_command_action_param(
+        mut self,
+        command_action_param: crate::metadata::einsteincommanderpilotfeature::CommandActionParam,
+    ) -> Self {
+        self.command_action_param = command_action_param;
+        self
+    }
+    /// Sets `CommerceSettings`.
+    #[must_use]
+    pub fn with_commerce_settings(
+        mut self,
+        commerce_settings: crate::settings::org_settings::CommerceSettings,
+    ) -> Self {
+        self.commerce_settings = commerce_settings;
+        self
+    }
+    /// Sets `CommissionStatementConfig`.
+    #[must_use]
+    pub fn with_commission_statement_config(
+        mut self,
+        commission_statement_config: crate::metadata::insurancebrokerage::CommissionStatementConfig,
+    ) -> Self {
+        self.commission_statement_config = commission_statement_config;
+        self
+    }
+    /// Sets `CommsServiceConsoleSettings`.
+    #[must_use]
+    pub fn with_comms_service_console_settings(
+        mut self,
+        comms_service_console_settings: crate::metadata::commsb2cserviceconsole::CommsServiceConsoleSettings,
+    ) -> Self {
+        self.comms_service_console_settings = comms_service_console_settings;
+        self
+    }
+    /// Sets `CommunicationChannelLine`.
+    #[must_use]
+    pub fn with_communication_channel_line(
+        mut self,
+        communication_channel_line: crate::metadata::channels::CommunicationChannelLine,
+    ) -> Self {
+        self.communication_channel_line = communication_channel_line;
+        self
+    }
+    /// Sets `CommunicationChannelType`.
+    #[must_use]
+    pub fn with_communication_channel_type(
+        mut self,
+        communication_channel_type: crate::metadata::referralmarketing::CommunicationChannelType,
+    ) -> Self {
+        self.communication_channel_type = communication_channel_type;
+        self
+    }
+    /// Sets `CommunitiesSettings`.
+    #[must_use]
+    pub fn with_communities_settings(
+        mut self,
+        communities_settings: crate::settings::org_settings::CommunitiesSettings,
+    ) -> Self {
+        self.communities_settings = communities_settings;
+        self
+    }
+    /// Sets `Community`.
+    #[must_use]
+    pub fn with_community(mut self, community: crate::metadata::experience::Community) -> Self {
+        self.community = community;
+        self
+    }
+    /// Sets `ReputationLevels`.
+    #[must_use]
+    pub fn with_reputation_levels(
+        mut self,
+        reputation_levels: crate::metadata::experience::ReputationLevels,
+    ) -> Self {
+        self.reputation_levels = reputation_levels;
+        self
+    }
+    /// Sets `ChatterAnswersReputationLevel`.
+    #[must_use]
+    pub fn with_chatter_answers_reputation_level(
+        mut self,
+        chatter_answers_reputation_level: crate::metadata::experience::ChatterAnswersReputationLevel,
+    ) -> Self {
+        self.chatter_answers_reputation_level = chatter_answers_reputation_level;
+        self
+    }
+    /// Sets `IdeaReputationLevel`.
+    #[must_use]
+    pub fn with_idea_reputation_level(
+        mut self,
+        idea_reputation_level: crate::metadata::experience::IdeaReputationLevel,
+    ) -> Self {
+        self.idea_reputation_level = idea_reputation_level;
+        self
+    }
+    /// Sets `CommunityTemplateDefinition`.
+    #[must_use]
+    pub fn with_community_template_definition(
+        mut self,
+        community_template_definition: crate::metadata::communities::CommunityTemplateDefinition,
+    ) -> Self {
+        self.community_template_definition = community_template_definition;
+        self
+    }
+    /// Sets `CommunityTemplateBundleInfo`.
+    #[must_use]
+    pub fn with_community_template_bundle_info(
+        mut self,
+        community_template_bundle_info: crate::metadata::communities::CommunityTemplateBundleInfo,
+    ) -> Self {
+        self.community_template_bundle_info = community_template_bundle_info;
+        self
+    }
+    /// Sets `CommunityThemeBundleInfo`.
+    #[must_use]
+    pub fn with_community_theme_bundle_info(
+        mut self,
+        community_theme_bundle_info: crate::metadata::communities::CommunityThemeBundleInfo,
+    ) -> Self {
+        self.community_theme_bundle_info = community_theme_bundle_info;
+        self
+    }
+    /// Sets `NavigationLinkSet`.
+    #[must_use]
+    pub fn with_navigation_link_set(
+        mut self,
+        navigation_link_set: crate::metadata::communities::NavigationLinkSet,
+    ) -> Self {
+        self.navigation_link_set = navigation_link_set;
+        self
+    }
+    /// Sets `NavigationMenuItem`.
+    #[must_use]
+    pub fn with_navigation_menu_item(
+        mut self,
+        navigation_menu_item: crate::metadata::communities::NavigationMenuItem,
+    ) -> Self {
+        self.navigation_menu_item = navigation_menu_item;
+        self
+    }
+    /// Sets `NavigationMenuItemBranding`.
+    #[must_use]
+    pub fn with_navigation_menu_item_branding(
+        mut self,
+        navigation_menu_item_branding: crate::metadata::communities::NavigationMenuItemBranding,
+    ) -> Self {
+        self.navigation_menu_item_branding = navigation_menu_item_branding;
+        self
+    }
+    /// Sets `NavigationSubMenu`.
+    #[must_use]
+    pub fn with_navigation_sub_menu(
+        mut self,
+        navigation_sub_menu: crate::metadata::communities::NavigationSubMenu,
+    ) -> Self {
+        self.navigation_sub_menu = navigation_sub_menu;
+        self
+    }
+    /// Sets `CommunityTemplatePageSetting`.
+    #[must_use]
+    pub fn with_community_template_page_setting(
+        mut self,
+        community_template_page_setting: crate::metadata::communities::CommunityTemplatePageSetting,
+    ) -> Self {
+        self.community_template_page_setting = community_template_page_setting;
+        self
+    }
+    /// Sets `CommunityThemeDefinition`.
+    #[must_use]
+    pub fn with_community_theme_definition(
+        mut self,
+        community_theme_definition: crate::metadata::communities::CommunityThemeDefinition,
+    ) -> Self {
+        self.community_theme_definition = community_theme_definition;
+        self
+    }
+    /// Sets `CommunityCustomThemeLayoutType`.
+    #[must_use]
+    pub fn with_community_custom_theme_layout_type(
+        mut self,
+        community_custom_theme_layout_type: crate::metadata::communities::CommunityCustomThemeLayoutType,
+    ) -> Self {
+        self.community_custom_theme_layout_type = community_custom_theme_layout_type;
+        self
+    }
+    /// Sets `CommunityThemeRouteOverride`.
+    #[must_use]
+    pub fn with_community_theme_route_override(
+        mut self,
+        community_theme_route_override: crate::metadata::communities::CommunityThemeRouteOverride,
+    ) -> Self {
+        self.community_theme_route_override = community_theme_route_override;
+        self
+    }
+    /// Sets `CommunityThemeSetting`.
+    #[must_use]
+    pub fn with_community_theme_setting(
+        mut self,
+        community_theme_setting: crate::metadata::communities::CommunityThemeSetting,
+    ) -> Self {
+        self.community_theme_setting = community_theme_setting;
+        self
+    }
+    /// Sets `CompactLayout`.
+    #[must_use]
+    pub fn with_compact_layout(
+        mut self,
+        compact_layout: crate::metadata::objects::CompactLayout,
+    ) -> Self {
+        self.compact_layout = compact_layout;
+        self
+    }
+    /// Sets `CompanySettings`.
+    #[must_use]
+    pub fn with_company_settings(
+        mut self,
+        company_settings: crate::settings::org_settings::CompanySettings,
+    ) -> Self {
+        self.company_settings = company_settings;
+        self
+    }
+    /// Sets `FiscalYearSettings`.
+    #[must_use]
+    pub fn with_fiscal_year_settings(
+        mut self,
+        fiscal_year_settings: crate::settings::org_settings::FiscalYearSettings,
+    ) -> Self {
+        self.fiscal_year_settings = fiscal_year_settings;
+        self
+    }
+    /// Sets `ConnectedApp`.
+    #[must_use]
+    pub fn with_connected_app(
+        mut self,
+        connected_app: crate::metadata::integration::ConnectedApp,
+    ) -> Self {
+        self.connected_app = connected_app;
+        self
+    }
+    /// Sets `ConnectedAppAttribute`.
+    #[must_use]
+    pub fn with_connected_app_attribute(
+        mut self,
+        connected_app_attribute: crate::metadata::integration::ConnectedAppAttribute,
+    ) -> Self {
+        self.connected_app_attribute = connected_app_attribute;
+        self
+    }
+    /// Sets `ConnectedAppCanvasConfig`.
+    #[must_use]
+    pub fn with_connected_app_canvas_config(
+        mut self,
+        connected_app_canvas_config: crate::metadata::integration::ConnectedAppCanvasConfig,
+    ) -> Self {
+        self.connected_app_canvas_config = connected_app_canvas_config;
+        self
+    }
+    /// Sets `ConnectedAppIpRange`.
+    #[must_use]
+    pub fn with_connected_app_ip_range(
+        mut self,
+        connected_app_ip_range: crate::metadata::integration::ConnectedAppIpRange,
+    ) -> Self {
+        self.connected_app_ip_range = connected_app_ip_range;
+        self
+    }
+    /// Sets `ConnectedAppMobileDetailConfig`.
+    #[must_use]
+    pub fn with_connected_app_mobile_detail_config(
+        mut self,
+        connected_app_mobile_detail_config: crate::metadata::integration::ConnectedAppMobileDetailConfig,
+    ) -> Self {
+        self.connected_app_mobile_detail_config = connected_app_mobile_detail_config;
+        self
+    }
+    /// Sets `ConnectedAppOauthConfig`.
+    #[must_use]
+    pub fn with_connected_app_oauth_config(
+        mut self,
+        connected_app_oauth_config: crate::metadata::integration::ConnectedAppOauthConfig,
+    ) -> Self {
+        self.connected_app_oauth_config = connected_app_oauth_config;
+        self
+    }
+    /// Sets `ConnectedAppOauthAssetToken`.
+    #[must_use]
+    pub fn with_connected_app_oauth_asset_token(
+        mut self,
+        connected_app_oauth_asset_token: crate::metadata::integration::ConnectedAppOauthAssetToken,
+    ) -> Self {
+        self.connected_app_oauth_asset_token = connected_app_oauth_asset_token;
+        self
+    }
+    /// Sets `ConnectedAppOauthIdToken`.
+    #[must_use]
+    pub fn with_connected_app_oauth_id_token(
+        mut self,
+        connected_app_oauth_id_token: crate::metadata::integration::ConnectedAppOauthIdToken,
+    ) -> Self {
+        self.connected_app_oauth_id_token = connected_app_oauth_id_token;
+        self
+    }
+    /// Sets `ConnectedAppOauthPolicy`.
+    #[must_use]
+    pub fn with_connected_app_oauth_policy(
+        mut self,
+        connected_app_oauth_policy: crate::metadata::integration::ConnectedAppOauthPolicy,
+    ) -> Self {
+        self.connected_app_oauth_policy = connected_app_oauth_policy;
+        self
+    }
+    /// Sets `ConnectedAppSamlConfig`.
+    #[must_use]
+    pub fn with_connected_app_saml_config(
+        mut self,
+        connected_app_saml_config: crate::metadata::integration::ConnectedAppSamlConfig,
+    ) -> Self {
+        self.connected_app_saml_config = connected_app_saml_config;
+        self
+    }
+    /// Sets `ConnectedAppSessionPolicy`.
+    #[must_use]
+    pub fn with_connected_app_session_policy(
+        mut self,
+        connected_app_session_policy: crate::metadata::integration::ConnectedAppSessionPolicy,
+    ) -> Self {
+        self.connected_app_session_policy = connected_app_session_policy;
+        self
+    }
+    /// Sets `ConnectedAppSettings`.
+    #[must_use]
+    pub fn with_connected_app_settings(
+        mut self,
+        connected_app_settings: crate::settings::org_settings::ConnectedAppSettings,
+    ) -> Self {
+        self.connected_app_settings = connected_app_settings;
+        self
+    }
+    /// Sets `ConsentTemplate`.
+    #[must_use]
+    pub fn with_consent_template(
+        mut self,
+        consent_template: crate::metadata::dataprivacy::ConsentTemplate,
+    ) -> Self {
+        self.consent_template = consent_template;
+        self
+    }
+    /// Sets `ConsentTemplateFilterGroup`.
+    #[must_use]
+    pub fn with_consent_template_filter_group(
+        mut self,
+        consent_template_filter_group: crate::metadata::dataprivacy::ConsentTemplateFilterGroup,
+    ) -> Self {
+        self.consent_template_filter_group = consent_template_filter_group;
+        self
+    }
+    /// Sets `ConsentTemplateBasicFilter`.
+    #[must_use]
+    pub fn with_consent_template_basic_filter(
+        mut self,
+        consent_template_basic_filter: crate::metadata::dataprivacy::ConsentTemplateBasicFilter,
+    ) -> Self {
+        self.consent_template_basic_filter = consent_template_basic_filter;
+        self
+    }
+    /// Sets `ConsentTemplateContactPointFilter`.
+    #[must_use]
+    pub fn with_consent_template_contact_point_filter(
+        mut self,
+        consent_template_contact_point_filter: crate::metadata::dataprivacy::ConsentTemplateContactPointFilter,
+    ) -> Self {
+        self.consent_template_contact_point_filter = consent_template_contact_point_filter;
+        self
+    }
+    /// Sets `ConsentTemplateObjectFieldFilter`.
+    #[must_use]
+    pub fn with_consent_template_object_field_filter(
+        mut self,
+        consent_template_object_field_filter: crate::metadata::dataprivacy::ConsentTemplateObjectFieldFilter,
+    ) -> Self {
+        self.consent_template_object_field_filter = consent_template_object_field_filter;
+        self
+    }
+    /// Sets `ConstraintOptDef`.
+    #[must_use]
+    pub fn with_constraint_opt_def(
+        mut self,
+        constraint_opt_def: crate::metadata::ai::ConstraintOptDef,
+    ) -> Self {
+        self.constraint_opt_def = constraint_opt_def;
+        self
+    }
+    /// Sets `ConstraintOptDefAiModel`.
+    #[must_use]
+    pub fn with_constraint_opt_def_ai_model(
+        mut self,
+        constraint_opt_def_ai_model: crate::metadata::ai::ConstraintOptDefAiModel,
+    ) -> Self {
+        self.constraint_opt_def_ai_model = constraint_opt_def_ai_model;
+        self
+    }
+    /// Sets `ConstraintOptDefDataObj`.
+    #[must_use]
+    pub fn with_constraint_opt_def_data_obj(
+        mut self,
+        constraint_opt_def_data_obj: crate::metadata::ai::ConstraintOptDefDataObj,
+    ) -> Self {
+        self.constraint_opt_def_data_obj = constraint_opt_def_data_obj;
+        self
+    }
+    /// Sets `ContentSettings`.
+    #[must_use]
+    pub fn with_content_settings(
+        mut self,
+        content_settings: crate::settings::org_settings::ContentSettings,
+    ) -> Self {
+        self.content_settings = content_settings;
+        self
+    }
+    /// Sets `ContentTypeBundle`.
+    #[must_use]
+    pub fn with_content_type_bundle(
+        mut self,
+        content_type_bundle: crate::metadata::documents::ContentTypeBundle,
+    ) -> Self {
+        self.content_type_bundle = content_type_bundle;
+        self
+    }
+    /// Sets `ContentTypeBundleResource`.
+    #[must_use]
+    pub fn with_content_type_bundle_resource(
+        mut self,
+        content_type_bundle_resource: crate::metadata::documents::ContentTypeBundleResource,
+    ) -> Self {
+        self.content_type_bundle_resource = content_type_bundle_resource;
+        self
+    }
+    /// Sets `ContentWorkspace`.
+    #[must_use]
+    pub fn with_content_workspace(
+        mut self,
+        content_workspace: crate::metadata::documents::ContentWorkspace,
+    ) -> Self {
+        self.content_workspace = content_workspace;
+        self
+    }
+    /// Sets `ContentWorkspacePermission`.
+    #[must_use]
+    pub fn with_content_workspace_permission(
+        mut self,
+        content_workspace_permission: crate::metadata::documents::ContentWorkspacePermission,
+    ) -> Self {
+        self.content_workspace_permission = content_workspace_permission;
+        self
+    }
+    /// Sets `ContractSettings`.
+    #[must_use]
+    pub fn with_contract_settings(
+        mut self,
+        contract_settings: crate::settings::org_settings::ContractSettings,
+    ) -> Self {
+        self.contract_settings = contract_settings;
+        self
+    }
+    /// Sets `ConvIntelligenceSignalRule`.
+    #[must_use]
+    pub fn with_conv_intelligence_signal_rule(
+        mut self,
+        conv_intelligence_signal_rule: crate::metadata::messaging::ConvIntelligenceSignalRule,
+    ) -> Self {
+        self.conv_intelligence_signal_rule = conv_intelligence_signal_rule;
+        self
+    }
+    /// Sets `ConvIntelligenceSignalSubRule`.
+    #[must_use]
+    pub fn with_conv_intelligence_signal_sub_rule(
+        mut self,
+        conv_intelligence_signal_sub_rule: crate::metadata::messaging::ConvIntelligenceSignalSubRule,
+    ) -> Self {
+        self.conv_intelligence_signal_sub_rule = conv_intelligence_signal_sub_rule;
+        self
+    }
+    /// Sets `ConversationChannelDefinition`.
+    #[must_use]
+    pub fn with_conversation_channel_definition(
+        mut self,
+        conversation_channel_definition: crate::metadata::agentforceforpartnersonwhatsapp::ConversationChannelDefinition,
+    ) -> Self {
+        self.conversation_channel_definition = conversation_channel_definition;
+        self
+    }
+    /// Sets `ConversationMessageDefinition`.
+    #[must_use]
+    pub fn with_conversation_message_definition(
+        mut self,
+        conversation_message_definition: crate::metadata::messaging::ConversationMessageDefinition,
+    ) -> Self {
+        self.conversation_message_definition = conversation_message_definition;
+        self
+    }
+    /// Sets `ConversationMessageConstant`.
+    #[must_use]
+    pub fn with_conversation_message_constant(
+        mut self,
+        conversation_message_constant: crate::metadata::messaging::ConversationMessageConstant,
+    ) -> Self {
+        self.conversation_message_constant = conversation_message_constant;
+        self
+    }
+    /// Sets `ConversationMessageConstantCompositeValue`.
+    #[must_use]
+    pub fn with_conversation_message_constant_composite_value(
+        mut self,
+        conversation_message_constant_composite_value: crate::metadata::messaging::ConversationMessageConstantCompositeValue,
+    ) -> Self {
+        self.conversation_message_constant_composite_value =
+            conversation_message_constant_composite_value;
+        self
+    }
+    /// Sets `ConversationMessageConstantPrimitiveValue`.
+    #[must_use]
+    pub fn with_conversation_message_constant_primitive_value(
+        mut self,
+        conversation_message_constant_primitive_value: crate::metadata::messaging::ConversationMessageConstantPrimitiveValue,
+    ) -> Self {
+        self.conversation_message_constant_primitive_value =
+            conversation_message_constant_primitive_value;
+        self
+    }
+    /// Sets `ConversationMessageHandler`.
+    #[must_use]
+    pub fn with_conversation_message_handler(
+        mut self,
+        conversation_message_handler: crate::metadata::messaging::ConversationMessageHandler,
+    ) -> Self {
+        self.conversation_message_handler = conversation_message_handler;
+        self
+    }
+    /// Sets `ConversationMessageLayout`.
+    #[must_use]
+    pub fn with_conversation_message_layout(
+        mut self,
+        conversation_message_layout: crate::metadata::messaging::ConversationMessageLayout,
+    ) -> Self {
+        self.conversation_message_layout = conversation_message_layout;
+        self
+    }
+    /// Sets `ConvMsgExternalTemplateVersion`.
+    #[must_use]
+    pub fn with_conv_msg_external_template_version(
+        mut self,
+        conv_msg_external_template_version: crate::metadata::messaging::ConvMsgExternalTemplateVersion,
+    ) -> Self {
+        self.conv_msg_external_template_version = conv_msg_external_template_version;
+        self
+    }
+    /// Sets `ConversationMessageLayoutItem`.
+    #[must_use]
+    pub fn with_conversation_message_layout_item(
+        mut self,
+        conversation_message_layout_item: crate::metadata::messaging::ConversationMessageLayoutItem,
+    ) -> Self {
+        self.conversation_message_layout_item = conversation_message_layout_item;
+        self
+    }
+    /// Sets `ConversationMessageLayoutCompositeValue`.
+    #[must_use]
+    pub fn with_conversation_message_layout_composite_value(
+        mut self,
+        conversation_message_layout_composite_value: crate::metadata::messaging::ConversationMessageLayoutCompositeValue,
+    ) -> Self {
+        self.conversation_message_layout_composite_value =
+            conversation_message_layout_composite_value;
+        self
+    }
+    /// Sets `ConversationMessageLayoutPrimitiveValue`.
+    #[must_use]
+    pub fn with_conversation_message_layout_primitive_value(
+        mut self,
+        conversation_message_layout_primitive_value: crate::metadata::messaging::ConversationMessageLayoutPrimitiveValue,
+    ) -> Self {
+        self.conversation_message_layout_primitive_value =
+            conversation_message_layout_primitive_value;
+        self
+    }
+    /// Sets `ConversationMessageMergeField`.
+    #[must_use]
+    pub fn with_conversation_message_merge_field(
+        mut self,
+        conversation_message_merge_field: crate::metadata::messaging::ConversationMessageMergeField,
+    ) -> Self {
+        self.conversation_message_merge_field = conversation_message_merge_field;
+        self
+    }
+    /// Sets `ConversationMessageOptionsParameter`.
+    #[must_use]
+    pub fn with_conversation_message_options_parameter(
+        mut self,
+        conversation_message_options_parameter: crate::metadata::messaging::ConversationMessageOptionsParameter,
+    ) -> Self {
+        self.conversation_message_options_parameter = conversation_message_options_parameter;
+        self
+    }
+    /// Sets `ConversationMessageParameterCompositeDetails`.
+    #[must_use]
+    pub fn with_conversation_message_parameter_composite_details(
+        mut self,
+        conversation_message_parameter_composite_details: crate::metadata::messaging::ConversationMessageParameterCompositeDetails,
+    ) -> Self {
+        self.conversation_message_parameter_composite_details =
+            conversation_message_parameter_composite_details;
+        self
+    }
+    /// Sets `ConversationMessageParameterPrimitiveDetails`.
+    #[must_use]
+    pub fn with_conversation_message_parameter_primitive_details(
+        mut self,
+        conversation_message_parameter_primitive_details: crate::metadata::messaging::ConversationMessageParameterPrimitiveDetails,
+    ) -> Self {
+        self.conversation_message_parameter_primitive_details =
+            conversation_message_parameter_primitive_details;
+        self
+    }
+    /// Sets `ConversationMessageParameter`.
+    #[must_use]
+    pub fn with_conversation_message_parameter(
+        mut self,
+        conversation_message_parameter: crate::metadata::messaging::ConversationMessageParameter,
+    ) -> Self {
+        self.conversation_message_parameter = conversation_message_parameter;
+        self
+    }
+    /// Sets `ConversationVendorInfo`.
+    #[must_use]
+    pub fn with_conversation_vendor_info(
+        mut self,
+        conversation_vendor_info: crate::metadata::agentforceforpartnersonwhatsapp::ConversationVendorInfo,
+    ) -> Self {
+        self.conversation_vendor_info = conversation_vendor_info;
+        self
+    }
+    /// Sets `ConversationalIntelligenceSettings`.
+    #[must_use]
+    pub fn with_conversational_intelligence_settings(
+        mut self,
+        conversational_intelligence_settings: crate::settings::org_settings::ConversationalIntelligenceSettings,
+    ) -> Self {
+        self.conversational_intelligence_settings = conversational_intelligence_settings;
+        self
+    }
+    /// Sets `CorsWhitelistOrigin`.
+    #[must_use]
+    pub fn with_cors_whitelist_origin(
+        mut self,
+        cors_whitelist_origin: crate::metadata::networksecurity::CorsWhitelistOrigin,
+    ) -> Self {
+        self.cors_whitelist_origin = cors_whitelist_origin;
+        self
+    }
+    /// Sets `CourseWaitlistConfig`.
+    #[must_use]
+    pub fn with_course_waitlist_config(
+        mut self,
+        course_waitlist_config: crate::metadata::educationcloud::CourseWaitlistConfig,
+    ) -> Self {
+        self.course_waitlist_config = course_waitlist_config;
+        self
+    }
+    /// Sets `CriteriaSettings`.
+    #[must_use]
+    pub fn with_criteria_settings(
+        mut self,
+        criteria_settings: crate::metadata::fslmpsettingsdeployment::CriteriaSettings,
+    ) -> Self {
+        self.criteria_settings = criteria_settings;
+        self
+    }
+    /// Sets `CriteriaSetting`.
+    #[must_use]
+    pub fn with_criteria_setting(
+        mut self,
+        criteria_setting: crate::metadata::fslmpsettingsdeployment::CriteriaSetting,
+    ) -> Self {
+        self.criteria_setting = criteria_setting;
+        self
+    }
+    /// Sets `CspTrustedSite`.
+    #[must_use]
+    pub fn with_csp_trusted_site(
+        mut self,
+        csp_trusted_site: crate::metadata::integration::CspTrustedSite,
+    ) -> Self {
+        self.csp_trusted_site = csp_trusted_site;
+        self
+    }
+    /// Sets `CurrencySettings`.
+    #[must_use]
+    pub fn with_currency_settings(
+        mut self,
+        currency_settings: crate::settings::org_settings::CurrencySettings,
+    ) -> Self {
+        self.currency_settings = currency_settings;
+        self
+    }
+    /// Sets `Currency`.
+    #[must_use]
+    pub fn with_currency(mut self, currency: crate::settings::org_settings::Currency) -> Self {
+        self.currency = currency;
+        self
+    }
+    /// Sets `CustomAddressFieldSettings`.
+    #[must_use]
+    pub fn with_custom_address_field_settings(
+        mut self,
+        custom_address_field_settings: crate::settings::org_settings::CustomAddressFieldSettings,
+    ) -> Self {
+        self.custom_address_field_settings = custom_address_field_settings;
+        self
+    }
+    /// Sets `CustomApplication`.
+    #[must_use]
+    pub fn with_custom_application(
+        mut self,
+        custom_application: crate::metadata::applications::CustomApplication,
+    ) -> Self {
+        self.custom_application = custom_application;
+        self
+    }
+    /// Sets `AppActionOverride`.
+    #[must_use]
+    pub fn with_app_action_override(
+        mut self,
+        app_action_override: crate::metadata::applications::AppActionOverride,
+    ) -> Self {
+        self.app_action_override = app_action_override;
+        self
+    }
+    /// Sets `ActionOverride`.
+    #[must_use]
+    pub fn with_action_override(mut self, action_override: crate::common::ActionOverride) -> Self {
+        self.action_override = action_override;
+        self
+    }
+    /// Sets `AppBrand`.
+    #[must_use]
+    pub fn with_app_brand(mut self, app_brand: crate::metadata::applications::AppBrand) -> Self {
+        self.app_brand = app_brand;
+        self
+    }
+    /// Sets `ServiceCloudConsoleConfig`.
+    #[must_use]
+    pub fn with_service_cloud_console_config(
+        mut self,
+        service_cloud_console_config: crate::metadata::applications::ServiceCloudConsoleConfig,
+    ) -> Self {
+        self.service_cloud_console_config = service_cloud_console_config;
+        self
+    }
+    /// Sets `AppComponentList`.
+    #[must_use]
+    pub fn with_app_component_list(
+        mut self,
+        app_component_list: crate::metadata::applications::AppComponentList,
+    ) -> Self {
+        self.app_component_list = app_component_list;
+        self
+    }
+    /// Sets `KeyboardShortcuts`.
+    #[must_use]
+    pub fn with_keyboard_shortcuts(
+        mut self,
+        keyboard_shortcuts: crate::metadata::applications::KeyboardShortcuts,
+    ) -> Self {
+        self.keyboard_shortcuts = keyboard_shortcuts;
+        self
+    }
+    /// Sets `CustomShortcut`.
+    #[must_use]
+    pub fn with_custom_shortcut(
+        mut self,
+        custom_shortcut: crate::metadata::applications::CustomShortcut,
+    ) -> Self {
+        self.custom_shortcut = custom_shortcut;
+        self
+    }
+    /// Sets `DefaultShortcut`.
+    #[must_use]
+    pub fn with_default_shortcut(
+        mut self,
+        default_shortcut: crate::metadata::applications::DefaultShortcut,
+    ) -> Self {
+        self.default_shortcut = default_shortcut;
+        self
+    }
+    /// Sets `ListPlacement`.
+    #[must_use]
+    pub fn with_list_placement(
+        mut self,
+        list_placement: crate::metadata::applications::ListPlacement,
+    ) -> Self {
+        self.list_placement = list_placement;
+        self
+    }
+    /// Sets `LiveAgentConfig`.
+    #[must_use]
+    pub fn with_live_agent_config(
+        mut self,
+        live_agent_config: crate::metadata::applications::LiveAgentConfig,
+    ) -> Self {
+        self.live_agent_config = live_agent_config;
+        self
+    }
+    /// Sets `PushNotification`.
+    #[must_use]
+    pub fn with_push_notification(
+        mut self,
+        push_notification: crate::metadata::applications::PushNotification,
+    ) -> Self {
+        self.push_notification = push_notification;
+        self
+    }
+    /// Sets `TabLimitConfig`.
+    #[must_use]
+    pub fn with_tab_limit_config(
+        mut self,
+        tab_limit_config: crate::metadata::applications::TabLimitConfig,
+    ) -> Self {
+        self.tab_limit_config = tab_limit_config;
+        self
+    }
+    /// Sets `AppPreferences`.
+    #[must_use]
+    pub fn with_app_preferences(
+        mut self,
+        app_preferences: crate::metadata::applications::AppPreferences,
+    ) -> Self {
+        self.app_preferences = app_preferences;
+        self
+    }
+    /// Sets `AppProfileActionOverride`.
+    #[must_use]
+    pub fn with_app_profile_action_override(
+        mut self,
+        app_profile_action_override: crate::metadata::applications::AppProfileActionOverride,
+    ) -> Self {
+        self.app_profile_action_override = app_profile_action_override;
+        self
+    }
+    /// Sets `ProfileActionOverride`.
+    #[must_use]
+    pub fn with_profile_action_override(
+        mut self,
+        profile_action_override: crate::common::ProfileActionOverride,
+    ) -> Self {
+        self.profile_action_override = profile_action_override;
+        self
+    }
+    /// Sets `AppWorkspaceConfig`.
+    #[must_use]
+    pub fn with_app_workspace_config(
+        mut self,
+        app_workspace_config: crate::metadata::applications::AppWorkspaceConfig,
+    ) -> Self {
+        self.app_workspace_config = app_workspace_config;
+        self
+    }
+    /// Sets `WorkspaceMapping`.
+    #[must_use]
+    pub fn with_workspace_mapping(
+        mut self,
+        workspace_mapping: crate::metadata::applications::WorkspaceMapping,
+    ) -> Self {
+        self.workspace_mapping = workspace_mapping;
+        self
+    }
+    /// Sets `CustomApplicationComponent`.
+    #[must_use]
+    pub fn with_custom_application_component(
+        mut self,
+        custom_application_component: crate::metadata::custommetadata::CustomApplicationComponent,
+    ) -> Self {
+        self.custom_application_component = custom_application_component;
+        self
+    }
+    /// Sets `CustomFeedFilter`.
+    #[must_use]
+    pub fn with_custom_feed_filter(
+        mut self,
+        custom_feed_filter: crate::metadata::feed::CustomFeedFilter,
+    ) -> Self {
+        self.custom_feed_filter = custom_feed_filter;
+        self
+    }
+    /// Sets `FeedFilterCriterion`.
+    #[must_use]
+    pub fn with_feed_filter_criterion(
+        mut self,
+        feed_filter_criterion: crate::metadata::feed::FeedFilterCriterion,
+    ) -> Self {
+        self.feed_filter_criterion = feed_filter_criterion;
+        self
+    }
+    /// Sets `CustomField`.
+    #[must_use]
+    pub fn with_custom_field(
+        mut self,
+        custom_field: crate::metadata::objects::CustomField,
+    ) -> Self {
+        self.custom_field = custom_field;
+        self
+    }
+    /// Sets `LookupFilter`.
+    #[must_use]
+    pub fn with_lookup_filter(
+        mut self,
+        lookup_filter: crate::metadata::objects::LookupFilter,
+    ) -> Self {
+        self.lookup_filter = lookup_filter;
+        self
+    }
+    /// Sets `MktDataLakeFieldAttributes`.
+    #[must_use]
+    pub fn with_mkt_data_lake_field_attributes(
+        mut self,
+        mkt_data_lake_field_attributes: crate::metadata::objects::MktDataLakeFieldAttributes,
+    ) -> Self {
+        self.mkt_data_lake_field_attributes = mkt_data_lake_field_attributes;
+        self
+    }
+    /// Sets `MktDataModelFieldAttributes`.
+    #[must_use]
+    pub fn with_mkt_data_model_field_attributes(
+        mut self,
+        mkt_data_model_field_attributes: crate::metadata::objects::MktDataModelFieldAttributes,
+    ) -> Self {
+        self.mkt_data_model_field_attributes = mkt_data_model_field_attributes;
+        self
+    }
+    /// Sets `ValueSet`.
+    #[must_use]
+    pub fn with_value_set(mut self, value_set: crate::metadata::objects::ValueSet) -> Self {
+        self.value_set = value_set;
+        self
+    }
+    /// Sets `ValueSetValuesDefinition`.
+    #[must_use]
+    pub fn with_value_set_values_definition(
+        mut self,
+        value_set_values_definition: crate::metadata::objects::ValueSetValuesDefinition,
+    ) -> Self {
+        self.value_set_values_definition = value_set_values_definition;
+        self
+    }
+    /// Sets `CustomValue`.
+    #[must_use]
+    pub fn with_custom_value(
+        mut self,
+        custom_value: crate::metadata::objects::CustomValue,
+    ) -> Self {
+        self.custom_value = custom_value;
+        self
+    }
+    /// Sets `StandardValue`.
+    #[must_use]
+    pub fn with_standard_value(
+        mut self,
+        standard_value: crate::metadata::objects::StandardValue,
+    ) -> Self {
+        self.standard_value = standard_value;
+        self
+    }
+    /// Sets `ValueSettings`.
+    #[must_use]
+    pub fn with_value_settings(
+        mut self,
+        value_settings: crate::metadata::objects::ValueSettings,
+    ) -> Self {
+        self.value_settings = value_settings;
+        self
+    }
+    /// Sets `CustomHelpMenuSection`.
+    #[must_use]
+    pub fn with_custom_help_menu_section(
+        mut self,
+        custom_help_menu_section: crate::metadata::custommetadata::CustomHelpMenuSection,
+    ) -> Self {
+        self.custom_help_menu_section = custom_help_menu_section;
+        self
+    }
+    /// Sets `CustomHelpMenuItem`.
+    #[must_use]
+    pub fn with_custom_help_menu_item(
+        mut self,
+        custom_help_menu_item: crate::metadata::custommetadata::CustomHelpMenuItem,
+    ) -> Self {
+        self.custom_help_menu_item = custom_help_menu_item;
+        self
+    }
+    /// Sets `CustomIndex`.
+    #[must_use]
+    pub fn with_custom_index(
+        mut self,
+        custom_index: crate::metadata::objects::CustomIndex,
+    ) -> Self {
+        self.custom_index = custom_index;
+        self
+    }
+    /// Sets `CustomLabel`.
+    #[must_use]
+    pub fn with_custom_label(
+        mut self,
+        custom_label: crate::metadata::custommetadata::CustomLabel,
+    ) -> Self {
+        self.custom_label = custom_label;
+        self
+    }
+    /// Sets `CustomLabels`.
+    #[must_use]
+    pub fn with_custom_labels(
+        mut self,
+        custom_labels: crate::metadata::custommetadata::CustomLabels,
+    ) -> Self {
+        self.custom_labels = custom_labels;
+        self
+    }
+    /// Sets `CustomMetadata`.
+    #[must_use]
+    pub fn with_custom_metadata(
+        mut self,
+        custom_metadata: crate::metadata::custommetadata::CustomMetadata,
+    ) -> Self {
+        self.custom_metadata = custom_metadata;
+        self
+    }
+    /// Sets `CustomMetadataValue`.
+    #[must_use]
+    pub fn with_custom_metadata_value(
+        mut self,
+        custom_metadata_value: crate::metadata::custommetadata::CustomMetadataValue,
+    ) -> Self {
+        self.custom_metadata_value = custom_metadata_value;
+        self
+    }
+    /// Sets `CustomNotificationType`.
+    #[must_use]
+    pub fn with_custom_notification_type(
+        mut self,
+        custom_notification_type: crate::metadata::custommetadata::CustomNotificationType,
+    ) -> Self {
+        self.custom_notification_type = custom_notification_type;
+        self
+    }
+    /// Sets `CustomNotificationActionGroup`.
+    #[must_use]
+    pub fn with_custom_notification_action_group(
+        mut self,
+        custom_notification_action_group: crate::metadata::custommetadata::CustomNotificationActionGroup,
+    ) -> Self {
+        self.custom_notification_action_group = custom_notification_action_group;
+        self
+    }
+    /// Sets `CustomNotificationActionDefinition`.
+    #[must_use]
+    pub fn with_custom_notification_action_definition(
+        mut self,
+        custom_notification_action_definition: crate::metadata::custommetadata::CustomNotificationActionDefinition,
+    ) -> Self {
+        self.custom_notification_action_definition = custom_notification_action_definition;
+        self
+    }
+    /// Sets `CustomObject`.
+    #[must_use]
+    pub fn with_custom_object(
+        mut self,
+        custom_object: crate::metadata::objects::CustomObject,
+    ) -> Self {
+        self.custom_object = custom_object;
+        self
+    }
+    /// Sets `ArticleTypeChannelDisplay`.
+    #[must_use]
+    pub fn with_article_type_channel_display(
+        mut self,
+        article_type_channel_display: crate::metadata::objects::ArticleTypeChannelDisplay,
+    ) -> Self {
+        self.article_type_channel_display = article_type_channel_display;
+        self
+    }
+    /// Sets `ArticleTypeTemplate`.
+    #[must_use]
+    pub fn with_article_type_template(
+        mut self,
+        article_type_template: crate::metadata::objects::ArticleTypeTemplate,
+    ) -> Self {
+        self.article_type_template = article_type_template;
+        self
+    }
+    /// Sets `MetadataEnrichments`.
+    #[must_use]
+    pub fn with_metadata_enrichments(
+        mut self,
+        metadata_enrichments: crate::common::MetadataEnrichments,
+    ) -> Self {
+        self.metadata_enrichments = metadata_enrichments;
+        self
+    }
+    /// Sets `MetadataAiDescriptor`.
+    #[must_use]
+    pub fn with_metadata_ai_descriptor(
+        mut self,
+        metadata_ai_descriptor: crate::common::MetadataAiDescriptor,
+    ) -> Self {
+        self.metadata_ai_descriptor = metadata_ai_descriptor;
+        self
+    }
+    /// Sets `FieldSet`.
+    #[must_use]
+    pub fn with_field_set(mut self, field_set: crate::metadata::objects::FieldSet) -> Self {
+        self.field_set = field_set;
+        self
+    }
+    /// Sets `FieldSetItem`.
+    #[must_use]
+    pub fn with_field_set_item(
+        mut self,
+        field_set_item: crate::metadata::objects::FieldSetItem,
+    ) -> Self {
+        self.field_set_item = field_set_item;
+        self
+    }
+    /// Sets `HistoryRetentionPolicy`.
+    #[must_use]
+    pub fn with_history_retention_policy(
+        mut self,
+        history_retention_policy: crate::metadata::objects::HistoryRetentionPolicy,
+    ) -> Self {
+        self.history_retention_policy = history_retention_policy;
+        self
+    }
+    /// Sets `Index`.
+    #[must_use]
+    pub fn with_index(mut self, index: crate::metadata::objects::Index) -> Self {
+        self.index = index;
+        self
+    }
+    /// Sets `IndexField`.
+    #[must_use]
+    pub fn with_index_field(mut self, index_field: crate::metadata::objects::IndexField) -> Self {
+        self.index_field = index_field;
+        self
+    }
+    /// Sets `ListView`.
+    #[must_use]
+    pub fn with_list_view(mut self, list_view: crate::metadata::objects::ListView) -> Self {
+        self.list_view = list_view;
+        self
+    }
+    /// Sets `ListViewFilter`.
+    #[must_use]
+    pub fn with_list_view_filter(
+        mut self,
+        list_view_filter: crate::metadata::objects::ListViewFilter,
+    ) -> Self {
+        self.list_view_filter = list_view_filter;
+        self
+    }
+    /// Sets `SharedTo`.
+    #[must_use]
+    pub fn with_shared_to(mut self, shared_to: crate::common::SharedTo) -> Self {
+        self.shared_to = shared_to;
+        self
+    }
+    /// Sets `MarketingObjectIndex`.
+    #[must_use]
+    pub fn with_marketing_object_index(
+        mut self,
+        marketing_object_index: crate::metadata::objects::MarketingObjectIndex,
+    ) -> Self {
+        self.marketing_object_index = marketing_object_index;
+        self
+    }
+    /// Sets `MarketingObjectIndexField`.
+    #[must_use]
+    pub fn with_marketing_object_index_field(
+        mut self,
+        marketing_object_index_field: crate::metadata::objects::MarketingObjectIndexField,
+    ) -> Self {
+        self.marketing_object_index_field = marketing_object_index_field;
+        self
+    }
+    /// Sets `MktDataLakeAttributes`.
+    #[must_use]
+    pub fn with_mkt_data_lake_attributes(
+        mut self,
+        mkt_data_lake_attributes: crate::metadata::objects::MktDataLakeAttributes,
+    ) -> Self {
+        self.mkt_data_lake_attributes = mkt_data_lake_attributes;
+        self
+    }
+    /// Sets `MktDataModelAttributes`.
+    #[must_use]
+    pub fn with_mkt_data_model_attributes(
+        mut self,
+        mkt_data_model_attributes: crate::metadata::objects::MktDataModelAttributes,
+    ) -> Self {
+        self.mkt_data_model_attributes = mkt_data_model_attributes;
+        self
+    }
+    /// Sets `ProfileSearchLayouts`.
+    #[must_use]
+    pub fn with_profile_search_layouts(
+        mut self,
+        profile_search_layouts: crate::metadata::objects::ProfileSearchLayouts,
+    ) -> Self {
+        self.profile_search_layouts = profile_search_layouts;
+        self
+    }
+    /// Sets `RecordType`.
+    #[must_use]
+    pub fn with_record_type(mut self, record_type: crate::metadata::objects::RecordType) -> Self {
+        self.record_type = record_type;
+        self
+    }
+    /// Sets `RecordTypePicklistValue`.
+    #[must_use]
+    pub fn with_record_type_picklist_value(
+        mut self,
+        record_type_picklist_value: crate::metadata::picklists::RecordTypePicklistValue,
+    ) -> Self {
+        self.record_type_picklist_value = record_type_picklist_value;
+        self
+    }
+    /// Sets `SearchLayouts`.
+    #[must_use]
+    pub fn with_search_layouts(
+        mut self,
+        search_layouts: crate::metadata::objects::SearchLayouts,
+    ) -> Self {
+        self.search_layouts = search_layouts;
+        self
+    }
+    /// Sets `SharingReason`.
+    #[must_use]
+    pub fn with_sharing_reason(
+        mut self,
+        sharing_reason: crate::metadata::objects::SharingReason,
+    ) -> Self {
+        self.sharing_reason = sharing_reason;
+        self
+    }
+    /// Sets `SharingRecalculation`.
+    #[must_use]
+    pub fn with_sharing_recalculation(
+        mut self,
+        sharing_recalculation: crate::metadata::objects::SharingRecalculation,
+    ) -> Self {
+        self.sharing_recalculation = sharing_recalculation;
+        self
+    }
+    /// Sets `ValidationRule`.
+    #[must_use]
+    pub fn with_validation_rule(
+        mut self,
+        validation_rule: crate::metadata::objects::ValidationRule,
+    ) -> Self {
+        self.validation_rule = validation_rule;
+        self
+    }
+    /// Sets `WebLink`.
+    #[must_use]
+    pub fn with_web_link(mut self, web_link: crate::metadata::objects::WebLink) -> Self {
+        self.web_link = web_link;
+        self
+    }
+    /// Sets `CustomObjectBinding`.
+    #[must_use]
+    pub fn with_custom_object_binding(
+        mut self,
+        custom_object_binding: crate::metadata::objects::CustomObjectBinding,
+    ) -> Self {
+        self.custom_object_binding = custom_object_binding;
+        self
+    }
+    /// Sets `CustomFieldBinding`.
+    #[must_use]
+    pub fn with_custom_field_binding(
+        mut self,
+        custom_field_binding: crate::metadata::objects::CustomFieldBinding,
+    ) -> Self {
+        self.custom_field_binding = custom_field_binding;
+        self
+    }
+    /// Sets `CustomObjectTranslation`.
+    #[must_use]
+    pub fn with_custom_object_translation(
+        mut self,
+        custom_object_translation: crate::metadata::objects::CustomObjectTranslation,
+    ) -> Self {
+        self.custom_object_translation = custom_object_translation;
+        self
+    }
+    /// Sets `ObjectNameCaseValue`.
+    #[must_use]
+    pub fn with_object_name_case_value(
+        mut self,
+        object_name_case_value: crate::metadata::objects::ObjectNameCaseValue,
+    ) -> Self {
+        self.object_name_case_value = object_name_case_value;
+        self
+    }
+    /// Sets `FieldSetTranslation`.
+    #[must_use]
+    pub fn with_field_set_translation(
+        mut self,
+        field_set_translation: crate::metadata::objects::FieldSetTranslation,
+    ) -> Self {
+        self.field_set_translation = field_set_translation;
+        self
+    }
+    /// Sets `CustomFieldTranslation`.
+    #[must_use]
+    pub fn with_custom_field_translation(
+        mut self,
+        custom_field_translation: crate::metadata::objects::CustomFieldTranslation,
+    ) -> Self {
+        self.custom_field_translation = custom_field_translation;
+        self
+    }
+    /// Sets `LookupFilterTranslation`.
+    #[must_use]
+    pub fn with_lookup_filter_translation(
+        mut self,
+        lookup_filter_translation: crate::metadata::objects::LookupFilterTranslation,
+    ) -> Self {
+        self.lookup_filter_translation = lookup_filter_translation;
+        self
+    }
+    /// Sets `PicklistValueTranslation`.
+    #[must_use]
+    pub fn with_picklist_value_translation(
+        mut self,
+        picklist_value_translation: crate::metadata::objects::PicklistValueTranslation,
+    ) -> Self {
+        self.picklist_value_translation = picklist_value_translation;
+        self
+    }
+    /// Sets `LayoutTranslation`.
+    #[must_use]
+    pub fn with_layout_translation(
+        mut self,
+        layout_translation: crate::metadata::objects::LayoutTranslation,
+    ) -> Self {
+        self.layout_translation = layout_translation;
+        self
+    }
+    /// Sets `LayoutSectionTranslation`.
+    #[must_use]
+    pub fn with_layout_section_translation(
+        mut self,
+        layout_section_translation: crate::metadata::objects::LayoutSectionTranslation,
+    ) -> Self {
+        self.layout_section_translation = layout_section_translation;
+        self
+    }
+    /// Sets `QuickActionTranslation`.
+    #[must_use]
+    pub fn with_quick_action_translation(
+        mut self,
+        quick_action_translation: crate::metadata::objects::QuickActionTranslation,
+    ) -> Self {
+        self.quick_action_translation = quick_action_translation;
+        self
+    }
+    /// Sets `RecordTypeTranslation`.
+    #[must_use]
+    pub fn with_record_type_translation(
+        mut self,
+        record_type_translation: crate::metadata::objects::RecordTypeTranslation,
+    ) -> Self {
+        self.record_type_translation = record_type_translation;
+        self
+    }
+    /// Sets `SharingReasonTranslation`.
+    #[must_use]
+    pub fn with_sharing_reason_translation(
+        mut self,
+        sharing_reason_translation: crate::metadata::objects::SharingReasonTranslation,
+    ) -> Self {
+        self.sharing_reason_translation = sharing_reason_translation;
+        self
+    }
+    /// Sets `StandardFieldTranslation`.
+    #[must_use]
+    pub fn with_standard_field_translation(
+        mut self,
+        standard_field_translation: crate::metadata::objects::StandardFieldTranslation,
+    ) -> Self {
+        self.standard_field_translation = standard_field_translation;
+        self
+    }
+    /// Sets `ValidationRuleTranslation`.
+    #[must_use]
+    pub fn with_validation_rule_translation(
+        mut self,
+        validation_rule_translation: crate::metadata::objects::ValidationRuleTranslation,
+    ) -> Self {
+        self.validation_rule_translation = validation_rule_translation;
+        self
+    }
+    /// Sets `WebLinkTranslation`.
+    #[must_use]
+    pub fn with_web_link_translation(
+        mut self,
+        web_link_translation: crate::metadata::objects::WebLinkTranslation,
+    ) -> Self {
+        self.web_link_translation = web_link_translation;
+        self
+    }
+    /// Sets `WorkflowTaskTranslation`.
+    #[must_use]
+    pub fn with_workflow_task_translation(
+        mut self,
+        workflow_task_translation: crate::metadata::objects::WorkflowTaskTranslation,
+    ) -> Self {
+        self.workflow_task_translation = workflow_task_translation;
+        self
+    }
+    /// Sets `CustomPageWebLink`.
+    #[must_use]
+    pub fn with_custom_page_web_link(
+        mut self,
+        custom_page_web_link: crate::metadata::custommetadata::CustomPageWebLink,
+    ) -> Self {
+        self.custom_page_web_link = custom_page_web_link;
+        self
+    }
+    /// Sets `CustomPermission`.
+    #[must_use]
+    pub fn with_custom_permission(
+        mut self,
+        custom_permission: crate::metadata::custommetadata::CustomPermission,
+    ) -> Self {
+        self.custom_permission = custom_permission;
+        self
+    }
+    /// Sets `CustomPermissionDependencyRequired`.
+    #[must_use]
+    pub fn with_custom_permission_dependency_required(
+        mut self,
+        custom_permission_dependency_required: crate::metadata::custommetadata::CustomPermissionDependencyRequired,
+    ) -> Self {
+        self.custom_permission_dependency_required = custom_permission_dependency_required;
+        self
+    }
+    /// Sets `CustomPreferencePageSettings`.
+    #[must_use]
+    pub fn with_custom_preference_page_settings(
+        mut self,
+        custom_preference_page_settings: crate::settings::org_settings::CustomPreferencePageSettings,
+    ) -> Self {
+        self.custom_preference_page_settings = custom_preference_page_settings;
+        self
+    }
+    /// Sets `CustomSite`.
+    #[must_use]
+    pub fn with_custom_site(
+        mut self,
+        custom_site: crate::metadata::experience::CustomSite,
+    ) -> Self {
+        self.custom_site = custom_site;
+        self
+    }
+    /// Sets `SiteWebAddress`.
+    #[must_use]
+    pub fn with_site_web_address(
+        mut self,
+        site_web_address: crate::metadata::experience::SiteWebAddress,
+    ) -> Self {
+        self.site_web_address = site_web_address;
+        self
+    }
+    /// Sets `SiteIframeWhiteListUrl`.
+    #[must_use]
+    pub fn with_site_iframe_white_list_url(
+        mut self,
+        site_iframe_white_list_url: crate::metadata::experience::SiteIframeWhiteListUrl,
+    ) -> Self {
+        self.site_iframe_white_list_url = site_iframe_white_list_url;
+        self
+    }
+    /// Sets `SiteRedirectMapping`.
+    #[must_use]
+    pub fn with_site_redirect_mapping(
+        mut self,
+        site_redirect_mapping: crate::metadata::experience::SiteRedirectMapping,
+    ) -> Self {
+        self.site_redirect_mapping = site_redirect_mapping;
+        self
+    }
+    /// Sets `CustomTab`.
+    #[must_use]
+    pub fn with_custom_tab(
+        mut self,
+        custom_tab: crate::metadata::custommetadata::CustomTab,
+    ) -> Self {
+        self.custom_tab = custom_tab;
+        self
+    }
+    /// Sets `CustomerDataPlatformSettings`.
+    #[must_use]
+    pub fn with_customer_data_platform_settings(
+        mut self,
+        customer_data_platform_settings: crate::settings::org_settings::CustomerDataPlatformSettings,
+    ) -> Self {
+        self.customer_data_platform_settings = customer_data_platform_settings;
+        self
+    }
+    /// Sets `CustomizablePropensityScoringSettings`.
+    #[must_use]
+    pub fn with_customizable_propensity_scoring_settings(
+        mut self,
+        customizable_propensity_scoring_settings: crate::settings::org_settings::CustomizablePropensityScoringSettings,
+    ) -> Self {
+        self.customizable_propensity_scoring_settings = customizable_propensity_scoring_settings;
+        self
+    }
+    /// Sets `Dashboard`.
+    #[must_use]
+    pub fn with_dashboard(mut self, dashboard: crate::metadata::reports::Dashboard) -> Self {
+        self.dashboard = dashboard;
+        self
+    }
+    /// Sets `DashboardFilter`.
+    #[must_use]
+    pub fn with_dashboard_filter(
+        mut self,
+        dashboard_filter: crate::metadata::reports::DashboardFilter,
+    ) -> Self {
+        self.dashboard_filter = dashboard_filter;
+        self
+    }
+    /// Sets `DashboardFilterOption`.
+    #[must_use]
+    pub fn with_dashboard_filter_option(
+        mut self,
+        dashboard_filter_option: crate::metadata::reports::DashboardFilterOption,
+    ) -> Self {
+        self.dashboard_filter_option = dashboard_filter_option;
+        self
+    }
+    /// Sets `DashboardGridLayout`.
+    #[must_use]
+    pub fn with_dashboard_grid_layout(
+        mut self,
+        dashboard_grid_layout: crate::metadata::reports::DashboardGridLayout,
+    ) -> Self {
+        self.dashboard_grid_layout = dashboard_grid_layout;
+        self
+    }
+    /// Sets `DashboardGridComponent`.
+    #[must_use]
+    pub fn with_dashboard_grid_component(
+        mut self,
+        dashboard_grid_component: crate::metadata::reports::DashboardGridComponent,
+    ) -> Self {
+        self.dashboard_grid_component = dashboard_grid_component;
+        self
+    }
+    /// Sets `DashboardComponent`.
+    #[must_use]
+    pub fn with_dashboard_component(
+        mut self,
+        dashboard_component: crate::metadata::reports::DashboardComponent,
+    ) -> Self {
+        self.dashboard_component = dashboard_component;
+        self
+    }
+    /// Sets `ChartSummary`.
+    #[must_use]
+    pub fn with_chart_summary(
+        mut self,
+        chart_summary: crate::metadata::reports::ChartSummary,
+    ) -> Self {
+        self.chart_summary = chart_summary;
+        self
+    }
+    /// Sets `DashboardComponentContent`.
+    #[must_use]
+    pub fn with_dashboard_component_content(
+        mut self,
+        dashboard_component_content: crate::metadata::reports::DashboardComponentContent,
+    ) -> Self {
+        self.dashboard_component_content = dashboard_component_content;
+        self
+    }
+    /// Sets `DashboardDynamicValue`.
+    #[must_use]
+    pub fn with_dashboard_dynamic_value(
+        mut self,
+        dashboard_dynamic_value: crate::metadata::reports::DashboardDynamicValue,
+    ) -> Self {
+        self.dashboard_dynamic_value = dashboard_dynamic_value;
+        self
+    }
+    /// Sets `DashboardFilterColumn`.
+    #[must_use]
+    pub fn with_dashboard_filter_column(
+        mut self,
+        dashboard_filter_column: crate::metadata::reports::DashboardFilterColumn,
+    ) -> Self {
+        self.dashboard_filter_column = dashboard_filter_column;
+        self
+    }
+    /// Sets `DashboardTableColumn`.
+    #[must_use]
+    pub fn with_dashboard_table_column(
+        mut self,
+        dashboard_table_column: crate::metadata::reports::DashboardTableColumn,
+    ) -> Self {
+        self.dashboard_table_column = dashboard_table_column;
+        self
+    }
+    /// Sets `DashboardFlexTableComponentProperties`.
+    #[must_use]
+    pub fn with_dashboard_flex_table_component_properties(
+        mut self,
+        dashboard_flex_table_component_properties: crate::metadata::reports::DashboardFlexTableComponentProperties,
+    ) -> Self {
+        self.dashboard_flex_table_component_properties = dashboard_flex_table_component_properties;
+        self
+    }
+    /// Sets `DashboardComponentColumn`.
+    #[must_use]
+    pub fn with_dashboard_component_column(
+        mut self,
+        dashboard_component_column: crate::metadata::reports::DashboardComponentColumn,
+    ) -> Self {
+        self.dashboard_component_column = dashboard_component_column;
+        self
+    }
+    /// Sets `DashboardComponentSortInfo`.
+    #[must_use]
+    pub fn with_dashboard_component_sort_info(
+        mut self,
+        dashboard_component_sort_info: crate::metadata::reports::DashboardComponentSortInfo,
+    ) -> Self {
+        self.dashboard_component_sort_info = dashboard_component_sort_info;
+        self
+    }
+    /// Sets `DashboardComponentGroupingSortProperties`.
+    #[must_use]
+    pub fn with_dashboard_component_grouping_sort_properties(
+        mut self,
+        dashboard_component_grouping_sort_properties: crate::metadata::reports::DashboardComponentGroupingSortProperties,
+    ) -> Self {
+        self.dashboard_component_grouping_sort_properties =
+            dashboard_component_grouping_sort_properties;
+        self
+    }
+    /// Sets `DashboardComponentGroupingSort`.
+    #[must_use]
+    pub fn with_dashboard_component_grouping_sort(
+        mut self,
+        dashboard_component_grouping_sort: crate::metadata::reports::DashboardComponentGroupingSort,
+    ) -> Self {
+        self.dashboard_component_grouping_sort = dashboard_component_grouping_sort;
+        self
+    }
+    /// Sets `DashboardComponentSection`.
+    #[must_use]
+    pub fn with_dashboard_component_section(
+        mut self,
+        dashboard_component_section: crate::metadata::reports::DashboardComponentSection,
+    ) -> Self {
+        self.dashboard_component_section = dashboard_component_section;
+        self
+    }
+    /// Sets `DataCalcInsightTemplate`.
+    #[must_use]
+    pub fn with_data_calc_insight_template(
+        mut self,
+        data_calc_insight_template: crate::metadata::datacloud::DataCalcInsightTemplate,
+    ) -> Self {
+        self.data_calc_insight_template = data_calc_insight_template;
+        self
+    }
+    /// Sets `DataCategoryGroup`.
+    #[must_use]
+    pub fn with_data_category_group(
+        mut self,
+        data_category_group: crate::metadata::datacloud::DataCategoryGroup,
+    ) -> Self {
+        self.data_category_group = data_category_group;
+        self
+    }
+    /// Sets `DataCategory`.
+    #[must_use]
+    pub fn with_data_category(
+        mut self,
+        data_category: crate::metadata::datacloud::DataCategory,
+    ) -> Self {
+        self.data_category = data_category;
+        self
+    }
+    /// Sets `ObjectUsage`.
+    #[must_use]
+    pub fn with_object_usage(
+        mut self,
+        object_usage: crate::metadata::datacloud::ObjectUsage,
+    ) -> Self {
+        self.object_usage = object_usage;
+        self
+    }
+    /// Sets `DataCleanRoomProvider`.
+    #[must_use]
+    pub fn with_data_clean_room_provider(
+        mut self,
+        data_clean_room_provider: crate::metadata::datacloud::DataCleanRoomProvider,
+    ) -> Self {
+        self.data_clean_room_provider = data_clean_room_provider;
+        self
+    }
+    /// Sets `DataConnectionParamTmpl`.
+    #[must_use]
+    pub fn with_data_connection_param_tmpl(
+        mut self,
+        data_connection_param_tmpl: crate::metadata::datacloud::DataConnectionParamTmpl,
+    ) -> Self {
+        self.data_connection_param_tmpl = data_connection_param_tmpl;
+        self
+    }
+    /// Sets `DataConnector`.
+    #[must_use]
+    pub fn with_data_connector(
+        mut self,
+        data_connector: crate::metadata::datacloud::DataConnector,
+    ) -> Self {
+        self.data_connector = data_connector;
+        self
+    }
+    /// Sets `DataConnectorAttribute`.
+    #[must_use]
+    pub fn with_data_connector_attribute(
+        mut self,
+        data_connector_attribute: crate::metadata::datacloud::DataConnectorAttribute,
+    ) -> Self {
+        self.data_connector_attribute = data_connector_attribute;
+        self
+    }
+    /// Sets `DataConnectorAttributeOpt`.
+    #[must_use]
+    pub fn with_data_connector_attribute_opt(
+        mut self,
+        data_connector_attribute_opt: crate::metadata::datacloud::DataConnectorAttributeOpt,
+    ) -> Self {
+        self.data_connector_attribute_opt = data_connector_attribute_opt;
+        self
+    }
+    /// Sets `LocalizedValue`.
+    #[must_use]
+    pub fn with_localized_value(
+        mut self,
+        localized_value: crate::metadata::datacloud::LocalizedValue,
+    ) -> Self {
+        self.localized_value = localized_value;
+        self
+    }
+    /// Sets `DataConnectorError`.
+    #[must_use]
+    pub fn with_data_connector_error(
+        mut self,
+        data_connector_error: crate::metadata::datacloud::DataConnectorError,
+    ) -> Self {
+        self.data_connector_error = data_connector_error;
+        self
+    }
+    /// Sets `DataConnectorIngestApi`.
+    #[must_use]
+    pub fn with_data_connector_ingest_api(
+        mut self,
+        data_connector_ingest_api: crate::metadata::datacloud::DataConnectorIngestApi,
+    ) -> Self {
+        self.data_connector_ingest_api = data_connector_ingest_api;
+        self
+    }
+    /// Sets `DataConnectorS3`.
+    #[must_use]
+    pub fn with_data_connector_s_3(
+        mut self,
+        data_connector_s_3: crate::metadata::datacloud::DataConnectorS3,
+    ) -> Self {
+        self.data_connector_s_3 = data_connector_s_3;
+        self
+    }
+    /// Sets `DataDotComSettings`.
+    #[must_use]
+    pub fn with_data_dot_com_settings(
+        mut self,
+        data_dot_com_settings: crate::settings::org_settings::DataDotComSettings,
+    ) -> Self {
+        self.data_dot_com_settings = data_dot_com_settings;
+        self
+    }
+    /// Sets `DataKitObjectDependency`.
+    #[must_use]
+    pub fn with_data_kit_object_dependency(
+        mut self,
+        data_kit_object_dependency: crate::metadata::datacloud::DataKitObjectDependency,
+    ) -> Self {
+        self.data_kit_object_dependency = data_kit_object_dependency;
+        self
+    }
+    /// Sets `DataKitObjectTemplate`.
+    #[must_use]
+    pub fn with_data_kit_object_template(
+        mut self,
+        data_kit_object_template: crate::metadata::datacloud::DataKitObjectTemplate,
+    ) -> Self {
+        self.data_kit_object_template = data_kit_object_template;
+        self
+    }
+    /// Sets `DataMapperDefinition`.
+    #[must_use]
+    pub fn with_data_mapper_definition(
+        mut self,
+        data_mapper_definition: crate::metadata::interactionplatformpilot::DataMapperDefinition,
+    ) -> Self {
+        self.data_mapper_definition = data_mapper_definition;
+        self
+    }
+    /// Sets `DataMapperDefinitionItem`.
+    #[must_use]
+    pub fn with_data_mapper_definition_item(
+        mut self,
+        data_mapper_definition_item: crate::metadata::interactionplatformpilot::DataMapperDefinitionItem,
+    ) -> Self {
+        self.data_mapper_definition_item = data_mapper_definition_item;
+        self
+    }
+    /// Sets `DataMaskPolicy`.
+    #[must_use]
+    pub fn with_data_mask_policy(
+        mut self,
+        data_mask_policy: crate::metadata::datamaskuser::DataMaskPolicy,
+    ) -> Self {
+        self.data_mask_policy = data_mask_policy;
+        self
+    }
+    /// Sets `DataMaskSettings`.
+    #[must_use]
+    pub fn with_data_mask_settings(
+        mut self,
+        data_mask_settings: crate::settings::org_settings::DataMaskSettings,
+    ) -> Self {
+        self.data_mask_settings = data_mask_settings;
+        self
+    }
+    /// Sets `DataObjectBuildOrgTemplate`.
+    #[must_use]
+    pub fn with_data_object_build_org_template(
+        mut self,
+        data_object_build_org_template: crate::metadata::datacloud::DataObjectBuildOrgTemplate,
+    ) -> Self {
+        self.data_object_build_org_template = data_object_build_org_template;
+        self
+    }
+    /// Sets `DataObjectSearchIndexConf`.
+    #[must_use]
+    pub fn with_data_object_search_index_conf(
+        mut self,
+        data_object_search_index_conf: crate::metadata::datacloud::DataObjectSearchIndexConf,
+    ) -> Self {
+        self.data_object_search_index_conf = data_object_search_index_conf;
+        self
+    }
+    /// Sets `DataPackageKitDefinition`.
+    #[must_use]
+    pub fn with_data_package_kit_definition(
+        mut self,
+        data_package_kit_definition: crate::metadata::datacloud::DataPackageKitDefinition,
+    ) -> Self {
+        self.data_package_kit_definition = data_package_kit_definition;
+        self
+    }
+    /// Sets `DataPackageKitObject`.
+    #[must_use]
+    pub fn with_data_package_kit_object(
+        mut self,
+        data_package_kit_object: crate::metadata::datacloud::DataPackageKitObject,
+    ) -> Self {
+        self.data_package_kit_object = data_package_kit_object;
+        self
+    }
+    /// Sets `DataSource`.
+    #[must_use]
+    pub fn with_data_source(mut self, data_source: crate::metadata::datacloud::DataSource) -> Self {
+        self.data_source = data_source;
+        self
+    }
+    /// Sets `DataSourceBundleDefinition`.
+    #[must_use]
+    pub fn with_data_source_bundle_definition(
+        mut self,
+        data_source_bundle_definition: crate::metadata::datacloud::DataSourceBundleDefinition,
+    ) -> Self {
+        self.data_source_bundle_definition = data_source_bundle_definition;
+        self
+    }
+    /// Sets `DataSourceField`.
+    #[must_use]
+    pub fn with_data_source_field(
+        mut self,
+        data_source_field: crate::metadata::datacloud::DataSourceField,
+    ) -> Self {
+        self.data_source_field = data_source_field;
+        self
+    }
+    /// Sets `DataSourceObject`.
+    #[must_use]
+    pub fn with_data_source_object(
+        mut self,
+        data_source_object: crate::metadata::datacloud::DataSourceObject,
+    ) -> Self {
+        self.data_source_object = data_source_object;
+        self
+    }
+    /// Sets `DataSourceTenant`.
+    #[must_use]
+    pub fn with_data_source_tenant(
+        mut self,
+        data_source_tenant: crate::metadata::datacloud::DataSourceTenant,
+    ) -> Self {
+        self.data_source_tenant = data_source_tenant;
+        self
+    }
+    /// Sets `DataSrcDataModelFieldMap`.
+    #[must_use]
+    pub fn with_data_src_data_model_field_map(
+        mut self,
+        data_src_data_model_field_map: crate::metadata::datacloud::DataSrcDataModelFieldMap,
+    ) -> Self {
+        self.data_src_data_model_field_map = data_src_data_model_field_map;
+        self
+    }
+    /// Sets `DataStreamDefinition`.
+    #[must_use]
+    pub fn with_data_stream_definition(
+        mut self,
+        data_stream_definition: crate::metadata::datacloud::DataStreamDefinition,
+    ) -> Self {
+        self.data_stream_definition = data_stream_definition;
+        self
+    }
+    /// Sets `MktDataConnectionSrcParam`.
+    #[must_use]
+    pub fn with_mkt_data_connection_src_param(
+        mut self,
+        mkt_data_connection_src_param: crate::metadata::marketing::MktDataConnectionSrcParam,
+    ) -> Self {
+        self.mkt_data_connection_src_param = mkt_data_connection_src_param;
+        self
+    }
+    /// Sets `DataStreamTemplate`.
+    #[must_use]
+    pub fn with_data_stream_template(
+        mut self,
+        data_stream_template: crate::metadata::datacloud::DataStreamTemplate,
+    ) -> Self {
+        self.data_stream_template = data_stream_template;
+        self
+    }
+    /// Sets `DebugLevel`.
+    #[must_use]
+    pub fn with_debug_level(mut self, debug_level: crate::metadata::apex::DebugLevel) -> Self {
+        self.debug_level = debug_level;
+        self
+    }
+    /// Sets `PlatformEventSubscriberConfig`.
+    #[must_use]
+    pub fn with_platform_event_subscriber_config(
+        mut self,
+        platform_event_subscriber_config: crate::metadata::platformevents::PlatformEventSubscriberConfig,
+    ) -> Self {
+        self.platform_event_subscriber_config = platform_event_subscriber_config;
+        self
+    }
+    /// Sets `PipelineInspMetricConfig`.
+    #[must_use]
+    pub fn with_pipeline_insp_metric_config(
+        mut self,
+        pipeline_insp_metric_config: crate::metadata::mediaanalytics::PipelineInspMetricConfig,
+    ) -> Self {
+        self.pipeline_insp_metric_config = pipeline_insp_metric_config;
+        self
+    }
+    /// Sets `VirtualVisitConfig`.
+    #[must_use]
+    pub fn with_virtual_visit_config(
+        mut self,
+        virtual_visit_config: crate::metadata::einsteindocreader::VirtualVisitConfig,
+    ) -> Self {
+        self.virtual_visit_config = virtual_visit_config;
+        self
+    }
+    /// Sets `MobileSecurityPolicy`.
+    #[must_use]
+    pub fn with_mobile_security_policy(
+        mut self,
+        mobile_security_policy: crate::metadata::mobilesecurity::MobileSecurityPolicy,
+    ) -> Self {
+        self.mobile_security_policy = mobile_security_policy;
+        self
+    }
+    /// Sets `LearningAchievementConfig`.
+    #[must_use]
+    pub fn with_learning_achievement_config(
+        mut self,
+        learning_achievement_config: crate::metadata::educationcloud::LearningAchievementConfig,
+    ) -> Self {
+        self.learning_achievement_config = learning_achievement_config;
+        self
+    }
+    /// Sets `RecordAlertDataSource`.
+    #[must_use]
+    pub fn with_record_alert_data_source(
+        mut self,
+        record_alert_data_source: crate::metadata::associationengine::RecordAlertDataSource,
+    ) -> Self {
+        self.record_alert_data_source = record_alert_data_source;
+        self
+    }
+    /// Sets `DocumentCategory`.
+    #[must_use]
+    pub fn with_document_category(
+        mut self,
+        document_category: crate::metadata::benefitmanagement::DocumentCategory,
+    ) -> Self {
+        self.document_category = document_category;
+        self
+    }
+    /// Sets `RecAlrtDataSrcExpSetDef`.
+    #[must_use]
+    pub fn with_rec_alrt_data_src_exp_set_def(
+        mut self,
+        rec_alrt_data_src_exp_set_def: crate::metadata::associationengine::RecAlrtDataSrcExpSetDef,
+    ) -> Self {
+        self.rec_alrt_data_src_exp_set_def = rec_alrt_data_src_exp_set_def;
+        self
+    }
+    /// Sets `GenOpPlanEligibilityConfig`.
+    #[must_use]
+    pub fn with_gen_op_plan_eligibility_config(
+        mut self,
+        gen_op_plan_eligibility_config: crate::metadata::serviceplanner::GenOpPlanEligibilityConfig,
+    ) -> Self {
+        self.gen_op_plan_eligibility_config = gen_op_plan_eligibility_config;
+        self
+    }
+    /// Sets `EmployeeDataSyncProfile`.
+    #[must_use]
+    pub fn with_employee_data_sync_profile(
+        mut self,
+        employee_data_sync_profile: crate::metadata::employeemanagement::EmployeeDataSyncProfile,
+    ) -> Self {
+        self.employee_data_sync_profile = employee_data_sync_profile;
+        self
+    }
+    /// Sets `EmployeeDataSyncField`.
+    #[must_use]
+    pub fn with_employee_data_sync_field(
+        mut self,
+        employee_data_sync_field: crate::metadata::employeemanagement::EmployeeDataSyncField,
+    ) -> Self {
+        self.employee_data_sync_field = employee_data_sync_field;
+        self
+    }
+    /// Sets `RegisteredExternalService`.
+    #[must_use]
+    pub fn with_registered_external_service(
+        mut self,
+        registered_external_service: crate::metadata::highscaleorders::RegisteredExternalService,
+    ) -> Self {
+        self.registered_external_service = registered_external_service;
+        self
+    }
+    /// Sets `CustomFieldDisplay`.
+    #[must_use]
+    pub fn with_custom_field_display(
+        mut self,
+        custom_field_display: crate::metadata::b2ccommercegmv::CustomFieldDisplay,
+    ) -> Self {
+        self.custom_field_display = custom_field_display;
+        self
+    }
+    /// Sets `UiPreviewMessageTabDef`.
+    #[must_use]
+    pub fn with_ui_preview_message_tab_def(
+        mut self,
+        ui_preview_message_tab_def: crate::metadata::commercebuyermessaging::UiPreviewMessageTabDef,
+    ) -> Self {
+        self.ui_preview_message_tab_def = ui_preview_message_tab_def;
+        self
+    }
+    /// Sets `AccountingFieldMapping`.
+    #[must_use]
+    pub fn with_accounting_field_mapping(
+        mut self,
+        accounting_field_mapping: crate::metadata::accountingsubledgergrowthedition::AccountingFieldMapping,
+    ) -> Self {
+        self.accounting_field_mapping = accounting_field_mapping;
+        self
+    }
+    /// Sets `ServiceMgmtKnwlgArtclConfig`.
+    #[must_use]
+    pub fn with_service_mgmt_knwlg_artcl_config(
+        mut self,
+        service_mgmt_knwlg_artcl_config: crate::metadata::emergencymanagement::ServiceMgmtKnwlgArtclConfig,
+    ) -> Self {
+        self.service_mgmt_knwlg_artcl_config = service_mgmt_knwlg_artcl_config;
+        self
+    }
+    /// Sets `RecordAlertTemplate`.
+    #[must_use]
+    pub fn with_record_alert_template(
+        mut self,
+        record_alert_template: crate::metadata::associationengine::RecordAlertTemplate,
+    ) -> Self {
+        self.record_alert_template = record_alert_template;
+        self
+    }
+    /// Sets `RelatedRecordAccessDef`.
+    #[must_use]
+    pub fn with_related_record_access_def(
+        mut self,
+        related_record_access_def: crate::metadata::accesspropagation::RelatedRecordAccessDef,
+    ) -> Self {
+        self.related_record_access_def = related_record_access_def;
+        self
+    }
+    /// Sets `RelatedRecordAccessFltr`.
+    #[must_use]
+    pub fn with_related_record_access_fltr(
+        mut self,
+        related_record_access_fltr: crate::metadata::accesspropagation::RelatedRecordAccessFltr,
+    ) -> Self {
+        self.related_record_access_fltr = related_record_access_fltr;
+        self
+    }
+    /// Sets `RelatedRecordAccessMap`.
+    #[must_use]
+    pub fn with_related_record_access_map(
+        mut self,
+        related_record_access_map: crate::metadata::accesspropagation::RelatedRecordAccessMap,
+    ) -> Self {
+        self.related_record_access_map = related_record_access_map;
+        self
+    }
+    /// Sets `MobSecurityCertPinConfig`.
+    #[must_use]
+    pub fn with_mob_security_cert_pin_config(
+        mut self,
+        mob_security_cert_pin_config: crate::metadata::mobilesecurity::MobSecurityCertPinConfig,
+    ) -> Self {
+        self.mob_security_cert_pin_config = mob_security_cert_pin_config;
+        self
+    }
+    /// Sets `ActionableListDefinition`.
+    #[must_use]
+    pub fn with_actionable_list_definition(
+        mut self,
+        actionable_list_definition: crate::metadata::consentbannersettings::ActionableListDefinition,
+    ) -> Self {
+        self.actionable_list_definition = actionable_list_definition;
+        self
+    }
+    /// Sets `ActionableListDatasetColumn`.
+    #[must_use]
+    pub fn with_actionable_list_dataset_column(
+        mut self,
+        actionable_list_dataset_column: crate::metadata::consentbannersettings::ActionableListDatasetColumn,
+    ) -> Self {
+        self.actionable_list_dataset_column = actionable_list_dataset_column;
+        self
+    }
+    /// Sets `ActionableListMemberStatus`.
+    #[must_use]
+    pub fn with_actionable_list_member_status(
+        mut self,
+        actionable_list_member_status: crate::metadata::consentbannersettings::ActionableListMemberStatus,
+    ) -> Self {
+        self.actionable_list_member_status = actionable_list_member_status;
+        self
+    }
+    /// Sets `CareProviderSearchConfig`.
+    #[must_use]
+    pub fn with_care_provider_search_config(
+        mut self,
+        care_provider_search_config: crate::metadata::genaiassessmentquestions::CareProviderSearchConfig,
+    ) -> Self {
+        self.care_provider_search_config = care_provider_search_config;
+        self
+    }
+    /// Sets `CareSystemFieldMapping`.
+    #[must_use]
+    pub fn with_care_system_field_mapping(
+        mut self,
+        care_system_field_mapping: crate::metadata::genaiassessmentquestions::CareSystemFieldMapping,
+    ) -> Self {
+        self.care_system_field_mapping = care_system_field_mapping;
+        self
+    }
+    /// Sets `CareLimitType`.
+    #[must_use]
+    pub fn with_care_limit_type(
+        mut self,
+        care_limit_type: crate::metadata::genaiassessmentquestions::CareLimitType,
+    ) -> Self {
+        self.care_limit_type = care_limit_type;
+        self
+    }
+    /// Sets `AssessmentConfiguration`.
+    #[must_use]
+    pub fn with_assessment_configuration(
+        mut self,
+        assessment_configuration: crate::metadata::assessments::AssessmentConfiguration,
+    ) -> Self {
+        self.assessment_configuration = assessment_configuration;
+        self
+    }
+    /// Sets `CareProviderAfflRoleConfig`.
+    #[must_use]
+    pub fn with_care_provider_affl_role_config(
+        mut self,
+        care_provider_affl_role_config: crate::metadata::genaiassessmentquestions::CareProviderAfflRoleConfig,
+    ) -> Self {
+        self.care_provider_affl_role_config = care_provider_affl_role_config;
+        self
+    }
+    /// Sets `PortalDelegablePermissionSet`.
+    #[must_use]
+    pub fn with_portal_delegable_permission_set(
+        mut self,
+        portal_delegable_permission_set: crate::metadata::commonprm::PortalDelegablePermissionSet,
+    ) -> Self {
+        self.portal_delegable_permission_set = portal_delegable_permission_set;
+        self
+    }
+    /// Sets `RelatedRecordAssocCriteria`.
+    #[must_use]
+    pub fn with_related_record_assoc_criteria(
+        mut self,
+        related_record_assoc_criteria: crate::metadata::actionableeventorchestration::RelatedRecordAssocCriteria,
+    ) -> Self {
+        self.related_record_assoc_criteria = related_record_assoc_criteria;
+        self
+    }
+    /// Sets `DocumentCategoryDocumentType`.
+    #[must_use]
+    pub fn with_document_category_document_type(
+        mut self,
+        document_category_document_type: crate::metadata::benefitmanagement::DocumentCategoryDocumentType,
+    ) -> Self {
+        self.document_category_document_type = document_category_document_type;
+        self
+    }
+    /// Sets `StatisticalDealInsightsSettings`.
+    #[must_use]
+    pub fn with_statistical_deal_insights_settings(
+        mut self,
+        statistical_deal_insights_settings: crate::settings::org_settings::StatisticalDealInsightsSettings,
+    ) -> Self {
+        self.statistical_deal_insights_settings = statistical_deal_insights_settings;
+        self
+    }
+    /// Sets `ProductConfiguratorSettings`.
+    #[must_use]
+    pub fn with_product_configurator_settings(
+        mut self,
+        product_configurator_settings: crate::metadata::commercerlmsubscription::ProductConfiguratorSettings,
+    ) -> Self {
+        self.product_configurator_settings = product_configurator_settings;
+        self
+    }
+    /// Sets `DataImportManagementSettings`.
+    #[must_use]
+    pub fn with_data_import_management_settings(
+        mut self,
+        data_import_management_settings: crate::settings::org_settings::DataImportManagementSettings,
+    ) -> Self {
+        self.data_import_management_settings = data_import_management_settings;
+        self
+    }
+    /// Sets `UnifiedSalesIntelligenceSettings`.
+    #[must_use]
+    pub fn with_unified_sales_intelligence_settings(
+        mut self,
+        unified_sales_intelligence_settings: crate::metadata::dealintelligence::UnifiedSalesIntelligenceSettings,
+    ) -> Self {
+        self.unified_sales_intelligence_settings = unified_sales_intelligence_settings;
+        self
+    }
+    /// Sets `WorkforceEngagementSettings`.
+    #[must_use]
+    pub fn with_workforce_engagement_settings(
+        mut self,
+        workforce_engagement_settings: crate::metadata::serviceworkforcemanagement::WorkforceEngagementSettings,
+    ) -> Self {
+        self.workforce_engagement_settings = workforce_engagement_settings;
+        self
+    }
+    /// Sets `ServiceMgmtKnwlgArtclConfigSettings`.
+    #[must_use]
+    pub fn with_service_mgmt_knwlg_artcl_config_settings(
+        mut self,
+        service_mgmt_knwlg_artcl_config_settings: crate::metadata::emergencymanagement::ServiceMgmtKnwlgArtclConfigSettings,
+    ) -> Self {
+        self.service_mgmt_knwlg_artcl_config_settings = service_mgmt_knwlg_artcl_config_settings;
+        self
+    }
+    /// Sets `ClaimMgmtFoundationEnabledSettings`.
+    #[must_use]
+    pub fn with_claim_mgmt_foundation_enabled_settings(
+        mut self,
+        claim_mgmt_foundation_enabled_settings: crate::metadata::claimmgmtfoundation::ClaimMgmtFoundationEnabledSettings,
+    ) -> Self {
+        self.claim_mgmt_foundation_enabled_settings = claim_mgmt_foundation_enabled_settings;
+        self
+    }
+    /// Sets `PaynowStarterUpgradeEnabledSettings`.
+    #[must_use]
+    pub fn with_paynow_starter_upgrade_enabled_settings(
+        mut self,
+        paynow_starter_upgrade_enabled_settings: crate::metadata::easytrialheaderallowed::PaynowStarterUpgradeEnabledSettings,
+    ) -> Self {
+        self.paynow_starter_upgrade_enabled_settings = paynow_starter_upgrade_enabled_settings;
+        self
+    }
+    /// Sets `EinsteinCopilotSettings`.
+    #[must_use]
+    pub fn with_einstein_copilot_settings(
+        mut self,
+        einstein_copilot_settings: crate::settings::org_settings::EinsteinCopilotSettings,
+    ) -> Self {
+        self.einstein_copilot_settings = einstein_copilot_settings;
+        self
+    }
+    /// Sets `MsTeamsAppSettings`.
+    #[must_use]
+    pub fn with_ms_teams_app_settings(
+        mut self,
+        ms_teams_app_settings: crate::settings::org_settings::MsTeamsAppSettings,
+    ) -> Self {
+        self.ms_teams_app_settings = ms_teams_app_settings;
+        self
+    }
+    /// Sets `ServiceCloudNotificationOrchestratorSettings`.
+    #[must_use]
+    pub fn with_service_cloud_notification_orchestrator_settings(
+        mut self,
+        service_cloud_notification_orchestrator_settings: crate::metadata::multichannelnotificationsfeature::ServiceCloudNotificationOrchestratorSettings,
+    ) -> Self {
+        self.service_cloud_notification_orchestrator_settings =
+            service_cloud_notification_orchestrator_settings;
+        self
+    }
+    /// Sets `IndustriesConstraintsSettings`.
+    #[must_use]
+    pub fn with_industries_constraints_settings(
+        mut self,
+        industries_constraints_settings: crate::metadata::commercerlmsubscription::IndustriesConstraintsSettings,
+    ) -> Self {
+        self.industries_constraints_settings = industries_constraints_settings;
+        self
+    }
+    /// Sets `ServiceItsmChangeManagementSettings`.
+    #[must_use]
+    pub fn with_service_itsm_change_management_settings(
+        mut self,
+        service_itsm_change_management_settings: crate::settings::org_settings::ServiceItsmChangeManagementSettings,
+    ) -> Self {
+        self.service_itsm_change_management_settings = service_itsm_change_management_settings;
+        self
+    }
+    /// Sets `MediaAdSalesSettings`.
+    #[must_use]
+    pub fn with_media_ad_sales_settings(
+        mut self,
+        media_ad_sales_settings: crate::metadata::mediacloud::MediaAdSalesSettings,
+    ) -> Self {
+        self.media_ad_sales_settings = media_ad_sales_settings;
+        self
+    }
+    /// Sets `IndustriesPricingSettings`.
+    #[must_use]
+    pub fn with_industries_pricing_settings(
+        mut self,
+        industries_pricing_settings: crate::metadata::brokerage::IndustriesPricingSettings,
+    ) -> Self {
+        self.industries_pricing_settings = industries_pricing_settings;
+        self
+    }
+    /// Sets `BranchManagementSettings`.
+    #[must_use]
+    pub fn with_branch_management_settings(
+        mut self,
+        branch_management_settings: crate::metadata::actionableeventorchestration::BranchManagementSettings,
+    ) -> Self {
+        self.branch_management_settings = branch_management_settings;
+        self
+    }
+    /// Sets `DynamicFormsSettings`.
+    #[must_use]
+    pub fn with_dynamic_forms_settings(
+        mut self,
+        dynamic_forms_settings: crate::settings::org_settings::DynamicFormsSettings,
+    ) -> Self {
+        self.dynamic_forms_settings = dynamic_forms_settings;
+        self
+    }
+    /// Sets `CodeBuilderSettings`.
+    #[must_use]
+    pub fn with_code_builder_settings(
+        mut self,
+        code_builder_settings: crate::settings::org_settings::CodeBuilderSettings,
+    ) -> Self {
+        self.code_builder_settings = code_builder_settings;
+        self
+    }
+    /// Sets `ServiceRepAssistantSettings`.
+    #[must_use]
+    pub fn with_service_rep_assistant_settings(
+        mut self,
+        service_rep_assistant_settings: crate::settings::org_settings::ServiceRepAssistantSettings,
+    ) -> Self {
+        self.service_rep_assistant_settings = service_rep_assistant_settings;
+        self
+    }
+    /// Sets `IndustriesContextSettings`.
+    #[must_use]
+    pub fn with_industries_context_settings(
+        mut self,
+        industries_context_settings: crate::metadata::actionableeventorchestration::IndustriesContextSettings,
+    ) -> Self {
+        self.industries_context_settings = industries_context_settings;
+        self
+    }
+    /// Sets `IndustriesLsCommercialSettings`.
+    #[must_use]
+    pub fn with_industries_ls_commercial_settings(
+        mut self,
+        industries_ls_commercial_settings: crate::metadata::genaiassessmentquestions::IndustriesLsCommercialSettings,
+    ) -> Self {
+        self.industries_ls_commercial_settings = industries_ls_commercial_settings;
+        self
+    }
+    /// Sets `IncludeEstTaxInQuoteCPQSettings`.
+    #[must_use]
+    pub fn with_include_est_tax_in_quote_cpq_settings(
+        mut self,
+        include_est_tax_in_quote_cpq_settings: crate::metadata::commercerlmsubscription::IncludeEstTaxInQuoteCPQSettings,
+    ) -> Self {
+        self.include_est_tax_in_quote_cpq_settings = include_est_tax_in_quote_cpq_settings;
+        self
+    }
+    /// Sets `ConversationServiceIntegrationSettings`.
+    #[must_use]
+    pub fn with_conversation_service_integration_settings(
+        mut self,
+        conversation_service_integration_settings: crate::settings::org_settings::ConversationServiceIntegrationSettings,
+    ) -> Self {
+        self.conversation_service_integration_settings = conversation_service_integration_settings;
+        self
+    }
+    /// Sets `EinsteinAISettings`.
+    #[must_use]
+    pub fn with_einstein_ai_settings(
+        mut self,
+        einstein_ai_settings: crate::metadata::agentforceforhealthcloudaddon::EinsteinAISettings,
+    ) -> Self {
+        self.einstein_ai_settings = einstein_ai_settings;
+        self
+    }
+    /// Sets `IndustriesGamificationSettings`.
+    #[must_use]
+    pub fn with_industries_gamification_settings(
+        mut self,
+        industries_gamification_settings: crate::metadata::b2bloyaltymanagement::IndustriesGamificationSettings,
+    ) -> Self {
+        self.industries_gamification_settings = industries_gamification_settings;
+        self
+    }
+    /// Sets `PlatformEventSettings`.
+    #[must_use]
+    pub fn with_platform_event_settings(
+        mut self,
+        platform_event_settings: crate::settings::org_settings::PlatformEventSettings,
+    ) -> Self {
+        self.platform_event_settings = platform_event_settings;
+        self
+    }
+    /// Sets `ReferralManagementSettings`.
+    #[must_use]
+    pub fn with_referral_management_settings(
+        mut self,
+        referral_management_settings: crate::settings::org_settings::ReferralManagementSettings,
+    ) -> Self {
+        self.referral_management_settings = referral_management_settings;
+        self
+    }
+    /// Sets `AssociationEngineSettings`.
+    #[must_use]
+    pub fn with_association_engine_settings(
+        mut self,
+        association_engine_settings: crate::metadata::actionableeventorchestration::AssociationEngineSettings,
+    ) -> Self {
+        self.association_engine_settings = association_engine_settings;
+        self
+    }
+    /// Sets `SecurityHubSettings`.
+    #[must_use]
+    pub fn with_security_hub_settings(
+        mut self,
+        security_hub_settings: crate::settings::org_settings::SecurityHubSettings,
+    ) -> Self {
+        self.security_hub_settings = security_hub_settings;
+        self
+    }
+    /// Sets `IndustriesUsageSettings`.
+    #[must_use]
+    pub fn with_industries_usage_settings(
+        mut self,
+        industries_usage_settings: crate::metadata::insurancebrokerage::IndustriesUsageSettings,
+    ) -> Self {
+        self.industries_usage_settings = industries_usage_settings;
+        self
+    }
+    /// Sets `MediaAgentSettings`.
+    #[must_use]
+    pub fn with_media_agent_settings(
+        mut self,
+        media_agent_settings: crate::metadata::mediacloud::MediaAgentSettings,
+    ) -> Self {
+        self.media_agent_settings = media_agent_settings;
+        self
+    }
+    /// Sets `OrgSettings`.
+    #[must_use]
+    pub fn with_org_settings(
+        mut self,
+        org_settings: crate::settings::org_settings::OrgSettings,
+    ) -> Self {
+        self.org_settings = org_settings;
+        self
+    }
+    /// Sets `AgentforceForDevelopersSettings`.
+    #[must_use]
+    pub fn with_agentforce_for_developers_settings(
+        mut self,
+        agentforce_for_developers_settings: crate::settings::org_settings::AgentforceForDevelopersSettings,
+    ) -> Self {
+        self.agentforce_for_developers_settings = agentforce_for_developers_settings;
+        self
+    }
+    /// Sets `IncludeEstTaxInQuoteSettings`.
+    #[must_use]
+    pub fn with_include_est_tax_in_quote_settings(
+        mut self,
+        include_est_tax_in_quote_settings: crate::metadata::revsubscriptionmanagement::IncludeEstTaxInQuoteSettings,
+    ) -> Self {
+        self.include_est_tax_in_quote_settings = include_est_tax_in_quote_settings;
+        self
+    }
+    /// Sets `SalesDealAgentSettings`.
+    #[must_use]
+    pub fn with_sales_deal_agent_settings(
+        mut self,
+        sales_deal_agent_settings: crate::metadata::salesaccountmanagement::SalesDealAgentSettings,
+    ) -> Self {
+        self.sales_deal_agent_settings = sales_deal_agent_settings;
+        self
+    }
+    /// Sets `ReferralMarketingSettings`.
+    #[must_use]
+    pub fn with_referral_marketing_settings(
+        mut self,
+        referral_marketing_settings: crate::metadata::referralmarketing::ReferralMarketingSettings,
+    ) -> Self {
+        self.referral_marketing_settings = referral_marketing_settings;
+        self
+    }
+    /// Sets `SequenceServiceSettings`.
+    #[must_use]
+    pub fn with_sequence_service_settings(
+        mut self,
+        sequence_service_settings: crate::metadata::billingadvanced::SequenceServiceSettings,
+    ) -> Self {
+        self.sequence_service_settings = sequence_service_settings;
+        self
+    }
+    /// Sets `AccountPlanSettings`.
+    #[must_use]
+    pub fn with_account_plan_settings(
+        mut self,
+        account_plan_settings: crate::metadata::accountplans::AccountPlanSettings,
+    ) -> Self {
+        self.account_plan_settings = account_plan_settings;
+        self
+    }
+    /// Sets `AgentPlatformSettings`.
+    #[must_use]
+    pub fn with_agent_platform_settings(
+        mut self,
+        agent_platform_settings: crate::settings::org_settings::AgentPlatformSettings,
+    ) -> Self {
+        self.agent_platform_settings = agent_platform_settings;
+        self
+    }
+    /// Sets `PaymentsManagementEnabledSettings`.
+    #[must_use]
+    pub fn with_payments_management_enabled_settings(
+        mut self,
+        payments_management_enabled_settings: crate::settings::org_settings::PaymentsManagementEnabledSettings,
+    ) -> Self {
+        self.payments_management_enabled_settings = payments_management_enabled_settings;
+        self
+    }
+    /// Sets `BrandKitSettings`.
+    #[must_use]
+    pub fn with_brand_kit_settings(
+        mut self,
+        brand_kit_settings: crate::metadata::brandkit::BrandKitSettings,
+    ) -> Self {
+        self.brand_kit_settings = brand_kit_settings;
+        self
+    }
+    /// Sets `AgentforceAccountManagementSettings`.
+    #[must_use]
+    pub fn with_agentforce_account_management_settings(
+        mut self,
+        agentforce_account_management_settings: crate::metadata::salesaccountmanagement::AgentforceAccountManagementSettings,
+    ) -> Self {
+        self.agentforce_account_management_settings = agentforce_account_management_settings;
+        self
+    }
+    /// Sets `EinsteinGptSettings`.
+    #[must_use]
+    pub fn with_einstein_gpt_settings(
+        mut self,
+        einstein_gpt_settings: crate::metadata::agentforceforhealthcloudaddon::EinsteinGptSettings,
+    ) -> Self {
+        self.einstein_gpt_settings = einstein_gpt_settings;
+        self
+    }
+    /// Sets `PlatformWebIdeSettings`.
+    #[must_use]
+    pub fn with_platform_web_ide_settings(
+        mut self,
+        platform_web_ide_settings: crate::settings::org_settings::PlatformWebIdeSettings,
+    ) -> Self {
+        self.platform_web_ide_settings = platform_web_ide_settings;
+        self
+    }
+    /// Sets `ServiceAIRecommendationsSettings`.
+    #[must_use]
+    pub fn with_service_ai_recommendations_settings(
+        mut self,
+        service_ai_recommendations_settings: crate::settings::org_settings::ServiceAIRecommendationsSettings,
+    ) -> Self {
+        self.service_ai_recommendations_settings = service_ai_recommendations_settings;
+        self
+    }
+    /// Sets `InsuranceUnderwriterSettings`.
+    #[must_use]
+    pub fn with_insurance_underwriter_settings(
+        mut self,
+        insurance_underwriter_settings: crate::settings::org_settings::InsuranceUnderwriterSettings,
+    ) -> Self {
+        self.insurance_underwriter_settings = insurance_underwriter_settings;
+        self
+    }
+    /// Sets `PlatformSlackSettings`.
+    #[must_use]
+    pub fn with_platform_slack_settings(
+        mut self,
+        platform_slack_settings: crate::settings::org_settings::PlatformSlackSettings,
+    ) -> Self {
+        self.platform_slack_settings = platform_slack_settings;
+        self
+    }
+    /// Sets `MissionforceSettings`.
+    #[must_use]
+    pub fn with_missionforce_settings(
+        mut self,
+        missionforce_settings: crate::settings::org_settings::MissionforceSettings,
+    ) -> Self {
+        self.missionforce_settings = missionforce_settings;
+        self
+    }
+    /// Sets `RevenueManagementSettings`.
+    #[must_use]
+    pub fn with_revenue_management_settings(
+        mut self,
+        revenue_management_settings: crate::metadata::commercerlmsubscription::RevenueManagementSettings,
+    ) -> Self {
+        self.revenue_management_settings = revenue_management_settings;
+        self
+    }
+    /// Sets `KnowledgeGenerationSettings`.
+    #[must_use]
+    pub fn with_knowledge_generation_settings(
+        mut self,
+        knowledge_generation_settings: crate::settings::org_settings::KnowledgeGenerationSettings,
+    ) -> Self {
+        self.knowledge_generation_settings = knowledge_generation_settings;
+        self
+    }
+    /// Sets `DynamicFulfillmentOrchestratorSettings`.
+    #[must_use]
+    pub fn with_dynamic_fulfillment_orchestrator_settings(
+        mut self,
+        dynamic_fulfillment_orchestrator_settings: crate::metadata::commercerlmsubscription::DynamicFulfillmentOrchestratorSettings,
+    ) -> Self {
+        self.dynamic_fulfillment_orchestrator_settings = dynamic_fulfillment_orchestrator_settings;
+        self
+    }
+    /// Sets `MailMergeSettings`.
+    #[must_use]
+    pub fn with_mail_merge_settings(
+        mut self,
+        mail_merge_settings: crate::settings::org_settings::MailMergeSettings,
+    ) -> Self {
+        self.mail_merge_settings = mail_merge_settings;
+        self
+    }
+    /// Sets `AccountingSettings`.
+    #[must_use]
+    pub fn with_accounting_settings(
+        mut self,
+        accounting_settings: crate::metadata::accountingsubledgergrowthedition::AccountingSettings,
+    ) -> Self {
+        self.accounting_settings = accounting_settings;
+        self
+    }
+    /// Sets `CollectionsDashboardSettings`.
+    #[must_use]
+    pub fn with_collections_dashboard_settings(
+        mut self,
+        collections_dashboard_settings: crate::metadata::revsubscriptionmanagement::CollectionsDashboardSettings,
+    ) -> Self {
+        self.collections_dashboard_settings = collections_dashboard_settings;
+        self
+    }
+    /// Sets `SetupCopilotSettings`.
+    #[must_use]
+    pub fn with_setup_copilot_settings(
+        mut self,
+        setup_copilot_settings: crate::settings::org_settings::SetupCopilotSettings,
+    ) -> Self {
+        self.setup_copilot_settings = setup_copilot_settings;
+        self
+    }
+    /// Sets `InvLatePymntRiskCalcSettings`.
+    #[must_use]
+    pub fn with_inv_late_pymnt_risk_calc_settings(
+        mut self,
+        inv_late_pymnt_risk_calc_settings: crate::metadata::revsubscriptionmanagement::InvLatePymntRiskCalcSettings,
+    ) -> Self {
+        self.inv_late_pymnt_risk_calc_settings = inv_late_pymnt_risk_calc_settings;
+        self
+    }
+    /// Sets `ThunderbirdVoiceSettings`.
+    #[must_use]
+    pub fn with_thunderbird_voice_settings(
+        mut self,
+        thunderbird_voice_settings: crate::settings::org_settings::ThunderbirdVoiceSettings,
+    ) -> Self {
+        self.thunderbird_voice_settings = thunderbird_voice_settings;
+        self
+    }
+    /// Sets `ServiceProcessSettings`.
+    #[must_use]
+    pub fn with_service_process_settings(
+        mut self,
+        service_process_settings: crate::metadata::b2cloyaltymanagementplus::ServiceProcessSettings,
+    ) -> Self {
+        self.service_process_settings = service_process_settings;
+        self
+    }
+    /// Sets `MCETransformationsSettings`.
+    #[must_use]
+    pub fn with_mce_transformations_settings(
+        mut self,
+        mce_transformations_settings: crate::settings::org_settings::MCETransformationsSettings,
+    ) -> Self {
+        self.mce_transformations_settings = mce_transformations_settings;
+        self
+    }
+    /// Sets `SalesCloudSurfacesSettings`.
+    #[must_use]
+    pub fn with_sales_cloud_surfaces_settings(
+        mut self,
+        sales_cloud_surfaces_settings: crate::settings::org_settings::SalesCloudSurfacesSettings,
+    ) -> Self {
+        self.sales_cloud_surfaces_settings = sales_cloud_surfaces_settings;
+        self
+    }
+    /// Sets `SceGlobalModelOptOutSettings`.
+    #[must_use]
+    pub fn with_sce_global_model_opt_out_settings(
+        mut self,
+        sce_global_model_opt_out_settings: crate::settings::org_settings::SceGlobalModelOptOutSettings,
+    ) -> Self {
+        self.sce_global_model_opt_out_settings = sce_global_model_opt_out_settings;
+        self
+    }
+    /// Sets `AdminSuccessSettings`.
+    #[must_use]
+    pub fn with_admin_success_settings(
+        mut self,
+        admin_success_settings: crate::settings::org_settings::AdminSuccessSettings,
+    ) -> Self {
+        self.admin_success_settings = admin_success_settings;
+        self
+    }
+    /// Sets `SandboxSettings`.
+    #[must_use]
+    pub fn with_sandbox_settings(
+        mut self,
+        sandbox_settings: crate::settings::org_settings::SandboxSettings,
+    ) -> Self {
+        self.sandbox_settings = sandbox_settings;
+        self
+    }
+    /// Sets `PrmCoreSettings`.
+    #[must_use]
+    pub fn with_prm_core_settings(
+        mut self,
+        prm_core_settings: crate::settings::org_settings::PrmCoreSettings,
+    ) -> Self {
+        self.prm_core_settings = prm_core_settings;
+        self
+    }
+    /// Sets `DxGlobalTermsSettings`.
+    #[must_use]
+    pub fn with_dx_global_terms_settings(
+        mut self,
+        dx_global_terms_settings: crate::settings::org_settings::DxGlobalTermsSettings,
+    ) -> Self {
+        self.dx_global_terms_settings = dx_global_terms_settings;
+        self
+    }
+    /// Sets `RebateAndAccrualMgmtAdvncdSettings`.
+    #[must_use]
+    pub fn with_rebate_and_accrual_mgmt_advncd_settings(
+        mut self,
+        rebate_and_accrual_mgmt_advncd_settings: crate::metadata::rebateandaccrualmgmtadvncd::RebateAndAccrualMgmtAdvncdSettings,
+    ) -> Self {
+        self.rebate_and_accrual_mgmt_advncd_settings = rebate_and_accrual_mgmt_advncd_settings;
+        self
+    }
+    /// Sets `InterestTaggingSettings`.
+    #[must_use]
+    pub fn with_interest_tagging_settings(
+        mut self,
+        interest_tagging_settings: crate::metadata::actionableeventorchestration::InterestTaggingSettings,
+    ) -> Self {
+        self.interest_tagging_settings = interest_tagging_settings;
+        self
+    }
+    /// Sets `DCOpportunityScoringSettings`.
+    #[must_use]
+    pub fn with_dc_opportunity_scoring_settings(
+        mut self,
+        dc_opportunity_scoring_settings: crate::settings::org_settings::DCOpportunityScoringSettings,
+    ) -> Self {
+        self.dc_opportunity_scoring_settings = dc_opportunity_scoring_settings;
+        self
+    }
+    /// Sets `IndustriesRatingSettings`.
+    #[must_use]
+    pub fn with_industries_rating_settings(
+        mut self,
+        industries_rating_settings: crate::metadata::commercerlmsubscription::IndustriesRatingSettings,
+    ) -> Self {
+        self.industries_rating_settings = industries_rating_settings;
+        self
+    }
+    /// Sets `EvfSettings`.
+    #[must_use]
+    pub fn with_evf_settings(
+        mut self,
+        evf_settings: crate::settings::org_settings::EvfSettings,
+    ) -> Self {
+        self.evf_settings = evf_settings;
+        self
+    }
+    /// Sets `SecurityAgentSettings`.
+    #[must_use]
+    pub fn with_security_agent_settings(
+        mut self,
+        security_agent_settings: crate::settings::org_settings::SecurityAgentSettings,
+    ) -> Self {
+        self.security_agent_settings = security_agent_settings;
+        self
+    }
+    /// Sets `SourceTrackingSettings`.
+    #[must_use]
+    pub fn with_source_tracking_settings(
+        mut self,
+        source_tracking_settings: crate::settings::org_settings::SourceTrackingSettings,
+    ) -> Self {
+        self.source_tracking_settings = source_tracking_settings;
+        self
+    }
+    /// Sets `UIBundleSettings`.
+    #[must_use]
+    pub fn with_ui_bundle_settings(
+        mut self,
+        ui_bundle_settings: crate::settings::org_settings::UIBundleSettings,
+    ) -> Self {
+        self.ui_bundle_settings = ui_bundle_settings;
+        self
+    }
+    /// Sets `SpiffSettings`.
+    #[must_use]
+    pub fn with_spiff_settings(
+        mut self,
+        spiff_settings: crate::settings::org_settings::SpiffSettings,
+    ) -> Self {
+        self.spiff_settings = spiff_settings;
+        self
+    }
+    /// Sets `DevHubSettings`.
+    #[must_use]
+    pub fn with_dev_hub_settings(
+        mut self,
+        dev_hub_settings: crate::settings::org_settings::DevHubSettings,
+    ) -> Self {
+        self.dev_hub_settings = dev_hub_settings;
+        self
+    }
+    /// Sets `IndustriesLoyaltySettings`.
+    #[must_use]
+    pub fn with_industries_loyalty_settings(
+        mut self,
+        industries_loyalty_settings: crate::metadata::b2bloyaltymanagement::IndustriesLoyaltySettings,
+    ) -> Self {
+        self.industries_loyalty_settings = industries_loyalty_settings;
+        self
+    }
+    /// Sets `Web3Settings`.
+    #[must_use]
+    pub fn with_web_3_settings(
+        mut self,
+        web_3_settings: crate::metadata::nftcloudentities::Web3Settings,
+    ) -> Self {
+        self.web_3_settings = web_3_settings;
+        self
+    }
+    /// Sets `IndustriesUnifiedPromotionsSettings`.
+    #[must_use]
+    pub fn with_industries_unified_promotions_settings(
+        mut self,
+        industries_unified_promotions_settings: crate::metadata::globalpromotionsmgmtbasic::IndustriesUnifiedPromotionsSettings,
+    ) -> Self {
+        self.industries_unified_promotions_settings = industries_unified_promotions_settings;
+        self
+    }
+    /// Sets `AppAnalyticsSettings`.
+    #[must_use]
+    pub fn with_app_analytics_settings(
+        mut self,
+        app_analytics_settings: crate::settings::org_settings::AppAnalyticsSettings,
+    ) -> Self {
+        self.app_analytics_settings = app_analytics_settings;
+        self
+    }
+    /// Sets `TmfOutboundNotificationSettings`.
+    #[must_use]
+    pub fn with_tmf_outbound_notification_settings(
+        mut self,
+        tmf_outbound_notification_settings: crate::metadata::commscloud::TmfOutboundNotificationSettings,
+    ) -> Self {
+        self.tmf_outbound_notification_settings = tmf_outbound_notification_settings;
+        self
+    }
+    /// Sets `MapsAndLocationSettings`.
+    #[must_use]
+    pub fn with_maps_and_location_settings(
+        mut self,
+        maps_and_location_settings: crate::settings::org_settings::MapsAndLocationSettings,
+    ) -> Self {
+        self.maps_and_location_settings = maps_and_location_settings;
+        self
+    }
+    /// Sets `LargeQuotesandOrdersForRlmSettings`.
+    #[must_use]
+    pub fn with_large_quotesand_orders_for_rlm_settings(
+        mut self,
+        large_quotesand_orders_for_rlm_settings: crate::metadata::commercerlmsubscription::LargeQuotesandOrdersForRlmSettings,
+    ) -> Self {
+        self.large_quotesand_orders_for_rlm_settings = large_quotesand_orders_for_rlm_settings;
+        self
+    }
+    /// Sets `OnlineSalesSettings`.
+    #[must_use]
+    pub fn with_online_sales_settings(
+        mut self,
+        online_sales_settings: crate::settings::org_settings::OnlineSalesSettings,
+    ) -> Self {
+        self.online_sales_settings = online_sales_settings;
+        self
+    }
+    /// Sets `DelegateAccessDataSet`.
+    #[must_use]
+    pub fn with_delegate_access_data_set(
+        mut self,
+        delegate_access_data_set: crate::metadata::educationcloud::DelegateAccessDataSet,
+    ) -> Self {
+        self.delegate_access_data_set = delegate_access_data_set;
+        self
+    }
+    /// Sets `DelegateAccessDef`.
+    #[must_use]
+    pub fn with_delegate_access_def(
+        mut self,
+        delegate_access_def: crate::metadata::educationcloud::DelegateAccessDef,
+    ) -> Self {
+        self.delegate_access_def = delegate_access_def;
+        self
+    }
+    /// Sets `DelegateAccsDataSetObj`.
+    #[must_use]
+    pub fn with_delegate_accs_data_set_obj(
+        mut self,
+        delegate_accs_data_set_obj: crate::metadata::educationcloud::DelegateAccsDataSetObj,
+    ) -> Self {
+        self.delegate_accs_data_set_obj = delegate_accs_data_set_obj;
+        self
+    }
+    /// Sets `DelegateGroup`.
+    #[must_use]
+    pub fn with_delegate_group(
+        mut self,
+        delegate_group: crate::metadata::delegateaccess::DelegateGroup,
+    ) -> Self {
+        self.delegate_group = delegate_group;
+        self
+    }
+    /// Sets `DeploymentSettings`.
+    #[must_use]
+    pub fn with_deployment_settings(
+        mut self,
+        deployment_settings: crate::settings::org_settings::DeploymentSettings,
+    ) -> Self {
+        self.deployment_settings = deployment_settings;
+        self
+    }
+    /// Sets `DgtAssetMgmtProvider`.
+    #[must_use]
+    pub fn with_dgt_asset_mgmt_provider(
+        mut self,
+        dgt_asset_mgmt_provider: crate::metadata::digitalassetmanagement::DgtAssetMgmtProvider,
+    ) -> Self {
+        self.dgt_asset_mgmt_provider = dgt_asset_mgmt_provider;
+        self
+    }
+    /// Sets `DgtAssetMgmtPrvdLghtCpnt`.
+    #[must_use]
+    pub fn with_dgt_asset_mgmt_prvd_lght_cpnt(
+        mut self,
+        dgt_asset_mgmt_prvd_lght_cpnt: crate::metadata::digitalassetmanagement::DgtAssetMgmtPrvdLghtCpnt,
+    ) -> Self {
+        self.dgt_asset_mgmt_prvd_lght_cpnt = dgt_asset_mgmt_prvd_lght_cpnt;
+        self
+    }
+    /// Sets `DictionariesSettings`.
+    #[must_use]
+    pub fn with_dictionaries_settings(
+        mut self,
+        dictionaries_settings: crate::metadata::fslmpsettingsdeployment::DictionariesSettings,
+    ) -> Self {
+        self.dictionaries_settings = dictionaries_settings;
+        self
+    }
+    /// Sets `Dictionary`.
+    #[must_use]
+    pub fn with_dictionary(
+        mut self,
+        dictionary: crate::metadata::fslmpsettingsdeployment::Dictionary,
+    ) -> Self {
+        self.dictionary = dictionary;
+        self
+    }
+    /// Sets `DigitalExperienceBundle`.
+    #[must_use]
+    pub fn with_digital_experience_bundle(
+        mut self,
+        digital_experience_bundle: crate::metadata::digitalexperience::DigitalExperienceBundle,
+    ) -> Self {
+        self.digital_experience_bundle = digital_experience_bundle;
+        self
+    }
+    /// Sets `DigitalExperienceFolderShares`.
+    #[must_use]
+    pub fn with_digital_experience_folder_shares(
+        mut self,
+        digital_experience_folder_shares: crate::metadata::digitalexperience::DigitalExperienceFolderShares,
+    ) -> Self {
+        self.digital_experience_folder_shares = digital_experience_folder_shares;
+        self
+    }
+    /// Sets `DigitalExperienceFolderShare`.
+    #[must_use]
+    pub fn with_digital_experience_folder_share(
+        mut self,
+        digital_experience_folder_share: crate::metadata::digitalexperience::DigitalExperienceFolderShare,
+    ) -> Self {
+        self.digital_experience_folder_share = digital_experience_folder_share;
+        self
+    }
+    /// Sets `SharedWith`.
+    #[must_use]
+    pub fn with_shared_with(
+        mut self,
+        shared_with: crate::metadata::digitalexperience::SharedWith,
+    ) -> Self {
+        self.shared_with = shared_with;
+        self
+    }
+    /// Sets `DigitalExperienceModuleCollection`.
+    #[must_use]
+    pub fn with_digital_experience_module_collection(
+        mut self,
+        digital_experience_module_collection: crate::metadata::digitalexperience::DigitalExperienceModuleCollection,
+    ) -> Self {
+        self.digital_experience_module_collection = digital_experience_module_collection;
+        self
+    }
+    /// Sets `DigitalExperienceModule`.
+    #[must_use]
+    pub fn with_digital_experience_module(
+        mut self,
+        digital_experience_module: crate::metadata::digitalexperience::DigitalExperienceModule,
+    ) -> Self {
+        self.digital_experience_module = digital_experience_module;
+        self
+    }
+    /// Sets `DigitalExperience`.
+    #[must_use]
+    pub fn with_digital_experience(
+        mut self,
+        digital_experience: crate::metadata::digitalexperience::DigitalExperience,
+    ) -> Self {
+        self.digital_experience = digital_experience;
+        self
+    }
+    /// Sets `MetadataWithContent`.
+    #[must_use]
+    pub fn with_metadata_with_content(
+        mut self,
+        metadata_with_content: crate::common::MetadataWithContent,
+    ) -> Self {
+        self.metadata_with_content = metadata_with_content;
+        self
+    }
+    /// Sets `ApexClass`.
+    #[must_use]
+    pub fn with_apex_class(mut self, apex_class: crate::metadata::apex::ApexClass) -> Self {
+        self.apex_class = apex_class;
+        self
+    }
+    /// Sets `ApexComponent`.
+    #[must_use]
+    pub fn with_apex_component(
+        mut self,
+        apex_component: crate::metadata::apex::ApexComponent,
+    ) -> Self {
+        self.apex_component = apex_component;
+        self
+    }
+    /// Sets `ApexPage`.
+    #[must_use]
+    pub fn with_apex_page(mut self, apex_page: crate::metadata::apex::ApexPage) -> Self {
+        self.apex_page = apex_page;
+        self
+    }
+    /// Sets `ApexTrigger`.
+    #[must_use]
+    pub fn with_apex_trigger(mut self, apex_trigger: crate::metadata::apex::ApexTrigger) -> Self {
+        self.apex_trigger = apex_trigger;
+        self
+    }
+    /// Sets `Certificate`.
+    #[must_use]
+    pub fn with_certificate(mut self, certificate: crate::metadata::identity::Certificate) -> Self {
+        self.certificate = certificate;
+        self
+    }
+    /// Sets `ContentAsset`.
+    #[must_use]
+    pub fn with_content_asset(
+        mut self,
+        content_asset: crate::metadata::documents::ContentAsset,
+    ) -> Self {
+        self.content_asset = content_asset;
+        self
+    }
+    /// Sets `ContentAssetRelationships`.
+    #[must_use]
+    pub fn with_content_asset_relationships(
+        mut self,
+        content_asset_relationships: crate::metadata::documents::ContentAssetRelationships,
+    ) -> Self {
+        self.content_asset_relationships = content_asset_relationships;
+        self
+    }
+    /// Sets `ContentAssetLink`.
+    #[must_use]
+    pub fn with_content_asset_link(
+        mut self,
+        content_asset_link: crate::metadata::documents::ContentAssetLink,
+    ) -> Self {
+        self.content_asset_link = content_asset_link;
+        self
+    }
+    /// Sets `ContentAssetVersions`.
+    #[must_use]
+    pub fn with_content_asset_versions(
+        mut self,
+        content_asset_versions: crate::metadata::documents::ContentAssetVersions,
+    ) -> Self {
+        self.content_asset_versions = content_asset_versions;
+        self
+    }
+    /// Sets `ContentAssetVersion`.
+    #[must_use]
+    pub fn with_content_asset_version(
+        mut self,
+        content_asset_version: crate::metadata::documents::ContentAssetVersion,
+    ) -> Self {
+        self.content_asset_version = content_asset_version;
+        self
+    }
+    /// Sets `DataWeaveResource`.
+    #[must_use]
+    pub fn with_data_weave_resource(
+        mut self,
+        data_weave_resource: crate::metadata::datacloud::DataWeaveResource,
+    ) -> Self {
+        self.data_weave_resource = data_weave_resource;
+        self
+    }
+    /// Sets `DiscoveryAIModel`.
+    #[must_use]
+    pub fn with_discovery_ai_model(
+        mut self,
+        discovery_ai_model: crate::metadata::cganalytics::DiscoveryAIModel,
+    ) -> Self {
+        self.discovery_ai_model = discovery_ai_model;
+        self
+    }
+    /// Sets `DiscoveryModelField`.
+    #[must_use]
+    pub fn with_discovery_model_field(
+        mut self,
+        discovery_model_field: crate::metadata::cganalytics::DiscoveryModelField,
+    ) -> Self {
+        self.discovery_model_field = discovery_model_field;
+        self
+    }
+    /// Sets `DiscoveryModelTransform`.
+    #[must_use]
+    pub fn with_discovery_model_transform(
+        mut self,
+        discovery_model_transform: crate::metadata::cganalytics::DiscoveryModelTransform,
+    ) -> Self {
+        self.discovery_model_transform = discovery_model_transform;
+        self
+    }
+    /// Sets `DiscoveryStory`.
+    #[must_use]
+    pub fn with_discovery_story(
+        mut self,
+        discovery_story: crate::metadata::cganalytics::DiscoveryStory,
+    ) -> Self {
+        self.discovery_story = discovery_story;
+        self
+    }
+    /// Sets `DiscoveryStoryOutcome`.
+    #[must_use]
+    pub fn with_discovery_story_outcome(
+        mut self,
+        discovery_story_outcome: crate::metadata::cganalytics::DiscoveryStoryOutcome,
+    ) -> Self {
+        self.discovery_story_outcome = discovery_story_outcome;
+        self
+    }
+    /// Sets `Document`.
+    #[must_use]
+    pub fn with_document(mut self, document: crate::metadata::documents::Document) -> Self {
+        self.document = document;
+        self
+    }
+    /// Sets `EclairGeoData`.
+    #[must_use]
+    pub fn with_eclair_geo_data(
+        mut self,
+        eclair_geo_data: crate::metadata::visualization::EclairGeoData,
+    ) -> Self {
+        self.eclair_geo_data = eclair_geo_data;
+        self
+    }
+    /// Sets `EclairMap`.
+    #[must_use]
+    pub fn with_eclair_map(
+        mut self,
+        eclair_map: crate::metadata::visualization::EclairMap,
+    ) -> Self {
+        self.eclair_map = eclair_map;
+        self
+    }
+    /// Sets `EmailTemplate`.
+    #[must_use]
+    pub fn with_email_template(
+        mut self,
+        email_template: crate::metadata::email::EmailTemplate,
+    ) -> Self {
+        self.email_template = email_template;
+        self
+    }
+    /// Sets `Attachment`.
+    #[must_use]
+    pub fn with_attachment(mut self, attachment: crate::metadata::email::Attachment) -> Self {
+        self.attachment = attachment;
+        self
+    }
+    /// Sets `FieldServiceMobileExtension`.
+    #[must_use]
+    pub fn with_field_service_mobile_extension(
+        mut self,
+        field_service_mobile_extension: crate::metadata::fieldservicemobileextension::FieldServiceMobileExtension,
+    ) -> Self {
+        self.field_service_mobile_extension = field_service_mobile_extension;
+        self
+    }
+    /// Sets `InboundCertificate`.
+    #[must_use]
+    pub fn with_inbound_certificate(
+        mut self,
+        inbound_certificate: crate::metadata::mutualauthentication::InboundCertificate,
+    ) -> Self {
+        self.inbound_certificate = inbound_certificate;
+        self
+    }
+    /// Sets `NetworkBranding`.
+    #[must_use]
+    pub fn with_network_branding(
+        mut self,
+        network_branding: crate::metadata::experience::NetworkBranding,
+    ) -> Self {
+        self.network_branding = network_branding;
+        self
+    }
+    /// Sets `Orchestration`.
+    #[must_use]
+    pub fn with_orchestration(
+        mut self,
+        orchestration: crate::metadata::orchestration::Orchestration,
+    ) -> Self {
+        self.orchestration = orchestration;
+        self
+    }
+    /// Sets `Scontrol`.
+    #[must_use]
+    pub fn with_scontrol(mut self, scontrol: crate::metadata::apex::Scontrol) -> Self {
+        self.scontrol = scontrol;
+        self
+    }
+    /// Sets `SiteDotCom`.
+    #[must_use]
+    pub fn with_site_dot_com(
+        mut self,
+        site_dot_com: crate::metadata::experience::SiteDotCom,
+    ) -> Self {
+        self.site_dot_com = site_dot_com;
+        self
+    }
+    /// Sets `StaticResource`.
+    #[must_use]
+    pub fn with_static_resource(
+        mut self,
+        static_resource: crate::metadata::apex::StaticResource,
+    ) -> Self {
+        self.static_resource = static_resource;
+        self
+    }
+    /// Sets `UiPlugin`.
+    #[must_use]
+    pub fn with_ui_plugin(mut self, ui_plugin: crate::metadata::uiplugin::UiPlugin) -> Self {
+        self.ui_plugin = ui_plugin;
+        self
+    }
+    /// Sets `UserAuthCertificate`.
+    #[must_use]
+    pub fn with_user_auth_certificate(
+        mut self,
+        user_auth_certificate: crate::metadata::useraccess::UserAuthCertificate,
+    ) -> Self {
+        self.user_auth_certificate = user_auth_certificate;
+        self
+    }
+    /// Sets `WaveDashboard`.
+    #[must_use]
+    pub fn with_wave_dashboard(
+        mut self,
+        wave_dashboard: crate::metadata::analytics::WaveDashboard,
+    ) -> Self {
+        self.wave_dashboard = wave_dashboard;
+        self
+    }
+    /// Sets `WaveComponent`.
+    #[must_use]
+    pub fn with_wave_component(
+        mut self,
+        wave_component: crate::metadata::analytics::WaveComponent,
+    ) -> Self {
+        self.wave_component = wave_component;
+        self
+    }
+    /// Sets `WaveDataflow`.
+    #[must_use]
+    pub fn with_wave_dataflow(
+        mut self,
+        wave_dataflow: crate::metadata::analytics::WaveDataflow,
+    ) -> Self {
+        self.wave_dataflow = wave_dataflow;
+        self
+    }
+    /// Sets `WaveLens`.
+    #[must_use]
+    pub fn with_wave_lens(mut self, wave_lens: crate::metadata::analytics::WaveLens) -> Self {
+        self.wave_lens = wave_lens;
+        self
+    }
+    /// Sets `WaveRecipe`.
+    #[must_use]
+    pub fn with_wave_recipe(mut self, wave_recipe: crate::metadata::analytics::WaveRecipe) -> Self {
+        self.wave_recipe = wave_recipe;
+        self
+    }
+    /// Sets `DigitalWalletSettings`.
+    #[must_use]
+    pub fn with_digital_wallet_settings(
+        mut self,
+        digital_wallet_settings: crate::settings::org_settings::DigitalWalletSettings,
+    ) -> Self {
+        self.digital_wallet_settings = digital_wallet_settings;
+        self
+    }
+    /// Sets `DiscoSettings`.
+    #[must_use]
+    pub fn with_disco_settings(
+        mut self,
+        disco_settings: crate::settings::org_settings::DiscoSettings,
+    ) -> Self {
+        self.disco_settings = disco_settings;
+        self
+    }
+    /// Sets `DiscoveryGoal`.
+    #[must_use]
+    pub fn with_discovery_goal(
+        mut self,
+        discovery_goal: crate::metadata::cganalytics::DiscoveryGoal,
+    ) -> Self {
+        self.discovery_goal = discovery_goal;
+        self
+    }
+    /// Sets `DiscoveryDeployedModel`.
+    #[must_use]
+    pub fn with_discovery_deployed_model(
+        mut self,
+        discovery_deployed_model: crate::metadata::cganalytics::DiscoveryDeployedModel,
+    ) -> Self {
+        self.discovery_deployed_model = discovery_deployed_model;
+        self
+    }
+    /// Sets `DiscoveryFieldMap`.
+    #[must_use]
+    pub fn with_discovery_field_map(
+        mut self,
+        discovery_field_map: crate::metadata::cganalytics::DiscoveryFieldMap,
+    ) -> Self {
+        self.discovery_field_map = discovery_field_map;
+        self
+    }
+    /// Sets `DiscoveryFilter`.
+    #[must_use]
+    pub fn with_discovery_filter(
+        mut self,
+        discovery_filter: crate::metadata::cganalytics::DiscoveryFilter,
+    ) -> Self {
+        self.discovery_filter = discovery_filter;
+        self
+    }
+    /// Sets `DiscoveryFilterValue`.
+    #[must_use]
+    pub fn with_discovery_filter_value(
+        mut self,
+        discovery_filter_value: crate::metadata::cganalytics::DiscoveryFilterValue,
+    ) -> Self {
+        self.discovery_filter_value = discovery_filter_value;
+        self
+    }
+    /// Sets `DiscoveryPrescribableField`.
+    #[must_use]
+    pub fn with_discovery_prescribable_field(
+        mut self,
+        discovery_prescribable_field: crate::metadata::cganalytics::DiscoveryPrescribableField,
+    ) -> Self {
+        self.discovery_prescribable_field = discovery_prescribable_field;
+        self
+    }
+    /// Sets `DiscoveryCustomPrescribableFieldDefinition`.
+    #[must_use]
+    pub fn with_discovery_custom_prescribable_field_definition(
+        mut self,
+        discovery_custom_prescribable_field_definition: crate::metadata::cganalytics::DiscoveryCustomPrescribableFieldDefinition,
+    ) -> Self {
+        self.discovery_custom_prescribable_field_definition =
+            discovery_custom_prescribable_field_definition;
+        self
+    }
+    /// Sets `DiscoveryModelCard`.
+    #[must_use]
+    pub fn with_discovery_model_card(
+        mut self,
+        discovery_model_card: crate::metadata::cganalytics::DiscoveryModelCard,
+    ) -> Self {
+        self.discovery_model_card = discovery_model_card;
+        self
+    }
+    /// Sets `DiscoveryGoalOutcome`.
+    #[must_use]
+    pub fn with_discovery_goal_outcome(
+        mut self,
+        discovery_goal_outcome: crate::metadata::cganalytics::DiscoveryGoalOutcome,
+    ) -> Self {
+        self.discovery_goal_outcome = discovery_goal_outcome;
+        self
+    }
+    /// Sets `DiscoverySettings`.
+    #[must_use]
+    pub fn with_discovery_settings(
+        mut self,
+        discovery_settings: crate::settings::org_settings::DiscoverySettings,
+    ) -> Self {
+        self.discovery_settings = discovery_settings;
+        self
+    }
+    /// Sets `DocProcDefinition`.
+    #[must_use]
+    pub fn with_doc_proc_definition(
+        mut self,
+        doc_proc_definition: crate::metadata::documents::DocProcDefinition,
+    ) -> Self {
+        self.doc_proc_definition = doc_proc_definition;
+        self
+    }
+    /// Sets `DocProcDefinitionVer`.
+    #[must_use]
+    pub fn with_doc_proc_definition_ver(
+        mut self,
+        doc_proc_definition_ver: crate::metadata::documents::DocProcDefinitionVer,
+    ) -> Self {
+        self.doc_proc_definition_ver = doc_proc_definition_ver;
+        self
+    }
+    /// Sets `DocumentChecklistSettings`.
+    #[must_use]
+    pub fn with_document_checklist_settings(
+        mut self,
+        document_checklist_settings: crate::settings::org_settings::DocumentChecklistSettings,
+    ) -> Self {
+        self.document_checklist_settings = document_checklist_settings;
+        self
+    }
+    /// Sets `DocumentExtractionDef`.
+    #[must_use]
+    pub fn with_document_extraction_def(
+        mut self,
+        document_extraction_def: crate::metadata::agentforceforhealthcloudaddon::DocumentExtractionDef,
+    ) -> Self {
+        self.document_extraction_def = document_extraction_def;
+        self
+    }
+    /// Sets `DocumentExtractionDefVer`.
+    #[must_use]
+    pub fn with_document_extraction_def_ver(
+        mut self,
+        document_extraction_def_ver: crate::metadata::agentforceforhealthcloudaddon::DocumentExtractionDefVer,
+    ) -> Self {
+        self.document_extraction_def_ver = document_extraction_def_ver;
+        self
+    }
+    /// Sets `DocumentExtractionDefStep`.
+    #[must_use]
+    pub fn with_document_extraction_def_step(
+        mut self,
+        document_extraction_def_step: crate::metadata::agentforceforhealthcloudaddon::DocumentExtractionDefStep,
+    ) -> Self {
+        self.document_extraction_def_step = document_extraction_def_step;
+        self
+    }
+    /// Sets `DocumentExtrctDefProcFldr`.
+    #[must_use]
+    pub fn with_document_extrct_def_proc_fldr(
+        mut self,
+        document_extrct_def_proc_fldr: crate::metadata::agentforceforhealthcloudaddon::DocumentExtrctDefProcFldr,
+    ) -> Self {
+        self.document_extrct_def_proc_fldr = document_extrct_def_proc_fldr;
+        self
+    }
+    /// Sets `DocumentType`.
+    #[must_use]
+    pub fn with_document_type(
+        mut self,
+        document_type: crate::metadata::actionableeventorchestration::DocumentType,
+    ) -> Self {
+        self.document_type = document_type;
+        self
+    }
+    /// Sets `DripFeedConfigSettings`.
+    #[must_use]
+    pub fn with_drip_feed_config_settings(
+        mut self,
+        drip_feed_config_settings: crate::metadata::fslmpsettingsdeployment::DripFeedConfigSettings,
+    ) -> Self {
+        self.drip_feed_config_settings = drip_feed_config_settings;
+        self
+    }
+    /// Sets `DsarPolicy`.
+    #[must_use]
+    pub fn with_dsar_policy(
+        mut self,
+        dsar_policy: crate::metadata::dataprivacy::DsarPolicy,
+    ) -> Self {
+        self.dsar_policy = dsar_policy;
+        self
+    }
+    /// Sets `DuplicateRule`.
+    #[must_use]
+    pub fn with_duplicate_rule(
+        mut self,
+        duplicate_rule: crate::metadata::automation::DuplicateRule,
+    ) -> Self {
+        self.duplicate_rule = duplicate_rule;
+        self
+    }
+    /// Sets `DuplicateRuleFilter`.
+    #[must_use]
+    pub fn with_duplicate_rule_filter(
+        mut self,
+        duplicate_rule_filter: crate::metadata::automation::DuplicateRuleFilter,
+    ) -> Self {
+        self.duplicate_rule_filter = duplicate_rule_filter;
+        self
+    }
+    /// Sets `DuplicateRuleMatchRule`.
+    #[must_use]
+    pub fn with_duplicate_rule_match_rule(
+        mut self,
+        duplicate_rule_match_rule: crate::metadata::automation::DuplicateRuleMatchRule,
+    ) -> Self {
+        self.duplicate_rule_match_rule = duplicate_rule_match_rule;
+        self
+    }
+    /// Sets `ObjectMapping`.
+    #[must_use]
+    pub fn with_object_mapping(mut self, object_mapping: crate::common::ObjectMapping) -> Self {
+        self.object_mapping = object_mapping;
+        self
+    }
+    /// Sets `ObjectMappingField`.
+    #[must_use]
+    pub fn with_object_mapping_field(
+        mut self,
+        object_mapping_field: crate::common::ObjectMappingField,
+    ) -> Self {
+        self.object_mapping_field = object_mapping_field;
+        self
+    }
+    /// Sets `DynamicGanttSettings`.
+    #[must_use]
+    pub fn with_dynamic_gantt_settings(
+        mut self,
+        dynamic_gantt_settings: crate::metadata::fslmpsettingsdeployment::DynamicGanttSettings,
+    ) -> Self {
+        self.dynamic_gantt_settings = dynamic_gantt_settings;
+        self
+    }
+    /// Sets `DynamicGantt`.
+    #[must_use]
+    pub fn with_dynamic_gantt(
+        mut self,
+        dynamic_gantt: crate::metadata::fslmpsettingsdeployment::DynamicGantt,
+    ) -> Self {
+        self.dynamic_gantt = dynamic_gantt;
+        self
+    }
+    /// Sets `DynamicUiCardDefinition`.
+    #[must_use]
+    pub fn with_dynamic_ui_card_definition(
+        mut self,
+        dynamic_ui_card_definition: crate::metadata::uiconfig::DynamicUiCardDefinition,
+    ) -> Self {
+        self.dynamic_ui_card_definition = dynamic_ui_card_definition;
+        self
+    }
+    /// Sets `DynamicUiCardVersion`.
+    #[must_use]
+    pub fn with_dynamic_ui_card_version(
+        mut self,
+        dynamic_ui_card_version: crate::metadata::uiconfig::DynamicUiCardVersion,
+    ) -> Self {
+        self.dynamic_ui_card_version = dynamic_ui_card_version;
+        self
+    }
+    /// Sets `DynamicUiCardDataSource`.
+    #[must_use]
+    pub fn with_dynamic_ui_card_data_source(
+        mut self,
+        dynamic_ui_card_data_source: crate::metadata::uiconfig::DynamicUiCardDataSource,
+    ) -> Self {
+        self.dynamic_ui_card_data_source = dynamic_ui_card_data_source;
+        self
+    }
+    /// Sets `DynamicUiCardElementDef`.
+    #[must_use]
+    pub fn with_dynamic_ui_card_element_def(
+        mut self,
+        dynamic_ui_card_element_def: crate::metadata::uiconfig::DynamicUiCardElementDef,
+    ) -> Self {
+        self.dynamic_ui_card_element_def = dynamic_ui_card_element_def;
+        self
+    }
+    /// Sets `DynUiCardElmntActionDef`.
+    #[must_use]
+    pub fn with_dyn_ui_card_elmnt_action_def(
+        mut self,
+        dyn_ui_card_elmnt_action_def: crate::metadata::uiconfig::DynUiCardElmntActionDef,
+    ) -> Self {
+        self.dyn_ui_card_elmnt_action_def = dyn_ui_card_elmnt_action_def;
+        self
+    }
+    /// Sets `DynUiCardElmntActnDtasrc`.
+    #[must_use]
+    pub fn with_dyn_ui_card_elmnt_actn_dtasrc(
+        mut self,
+        dyn_ui_card_elmnt_actn_dtasrc: crate::metadata::uiconfig::DynUiCardElmntActnDtasrc,
+    ) -> Self {
+        self.dyn_ui_card_elmnt_actn_dtasrc = dyn_ui_card_elmnt_actn_dtasrc;
+        self
+    }
+    /// Sets `DynamicUiCardEventDef`.
+    #[must_use]
+    pub fn with_dynamic_ui_card_event_def(
+        mut self,
+        dynamic_ui_card_event_def: crate::metadata::uiconfig::DynamicUiCardEventDef,
+    ) -> Self {
+        self.dynamic_ui_card_event_def = dynamic_ui_card_event_def;
+        self
+    }
+    /// Sets `DynUiCardEventActionDef`.
+    #[must_use]
+    pub fn with_dyn_ui_card_event_action_def(
+        mut self,
+        dyn_ui_card_event_action_def: crate::metadata::uiconfig::DynUiCardEventActionDef,
+    ) -> Self {
+        self.dyn_ui_card_event_action_def = dyn_ui_card_event_action_def;
+        self
+    }
+    /// Sets `DynUiCardEvntActionDtasrc`.
+    #[must_use]
+    pub fn with_dyn_ui_card_evnt_action_dtasrc(
+        mut self,
+        dyn_ui_card_evnt_action_dtasrc: crate::metadata::uiconfig::DynUiCardEvntActionDtasrc,
+    ) -> Self {
+        self.dyn_ui_card_evnt_action_dtasrc = dyn_ui_card_evnt_action_dtasrc;
+        self
+    }
+    /// Sets `DynamicUiCardTarget`.
+    #[must_use]
+    pub fn with_dynamic_ui_card_target(
+        mut self,
+        dynamic_ui_card_target: crate::metadata::uiconfig::DynamicUiCardTarget,
+    ) -> Self {
+        self.dynamic_ui_card_target = dynamic_ui_card_target;
+        self
+    }
+    /// Sets `DynamicUiCardVariable`.
+    #[must_use]
+    pub fn with_dynamic_ui_card_variable(
+        mut self,
+        dynamic_ui_card_variable: crate::metadata::uiconfig::DynamicUiCardVariable,
+    ) -> Self {
+        self.dynamic_ui_card_variable = dynamic_ui_card_variable;
+        self
+    }
+    /// Sets `EACSettings`.
+    #[must_use]
+    pub fn with_eac_settings(
+        mut self,
+        eac_settings: crate::settings::org_settings::EACSettings,
+    ) -> Self {
+        self.eac_settings = eac_settings;
+        self
+    }
+    /// Sets `EasyFreemiumSettings`.
+    #[must_use]
+    pub fn with_easy_freemium_settings(
+        mut self,
+        easy_freemium_settings: crate::settings::org_settings::EasyFreemiumSettings,
+    ) -> Self {
+        self.easy_freemium_settings = easy_freemium_settings;
+        self
+    }
+    /// Sets `EasySuitesInvoicingSettings`.
+    #[must_use]
+    pub fn with_easy_suites_invoicing_settings(
+        mut self,
+        easy_suites_invoicing_settings: crate::settings::org_settings::EasySuitesInvoicingSettings,
+    ) -> Self {
+        self.easy_suites_invoicing_settings = easy_suites_invoicing_settings;
+        self
+    }
+    /// Sets `EinsteinAgentSettings`.
+    #[must_use]
+    pub fn with_einstein_agent_settings(
+        mut self,
+        einstein_agent_settings: crate::metadata::caseclassification::EinsteinAgentSettings,
+    ) -> Self {
+        self.einstein_agent_settings = einstein_agent_settings;
+        self
+    }
+    /// Sets `EinsteinAssistantSettings`.
+    #[must_use]
+    pub fn with_einstein_assistant_settings(
+        mut self,
+        einstein_assistant_settings: crate::metadata::einsteinassistant::EinsteinAssistantSettings,
+    ) -> Self {
+        self.einstein_assistant_settings = einstein_assistant_settings;
+        self
+    }
+    /// Sets `EinsteinDealInsightsSettings`.
+    #[must_use]
+    pub fn with_einstein_deal_insights_settings(
+        mut self,
+        einstein_deal_insights_settings: crate::metadata::chatbot::EinsteinDealInsightsSettings,
+    ) -> Self {
+        self.einstein_deal_insights_settings = einstein_deal_insights_settings;
+        self
+    }
+    /// Sets `EinsteinDocumentCaptureSettings`.
+    #[must_use]
+    pub fn with_einstein_document_capture_settings(
+        mut self,
+        einstein_document_capture_settings: crate::settings::org_settings::EinsteinDocumentCaptureSettings,
+    ) -> Self {
+        self.einstein_document_capture_settings = einstein_document_capture_settings;
+        self
+    }
+    /// Sets `EinsteinGPTSalesEmailsSettings`.
+    #[must_use]
+    pub fn with_einstein_gpt_sales_emails_settings(
+        mut self,
+        einstein_gpt_sales_emails_settings: crate::settings::org_settings::EinsteinGPTSalesEmailsSettings,
+    ) -> Self {
+        self.einstein_gpt_sales_emails_settings = einstein_gpt_sales_emails_settings;
+        self
+    }
+    /// Sets `EmailAdministrationSettings`.
+    #[must_use]
+    pub fn with_email_administration_settings(
+        mut self,
+        email_administration_settings: crate::settings::org_settings::EmailAdministrationSettings,
+    ) -> Self {
+        self.email_administration_settings = email_administration_settings;
+        self
+    }
+    /// Sets `EmailAuthorizationSettings`.
+    #[must_use]
+    pub fn with_email_authorization_settings(
+        mut self,
+        email_authorization_settings: crate::settings::org_settings::EmailAuthorizationSettings,
+    ) -> Self {
+        self.email_authorization_settings = email_authorization_settings;
+        self
+    }
+    /// Sets `EmailIntegrationSettings`.
+    #[must_use]
+    pub fn with_email_integration_settings(
+        mut self,
+        email_integration_settings: crate::settings::org_settings::EmailIntegrationSettings,
+    ) -> Self {
+        self.email_integration_settings = email_integration_settings;
+        self
+    }
+    /// Sets `EmailServicesFunction`.
+    #[must_use]
+    pub fn with_email_services_function(
+        mut self,
+        email_services_function: crate::metadata::email::EmailServicesFunction,
+    ) -> Self {
+        self.email_services_function = email_services_function;
+        self
+    }
+    /// Sets `EmailServicesAddress`.
+    #[must_use]
+    pub fn with_email_services_address(
+        mut self,
+        email_services_address: crate::metadata::email::EmailServicesAddress,
+    ) -> Self {
+        self.email_services_address = email_services_address;
+        self
+    }
+    /// Sets `EmailTemplateSettings`.
+    #[must_use]
+    pub fn with_email_template_settings(
+        mut self,
+        email_template_settings: crate::settings::org_settings::EmailTemplateSettings,
+    ) -> Self {
+        self.email_template_settings = email_template_settings;
+        self
+    }
+    /// Sets `EmbeddedServiceBranding`.
+    #[must_use]
+    pub fn with_embedded_service_branding(
+        mut self,
+        embedded_service_branding: crate::metadata::servicecloud::EmbeddedServiceBranding,
+    ) -> Self {
+        self.embedded_service_branding = embedded_service_branding;
+        self
+    }
+    /// Sets `EmbeddedServiceConfig`.
+    #[must_use]
+    pub fn with_embedded_service_config(
+        mut self,
+        embedded_service_config: crate::metadata::servicecloud::EmbeddedServiceConfig,
+    ) -> Self {
+        self.embedded_service_config = embedded_service_config;
+        self
+    }
+    /// Sets `EmbeddedServiceAppointmentSettings`.
+    #[must_use]
+    pub fn with_embedded_service_appointment_settings(
+        mut self,
+        embedded_service_appointment_settings: crate::metadata::servicecloud::EmbeddedServiceAppointmentSettings,
+    ) -> Self {
+        self.embedded_service_appointment_settings = embedded_service_appointment_settings;
+        self
+    }
+    /// Sets `EmbeddedServiceCustomComponent`.
+    #[must_use]
+    pub fn with_embedded_service_custom_component(
+        mut self,
+        embedded_service_custom_component: crate::metadata::servicecloud::EmbeddedServiceCustomComponent,
+    ) -> Self {
+        self.embedded_service_custom_component = embedded_service_custom_component;
+        self
+    }
+    /// Sets `EmbeddedServiceCustomization`.
+    #[must_use]
+    pub fn with_embedded_service_customization(
+        mut self,
+        embedded_service_customization: crate::common::EmbeddedServiceCustomization,
+    ) -> Self {
+        self.embedded_service_customization = embedded_service_customization;
+        self
+    }
+    /// Sets `EmbeddedServiceResource`.
+    #[must_use]
+    pub fn with_embedded_service_resource(
+        mut self,
+        embedded_service_resource: crate::common::EmbeddedServiceResource,
+    ) -> Self {
+        self.embedded_service_resource = embedded_service_resource;
+        self
+    }
+    /// Sets `EmbeddedServiceFlowConfig`.
+    #[must_use]
+    pub fn with_embedded_service_flow_config(
+        mut self,
+        embedded_service_flow_config: crate::metadata::servicecloud::EmbeddedServiceFlowConfig,
+    ) -> Self {
+        self.embedded_service_flow_config = embedded_service_flow_config;
+        self
+    }
+    /// Sets `EmbeddedServiceFlow`.
+    #[must_use]
+    pub fn with_embedded_service_flow(
+        mut self,
+        embedded_service_flow: crate::metadata::servicecloud::EmbeddedServiceFlow,
+    ) -> Self {
+        self.embedded_service_flow = embedded_service_flow;
+        self
+    }
+    /// Sets `EmbeddedServiceForm`.
+    #[must_use]
+    pub fn with_embedded_service_form(
+        mut self,
+        embedded_service_form: crate::metadata::servicecloud::EmbeddedServiceForm,
+    ) -> Self {
+        self.embedded_service_form = embedded_service_form;
+        self
+    }
+    /// Sets `EmbeddedServiceFormField`.
+    #[must_use]
+    pub fn with_embedded_service_form_field(
+        mut self,
+        embedded_service_form_field: crate::metadata::servicecloud::EmbeddedServiceFormField,
+    ) -> Self {
+        self.embedded_service_form_field = embedded_service_form_field;
+        self
+    }
+    /// Sets `EmbeddedServiceLayout`.
+    #[must_use]
+    pub fn with_embedded_service_layout(
+        mut self,
+        embedded_service_layout: crate::metadata::servicecloud::EmbeddedServiceLayout,
+    ) -> Self {
+        self.embedded_service_layout = embedded_service_layout;
+        self
+    }
+    /// Sets `EmbeddedServiceLayoutRule`.
+    #[must_use]
+    pub fn with_embedded_service_layout_rule(
+        mut self,
+        embedded_service_layout_rule: crate::metadata::servicecloud::EmbeddedServiceLayoutRule,
+    ) -> Self {
+        self.embedded_service_layout_rule = embedded_service_layout_rule;
+        self
+    }
+    /// Sets `EmbeddedServiceMessagingChannel`.
+    #[must_use]
+    pub fn with_embedded_service_messaging_channel(
+        mut self,
+        embedded_service_messaging_channel: crate::metadata::servicecloud::EmbeddedServiceMessagingChannel,
+    ) -> Self {
+        self.embedded_service_messaging_channel = embedded_service_messaging_channel;
+        self
+    }
+    /// Sets `EmbdMsgChannelInvitationCondition`.
+    #[must_use]
+    pub fn with_embd_msg_channel_invitation_condition(
+        mut self,
+        embd_msg_channel_invitation_condition: crate::metadata::servicecloud::EmbdMsgChannelInvitationCondition,
+    ) -> Self {
+        self.embd_msg_channel_invitation_condition = embd_msg_channel_invitation_condition;
+        self
+    }
+    /// Sets `EmbeddedServiceLiveAgent`.
+    #[must_use]
+    pub fn with_embedded_service_live_agent(
+        mut self,
+        embedded_service_live_agent: crate::metadata::liveagent::EmbeddedServiceLiveAgent,
+    ) -> Self {
+        self.embedded_service_live_agent = embedded_service_live_agent;
+        self
+    }
+    /// Sets `EmbeddedServiceQuickAction`.
+    #[must_use]
+    pub fn with_embedded_service_quick_action(
+        mut self,
+        embedded_service_quick_action: crate::metadata::liveagent::EmbeddedServiceQuickAction,
+    ) -> Self {
+        self.embedded_service_quick_action = embedded_service_quick_action;
+        self
+    }
+    /// Sets `EmbeddedServiceMenuSettings`.
+    #[must_use]
+    pub fn with_embedded_service_menu_settings(
+        mut self,
+        embedded_service_menu_settings: crate::settings::org_settings::EmbeddedServiceMenuSettings,
+    ) -> Self {
+        self.embedded_service_menu_settings = embedded_service_menu_settings;
+        self
+    }
+    /// Sets `EmbeddedServiceMenuItem`.
+    #[must_use]
+    pub fn with_embedded_service_menu_item(
+        mut self,
+        embedded_service_menu_item: crate::settings::org_settings::EmbeddedServiceMenuItem,
+    ) -> Self {
+        self.embedded_service_menu_item = embedded_service_menu_item;
+        self
+    }
+    /// Sets `EmergencySettings`.
+    #[must_use]
+    pub fn with_emergency_settings(
+        mut self,
+        emergency_settings: crate::metadata::fslmpsettingsdeployment::EmergencySettings,
+    ) -> Self {
+        self.emergency_settings = emergency_settings;
+        self
+    }
+    /// Sets `EmpSvcInvocableActionDef`.
+    #[must_use]
+    pub fn with_emp_svc_invocable_action_def(
+        mut self,
+        emp_svc_invocable_action_def: crate::metadata::invocable::EmpSvcInvocableActionDef,
+    ) -> Self {
+        self.emp_svc_invocable_action_def = emp_svc_invocable_action_def;
+        self
+    }
+    /// Sets `EmployeeFieldAccessSettings`.
+    #[must_use]
+    pub fn with_employee_field_access_settings(
+        mut self,
+        employee_field_access_settings: crate::settings::org_settings::EmployeeFieldAccessSettings,
+    ) -> Self {
+        self.employee_field_access_settings = employee_field_access_settings;
+        self
+    }
+    /// Sets `EmployeeUserSettings`.
+    #[must_use]
+    pub fn with_employee_user_settings(
+        mut self,
+        employee_user_settings: crate::settings::org_settings::EmployeeUserSettings,
+    ) -> Self {
+        self.employee_user_settings = employee_user_settings;
+        self
+    }
+    /// Sets `EncryptionKeySettings`.
+    #[must_use]
+    pub fn with_encryption_key_settings(
+        mut self,
+        encryption_key_settings: crate::settings::org_settings::EncryptionKeySettings,
+    ) -> Self {
+        self.encryption_key_settings = encryption_key_settings;
+        self
+    }
+    /// Sets `EngmtChannelTypeConfig`.
+    #[must_use]
+    pub fn with_engmt_channel_type_config(
+        mut self,
+        engmt_channel_type_config: crate::metadata::channels::EngmtChannelTypeConfig,
+    ) -> Self {
+        self.engmt_channel_type_config = engmt_channel_type_config;
+        self
+    }
+    /// Sets `EnhancedNotesSettings`.
+    #[must_use]
+    pub fn with_enhanced_notes_settings(
+        mut self,
+        enhanced_notes_settings: crate::settings::org_settings::EnhancedNotesSettings,
+    ) -> Self {
+        self.enhanced_notes_settings = enhanced_notes_settings;
+        self
+    }
+    /// Sets `EnterpriseApiSettings`.
+    #[must_use]
+    pub fn with_enterprise_api_settings(
+        mut self,
+        enterprise_api_settings: crate::settings::org_settings::EnterpriseApiSettings,
+    ) -> Self {
+        self.enterprise_api_settings = enterprise_api_settings;
+        self
+    }
+    /// Sets `EntitlementProcess`.
+    #[must_use]
+    pub fn with_entitlement_process(
+        mut self,
+        entitlement_process: crate::metadata::servicecloud::EntitlementProcess,
+    ) -> Self {
+        self.entitlement_process = entitlement_process;
+        self
+    }
+    /// Sets `EntitlementRule`.
+    #[must_use]
+    pub fn with_entitlement_rule(
+        mut self,
+        entitlement_rule: crate::metadata::servicecloud::EntitlementRule,
+    ) -> Self {
+        self.entitlement_rule = entitlement_rule;
+        self
+    }
+    /// Sets `EntitlementProcessMilestoneItem`.
+    #[must_use]
+    pub fn with_entitlement_process_milestone_item(
+        mut self,
+        entitlement_process_milestone_item: crate::metadata::servicecloud::EntitlementProcessMilestoneItem,
+    ) -> Self {
+        self.entitlement_process_milestone_item = entitlement_process_milestone_item;
+        self
+    }
+    /// Sets `MilestoneCompletionCriteria`.
+    #[must_use]
+    pub fn with_milestone_completion_criteria(
+        mut self,
+        milestone_completion_criteria: crate::metadata::servicecloud::MilestoneCompletionCriteria,
+    ) -> Self {
+        self.milestone_completion_criteria = milestone_completion_criteria;
+        self
+    }
+    /// Sets `MilestonePauseCriteria`.
+    #[must_use]
+    pub fn with_milestone_pause_criteria(
+        mut self,
+        milestone_pause_criteria: crate::metadata::servicecloud::MilestonePauseCriteria,
+    ) -> Self {
+        self.milestone_pause_criteria = milestone_pause_criteria;
+        self
+    }
+    /// Sets `EntitlementProcessMilestoneTimeTrigger`.
+    #[must_use]
+    pub fn with_entitlement_process_milestone_time_trigger(
+        mut self,
+        entitlement_process_milestone_time_trigger: crate::metadata::servicecloud::EntitlementProcessMilestoneTimeTrigger,
+    ) -> Self {
+        self.entitlement_process_milestone_time_trigger =
+            entitlement_process_milestone_time_trigger;
+        self
+    }
+    /// Sets `EntitlementSettings`.
+    #[must_use]
+    pub fn with_entitlement_settings(
+        mut self,
+        entitlement_settings: crate::settings::org_settings::EntitlementSettings,
+    ) -> Self {
+        self.entitlement_settings = entitlement_settings;
+        self
+    }
+    /// Sets `EntitlementTemplate`.
+    #[must_use]
+    pub fn with_entitlement_template(
+        mut self,
+        entitlement_template: crate::metadata::servicecloud::EntitlementTemplate,
+    ) -> Self {
+        self.entitlement_template = entitlement_template;
+        self
+    }
+    /// Sets `EscalationRule`.
+    #[must_use]
+    pub fn with_escalation_rule(
+        mut self,
+        escalation_rule: crate::metadata::automation::EscalationRule,
+    ) -> Self {
+        self.escalation_rule = escalation_rule;
+        self
+    }
+    /// Sets `EscalationRules`.
+    #[must_use]
+    pub fn with_escalation_rules(
+        mut self,
+        escalation_rules: crate::metadata::automation::EscalationRules,
+    ) -> Self {
+        self.escalation_rules = escalation_rules;
+        self
+    }
+    /// Sets `EssentialsSettings`.
+    #[must_use]
+    pub fn with_essentials_settings(
+        mut self,
+        essentials_settings: crate::settings::org_settings::EssentialsSettings,
+    ) -> Self {
+        self.essentials_settings = essentials_settings;
+        self
+    }
+    /// Sets `EventLogObjectSettings`.
+    #[must_use]
+    pub fn with_event_log_object_settings(
+        mut self,
+        event_log_object_settings: crate::metadata::eventlogfile::EventLogObjectSettings,
+    ) -> Self {
+        self.event_log_object_settings = event_log_object_settings;
+        self
+    }
+    /// Sets `EventLogObject`.
+    #[must_use]
+    pub fn with_event_log_object(
+        mut self,
+        event_log_object: crate::metadata::eventlogfile::EventLogObject,
+    ) -> Self {
+        self.event_log_object = event_log_object;
+        self
+    }
+    /// Sets `EventRelayConfig`.
+    #[must_use]
+    pub fn with_event_relay_config(
+        mut self,
+        event_relay_config: crate::metadata::integration::EventRelayConfig,
+    ) -> Self {
+        self.event_relay_config = event_relay_config;
+        self
+    }
+    /// Sets `EventSettings`.
+    #[must_use]
+    pub fn with_event_settings(
+        mut self,
+        event_settings: crate::settings::org_settings::EventSettings,
+    ) -> Self {
+        self.event_settings = event_settings;
+        self
+    }
+    /// Sets `EvidenceMgmtSettings`.
+    #[must_use]
+    pub fn with_evidence_mgmt_settings(
+        mut self,
+        evidence_mgmt_settings: crate::settings::org_settings::EvidenceMgmtSettings,
+    ) -> Self {
+        self.evidence_mgmt_settings = evidence_mgmt_settings;
+        self
+    }
+    /// Sets `ExperienceBundle`.
+    #[must_use]
+    pub fn with_experience_bundle(
+        mut self,
+        experience_bundle: crate::metadata::communities::ExperienceBundle,
+    ) -> Self {
+        self.experience_bundle = experience_bundle;
+        self
+    }
+    /// Sets `ExperienceResources`.
+    #[must_use]
+    pub fn with_experience_resources(
+        mut self,
+        experience_resources: crate::metadata::communities::ExperienceResources,
+    ) -> Self {
+        self.experience_resources = experience_resources;
+        self
+    }
+    /// Sets `ExperienceResource`.
+    #[must_use]
+    pub fn with_experience_resource(
+        mut self,
+        experience_resource: crate::metadata::communities::ExperienceResource,
+    ) -> Self {
+        self.experience_resource = experience_resource;
+        self
+    }
+    /// Sets `ExperienceBundleSettings`.
+    #[must_use]
+    pub fn with_experience_bundle_settings(
+        mut self,
+        experience_bundle_settings: crate::settings::org_settings::ExperienceBundleSettings,
+    ) -> Self {
+        self.experience_bundle_settings = experience_bundle_settings;
+        self
+    }
+    /// Sets `ExperienceContainer`.
+    #[must_use]
+    pub fn with_experience_container(
+        mut self,
+        experience_container: crate::metadata::experience::ExperienceContainer,
+    ) -> Self {
+        self.experience_container = experience_container;
+        self
+    }
+    /// Sets `ExperiencePropertyTypeBundle`.
+    #[must_use]
+    pub fn with_experience_property_type_bundle(
+        mut self,
+        experience_property_type_bundle: crate::metadata::experience::ExperiencePropertyTypeBundle,
+    ) -> Self {
+        self.experience_property_type_bundle = experience_property_type_bundle;
+        self
+    }
+    /// Sets `ExperiencePropertyTypeBundleResource`.
+    #[must_use]
+    pub fn with_experience_property_type_bundle_resource(
+        mut self,
+        experience_property_type_bundle_resource: crate::metadata::experience::ExperiencePropertyTypeBundleResource,
+    ) -> Self {
+        self.experience_property_type_bundle_resource = experience_property_type_bundle_resource;
+        self
+    }
+    /// Sets `ExtConvParticipantIntegDef`.
+    #[must_use]
+    pub fn with_ext_conv_participant_integ_def(
+        mut self,
+        ext_conv_participant_integ_def: crate::metadata::messaging::ExtConvParticipantIntegDef,
+    ) -> Self {
+        self.ext_conv_participant_integ_def = ext_conv_participant_integ_def;
+        self
+    }
+    /// Sets `ExternalConversationBotDef`.
+    #[must_use]
+    pub fn with_external_conversation_bot_def(
+        mut self,
+        external_conversation_bot_def: crate::metadata::messaging::ExternalConversationBotDef,
+    ) -> Self {
+        self.external_conversation_bot_def = external_conversation_bot_def;
+        self
+    }
+    /// Sets `ExtDataTranFieldTemplate`.
+    #[must_use]
+    pub fn with_ext_data_tran_field_template(
+        mut self,
+        ext_data_tran_field_template: crate::metadata::datacloud::ExtDataTranFieldTemplate,
+    ) -> Self {
+        self.ext_data_tran_field_template = ext_data_tran_field_template;
+        self
+    }
+    /// Sets `ExtDataTranObjectTemplate`.
+    #[must_use]
+    pub fn with_ext_data_tran_object_template(
+        mut self,
+        ext_data_tran_object_template: crate::metadata::datacloud::ExtDataTranObjectTemplate,
+    ) -> Self {
+        self.ext_data_tran_object_template = ext_data_tran_object_template;
+        self
+    }
+    /// Sets `ExternalAuthIdentityProvider`.
+    #[must_use]
+    pub fn with_external_auth_identity_provider(
+        mut self,
+        external_auth_identity_provider: crate::metadata::externalapps::ExternalAuthIdentityProvider,
+    ) -> Self {
+        self.external_auth_identity_provider = external_auth_identity_provider;
+        self
+    }
+    /// Sets `ExternalAuthIdentityProviderParameter`.
+    #[must_use]
+    pub fn with_external_auth_identity_provider_parameter(
+        mut self,
+        external_auth_identity_provider_parameter: crate::metadata::externalapps::ExternalAuthIdentityProviderParameter,
+    ) -> Self {
+        self.external_auth_identity_provider_parameter = external_auth_identity_provider_parameter;
+        self
+    }
+    /// Sets `ExternalClientAppSettings`.
+    #[must_use]
+    pub fn with_external_client_app_settings(
+        mut self,
+        external_client_app_settings: crate::settings::org_settings::ExternalClientAppSettings,
+    ) -> Self {
+        self.external_client_app_settings = external_client_app_settings;
+        self
+    }
+    /// Sets `ExternalClientApplication`.
+    #[must_use]
+    pub fn with_external_client_application(
+        mut self,
+        external_client_application: crate::metadata::externalapps::ExternalClientApplication,
+    ) -> Self {
+        self.external_client_application = external_client_application;
+        self
+    }
+    /// Sets `ExternalCredential`.
+    #[must_use]
+    pub fn with_external_credential(
+        mut self,
+        external_credential: crate::metadata::integration::ExternalCredential,
+    ) -> Self {
+        self.external_credential = external_credential;
+        self
+    }
+    /// Sets `ExternalCredentialParameter`.
+    #[must_use]
+    pub fn with_external_credential_parameter(
+        mut self,
+        external_credential_parameter: crate::metadata::integration::ExternalCredentialParameter,
+    ) -> Self {
+        self.external_credential_parameter = external_credential_parameter;
+        self
+    }
+    /// Sets `ExternalDataConnector`.
+    #[must_use]
+    pub fn with_external_data_connector(
+        mut self,
+        external_data_connector: crate::metadata::externalapps::ExternalDataConnector,
+    ) -> Self {
+        self.external_data_connector = external_data_connector;
+        self
+    }
+    /// Sets `ExternalDataTranObject`.
+    #[must_use]
+    pub fn with_external_data_tran_object(
+        mut self,
+        external_data_tran_object: crate::metadata::externalapps::ExternalDataTranObject,
+    ) -> Self {
+        self.external_data_tran_object = external_data_tran_object;
+        self
+    }
+    /// Sets `ExternalDataTranField`.
+    #[must_use]
+    pub fn with_external_data_tran_field(
+        mut self,
+        external_data_tran_field: crate::metadata::externalapps::ExternalDataTranField,
+    ) -> Self {
+        self.external_data_tran_field = external_data_tran_field;
+        self
+    }
+    /// Sets `ExternalDataSource`.
+    #[must_use]
+    pub fn with_external_data_source(
+        mut self,
+        external_data_source: crate::metadata::integration::ExternalDataSource,
+    ) -> Self {
+        self.external_data_source = external_data_source;
+        self
+    }
+    /// Sets `CustomHttpHeader`.
+    #[must_use]
+    pub fn with_custom_http_header(
+        mut self,
+        custom_http_header: crate::metadata::integration::CustomHttpHeader,
+    ) -> Self {
+        self.custom_http_header = custom_http_header;
+        self
+    }
+    /// Sets `ExternalDataSrcDescriptor`.
+    #[must_use]
+    pub fn with_external_data_src_descriptor(
+        mut self,
+        external_data_src_descriptor: crate::metadata::externalapps::ExternalDataSrcDescriptor,
+    ) -> Self {
+        self.external_data_src_descriptor = external_data_src_descriptor;
+        self
+    }
+    /// Sets `ExternalServiceRegistration`.
+    #[must_use]
+    pub fn with_external_service_registration(
+        mut self,
+        external_service_registration: crate::metadata::integration::ExternalServiceRegistration,
+    ) -> Self {
+        self.external_service_registration = external_service_registration;
+        self
+    }
+    /// Sets `ExternalServiceOperation`.
+    #[must_use]
+    pub fn with_external_service_operation(
+        mut self,
+        external_service_operation: crate::metadata::integration::ExternalServiceOperation,
+    ) -> Self {
+        self.external_service_operation = external_service_operation;
+        self
+    }
+    /// Sets `ExtlClntAppCanvasSettings`.
+    #[must_use]
+    pub fn with_extl_clnt_app_canvas_settings(
+        mut self,
+        extl_clnt_app_canvas_settings: crate::settings::org_settings::ExtlClntAppCanvasSettings,
+    ) -> Self {
+        self.extl_clnt_app_canvas_settings = extl_clnt_app_canvas_settings;
+        self
+    }
+    /// Sets `ExtlClntAppConfigurablePolicies`.
+    #[must_use]
+    pub fn with_extl_clnt_app_configurable_policies(
+        mut self,
+        extl_clnt_app_configurable_policies: crate::metadata::externalapps::ExtlClntAppConfigurablePolicies,
+    ) -> Self {
+        self.extl_clnt_app_configurable_policies = extl_clnt_app_configurable_policies;
+        self
+    }
+    /// Sets `ExtlClntAppGlobalOauthSettings`.
+    #[must_use]
+    pub fn with_extl_clnt_app_global_oauth_settings(
+        mut self,
+        extl_clnt_app_global_oauth_settings: crate::settings::org_settings::ExtlClntAppGlobalOauthSettings,
+    ) -> Self {
+        self.extl_clnt_app_global_oauth_settings = extl_clnt_app_global_oauth_settings;
+        self
+    }
+    /// Sets `ExternalAppIdTokenConfig`.
+    #[must_use]
+    pub fn with_external_app_id_token_config(
+        mut self,
+        external_app_id_token_config: crate::settings::org_settings::ExternalAppIdTokenConfig,
+    ) -> Self {
+        self.external_app_id_token_config = external_app_id_token_config;
+        self
+    }
+    /// Sets `ExtlClntAppMobileConfigurablePolicies`.
+    #[must_use]
+    pub fn with_extl_clnt_app_mobile_configurable_policies(
+        mut self,
+        extl_clnt_app_mobile_configurable_policies: crate::metadata::externalapps::ExtlClntAppMobileConfigurablePolicies,
+    ) -> Self {
+        self.extl_clnt_app_mobile_configurable_policies =
+            extl_clnt_app_mobile_configurable_policies;
+        self
+    }
+    /// Sets `ExtlClntAppMobileSettings`.
+    #[must_use]
+    pub fn with_extl_clnt_app_mobile_settings(
+        mut self,
+        extl_clnt_app_mobile_settings: crate::settings::org_settings::ExtlClntAppMobileSettings,
+    ) -> Self {
+        self.extl_clnt_app_mobile_settings = extl_clnt_app_mobile_settings;
+        self
+    }
+    /// Sets `ExtlClntAppNotificationSettings`.
+    #[must_use]
+    pub fn with_extl_clnt_app_notification_settings(
+        mut self,
+        extl_clnt_app_notification_settings: crate::settings::org_settings::ExtlClntAppNotificationSettings,
+    ) -> Self {
+        self.extl_clnt_app_notification_settings = extl_clnt_app_notification_settings;
+        self
+    }
+    /// Sets `ExtlClntAppNotificationType`.
+    #[must_use]
+    pub fn with_extl_clnt_app_notification_type(
+        mut self,
+        extl_clnt_app_notification_type: crate::settings::org_settings::ExtlClntAppNotificationType,
+    ) -> Self {
+        self.extl_clnt_app_notification_type = extl_clnt_app_notification_type;
+        self
+    }
+    /// Sets `ExtlClntAppOauthConfigurablePolicies`.
+    #[must_use]
+    pub fn with_extl_clnt_app_oauth_configurable_policies(
+        mut self,
+        extl_clnt_app_oauth_configurable_policies: crate::metadata::externalapps::ExtlClntAppOauthConfigurablePolicies,
+    ) -> Self {
+        self.extl_clnt_app_oauth_configurable_policies = extl_clnt_app_oauth_configurable_policies;
+        self
+    }
+    /// Sets `ExtlClntAppOauthPoliciesAttribute`.
+    #[must_use]
+    pub fn with_extl_clnt_app_oauth_policies_attribute(
+        mut self,
+        extl_clnt_app_oauth_policies_attribute: crate::metadata::externalapps::ExtlClntAppOauthPoliciesAttribute,
+    ) -> Self {
+        self.extl_clnt_app_oauth_policies_attribute = extl_clnt_app_oauth_policies_attribute;
+        self
+    }
+    /// Sets `ExtlClntAppOauthSecuritySettings`.
+    #[must_use]
+    pub fn with_extl_clnt_app_oauth_security_settings(
+        mut self,
+        extl_clnt_app_oauth_security_settings: crate::settings::org_settings::ExtlClntAppOauthSecuritySettings,
+    ) -> Self {
+        self.extl_clnt_app_oauth_security_settings = extl_clnt_app_oauth_security_settings;
+        self
+    }
+    /// Sets `ExtlClntAppOauthSecurityTokenIpRange`.
+    #[must_use]
+    pub fn with_extl_clnt_app_oauth_security_token_ip_range(
+        mut self,
+        extl_clnt_app_oauth_security_token_ip_range: crate::settings::org_settings::ExtlClntAppOauthSecurityTokenIpRange,
+    ) -> Self {
+        self.extl_clnt_app_oauth_security_token_ip_range =
+            extl_clnt_app_oauth_security_token_ip_range;
+        self
+    }
+    /// Sets `ExtlClntAppOauthSettings`.
+    #[must_use]
+    pub fn with_extl_clnt_app_oauth_settings(
+        mut self,
+        extl_clnt_app_oauth_settings: crate::settings::org_settings::ExtlClntAppOauthSettings,
+    ) -> Self {
+        self.extl_clnt_app_oauth_settings = extl_clnt_app_oauth_settings;
+        self
+    }
+    /// Sets `ExtlClntAppOauthSettingsAttribute`.
+    #[must_use]
+    pub fn with_extl_clnt_app_oauth_settings_attribute(
+        mut self,
+        extl_clnt_app_oauth_settings_attribute: crate::settings::org_settings::ExtlClntAppOauthSettingsAttribute,
+    ) -> Self {
+        self.extl_clnt_app_oauth_settings_attribute = extl_clnt_app_oauth_settings_attribute;
+        self
+    }
+    /// Sets `ExtlClntAppOauthIpRange`.
+    #[must_use]
+    pub fn with_extl_clnt_app_oauth_ip_range(
+        mut self,
+        extl_clnt_app_oauth_ip_range: crate::settings::org_settings::ExtlClntAppOauthIpRange,
+    ) -> Self {
+        self.extl_clnt_app_oauth_ip_range = extl_clnt_app_oauth_ip_range;
+        self
+    }
+    /// Sets `ExtlClntAppPushConfigurablePolicies`.
+    #[must_use]
+    pub fn with_extl_clnt_app_push_configurable_policies(
+        mut self,
+        extl_clnt_app_push_configurable_policies: crate::metadata::externalapps::ExtlClntAppPushConfigurablePolicies,
+    ) -> Self {
+        self.extl_clnt_app_push_configurable_policies = extl_clnt_app_push_configurable_policies;
+        self
+    }
+    /// Sets `ExtlClntAppPushSettings`.
+    #[must_use]
+    pub fn with_extl_clnt_app_push_settings(
+        mut self,
+        extl_clnt_app_push_settings: crate::settings::org_settings::ExtlClntAppPushSettings,
+    ) -> Self {
+        self.extl_clnt_app_push_settings = extl_clnt_app_push_settings;
+        self
+    }
+    /// Sets `ExtlClntAppAndroidPushConfig`.
+    #[must_use]
+    pub fn with_extl_clnt_app_android_push_config(
+        mut self,
+        extl_clnt_app_android_push_config: crate::settings::org_settings::ExtlClntAppAndroidPushConfig,
+    ) -> Self {
+        self.extl_clnt_app_android_push_config = extl_clnt_app_android_push_config;
+        self
+    }
+    /// Sets `ExtlClntAppApplePushConfig`.
+    #[must_use]
+    pub fn with_extl_clnt_app_apple_push_config(
+        mut self,
+        extl_clnt_app_apple_push_config: crate::settings::org_settings::ExtlClntAppApplePushConfig,
+    ) -> Self {
+        self.extl_clnt_app_apple_push_config = extl_clnt_app_apple_push_config;
+        self
+    }
+    /// Sets `ExtlClntAppSamlConfigurablePolicies`.
+    #[must_use]
+    pub fn with_extl_clnt_app_saml_configurable_policies(
+        mut self,
+        extl_clnt_app_saml_configurable_policies: crate::metadata::externalapps::ExtlClntAppSamlConfigurablePolicies,
+    ) -> Self {
+        self.extl_clnt_app_saml_configurable_policies = extl_clnt_app_saml_configurable_policies;
+        self
+    }
+    /// Sets `ExtlClntAppSamlConfigurablePoliciesAttribute`.
+    #[must_use]
+    pub fn with_extl_clnt_app_saml_configurable_policies_attribute(
+        mut self,
+        extl_clnt_app_saml_configurable_policies_attribute: crate::metadata::externalapps::ExtlClntAppSamlConfigurablePoliciesAttribute,
+    ) -> Self {
+        self.extl_clnt_app_saml_configurable_policies_attribute =
+            extl_clnt_app_saml_configurable_policies_attribute;
+        self
+    }
+    /// Sets `FieldRestrictionRule`.
+    #[must_use]
+    pub fn with_field_restriction_rule(
+        mut self,
+        field_restriction_rule: crate::metadata::fieldmappings::FieldRestrictionRule,
+    ) -> Self {
+        self.field_restriction_rule = field_restriction_rule;
+        self
+    }
+    /// Sets `FieldServiceMobileConfig`.
+    #[must_use]
+    pub fn with_field_service_mobile_config(
+        mut self,
+        field_service_mobile_config: crate::metadata::scheduling::FieldServiceMobileConfig,
+    ) -> Self {
+        self.field_service_mobile_config = field_service_mobile_config;
+        self
+    }
+    /// Sets `FieldServiceSettings`.
+    #[must_use]
+    pub fn with_field_service_settings(
+        mut self,
+        field_service_settings: crate::settings::org_settings::FieldServiceSettings,
+    ) -> Self {
+        self.field_service_settings = field_service_settings;
+        self
+    }
+    /// Sets `ObjectMappingItem`.
+    #[must_use]
+    pub fn with_object_mapping_item(
+        mut self,
+        object_mapping_item: crate::settings::org_settings::ObjectMappingItem,
+    ) -> Self {
+        self.object_mapping_item = object_mapping_item;
+        self
+    }
+    /// Sets `FieldSrcTrgtRelationship`.
+    #[must_use]
+    pub fn with_field_src_trgt_relationship(
+        mut self,
+        field_src_trgt_relationship: crate::metadata::fieldmappings::FieldSrcTrgtRelationship,
+    ) -> Self {
+        self.field_src_trgt_relationship = field_src_trgt_relationship;
+        self
+    }
+    /// Sets `FileUploadAndDownloadSecuritySettings`.
+    #[must_use]
+    pub fn with_file_upload_and_download_security_settings(
+        mut self,
+        file_upload_and_download_security_settings: crate::settings::org_settings::FileUploadAndDownloadSecuritySettings,
+    ) -> Self {
+        self.file_upload_and_download_security_settings =
+            file_upload_and_download_security_settings;
+        self
+    }
+    /// Sets `FileTypeDispositionAssignmentBean`.
+    #[must_use]
+    pub fn with_file_type_disposition_assignment_bean(
+        mut self,
+        file_type_disposition_assignment_bean: crate::settings::org_settings::FileTypeDispositionAssignmentBean,
+    ) -> Self {
+        self.file_type_disposition_assignment_bean = file_type_disposition_assignment_bean;
+        self
+    }
+    /// Sets `FilesConnectSettings`.
+    #[must_use]
+    pub fn with_files_connect_settings(
+        mut self,
+        files_connect_settings: crate::settings::org_settings::FilesConnectSettings,
+    ) -> Self {
+        self.files_connect_settings = files_connect_settings;
+        self
+    }
+    /// Sets `FinancialAppUiConfig`.
+    #[must_use]
+    pub fn with_financial_app_ui_config(
+        mut self,
+        financial_app_ui_config: crate::metadata::financialservices::FinancialAppUiConfig,
+    ) -> Self {
+        self.financial_app_ui_config = financial_app_ui_config;
+        self
+    }
+    /// Sets `FinancialAppUiTabConfig`.
+    #[must_use]
+    pub fn with_financial_app_ui_tab_config(
+        mut self,
+        financial_app_ui_tab_config: crate::metadata::financialservices::FinancialAppUiTabConfig,
+    ) -> Self {
+        self.financial_app_ui_tab_config = financial_app_ui_tab_config;
+        self
+    }
+    /// Sets `FinancialAppUiTabCpntConfig`.
+    #[must_use]
+    pub fn with_financial_app_ui_tab_cpnt_config(
+        mut self,
+        financial_app_ui_tab_cpnt_config: crate::metadata::financialservices::FinancialAppUiTabCpntConfig,
+    ) -> Self {
+        self.financial_app_ui_tab_cpnt_config = financial_app_ui_tab_cpnt_config;
+        self
+    }
+    /// Sets `FinancialEvaluationDef`.
+    #[must_use]
+    pub fn with_financial_evaluation_def(
+        mut self,
+        financial_evaluation_def: crate::metadata::financialservices::FinancialEvaluationDef,
+    ) -> Self {
+        self.financial_evaluation_def = financial_evaluation_def;
+        self
+    }
+    /// Sets `FinancialPortfolioUiConfig`.
+    #[must_use]
+    pub fn with_financial_portfolio_ui_config(
+        mut self,
+        financial_portfolio_ui_config: crate::metadata::einsteinforfinancialservices::FinancialPortfolioUiConfig,
+    ) -> Self {
+        self.financial_portfolio_ui_config = financial_portfolio_ui_config;
+        self
+    }
+    /// Sets `FlexcardDefinition`.
+    #[must_use]
+    pub fn with_flexcard_definition(
+        mut self,
+        flexcard_definition: crate::metadata::interactionplatformpilot::FlexcardDefinition,
+    ) -> Self {
+        self.flexcard_definition = flexcard_definition;
+        self
+    }
+    /// Sets `FlexcardPropertySetConfig`.
+    #[must_use]
+    pub fn with_flexcard_property_set_config(
+        mut self,
+        flexcard_property_set_config: crate::metadata::interactionplatformpilot::FlexcardPropertySetConfig,
+    ) -> Self {
+        self.flexcard_property_set_config = flexcard_property_set_config;
+        self
+    }
+    /// Sets `IntegrationProcedurePropertySetConfig`.
+    #[must_use]
+    pub fn with_integration_procedure_property_set_config(
+        mut self,
+        integration_procedure_property_set_config: crate::metadata::interactionplatformpilot::IntegrationProcedurePropertySetConfig,
+    ) -> Self {
+        self.integration_procedure_property_set_config = integration_procedure_property_set_config;
+        self
+    }
+    /// Sets `OmniScriptPropertySetConfig`.
+    #[must_use]
+    pub fn with_omni_script_property_set_config(
+        mut self,
+        omni_script_property_set_config: crate::common::OmniScriptPropertySetConfig,
+    ) -> Self {
+        self.omni_script_property_set_config = omni_script_property_set_config;
+        self
+    }
+    /// Sets `FlexcardStatePropertySetConfig`.
+    #[must_use]
+    pub fn with_flexcard_state_property_set_config(
+        mut self,
+        flexcard_state_property_set_config: crate::metadata::interactionplatformpilot::FlexcardStatePropertySetConfig,
+    ) -> Self {
+        self.flexcard_state_property_set_config = flexcard_state_property_set_config;
+        self
+    }
+    /// Sets `FlexiPage`.
+    #[must_use]
+    pub fn with_flexi_page(mut self, flexi_page: crate::metadata::omnistudio::FlexiPage) -> Self {
+        self.flexi_page = flexi_page;
+        self
+    }
+    /// Sets `FlexiPageEvent`.
+    #[must_use]
+    pub fn with_flexi_page_event(
+        mut self,
+        flexi_page_event: crate::metadata::omnistudio::FlexiPageEvent,
+    ) -> Self {
+        self.flexi_page_event = flexi_page_event;
+        self
+    }
+    /// Sets `FlexiPageEventSourceProperty`.
+    #[must_use]
+    pub fn with_flexi_page_event_source_property(
+        mut self,
+        flexi_page_event_source_property: crate::metadata::omnistudio::FlexiPageEventSourceProperty,
+    ) -> Self {
+        self.flexi_page_event_source_property = flexi_page_event_source_property;
+        self
+    }
+    /// Sets `FlexiPageEventTarget`.
+    #[must_use]
+    pub fn with_flexi_page_event_target(
+        mut self,
+        flexi_page_event_target: crate::metadata::omnistudio::FlexiPageEventTarget,
+    ) -> Self {
+        self.flexi_page_event_target = flexi_page_event_target;
+        self
+    }
+    /// Sets `FlexiPageEventPropertyMapping`.
+    #[must_use]
+    pub fn with_flexi_page_event_property_mapping(
+        mut self,
+        flexi_page_event_property_mapping: crate::metadata::omnistudio::FlexiPageEventPropertyMapping,
+    ) -> Self {
+        self.flexi_page_event_property_mapping = flexi_page_event_property_mapping;
+        self
+    }
+    /// Sets `FlexiPageEventTargetProperty`.
+    #[must_use]
+    pub fn with_flexi_page_event_target_property(
+        mut self,
+        flexi_page_event_target_property: crate::metadata::omnistudio::FlexiPageEventTargetProperty,
+    ) -> Self {
+        self.flexi_page_event_target_property = flexi_page_event_target_property;
+        self
+    }
+    /// Sets `FlexiPageRegion`.
+    #[must_use]
+    pub fn with_flexi_page_region(
+        mut self,
+        flexi_page_region: crate::metadata::omnistudio::FlexiPageRegion,
+    ) -> Self {
+        self.flexi_page_region = flexi_page_region;
+        self
+    }
+    /// Sets `ItemInstance`.
+    #[must_use]
+    pub fn with_item_instance(
+        mut self,
+        item_instance: crate::metadata::omnistudio::ItemInstance,
+    ) -> Self {
+        self.item_instance = item_instance;
+        self
+    }
+    /// Sets `ComponentInstance`.
+    #[must_use]
+    pub fn with_component_instance(
+        mut self,
+        component_instance: crate::metadata::omnistudio::ComponentInstance,
+    ) -> Self {
+        self.component_instance = component_instance;
+        self
+    }
+    /// Sets `ComponentInstanceProperty`.
+    #[must_use]
+    pub fn with_component_instance_property(
+        mut self,
+        component_instance_property: crate::metadata::omnistudio::ComponentInstanceProperty,
+    ) -> Self {
+        self.component_instance_property = component_instance_property;
+        self
+    }
+    /// Sets `ComponentInstancePropertyList`.
+    #[must_use]
+    pub fn with_component_instance_property_list(
+        mut self,
+        component_instance_property_list: crate::metadata::omnistudio::ComponentInstancePropertyList,
+    ) -> Self {
+        self.component_instance_property_list = component_instance_property_list;
+        self
+    }
+    /// Sets `ComponentInstancePropertyListItem`.
+    #[must_use]
+    pub fn with_component_instance_property_list_item(
+        mut self,
+        component_instance_property_list_item: crate::metadata::omnistudio::ComponentInstancePropertyListItem,
+    ) -> Self {
+        self.component_instance_property_list_item = component_instance_property_list_item;
+        self
+    }
+    /// Sets `UiFormulaRule`.
+    #[must_use]
+    pub fn with_ui_formula_rule(mut self, ui_formula_rule: crate::common::UiFormulaRule) -> Self {
+        self.ui_formula_rule = ui_formula_rule;
+        self
+    }
+    /// Sets `UiFormulaCriterion`.
+    #[must_use]
+    pub fn with_ui_formula_criterion(
+        mut self,
+        ui_formula_criterion: crate::common::UiFormulaCriterion,
+    ) -> Self {
+        self.ui_formula_criterion = ui_formula_criterion;
+        self
+    }
+    /// Sets `FieldInstance`.
+    #[must_use]
+    pub fn with_field_instance(
+        mut self,
+        field_instance: crate::metadata::omnistudio::FieldInstance,
+    ) -> Self {
+        self.field_instance = field_instance;
+        self
+    }
+    /// Sets `FieldInstanceProperty`.
+    #[must_use]
+    pub fn with_field_instance_property(
+        mut self,
+        field_instance_property: crate::metadata::omnistudio::FieldInstanceProperty,
+    ) -> Self {
+        self.field_instance_property = field_instance_property;
+        self
+    }
+    /// Sets `PlatformActionList`.
+    #[must_use]
+    pub fn with_platform_action_list(
+        mut self,
+        platform_action_list: crate::common::PlatformActionList,
+    ) -> Self {
+        self.platform_action_list = platform_action_list;
+        self
+    }
+    /// Sets `PlatformActionListItem`.
+    #[must_use]
+    pub fn with_platform_action_list_item(
+        mut self,
+        platform_action_list_item: crate::common::PlatformActionListItem,
+    ) -> Self {
+        self.platform_action_list_item = platform_action_list_item;
+        self
+    }
+    /// Sets `QuickActionList`.
+    #[must_use]
+    pub fn with_quick_action_list(
+        mut self,
+        quick_action_list: crate::common::QuickActionList,
+    ) -> Self {
+        self.quick_action_list = quick_action_list;
+        self
+    }
+    /// Sets `QuickActionListItem`.
+    #[must_use]
+    pub fn with_quick_action_list_item(
+        mut self,
+        quick_action_list_item: crate::common::QuickActionListItem,
+    ) -> Self {
+        self.quick_action_list_item = quick_action_list_item;
+        self
+    }
+    /// Sets `FlexiPageTemplateInstance`.
+    #[must_use]
+    pub fn with_flexi_page_template_instance(
+        mut self,
+        flexi_page_template_instance: crate::metadata::omnistudio::FlexiPageTemplateInstance,
+    ) -> Self {
+        self.flexi_page_template_instance = flexi_page_template_instance;
+        self
+    }
+    /// Sets `Flow`.
+    #[must_use]
+    pub fn with_flow(mut self, flow: crate::metadata::flows::Flow) -> Self {
+        self.flow = flow;
+        self
+    }
+    /// Sets `FlowActionCall`.
+    #[must_use]
+    pub fn with_flow_action_call(
+        mut self,
+        flow_action_call: crate::metadata::flows::FlowActionCall,
+    ) -> Self {
+        self.flow_action_call = flow_action_call;
+        self
+    }
+    /// Sets `FlowNode`.
+    #[must_use]
+    pub fn with_flow_node(mut self, flow_node: crate::metadata::flows::FlowNode) -> Self {
+        self.flow_node = flow_node;
+        self
+    }
+    /// Sets `FlowElement`.
+    #[must_use]
+    pub fn with_flow_element(mut self, flow_element: crate::metadata::flows::FlowElement) -> Self {
+        self.flow_element = flow_element;
+        self
+    }
+    /// Sets `FlowBaseElement`.
+    #[must_use]
+    pub fn with_flow_base_element(
+        mut self,
+        flow_base_element: crate::metadata::flows::FlowBaseElement,
+    ) -> Self {
+        self.flow_base_element = flow_base_element;
+        self
+    }
+    /// Sets `FlowMetadataValue`.
+    #[must_use]
+    pub fn with_flow_metadata_value(
+        mut self,
+        flow_metadata_value: crate::metadata::flows::FlowMetadataValue,
+    ) -> Self {
+        self.flow_metadata_value = flow_metadata_value;
+        self
+    }
+    /// Sets `FlowElementReferenceOrValue`.
+    #[must_use]
+    pub fn with_flow_element_reference_or_value(
+        mut self,
+        flow_element_reference_or_value: crate::metadata::flows::FlowElementReferenceOrValue,
+    ) -> Self {
+        self.flow_element_reference_or_value = flow_element_reference_or_value;
+        self
+    }
+    /// Sets `FlowInlineTransform`.
+    #[must_use]
+    pub fn with_flow_inline_transform(
+        mut self,
+        flow_inline_transform: crate::metadata::flows::FlowInlineTransform,
+    ) -> Self {
+        self.flow_inline_transform = flow_inline_transform;
+        self
+    }
+    /// Sets `FlowTransformValue`.
+    #[must_use]
+    pub fn with_flow_transform_value(
+        mut self,
+        flow_transform_value: crate::metadata::flows::FlowTransformValue,
+    ) -> Self {
+        self.flow_transform_value = flow_transform_value;
+        self
+    }
+    /// Sets `FlowTransformValueAction`.
+    #[must_use]
+    pub fn with_flow_transform_value_action(
+        mut self,
+        flow_transform_value_action: crate::metadata::flows::FlowTransformValueAction,
+    ) -> Self {
+        self.flow_transform_value_action = flow_transform_value_action;
+        self
+    }
+    /// Sets `FlowTransformValueActionInputParameter`.
+    #[must_use]
+    pub fn with_flow_transform_value_action_input_parameter(
+        mut self,
+        flow_transform_value_action_input_parameter: crate::metadata::flows::FlowTransformValueActionInputParameter,
+    ) -> Self {
+        self.flow_transform_value_action_input_parameter =
+            flow_transform_value_action_input_parameter;
+        self
+    }
+    /// Sets `FlowActionCallInputParameter`.
+    #[must_use]
+    pub fn with_flow_action_call_input_parameter(
+        mut self,
+        flow_action_call_input_parameter: crate::metadata::flows::FlowActionCallInputParameter,
+    ) -> Self {
+        self.flow_action_call_input_parameter = flow_action_call_input_parameter;
+        self
+    }
+    /// Sets `FlowActionCallOutputParameter`.
+    #[must_use]
+    pub fn with_flow_action_call_output_parameter(
+        mut self,
+        flow_action_call_output_parameter: crate::metadata::flows::FlowActionCallOutputParameter,
+    ) -> Self {
+        self.flow_action_call_output_parameter = flow_action_call_output_parameter;
+        self
+    }
+    /// Sets `FlowActionCallPath`.
+    #[must_use]
+    pub fn with_flow_action_call_path(
+        mut self,
+        flow_action_call_path: crate::metadata::flows::FlowActionCallPath,
+    ) -> Self {
+        self.flow_action_call_path = flow_action_call_path;
+        self
+    }
+    /// Sets `FlowConnector`.
+    #[must_use]
+    pub fn with_flow_connector(
+        mut self,
+        flow_connector: crate::metadata::flows::FlowConnector,
+    ) -> Self {
+        self.flow_connector = flow_connector;
+        self
+    }
+    /// Sets `FlowApexPluginCallInputParameter`.
+    #[must_use]
+    pub fn with_flow_apex_plugin_call_input_parameter(
+        mut self,
+        flow_apex_plugin_call_input_parameter: crate::metadata::flows::FlowApexPluginCallInputParameter,
+    ) -> Self {
+        self.flow_apex_plugin_call_input_parameter = flow_apex_plugin_call_input_parameter;
+        self
+    }
+    /// Sets `FlowApexPluginCallOutputParameter`.
+    #[must_use]
+    pub fn with_flow_apex_plugin_call_output_parameter(
+        mut self,
+        flow_apex_plugin_call_output_parameter: crate::metadata::flows::FlowApexPluginCallOutputParameter,
+    ) -> Self {
+        self.flow_apex_plugin_call_output_parameter = flow_apex_plugin_call_output_parameter;
+        self
+    }
+    /// Sets `FlowAssignmentItem`.
+    #[must_use]
+    pub fn with_flow_assignment_item(
+        mut self,
+        flow_assignment_item: crate::metadata::flows::FlowAssignmentItem,
+    ) -> Self {
+        self.flow_assignment_item = flow_assignment_item;
+        self
+    }
+    /// Sets `FlowAttribute`.
+    #[must_use]
+    pub fn with_flow_attribute(
+        mut self,
+        flow_attribute: crate::metadata::flows::FlowAttribute,
+    ) -> Self {
+        self.flow_attribute = flow_attribute;
+        self
+    }
+    /// Sets `FlowChoiceUserInput`.
+    #[must_use]
+    pub fn with_flow_choice_user_input(
+        mut self,
+        flow_choice_user_input: crate::metadata::flows::FlowChoiceUserInput,
+    ) -> Self {
+        self.flow_choice_user_input = flow_choice_user_input;
+        self
+    }
+    /// Sets `FlowInputValidationRule`.
+    #[must_use]
+    pub fn with_flow_input_validation_rule(
+        mut self,
+        flow_input_validation_rule: crate::metadata::flows::FlowInputValidationRule,
+    ) -> Self {
+        self.flow_input_validation_rule = flow_input_validation_rule;
+        self
+    }
+    /// Sets `FlowCollectionFilterCondition`.
+    #[must_use]
+    pub fn with_flow_collection_filter_condition(
+        mut self,
+        flow_collection_filter_condition: crate::metadata::flows::FlowCollectionFilterCondition,
+    ) -> Self {
+        self.flow_collection_filter_condition = flow_collection_filter_condition;
+        self
+    }
+    /// Sets `FlowCollectionFilterSortOption`.
+    #[must_use]
+    pub fn with_flow_collection_filter_sort_option(
+        mut self,
+        flow_collection_filter_sort_option: crate::metadata::flows::FlowCollectionFilterSortOption,
+    ) -> Self {
+        self.flow_collection_filter_sort_option = flow_collection_filter_sort_option;
+        self
+    }
+    /// Sets `FlowCollectionMapItem`.
+    #[must_use]
+    pub fn with_flow_collection_map_item(
+        mut self,
+        flow_collection_map_item: crate::metadata::flows::FlowCollectionMapItem,
+    ) -> Self {
+        self.flow_collection_map_item = flow_collection_map_item;
+        self
+    }
+    /// Sets `FlowCollectionSortOption`.
+    #[must_use]
+    pub fn with_flow_collection_sort_option(
+        mut self,
+        flow_collection_sort_option: crate::metadata::flows::FlowCollectionSortOption,
+    ) -> Self {
+        self.flow_collection_sort_option = flow_collection_sort_option;
+        self
+    }
+    /// Sets `FlowCondition`.
+    #[must_use]
+    pub fn with_flow_condition(
+        mut self,
+        flow_condition: crate::metadata::flows::FlowCondition,
+    ) -> Self {
+        self.flow_condition = flow_condition;
+        self
+    }
+    /// Sets `FlowCustomErrorMessage`.
+    #[must_use]
+    pub fn with_flow_custom_error_message(
+        mut self,
+        flow_custom_error_message: crate::metadata::flows::FlowCustomErrorMessage,
+    ) -> Self {
+        self.flow_custom_error_message = flow_custom_error_message;
+        self
+    }
+    /// Sets `FlowDataTypeMapping`.
+    #[must_use]
+    pub fn with_flow_data_type_mapping(
+        mut self,
+        flow_data_type_mapping: crate::metadata::flows::FlowDataTypeMapping,
+    ) -> Self {
+        self.flow_data_type_mapping = flow_data_type_mapping;
+        self
+    }
+    /// Sets `FlowExitEventInputParameter`.
+    #[must_use]
+    pub fn with_flow_exit_event_input_parameter(
+        mut self,
+        flow_exit_event_input_parameter: crate::metadata::flows::FlowExitEventInputParameter,
+    ) -> Self {
+        self.flow_exit_event_input_parameter = flow_exit_event_input_parameter;
+        self
+    }
+    /// Sets `FlowExitEventOutputParameter`.
+    #[must_use]
+    pub fn with_flow_exit_event_output_parameter(
+        mut self,
+        flow_exit_event_output_parameter: crate::metadata::flows::FlowExitEventOutputParameter,
+    ) -> Self {
+        self.flow_exit_event_output_parameter = flow_exit_event_output_parameter;
+        self
+    }
+    /// Sets `FlowExpEngmtSignal`.
+    #[must_use]
+    pub fn with_flow_exp_engmt_signal(
+        mut self,
+        flow_exp_engmt_signal: crate::metadata::flows::FlowExpEngmtSignal,
+    ) -> Self {
+        self.flow_exp_engmt_signal = flow_exp_engmt_signal;
+        self
+    }
+    /// Sets `FlowInputFieldAssignment`.
+    #[must_use]
+    pub fn with_flow_input_field_assignment(
+        mut self,
+        flow_input_field_assignment: crate::metadata::flows::FlowInputFieldAssignment,
+    ) -> Self {
+        self.flow_input_field_assignment = flow_input_field_assignment;
+        self
+    }
+    /// Sets `FlowObjectTrigger`.
+    #[must_use]
+    pub fn with_flow_object_trigger(
+        mut self,
+        flow_object_trigger: crate::metadata::flows::FlowObjectTrigger,
+    ) -> Self {
+        self.flow_object_trigger = flow_object_trigger;
+        self
+    }
+    /// Sets `FlowOutputFieldAssignment`.
+    #[must_use]
+    pub fn with_flow_output_field_assignment(
+        mut self,
+        flow_output_field_assignment: crate::metadata::flows::FlowOutputFieldAssignment,
+    ) -> Self {
+        self.flow_output_field_assignment = flow_output_field_assignment;
+        self
+    }
+    /// Sets `FlowRecordFilter`.
+    #[must_use]
+    pub fn with_flow_record_filter(
+        mut self,
+        flow_record_filter: crate::metadata::flows::FlowRecordFilter,
+    ) -> Self {
+        self.flow_record_filter = flow_record_filter;
+        self
+    }
+    /// Sets `FlowRelatedRecordLookup`.
+    #[must_use]
+    pub fn with_flow_related_record_lookup(
+        mut self,
+        flow_related_record_lookup: crate::metadata::flows::FlowRelatedRecordLookup,
+    ) -> Self {
+        self.flow_related_record_lookup = flow_related_record_lookup;
+        self
+    }
+    /// Sets `FlowScreenActionInputParameter`.
+    #[must_use]
+    pub fn with_flow_screen_action_input_parameter(
+        mut self,
+        flow_screen_action_input_parameter: crate::metadata::flows::FlowScreenActionInputParameter,
+    ) -> Self {
+        self.flow_screen_action_input_parameter = flow_screen_action_input_parameter;
+        self
+    }
+    /// Sets `FlowScreenFieldInputParameter`.
+    #[must_use]
+    pub fn with_flow_screen_field_input_parameter(
+        mut self,
+        flow_screen_field_input_parameter: crate::metadata::flows::FlowScreenFieldInputParameter,
+    ) -> Self {
+        self.flow_screen_field_input_parameter = flow_screen_field_input_parameter;
+        self
+    }
+    /// Sets `FlowScreenFieldOutputParameter`.
+    #[must_use]
+    pub fn with_flow_screen_field_output_parameter(
+        mut self,
+        flow_screen_field_output_parameter: crate::metadata::flows::FlowScreenFieldOutputParameter,
+    ) -> Self {
+        self.flow_screen_field_output_parameter = flow_screen_field_output_parameter;
+        self
+    }
+    /// Sets `FlowScreenRule`.
+    #[must_use]
+    pub fn with_flow_screen_rule(
+        mut self,
+        flow_screen_rule: crate::metadata::flows::FlowScreenRule,
+    ) -> Self {
+        self.flow_screen_rule = flow_screen_rule;
+        self
+    }
+    /// Sets `FlowScreenRuleAction`.
+    #[must_use]
+    pub fn with_flow_screen_rule_action(
+        mut self,
+        flow_screen_rule_action: crate::metadata::flows::FlowScreenRuleAction,
+    ) -> Self {
+        self.flow_screen_rule_action = flow_screen_rule_action;
+        self
+    }
+    /// Sets `FlowScreenStyleSetting`.
+    #[must_use]
+    pub fn with_flow_screen_style_setting(
+        mut self,
+        flow_screen_style_setting: crate::metadata::flows::FlowScreenStyleSetting,
+    ) -> Self {
+        self.flow_screen_style_setting = flow_screen_style_setting;
+        self
+    }
+    /// Sets `FlowScreenTrigger`.
+    #[must_use]
+    pub fn with_flow_screen_trigger(
+        mut self,
+        flow_screen_trigger: crate::metadata::flows::FlowScreenTrigger,
+    ) -> Self {
+        self.flow_screen_trigger = flow_screen_trigger;
+        self
+    }
+    /// Sets `FlowScreenTriggerHandler`.
+    #[must_use]
+    pub fn with_flow_screen_trigger_handler(
+        mut self,
+        flow_screen_trigger_handler: crate::metadata::flows::FlowScreenTriggerHandler,
+    ) -> Self {
+        self.flow_screen_trigger_handler = flow_screen_trigger_handler;
+        self
+    }
+    /// Sets `FlowStageStepAssignee`.
+    #[must_use]
+    pub fn with_flow_stage_step_assignee(
+        mut self,
+        flow_stage_step_assignee: crate::metadata::flows::FlowStageStepAssignee,
+    ) -> Self {
+        self.flow_stage_step_assignee = flow_stage_step_assignee;
+        self
+    }
+    /// Sets `FlowStageStepAutoApprovalActionInputParameter`.
+    #[must_use]
+    pub fn with_flow_stage_step_auto_approval_action_input_parameter(
+        mut self,
+        flow_stage_step_auto_approval_action_input_parameter: crate::metadata::flows::FlowStageStepAutoApprovalActionInputParameter,
+    ) -> Self {
+        self.flow_stage_step_auto_approval_action_input_parameter =
+            flow_stage_step_auto_approval_action_input_parameter;
+        self
+    }
+    /// Sets `FlowStageStepAutoApprovalActionOutputParameter`.
+    #[must_use]
+    pub fn with_flow_stage_step_auto_approval_action_output_parameter(
+        mut self,
+        flow_stage_step_auto_approval_action_output_parameter: crate::metadata::flows::FlowStageStepAutoApprovalActionOutputParameter,
+    ) -> Self {
+        self.flow_stage_step_auto_approval_action_output_parameter =
+            flow_stage_step_auto_approval_action_output_parameter;
+        self
+    }
+    /// Sets `FlowStageStepEntryActionInputParameter`.
+    #[must_use]
+    pub fn with_flow_stage_step_entry_action_input_parameter(
+        mut self,
+        flow_stage_step_entry_action_input_parameter: crate::metadata::flows::FlowStageStepEntryActionInputParameter,
+    ) -> Self {
+        self.flow_stage_step_entry_action_input_parameter =
+            flow_stage_step_entry_action_input_parameter;
+        self
+    }
+    /// Sets `FlowStageStepEntryActionOutputParameter`.
+    #[must_use]
+    pub fn with_flow_stage_step_entry_action_output_parameter(
+        mut self,
+        flow_stage_step_entry_action_output_parameter: crate::metadata::flows::FlowStageStepEntryActionOutputParameter,
+    ) -> Self {
+        self.flow_stage_step_entry_action_output_parameter =
+            flow_stage_step_entry_action_output_parameter;
+        self
+    }
+    /// Sets `FlowStageStepExitActionInputParameter`.
+    #[must_use]
+    pub fn with_flow_stage_step_exit_action_input_parameter(
+        mut self,
+        flow_stage_step_exit_action_input_parameter: crate::metadata::flows::FlowStageStepExitActionInputParameter,
+    ) -> Self {
+        self.flow_stage_step_exit_action_input_parameter =
+            flow_stage_step_exit_action_input_parameter;
+        self
+    }
+    /// Sets `FlowStageStepExitActionOutputParameter`.
+    #[must_use]
+    pub fn with_flow_stage_step_exit_action_output_parameter(
+        mut self,
+        flow_stage_step_exit_action_output_parameter: crate::metadata::flows::FlowStageStepExitActionOutputParameter,
+    ) -> Self {
+        self.flow_stage_step_exit_action_output_parameter =
+            flow_stage_step_exit_action_output_parameter;
+        self
+    }
+    /// Sets `FlowStageStepInputParameter`.
+    #[must_use]
+    pub fn with_flow_stage_step_input_parameter(
+        mut self,
+        flow_stage_step_input_parameter: crate::metadata::flows::FlowStageStepInputParameter,
+    ) -> Self {
+        self.flow_stage_step_input_parameter = flow_stage_step_input_parameter;
+        self
+    }
+    /// Sets `FlowStageStepOutputConfigParam`.
+    #[must_use]
+    pub fn with_flow_stage_step_output_config_param(
+        mut self,
+        flow_stage_step_output_config_param: crate::metadata::flows::FlowStageStepOutputConfigParam,
+    ) -> Self {
+        self.flow_stage_step_output_config_param = flow_stage_step_output_config_param;
+        self
+    }
+    /// Sets `FlowStageStepOutputParameter`.
+    #[must_use]
+    pub fn with_flow_stage_step_output_parameter(
+        mut self,
+        flow_stage_step_output_parameter: crate::metadata::flows::FlowStageStepOutputParameter,
+    ) -> Self {
+        self.flow_stage_step_output_parameter = flow_stage_step_output_parameter;
+        self
+    }
+    /// Sets `FlowStartInputParameter`.
+    #[must_use]
+    pub fn with_flow_start_input_parameter(
+        mut self,
+        flow_start_input_parameter: crate::metadata::flows::FlowStartInputParameter,
+    ) -> Self {
+        self.flow_start_input_parameter = flow_start_input_parameter;
+        self
+    }
+    /// Sets `FlowSubflowInputAssignment`.
+    #[must_use]
+    pub fn with_flow_subflow_input_assignment(
+        mut self,
+        flow_subflow_input_assignment: crate::metadata::flows::FlowSubflowInputAssignment,
+    ) -> Self {
+        self.flow_subflow_input_assignment = flow_subflow_input_assignment;
+        self
+    }
+    /// Sets `FlowSubflowOutputAssignment`.
+    #[must_use]
+    pub fn with_flow_subflow_output_assignment(
+        mut self,
+        flow_subflow_output_assignment: crate::metadata::flows::FlowSubflowOutputAssignment,
+    ) -> Self {
+        self.flow_subflow_output_assignment = flow_subflow_output_assignment;
+        self
+    }
+    /// Sets `FlowVisibilityRule`.
+    #[must_use]
+    pub fn with_flow_visibility_rule(
+        mut self,
+        flow_visibility_rule: crate::metadata::flows::FlowVisibilityRule,
+    ) -> Self {
+        self.flow_visibility_rule = flow_visibility_rule;
+        self
+    }
+    /// Sets `FlowWaitEventInputParameter`.
+    #[must_use]
+    pub fn with_flow_wait_event_input_parameter(
+        mut self,
+        flow_wait_event_input_parameter: crate::metadata::flows::FlowWaitEventInputParameter,
+    ) -> Self {
+        self.flow_wait_event_input_parameter = flow_wait_event_input_parameter;
+        self
+    }
+    /// Sets `FlowWaitEventOutputParameter`.
+    #[must_use]
+    pub fn with_flow_wait_event_output_parameter(
+        mut self,
+        flow_wait_event_output_parameter: crate::metadata::flows::FlowWaitEventOutputParameter,
+    ) -> Self {
+        self.flow_wait_event_output_parameter = flow_wait_event_output_parameter;
+        self
+    }
+    /// Sets `FlowCapability`.
+    #[must_use]
+    pub fn with_flow_capability(
+        mut self,
+        flow_capability: crate::metadata::flows::FlowCapability,
+    ) -> Self {
+        self.flow_capability = flow_capability;
+        self
+    }
+    /// Sets `FlowCapabilityInput`.
+    #[must_use]
+    pub fn with_flow_capability_input(
+        mut self,
+        flow_capability_input: crate::metadata::flows::FlowCapabilityInput,
+    ) -> Self {
+        self.flow_capability_input = flow_capability_input;
+        self
+    }
+    /// Sets `FlowChoice`.
+    #[must_use]
+    pub fn with_flow_choice(mut self, flow_choice: crate::metadata::flows::FlowChoice) -> Self {
+        self.flow_choice = flow_choice;
+        self
+    }
+    /// Sets `FlowIcon`.
+    #[must_use]
+    pub fn with_flow_icon(mut self, flow_icon: crate::metadata::flows::FlowIcon) -> Self {
+        self.flow_icon = flow_icon;
+        self
+    }
+    /// Sets `FlowCollectionFilterCriteria`.
+    #[must_use]
+    pub fn with_flow_collection_filter_criteria(
+        mut self,
+        flow_collection_filter_criteria: crate::metadata::flows::FlowCollectionFilterCriteria,
+    ) -> Self {
+        self.flow_collection_filter_criteria = flow_collection_filter_criteria;
+        self
+    }
+    /// Sets `FlowConstant`.
+    #[must_use]
+    pub fn with_flow_constant(
+        mut self,
+        flow_constant: crate::metadata::flows::FlowConstant,
+    ) -> Self {
+        self.flow_constant = flow_constant;
+        self
+    }
+    /// Sets `FlowDataLookup`.
+    #[must_use]
+    pub fn with_flow_data_lookup(
+        mut self,
+        flow_data_lookup: crate::metadata::flows::FlowDataLookup,
+    ) -> Self {
+        self.flow_data_lookup = flow_data_lookup;
+        self
+    }
+    /// Sets `FlowDynamicChoiceSet`.
+    #[must_use]
+    pub fn with_flow_dynamic_choice_set(
+        mut self,
+        flow_dynamic_choice_set: crate::metadata::flows::FlowDynamicChoiceSet,
+    ) -> Self {
+        self.flow_dynamic_choice_set = flow_dynamic_choice_set;
+        self
+    }
+    /// Sets `FlowExitRule`.
+    #[must_use]
+    pub fn with_flow_exit_rule(
+        mut self,
+        flow_exit_rule: crate::metadata::flows::FlowExitRule,
+    ) -> Self {
+        self.flow_exit_rule = flow_exit_rule;
+        self
+    }
+    /// Sets `FlowExperimentPath`.
+    #[must_use]
+    pub fn with_flow_experiment_path(
+        mut self,
+        flow_experiment_path: crate::metadata::flows::FlowExperimentPath,
+    ) -> Self {
+        self.flow_experiment_path = flow_experiment_path;
+        self
+    }
+    /// Sets `FlowFormula`.
+    #[must_use]
+    pub fn with_flow_formula(mut self, flow_formula: crate::metadata::flows::FlowFormula) -> Self {
+        self.flow_formula = flow_formula;
+        self
+    }
+    /// Sets `FlowRule`.
+    #[must_use]
+    pub fn with_flow_rule(mut self, flow_rule: crate::metadata::flows::FlowRule) -> Self {
+        self.flow_rule = flow_rule;
+        self
+    }
+    /// Sets `FlowScheduledPath`.
+    #[must_use]
+    pub fn with_flow_scheduled_path(
+        mut self,
+        flow_scheduled_path: crate::metadata::flows::FlowScheduledPath,
+    ) -> Self {
+        self.flow_scheduled_path = flow_scheduled_path;
+        self
+    }
+    /// Sets `FlowScreenAction`.
+    #[must_use]
+    pub fn with_flow_screen_action(
+        mut self,
+        flow_screen_action: crate::metadata::flows::FlowScreenAction,
+    ) -> Self {
+        self.flow_screen_action = flow_screen_action;
+        self
+    }
+    /// Sets `FlowScreenField`.
+    #[must_use]
+    pub fn with_flow_screen_field(
+        mut self,
+        flow_screen_field: crate::metadata::flows::FlowScreenField,
+    ) -> Self {
+        self.flow_screen_field = flow_screen_field;
+        self
+    }
+    /// Sets `FlowScreenFieldStyleProperties`.
+    #[must_use]
+    pub fn with_flow_screen_field_style_properties(
+        mut self,
+        flow_screen_field_style_properties: crate::metadata::flows::FlowScreenFieldStyleProperties,
+    ) -> Self {
+        self.flow_screen_field_style_properties = flow_screen_field_style_properties;
+        self
+    }
+    /// Sets `FlowStage`.
+    #[must_use]
+    pub fn with_flow_stage(mut self, flow_stage: crate::metadata::flows::FlowStage) -> Self {
+        self.flow_stage = flow_stage;
+        self
+    }
+    /// Sets `FlowStageStep`.
+    #[must_use]
+    pub fn with_flow_stage_step(
+        mut self,
+        flow_stage_step: crate::metadata::flows::FlowStageStep,
+    ) -> Self {
+        self.flow_stage_step = flow_stage_step;
+        self
+    }
+    /// Sets `FlowTextTemplate`.
+    #[must_use]
+    pub fn with_flow_text_template(
+        mut self,
+        flow_text_template: crate::metadata::flows::FlowTextTemplate,
+    ) -> Self {
+        self.flow_text_template = flow_text_template;
+        self
+    }
+    /// Sets `FlowVariable`.
+    #[must_use]
+    pub fn with_flow_variable(
+        mut self,
+        flow_variable: crate::metadata::flows::FlowVariable,
+    ) -> Self {
+        self.flow_variable = flow_variable;
+        self
+    }
+    /// Sets `FlowWaitEvent`.
+    #[must_use]
+    pub fn with_flow_wait_event(
+        mut self,
+        flow_wait_event: crate::metadata::flows::FlowWaitEvent,
+    ) -> Self {
+        self.flow_wait_event = flow_wait_event;
+        self
+    }
+    /// Sets `FlowApexPluginCall`.
+    #[must_use]
+    pub fn with_flow_apex_plugin_call(
+        mut self,
+        flow_apex_plugin_call: crate::metadata::flows::FlowApexPluginCall,
+    ) -> Self {
+        self.flow_apex_plugin_call = flow_apex_plugin_call;
+        self
+    }
+    /// Sets `FlowAssignment`.
+    #[must_use]
+    pub fn with_flow_assignment(
+        mut self,
+        flow_assignment: crate::metadata::flows::FlowAssignment,
+    ) -> Self {
+        self.flow_assignment = flow_assignment;
+        self
+    }
+    /// Sets `FlowCollectionProcessor`.
+    #[must_use]
+    pub fn with_flow_collection_processor(
+        mut self,
+        flow_collection_processor: crate::metadata::flows::FlowCollectionProcessor,
+    ) -> Self {
+        self.flow_collection_processor = flow_collection_processor;
+        self
+    }
+    /// Sets `FlowCustomError`.
+    #[must_use]
+    pub fn with_flow_custom_error(
+        mut self,
+        flow_custom_error: crate::metadata::flows::FlowCustomError,
+    ) -> Self {
+        self.flow_custom_error = flow_custom_error;
+        self
+    }
+    /// Sets `FlowDecision`.
+    #[must_use]
+    pub fn with_flow_decision(
+        mut self,
+        flow_decision: crate::metadata::flows::FlowDecision,
+    ) -> Self {
+        self.flow_decision = flow_decision;
+        self
+    }
+    /// Sets `FlowEnd`.
+    #[must_use]
+    pub fn with_flow_end(mut self, flow_end: crate::metadata::flows::FlowEnd) -> Self {
+        self.flow_end = flow_end;
+        self
+    }
+    /// Sets `FlowExperiment`.
+    #[must_use]
+    pub fn with_flow_experiment(
+        mut self,
+        flow_experiment: crate::metadata::flows::FlowExperiment,
+    ) -> Self {
+        self.flow_experiment = flow_experiment;
+        self
+    }
+    /// Sets `FlowLoop`.
+    #[must_use]
+    pub fn with_flow_loop(mut self, flow_loop: crate::metadata::flows::FlowLoop) -> Self {
+        self.flow_loop = flow_loop;
+        self
+    }
+    /// Sets `FlowNodeGroup`.
+    #[must_use]
+    pub fn with_flow_node_group(
+        mut self,
+        flow_node_group: crate::metadata::flows::FlowNodeGroup,
+    ) -> Self {
+        self.flow_node_group = flow_node_group;
+        self
+    }
+    /// Sets `FlowOrchestratedStage`.
+    #[must_use]
+    pub fn with_flow_orchestrated_stage(
+        mut self,
+        flow_orchestrated_stage: crate::metadata::flows::FlowOrchestratedStage,
+    ) -> Self {
+        self.flow_orchestrated_stage = flow_orchestrated_stage;
+        self
+    }
+    /// Sets `FlowRecordCreate`.
+    #[must_use]
+    pub fn with_flow_record_create(
+        mut self,
+        flow_record_create: crate::metadata::flows::FlowRecordCreate,
+    ) -> Self {
+        self.flow_record_create = flow_record_create;
+        self
+    }
+    /// Sets `FlowRecordDelete`.
+    #[must_use]
+    pub fn with_flow_record_delete(
+        mut self,
+        flow_record_delete: crate::metadata::flows::FlowRecordDelete,
+    ) -> Self {
+        self.flow_record_delete = flow_record_delete;
+        self
+    }
+    /// Sets `FlowRecordLookup`.
+    #[must_use]
+    pub fn with_flow_record_lookup(
+        mut self,
+        flow_record_lookup: crate::metadata::flows::FlowRecordLookup,
+    ) -> Self {
+        self.flow_record_lookup = flow_record_lookup;
+        self
+    }
+    /// Sets `FlowRecordRollback`.
+    #[must_use]
+    pub fn with_flow_record_rollback(
+        mut self,
+        flow_record_rollback: crate::metadata::flows::FlowRecordRollback,
+    ) -> Self {
+        self.flow_record_rollback = flow_record_rollback;
+        self
+    }
+    /// Sets `FlowRecordUpdate`.
+    #[must_use]
+    pub fn with_flow_record_update(
+        mut self,
+        flow_record_update: crate::metadata::flows::FlowRecordUpdate,
+    ) -> Self {
+        self.flow_record_update = flow_record_update;
+        self
+    }
+    /// Sets `FlowScreen`.
+    #[must_use]
+    pub fn with_flow_screen(mut self, flow_screen: crate::metadata::flows::FlowScreen) -> Self {
+        self.flow_screen = flow_screen;
+        self
+    }
+    /// Sets `FlowStart`.
+    #[must_use]
+    pub fn with_flow_start(mut self, flow_start: crate::metadata::flows::FlowStart) -> Self {
+        self.flow_start = flow_start;
+        self
+    }
+    /// Sets `FlowSchedule`.
+    #[must_use]
+    pub fn with_flow_schedule(
+        mut self,
+        flow_schedule: crate::metadata::flows::FlowSchedule,
+    ) -> Self {
+        self.flow_schedule = flow_schedule;
+        self
+    }
+    /// Sets `FlowStep`.
+    #[must_use]
+    pub fn with_flow_step(mut self, flow_step: crate::metadata::flows::FlowStep) -> Self {
+        self.flow_step = flow_step;
+        self
+    }
+    /// Sets `FlowSubflow`.
+    #[must_use]
+    pub fn with_flow_subflow(mut self, flow_subflow: crate::metadata::flows::FlowSubflow) -> Self {
+        self.flow_subflow = flow_subflow;
+        self
+    }
+    /// Sets `FlowSendToFlow`.
+    #[must_use]
+    pub fn with_flow_send_to_flow(
+        mut self,
+        flow_send_to_flow: crate::metadata::flows::FlowSendToFlow,
+    ) -> Self {
+        self.flow_send_to_flow = flow_send_to_flow;
+        self
+    }
+    /// Sets `FlowTransform`.
+    #[must_use]
+    pub fn with_flow_transform(
+        mut self,
+        flow_transform: crate::metadata::flows::FlowTransform,
+    ) -> Self {
+        self.flow_transform = flow_transform;
+        self
+    }
+    /// Sets `FlowWait`.
+    #[must_use]
+    pub fn with_flow_wait(mut self, flow_wait: crate::metadata::flows::FlowWait) -> Self {
+        self.flow_wait = flow_wait;
+        self
+    }
+    /// Sets `FlowCustomProperty`.
+    #[must_use]
+    pub fn with_flow_custom_property(
+        mut self,
+        flow_custom_property: crate::metadata::flows::FlowCustomProperty,
+    ) -> Self {
+        self.flow_custom_property = flow_custom_property;
+        self
+    }
+    /// Sets `FlowCategory`.
+    #[must_use]
+    pub fn with_flow_category(
+        mut self,
+        flow_category: crate::metadata::flows::FlowCategory,
+    ) -> Self {
+        self.flow_category = flow_category;
+        self
+    }
+    /// Sets `FlowCategoryItems`.
+    #[must_use]
+    pub fn with_flow_category_items(
+        mut self,
+        flow_category_items: crate::metadata::flows::FlowCategoryItems,
+    ) -> Self {
+        self.flow_category_items = flow_category_items;
+        self
+    }
+    /// Sets `FlowDefinition`.
+    #[must_use]
+    pub fn with_flow_definition(
+        mut self,
+        flow_definition: crate::metadata::flows::FlowDefinition,
+    ) -> Self {
+        self.flow_definition = flow_definition;
+        self
+    }
+    /// Sets `FlowSettings`.
+    #[must_use]
+    pub fn with_flow_settings(
+        mut self,
+        flow_settings: crate::settings::org_settings::FlowSettings,
+    ) -> Self {
+        self.flow_settings = flow_settings;
+        self
+    }
+    /// Sets `FlowTest`.
+    #[must_use]
+    pub fn with_flow_test(mut self, flow_test: crate::metadata::flows::FlowTest) -> Self {
+        self.flow_test = flow_test;
+        self
+    }
+    /// Sets `FlowTestDataSource`.
+    #[must_use]
+    pub fn with_flow_test_data_source(
+        mut self,
+        flow_test_data_source: crate::metadata::flows::FlowTestDataSource,
+    ) -> Self {
+        self.flow_test_data_source = flow_test_data_source;
+        self
+    }
+    /// Sets `FlowTestFlowVersion`.
+    #[must_use]
+    pub fn with_flow_test_flow_version(
+        mut self,
+        flow_test_flow_version: crate::metadata::flows::FlowTestFlowVersion,
+    ) -> Self {
+        self.flow_test_flow_version = flow_test_flow_version;
+        self
+    }
+    /// Sets `FlowTestIsolObjExtlKey`.
+    #[must_use]
+    pub fn with_flow_test_isol_obj_extl_key(
+        mut self,
+        flow_test_isol_obj_extl_key: crate::metadata::flows::FlowTestIsolObjExtlKey,
+    ) -> Self {
+        self.flow_test_isol_obj_extl_key = flow_test_isol_obj_extl_key;
+        self
+    }
+    /// Sets `FlowTestExtKeyField`.
+    #[must_use]
+    pub fn with_flow_test_ext_key_field(
+        mut self,
+        flow_test_ext_key_field: crate::metadata::flows::FlowTestExtKeyField,
+    ) -> Self {
+        self.flow_test_ext_key_field = flow_test_ext_key_field;
+        self
+    }
+    /// Sets `FlowTestPoint`.
+    #[must_use]
+    pub fn with_flow_test_point(
+        mut self,
+        flow_test_point: crate::metadata::flows::FlowTestPoint,
+    ) -> Self {
+        self.flow_test_point = flow_test_point;
+        self
+    }
+    /// Sets `FlowTestAssertion`.
+    #[must_use]
+    pub fn with_flow_test_assertion(
+        mut self,
+        flow_test_assertion: crate::metadata::flows::FlowTestAssertion,
+    ) -> Self {
+        self.flow_test_assertion = flow_test_assertion;
+        self
+    }
+    /// Sets `FlowTestCondition`.
+    #[must_use]
+    pub fn with_flow_test_condition(
+        mut self,
+        flow_test_condition: crate::metadata::flows::FlowTestCondition,
+    ) -> Self {
+        self.flow_test_condition = flow_test_condition;
+        self
+    }
+    /// Sets `FlowTestReferenceOrValue`.
+    #[must_use]
+    pub fn with_flow_test_reference_or_value(
+        mut self,
+        flow_test_reference_or_value: crate::metadata::flows::FlowTestReferenceOrValue,
+    ) -> Self {
+        self.flow_test_reference_or_value = flow_test_reference_or_value;
+        self
+    }
+    /// Sets `FlowTestParameter`.
+    #[must_use]
+    pub fn with_flow_test_parameter(
+        mut self,
+        flow_test_parameter: crate::metadata::flows::FlowTestParameter,
+    ) -> Self {
+        self.flow_test_parameter = flow_test_parameter;
+        self
+    }
+    /// Sets `FlowValueMap`.
+    #[must_use]
+    pub fn with_flow_value_map(
+        mut self,
+        flow_value_map: crate::metadata::flows::FlowValueMap,
+    ) -> Self {
+        self.flow_value_map = flow_value_map;
+        self
+    }
+    /// Sets `FlowValueMapEntry`.
+    #[must_use]
+    pub fn with_flow_value_map_entry(
+        mut self,
+        flow_value_map_entry: crate::metadata::flows::FlowValueMapEntry,
+    ) -> Self {
+        self.flow_value_map_entry = flow_value_map_entry;
+        self
+    }
+    /// Sets `Folder`.
+    #[must_use]
+    pub fn with_folder(mut self, folder: crate::metadata::folders::Folder) -> Self {
+        self.folder = folder;
+        self
+    }
+    /// Sets `FolderShare`.
+    #[must_use]
+    pub fn with_folder_share(mut self, folder_share: crate::common::FolderShare) -> Self {
+        self.folder_share = folder_share;
+        self
+    }
+    /// Sets `DashboardFolder`.
+    #[must_use]
+    pub fn with_dashboard_folder(
+        mut self,
+        dashboard_folder: crate::metadata::reports::DashboardFolder,
+    ) -> Self {
+        self.dashboard_folder = dashboard_folder;
+        self
+    }
+    /// Sets `DocumentFolder`.
+    #[must_use]
+    pub fn with_document_folder(
+        mut self,
+        document_folder: crate::metadata::documents::DocumentFolder,
+    ) -> Self {
+        self.document_folder = document_folder;
+        self
+    }
+    /// Sets `EmailFolder`.
+    #[must_use]
+    pub fn with_email_folder(mut self, email_folder: crate::metadata::email::EmailFolder) -> Self {
+        self.email_folder = email_folder;
+        self
+    }
+    /// Sets `EmailTemplateFolder`.
+    #[must_use]
+    pub fn with_email_template_folder(
+        mut self,
+        email_template_folder: crate::metadata::email::EmailTemplateFolder,
+    ) -> Self {
+        self.email_template_folder = email_template_folder;
+        self
+    }
+    /// Sets `ReportFolder`.
+    #[must_use]
+    pub fn with_report_folder(
+        mut self,
+        report_folder: crate::metadata::reports::ReportFolder,
+    ) -> Self {
+        self.report_folder = report_folder;
+        self
+    }
+    /// Sets `ForecastingFilter`.
+    #[must_use]
+    pub fn with_forecasting_filter(
+        mut self,
+        forecasting_filter: crate::metadata::forecasting::ForecastingFilter,
+    ) -> Self {
+        self.forecasting_filter = forecasting_filter;
+        self
+    }
+    /// Sets `ForecastingFilterCondition`.
+    #[must_use]
+    pub fn with_forecasting_filter_condition(
+        mut self,
+        forecasting_filter_condition: crate::metadata::forecasting::ForecastingFilterCondition,
+    ) -> Self {
+        self.forecasting_filter_condition = forecasting_filter_condition;
+        self
+    }
+    /// Sets `ForecastingGroup`.
+    #[must_use]
+    pub fn with_forecasting_group(
+        mut self,
+        forecasting_group: crate::metadata::forecasting::ForecastingGroup,
+    ) -> Self {
+        self.forecasting_group = forecasting_group;
+        self
+    }
+    /// Sets `ForecastingGroupItem`.
+    #[must_use]
+    pub fn with_forecasting_group_item(
+        mut self,
+        forecasting_group_item: crate::metadata::forecasting::ForecastingGroupItem,
+    ) -> Self {
+        self.forecasting_group_item = forecasting_group_item;
+        self
+    }
+    /// Sets `ForecastingObjectListSettings`.
+    #[must_use]
+    pub fn with_forecasting_object_list_settings(
+        mut self,
+        forecasting_object_list_settings: crate::settings::org_settings::ForecastingObjectListSettings,
+    ) -> Self {
+        self.forecasting_object_list_settings = forecasting_object_list_settings;
+        self
+    }
+    /// Sets `ForecastingTypeObjectListSettings`.
+    #[must_use]
+    pub fn with_forecasting_type_object_list_settings(
+        mut self,
+        forecasting_type_object_list_settings: crate::settings::org_settings::ForecastingTypeObjectListSettings,
+    ) -> Self {
+        self.forecasting_type_object_list_settings = forecasting_type_object_list_settings;
+        self
+    }
+    /// Sets `ForecastingObjectListLabelMapping`.
+    #[must_use]
+    pub fn with_forecasting_object_list_label_mapping(
+        mut self,
+        forecasting_object_list_label_mapping: crate::settings::org_settings::ForecastingObjectListLabelMapping,
+    ) -> Self {
+        self.forecasting_object_list_label_mapping = forecasting_object_list_label_mapping;
+        self
+    }
+    /// Sets `ForecastingObjectListSelectedSettings`.
+    #[must_use]
+    pub fn with_forecasting_object_list_selected_settings(
+        mut self,
+        forecasting_object_list_selected_settings: crate::settings::org_settings::ForecastingObjectListSelectedSettings,
+    ) -> Self {
+        self.forecasting_object_list_selected_settings = forecasting_object_list_selected_settings;
+        self
+    }
+    /// Sets `ForecastingObjectListUnselectedSettings`.
+    #[must_use]
+    pub fn with_forecasting_object_list_unselected_settings(
+        mut self,
+        forecasting_object_list_unselected_settings: crate::settings::org_settings::ForecastingObjectListUnselectedSettings,
+    ) -> Self {
+        self.forecasting_object_list_unselected_settings =
+            forecasting_object_list_unselected_settings;
+        self
+    }
+    /// Sets `ForecastingSettings`.
+    #[must_use]
+    pub fn with_forecasting_settings(
+        mut self,
+        forecasting_settings: crate::settings::org_settings::ForecastingSettings,
+    ) -> Self {
+        self.forecasting_settings = forecasting_settings;
+        self
+    }
+    /// Sets `ForecastingCategoryMapping`.
+    #[must_use]
+    pub fn with_forecasting_category_mapping(
+        mut self,
+        forecasting_category_mapping: crate::settings::org_settings::ForecastingCategoryMapping,
+    ) -> Self {
+        self.forecasting_category_mapping = forecasting_category_mapping;
+        self
+    }
+    /// Sets `WeightedSourceCategory`.
+    #[must_use]
+    pub fn with_weighted_source_category(
+        mut self,
+        weighted_source_category: crate::settings::org_settings::WeightedSourceCategory,
+    ) -> Self {
+        self.weighted_source_category = weighted_source_category;
+        self
+    }
+    /// Sets `ForecastingDisplayedFamilySettings`.
+    #[must_use]
+    pub fn with_forecasting_displayed_family_settings(
+        mut self,
+        forecasting_displayed_family_settings: crate::settings::org_settings::ForecastingDisplayedFamilySettings,
+    ) -> Self {
+        self.forecasting_displayed_family_settings = forecasting_displayed_family_settings;
+        self
+    }
+    /// Sets `ForecastingSubmissionSettings`.
+    #[must_use]
+    pub fn with_forecasting_submission_settings(
+        mut self,
+        forecasting_submission_settings: crate::settings::org_settings::ForecastingSubmissionSettings,
+    ) -> Self {
+        self.forecasting_submission_settings = forecasting_submission_settings;
+        self
+    }
+    /// Sets `ForecastingTypeSettings`.
+    #[must_use]
+    pub fn with_forecasting_type_settings(
+        mut self,
+        forecasting_type_settings: crate::settings::org_settings::ForecastingTypeSettings,
+    ) -> Self {
+        self.forecasting_type_settings = forecasting_type_settings;
+        self
+    }
+    /// Sets `OpportunityListFieldsLabelMapping`.
+    #[must_use]
+    pub fn with_opportunity_list_fields_label_mapping(
+        mut self,
+        opportunity_list_fields_label_mapping: crate::settings::org_settings::OpportunityListFieldsLabelMapping,
+    ) -> Self {
+        self.opportunity_list_fields_label_mapping = opportunity_list_fields_label_mapping;
+        self
+    }
+    /// Sets `OpportunityListFieldsSelectedSettings`.
+    #[must_use]
+    pub fn with_opportunity_list_fields_selected_settings(
+        mut self,
+        opportunity_list_fields_selected_settings: crate::settings::org_settings::OpportunityListFieldsSelectedSettings,
+    ) -> Self {
+        self.opportunity_list_fields_selected_settings = opportunity_list_fields_selected_settings;
+        self
+    }
+    /// Sets `OpportunityListFieldsUnselectedSettings`.
+    #[must_use]
+    pub fn with_opportunity_list_fields_unselected_settings(
+        mut self,
+        opportunity_list_fields_unselected_settings: crate::settings::org_settings::OpportunityListFieldsUnselectedSettings,
+    ) -> Self {
+        self.opportunity_list_fields_unselected_settings =
+            opportunity_list_fields_unselected_settings;
+        self
+    }
+    /// Sets `AdjustmentsSettings`.
+    #[must_use]
+    pub fn with_adjustments_settings(
+        mut self,
+        adjustments_settings: crate::settings::org_settings::AdjustmentsSettings,
+    ) -> Self {
+        self.adjustments_settings = adjustments_settings;
+        self
+    }
+    /// Sets `ForecastRangeSettings`.
+    #[must_use]
+    pub fn with_forecast_range_settings(
+        mut self,
+        forecast_range_settings: crate::settings::org_settings::ForecastRangeSettings,
+    ) -> Self {
+        self.forecast_range_settings = forecast_range_settings;
+        self
+    }
+    /// Sets `QuotasSettings`.
+    #[must_use]
+    pub fn with_quotas_settings(
+        mut self,
+        quotas_settings: crate::settings::org_settings::QuotasSettings,
+    ) -> Self {
+        self.quotas_settings = quotas_settings;
+        self
+    }
+    /// Sets `ForecastingSourceDefinition`.
+    #[must_use]
+    pub fn with_forecasting_source_definition(
+        mut self,
+        forecasting_source_definition: crate::metadata::forecasting::ForecastingSourceDefinition,
+    ) -> Self {
+        self.forecasting_source_definition = forecasting_source_definition;
+        self
+    }
+    /// Sets `ForecastingType`.
+    #[must_use]
+    pub fn with_forecasting_type(
+        mut self,
+        forecasting_type: crate::metadata::forecasting::ForecastingType,
+    ) -> Self {
+        self.forecasting_type = forecasting_type;
+        self
+    }
+    /// Sets `ForecastingTypeSource`.
+    #[must_use]
+    pub fn with_forecasting_type_source(
+        mut self,
+        forecasting_type_source: crate::metadata::forecasting::ForecastingTypeSource,
+    ) -> Self {
+        self.forecasting_type_source = forecasting_type_source;
+        self
+    }
+    /// Sets `FormulaSettings`.
+    #[must_use]
+    pub fn with_formula_settings(
+        mut self,
+        formula_settings: crate::settings::org_settings::FormulaSettings,
+    ) -> Self {
+        self.formula_settings = formula_settings;
+        self
+    }
+    /// Sets `FulfillmentStepType`.
+    #[must_use]
+    pub fn with_fulfillment_step_type(
+        mut self,
+        fulfillment_step_type: crate::metadata::stages::FulfillmentStepType,
+    ) -> Self {
+        self.fulfillment_step_type = fulfillment_step_type;
+        self
+    }
+    /// Sets `GRCIntelligenceUddSettings`.
+    #[must_use]
+    pub fn with_grc_intelligence_udd_settings(
+        mut self,
+        grc_intelligence_udd_settings: crate::settings::org_settings::GRCIntelligenceUddSettings,
+    ) -> Self {
+        self.grc_intelligence_udd_settings = grc_intelligence_udd_settings;
+        self
+    }
+    /// Sets `GatewayProviderPaymentMethodType`.
+    #[must_use]
+    pub fn with_gateway_provider_payment_method_type(
+        mut self,
+        gateway_provider_payment_method_type: crate::metadata::commerce::GatewayProviderPaymentMethodType,
+    ) -> Self {
+        self.gateway_provider_payment_method_type = gateway_provider_payment_method_type;
+        self
+    }
+    /// Sets `GenAiFunction`.
+    #[must_use]
+    pub fn with_gen_ai_function(
+        mut self,
+        gen_ai_function: crate::metadata::ai::GenAiFunction,
+    ) -> Self {
+        self.gen_ai_function = gen_ai_function;
+        self
+    }
+    /// Sets `GenAiPlannerAttr`.
+    #[must_use]
+    pub fn with_gen_ai_planner_attr(
+        mut self,
+        gen_ai_planner_attr: crate::metadata::ai::GenAiPlannerAttr,
+    ) -> Self {
+        self.gen_ai_planner_attr = gen_ai_planner_attr;
+        self
+    }
+    /// Sets `GenAiPlugin`.
+    #[must_use]
+    pub fn with_gen_ai_plugin(mut self, gen_ai_plugin: crate::metadata::ai::GenAiPlugin) -> Self {
+        self.gen_ai_plugin = gen_ai_plugin;
+        self
+    }
+    /// Sets `GenComputingSummaryDef`.
+    #[must_use]
+    pub fn with_gen_computing_summary_def(
+        mut self,
+        gen_computing_summary_def: crate::metadata::unifiedsummary::GenComputingSummaryDef,
+    ) -> Self {
+        self.gen_computing_summary_def = gen_computing_summary_def;
+        self
+    }
+    /// Sets `GenOpAgentConfig`.
+    #[must_use]
+    pub fn with_gen_op_agent_config(
+        mut self,
+        gen_op_agent_config: crate::metadata::serviceplanner::GenOpAgentConfig,
+    ) -> Self {
+        self.gen_op_agent_config = gen_op_agent_config;
+        self
+    }
+    /// Sets `GeneralConfigSettings`.
+    #[must_use]
+    pub fn with_general_config_settings(
+        mut self,
+        general_config_settings: crate::metadata::fslmpsettingsdeployment::GeneralConfigSettings,
+    ) -> Self {
+        self.general_config_settings = general_config_settings;
+        self
+    }
+    /// Sets `GeneralConfig`.
+    #[must_use]
+    pub fn with_general_config(
+        mut self,
+        general_config: crate::metadata::fslmpsettingsdeployment::GeneralConfig,
+    ) -> Self {
+        self.general_config = general_config;
+        self
+    }
+    /// Sets `GenerativeCampaignsSettings`.
+    #[must_use]
+    pub fn with_generative_campaigns_settings(
+        mut self,
+        generative_campaigns_settings: crate::settings::org_settings::GenerativeCampaignsSettings,
+    ) -> Self {
+        self.generative_campaigns_settings = generative_campaigns_settings;
+        self
+    }
+    /// Sets `GeocodeSettings`.
+    #[must_use]
+    pub fn with_geocode_settings(
+        mut self,
+        geocode_settings: crate::metadata::fslmpsettingsdeployment::GeocodeSettings,
+    ) -> Self {
+        self.geocode_settings = geocode_settings;
+        self
+    }
+    /// Sets `GlobalValueSet`.
+    #[must_use]
+    pub fn with_global_value_set(
+        mut self,
+        global_value_set: crate::metadata::objects::GlobalValueSet,
+    ) -> Self {
+        self.global_value_set = global_value_set;
+        self
+    }
+    /// Sets `GlobalValueSetTranslation`.
+    #[must_use]
+    pub fn with_global_value_set_translation(
+        mut self,
+        global_value_set_translation: crate::metadata::objects::GlobalValueSetTranslation,
+    ) -> Self {
+        self.global_value_set_translation = global_value_set_translation;
+        self
+    }
+    /// Sets `ValueTranslation`.
+    #[must_use]
+    pub fn with_value_translation(
+        mut self,
+        value_translation: crate::metadata::objects::ValueTranslation,
+    ) -> Self {
+        self.value_translation = value_translation;
+        self
+    }
+    /// Sets `GoogleAppsSettings`.
+    #[must_use]
+    pub fn with_google_apps_settings(
+        mut self,
+        google_apps_settings: crate::settings::org_settings::GoogleAppsSettings,
+    ) -> Self {
+        self.google_apps_settings = google_apps_settings;
+        self
+    }
+    /// Sets `Group`.
+    #[must_use]
+    pub fn with_group(mut self, group: crate::metadata::folders::Group) -> Self {
+        self.group = group;
+        self
+    }
+    /// Sets `HealthInsDataSyncDefn`.
+    #[must_use]
+    pub fn with_health_ins_data_sync_defn(
+        mut self,
+        health_ins_data_sync_defn: crate::metadata::industries::HealthInsDataSyncDefn,
+    ) -> Self {
+        self.health_ins_data_sync_defn = health_ins_data_sync_defn;
+        self
+    }
+    /// Sets `HelpSettings`.
+    #[must_use]
+    pub fn with_help_settings(
+        mut self,
+        help_settings: crate::settings::org_settings::HelpSettings,
+    ) -> Self {
+        self.help_settings = help_settings;
+        self
+    }
+    /// Sets `HerokuAppLinkSettings`.
+    #[must_use]
+    pub fn with_heroku_app_link_settings(
+        mut self,
+        heroku_app_link_settings: crate::settings::org_settings::HerokuAppLinkSettings,
+    ) -> Self {
+        self.heroku_app_link_settings = heroku_app_link_settings;
+        self
+    }
+    /// Sets `HighVelocitySalesSettings`.
+    #[must_use]
+    pub fn with_high_velocity_sales_settings(
+        mut self,
+        high_velocity_sales_settings: crate::metadata::crmuser::HighVelocitySalesSettings,
+    ) -> Self {
+        self.high_velocity_sales_settings = high_velocity_sales_settings;
+        self
+    }
+    /// Sets `HomePageComponent`.
+    #[must_use]
+    pub fn with_home_page_component(
+        mut self,
+        home_page_component: crate::metadata::homepage::HomePageComponent,
+    ) -> Self {
+        self.home_page_component = home_page_component;
+        self
+    }
+    /// Sets `HomePageLayout`.
+    #[must_use]
+    pub fn with_home_page_layout(
+        mut self,
+        home_page_layout: crate::metadata::homepage::HomePageLayout,
+    ) -> Self {
+        self.home_page_layout = home_page_layout;
+        self
+    }
+    /// Sets `IPAddressRange`.
+    #[must_use]
+    pub fn with_ip_address_range(
+        mut self,
+        ip_address_range: crate::metadata::networksecurity::IPAddressRange,
+    ) -> Self {
+        self.ip_address_range = ip_address_range;
+        self
+    }
+    /// Sets `IdeasSettings`.
+    #[must_use]
+    pub fn with_ideas_settings(
+        mut self,
+        ideas_settings: crate::settings::org_settings::IdeasSettings,
+    ) -> Self {
+        self.ideas_settings = ideas_settings;
+        self
+    }
+    /// Sets `IdentityProviderSettings`.
+    #[must_use]
+    pub fn with_identity_provider_settings(
+        mut self,
+        identity_provider_settings: crate::settings::org_settings::IdentityProviderSettings,
+    ) -> Self {
+        self.identity_provider_settings = identity_provider_settings;
+        self
+    }
+    /// Sets `IdentityRsolDataSyncDef`.
+    #[must_use]
+    pub fn with_identity_rsol_data_sync_def(
+        mut self,
+        identity_rsol_data_sync_def: crate::metadata::einsteinforfinancialservices::IdentityRsolDataSyncDef,
+    ) -> Self {
+        self.identity_rsol_data_sync_def = identity_rsol_data_sync_def;
+        self
+    }
+    /// Sets `IdentityVerificationProcDef`.
+    #[must_use]
+    pub fn with_identity_verification_proc_def(
+        mut self,
+        identity_verification_proc_def: crate::metadata::b2cloyaltymanagementplus::IdentityVerificationProcDef,
+    ) -> Self {
+        self.identity_verification_proc_def = identity_verification_proc_def;
+        self
+    }
+    /// Sets `IdentityVerificationProcDtl`.
+    #[must_use]
+    pub fn with_identity_verification_proc_dtl(
+        mut self,
+        identity_verification_proc_dtl: crate::metadata::identity::IdentityVerificationProcDtl,
+    ) -> Self {
+        self.identity_verification_proc_dtl = identity_verification_proc_dtl;
+        self
+    }
+    /// Sets `IdentityVerificationProcFld`.
+    #[must_use]
+    pub fn with_identity_verification_proc_fld(
+        mut self,
+        identity_verification_proc_fld: crate::metadata::identity::IdentityVerificationProcFld,
+    ) -> Self {
+        self.identity_verification_proc_fld = identity_verification_proc_fld;
+        self
+    }
+    /// Sets `IdpConfiguration`.
+    #[must_use]
+    pub fn with_idp_configuration(
+        mut self,
+        idp_configuration: crate::metadata::datacloud::IdpConfiguration,
+    ) -> Self {
+        self.idp_configuration = idp_configuration;
+        self
+    }
+    /// Sets `IframeWhiteListUrlSettings`.
+    #[must_use]
+    pub fn with_iframe_white_list_url_settings(
+        mut self,
+        iframe_white_list_url_settings: crate::settings::org_settings::IframeWhiteListUrlSettings,
+    ) -> Self {
+        self.iframe_white_list_url_settings = iframe_white_list_url_settings;
+        self
+    }
+    /// Sets `IframeWhiteListUrl`.
+    #[must_use]
+    pub fn with_iframe_white_list_url(
+        mut self,
+        iframe_white_list_url: crate::settings::org_settings::IframeWhiteListUrl,
+    ) -> Self {
+        self.iframe_white_list_url = iframe_white_list_url;
+        self
+    }
+    /// Sets `InboundNetworkConnection`.
+    #[must_use]
+    pub fn with_inbound_network_connection(
+        mut self,
+        inbound_network_connection: crate::metadata::networksecurity::InboundNetworkConnection,
+    ) -> Self {
+        self.inbound_network_connection = inbound_network_connection;
+        self
+    }
+    /// Sets `InboundNetworkConnProperty`.
+    #[must_use]
+    pub fn with_inbound_network_conn_property(
+        mut self,
+        inbound_network_conn_property: crate::metadata::networksecurity::InboundNetworkConnProperty,
+    ) -> Self {
+        self.inbound_network_conn_property = inbound_network_conn_property;
+        self
+    }
+    /// Sets `IncidentMgmtSettings`.
+    #[must_use]
+    pub fn with_incident_mgmt_settings(
+        mut self,
+        incident_mgmt_settings: crate::settings::org_settings::IncidentMgmtSettings,
+    ) -> Self {
+        self.incident_mgmt_settings = incident_mgmt_settings;
+        self
+    }
+    /// Sets `IndustriesAutomotiveSettings`.
+    #[must_use]
+    pub fn with_industries_automotive_settings(
+        mut self,
+        industries_automotive_settings: crate::metadata::automotivedealeressentials::IndustriesAutomotiveSettings,
+    ) -> Self {
+        self.industries_automotive_settings = industries_automotive_settings;
+        self
+    }
+    /// Sets `IndustriesChannelPartnerInventorySettings`.
+    #[must_use]
+    pub fn with_industries_channel_partner_inventory_settings(
+        mut self,
+        industries_channel_partner_inventory_settings: crate::metadata::channelpartnerinventory::IndustriesChannelPartnerInventorySettings,
+    ) -> Self {
+        self.industries_channel_partner_inventory_settings =
+            industries_channel_partner_inventory_settings;
+        self
+    }
+    /// Sets `IndustriesCommunicationsSalesSettings`.
+    #[must_use]
+    pub fn with_industries_communications_sales_settings(
+        mut self,
+        industries_communications_sales_settings: crate::settings::org_settings::IndustriesCommunicationsSalesSettings,
+    ) -> Self {
+        self.industries_communications_sales_settings = industries_communications_sales_settings;
+        self
+    }
+    /// Sets `IndustriesConnectedServiceSettings`.
+    #[must_use]
+    pub fn with_industries_connected_service_settings(
+        mut self,
+        industries_connected_service_settings: crate::metadata::assetconnectedservices::IndustriesConnectedServiceSettings,
+    ) -> Self {
+        self.industries_connected_service_settings = industries_connected_service_settings;
+        self
+    }
+    /// Sets `IndustriesEinsteinFeatureSettings`.
+    #[must_use]
+    pub fn with_industries_einstein_feature_settings(
+        mut self,
+        industries_einstein_feature_settings: crate::settings::org_settings::IndustriesEinsteinFeatureSettings,
+    ) -> Self {
+        self.industries_einstein_feature_settings = industries_einstein_feature_settings;
+        self
+    }
+    /// Sets `IndustriesEnergyUtilitiesMultiSiteSettings`.
+    #[must_use]
+    pub fn with_industries_energy_utilities_multi_site_settings(
+        mut self,
+        industries_energy_utilities_multi_site_settings: crate::settings::org_settings::IndustriesEnergyUtilitiesMultiSiteSettings,
+    ) -> Self {
+        self.industries_energy_utilities_multi_site_settings =
+            industries_energy_utilities_multi_site_settings;
+        self
+    }
+    /// Sets `IndustriesEventOrchSettings`.
+    #[must_use]
+    pub fn with_industries_event_orch_settings(
+        mut self,
+        industries_event_orch_settings: crate::metadata::actionableeventorchestration::IndustriesEventOrchSettings,
+    ) -> Self {
+        self.industries_event_orch_settings = industries_event_orch_settings;
+        self
+    }
+    /// Sets `IndustriesFieldServiceSettings`.
+    #[must_use]
+    pub fn with_industries_field_service_settings(
+        mut self,
+        industries_field_service_settings: crate::metadata::industriesfieldservice::IndustriesFieldServiceSettings,
+    ) -> Self {
+        self.industries_field_service_settings = industries_field_service_settings;
+        self
+    }
+    /// Sets `IndustriesInsuranceSettings`.
+    #[must_use]
+    pub fn with_industries_insurance_settings(
+        mut self,
+        industries_insurance_settings: crate::settings::org_settings::IndustriesInsuranceSettings,
+    ) -> Self {
+        self.industries_insurance_settings = industries_insurance_settings;
+        self
+    }
+    /// Sets `IndustriesMaczPricingSettings`.
+    #[must_use]
+    pub fn with_industries_macz_pricing_settings(
+        mut self,
+        industries_macz_pricing_settings: crate::settings::org_settings::IndustriesMaczPricingSettings,
+    ) -> Self {
+        self.industries_macz_pricing_settings = industries_macz_pricing_settings;
+        self
+    }
+    /// Sets `IndustriesManufacturingSettings`.
+    #[must_use]
+    pub fn with_industries_manufacturing_settings(
+        mut self,
+        industries_manufacturing_settings: crate::metadata::fleetmanagement::IndustriesManufacturingSettings,
+    ) -> Self {
+        self.industries_manufacturing_settings = industries_manufacturing_settings;
+        self
+    }
+    /// Sets `IndustriesMfgAdvnOrderSettings`.
+    #[must_use]
+    pub fn with_industries_mfg_advn_order_settings(
+        mut self,
+        industries_mfg_advn_order_settings: crate::settings::org_settings::IndustriesMfgAdvnOrderSettings,
+    ) -> Self {
+        self.industries_mfg_advn_order_settings = industries_mfg_advn_order_settings;
+        self
+    }
+    /// Sets `IndustriesMfgSampleManagementSettings`.
+    #[must_use]
+    pub fn with_industries_mfg_sample_management_settings(
+        mut self,
+        industries_mfg_sample_management_settings: crate::metadata::actionableeventorchestration::IndustriesMfgSampleManagementSettings,
+    ) -> Self {
+        self.industries_mfg_sample_management_settings = industries_mfg_sample_management_settings;
+        self
+    }
+    /// Sets `IndustriesRepossessionSettings`.
+    #[must_use]
+    pub fn with_industries_repossession_settings(
+        mut self,
+        industries_repossession_settings: crate::settings::org_settings::IndustriesRepossessionSettings,
+    ) -> Self {
+        self.industries_repossession_settings = industries_repossession_settings;
+        self
+    }
+    /// Sets `IndustriesSettings`.
+    #[must_use]
+    pub fn with_industries_settings(
+        mut self,
+        industries_settings: crate::settings::org_settings::IndustriesSettings,
+    ) -> Self {
+        self.industries_settings = industries_settings;
+        self
+    }
+    /// Sets `IndustriesUnifiedInventorySettings`.
+    #[must_use]
+    pub fn with_industries_unified_inventory_settings(
+        mut self,
+        industries_unified_inventory_settings: crate::settings::org_settings::IndustriesUnifiedInventorySettings,
+    ) -> Self {
+        self.industries_unified_inventory_settings = industries_unified_inventory_settings;
+        self
+    }
+    /// Sets `InsBillingConfig`.
+    #[must_use]
+    pub fn with_ins_billing_config(
+        mut self,
+        ins_billing_config: crate::metadata::associationengine::InsBillingConfig,
+    ) -> Self {
+        self.ins_billing_config = ins_billing_config;
+        self
+    }
+    /// Sets `InsPlcyCoverageSpecConfig`.
+    #[must_use]
+    pub fn with_ins_plcy_coverage_spec_config(
+        mut self,
+        ins_plcy_coverage_spec_config: crate::metadata::brokerage::InsPlcyCoverageSpecConfig,
+    ) -> Self {
+        self.ins_plcy_coverage_spec_config = ins_plcy_coverage_spec_config;
+        self
+    }
+    /// Sets `InsPlcyLineOfBusConfig`.
+    #[must_use]
+    pub fn with_ins_plcy_line_of_bus_config(
+        mut self,
+        ins_plcy_line_of_bus_config: crate::metadata::insurancebrokerage::InsPlcyLineOfBusConfig,
+    ) -> Self {
+        self.ins_plcy_line_of_bus_config = ins_plcy_line_of_bus_config;
+        self
+    }
+    /// Sets `InsPolicyLifecycleConfig`.
+    #[must_use]
+    pub fn with_ins_policy_lifecycle_config(
+        mut self,
+        ins_policy_lifecycle_config: crate::metadata::contextservice::InsPolicyLifecycleConfig,
+    ) -> Self {
+        self.ins_policy_lifecycle_config = ins_policy_lifecycle_config;
+        self
+    }
+    /// Sets `InsPolicyManagementConfig`.
+    #[must_use]
+    pub fn with_ins_policy_management_config(
+        mut self,
+        ins_policy_management_config: crate::metadata::insurancebrokerage::InsPolicyManagementConfig,
+    ) -> Self {
+        self.ins_policy_management_config = ins_policy_management_config;
+        self
+    }
+    /// Sets `InsRatePlanCmsnConfig`.
+    #[must_use]
+    pub fn with_ins_rate_plan_cmsn_config(
+        mut self,
+        ins_rate_plan_cmsn_config: crate::metadata::insurancebrokerage::InsRatePlanCmsnConfig,
+    ) -> Self {
+        self.ins_rate_plan_cmsn_config = ins_rate_plan_cmsn_config;
+        self
+    }
+    /// Sets `InsRatePlanTypeConfig`.
+    #[must_use]
+    pub fn with_ins_rate_plan_type_config(
+        mut self,
+        ins_rate_plan_type_config: crate::metadata::insurancebrokerage::InsRatePlanTypeConfig,
+    ) -> Self {
+        self.ins_rate_plan_type_config = ins_rate_plan_type_config;
+        self
+    }
+    /// Sets `InstalledPackage`.
+    #[must_use]
+    pub fn with_installed_package(
+        mut self,
+        installed_package: crate::packaging::packages::InstalledPackage,
+    ) -> Self {
+        self.installed_package = installed_package;
+        self
+    }
+    /// Sets `InsuranceBrokerageSettings`.
+    #[must_use]
+    pub fn with_insurance_brokerage_settings(
+        mut self,
+        insurance_brokerage_settings: crate::settings::org_settings::InsuranceBrokerageSettings,
+    ) -> Self {
+        self.insurance_brokerage_settings = insurance_brokerage_settings;
+        self
+    }
+    /// Sets `IntegArtifactDef`.
+    #[must_use]
+    pub fn with_integ_artifact_def(
+        mut self,
+        integ_artifact_def: crate::metadata::easytrialheaderallowed::IntegArtifactDef,
+    ) -> Self {
+        self.integ_artifact_def = integ_artifact_def;
+        self
+    }
+    /// Sets `IntegrationProcdDefinition`.
+    #[must_use]
+    pub fn with_integration_procd_definition(
+        mut self,
+        integration_procd_definition: crate::metadata::interactionplatformpilot::IntegrationProcdDefinition,
+    ) -> Self {
+        self.integration_procd_definition = integration_procd_definition;
+        self
+    }
+    /// Sets `IntegrationProcdDefElmnt`.
+    #[must_use]
+    pub fn with_integration_procd_def_elmnt(
+        mut self,
+        integration_procd_def_elmnt: crate::metadata::interactionplatformpilot::IntegrationProcdDefElmnt,
+    ) -> Self {
+        self.integration_procd_def_elmnt = integration_procd_def_elmnt;
+        self
+    }
+    /// Sets `IntegrationProcedureElementPropertySetConfig`.
+    #[must_use]
+    pub fn with_integration_procedure_element_property_set_config(
+        mut self,
+        integration_procedure_element_property_set_config: crate::metadata::interactionplatformpilot::IntegrationProcedureElementPropertySetConfig,
+    ) -> Self {
+        self.integration_procedure_element_property_set_config =
+            integration_procedure_element_property_set_config;
+        self
+    }
+    /// Sets `InternalDataConnector`.
+    #[must_use]
+    pub fn with_internal_data_connector(
+        mut self,
+        internal_data_connector: crate::metadata::datacloud::InternalDataConnector,
+    ) -> Self {
+        self.internal_data_connector = internal_data_connector;
+        self
+    }
+    /// Sets `InvMgmtForUnusableQtySettings`.
+    #[must_use]
+    pub fn with_inv_mgmt_for_unusable_qty_settings(
+        mut self,
+        inv_mgmt_for_unusable_qty_settings: crate::settings::org_settings::InvMgmtForUnusableQtySettings,
+    ) -> Self {
+        self.inv_mgmt_for_unusable_qty_settings = inv_mgmt_for_unusable_qty_settings;
+        self
+    }
+    /// Sets `InventoryAllocationSettings`.
+    #[must_use]
+    pub fn with_inventory_allocation_settings(
+        mut self,
+        inventory_allocation_settings: crate::metadata::inventoryallocation::InventoryAllocationSettings,
+    ) -> Self {
+        self.inventory_allocation_settings = inventory_allocation_settings;
+        self
+    }
+    /// Sets `InventoryReplenishmentSettings`.
+    #[must_use]
+    pub fn with_inventory_replenishment_settings(
+        mut self,
+        inventory_replenishment_settings: crate::metadata::inventoryreplenishment::InventoryReplenishmentSettings,
+    ) -> Self {
+        self.inventory_replenishment_settings = inventory_replenishment_settings;
+        self
+    }
+    /// Sets `InventorySettings`.
+    #[must_use]
+    pub fn with_inventory_settings(
+        mut self,
+        inventory_settings: crate::metadata::b2bcommerce::InventorySettings,
+    ) -> Self {
+        self.inventory_settings = inventory_settings;
+        self
+    }
+    /// Sets `InvocableActionExtension`.
+    #[must_use]
+    pub fn with_invocable_action_extension(
+        mut self,
+        invocable_action_extension: crate::metadata::invocable::InvocableActionExtension,
+    ) -> Self {
+        self.invocable_action_extension = invocable_action_extension;
+        self
+    }
+    /// Sets `InvocableActionExtensionTarget`.
+    #[must_use]
+    pub fn with_invocable_action_extension_target(
+        mut self,
+        invocable_action_extension_target: crate::metadata::invocable::InvocableActionExtensionTarget,
+    ) -> Self {
+        self.invocable_action_extension_target = invocable_action_extension_target;
+        self
+    }
+    /// Sets `InvocableActionExtensionTargetAttribute`.
+    #[must_use]
+    pub fn with_invocable_action_extension_target_attribute(
+        mut self,
+        invocable_action_extension_target_attribute: crate::metadata::invocable::InvocableActionExtensionTargetAttribute,
+    ) -> Self {
+        self.invocable_action_extension_target_attribute =
+            invocable_action_extension_target_attribute;
+        self
+    }
+    /// Sets `InvocableActionSettings`.
+    #[must_use]
+    pub fn with_invocable_action_settings(
+        mut self,
+        invocable_action_settings: crate::settings::org_settings::InvocableActionSettings,
+    ) -> Self {
+        self.invocable_action_settings = invocable_action_settings;
+        self
+    }
+    /// Sets `IoTSettings`.
+    #[must_use]
+    pub fn with_io_t_settings(
+        mut self,
+        io_t_settings: crate::settings::org_settings::IoTSettings,
+    ) -> Self {
+        self.io_t_settings = io_t_settings;
+        self
+    }
+    /// Sets `KeywordList`.
+    #[must_use]
+    pub fn with_keyword_list(
+        mut self,
+        keyword_list: crate::metadata::communities::KeywordList,
+    ) -> Self {
+        self.keyword_list = keyword_list;
+        self
+    }
+    /// Sets `Keyword`.
+    #[must_use]
+    pub fn with_keyword(mut self, keyword: crate::metadata::communities::Keyword) -> Self {
+        self.keyword = keyword;
+        self
+    }
+    /// Sets `KnowledgeSettings`.
+    #[must_use]
+    pub fn with_knowledge_settings(
+        mut self,
+        knowledge_settings: crate::settings::org_settings::KnowledgeSettings,
+    ) -> Self {
+        self.knowledge_settings = knowledge_settings;
+        self
+    }
+    /// Sets `KnowledgeAnswerSettings`.
+    #[must_use]
+    pub fn with_knowledge_answer_settings(
+        mut self,
+        knowledge_answer_settings: crate::settings::org_settings::KnowledgeAnswerSettings,
+    ) -> Self {
+        self.knowledge_answer_settings = knowledge_answer_settings;
+        self
+    }
+    /// Sets `KnowledgeCaseSettings`.
+    #[must_use]
+    pub fn with_knowledge_case_settings(
+        mut self,
+        knowledge_case_settings: crate::settings::org_settings::KnowledgeCaseSettings,
+    ) -> Self {
+        self.knowledge_case_settings = knowledge_case_settings;
+        self
+    }
+    /// Sets `KnowledgeCommunitiesSettings`.
+    #[must_use]
+    pub fn with_knowledge_communities_settings(
+        mut self,
+        knowledge_communities_settings: crate::settings::org_settings::KnowledgeCommunitiesSettings,
+    ) -> Self {
+        self.knowledge_communities_settings = knowledge_communities_settings;
+        self
+    }
+    /// Sets `KnowledgeSitesSettings`.
+    #[must_use]
+    pub fn with_knowledge_sites_settings(
+        mut self,
+        knowledge_sites_settings: crate::settings::org_settings::KnowledgeSitesSettings,
+    ) -> Self {
+        self.knowledge_sites_settings = knowledge_sites_settings;
+        self
+    }
+    /// Sets `KnowledgeLanguageSettings`.
+    #[must_use]
+    pub fn with_knowledge_language_settings(
+        mut self,
+        knowledge_language_settings: crate::settings::org_settings::KnowledgeLanguageSettings,
+    ) -> Self {
+        self.knowledge_language_settings = knowledge_language_settings;
+        self
+    }
+    /// Sets `KnowledgeLanguage`.
+    #[must_use]
+    pub fn with_knowledge_language(
+        mut self,
+        knowledge_language: crate::settings::org_settings::KnowledgeLanguage,
+    ) -> Self {
+        self.knowledge_language = knowledge_language;
+        self
+    }
+    /// Sets `KnowledgeSuggestedArticlesSettings`.
+    #[must_use]
+    pub fn with_knowledge_suggested_articles_settings(
+        mut self,
+        knowledge_suggested_articles_settings: crate::settings::org_settings::KnowledgeSuggestedArticlesSettings,
+    ) -> Self {
+        self.knowledge_suggested_articles_settings = knowledge_suggested_articles_settings;
+        self
+    }
+    /// Sets `KnowledgeCaseFieldsSettings`.
+    #[must_use]
+    pub fn with_knowledge_case_fields_settings(
+        mut self,
+        knowledge_case_fields_settings: crate::settings::org_settings::KnowledgeCaseFieldsSettings,
+    ) -> Self {
+        self.knowledge_case_fields_settings = knowledge_case_fields_settings;
+        self
+    }
+    /// Sets `KnowledgeCaseField`.
+    #[must_use]
+    pub fn with_knowledge_case_field(
+        mut self,
+        knowledge_case_field: crate::settings::org_settings::KnowledgeCaseField,
+    ) -> Self {
+        self.knowledge_case_field = knowledge_case_field;
+        self
+    }
+    /// Sets `KnowledgeWorkOrderFieldsSettings`.
+    #[must_use]
+    pub fn with_knowledge_work_order_fields_settings(
+        mut self,
+        knowledge_work_order_fields_settings: crate::settings::org_settings::KnowledgeWorkOrderFieldsSettings,
+    ) -> Self {
+        self.knowledge_work_order_fields_settings = knowledge_work_order_fields_settings;
+        self
+    }
+    /// Sets `KnowledgeWorkOrderField`.
+    #[must_use]
+    pub fn with_knowledge_work_order_field(
+        mut self,
+        knowledge_work_order_field: crate::settings::org_settings::KnowledgeWorkOrderField,
+    ) -> Self {
+        self.knowledge_work_order_field = knowledge_work_order_field;
+        self
+    }
+    /// Sets `KnowledgeWorkOrderLineItemFieldsSettings`.
+    #[must_use]
+    pub fn with_knowledge_work_order_line_item_fields_settings(
+        mut self,
+        knowledge_work_order_line_item_fields_settings: crate::settings::org_settings::KnowledgeWorkOrderLineItemFieldsSettings,
+    ) -> Self {
+        self.knowledge_work_order_line_item_fields_settings =
+            knowledge_work_order_line_item_fields_settings;
+        self
+    }
+    /// Sets `KnowledgeWorkOrderLineItemField`.
+    #[must_use]
+    pub fn with_knowledge_work_order_line_item_field(
+        mut self,
+        knowledge_work_order_line_item_field: crate::settings::org_settings::KnowledgeWorkOrderLineItemField,
+    ) -> Self {
+        self.knowledge_work_order_line_item_field = knowledge_work_order_line_item_field;
+        self
+    }
+    /// Sets `LaborCostOptimCrewMgmtSettings`.
+    #[must_use]
+    pub fn with_labor_cost_optim_crew_mgmt_settings(
+        mut self,
+        labor_cost_optim_crew_mgmt_settings: crate::metadata::eanducoretimesheetservice::LaborCostOptimCrewMgmtSettings,
+    ) -> Self {
+        self.labor_cost_optim_crew_mgmt_settings = labor_cost_optim_crew_mgmt_settings;
+        self
+    }
+    /// Sets `LaborCostOptimizationSettings`.
+    #[must_use]
+    pub fn with_labor_cost_optimization_settings(
+        mut self,
+        labor_cost_optimization_settings: crate::metadata::eanducoretimesheetservice::LaborCostOptimizationSettings,
+    ) -> Self {
+        self.labor_cost_optimization_settings = labor_cost_optimization_settings;
+        self
+    }
+    /// Sets `LanguageSettings`.
+    #[must_use]
+    pub fn with_language_settings(
+        mut self,
+        language_settings: crate::settings::org_settings::LanguageSettings,
+    ) -> Self {
+        self.language_settings = language_settings;
+        self
+    }
+    /// Sets `Layout`.
+    #[must_use]
+    pub fn with_layout(mut self, layout: crate::metadata::layouts::Layout) -> Self {
+        self.layout = layout;
+        self
+    }
+    /// Sets `CustomConsoleComponents`.
+    #[must_use]
+    pub fn with_custom_console_components(
+        mut self,
+        custom_console_components: crate::metadata::layouts::CustomConsoleComponents,
+    ) -> Self {
+        self.custom_console_components = custom_console_components;
+        self
+    }
+    /// Sets `PrimaryTabComponents`.
+    #[must_use]
+    pub fn with_primary_tab_components(
+        mut self,
+        primary_tab_components: crate::metadata::layouts::PrimaryTabComponents,
+    ) -> Self {
+        self.primary_tab_components = primary_tab_components;
+        self
+    }
+    /// Sets `Container`.
+    #[must_use]
+    pub fn with_container(mut self, container: crate::metadata::layouts::Container) -> Self {
+        self.container = container;
+        self
+    }
+    /// Sets `SidebarComponent`.
+    #[must_use]
+    pub fn with_sidebar_component(
+        mut self,
+        sidebar_component: crate::metadata::layouts::SidebarComponent,
+    ) -> Self {
+        self.sidebar_component = sidebar_component;
+        self
+    }
+    /// Sets `RelatedList`.
+    #[must_use]
+    pub fn with_related_list(
+        mut self,
+        related_list: crate::metadata::layouts::RelatedList,
+    ) -> Self {
+        self.related_list = related_list;
+        self
+    }
+    /// Sets `SubtabComponents`.
+    #[must_use]
+    pub fn with_subtab_components(
+        mut self,
+        subtab_components: crate::metadata::layouts::SubtabComponents,
+    ) -> Self {
+        self.subtab_components = subtab_components;
+        self
+    }
+    /// Sets `FeedLayout`.
+    #[must_use]
+    pub fn with_feed_layout(mut self, feed_layout: crate::metadata::layouts::FeedLayout) -> Self {
+        self.feed_layout = feed_layout;
+        self
+    }
+    /// Sets `FeedLayoutFilter`.
+    #[must_use]
+    pub fn with_feed_layout_filter(
+        mut self,
+        feed_layout_filter: crate::metadata::layouts::FeedLayoutFilter,
+    ) -> Self {
+        self.feed_layout_filter = feed_layout_filter;
+        self
+    }
+    /// Sets `FeedLayoutComponent`.
+    #[must_use]
+    pub fn with_feed_layout_component(
+        mut self,
+        feed_layout_component: crate::metadata::layouts::FeedLayoutComponent,
+    ) -> Self {
+        self.feed_layout_component = feed_layout_component;
+        self
+    }
+    /// Sets `LayoutSection`.
+    #[must_use]
+    pub fn with_layout_section(
+        mut self,
+        layout_section: crate::metadata::layouts::LayoutSection,
+    ) -> Self {
+        self.layout_section = layout_section;
+        self
+    }
+    /// Sets `LayoutColumn`.
+    #[must_use]
+    pub fn with_layout_column(
+        mut self,
+        layout_column: crate::metadata::layouts::LayoutColumn,
+    ) -> Self {
+        self.layout_column = layout_column;
+        self
+    }
+    /// Sets `LayoutItem`.
+    #[must_use]
+    pub fn with_layout_item(mut self, layout_item: crate::metadata::layouts::LayoutItem) -> Self {
+        self.layout_item = layout_item;
+        self
+    }
+    /// Sets `AnalyticsCloudComponentLayoutItem`.
+    #[must_use]
+    pub fn with_analytics_cloud_component_layout_item(
+        mut self,
+        analytics_cloud_component_layout_item: crate::metadata::layouts::AnalyticsCloudComponentLayoutItem,
+    ) -> Self {
+        self.analytics_cloud_component_layout_item = analytics_cloud_component_layout_item;
+        self
+    }
+    /// Sets `ReportChartComponentLayoutItem`.
+    #[must_use]
+    pub fn with_report_chart_component_layout_item(
+        mut self,
+        report_chart_component_layout_item: crate::metadata::layouts::ReportChartComponentLayoutItem,
+    ) -> Self {
+        self.report_chart_component_layout_item = report_chart_component_layout_item;
+        self
+    }
+    /// Sets `MiniLayout`.
+    #[must_use]
+    pub fn with_mini_layout(mut self, mini_layout: crate::metadata::layouts::MiniLayout) -> Self {
+        self.mini_layout = mini_layout;
+        self
+    }
+    /// Sets `RelatedListItem`.
+    #[must_use]
+    pub fn with_related_list_item(
+        mut self,
+        related_list_item: crate::metadata::layouts::RelatedListItem,
+    ) -> Self {
+        self.related_list_item = related_list_item;
+        self
+    }
+    /// Sets `RelatedContent`.
+    #[must_use]
+    pub fn with_related_content(
+        mut self,
+        related_content: crate::metadata::layouts::RelatedContent,
+    ) -> Self {
+        self.related_content = related_content;
+        self
+    }
+    /// Sets `RelatedContentItem`.
+    #[must_use]
+    pub fn with_related_content_item(
+        mut self,
+        related_content_item: crate::metadata::layouts::RelatedContentItem,
+    ) -> Self {
+        self.related_content_item = related_content_item;
+        self
+    }
+    /// Sets `SummaryLayout`.
+    #[must_use]
+    pub fn with_summary_layout(
+        mut self,
+        summary_layout: crate::metadata::layouts::SummaryLayout,
+    ) -> Self {
+        self.summary_layout = summary_layout;
+        self
+    }
+    /// Sets `SummaryLayoutItem`.
+    #[must_use]
+    pub fn with_summary_layout_item(
+        mut self,
+        summary_layout_item: crate::metadata::layouts::SummaryLayoutItem,
+    ) -> Self {
+        self.summary_layout_item = summary_layout_item;
+        self
+    }
+    /// Sets `LeadConfigSettings`.
+    #[must_use]
+    pub fn with_lead_config_settings(
+        mut self,
+        lead_config_settings: crate::settings::org_settings::LeadConfigSettings,
+    ) -> Self {
+        self.lead_config_settings = lead_config_settings;
+        self
+    }
+    /// Sets `LeadConvertSettings`.
+    #[must_use]
+    pub fn with_lead_convert_settings(
+        mut self,
+        lead_convert_settings: crate::settings::org_settings::LeadConvertSettings,
+    ) -> Self {
+        self.lead_convert_settings = lead_convert_settings;
+        self
+    }
+    /// Sets `LeadScoreSettings`.
+    #[must_use]
+    pub fn with_lead_score_settings(
+        mut self,
+        lead_score_settings: crate::settings::org_settings::LeadScoreSettings,
+    ) -> Self {
+        self.lead_score_settings = lead_score_settings;
+        self
+    }
+    /// Sets `Letterhead`.
+    #[must_use]
+    pub fn with_letterhead(mut self, letterhead: crate::metadata::email::Letterhead) -> Self {
+        self.letterhead = letterhead;
+        self
+    }
+    /// Sets `LetterheadLine`.
+    #[must_use]
+    pub fn with_letterhead_line(
+        mut self,
+        letterhead_line: crate::metadata::email::LetterheadLine,
+    ) -> Self {
+        self.letterhead_line = letterhead_line;
+        self
+    }
+    /// Sets `LetterheadHeaderFooter`.
+    #[must_use]
+    pub fn with_letterhead_header_footer(
+        mut self,
+        letterhead_header_footer: crate::metadata::email::LetterheadHeaderFooter,
+    ) -> Self {
+        self.letterhead_header_footer = letterhead_header_footer;
+        self
+    }
+    /// Sets `LicenseDefinition`.
+    #[must_use]
+    pub fn with_license_definition(
+        mut self,
+        license_definition: crate::metadata::permissions::LicenseDefinition,
+    ) -> Self {
+        self.license_definition = license_definition;
+        self
+    }
+    /// Sets `LicensedCustomPermissions`.
+    #[must_use]
+    pub fn with_licensed_custom_permissions(
+        mut self,
+        licensed_custom_permissions: crate::metadata::permissions::LicensedCustomPermissions,
+    ) -> Self {
+        self.licensed_custom_permissions = licensed_custom_permissions;
+        self
+    }
+    /// Sets `LicensingSettings`.
+    #[must_use]
+    pub fn with_licensing_settings(
+        mut self,
+        licensing_settings: crate::metadata::licensingsettings::LicensingSettings,
+    ) -> Self {
+        self.licensing_settings = licensing_settings;
+        self
+    }
+    /// Sets `LightningBolt`.
+    #[must_use]
+    pub fn with_lightning_bolt(
+        mut self,
+        lightning_bolt: crate::metadata::lightning::LightningBolt,
+    ) -> Self {
+        self.lightning_bolt = lightning_bolt;
+        self
+    }
+    /// Sets `LightningBoltFeatures`.
+    #[must_use]
+    pub fn with_lightning_bolt_features(
+        mut self,
+        lightning_bolt_features: crate::metadata::lightning::LightningBoltFeatures,
+    ) -> Self {
+        self.lightning_bolt_features = lightning_bolt_features;
+        self
+    }
+    /// Sets `LightningBoltImages`.
+    #[must_use]
+    pub fn with_lightning_bolt_images(
+        mut self,
+        lightning_bolt_images: crate::metadata::lightning::LightningBoltImages,
+    ) -> Self {
+        self.lightning_bolt_images = lightning_bolt_images;
+        self
+    }
+    /// Sets `LightningBoltItems`.
+    #[must_use]
+    pub fn with_lightning_bolt_items(
+        mut self,
+        lightning_bolt_items: crate::metadata::lightning::LightningBoltItems,
+    ) -> Self {
+        self.lightning_bolt_items = lightning_bolt_items;
+        self
+    }
+    /// Sets `LightningComponentBundle`.
+    #[must_use]
+    pub fn with_lightning_component_bundle(
+        mut self,
+        lightning_component_bundle: crate::metadata::lwc::LightningComponentBundle,
+    ) -> Self {
+        self.lightning_component_bundle = lightning_component_bundle;
+        self
+    }
+    /// Sets `Capabilities`.
+    #[must_use]
+    pub fn with_capabilities(mut self, capabilities: crate::metadata::lwc::Capabilities) -> Self {
+        self.capabilities = capabilities;
+        self
+    }
+    /// Sets `LwcResources`.
+    #[must_use]
+    pub fn with_lwc_resources(mut self, lwc_resources: crate::metadata::lwc::LwcResources) -> Self {
+        self.lwc_resources = lwc_resources;
+        self
+    }
+    /// Sets `LwcResource`.
+    #[must_use]
+    pub fn with_lwc_resource(mut self, lwc_resource: crate::metadata::lwc::LwcResource) -> Self {
+        self.lwc_resource = lwc_resource;
+        self
+    }
+    /// Sets `Targets`.
+    #[must_use]
+    pub fn with_targets(mut self, targets: crate::metadata::lwc::Targets) -> Self {
+        self.targets = targets;
+        self
+    }
+    /// Sets `LightningExperienceSettings`.
+    #[must_use]
+    pub fn with_lightning_experience_settings(
+        mut self,
+        lightning_experience_settings: crate::settings::org_settings::LightningExperienceSettings,
+    ) -> Self {
+        self.lightning_experience_settings = lightning_experience_settings;
+        self
+    }
+    /// Sets `LightningExperienceTheme`.
+    #[must_use]
+    pub fn with_lightning_experience_theme(
+        mut self,
+        lightning_experience_theme: crate::metadata::lwc::LightningExperienceTheme,
+    ) -> Self {
+        self.lightning_experience_theme = lightning_experience_theme;
+        self
+    }
+    /// Sets `LightningMessageChannel`.
+    #[must_use]
+    pub fn with_lightning_message_channel(
+        mut self,
+        lightning_message_channel: crate::metadata::lwc::LightningMessageChannel,
+    ) -> Self {
+        self.lightning_message_channel = lightning_message_channel;
+        self
+    }
+    /// Sets `LightningMessageField`.
+    #[must_use]
+    pub fn with_lightning_message_field(
+        mut self,
+        lightning_message_field: crate::metadata::lwc::LightningMessageField,
+    ) -> Self {
+        self.lightning_message_field = lightning_message_field;
+        self
+    }
+    /// Sets `LightningOnboardingConfig`.
+    #[must_use]
+    pub fn with_lightning_onboarding_config(
+        mut self,
+        lightning_onboarding_config: crate::metadata::lwc::LightningOnboardingConfig,
+    ) -> Self {
+        self.lightning_onboarding_config = lightning_onboarding_config;
+        self
+    }
+    /// Sets `LightningOutApp`.
+    #[must_use]
+    pub fn with_lightning_out_app(
+        mut self,
+        lightning_out_app: crate::metadata::lightning::LightningOutApp,
+    ) -> Self {
+        self.lightning_out_app = lightning_out_app;
+        self
+    }
+    /// Sets `AllowedDomains`.
+    #[must_use]
+    pub fn with_allowed_domains(
+        mut self,
+        allowed_domains: crate::metadata::lightning::AllowedDomains,
+    ) -> Self {
+        self.allowed_domains = allowed_domains;
+        self
+    }
+    /// Sets `Domain`.
+    #[must_use]
+    pub fn with_domain(mut self, domain: crate::metadata::lightning::Domain) -> Self {
+        self.domain = domain;
+        self
+    }
+    /// Sets `Components`.
+    #[must_use]
+    pub fn with_components(mut self, components: crate::metadata::lightning::Components) -> Self {
+        self.components = components;
+        self
+    }
+    /// Sets `Component`.
+    #[must_use]
+    pub fn with_component(mut self, component: crate::metadata::lightning::Component) -> Self {
+        self.component = component;
+        self
+    }
+    /// Sets `LightningTypeBundle`.
+    #[must_use]
+    pub fn with_lightning_type_bundle(
+        mut self,
+        lightning_type_bundle: crate::metadata::lightning::LightningTypeBundle,
+    ) -> Self {
+        self.lightning_type_bundle = lightning_type_bundle;
+        self
+    }
+    /// Sets `LightningTypeBundleResource`.
+    #[must_use]
+    pub fn with_lightning_type_bundle_resource(
+        mut self,
+        lightning_type_bundle_resource: crate::metadata::lightning::LightningTypeBundleResource,
+    ) -> Self {
+        self.lightning_type_bundle_resource = lightning_type_bundle_resource;
+        self
+    }
+    /// Sets `LiveAgentSettings`.
+    #[must_use]
+    pub fn with_live_agent_settings(
+        mut self,
+        live_agent_settings: crate::settings::org_settings::LiveAgentSettings,
+    ) -> Self {
+        self.live_agent_settings = live_agent_settings;
+        self
+    }
+    /// Sets `LiveChatAgentConfig`.
+    #[must_use]
+    pub fn with_live_chat_agent_config(
+        mut self,
+        live_chat_agent_config: crate::metadata::liveagent::LiveChatAgentConfig,
+    ) -> Self {
+        self.live_chat_agent_config = live_chat_agent_config;
+        self
+    }
+    /// Sets `AgentConfigAssignments`.
+    #[must_use]
+    pub fn with_agent_config_assignments(
+        mut self,
+        agent_config_assignments: crate::metadata::liveagent::AgentConfigAssignments,
+    ) -> Self {
+        self.agent_config_assignments = agent_config_assignments;
+        self
+    }
+    /// Sets `AgentConfigProfileAssignments`.
+    #[must_use]
+    pub fn with_agent_config_profile_assignments(
+        mut self,
+        agent_config_profile_assignments: crate::metadata::liveagent::AgentConfigProfileAssignments,
+    ) -> Self {
+        self.agent_config_profile_assignments = agent_config_profile_assignments;
+        self
+    }
+    /// Sets `AgentConfigUserAssignments`.
+    #[must_use]
+    pub fn with_agent_config_user_assignments(
+        mut self,
+        agent_config_user_assignments: crate::metadata::liveagent::AgentConfigUserAssignments,
+    ) -> Self {
+        self.agent_config_user_assignments = agent_config_user_assignments;
+        self
+    }
+    /// Sets `SupervisorAgentConfigSkills`.
+    #[must_use]
+    pub fn with_supervisor_agent_config_skills(
+        mut self,
+        supervisor_agent_config_skills: crate::metadata::liveagent::SupervisorAgentConfigSkills,
+    ) -> Self {
+        self.supervisor_agent_config_skills = supervisor_agent_config_skills;
+        self
+    }
+    /// Sets `AgentConfigButtons`.
+    #[must_use]
+    pub fn with_agent_config_buttons(
+        mut self,
+        agent_config_buttons: crate::metadata::liveagent::AgentConfigButtons,
+    ) -> Self {
+        self.agent_config_buttons = agent_config_buttons;
+        self
+    }
+    /// Sets `AgentConfigSkills`.
+    #[must_use]
+    pub fn with_agent_config_skills(
+        mut self,
+        agent_config_skills: crate::metadata::liveagent::AgentConfigSkills,
+    ) -> Self {
+        self.agent_config_skills = agent_config_skills;
+        self
+    }
+    /// Sets `LiveChatButton`.
+    #[must_use]
+    pub fn with_live_chat_button(
+        mut self,
+        live_chat_button: crate::metadata::liveagent::LiveChatButton,
+    ) -> Self {
+        self.live_chat_button = live_chat_button;
+        self
+    }
+    /// Sets `LiveChatButtonDeployments`.
+    #[must_use]
+    pub fn with_live_chat_button_deployments(
+        mut self,
+        live_chat_button_deployments: crate::metadata::liveagent::LiveChatButtonDeployments,
+    ) -> Self {
+        self.live_chat_button_deployments = live_chat_button_deployments;
+        self
+    }
+    /// Sets `LiveChatButtonSkills`.
+    #[must_use]
+    pub fn with_live_chat_button_skills(
+        mut self,
+        live_chat_button_skills: crate::metadata::liveagent::LiveChatButtonSkills,
+    ) -> Self {
+        self.live_chat_button_skills = live_chat_button_skills;
+        self
+    }
+    /// Sets `LiveChatDeployment`.
+    #[must_use]
+    pub fn with_live_chat_deployment(
+        mut self,
+        live_chat_deployment: crate::metadata::liveagent::LiveChatDeployment,
+    ) -> Self {
+        self.live_chat_deployment = live_chat_deployment;
+        self
+    }
+    /// Sets `LiveChatDeploymentDomainWhitelist`.
+    #[must_use]
+    pub fn with_live_chat_deployment_domain_whitelist(
+        mut self,
+        live_chat_deployment_domain_whitelist: crate::metadata::liveagent::LiveChatDeploymentDomainWhitelist,
+    ) -> Self {
+        self.live_chat_deployment_domain_whitelist = live_chat_deployment_domain_whitelist;
+        self
+    }
+    /// Sets `LiveChatSensitiveDataRule`.
+    #[must_use]
+    pub fn with_live_chat_sensitive_data_rule(
+        mut self,
+        live_chat_sensitive_data_rule: crate::metadata::servicecloud::LiveChatSensitiveDataRule,
+    ) -> Self {
+        self.live_chat_sensitive_data_rule = live_chat_sensitive_data_rule;
+        self
+    }
+    /// Sets `LiveMessageSettings`.
+    #[must_use]
+    pub fn with_live_message_settings(
+        mut self,
+        live_message_settings: crate::metadata::agentforceforpartnersonwhatsapp::LiveMessageSettings,
+    ) -> Self {
+        self.live_message_settings = live_message_settings;
+        self
+    }
+    /// Sets `LogicSettings`.
+    #[must_use]
+    pub fn with_logic_settings(
+        mut self,
+        logic_settings: crate::metadata::fslmpsettingsdeployment::LogicSettings,
+    ) -> Self {
+        self.logic_settings = logic_settings;
+        self
+    }
+    /// Sets `MLDataDefinition`.
+    #[must_use]
+    pub fn with_ml_data_definition(
+        mut self,
+        ml_data_definition: crate::metadata::ai::MLDataDefinition,
+    ) -> Self {
+        self.ml_data_definition = ml_data_definition;
+        self
+    }
+    /// Sets `MLField`.
+    #[must_use]
+    pub fn with_ml_field(mut self, ml_field: crate::metadata::ai::MLField) -> Self {
+        self.ml_field = ml_field;
+        self
+    }
+    /// Sets `MLFilter`.
+    #[must_use]
+    pub fn with_ml_filter(mut self, ml_filter: crate::metadata::ai::MLFilter) -> Self {
+        self.ml_filter = ml_filter;
+        self
+    }
+    /// Sets `MLPredictionDefinition`.
+    #[must_use]
+    pub fn with_ml_prediction_definition(
+        mut self,
+        ml_prediction_definition: crate::metadata::ai::MLPredictionDefinition,
+    ) -> Self {
+        self.ml_prediction_definition = ml_prediction_definition;
+        self
+    }
+    /// Sets `MLRecommendationDefinition`.
+    #[must_use]
+    pub fn with_ml_recommendation_definition(
+        mut self,
+        ml_recommendation_definition: crate::metadata::ai::MLRecommendationDefinition,
+    ) -> Self {
+        self.ml_recommendation_definition = ml_recommendation_definition;
+        self
+    }
+    /// Sets `MacroSettings`.
+    #[must_use]
+    pub fn with_macro_settings(
+        mut self,
+        macro_settings: crate::settings::org_settings::MacroSettings,
+    ) -> Self {
+        self.macro_settings = macro_settings;
+        self
+    }
+    /// Sets `ManagedContentType`.
+    #[must_use]
+    pub fn with_managed_content_type(
+        mut self,
+        managed_content_type: crate::metadata::managedcontent::ManagedContentType,
+    ) -> Self {
+        self.managed_content_type = managed_content_type;
+        self
+    }
+    /// Sets `ManagedContentNodeType`.
+    #[must_use]
+    pub fn with_managed_content_node_type(
+        mut self,
+        managed_content_node_type: crate::metadata::managedcontent::ManagedContentNodeType,
+    ) -> Self {
+        self.managed_content_node_type = managed_content_node_type;
+        self
+    }
+    /// Sets `ManagedEventSubscription`.
+    #[must_use]
+    pub fn with_managed_event_subscription(
+        mut self,
+        managed_event_subscription: crate::metadata::managedcontent::ManagedEventSubscription,
+    ) -> Self {
+        self.managed_event_subscription = managed_event_subscription;
+        self
+    }
+    /// Sets `ManagedTopic`.
+    #[must_use]
+    pub fn with_managed_topic(
+        mut self,
+        managed_topic: crate::metadata::managedcontent::ManagedTopic,
+    ) -> Self {
+        self.managed_topic = managed_topic;
+        self
+    }
+    /// Sets `ManagedTopics`.
+    #[must_use]
+    pub fn with_managed_topics(
+        mut self,
+        managed_topics: crate::metadata::communities::ManagedTopics,
+    ) -> Self {
+        self.managed_topics = managed_topics;
+        self
+    }
+    /// Sets `MapReportSettings`.
+    #[must_use]
+    pub fn with_map_report_settings(
+        mut self,
+        map_report_settings: crate::metadata::fslmpsettingsdeployment::MapReportSettings,
+    ) -> Self {
+        self.map_report_settings = map_report_settings;
+        self
+    }
+    /// Sets `MarketSegmentDefinition`.
+    #[must_use]
+    pub fn with_market_segment_definition(
+        mut self,
+        market_segment_definition: crate::metadata::marketing::MarketSegmentDefinition,
+    ) -> Self {
+        self.market_segment_definition = market_segment_definition;
+        self
+    }
+    /// Sets `MarketingHierarchyGroupDef`.
+    #[must_use]
+    pub fn with_marketing_hierarchy_group_def(
+        mut self,
+        marketing_hierarchy_group_def: crate::metadata::marketing::MarketingHierarchyGroupDef,
+    ) -> Self {
+        self.marketing_hierarchy_group_def = marketing_hierarchy_group_def;
+        self
+    }
+    /// Sets `MarketingHierarchyGroupNodeDef`.
+    #[must_use]
+    pub fn with_marketing_hierarchy_group_node_def(
+        mut self,
+        marketing_hierarchy_group_node_def: crate::metadata::marketing::MarketingHierarchyGroupNodeDef,
+    ) -> Self {
+        self.marketing_hierarchy_group_node_def = marketing_hierarchy_group_node_def;
+        self
+    }
+    /// Sets `MktHierGrpNodeRuleDef`.
+    #[must_use]
+    pub fn with_mkt_hier_grp_node_rule_def(
+        mut self,
+        mkt_hier_grp_node_rule_def: crate::metadata::marketing::MktHierGrpNodeRuleDef,
+    ) -> Self {
+        self.mkt_hier_grp_node_rule_def = mkt_hier_grp_node_rule_def;
+        self
+    }
+    /// Sets `MarketingHierarchyNodeDef`.
+    #[must_use]
+    pub fn with_marketing_hierarchy_node_def(
+        mut self,
+        marketing_hierarchy_node_def: crate::metadata::marketing::MarketingHierarchyNodeDef,
+    ) -> Self {
+        self.marketing_hierarchy_node_def = marketing_hierarchy_node_def;
+        self
+    }
+    /// Sets `MatchingRule`.
+    #[must_use]
+    pub fn with_matching_rule(
+        mut self,
+        matching_rule: crate::metadata::automation::MatchingRule,
+    ) -> Self {
+        self.matching_rule = matching_rule;
+        self
+    }
+    /// Sets `MatchingRuleItem`.
+    #[must_use]
+    pub fn with_matching_rule_item(
+        mut self,
+        matching_rule_item: crate::metadata::automation::MatchingRuleItem,
+    ) -> Self {
+        self.matching_rule_item = matching_rule_item;
+        self
+    }
+    /// Sets `MatchingRules`.
+    #[must_use]
+    pub fn with_matching_rules(
+        mut self,
+        matching_rules: crate::metadata::automation::MatchingRules,
+    ) -> Self {
+        self.matching_rules = matching_rules;
+        self
+    }
+    /// Sets `McpServerDefinition`.
+    #[must_use]
+    pub fn with_mcp_server_definition(
+        mut self,
+        mcp_server_definition: crate::metadata::ai::McpServerDefinition,
+    ) -> Self {
+        self.mcp_server_definition = mcp_server_definition;
+        self
+    }
+    /// Sets `McpServerPromptDefinition`.
+    #[must_use]
+    pub fn with_mcp_server_prompt_definition(
+        mut self,
+        mcp_server_prompt_definition: crate::metadata::ai::McpServerPromptDefinition,
+    ) -> Self {
+        self.mcp_server_prompt_definition = mcp_server_prompt_definition;
+        self
+    }
+    /// Sets `McpServerResourceDefinition`.
+    #[must_use]
+    pub fn with_mcp_server_resource_definition(
+        mut self,
+        mcp_server_resource_definition: crate::metadata::ai::McpServerResourceDefinition,
+    ) -> Self {
+        self.mcp_server_resource_definition = mcp_server_resource_definition;
+        self
+    }
+    /// Sets `McpServerToolDefinition`.
+    #[must_use]
+    pub fn with_mcp_server_tool_definition(
+        mut self,
+        mcp_server_tool_definition: crate::metadata::ai::McpServerToolDefinition,
+    ) -> Self {
+        self.mcp_server_tool_definition = mcp_server_tool_definition;
+        self
+    }
+    /// Sets `McpServerToolApiDefinition`.
+    #[must_use]
+    pub fn with_mcp_server_tool_api_definition(
+        mut self,
+        mcp_server_tool_api_definition: crate::metadata::ai::McpServerToolApiDefinition,
+    ) -> Self {
+        self.mcp_server_tool_api_definition = mcp_server_tool_api_definition;
+        self
+    }
+    /// Sets `MeetingPlaybookDefinition`.
+    #[must_use]
+    pub fn with_meeting_playbook_definition(
+        mut self,
+        meeting_playbook_definition: crate::metadata::einsteinforfinancialservices::MeetingPlaybookDefinition,
+    ) -> Self {
+        self.meeting_playbook_definition = meeting_playbook_definition;
+        self
+    }
+    /// Sets `MeetingPlaybookDefPermSet`.
+    #[must_use]
+    pub fn with_meeting_playbook_def_perm_set(
+        mut self,
+        meeting_playbook_def_perm_set: crate::metadata::einsteinforfinancialservices::MeetingPlaybookDefPermSet,
+    ) -> Self {
+        self.meeting_playbook_def_perm_set = meeting_playbook_def_perm_set;
+        self
+    }
+    /// Sets `MeetingPlaybookDefStage`.
+    #[must_use]
+    pub fn with_meeting_playbook_def_stage(
+        mut self,
+        meeting_playbook_def_stage: crate::metadata::einsteinforfinancialservices::MeetingPlaybookDefStage,
+    ) -> Self {
+        self.meeting_playbook_def_stage = meeting_playbook_def_stage;
+        self
+    }
+    /// Sets `MtgPlbkDefStgCapability`.
+    #[must_use]
+    pub fn with_mtg_plbk_def_stg_capability(
+        mut self,
+        mtg_plbk_def_stg_capability: crate::metadata::einsteinforfinancialservices::MtgPlbkDefStgCapability,
+    ) -> Self {
+        self.mtg_plbk_def_stg_capability = mtg_plbk_def_stg_capability;
+        self
+    }
+    /// Sets `MeetingsSettings`.
+    #[must_use]
+    pub fn with_meetings_settings(
+        mut self,
+        meetings_settings: crate::settings::org_settings::MeetingsSettings,
+    ) -> Self {
+        self.meetings_settings = meetings_settings;
+        self
+    }
+    /// Sets `MessagingChannel`.
+    #[must_use]
+    pub fn with_messaging_channel(
+        mut self,
+        messaging_channel: crate::metadata::messaging::MessagingChannel,
+    ) -> Self {
+        self.messaging_channel = messaging_channel;
+        self
+    }
+    /// Sets `MessagingAutoResponse`.
+    #[must_use]
+    pub fn with_messaging_auto_response(
+        mut self,
+        messaging_auto_response: crate::metadata::messaging::MessagingAutoResponse,
+    ) -> Self {
+        self.messaging_auto_response = messaging_auto_response;
+        self
+    }
+    /// Sets `MessagingChannelUsage`.
+    #[must_use]
+    pub fn with_messaging_channel_usage(
+        mut self,
+        messaging_channel_usage: crate::metadata::messaging::MessagingChannelUsage,
+    ) -> Self {
+        self.messaging_channel_usage = messaging_channel_usage;
+        self
+    }
+    /// Sets `MessagingChannelCustomParameter`.
+    #[must_use]
+    pub fn with_messaging_channel_custom_parameter(
+        mut self,
+        messaging_channel_custom_parameter: crate::metadata::messaging::MessagingChannelCustomParameter,
+    ) -> Self {
+        self.messaging_channel_custom_parameter = messaging_channel_custom_parameter;
+        self
+    }
+    /// Sets `MessagingChannelActionParameterMapping`.
+    #[must_use]
+    pub fn with_messaging_channel_action_parameter_mapping(
+        mut self,
+        messaging_channel_action_parameter_mapping: crate::metadata::messaging::MessagingChannelActionParameterMapping,
+    ) -> Self {
+        self.messaging_channel_action_parameter_mapping =
+            messaging_channel_action_parameter_mapping;
+        self
+    }
+    /// Sets `EmbeddedMessagingChannel`.
+    #[must_use]
+    pub fn with_embedded_messaging_channel(
+        mut self,
+        embedded_messaging_channel: crate::metadata::messaging::EmbeddedMessagingChannel,
+    ) -> Self {
+        self.embedded_messaging_channel = embedded_messaging_channel;
+        self
+    }
+    /// Sets `MessagingAuthorization`.
+    #[must_use]
+    pub fn with_messaging_authorization(
+        mut self,
+        messaging_authorization: crate::metadata::messaging::MessagingAuthorization,
+    ) -> Self {
+        self.messaging_authorization = messaging_authorization;
+        self
+    }
+    /// Sets `MessagingKeyword`.
+    #[must_use]
+    pub fn with_messaging_keyword(
+        mut self,
+        messaging_keyword: crate::metadata::messaging::MessagingKeyword,
+    ) -> Self {
+        self.messaging_keyword = messaging_keyword;
+        self
+    }
+    /// Sets `MessagingChannelStandardParameter`.
+    #[must_use]
+    pub fn with_messaging_channel_standard_parameter(
+        mut self,
+        messaging_channel_standard_parameter: crate::metadata::messaging::MessagingChannelStandardParameter,
+    ) -> Self {
+        self.messaging_channel_standard_parameter = messaging_channel_standard_parameter;
+        self
+    }
+    /// Sets `MessagingMobileAppChannel`.
+    #[must_use]
+    pub fn with_messaging_mobile_app_channel(
+        mut self,
+        messaging_mobile_app_channel: crate::metadata::messaging::MessagingMobileAppChannel,
+    ) -> Self {
+        self.messaging_mobile_app_channel = messaging_mobile_app_channel;
+        self
+    }
+    /// Sets `MessagingMobileAppChannelButton`.
+    #[must_use]
+    pub fn with_messaging_mobile_app_channel_button(
+        mut self,
+        messaging_mobile_app_channel_button: crate::metadata::messaging::MessagingMobileAppChannelButton,
+    ) -> Self {
+        self.messaging_mobile_app_channel_button = messaging_mobile_app_channel_button;
+        self
+    }
+    /// Sets `MessagingMobileAppChannelButtonSet`.
+    #[must_use]
+    pub fn with_messaging_mobile_app_channel_button_set(
+        mut self,
+        messaging_mobile_app_channel_button_set: crate::metadata::messaging::MessagingMobileAppChannelButtonSet,
+    ) -> Self {
+        self.messaging_mobile_app_channel_button_set = messaging_mobile_app_channel_button_set;
+        self
+    }
+    /// Sets `MfgServiceConsoleSettings`.
+    #[must_use]
+    pub fn with_mfg_service_console_settings(
+        mut self,
+        mfg_service_console_settings: crate::metadata::mfgserviceconsole::MfgServiceConsoleSettings,
+    ) -> Self {
+        self.mfg_service_console_settings = mfg_service_console_settings;
+        self
+    }
+    /// Sets `MilestoneType`.
+    #[must_use]
+    pub fn with_milestone_type(
+        mut self,
+        milestone_type: crate::metadata::servicecloud::MilestoneType,
+    ) -> Self {
+        self.milestone_type = milestone_type;
+        self
+    }
+    /// Sets `MktCalcInsightObjectDef`.
+    #[must_use]
+    pub fn with_mkt_calc_insight_object_def(
+        mut self,
+        mkt_calc_insight_object_def: crate::metadata::marketing::MktCalcInsightObjectDef,
+    ) -> Self {
+        self.mkt_calc_insight_object_def = mkt_calc_insight_object_def;
+        self
+    }
+    /// Sets `MktDataConnection`.
+    #[must_use]
+    pub fn with_mkt_data_connection(
+        mut self,
+        mkt_data_connection: crate::metadata::marketing::MktDataConnection,
+    ) -> Self {
+        self.mkt_data_connection = mkt_data_connection;
+        self
+    }
+    /// Sets `MktDataConnectionCred`.
+    #[must_use]
+    pub fn with_mkt_data_connection_cred(
+        mut self,
+        mkt_data_connection_cred: crate::metadata::marketing::MktDataConnectionCred,
+    ) -> Self {
+        self.mkt_data_connection_cred = mkt_data_connection_cred;
+        self
+    }
+    /// Sets `MktDataConnectionParam`.
+    #[must_use]
+    pub fn with_mkt_data_connection_param(
+        mut self,
+        mkt_data_connection_param: crate::metadata::marketing::MktDataConnectionParam,
+    ) -> Self {
+        self.mkt_data_connection_param = mkt_data_connection_param;
+        self
+    }
+    /// Sets `MktDataTranField`.
+    #[must_use]
+    pub fn with_mkt_data_tran_field(
+        mut self,
+        mkt_data_tran_field: crate::metadata::marketing::MktDataTranField,
+    ) -> Self {
+        self.mkt_data_tran_field = mkt_data_tran_field;
+        self
+    }
+    /// Sets `MktDataTranObject`.
+    #[must_use]
+    pub fn with_mkt_data_tran_object(
+        mut self,
+        mkt_data_tran_object: crate::metadata::marketing::MktDataTranObject,
+    ) -> Self {
+        self.mkt_data_tran_object = mkt_data_tran_object;
+        self
+    }
+    /// Sets `MktDatalakeSrcKeyQualifier`.
+    #[must_use]
+    pub fn with_mkt_datalake_src_key_qualifier(
+        mut self,
+        mkt_datalake_src_key_qualifier: crate::metadata::marketing::MktDatalakeSrcKeyQualifier,
+    ) -> Self {
+        self.mkt_datalake_src_key_qualifier = mkt_datalake_src_key_qualifier;
+        self
+    }
+    /// Sets `MktPlanningOpsSettings`.
+    #[must_use]
+    pub fn with_mkt_planning_ops_settings(
+        mut self,
+        mkt_planning_ops_settings: crate::settings::org_settings::MktPlanningOpsSettings,
+    ) -> Self {
+        self.mkt_planning_ops_settings = mkt_planning_ops_settings;
+        self
+    }
+    /// Sets `MlDomain`.
+    #[must_use]
+    pub fn with_ml_domain(mut self, ml_domain: crate::metadata::chatbot::MlDomain) -> Self {
+        self.ml_domain = ml_domain;
+        self
+    }
+    /// Sets `MlModelConnection`.
+    #[must_use]
+    pub fn with_ml_model_connection(
+        mut self,
+        ml_model_connection: crate::metadata::ai::MlModelConnection,
+    ) -> Self {
+        self.ml_model_connection = ml_model_connection;
+        self
+    }
+    /// Sets `MlModelEndpoint`.
+    #[must_use]
+    pub fn with_ml_model_endpoint(
+        mut self,
+        ml_model_endpoint: crate::metadata::ai::MlModelEndpoint,
+    ) -> Self {
+        self.ml_model_endpoint = ml_model_endpoint;
+        self
+    }
+    /// Sets `MlModelOutputEndpoint`.
+    #[must_use]
+    pub fn with_ml_model_output_endpoint(
+        mut self,
+        ml_model_output_endpoint: crate::metadata::ai::MlModelOutputEndpoint,
+    ) -> Self {
+        self.ml_model_output_endpoint = ml_model_output_endpoint;
+        self
+    }
+    /// Sets `MlModelOutput`.
+    #[must_use]
+    pub fn with_ml_model_output(
+        mut self,
+        ml_model_output: crate::metadata::ai::MlModelOutput,
+    ) -> Self {
+        self.ml_model_output = ml_model_output;
+        self
+    }
+    /// Sets `MlModelSchema`.
+    #[must_use]
+    pub fn with_ml_model_schema(
+        mut self,
+        ml_model_schema: crate::metadata::ai::MlModelSchema,
+    ) -> Self {
+        self.ml_model_schema = ml_model_schema;
+        self
+    }
+    /// Sets `MobileAppNewsflashTopic`.
+    #[must_use]
+    pub fn with_mobile_app_newsflash_topic(
+        mut self,
+        mobile_app_newsflash_topic: crate::metadata::mobilesecurity::MobileAppNewsflashTopic,
+    ) -> Self {
+        self.mobile_app_newsflash_topic = mobile_app_newsflash_topic;
+        self
+    }
+    /// Sets `MobileApplicationDetail`.
+    #[must_use]
+    pub fn with_mobile_application_detail(
+        mut self,
+        mobile_application_detail: crate::metadata::mobilesecurity::MobileApplicationDetail,
+    ) -> Self {
+        self.mobile_application_detail = mobile_application_detail;
+        self
+    }
+    /// Sets `MobileSettings`.
+    #[must_use]
+    pub fn with_mobile_settings(
+        mut self,
+        mobile_settings: crate::settings::org_settings::MobileSettings,
+    ) -> Self {
+        self.mobile_settings = mobile_settings;
+        self
+    }
+    /// Sets `DashboardMobileSettings`.
+    #[must_use]
+    pub fn with_dashboard_mobile_settings(
+        mut self,
+        dashboard_mobile_settings: crate::settings::org_settings::DashboardMobileSettings,
+    ) -> Self {
+        self.dashboard_mobile_settings = dashboard_mobile_settings;
+        self
+    }
+    /// Sets `ModerationRule`.
+    #[must_use]
+    pub fn with_moderation_rule(
+        mut self,
+        moderation_rule: crate::metadata::communities::ModerationRule,
+    ) -> Self {
+        self.moderation_rule = moderation_rule;
+        self
+    }
+    /// Sets `ModeratedEntityField`.
+    #[must_use]
+    pub fn with_moderated_entity_field(
+        mut self,
+        moderated_entity_field: crate::metadata::communities::ModeratedEntityField,
+    ) -> Self {
+        self.moderated_entity_field = moderated_entity_field;
+        self
+    }
+    /// Sets `MyDomainDiscoverableLogin`.
+    #[must_use]
+    pub fn with_my_domain_discoverable_login(
+        mut self,
+        my_domain_discoverable_login: crate::metadata::identity::MyDomainDiscoverableLogin,
+    ) -> Self {
+        self.my_domain_discoverable_login = my_domain_discoverable_login;
+        self
+    }
+    /// Sets `MyDomainSettings`.
+    #[must_use]
+    pub fn with_my_domain_settings(
+        mut self,
+        my_domain_settings: crate::settings::org_settings::MyDomainSettings,
+    ) -> Self {
+        self.my_domain_settings = my_domain_settings;
+        self
+    }
+    /// Sets `NameSettings`.
+    #[must_use]
+    pub fn with_name_settings(
+        mut self,
+        name_settings: crate::settings::org_settings::NameSettings,
+    ) -> Self {
+        self.name_settings = name_settings;
+        self
+    }
+    /// Sets `NamedCredential`.
+    #[must_use]
+    pub fn with_named_credential(
+        mut self,
+        named_credential: crate::metadata::integration::NamedCredential,
+    ) -> Self {
+        self.named_credential = named_credential;
+        self
+    }
+    /// Sets `NamedCredentialParameter`.
+    #[must_use]
+    pub fn with_named_credential_parameter(
+        mut self,
+        named_credential_parameter: crate::metadata::integration::NamedCredentialParameter,
+    ) -> Self {
+        self.named_credential_parameter = named_credential_parameter;
+        self
+    }
+    /// Sets `NavigationMenu`.
+    #[must_use]
+    pub fn with_navigation_menu(
+        mut self,
+        navigation_menu: crate::metadata::communities::NavigationMenu,
+    ) -> Self {
+        self.navigation_menu = navigation_menu;
+        self
+    }
+    /// Sets `Network`.
+    #[must_use]
+    pub fn with_network(mut self, network: crate::metadata::communities::Network) -> Self {
+        self.network = network;
+        self
+    }
+    /// Sets `CommunityRoles`.
+    #[must_use]
+    pub fn with_community_roles(
+        mut self,
+        community_roles: crate::metadata::communities::CommunityRoles,
+    ) -> Self {
+        self.community_roles = community_roles;
+        self
+    }
+    /// Sets `NetworkAuthApiSettings`.
+    #[must_use]
+    pub fn with_network_auth_api_settings(
+        mut self,
+        network_auth_api_settings: crate::metadata::communities::NetworkAuthApiSettings,
+    ) -> Self {
+        self.network_auth_api_settings = network_auth_api_settings;
+        self
+    }
+    /// Sets `NetworkEmailTmplAllowlist`.
+    #[must_use]
+    pub fn with_network_email_tmpl_allowlist(
+        mut self,
+        network_email_tmpl_allowlist: crate::metadata::communities::NetworkEmailTmplAllowlist,
+    ) -> Self {
+        self.network_email_tmpl_allowlist = network_email_tmpl_allowlist;
+        self
+    }
+    /// Sets `NetworkMemberGroup`.
+    #[must_use]
+    pub fn with_network_member_group(
+        mut self,
+        network_member_group: crate::metadata::communities::NetworkMemberGroup,
+    ) -> Self {
+        self.network_member_group = network_member_group;
+        self
+    }
+    /// Sets `NetworkPageOverride`.
+    #[must_use]
+    pub fn with_network_page_override(
+        mut self,
+        network_page_override: crate::metadata::communities::NetworkPageOverride,
+    ) -> Self {
+        self.network_page_override = network_page_override;
+        self
+    }
+    /// Sets `RecommendationAudience`.
+    #[must_use]
+    pub fn with_recommendation_audience(
+        mut self,
+        recommendation_audience: crate::metadata::communities::RecommendationAudience,
+    ) -> Self {
+        self.recommendation_audience = recommendation_audience;
+        self
+    }
+    /// Sets `RecommendationAudienceDetail`.
+    #[must_use]
+    pub fn with_recommendation_audience_detail(
+        mut self,
+        recommendation_audience_detail: crate::metadata::communities::RecommendationAudienceDetail,
+    ) -> Self {
+        self.recommendation_audience_detail = recommendation_audience_detail;
+        self
+    }
+    /// Sets `RecommendationDefinition`.
+    #[must_use]
+    pub fn with_recommendation_definition(
+        mut self,
+        recommendation_definition: crate::metadata::communities::RecommendationDefinition,
+    ) -> Self {
+        self.recommendation_definition = recommendation_definition;
+        self
+    }
+    /// Sets `RecommendationDefinitionDetail`.
+    #[must_use]
+    pub fn with_recommendation_definition_detail(
+        mut self,
+        recommendation_definition_detail: crate::metadata::communities::RecommendationDefinitionDetail,
+    ) -> Self {
+        self.recommendation_definition_detail = recommendation_definition_detail;
+        self
+    }
+    /// Sets `ScheduledRecommendation`.
+    #[must_use]
+    pub fn with_scheduled_recommendation(
+        mut self,
+        scheduled_recommendation: crate::metadata::communities::ScheduledRecommendation,
+    ) -> Self {
+        self.scheduled_recommendation = scheduled_recommendation;
+        self
+    }
+    /// Sets `ScheduledRecommendationDetail`.
+    #[must_use]
+    pub fn with_scheduled_recommendation_detail(
+        mut self,
+        scheduled_recommendation_detail: crate::metadata::communities::ScheduledRecommendationDetail,
+    ) -> Self {
+        self.scheduled_recommendation_detail = scheduled_recommendation_detail;
+        self
+    }
+    /// Sets `ReputationLevelDefinitions`.
+    #[must_use]
+    pub fn with_reputation_level_definitions(
+        mut self,
+        reputation_level_definitions: crate::metadata::communities::ReputationLevelDefinitions,
+    ) -> Self {
+        self.reputation_level_definitions = reputation_level_definitions;
+        self
+    }
+    /// Sets `ReputationLevel`.
+    #[must_use]
+    pub fn with_reputation_level(
+        mut self,
+        reputation_level: crate::metadata::communities::ReputationLevel,
+    ) -> Self {
+        self.reputation_level = reputation_level;
+        self
+    }
+    /// Sets `ReputationBranding`.
+    #[must_use]
+    pub fn with_reputation_branding(
+        mut self,
+        reputation_branding: crate::metadata::communities::ReputationBranding,
+    ) -> Self {
+        self.reputation_branding = reputation_branding;
+        self
+    }
+    /// Sets `ReputationPointsRules`.
+    #[must_use]
+    pub fn with_reputation_points_rules(
+        mut self,
+        reputation_points_rules: crate::metadata::communities::ReputationPointsRules,
+    ) -> Self {
+        self.reputation_points_rules = reputation_points_rules;
+        self
+    }
+    /// Sets `ReputationPointsRule`.
+    #[must_use]
+    pub fn with_reputation_points_rule(
+        mut self,
+        reputation_points_rule: crate::metadata::communities::ReputationPointsRule,
+    ) -> Self {
+        self.reputation_points_rule = reputation_points_rule;
+        self
+    }
+    /// Sets `NetworkTabSet`.
+    #[must_use]
+    pub fn with_network_tab_set(
+        mut self,
+        network_tab_set: crate::metadata::communities::NetworkTabSet,
+    ) -> Self {
+        self.network_tab_set = network_tab_set;
+        self
+    }
+    /// Sets `NotificationTypeConfig`.
+    #[must_use]
+    pub fn with_notification_type_config(
+        mut self,
+        notification_type_config: crate::metadata::platformevents::NotificationTypeConfig,
+    ) -> Self {
+        self.notification_type_config = notification_type_config;
+        self
+    }
+    /// Sets `NotificationTypeSettings`.
+    #[must_use]
+    pub fn with_notification_type_settings(
+        mut self,
+        notification_type_settings: crate::metadata::platformevents::NotificationTypeSettings,
+    ) -> Self {
+        self.notification_type_settings = notification_type_settings;
+        self
+    }
+    /// Sets `AppSettings`.
+    #[must_use]
+    pub fn with_app_settings(
+        mut self,
+        app_settings: crate::metadata::platformevents::AppSettings,
+    ) -> Self {
+        self.app_settings = app_settings;
+        self
+    }
+    /// Sets `NotificationChannels`.
+    #[must_use]
+    pub fn with_notification_channels(
+        mut self,
+        notification_channels: crate::metadata::platformevents::NotificationChannels,
+    ) -> Self {
+        self.notification_channels = notification_channels;
+        self
+    }
+    /// Sets `NotificationsSettings`.
+    #[must_use]
+    pub fn with_notifications_settings(
+        mut self,
+        notifications_settings: crate::settings::org_settings::NotificationsSettings,
+    ) -> Self {
+        self.notifications_settings = notifications_settings;
+        self
+    }
+    /// Sets `OauthCustomScope`.
+    #[must_use]
+    pub fn with_oauth_custom_scope(
+        mut self,
+        oauth_custom_scope: crate::metadata::identity::OauthCustomScope,
+    ) -> Self {
+        self.oauth_custom_scope = oauth_custom_scope;
+        self
+    }
+    /// Sets `OauthCustomScopeApp`.
+    #[must_use]
+    pub fn with_oauth_custom_scope_app(
+        mut self,
+        oauth_custom_scope_app: crate::metadata::identity::OauthCustomScopeApp,
+    ) -> Self {
+        self.oauth_custom_scope_app = oauth_custom_scope_app;
+        self
+    }
+    /// Sets `OauthOidcSettings`.
+    #[must_use]
+    pub fn with_oauth_oidc_settings(
+        mut self,
+        oauth_oidc_settings: crate::settings::org_settings::OauthOidcSettings,
+    ) -> Self {
+        self.oauth_oidc_settings = oauth_oidc_settings;
+        self
+    }
+    /// Sets `OauthTokenExchangeHandler`.
+    #[must_use]
+    pub fn with_oauth_token_exchange_handler(
+        mut self,
+        oauth_token_exchange_handler: crate::metadata::identity::OauthTokenExchangeHandler,
+    ) -> Self {
+        self.oauth_token_exchange_handler = oauth_token_exchange_handler;
+        self
+    }
+    /// Sets `OauthTokenExchHandlerApp`.
+    #[must_use]
+    pub fn with_oauth_token_exch_handler_app(
+        mut self,
+        oauth_token_exch_handler_app: crate::metadata::identity::OauthTokenExchHandlerApp,
+    ) -> Self {
+        self.oauth_token_exch_handler_app = oauth_token_exch_handler_app;
+        self
+    }
+    /// Sets `ObjectLinkingSettings`.
+    #[must_use]
+    pub fn with_object_linking_settings(
+        mut self,
+        object_linking_settings: crate::settings::org_settings::ObjectLinkingSettings,
+    ) -> Self {
+        self.object_linking_settings = object_linking_settings;
+        self
+    }
+    /// Sets `ObjectMappingSettings`.
+    #[must_use]
+    pub fn with_object_mapping_settings(
+        mut self,
+        object_mapping_settings: crate::metadata::fslmpsettingsdeployment::ObjectMappingSettings,
+    ) -> Self {
+        self.object_mapping_settings = object_mapping_settings;
+        self
+    }
+    /// Sets `ObjectMappingSetting`.
+    #[must_use]
+    pub fn with_object_mapping_setting(
+        mut self,
+        object_mapping_setting: crate::metadata::fslmpsettingsdeployment::ObjectMappingSetting,
+    ) -> Self {
+        self.object_mapping_setting = object_mapping_setting;
+        self
+    }
+    /// Sets `ObjectSourceTargetMap`.
+    #[must_use]
+    pub fn with_object_source_target_map(
+        mut self,
+        object_source_target_map: crate::metadata::objectmappings::ObjectSourceTargetMap,
+    ) -> Self {
+        self.object_source_target_map = object_source_target_map;
+        self
+    }
+    /// Sets `FieldSourceTargetMap`.
+    #[must_use]
+    pub fn with_field_source_target_map(
+        mut self,
+        field_source_target_map: crate::metadata::objectmappings::FieldSourceTargetMap,
+    ) -> Self {
+        self.field_source_target_map = field_source_target_map;
+        self
+    }
+    /// Sets `OmniChannelPricingSettings`.
+    #[must_use]
+    pub fn with_omni_channel_pricing_settings(
+        mut self,
+        omni_channel_pricing_settings: crate::settings::org_settings::OmniChannelPricingSettings,
+    ) -> Self {
+        self.omni_channel_pricing_settings = omni_channel_pricing_settings;
+        self
+    }
+    /// Sets `OmniChannelSettings`.
+    #[must_use]
+    pub fn with_omni_channel_settings(
+        mut self,
+        omni_channel_settings: crate::settings::org_settings::OmniChannelSettings,
+    ) -> Self {
+        self.omni_channel_settings = omni_channel_settings;
+        self
+    }
+    /// Sets `OmniDataTransform`.
+    #[must_use]
+    pub fn with_omni_data_transform(
+        mut self,
+        omni_data_transform: crate::metadata::omnistudioorgperm::OmniDataTransform,
+    ) -> Self {
+        self.omni_data_transform = omni_data_transform;
+        self
+    }
+    /// Sets `OmniDataTransformItem`.
+    #[must_use]
+    pub fn with_omni_data_transform_item(
+        mut self,
+        omni_data_transform_item: crate::metadata::omnistudioorgperm::OmniDataTransformItem,
+    ) -> Self {
+        self.omni_data_transform_item = omni_data_transform_item;
+        self
+    }
+    /// Sets `OmniExtTrackingDef`.
+    #[must_use]
+    pub fn with_omni_ext_tracking_def(
+        mut self,
+        omni_ext_tracking_def: crate::metadata::admissionsconnectuser::OmniExtTrackingDef,
+    ) -> Self {
+        self.omni_ext_tracking_def = omni_ext_tracking_def;
+        self
+    }
+    /// Sets `OmniExtTrackingEventDef`.
+    #[must_use]
+    pub fn with_omni_ext_tracking_event_def(
+        mut self,
+        omni_ext_tracking_event_def: crate::metadata::omnistudio::OmniExtTrackingEventDef,
+    ) -> Self {
+        self.omni_ext_tracking_event_def = omni_ext_tracking_event_def;
+        self
+    }
+    /// Sets `OmniIntegrationProcedure`.
+    #[must_use]
+    pub fn with_omni_integration_procedure(
+        mut self,
+        omni_integration_procedure: crate::metadata::omnistudioorgperm::OmniIntegrationProcedure,
+    ) -> Self {
+        self.omni_integration_procedure = omni_integration_procedure;
+        self
+    }
+    /// Sets `OmniProcessElement`.
+    #[must_use]
+    pub fn with_omni_process_element(
+        mut self,
+        omni_process_element: crate::metadata::omnistudioorgperm::OmniProcessElement,
+    ) -> Self {
+        self.omni_process_element = omni_process_element;
+        self
+    }
+    /// Sets `OmniScript`.
+    #[must_use]
+    pub fn with_omni_script(
+        mut self,
+        omni_script: crate::metadata::omnistudioorgperm::OmniScript,
+    ) -> Self {
+        self.omni_script = omni_script;
+        self
+    }
+    /// Sets `AssessmentDefinitionMetadata`.
+    #[must_use]
+    pub fn with_assessment_definition_metadata(
+        mut self,
+        assessment_definition_metadata: crate::metadata::omnistudioorgperm::AssessmentDefinitionMetadata,
+    ) -> Self {
+        self.assessment_definition_metadata = assessment_definition_metadata;
+        self
+    }
+    /// Sets `OmniAssessmentTaskMetadata`.
+    #[must_use]
+    pub fn with_omni_assessment_task_metadata(
+        mut self,
+        omni_assessment_task_metadata: crate::metadata::omnistudioorgperm::OmniAssessmentTaskMetadata,
+    ) -> Self {
+        self.omni_assessment_task_metadata = omni_assessment_task_metadata;
+        self
+    }
+    /// Sets `OmniStudioSettings`.
+    #[must_use]
+    pub fn with_omni_studio_settings(
+        mut self,
+        omni_studio_settings: crate::settings::org_settings::OmniStudioSettings,
+    ) -> Self {
+        self.omni_studio_settings = omni_studio_settings;
+        self
+    }
+    /// Sets `OmniSupervisorConfig`.
+    #[must_use]
+    pub fn with_omni_supervisor_config(
+        mut self,
+        omni_supervisor_config: crate::metadata::eanduagentforce::OmniSupervisorConfig,
+    ) -> Self {
+        self.omni_supervisor_config = omni_supervisor_config;
+        self
+    }
+    /// Sets `OmniSpvsrConfigAIAgent`.
+    #[must_use]
+    pub fn with_omni_spvsr_config_ai_agent(
+        mut self,
+        omni_spvsr_config_ai_agent: crate::metadata::eanduagentforce::OmniSpvsrConfigAIAgent,
+    ) -> Self {
+        self.omni_spvsr_config_ai_agent = omni_spvsr_config_ai_agent;
+        self
+    }
+    /// Sets `OmniSupervisorConfigAction`.
+    #[must_use]
+    pub fn with_omni_supervisor_config_action(
+        mut self,
+        omni_supervisor_config_action: crate::metadata::eanduagentforce::OmniSupervisorConfigAction,
+    ) -> Self {
+        self.omni_supervisor_config_action = omni_supervisor_config_action;
+        self
+    }
+    /// Sets `OmniSupervisorConfigGroup`.
+    #[must_use]
+    pub fn with_omni_supervisor_config_group(
+        mut self,
+        omni_supervisor_config_group: crate::metadata::eanduagentforce::OmniSupervisorConfigGroup,
+    ) -> Self {
+        self.omni_supervisor_config_group = omni_supervisor_config_group;
+        self
+    }
+    /// Sets `OmniSupervisorConfigProfile`.
+    #[must_use]
+    pub fn with_omni_supervisor_config_profile(
+        mut self,
+        omni_supervisor_config_profile: crate::metadata::eanduagentforce::OmniSupervisorConfigProfile,
+    ) -> Self {
+        self.omni_supervisor_config_profile = omni_supervisor_config_profile;
+        self
+    }
+    /// Sets `OmniSupervisorConfigQueue`.
+    #[must_use]
+    pub fn with_omni_supervisor_config_queue(
+        mut self,
+        omni_supervisor_config_queue: crate::metadata::eanduagentforce::OmniSupervisorConfigQueue,
+    ) -> Self {
+        self.omni_supervisor_config_queue = omni_supervisor_config_queue;
+        self
+    }
+    /// Sets `OmniSupervisorConfigSkill`.
+    #[must_use]
+    pub fn with_omni_supervisor_config_skill(
+        mut self,
+        omni_supervisor_config_skill: crate::metadata::eanduagentforce::OmniSupervisorConfigSkill,
+    ) -> Self {
+        self.omni_supervisor_config_skill = omni_supervisor_config_skill;
+        self
+    }
+    /// Sets `OmniSupervisorConfigTab`.
+    #[must_use]
+    pub fn with_omni_supervisor_config_tab(
+        mut self,
+        omni_supervisor_config_tab: crate::metadata::eanduagentforce::OmniSupervisorConfigTab,
+    ) -> Self {
+        self.omni_supervisor_config_tab = omni_supervisor_config_tab;
+        self
+    }
+    /// Sets `OmniSupervisorConfigUser`.
+    #[must_use]
+    pub fn with_omni_supervisor_config_user(
+        mut self,
+        omni_supervisor_config_user: crate::metadata::eanduagentforce::OmniSupervisorConfigUser,
+    ) -> Self {
+        self.omni_supervisor_config_user = omni_supervisor_config_user;
+        self
+    }
+    /// Sets `OmniTrackingComponentDef`.
+    #[must_use]
+    pub fn with_omni_tracking_component_def(
+        mut self,
+        omni_tracking_component_def: crate::metadata::omnistudio::OmniTrackingComponentDef,
+    ) -> Self {
+        self.omni_tracking_component_def = omni_tracking_component_def;
+        self
+    }
+    /// Sets `OmniTrackingGroup`.
+    #[must_use]
+    pub fn with_omni_tracking_group(
+        mut self,
+        omni_tracking_group: crate::metadata::admissionsconnectuser::OmniTrackingGroup,
+    ) -> Self {
+        self.omni_tracking_group = omni_tracking_group;
+        self
+    }
+    /// Sets `OmniUiCard`.
+    #[must_use]
+    pub fn with_omni_ui_card(
+        mut self,
+        omni_ui_card: crate::metadata::omnistudioorgperm::OmniUiCard,
+    ) -> Self {
+        self.omni_ui_card = omni_ui_card;
+        self
+    }
+    /// Sets `OmniscriptDefinition`.
+    #[must_use]
+    pub fn with_omniscript_definition(
+        mut self,
+        omniscript_definition: crate::metadata::financialservicesuser::OmniscriptDefinition,
+    ) -> Self {
+        self.omniscript_definition = omniscript_definition;
+        self
+    }
+    /// Sets `OmniscriptDefinitionElement`.
+    #[must_use]
+    pub fn with_omniscript_definition_element(
+        mut self,
+        omniscript_definition_element: crate::metadata::financialservicesuser::OmniscriptDefinitionElement,
+    ) -> Self {
+        self.omniscript_definition_element = omniscript_definition_element;
+        self
+    }
+    /// Sets `OmniScriptElementPropertySetConfig`.
+    #[must_use]
+    pub fn with_omni_script_element_property_set_config(
+        mut self,
+        omni_script_element_property_set_config: crate::metadata::financialservicesuser::OmniScriptElementPropertySetConfig,
+    ) -> Self {
+        self.omni_script_element_property_set_config = omni_script_element_property_set_config;
+        self
+    }
+    /// Sets `OpportunityScoreSettings`.
+    #[must_use]
+    pub fn with_opportunity_score_settings(
+        mut self,
+        opportunity_score_settings: crate::metadata::mediaanalytics::OpportunityScoreSettings,
+    ) -> Self {
+        self.opportunity_score_settings = opportunity_score_settings;
+        self
+    }
+    /// Sets `OpportunitySettings`.
+    #[must_use]
+    pub fn with_opportunity_settings(
+        mut self,
+        opportunity_settings: crate::settings::org_settings::OpportunitySettings,
+    ) -> Self {
+        self.opportunity_settings = opportunity_settings;
+        self
+    }
+    /// Sets `FindSimilarOppFilter`.
+    #[must_use]
+    pub fn with_find_similar_opp_filter(
+        mut self,
+        find_similar_opp_filter: crate::settings::org_settings::FindSimilarOppFilter,
+    ) -> Self {
+        self.find_similar_opp_filter = find_similar_opp_filter;
+        self
+    }
+    /// Sets `OptimizationSettings`.
+    #[must_use]
+    pub fn with_optimization_settings(
+        mut self,
+        optimization_settings: crate::metadata::fslmpsettingsdeployment::OptimizationSettings,
+    ) -> Self {
+        self.optimization_settings = optimization_settings;
+        self
+    }
+    /// Sets `OptimizationSetting`.
+    #[must_use]
+    pub fn with_optimization_setting(
+        mut self,
+        optimization_setting: crate::metadata::fslmpsettingsdeployment::OptimizationSetting,
+    ) -> Self {
+        self.optimization_setting = optimization_setting;
+        self
+    }
+    /// Sets `OrchestrationContext`.
+    #[must_use]
+    pub fn with_orchestration_context(
+        mut self,
+        orchestration_context: crate::metadata::orchestration::OrchestrationContext,
+    ) -> Self {
+        self.orchestration_context = orchestration_context;
+        self
+    }
+    /// Sets `OrchestrationContextDataset`.
+    #[must_use]
+    pub fn with_orchestration_context_dataset(
+        mut self,
+        orchestration_context_dataset: crate::metadata::orchestration::OrchestrationContextDataset,
+    ) -> Self {
+        self.orchestration_context_dataset = orchestration_context_dataset;
+        self
+    }
+    /// Sets `OrchestrationContextEvent`.
+    #[must_use]
+    pub fn with_orchestration_context_event(
+        mut self,
+        orchestration_context_event: crate::metadata::orchestration::OrchestrationContextEvent,
+    ) -> Self {
+        self.orchestration_context_event = orchestration_context_event;
+        self
+    }
+    /// Sets `OrchestrationPlanCtxMapping`.
+    #[must_use]
+    pub fn with_orchestration_plan_ctx_mapping(
+        mut self,
+        orchestration_plan_ctx_mapping: crate::metadata::billingadvanced::OrchestrationPlanCtxMapping,
+    ) -> Self {
+        self.orchestration_plan_ctx_mapping = orchestration_plan_ctx_mapping;
+        self
+    }
+    /// Sets `OrderManagementSettings`.
+    #[must_use]
+    pub fn with_order_management_settings(
+        mut self,
+        order_management_settings: crate::settings::org_settings::OrderManagementSettings,
+    ) -> Self {
+        self.order_management_settings = order_management_settings;
+        self
+    }
+    /// Sets `OrderSettings`.
+    #[must_use]
+    pub fn with_order_settings(
+        mut self,
+        order_settings: crate::settings::org_settings::OrderSettings,
+    ) -> Self {
+        self.order_settings = order_settings;
+        self
+    }
+    /// Sets `OutboundNetworkConnection`.
+    #[must_use]
+    pub fn with_outbound_network_connection(
+        mut self,
+        outbound_network_connection: crate::metadata::networksecurity::OutboundNetworkConnection,
+    ) -> Self {
+        self.outbound_network_connection = outbound_network_connection;
+        self
+    }
+    /// Sets `OutboundNetworkConnProperty`.
+    #[must_use]
+    pub fn with_outbound_network_conn_property(
+        mut self,
+        outbound_network_conn_property: crate::metadata::networksecurity::OutboundNetworkConnProperty,
+    ) -> Self {
+        self.outbound_network_conn_property = outbound_network_conn_property;
+        self
+    }
+    /// Sets `Package`.
+    #[must_use]
+    pub fn with_package(mut self, package: crate::packaging::packages::Package) -> Self {
+        self.package = package;
+        self
+    }
+    /// Sets `ProfileObjectPermissions`.
+    #[must_use]
+    pub fn with_profile_object_permissions(
+        mut self,
+        profile_object_permissions: crate::common::ProfileObjectPermissions,
+    ) -> Self {
+        self.profile_object_permissions = profile_object_permissions;
+        self
+    }
+    /// Sets `PackageTypeMembers`.
+    #[must_use]
+    pub fn with_package_type_members(
+        mut self,
+        package_type_members: crate::packaging::packages::PackageTypeMembers,
+    ) -> Self {
+        self.package_type_members = package_type_members;
+        self
+    }
+    /// Sets `PardotEinsteinSettings`.
+    #[must_use]
+    pub fn with_pardot_einstein_settings(
+        mut self,
+        pardot_einstein_settings: crate::settings::org_settings::PardotEinsteinSettings,
+    ) -> Self {
+        self.pardot_einstein_settings = pardot_einstein_settings;
+        self
+    }
+    /// Sets `PardotSettings`.
+    #[must_use]
+    pub fn with_pardot_settings(
+        mut self,
+        pardot_settings: crate::settings::org_settings::PardotSettings,
+    ) -> Self {
+        self.pardot_settings = pardot_settings;
+        self
+    }
+    /// Sets `ParticipantRole`.
+    #[must_use]
+    pub fn with_participant_role(
+        mut self,
+        participant_role: crate::metadata::actionableeventorchestration::ParticipantRole,
+    ) -> Self {
+        self.participant_role = participant_role;
+        self
+    }
+    /// Sets `PartyDataModelSettings`.
+    #[must_use]
+    pub fn with_party_data_model_settings(
+        mut self,
+        party_data_model_settings: crate::settings::org_settings::PartyDataModelSettings,
+    ) -> Self {
+        self.party_data_model_settings = party_data_model_settings;
+        self
+    }
+    /// Sets `PathAssistant`.
+    #[must_use]
+    pub fn with_path_assistant(
+        mut self,
+        path_assistant: crate::metadata::stages::PathAssistant,
+    ) -> Self {
+        self.path_assistant = path_assistant;
+        self
+    }
+    /// Sets `PathAssistantStep`.
+    #[must_use]
+    pub fn with_path_assistant_step(
+        mut self,
+        path_assistant_step: crate::metadata::stages::PathAssistantStep,
+    ) -> Self {
+        self.path_assistant_step = path_assistant_step;
+        self
+    }
+    /// Sets `PathAssistantSettings`.
+    #[must_use]
+    pub fn with_path_assistant_settings(
+        mut self,
+        path_assistant_settings: crate::settings::org_settings::PathAssistantSettings,
+    ) -> Self {
+        self.path_assistant_settings = path_assistant_settings;
+        self
+    }
+    /// Sets `PaymentGatewayProvider`.
+    #[must_use]
+    pub fn with_payment_gateway_provider(
+        mut self,
+        payment_gateway_provider: crate::metadata::commerce::PaymentGatewayProvider,
+    ) -> Self {
+        self.payment_gateway_provider = payment_gateway_provider;
+        self
+    }
+    /// Sets `PaymentsSettings`.
+    #[must_use]
+    pub fn with_payments_settings(
+        mut self,
+        payments_settings: crate::settings::org_settings::PaymentsSettings,
+    ) -> Self {
+        self.payments_settings = payments_settings;
+        self
+    }
+    /// Sets `PaymentsSharingSettings`.
+    #[must_use]
+    pub fn with_payments_sharing_settings(
+        mut self,
+        payments_sharing_settings: crate::metadata::billingadvanced::PaymentsSharingSettings,
+    ) -> Self {
+        self.payments_sharing_settings = payments_sharing_settings;
+        self
+    }
+    /// Sets `PermissionSet`.
+    #[must_use]
+    pub fn with_permission_set(
+        mut self,
+        permission_set: crate::metadata::permissions::PermissionSet,
+    ) -> Self {
+        self.permission_set = permission_set;
+        self
+    }
+    /// Sets `PermissionSetAgentAccess`.
+    #[must_use]
+    pub fn with_permission_set_agent_access(
+        mut self,
+        permission_set_agent_access: crate::metadata::permissions::PermissionSetAgentAccess,
+    ) -> Self {
+        self.permission_set_agent_access = permission_set_agent_access;
+        self
+    }
+    /// Sets `PermissionSetApplicationVisibility`.
+    #[must_use]
+    pub fn with_permission_set_application_visibility(
+        mut self,
+        permission_set_application_visibility: crate::metadata::permissions::PermissionSetApplicationVisibility,
+    ) -> Self {
+        self.permission_set_application_visibility = permission_set_application_visibility;
+        self
+    }
+    /// Sets `PermissionSetApexClassAccess`.
+    #[must_use]
+    pub fn with_permission_set_apex_class_access(
+        mut self,
+        permission_set_apex_class_access: crate::metadata::permissions::PermissionSetApexClassAccess,
+    ) -> Self {
+        self.permission_set_apex_class_access = permission_set_apex_class_access;
+        self
+    }
+    /// Sets `PermissionSetCustomMetadataTypeAccess`.
+    #[must_use]
+    pub fn with_permission_set_custom_metadata_type_access(
+        mut self,
+        permission_set_custom_metadata_type_access: crate::metadata::permissions::PermissionSetCustomMetadataTypeAccess,
+    ) -> Self {
+        self.permission_set_custom_metadata_type_access =
+            permission_set_custom_metadata_type_access;
+        self
+    }
+    /// Sets `PermissionSetCustomPermissions`.
+    #[must_use]
+    pub fn with_permission_set_custom_permissions(
+        mut self,
+        permission_set_custom_permissions: crate::metadata::permissions::PermissionSetCustomPermissions,
+    ) -> Self {
+        self.permission_set_custom_permissions = permission_set_custom_permissions;
+        self
+    }
+    /// Sets `PermissionSetCustomSettingAccess`.
+    #[must_use]
+    pub fn with_permission_set_custom_setting_access(
+        mut self,
+        permission_set_custom_setting_access: crate::metadata::permissions::PermissionSetCustomSettingAccess,
+    ) -> Self {
+        self.permission_set_custom_setting_access = permission_set_custom_setting_access;
+        self
+    }
+    /// Sets `PermissionSetEmailRoutingAddressAccess`.
+    #[must_use]
+    pub fn with_permission_set_email_routing_address_access(
+        mut self,
+        permission_set_email_routing_address_access: crate::metadata::permissions::PermissionSetEmailRoutingAddressAccess,
+    ) -> Self {
+        self.permission_set_email_routing_address_access =
+            permission_set_email_routing_address_access;
+        self
+    }
+    /// Sets `PermissionSetExternalCredentialPrincipalAccess`.
+    #[must_use]
+    pub fn with_permission_set_external_credential_principal_access(
+        mut self,
+        permission_set_external_credential_principal_access: crate::metadata::permissions::PermissionSetExternalCredentialPrincipalAccess,
+    ) -> Self {
+        self.permission_set_external_credential_principal_access =
+            permission_set_external_credential_principal_access;
+        self
+    }
+    /// Sets `PermissionSetExternalDataSourceAccess`.
+    #[must_use]
+    pub fn with_permission_set_external_data_source_access(
+        mut self,
+        permission_set_external_data_source_access: crate::metadata::permissions::PermissionSetExternalDataSourceAccess,
+    ) -> Self {
+        self.permission_set_external_data_source_access =
+            permission_set_external_data_source_access;
+        self
+    }
+    /// Sets `PermissionSetFieldPermissions`.
+    #[must_use]
+    pub fn with_permission_set_field_permissions(
+        mut self,
+        permission_set_field_permissions: crate::metadata::permissions::PermissionSetFieldPermissions,
+    ) -> Self {
+        self.permission_set_field_permissions = permission_set_field_permissions;
+        self
+    }
+    /// Sets `PermissionSetFlowAccess`.
+    #[must_use]
+    pub fn with_permission_set_flow_access(
+        mut self,
+        permission_set_flow_access: crate::metadata::permissions::PermissionSetFlowAccess,
+    ) -> Self {
+        self.permission_set_flow_access = permission_set_flow_access;
+        self
+    }
+    /// Sets `PermissionSetGenComputingSummaryDefAccess`.
+    #[must_use]
+    pub fn with_permission_set_gen_computing_summary_def_access(
+        mut self,
+        permission_set_gen_computing_summary_def_access: crate::metadata::permissions::PermissionSetGenComputingSummaryDefAccess,
+    ) -> Self {
+        self.permission_set_gen_computing_summary_def_access =
+            permission_set_gen_computing_summary_def_access;
+        self
+    }
+    /// Sets `PermissionSetObjectPermissions`.
+    #[must_use]
+    pub fn with_permission_set_object_permissions(
+        mut self,
+        permission_set_object_permissions: crate::metadata::permissions::PermissionSetObjectPermissions,
+    ) -> Self {
+        self.permission_set_object_permissions = permission_set_object_permissions;
+        self
+    }
+    /// Sets `PermissionSetApexPageAccess`.
+    #[must_use]
+    pub fn with_permission_set_apex_page_access(
+        mut self,
+        permission_set_apex_page_access: crate::metadata::permissions::PermissionSetApexPageAccess,
+    ) -> Self {
+        self.permission_set_apex_page_access = permission_set_apex_page_access;
+        self
+    }
+    /// Sets `PermissionSetRecordTypeVisibility`.
+    #[must_use]
+    pub fn with_permission_set_record_type_visibility(
+        mut self,
+        permission_set_record_type_visibility: crate::metadata::permissions::PermissionSetRecordTypeVisibility,
+    ) -> Self {
+        self.permission_set_record_type_visibility = permission_set_record_type_visibility;
+        self
+    }
+    /// Sets `PermissionSetServicePresenceStatusAccess`.
+    #[must_use]
+    pub fn with_permission_set_service_presence_status_access(
+        mut self,
+        permission_set_service_presence_status_access: crate::metadata::permissions::PermissionSetServicePresenceStatusAccess,
+    ) -> Self {
+        self.permission_set_service_presence_status_access =
+            permission_set_service_presence_status_access;
+        self
+    }
+    /// Sets `PermissionSetTabSetting`.
+    #[must_use]
+    pub fn with_permission_set_tab_setting(
+        mut self,
+        permission_set_tab_setting: crate::metadata::permissions::PermissionSetTabSetting,
+    ) -> Self {
+        self.permission_set_tab_setting = permission_set_tab_setting;
+        self
+    }
+    /// Sets `PermissionSetUserPermission`.
+    #[must_use]
+    pub fn with_permission_set_user_permission(
+        mut self,
+        permission_set_user_permission: crate::metadata::permissions::PermissionSetUserPermission,
+    ) -> Self {
+        self.permission_set_user_permission = permission_set_user_permission;
+        self
+    }
+    /// Sets `MutingPermissionSet`.
+    #[must_use]
+    pub fn with_muting_permission_set(
+        mut self,
+        muting_permission_set: crate::metadata::permissions::MutingPermissionSet,
+    ) -> Self {
+        self.muting_permission_set = muting_permission_set;
+        self
+    }
+    /// Sets `PermissionSetGroup`.
+    #[must_use]
+    pub fn with_permission_set_group(
+        mut self,
+        permission_set_group: crate::metadata::permissions::PermissionSetGroup,
+    ) -> Self {
+        self.permission_set_group = permission_set_group;
+        self
+    }
+    /// Sets `PermissionSetLicenseDefinition`.
+    #[must_use]
+    pub fn with_permission_set_license_definition(
+        mut self,
+        permission_set_license_definition: crate::metadata::permissions::PermissionSetLicenseDefinition,
+    ) -> Self {
+        self.permission_set_license_definition = permission_set_license_definition;
+        self
+    }
+    /// Sets `PermissionSetLicenseDefinitionCustomObject`.
+    #[must_use]
+    pub fn with_permission_set_license_definition_custom_object(
+        mut self,
+        permission_set_license_definition_custom_object: crate::metadata::permissions::PermissionSetLicenseDefinitionCustomObject,
+    ) -> Self {
+        self.permission_set_license_definition_custom_object =
+            permission_set_license_definition_custom_object;
+        self
+    }
+    /// Sets `PermissionSetLicenseDefinitionCustomPermission`.
+    #[must_use]
+    pub fn with_permission_set_license_definition_custom_permission(
+        mut self,
+        permission_set_license_definition_custom_permission: crate::metadata::permissions::PermissionSetLicenseDefinitionCustomPermission,
+    ) -> Self {
+        self.permission_set_license_definition_custom_permission =
+            permission_set_license_definition_custom_permission;
+        self
+    }
+    /// Sets `PersonAccountOwnerPowerUser`.
+    #[must_use]
+    pub fn with_person_account_owner_power_user(
+        mut self,
+        person_account_owner_power_user: crate::metadata::commonprm::PersonAccountOwnerPowerUser,
+    ) -> Self {
+        self.person_account_owner_power_user = person_account_owner_power_user;
+        self
+    }
+    /// Sets `PicklistSettings`.
+    #[must_use]
+    pub fn with_picklist_settings(
+        mut self,
+        picklist_settings: crate::settings::org_settings::PicklistSettings,
+    ) -> Self {
+        self.picklist_settings = picklist_settings;
+        self
+    }
+    /// Sets `PlatformCachePartition`.
+    #[must_use]
+    pub fn with_platform_cache_partition(
+        mut self,
+        platform_cache_partition: crate::metadata::platformevents::PlatformCachePartition,
+    ) -> Self {
+        self.platform_cache_partition = platform_cache_partition;
+        self
+    }
+    /// Sets `PlatformCachePartitionType`.
+    #[must_use]
+    pub fn with_platform_cache_partition_type(
+        mut self,
+        platform_cache_partition_type: crate::metadata::platformevents::PlatformCachePartitionType,
+    ) -> Self {
+        self.platform_cache_partition_type = platform_cache_partition_type;
+        self
+    }
+    /// Sets `PlatformComputeApp`.
+    #[must_use]
+    pub fn with_platform_compute_app(
+        mut self,
+        platform_compute_app: crate::metadata::platformcompute::PlatformComputeApp,
+    ) -> Self {
+        self.platform_compute_app = platform_compute_app;
+        self
+    }
+    /// Sets `PlatformEncryptionSettings`.
+    #[must_use]
+    pub fn with_platform_encryption_settings(
+        mut self,
+        platform_encryption_settings: crate::settings::org_settings::PlatformEncryptionSettings,
+    ) -> Self {
+        self.platform_encryption_settings = platform_encryption_settings;
+        self
+    }
+    /// Sets `PlatformEventChannel`.
+    #[must_use]
+    pub fn with_platform_event_channel(
+        mut self,
+        platform_event_channel: crate::metadata::integration::PlatformEventChannel,
+    ) -> Self {
+        self.platform_event_channel = platform_event_channel;
+        self
+    }
+    /// Sets `PlatformEventChannelMember`.
+    #[must_use]
+    pub fn with_platform_event_channel_member(
+        mut self,
+        platform_event_channel_member: crate::metadata::integration::PlatformEventChannelMember,
+    ) -> Self {
+        self.platform_event_channel_member = platform_event_channel_member;
+        self
+    }
+    /// Sets `EnrichedField`.
+    #[must_use]
+    pub fn with_enriched_field(
+        mut self,
+        enriched_field: crate::metadata::integration::EnrichedField,
+    ) -> Self {
+        self.enriched_field = enriched_field;
+        self
+    }
+    /// Sets `PlatformEventMigration`.
+    #[must_use]
+    pub fn with_platform_event_migration(
+        mut self,
+        platform_event_migration: crate::metadata::platformevents::PlatformEventMigration,
+    ) -> Self {
+        self.platform_event_migration = platform_event_migration;
+        self
+    }
+    /// Sets `PolicyRuleDefinition`.
+    #[must_use]
+    pub fn with_policy_rule_definition(
+        mut self,
+        policy_rule_definition: crate::metadata::enforceomatic::PolicyRuleDefinition,
+    ) -> Self {
+        self.policy_rule_definition = policy_rule_definition;
+        self
+    }
+    /// Sets `PolicyRuleDefinitionSet`.
+    #[must_use]
+    pub fn with_policy_rule_definition_set(
+        mut self,
+        policy_rule_definition_set: crate::metadata::enforceomatic::PolicyRuleDefinitionSet,
+    ) -> Self {
+        self.policy_rule_definition_set = policy_rule_definition_set;
+        self
+    }
+    /// Sets `Portal`.
+    #[must_use]
+    pub fn with_portal(mut self, portal: crate::metadata::portals::Portal) -> Self {
+        self.portal = portal;
+        self
+    }
+    /// Sets `PortalsSettings`.
+    #[must_use]
+    pub fn with_portals_settings(
+        mut self,
+        portals_settings: crate::settings::org_settings::PortalsSettings,
+    ) -> Self {
+        self.portals_settings = portals_settings;
+        self
+    }
+    /// Sets `PostTemplate`.
+    #[must_use]
+    pub fn with_post_template(
+        mut self,
+        post_template: crate::metadata::feed::PostTemplate,
+    ) -> Self {
+        self.post_template = post_template;
+        self
+    }
+    /// Sets `PredictionBuilderSettings`.
+    #[must_use]
+    pub fn with_prediction_builder_settings(
+        mut self,
+        prediction_builder_settings: crate::settings::org_settings::PredictionBuilderSettings,
+    ) -> Self {
+        self.prediction_builder_settings = prediction_builder_settings;
+        self
+    }
+    /// Sets `PresenceDeclineReason`.
+    #[must_use]
+    pub fn with_presence_decline_reason(
+        mut self,
+        presence_decline_reason: crate::metadata::omnichannel::PresenceDeclineReason,
+    ) -> Self {
+        self.presence_decline_reason = presence_decline_reason;
+        self
+    }
+    /// Sets `PresenceUserConfig`.
+    #[must_use]
+    pub fn with_presence_user_config(
+        mut self,
+        presence_user_config: crate::metadata::omnichannel::PresenceUserConfig,
+    ) -> Self {
+        self.presence_user_config = presence_user_config;
+        self
+    }
+    /// Sets `PresenceConfigAssignments`.
+    #[must_use]
+    pub fn with_presence_config_assignments(
+        mut self,
+        presence_config_assignments: crate::metadata::omnichannel::PresenceConfigAssignments,
+    ) -> Self {
+        self.presence_config_assignments = presence_config_assignments;
+        self
+    }
+    /// Sets `PresenceConfigProfileAssignments`.
+    #[must_use]
+    pub fn with_presence_config_profile_assignments(
+        mut self,
+        presence_config_profile_assignments: crate::metadata::omnichannel::PresenceConfigProfileAssignments,
+    ) -> Self {
+        self.presence_config_profile_assignments = presence_config_profile_assignments;
+        self
+    }
+    /// Sets `PresenceConfigUserAssignments`.
+    #[must_use]
+    pub fn with_presence_config_user_assignments(
+        mut self,
+        presence_config_user_assignments: crate::metadata::omnichannel::PresenceConfigUserAssignments,
+    ) -> Self {
+        self.presence_config_user_assignments = presence_config_user_assignments;
+        self
+    }
+    /// Sets `PriceRule`.
+    #[must_use]
+    pub fn with_price_rule(mut self, price_rule: crate::metadata::cpq::PriceRule) -> Self {
+        self.price_rule = price_rule;
+        self
+    }
+    /// Sets `PriceRuleAction`.
+    #[must_use]
+    pub fn with_price_rule_action(
+        mut self,
+        price_rule_action: crate::metadata::cpq::PriceRuleAction,
+    ) -> Self {
+        self.price_rule_action = price_rule_action;
+        self
+    }
+    /// Sets `PriceRuleActionItem`.
+    #[must_use]
+    pub fn with_price_rule_action_item(
+        mut self,
+        price_rule_action_item: crate::metadata::cpq::PriceRuleActionItem,
+    ) -> Self {
+        self.price_rule_action_item = price_rule_action_item;
+        self
+    }
+    /// Sets `PriceRuleCondition`.
+    #[must_use]
+    pub fn with_price_rule_condition(
+        mut self,
+        price_rule_condition: crate::metadata::cpq::PriceRuleCondition,
+    ) -> Self {
+        self.price_rule_condition = price_rule_condition;
+        self
+    }
+    /// Sets `PriceRuleConditionFilter`.
+    #[must_use]
+    pub fn with_price_rule_condition_filter(
+        mut self,
+        price_rule_condition_filter: crate::metadata::cpq::PriceRuleConditionFilter,
+    ) -> Self {
+        self.price_rule_condition_filter = price_rule_condition_filter;
+        self
+    }
+    /// Sets `PriceRuleExecutionStage`.
+    #[must_use]
+    pub fn with_price_rule_execution_stage(
+        mut self,
+        price_rule_execution_stage: crate::metadata::cpq::PriceRuleExecutionStage,
+    ) -> Self {
+        self.price_rule_execution_stage = price_rule_execution_stage;
+        self
+    }
+    /// Sets `PrivacyAgentSettings`.
+    #[must_use]
+    pub fn with_privacy_agent_settings(
+        mut self,
+        privacy_agent_settings: crate::settings::org_settings::PrivacyAgentSettings,
+    ) -> Self {
+        self.privacy_agent_settings = privacy_agent_settings;
+        self
+    }
+    /// Sets `PrivacyOrgConfig`.
+    #[must_use]
+    pub fn with_privacy_org_config(
+        mut self,
+        privacy_org_config: crate::metadata::dataprivacy::PrivacyOrgConfig,
+    ) -> Self {
+        self.privacy_org_config = privacy_org_config;
+        self
+    }
+    /// Sets `PrivacySettings`.
+    #[must_use]
+    pub fn with_privacy_settings(
+        mut self,
+        privacy_settings: crate::settings::org_settings::PrivacySettings,
+    ) -> Self {
+        self.privacy_settings = privacy_settings;
+        self
+    }
+    /// Sets `ProcessFlowMigration`.
+    #[must_use]
+    pub fn with_process_flow_migration(
+        mut self,
+        process_flow_migration: crate::metadata::flows::ProcessFlowMigration,
+    ) -> Self {
+        self.process_flow_migration = process_flow_migration;
+        self
+    }
+    /// Sets `ProductAttrDisplayConfig`.
+    #[must_use]
+    pub fn with_product_attr_display_config(
+        mut self,
+        product_attr_display_config: crate::metadata::industriesepcmvpnext::ProductAttrDisplayConfig,
+    ) -> Self {
+        self.product_attr_display_config = product_attr_display_config;
+        self
+    }
+    /// Sets `ProductAttributeSet`.
+    #[must_use]
+    pub fn with_product_attribute_set(
+        mut self,
+        product_attribute_set: crate::metadata::highscaleorders::ProductAttributeSet,
+    ) -> Self {
+        self.product_attribute_set = product_attribute_set;
+        self
+    }
+    /// Sets `ProductAttributeSetItem`.
+    #[must_use]
+    pub fn with_product_attribute_set_item(
+        mut self,
+        product_attribute_set_item: crate::metadata::highscaleorders::ProductAttributeSetItem,
+    ) -> Self {
+        self.product_attribute_set_item = product_attribute_set_item;
+        self
+    }
+    /// Sets `ProductCatalogManagementSettings`.
+    #[must_use]
+    pub fn with_product_catalog_management_settings(
+        mut self,
+        product_catalog_management_settings: crate::metadata::b2bloyaltymanagement::ProductCatalogManagementSettings,
+    ) -> Self {
+        self.product_catalog_management_settings = product_catalog_management_settings;
+        self
+    }
+    /// Sets `ProductDiscoverySettings`.
+    #[must_use]
+    pub fn with_product_discovery_settings(
+        mut self,
+        product_discovery_settings: crate::settings::org_settings::ProductDiscoverySettings,
+    ) -> Self {
+        self.product_discovery_settings = product_discovery_settings;
+        self
+    }
+    /// Sets `ProductSettings`.
+    #[must_use]
+    pub fn with_product_settings(
+        mut self,
+        product_settings: crate::settings::org_settings::ProductSettings,
+    ) -> Self {
+        self.product_settings = product_settings;
+        self
+    }
+    /// Sets `ProductSpecificationRecType`.
+    #[must_use]
+    pub fn with_product_specification_rec_type(
+        mut self,
+        product_specification_rec_type: crate::metadata::b2bloyaltymanagement::ProductSpecificationRecType,
+    ) -> Self {
+        self.product_specification_rec_type = product_specification_rec_type;
+        self
+    }
+    /// Sets `ProductSpecificationType`.
+    #[must_use]
+    pub fn with_product_specification_type(
+        mut self,
+        product_specification_type: crate::metadata::b2bloyaltymanagement::ProductSpecificationType,
+    ) -> Self {
+        self.product_specification_type = product_specification_type;
+        self
+    }
+    /// Sets `Profile`.
+    #[must_use]
+    pub fn with_profile(mut self, profile: crate::metadata::permissions::Profile) -> Self {
+        self.profile = profile;
+        self
+    }
+    /// Sets `ProfileAgentAccess`.
+    #[must_use]
+    pub fn with_profile_agent_access(
+        mut self,
+        profile_agent_access: crate::metadata::permissions::ProfileAgentAccess,
+    ) -> Self {
+        self.profile_agent_access = profile_agent_access;
+        self
+    }
+    /// Sets `ProfileApplicationVisibility`.
+    #[must_use]
+    pub fn with_profile_application_visibility(
+        mut self,
+        profile_application_visibility: crate::metadata::permissions::ProfileApplicationVisibility,
+    ) -> Self {
+        self.profile_application_visibility = profile_application_visibility;
+        self
+    }
+    /// Sets `ProfileCategoryGroupVisibility`.
+    #[must_use]
+    pub fn with_profile_category_group_visibility(
+        mut self,
+        profile_category_group_visibility: crate::metadata::permissions::ProfileCategoryGroupVisibility,
+    ) -> Self {
+        self.profile_category_group_visibility = profile_category_group_visibility;
+        self
+    }
+    /// Sets `ProfileApexClassAccess`.
+    #[must_use]
+    pub fn with_profile_apex_class_access(
+        mut self,
+        profile_apex_class_access: crate::metadata::permissions::ProfileApexClassAccess,
+    ) -> Self {
+        self.profile_apex_class_access = profile_apex_class_access;
+        self
+    }
+    /// Sets `ProfileCustomMetadataTypeAccess`.
+    #[must_use]
+    pub fn with_profile_custom_metadata_type_access(
+        mut self,
+        profile_custom_metadata_type_access: crate::metadata::permissions::ProfileCustomMetadataTypeAccess,
+    ) -> Self {
+        self.profile_custom_metadata_type_access = profile_custom_metadata_type_access;
+        self
+    }
+    /// Sets `ProfileCustomPermissions`.
+    #[must_use]
+    pub fn with_profile_custom_permissions(
+        mut self,
+        profile_custom_permissions: crate::metadata::permissions::ProfileCustomPermissions,
+    ) -> Self {
+        self.profile_custom_permissions = profile_custom_permissions;
+        self
+    }
+    /// Sets `ProfileCustomSettingAccess`.
+    #[must_use]
+    pub fn with_profile_custom_setting_access(
+        mut self,
+        profile_custom_setting_access: crate::metadata::permissions::ProfileCustomSettingAccess,
+    ) -> Self {
+        self.profile_custom_setting_access = profile_custom_setting_access;
+        self
+    }
+    /// Sets `ProfileExternalDataSourceAccess`.
+    #[must_use]
+    pub fn with_profile_external_data_source_access(
+        mut self,
+        profile_external_data_source_access: crate::metadata::permissions::ProfileExternalDataSourceAccess,
+    ) -> Self {
+        self.profile_external_data_source_access = profile_external_data_source_access;
+        self
+    }
+    /// Sets `ProfileFieldLevelSecurity`.
+    #[must_use]
+    pub fn with_profile_field_level_security(
+        mut self,
+        profile_field_level_security: crate::metadata::permissions::ProfileFieldLevelSecurity,
+    ) -> Self {
+        self.profile_field_level_security = profile_field_level_security;
+        self
+    }
+    /// Sets `ProfileFlowAccess`.
+    #[must_use]
+    pub fn with_profile_flow_access(
+        mut self,
+        profile_flow_access: crate::metadata::permissions::ProfileFlowAccess,
+    ) -> Self {
+        self.profile_flow_access = profile_flow_access;
+        self
+    }
+    /// Sets `ProfileGenComputingSummaryDefAccess`.
+    #[must_use]
+    pub fn with_profile_gen_computing_summary_def_access(
+        mut self,
+        profile_gen_computing_summary_def_access: crate::metadata::permissions::ProfileGenComputingSummaryDefAccess,
+    ) -> Self {
+        self.profile_gen_computing_summary_def_access = profile_gen_computing_summary_def_access;
+        self
+    }
+    /// Sets `ProfileLayoutAssignment`.
+    #[must_use]
+    pub fn with_profile_layout_assignment(
+        mut self,
+        profile_layout_assignment: crate::metadata::permissions::ProfileLayoutAssignment,
+    ) -> Self {
+        self.profile_layout_assignment = profile_layout_assignment;
+        self
+    }
+    /// Sets `LoginFlow`.
+    #[must_use]
+    pub fn with_login_flow(mut self, login_flow: crate::metadata::permissions::LoginFlow) -> Self {
+        self.login_flow = login_flow;
+        self
+    }
+    /// Sets `ProfileLoginHours`.
+    #[must_use]
+    pub fn with_profile_login_hours(
+        mut self,
+        profile_login_hours: crate::metadata::permissions::ProfileLoginHours,
+    ) -> Self {
+        self.profile_login_hours = profile_login_hours;
+        self
+    }
+    /// Sets `ProfileLoginIpRange`.
+    #[must_use]
+    pub fn with_profile_login_ip_range(
+        mut self,
+        profile_login_ip_range: crate::metadata::permissions::ProfileLoginIpRange,
+    ) -> Self {
+        self.profile_login_ip_range = profile_login_ip_range;
+        self
+    }
+    /// Sets `ProfileApexPageAccess`.
+    #[must_use]
+    pub fn with_profile_apex_page_access(
+        mut self,
+        profile_apex_page_access: crate::metadata::permissions::ProfileApexPageAccess,
+    ) -> Self {
+        self.profile_apex_page_access = profile_apex_page_access;
+        self
+    }
+    /// Sets `ProfileRecordTypeVisibility`.
+    #[must_use]
+    pub fn with_profile_record_type_visibility(
+        mut self,
+        profile_record_type_visibility: crate::metadata::permissions::ProfileRecordTypeVisibility,
+    ) -> Self {
+        self.profile_record_type_visibility = profile_record_type_visibility;
+        self
+    }
+    /// Sets `ProfileServicePresenceStatusAccess`.
+    #[must_use]
+    pub fn with_profile_service_presence_status_access(
+        mut self,
+        profile_service_presence_status_access: crate::metadata::permissions::ProfileServicePresenceStatusAccess,
+    ) -> Self {
+        self.profile_service_presence_status_access = profile_service_presence_status_access;
+        self
+    }
+    /// Sets `ProfileTabVisibility`.
+    #[must_use]
+    pub fn with_profile_tab_visibility(
+        mut self,
+        profile_tab_visibility: crate::metadata::permissions::ProfileTabVisibility,
+    ) -> Self {
+        self.profile_tab_visibility = profile_tab_visibility;
+        self
+    }
+    /// Sets `ProfileUserPermission`.
+    #[must_use]
+    pub fn with_profile_user_permission(
+        mut self,
+        profile_user_permission: crate::metadata::permissions::ProfileUserPermission,
+    ) -> Self {
+        self.profile_user_permission = profile_user_permission;
+        self
+    }
+    /// Sets `ProfilePasswordPolicy`.
+    #[must_use]
+    pub fn with_profile_password_policy(
+        mut self,
+        profile_password_policy: crate::metadata::permissions::ProfilePasswordPolicy,
+    ) -> Self {
+        self.profile_password_policy = profile_password_policy;
+        self
+    }
+    /// Sets `ProfileSessionSetting`.
+    #[must_use]
+    pub fn with_profile_session_setting(
+        mut self,
+        profile_session_setting: crate::metadata::permissions::ProfileSessionSetting,
+    ) -> Self {
+        self.profile_session_setting = profile_session_setting;
+        self
+    }
+    /// Sets `Prompt`.
+    #[must_use]
+    pub fn with_prompt(mut self, prompt: crate::metadata::ai::Prompt) -> Self {
+        self.prompt = prompt;
+        self
+    }
+    /// Sets `PromptVersion`.
+    #[must_use]
+    pub fn with_prompt_version(
+        mut self,
+        prompt_version: crate::metadata::ai::PromptVersion,
+    ) -> Self {
+        self.prompt_version = prompt_version;
+        self
+    }
+    /// Sets `ProviderSampleLimitTemplate`.
+    #[must_use]
+    pub fn with_provider_sample_limit_template(
+        mut self,
+        provider_sample_limit_template: crate::metadata::industriesunifiedinventory::ProviderSampleLimitTemplate,
+    ) -> Self {
+        self.provider_sample_limit_template = provider_sample_limit_template;
+        self
+    }
+    /// Sets `PublicKeyCertificate`.
+    #[must_use]
+    pub fn with_public_key_certificate(
+        mut self,
+        public_key_certificate: crate::metadata::folders::PublicKeyCertificate,
+    ) -> Self {
+        self.public_key_certificate = public_key_certificate;
+        self
+    }
+    /// Sets `PublicKeyCertificateSet`.
+    #[must_use]
+    pub fn with_public_key_certificate_set(
+        mut self,
+        public_key_certificate_set: crate::metadata::folders::PublicKeyCertificateSet,
+    ) -> Self {
+        self.public_key_certificate_set = public_key_certificate_set;
+        self
+    }
+    /// Sets `PublicKeyCertificateSetKey`.
+    #[must_use]
+    pub fn with_public_key_certificate_set_key(
+        mut self,
+        public_key_certificate_set_key: crate::metadata::folders::PublicKeyCertificateSetKey,
+    ) -> Self {
+        self.public_key_certificate_set_key = public_key_certificate_set_key;
+        self
+    }
+    /// Sets `PurchaseOrderMgmtSettings`.
+    #[must_use]
+    pub fn with_purchase_order_mgmt_settings(
+        mut self,
+        purchase_order_mgmt_settings: crate::settings::org_settings::PurchaseOrderMgmtSettings,
+    ) -> Self {
+        self.purchase_order_mgmt_settings = purchase_order_mgmt_settings;
+        self
+    }
+    /// Sets `QualityManagementSettings`.
+    #[must_use]
+    pub fn with_quality_management_settings(
+        mut self,
+        quality_management_settings: crate::settings::org_settings::QualityManagementSettings,
+    ) -> Self {
+        self.quality_management_settings = quality_management_settings;
+        self
+    }
+    /// Sets `Queue`.
+    #[must_use]
+    pub fn with_queue(mut self, queue: crate::metadata::batch::Queue) -> Self {
+        self.queue = queue;
+        self
+    }
+    /// Sets `QueueMembers`.
+    #[must_use]
+    pub fn with_queue_members(
+        mut self,
+        queue_members: crate::metadata::batch::QueueMembers,
+    ) -> Self {
+        self.queue_members = queue_members;
+        self
+    }
+    /// Sets `PublicGroups`.
+    #[must_use]
+    pub fn with_public_groups(
+        mut self,
+        public_groups: crate::metadata::batch::PublicGroups,
+    ) -> Self {
+        self.public_groups = public_groups;
+        self
+    }
+    /// Sets `RoleAndSubordinates`.
+    #[must_use]
+    pub fn with_role_and_subordinates(
+        mut self,
+        role_and_subordinates: crate::metadata::batch::RoleAndSubordinates,
+    ) -> Self {
+        self.role_and_subordinates = role_and_subordinates;
+        self
+    }
+    /// Sets `RoleAndSubordinatesInternal`.
+    #[must_use]
+    pub fn with_role_and_subordinates_internal(
+        mut self,
+        role_and_subordinates_internal: crate::metadata::batch::RoleAndSubordinatesInternal,
+    ) -> Self {
+        self.role_and_subordinates_internal = role_and_subordinates_internal;
+        self
+    }
+    /// Sets `Roles`.
+    #[must_use]
+    pub fn with_roles(mut self, roles: crate::metadata::batch::Roles) -> Self {
+        self.roles = roles;
+        self
+    }
+    /// Sets `Users`.
+    #[must_use]
+    pub fn with_users(mut self, users: crate::metadata::batch::Users) -> Self {
+        self.users = users;
+        self
+    }
+    /// Sets `QueueSobject`.
+    #[must_use]
+    pub fn with_queue_sobject(
+        mut self,
+        queue_sobject: crate::metadata::batch::QueueSobject,
+    ) -> Self {
+        self.queue_sobject = queue_sobject;
+        self
+    }
+    /// Sets `QueueRoutingConfig`.
+    #[must_use]
+    pub fn with_queue_routing_config(
+        mut self,
+        queue_routing_config: crate::metadata::batch::QueueRoutingConfig,
+    ) -> Self {
+        self.queue_routing_config = queue_routing_config;
+        self
+    }
+    /// Sets `QueueRoutingConfigSkill`.
+    #[must_use]
+    pub fn with_queue_routing_config_skill(
+        mut self,
+        queue_routing_config_skill: crate::metadata::batch::QueueRoutingConfigSkill,
+    ) -> Self {
+        self.queue_routing_config_skill = queue_routing_config_skill;
+        self
+    }
+    /// Sets `QuickAction`.
+    #[must_use]
+    pub fn with_quick_action(
+        mut self,
+        quick_action: crate::metadata::quickactions::QuickAction,
+    ) -> Self {
+        self.quick_action = quick_action;
+        self
+    }
+    /// Sets `FieldOverride`.
+    #[must_use]
+    pub fn with_field_override(
+        mut self,
+        field_override: crate::metadata::quickactions::FieldOverride,
+    ) -> Self {
+        self.field_override = field_override;
+        self
+    }
+    /// Sets `QuickActionLayout`.
+    #[must_use]
+    pub fn with_quick_action_layout(
+        mut self,
+        quick_action_layout: crate::metadata::quickactions::QuickActionLayout,
+    ) -> Self {
+        self.quick_action_layout = quick_action_layout;
+        self
+    }
+    /// Sets `QuickActionLayoutColumn`.
+    #[must_use]
+    pub fn with_quick_action_layout_column(
+        mut self,
+        quick_action_layout_column: crate::metadata::quickactions::QuickActionLayoutColumn,
+    ) -> Self {
+        self.quick_action_layout_column = quick_action_layout_column;
+        self
+    }
+    /// Sets `QuickActionLayoutItem`.
+    #[must_use]
+    pub fn with_quick_action_layout_item(
+        mut self,
+        quick_action_layout_item: crate::metadata::quickactions::QuickActionLayoutItem,
+    ) -> Self {
+        self.quick_action_layout_item = quick_action_layout_item;
+        self
+    }
+    /// Sets `QuickActionSendEmailOptions`.
+    #[must_use]
+    pub fn with_quick_action_send_email_options(
+        mut self,
+        quick_action_send_email_options: crate::metadata::quickactions::QuickActionSendEmailOptions,
+    ) -> Self {
+        self.quick_action_send_email_options = quick_action_send_email_options;
+        self
+    }
+    /// Sets `QuickTextSettings`.
+    #[must_use]
+    pub fn with_quick_text_settings(
+        mut self,
+        quick_text_settings: crate::settings::org_settings::QuickTextSettings,
+    ) -> Self {
+        self.quick_text_settings = quick_text_settings;
+        self
+    }
+    /// Sets `QuoteSettings`.
+    #[must_use]
+    pub fn with_quote_settings(
+        mut self,
+        quote_settings: crate::settings::org_settings::QuoteSettings,
+    ) -> Self {
+        self.quote_settings = quote_settings;
+        self
+    }
+    /// Sets `RealTimeEventSettings`.
+    #[must_use]
+    pub fn with_real_time_event_settings(
+        mut self,
+        real_time_event_settings: crate::settings::org_settings::RealTimeEventSettings,
+    ) -> Self {
+        self.real_time_event_settings = real_time_event_settings;
+        self
+    }
+    /// Sets `RealTimeEvent`.
+    #[must_use]
+    pub fn with_real_time_event(
+        mut self,
+        real_time_event: crate::settings::org_settings::RealTimeEvent,
+    ) -> Self {
+        self.real_time_event = real_time_event;
+        self
+    }
+    /// Sets `RecLifecyclCompanCpblDef`.
+    #[must_use]
+    pub fn with_rec_lifecycl_compan_cpbl_def(
+        mut self,
+        rec_lifecycl_compan_cpbl_def: crate::metadata::recordlifecyclecompanion::RecLifecyclCompanCpblDef,
+    ) -> Self {
+        self.rec_lifecycl_compan_cpbl_def = rec_lifecycl_compan_cpbl_def;
+        self
+    }
+    /// Sets `RecLifecyclCompanDef`.
+    #[must_use]
+    pub fn with_rec_lifecycl_compan_def(
+        mut self,
+        rec_lifecycl_compan_def: crate::metadata::recordlifecyclecompanion::RecLifecyclCompanDef,
+    ) -> Self {
+        self.rec_lifecycl_compan_def = rec_lifecycl_compan_def;
+        self
+    }
+    /// Sets `RecommendationBuilderSettings`.
+    #[must_use]
+    pub fn with_recommendation_builder_settings(
+        mut self,
+        recommendation_builder_settings: crate::settings::org_settings::RecommendationBuilderSettings,
+    ) -> Self {
+        self.recommendation_builder_settings = recommendation_builder_settings;
+        self
+    }
+    /// Sets `RecommendationStrategy`.
+    #[must_use]
+    pub fn with_recommendation_strategy(
+        mut self,
+        recommendation_strategy: crate::metadata::nba::RecommendationStrategy,
+    ) -> Self {
+        self.recommendation_strategy = recommendation_strategy;
+        self
+    }
+    /// Sets `StrategyAction`.
+    #[must_use]
+    pub fn with_strategy_action(
+        mut self,
+        strategy_action: crate::metadata::nba::StrategyAction,
+    ) -> Self {
+        self.strategy_action = strategy_action;
+        self
+    }
+    /// Sets `StrategyActionArg`.
+    #[must_use]
+    pub fn with_strategy_action_arg(
+        mut self,
+        strategy_action_arg: crate::metadata::nba::StrategyActionArg,
+    ) -> Self {
+        self.strategy_action_arg = strategy_action_arg;
+        self
+    }
+    /// Sets `StrategyNodeFilter`.
+    #[must_use]
+    pub fn with_strategy_node_filter(
+        mut self,
+        strategy_node_filter: crate::metadata::nba::StrategyNodeFilter,
+    ) -> Self {
+        self.strategy_node_filter = strategy_node_filter;
+        self
+    }
+    /// Sets `StrategyNodeUnionBase`.
+    #[must_use]
+    pub fn with_strategy_node_union_base(
+        mut self,
+        strategy_node_union_base: crate::metadata::nba::StrategyNodeUnionBase,
+    ) -> Self {
+        self.strategy_node_union_base = strategy_node_union_base;
+        self
+    }
+    /// Sets `StrategyNodeBase`.
+    #[must_use]
+    pub fn with_strategy_node_base(
+        mut self,
+        strategy_node_base: crate::metadata::nba::StrategyNodeBase,
+    ) -> Self {
+        self.strategy_node_base = strategy_node_base;
+        self
+    }
+    /// Sets `StrategyNodeAiLoad`.
+    #[must_use]
+    pub fn with_strategy_node_ai_load(
+        mut self,
+        strategy_node_ai_load: crate::metadata::nba::StrategyNodeAiLoad,
+    ) -> Self {
+        self.strategy_node_ai_load = strategy_node_ai_load;
+        self
+    }
+    /// Sets `StrategyNodeAiSort`.
+    #[must_use]
+    pub fn with_strategy_node_ai_sort(
+        mut self,
+        strategy_node_ai_sort: crate::metadata::nba::StrategyNodeAiSort,
+    ) -> Self {
+        self.strategy_node_ai_sort = strategy_node_ai_sort;
+        self
+    }
+    /// Sets `StrategyNodeExclusive`.
+    #[must_use]
+    pub fn with_strategy_node_exclusive(
+        mut self,
+        strategy_node_exclusive: crate::metadata::nba::StrategyNodeExclusive,
+    ) -> Self {
+        self.strategy_node_exclusive = strategy_node_exclusive;
+        self
+    }
+    /// Sets `StrategyNodeIf`.
+    #[must_use]
+    pub fn with_strategy_node_if(
+        mut self,
+        strategy_node_if: crate::metadata::nba::StrategyNodeIf,
+    ) -> Self {
+        self.strategy_node_if = strategy_node_if;
+        self
+    }
+    /// Sets `IfExpression`.
+    #[must_use]
+    pub fn with_if_expression(mut self, if_expression: crate::metadata::nba::IfExpression) -> Self {
+        self.if_expression = if_expression;
+        self
+    }
+    /// Sets `StrategyNodeInvocableAction`.
+    #[must_use]
+    pub fn with_strategy_node_invocable_action(
+        mut self,
+        strategy_node_invocable_action: crate::metadata::nba::StrategyNodeInvocableAction,
+    ) -> Self {
+        self.strategy_node_invocable_action = strategy_node_invocable_action;
+        self
+    }
+    /// Sets `StrategyNodeInvocableActionArg`.
+    #[must_use]
+    pub fn with_strategy_node_invocable_action_arg(
+        mut self,
+        strategy_node_invocable_action_arg: crate::metadata::nba::StrategyNodeInvocableActionArg,
+    ) -> Self {
+        self.strategy_node_invocable_action_arg = strategy_node_invocable_action_arg;
+        self
+    }
+    /// Sets `StrategyNodeMap`.
+    #[must_use]
+    pub fn with_strategy_node_map(
+        mut self,
+        strategy_node_map: crate::metadata::nba::StrategyNodeMap,
+    ) -> Self {
+        self.strategy_node_map = strategy_node_map;
+        self
+    }
+    /// Sets `MapExpression`.
+    #[must_use]
+    pub fn with_map_expression(
+        mut self,
+        map_expression: crate::metadata::nba::MapExpression,
+    ) -> Self {
+        self.map_expression = map_expression;
+        self
+    }
+    /// Sets `StrategyNodeRecommendationLimit`.
+    #[must_use]
+    pub fn with_strategy_node_recommendation_limit(
+        mut self,
+        strategy_node_recommendation_limit: crate::metadata::nba::StrategyNodeRecommendationLimit,
+    ) -> Self {
+        self.strategy_node_recommendation_limit = strategy_node_recommendation_limit;
+        self
+    }
+    /// Sets `StrategyNodeRecommendationLoad`.
+    #[must_use]
+    pub fn with_strategy_node_recommendation_load(
+        mut self,
+        strategy_node_recommendation_load: crate::metadata::nba::StrategyNodeRecommendationLoad,
+    ) -> Self {
+        self.strategy_node_recommendation_load = strategy_node_recommendation_load;
+        self
+    }
+    /// Sets `RecommendationLoadCondition`.
+    #[must_use]
+    pub fn with_recommendation_load_condition(
+        mut self,
+        recommendation_load_condition: crate::metadata::nba::RecommendationLoadCondition,
+    ) -> Self {
+        self.recommendation_load_condition = recommendation_load_condition;
+        self
+    }
+    /// Sets `RecommendationConditionValue`.
+    #[must_use]
+    pub fn with_recommendation_condition_value(
+        mut self,
+        recommendation_condition_value: crate::metadata::nba::RecommendationConditionValue,
+    ) -> Self {
+        self.recommendation_condition_value = recommendation_condition_value;
+        self
+    }
+    /// Sets `StrategyNodeSortField`.
+    #[must_use]
+    pub fn with_strategy_node_sort_field(
+        mut self,
+        strategy_node_sort_field: crate::metadata::nba::StrategyNodeSortField,
+    ) -> Self {
+        self.strategy_node_sort_field = strategy_node_sort_field;
+        self
+    }
+    /// Sets `StrategyNodeSort`.
+    #[must_use]
+    pub fn with_strategy_node_sort(
+        mut self,
+        strategy_node_sort: crate::metadata::nba::StrategyNodeSort,
+    ) -> Self {
+        self.strategy_node_sort = strategy_node_sort;
+        self
+    }
+    /// Sets `StrategyNodeUnion`.
+    #[must_use]
+    pub fn with_strategy_node_union(
+        mut self,
+        strategy_node_union: crate::metadata::nba::StrategyNodeUnion,
+    ) -> Self {
+        self.strategy_node_union = strategy_node_union;
+        self
+    }
+    /// Sets `RecordActionDeployment`.
+    #[must_use]
+    pub fn with_record_action_deployment(
+        mut self,
+        record_action_deployment: crate::metadata::recordactions::RecordActionDeployment,
+    ) -> Self {
+        self.record_action_deployment = record_action_deployment;
+        self
+    }
+    /// Sets `RecordActionDeploymentChannel`.
+    #[must_use]
+    pub fn with_record_action_deployment_channel(
+        mut self,
+        record_action_deployment_channel: crate::metadata::recordactions::RecordActionDeploymentChannel,
+    ) -> Self {
+        self.record_action_deployment_channel = record_action_deployment_channel;
+        self
+    }
+    /// Sets `RecordActionDefaultItem`.
+    #[must_use]
+    pub fn with_record_action_default_item(
+        mut self,
+        record_action_default_item: crate::metadata::recordactions::RecordActionDefaultItem,
+    ) -> Self {
+        self.record_action_default_item = record_action_default_item;
+        self
+    }
+    /// Sets `RecordActionDeploymentContext`.
+    #[must_use]
+    pub fn with_record_action_deployment_context(
+        mut self,
+        record_action_deployment_context: crate::metadata::recordactions::RecordActionDeploymentContext,
+    ) -> Self {
+        self.record_action_deployment_context = record_action_deployment_context;
+        self
+    }
+    /// Sets `RecordActionRecommendation`.
+    #[must_use]
+    pub fn with_record_action_recommendation(
+        mut self,
+        record_action_recommendation: crate::metadata::recordactions::RecordActionRecommendation,
+    ) -> Self {
+        self.record_action_recommendation = record_action_recommendation;
+        self
+    }
+    /// Sets `RecordActionSelectableItem`.
+    #[must_use]
+    pub fn with_record_action_selectable_item(
+        mut self,
+        record_action_selectable_item: crate::metadata::recordactions::RecordActionSelectableItem,
+    ) -> Self {
+        self.record_action_selectable_item = record_action_selectable_item;
+        self
+    }
+    /// Sets `RecordAlertCategory`.
+    #[must_use]
+    pub fn with_record_alert_category(
+        mut self,
+        record_alert_category: crate::metadata::associationengine::RecordAlertCategory,
+    ) -> Self {
+        self.record_alert_category = record_alert_category;
+        self
+    }
+    /// Sets `RecordPageSettings`.
+    #[must_use]
+    pub fn with_record_page_settings(
+        mut self,
+        record_page_settings: crate::settings::org_settings::RecordPageSettings,
+    ) -> Self {
+        self.record_page_settings = record_page_settings;
+        self
+    }
+    /// Sets `RedirectWhitelistUrl`.
+    #[must_use]
+    pub fn with_redirect_whitelist_url(
+        mut self,
+        redirect_whitelist_url: crate::metadata::networksecurity::RedirectWhitelistUrl,
+    ) -> Self {
+        self.redirect_whitelist_url = redirect_whitelist_url;
+        self
+    }
+    /// Sets `ReferencedDashboard`.
+    #[must_use]
+    pub fn with_referenced_dashboard(
+        mut self,
+        referenced_dashboard: crate::metadata::analytics::ReferencedDashboard,
+    ) -> Self {
+        self.referenced_dashboard = referenced_dashboard;
+        self
+    }
+    /// Sets `ReferralIntakeConfiguration`.
+    #[must_use]
+    pub fn with_referral_intake_configuration(
+        mut self,
+        referral_intake_configuration: crate::metadata::referralmanagement::ReferralIntakeConfiguration,
+    ) -> Self {
+        self.referral_intake_configuration = referral_intake_configuration;
+        self
+    }
+    /// Sets `ReferralMarketingConfig`.
+    #[must_use]
+    pub fn with_referral_marketing_config(
+        mut self,
+        referral_marketing_config: crate::metadata::referralmarketing::ReferralMarketingConfig,
+    ) -> Self {
+        self.referral_marketing_config = referral_marketing_config;
+        self
+    }
+    /// Sets `RelationshipGraphDefinition`.
+    #[must_use]
+    pub fn with_relationship_graph_definition(
+        mut self,
+        relationship_graph_definition: crate::metadata::actionableeventorchestration::RelationshipGraphDefinition,
+    ) -> Self {
+        self.relationship_graph_definition = relationship_graph_definition;
+        self
+    }
+    /// Sets `RelationshipGraphDefVersion`.
+    #[must_use]
+    pub fn with_relationship_graph_def_version(
+        mut self,
+        relationship_graph_def_version: crate::metadata::actionableeventorchestration::RelationshipGraphDefVersion,
+    ) -> Self {
+        self.relationship_graph_def_version = relationship_graph_def_version;
+        self
+    }
+    /// Sets `ReleaseMgmtSettings`.
+    #[must_use]
+    pub fn with_release_mgmt_settings(
+        mut self,
+        release_mgmt_settings: crate::settings::org_settings::ReleaseMgmtSettings,
+    ) -> Self {
+        self.release_mgmt_settings = release_mgmt_settings;
+        self
+    }
+    /// Sets `RemoteSiteSetting`.
+    #[must_use]
+    pub fn with_remote_site_setting(
+        mut self,
+        remote_site_setting: crate::metadata::integration::RemoteSiteSetting,
+    ) -> Self {
+        self.remote_site_setting = remote_site_setting;
+        self
+    }
+    /// Sets `ReplyEmailConfig`.
+    #[must_use]
+    pub fn with_reply_email_config(
+        mut self,
+        reply_email_config: crate::metadata::email::ReplyEmailConfig,
+    ) -> Self {
+        self.reply_email_config = reply_email_config;
+        self
+    }
+    /// Sets `Report`.
+    #[must_use]
+    pub fn with_report(mut self, report: crate::metadata::reports::Report) -> Self {
+        self.report = report;
+        self
+    }
+    /// Sets `ReportAggregateFilter`.
+    #[must_use]
+    pub fn with_report_aggregate_filter(
+        mut self,
+        report_aggregate_filter: crate::metadata::reports::ReportAggregateFilter,
+    ) -> Self {
+        self.report_aggregate_filter = report_aggregate_filter;
+        self
+    }
+    /// Sets `ReportAggregate`.
+    #[must_use]
+    pub fn with_report_aggregate(
+        mut self,
+        report_aggregate: crate::metadata::reports::ReportAggregate,
+    ) -> Self {
+        self.report_aggregate = report_aggregate;
+        self
+    }
+    /// Sets `ReportBlockInfo`.
+    #[must_use]
+    pub fn with_report_block_info(
+        mut self,
+        report_block_info: crate::metadata::reports::ReportBlockInfo,
+    ) -> Self {
+        self.report_block_info = report_block_info;
+        self
+    }
+    /// Sets `ReportAggregateReference`.
+    #[must_use]
+    pub fn with_report_aggregate_reference(
+        mut self,
+        report_aggregate_reference: crate::metadata::reports::ReportAggregateReference,
+    ) -> Self {
+        self.report_aggregate_reference = report_aggregate_reference;
+        self
+    }
+    /// Sets `ReportBucketField`.
+    #[must_use]
+    pub fn with_report_bucket_field(
+        mut self,
+        report_bucket_field: crate::metadata::reports::ReportBucketField,
+    ) -> Self {
+        self.report_bucket_field = report_bucket_field;
+        self
+    }
+    /// Sets `ReportBucketFieldValue`.
+    #[must_use]
+    pub fn with_report_bucket_field_value(
+        mut self,
+        report_bucket_field_value: crate::metadata::reports::ReportBucketFieldValue,
+    ) -> Self {
+        self.report_bucket_field_value = report_bucket_field_value;
+        self
+    }
+    /// Sets `ReportBucketFieldSourceValue`.
+    #[must_use]
+    pub fn with_report_bucket_field_source_value(
+        mut self,
+        report_bucket_field_source_value: crate::metadata::reports::ReportBucketFieldSourceValue,
+    ) -> Self {
+        self.report_bucket_field_source_value = report_bucket_field_source_value;
+        self
+    }
+    /// Sets `ReportChart`.
+    #[must_use]
+    pub fn with_report_chart(
+        mut self,
+        report_chart: crate::metadata::reports::ReportChart,
+    ) -> Self {
+        self.report_chart = report_chart;
+        self
+    }
+    /// Sets `ReportColorRange`.
+    #[must_use]
+    pub fn with_report_color_range(
+        mut self,
+        report_color_range: crate::metadata::reports::ReportColorRange,
+    ) -> Self {
+        self.report_color_range = report_color_range;
+        self
+    }
+    /// Sets `ReportColumn`.
+    #[must_use]
+    pub fn with_report_column(
+        mut self,
+        report_column: crate::metadata::reports::ReportColumn,
+    ) -> Self {
+        self.report_column = report_column;
+        self
+    }
+    /// Sets `ReportCrossFilter`.
+    #[must_use]
+    pub fn with_report_cross_filter(
+        mut self,
+        report_cross_filter: crate::metadata::reports::ReportCrossFilter,
+    ) -> Self {
+        self.report_cross_filter = report_cross_filter;
+        self
+    }
+    /// Sets `ReportFilterItem`.
+    #[must_use]
+    pub fn with_report_filter_item(
+        mut self,
+        report_filter_item: crate::metadata::reports::ReportFilterItem,
+    ) -> Self {
+        self.report_filter_item = report_filter_item;
+        self
+    }
+    /// Sets `ReportCustomDetailFormula`.
+    #[must_use]
+    pub fn with_report_custom_detail_formula(
+        mut self,
+        report_custom_detail_formula: crate::metadata::reports::ReportCustomDetailFormula,
+    ) -> Self {
+        self.report_custom_detail_formula = report_custom_detail_formula;
+        self
+    }
+    /// Sets `ReportDataCategoryFilter`.
+    #[must_use]
+    pub fn with_report_data_category_filter(
+        mut self,
+        report_data_category_filter: crate::metadata::reports::ReportDataCategoryFilter,
+    ) -> Self {
+        self.report_data_category_filter = report_data_category_filter;
+        self
+    }
+    /// Sets `ReportFilter`.
+    #[must_use]
+    pub fn with_report_filter(
+        mut self,
+        report_filter: crate::metadata::reports::ReportFilter,
+    ) -> Self {
+        self.report_filter = report_filter;
+        self
+    }
+    /// Sets `ReportFormattingRule`.
+    #[must_use]
+    pub fn with_report_formatting_rule(
+        mut self,
+        report_formatting_rule: crate::metadata::reports::ReportFormattingRule,
+    ) -> Self {
+        self.report_formatting_rule = report_formatting_rule;
+        self
+    }
+    /// Sets `ReportFormattingRuleValue`.
+    #[must_use]
+    pub fn with_report_formatting_rule_value(
+        mut self,
+        report_formatting_rule_value: crate::metadata::reports::ReportFormattingRuleValue,
+    ) -> Self {
+        self.report_formatting_rule_value = report_formatting_rule_value;
+        self
+    }
+    /// Sets `ReportGrouping`.
+    #[must_use]
+    pub fn with_report_grouping(
+        mut self,
+        report_grouping: crate::metadata::reports::ReportGrouping,
+    ) -> Self {
+        self.report_grouping = report_grouping;
+        self
+    }
+    /// Sets `ReportHierarchyScopeBinding`.
+    #[must_use]
+    pub fn with_report_hierarchy_scope_binding(
+        mut self,
+        report_hierarchy_scope_binding: crate::metadata::reports::ReportHierarchyScopeBinding,
+    ) -> Self {
+        self.report_hierarchy_scope_binding = report_hierarchy_scope_binding;
+        self
+    }
+    /// Sets `ReportHistoricalSelector`.
+    #[must_use]
+    pub fn with_report_historical_selector(
+        mut self,
+        report_historical_selector: crate::metadata::reports::ReportHistoricalSelector,
+    ) -> Self {
+        self.report_historical_selector = report_historical_selector;
+        self
+    }
+    /// Sets `ReportParam`.
+    #[must_use]
+    pub fn with_report_param(
+        mut self,
+        report_param: crate::metadata::reports::ReportParam,
+    ) -> Self {
+        self.report_param = report_param;
+        self
+    }
+    /// Sets `ReportTimeFrameFilter`.
+    #[must_use]
+    pub fn with_report_time_frame_filter(
+        mut self,
+        report_time_frame_filter: crate::metadata::reports::ReportTimeFrameFilter,
+    ) -> Self {
+        self.report_time_frame_filter = report_time_frame_filter;
+        self
+    }
+    /// Sets `ReportType`.
+    #[must_use]
+    pub fn with_report_type(mut self, report_type: crate::metadata::reports::ReportType) -> Self {
+        self.report_type = report_type;
+        self
+    }
+    /// Sets `ObjectRelationship`.
+    #[must_use]
+    pub fn with_object_relationship(
+        mut self,
+        object_relationship: crate::metadata::reports::ObjectRelationship,
+    ) -> Self {
+        self.object_relationship = object_relationship;
+        self
+    }
+    /// Sets `ReportLayoutSection`.
+    #[must_use]
+    pub fn with_report_layout_section(
+        mut self,
+        report_layout_section: crate::metadata::reports::ReportLayoutSection,
+    ) -> Self {
+        self.report_layout_section = report_layout_section;
+        self
+    }
+    /// Sets `ReportTypeColumn`.
+    #[must_use]
+    pub fn with_report_type_column(
+        mut self,
+        report_type_column: crate::metadata::reports::ReportTypeColumn,
+    ) -> Self {
+        self.report_type_column = report_type_column;
+        self
+    }
+    /// Sets `RestrictionRule`.
+    #[must_use]
+    pub fn with_restriction_rule(
+        mut self,
+        restriction_rule: crate::metadata::permissions::RestrictionRule,
+    ) -> Self {
+        self.restriction_rule = restriction_rule;
+        self
+    }
+    /// Sets `RetailExecutionSettings`.
+    #[must_use]
+    pub fn with_retail_execution_settings(
+        mut self,
+        retail_execution_settings: crate::settings::org_settings::RetailExecutionSettings,
+    ) -> Self {
+        self.retail_execution_settings = retail_execution_settings;
+        self
+    }
+    /// Sets `RiskMgmtSettings`.
+    #[must_use]
+    pub fn with_risk_mgmt_settings(
+        mut self,
+        risk_mgmt_settings: crate::settings::org_settings::RiskMgmtSettings,
+    ) -> Self {
+        self.risk_mgmt_settings = risk_mgmt_settings;
+        self
+    }
+    /// Sets `RoleOrTerritory`.
+    #[must_use]
+    pub fn with_role_or_territory(
+        mut self,
+        role_or_territory: crate::common::RoleOrTerritory,
+    ) -> Self {
+        self.role_or_territory = role_or_territory;
+        self
+    }
+    /// Sets `Role`.
+    #[must_use]
+    pub fn with_role(mut self, role: crate::metadata::permissions::Role) -> Self {
+        self.role = role;
+        self
+    }
+    /// Sets `Territory`.
+    #[must_use]
+    pub fn with_territory(
+        mut self,
+        territory: crate::metadata::territorymanagement::Territory,
+    ) -> Self {
+        self.territory = territory;
+        self
+    }
+    /// Sets `RuleLibraryDefinition`.
+    #[must_use]
+    pub fn with_rule_library_definition(
+        mut self,
+        rule_library_definition: crate::metadata::businessrules::RuleLibraryDefinition,
+    ) -> Self {
+        self.rule_library_definition = rule_library_definition;
+        self
+    }
+    /// Sets `RulesetDefinition`.
+    #[must_use]
+    pub fn with_ruleset_definition(
+        mut self,
+        ruleset_definition: crate::metadata::businessrules::RulesetDefinition,
+    ) -> Self {
+        self.ruleset_definition = ruleset_definition;
+        self
+    }
+    /// Sets `RuleDefinition`.
+    #[must_use]
+    pub fn with_rule_definition(
+        mut self,
+        rule_definition: crate::metadata::businessrules::RuleDefinition,
+    ) -> Self {
+        self.rule_definition = rule_definition;
+        self
+    }
+    /// Sets `SalesBotsSettings`.
+    #[must_use]
+    pub fn with_sales_bots_settings(
+        mut self,
+        sales_bots_settings: crate::settings::org_settings::SalesBotsSettings,
+    ) -> Self {
+        self.sales_bots_settings = sales_bots_settings;
+        self
+    }
+    /// Sets `SalesEmailAssistantSettings`.
+    #[must_use]
+    pub fn with_sales_email_assistant_settings(
+        mut self,
+        sales_email_assistant_settings: crate::settings::org_settings::SalesEmailAssistantSettings,
+    ) -> Self {
+        self.sales_email_assistant_settings = sales_email_assistant_settings;
+        self
+    }
+    /// Sets `SalesWorkQueueSettings`.
+    #[must_use]
+    pub fn with_sales_work_queue_settings(
+        mut self,
+        sales_work_queue_settings: crate::metadata::crmuser::SalesWorkQueueSettings,
+    ) -> Self {
+        self.sales_work_queue_settings = sales_work_queue_settings;
+        self
+    }
+    /// Sets `SamlSsoConfig`.
+    #[must_use]
+    pub fn with_saml_sso_config(
+        mut self,
+        saml_sso_config: crate::metadata::identity::SamlSsoConfig,
+    ) -> Self {
+        self.saml_sso_config = saml_sso_config;
+        self
+    }
+    /// Sets `SchedulingObjective`.
+    #[must_use]
+    pub fn with_scheduling_objective(
+        mut self,
+        scheduling_objective: crate::metadata::scheduling::SchedulingObjective,
+    ) -> Self {
+        self.scheduling_objective = scheduling_objective;
+        self
+    }
+    /// Sets `SchedulingObjectiveParameter`.
+    #[must_use]
+    pub fn with_scheduling_objective_parameter(
+        mut self,
+        scheduling_objective_parameter: crate::metadata::scheduling::SchedulingObjectiveParameter,
+    ) -> Self {
+        self.scheduling_objective_parameter = scheduling_objective_parameter;
+        self
+    }
+    /// Sets `SchedulingRecipeSettings`.
+    #[must_use]
+    pub fn with_scheduling_recipe_settings(
+        mut self,
+        scheduling_recipe_settings: crate::metadata::fslmpsettingsdeployment::SchedulingRecipeSettings,
+    ) -> Self {
+        self.scheduling_recipe_settings = scheduling_recipe_settings;
+        self
+    }
+    /// Sets `SchedulingRecipeSetting`.
+    #[must_use]
+    pub fn with_scheduling_recipe_setting(
+        mut self,
+        scheduling_recipe_setting: crate::metadata::fslmpsettingsdeployment::SchedulingRecipeSetting,
+    ) -> Self {
+        self.scheduling_recipe_setting = scheduling_recipe_setting;
+        self
+    }
+    /// Sets `SchedulingRule`.
+    #[must_use]
+    pub fn with_scheduling_rule(
+        mut self,
+        scheduling_rule: crate::metadata::scheduling::SchedulingRule,
+    ) -> Self {
+        self.scheduling_rule = scheduling_rule;
+        self
+    }
+    /// Sets `SchedulingRuleParameter`.
+    #[must_use]
+    pub fn with_scheduling_rule_parameter(
+        mut self,
+        scheduling_rule_parameter: crate::metadata::scheduling::SchedulingRuleParameter,
+    ) -> Self {
+        self.scheduling_rule_parameter = scheduling_rule_parameter;
+        self
+    }
+    /// Sets `SchemaSettings`.
+    #[must_use]
+    pub fn with_schema_settings(
+        mut self,
+        schema_settings: crate::settings::org_settings::SchemaSettings,
+    ) -> Self {
+        self.schema_settings = schema_settings;
+        self
+    }
+    /// Sets `ScndTelephPrvdOtbdDtl`.
+    #[must_use]
+    pub fn with_scnd_teleph_prvd_otbd_dtl(
+        mut self,
+        scnd_teleph_prvd_otbd_dtl: crate::metadata::callcenter::ScndTelephPrvdOtbdDtl,
+    ) -> Self {
+        self.scnd_teleph_prvd_otbd_dtl = scnd_teleph_prvd_otbd_dtl;
+        self
+    }
+    /// Sets `ScopedAccess`.
+    #[must_use]
+    pub fn with_scoped_access(
+        mut self,
+        scoped_access: crate::metadata::useraccess::ScopedAccess,
+    ) -> Self {
+        self.scoped_access = scoped_access;
+        self
+    }
+    /// Sets `ScopedAccessRule`.
+    #[must_use]
+    pub fn with_scoped_access_rule(
+        mut self,
+        scoped_access_rule: crate::metadata::useraccess::ScopedAccessRule,
+    ) -> Self {
+        self.scoped_access_rule = scoped_access_rule;
+        self
+    }
+    /// Sets `SearchCriteriaConfiguration`.
+    #[must_use]
+    pub fn with_search_criteria_configuration(
+        mut self,
+        search_criteria_configuration: crate::metadata::search::SearchCriteriaConfiguration,
+    ) -> Self {
+        self.search_criteria_configuration = search_criteria_configuration;
+        self
+    }
+    /// Sets `SearchCustomization`.
+    #[must_use]
+    pub fn with_search_customization(
+        mut self,
+        search_customization: crate::metadata::search::SearchCustomization,
+    ) -> Self {
+        self.search_customization = search_customization;
+        self
+    }
+    /// Sets `SearchCustomizationObjectOverride`.
+    #[must_use]
+    pub fn with_search_customization_object_override(
+        mut self,
+        search_customization_object_override: crate::metadata::search::SearchCustomizationObjectOverride,
+    ) -> Self {
+        self.search_customization_object_override = search_customization_object_override;
+        self
+    }
+    /// Sets `SearchCustomizationExplicitFilter`.
+    #[must_use]
+    pub fn with_search_customization_explicit_filter(
+        mut self,
+        search_customization_explicit_filter: crate::metadata::search::SearchCustomizationExplicitFilter,
+    ) -> Self {
+        self.search_customization_explicit_filter = search_customization_explicit_filter;
+        self
+    }
+    /// Sets `SearchCustomizationFieldOverride`.
+    #[must_use]
+    pub fn with_search_customization_field_override(
+        mut self,
+        search_customization_field_override: crate::metadata::search::SearchCustomizationFieldOverride,
+    ) -> Self {
+        self.search_customization_field_override = search_customization_field_override;
+        self
+    }
+    /// Sets `SearchCustomizationRule`.
+    #[must_use]
+    pub fn with_search_customization_rule(
+        mut self,
+        search_customization_rule: crate::metadata::search::SearchCustomizationRule,
+    ) -> Self {
+        self.search_customization_rule = search_customization_rule;
+        self
+    }
+    /// Sets `SearchCustomizationRuleValue`.
+    #[must_use]
+    pub fn with_search_customization_rule_value(
+        mut self,
+        search_customization_rule_value: crate::metadata::search::SearchCustomizationRuleValue,
+    ) -> Self {
+        self.search_customization_rule_value = search_customization_rule_value;
+        self
+    }
+    /// Sets `SearchOrgWideObjectConfig`.
+    #[must_use]
+    pub fn with_search_org_wide_object_config(
+        mut self,
+        search_org_wide_object_config: crate::metadata::search::SearchOrgWideObjectConfig,
+    ) -> Self {
+        self.search_org_wide_object_config = search_org_wide_object_config;
+        self
+    }
+    /// Sets `SearchOrgWideFieldConfig`.
+    #[must_use]
+    pub fn with_search_org_wide_field_config(
+        mut self,
+        search_org_wide_field_config: crate::metadata::search::SearchOrgWideFieldConfig,
+    ) -> Self {
+        self.search_org_wide_field_config = search_org_wide_field_config;
+        self
+    }
+    /// Sets `SearchSettings`.
+    #[must_use]
+    pub fn with_search_settings(
+        mut self,
+        search_settings: crate::settings::org_settings::SearchSettings,
+    ) -> Self {
+        self.search_settings = search_settings;
+        self
+    }
+    /// Sets `SearchSettingsByObject`.
+    #[must_use]
+    pub fn with_search_settings_by_object(
+        mut self,
+        search_settings_by_object: crate::settings::org_settings::SearchSettingsByObject,
+    ) -> Self {
+        self.search_settings_by_object = search_settings_by_object;
+        self
+    }
+    /// Sets `ObjectSearchSetting`.
+    #[must_use]
+    pub fn with_object_search_setting(
+        mut self,
+        object_search_setting: crate::settings::org_settings::ObjectSearchSetting,
+    ) -> Self {
+        self.object_search_setting = object_search_setting;
+        self
+    }
+    /// Sets `SecondaryTelephonyProvider`.
+    #[must_use]
+    pub fn with_secondary_telephony_provider(
+        mut self,
+        secondary_telephony_provider: crate::metadata::callcenter::SecondaryTelephonyProvider,
+    ) -> Self {
+        self.secondary_telephony_provider = secondary_telephony_provider;
+        self
+    }
+    /// Sets `SecurityCustomBaseline`.
+    #[must_use]
+    pub fn with_security_custom_baseline(
+        mut self,
+        security_custom_baseline: crate::metadata::securitycenter::SecurityCustomBaseline,
+    ) -> Self {
+        self.security_custom_baseline = security_custom_baseline;
+        self
+    }
+    /// Sets `SecuritySettings`.
+    #[must_use]
+    pub fn with_security_settings(
+        mut self,
+        security_settings: crate::settings::org_settings::SecuritySettings,
+    ) -> Self {
+        self.security_settings = security_settings;
+        self
+    }
+    /// Sets `NetworkAccess`.
+    #[must_use]
+    pub fn with_network_access(
+        mut self,
+        network_access: crate::settings::org_settings::NetworkAccess,
+    ) -> Self {
+        self.network_access = network_access;
+        self
+    }
+    /// Sets `IpRange`.
+    #[must_use]
+    pub fn with_ip_range(mut self, ip_range: crate::settings::org_settings::IpRange) -> Self {
+        self.ip_range = ip_range;
+        self
+    }
+    /// Sets `PasswordPolicies`.
+    #[must_use]
+    pub fn with_password_policies(
+        mut self,
+        password_policies: crate::settings::org_settings::PasswordPolicies,
+    ) -> Self {
+        self.password_policies = password_policies;
+        self
+    }
+    /// Sets `SessionSettings`.
+    #[must_use]
+    pub fn with_session_settings(
+        mut self,
+        session_settings: crate::settings::org_settings::SessionSettings,
+    ) -> Self {
+        self.session_settings = session_settings;
+        self
+    }
+    /// Sets `SingleSignOnSettings`.
+    #[must_use]
+    pub fn with_single_sign_on_settings(
+        mut self,
+        single_sign_on_settings: crate::settings::org_settings::SingleSignOnSettings,
+    ) -> Self {
+        self.single_sign_on_settings = single_sign_on_settings;
+        self
+    }
+    /// Sets `SecuritySignalWorkspace`.
+    #[must_use]
+    pub fn with_security_signal_workspace(
+        mut self,
+        security_signal_workspace: crate::metadata::securitycenter::SecuritySignalWorkspace,
+    ) -> Self {
+        self.security_signal_workspace = security_signal_workspace;
+        self
+    }
+    /// Sets `SecuritySignalSourceDef`.
+    #[must_use]
+    pub fn with_security_signal_source_def(
+        mut self,
+        security_signal_source_def: crate::metadata::securitycenter::SecuritySignalSourceDef,
+    ) -> Self {
+        self.security_signal_source_def = security_signal_source_def;
+        self
+    }
+    /// Sets `SelfSvcPortalTopic`.
+    #[must_use]
+    pub fn with_self_svc_portal_topic(
+        mut self,
+        self_svc_portal_topic: crate::metadata::benefitmanagement::SelfSvcPortalTopic,
+    ) -> Self {
+        self.self_svc_portal_topic = self_svc_portal_topic;
+        self
+    }
+    /// Sets `SelfSvcPortalTopicItem`.
+    #[must_use]
+    pub fn with_self_svc_portal_topic_item(
+        mut self,
+        self_svc_portal_topic_item: crate::metadata::benefitmanagement::SelfSvcPortalTopicItem,
+    ) -> Self {
+        self.self_svc_portal_topic_item = self_svc_portal_topic_item;
+        self
+    }
+    /// Sets `SelfSvcPortalTopicProfile`.
+    #[must_use]
+    pub fn with_self_svc_portal_topic_profile(
+        mut self,
+        self_svc_portal_topic_profile: crate::metadata::benefitmanagement::SelfSvcPortalTopicProfile,
+    ) -> Self {
+        self.self_svc_portal_topic_profile = self_svc_portal_topic_profile;
+        self
+    }
+    /// Sets `SensitiveDataRuleElmnt`.
+    #[must_use]
+    pub fn with_sensitive_data_rule_elmnt(
+        mut self,
+        sensitive_data_rule_elmnt: crate::metadata::dataprivacy::SensitiveDataRuleElmnt,
+    ) -> Self {
+        self.sensitive_data_rule_elmnt = sensitive_data_rule_elmnt;
+        self
+    }
+    /// Sets `SensitiveDataRuleElmntGrp`.
+    #[must_use]
+    pub fn with_sensitive_data_rule_elmnt_grp(
+        mut self,
+        sensitive_data_rule_elmnt_grp: crate::metadata::dataprivacy::SensitiveDataRuleElmntGrp,
+    ) -> Self {
+        self.sensitive_data_rule_elmnt_grp = sensitive_data_rule_elmnt_grp;
+        self
+    }
+    /// Sets `ServiceAISetupDefinition`.
+    #[must_use]
+    pub fn with_service_ai_setup_definition(
+        mut self,
+        service_ai_setup_definition: crate::metadata::servicecatalog::ServiceAISetupDefinition,
+    ) -> Self {
+        self.service_ai_setup_definition = service_ai_setup_definition;
+        self
+    }
+    /// Sets `ServiceAISetupField`.
+    #[must_use]
+    pub fn with_service_ai_setup_field(
+        mut self,
+        service_ai_setup_field: crate::metadata::servicecatalog::ServiceAISetupField,
+    ) -> Self {
+        self.service_ai_setup_field = service_ai_setup_field;
+        self
+    }
+    /// Sets `ServiceCatalogSettings`.
+    #[must_use]
+    pub fn with_service_catalog_settings(
+        mut self,
+        service_catalog_settings: crate::settings::org_settings::ServiceCatalogSettings,
+    ) -> Self {
+        self.service_catalog_settings = service_catalog_settings;
+        self
+    }
+    /// Sets `ServiceChannel`.
+    #[must_use]
+    pub fn with_service_channel(
+        mut self,
+        service_channel: crate::metadata::servicecatalog::ServiceChannel,
+    ) -> Self {
+        self.service_channel = service_channel;
+        self
+    }
+    /// Sets `ServiceChannelFieldPriority`.
+    #[must_use]
+    pub fn with_service_channel_field_priority(
+        mut self,
+        service_channel_field_priority: crate::metadata::servicecatalog::ServiceChannelFieldPriority,
+    ) -> Self {
+        self.service_channel_field_priority = service_channel_field_priority;
+        self
+    }
+    /// Sets `ServiceChannelStatusFieldMapping`.
+    #[must_use]
+    pub fn with_service_channel_status_field_mapping(
+        mut self,
+        service_channel_status_field_mapping: crate::metadata::servicecatalog::ServiceChannelStatusFieldMapping,
+    ) -> Self {
+        self.service_channel_status_field_mapping = service_channel_status_field_mapping;
+        self
+    }
+    /// Sets `ServiceCloudVoiceSettings`.
+    #[must_use]
+    pub fn with_service_cloud_voice_settings(
+        mut self,
+        service_cloud_voice_settings: crate::settings::org_settings::ServiceCloudVoiceSettings,
+    ) -> Self {
+        self.service_cloud_voice_settings = service_cloud_voice_settings;
+        self
+    }
+    /// Sets `ServiceHamSettings`.
+    #[must_use]
+    pub fn with_service_ham_settings(
+        mut self,
+        service_ham_settings: crate::settings::org_settings::ServiceHamSettings,
+    ) -> Self {
+        self.service_ham_settings = service_ham_settings;
+        self
+    }
+    /// Sets `ServiceHeliosSettings`.
+    #[must_use]
+    pub fn with_service_helios_settings(
+        mut self,
+        service_helios_settings: crate::settings::org_settings::ServiceHeliosSettings,
+    ) -> Self {
+        self.service_helios_settings = service_helios_settings;
+        self
+    }
+    /// Sets `ServiceIssueManagementSettings`.
+    #[must_use]
+    pub fn with_service_issue_management_settings(
+        mut self,
+        service_issue_management_settings: crate::settings::org_settings::ServiceIssueManagementSettings,
+    ) -> Self {
+        self.service_issue_management_settings = service_issue_management_settings;
+        self
+    }
+    /// Sets `ServiceItamSettings`.
+    #[must_use]
+    pub fn with_service_itam_settings(
+        mut self,
+        service_itam_settings: crate::settings::org_settings::ServiceItamSettings,
+    ) -> Self {
+        self.service_itam_settings = service_itam_settings;
+        self
+    }
+    /// Sets `ServiceItomSettings`.
+    #[must_use]
+    pub fn with_service_itom_settings(
+        mut self,
+        service_itom_settings: crate::settings::org_settings::ServiceItomSettings,
+    ) -> Self {
+        self.service_itom_settings = service_itom_settings;
+        self
+    }
+    /// Sets `ServiceItsmIntelligenceUddSettings`.
+    #[must_use]
+    pub fn with_service_itsm_intelligence_udd_settings(
+        mut self,
+        service_itsm_intelligence_udd_settings: crate::settings::org_settings::ServiceItsmIntelligenceUddSettings,
+    ) -> Self {
+        self.service_itsm_intelligence_udd_settings = service_itsm_intelligence_udd_settings;
+        self
+    }
+    /// Sets `ServiceLegalStatusesSettings`.
+    #[must_use]
+    pub fn with_service_legal_statuses_settings(
+        mut self,
+        service_legal_statuses_settings: crate::metadata::fslmpsettingsdeployment::ServiceLegalStatusesSettings,
+    ) -> Self {
+        self.service_legal_statuses_settings = service_legal_statuses_settings;
+        self
+    }
+    /// Sets `ServiceLegalStatus`.
+    #[must_use]
+    pub fn with_service_legal_status(
+        mut self,
+        service_legal_status: crate::metadata::fslmpsettingsdeployment::ServiceLegalStatus,
+    ) -> Self {
+        self.service_legal_status = service_legal_status;
+        self
+    }
+    /// Sets `ServicePresenceStatus`.
+    #[must_use]
+    pub fn with_service_presence_status(
+        mut self,
+        service_presence_status: crate::metadata::servicecatalog::ServicePresenceStatus,
+    ) -> Self {
+        self.service_presence_status = service_presence_status;
+        self
+    }
+    /// Sets `ServiceChannelStatus`.
+    #[must_use]
+    pub fn with_service_channel_status(
+        mut self,
+        service_channel_status: crate::metadata::servicecatalog::ServiceChannelStatus,
+    ) -> Self {
+        self.service_channel_status = service_channel_status;
+        self
+    }
+    /// Sets `ServiceSetupAssistantSettings`.
+    #[must_use]
+    pub fn with_service_setup_assistant_settings(
+        mut self,
+        service_setup_assistant_settings: crate::settings::org_settings::ServiceSetupAssistantSettings,
+    ) -> Self {
+        self.service_setup_assistant_settings = service_setup_assistant_settings;
+        self
+    }
+    /// Sets `SharingBaseRule`.
+    #[must_use]
+    pub fn with_sharing_base_rule(
+        mut self,
+        sharing_base_rule: crate::metadata::permissions::SharingBaseRule,
+    ) -> Self {
+        self.sharing_base_rule = sharing_base_rule;
+        self
+    }
+    /// Sets `AccountSharingRuleSettings`.
+    #[must_use]
+    pub fn with_account_sharing_rule_settings(
+        mut self,
+        account_sharing_rule_settings: crate::metadata::permissions::AccountSharingRuleSettings,
+    ) -> Self {
+        self.account_sharing_rule_settings = account_sharing_rule_settings;
+        self
+    }
+    /// Sets `SharingCriteriaRule`.
+    #[must_use]
+    pub fn with_sharing_criteria_rule(
+        mut self,
+        sharing_criteria_rule: crate::metadata::permissions::SharingCriteriaRule,
+    ) -> Self {
+        self.sharing_criteria_rule = sharing_criteria_rule;
+        self
+    }
+    /// Sets `SharingGuestRule`.
+    #[must_use]
+    pub fn with_sharing_guest_rule(
+        mut self,
+        sharing_guest_rule: crate::metadata::permissions::SharingGuestRule,
+    ) -> Self {
+        self.sharing_guest_rule = sharing_guest_rule;
+        self
+    }
+    /// Sets `SharingOwnerRule`.
+    #[must_use]
+    pub fn with_sharing_owner_rule(
+        mut self,
+        sharing_owner_rule: crate::metadata::permissions::SharingOwnerRule,
+    ) -> Self {
+        self.sharing_owner_rule = sharing_owner_rule;
+        self
+    }
+    /// Sets `SharingTerritoryRule`.
+    #[must_use]
+    pub fn with_sharing_territory_rule(
+        mut self,
+        sharing_territory_rule: crate::metadata::permissions::SharingTerritoryRule,
+    ) -> Self {
+        self.sharing_territory_rule = sharing_territory_rule;
+        self
+    }
+    /// Sets `SharingRules`.
+    #[must_use]
+    pub fn with_sharing_rules(
+        mut self,
+        sharing_rules: crate::metadata::permissions::SharingRules,
+    ) -> Self {
+        self.sharing_rules = sharing_rules;
+        self
+    }
+    /// Sets `SharingSet`.
+    #[must_use]
+    pub fn with_sharing_set(
+        mut self,
+        sharing_set: crate::metadata::permissions::SharingSet,
+    ) -> Self {
+        self.sharing_set = sharing_set;
+        self
+    }
+    /// Sets `AccessMapping`.
+    #[must_use]
+    pub fn with_access_mapping(
+        mut self,
+        access_mapping: crate::metadata::permissions::AccessMapping,
+    ) -> Self {
+        self.access_mapping = access_mapping;
+        self
+    }
+    /// Sets `SharingSettings`.
+    #[must_use]
+    pub fn with_sharing_settings(
+        mut self,
+        sharing_settings: crate::settings::org_settings::SharingSettings,
+    ) -> Self {
+        self.sharing_settings = sharing_settings;
+        self
+    }
+    /// Sets `SiteSettings`.
+    #[must_use]
+    pub fn with_site_settings(
+        mut self,
+        site_settings: crate::settings::org_settings::SiteSettings,
+    ) -> Self {
+        self.site_settings = site_settings;
+        self
+    }
+    /// Sets `Skill`.
+    #[must_use]
+    pub fn with_skill(mut self, skill: crate::metadata::omnichannel::Skill) -> Self {
+        self.skill = skill;
+        self
+    }
+    /// Sets `SkillAssignments`.
+    #[must_use]
+    pub fn with_skill_assignments(
+        mut self,
+        skill_assignments: crate::metadata::omnichannel::SkillAssignments,
+    ) -> Self {
+        self.skill_assignments = skill_assignments;
+        self
+    }
+    /// Sets `SkillProfileAssignments`.
+    #[must_use]
+    pub fn with_skill_profile_assignments(
+        mut self,
+        skill_profile_assignments: crate::metadata::omnichannel::SkillProfileAssignments,
+    ) -> Self {
+        self.skill_profile_assignments = skill_profile_assignments;
+        self
+    }
+    /// Sets `SkillUserAssignments`.
+    #[must_use]
+    pub fn with_skill_user_assignments(
+        mut self,
+        skill_user_assignments: crate::metadata::omnichannel::SkillUserAssignments,
+    ) -> Self {
+        self.skill_user_assignments = skill_user_assignments;
+        self
+    }
+    /// Sets `SkillType`.
+    #[must_use]
+    pub fn with_skill_type(mut self, skill_type: crate::metadata::omnichannel::SkillType) -> Self {
+        self.skill_type = skill_type;
+        self
+    }
+    /// Sets `SoFieldMappingSettings`.
+    #[must_use]
+    pub fn with_so_field_mapping_settings(
+        mut self,
+        so_field_mapping_settings: crate::metadata::fslmpsettingsdeployment::SoFieldMappingSettings,
+    ) -> Self {
+        self.so_field_mapping_settings = so_field_mapping_settings;
+        self
+    }
+    /// Sets `SoFieldMapping`.
+    #[must_use]
+    pub fn with_so_field_mapping(
+        mut self,
+        so_field_mapping: crate::metadata::fslmpsettingsdeployment::SoFieldMapping,
+    ) -> Self {
+        self.so_field_mapping = so_field_mapping;
+        self
+    }
+    /// Sets `SocialCustomerServiceSettings`.
+    #[must_use]
+    pub fn with_social_customer_service_settings(
+        mut self,
+        social_customer_service_settings: crate::settings::org_settings::SocialCustomerServiceSettings,
+    ) -> Self {
+        self.social_customer_service_settings = social_customer_service_settings;
+        self
+    }
+    /// Sets `StandardValueSet`.
+    #[must_use]
+    pub fn with_standard_value_set(
+        mut self,
+        standard_value_set: crate::metadata::objects::StandardValueSet,
+    ) -> Self {
+        self.standard_value_set = standard_value_set;
+        self
+    }
+    /// Sets `StandardValueSetTranslation`.
+    #[must_use]
+    pub fn with_standard_value_set_translation(
+        mut self,
+        standard_value_set_translation: crate::metadata::objects::StandardValueSetTranslation,
+    ) -> Self {
+        self.standard_value_set_translation = standard_value_set_translation;
+        self
+    }
+    /// Sets `StaticDynamicValMapping`.
+    #[must_use]
+    pub fn with_static_dynamic_val_mapping(
+        mut self,
+        static_dynamic_val_mapping: crate::metadata::mappings::StaticDynamicValMapping,
+    ) -> Self {
+        self.static_dynamic_val_mapping = static_dynamic_val_mapping;
+        self
+    }
+    /// Sets `StockRotationSettings`.
+    #[must_use]
+    pub fn with_stock_rotation_settings(
+        mut self,
+        stock_rotation_settings: crate::metadata::stockrotation::StockRotationSettings,
+    ) -> Self {
+        self.stock_rotation_settings = stock_rotation_settings;
+        self
+    }
+    /// Sets `StreamingAppDataConnector`.
+    #[must_use]
+    pub fn with_streaming_app_data_connector(
+        mut self,
+        streaming_app_data_connector: crate::metadata::datacloud::StreamingAppDataConnector,
+    ) -> Self {
+        self.streaming_app_data_connector = streaming_app_data_connector;
+        self
+    }
+    /// Sets `SubscriptionManagementSettings`.
+    #[must_use]
+    pub fn with_subscription_management_settings(
+        mut self,
+        subscription_management_settings: crate::settings::org_settings::SubscriptionManagementSettings,
+    ) -> Self {
+        self.subscription_management_settings = subscription_management_settings;
+        self
+    }
+    /// Sets `SurveySettings`.
+    #[must_use]
+    pub fn with_survey_settings(
+        mut self,
+        survey_settings: crate::settings::org_settings::SurveySettings,
+    ) -> Self {
+        self.survey_settings = survey_settings;
+        self
+    }
+    /// Sets `SvcCatalogCategory`.
+    #[must_use]
+    pub fn with_svc_catalog_category(
+        mut self,
+        svc_catalog_category: crate::metadata::customerservicecatalog::SvcCatalogCategory,
+    ) -> Self {
+        self.svc_catalog_category = svc_catalog_category;
+        self
+    }
+    /// Sets `SvcCatalogFilterCriteria`.
+    #[must_use]
+    pub fn with_svc_catalog_filter_criteria(
+        mut self,
+        svc_catalog_filter_criteria: crate::metadata::customerservicecatalog::SvcCatalogFilterCriteria,
+    ) -> Self {
+        self.svc_catalog_filter_criteria = svc_catalog_filter_criteria;
+        self
+    }
+    /// Sets `SvcCatalogFilterCondition`.
+    #[must_use]
+    pub fn with_svc_catalog_filter_condition(
+        mut self,
+        svc_catalog_filter_condition: crate::metadata::customerservicecatalog::SvcCatalogFilterCondition,
+    ) -> Self {
+        self.svc_catalog_filter_condition = svc_catalog_filter_condition;
+        self
+    }
+    /// Sets `SvcCatalogFulfillmentFlow`.
+    #[must_use]
+    pub fn with_svc_catalog_fulfillment_flow(
+        mut self,
+        svc_catalog_fulfillment_flow: crate::metadata::customerservicecatalog::SvcCatalogFulfillmentFlow,
+    ) -> Self {
+        self.svc_catalog_fulfillment_flow = svc_catalog_fulfillment_flow;
+        self
+    }
+    /// Sets `SvcCatalogFulfillFlowItem`.
+    #[must_use]
+    pub fn with_svc_catalog_fulfill_flow_item(
+        mut self,
+        svc_catalog_fulfill_flow_item: crate::metadata::customerservicecatalog::SvcCatalogFulfillFlowItem,
+    ) -> Self {
+        self.svc_catalog_fulfill_flow_item = svc_catalog_fulfill_flow_item;
+        self
+    }
+    /// Sets `SynchronizeSettings`.
+    #[must_use]
+    pub fn with_synchronize_settings(
+        mut self,
+        synchronize_settings: crate::metadata::fslmpsettingsdeployment::SynchronizeSettings,
+    ) -> Self {
+        self.synchronize_settings = synchronize_settings;
+        self
+    }
+    /// Sets `SynchronizeSetting`.
+    #[must_use]
+    pub fn with_synchronize_setting(
+        mut self,
+        synchronize_setting: crate::metadata::fslmpsettingsdeployment::SynchronizeSetting,
+    ) -> Self {
+        self.synchronize_setting = synchronize_setting;
+        self
+    }
+    /// Sets `SynonymDictionary`.
+    #[must_use]
+    pub fn with_synonym_dictionary(
+        mut self,
+        synonym_dictionary: crate::metadata::search::SynonymDictionary,
+    ) -> Self {
+        self.synonym_dictionary = synonym_dictionary;
+        self
+    }
+    /// Sets `SystemNotificationSettings`.
+    #[must_use]
+    pub fn with_system_notification_settings(
+        mut self,
+        system_notification_settings: crate::settings::org_settings::SystemNotificationSettings,
+    ) -> Self {
+        self.system_notification_settings = system_notification_settings;
+        self
+    }
+    /// Sets `Tag`.
+    #[must_use]
+    pub fn with_tag(mut self, tag: crate::metadata::tagging::Tag) -> Self {
+        self.tag = tag;
+        self
+    }
+    /// Sets `TagOption`.
+    #[must_use]
+    pub fn with_tag_option(mut self, tag_option: crate::metadata::tagging::TagOption) -> Self {
+        self.tag_option = tag_option;
+        self
+    }
+    /// Sets `TagProperty`.
+    #[must_use]
+    pub fn with_tag_property(
+        mut self,
+        tag_property: crate::metadata::tagging::TagProperty,
+    ) -> Self {
+        self.tag_property = tag_property;
+        self
+    }
+    /// Sets `TagSet`.
+    #[must_use]
+    pub fn with_tag_set(mut self, tag_set: crate::metadata::tagging::TagSet) -> Self {
+        self.tag_set = tag_set;
+        self
+    }
+    /// Sets `TelemetryActionDefStep`.
+    #[must_use]
+    pub fn with_telemetry_action_def_step(
+        mut self,
+        telemetry_action_def_step: crate::metadata::assetconnectedservices::TelemetryActionDefStep,
+    ) -> Self {
+        self.telemetry_action_def_step = telemetry_action_def_step;
+        self
+    }
+    /// Sets `TelemetryActionDefinition`.
+    #[must_use]
+    pub fn with_telemetry_action_definition(
+        mut self,
+        telemetry_action_definition: crate::metadata::assetconnectedservices::TelemetryActionDefinition,
+    ) -> Self {
+        self.telemetry_action_definition = telemetry_action_definition;
+        self
+    }
+    /// Sets `TelemetryActnDefStepAttr`.
+    #[must_use]
+    pub fn with_telemetry_actn_def_step_attr(
+        mut self,
+        telemetry_actn_def_step_attr: crate::metadata::assetconnectedservices::TelemetryActnDefStepAttr,
+    ) -> Self {
+        self.telemetry_actn_def_step_attr = telemetry_actn_def_step_attr;
+        self
+    }
+    /// Sets `TelemetryDefinition`.
+    #[must_use]
+    pub fn with_telemetry_definition(
+        mut self,
+        telemetry_definition: crate::metadata::assetconnectedservices::TelemetryDefinition,
+    ) -> Self {
+        self.telemetry_definition = telemetry_definition;
+        self
+    }
+    /// Sets `TelemetryDefinitionVersion`.
+    #[must_use]
+    pub fn with_telemetry_definition_version(
+        mut self,
+        telemetry_definition_version: crate::metadata::assetconnectedservices::TelemetryDefinitionVersion,
+    ) -> Self {
+        self.telemetry_definition_version = telemetry_definition_version;
+        self
+    }
+    /// Sets `TelephonyProvider`.
+    #[must_use]
+    pub fn with_telephony_provider(
+        mut self,
+        telephony_provider: crate::metadata::callcenter::TelephonyProvider,
+    ) -> Self {
+        self.telephony_provider = telephony_provider;
+        self
+    }
+    /// Sets `TenantSecurityPlaybookDef`.
+    #[must_use]
+    pub fn with_tenant_security_playbook_def(
+        mut self,
+        tenant_security_playbook_def: crate::metadata::tenantsecurity::TenantSecurityPlaybookDef,
+    ) -> Self {
+        self.tenant_security_playbook_def = tenant_security_playbook_def;
+        self
+    }
+    /// Sets `TenantSecurityPlaybookDefStep`.
+    #[must_use]
+    pub fn with_tenant_security_playbook_def_step(
+        mut self,
+        tenant_security_playbook_def_step: crate::metadata::tenantsecurity::TenantSecurityPlaybookDefStep,
+    ) -> Self {
+        self.tenant_security_playbook_def_step = tenant_security_playbook_def_step;
+        self
+    }
+    /// Sets `TenantSecurityPlaybookDefVer`.
+    #[must_use]
+    pub fn with_tenant_security_playbook_def_ver(
+        mut self,
+        tenant_security_playbook_def_ver: crate::metadata::tenantsecurity::TenantSecurityPlaybookDefVer,
+    ) -> Self {
+        self.tenant_security_playbook_def_ver = tenant_security_playbook_def_ver;
+        self
+    }
+    /// Sets `TenantSecurityStepDef`.
+    #[must_use]
+    pub fn with_tenant_security_step_def(
+        mut self,
+        tenant_security_step_def: crate::metadata::tenantsecurity::TenantSecurityStepDef,
+    ) -> Self {
+        self.tenant_security_step_def = tenant_security_step_def;
+        self
+    }
+    /// Sets `TenantSecurityStepDefVer`.
+    #[must_use]
+    pub fn with_tenant_security_step_def_ver(
+        mut self,
+        tenant_security_step_def_ver: crate::metadata::tenantsecurity::TenantSecurityStepDefVer,
+    ) -> Self {
+        self.tenant_security_step_def_ver = tenant_security_step_def_ver;
+        self
+    }
+    /// Sets `Territory2`.
+    #[must_use]
+    pub fn with_territory_2(
+        mut self,
+        territory_2: crate::metadata::scheduling::Territory2,
+    ) -> Self {
+        self.territory_2 = territory_2;
+        self
+    }
+    /// Sets `FieldValue`.
+    #[must_use]
+    pub fn with_field_value(
+        mut self,
+        field_value: crate::metadata::scheduling::FieldValue,
+    ) -> Self {
+        self.field_value = field_value;
+        self
+    }
+    /// Sets `Territory2AccessLevel`.
+    #[must_use]
+    pub fn with_territory_2_access_level(
+        mut self,
+        territory_2_access_level: crate::metadata::scheduling::Territory2AccessLevel,
+    ) -> Self {
+        self.territory_2_access_level = territory_2_access_level;
+        self
+    }
+    /// Sets `Territory2RuleAssociation`.
+    #[must_use]
+    pub fn with_territory_2_rule_association(
+        mut self,
+        territory_2_rule_association: crate::metadata::scheduling::Territory2RuleAssociation,
+    ) -> Self {
+        self.territory_2_rule_association = territory_2_rule_association;
+        self
+    }
+    /// Sets `Territory2Model`.
+    #[must_use]
+    pub fn with_territory_2_model(
+        mut self,
+        territory_2_model: crate::metadata::scheduling::Territory2Model,
+    ) -> Self {
+        self.territory_2_model = territory_2_model;
+        self
+    }
+    /// Sets `Territory2Rule`.
+    #[must_use]
+    pub fn with_territory_2_rule(
+        mut self,
+        territory_2_rule: crate::metadata::scheduling::Territory2Rule,
+    ) -> Self {
+        self.territory_2_rule = territory_2_rule;
+        self
+    }
+    /// Sets `Territory2RuleItem`.
+    #[must_use]
+    pub fn with_territory_2_rule_item(
+        mut self,
+        territory_2_rule_item: crate::metadata::scheduling::Territory2RuleItem,
+    ) -> Self {
+        self.territory_2_rule_item = territory_2_rule_item;
+        self
+    }
+    /// Sets `Territory2Settings`.
+    #[must_use]
+    pub fn with_territory_2_settings(
+        mut self,
+        territory_2_settings: crate::settings::org_settings::Territory2Settings,
+    ) -> Self {
+        self.territory_2_settings = territory_2_settings;
+        self
+    }
+    /// Sets `Territory2SettingsOpportunityFilter`.
+    #[must_use]
+    pub fn with_territory_2_settings_opportunity_filter(
+        mut self,
+        territory_2_settings_opportunity_filter: crate::settings::org_settings::Territory2SettingsOpportunityFilter,
+    ) -> Self {
+        self.territory_2_settings_opportunity_filter = territory_2_settings_opportunity_filter;
+        self
+    }
+    /// Sets `Territory2SupportedObject`.
+    #[must_use]
+    pub fn with_territory_2_supported_object(
+        mut self,
+        territory_2_supported_object: crate::settings::org_settings::Territory2SupportedObject,
+    ) -> Self {
+        self.territory_2_supported_object = territory_2_supported_object;
+        self
+    }
+    /// Sets `Territory2Type`.
+    #[must_use]
+    pub fn with_territory_2_type(
+        mut self,
+        territory_2_type: crate::metadata::scheduling::Territory2Type,
+    ) -> Self {
+        self.territory_2_type = territory_2_type;
+        self
+    }
+    /// Sets `TimeSheetTemplate`.
+    #[must_use]
+    pub fn with_time_sheet_template(
+        mut self,
+        time_sheet_template: crate::metadata::scheduling::TimeSheetTemplate,
+    ) -> Self {
+        self.time_sheet_template = time_sheet_template;
+        self
+    }
+    /// Sets `TimeSheetTemplateAssignment`.
+    #[must_use]
+    pub fn with_time_sheet_template_assignment(
+        mut self,
+        time_sheet_template_assignment: crate::metadata::scheduling::TimeSheetTemplateAssignment,
+    ) -> Self {
+        self.time_sheet_template_assignment = time_sheet_template_assignment;
+        self
+    }
+    /// Sets `TimelineObjectDefinition`.
+    #[must_use]
+    pub fn with_timeline_object_definition(
+        mut self,
+        timeline_object_definition: crate::metadata::actionableeventorchestration::TimelineObjectDefinition,
+    ) -> Self {
+        self.timeline_object_definition = timeline_object_definition;
+        self
+    }
+    /// Sets `TmshtLaborCostOptimAiSettings`.
+    #[must_use]
+    pub fn with_tmsht_labor_cost_optim_ai_settings(
+        mut self,
+        tmsht_labor_cost_optim_ai_settings: crate::metadata::eanduagentforce::TmshtLaborCostOptimAiSettings,
+    ) -> Self {
+        self.tmsht_labor_cost_optim_ai_settings = tmsht_labor_cost_optim_ai_settings;
+        self
+    }
+    /// Sets `TopicsForObjects`.
+    #[must_use]
+    pub fn with_topics_for_objects(
+        mut self,
+        topics_for_objects: crate::metadata::managedcontent::TopicsForObjects,
+    ) -> Self {
+        self.topics_for_objects = topics_for_objects;
+        self
+    }
+    /// Sets `TrailheadSettings`.
+    #[must_use]
+    pub fn with_trailhead_settings(
+        mut self,
+        trailhead_settings: crate::settings::org_settings::TrailheadSettings,
+    ) -> Self {
+        self.trailhead_settings = trailhead_settings;
+        self
+    }
+    /// Sets `TransactableMarketplacePrivateOfferSettings`.
+    #[must_use]
+    pub fn with_transactable_marketplace_private_offer_settings(
+        mut self,
+        transactable_marketplace_private_offer_settings: crate::settings::org_settings::TransactableMarketplacePrivateOfferSettings,
+    ) -> Self {
+        self.transactable_marketplace_private_offer_settings =
+            transactable_marketplace_private_offer_settings;
+        self
+    }
+    /// Sets `TransactionSecurityPolicy`.
+    #[must_use]
+    pub fn with_transaction_security_policy(
+        mut self,
+        transaction_security_policy: crate::metadata::transactionsecurity::TransactionSecurityPolicy,
+    ) -> Self {
+        self.transaction_security_policy = transaction_security_policy;
+        self
+    }
+    /// Sets `TransactionSecurityAction`.
+    #[must_use]
+    pub fn with_transaction_security_action(
+        mut self,
+        transaction_security_action: crate::metadata::transactionsecurity::TransactionSecurityAction,
+    ) -> Self {
+        self.transaction_security_action = transaction_security_action;
+        self
+    }
+    /// Sets `TransactionSecurityNotification`.
+    #[must_use]
+    pub fn with_transaction_security_notification(
+        mut self,
+        transaction_security_notification: crate::metadata::transactionsecurity::TransactionSecurityNotification,
+    ) -> Self {
+        self.transaction_security_notification = transaction_security_notification;
+        self
+    }
+    /// Sets `Translations`.
+    #[must_use]
+    pub fn with_translations(
+        mut self,
+        translations: crate::metadata::translations::Translations,
+    ) -> Self {
+        self.translations = translations;
+        self
+    }
+    /// Sets `AiCoachAgentScnrDefTranslation`.
+    #[must_use]
+    pub fn with_ai_coach_agent_scnr_def_translation(
+        mut self,
+        ai_coach_agent_scnr_def_translation: crate::metadata::translations::AiCoachAgentScnrDefTranslation,
+    ) -> Self {
+        self.ai_coach_agent_scnr_def_translation = ai_coach_agent_scnr_def_translation;
+        self
+    }
+    /// Sets `BotBlockTranslation`.
+    #[must_use]
+    pub fn with_bot_block_translation(
+        mut self,
+        bot_block_translation: crate::metadata::translations::BotBlockTranslation,
+    ) -> Self {
+        self.bot_block_translation = bot_block_translation;
+        self
+    }
+    /// Sets `BotBlockVersionTranslation`.
+    #[must_use]
+    pub fn with_bot_block_version_translation(
+        mut self,
+        bot_block_version_translation: crate::metadata::translations::BotBlockVersionTranslation,
+    ) -> Self {
+        self.bot_block_version_translation = bot_block_version_translation;
+        self
+    }
+    /// Sets `BotDialogTranslation`.
+    #[must_use]
+    pub fn with_bot_dialog_translation(
+        mut self,
+        bot_dialog_translation: crate::metadata::translations::BotDialogTranslation,
+    ) -> Self {
+        self.bot_dialog_translation = bot_dialog_translation;
+        self
+    }
+    /// Sets `BotStepTranslation`.
+    #[must_use]
+    pub fn with_bot_step_translation(
+        mut self,
+        bot_step_translation: crate::metadata::translations::BotStepTranslation,
+    ) -> Self {
+        self.bot_step_translation = bot_step_translation;
+        self
+    }
+    /// Sets `BotMessageTranslation`.
+    #[must_use]
+    pub fn with_bot_message_translation(
+        mut self,
+        bot_message_translation: crate::metadata::translations::BotMessageTranslation,
+    ) -> Self {
+        self.bot_message_translation = bot_message_translation;
+        self
+    }
+    /// Sets `BotVariableOperationTranslation`.
+    #[must_use]
+    pub fn with_bot_variable_operation_translation(
+        mut self,
+        bot_variable_operation_translation: crate::metadata::translations::BotVariableOperationTranslation,
+    ) -> Self {
+        self.bot_variable_operation_translation = bot_variable_operation_translation;
+        self
+    }
+    /// Sets `BotQuickReplyOptionTranslation`.
+    #[must_use]
+    pub fn with_bot_quick_reply_option_translation(
+        mut self,
+        bot_quick_reply_option_translation: crate::metadata::translations::BotQuickReplyOptionTranslation,
+    ) -> Self {
+        self.bot_quick_reply_option_translation = bot_quick_reply_option_translation;
+        self
+    }
+    /// Sets `BotTemplateTranslation`.
+    #[must_use]
+    pub fn with_bot_template_translation(
+        mut self,
+        bot_template_translation: crate::metadata::translations::BotTemplateTranslation,
+    ) -> Self {
+        self.bot_template_translation = bot_template_translation;
+        self
+    }
+    /// Sets `BotTranslation`.
+    #[must_use]
+    pub fn with_bot_translation(
+        mut self,
+        bot_translation: crate::metadata::translations::BotTranslation,
+    ) -> Self {
+        self.bot_translation = bot_translation;
+        self
+    }
+    /// Sets `BotVersionTranslation`.
+    #[must_use]
+    pub fn with_bot_version_translation(
+        mut self,
+        bot_version_translation: crate::metadata::translations::BotVersionTranslation,
+    ) -> Self {
+        self.bot_version_translation = bot_version_translation;
+        self
+    }
+    /// Sets `ContextDefinitionTranslation`.
+    #[must_use]
+    pub fn with_context_definition_translation(
+        mut self,
+        context_definition_translation: crate::metadata::translations::ContextDefinitionTranslation,
+    ) -> Self {
+        self.context_definition_translation = context_definition_translation;
+        self
+    }
+    /// Sets `ConversationMessageDefinitionTranslation`.
+    #[must_use]
+    pub fn with_conversation_message_definition_translation(
+        mut self,
+        conversation_message_definition_translation: crate::metadata::translations::ConversationMessageDefinitionTranslation,
+    ) -> Self {
+        self.conversation_message_definition_translation =
+            conversation_message_definition_translation;
+        self
+    }
+    /// Sets `ConversationMessageConstantValueTranslation`.
+    #[must_use]
+    pub fn with_conversation_message_constant_value_translation(
+        mut self,
+        conversation_message_constant_value_translation: crate::metadata::translations::ConversationMessageConstantValueTranslation,
+    ) -> Self {
+        self.conversation_message_constant_value_translation =
+            conversation_message_constant_value_translation;
+        self
+    }
+    /// Sets `CustomApplicationTranslation`.
+    #[must_use]
+    pub fn with_custom_application_translation(
+        mut self,
+        custom_application_translation: crate::metadata::translations::CustomApplicationTranslation,
+    ) -> Self {
+        self.custom_application_translation = custom_application_translation;
+        self
+    }
+    /// Sets `CustomLabelTranslation`.
+    #[must_use]
+    pub fn with_custom_label_translation(
+        mut self,
+        custom_label_translation: crate::metadata::translations::CustomLabelTranslation,
+    ) -> Self {
+        self.custom_label_translation = custom_label_translation;
+        self
+    }
+    /// Sets `CustomPageWebLinkTranslation`.
+    #[must_use]
+    pub fn with_custom_page_web_link_translation(
+        mut self,
+        custom_page_web_link_translation: crate::metadata::translations::CustomPageWebLinkTranslation,
+    ) -> Self {
+        self.custom_page_web_link_translation = custom_page_web_link_translation;
+        self
+    }
+    /// Sets `CustomTabTranslation`.
+    #[must_use]
+    pub fn with_custom_tab_translation(
+        mut self,
+        custom_tab_translation: crate::metadata::translations::CustomTabTranslation,
+    ) -> Self {
+        self.custom_tab_translation = custom_tab_translation;
+        self
+    }
+    /// Sets `DashboardComponentTranslation`.
+    #[must_use]
+    pub fn with_dashboard_component_translation(
+        mut self,
+        dashboard_component_translation: crate::metadata::translations::DashboardComponentTranslation,
+    ) -> Self {
+        self.dashboard_component_translation = dashboard_component_translation;
+        self
+    }
+    /// Sets `DashboardTranslation`.
+    #[must_use]
+    pub fn with_dashboard_translation(
+        mut self,
+        dashboard_translation: crate::metadata::translations::DashboardTranslation,
+    ) -> Self {
+        self.dashboard_translation = dashboard_translation;
+        self
+    }
+    /// Sets `DataConnectorTranslation`.
+    #[must_use]
+    pub fn with_data_connector_translation(
+        mut self,
+        data_connector_translation: crate::metadata::translations::DataConnectorTranslation,
+    ) -> Self {
+        self.data_connector_translation = data_connector_translation;
+        self
+    }
+    /// Sets `DataConnectorAttributeTranslation`.
+    #[must_use]
+    pub fn with_data_connector_attribute_translation(
+        mut self,
+        data_connector_attribute_translation: crate::metadata::translations::DataConnectorAttributeTranslation,
+    ) -> Self {
+        self.data_connector_attribute_translation = data_connector_attribute_translation;
+        self
+    }
+    /// Sets `DataConnectorAttributeOptTranslation`.
+    #[must_use]
+    pub fn with_data_connector_attribute_opt_translation(
+        mut self,
+        data_connector_attribute_opt_translation: crate::metadata::translations::DataConnectorAttributeOptTranslation,
+    ) -> Self {
+        self.data_connector_attribute_opt_translation = data_connector_attribute_opt_translation;
+        self
+    }
+    /// Sets `DataConnectorErrorTranslation`.
+    #[must_use]
+    pub fn with_data_connector_error_translation(
+        mut self,
+        data_connector_error_translation: crate::metadata::translations::DataConnectorErrorTranslation,
+    ) -> Self {
+        self.data_connector_error_translation = data_connector_error_translation;
+        self
+    }
+    /// Sets `ExplainabilityMsgTemplateFieldTranslation`.
+    #[must_use]
+    pub fn with_explainability_msg_template_field_translation(
+        mut self,
+        explainability_msg_template_field_translation: crate::metadata::translations::ExplainabilityMsgTemplateFieldTranslation,
+    ) -> Self {
+        self.explainability_msg_template_field_translation =
+            explainability_msg_template_field_translation;
+        self
+    }
+    /// Sets `FlowDefinitionTranslation`.
+    #[must_use]
+    pub fn with_flow_definition_translation(
+        mut self,
+        flow_definition_translation: crate::metadata::translations::FlowDefinitionTranslation,
+    ) -> Self {
+        self.flow_definition_translation = flow_definition_translation;
+        self
+    }
+    /// Sets `FlowTranslation`.
+    #[must_use]
+    pub fn with_flow_translation(
+        mut self,
+        flow_translation: crate::metadata::translations::FlowTranslation,
+    ) -> Self {
+        self.flow_translation = flow_translation;
+        self
+    }
+    /// Sets `FlowChoiceTranslation`.
+    #[must_use]
+    pub fn with_flow_choice_translation(
+        mut self,
+        flow_choice_translation: crate::metadata::translations::FlowChoiceTranslation,
+    ) -> Self {
+        self.flow_choice_translation = flow_choice_translation;
+        self
+    }
+    /// Sets `FlowChoiceUserInputTranslation`.
+    #[must_use]
+    pub fn with_flow_choice_user_input_translation(
+        mut self,
+        flow_choice_user_input_translation: crate::metadata::translations::FlowChoiceUserInputTranslation,
+    ) -> Self {
+        self.flow_choice_user_input_translation = flow_choice_user_input_translation;
+        self
+    }
+    /// Sets `FlowInputValidationRuleTranslation`.
+    #[must_use]
+    pub fn with_flow_input_validation_rule_translation(
+        mut self,
+        flow_input_validation_rule_translation: crate::metadata::translations::FlowInputValidationRuleTranslation,
+    ) -> Self {
+        self.flow_input_validation_rule_translation = flow_input_validation_rule_translation;
+        self
+    }
+    /// Sets `FlowCustomErrorMessageTranslation`.
+    #[must_use]
+    pub fn with_flow_custom_error_message_translation(
+        mut self,
+        flow_custom_error_message_translation: crate::metadata::translations::FlowCustomErrorMessageTranslation,
+    ) -> Self {
+        self.flow_custom_error_message_translation = flow_custom_error_message_translation;
+        self
+    }
+    /// Sets `FlowOrchestrationStageTranslation`.
+    #[must_use]
+    pub fn with_flow_orchestration_stage_translation(
+        mut self,
+        flow_orchestration_stage_translation: crate::metadata::translations::FlowOrchestrationStageTranslation,
+    ) -> Self {
+        self.flow_orchestration_stage_translation = flow_orchestration_stage_translation;
+        self
+    }
+    /// Sets `FlowOrchestrationStepTranslation`.
+    #[must_use]
+    pub fn with_flow_orchestration_step_translation(
+        mut self,
+        flow_orchestration_step_translation: crate::metadata::translations::FlowOrchestrationStepTranslation,
+    ) -> Self {
+        self.flow_orchestration_step_translation = flow_orchestration_step_translation;
+        self
+    }
+    /// Sets `FlowScreenTranslation`.
+    #[must_use]
+    pub fn with_flow_screen_translation(
+        mut self,
+        flow_screen_translation: crate::metadata::translations::FlowScreenTranslation,
+    ) -> Self {
+        self.flow_screen_translation = flow_screen_translation;
+        self
+    }
+    /// Sets `FlowScreenFieldTranslation`.
+    #[must_use]
+    pub fn with_flow_screen_field_translation(
+        mut self,
+        flow_screen_field_translation: crate::metadata::translations::FlowScreenFieldTranslation,
+    ) -> Self {
+        self.flow_screen_field_translation = flow_screen_field_translation;
+        self
+    }
+    /// Sets `FlowInputParameterTranslation`.
+    #[must_use]
+    pub fn with_flow_input_parameter_translation(
+        mut self,
+        flow_input_parameter_translation: crate::metadata::translations::FlowInputParameterTranslation,
+    ) -> Self {
+        self.flow_input_parameter_translation = flow_input_parameter_translation;
+        self
+    }
+    /// Sets `FlowFerovTranslation`.
+    #[must_use]
+    pub fn with_flow_ferov_translation(
+        mut self,
+        flow_ferov_translation: crate::metadata::translations::FlowFerovTranslation,
+    ) -> Self {
+        self.flow_ferov_translation = flow_ferov_translation;
+        self
+    }
+    /// Sets `FlowComplexLiteralTranslation`.
+    #[must_use]
+    pub fn with_flow_complex_literal_translation(
+        mut self,
+        flow_complex_literal_translation: crate::metadata::translations::FlowComplexLiteralTranslation,
+    ) -> Self {
+        self.flow_complex_literal_translation = flow_complex_literal_translation;
+        self
+    }
+    /// Sets `FlowStageTranslation`.
+    #[must_use]
+    pub fn with_flow_stage_translation(
+        mut self,
+        flow_stage_translation: crate::metadata::translations::FlowStageTranslation,
+    ) -> Self {
+        self.flow_stage_translation = flow_stage_translation;
+        self
+    }
+    /// Sets `FlowTextTemplateTranslation`.
+    #[must_use]
+    pub fn with_flow_text_template_translation(
+        mut self,
+        flow_text_template_translation: crate::metadata::translations::FlowTextTemplateTranslation,
+    ) -> Self {
+        self.flow_text_template_translation = flow_text_template_translation;
+        self
+    }
+    /// Sets `IdentityVerificationFieldTranslation`.
+    #[must_use]
+    pub fn with_identity_verification_field_translation(
+        mut self,
+        identity_verification_field_translation: crate::metadata::translations::IdentityVerificationFieldTranslation,
+    ) -> Self {
+        self.identity_verification_field_translation = identity_verification_field_translation;
+        self
+    }
+    /// Sets `LifeSciConfigCategoryTranslation`.
+    #[must_use]
+    pub fn with_life_sci_config_category_translation(
+        mut self,
+        life_sci_config_category_translation: crate::metadata::translations::LifeSciConfigCategoryTranslation,
+    ) -> Self {
+        self.life_sci_config_category_translation = life_sci_config_category_translation;
+        self
+    }
+    /// Sets `LifeSciConfigRecordTranslation`.
+    #[must_use]
+    pub fn with_life_sci_config_record_translation(
+        mut self,
+        life_sci_config_record_translation: crate::metadata::translations::LifeSciConfigRecordTranslation,
+    ) -> Self {
+        self.life_sci_config_record_translation = life_sci_config_record_translation;
+        self
+    }
+    /// Sets `PipelineInspMetricConfigTranslation`.
+    #[must_use]
+    pub fn with_pipeline_insp_metric_config_translation(
+        mut self,
+        pipeline_insp_metric_config_translation: crate::metadata::translations::PipelineInspMetricConfigTranslation,
+    ) -> Self {
+        self.pipeline_insp_metric_config_translation = pipeline_insp_metric_config_translation;
+        self
+    }
+    /// Sets `ProductSpecificationTypeTranslation`.
+    #[must_use]
+    pub fn with_product_specification_type_translation(
+        mut self,
+        product_specification_type_translation: crate::metadata::translations::ProductSpecificationTypeTranslation,
+    ) -> Self {
+        self.product_specification_type_translation = product_specification_type_translation;
+        self
+    }
+    /// Sets `PromptTranslation`.
+    #[must_use]
+    pub fn with_prompt_translation(
+        mut self,
+        prompt_translation: crate::metadata::translations::PromptTranslation,
+    ) -> Self {
+        self.prompt_translation = prompt_translation;
+        self
+    }
+    /// Sets `PromptVersionTranslation`.
+    #[must_use]
+    pub fn with_prompt_version_translation(
+        mut self,
+        prompt_version_translation: crate::metadata::translations::PromptVersionTranslation,
+    ) -> Self {
+        self.prompt_version_translation = prompt_version_translation;
+        self
+    }
+    /// Sets `GlobalQuickActionTranslation`.
+    #[must_use]
+    pub fn with_global_quick_action_translation(
+        mut self,
+        global_quick_action_translation: crate::metadata::translations::GlobalQuickActionTranslation,
+    ) -> Self {
+        self.global_quick_action_translation = global_quick_action_translation;
+        self
+    }
+    /// Sets `RecordAlertCategoryTranslation`.
+    #[must_use]
+    pub fn with_record_alert_category_translation(
+        mut self,
+        record_alert_category_translation: crate::metadata::translations::RecordAlertCategoryTranslation,
+    ) -> Self {
+        self.record_alert_category_translation = record_alert_category_translation;
+        self
+    }
+    /// Sets `RecordAlertTemplateTranslation`.
+    #[must_use]
+    pub fn with_record_alert_template_translation(
+        mut self,
+        record_alert_template_translation: crate::metadata::translations::RecordAlertTemplateTranslation,
+    ) -> Self {
+        self.record_alert_template_translation = record_alert_template_translation;
+        self
+    }
+    /// Sets `ReportAggregateTranslation`.
+    #[must_use]
+    pub fn with_report_aggregate_translation(
+        mut self,
+        report_aggregate_translation: crate::metadata::translations::ReportAggregateTranslation,
+    ) -> Self {
+        self.report_aggregate_translation = report_aggregate_translation;
+        self
+    }
+    /// Sets `ReportBucketFieldTranslation`.
+    #[must_use]
+    pub fn with_report_bucket_field_translation(
+        mut self,
+        report_bucket_field_translation: crate::metadata::translations::ReportBucketFieldTranslation,
+    ) -> Self {
+        self.report_bucket_field_translation = report_bucket_field_translation;
+        self
+    }
+    /// Sets `ReportChartTranslation`.
+    #[must_use]
+    pub fn with_report_chart_translation(
+        mut self,
+        report_chart_translation: crate::metadata::translations::ReportChartTranslation,
+    ) -> Self {
+        self.report_chart_translation = report_chart_translation;
+        self
+    }
+    /// Sets `ReportTypeTranslation`.
+    #[must_use]
+    pub fn with_report_type_translation(
+        mut self,
+        report_type_translation: crate::metadata::translations::ReportTypeTranslation,
+    ) -> Self {
+        self.report_type_translation = report_type_translation;
+        self
+    }
+    /// Sets `ReportTypeSectionTranslation`.
+    #[must_use]
+    pub fn with_report_type_section_translation(
+        mut self,
+        report_type_section_translation: crate::metadata::translations::ReportTypeSectionTranslation,
+    ) -> Self {
+        self.report_type_section_translation = report_type_section_translation;
+        self
+    }
+    /// Sets `ReportTypeColumnTranslation`.
+    #[must_use]
+    pub fn with_report_type_column_translation(
+        mut self,
+        report_type_column_translation: crate::metadata::translations::ReportTypeColumnTranslation,
+    ) -> Self {
+        self.report_type_column_translation = report_type_column_translation;
+        self
+    }
+    /// Sets `ReportTranslation`.
+    #[must_use]
+    pub fn with_report_translation(
+        mut self,
+        report_translation: crate::metadata::translations::ReportTranslation,
+    ) -> Self {
+        self.report_translation = report_translation;
+        self
+    }
+    /// Sets `ScontrolTranslation`.
+    #[must_use]
+    pub fn with_scontrol_translation(
+        mut self,
+        scontrol_translation: crate::metadata::translations::ScontrolTranslation,
+    ) -> Self {
+        self.scontrol_translation = scontrol_translation;
+        self
+    }
+    /// Sets `ServiceProcessAttributeTranslation`.
+    #[must_use]
+    pub fn with_service_process_attribute_translation(
+        mut self,
+        service_process_attribute_translation: crate::metadata::translations::ServiceProcessAttributeTranslation,
+    ) -> Self {
+        self.service_process_attribute_translation = service_process_attribute_translation;
+        self
+    }
+    /// Sets `ServiceProcessItemGroupTranslation`.
+    #[must_use]
+    pub fn with_service_process_item_group_translation(
+        mut self,
+        service_process_item_group_translation: crate::metadata::translations::ServiceProcessItemGroupTranslation,
+    ) -> Self {
+        self.service_process_item_group_translation = service_process_item_group_translation;
+        self
+    }
+    /// Sets `TimelineObjectDefinitionTranslation`.
+    #[must_use]
+    pub fn with_timeline_object_definition_translation(
+        mut self,
+        timeline_object_definition_translation: crate::metadata::translations::TimelineObjectDefinitionTranslation,
+    ) -> Self {
+        self.timeline_object_definition_translation = timeline_object_definition_translation;
+        self
+    }
+    /// Sets `TrialOrgSettings`.
+    #[must_use]
+    pub fn with_trial_org_settings(
+        mut self,
+        trial_org_settings: crate::settings::org_settings::TrialOrgSettings,
+    ) -> Self {
+        self.trial_org_settings = trial_org_settings;
+        self
+    }
+    /// Sets `TriggerConfigurationsSettings`.
+    #[must_use]
+    pub fn with_trigger_configurations_settings(
+        mut self,
+        trigger_configurations_settings: crate::metadata::fslmpsettingsdeployment::TriggerConfigurationsSettings,
+    ) -> Self {
+        self.trigger_configurations_settings = trigger_configurations_settings;
+        self
+    }
+    /// Sets `TriggerConfiguration`.
+    #[must_use]
+    pub fn with_trigger_configuration(
+        mut self,
+        trigger_configuration: crate::metadata::fslmpsettingsdeployment::TriggerConfiguration,
+    ) -> Self {
+        self.trigger_configuration = trigger_configuration;
+        self
+    }
+    /// Sets `TrustedTelephonyProvider`.
+    #[must_use]
+    pub fn with_trusted_telephony_provider(
+        mut self,
+        trusted_telephony_provider: crate::metadata::callcenter::TrustedTelephonyProvider,
+    ) -> Self {
+        self.trusted_telephony_provider = trusted_telephony_provider;
+        self
+    }
+    /// Sets `UIBundle`.
+    #[must_use]
+    pub fn with_ui_bundle(mut self, ui_bundle: crate::metadata::uiconfig::UIBundle) -> Self {
+        self.ui_bundle = ui_bundle;
+        self
+    }
+    /// Sets `UIObjectRelationConfig`.
+    #[must_use]
+    pub fn with_ui_object_relation_config(
+        mut self,
+        ui_object_relation_config: crate::metadata::genaiassessmentquestions::UIObjectRelationConfig,
+    ) -> Self {
+        self.ui_object_relation_config = ui_object_relation_config;
+        self
+    }
+    /// Sets `UIObjectRelationFieldConfig`.
+    #[must_use]
+    pub fn with_ui_object_relation_field_config(
+        mut self,
+        ui_object_relation_field_config: crate::metadata::genaiassessmentquestions::UIObjectRelationFieldConfig,
+    ) -> Self {
+        self.ui_object_relation_field_config = ui_object_relation_field_config;
+        self
+    }
+    /// Sets `UiFormatSpecificationSet`.
+    #[must_use]
+    pub fn with_ui_format_specification_set(
+        mut self,
+        ui_format_specification_set: crate::metadata::uiconfig::UiFormatSpecificationSet,
+    ) -> Self {
+        self.ui_format_specification_set = ui_format_specification_set;
+        self
+    }
+    /// Sets `UiFormatSpecification`.
+    #[must_use]
+    pub fn with_ui_format_specification(
+        mut self,
+        ui_format_specification: crate::metadata::uiconfig::UiFormatSpecification,
+    ) -> Self {
+        self.ui_format_specification = ui_format_specification;
+        self
+    }
+    /// Sets `UiWidgetSettings`.
+    #[must_use]
+    pub fn with_ui_widget_settings(
+        mut self,
+        ui_widget_settings: crate::settings::org_settings::UiWidgetSettings,
+    ) -> Self {
+        self.ui_widget_settings = ui_widget_settings;
+        self
+    }
+    /// Sets `UserCriteria`.
+    #[must_use]
+    pub fn with_user_criteria(
+        mut self,
+        user_criteria: crate::metadata::communities::UserCriteria,
+    ) -> Self {
+        self.user_criteria = user_criteria;
+        self
+    }
+    /// Sets `UserEngagementSettings`.
+    #[must_use]
+    pub fn with_user_engagement_settings(
+        mut self,
+        user_engagement_settings: crate::settings::org_settings::UserEngagementSettings,
+    ) -> Self {
+        self.user_engagement_settings = user_engagement_settings;
+        self
+    }
+    /// Sets `UserInterfaceSettings`.
+    #[must_use]
+    pub fn with_user_interface_settings(
+        mut self,
+        user_interface_settings: crate::settings::org_settings::UserInterfaceSettings,
+    ) -> Self {
+        self.user_interface_settings = user_interface_settings;
+        self
+    }
+    /// Sets `UserManagementSettings`.
+    #[must_use]
+    pub fn with_user_management_settings(
+        mut self,
+        user_management_settings: crate::settings::org_settings::UserManagementSettings,
+    ) -> Self {
+        self.user_management_settings = user_management_settings;
+        self
+    }
+    /// Sets `UserProvisioningConfig`.
+    #[must_use]
+    pub fn with_user_provisioning_config(
+        mut self,
+        user_provisioning_config: crate::metadata::useraccess::UserProvisioningConfig,
+    ) -> Self {
+        self.user_provisioning_config = user_provisioning_config;
+        self
+    }
+    /// Sets `VoiceEngagementMediaFile`.
+    #[must_use]
+    pub fn with_voice_engagement_media_file(
+        mut self,
+        voice_engagement_media_file: crate::metadata::voice::VoiceEngagementMediaFile,
+    ) -> Self {
+        self.voice_engagement_media_file = voice_engagement_media_file;
+        self
+    }
+    /// Sets `VoiceEngagementMediaUsage`.
+    #[must_use]
+    pub fn with_voice_engagement_media_usage(
+        mut self,
+        voice_engagement_media_usage: crate::metadata::voice::VoiceEngagementMediaUsage,
+    ) -> Self {
+        self.voice_engagement_media_usage = voice_engagement_media_usage;
+        self
+    }
+    /// Sets `VoiceEngmtMediaFileAsgnt`.
+    #[must_use]
+    pub fn with_voice_engmt_media_file_asgnt(
+        mut self,
+        voice_engmt_media_file_asgnt: crate::metadata::voice::VoiceEngmtMediaFileAsgnt,
+    ) -> Self {
+        self.voice_engmt_media_file_asgnt = voice_engmt_media_file_asgnt;
+        self
+    }
+    /// Sets `VoiceSettings`.
+    #[must_use]
+    pub fn with_voice_settings(
+        mut self,
+        voice_settings: crate::settings::org_settings::VoiceSettings,
+    ) -> Self {
+        self.voice_settings = voice_settings;
+        self
+    }
+    /// Sets `VoiceWorkflowDefinition`.
+    #[must_use]
+    pub fn with_voice_workflow_definition(
+        mut self,
+        voice_workflow_definition: crate::metadata::voice::VoiceWorkflowDefinition,
+    ) -> Self {
+        self.voice_workflow_definition = voice_workflow_definition;
+        self
+    }
+    /// Sets `WarrantyLifecycleMgmtSettings`.
+    #[must_use]
+    pub fn with_warranty_lifecycle_mgmt_settings(
+        mut self,
+        warranty_lifecycle_mgmt_settings: crate::metadata::claimmgmtfoundation::WarrantyLifecycleMgmtSettings,
+    ) -> Self {
+        self.warranty_lifecycle_mgmt_settings = warranty_lifecycle_mgmt_settings;
+        self
+    }
+    /// Sets `WaveAnalyticAssetCollection`.
+    #[must_use]
+    pub fn with_wave_analytic_asset_collection(
+        mut self,
+        wave_analytic_asset_collection: crate::metadata::analytics::WaveAnalyticAssetCollection,
+    ) -> Self {
+        self.wave_analytic_asset_collection = wave_analytic_asset_collection;
+        self
+    }
+    /// Sets `WaveAnalyticAssetCollectionItem`.
+    #[must_use]
+    pub fn with_wave_analytic_asset_collection_item(
+        mut self,
+        wave_analytic_asset_collection_item: crate::metadata::analytics::WaveAnalyticAssetCollectionItem,
+    ) -> Self {
+        self.wave_analytic_asset_collection_item = wave_analytic_asset_collection_item;
+        self
+    }
+    /// Sets `WaveApplication`.
+    #[must_use]
+    pub fn with_wave_application(
+        mut self,
+        wave_application: crate::metadata::analytics::WaveApplication,
+    ) -> Self {
+        self.wave_application = wave_application;
+        self
+    }
+    /// Sets `WaveDataset`.
+    #[must_use]
+    pub fn with_wave_dataset(
+        mut self,
+        wave_dataset: crate::metadata::analytics::WaveDataset,
+    ) -> Self {
+        self.wave_dataset = wave_dataset;
+        self
+    }
+    /// Sets `WaveTemplateBundle`.
+    #[must_use]
+    pub fn with_wave_template_bundle(
+        mut self,
+        wave_template_bundle: crate::metadata::analytics::WaveTemplateBundle,
+    ) -> Self {
+        self.wave_template_bundle = wave_template_bundle;
+        self
+    }
+    /// Sets `WaveXmd`.
+    #[must_use]
+    pub fn with_wave_xmd(mut self, wave_xmd: crate::metadata::analytics::WaveXmd) -> Self {
+        self.wave_xmd = wave_xmd;
+        self
+    }
+    /// Sets `WaveXmdDate`.
+    #[must_use]
+    pub fn with_wave_xmd_date(
+        mut self,
+        wave_xmd_date: crate::metadata::analytics::WaveXmdDate,
+    ) -> Self {
+        self.wave_xmd_date = wave_xmd_date;
+        self
+    }
+    /// Sets `WaveXmdDimension`.
+    #[must_use]
+    pub fn with_wave_xmd_dimension(
+        mut self,
+        wave_xmd_dimension: crate::metadata::analytics::WaveXmdDimension,
+    ) -> Self {
+        self.wave_xmd_dimension = wave_xmd_dimension;
+        self
+    }
+    /// Sets `WaveXmdFormattingProperty`.
+    #[must_use]
+    pub fn with_wave_xmd_formatting_property(
+        mut self,
+        wave_xmd_formatting_property: crate::metadata::analytics::WaveXmdFormattingProperty,
+    ) -> Self {
+        self.wave_xmd_formatting_property = wave_xmd_formatting_property;
+        self
+    }
+    /// Sets `WaveXmdFormattingBin`.
+    #[must_use]
+    pub fn with_wave_xmd_formatting_bin(
+        mut self,
+        wave_xmd_formatting_bin: crate::metadata::analytics::WaveXmdFormattingBin,
+    ) -> Self {
+        self.wave_xmd_formatting_bin = wave_xmd_formatting_bin;
+        self
+    }
+    /// Sets `WaveXmdFormattingPredicate`.
+    #[must_use]
+    pub fn with_wave_xmd_formatting_predicate(
+        mut self,
+        wave_xmd_formatting_predicate: crate::metadata::analytics::WaveXmdFormattingPredicate,
+    ) -> Self {
+        self.wave_xmd_formatting_predicate = wave_xmd_formatting_predicate;
+        self
+    }
+    /// Sets `WaveXmdDimensionCustomAction`.
+    #[must_use]
+    pub fn with_wave_xmd_dimension_custom_action(
+        mut self,
+        wave_xmd_dimension_custom_action: crate::metadata::analytics::WaveXmdDimensionCustomAction,
+    ) -> Self {
+        self.wave_xmd_dimension_custom_action = wave_xmd_dimension_custom_action;
+        self
+    }
+    /// Sets `WaveXmdDimensionMember`.
+    #[must_use]
+    pub fn with_wave_xmd_dimension_member(
+        mut self,
+        wave_xmd_dimension_member: crate::metadata::analytics::WaveXmdDimensionMember,
+    ) -> Self {
+        self.wave_xmd_dimension_member = wave_xmd_dimension_member;
+        self
+    }
+    /// Sets `WaveXmdRecordDisplayLookup`.
+    #[must_use]
+    pub fn with_wave_xmd_record_display_lookup(
+        mut self,
+        wave_xmd_record_display_lookup: crate::metadata::analytics::WaveXmdRecordDisplayLookup,
+    ) -> Self {
+        self.wave_xmd_record_display_lookup = wave_xmd_record_display_lookup;
+        self
+    }
+    /// Sets `WaveXmdDimensionSalesforceAction`.
+    #[must_use]
+    pub fn with_wave_xmd_dimension_salesforce_action(
+        mut self,
+        wave_xmd_dimension_salesforce_action: crate::metadata::analytics::WaveXmdDimensionSalesforceAction,
+    ) -> Self {
+        self.wave_xmd_dimension_salesforce_action = wave_xmd_dimension_salesforce_action;
+        self
+    }
+    /// Sets `WaveXmdMeasure`.
+    #[must_use]
+    pub fn with_wave_xmd_measure(
+        mut self,
+        wave_xmd_measure: crate::metadata::analytics::WaveXmdMeasure,
+    ) -> Self {
+        self.wave_xmd_measure = wave_xmd_measure;
+        self
+    }
+    /// Sets `WaveXmdOrganization`.
+    #[must_use]
+    pub fn with_wave_xmd_organization(
+        mut self,
+        wave_xmd_organization: crate::metadata::analytics::WaveXmdOrganization,
+    ) -> Self {
+        self.wave_xmd_organization = wave_xmd_organization;
+        self
+    }
+    /// Sets `WebStoreBundle`.
+    #[must_use]
+    pub fn with_web_store_bundle(
+        mut self,
+        web_store_bundle: crate::metadata::webstoredefinitionenabled::WebStoreBundle,
+    ) -> Self {
+        self.web_store_bundle = web_store_bundle;
+        self
+    }
+    /// Sets `WebStoreTemplate`.
+    #[must_use]
+    pub fn with_web_store_template(
+        mut self,
+        web_store_template: crate::metadata::b2ccommercegmv::WebStoreTemplate,
+    ) -> Self {
+        self.web_store_template = web_store_template;
+        self
+    }
+    /// Sets `WebToXSettings`.
+    #[must_use]
+    pub fn with_web_to_x_settings(
+        mut self,
+        web_to_x_settings: crate::settings::org_settings::WebToXSettings,
+    ) -> Self {
+        self.web_to_x_settings = web_to_x_settings;
+        self
+    }
+    /// Sets `WinProbabilityScoringSetup`.
+    #[must_use]
+    pub fn with_win_probability_scoring_setup(
+        mut self,
+        win_probability_scoring_setup: crate::metadata::forecasting::WinProbabilityScoringSetup,
+    ) -> Self {
+        self.win_probability_scoring_setup = win_probability_scoring_setup;
+        self
+    }
+    /// Sets `WorkDotComSettings`.
+    #[must_use]
+    pub fn with_work_dot_com_settings(
+        mut self,
+        work_dot_com_settings: crate::settings::org_settings::WorkDotComSettings,
+    ) -> Self {
+        self.work_dot_com_settings = work_dot_com_settings;
+        self
+    }
+    /// Sets `Workflow`.
+    #[must_use]
+    pub fn with_workflow(mut self, workflow: crate::metadata::automation::Workflow) -> Self {
+        self.workflow = workflow;
+        self
+    }
+    /// Sets `WorkflowAlert`.
+    #[must_use]
+    pub fn with_workflow_alert(
+        mut self,
+        workflow_alert: crate::metadata::automation::WorkflowAlert,
+    ) -> Self {
+        self.workflow_alert = workflow_alert;
+        self
+    }
+    /// Sets `WorkflowAction`.
+    #[must_use]
+    pub fn with_workflow_action(mut self, workflow_action: crate::common::WorkflowAction) -> Self {
+        self.workflow_action = workflow_action;
+        self
+    }
+    /// Sets `WorkflowFieldUpdate`.
+    #[must_use]
+    pub fn with_workflow_field_update(
+        mut self,
+        workflow_field_update: crate::metadata::automation::WorkflowFieldUpdate,
+    ) -> Self {
+        self.workflow_field_update = workflow_field_update;
+        self
+    }
+    /// Sets `WorkflowFlowAction`.
+    #[must_use]
+    pub fn with_workflow_flow_action(
+        mut self,
+        workflow_flow_action: crate::metadata::workflowflowactionfeature::WorkflowFlowAction,
+    ) -> Self {
+        self.workflow_flow_action = workflow_flow_action;
+        self
+    }
+    /// Sets `WorkflowFlowActionParameter`.
+    #[must_use]
+    pub fn with_workflow_flow_action_parameter(
+        mut self,
+        workflow_flow_action_parameter: crate::metadata::workflowflowactionfeature::WorkflowFlowActionParameter,
+    ) -> Self {
+        self.workflow_flow_action_parameter = workflow_flow_action_parameter;
+        self
+    }
+    /// Sets `WorkflowFlowAutomation`.
+    #[must_use]
+    pub fn with_workflow_flow_automation(
+        mut self,
+        workflow_flow_automation: crate::metadata::automation::WorkflowFlowAutomation,
+    ) -> Self {
+        self.workflow_flow_automation = workflow_flow_automation;
+        self
+    }
+    /// Sets `WorkflowKnowledgePublish`.
+    #[must_use]
+    pub fn with_workflow_knowledge_publish(
+        mut self,
+        workflow_knowledge_publish: crate::metadata::automation::WorkflowKnowledgePublish,
+    ) -> Self {
+        self.workflow_knowledge_publish = workflow_knowledge_publish;
+        self
+    }
+    /// Sets `WorkflowNotification`.
+    #[must_use]
+    pub fn with_workflow_notification(
+        mut self,
+        workflow_notification: crate::metadata::automation::WorkflowNotification,
+    ) -> Self {
+        self.workflow_notification = workflow_notification;
+        self
+    }
+    /// Sets `WorkflowOutboundMessage`.
+    #[must_use]
+    pub fn with_workflow_outbound_message(
+        mut self,
+        workflow_outbound_message: crate::metadata::automation::WorkflowOutboundMessage,
+    ) -> Self {
+        self.workflow_outbound_message = workflow_outbound_message;
+        self
+    }
+    /// Sets `WorkflowSend`.
+    #[must_use]
+    pub fn with_workflow_send(
+        mut self,
+        workflow_send: crate::metadata::automation::WorkflowSend,
+    ) -> Self {
+        self.workflow_send = workflow_send;
+        self
+    }
+    /// Sets `WorkflowTask`.
+    #[must_use]
+    pub fn with_workflow_task(
+        mut self,
+        workflow_task: crate::metadata::automation::WorkflowTask,
+    ) -> Self {
+        self.workflow_task = workflow_task;
+        self
+    }
+    /// Sets `WorkflowEmailRecipient`.
+    #[must_use]
+    pub fn with_workflow_email_recipient(
+        mut self,
+        workflow_email_recipient: crate::metadata::automation::WorkflowEmailRecipient,
+    ) -> Self {
+        self.workflow_email_recipient = workflow_email_recipient;
+        self
+    }
+    /// Sets `WorkflowRule`.
+    #[must_use]
+    pub fn with_workflow_rule(
+        mut self,
+        workflow_rule: crate::metadata::automation::WorkflowRule,
+    ) -> Self {
+        self.workflow_rule = workflow_rule;
+        self
+    }
+    /// Sets `WorkflowTimeTrigger`.
+    #[must_use]
+    pub fn with_workflow_time_trigger(
+        mut self,
+        workflow_time_trigger: crate::metadata::automation::WorkflowTimeTrigger,
+    ) -> Self {
+        self.workflow_time_trigger = workflow_time_trigger;
+        self
+    }
+    /// Sets `WorkforceSchedulingSettings`.
+    #[must_use]
+    pub fn with_workforce_scheduling_settings(
+        mut self,
+        workforce_scheduling_settings: crate::settings::org_settings::WorkforceSchedulingSettings,
+    ) -> Self {
+        self.workforce_scheduling_settings = workforce_scheduling_settings;
+        self
+    }
+    /// Sets `SaveResult`.
+    #[must_use]
+    pub fn with_save_result(
+        mut self,
+        save_result: crate::metadata::metadata_api::SaveResult,
+    ) -> Self {
+        self.save_result = save_result;
+        self
+    }
+    /// Sets `Error`.
+    #[must_use]
+    pub fn with_error(mut self, error: crate::metadata::metadata_api::Error) -> Self {
+        self.error = error;
+        self
+    }
+    /// Sets `ExtendedErrorDetails`.
+    #[must_use]
+    pub fn with_extended_error_details(
+        mut self,
+        extended_error_details: crate::metadata::metadata_api::ExtendedErrorDetails,
+    ) -> Self {
+        self.extended_error_details = extended_error_details;
+        self
+    }
+    /// Sets `DeleteResult`.
+    #[must_use]
+    pub fn with_delete_result(
+        mut self,
+        delete_result: crate::metadata::metadata_api::DeleteResult,
+    ) -> Self {
+        self.delete_result = delete_result;
+        self
+    }
+    /// Sets `DeployOptions`.
+    #[must_use]
+    pub fn with_deploy_options(
+        mut self,
+        deploy_options: crate::metadata::deploy::DeployOptions,
+    ) -> Self {
+        self.deploy_options = deploy_options;
+        self
+    }
+    /// Sets `AsyncResult`.
+    #[must_use]
+    pub fn with_async_result(
+        mut self,
+        async_result: crate::metadata::metadata_api::AsyncResult,
+    ) -> Self {
+        self.async_result = async_result;
+        self
+    }
+    /// Sets `DescribeMetadataResult`.
+    #[must_use]
+    pub fn with_describe_metadata_result(
+        mut self,
+        describe_metadata_result: crate::metadata::metadata_api::DescribeMetadataResult,
+    ) -> Self {
+        self.describe_metadata_result = describe_metadata_result;
+        self
+    }
+    /// Sets `DescribeMetadataObject`.
+    #[must_use]
+    pub fn with_describe_metadata_object(
+        mut self,
+        describe_metadata_object: crate::metadata::metadata_api::DescribeMetadataObject,
+    ) -> Self {
+        self.describe_metadata_object = describe_metadata_object;
+        self
+    }
+    /// Sets `DescribeValueTypeResult`.
+    #[must_use]
+    pub fn with_describe_value_type_result(
+        mut self,
+        describe_value_type_result: crate::metadata::metadata_api::DescribeValueTypeResult,
+    ) -> Self {
+        self.describe_value_type_result = describe_value_type_result;
+        self
+    }
+    /// Sets `ValueTypeField`.
+    #[must_use]
+    pub fn with_value_type_field(
+        mut self,
+        value_type_field: crate::metadata::metadata_api::ValueTypeField,
+    ) -> Self {
+        self.value_type_field = value_type_field;
+        self
+    }
+    /// Sets `PicklistEntry`.
+    #[must_use]
+    pub fn with_picklist_entry(
+        mut self,
+        picklist_entry: crate::metadata::metadata_api::PicklistEntry,
+    ) -> Self {
+        self.picklist_entry = picklist_entry;
+        self
+    }
+    /// Sets `ListMetadataQuery`.
+    #[must_use]
+    pub fn with_list_metadata_query(
+        mut self,
+        list_metadata_query: crate::metadata::metadata_api::ListMetadataQuery,
+    ) -> Self {
+        self.list_metadata_query = list_metadata_query;
+        self
+    }
+    /// Sets `ReadResult`.
+    #[must_use]
+    pub fn with_read_result(
+        mut self,
+        read_result: crate::metadata::metadata_api::ReadResult,
+    ) -> Self {
+        self.read_result = read_result;
+        self
+    }
+    /// Sets `RetrieveRequest`.
+    #[must_use]
+    pub fn with_retrieve_request(
+        mut self,
+        retrieve_request: crate::metadata::metadata_api::RetrieveRequest,
+    ) -> Self {
+        self.retrieve_request = retrieve_request;
+        self
+    }
+    /// Sets `UpsertResult`.
+    #[must_use]
+    pub fn with_upsert_result(
+        mut self,
+        upsert_result: crate::metadata::metadata_api::UpsertResult,
+    ) -> Self {
+        self.upsert_result = upsert_result;
+        self
+    }
+    /// Sets `LogInfo`.
+    #[must_use]
+    pub fn with_log_info(mut self, log_info: crate::metadata::metadata_api::LogInfo) -> Self {
+        self.log_info = log_info;
+        self
+    }
+}
 /// The descriptor of [`ApiSchemaTypes`].
 pub(crate) static API_SCHEMA_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor = crate::descriptor::TypeDescriptor {
     rust_name: "ApiSchemaTypes",

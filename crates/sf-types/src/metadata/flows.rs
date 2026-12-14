@@ -206,6 +206,471 @@ pub struct Flow {
     #[serde(rename = "waits", default)]
     pub waits: Vec<FlowWait>,
 }
+#[cfg(feature = "builders")]
+impl Flow {
+    /// Returns a `Flow` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(label: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            access_type: None,
+            action_calls: Vec::new(),
+            apex_plugin_calls: Vec::new(),
+            api_version: None,
+            are_metrics_logged_to_data_cloud: None,
+            assignments: Vec::new(),
+            choices: Vec::new(),
+            collection_filter_criteria: Vec::new(),
+            collection_processors: Vec::new(),
+            constants: Vec::new(),
+            custom_errors: Vec::new(),
+            custom_properties: Vec::new(),
+            data_lookups: Vec::new(),
+            data_space: None,
+            decisions: Vec::new(),
+            description: None,
+            dynamic_choice_sets: Vec::new(),
+            ends: Vec::new(),
+            environments: Vec::new(),
+            exit_rules: Vec::new(),
+            experiments: Vec::new(),
+            formulas: Vec::new(),
+            groups: Vec::new(),
+            interview_label: None,
+            is_additional_permission_required_to_run: None,
+            is_overridable: None,
+            is_template: None,
+            label: label.into(),
+            loops: Vec::new(),
+            migrated_from_workflow_rule_name: None,
+            orchestrated_stages: Vec::new(),
+            overridden_flow: None,
+            process_metadata_values: Vec::new(),
+            process_type: None,
+            record_creates: Vec::new(),
+            record_deletes: Vec::new(),
+            record_lookups: Vec::new(),
+            record_rollbacks: Vec::new(),
+            record_updates: Vec::new(),
+            run_in_mode: None,
+            screens: Vec::new(),
+            source_template: None,
+            stages: Vec::new(),
+            start: None,
+            start_element_reference: None,
+            status: None,
+            steps: Vec::new(),
+            subflows: Vec::new(),
+            text_templates: Vec::new(),
+            time_zone_sid_key: None,
+            transforms: Vec::new(),
+            trigger_order: None,
+            variables: Vec::new(),
+            waits: Vec::new(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `accessType`.
+    #[must_use]
+    pub fn with_access_type(mut self, access_type: FlowAccessType) -> Self {
+        self.access_type = Some(access_type);
+        self
+    }
+    /// Adds to `actionCalls`.
+    #[must_use]
+    pub fn with_action_calls(
+        mut self,
+        action_calls: impl IntoIterator<Item = FlowActionCall>,
+    ) -> Self {
+        self.action_calls.extend(action_calls);
+        self
+    }
+    /// Adds to `apexPluginCalls`.
+    #[must_use]
+    pub fn with_apex_plugin_calls(
+        mut self,
+        apex_plugin_calls: impl IntoIterator<Item = FlowApexPluginCall>,
+    ) -> Self {
+        self.apex_plugin_calls.extend(apex_plugin_calls);
+        self
+    }
+    /// Sets `apiVersion`.
+    #[must_use]
+    pub fn with_api_version(mut self, api_version: crate::Decimal) -> Self {
+        self.api_version = Some(api_version);
+        self
+    }
+    /// Sets `areMetricsLoggedToDataCloud`.
+    #[must_use]
+    pub fn with_are_metrics_logged_to_data_cloud(
+        mut self,
+        are_metrics_logged_to_data_cloud: bool,
+    ) -> Self {
+        self.are_metrics_logged_to_data_cloud = Some(are_metrics_logged_to_data_cloud);
+        self
+    }
+    /// Adds to `assignments`.
+    #[must_use]
+    pub fn with_assignments(
+        mut self,
+        assignments: impl IntoIterator<Item = FlowAssignment>,
+    ) -> Self {
+        self.assignments.extend(assignments);
+        self
+    }
+    /// Adds to `choices`.
+    #[must_use]
+    pub fn with_choices(mut self, choices: impl IntoIterator<Item = FlowChoice>) -> Self {
+        self.choices.extend(choices);
+        self
+    }
+    /// Adds to `collectionFilterCriteria`.
+    #[must_use]
+    pub fn with_collection_filter_criteria(
+        mut self,
+        collection_filter_criteria: impl IntoIterator<Item = FlowCollectionFilterCriteria>,
+    ) -> Self {
+        self.collection_filter_criteria
+            .extend(collection_filter_criteria);
+        self
+    }
+    /// Adds to `collectionProcessors`.
+    #[must_use]
+    pub fn with_collection_processors(
+        mut self,
+        collection_processors: impl IntoIterator<Item = FlowCollectionProcessor>,
+    ) -> Self {
+        self.collection_processors.extend(collection_processors);
+        self
+    }
+    /// Adds to `constants`.
+    #[must_use]
+    pub fn with_constants(mut self, constants: impl IntoIterator<Item = FlowConstant>) -> Self {
+        self.constants.extend(constants);
+        self
+    }
+    /// Adds to `customErrors`.
+    #[must_use]
+    pub fn with_custom_errors(
+        mut self,
+        custom_errors: impl IntoIterator<Item = FlowCustomError>,
+    ) -> Self {
+        self.custom_errors.extend(custom_errors);
+        self
+    }
+    /// Adds to `customProperties`.
+    #[must_use]
+    pub fn with_custom_properties(
+        mut self,
+        custom_properties: impl IntoIterator<Item = FlowCustomProperty>,
+    ) -> Self {
+        self.custom_properties.extend(custom_properties);
+        self
+    }
+    /// Adds to `dataLookups`.
+    #[must_use]
+    pub fn with_data_lookups(
+        mut self,
+        data_lookups: impl IntoIterator<Item = FlowDataLookup>,
+    ) -> Self {
+        self.data_lookups.extend(data_lookups);
+        self
+    }
+    /// Sets `dataSpace`.
+    #[must_use]
+    pub fn with_data_space(mut self, data_space: impl Into<String>) -> Self {
+        self.data_space = Some(data_space.into());
+        self
+    }
+    /// Adds to `decisions`.
+    #[must_use]
+    pub fn with_decisions(mut self, decisions: impl IntoIterator<Item = FlowDecision>) -> Self {
+        self.decisions.extend(decisions);
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Adds to `dynamicChoiceSets`.
+    #[must_use]
+    pub fn with_dynamic_choice_sets(
+        mut self,
+        dynamic_choice_sets: impl IntoIterator<Item = FlowDynamicChoiceSet>,
+    ) -> Self {
+        self.dynamic_choice_sets.extend(dynamic_choice_sets);
+        self
+    }
+    /// Adds to `ends`.
+    #[must_use]
+    pub fn with_ends(mut self, ends: impl IntoIterator<Item = FlowEnd>) -> Self {
+        self.ends.extend(ends);
+        self
+    }
+    /// Adds to `environments`.
+    #[must_use]
+    pub fn with_environments(
+        mut self,
+        environments: impl IntoIterator<Item = FlowEnvironment>,
+    ) -> Self {
+        self.environments.extend(environments);
+        self
+    }
+    /// Adds to `exitRules`.
+    #[must_use]
+    pub fn with_exit_rules(mut self, exit_rules: impl IntoIterator<Item = FlowExitRule>) -> Self {
+        self.exit_rules.extend(exit_rules);
+        self
+    }
+    /// Adds to `experiments`.
+    #[must_use]
+    pub fn with_experiments(
+        mut self,
+        experiments: impl IntoIterator<Item = FlowExperiment>,
+    ) -> Self {
+        self.experiments.extend(experiments);
+        self
+    }
+    /// Adds to `formulas`.
+    #[must_use]
+    pub fn with_formulas(mut self, formulas: impl IntoIterator<Item = FlowFormula>) -> Self {
+        self.formulas.extend(formulas);
+        self
+    }
+    /// Adds to `groups`.
+    #[must_use]
+    pub fn with_groups(mut self, groups: impl IntoIterator<Item = FlowNodeGroup>) -> Self {
+        self.groups.extend(groups);
+        self
+    }
+    /// Sets `interviewLabel`.
+    #[must_use]
+    pub fn with_interview_label(mut self, interview_label: impl Into<String>) -> Self {
+        self.interview_label = Some(interview_label.into());
+        self
+    }
+    /// Sets `isAdditionalPermissionRequiredToRun`.
+    #[must_use]
+    pub fn with_is_additional_permission_required_to_run(
+        mut self,
+        is_additional_permission_required_to_run: bool,
+    ) -> Self {
+        self.is_additional_permission_required_to_run =
+            Some(is_additional_permission_required_to_run);
+        self
+    }
+    /// Sets `isOverridable`.
+    #[must_use]
+    pub fn with_is_overridable(mut self, is_overridable: bool) -> Self {
+        self.is_overridable = Some(is_overridable);
+        self
+    }
+    /// Sets `isTemplate`.
+    #[must_use]
+    pub fn with_is_template(mut self, is_template: bool) -> Self {
+        self.is_template = Some(is_template);
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Adds to `loops`.
+    #[must_use]
+    pub fn with_loops(mut self, loops: impl IntoIterator<Item = FlowLoop>) -> Self {
+        self.loops.extend(loops);
+        self
+    }
+    /// Sets `migratedFromWorkflowRuleName`.
+    #[must_use]
+    pub fn with_migrated_from_workflow_rule_name(
+        mut self,
+        migrated_from_workflow_rule_name: impl Into<String>,
+    ) -> Self {
+        self.migrated_from_workflow_rule_name = Some(migrated_from_workflow_rule_name.into());
+        self
+    }
+    /// Adds to `orchestratedStages`.
+    #[must_use]
+    pub fn with_orchestrated_stages(
+        mut self,
+        orchestrated_stages: impl IntoIterator<Item = FlowOrchestratedStage>,
+    ) -> Self {
+        self.orchestrated_stages.extend(orchestrated_stages);
+        self
+    }
+    /// Sets `overriddenFlow`.
+    #[must_use]
+    pub fn with_overridden_flow(mut self, overridden_flow: impl Into<String>) -> Self {
+        self.overridden_flow = Some(overridden_flow.into());
+        self
+    }
+    /// Adds to `processMetadataValues`.
+    #[must_use]
+    pub fn with_process_metadata_values(
+        mut self,
+        process_metadata_values: impl IntoIterator<Item = FlowMetadataValue>,
+    ) -> Self {
+        self.process_metadata_values.extend(process_metadata_values);
+        self
+    }
+    /// Sets `processType`.
+    #[must_use]
+    pub fn with_process_type(mut self, process_type: crate::common::FlowProcessType) -> Self {
+        self.process_type = Some(process_type);
+        self
+    }
+    /// Adds to `recordCreates`.
+    #[must_use]
+    pub fn with_record_creates(
+        mut self,
+        record_creates: impl IntoIterator<Item = FlowRecordCreate>,
+    ) -> Self {
+        self.record_creates.extend(record_creates);
+        self
+    }
+    /// Adds to `recordDeletes`.
+    #[must_use]
+    pub fn with_record_deletes(
+        mut self,
+        record_deletes: impl IntoIterator<Item = FlowRecordDelete>,
+    ) -> Self {
+        self.record_deletes.extend(record_deletes);
+        self
+    }
+    /// Adds to `recordLookups`.
+    #[must_use]
+    pub fn with_record_lookups(
+        mut self,
+        record_lookups: impl IntoIterator<Item = FlowRecordLookup>,
+    ) -> Self {
+        self.record_lookups.extend(record_lookups);
+        self
+    }
+    /// Adds to `recordRollbacks`.
+    #[must_use]
+    pub fn with_record_rollbacks(
+        mut self,
+        record_rollbacks: impl IntoIterator<Item = FlowRecordRollback>,
+    ) -> Self {
+        self.record_rollbacks.extend(record_rollbacks);
+        self
+    }
+    /// Adds to `recordUpdates`.
+    #[must_use]
+    pub fn with_record_updates(
+        mut self,
+        record_updates: impl IntoIterator<Item = FlowRecordUpdate>,
+    ) -> Self {
+        self.record_updates.extend(record_updates);
+        self
+    }
+    /// Sets `runInMode`.
+    #[must_use]
+    pub fn with_run_in_mode(mut self, run_in_mode: FlowRunInMode) -> Self {
+        self.run_in_mode = Some(run_in_mode);
+        self
+    }
+    /// Adds to `screens`.
+    #[must_use]
+    pub fn with_screens(mut self, screens: impl IntoIterator<Item = FlowScreen>) -> Self {
+        self.screens.extend(screens);
+        self
+    }
+    /// Sets `sourceTemplate`.
+    #[must_use]
+    pub fn with_source_template(mut self, source_template: impl Into<String>) -> Self {
+        self.source_template = Some(source_template.into());
+        self
+    }
+    /// Adds to `stages`.
+    #[must_use]
+    pub fn with_stages(mut self, stages: impl IntoIterator<Item = FlowStage>) -> Self {
+        self.stages.extend(stages);
+        self
+    }
+    /// Sets `start`.
+    #[must_use]
+    pub fn with_start(mut self, start: FlowStart) -> Self {
+        self.start = Some(start);
+        self
+    }
+    /// Sets `startElementReference`.
+    #[must_use]
+    pub fn with_start_element_reference(
+        mut self,
+        start_element_reference: impl Into<String>,
+    ) -> Self {
+        self.start_element_reference = Some(start_element_reference.into());
+        self
+    }
+    /// Sets `status`.
+    #[must_use]
+    pub fn with_status(mut self, status: FlowVersionStatus) -> Self {
+        self.status = Some(status);
+        self
+    }
+    /// Adds to `steps`.
+    #[must_use]
+    pub fn with_steps(mut self, steps: impl IntoIterator<Item = FlowStep>) -> Self {
+        self.steps.extend(steps);
+        self
+    }
+    /// Adds to `subflows`.
+    #[must_use]
+    pub fn with_subflows(mut self, subflows: impl IntoIterator<Item = FlowSubflow>) -> Self {
+        self.subflows.extend(subflows);
+        self
+    }
+    /// Adds to `textTemplates`.
+    #[must_use]
+    pub fn with_text_templates(
+        mut self,
+        text_templates: impl IntoIterator<Item = FlowTextTemplate>,
+    ) -> Self {
+        self.text_templates.extend(text_templates);
+        self
+    }
+    /// Sets `timeZoneSidKey`.
+    #[must_use]
+    pub fn with_time_zone_sid_key(mut self, time_zone_sid_key: impl Into<String>) -> Self {
+        self.time_zone_sid_key = Some(time_zone_sid_key.into());
+        self
+    }
+    /// Adds to `transforms`.
+    #[must_use]
+    pub fn with_transforms(mut self, transforms: impl IntoIterator<Item = FlowTransform>) -> Self {
+        self.transforms.extend(transforms);
+        self
+    }
+    /// Sets `triggerOrder`.
+    #[must_use]
+    pub fn with_trigger_order(mut self, trigger_order: i32) -> Self {
+        self.trigger_order = Some(trigger_order);
+        self
+    }
+    /// Adds to `variables`.
+    #[must_use]
+    pub fn with_variables(mut self, variables: impl IntoIterator<Item = FlowVariable>) -> Self {
+        self.variables.extend(variables);
+        self
+    }
+    /// Adds to `waits`.
+    #[must_use]
+    pub fn with_waits(mut self, waits: impl IntoIterator<Item = FlowWait>) -> Self {
+        self.waits.extend(waits);
+        self
+    }
+}
 /// The descriptor of [`Flow`].
 pub(crate) static FLOW_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -1014,6 +1479,211 @@ pub struct FlowActionCall {
     )]
     pub version_string: Option<String>,
 }
+#[cfg(feature = "builders")]
+impl FlowActionCall {
+    /// Returns a `FlowActionCall` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(location_x: i32, location_y: i32) -> Self {
+        Self {
+            process_metadata_values: Vec::new(),
+            description: None,
+            name: None,
+            element_subtype: None,
+            group: None,
+            label: None,
+            location_x,
+            location_y,
+            action_call_paths: Vec::new(),
+            action_name: None,
+            action_type: None,
+            connector: None,
+            data_type_mappings: Vec::new(),
+            fault_connector: None,
+            flow_transaction_model: None,
+            input_parameters: Vec::new(),
+            is_wait_until_completed: None,
+            name_segment: None,
+            offset: None,
+            offset_unit: None,
+            output_parameters: Vec::new(),
+            store_output_automatically: None,
+            timeout_connector: None,
+            timeout_path_usage: None,
+            version_string: None,
+        }
+    }
+    /// Adds to `processMetadataValues`.
+    #[must_use]
+    pub fn with_process_metadata_values(
+        mut self,
+        process_metadata_values: impl IntoIterator<Item = FlowMetadataValue>,
+    ) -> Self {
+        self.process_metadata_values.extend(process_metadata_values);
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = Some(name.into());
+        self
+    }
+    /// Sets `elementSubtype`.
+    #[must_use]
+    pub fn with_element_subtype(mut self, element_subtype: FlowElementSubtype) -> Self {
+        self.element_subtype = Some(element_subtype);
+        self
+    }
+    /// Sets `group`.
+    #[must_use]
+    pub fn with_group(mut self, group: impl Into<String>) -> Self {
+        self.group = Some(group.into());
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = Some(label.into());
+        self
+    }
+    /// Sets `locationX`.
+    #[must_use]
+    pub fn with_location_x(mut self, location_x: i32) -> Self {
+        self.location_x = location_x;
+        self
+    }
+    /// Sets `locationY`.
+    #[must_use]
+    pub fn with_location_y(mut self, location_y: i32) -> Self {
+        self.location_y = location_y;
+        self
+    }
+    /// Adds to `actionCallPaths`.
+    #[must_use]
+    pub fn with_action_call_paths(
+        mut self,
+        action_call_paths: impl IntoIterator<Item = FlowActionCallPath>,
+    ) -> Self {
+        self.action_call_paths.extend(action_call_paths);
+        self
+    }
+    /// Sets `actionName`.
+    #[must_use]
+    pub fn with_action_name(mut self, action_name: impl Into<String>) -> Self {
+        self.action_name = Some(action_name.into());
+        self
+    }
+    /// Sets `actionType`.
+    #[must_use]
+    pub fn with_action_type(mut self, action_type: crate::common::InvocableActionType) -> Self {
+        self.action_type = Some(action_type);
+        self
+    }
+    /// Sets `connector`.
+    #[must_use]
+    pub fn with_connector(mut self, connector: FlowConnector) -> Self {
+        self.connector = Some(connector);
+        self
+    }
+    /// Adds to `dataTypeMappings`.
+    #[must_use]
+    pub fn with_data_type_mappings(
+        mut self,
+        data_type_mappings: impl IntoIterator<Item = FlowDataTypeMapping>,
+    ) -> Self {
+        self.data_type_mappings.extend(data_type_mappings);
+        self
+    }
+    /// Sets `faultConnector`.
+    #[must_use]
+    pub fn with_fault_connector(mut self, fault_connector: FlowConnector) -> Self {
+        self.fault_connector = Some(fault_connector);
+        self
+    }
+    /// Sets `flowTransactionModel`.
+    #[must_use]
+    pub fn with_flow_transaction_model(
+        mut self,
+        flow_transaction_model: FlowTransactionModel,
+    ) -> Self {
+        self.flow_transaction_model = Some(flow_transaction_model);
+        self
+    }
+    /// Adds to `inputParameters`.
+    #[must_use]
+    pub fn with_input_parameters(
+        mut self,
+        input_parameters: impl IntoIterator<Item = FlowActionCallInputParameter>,
+    ) -> Self {
+        self.input_parameters.extend(input_parameters);
+        self
+    }
+    /// Sets `isWaitUntilCompleted`.
+    #[must_use]
+    pub fn with_is_wait_until_completed(mut self, is_wait_until_completed: bool) -> Self {
+        self.is_wait_until_completed = Some(is_wait_until_completed);
+        self
+    }
+    /// Sets `nameSegment`.
+    #[must_use]
+    pub fn with_name_segment(mut self, name_segment: impl Into<String>) -> Self {
+        self.name_segment = Some(name_segment.into());
+        self
+    }
+    /// Sets `offset`.
+    #[must_use]
+    pub fn with_offset(mut self, offset: i32) -> Self {
+        self.offset = Some(offset);
+        self
+    }
+    /// Sets `offsetUnit`.
+    #[must_use]
+    pub fn with_offset_unit(mut self, offset_unit: FlowScheduledPathOffsetUnit) -> Self {
+        self.offset_unit = Some(offset_unit);
+        self
+    }
+    /// Adds to `outputParameters`.
+    #[must_use]
+    pub fn with_output_parameters(
+        mut self,
+        output_parameters: impl IntoIterator<Item = FlowActionCallOutputParameter>,
+    ) -> Self {
+        self.output_parameters.extend(output_parameters);
+        self
+    }
+    /// Sets `storeOutputAutomatically`.
+    #[must_use]
+    pub fn with_store_output_automatically(mut self, store_output_automatically: bool) -> Self {
+        self.store_output_automatically = Some(store_output_automatically);
+        self
+    }
+    /// Sets `timeoutConnector`.
+    #[must_use]
+    pub fn with_timeout_connector(mut self, timeout_connector: FlowConnector) -> Self {
+        self.timeout_connector = Some(timeout_connector);
+        self
+    }
+    /// Sets `timeoutPathUsage`.
+    #[must_use]
+    pub fn with_timeout_path_usage(
+        mut self,
+        timeout_path_usage: FlowActionCallTimeoutPath,
+    ) -> Self {
+        self.timeout_path_usage = Some(timeout_path_usage);
+        self
+    }
+    /// Sets `versionString`.
+    #[must_use]
+    pub fn with_version_string(mut self, version_string: impl Into<String>) -> Self {
+        self.version_string = Some(version_string.into());
+        self
+    }
+}
 /// The descriptor of [`FlowActionCall`].
 pub(crate) static FLOW_ACTION_CALL_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -1311,6 +1981,39 @@ pub struct FlowActionCallInputParameter {
     #[serde(rename = "value", default, skip_serializing_if = "Option::is_none")]
     pub value: Option<FlowElementReferenceOrValue>,
 }
+#[cfg(feature = "builders")]
+impl FlowActionCallInputParameter {
+    /// Returns a `FlowActionCallInputParameter` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(name: impl Into<String>) -> Self {
+        Self {
+            process_metadata_values: Vec::new(),
+            name: name.into(),
+            value: None,
+        }
+    }
+    /// Adds to `processMetadataValues`.
+    #[must_use]
+    pub fn with_process_metadata_values(
+        mut self,
+        process_metadata_values: impl IntoIterator<Item = FlowMetadataValue>,
+    ) -> Self {
+        self.process_metadata_values.extend(process_metadata_values);
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+    /// Sets `value`.
+    #[must_use]
+    pub fn with_value(mut self, value: FlowElementReferenceOrValue) -> Self {
+        self.value = Some(value);
+        self
+    }
+}
 /// The descriptor of [`FlowActionCallInputParameter`].
 pub(crate) static FLOW_ACTION_CALL_INPUT_PARAMETER_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -1375,6 +2078,39 @@ pub struct FlowActionCallOutputParameter {
     #[serde(rename = "name", default)]
     pub name: String,
 }
+#[cfg(feature = "builders")]
+impl FlowActionCallOutputParameter {
+    /// Returns a `FlowActionCallOutputParameter` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(assign_to_reference: impl Into<String>, name: impl Into<String>) -> Self {
+        Self {
+            process_metadata_values: Vec::new(),
+            assign_to_reference: assign_to_reference.into(),
+            name: name.into(),
+        }
+    }
+    /// Adds to `processMetadataValues`.
+    #[must_use]
+    pub fn with_process_metadata_values(
+        mut self,
+        process_metadata_values: impl IntoIterator<Item = FlowMetadataValue>,
+    ) -> Self {
+        self.process_metadata_values.extend(process_metadata_values);
+        self
+    }
+    /// Sets `assignToReference`.
+    #[must_use]
+    pub fn with_assign_to_reference(mut self, assign_to_reference: impl Into<String>) -> Self {
+        self.assign_to_reference = assign_to_reference.into();
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+}
 /// The descriptor of [`FlowActionCallOutputParameter`].
 pub(crate) static FLOW_ACTION_CALL_OUTPUT_PARAMETER_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -1438,6 +2174,39 @@ pub struct FlowActionCallPath {
     pub connector: FlowConnector,
     #[serde(rename = "pathName", default)]
     pub path_name: String,
+}
+#[cfg(feature = "builders")]
+impl FlowActionCallPath {
+    /// Returns a `FlowActionCallPath` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(connector: FlowConnector, path_name: impl Into<String>) -> Self {
+        Self {
+            process_metadata_values: Vec::new(),
+            connector,
+            path_name: path_name.into(),
+        }
+    }
+    /// Adds to `processMetadataValues`.
+    #[must_use]
+    pub fn with_process_metadata_values(
+        mut self,
+        process_metadata_values: impl IntoIterator<Item = FlowMetadataValue>,
+    ) -> Self {
+        self.process_metadata_values.extend(process_metadata_values);
+        self
+    }
+    /// Sets `connector`.
+    #[must_use]
+    pub fn with_connector(mut self, connector: FlowConnector) -> Self {
+        self.connector = connector;
+        self
+    }
+    /// Sets `pathName`.
+    #[must_use]
+    pub fn with_path_name(mut self, path_name: impl Into<String>) -> Self {
+        self.path_name = path_name.into();
+        self
+    }
 }
 /// The descriptor of [`FlowActionCallPath`].
 pub(crate) static FLOW_ACTION_CALL_PATH_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1598,6 +2367,115 @@ pub struct FlowApexPluginCall {
     pub input_parameters: Vec<FlowApexPluginCallInputParameter>,
     #[serde(rename = "outputParameters", default)]
     pub output_parameters: Vec<FlowApexPluginCallOutputParameter>,
+}
+#[cfg(feature = "builders")]
+impl FlowApexPluginCall {
+    /// Returns a `FlowApexPluginCall` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(location_x: i32, location_y: i32, apex_class: impl Into<String>) -> Self {
+        Self {
+            process_metadata_values: Vec::new(),
+            description: None,
+            name: None,
+            element_subtype: None,
+            group: None,
+            label: None,
+            location_x,
+            location_y,
+            apex_class: apex_class.into(),
+            connector: None,
+            fault_connector: None,
+            input_parameters: Vec::new(),
+            output_parameters: Vec::new(),
+        }
+    }
+    /// Adds to `processMetadataValues`.
+    #[must_use]
+    pub fn with_process_metadata_values(
+        mut self,
+        process_metadata_values: impl IntoIterator<Item = FlowMetadataValue>,
+    ) -> Self {
+        self.process_metadata_values.extend(process_metadata_values);
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = Some(name.into());
+        self
+    }
+    /// Sets `elementSubtype`.
+    #[must_use]
+    pub fn with_element_subtype(mut self, element_subtype: FlowElementSubtype) -> Self {
+        self.element_subtype = Some(element_subtype);
+        self
+    }
+    /// Sets `group`.
+    #[must_use]
+    pub fn with_group(mut self, group: impl Into<String>) -> Self {
+        self.group = Some(group.into());
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = Some(label.into());
+        self
+    }
+    /// Sets `locationX`.
+    #[must_use]
+    pub fn with_location_x(mut self, location_x: i32) -> Self {
+        self.location_x = location_x;
+        self
+    }
+    /// Sets `locationY`.
+    #[must_use]
+    pub fn with_location_y(mut self, location_y: i32) -> Self {
+        self.location_y = location_y;
+        self
+    }
+    /// Sets `apexClass`.
+    #[must_use]
+    pub fn with_apex_class(mut self, apex_class: impl Into<String>) -> Self {
+        self.apex_class = apex_class.into();
+        self
+    }
+    /// Sets `connector`.
+    #[must_use]
+    pub fn with_connector(mut self, connector: FlowConnector) -> Self {
+        self.connector = Some(connector);
+        self
+    }
+    /// Sets `faultConnector`.
+    #[must_use]
+    pub fn with_fault_connector(mut self, fault_connector: FlowConnector) -> Self {
+        self.fault_connector = Some(fault_connector);
+        self
+    }
+    /// Adds to `inputParameters`.
+    #[must_use]
+    pub fn with_input_parameters(
+        mut self,
+        input_parameters: impl IntoIterator<Item = FlowApexPluginCallInputParameter>,
+    ) -> Self {
+        self.input_parameters.extend(input_parameters);
+        self
+    }
+    /// Adds to `outputParameters`.
+    #[must_use]
+    pub fn with_output_parameters(
+        mut self,
+        output_parameters: impl IntoIterator<Item = FlowApexPluginCallOutputParameter>,
+    ) -> Self {
+        self.output_parameters.extend(output_parameters);
+        self
+    }
 }
 /// The descriptor of [`FlowApexPluginCall`].
 pub(crate) static FLOW_APEX_PLUGIN_CALL_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1767,6 +2645,39 @@ pub struct FlowApexPluginCallInputParameter {
     #[serde(rename = "value", default, skip_serializing_if = "Option::is_none")]
     pub value: Option<FlowElementReferenceOrValue>,
 }
+#[cfg(feature = "builders")]
+impl FlowApexPluginCallInputParameter {
+    /// Returns a `FlowApexPluginCallInputParameter` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(name: impl Into<String>) -> Self {
+        Self {
+            process_metadata_values: Vec::new(),
+            name: name.into(),
+            value: None,
+        }
+    }
+    /// Adds to `processMetadataValues`.
+    #[must_use]
+    pub fn with_process_metadata_values(
+        mut self,
+        process_metadata_values: impl IntoIterator<Item = FlowMetadataValue>,
+    ) -> Self {
+        self.process_metadata_values.extend(process_metadata_values);
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+    /// Sets `value`.
+    #[must_use]
+    pub fn with_value(mut self, value: FlowElementReferenceOrValue) -> Self {
+        self.value = Some(value);
+        self
+    }
+}
 /// The descriptor of [`FlowApexPluginCallInputParameter`].
 pub(crate) static FLOW_APEX_PLUGIN_CALL_INPUT_PARAMETER_DESCRIPTOR:
     crate::descriptor::TypeDescriptor = crate::descriptor::TypeDescriptor {
@@ -1828,6 +2739,39 @@ pub struct FlowApexPluginCallOutputParameter {
     pub assign_to_reference: String,
     #[serde(rename = "name", default)]
     pub name: String,
+}
+#[cfg(feature = "builders")]
+impl FlowApexPluginCallOutputParameter {
+    /// Returns a `FlowApexPluginCallOutputParameter` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(assign_to_reference: impl Into<String>, name: impl Into<String>) -> Self {
+        Self {
+            process_metadata_values: Vec::new(),
+            assign_to_reference: assign_to_reference.into(),
+            name: name.into(),
+        }
+    }
+    /// Adds to `processMetadataValues`.
+    #[must_use]
+    pub fn with_process_metadata_values(
+        mut self,
+        process_metadata_values: impl IntoIterator<Item = FlowMetadataValue>,
+    ) -> Self {
+        self.process_metadata_values.extend(process_metadata_values);
+        self
+    }
+    /// Sets `assignToReference`.
+    #[must_use]
+    pub fn with_assign_to_reference(mut self, assign_to_reference: impl Into<String>) -> Self {
+        self.assign_to_reference = assign_to_reference.into();
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
 }
 /// The descriptor of [`FlowApexPluginCallOutputParameter`].
 pub(crate) static FLOW_APEX_PLUGIN_CALL_OUTPUT_PARAMETER_DESCRIPTOR:
@@ -1911,6 +2855,91 @@ pub struct FlowAssignment {
     pub assignment_items: Vec<FlowAssignmentItem>,
     #[serde(rename = "connector", default, skip_serializing_if = "Option::is_none")]
     pub connector: Option<FlowConnector>,
+}
+#[cfg(feature = "builders")]
+impl FlowAssignment {
+    /// Returns a `FlowAssignment` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(location_x: i32, location_y: i32) -> Self {
+        Self {
+            process_metadata_values: Vec::new(),
+            description: None,
+            name: None,
+            element_subtype: None,
+            group: None,
+            label: None,
+            location_x,
+            location_y,
+            assignment_items: Vec::new(),
+            connector: None,
+        }
+    }
+    /// Adds to `processMetadataValues`.
+    #[must_use]
+    pub fn with_process_metadata_values(
+        mut self,
+        process_metadata_values: impl IntoIterator<Item = FlowMetadataValue>,
+    ) -> Self {
+        self.process_metadata_values.extend(process_metadata_values);
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = Some(name.into());
+        self
+    }
+    /// Sets `elementSubtype`.
+    #[must_use]
+    pub fn with_element_subtype(mut self, element_subtype: FlowElementSubtype) -> Self {
+        self.element_subtype = Some(element_subtype);
+        self
+    }
+    /// Sets `group`.
+    #[must_use]
+    pub fn with_group(mut self, group: impl Into<String>) -> Self {
+        self.group = Some(group.into());
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = Some(label.into());
+        self
+    }
+    /// Sets `locationX`.
+    #[must_use]
+    pub fn with_location_x(mut self, location_x: i32) -> Self {
+        self.location_x = location_x;
+        self
+    }
+    /// Sets `locationY`.
+    #[must_use]
+    pub fn with_location_y(mut self, location_y: i32) -> Self {
+        self.location_y = location_y;
+        self
+    }
+    /// Adds to `assignmentItems`.
+    #[must_use]
+    pub fn with_assignment_items(
+        mut self,
+        assignment_items: impl IntoIterator<Item = FlowAssignmentItem>,
+    ) -> Self {
+        self.assignment_items.extend(assignment_items);
+        self
+    }
+    /// Sets `connector`.
+    #[must_use]
+    pub fn with_connector(mut self, connector: FlowConnector) -> Self {
+        self.connector = Some(connector);
+        self
+    }
 }
 /// The descriptor of [`FlowAssignment`].
 pub(crate) static FLOW_ASSIGNMENT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -2056,6 +3085,41 @@ pub struct FlowAssignmentItem {
     pub operator: Option<FlowAssignmentOperator>,
     #[serde(rename = "value", default, skip_serializing_if = "Option::is_none")]
     pub value: Option<FlowElementReferenceOrValue>,
+}
+#[cfg(feature = "builders")]
+impl FlowAssignmentItem {
+    /// Returns a `FlowAssignmentItem` with every field absent or empty.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Adds to `processMetadataValues`.
+    #[must_use]
+    pub fn with_process_metadata_values(
+        mut self,
+        process_metadata_values: impl IntoIterator<Item = FlowMetadataValue>,
+    ) -> Self {
+        self.process_metadata_values.extend(process_metadata_values);
+        self
+    }
+    /// Sets `assignToReference`.
+    #[must_use]
+    pub fn with_assign_to_reference(mut self, assign_to_reference: impl Into<String>) -> Self {
+        self.assign_to_reference = Some(assign_to_reference.into());
+        self
+    }
+    /// Sets `operator`.
+    #[must_use]
+    pub fn with_operator(mut self, operator: FlowAssignmentOperator) -> Self {
+        self.operator = Some(operator);
+        self
+    }
+    /// Sets `value`.
+    #[must_use]
+    pub fn with_value(mut self, value: FlowElementReferenceOrValue) -> Self {
+        self.value = Some(value);
+        self
+    }
 }
 /// The descriptor of [`FlowAssignmentItem`].
 pub(crate) static FLOW_ASSIGNMENT_ITEM_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -2240,6 +3304,39 @@ pub struct FlowAttribute {
     #[serde(rename = "value", default, skip_serializing_if = "Option::is_none")]
     pub value: Option<String>,
 }
+#[cfg(feature = "builders")]
+impl FlowAttribute {
+    /// Returns a `FlowAttribute` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(r#type: FlowAttributeType) -> Self {
+        Self {
+            process_metadata_values: Vec::new(),
+            r#type,
+            value: None,
+        }
+    }
+    /// Adds to `processMetadataValues`.
+    #[must_use]
+    pub fn with_process_metadata_values(
+        mut self,
+        process_metadata_values: impl IntoIterator<Item = FlowMetadataValue>,
+    ) -> Self {
+        self.process_metadata_values.extend(process_metadata_values);
+        self
+    }
+    /// Sets `type`.
+    #[must_use]
+    pub fn with_type(mut self, r#type: FlowAttributeType) -> Self {
+        self.r#type = r#type;
+        self
+    }
+    /// Sets `value`.
+    #[must_use]
+    pub fn with_value(mut self, value: impl Into<String>) -> Self {
+        self.value = Some(value.into());
+        self
+    }
+}
 /// The descriptor of [`FlowAttribute`].
 pub(crate) static FLOW_ATTRIBUTE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -2360,6 +3457,23 @@ pub struct FlowBaseElement {
     #[serde(rename = "processMetadataValues", default)]
     pub process_metadata_values: Vec<FlowMetadataValue>,
 }
+#[cfg(feature = "builders")]
+impl FlowBaseElement {
+    /// Returns a `FlowBaseElement` with every field absent or empty.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Adds to `processMetadataValues`.
+    #[must_use]
+    pub fn with_process_metadata_values(
+        mut self,
+        process_metadata_values: impl IntoIterator<Item = FlowMetadataValue>,
+    ) -> Self {
+        self.process_metadata_values.extend(process_metadata_values);
+        self
+    }
+}
 /// The descriptor of [`FlowBaseElement`].
 pub(crate) static FLOW_BASE_ELEMENT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -2404,6 +3518,53 @@ pub struct FlowCapability {
     pub capability_name: String,
     #[serde(rename = "inputs", default)]
     pub inputs: Vec<FlowCapabilityInput>,
+}
+#[cfg(feature = "builders")]
+impl FlowCapability {
+    /// Returns a `FlowCapability` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(capability_name: impl Into<String>) -> Self {
+        Self {
+            process_metadata_values: Vec::new(),
+            description: None,
+            name: None,
+            capability_name: capability_name.into(),
+            inputs: Vec::new(),
+        }
+    }
+    /// Adds to `processMetadataValues`.
+    #[must_use]
+    pub fn with_process_metadata_values(
+        mut self,
+        process_metadata_values: impl IntoIterator<Item = FlowMetadataValue>,
+    ) -> Self {
+        self.process_metadata_values.extend(process_metadata_values);
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = Some(name.into());
+        self
+    }
+    /// Sets `capabilityName`.
+    #[must_use]
+    pub fn with_capability_name(mut self, capability_name: impl Into<String>) -> Self {
+        self.capability_name = capability_name.into();
+        self
+    }
+    /// Adds to `inputs`.
+    #[must_use]
+    pub fn with_inputs(mut self, inputs: impl IntoIterator<Item = FlowCapabilityInput>) -> Self {
+        self.inputs.extend(inputs);
+        self
+    }
 }
 /// The descriptor of [`FlowCapability`].
 pub(crate) static FLOW_CAPABILITY_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -2497,6 +3658,60 @@ pub struct FlowCapabilityInput {
     pub data_type: Option<String>,
     #[serde(rename = "isCollection", default)]
     pub is_collection: bool,
+}
+#[cfg(feature = "builders")]
+impl FlowCapabilityInput {
+    /// Returns a `FlowCapabilityInput` with the given fields set, each required `bool` `false` and every other field absent or empty.
+    #[must_use]
+    pub fn new(capability_input_name: impl Into<String>) -> Self {
+        Self {
+            process_metadata_values: Vec::new(),
+            description: None,
+            name: None,
+            capability_input_name: capability_input_name.into(),
+            data_type: None,
+            is_collection: false,
+        }
+    }
+    /// Adds to `processMetadataValues`.
+    #[must_use]
+    pub fn with_process_metadata_values(
+        mut self,
+        process_metadata_values: impl IntoIterator<Item = FlowMetadataValue>,
+    ) -> Self {
+        self.process_metadata_values.extend(process_metadata_values);
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = Some(name.into());
+        self
+    }
+    /// Sets `capabilityInputName`.
+    #[must_use]
+    pub fn with_capability_input_name(mut self, capability_input_name: impl Into<String>) -> Self {
+        self.capability_input_name = capability_input_name.into();
+        self
+    }
+    /// Sets `dataType`.
+    #[must_use]
+    pub fn with_data_type(mut self, data_type: impl Into<String>) -> Self {
+        self.data_type = Some(data_type.into());
+        self
+    }
+    /// Sets `isCollection`.
+    #[must_use]
+    pub fn with_is_collection(mut self, is_collection: bool) -> Self {
+        self.is_collection = is_collection;
+        self
+    }
 }
 /// The descriptor of [`FlowCapabilityInput`].
 pub(crate) static FLOW_CAPABILITY_INPUT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -2602,6 +3817,46 @@ pub struct FlowCategory {
     #[serde(rename = "masterLabel", default)]
     pub master_label: String,
 }
+#[cfg(feature = "builders")]
+impl FlowCategory {
+    /// Returns a `FlowCategory` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(master_label: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            description: None,
+            flow_category_items: Vec::new(),
+            master_label: master_label.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Adds to `flowCategoryItems`.
+    #[must_use]
+    pub fn with_flow_category_items(
+        mut self,
+        flow_category_items: impl IntoIterator<Item = FlowCategoryItems>,
+    ) -> Self {
+        self.flow_category_items.extend(flow_category_items);
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+}
 /// The descriptor of [`FlowCategory`].
 pub(crate) static FLOW_CATEGORY_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -2678,6 +3933,20 @@ pub struct FlowCategoryItems {
     #[serde(rename = "flow", default)]
     pub flow: String,
 }
+#[cfg(feature = "builders")]
+impl FlowCategoryItems {
+    /// Returns a `FlowCategoryItems` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(flow: impl Into<String>) -> Self {
+        Self { flow: flow.into() }
+    }
+    /// Sets `flow`.
+    #[must_use]
+    pub fn with_flow(mut self, flow: impl Into<String>) -> Self {
+        self.flow = flow.into();
+        self
+    }
+}
 /// The descriptor of [`FlowCategoryItems`].
 pub(crate) static FLOW_CATEGORY_ITEMS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -2730,6 +3999,74 @@ pub struct FlowChoice {
     pub user_input: Option<FlowChoiceUserInput>,
     #[serde(rename = "value", default, skip_serializing_if = "Option::is_none")]
     pub value: Option<FlowElementReferenceOrValue>,
+}
+#[cfg(feature = "builders")]
+impl FlowChoice {
+    /// Returns a `FlowChoice` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(choice_text: impl Into<String>, data_type: crate::common::FlowDataType) -> Self {
+        Self {
+            process_metadata_values: Vec::new(),
+            description: None,
+            name: None,
+            choice_icon: None,
+            choice_text: choice_text.into(),
+            data_type,
+            user_input: None,
+            value: None,
+        }
+    }
+    /// Adds to `processMetadataValues`.
+    #[must_use]
+    pub fn with_process_metadata_values(
+        mut self,
+        process_metadata_values: impl IntoIterator<Item = FlowMetadataValue>,
+    ) -> Self {
+        self.process_metadata_values.extend(process_metadata_values);
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = Some(name.into());
+        self
+    }
+    /// Sets `choiceIcon`.
+    #[must_use]
+    pub fn with_choice_icon(mut self, choice_icon: FlowIcon) -> Self {
+        self.choice_icon = Some(choice_icon);
+        self
+    }
+    /// Sets `choiceText`.
+    #[must_use]
+    pub fn with_choice_text(mut self, choice_text: impl Into<String>) -> Self {
+        self.choice_text = choice_text.into();
+        self
+    }
+    /// Sets `dataType`.
+    #[must_use]
+    pub fn with_data_type(mut self, data_type: crate::common::FlowDataType) -> Self {
+        self.data_type = data_type;
+        self
+    }
+    /// Sets `userInput`.
+    #[must_use]
+    pub fn with_user_input(mut self, user_input: FlowChoiceUserInput) -> Self {
+        self.user_input = Some(user_input);
+        self
+    }
+    /// Sets `value`.
+    #[must_use]
+    pub fn with_value(mut self, value: FlowElementReferenceOrValue) -> Self {
+        self.value = Some(value);
+        self
+    }
 }
 /// The descriptor of [`FlowChoice`].
 pub(crate) static FLOW_CHOICE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -2862,6 +4199,41 @@ pub struct FlowChoiceUserInput {
     )]
     pub validation_rule: Option<FlowInputValidationRule>,
 }
+#[cfg(feature = "builders")]
+impl FlowChoiceUserInput {
+    /// Returns a `FlowChoiceUserInput` with every field absent or empty.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Adds to `processMetadataValues`.
+    #[must_use]
+    pub fn with_process_metadata_values(
+        mut self,
+        process_metadata_values: impl IntoIterator<Item = FlowMetadataValue>,
+    ) -> Self {
+        self.process_metadata_values.extend(process_metadata_values);
+        self
+    }
+    /// Sets `isRequired`.
+    #[must_use]
+    pub fn with_is_required(mut self, is_required: bool) -> Self {
+        self.is_required = Some(is_required);
+        self
+    }
+    /// Sets `promptText`.
+    #[must_use]
+    pub fn with_prompt_text(mut self, prompt_text: impl Into<String>) -> Self {
+        self.prompt_text = Some(prompt_text.into());
+        self
+    }
+    /// Sets `validationRule`.
+    #[must_use]
+    pub fn with_validation_rule(mut self, validation_rule: FlowInputValidationRule) -> Self {
+        self.validation_rule = Some(validation_rule);
+        self
+    }
+}
 /// The descriptor of [`FlowChoiceUserInput`].
 pub(crate) static FLOW_CHOICE_USER_INPUT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -2963,6 +4335,53 @@ pub struct FlowCollectionFilterCondition {
         skip_serializing_if = "Option::is_none"
     )]
     pub right_value: Option<FlowElementReferenceOrValue>,
+}
+#[cfg(feature = "builders")]
+impl FlowCollectionFilterCondition {
+    /// Returns a `FlowCollectionFilterCondition` with every field absent or empty.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Adds to `processMetadataValues`.
+    #[must_use]
+    pub fn with_process_metadata_values(
+        mut self,
+        process_metadata_values: impl IntoIterator<Item = FlowMetadataValue>,
+    ) -> Self {
+        self.process_metadata_values.extend(process_metadata_values);
+        self
+    }
+    /// Sets `leftValueReference`.
+    #[must_use]
+    pub fn with_left_value_reference(mut self, left_value_reference: impl Into<String>) -> Self {
+        self.left_value_reference = Some(left_value_reference.into());
+        self
+    }
+    /// Sets `objectFieldName`.
+    #[must_use]
+    pub fn with_object_field_name(mut self, object_field_name: impl Into<String>) -> Self {
+        self.object_field_name = Some(object_field_name.into());
+        self
+    }
+    /// Sets `objectReferencePath`.
+    #[must_use]
+    pub fn with_object_reference_path(mut self, object_reference_path: impl Into<String>) -> Self {
+        self.object_reference_path = Some(object_reference_path.into());
+        self
+    }
+    /// Sets `operator`.
+    #[must_use]
+    pub fn with_operator(mut self, operator: FlowComparisonOperator) -> Self {
+        self.operator = Some(operator);
+        self
+    }
+    /// Sets `rightValue`.
+    #[must_use]
+    pub fn with_right_value(mut self, right_value: FlowElementReferenceOrValue) -> Self {
+        self.right_value = Some(right_value);
+        self
+    }
 }
 /// The descriptor of [`FlowCollectionFilterCondition`].
 pub(crate) static FLOW_COLLECTION_FILTER_CONDITION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -3104,6 +4523,111 @@ pub struct FlowCollectionFilterCriteria {
     pub sort_options: Vec<FlowCollectionFilterSortOption>,
     #[serde(rename = "subType", default, skip_serializing_if = "Option::is_none")]
     pub sub_type: Option<String>,
+}
+#[cfg(feature = "builders")]
+impl FlowCollectionFilterCriteria {
+    /// Returns a `FlowCollectionFilterCriteria` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(filter_condition: impl Into<String>) -> Self {
+        Self {
+            process_metadata_values: Vec::new(),
+            description: None,
+            name: None,
+            complex_condition_logic: None,
+            data_type: None,
+            filter_condition: filter_condition.into(),
+            filter_options: Vec::new(),
+            format_type: None,
+            is_grouped_conditions: None,
+            object_reference_path: None,
+            sort_options: Vec::new(),
+            sub_type: None,
+        }
+    }
+    /// Adds to `processMetadataValues`.
+    #[must_use]
+    pub fn with_process_metadata_values(
+        mut self,
+        process_metadata_values: impl IntoIterator<Item = FlowMetadataValue>,
+    ) -> Self {
+        self.process_metadata_values.extend(process_metadata_values);
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = Some(name.into());
+        self
+    }
+    /// Sets `complexConditionLogic`.
+    #[must_use]
+    pub fn with_complex_condition_logic(
+        mut self,
+        complex_condition_logic: impl Into<String>,
+    ) -> Self {
+        self.complex_condition_logic = Some(complex_condition_logic.into());
+        self
+    }
+    /// Sets `dataType`.
+    #[must_use]
+    pub fn with_data_type(mut self, data_type: crate::common::FlowDataType) -> Self {
+        self.data_type = Some(data_type);
+        self
+    }
+    /// Sets `filterCondition`.
+    #[must_use]
+    pub fn with_filter_condition(mut self, filter_condition: impl Into<String>) -> Self {
+        self.filter_condition = filter_condition.into();
+        self
+    }
+    /// Adds to `filterOptions`.
+    #[must_use]
+    pub fn with_filter_options(
+        mut self,
+        filter_options: impl IntoIterator<Item = FlowCollectionFilterCondition>,
+    ) -> Self {
+        self.filter_options.extend(filter_options);
+        self
+    }
+    /// Sets `formatType`.
+    #[must_use]
+    pub fn with_format_type(mut self, format_type: impl Into<String>) -> Self {
+        self.format_type = Some(format_type.into());
+        self
+    }
+    /// Sets `isGroupedConditions`.
+    #[must_use]
+    pub fn with_is_grouped_conditions(mut self, is_grouped_conditions: bool) -> Self {
+        self.is_grouped_conditions = Some(is_grouped_conditions);
+        self
+    }
+    /// Sets `objectReferencePath`.
+    #[must_use]
+    pub fn with_object_reference_path(mut self, object_reference_path: impl Into<String>) -> Self {
+        self.object_reference_path = Some(object_reference_path.into());
+        self
+    }
+    /// Adds to `sortOptions`.
+    #[must_use]
+    pub fn with_sort_options(
+        mut self,
+        sort_options: impl IntoIterator<Item = FlowCollectionFilterSortOption>,
+    ) -> Self {
+        self.sort_options.extend(sort_options);
+        self
+    }
+    /// Sets `subType`.
+    #[must_use]
+    pub fn with_sub_type(mut self, sub_type: impl Into<String>) -> Self {
+        self.sub_type = Some(sub_type.into());
+        self
+    }
 }
 /// The descriptor of [`FlowCollectionFilterCriteria`].
 pub(crate) static FLOW_COLLECTION_FILTER_CRITERIA_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -3284,6 +4808,47 @@ pub struct FlowCollectionFilterSortOption {
     )]
     pub sort_order: Option<crate::common::SortOrder>,
 }
+#[cfg(feature = "builders")]
+impl FlowCollectionFilterSortOption {
+    /// Returns a `FlowCollectionFilterSortOption` with every field absent or empty.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Adds to `processMetadataValues`.
+    #[must_use]
+    pub fn with_process_metadata_values(
+        mut self,
+        process_metadata_values: impl IntoIterator<Item = FlowMetadataValue>,
+    ) -> Self {
+        self.process_metadata_values.extend(process_metadata_values);
+        self
+    }
+    /// Sets `nullsFirst`.
+    #[must_use]
+    pub fn with_nulls_first(mut self, nulls_first: bool) -> Self {
+        self.nulls_first = Some(nulls_first);
+        self
+    }
+    /// Sets `objectReferencePath`.
+    #[must_use]
+    pub fn with_object_reference_path(mut self, object_reference_path: impl Into<String>) -> Self {
+        self.object_reference_path = Some(object_reference_path.into());
+        self
+    }
+    /// Sets `sortField`.
+    #[must_use]
+    pub fn with_sort_field(mut self, sort_field: impl Into<String>) -> Self {
+        self.sort_field = Some(sort_field.into());
+        self
+    }
+    /// Sets `sortOrder`.
+    #[must_use]
+    pub fn with_sort_order(mut self, sort_order: crate::common::SortOrder) -> Self {
+        self.sort_order = Some(sort_order);
+        self
+    }
+}
 /// The descriptor of [`FlowCollectionFilterSortOption`].
 pub(crate) static FLOW_COLLECTION_FILTER_SORT_OPTION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -3371,6 +4936,53 @@ pub struct FlowCollectionMapItem {
     pub operator: FlowAssignmentOperator,
     #[serde(rename = "value", default)]
     pub value: FlowElementReferenceOrValue,
+}
+#[cfg(feature = "builders")]
+impl FlowCollectionMapItem {
+    /// Returns a `FlowCollectionMapItem` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(
+        assign_to_field_reference: impl Into<String>,
+        operator: FlowAssignmentOperator,
+        value: FlowElementReferenceOrValue,
+    ) -> Self {
+        Self {
+            process_metadata_values: Vec::new(),
+            assign_to_field_reference: assign_to_field_reference.into(),
+            operator,
+            value,
+        }
+    }
+    /// Adds to `processMetadataValues`.
+    #[must_use]
+    pub fn with_process_metadata_values(
+        mut self,
+        process_metadata_values: impl IntoIterator<Item = FlowMetadataValue>,
+    ) -> Self {
+        self.process_metadata_values.extend(process_metadata_values);
+        self
+    }
+    /// Sets `assignToFieldReference`.
+    #[must_use]
+    pub fn with_assign_to_field_reference(
+        mut self,
+        assign_to_field_reference: impl Into<String>,
+    ) -> Self {
+        self.assign_to_field_reference = assign_to_field_reference.into();
+        self
+    }
+    /// Sets `operator`.
+    #[must_use]
+    pub fn with_operator(mut self, operator: FlowAssignmentOperator) -> Self {
+        self.operator = operator;
+        self
+    }
+    /// Sets `value`.
+    #[must_use]
+    pub fn with_value(mut self, value: FlowElementReferenceOrValue) -> Self {
+        self.value = value;
+        self
+    }
 }
 /// The descriptor of [`FlowCollectionMapItem`].
 pub(crate) static FLOW_COLLECTION_MAP_ITEM_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -3504,6 +5116,168 @@ pub struct FlowCollectionProcessor {
     pub output_s_object_type: Option<String>,
     #[serde(rename = "sortOptions", default)]
     pub sort_options: Vec<FlowCollectionSortOption>,
+}
+#[cfg(feature = "builders")]
+impl FlowCollectionProcessor {
+    /// Returns a `FlowCollectionProcessor` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(
+        location_x: i32,
+        location_y: i32,
+        collection_processor_type: FlowCollectionProcessorType,
+        collection_reference: impl Into<String>,
+    ) -> Self {
+        Self {
+            process_metadata_values: Vec::new(),
+            description: None,
+            name: None,
+            element_subtype: None,
+            group: None,
+            label: None,
+            location_x,
+            location_y,
+            assign_next_value_to_reference: None,
+            collection_processor_type,
+            collection_reference: collection_reference.into(),
+            condition_logic: None,
+            conditions: Vec::new(),
+            connector: None,
+            formula: None,
+            limit: None,
+            map_items: Vec::new(),
+            output_s_object_type: None,
+            sort_options: Vec::new(),
+        }
+    }
+    /// Adds to `processMetadataValues`.
+    #[must_use]
+    pub fn with_process_metadata_values(
+        mut self,
+        process_metadata_values: impl IntoIterator<Item = FlowMetadataValue>,
+    ) -> Self {
+        self.process_metadata_values.extend(process_metadata_values);
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = Some(name.into());
+        self
+    }
+    /// Sets `elementSubtype`.
+    #[must_use]
+    pub fn with_element_subtype(mut self, element_subtype: FlowElementSubtype) -> Self {
+        self.element_subtype = Some(element_subtype);
+        self
+    }
+    /// Sets `group`.
+    #[must_use]
+    pub fn with_group(mut self, group: impl Into<String>) -> Self {
+        self.group = Some(group.into());
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = Some(label.into());
+        self
+    }
+    /// Sets `locationX`.
+    #[must_use]
+    pub fn with_location_x(mut self, location_x: i32) -> Self {
+        self.location_x = location_x;
+        self
+    }
+    /// Sets `locationY`.
+    #[must_use]
+    pub fn with_location_y(mut self, location_y: i32) -> Self {
+        self.location_y = location_y;
+        self
+    }
+    /// Sets `assignNextValueToReference`.
+    #[must_use]
+    pub fn with_assign_next_value_to_reference(
+        mut self,
+        assign_next_value_to_reference: impl Into<String>,
+    ) -> Self {
+        self.assign_next_value_to_reference = Some(assign_next_value_to_reference.into());
+        self
+    }
+    /// Sets `collectionProcessorType`.
+    #[must_use]
+    pub fn with_collection_processor_type(
+        mut self,
+        collection_processor_type: FlowCollectionProcessorType,
+    ) -> Self {
+        self.collection_processor_type = collection_processor_type;
+        self
+    }
+    /// Sets `collectionReference`.
+    #[must_use]
+    pub fn with_collection_reference(mut self, collection_reference: impl Into<String>) -> Self {
+        self.collection_reference = collection_reference.into();
+        self
+    }
+    /// Sets `conditionLogic`.
+    #[must_use]
+    pub fn with_condition_logic(mut self, condition_logic: impl Into<String>) -> Self {
+        self.condition_logic = Some(condition_logic.into());
+        self
+    }
+    /// Adds to `conditions`.
+    #[must_use]
+    pub fn with_conditions(mut self, conditions: impl IntoIterator<Item = FlowCondition>) -> Self {
+        self.conditions.extend(conditions);
+        self
+    }
+    /// Sets `connector`.
+    #[must_use]
+    pub fn with_connector(mut self, connector: FlowConnector) -> Self {
+        self.connector = Some(connector);
+        self
+    }
+    /// Sets `formula`.
+    #[must_use]
+    pub fn with_formula(mut self, formula: impl Into<String>) -> Self {
+        self.formula = Some(formula.into());
+        self
+    }
+    /// Sets `limit`.
+    #[must_use]
+    pub fn with_limit(mut self, limit: i32) -> Self {
+        self.limit = Some(limit);
+        self
+    }
+    /// Adds to `mapItems`.
+    #[must_use]
+    pub fn with_map_items(
+        mut self,
+        map_items: impl IntoIterator<Item = FlowCollectionMapItem>,
+    ) -> Self {
+        self.map_items.extend(map_items);
+        self
+    }
+    /// Sets `outputSObjectType`.
+    #[must_use]
+    pub fn with_output_s_object_type(mut self, output_s_object_type: impl Into<String>) -> Self {
+        self.output_s_object_type = Some(output_s_object_type.into());
+        self
+    }
+    /// Adds to `sortOptions`.
+    #[must_use]
+    pub fn with_sort_options(
+        mut self,
+        sort_options: impl IntoIterator<Item = FlowCollectionSortOption>,
+    ) -> Self {
+        self.sort_options.extend(sort_options);
+        self
+    }
 }
 /// The descriptor of [`FlowCollectionProcessor`].
 pub(crate) static FLOW_COLLECTION_PROCESSOR_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -3810,6 +5584,49 @@ pub struct FlowCollectionSortOption {
     pub sort_field: Option<String>,
     #[serde(rename = "sortOrder")]
     pub sort_order: crate::common::SortOrder,
+}
+#[cfg(feature = "builders")]
+impl FlowCollectionSortOption {
+    /// Returns a `FlowCollectionSortOption` with the given fields set, each required `bool` `false` and every other field absent or empty.
+    #[must_use]
+    pub fn new(sort_order: crate::common::SortOrder) -> Self {
+        Self {
+            process_metadata_values: Vec::new(),
+            does_put_empty_string_and_null_first: false,
+            sort_field: None,
+            sort_order,
+        }
+    }
+    /// Adds to `processMetadataValues`.
+    #[must_use]
+    pub fn with_process_metadata_values(
+        mut self,
+        process_metadata_values: impl IntoIterator<Item = FlowMetadataValue>,
+    ) -> Self {
+        self.process_metadata_values.extend(process_metadata_values);
+        self
+    }
+    /// Sets `doesPutEmptyStringAndNullFirst`.
+    #[must_use]
+    pub fn with_does_put_empty_string_and_null_first(
+        mut self,
+        does_put_empty_string_and_null_first: bool,
+    ) -> Self {
+        self.does_put_empty_string_and_null_first = does_put_empty_string_and_null_first;
+        self
+    }
+    /// Sets `sortField`.
+    #[must_use]
+    pub fn with_sort_field(mut self, sort_field: impl Into<String>) -> Self {
+        self.sort_field = Some(sort_field.into());
+        self
+    }
+    /// Sets `sortOrder`.
+    #[must_use]
+    pub fn with_sort_order(mut self, sort_order: crate::common::SortOrder) -> Self {
+        self.sort_order = sort_order;
+        self
+    }
 }
 /// The descriptor of [`FlowCollectionSortOption`].
 pub(crate) static FLOW_COLLECTION_SORT_OPTION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -4228,6 +6045,81 @@ pub struct FlowCondition {
     )]
     pub right_value: Option<FlowElementReferenceOrValue>,
 }
+#[cfg(feature = "builders")]
+impl FlowCondition {
+    /// Returns a `FlowCondition` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(operator: FlowComparisonOperator) -> Self {
+        Self {
+            process_metadata_values: Vec::new(),
+            aggregation_field: None,
+            aggregation_operator: None,
+            condition_logic: None,
+            condition_type: None,
+            conditions: Vec::new(),
+            left_value_reference: None,
+            operator,
+            right_value: None,
+        }
+    }
+    /// Adds to `processMetadataValues`.
+    #[must_use]
+    pub fn with_process_metadata_values(
+        mut self,
+        process_metadata_values: impl IntoIterator<Item = FlowMetadataValue>,
+    ) -> Self {
+        self.process_metadata_values.extend(process_metadata_values);
+        self
+    }
+    /// Sets `aggregationField`.
+    #[must_use]
+    pub fn with_aggregation_field(mut self, aggregation_field: impl Into<String>) -> Self {
+        self.aggregation_field = Some(aggregation_field.into());
+        self
+    }
+    /// Sets `aggregationOperator`.
+    #[must_use]
+    pub fn with_aggregation_operator(mut self, aggregation_operator: impl Into<String>) -> Self {
+        self.aggregation_operator = Some(aggregation_operator.into());
+        self
+    }
+    /// Sets `conditionLogic`.
+    #[must_use]
+    pub fn with_condition_logic(mut self, condition_logic: impl Into<String>) -> Self {
+        self.condition_logic = Some(condition_logic.into());
+        self
+    }
+    /// Sets `conditionType`.
+    #[must_use]
+    pub fn with_condition_type(mut self, condition_type: impl Into<String>) -> Self {
+        self.condition_type = Some(condition_type.into());
+        self
+    }
+    /// Adds to `conditions`.
+    #[must_use]
+    pub fn with_conditions(mut self, conditions: impl IntoIterator<Item = FlowCondition>) -> Self {
+        self.conditions.extend(conditions);
+        self
+    }
+    /// Sets `leftValueReference`.
+    #[must_use]
+    pub fn with_left_value_reference(mut self, left_value_reference: impl Into<String>) -> Self {
+        self.left_value_reference = Some(left_value_reference.into());
+        self
+    }
+    /// Sets `operator`.
+    #[must_use]
+    pub fn with_operator(mut self, operator: FlowComparisonOperator) -> Self {
+        self.operator = operator;
+        self
+    }
+    /// Sets `rightValue`.
+    #[must_use]
+    pub fn with_right_value(mut self, right_value: FlowElementReferenceOrValue) -> Self {
+        self.right_value = Some(right_value);
+        self
+    }
+}
 /// The descriptor of [`FlowCondition`].
 pub(crate) static FLOW_CONDITION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -4362,6 +6254,39 @@ pub struct FlowConnector {
     #[serde(rename = "targetReference", default)]
     pub target_reference: String,
 }
+#[cfg(feature = "builders")]
+impl FlowConnector {
+    /// Returns a `FlowConnector` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(target_reference: impl Into<String>) -> Self {
+        Self {
+            process_metadata_values: Vec::new(),
+            is_go_to: None,
+            target_reference: target_reference.into(),
+        }
+    }
+    /// Adds to `processMetadataValues`.
+    #[must_use]
+    pub fn with_process_metadata_values(
+        mut self,
+        process_metadata_values: impl IntoIterator<Item = FlowMetadataValue>,
+    ) -> Self {
+        self.process_metadata_values.extend(process_metadata_values);
+        self
+    }
+    /// Sets `isGoTo`.
+    #[must_use]
+    pub fn with_is_go_to(mut self, is_go_to: bool) -> Self {
+        self.is_go_to = Some(is_go_to);
+        self
+    }
+    /// Sets `targetReference`.
+    #[must_use]
+    pub fn with_target_reference(mut self, target_reference: impl Into<String>) -> Self {
+        self.target_reference = target_reference.into();
+        self
+    }
+}
 /// The descriptor of [`FlowConnector`].
 pub(crate) static FLOW_CONNECTOR_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -4432,6 +6357,53 @@ pub struct FlowConstant {
     pub data_type: crate::common::FlowDataType,
     #[serde(rename = "value", default, skip_serializing_if = "Option::is_none")]
     pub value: Option<FlowElementReferenceOrValue>,
+}
+#[cfg(feature = "builders")]
+impl FlowConstant {
+    /// Returns a `FlowConstant` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(data_type: crate::common::FlowDataType) -> Self {
+        Self {
+            process_metadata_values: Vec::new(),
+            description: None,
+            name: None,
+            data_type,
+            value: None,
+        }
+    }
+    /// Adds to `processMetadataValues`.
+    #[must_use]
+    pub fn with_process_metadata_values(
+        mut self,
+        process_metadata_values: impl IntoIterator<Item = FlowMetadataValue>,
+    ) -> Self {
+        self.process_metadata_values.extend(process_metadata_values);
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = Some(name.into());
+        self
+    }
+    /// Sets `dataType`.
+    #[must_use]
+    pub fn with_data_type(mut self, data_type: crate::common::FlowDataType) -> Self {
+        self.data_type = data_type;
+        self
+    }
+    /// Sets `value`.
+    #[must_use]
+    pub fn with_value(mut self, value: FlowElementReferenceOrValue) -> Self {
+        self.value = Some(value);
+        self
+    }
 }
 /// The descriptor of [`FlowConstant`].
 pub(crate) static FLOW_CONSTANT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -4538,6 +6510,91 @@ pub struct FlowCustomError {
     pub connector: Option<FlowConnector>,
     #[serde(rename = "customErrorMessages", default)]
     pub custom_error_messages: Vec<FlowCustomErrorMessage>,
+}
+#[cfg(feature = "builders")]
+impl FlowCustomError {
+    /// Returns a `FlowCustomError` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(location_x: i32, location_y: i32) -> Self {
+        Self {
+            process_metadata_values: Vec::new(),
+            description: None,
+            name: None,
+            element_subtype: None,
+            group: None,
+            label: None,
+            location_x,
+            location_y,
+            connector: None,
+            custom_error_messages: Vec::new(),
+        }
+    }
+    /// Adds to `processMetadataValues`.
+    #[must_use]
+    pub fn with_process_metadata_values(
+        mut self,
+        process_metadata_values: impl IntoIterator<Item = FlowMetadataValue>,
+    ) -> Self {
+        self.process_metadata_values.extend(process_metadata_values);
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = Some(name.into());
+        self
+    }
+    /// Sets `elementSubtype`.
+    #[must_use]
+    pub fn with_element_subtype(mut self, element_subtype: FlowElementSubtype) -> Self {
+        self.element_subtype = Some(element_subtype);
+        self
+    }
+    /// Sets `group`.
+    #[must_use]
+    pub fn with_group(mut self, group: impl Into<String>) -> Self {
+        self.group = Some(group.into());
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = Some(label.into());
+        self
+    }
+    /// Sets `locationX`.
+    #[must_use]
+    pub fn with_location_x(mut self, location_x: i32) -> Self {
+        self.location_x = location_x;
+        self
+    }
+    /// Sets `locationY`.
+    #[must_use]
+    pub fn with_location_y(mut self, location_y: i32) -> Self {
+        self.location_y = location_y;
+        self
+    }
+    /// Sets `connector`.
+    #[must_use]
+    pub fn with_connector(mut self, connector: FlowConnector) -> Self {
+        self.connector = Some(connector);
+        self
+    }
+    /// Adds to `customErrorMessages`.
+    #[must_use]
+    pub fn with_custom_error_messages(
+        mut self,
+        custom_error_messages: impl IntoIterator<Item = FlowCustomErrorMessage>,
+    ) -> Self {
+        self.custom_error_messages.extend(custom_error_messages);
+        self
+    }
 }
 /// The descriptor of [`FlowCustomError`].
 pub(crate) static FLOW_CUSTOM_ERROR_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -4679,6 +6736,46 @@ pub struct FlowCustomErrorMessage {
     #[serde(rename = "isFieldError", default)]
     pub is_field_error: bool,
 }
+#[cfg(feature = "builders")]
+impl FlowCustomErrorMessage {
+    /// Returns a `FlowCustomErrorMessage` with the given fields set, each required `bool` `false` and every other field absent or empty.
+    #[must_use]
+    pub fn new(error_message: impl Into<String>) -> Self {
+        Self {
+            process_metadata_values: Vec::new(),
+            error_message: error_message.into(),
+            field_selection: None,
+            is_field_error: false,
+        }
+    }
+    /// Adds to `processMetadataValues`.
+    #[must_use]
+    pub fn with_process_metadata_values(
+        mut self,
+        process_metadata_values: impl IntoIterator<Item = FlowMetadataValue>,
+    ) -> Self {
+        self.process_metadata_values.extend(process_metadata_values);
+        self
+    }
+    /// Sets `errorMessage`.
+    #[must_use]
+    pub fn with_error_message(mut self, error_message: impl Into<String>) -> Self {
+        self.error_message = error_message.into();
+        self
+    }
+    /// Sets `fieldSelection`.
+    #[must_use]
+    pub fn with_field_selection(mut self, field_selection: impl Into<String>) -> Self {
+        self.field_selection = Some(field_selection.into());
+        self
+    }
+    /// Sets `isFieldError`.
+    #[must_use]
+    pub fn with_is_field_error(mut self, is_field_error: bool) -> Self {
+        self.is_field_error = is_field_error;
+        self
+    }
+}
 /// The descriptor of [`FlowCustomErrorMessage`].
 pub(crate) static FLOW_CUSTOM_ERROR_MESSAGE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -4751,6 +6848,29 @@ pub struct FlowCustomProperty {
     pub name: String,
     #[serde(rename = "value", default, skip_serializing_if = "Option::is_none")]
     pub value: Option<FlowElementReferenceOrValue>,
+}
+#[cfg(feature = "builders")]
+impl FlowCustomProperty {
+    /// Returns a `FlowCustomProperty` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(name: impl Into<String>) -> Self {
+        Self {
+            name: name.into(),
+            value: None,
+        }
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+    /// Sets `value`.
+    #[must_use]
+    pub fn with_value(mut self, value: FlowElementReferenceOrValue) -> Self {
+        self.value = Some(value);
+        self
+    }
 }
 /// The descriptor of [`FlowCustomProperty`].
 pub(crate) static FLOW_CUSTOM_PROPERTY_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -4829,6 +6949,59 @@ pub struct FlowDataLookup {
         skip_serializing_if = "Option::is_none"
     )]
     pub source_type: Option<String>,
+}
+#[cfg(feature = "builders")]
+impl FlowDataLookup {
+    /// Returns a `FlowDataLookup` with every field absent or empty.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Adds to `processMetadataValues`.
+    #[must_use]
+    pub fn with_process_metadata_values(
+        mut self,
+        process_metadata_values: impl IntoIterator<Item = FlowMetadataValue>,
+    ) -> Self {
+        self.process_metadata_values.extend(process_metadata_values);
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = Some(name.into());
+        self
+    }
+    /// Sets `lookupField`.
+    #[must_use]
+    pub fn with_lookup_field(mut self, lookup_field: impl Into<String>) -> Self {
+        self.lookup_field = Some(lookup_field.into());
+        self
+    }
+    /// Sets `lookupReference`.
+    #[must_use]
+    pub fn with_lookup_reference(mut self, lookup_reference: impl Into<String>) -> Self {
+        self.lookup_reference = Some(lookup_reference.into());
+        self
+    }
+    /// Sets `sourceApiName`.
+    #[must_use]
+    pub fn with_source_api_name(mut self, source_api_name: impl Into<String>) -> Self {
+        self.source_api_name = Some(source_api_name.into());
+        self
+    }
+    /// Sets `sourceType`.
+    #[must_use]
+    pub fn with_source_type(mut self, source_type: impl Into<String>) -> Self {
+        self.source_type = Some(source_type.into());
+        self
+    }
 }
 /// The descriptor of [`FlowDataLookup`].
 pub(crate) static FLOW_DATA_LOOKUP_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -4957,6 +7130,68 @@ pub struct FlowDataTypeMapping {
         skip_serializing_if = "Option::is_none"
     )]
     pub value_mapping_transform_type: Option<FlowValueMappingType>,
+}
+#[cfg(feature = "builders")]
+impl FlowDataTypeMapping {
+    /// Returns a `FlowDataTypeMapping` with every field absent or empty.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Adds to `processMetadataValues`.
+    #[must_use]
+    pub fn with_process_metadata_values(
+        mut self,
+        process_metadata_values: impl IntoIterator<Item = FlowMetadataValue>,
+    ) -> Self {
+        self.process_metadata_values.extend(process_metadata_values);
+        self
+    }
+    /// Sets `apexClass`.
+    #[must_use]
+    pub fn with_apex_class(mut self, apex_class: impl Into<String>) -> Self {
+        self.apex_class = Some(apex_class.into());
+        self
+    }
+    /// Sets `schemaUri`.
+    #[must_use]
+    pub fn with_schema_uri(mut self, schema_uri: impl Into<String>) -> Self {
+        self.schema_uri = Some(schema_uri.into());
+        self
+    }
+    /// Sets `typeName`.
+    #[must_use]
+    pub fn with_type_name(mut self, type_name: impl Into<String>) -> Self {
+        self.type_name = Some(type_name.into());
+        self
+    }
+    /// Sets `typeValue`.
+    #[must_use]
+    pub fn with_type_value(mut self, type_value: impl Into<String>) -> Self {
+        self.type_value = Some(type_value.into());
+        self
+    }
+    /// Sets `valueMappingKey`.
+    #[must_use]
+    pub fn with_value_mapping_key(mut self, value_mapping_key: impl Into<String>) -> Self {
+        self.value_mapping_key = Some(value_mapping_key.into());
+        self
+    }
+    /// Sets `valueMappingTarget`.
+    #[must_use]
+    pub fn with_value_mapping_target(mut self, value_mapping_target: impl Into<String>) -> Self {
+        self.value_mapping_target = Some(value_mapping_target.into());
+        self
+    }
+    /// Sets `valueMappingTransformType`.
+    #[must_use]
+    pub fn with_value_mapping_transform_type(
+        mut self,
+        value_mapping_transform_type: FlowValueMappingType,
+    ) -> Self {
+        self.value_mapping_transform_type = Some(value_mapping_transform_type);
+        self
+    }
 }
 /// The descriptor of [`FlowDataTypeMapping`].
 pub(crate) static FLOW_DATA_TYPE_MAPPING_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -5111,6 +7346,105 @@ pub struct FlowDecision {
     pub default_connector_label: Option<String>,
     #[serde(rename = "rules", default)]
     pub rules: Vec<FlowRule>,
+}
+#[cfg(feature = "builders")]
+impl FlowDecision {
+    /// Returns a `FlowDecision` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(location_x: i32, location_y: i32) -> Self {
+        Self {
+            process_metadata_values: Vec::new(),
+            description: None,
+            name: None,
+            element_subtype: None,
+            group: None,
+            label: None,
+            location_x,
+            location_y,
+            attributes: Vec::new(),
+            default_connector: None,
+            default_connector_label: None,
+            rules: Vec::new(),
+        }
+    }
+    /// Adds to `processMetadataValues`.
+    #[must_use]
+    pub fn with_process_metadata_values(
+        mut self,
+        process_metadata_values: impl IntoIterator<Item = FlowMetadataValue>,
+    ) -> Self {
+        self.process_metadata_values.extend(process_metadata_values);
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = Some(name.into());
+        self
+    }
+    /// Sets `elementSubtype`.
+    #[must_use]
+    pub fn with_element_subtype(mut self, element_subtype: FlowElementSubtype) -> Self {
+        self.element_subtype = Some(element_subtype);
+        self
+    }
+    /// Sets `group`.
+    #[must_use]
+    pub fn with_group(mut self, group: impl Into<String>) -> Self {
+        self.group = Some(group.into());
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = Some(label.into());
+        self
+    }
+    /// Sets `locationX`.
+    #[must_use]
+    pub fn with_location_x(mut self, location_x: i32) -> Self {
+        self.location_x = location_x;
+        self
+    }
+    /// Sets `locationY`.
+    #[must_use]
+    pub fn with_location_y(mut self, location_y: i32) -> Self {
+        self.location_y = location_y;
+        self
+    }
+    /// Adds to `attributes`.
+    #[must_use]
+    pub fn with_attributes(mut self, attributes: impl IntoIterator<Item = FlowAttribute>) -> Self {
+        self.attributes.extend(attributes);
+        self
+    }
+    /// Sets `defaultConnector`.
+    #[must_use]
+    pub fn with_default_connector(mut self, default_connector: FlowConnector) -> Self {
+        self.default_connector = Some(default_connector);
+        self
+    }
+    /// Sets `defaultConnectorLabel`.
+    #[must_use]
+    pub fn with_default_connector_label(
+        mut self,
+        default_connector_label: impl Into<String>,
+    ) -> Self {
+        self.default_connector_label = Some(default_connector_label.into());
+        self
+    }
+    /// Adds to `rules`.
+    #[must_use]
+    pub fn with_rules(mut self, rules: impl IntoIterator<Item = FlowRule>) -> Self {
+        self.rules.extend(rules);
+        self
+    }
 }
 /// The descriptor of [`FlowDecision`].
 pub(crate) static FLOW_DECISION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -5292,6 +7626,44 @@ pub struct FlowDefinition {
     )]
     pub master_label: Option<String>,
 }
+#[cfg(feature = "builders")]
+impl FlowDefinition {
+    /// Returns a `FlowDefinition` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `activeVersionNumber`.
+    #[must_use]
+    pub fn with_active_version_number(mut self, active_version_number: i32) -> Self {
+        self.active_version_number = Some(active_version_number);
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `enrichments`.
+    #[must_use]
+    pub fn with_enrichments(mut self, enrichments: crate::common::MetadataEnrichments) -> Self {
+        self.enrichments = Some(enrichments);
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = Some(master_label.into());
+        self
+    }
+}
 /// The descriptor of [`FlowDefinition`].
 pub(crate) static FLOW_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -5440,6 +7812,137 @@ pub struct FlowDynamicChoiceSet {
         skip_serializing_if = "Option::is_none"
     )]
     pub value_field: Option<String>,
+}
+#[cfg(feature = "builders")]
+impl FlowDynamicChoiceSet {
+    /// Returns a `FlowDynamicChoiceSet` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(
+        data_type: crate::common::FlowDataType,
+        display_field: impl Into<String>,
+        object: impl Into<String>,
+    ) -> Self {
+        Self {
+            process_metadata_values: Vec::new(),
+            description: None,
+            name: None,
+            collection_reference: None,
+            data_type,
+            display_field: display_field.into(),
+            filter_logic: None,
+            filters: Vec::new(),
+            limit: None,
+            object: object.into(),
+            output_assignments: Vec::new(),
+            picklist_field: None,
+            picklist_object: None,
+            sort_field: None,
+            sort_order: None,
+            value_field: None,
+        }
+    }
+    /// Adds to `processMetadataValues`.
+    #[must_use]
+    pub fn with_process_metadata_values(
+        mut self,
+        process_metadata_values: impl IntoIterator<Item = FlowMetadataValue>,
+    ) -> Self {
+        self.process_metadata_values.extend(process_metadata_values);
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = Some(name.into());
+        self
+    }
+    /// Sets `collectionReference`.
+    #[must_use]
+    pub fn with_collection_reference(mut self, collection_reference: impl Into<String>) -> Self {
+        self.collection_reference = Some(collection_reference.into());
+        self
+    }
+    /// Sets `dataType`.
+    #[must_use]
+    pub fn with_data_type(mut self, data_type: crate::common::FlowDataType) -> Self {
+        self.data_type = data_type;
+        self
+    }
+    /// Sets `displayField`.
+    #[must_use]
+    pub fn with_display_field(mut self, display_field: impl Into<String>) -> Self {
+        self.display_field = display_field.into();
+        self
+    }
+    /// Sets `filterLogic`.
+    #[must_use]
+    pub fn with_filter_logic(mut self, filter_logic: impl Into<String>) -> Self {
+        self.filter_logic = Some(filter_logic.into());
+        self
+    }
+    /// Adds to `filters`.
+    #[must_use]
+    pub fn with_filters(mut self, filters: impl IntoIterator<Item = FlowRecordFilter>) -> Self {
+        self.filters.extend(filters);
+        self
+    }
+    /// Sets `limit`.
+    #[must_use]
+    pub fn with_limit(mut self, limit: i32) -> Self {
+        self.limit = Some(limit);
+        self
+    }
+    /// Sets `object`.
+    #[must_use]
+    pub fn with_object(mut self, object: impl Into<String>) -> Self {
+        self.object = object.into();
+        self
+    }
+    /// Adds to `outputAssignments`.
+    #[must_use]
+    pub fn with_output_assignments(
+        mut self,
+        output_assignments: impl IntoIterator<Item = FlowOutputFieldAssignment>,
+    ) -> Self {
+        self.output_assignments.extend(output_assignments);
+        self
+    }
+    /// Sets `picklistField`.
+    #[must_use]
+    pub fn with_picklist_field(mut self, picklist_field: impl Into<String>) -> Self {
+        self.picklist_field = Some(picklist_field.into());
+        self
+    }
+    /// Sets `picklistObject`.
+    #[must_use]
+    pub fn with_picklist_object(mut self, picklist_object: impl Into<String>) -> Self {
+        self.picklist_object = Some(picklist_object.into());
+        self
+    }
+    /// Sets `sortField`.
+    #[must_use]
+    pub fn with_sort_field(mut self, sort_field: impl Into<String>) -> Self {
+        self.sort_field = Some(sort_field.into());
+        self
+    }
+    /// Sets `sortOrder`.
+    #[must_use]
+    pub fn with_sort_order(mut self, sort_order: crate::common::SortOrder) -> Self {
+        self.sort_order = Some(sort_order);
+        self
+    }
+    /// Sets `valueField`.
+    #[must_use]
+    pub fn with_value_field(mut self, value_field: impl Into<String>) -> Self {
+        self.value_field = Some(value_field.into());
+        self
+    }
 }
 /// The descriptor of [`FlowDynamicChoiceSet`].
 pub(crate) static FLOW_DYNAMIC_CHOICE_SET_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -5648,6 +8151,35 @@ pub struct FlowElement {
     #[serde(rename = "name", default, skip_serializing_if = "Option::is_none")]
     pub name: Option<String>,
 }
+#[cfg(feature = "builders")]
+impl FlowElement {
+    /// Returns a `FlowElement` with every field absent or empty.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Adds to `processMetadataValues`.
+    #[must_use]
+    pub fn with_process_metadata_values(
+        mut self,
+        process_metadata_values: impl IntoIterator<Item = FlowMetadataValue>,
+    ) -> Self {
+        self.process_metadata_values.extend(process_metadata_values);
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = Some(name.into());
+        self
+    }
+}
 /// The descriptor of [`FlowElement`].
 pub(crate) static FLOW_ELEMENT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -5823,6 +8355,155 @@ pub struct FlowElementReferenceOrValue {
         skip_serializing_if = "Option::is_none"
     )]
     pub value_map_name: Option<String>,
+}
+#[cfg(feature = "builders")]
+impl FlowElementReferenceOrValue {
+    /// Returns a `FlowElementReferenceOrValue` with every field absent or empty.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `apexValue`.
+    #[must_use]
+    pub fn with_apex_value(mut self, apex_value: impl Into<String>) -> Self {
+        self.apex_value = Some(apex_value.into());
+        self
+    }
+    /// Sets `booleanValue`.
+    #[must_use]
+    pub fn with_boolean_value(mut self, boolean_value: bool) -> Self {
+        self.boolean_value = Some(boolean_value);
+        self
+    }
+    /// Adds to `collectionElements`.
+    #[must_use]
+    pub fn with_collection_elements(
+        mut self,
+        collection_elements: impl IntoIterator<Item = FlowElementReferenceOrValue>,
+    ) -> Self {
+        self.collection_elements.extend(collection_elements);
+        self
+    }
+    /// Sets `complexValue`.
+    #[must_use]
+    pub fn with_complex_value(mut self, complex_value: impl Into<String>) -> Self {
+        self.complex_value = Some(complex_value.into());
+        self
+    }
+    /// Sets `complexValueType`.
+    #[must_use]
+    pub fn with_complex_value_type(mut self, complex_value_type: FlowComplexValueType) -> Self {
+        self.complex_value_type = Some(complex_value_type);
+        self
+    }
+    /// Sets `dateTimeValue`.
+    #[must_use]
+    pub fn with_date_time_value(
+        mut self,
+        date_time_value: crate::temporal_value::TemporalValue,
+    ) -> Self {
+        self.date_time_value = Some(date_time_value);
+        self
+    }
+    /// Sets `dateValue`.
+    #[must_use]
+    pub fn with_date_value(mut self, date_value: crate::temporal_value::TemporalValue) -> Self {
+        self.date_value = Some(date_value);
+        self
+    }
+    /// Sets `elementReference`.
+    #[must_use]
+    pub fn with_element_reference(mut self, element_reference: impl Into<String>) -> Self {
+        self.element_reference = Some(element_reference.into());
+        self
+    }
+    /// Sets `formulaDataType`.
+    #[must_use]
+    pub fn with_formula_data_type(
+        mut self,
+        formula_data_type: crate::common::FlowDataType,
+    ) -> Self {
+        self.formula_data_type = Some(formula_data_type);
+        self
+    }
+    /// Sets `formulaExpression`.
+    #[must_use]
+    pub fn with_formula_expression(mut self, formula_expression: impl Into<String>) -> Self {
+        self.formula_expression = Some(formula_expression.into());
+        self
+    }
+    /// Sets `inputConfiguratorMode`.
+    #[must_use]
+    pub fn with_input_configurator_mode(
+        mut self,
+        input_configurator_mode: FlowInputConfiguratorMode,
+    ) -> Self {
+        self.input_configurator_mode = Some(input_configurator_mode);
+        self
+    }
+    /// Sets `isReverseValueMapping`.
+    #[must_use]
+    pub fn with_is_reverse_value_mapping(mut self, is_reverse_value_mapping: bool) -> Self {
+        self.is_reverse_value_mapping = Some(is_reverse_value_mapping);
+        self
+    }
+    /// Sets `numberValue`.
+    #[must_use]
+    pub fn with_number_value(mut self, number_value: crate::Decimal) -> Self {
+        self.number_value = Some(number_value);
+        self
+    }
+    /// Sets `setupReference`.
+    #[must_use]
+    pub fn with_setup_reference(mut self, setup_reference: impl Into<String>) -> Self {
+        self.setup_reference = Some(setup_reference.into());
+        self
+    }
+    /// Sets `setupReferenceType`.
+    #[must_use]
+    pub fn with_setup_reference_type(mut self, setup_reference_type: impl Into<String>) -> Self {
+        self.setup_reference_type = Some(setup_reference_type.into());
+        self
+    }
+    /// Sets `sobjectValue`.
+    #[must_use]
+    pub fn with_sobject_value(mut self, sobject_value: impl Into<String>) -> Self {
+        self.sobject_value = Some(sobject_value.into());
+        self
+    }
+    /// Sets `stringValue`.
+    #[must_use]
+    pub fn with_string_value(mut self, string_value: impl Into<String>) -> Self {
+        self.string_value = Some(string_value.into());
+        self
+    }
+    /// Sets `timeValue`.
+    #[must_use]
+    pub fn with_time_value(mut self, time_value: crate::temporal_value::TemporalValue) -> Self {
+        self.time_value = Some(time_value);
+        self
+    }
+    /// Sets `transform`.
+    #[must_use]
+    pub fn with_transform(mut self, transform: FlowInlineTransform) -> Self {
+        self.transform = Some(transform);
+        self
+    }
+    /// Sets `transformValueReference`.
+    #[must_use]
+    pub fn with_transform_value_reference(
+        mut self,
+        transform_value_reference: impl Into<String>,
+    ) -> Self {
+        self.transform_value_reference = Some(transform_value_reference.into());
+        self
+    }
+    /// Sets `valueMapName`.
+    #[must_use]
+    pub fn with_value_map_name(mut self, value_map_name: impl Into<String>) -> Self {
+        self.value_map_name = Some(value_map_name.into());
+        self
+    }
 }
 /// The descriptor of [`FlowElementReferenceOrValue`].
 pub(crate) static FLOW_ELEMENT_REFERENCE_OR_VALUE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -6269,6 +8950,74 @@ pub struct FlowEnd {
     #[serde(rename = "locationY", default)]
     pub location_y: i32,
 }
+#[cfg(feature = "builders")]
+impl FlowEnd {
+    /// Returns a `FlowEnd` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(location_x: i32, location_y: i32) -> Self {
+        Self {
+            process_metadata_values: Vec::new(),
+            description: None,
+            name: None,
+            element_subtype: None,
+            group: None,
+            label: None,
+            location_x,
+            location_y,
+        }
+    }
+    /// Adds to `processMetadataValues`.
+    #[must_use]
+    pub fn with_process_metadata_values(
+        mut self,
+        process_metadata_values: impl IntoIterator<Item = FlowMetadataValue>,
+    ) -> Self {
+        self.process_metadata_values.extend(process_metadata_values);
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = Some(name.into());
+        self
+    }
+    /// Sets `elementSubtype`.
+    #[must_use]
+    pub fn with_element_subtype(mut self, element_subtype: FlowElementSubtype) -> Self {
+        self.element_subtype = Some(element_subtype);
+        self
+    }
+    /// Sets `group`.
+    #[must_use]
+    pub fn with_group(mut self, group: impl Into<String>) -> Self {
+        self.group = Some(group.into());
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = Some(label.into());
+        self
+    }
+    /// Sets `locationX`.
+    #[must_use]
+    pub fn with_location_x(mut self, location_x: i32) -> Self {
+        self.location_x = location_x;
+        self
+    }
+    /// Sets `locationY`.
+    #[must_use]
+    pub fn with_location_y(mut self, location_y: i32) -> Self {
+        self.location_y = location_y;
+        self
+    }
+}
 /// The descriptor of [`FlowEnd`].
 pub(crate) static FLOW_END_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -6509,6 +9258,35 @@ pub struct FlowExitEventInputParameter {
     #[serde(rename = "value", default, skip_serializing_if = "Option::is_none")]
     pub value: Option<FlowElementReferenceOrValue>,
 }
+#[cfg(feature = "builders")]
+impl FlowExitEventInputParameter {
+    /// Returns a `FlowExitEventInputParameter` with every field absent or empty.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Adds to `processMetadataValues`.
+    #[must_use]
+    pub fn with_process_metadata_values(
+        mut self,
+        process_metadata_values: impl IntoIterator<Item = FlowMetadataValue>,
+    ) -> Self {
+        self.process_metadata_values.extend(process_metadata_values);
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = Some(name.into());
+        self
+    }
+    /// Sets `value`.
+    #[must_use]
+    pub fn with_value(mut self, value: FlowElementReferenceOrValue) -> Self {
+        self.value = Some(value);
+        self
+    }
+}
 /// The descriptor of [`FlowExitEventInputParameter`].
 pub(crate) static FLOW_EXIT_EVENT_INPUT_PARAMETER_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -6572,6 +9350,39 @@ pub struct FlowExitEventOutputParameter {
     pub assign_to_reference: String,
     #[serde(rename = "name", default)]
     pub name: String,
+}
+#[cfg(feature = "builders")]
+impl FlowExitEventOutputParameter {
+    /// Returns a `FlowExitEventOutputParameter` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(assign_to_reference: impl Into<String>, name: impl Into<String>) -> Self {
+        Self {
+            process_metadata_values: Vec::new(),
+            assign_to_reference: assign_to_reference.into(),
+            name: name.into(),
+        }
+    }
+    /// Adds to `processMetadataValues`.
+    #[must_use]
+    pub fn with_process_metadata_values(
+        mut self,
+        process_metadata_values: impl IntoIterator<Item = FlowMetadataValue>,
+    ) -> Self {
+        self.process_metadata_values.extend(process_metadata_values);
+        self
+    }
+    /// Sets `assignToReference`.
+    #[must_use]
+    pub fn with_assign_to_reference(mut self, assign_to_reference: impl Into<String>) -> Self {
+        self.assign_to_reference = assign_to_reference.into();
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
 }
 /// The descriptor of [`FlowExitEventOutputParameter`].
 pub(crate) static FLOW_EXIT_EVENT_OUTPUT_PARAMETER_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -6669,6 +9480,104 @@ pub struct FlowExitRule {
     pub output_parameters: Vec<FlowExitEventOutputParameter>,
     #[serde(rename = "ruleOrder", default)]
     pub rule_order: i32,
+}
+#[cfg(feature = "builders")]
+impl FlowExitRule {
+    /// Returns a `FlowExitRule` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(label: impl Into<String>, rule_order: i32) -> Self {
+        Self {
+            process_metadata_values: Vec::new(),
+            description: None,
+            name: None,
+            automation_event_name: None,
+            automation_event_type: None,
+            conditions: Vec::new(),
+            input_parameters: Vec::new(),
+            label: label.into(),
+            logical_operator: None,
+            output_parameters: Vec::new(),
+            rule_order,
+        }
+    }
+    /// Adds to `processMetadataValues`.
+    #[must_use]
+    pub fn with_process_metadata_values(
+        mut self,
+        process_metadata_values: impl IntoIterator<Item = FlowMetadataValue>,
+    ) -> Self {
+        self.process_metadata_values.extend(process_metadata_values);
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = Some(name.into());
+        self
+    }
+    /// Sets `automationEventName`.
+    #[must_use]
+    pub fn with_automation_event_name(mut self, automation_event_name: impl Into<String>) -> Self {
+        self.automation_event_name = Some(automation_event_name.into());
+        self
+    }
+    /// Sets `automationEventType`.
+    #[must_use]
+    pub fn with_automation_event_type(
+        mut self,
+        automation_event_type: crate::common::InvocableActionType,
+    ) -> Self {
+        self.automation_event_type = Some(automation_event_type);
+        self
+    }
+    /// Adds to `conditions`.
+    #[must_use]
+    pub fn with_conditions(mut self, conditions: impl IntoIterator<Item = FlowCondition>) -> Self {
+        self.conditions.extend(conditions);
+        self
+    }
+    /// Adds to `inputParameters`.
+    #[must_use]
+    pub fn with_input_parameters(
+        mut self,
+        input_parameters: impl IntoIterator<Item = FlowExitEventInputParameter>,
+    ) -> Self {
+        self.input_parameters.extend(input_parameters);
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Sets `logicalOperator`.
+    #[must_use]
+    pub fn with_logical_operator(mut self, logical_operator: impl Into<String>) -> Self {
+        self.logical_operator = Some(logical_operator.into());
+        self
+    }
+    /// Adds to `outputParameters`.
+    #[must_use]
+    pub fn with_output_parameters(
+        mut self,
+        output_parameters: impl IntoIterator<Item = FlowExitEventOutputParameter>,
+    ) -> Self {
+        self.output_parameters.extend(output_parameters);
+        self
+    }
+    /// Sets `ruleOrder`.
+    #[must_use]
+    pub fn with_rule_order(mut self, rule_order: i32) -> Self {
+        self.rule_order = rule_order;
+        self
+    }
 }
 /// The descriptor of [`FlowExitRule`].
 pub(crate) static FLOW_EXIT_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -6815,6 +9724,32 @@ pub struct FlowExpEngmtSignal {
     #[serde(rename = "engagementSignal", default)]
     pub engagement_signal: String,
 }
+#[cfg(feature = "builders")]
+impl FlowExpEngmtSignal {
+    /// Returns a `FlowExpEngmtSignal` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(engagement_signal: impl Into<String>) -> Self {
+        Self {
+            process_metadata_values: Vec::new(),
+            engagement_signal: engagement_signal.into(),
+        }
+    }
+    /// Adds to `processMetadataValues`.
+    #[must_use]
+    pub fn with_process_metadata_values(
+        mut self,
+        process_metadata_values: impl IntoIterator<Item = FlowMetadataValue>,
+    ) -> Self {
+        self.process_metadata_values.extend(process_metadata_values);
+        self
+    }
+    /// Sets `engagementSignal`.
+    #[must_use]
+    pub fn with_engagement_signal(mut self, engagement_signal: impl Into<String>) -> Self {
+        self.engagement_signal = engagement_signal.into();
+        self
+    }
+}
 /// The descriptor of [`FlowExpEngmtSignal`].
 pub(crate) static FLOW_EXP_ENGMT_SIGNAL_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -6932,6 +9867,143 @@ pub struct FlowExperiment {
     pub test_group_percentage: Option<i32>,
     #[serde(rename = "type", default)]
     pub r#type: String,
+}
+#[cfg(feature = "builders")]
+impl FlowExperiment {
+    /// Returns a `FlowExperiment` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(location_x: i32, location_y: i32, r#type: impl Into<String>) -> Self {
+        Self {
+            process_metadata_values: Vec::new(),
+            description: None,
+            name: None,
+            element_subtype: None,
+            group: None,
+            label: None,
+            location_x,
+            location_y,
+            duration: None,
+            duration_unit: None,
+            engagement_signals: Vec::new(),
+            fallback_mode: None,
+            paths: Vec::new(),
+            personalization_end_date: None,
+            primary_metric: None,
+            test_group_percentage: None,
+            r#type: r#type.into(),
+        }
+    }
+    /// Adds to `processMetadataValues`.
+    #[must_use]
+    pub fn with_process_metadata_values(
+        mut self,
+        process_metadata_values: impl IntoIterator<Item = FlowMetadataValue>,
+    ) -> Self {
+        self.process_metadata_values.extend(process_metadata_values);
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = Some(name.into());
+        self
+    }
+    /// Sets `elementSubtype`.
+    #[must_use]
+    pub fn with_element_subtype(mut self, element_subtype: FlowElementSubtype) -> Self {
+        self.element_subtype = Some(element_subtype);
+        self
+    }
+    /// Sets `group`.
+    #[must_use]
+    pub fn with_group(mut self, group: impl Into<String>) -> Self {
+        self.group = Some(group.into());
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = Some(label.into());
+        self
+    }
+    /// Sets `locationX`.
+    #[must_use]
+    pub fn with_location_x(mut self, location_x: i32) -> Self {
+        self.location_x = location_x;
+        self
+    }
+    /// Sets `locationY`.
+    #[must_use]
+    pub fn with_location_y(mut self, location_y: i32) -> Self {
+        self.location_y = location_y;
+        self
+    }
+    /// Sets `duration`.
+    #[must_use]
+    pub fn with_duration(mut self, duration: i32) -> Self {
+        self.duration = Some(duration);
+        self
+    }
+    /// Sets `durationUnit`.
+    #[must_use]
+    pub fn with_duration_unit(mut self, duration_unit: FlowScheduledPathOffsetUnit) -> Self {
+        self.duration_unit = Some(duration_unit);
+        self
+    }
+    /// Adds to `engagementSignals`.
+    #[must_use]
+    pub fn with_engagement_signals(
+        mut self,
+        engagement_signals: impl IntoIterator<Item = FlowExpEngmtSignal>,
+    ) -> Self {
+        self.engagement_signals.extend(engagement_signals);
+        self
+    }
+    /// Sets `fallbackMode`.
+    #[must_use]
+    pub fn with_fallback_mode(mut self, fallback_mode: FlowExperimentFallbackMode) -> Self {
+        self.fallback_mode = Some(fallback_mode);
+        self
+    }
+    /// Adds to `paths`.
+    #[must_use]
+    pub fn with_paths(mut self, paths: impl IntoIterator<Item = FlowExperimentPath>) -> Self {
+        self.paths.extend(paths);
+        self
+    }
+    /// Sets `personalizationEndDate`.
+    #[must_use]
+    pub fn with_personalization_end_date(
+        mut self,
+        personalization_end_date: crate::temporal_value::TemporalValue,
+    ) -> Self {
+        self.personalization_end_date = Some(personalization_end_date);
+        self
+    }
+    /// Sets `primaryMetric`.
+    #[must_use]
+    pub fn with_primary_metric(mut self, primary_metric: impl Into<String>) -> Self {
+        self.primary_metric = Some(primary_metric.into());
+        self
+    }
+    /// Sets `testGroupPercentage`.
+    #[must_use]
+    pub fn with_test_group_percentage(mut self, test_group_percentage: i32) -> Self {
+        self.test_group_percentage = Some(test_group_percentage);
+        self
+    }
+    /// Sets `type`.
+    #[must_use]
+    pub fn with_type(mut self, r#type: impl Into<String>) -> Self {
+        self.r#type = r#type.into();
+        self
+    }
 }
 /// The descriptor of [`FlowExperiment`].
 pub(crate) static FLOW_EXPERIMENT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -7213,6 +10285,60 @@ pub struct FlowExperimentPath {
     #[serde(rename = "percentage", default)]
     pub percentage: i32,
 }
+#[cfg(feature = "builders")]
+impl FlowExperimentPath {
+    /// Returns a `FlowExperimentPath` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(label: impl Into<String>, percentage: i32) -> Self {
+        Self {
+            process_metadata_values: Vec::new(),
+            description: None,
+            name: None,
+            connector: None,
+            label: label.into(),
+            percentage,
+        }
+    }
+    /// Adds to `processMetadataValues`.
+    #[must_use]
+    pub fn with_process_metadata_values(
+        mut self,
+        process_metadata_values: impl IntoIterator<Item = FlowMetadataValue>,
+    ) -> Self {
+        self.process_metadata_values.extend(process_metadata_values);
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = Some(name.into());
+        self
+    }
+    /// Sets `connector`.
+    #[must_use]
+    pub fn with_connector(mut self, connector: FlowConnector) -> Self {
+        self.connector = Some(connector);
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Sets `percentage`.
+    #[must_use]
+    pub fn with_percentage(mut self, percentage: i32) -> Self {
+        self.percentage = percentage;
+        self
+    }
+}
 /// The descriptor of [`FlowExperimentPath`].
 pub(crate) static FLOW_EXPERIMENT_PATH_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -7325,6 +10451,60 @@ pub struct FlowFormula {
     )]
     pub scale: Option<i32>,
 }
+#[cfg(feature = "builders")]
+impl FlowFormula {
+    /// Returns a `FlowFormula` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(expression: impl Into<String>) -> Self {
+        Self {
+            process_metadata_values: Vec::new(),
+            description: None,
+            name: None,
+            data_type: None,
+            expression: expression.into(),
+            scale: None,
+        }
+    }
+    /// Adds to `processMetadataValues`.
+    #[must_use]
+    pub fn with_process_metadata_values(
+        mut self,
+        process_metadata_values: impl IntoIterator<Item = FlowMetadataValue>,
+    ) -> Self {
+        self.process_metadata_values.extend(process_metadata_values);
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = Some(name.into());
+        self
+    }
+    /// Sets `dataType`.
+    #[must_use]
+    pub fn with_data_type(mut self, data_type: crate::common::FlowDataType) -> Self {
+        self.data_type = Some(data_type);
+        self
+    }
+    /// Sets `expression`.
+    #[must_use]
+    pub fn with_expression(mut self, expression: impl Into<String>) -> Self {
+        self.expression = expression.into();
+        self
+    }
+    /// Sets `scale`.
+    #[must_use]
+    pub fn with_scale(mut self, scale: i32) -> Self {
+        self.scale = Some(scale);
+        self
+    }
+}
 /// The descriptor of [`FlowFormula`].
 pub(crate) static FLOW_FORMULA_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -7413,6 +10593,20 @@ pub struct FlowIcon {
     #[serde(rename = "iconName", default, skip_serializing_if = "Option::is_none")]
     pub icon_name: Option<String>,
 }
+#[cfg(feature = "builders")]
+impl FlowIcon {
+    /// Returns a `FlowIcon` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `iconName`.
+    #[must_use]
+    pub fn with_icon_name(mut self, icon_name: impl Into<String>) -> Self {
+        self.icon_name = Some(icon_name.into());
+        self
+    }
+}
 /// The descriptor of [`FlowIcon`].
 pub(crate) static FLOW_ICON_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -7469,6 +10663,62 @@ pub struct FlowInlineTransform {
     pub schema_uri: Option<String>,
     #[serde(rename = "transformValues", default)]
     pub transform_values: Vec<FlowTransformValue>,
+}
+#[cfg(feature = "builders")]
+impl FlowInlineTransform {
+    /// Returns a `FlowInlineTransform` with every field absent or empty.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Adds to `processMetadataValues`.
+    #[must_use]
+    pub fn with_process_metadata_values(
+        mut self,
+        process_metadata_values: impl IntoIterator<Item = FlowMetadataValue>,
+    ) -> Self {
+        self.process_metadata_values.extend(process_metadata_values);
+        self
+    }
+    /// Sets `apexClass`.
+    #[must_use]
+    pub fn with_apex_class(mut self, apex_class: impl Into<String>) -> Self {
+        self.apex_class = Some(apex_class.into());
+        self
+    }
+    /// Sets `dataType`.
+    #[must_use]
+    pub fn with_data_type(mut self, data_type: crate::common::FlowDataType) -> Self {
+        self.data_type = Some(data_type);
+        self
+    }
+    /// Sets `isCollection`.
+    #[must_use]
+    pub fn with_is_collection(mut self, is_collection: bool) -> Self {
+        self.is_collection = Some(is_collection);
+        self
+    }
+    /// Sets `objectType`.
+    #[must_use]
+    pub fn with_object_type(mut self, object_type: impl Into<String>) -> Self {
+        self.object_type = Some(object_type.into());
+        self
+    }
+    /// Sets `schemaUri`.
+    #[must_use]
+    pub fn with_schema_uri(mut self, schema_uri: impl Into<String>) -> Self {
+        self.schema_uri = Some(schema_uri.into());
+        self
+    }
+    /// Adds to `transformValues`.
+    #[must_use]
+    pub fn with_transform_values(
+        mut self,
+        transform_values: impl IntoIterator<Item = FlowTransformValue>,
+    ) -> Self {
+        self.transform_values.extend(transform_values);
+        self
+    }
 }
 /// The descriptor of [`FlowInlineTransform`].
 pub(crate) static FLOW_INLINE_TRANSFORM_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -7651,6 +10901,35 @@ pub struct FlowInputFieldAssignment {
     #[serde(rename = "value", default, skip_serializing_if = "Option::is_none")]
     pub value: Option<FlowElementReferenceOrValue>,
 }
+#[cfg(feature = "builders")]
+impl FlowInputFieldAssignment {
+    /// Returns a `FlowInputFieldAssignment` with every field absent or empty.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Adds to `processMetadataValues`.
+    #[must_use]
+    pub fn with_process_metadata_values(
+        mut self,
+        process_metadata_values: impl IntoIterator<Item = FlowMetadataValue>,
+    ) -> Self {
+        self.process_metadata_values.extend(process_metadata_values);
+        self
+    }
+    /// Sets `field`.
+    #[must_use]
+    pub fn with_field(mut self, field: impl Into<String>) -> Self {
+        self.field = Some(field.into());
+        self
+    }
+    /// Sets `value`.
+    #[must_use]
+    pub fn with_value(mut self, value: FlowElementReferenceOrValue) -> Self {
+        self.value = Some(value);
+        self
+    }
+}
 /// The descriptor of [`FlowInputFieldAssignment`].
 pub(crate) static FLOW_INPUT_FIELD_ASSIGNMENT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -7712,6 +10991,29 @@ pub struct FlowInputValidationRule {
     pub error_message: String,
     #[serde(rename = "formulaExpression", default)]
     pub formula_expression: String,
+}
+#[cfg(feature = "builders")]
+impl FlowInputValidationRule {
+    /// Returns a `FlowInputValidationRule` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(error_message: impl Into<String>, formula_expression: impl Into<String>) -> Self {
+        Self {
+            error_message: error_message.into(),
+            formula_expression: formula_expression.into(),
+        }
+    }
+    /// Sets `errorMessage`.
+    #[must_use]
+    pub fn with_error_message(mut self, error_message: impl Into<String>) -> Self {
+        self.error_message = error_message.into();
+        self
+    }
+    /// Sets `formulaExpression`.
+    #[must_use]
+    pub fn with_formula_expression(mut self, formula_expression: impl Into<String>) -> Self {
+        self.formula_expression = formula_expression.into();
+        self
+    }
 }
 /// The descriptor of [`FlowInputValidationRule`].
 pub(crate) static FLOW_INPUT_VALIDATION_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -7813,6 +11115,115 @@ pub struct FlowLoop {
         skip_serializing_if = "Option::is_none"
     )]
     pub no_more_values_connector: Option<FlowConnector>,
+}
+#[cfg(feature = "builders")]
+impl FlowLoop {
+    /// Returns a `FlowLoop` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(location_x: i32, location_y: i32) -> Self {
+        Self {
+            process_metadata_values: Vec::new(),
+            description: None,
+            name: None,
+            element_subtype: None,
+            group: None,
+            label: None,
+            location_x,
+            location_y,
+            assign_next_value_to_reference: None,
+            collection_reference: None,
+            iteration_order: None,
+            next_value_connector: None,
+            no_more_values_connector: None,
+        }
+    }
+    /// Adds to `processMetadataValues`.
+    #[must_use]
+    pub fn with_process_metadata_values(
+        mut self,
+        process_metadata_values: impl IntoIterator<Item = FlowMetadataValue>,
+    ) -> Self {
+        self.process_metadata_values.extend(process_metadata_values);
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = Some(name.into());
+        self
+    }
+    /// Sets `elementSubtype`.
+    #[must_use]
+    pub fn with_element_subtype(mut self, element_subtype: FlowElementSubtype) -> Self {
+        self.element_subtype = Some(element_subtype);
+        self
+    }
+    /// Sets `group`.
+    #[must_use]
+    pub fn with_group(mut self, group: impl Into<String>) -> Self {
+        self.group = Some(group.into());
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = Some(label.into());
+        self
+    }
+    /// Sets `locationX`.
+    #[must_use]
+    pub fn with_location_x(mut self, location_x: i32) -> Self {
+        self.location_x = location_x;
+        self
+    }
+    /// Sets `locationY`.
+    #[must_use]
+    pub fn with_location_y(mut self, location_y: i32) -> Self {
+        self.location_y = location_y;
+        self
+    }
+    /// Sets `assignNextValueToReference`.
+    #[must_use]
+    pub fn with_assign_next_value_to_reference(
+        mut self,
+        assign_next_value_to_reference: impl Into<String>,
+    ) -> Self {
+        self.assign_next_value_to_reference = Some(assign_next_value_to_reference.into());
+        self
+    }
+    /// Sets `collectionReference`.
+    #[must_use]
+    pub fn with_collection_reference(mut self, collection_reference: impl Into<String>) -> Self {
+        self.collection_reference = Some(collection_reference.into());
+        self
+    }
+    /// Sets `iterationOrder`.
+    #[must_use]
+    pub fn with_iteration_order(mut self, iteration_order: IterationOrder) -> Self {
+        self.iteration_order = Some(iteration_order);
+        self
+    }
+    /// Sets `nextValueConnector`.
+    #[must_use]
+    pub fn with_next_value_connector(mut self, next_value_connector: FlowConnector) -> Self {
+        self.next_value_connector = Some(next_value_connector);
+        self
+    }
+    /// Sets `noMoreValuesConnector`.
+    #[must_use]
+    pub fn with_no_more_values_connector(
+        mut self,
+        no_more_values_connector: FlowConnector,
+    ) -> Self {
+        self.no_more_values_connector = Some(no_more_values_connector);
+        self
+    }
 }
 /// The descriptor of [`FlowLoop`].
 pub(crate) static FLOW_LOOP_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -7979,6 +11390,29 @@ pub struct FlowMetadataValue {
     #[serde(rename = "value", default, skip_serializing_if = "Option::is_none")]
     pub value: Option<FlowElementReferenceOrValue>,
 }
+#[cfg(feature = "builders")]
+impl FlowMetadataValue {
+    /// Returns a `FlowMetadataValue` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(name: impl Into<String>) -> Self {
+        Self {
+            name: name.into(),
+            value: None,
+        }
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+    /// Sets `value`.
+    #[must_use]
+    pub fn with_value(mut self, value: FlowElementReferenceOrValue) -> Self {
+        self.value = Some(value);
+        self
+    }
+}
 /// The descriptor of [`FlowMetadataValue`].
 pub(crate) static FLOW_METADATA_VALUE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -8047,6 +11481,74 @@ pub struct FlowNode {
     pub location_x: i32,
     #[serde(rename = "locationY", default)]
     pub location_y: i32,
+}
+#[cfg(feature = "builders")]
+impl FlowNode {
+    /// Returns a `FlowNode` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(location_x: i32, location_y: i32) -> Self {
+        Self {
+            process_metadata_values: Vec::new(),
+            description: None,
+            name: None,
+            element_subtype: None,
+            group: None,
+            label: None,
+            location_x,
+            location_y,
+        }
+    }
+    /// Adds to `processMetadataValues`.
+    #[must_use]
+    pub fn with_process_metadata_values(
+        mut self,
+        process_metadata_values: impl IntoIterator<Item = FlowMetadataValue>,
+    ) -> Self {
+        self.process_metadata_values.extend(process_metadata_values);
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = Some(name.into());
+        self
+    }
+    /// Sets `elementSubtype`.
+    #[must_use]
+    pub fn with_element_subtype(mut self, element_subtype: FlowElementSubtype) -> Self {
+        self.element_subtype = Some(element_subtype);
+        self
+    }
+    /// Sets `group`.
+    #[must_use]
+    pub fn with_group(mut self, group: impl Into<String>) -> Self {
+        self.group = Some(group.into());
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = Some(label.into());
+        self
+    }
+    /// Sets `locationX`.
+    #[must_use]
+    pub fn with_location_x(mut self, location_x: i32) -> Self {
+        self.location_x = location_x;
+        self
+    }
+    /// Sets `locationY`.
+    #[must_use]
+    pub fn with_location_y(mut self, location_y: i32) -> Self {
+        self.location_y = location_y;
+        self
+    }
 }
 /// The descriptor of [`FlowNode`].
 pub(crate) static FLOW_NODE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -8198,6 +11700,105 @@ pub struct FlowNodeGroup {
         skip_serializing_if = "Option::is_none"
     )]
     pub source_reference: Option<String>,
+}
+#[cfg(feature = "builders")]
+impl FlowNodeGroup {
+    /// Returns a `FlowNodeGroup` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(location_x: i32, location_y: i32, group_type: FlowNodeGroupType) -> Self {
+        Self {
+            process_metadata_values: Vec::new(),
+            description: None,
+            name: None,
+            element_subtype: None,
+            group: None,
+            label: None,
+            location_x,
+            location_y,
+            fault_connector: None,
+            group_type,
+            source_branch_api_name: None,
+            source_reference: None,
+        }
+    }
+    /// Adds to `processMetadataValues`.
+    #[must_use]
+    pub fn with_process_metadata_values(
+        mut self,
+        process_metadata_values: impl IntoIterator<Item = FlowMetadataValue>,
+    ) -> Self {
+        self.process_metadata_values.extend(process_metadata_values);
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = Some(name.into());
+        self
+    }
+    /// Sets `elementSubtype`.
+    #[must_use]
+    pub fn with_element_subtype(mut self, element_subtype: FlowElementSubtype) -> Self {
+        self.element_subtype = Some(element_subtype);
+        self
+    }
+    /// Sets `group`.
+    #[must_use]
+    pub fn with_group(mut self, group: impl Into<String>) -> Self {
+        self.group = Some(group.into());
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = Some(label.into());
+        self
+    }
+    /// Sets `locationX`.
+    #[must_use]
+    pub fn with_location_x(mut self, location_x: i32) -> Self {
+        self.location_x = location_x;
+        self
+    }
+    /// Sets `locationY`.
+    #[must_use]
+    pub fn with_location_y(mut self, location_y: i32) -> Self {
+        self.location_y = location_y;
+        self
+    }
+    /// Sets `faultConnector`.
+    #[must_use]
+    pub fn with_fault_connector(mut self, fault_connector: FlowConnector) -> Self {
+        self.fault_connector = Some(fault_connector);
+        self
+    }
+    /// Sets `groupType`.
+    #[must_use]
+    pub fn with_group_type(mut self, group_type: FlowNodeGroupType) -> Self {
+        self.group_type = group_type;
+        self
+    }
+    /// Sets `sourceBranchApiName`.
+    #[must_use]
+    pub fn with_source_branch_api_name(
+        mut self,
+        source_branch_api_name: impl Into<String>,
+    ) -> Self {
+        self.source_branch_api_name = Some(source_branch_api_name.into());
+        self
+    }
+    /// Sets `sourceReference`.
+    #[must_use]
+    pub fn with_source_reference(mut self, source_reference: impl Into<String>) -> Self {
+        self.source_reference = Some(source_reference.into());
+        self
+    }
 }
 /// The descriptor of [`FlowNodeGroup`].
 pub(crate) static FLOW_NODE_GROUP_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -8421,6 +12022,47 @@ pub struct FlowObjectTrigger {
     #[serde(rename = "object", default, skip_serializing_if = "Option::is_none")]
     pub object: Option<String>,
 }
+#[cfg(feature = "builders")]
+impl FlowObjectTrigger {
+    /// Returns a `FlowObjectTrigger` with every field absent or empty.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Adds to `processMetadataValues`.
+    #[must_use]
+    pub fn with_process_metadata_values(
+        mut self,
+        process_metadata_values: impl IntoIterator<Item = FlowMetadataValue>,
+    ) -> Self {
+        self.process_metadata_values.extend(process_metadata_values);
+        self
+    }
+    /// Adds to `conditions`.
+    #[must_use]
+    pub fn with_conditions(mut self, conditions: impl IntoIterator<Item = FlowCondition>) -> Self {
+        self.conditions.extend(conditions);
+        self
+    }
+    /// Sets `filterLogic`.
+    #[must_use]
+    pub fn with_filter_logic(mut self, filter_logic: impl Into<String>) -> Self {
+        self.filter_logic = Some(filter_logic.into());
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = Some(label.into());
+        self
+    }
+    /// Sets `object`.
+    #[must_use]
+    pub fn with_object(mut self, object: impl Into<String>) -> Self {
+        self.object = Some(object.into());
+        self
+    }
+}
 /// The descriptor of [`FlowObjectTrigger`].
 pub(crate) static FLOW_OBJECT_TRIGGER_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -8559,6 +12201,154 @@ pub struct FlowOrchestratedStage {
     pub fault_connector: Option<FlowConnector>,
     #[serde(rename = "stageSteps", default)]
     pub stage_steps: Vec<FlowStageStep>,
+}
+#[cfg(feature = "builders")]
+impl FlowOrchestratedStage {
+    /// Returns a `FlowOrchestratedStage` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(location_x: i32, location_y: i32) -> Self {
+        Self {
+            process_metadata_values: Vec::new(),
+            description: None,
+            name: None,
+            element_subtype: None,
+            group: None,
+            label: None,
+            location_x,
+            location_y,
+            connector: None,
+            exit_action_input_parameters: Vec::new(),
+            exit_action_name: None,
+            exit_action_output_parameters: Vec::new(),
+            exit_action_type: None,
+            exit_condition_logic: None,
+            exit_conditions: Vec::new(),
+            fault_connector: None,
+            stage_steps: Vec::new(),
+        }
+    }
+    /// Adds to `processMetadataValues`.
+    #[must_use]
+    pub fn with_process_metadata_values(
+        mut self,
+        process_metadata_values: impl IntoIterator<Item = FlowMetadataValue>,
+    ) -> Self {
+        self.process_metadata_values.extend(process_metadata_values);
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = Some(name.into());
+        self
+    }
+    /// Sets `elementSubtype`.
+    #[must_use]
+    pub fn with_element_subtype(mut self, element_subtype: FlowElementSubtype) -> Self {
+        self.element_subtype = Some(element_subtype);
+        self
+    }
+    /// Sets `group`.
+    #[must_use]
+    pub fn with_group(mut self, group: impl Into<String>) -> Self {
+        self.group = Some(group.into());
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = Some(label.into());
+        self
+    }
+    /// Sets `locationX`.
+    #[must_use]
+    pub fn with_location_x(mut self, location_x: i32) -> Self {
+        self.location_x = location_x;
+        self
+    }
+    /// Sets `locationY`.
+    #[must_use]
+    pub fn with_location_y(mut self, location_y: i32) -> Self {
+        self.location_y = location_y;
+        self
+    }
+    /// Sets `connector`.
+    #[must_use]
+    pub fn with_connector(mut self, connector: FlowConnector) -> Self {
+        self.connector = Some(connector);
+        self
+    }
+    /// Adds to `exitActionInputParameters`.
+    #[must_use]
+    pub fn with_exit_action_input_parameters(
+        mut self,
+        exit_action_input_parameters: impl IntoIterator<Item = FlowStageStepExitActionInputParameter>,
+    ) -> Self {
+        self.exit_action_input_parameters
+            .extend(exit_action_input_parameters);
+        self
+    }
+    /// Sets `exitActionName`.
+    #[must_use]
+    pub fn with_exit_action_name(mut self, exit_action_name: impl Into<String>) -> Self {
+        self.exit_action_name = Some(exit_action_name.into());
+        self
+    }
+    /// Adds to `exitActionOutputParameters`.
+    #[must_use]
+    pub fn with_exit_action_output_parameters(
+        mut self,
+        exit_action_output_parameters: impl IntoIterator<Item = FlowStageStepExitActionOutputParameter>,
+    ) -> Self {
+        self.exit_action_output_parameters
+            .extend(exit_action_output_parameters);
+        self
+    }
+    /// Sets `exitActionType`.
+    #[must_use]
+    pub fn with_exit_action_type(
+        mut self,
+        exit_action_type: crate::common::InvocableActionType,
+    ) -> Self {
+        self.exit_action_type = Some(exit_action_type);
+        self
+    }
+    /// Sets `exitConditionLogic`.
+    #[must_use]
+    pub fn with_exit_condition_logic(mut self, exit_condition_logic: impl Into<String>) -> Self {
+        self.exit_condition_logic = Some(exit_condition_logic.into());
+        self
+    }
+    /// Adds to `exitConditions`.
+    #[must_use]
+    pub fn with_exit_conditions(
+        mut self,
+        exit_conditions: impl IntoIterator<Item = FlowCondition>,
+    ) -> Self {
+        self.exit_conditions.extend(exit_conditions);
+        self
+    }
+    /// Sets `faultConnector`.
+    #[must_use]
+    pub fn with_fault_connector(mut self, fault_connector: FlowConnector) -> Self {
+        self.fault_connector = Some(fault_connector);
+        self
+    }
+    /// Adds to `stageSteps`.
+    #[must_use]
+    pub fn with_stage_steps(
+        mut self,
+        stage_steps: impl IntoIterator<Item = FlowStageStep>,
+    ) -> Self {
+        self.stage_steps.extend(stage_steps);
+        self
+    }
 }
 /// The descriptor of [`FlowOrchestratedStage`].
 pub(crate) static FLOW_ORCHESTRATED_STAGE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -8772,6 +12562,39 @@ pub struct FlowOutputFieldAssignment {
     #[serde(rename = "field", default)]
     pub field: String,
 }
+#[cfg(feature = "builders")]
+impl FlowOutputFieldAssignment {
+    /// Returns a `FlowOutputFieldAssignment` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(assign_to_reference: impl Into<String>, field: impl Into<String>) -> Self {
+        Self {
+            process_metadata_values: Vec::new(),
+            assign_to_reference: assign_to_reference.into(),
+            field: field.into(),
+        }
+    }
+    /// Adds to `processMetadataValues`.
+    #[must_use]
+    pub fn with_process_metadata_values(
+        mut self,
+        process_metadata_values: impl IntoIterator<Item = FlowMetadataValue>,
+    ) -> Self {
+        self.process_metadata_values.extend(process_metadata_values);
+        self
+    }
+    /// Sets `assignToReference`.
+    #[must_use]
+    pub fn with_assign_to_reference(mut self, assign_to_reference: impl Into<String>) -> Self {
+        self.assign_to_reference = assign_to_reference.into();
+        self
+    }
+    /// Sets `field`.
+    #[must_use]
+    pub fn with_field(mut self, field: impl Into<String>) -> Self {
+        self.field = field.into();
+        self
+    }
+}
 /// The descriptor of [`FlowOutputFieldAssignment`].
 pub(crate) static FLOW_OUTPUT_FIELD_ASSIGNMENT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -8942,6 +12765,207 @@ pub struct FlowRecordCreate {
         skip_serializing_if = "Option::is_none"
     )]
     pub upsert_standard_id_field: Option<String>,
+}
+#[cfg(feature = "builders")]
+impl FlowRecordCreate {
+    /// Returns a `FlowRecordCreate` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(location_x: i32, location_y: i32) -> Self {
+        Self {
+            process_metadata_values: Vec::new(),
+            description: None,
+            name: None,
+            element_subtype: None,
+            group: None,
+            label: None,
+            location_x,
+            location_y,
+            assign_record_id_to_reference: None,
+            connector: None,
+            does_upsert: None,
+            does_upsert_all_or_none: None,
+            fault_connector: None,
+            filter_logic: None,
+            filters: Vec::new(),
+            input_assignments: Vec::new(),
+            input_reference: None,
+            object: None,
+            operation_mult_matching_records: None,
+            operation_one_matching_record: None,
+            operation_zero_matching_records: None,
+            store_output_automatically: None,
+            upsert_external_id_field: None,
+            upsert_standard_id_field: None,
+        }
+    }
+    /// Adds to `processMetadataValues`.
+    #[must_use]
+    pub fn with_process_metadata_values(
+        mut self,
+        process_metadata_values: impl IntoIterator<Item = FlowMetadataValue>,
+    ) -> Self {
+        self.process_metadata_values.extend(process_metadata_values);
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = Some(name.into());
+        self
+    }
+    /// Sets `elementSubtype`.
+    #[must_use]
+    pub fn with_element_subtype(mut self, element_subtype: FlowElementSubtype) -> Self {
+        self.element_subtype = Some(element_subtype);
+        self
+    }
+    /// Sets `group`.
+    #[must_use]
+    pub fn with_group(mut self, group: impl Into<String>) -> Self {
+        self.group = Some(group.into());
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = Some(label.into());
+        self
+    }
+    /// Sets `locationX`.
+    #[must_use]
+    pub fn with_location_x(mut self, location_x: i32) -> Self {
+        self.location_x = location_x;
+        self
+    }
+    /// Sets `locationY`.
+    #[must_use]
+    pub fn with_location_y(mut self, location_y: i32) -> Self {
+        self.location_y = location_y;
+        self
+    }
+    /// Sets `assignRecordIdToReference`.
+    #[must_use]
+    pub fn with_assign_record_id_to_reference(
+        mut self,
+        assign_record_id_to_reference: impl Into<String>,
+    ) -> Self {
+        self.assign_record_id_to_reference = Some(assign_record_id_to_reference.into());
+        self
+    }
+    /// Sets `connector`.
+    #[must_use]
+    pub fn with_connector(mut self, connector: FlowConnector) -> Self {
+        self.connector = Some(connector);
+        self
+    }
+    /// Sets `doesUpsert`.
+    #[must_use]
+    pub fn with_does_upsert(mut self, does_upsert: bool) -> Self {
+        self.does_upsert = Some(does_upsert);
+        self
+    }
+    /// Sets `doesUpsertAllOrNone`.
+    #[must_use]
+    pub fn with_does_upsert_all_or_none(mut self, does_upsert_all_or_none: bool) -> Self {
+        self.does_upsert_all_or_none = Some(does_upsert_all_or_none);
+        self
+    }
+    /// Sets `faultConnector`.
+    #[must_use]
+    pub fn with_fault_connector(mut self, fault_connector: FlowConnector) -> Self {
+        self.fault_connector = Some(fault_connector);
+        self
+    }
+    /// Sets `filterLogic`.
+    #[must_use]
+    pub fn with_filter_logic(mut self, filter_logic: impl Into<String>) -> Self {
+        self.filter_logic = Some(filter_logic.into());
+        self
+    }
+    /// Adds to `filters`.
+    #[must_use]
+    pub fn with_filters(mut self, filters: impl IntoIterator<Item = FlowRecordFilter>) -> Self {
+        self.filters.extend(filters);
+        self
+    }
+    /// Adds to `inputAssignments`.
+    #[must_use]
+    pub fn with_input_assignments(
+        mut self,
+        input_assignments: impl IntoIterator<Item = FlowInputFieldAssignment>,
+    ) -> Self {
+        self.input_assignments.extend(input_assignments);
+        self
+    }
+    /// Sets `inputReference`.
+    #[must_use]
+    pub fn with_input_reference(mut self, input_reference: impl Into<String>) -> Self {
+        self.input_reference = Some(input_reference.into());
+        self
+    }
+    /// Sets `object`.
+    #[must_use]
+    pub fn with_object(mut self, object: crate::text::ObjectName) -> Self {
+        self.object = Some(object);
+        self
+    }
+    /// Sets `operationMultMatchingRecords`.
+    #[must_use]
+    pub fn with_operation_mult_matching_records(
+        mut self,
+        operation_mult_matching_records: impl Into<String>,
+    ) -> Self {
+        self.operation_mult_matching_records = Some(operation_mult_matching_records.into());
+        self
+    }
+    /// Sets `operationOneMatchingRecord`.
+    #[must_use]
+    pub fn with_operation_one_matching_record(
+        mut self,
+        operation_one_matching_record: impl Into<String>,
+    ) -> Self {
+        self.operation_one_matching_record = Some(operation_one_matching_record.into());
+        self
+    }
+    /// Sets `operationZeroMatchingRecords`.
+    #[must_use]
+    pub fn with_operation_zero_matching_records(
+        mut self,
+        operation_zero_matching_records: impl Into<String>,
+    ) -> Self {
+        self.operation_zero_matching_records = Some(operation_zero_matching_records.into());
+        self
+    }
+    /// Sets `storeOutputAutomatically`.
+    #[must_use]
+    pub fn with_store_output_automatically(mut self, store_output_automatically: bool) -> Self {
+        self.store_output_automatically = Some(store_output_automatically);
+        self
+    }
+    /// Sets `upsertExternalIdField`.
+    #[must_use]
+    pub fn with_upsert_external_id_field(
+        mut self,
+        upsert_external_id_field: impl Into<String>,
+    ) -> Self {
+        self.upsert_external_id_field = Some(upsert_external_id_field.into());
+        self
+    }
+    /// Sets `upsertStandardIdField`.
+    #[must_use]
+    pub fn with_upsert_standard_id_field(
+        mut self,
+        upsert_standard_id_field: impl Into<String>,
+    ) -> Self {
+        self.upsert_standard_id_field = Some(upsert_standard_id_field.into());
+        self
+    }
 }
 /// The descriptor of [`FlowRecordCreate`].
 pub(crate) static FLOW_RECORD_CREATE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -9279,6 +13303,116 @@ pub struct FlowRecordDelete {
     )]
     pub object: Option<crate::text::ObjectName>,
 }
+#[cfg(feature = "builders")]
+impl FlowRecordDelete {
+    /// Returns a `FlowRecordDelete` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(location_x: i32, location_y: i32) -> Self {
+        Self {
+            process_metadata_values: Vec::new(),
+            description: None,
+            name: None,
+            element_subtype: None,
+            group: None,
+            label: None,
+            location_x,
+            location_y,
+            connector: None,
+            fault_connector: None,
+            filter_logic: None,
+            filters: Vec::new(),
+            input_reference: None,
+            object: None,
+        }
+    }
+    /// Adds to `processMetadataValues`.
+    #[must_use]
+    pub fn with_process_metadata_values(
+        mut self,
+        process_metadata_values: impl IntoIterator<Item = FlowMetadataValue>,
+    ) -> Self {
+        self.process_metadata_values.extend(process_metadata_values);
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = Some(name.into());
+        self
+    }
+    /// Sets `elementSubtype`.
+    #[must_use]
+    pub fn with_element_subtype(mut self, element_subtype: FlowElementSubtype) -> Self {
+        self.element_subtype = Some(element_subtype);
+        self
+    }
+    /// Sets `group`.
+    #[must_use]
+    pub fn with_group(mut self, group: impl Into<String>) -> Self {
+        self.group = Some(group.into());
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = Some(label.into());
+        self
+    }
+    /// Sets `locationX`.
+    #[must_use]
+    pub fn with_location_x(mut self, location_x: i32) -> Self {
+        self.location_x = location_x;
+        self
+    }
+    /// Sets `locationY`.
+    #[must_use]
+    pub fn with_location_y(mut self, location_y: i32) -> Self {
+        self.location_y = location_y;
+        self
+    }
+    /// Sets `connector`.
+    #[must_use]
+    pub fn with_connector(mut self, connector: FlowConnector) -> Self {
+        self.connector = Some(connector);
+        self
+    }
+    /// Sets `faultConnector`.
+    #[must_use]
+    pub fn with_fault_connector(mut self, fault_connector: FlowConnector) -> Self {
+        self.fault_connector = Some(fault_connector);
+        self
+    }
+    /// Sets `filterLogic`.
+    #[must_use]
+    pub fn with_filter_logic(mut self, filter_logic: impl Into<String>) -> Self {
+        self.filter_logic = Some(filter_logic.into());
+        self
+    }
+    /// Adds to `filters`.
+    #[must_use]
+    pub fn with_filters(mut self, filters: impl IntoIterator<Item = FlowRecordFilter>) -> Self {
+        self.filters.extend(filters);
+        self
+    }
+    /// Sets `inputReference`.
+    #[must_use]
+    pub fn with_input_reference(mut self, input_reference: impl Into<String>) -> Self {
+        self.input_reference = Some(input_reference.into());
+        self
+    }
+    /// Sets `object`.
+    #[must_use]
+    pub fn with_object(mut self, object: crate::text::ObjectName) -> Self {
+        self.object = Some(object);
+        self
+    }
+}
 /// The descriptor of [`FlowRecordDelete`].
 pub(crate) static FLOW_RECORD_DELETE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -9463,6 +13597,41 @@ pub struct FlowRecordFilter {
     pub operator: Option<FlowRecordFilterOperator>,
     #[serde(rename = "value", default, skip_serializing_if = "Option::is_none")]
     pub value: Option<FlowElementReferenceOrValue>,
+}
+#[cfg(feature = "builders")]
+impl FlowRecordFilter {
+    /// Returns a `FlowRecordFilter` with every field absent or empty.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Adds to `processMetadataValues`.
+    #[must_use]
+    pub fn with_process_metadata_values(
+        mut self,
+        process_metadata_values: impl IntoIterator<Item = FlowMetadataValue>,
+    ) -> Self {
+        self.process_metadata_values.extend(process_metadata_values);
+        self
+    }
+    /// Sets `field`.
+    #[must_use]
+    pub fn with_field(mut self, field: impl Into<String>) -> Self {
+        self.field = Some(field.into());
+        self
+    }
+    /// Sets `operator`.
+    #[must_use]
+    pub fn with_operator(mut self, operator: FlowRecordFilterOperator) -> Self {
+        self.operator = Some(operator);
+        self
+    }
+    /// Sets `value`.
+    #[must_use]
+    pub fn with_value(mut self, value: FlowElementReferenceOrValue) -> Self {
+        self.value = Some(value);
+        self
+    }
 }
 /// The descriptor of [`FlowRecordFilter`].
 pub(crate) static FLOW_RECORD_FILTER_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -9736,6 +13905,194 @@ pub struct FlowRecordLookup {
         skip_serializing_if = "Option::is_none"
     )]
     pub store_output_automatically: Option<bool>,
+}
+#[cfg(feature = "builders")]
+impl FlowRecordLookup {
+    /// Returns a `FlowRecordLookup` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(location_x: i32, location_y: i32) -> Self {
+        Self {
+            process_metadata_values: Vec::new(),
+            description: None,
+            name: None,
+            element_subtype: None,
+            group: None,
+            label: None,
+            location_x,
+            location_y,
+            assign_null_values_if_no_records_found: None,
+            connector: None,
+            fault_connector: None,
+            filter_logic: None,
+            filters: Vec::new(),
+            get_first_record_only: None,
+            limit: None,
+            object: None,
+            output_assignments: Vec::new(),
+            output_reference: None,
+            queried_fields: Vec::new(),
+            related_records: None,
+            sort_field: None,
+            sort_order: None,
+            store_output_automatically: None,
+        }
+    }
+    /// Adds to `processMetadataValues`.
+    #[must_use]
+    pub fn with_process_metadata_values(
+        mut self,
+        process_metadata_values: impl IntoIterator<Item = FlowMetadataValue>,
+    ) -> Self {
+        self.process_metadata_values.extend(process_metadata_values);
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = Some(name.into());
+        self
+    }
+    /// Sets `elementSubtype`.
+    #[must_use]
+    pub fn with_element_subtype(mut self, element_subtype: FlowElementSubtype) -> Self {
+        self.element_subtype = Some(element_subtype);
+        self
+    }
+    /// Sets `group`.
+    #[must_use]
+    pub fn with_group(mut self, group: impl Into<String>) -> Self {
+        self.group = Some(group.into());
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = Some(label.into());
+        self
+    }
+    /// Sets `locationX`.
+    #[must_use]
+    pub fn with_location_x(mut self, location_x: i32) -> Self {
+        self.location_x = location_x;
+        self
+    }
+    /// Sets `locationY`.
+    #[must_use]
+    pub fn with_location_y(mut self, location_y: i32) -> Self {
+        self.location_y = location_y;
+        self
+    }
+    /// Sets `assignNullValuesIfNoRecordsFound`.
+    #[must_use]
+    pub fn with_assign_null_values_if_no_records_found(
+        mut self,
+        assign_null_values_if_no_records_found: bool,
+    ) -> Self {
+        self.assign_null_values_if_no_records_found = Some(assign_null_values_if_no_records_found);
+        self
+    }
+    /// Sets `connector`.
+    #[must_use]
+    pub fn with_connector(mut self, connector: FlowConnector) -> Self {
+        self.connector = Some(connector);
+        self
+    }
+    /// Sets `faultConnector`.
+    #[must_use]
+    pub fn with_fault_connector(mut self, fault_connector: FlowConnector) -> Self {
+        self.fault_connector = Some(fault_connector);
+        self
+    }
+    /// Sets `filterLogic`.
+    #[must_use]
+    pub fn with_filter_logic(mut self, filter_logic: impl Into<String>) -> Self {
+        self.filter_logic = Some(filter_logic.into());
+        self
+    }
+    /// Adds to `filters`.
+    #[must_use]
+    pub fn with_filters(mut self, filters: impl IntoIterator<Item = FlowRecordFilter>) -> Self {
+        self.filters.extend(filters);
+        self
+    }
+    /// Sets `getFirstRecordOnly`.
+    #[must_use]
+    pub fn with_get_first_record_only(mut self, get_first_record_only: bool) -> Self {
+        self.get_first_record_only = Some(get_first_record_only);
+        self
+    }
+    /// Sets `limit`.
+    #[must_use]
+    pub fn with_limit(mut self, limit: FlowElementReferenceOrValue) -> Self {
+        self.limit = Some(limit);
+        self
+    }
+    /// Sets `object`.
+    #[must_use]
+    pub fn with_object(mut self, object: crate::text::ObjectName) -> Self {
+        self.object = Some(object);
+        self
+    }
+    /// Adds to `outputAssignments`.
+    #[must_use]
+    pub fn with_output_assignments(
+        mut self,
+        output_assignments: impl IntoIterator<Item = FlowOutputFieldAssignment>,
+    ) -> Self {
+        self.output_assignments.extend(output_assignments);
+        self
+    }
+    /// Sets `outputReference`.
+    #[must_use]
+    pub fn with_output_reference(mut self, output_reference: impl Into<String>) -> Self {
+        self.output_reference = Some(output_reference.into());
+        self
+    }
+    /// Adds to `queriedFields`.
+    #[must_use]
+    pub fn with_queried_fields(
+        mut self,
+        queried_fields: impl IntoIterator<Item = impl Into<String>>,
+    ) -> Self {
+        self.queried_fields
+            .extend(queried_fields.into_iter().map(Into::into));
+        self
+    }
+    /// Adds to `relatedRecords`.
+    #[must_use]
+    pub fn with_related_records(
+        mut self,
+        related_records: impl IntoIterator<Item = FlowRelatedRecordLookup>,
+    ) -> Self {
+        self.related_records
+            .get_or_insert_with(Vec::new)
+            .extend(related_records);
+        self
+    }
+    /// Sets `sortField`.
+    #[must_use]
+    pub fn with_sort_field(mut self, sort_field: impl Into<String>) -> Self {
+        self.sort_field = Some(sort_field.into());
+        self
+    }
+    /// Sets `sortOrder`.
+    #[must_use]
+    pub fn with_sort_order(mut self, sort_order: crate::common::SortOrder) -> Self {
+        self.sort_order = Some(sort_order);
+        self
+    }
+    /// Sets `storeOutputAutomatically`.
+    #[must_use]
+    pub fn with_store_output_automatically(mut self, store_output_automatically: bool) -> Self {
+        self.store_output_automatically = Some(store_output_automatically);
+        self
+    }
 }
 /// The descriptor of [`FlowRecordLookup`].
 pub(crate) static FLOW_RECORD_LOOKUP_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -10035,6 +14392,81 @@ pub struct FlowRecordRollback {
     #[serde(rename = "connector", default, skip_serializing_if = "Option::is_none")]
     pub connector: Option<FlowConnector>,
 }
+#[cfg(feature = "builders")]
+impl FlowRecordRollback {
+    /// Returns a `FlowRecordRollback` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(location_x: i32, location_y: i32) -> Self {
+        Self {
+            process_metadata_values: Vec::new(),
+            description: None,
+            name: None,
+            element_subtype: None,
+            group: None,
+            label: None,
+            location_x,
+            location_y,
+            connector: None,
+        }
+    }
+    /// Adds to `processMetadataValues`.
+    #[must_use]
+    pub fn with_process_metadata_values(
+        mut self,
+        process_metadata_values: impl IntoIterator<Item = FlowMetadataValue>,
+    ) -> Self {
+        self.process_metadata_values.extend(process_metadata_values);
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = Some(name.into());
+        self
+    }
+    /// Sets `elementSubtype`.
+    #[must_use]
+    pub fn with_element_subtype(mut self, element_subtype: FlowElementSubtype) -> Self {
+        self.element_subtype = Some(element_subtype);
+        self
+    }
+    /// Sets `group`.
+    #[must_use]
+    pub fn with_group(mut self, group: impl Into<String>) -> Self {
+        self.group = Some(group.into());
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = Some(label.into());
+        self
+    }
+    /// Sets `locationX`.
+    #[must_use]
+    pub fn with_location_x(mut self, location_x: i32) -> Self {
+        self.location_x = location_x;
+        self
+    }
+    /// Sets `locationY`.
+    #[must_use]
+    pub fn with_location_y(mut self, location_y: i32) -> Self {
+        self.location_y = location_y;
+        self
+    }
+    /// Sets `connector`.
+    #[must_use]
+    pub fn with_connector(mut self, connector: FlowConnector) -> Self {
+        self.connector = Some(connector);
+        self
+    }
+}
 /// The descriptor of [`FlowRecordRollback`].
 pub(crate) static FLOW_RECORD_ROLLBACK_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -10207,6 +14639,126 @@ pub struct FlowRecordUpdate {
         skip_serializing_if = "Option::is_none"
     )]
     pub object: Option<crate::text::ObjectName>,
+}
+#[cfg(feature = "builders")]
+impl FlowRecordUpdate {
+    /// Returns a `FlowRecordUpdate` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(location_x: i32, location_y: i32) -> Self {
+        Self {
+            process_metadata_values: Vec::new(),
+            description: None,
+            name: None,
+            element_subtype: None,
+            group: None,
+            label: None,
+            location_x,
+            location_y,
+            connector: None,
+            fault_connector: None,
+            filter_logic: None,
+            filters: Vec::new(),
+            input_assignments: Vec::new(),
+            input_reference: None,
+            object: None,
+        }
+    }
+    /// Adds to `processMetadataValues`.
+    #[must_use]
+    pub fn with_process_metadata_values(
+        mut self,
+        process_metadata_values: impl IntoIterator<Item = FlowMetadataValue>,
+    ) -> Self {
+        self.process_metadata_values.extend(process_metadata_values);
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = Some(name.into());
+        self
+    }
+    /// Sets `elementSubtype`.
+    #[must_use]
+    pub fn with_element_subtype(mut self, element_subtype: FlowElementSubtype) -> Self {
+        self.element_subtype = Some(element_subtype);
+        self
+    }
+    /// Sets `group`.
+    #[must_use]
+    pub fn with_group(mut self, group: impl Into<String>) -> Self {
+        self.group = Some(group.into());
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = Some(label.into());
+        self
+    }
+    /// Sets `locationX`.
+    #[must_use]
+    pub fn with_location_x(mut self, location_x: i32) -> Self {
+        self.location_x = location_x;
+        self
+    }
+    /// Sets `locationY`.
+    #[must_use]
+    pub fn with_location_y(mut self, location_y: i32) -> Self {
+        self.location_y = location_y;
+        self
+    }
+    /// Sets `connector`.
+    #[must_use]
+    pub fn with_connector(mut self, connector: FlowConnector) -> Self {
+        self.connector = Some(connector);
+        self
+    }
+    /// Sets `faultConnector`.
+    #[must_use]
+    pub fn with_fault_connector(mut self, fault_connector: FlowConnector) -> Self {
+        self.fault_connector = Some(fault_connector);
+        self
+    }
+    /// Sets `filterLogic`.
+    #[must_use]
+    pub fn with_filter_logic(mut self, filter_logic: impl Into<String>) -> Self {
+        self.filter_logic = Some(filter_logic.into());
+        self
+    }
+    /// Adds to `filters`.
+    #[must_use]
+    pub fn with_filters(mut self, filters: impl IntoIterator<Item = FlowRecordFilter>) -> Self {
+        self.filters.extend(filters);
+        self
+    }
+    /// Adds to `inputAssignments`.
+    #[must_use]
+    pub fn with_input_assignments(
+        mut self,
+        input_assignments: impl IntoIterator<Item = FlowInputFieldAssignment>,
+    ) -> Self {
+        self.input_assignments.extend(input_assignments);
+        self
+    }
+    /// Sets `inputReference`.
+    #[must_use]
+    pub fn with_input_reference(mut self, input_reference: impl Into<String>) -> Self {
+        self.input_reference = Some(input_reference.into());
+        self
+    }
+    /// Sets `object`.
+    #[must_use]
+    pub fn with_object(mut self, object: crate::text::ObjectName) -> Self {
+        self.object = Some(object);
+        self
+    }
 }
 /// The descriptor of [`FlowRecordUpdate`].
 pub(crate) static FLOW_RECORD_UPDATE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -10566,6 +15118,93 @@ pub struct FlowRelatedRecordLookup {
     )]
     pub sort_order: Option<crate::common::SortOrder>,
 }
+#[cfg(feature = "builders")]
+impl FlowRelatedRecordLookup {
+    /// Returns a `FlowRelatedRecordLookup` with every field absent or empty.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Adds to `processMetadataValues`.
+    #[must_use]
+    pub fn with_process_metadata_values(
+        mut self,
+        process_metadata_values: impl IntoIterator<Item = FlowMetadataValue>,
+    ) -> Self {
+        self.process_metadata_values.extend(process_metadata_values);
+        self
+    }
+    /// Sets `filterLogic`.
+    #[must_use]
+    pub fn with_filter_logic(mut self, filter_logic: impl Into<String>) -> Self {
+        self.filter_logic = Some(filter_logic.into());
+        self
+    }
+    /// Adds to `filters`.
+    #[must_use]
+    pub fn with_filters(mut self, filters: impl IntoIterator<Item = FlowRecordFilter>) -> Self {
+        self.filters.get_or_insert_with(Vec::new).extend(filters);
+        self
+    }
+    /// Sets `getFirstRecordOnly`.
+    #[must_use]
+    pub fn with_get_first_record_only(mut self, get_first_record_only: bool) -> Self {
+        self.get_first_record_only = Some(get_first_record_only);
+        self
+    }
+    /// Sets `limit`.
+    #[must_use]
+    pub fn with_limit(mut self, limit: FlowElementReferenceOrValue) -> Self {
+        self.limit = Some(limit);
+        self
+    }
+    /// Adds to `queriedFields`.
+    #[must_use]
+    pub fn with_queried_fields(
+        mut self,
+        queried_fields: impl IntoIterator<Item = impl Into<String>>,
+    ) -> Self {
+        self.queried_fields
+            .get_or_insert_with(Vec::new)
+            .extend(queried_fields.into_iter().map(Into::into));
+        self
+    }
+    /// Sets `relatedObject`.
+    #[must_use]
+    pub fn with_related_object(mut self, related_object: impl Into<String>) -> Self {
+        self.related_object = Some(related_object.into());
+        self
+    }
+    /// Adds to `relatedRecords`.
+    #[must_use]
+    pub fn with_related_records(
+        mut self,
+        related_records: impl IntoIterator<Item = FlowRelatedRecordLookup>,
+    ) -> Self {
+        self.related_records
+            .get_or_insert_with(Vec::new)
+            .extend(related_records);
+        self
+    }
+    /// Sets `relationshipField`.
+    #[must_use]
+    pub fn with_relationship_field(mut self, relationship_field: impl Into<String>) -> Self {
+        self.relationship_field = Some(relationship_field.into());
+        self
+    }
+    /// Sets `sortField`.
+    #[must_use]
+    pub fn with_sort_field(mut self, sort_field: impl Into<String>) -> Self {
+        self.sort_field = Some(sort_field.into());
+        self
+    }
+    /// Sets `sortOrder`.
+    #[must_use]
+    pub fn with_sort_order(mut self, sort_order: crate::common::SortOrder) -> Self {
+        self.sort_order = Some(sort_order);
+        self
+    }
+}
 /// The descriptor of [`FlowRelatedRecordLookup`].
 pub(crate) static FLOW_RELATED_RECORD_LOOKUP_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -10745,6 +15384,92 @@ pub struct FlowRule {
     pub is_grouped_conditions: Option<bool>,
     #[serde(rename = "label", default)]
     pub label: String,
+}
+#[cfg(feature = "builders")]
+impl FlowRule {
+    /// Returns a `FlowRule` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(condition_logic: impl Into<String>, label: impl Into<String>) -> Self {
+        Self {
+            process_metadata_values: Vec::new(),
+            description: None,
+            name: None,
+            attributes: Vec::new(),
+            condition_logic: condition_logic.into(),
+            conditions: Vec::new(),
+            connector: None,
+            does_require_record_changed_to_meet_criteria: None,
+            is_grouped_conditions: None,
+            label: label.into(),
+        }
+    }
+    /// Adds to `processMetadataValues`.
+    #[must_use]
+    pub fn with_process_metadata_values(
+        mut self,
+        process_metadata_values: impl IntoIterator<Item = FlowMetadataValue>,
+    ) -> Self {
+        self.process_metadata_values.extend(process_metadata_values);
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = Some(name.into());
+        self
+    }
+    /// Adds to `attributes`.
+    #[must_use]
+    pub fn with_attributes(mut self, attributes: impl IntoIterator<Item = FlowAttribute>) -> Self {
+        self.attributes.extend(attributes);
+        self
+    }
+    /// Sets `conditionLogic`.
+    #[must_use]
+    pub fn with_condition_logic(mut self, condition_logic: impl Into<String>) -> Self {
+        self.condition_logic = condition_logic.into();
+        self
+    }
+    /// Adds to `conditions`.
+    #[must_use]
+    pub fn with_conditions(mut self, conditions: impl IntoIterator<Item = FlowCondition>) -> Self {
+        self.conditions.extend(conditions);
+        self
+    }
+    /// Sets `connector`.
+    #[must_use]
+    pub fn with_connector(mut self, connector: FlowConnector) -> Self {
+        self.connector = Some(connector);
+        self
+    }
+    /// Sets `doesRequireRecordChangedToMeetCriteria`.
+    #[must_use]
+    pub fn with_does_require_record_changed_to_meet_criteria(
+        mut self,
+        does_require_record_changed_to_meet_criteria: bool,
+    ) -> Self {
+        self.does_require_record_changed_to_meet_criteria =
+            Some(does_require_record_changed_to_meet_criteria);
+        self
+    }
+    /// Sets `isGroupedConditions`.
+    #[must_use]
+    pub fn with_is_grouped_conditions(mut self, is_grouped_conditions: bool) -> Self {
+        self.is_grouped_conditions = Some(is_grouped_conditions);
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
 }
 /// The descriptor of [`FlowRule`].
 pub(crate) static FLOW_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -11046,6 +15771,62 @@ pub struct FlowSchedule {
     #[serde(rename = "startTime", default, skip_serializing_if = "Option::is_none")]
     pub start_time: Option<crate::temporal_value::TemporalValue>,
 }
+#[cfg(feature = "builders")]
+impl FlowSchedule {
+    /// Returns a `FlowSchedule` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `dayOfMonthToRun`.
+    #[must_use]
+    pub fn with_day_of_month_to_run(mut self, day_of_month_to_run: i32) -> Self {
+        self.day_of_month_to_run = Some(day_of_month_to_run);
+        self
+    }
+    /// Sets `daysOfWeekToRun`.
+    #[must_use]
+    pub fn with_days_of_week_to_run(mut self, days_of_week_to_run: impl Into<String>) -> Self {
+        self.days_of_week_to_run = Some(days_of_week_to_run.into());
+        self
+    }
+    /// Sets `endDate`.
+    #[must_use]
+    pub fn with_end_date(mut self, end_date: crate::temporal_value::TemporalValue) -> Self {
+        self.end_date = Some(end_date);
+        self
+    }
+    /// Sets `endTime`.
+    #[must_use]
+    pub fn with_end_time(mut self, end_time: crate::temporal_value::TemporalValue) -> Self {
+        self.end_time = Some(end_time);
+        self
+    }
+    /// Sets `frequency`.
+    #[must_use]
+    pub fn with_frequency(mut self, frequency: FlowStartFrequency) -> Self {
+        self.frequency = Some(frequency);
+        self
+    }
+    /// Sets `frequencyNumber`.
+    #[must_use]
+    pub fn with_frequency_number(mut self, frequency_number: i32) -> Self {
+        self.frequency_number = Some(frequency_number);
+        self
+    }
+    /// Sets `startDate`.
+    #[must_use]
+    pub fn with_start_date(mut self, start_date: crate::temporal_value::TemporalValue) -> Self {
+        self.start_date = Some(start_date);
+        self
+    }
+    /// Sets `startTime`.
+    #[must_use]
+    pub fn with_start_time(mut self, start_time: crate::temporal_value::TemporalValue) -> Self {
+        self.start_time = Some(start_time);
+        self
+    }
+}
 /// The descriptor of [`FlowSchedule`].
 pub(crate) static FLOW_SCHEDULE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -11206,6 +15987,83 @@ pub struct FlowScheduledPath {
         skip_serializing_if = "Option::is_none"
     )]
     pub time_source: Option<FlowScheduledPathTimeSource>,
+}
+#[cfg(feature = "builders")]
+impl FlowScheduledPath {
+    /// Returns a `FlowScheduledPath` with every field absent or empty.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Adds to `processMetadataValues`.
+    #[must_use]
+    pub fn with_process_metadata_values(
+        mut self,
+        process_metadata_values: impl IntoIterator<Item = FlowMetadataValue>,
+    ) -> Self {
+        self.process_metadata_values.extend(process_metadata_values);
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = Some(name.into());
+        self
+    }
+    /// Sets `connector`.
+    #[must_use]
+    pub fn with_connector(mut self, connector: FlowConnector) -> Self {
+        self.connector = Some(connector);
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = Some(label.into());
+        self
+    }
+    /// Sets `maxBatchSize`.
+    #[must_use]
+    pub fn with_max_batch_size(mut self, max_batch_size: i32) -> Self {
+        self.max_batch_size = Some(max_batch_size);
+        self
+    }
+    /// Sets `offsetNumber`.
+    #[must_use]
+    pub fn with_offset_number(mut self, offset_number: i32) -> Self {
+        self.offset_number = Some(offset_number);
+        self
+    }
+    /// Sets `offsetUnit`.
+    #[must_use]
+    pub fn with_offset_unit(mut self, offset_unit: FlowScheduledPathOffsetUnit) -> Self {
+        self.offset_unit = Some(offset_unit);
+        self
+    }
+    /// Sets `pathType`.
+    #[must_use]
+    pub fn with_path_type(mut self, path_type: FlowScheduledPathType) -> Self {
+        self.path_type = Some(path_type);
+        self
+    }
+    /// Sets `recordField`.
+    #[must_use]
+    pub fn with_record_field(mut self, record_field: impl Into<String>) -> Self {
+        self.record_field = Some(record_field.into());
+        self
+    }
+    /// Sets `timeSource`.
+    #[must_use]
+    pub fn with_time_source(mut self, time_source: FlowScheduledPathTimeSource) -> Self {
+        self.time_source = Some(time_source);
+        self
+    }
 }
 /// The descriptor of [`FlowScheduledPath`].
 pub(crate) static FLOW_SCHEDULED_PATH_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -11660,6 +16518,213 @@ pub struct FlowScreen {
     #[serde(rename = "triggers", default)]
     pub triggers: Vec<FlowScreenTrigger>,
 }
+#[cfg(feature = "builders")]
+impl FlowScreen {
+    /// Returns a `FlowScreen` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(location_x: i32, location_y: i32) -> Self {
+        Self {
+            process_metadata_values: Vec::new(),
+            description: None,
+            name: None,
+            element_subtype: None,
+            group: None,
+            label: None,
+            location_x,
+            location_y,
+            actions: Vec::new(),
+            allow_back: None,
+            allow_finish: None,
+            allow_pause: None,
+            back_button_label: None,
+            connector: None,
+            fields: Vec::new(),
+            help_text: None,
+            is_async_loading_screen: None,
+            loading_message: None,
+            next_or_finish_button_label: None,
+            pause_button_label: None,
+            paused_text: None,
+            rules: Vec::new(),
+            show_footer: None,
+            show_header: None,
+            stage_reference: None,
+            style_settings: Vec::new(),
+            triggers: Vec::new(),
+        }
+    }
+    /// Adds to `processMetadataValues`.
+    #[must_use]
+    pub fn with_process_metadata_values(
+        mut self,
+        process_metadata_values: impl IntoIterator<Item = FlowMetadataValue>,
+    ) -> Self {
+        self.process_metadata_values.extend(process_metadata_values);
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = Some(name.into());
+        self
+    }
+    /// Sets `elementSubtype`.
+    #[must_use]
+    pub fn with_element_subtype(mut self, element_subtype: FlowElementSubtype) -> Self {
+        self.element_subtype = Some(element_subtype);
+        self
+    }
+    /// Sets `group`.
+    #[must_use]
+    pub fn with_group(mut self, group: impl Into<String>) -> Self {
+        self.group = Some(group.into());
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = Some(label.into());
+        self
+    }
+    /// Sets `locationX`.
+    #[must_use]
+    pub fn with_location_x(mut self, location_x: i32) -> Self {
+        self.location_x = location_x;
+        self
+    }
+    /// Sets `locationY`.
+    #[must_use]
+    pub fn with_location_y(mut self, location_y: i32) -> Self {
+        self.location_y = location_y;
+        self
+    }
+    /// Adds to `actions`.
+    #[must_use]
+    pub fn with_actions(mut self, actions: impl IntoIterator<Item = FlowScreenAction>) -> Self {
+        self.actions.extend(actions);
+        self
+    }
+    /// Sets `allowBack`.
+    #[must_use]
+    pub fn with_allow_back(mut self, allow_back: bool) -> Self {
+        self.allow_back = Some(allow_back);
+        self
+    }
+    /// Sets `allowFinish`.
+    #[must_use]
+    pub fn with_allow_finish(mut self, allow_finish: bool) -> Self {
+        self.allow_finish = Some(allow_finish);
+        self
+    }
+    /// Sets `allowPause`.
+    #[must_use]
+    pub fn with_allow_pause(mut self, allow_pause: bool) -> Self {
+        self.allow_pause = Some(allow_pause);
+        self
+    }
+    /// Sets `backButtonLabel`.
+    #[must_use]
+    pub fn with_back_button_label(mut self, back_button_label: impl Into<String>) -> Self {
+        self.back_button_label = Some(back_button_label.into());
+        self
+    }
+    /// Sets `connector`.
+    #[must_use]
+    pub fn with_connector(mut self, connector: FlowConnector) -> Self {
+        self.connector = Some(connector);
+        self
+    }
+    /// Adds to `fields`.
+    #[must_use]
+    pub fn with_fields(mut self, fields: impl IntoIterator<Item = FlowScreenField>) -> Self {
+        self.fields.extend(fields);
+        self
+    }
+    /// Sets `helpText`.
+    #[must_use]
+    pub fn with_help_text(mut self, help_text: impl Into<String>) -> Self {
+        self.help_text = Some(help_text.into());
+        self
+    }
+    /// Sets `isAsyncLoadingScreen`.
+    #[must_use]
+    pub fn with_is_async_loading_screen(mut self, is_async_loading_screen: bool) -> Self {
+        self.is_async_loading_screen = Some(is_async_loading_screen);
+        self
+    }
+    /// Sets `loadingMessage`.
+    #[must_use]
+    pub fn with_loading_message(mut self, loading_message: impl Into<String>) -> Self {
+        self.loading_message = Some(loading_message.into());
+        self
+    }
+    /// Sets `nextOrFinishButtonLabel`.
+    #[must_use]
+    pub fn with_next_or_finish_button_label(
+        mut self,
+        next_or_finish_button_label: impl Into<String>,
+    ) -> Self {
+        self.next_or_finish_button_label = Some(next_or_finish_button_label.into());
+        self
+    }
+    /// Sets `pauseButtonLabel`.
+    #[must_use]
+    pub fn with_pause_button_label(mut self, pause_button_label: impl Into<String>) -> Self {
+        self.pause_button_label = Some(pause_button_label.into());
+        self
+    }
+    /// Sets `pausedText`.
+    #[must_use]
+    pub fn with_paused_text(mut self, paused_text: impl Into<String>) -> Self {
+        self.paused_text = Some(paused_text.into());
+        self
+    }
+    /// Adds to `rules`.
+    #[must_use]
+    pub fn with_rules(mut self, rules: impl IntoIterator<Item = FlowScreenRule>) -> Self {
+        self.rules.extend(rules);
+        self
+    }
+    /// Sets `showFooter`.
+    #[must_use]
+    pub fn with_show_footer(mut self, show_footer: bool) -> Self {
+        self.show_footer = Some(show_footer);
+        self
+    }
+    /// Sets `showHeader`.
+    #[must_use]
+    pub fn with_show_header(mut self, show_header: bool) -> Self {
+        self.show_header = Some(show_header);
+        self
+    }
+    /// Sets `stageReference`.
+    #[must_use]
+    pub fn with_stage_reference(mut self, stage_reference: FlowElementReferenceOrValue) -> Self {
+        self.stage_reference = Some(stage_reference);
+        self
+    }
+    /// Adds to `styleSettings`.
+    #[must_use]
+    pub fn with_style_settings(
+        mut self,
+        style_settings: impl IntoIterator<Item = FlowScreenStyleSetting>,
+    ) -> Self {
+        self.style_settings.extend(style_settings);
+        self
+    }
+    /// Adds to `triggers`.
+    #[must_use]
+    pub fn with_triggers(mut self, triggers: impl IntoIterator<Item = FlowScreenTrigger>) -> Self {
+        self.triggers.extend(triggers);
+        self
+    }
+}
 /// The descriptor of [`FlowScreen`].
 pub(crate) static FLOW_SCREEN_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -12014,6 +17079,84 @@ pub struct FlowScreenAction {
     )]
     pub version_string: Option<String>,
 }
+#[cfg(feature = "builders")]
+impl FlowScreenAction {
+    /// Returns a `FlowScreenAction` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(label: impl Into<String>) -> Self {
+        Self {
+            process_metadata_values: Vec::new(),
+            description: None,
+            name: None,
+            action_name: None,
+            action_type: None,
+            input_parameters: Vec::new(),
+            label: label.into(),
+            name_segment: None,
+            version_string: None,
+        }
+    }
+    /// Adds to `processMetadataValues`.
+    #[must_use]
+    pub fn with_process_metadata_values(
+        mut self,
+        process_metadata_values: impl IntoIterator<Item = FlowMetadataValue>,
+    ) -> Self {
+        self.process_metadata_values.extend(process_metadata_values);
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = Some(name.into());
+        self
+    }
+    /// Sets `actionName`.
+    #[must_use]
+    pub fn with_action_name(mut self, action_name: impl Into<String>) -> Self {
+        self.action_name = Some(action_name.into());
+        self
+    }
+    /// Sets `actionType`.
+    #[must_use]
+    pub fn with_action_type(mut self, action_type: crate::common::InvocableActionType) -> Self {
+        self.action_type = Some(action_type);
+        self
+    }
+    /// Adds to `inputParameters`.
+    #[must_use]
+    pub fn with_input_parameters(
+        mut self,
+        input_parameters: impl IntoIterator<Item = FlowScreenActionInputParameter>,
+    ) -> Self {
+        self.input_parameters.extend(input_parameters);
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Sets `nameSegment`.
+    #[must_use]
+    pub fn with_name_segment(mut self, name_segment: impl Into<String>) -> Self {
+        self.name_segment = Some(name_segment.into());
+        self
+    }
+    /// Sets `versionString`.
+    #[must_use]
+    pub fn with_version_string(mut self, version_string: impl Into<String>) -> Self {
+        self.version_string = Some(version_string.into());
+        self
+    }
+}
 /// The descriptor of [`FlowScreenAction`].
 pub(crate) static FLOW_SCREEN_ACTION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -12140,6 +17283,39 @@ pub struct FlowScreenActionInputParameter {
     pub name: String,
     #[serde(rename = "value", default, skip_serializing_if = "Option::is_none")]
     pub value: Option<FlowElementReferenceOrValue>,
+}
+#[cfg(feature = "builders")]
+impl FlowScreenActionInputParameter {
+    /// Returns a `FlowScreenActionInputParameter` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(name: impl Into<String>) -> Self {
+        Self {
+            process_metadata_values: Vec::new(),
+            name: name.into(),
+            value: None,
+        }
+    }
+    /// Adds to `processMetadataValues`.
+    #[must_use]
+    pub fn with_process_metadata_values(
+        mut self,
+        process_metadata_values: impl IntoIterator<Item = FlowMetadataValue>,
+    ) -> Self {
+        self.process_metadata_values.extend(process_metadata_values);
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+    /// Sets `value`.
+    #[must_use]
+    pub fn with_value(mut self, value: FlowElementReferenceOrValue) -> Self {
+        self.value = Some(value);
+        self
+    }
 }
 /// The descriptor of [`FlowScreenActionInputParameter`].
 pub(crate) static FLOW_SCREEN_ACTION_INPUT_PARAMETER_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -12341,6 +17517,262 @@ pub struct FlowScreenField {
         skip_serializing_if = "Option::is_none"
     )]
     pub visibility_rule: Option<FlowVisibilityRule>,
+}
+#[cfg(feature = "builders")]
+impl FlowScreenField {
+    /// Returns a `FlowScreenField` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(field_type: FlowScreenFieldType) -> Self {
+        Self {
+            process_metadata_values: Vec::new(),
+            description: None,
+            name: None,
+            attributes: Vec::new(),
+            choice_references: Vec::new(),
+            data_type: None,
+            data_type_mappings: Vec::new(),
+            default_selected_choice_reference: None,
+            default_value: None,
+            extension_name: None,
+            field_text: None,
+            field_type,
+            fields: Vec::new(),
+            help_text: None,
+            input_parameters: Vec::new(),
+            inputs_on_next_nav_to_assoc_scrn: None,
+            is_disabled: None,
+            is_read_only: None,
+            is_required: None,
+            is_visible: None,
+            object_field_reference: None,
+            output_parameters: Vec::new(),
+            region_container_type: None,
+            scale: None,
+            source_template_api_name: None,
+            source_template_provider_type: None,
+            store_output_automatically: None,
+            style_properties: None,
+            validation_rule: None,
+            visibility_rule: None,
+        }
+    }
+    /// Adds to `processMetadataValues`.
+    #[must_use]
+    pub fn with_process_metadata_values(
+        mut self,
+        process_metadata_values: impl IntoIterator<Item = FlowMetadataValue>,
+    ) -> Self {
+        self.process_metadata_values.extend(process_metadata_values);
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = Some(name.into());
+        self
+    }
+    /// Adds to `attributes`.
+    #[must_use]
+    pub fn with_attributes(mut self, attributes: impl IntoIterator<Item = FlowAttribute>) -> Self {
+        self.attributes.extend(attributes);
+        self
+    }
+    /// Adds to `choiceReferences`.
+    #[must_use]
+    pub fn with_choice_references(
+        mut self,
+        choice_references: impl IntoIterator<Item = impl Into<String>>,
+    ) -> Self {
+        self.choice_references
+            .extend(choice_references.into_iter().map(Into::into));
+        self
+    }
+    /// Sets `dataType`.
+    #[must_use]
+    pub fn with_data_type(mut self, data_type: crate::common::FlowDataType) -> Self {
+        self.data_type = Some(data_type);
+        self
+    }
+    /// Adds to `dataTypeMappings`.
+    #[must_use]
+    pub fn with_data_type_mappings(
+        mut self,
+        data_type_mappings: impl IntoIterator<Item = FlowDataTypeMapping>,
+    ) -> Self {
+        self.data_type_mappings.extend(data_type_mappings);
+        self
+    }
+    /// Sets `defaultSelectedChoiceReference`.
+    #[must_use]
+    pub fn with_default_selected_choice_reference(
+        mut self,
+        default_selected_choice_reference: impl Into<String>,
+    ) -> Self {
+        self.default_selected_choice_reference = Some(default_selected_choice_reference.into());
+        self
+    }
+    /// Sets `defaultValue`.
+    #[must_use]
+    pub fn with_default_value(mut self, default_value: FlowElementReferenceOrValue) -> Self {
+        self.default_value = Some(default_value);
+        self
+    }
+    /// Sets `extensionName`.
+    #[must_use]
+    pub fn with_extension_name(mut self, extension_name: impl Into<String>) -> Self {
+        self.extension_name = Some(extension_name.into());
+        self
+    }
+    /// Sets `fieldText`.
+    #[must_use]
+    pub fn with_field_text(mut self, field_text: impl Into<String>) -> Self {
+        self.field_text = Some(field_text.into());
+        self
+    }
+    /// Sets `fieldType`.
+    #[must_use]
+    pub fn with_field_type(mut self, field_type: FlowScreenFieldType) -> Self {
+        self.field_type = field_type;
+        self
+    }
+    /// Adds to `fields`.
+    #[must_use]
+    pub fn with_fields(mut self, fields: impl IntoIterator<Item = FlowScreenField>) -> Self {
+        self.fields.extend(fields);
+        self
+    }
+    /// Sets `helpText`.
+    #[must_use]
+    pub fn with_help_text(mut self, help_text: impl Into<String>) -> Self {
+        self.help_text = Some(help_text.into());
+        self
+    }
+    /// Adds to `inputParameters`.
+    #[must_use]
+    pub fn with_input_parameters(
+        mut self,
+        input_parameters: impl IntoIterator<Item = FlowScreenFieldInputParameter>,
+    ) -> Self {
+        self.input_parameters.extend(input_parameters);
+        self
+    }
+    /// Sets `inputsOnNextNavToAssocScrn`.
+    #[must_use]
+    pub fn with_inputs_on_next_nav_to_assoc_scrn(
+        mut self,
+        inputs_on_next_nav_to_assoc_scrn: FlowScreenFieldInputsRevisited,
+    ) -> Self {
+        self.inputs_on_next_nav_to_assoc_scrn = Some(inputs_on_next_nav_to_assoc_scrn);
+        self
+    }
+    /// Sets `isDisabled`.
+    #[must_use]
+    pub fn with_is_disabled(mut self, is_disabled: FlowElementReferenceOrValue) -> Self {
+        self.is_disabled = Some(is_disabled);
+        self
+    }
+    /// Sets `isReadOnly`.
+    #[must_use]
+    pub fn with_is_read_only(mut self, is_read_only: FlowElementReferenceOrValue) -> Self {
+        self.is_read_only = Some(is_read_only);
+        self
+    }
+    /// Sets `isRequired`.
+    #[must_use]
+    pub fn with_is_required(mut self, is_required: bool) -> Self {
+        self.is_required = Some(is_required);
+        self
+    }
+    /// Sets `isVisible`.
+    #[must_use]
+    pub fn with_is_visible(mut self, is_visible: bool) -> Self {
+        self.is_visible = Some(is_visible);
+        self
+    }
+    /// Sets `objectFieldReference`.
+    #[must_use]
+    pub fn with_object_field_reference(
+        mut self,
+        object_field_reference: impl Into<String>,
+    ) -> Self {
+        self.object_field_reference = Some(object_field_reference.into());
+        self
+    }
+    /// Adds to `outputParameters`.
+    #[must_use]
+    pub fn with_output_parameters(
+        mut self,
+        output_parameters: impl IntoIterator<Item = FlowScreenFieldOutputParameter>,
+    ) -> Self {
+        self.output_parameters.extend(output_parameters);
+        self
+    }
+    /// Sets `regionContainerType`.
+    #[must_use]
+    pub fn with_region_container_type(
+        mut self,
+        region_container_type: FlowRegionContainerType,
+    ) -> Self {
+        self.region_container_type = Some(region_container_type);
+        self
+    }
+    /// Sets `scale`.
+    #[must_use]
+    pub fn with_scale(mut self, scale: i32) -> Self {
+        self.scale = Some(scale);
+        self
+    }
+    /// Sets `sourceTemplateApiName`.
+    #[must_use]
+    pub fn with_source_template_api_name(
+        mut self,
+        source_template_api_name: impl Into<String>,
+    ) -> Self {
+        self.source_template_api_name = Some(source_template_api_name.into());
+        self
+    }
+    /// Sets `sourceTemplateProviderType`.
+    #[must_use]
+    pub fn with_source_template_provider_type(
+        mut self,
+        source_template_provider_type: impl Into<String>,
+    ) -> Self {
+        self.source_template_provider_type = Some(source_template_provider_type.into());
+        self
+    }
+    /// Sets `storeOutputAutomatically`.
+    #[must_use]
+    pub fn with_store_output_automatically(mut self, store_output_automatically: bool) -> Self {
+        self.store_output_automatically = Some(store_output_automatically);
+        self
+    }
+    /// Sets `styleProperties`.
+    #[must_use]
+    pub fn with_style_properties(
+        mut self,
+        style_properties: FlowScreenFieldStyleProperties,
+    ) -> Self {
+        self.style_properties = Some(style_properties);
+        self
+    }
+    /// Sets `validationRule`.
+    #[must_use]
+    pub fn with_validation_rule(mut self, validation_rule: FlowInputValidationRule) -> Self {
+        self.validation_rule = Some(validation_rule);
+        self
+    }
+    /// Sets `visibilityRule`.
+    #[must_use]
+    pub fn with_visibility_rule(mut self, visibility_rule: FlowVisibilityRule) -> Self {
+        self.visibility_rule = Some(visibility_rule);
+        self
+    }
 }
 /// The descriptor of [`FlowScreenField`].
 pub(crate) static FLOW_SCREEN_FIELD_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -12698,6 +18130,39 @@ pub struct FlowScreenFieldInputParameter {
     #[serde(rename = "value", default, skip_serializing_if = "Option::is_none")]
     pub value: Option<FlowElementReferenceOrValue>,
 }
+#[cfg(feature = "builders")]
+impl FlowScreenFieldInputParameter {
+    /// Returns a `FlowScreenFieldInputParameter` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(name: impl Into<String>) -> Self {
+        Self {
+            process_metadata_values: Vec::new(),
+            name: name.into(),
+            value: None,
+        }
+    }
+    /// Adds to `processMetadataValues`.
+    #[must_use]
+    pub fn with_process_metadata_values(
+        mut self,
+        process_metadata_values: impl IntoIterator<Item = FlowMetadataValue>,
+    ) -> Self {
+        self.process_metadata_values.extend(process_metadata_values);
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+    /// Sets `value`.
+    #[must_use]
+    pub fn with_value(mut self, value: FlowElementReferenceOrValue) -> Self {
+        self.value = Some(value);
+        self
+    }
+}
 /// The descriptor of [`FlowScreenFieldInputParameter`].
 pub(crate) static FLOW_SCREEN_FIELD_INPUT_PARAMETER_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -12825,6 +18290,39 @@ pub struct FlowScreenFieldOutputParameter {
     #[serde(rename = "name", default)]
     pub name: String,
 }
+#[cfg(feature = "builders")]
+impl FlowScreenFieldOutputParameter {
+    /// Returns a `FlowScreenFieldOutputParameter` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(assign_to_reference: impl Into<String>, name: impl Into<String>) -> Self {
+        Self {
+            process_metadata_values: Vec::new(),
+            assign_to_reference: assign_to_reference.into(),
+            name: name.into(),
+        }
+    }
+    /// Adds to `processMetadataValues`.
+    #[must_use]
+    pub fn with_process_metadata_values(
+        mut self,
+        process_metadata_values: impl IntoIterator<Item = FlowMetadataValue>,
+    ) -> Self {
+        self.process_metadata_values.extend(process_metadata_values);
+        self
+    }
+    /// Sets `assignToReference`.
+    #[must_use]
+    pub fn with_assign_to_reference(mut self, assign_to_reference: impl Into<String>) -> Self {
+        self.assign_to_reference = assign_to_reference.into();
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+}
 /// The descriptor of [`FlowScreenFieldOutputParameter`].
 pub(crate) static FLOW_SCREEN_FIELD_OUTPUT_PARAMETER_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -12892,6 +18390,47 @@ pub struct FlowScreenFieldStyleProperties {
     pub vertical_alignment: FlowElementReferenceOrValue,
     #[serde(rename = "width", default)]
     pub width: FlowElementReferenceOrValue,
+}
+#[cfg(feature = "builders")]
+impl FlowScreenFieldStyleProperties {
+    /// Returns a `FlowScreenFieldStyleProperties` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        vertical_alignment: FlowElementReferenceOrValue,
+        width: FlowElementReferenceOrValue,
+    ) -> Self {
+        Self {
+            style_settings: None,
+            vertical_alignment,
+            width,
+        }
+    }
+    /// Adds to `styleSettings`.
+    #[must_use]
+    pub fn with_style_settings(
+        mut self,
+        style_settings: impl IntoIterator<Item = FlowScreenStyleSetting>,
+    ) -> Self {
+        self.style_settings
+            .get_or_insert_with(Vec::new)
+            .extend(style_settings);
+        self
+    }
+    /// Sets `verticalAlignment`.
+    #[must_use]
+    pub fn with_vertical_alignment(
+        mut self,
+        vertical_alignment: FlowElementReferenceOrValue,
+    ) -> Self {
+        self.vertical_alignment = vertical_alignment;
+        self
+    }
+    /// Sets `width`.
+    #[must_use]
+    pub fn with_width(mut self, width: FlowElementReferenceOrValue) -> Self {
+        self.width = width;
+        self
+    }
 }
 /// The descriptor of [`FlowScreenFieldStyleProperties`].
 pub(crate) static FLOW_SCREEN_FIELD_STYLE_PROPERTIES_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -13092,6 +18631,56 @@ pub struct FlowScreenRule {
     #[serde(rename = "ruleActions", default)]
     pub rule_actions: Vec<FlowScreenRuleAction>,
 }
+#[cfg(feature = "builders")]
+impl FlowScreenRule {
+    /// Returns a `FlowScreenRule` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(label: impl Into<String>) -> Self {
+        Self {
+            process_metadata_values: Vec::new(),
+            condition_logic: None,
+            conditions: Vec::new(),
+            label: label.into(),
+            rule_actions: Vec::new(),
+        }
+    }
+    /// Adds to `processMetadataValues`.
+    #[must_use]
+    pub fn with_process_metadata_values(
+        mut self,
+        process_metadata_values: impl IntoIterator<Item = FlowMetadataValue>,
+    ) -> Self {
+        self.process_metadata_values.extend(process_metadata_values);
+        self
+    }
+    /// Sets `conditionLogic`.
+    #[must_use]
+    pub fn with_condition_logic(mut self, condition_logic: impl Into<String>) -> Self {
+        self.condition_logic = Some(condition_logic.into());
+        self
+    }
+    /// Adds to `conditions`.
+    #[must_use]
+    pub fn with_conditions(mut self, conditions: impl IntoIterator<Item = FlowCondition>) -> Self {
+        self.conditions.extend(conditions);
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Adds to `ruleActions`.
+    #[must_use]
+    pub fn with_rule_actions(
+        mut self,
+        rule_actions: impl IntoIterator<Item = FlowScreenRuleAction>,
+    ) -> Self {
+        self.rule_actions.extend(rule_actions);
+        self
+    }
+}
 /// The descriptor of [`FlowScreenRule`].
 pub(crate) static FLOW_SCREEN_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -13179,6 +18768,46 @@ pub struct FlowScreenRuleAction {
     #[serde(rename = "value", default, skip_serializing_if = "Option::is_none")]
     pub value: Option<FlowElementReferenceOrValue>,
 }
+#[cfg(feature = "builders")]
+impl FlowScreenRuleAction {
+    /// Returns a `FlowScreenRuleAction` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(attribute: impl Into<String>, field_reference: impl Into<String>) -> Self {
+        Self {
+            process_metadata_values: Vec::new(),
+            attribute: attribute.into(),
+            field_reference: field_reference.into(),
+            value: None,
+        }
+    }
+    /// Adds to `processMetadataValues`.
+    #[must_use]
+    pub fn with_process_metadata_values(
+        mut self,
+        process_metadata_values: impl IntoIterator<Item = FlowMetadataValue>,
+    ) -> Self {
+        self.process_metadata_values.extend(process_metadata_values);
+        self
+    }
+    /// Sets `attribute`.
+    #[must_use]
+    pub fn with_attribute(mut self, attribute: impl Into<String>) -> Self {
+        self.attribute = attribute.into();
+        self
+    }
+    /// Sets `fieldReference`.
+    #[must_use]
+    pub fn with_field_reference(mut self, field_reference: impl Into<String>) -> Self {
+        self.field_reference = field_reference.into();
+        self
+    }
+    /// Sets `value`.
+    #[must_use]
+    pub fn with_value(mut self, value: FlowElementReferenceOrValue) -> Self {
+        self.value = Some(value);
+        self
+    }
+}
 /// The descriptor of [`FlowScreenRuleAction`].
 pub(crate) static FLOW_SCREEN_RULE_ACTION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -13256,6 +18885,49 @@ pub struct FlowScreenStyleSetting {
     #[serde(rename = "scope", default, skip_serializing_if = "Option::is_none")]
     pub scope: Option<String>,
 }
+#[cfg(feature = "builders")]
+impl FlowScreenStyleSetting {
+    /// Returns a `FlowScreenStyleSetting` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(
+        property_name: impl Into<String>,
+        property_value: FlowElementReferenceOrValue,
+    ) -> Self {
+        Self {
+            process_metadata_values: Vec::new(),
+            property_name: property_name.into(),
+            property_value,
+            scope: None,
+        }
+    }
+    /// Adds to `processMetadataValues`.
+    #[must_use]
+    pub fn with_process_metadata_values(
+        mut self,
+        process_metadata_values: impl IntoIterator<Item = FlowMetadataValue>,
+    ) -> Self {
+        self.process_metadata_values.extend(process_metadata_values);
+        self
+    }
+    /// Sets `propertyName`.
+    #[must_use]
+    pub fn with_property_name(mut self, property_name: impl Into<String>) -> Self {
+        self.property_name = property_name.into();
+        self
+    }
+    /// Sets `propertyValue`.
+    #[must_use]
+    pub fn with_property_value(mut self, property_value: FlowElementReferenceOrValue) -> Self {
+        self.property_value = property_value;
+        self
+    }
+    /// Sets `scope`.
+    #[must_use]
+    pub fn with_scope(mut self, scope: impl Into<String>) -> Self {
+        self.scope = Some(scope.into());
+        self
+    }
+}
 /// The descriptor of [`FlowScreenStyleSetting`].
 pub(crate) static FLOW_SCREEN_STYLE_SETTING_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -13332,6 +19004,49 @@ pub struct FlowScreenTrigger {
     pub event_source: String,
     #[serde(rename = "handlers", default)]
     pub handlers: Vec<FlowScreenTriggerHandler>,
+}
+#[cfg(feature = "builders")]
+impl FlowScreenTrigger {
+    /// Returns a `FlowScreenTrigger` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(event_name: impl Into<String>, event_source: impl Into<String>) -> Self {
+        Self {
+            process_metadata_values: Vec::new(),
+            event_name: event_name.into(),
+            event_source: event_source.into(),
+            handlers: Vec::new(),
+        }
+    }
+    /// Adds to `processMetadataValues`.
+    #[must_use]
+    pub fn with_process_metadata_values(
+        mut self,
+        process_metadata_values: impl IntoIterator<Item = FlowMetadataValue>,
+    ) -> Self {
+        self.process_metadata_values.extend(process_metadata_values);
+        self
+    }
+    /// Sets `eventName`.
+    #[must_use]
+    pub fn with_event_name(mut self, event_name: impl Into<String>) -> Self {
+        self.event_name = event_name.into();
+        self
+    }
+    /// Sets `eventSource`.
+    #[must_use]
+    pub fn with_event_source(mut self, event_source: impl Into<String>) -> Self {
+        self.event_source = event_source.into();
+        self
+    }
+    /// Adds to `handlers`.
+    #[must_use]
+    pub fn with_handlers(
+        mut self,
+        handlers: impl IntoIterator<Item = FlowScreenTriggerHandler>,
+    ) -> Self {
+        self.handlers.extend(handlers);
+        self
+    }
 }
 /// The descriptor of [`FlowScreenTrigger`].
 pub(crate) static FLOW_SCREEN_TRIGGER_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -13418,6 +19133,53 @@ pub struct FlowScreenTriggerHandler {
     pub init_behavior: Option<String>,
     #[serde(rename = "screenActionName", default)]
     pub screen_action_name: String,
+}
+#[cfg(feature = "builders")]
+impl FlowScreenTriggerHandler {
+    /// Returns a `FlowScreenTriggerHandler` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(screen_action_name: impl Into<String>) -> Self {
+        Self {
+            process_metadata_values: Vec::new(),
+            condition_logic: None,
+            conditions: Vec::new(),
+            init_behavior: None,
+            screen_action_name: screen_action_name.into(),
+        }
+    }
+    /// Adds to `processMetadataValues`.
+    #[must_use]
+    pub fn with_process_metadata_values(
+        mut self,
+        process_metadata_values: impl IntoIterator<Item = FlowMetadataValue>,
+    ) -> Self {
+        self.process_metadata_values.extend(process_metadata_values);
+        self
+    }
+    /// Sets `conditionLogic`.
+    #[must_use]
+    pub fn with_condition_logic(mut self, condition_logic: impl Into<String>) -> Self {
+        self.condition_logic = Some(condition_logic.into());
+        self
+    }
+    /// Adds to `conditions`.
+    #[must_use]
+    pub fn with_conditions(mut self, conditions: impl IntoIterator<Item = FlowCondition>) -> Self {
+        self.conditions.extend(conditions);
+        self
+    }
+    /// Sets `initBehavior`.
+    #[must_use]
+    pub fn with_init_behavior(mut self, init_behavior: impl Into<String>) -> Self {
+        self.init_behavior = Some(init_behavior.into());
+        self
+    }
+    /// Sets `screenActionName`.
+    #[must_use]
+    pub fn with_screen_action_name(mut self, screen_action_name: impl Into<String>) -> Self {
+        self.screen_action_name = screen_action_name.into();
+        self
+    }
 }
 /// The descriptor of [`FlowScreenTriggerHandler`].
 pub(crate) static FLOW_SCREEN_TRIGGER_HANDLER_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -13538,6 +19300,115 @@ pub struct FlowSendToFlow {
         skip_serializing_if = "Option::is_none"
     )]
     pub store_output_automatically: Option<bool>,
+}
+#[cfg(feature = "builders")]
+impl FlowSendToFlow {
+    /// Returns a `FlowSendToFlow` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(location_x: i32, location_y: i32) -> Self {
+        Self {
+            process_metadata_values: Vec::new(),
+            description: None,
+            name: None,
+            element_subtype: None,
+            group: None,
+            label: None,
+            location_x,
+            location_y,
+            connector: None,
+            flow_name: None,
+            input_assignments: Vec::new(),
+            output_assignments: Vec::new(),
+            store_output_automatically: None,
+        }
+    }
+    /// Adds to `processMetadataValues`.
+    #[must_use]
+    pub fn with_process_metadata_values(
+        mut self,
+        process_metadata_values: impl IntoIterator<Item = FlowMetadataValue>,
+    ) -> Self {
+        self.process_metadata_values.extend(process_metadata_values);
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = Some(name.into());
+        self
+    }
+    /// Sets `elementSubtype`.
+    #[must_use]
+    pub fn with_element_subtype(mut self, element_subtype: FlowElementSubtype) -> Self {
+        self.element_subtype = Some(element_subtype);
+        self
+    }
+    /// Sets `group`.
+    #[must_use]
+    pub fn with_group(mut self, group: impl Into<String>) -> Self {
+        self.group = Some(group.into());
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = Some(label.into());
+        self
+    }
+    /// Sets `locationX`.
+    #[must_use]
+    pub fn with_location_x(mut self, location_x: i32) -> Self {
+        self.location_x = location_x;
+        self
+    }
+    /// Sets `locationY`.
+    #[must_use]
+    pub fn with_location_y(mut self, location_y: i32) -> Self {
+        self.location_y = location_y;
+        self
+    }
+    /// Sets `connector`.
+    #[must_use]
+    pub fn with_connector(mut self, connector: FlowConnector) -> Self {
+        self.connector = Some(connector);
+        self
+    }
+    /// Sets `flowName`.
+    #[must_use]
+    pub fn with_flow_name(mut self, flow_name: impl Into<String>) -> Self {
+        self.flow_name = Some(flow_name.into());
+        self
+    }
+    /// Adds to `inputAssignments`.
+    #[must_use]
+    pub fn with_input_assignments(
+        mut self,
+        input_assignments: impl IntoIterator<Item = FlowSubflowInputAssignment>,
+    ) -> Self {
+        self.input_assignments.extend(input_assignments);
+        self
+    }
+    /// Adds to `outputAssignments`.
+    #[must_use]
+    pub fn with_output_assignments(
+        mut self,
+        output_assignments: impl IntoIterator<Item = FlowSubflowOutputAssignment>,
+    ) -> Self {
+        self.output_assignments.extend(output_assignments);
+        self
+    }
+    /// Sets `storeOutputAutomatically`.
+    #[must_use]
+    pub fn with_store_output_automatically(mut self, store_output_automatically: bool) -> Self {
+        self.store_output_automatically = Some(store_output_automatically);
+        self
+    }
 }
 /// The descriptor of [`FlowSendToFlow`].
 pub(crate) static FLOW_SEND_TO_FLOW_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -13715,6 +19586,60 @@ pub struct FlowStage {
     pub label: String,
     #[serde(rename = "stageOrder", default)]
     pub stage_order: i32,
+}
+#[cfg(feature = "builders")]
+impl FlowStage {
+    /// Returns a `FlowStage` with the given fields set, each required `bool` `false` and every other field absent or empty.
+    #[must_use]
+    pub fn new(label: impl Into<String>, stage_order: i32) -> Self {
+        Self {
+            process_metadata_values: Vec::new(),
+            description: None,
+            name: None,
+            is_active: false,
+            label: label.into(),
+            stage_order,
+        }
+    }
+    /// Adds to `processMetadataValues`.
+    #[must_use]
+    pub fn with_process_metadata_values(
+        mut self,
+        process_metadata_values: impl IntoIterator<Item = FlowMetadataValue>,
+    ) -> Self {
+        self.process_metadata_values.extend(process_metadata_values);
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = Some(name.into());
+        self
+    }
+    /// Sets `isActive`.
+    #[must_use]
+    pub fn with_is_active(mut self, is_active: bool) -> Self {
+        self.is_active = is_active;
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Sets `stageOrder`.
+    #[must_use]
+    pub fn with_stage_order(mut self, stage_order: i32) -> Self {
+        self.stage_order = stage_order;
+        self
+    }
 }
 /// The descriptor of [`FlowStage`].
 pub(crate) static FLOW_STAGE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -13947,6 +19872,319 @@ pub struct FlowStageStep {
         skip_serializing_if = "Option::is_none"
     )]
     pub step_subtype: Option<FlowElementSubtype>,
+}
+#[cfg(feature = "builders")]
+impl FlowStageStep {
+    /// Returns a `FlowStageStep` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(entry_condition_logic: impl Into<String>, label: impl Into<String>) -> Self {
+        Self {
+            process_metadata_values: Vec::new(),
+            description: None,
+            name: None,
+            action_name: None,
+            action_type: None,
+            assignees: Vec::new(),
+            auto_approval_action_input_parameters: Vec::new(),
+            auto_approval_action_name: None,
+            auto_approval_action_output_parameters: Vec::new(),
+            auto_approval_action_type: None,
+            can_assignee_edit: None,
+            debug_simulate_step: None,
+            entry_action_input_parameters: Vec::new(),
+            entry_action_name: None,
+            entry_action_output_parameters: Vec::new(),
+            entry_action_type: None,
+            entry_condition_logic: entry_condition_logic.into(),
+            entry_conditions: Vec::new(),
+            exit_action_input_parameters: Vec::new(),
+            exit_action_name: None,
+            exit_action_output_parameters: Vec::new(),
+            exit_action_type: None,
+            exit_condition_logic: None,
+            exit_conditions: Vec::new(),
+            input_parameters: Vec::new(),
+            label: label.into(),
+            output_config_params: Vec::new(),
+            output_parameters: Vec::new(),
+            requires_async_processing: None,
+            requires_multi_member_approval: None,
+            run_as_user: None,
+            should_lock: None,
+            slds_icon: None,
+            step_subtype: None,
+        }
+    }
+    /// Adds to `processMetadataValues`.
+    #[must_use]
+    pub fn with_process_metadata_values(
+        mut self,
+        process_metadata_values: impl IntoIterator<Item = FlowMetadataValue>,
+    ) -> Self {
+        self.process_metadata_values.extend(process_metadata_values);
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = Some(name.into());
+        self
+    }
+    /// Sets `actionName`.
+    #[must_use]
+    pub fn with_action_name(mut self, action_name: impl Into<String>) -> Self {
+        self.action_name = Some(action_name.into());
+        self
+    }
+    /// Sets `actionType`.
+    #[must_use]
+    pub fn with_action_type(mut self, action_type: crate::common::InvocableActionType) -> Self {
+        self.action_type = Some(action_type);
+        self
+    }
+    /// Adds to `assignees`.
+    #[must_use]
+    pub fn with_assignees(
+        mut self,
+        assignees: impl IntoIterator<Item = FlowStageStepAssignee>,
+    ) -> Self {
+        self.assignees.extend(assignees);
+        self
+    }
+    /// Adds to `autoApprovalActionInputParameters`.
+    #[must_use]
+    pub fn with_auto_approval_action_input_parameters(
+        mut self,
+        auto_approval_action_input_parameters: impl IntoIterator<
+            Item = FlowStageStepAutoApprovalActionInputParameter,
+        >,
+    ) -> Self {
+        self.auto_approval_action_input_parameters
+            .extend(auto_approval_action_input_parameters);
+        self
+    }
+    /// Sets `autoApprovalActionName`.
+    #[must_use]
+    pub fn with_auto_approval_action_name(
+        mut self,
+        auto_approval_action_name: impl Into<String>,
+    ) -> Self {
+        self.auto_approval_action_name = Some(auto_approval_action_name.into());
+        self
+    }
+    /// Adds to `autoApprovalActionOutputParameters`.
+    #[must_use]
+    pub fn with_auto_approval_action_output_parameters(
+        mut self,
+        auto_approval_action_output_parameters: impl IntoIterator<
+            Item = FlowStageStepAutoApprovalActionOutputParameter,
+        >,
+    ) -> Self {
+        self.auto_approval_action_output_parameters
+            .extend(auto_approval_action_output_parameters);
+        self
+    }
+    /// Sets `autoApprovalActionType`.
+    #[must_use]
+    pub fn with_auto_approval_action_type(
+        mut self,
+        auto_approval_action_type: crate::common::InvocableActionType,
+    ) -> Self {
+        self.auto_approval_action_type = Some(auto_approval_action_type);
+        self
+    }
+    /// Sets `canAssigneeEdit`.
+    #[must_use]
+    pub fn with_can_assignee_edit(mut self, can_assignee_edit: bool) -> Self {
+        self.can_assignee_edit = Some(can_assignee_edit);
+        self
+    }
+    /// Sets `debugSimulateStep`.
+    #[must_use]
+    pub fn with_debug_simulate_step(mut self, debug_simulate_step: bool) -> Self {
+        self.debug_simulate_step = Some(debug_simulate_step);
+        self
+    }
+    /// Adds to `entryActionInputParameters`.
+    #[must_use]
+    pub fn with_entry_action_input_parameters(
+        mut self,
+        entry_action_input_parameters: impl IntoIterator<Item = FlowStageStepEntryActionInputParameter>,
+    ) -> Self {
+        self.entry_action_input_parameters
+            .extend(entry_action_input_parameters);
+        self
+    }
+    /// Sets `entryActionName`.
+    #[must_use]
+    pub fn with_entry_action_name(mut self, entry_action_name: impl Into<String>) -> Self {
+        self.entry_action_name = Some(entry_action_name.into());
+        self
+    }
+    /// Adds to `entryActionOutputParameters`.
+    #[must_use]
+    pub fn with_entry_action_output_parameters(
+        mut self,
+        entry_action_output_parameters: impl IntoIterator<
+            Item = FlowStageStepEntryActionOutputParameter,
+        >,
+    ) -> Self {
+        self.entry_action_output_parameters
+            .extend(entry_action_output_parameters);
+        self
+    }
+    /// Sets `entryActionType`.
+    #[must_use]
+    pub fn with_entry_action_type(
+        mut self,
+        entry_action_type: crate::common::InvocableActionType,
+    ) -> Self {
+        self.entry_action_type = Some(entry_action_type);
+        self
+    }
+    /// Sets `entryConditionLogic`.
+    #[must_use]
+    pub fn with_entry_condition_logic(mut self, entry_condition_logic: impl Into<String>) -> Self {
+        self.entry_condition_logic = entry_condition_logic.into();
+        self
+    }
+    /// Adds to `entryConditions`.
+    #[must_use]
+    pub fn with_entry_conditions(
+        mut self,
+        entry_conditions: impl IntoIterator<Item = FlowCondition>,
+    ) -> Self {
+        self.entry_conditions.extend(entry_conditions);
+        self
+    }
+    /// Adds to `exitActionInputParameters`.
+    #[must_use]
+    pub fn with_exit_action_input_parameters(
+        mut self,
+        exit_action_input_parameters: impl IntoIterator<Item = FlowStageStepExitActionInputParameter>,
+    ) -> Self {
+        self.exit_action_input_parameters
+            .extend(exit_action_input_parameters);
+        self
+    }
+    /// Sets `exitActionName`.
+    #[must_use]
+    pub fn with_exit_action_name(mut self, exit_action_name: impl Into<String>) -> Self {
+        self.exit_action_name = Some(exit_action_name.into());
+        self
+    }
+    /// Adds to `exitActionOutputParameters`.
+    #[must_use]
+    pub fn with_exit_action_output_parameters(
+        mut self,
+        exit_action_output_parameters: impl IntoIterator<Item = FlowStageStepExitActionOutputParameter>,
+    ) -> Self {
+        self.exit_action_output_parameters
+            .extend(exit_action_output_parameters);
+        self
+    }
+    /// Sets `exitActionType`.
+    #[must_use]
+    pub fn with_exit_action_type(
+        mut self,
+        exit_action_type: crate::common::InvocableActionType,
+    ) -> Self {
+        self.exit_action_type = Some(exit_action_type);
+        self
+    }
+    /// Sets `exitConditionLogic`.
+    #[must_use]
+    pub fn with_exit_condition_logic(mut self, exit_condition_logic: impl Into<String>) -> Self {
+        self.exit_condition_logic = Some(exit_condition_logic.into());
+        self
+    }
+    /// Adds to `exitConditions`.
+    #[must_use]
+    pub fn with_exit_conditions(
+        mut self,
+        exit_conditions: impl IntoIterator<Item = FlowCondition>,
+    ) -> Self {
+        self.exit_conditions.extend(exit_conditions);
+        self
+    }
+    /// Adds to `inputParameters`.
+    #[must_use]
+    pub fn with_input_parameters(
+        mut self,
+        input_parameters: impl IntoIterator<Item = FlowStageStepInputParameter>,
+    ) -> Self {
+        self.input_parameters.extend(input_parameters);
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Adds to `outputConfigParams`.
+    #[must_use]
+    pub fn with_output_config_params(
+        mut self,
+        output_config_params: impl IntoIterator<Item = FlowStageStepOutputConfigParam>,
+    ) -> Self {
+        self.output_config_params.extend(output_config_params);
+        self
+    }
+    /// Adds to `outputParameters`.
+    #[must_use]
+    pub fn with_output_parameters(
+        mut self,
+        output_parameters: impl IntoIterator<Item = FlowStageStepOutputParameter>,
+    ) -> Self {
+        self.output_parameters.extend(output_parameters);
+        self
+    }
+    /// Sets `requiresAsyncProcessing`.
+    #[must_use]
+    pub fn with_requires_async_processing(mut self, requires_async_processing: bool) -> Self {
+        self.requires_async_processing = Some(requires_async_processing);
+        self
+    }
+    /// Sets `requiresMultiMemberApproval`.
+    #[must_use]
+    pub fn with_requires_multi_member_approval(
+        mut self,
+        requires_multi_member_approval: impl Into<String>,
+    ) -> Self {
+        self.requires_multi_member_approval = Some(requires_multi_member_approval.into());
+        self
+    }
+    /// Sets `runAsUser`.
+    #[must_use]
+    pub fn with_run_as_user(mut self, run_as_user: bool) -> Self {
+        self.run_as_user = Some(run_as_user);
+        self
+    }
+    /// Sets `shouldLock`.
+    #[must_use]
+    pub fn with_should_lock(mut self, should_lock: bool) -> Self {
+        self.should_lock = Some(should_lock);
+        self
+    }
+    /// Sets `sldsIcon`.
+    #[must_use]
+    pub fn with_slds_icon(mut self, slds_icon: impl Into<String>) -> Self {
+        self.slds_icon = Some(slds_icon.into());
+        self
+    }
+    /// Sets `stepSubtype`.
+    #[must_use]
+    pub fn with_step_subtype(mut self, step_subtype: FlowElementSubtype) -> Self {
+        self.step_subtype = Some(step_subtype);
+        self
+    }
 }
 /// The descriptor of [`FlowStageStep`].
 pub(crate) static FLOW_STAGE_STEP_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -14350,6 +20588,39 @@ pub struct FlowStageStepAssignee {
     #[serde(rename = "assigneeType")]
     pub assignee_type: FlowStageStepAssigneeType,
 }
+#[cfg(feature = "builders")]
+impl FlowStageStepAssignee {
+    /// Returns a `FlowStageStepAssignee` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(assignee_type: FlowStageStepAssigneeType) -> Self {
+        Self {
+            process_metadata_values: Vec::new(),
+            assignee: None,
+            assignee_type,
+        }
+    }
+    /// Adds to `processMetadataValues`.
+    #[must_use]
+    pub fn with_process_metadata_values(
+        mut self,
+        process_metadata_values: impl IntoIterator<Item = FlowMetadataValue>,
+    ) -> Self {
+        self.process_metadata_values.extend(process_metadata_values);
+        self
+    }
+    /// Sets `assignee`.
+    #[must_use]
+    pub fn with_assignee(mut self, assignee: FlowElementReferenceOrValue) -> Self {
+        self.assignee = Some(assignee);
+        self
+    }
+    /// Sets `assigneeType`.
+    #[must_use]
+    pub fn with_assignee_type(mut self, assignee_type: FlowStageStepAssigneeType) -> Self {
+        self.assignee_type = assignee_type;
+        self
+    }
+}
 /// The descriptor of [`FlowStageStepAssignee`].
 pub(crate) static FLOW_STAGE_STEP_ASSIGNEE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -14486,6 +20757,39 @@ pub struct FlowStageStepAutoApprovalActionInputParameter {
     #[serde(rename = "value", default, skip_serializing_if = "Option::is_none")]
     pub value: Option<FlowElementReferenceOrValue>,
 }
+#[cfg(feature = "builders")]
+impl FlowStageStepAutoApprovalActionInputParameter {
+    /// Returns a `FlowStageStepAutoApprovalActionInputParameter` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(name: impl Into<String>) -> Self {
+        Self {
+            process_metadata_values: Vec::new(),
+            name: name.into(),
+            value: None,
+        }
+    }
+    /// Adds to `processMetadataValues`.
+    #[must_use]
+    pub fn with_process_metadata_values(
+        mut self,
+        process_metadata_values: impl IntoIterator<Item = FlowMetadataValue>,
+    ) -> Self {
+        self.process_metadata_values.extend(process_metadata_values);
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+    /// Sets `value`.
+    #[must_use]
+    pub fn with_value(mut self, value: FlowElementReferenceOrValue) -> Self {
+        self.value = Some(value);
+        self
+    }
+}
 /// The descriptor of [`FlowStageStepAutoApprovalActionInputParameter`].
 pub(crate) static FLOW_STAGE_STEP_AUTO_APPROVAL_ACTION_INPUT_PARAMETER_DESCRIPTOR:
     crate::descriptor::TypeDescriptor = crate::descriptor::TypeDescriptor {
@@ -14548,6 +20852,39 @@ pub struct FlowStageStepAutoApprovalActionOutputParameter {
     #[serde(rename = "name", default)]
     pub name: String,
 }
+#[cfg(feature = "builders")]
+impl FlowStageStepAutoApprovalActionOutputParameter {
+    /// Returns a `FlowStageStepAutoApprovalActionOutputParameter` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(assign_to_reference: impl Into<String>, name: impl Into<String>) -> Self {
+        Self {
+            process_metadata_values: Vec::new(),
+            assign_to_reference: assign_to_reference.into(),
+            name: name.into(),
+        }
+    }
+    /// Adds to `processMetadataValues`.
+    #[must_use]
+    pub fn with_process_metadata_values(
+        mut self,
+        process_metadata_values: impl IntoIterator<Item = FlowMetadataValue>,
+    ) -> Self {
+        self.process_metadata_values.extend(process_metadata_values);
+        self
+    }
+    /// Sets `assignToReference`.
+    #[must_use]
+    pub fn with_assign_to_reference(mut self, assign_to_reference: impl Into<String>) -> Self {
+        self.assign_to_reference = assign_to_reference.into();
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+}
 /// The descriptor of [`FlowStageStepAutoApprovalActionOutputParameter`].
 pub(crate) static FLOW_STAGE_STEP_AUTO_APPROVAL_ACTION_OUTPUT_PARAMETER_DESCRIPTOR:
     crate::descriptor::TypeDescriptor = crate::descriptor::TypeDescriptor {
@@ -14607,6 +20944,39 @@ pub struct FlowStageStepEntryActionInputParameter {
     pub name: String,
     #[serde(rename = "value", default, skip_serializing_if = "Option::is_none")]
     pub value: Option<FlowElementReferenceOrValue>,
+}
+#[cfg(feature = "builders")]
+impl FlowStageStepEntryActionInputParameter {
+    /// Returns a `FlowStageStepEntryActionInputParameter` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(name: impl Into<String>) -> Self {
+        Self {
+            process_metadata_values: Vec::new(),
+            name: name.into(),
+            value: None,
+        }
+    }
+    /// Adds to `processMetadataValues`.
+    #[must_use]
+    pub fn with_process_metadata_values(
+        mut self,
+        process_metadata_values: impl IntoIterator<Item = FlowMetadataValue>,
+    ) -> Self {
+        self.process_metadata_values.extend(process_metadata_values);
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+    /// Sets `value`.
+    #[must_use]
+    pub fn with_value(mut self, value: FlowElementReferenceOrValue) -> Self {
+        self.value = Some(value);
+        self
+    }
 }
 /// The descriptor of [`FlowStageStepEntryActionInputParameter`].
 pub(crate) static FLOW_STAGE_STEP_ENTRY_ACTION_INPUT_PARAMETER_DESCRIPTOR:
@@ -14670,6 +21040,39 @@ pub struct FlowStageStepEntryActionOutputParameter {
     #[serde(rename = "name", default)]
     pub name: String,
 }
+#[cfg(feature = "builders")]
+impl FlowStageStepEntryActionOutputParameter {
+    /// Returns a `FlowStageStepEntryActionOutputParameter` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(assign_to_reference: impl Into<String>, name: impl Into<String>) -> Self {
+        Self {
+            process_metadata_values: Vec::new(),
+            assign_to_reference: assign_to_reference.into(),
+            name: name.into(),
+        }
+    }
+    /// Adds to `processMetadataValues`.
+    #[must_use]
+    pub fn with_process_metadata_values(
+        mut self,
+        process_metadata_values: impl IntoIterator<Item = FlowMetadataValue>,
+    ) -> Self {
+        self.process_metadata_values.extend(process_metadata_values);
+        self
+    }
+    /// Sets `assignToReference`.
+    #[must_use]
+    pub fn with_assign_to_reference(mut self, assign_to_reference: impl Into<String>) -> Self {
+        self.assign_to_reference = assign_to_reference.into();
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+}
 /// The descriptor of [`FlowStageStepEntryActionOutputParameter`].
 pub(crate) static FLOW_STAGE_STEP_ENTRY_ACTION_OUTPUT_PARAMETER_DESCRIPTOR:
     crate::descriptor::TypeDescriptor = crate::descriptor::TypeDescriptor {
@@ -14729,6 +21132,39 @@ pub struct FlowStageStepExitActionInputParameter {
     pub name: String,
     #[serde(rename = "value", default, skip_serializing_if = "Option::is_none")]
     pub value: Option<FlowElementReferenceOrValue>,
+}
+#[cfg(feature = "builders")]
+impl FlowStageStepExitActionInputParameter {
+    /// Returns a `FlowStageStepExitActionInputParameter` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(name: impl Into<String>) -> Self {
+        Self {
+            process_metadata_values: Vec::new(),
+            name: name.into(),
+            value: None,
+        }
+    }
+    /// Adds to `processMetadataValues`.
+    #[must_use]
+    pub fn with_process_metadata_values(
+        mut self,
+        process_metadata_values: impl IntoIterator<Item = FlowMetadataValue>,
+    ) -> Self {
+        self.process_metadata_values.extend(process_metadata_values);
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+    /// Sets `value`.
+    #[must_use]
+    pub fn with_value(mut self, value: FlowElementReferenceOrValue) -> Self {
+        self.value = Some(value);
+        self
+    }
 }
 /// The descriptor of [`FlowStageStepExitActionInputParameter`].
 pub(crate) static FLOW_STAGE_STEP_EXIT_ACTION_INPUT_PARAMETER_DESCRIPTOR:
@@ -14792,6 +21228,39 @@ pub struct FlowStageStepExitActionOutputParameter {
     #[serde(rename = "name", default)]
     pub name: String,
 }
+#[cfg(feature = "builders")]
+impl FlowStageStepExitActionOutputParameter {
+    /// Returns a `FlowStageStepExitActionOutputParameter` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(assign_to_reference: impl Into<String>, name: impl Into<String>) -> Self {
+        Self {
+            process_metadata_values: Vec::new(),
+            assign_to_reference: assign_to_reference.into(),
+            name: name.into(),
+        }
+    }
+    /// Adds to `processMetadataValues`.
+    #[must_use]
+    pub fn with_process_metadata_values(
+        mut self,
+        process_metadata_values: impl IntoIterator<Item = FlowMetadataValue>,
+    ) -> Self {
+        self.process_metadata_values.extend(process_metadata_values);
+        self
+    }
+    /// Sets `assignToReference`.
+    #[must_use]
+    pub fn with_assign_to_reference(mut self, assign_to_reference: impl Into<String>) -> Self {
+        self.assign_to_reference = assign_to_reference.into();
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+}
 /// The descriptor of [`FlowStageStepExitActionOutputParameter`].
 pub(crate) static FLOW_STAGE_STEP_EXIT_ACTION_OUTPUT_PARAMETER_DESCRIPTOR:
     crate::descriptor::TypeDescriptor = crate::descriptor::TypeDescriptor {
@@ -14851,6 +21320,39 @@ pub struct FlowStageStepInputParameter {
     pub name: String,
     #[serde(rename = "value", default, skip_serializing_if = "Option::is_none")]
     pub value: Option<FlowElementReferenceOrValue>,
+}
+#[cfg(feature = "builders")]
+impl FlowStageStepInputParameter {
+    /// Returns a `FlowStageStepInputParameter` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(name: impl Into<String>) -> Self {
+        Self {
+            process_metadata_values: Vec::new(),
+            name: name.into(),
+            value: None,
+        }
+    }
+    /// Adds to `processMetadataValues`.
+    #[must_use]
+    pub fn with_process_metadata_values(
+        mut self,
+        process_metadata_values: impl IntoIterator<Item = FlowMetadataValue>,
+    ) -> Self {
+        self.process_metadata_values.extend(process_metadata_values);
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+    /// Sets `value`.
+    #[must_use]
+    pub fn with_value(mut self, value: FlowElementReferenceOrValue) -> Self {
+        self.value = Some(value);
+        self
+    }
 }
 /// The descriptor of [`FlowStageStepInputParameter`].
 pub(crate) static FLOW_STAGE_STEP_INPUT_PARAMETER_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -14916,6 +21418,39 @@ pub struct FlowStageStepOutputConfigParam {
     #[serde(rename = "value", default)]
     pub value: FlowElementReferenceOrValue,
 }
+#[cfg(feature = "builders")]
+impl FlowStageStepOutputConfigParam {
+    /// Returns a `FlowStageStepOutputConfigParam` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(name: impl Into<String>, value: FlowElementReferenceOrValue) -> Self {
+        Self {
+            process_metadata_values: Vec::new(),
+            name: name.into(),
+            value,
+        }
+    }
+    /// Adds to `processMetadataValues`.
+    #[must_use]
+    pub fn with_process_metadata_values(
+        mut self,
+        process_metadata_values: impl IntoIterator<Item = FlowMetadataValue>,
+    ) -> Self {
+        self.process_metadata_values.extend(process_metadata_values);
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+    /// Sets `value`.
+    #[must_use]
+    pub fn with_value(mut self, value: FlowElementReferenceOrValue) -> Self {
+        self.value = value;
+        self
+    }
+}
 /// The descriptor of [`FlowStageStepOutputConfigParam`].
 pub(crate) static FLOW_STAGE_STEP_OUTPUT_CONFIG_PARAM_DESCRIPTOR:
     crate::descriptor::TypeDescriptor = crate::descriptor::TypeDescriptor {
@@ -14977,6 +21512,39 @@ pub struct FlowStageStepOutputParameter {
     pub assign_to_reference: String,
     #[serde(rename = "name", default)]
     pub name: String,
+}
+#[cfg(feature = "builders")]
+impl FlowStageStepOutputParameter {
+    /// Returns a `FlowStageStepOutputParameter` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(assign_to_reference: impl Into<String>, name: impl Into<String>) -> Self {
+        Self {
+            process_metadata_values: Vec::new(),
+            assign_to_reference: assign_to_reference.into(),
+            name: name.into(),
+        }
+    }
+    /// Adds to `processMetadataValues`.
+    #[must_use]
+    pub fn with_process_metadata_values(
+        mut self,
+        process_metadata_values: impl IntoIterator<Item = FlowMetadataValue>,
+    ) -> Self {
+        self.process_metadata_values.extend(process_metadata_values);
+        self
+    }
+    /// Sets `assignToReference`.
+    #[must_use]
+    pub fn with_assign_to_reference(mut self, assign_to_reference: impl Into<String>) -> Self {
+        self.assign_to_reference = assign_to_reference.into();
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
 }
 /// The descriptor of [`FlowStageStepOutputParameter`].
 pub(crate) static FLOW_STAGE_STEP_OUTPUT_PARAMETER_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -15287,6 +21855,429 @@ pub struct FlowStart {
         skip_serializing_if = "Option::is_none"
     )]
     pub version_string: Option<String>,
+}
+#[cfg(feature = "builders")]
+impl FlowStart {
+    /// Returns a `FlowStart` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(location_x: i32, location_y: i32) -> Self {
+        Self {
+            process_metadata_values: Vec::new(),
+            description: None,
+            name: None,
+            element_subtype: None,
+            group: None,
+            label: None,
+            location_x,
+            location_y,
+            activation: None,
+            activation_def: None,
+            activation_template: None,
+            capability_types: Vec::new(),
+            condition_logic: None,
+            conditions: Vec::new(),
+            connector: None,
+            contact_point_dedupe_window_days: None,
+            data_graph: None,
+            data_type_mappings: Vec::new(),
+            does_require_record_changed_to_meet_criteria: None,
+            entry_type: None,
+            event_name: None,
+            event_type: None,
+            fan_out_action: None,
+            filter_formula: None,
+            filter_logic: None,
+            filters: Vec::new(),
+            flow_run_as_user: None,
+            form: None,
+            individual_object_related_field: None,
+            inputs: Vec::new(),
+            is_async: None,
+            is_contact_point_dedupe_enabled: None,
+            list_action: None,
+            max_batch_size: None,
+            object: None,
+            object_container: None,
+            platform_data_type: None,
+            prioritized_contact_points_list: None,
+            publish_segment: None,
+            record_trigger_type: None,
+            reentry_mode: None,
+            related_record_object: None,
+            related_record_primary_field: None,
+            related_record_reference_field: None,
+            schedule: None,
+            scheduled_paths: Vec::new(),
+            segment: None,
+            send_msg_to_one_contact_pt_per_indv: None,
+            trigger_type: None,
+            triggering_data_graph: None,
+            triggering_data_model_object_path: None,
+            triggers: Vec::new(),
+            version_string: None,
+        }
+    }
+    /// Adds to `processMetadataValues`.
+    #[must_use]
+    pub fn with_process_metadata_values(
+        mut self,
+        process_metadata_values: impl IntoIterator<Item = FlowMetadataValue>,
+    ) -> Self {
+        self.process_metadata_values.extend(process_metadata_values);
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = Some(name.into());
+        self
+    }
+    /// Sets `elementSubtype`.
+    #[must_use]
+    pub fn with_element_subtype(mut self, element_subtype: FlowElementSubtype) -> Self {
+        self.element_subtype = Some(element_subtype);
+        self
+    }
+    /// Sets `group`.
+    #[must_use]
+    pub fn with_group(mut self, group: impl Into<String>) -> Self {
+        self.group = Some(group.into());
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = Some(label.into());
+        self
+    }
+    /// Sets `locationX`.
+    #[must_use]
+    pub fn with_location_x(mut self, location_x: i32) -> Self {
+        self.location_x = location_x;
+        self
+    }
+    /// Sets `locationY`.
+    #[must_use]
+    pub fn with_location_y(mut self, location_y: i32) -> Self {
+        self.location_y = location_y;
+        self
+    }
+    /// Sets `activation`.
+    #[must_use]
+    pub fn with_activation(mut self, activation: impl Into<String>) -> Self {
+        self.activation = Some(activation.into());
+        self
+    }
+    /// Sets `activationDef`.
+    #[must_use]
+    pub fn with_activation_def(mut self, activation_def: impl Into<String>) -> Self {
+        self.activation_def = Some(activation_def.into());
+        self
+    }
+    /// Sets `activationTemplate`.
+    #[must_use]
+    pub fn with_activation_template(mut self, activation_template: impl Into<String>) -> Self {
+        self.activation_template = Some(activation_template.into());
+        self
+    }
+    /// Adds to `capabilityTypes`.
+    #[must_use]
+    pub fn with_capability_types(
+        mut self,
+        capability_types: impl IntoIterator<Item = FlowCapability>,
+    ) -> Self {
+        self.capability_types.extend(capability_types);
+        self
+    }
+    /// Sets `conditionLogic`.
+    #[must_use]
+    pub fn with_condition_logic(mut self, condition_logic: impl Into<String>) -> Self {
+        self.condition_logic = Some(condition_logic.into());
+        self
+    }
+    /// Adds to `conditions`.
+    #[must_use]
+    pub fn with_conditions(mut self, conditions: impl IntoIterator<Item = FlowCondition>) -> Self {
+        self.conditions.extend(conditions);
+        self
+    }
+    /// Sets `connector`.
+    #[must_use]
+    pub fn with_connector(mut self, connector: FlowConnector) -> Self {
+        self.connector = Some(connector);
+        self
+    }
+    /// Sets `contactPointDedupeWindowDays`.
+    #[must_use]
+    pub fn with_contact_point_dedupe_window_days(
+        mut self,
+        contact_point_dedupe_window_days: i32,
+    ) -> Self {
+        self.contact_point_dedupe_window_days = Some(contact_point_dedupe_window_days);
+        self
+    }
+    /// Sets `dataGraph`.
+    #[must_use]
+    pub fn with_data_graph(mut self, data_graph: impl Into<String>) -> Self {
+        self.data_graph = Some(data_graph.into());
+        self
+    }
+    /// Adds to `dataTypeMappings`.
+    #[must_use]
+    pub fn with_data_type_mappings(
+        mut self,
+        data_type_mappings: impl IntoIterator<Item = FlowDataTypeMapping>,
+    ) -> Self {
+        self.data_type_mappings.extend(data_type_mappings);
+        self
+    }
+    /// Sets `doesRequireRecordChangedToMeetCriteria`.
+    #[must_use]
+    pub fn with_does_require_record_changed_to_meet_criteria(
+        mut self,
+        does_require_record_changed_to_meet_criteria: bool,
+    ) -> Self {
+        self.does_require_record_changed_to_meet_criteria =
+            Some(does_require_record_changed_to_meet_criteria);
+        self
+    }
+    /// Sets `entryType`.
+    #[must_use]
+    pub fn with_entry_type(mut self, entry_type: FlowEntryType) -> Self {
+        self.entry_type = Some(entry_type);
+        self
+    }
+    /// Sets `eventName`.
+    #[must_use]
+    pub fn with_event_name(mut self, event_name: impl Into<String>) -> Self {
+        self.event_name = Some(event_name.into());
+        self
+    }
+    /// Sets `eventType`.
+    #[must_use]
+    pub fn with_event_type(mut self, event_type: crate::common::InvocableActionType) -> Self {
+        self.event_type = Some(event_type);
+        self
+    }
+    /// Sets `fanOutAction`.
+    #[must_use]
+    pub fn with_fan_out_action(mut self, fan_out_action: FlowActionCall) -> Self {
+        self.fan_out_action = Some(fan_out_action);
+        self
+    }
+    /// Sets `filterFormula`.
+    #[must_use]
+    pub fn with_filter_formula(mut self, filter_formula: impl Into<String>) -> Self {
+        self.filter_formula = Some(filter_formula.into());
+        self
+    }
+    /// Sets `filterLogic`.
+    #[must_use]
+    pub fn with_filter_logic(mut self, filter_logic: impl Into<String>) -> Self {
+        self.filter_logic = Some(filter_logic.into());
+        self
+    }
+    /// Adds to `filters`.
+    #[must_use]
+    pub fn with_filters(mut self, filters: impl IntoIterator<Item = FlowRecordFilter>) -> Self {
+        self.filters.extend(filters);
+        self
+    }
+    /// Sets `flowRunAsUser`.
+    #[must_use]
+    pub fn with_flow_run_as_user(mut self, flow_run_as_user: FlowRunAsUser) -> Self {
+        self.flow_run_as_user = Some(flow_run_as_user);
+        self
+    }
+    /// Sets `form`.
+    #[must_use]
+    pub fn with_form(mut self, form: impl Into<String>) -> Self {
+        self.form = Some(form.into());
+        self
+    }
+    /// Sets `individualObjectRelatedField`.
+    #[must_use]
+    pub fn with_individual_object_related_field(
+        mut self,
+        individual_object_related_field: impl Into<String>,
+    ) -> Self {
+        self.individual_object_related_field = Some(individual_object_related_field.into());
+        self
+    }
+    /// Adds to `inputs`.
+    #[must_use]
+    pub fn with_inputs(
+        mut self,
+        inputs: impl IntoIterator<Item = FlowStartInputParameter>,
+    ) -> Self {
+        self.inputs.extend(inputs);
+        self
+    }
+    /// Sets `isAsync`.
+    #[must_use]
+    pub fn with_is_async(mut self, is_async: bool) -> Self {
+        self.is_async = Some(is_async);
+        self
+    }
+    /// Sets `isContactPointDedupeEnabled`.
+    #[must_use]
+    pub fn with_is_contact_point_dedupe_enabled(
+        mut self,
+        is_contact_point_dedupe_enabled: bool,
+    ) -> Self {
+        self.is_contact_point_dedupe_enabled = Some(is_contact_point_dedupe_enabled);
+        self
+    }
+    /// Sets `listAction`.
+    #[must_use]
+    pub fn with_list_action(mut self, list_action: FlowActionCall) -> Self {
+        self.list_action = Some(list_action);
+        self
+    }
+    /// Sets `maxBatchSize`.
+    #[must_use]
+    pub fn with_max_batch_size(mut self, max_batch_size: i32) -> Self {
+        self.max_batch_size = Some(max_batch_size);
+        self
+    }
+    /// Sets `object`.
+    #[must_use]
+    pub fn with_object(mut self, object: impl Into<String>) -> Self {
+        self.object = Some(object.into());
+        self
+    }
+    /// Sets `objectContainer`.
+    #[must_use]
+    pub fn with_object_container(mut self, object_container: impl Into<String>) -> Self {
+        self.object_container = Some(object_container.into());
+        self
+    }
+    /// Sets `platformDataType`.
+    #[must_use]
+    pub fn with_platform_data_type(mut self, platform_data_type: impl Into<String>) -> Self {
+        self.platform_data_type = Some(platform_data_type.into());
+        self
+    }
+    /// Sets `prioritizedContactPointsList`.
+    #[must_use]
+    pub fn with_prioritized_contact_points_list(
+        mut self,
+        prioritized_contact_points_list: impl Into<String>,
+    ) -> Self {
+        self.prioritized_contact_points_list = Some(prioritized_contact_points_list.into());
+        self
+    }
+    /// Sets `publishSegment`.
+    #[must_use]
+    pub fn with_publish_segment(mut self, publish_segment: bool) -> Self {
+        self.publish_segment = Some(publish_segment);
+        self
+    }
+    /// Sets `recordTriggerType`.
+    #[must_use]
+    pub fn with_record_trigger_type(mut self, record_trigger_type: RecordTriggerType) -> Self {
+        self.record_trigger_type = Some(record_trigger_type);
+        self
+    }
+    /// Sets `reentryMode`.
+    #[must_use]
+    pub fn with_reentry_mode(mut self, reentry_mode: FlowReentryMode) -> Self {
+        self.reentry_mode = Some(reentry_mode);
+        self
+    }
+    /// Sets `relatedRecordObject`.
+    #[must_use]
+    pub fn with_related_record_object(mut self, related_record_object: impl Into<String>) -> Self {
+        self.related_record_object = Some(related_record_object.into());
+        self
+    }
+    /// Sets `relatedRecordPrimaryField`.
+    #[must_use]
+    pub fn with_related_record_primary_field(
+        mut self,
+        related_record_primary_field: impl Into<String>,
+    ) -> Self {
+        self.related_record_primary_field = Some(related_record_primary_field.into());
+        self
+    }
+    /// Sets `relatedRecordReferenceField`.
+    #[must_use]
+    pub fn with_related_record_reference_field(
+        mut self,
+        related_record_reference_field: impl Into<String>,
+    ) -> Self {
+        self.related_record_reference_field = Some(related_record_reference_field.into());
+        self
+    }
+    /// Sets `schedule`.
+    #[must_use]
+    pub fn with_schedule(mut self, schedule: FlowSchedule) -> Self {
+        self.schedule = Some(schedule);
+        self
+    }
+    /// Adds to `scheduledPaths`.
+    #[must_use]
+    pub fn with_scheduled_paths(
+        mut self,
+        scheduled_paths: impl IntoIterator<Item = FlowScheduledPath>,
+    ) -> Self {
+        self.scheduled_paths.extend(scheduled_paths);
+        self
+    }
+    /// Sets `segment`.
+    #[must_use]
+    pub fn with_segment(mut self, segment: impl Into<String>) -> Self {
+        self.segment = Some(segment.into());
+        self
+    }
+    /// Sets `sendMsgToOneContactPtPerIndv`.
+    #[must_use]
+    pub fn with_send_msg_to_one_contact_pt_per_indv(
+        mut self,
+        send_msg_to_one_contact_pt_per_indv: bool,
+    ) -> Self {
+        self.send_msg_to_one_contact_pt_per_indv = Some(send_msg_to_one_contact_pt_per_indv);
+        self
+    }
+    /// Sets `triggerType`.
+    #[must_use]
+    pub fn with_trigger_type(mut self, trigger_type: FlowTriggerType) -> Self {
+        self.trigger_type = Some(trigger_type);
+        self
+    }
+    /// Sets `triggeringDataGraph`.
+    #[must_use]
+    pub fn with_triggering_data_graph(mut self, triggering_data_graph: impl Into<String>) -> Self {
+        self.triggering_data_graph = Some(triggering_data_graph.into());
+        self
+    }
+    /// Sets `triggeringDataModelObjectPath`.
+    #[must_use]
+    pub fn with_triggering_data_model_object_path(
+        mut self,
+        triggering_data_model_object_path: impl Into<String>,
+    ) -> Self {
+        self.triggering_data_model_object_path = Some(triggering_data_model_object_path.into());
+        self
+    }
+    /// Adds to `triggers`.
+    #[must_use]
+    pub fn with_triggers(mut self, triggers: impl IntoIterator<Item = FlowObjectTrigger>) -> Self {
+        self.triggers.extend(triggers);
+        self
+    }
+    /// Sets `versionString`.
+    #[must_use]
+    pub fn with_version_string(mut self, version_string: impl Into<String>) -> Self {
+        self.version_string = Some(version_string.into());
+        self
+    }
 }
 /// The descriptor of [`FlowStart`].
 pub(crate) static FLOW_START_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -15979,6 +22970,39 @@ pub struct FlowStartInputParameter {
     #[serde(rename = "value", default, skip_serializing_if = "Option::is_none")]
     pub value: Option<FlowElementReferenceOrValue>,
 }
+#[cfg(feature = "builders")]
+impl FlowStartInputParameter {
+    /// Returns a `FlowStartInputParameter` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(name: impl Into<String>) -> Self {
+        Self {
+            process_metadata_values: Vec::new(),
+            name: name.into(),
+            value: None,
+        }
+    }
+    /// Adds to `processMetadataValues`.
+    #[must_use]
+    pub fn with_process_metadata_values(
+        mut self,
+        process_metadata_values: impl IntoIterator<Item = FlowMetadataValue>,
+    ) -> Self {
+        self.process_metadata_values.extend(process_metadata_values);
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+    /// Sets `value`.
+    #[must_use]
+    pub fn with_value(mut self, value: FlowElementReferenceOrValue) -> Self {
+        self.value = Some(value);
+        self
+    }
+}
 /// The descriptor of [`FlowStartInputParameter`].
 pub(crate) static FLOW_START_INPUT_PARAMETER_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -16063,6 +23087,81 @@ pub struct FlowStep {
     pub location_y: i32,
     #[serde(rename = "connectors", default)]
     pub connectors: Vec<FlowConnector>,
+}
+#[cfg(feature = "builders")]
+impl FlowStep {
+    /// Returns a `FlowStep` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(location_x: i32, location_y: i32) -> Self {
+        Self {
+            process_metadata_values: Vec::new(),
+            description: None,
+            name: None,
+            element_subtype: None,
+            group: None,
+            label: None,
+            location_x,
+            location_y,
+            connectors: Vec::new(),
+        }
+    }
+    /// Adds to `processMetadataValues`.
+    #[must_use]
+    pub fn with_process_metadata_values(
+        mut self,
+        process_metadata_values: impl IntoIterator<Item = FlowMetadataValue>,
+    ) -> Self {
+        self.process_metadata_values.extend(process_metadata_values);
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = Some(name.into());
+        self
+    }
+    /// Sets `elementSubtype`.
+    #[must_use]
+    pub fn with_element_subtype(mut self, element_subtype: FlowElementSubtype) -> Self {
+        self.element_subtype = Some(element_subtype);
+        self
+    }
+    /// Sets `group`.
+    #[must_use]
+    pub fn with_group(mut self, group: impl Into<String>) -> Self {
+        self.group = Some(group.into());
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = Some(label.into());
+        self
+    }
+    /// Sets `locationX`.
+    #[must_use]
+    pub fn with_location_x(mut self, location_x: i32) -> Self {
+        self.location_x = location_x;
+        self
+    }
+    /// Sets `locationY`.
+    #[must_use]
+    pub fn with_location_y(mut self, location_y: i32) -> Self {
+        self.location_y = location_y;
+        self
+    }
+    /// Adds to `connectors`.
+    #[must_use]
+    pub fn with_connectors(mut self, connectors: impl IntoIterator<Item = FlowConnector>) -> Self {
+        self.connectors.extend(connectors);
+        self
+    }
 }
 /// The descriptor of [`FlowStep`].
 pub(crate) static FLOW_STEP_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -16220,6 +23319,115 @@ pub struct FlowSubflow {
         skip_serializing_if = "Option::is_none"
     )]
     pub store_output_automatically: Option<bool>,
+}
+#[cfg(feature = "builders")]
+impl FlowSubflow {
+    /// Returns a `FlowSubflow` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(location_x: i32, location_y: i32) -> Self {
+        Self {
+            process_metadata_values: Vec::new(),
+            description: None,
+            name: None,
+            element_subtype: None,
+            group: None,
+            label: None,
+            location_x,
+            location_y,
+            connector: None,
+            flow_name: None,
+            input_assignments: Vec::new(),
+            output_assignments: Vec::new(),
+            store_output_automatically: None,
+        }
+    }
+    /// Adds to `processMetadataValues`.
+    #[must_use]
+    pub fn with_process_metadata_values(
+        mut self,
+        process_metadata_values: impl IntoIterator<Item = FlowMetadataValue>,
+    ) -> Self {
+        self.process_metadata_values.extend(process_metadata_values);
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = Some(name.into());
+        self
+    }
+    /// Sets `elementSubtype`.
+    #[must_use]
+    pub fn with_element_subtype(mut self, element_subtype: FlowElementSubtype) -> Self {
+        self.element_subtype = Some(element_subtype);
+        self
+    }
+    /// Sets `group`.
+    #[must_use]
+    pub fn with_group(mut self, group: impl Into<String>) -> Self {
+        self.group = Some(group.into());
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = Some(label.into());
+        self
+    }
+    /// Sets `locationX`.
+    #[must_use]
+    pub fn with_location_x(mut self, location_x: i32) -> Self {
+        self.location_x = location_x;
+        self
+    }
+    /// Sets `locationY`.
+    #[must_use]
+    pub fn with_location_y(mut self, location_y: i32) -> Self {
+        self.location_y = location_y;
+        self
+    }
+    /// Sets `connector`.
+    #[must_use]
+    pub fn with_connector(mut self, connector: FlowConnector) -> Self {
+        self.connector = Some(connector);
+        self
+    }
+    /// Sets `flowName`.
+    #[must_use]
+    pub fn with_flow_name(mut self, flow_name: impl Into<String>) -> Self {
+        self.flow_name = Some(flow_name.into());
+        self
+    }
+    /// Adds to `inputAssignments`.
+    #[must_use]
+    pub fn with_input_assignments(
+        mut self,
+        input_assignments: impl IntoIterator<Item = FlowSubflowInputAssignment>,
+    ) -> Self {
+        self.input_assignments.extend(input_assignments);
+        self
+    }
+    /// Adds to `outputAssignments`.
+    #[must_use]
+    pub fn with_output_assignments(
+        mut self,
+        output_assignments: impl IntoIterator<Item = FlowSubflowOutputAssignment>,
+    ) -> Self {
+        self.output_assignments.extend(output_assignments);
+        self
+    }
+    /// Sets `storeOutputAutomatically`.
+    #[must_use]
+    pub fn with_store_output_automatically(mut self, store_output_automatically: bool) -> Self {
+        self.store_output_automatically = Some(store_output_automatically);
+        self
+    }
 }
 /// The descriptor of [`FlowSubflow`].
 pub(crate) static FLOW_SUBFLOW_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -16388,6 +23596,39 @@ pub struct FlowSubflowInputAssignment {
     #[serde(rename = "value", default, skip_serializing_if = "Option::is_none")]
     pub value: Option<FlowElementReferenceOrValue>,
 }
+#[cfg(feature = "builders")]
+impl FlowSubflowInputAssignment {
+    /// Returns a `FlowSubflowInputAssignment` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(name: impl Into<String>) -> Self {
+        Self {
+            process_metadata_values: Vec::new(),
+            name: name.into(),
+            value: None,
+        }
+    }
+    /// Adds to `processMetadataValues`.
+    #[must_use]
+    pub fn with_process_metadata_values(
+        mut self,
+        process_metadata_values: impl IntoIterator<Item = FlowMetadataValue>,
+    ) -> Self {
+        self.process_metadata_values.extend(process_metadata_values);
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+    /// Sets `value`.
+    #[must_use]
+    pub fn with_value(mut self, value: FlowElementReferenceOrValue) -> Self {
+        self.value = Some(value);
+        self
+    }
+}
 /// The descriptor of [`FlowSubflowInputAssignment`].
 pub(crate) static FLOW_SUBFLOW_INPUT_ASSIGNMENT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -16455,6 +23696,39 @@ pub struct FlowSubflowOutputAssignment {
     pub assign_to_reference: Option<String>,
     #[serde(rename = "name", default)]
     pub name: String,
+}
+#[cfg(feature = "builders")]
+impl FlowSubflowOutputAssignment {
+    /// Returns a `FlowSubflowOutputAssignment` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(name: impl Into<String>) -> Self {
+        Self {
+            process_metadata_values: Vec::new(),
+            assign_to_reference: None,
+            name: name.into(),
+        }
+    }
+    /// Adds to `processMetadataValues`.
+    #[must_use]
+    pub fn with_process_metadata_values(
+        mut self,
+        process_metadata_values: impl IntoIterator<Item = FlowMetadataValue>,
+    ) -> Self {
+        self.process_metadata_values.extend(process_metadata_values);
+        self
+    }
+    /// Sets `assignToReference`.
+    #[must_use]
+    pub fn with_assign_to_reference(mut self, assign_to_reference: impl Into<String>) -> Self {
+        self.assign_to_reference = Some(assign_to_reference.into());
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
 }
 /// The descriptor of [`FlowSubflowOutputAssignment`].
 pub(crate) static FLOW_SUBFLOW_OUTPUT_ASSIGNMENT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -16577,6 +23851,129 @@ pub struct FlowTest {
         skip_serializing_if = "Option::is_none"
     )]
     pub test_type: Option<FlowTestType>,
+}
+#[cfg(feature = "builders")]
+impl FlowTest {
+    /// Returns a `FlowTest` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(flow_api_name: impl Into<String>, label: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            description: None,
+            does_commit_changes: None,
+            does_skip_start_conditions: None,
+            does_test_wait_element: None,
+            flow_api_name: flow_api_name.into(),
+            flow_test_data_sources: Vec::new(),
+            flow_test_flow_versions: Vec::new(),
+            is_subflow_use_latest_flow_ver: None,
+            isolated_object_external_keys: Vec::new(),
+            label: label.into(),
+            run_test_as_user: None,
+            test_points: Vec::new(),
+            test_type: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `doesCommitChanges`.
+    #[must_use]
+    pub fn with_does_commit_changes(mut self, does_commit_changes: bool) -> Self {
+        self.does_commit_changes = Some(does_commit_changes);
+        self
+    }
+    /// Sets `doesSkipStartConditions`.
+    #[must_use]
+    pub fn with_does_skip_start_conditions(mut self, does_skip_start_conditions: bool) -> Self {
+        self.does_skip_start_conditions = Some(does_skip_start_conditions);
+        self
+    }
+    /// Sets `doesTestWaitElement`.
+    #[must_use]
+    pub fn with_does_test_wait_element(mut self, does_test_wait_element: bool) -> Self {
+        self.does_test_wait_element = Some(does_test_wait_element);
+        self
+    }
+    /// Sets `flowApiName`.
+    #[must_use]
+    pub fn with_flow_api_name(mut self, flow_api_name: impl Into<String>) -> Self {
+        self.flow_api_name = flow_api_name.into();
+        self
+    }
+    /// Adds to `flowTestDataSources`.
+    #[must_use]
+    pub fn with_flow_test_data_sources(
+        mut self,
+        flow_test_data_sources: impl IntoIterator<Item = FlowTestDataSource>,
+    ) -> Self {
+        self.flow_test_data_sources.extend(flow_test_data_sources);
+        self
+    }
+    /// Adds to `flowTestFlowVersions`.
+    #[must_use]
+    pub fn with_flow_test_flow_versions(
+        mut self,
+        flow_test_flow_versions: impl IntoIterator<Item = FlowTestFlowVersion>,
+    ) -> Self {
+        self.flow_test_flow_versions.extend(flow_test_flow_versions);
+        self
+    }
+    /// Sets `isSubflowUseLatestFlowVer`.
+    #[must_use]
+    pub fn with_is_subflow_use_latest_flow_ver(
+        mut self,
+        is_subflow_use_latest_flow_ver: bool,
+    ) -> Self {
+        self.is_subflow_use_latest_flow_ver = Some(is_subflow_use_latest_flow_ver);
+        self
+    }
+    /// Adds to `isolatedObjectExternalKeys`.
+    #[must_use]
+    pub fn with_isolated_object_external_keys(
+        mut self,
+        isolated_object_external_keys: impl IntoIterator<Item = FlowTestIsolObjExtlKey>,
+    ) -> Self {
+        self.isolated_object_external_keys
+            .extend(isolated_object_external_keys);
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Sets `runTestAsUser`.
+    #[must_use]
+    pub fn with_run_test_as_user(mut self, run_test_as_user: impl Into<String>) -> Self {
+        self.run_test_as_user = Some(run_test_as_user.into());
+        self
+    }
+    /// Adds to `testPoints`.
+    #[must_use]
+    pub fn with_test_points(
+        mut self,
+        test_points: impl IntoIterator<Item = FlowTestPoint>,
+    ) -> Self {
+        self.test_points.extend(test_points);
+        self
+    }
+    /// Sets `testType`.
+    #[must_use]
+    pub fn with_test_type(mut self, test_type: FlowTestType) -> Self {
+        self.test_type = Some(test_type);
+        self
+    }
 }
 /// The descriptor of [`FlowTest`].
 pub(crate) static FLOW_TEST_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -16770,6 +24167,29 @@ pub struct FlowTestAssertion {
     )]
     pub error_message: Option<String>,
 }
+#[cfg(feature = "builders")]
+impl FlowTestAssertion {
+    /// Returns a `FlowTestAssertion` with every field absent or empty.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Adds to `conditions`.
+    #[must_use]
+    pub fn with_conditions(
+        mut self,
+        conditions: impl IntoIterator<Item = FlowTestCondition>,
+    ) -> Self {
+        self.conditions.extend(conditions);
+        self
+    }
+    /// Sets `errorMessage`.
+    #[must_use]
+    pub fn with_error_message(mut self, error_message: impl Into<String>) -> Self {
+        self.error_message = Some(error_message.into());
+        self
+    }
+}
 /// The descriptor of [`FlowTestAssertion`].
 pub(crate) static FLOW_TEST_ASSERTION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -16823,6 +24243,36 @@ pub struct FlowTestCondition {
         skip_serializing_if = "Option::is_none"
     )]
     pub right_value: Option<FlowTestReferenceOrValue>,
+}
+#[cfg(feature = "builders")]
+impl FlowTestCondition {
+    /// Returns a `FlowTestCondition` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(left_value_reference: impl Into<String>, operator: FlowComparisonOperator) -> Self {
+        Self {
+            left_value_reference: left_value_reference.into(),
+            operator,
+            right_value: None,
+        }
+    }
+    /// Sets `leftValueReference`.
+    #[must_use]
+    pub fn with_left_value_reference(mut self, left_value_reference: impl Into<String>) -> Self {
+        self.left_value_reference = left_value_reference.into();
+        self
+    }
+    /// Sets `operator`.
+    #[must_use]
+    pub fn with_operator(mut self, operator: FlowComparisonOperator) -> Self {
+        self.operator = operator;
+        self
+    }
+    /// Sets `rightValue`.
+    #[must_use]
+    pub fn with_right_value(mut self, right_value: FlowTestReferenceOrValue) -> Self {
+        self.right_value = Some(right_value);
+        self
+    }
 }
 /// The descriptor of [`FlowTestCondition`].
 pub(crate) static FLOW_TEST_CONDITION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -16888,6 +24338,36 @@ pub struct FlowTestDataSource {
         skip_serializing_if = "Option::is_none"
     )]
     pub test_data_json: Option<String>,
+}
+#[cfg(feature = "builders")]
+impl FlowTestDataSource {
+    /// Returns a `FlowTestDataSource` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(data_source_type: FlowTestDataSourceType) -> Self {
+        Self {
+            apex_class: None,
+            data_source_type,
+            test_data_json: None,
+        }
+    }
+    /// Sets `apexClass`.
+    #[must_use]
+    pub fn with_apex_class(mut self, apex_class: impl Into<String>) -> Self {
+        self.apex_class = Some(apex_class.into());
+        self
+    }
+    /// Sets `dataSourceType`.
+    #[must_use]
+    pub fn with_data_source_type(mut self, data_source_type: FlowTestDataSourceType) -> Self {
+        self.data_source_type = data_source_type;
+        self
+    }
+    /// Sets `testDataJson`.
+    #[must_use]
+    pub fn with_test_data_json(mut self, test_data_json: impl Into<String>) -> Self {
+        self.test_data_json = Some(test_data_json.into());
+        self
+    }
 }
 /// The descriptor of [`FlowTestDataSource`].
 pub(crate) static FLOW_TEST_DATA_SOURCE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -17009,6 +24489,22 @@ pub struct FlowTestExtKeyField {
     #[serde(rename = "fieldName", default)]
     pub field_name: String,
 }
+#[cfg(feature = "builders")]
+impl FlowTestExtKeyField {
+    /// Returns a `FlowTestExtKeyField` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(field_name: impl Into<String>) -> Self {
+        Self {
+            field_name: field_name.into(),
+        }
+    }
+    /// Sets `fieldName`.
+    #[must_use]
+    pub fn with_field_name(mut self, field_name: impl Into<String>) -> Self {
+        self.field_name = field_name.into();
+        self
+    }
+}
 /// The descriptor of [`FlowTestExtKeyField`].
 pub(crate) static FLOW_TEST_EXT_KEY_FIELD_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -17040,6 +24536,22 @@ impl crate::descriptor::Described for FlowTestExtKeyField {
 pub struct FlowTestFlowVersion {
     #[serde(rename = "flowVersionNumber", default)]
     pub flow_version_number: String,
+}
+#[cfg(feature = "builders")]
+impl FlowTestFlowVersion {
+    /// Returns a `FlowTestFlowVersion` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(flow_version_number: impl Into<String>) -> Self {
+        Self {
+            flow_version_number: flow_version_number.into(),
+        }
+    }
+    /// Sets `flowVersionNumber`.
+    #[must_use]
+    pub fn with_flow_version_number(mut self, flow_version_number: impl Into<String>) -> Self {
+        self.flow_version_number = flow_version_number.into();
+        self
+    }
 }
 /// The descriptor of [`FlowTestFlowVersion`].
 pub(crate) static FLOW_TEST_FLOW_VERSION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -17074,6 +24586,32 @@ pub struct FlowTestIsolObjExtlKey {
     pub key_fields: Vec<FlowTestExtKeyField>,
     #[serde(rename = "objectType", default)]
     pub object_type: String,
+}
+#[cfg(feature = "builders")]
+impl FlowTestIsolObjExtlKey {
+    /// Returns a `FlowTestIsolObjExtlKey` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(object_type: impl Into<String>) -> Self {
+        Self {
+            key_fields: Vec::new(),
+            object_type: object_type.into(),
+        }
+    }
+    /// Adds to `keyFields`.
+    #[must_use]
+    pub fn with_key_fields(
+        mut self,
+        key_fields: impl IntoIterator<Item = FlowTestExtKeyField>,
+    ) -> Self {
+        self.key_fields.extend(key_fields);
+        self
+    }
+    /// Sets `objectType`.
+    #[must_use]
+    pub fn with_object_type(mut self, object_type: impl Into<String>) -> Self {
+        self.object_type = object_type.into();
+        self
+    }
 }
 /// The descriptor of [`FlowTestIsolObjExtlKey`].
 pub(crate) static FLOW_TEST_ISOL_OBJ_EXTL_KEY_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -17125,6 +24663,40 @@ pub struct FlowTestParameter {
     pub r#type: FlowTestParameterType,
     #[serde(rename = "value", default)]
     pub value: FlowTestReferenceOrValue,
+}
+#[cfg(feature = "builders")]
+impl FlowTestParameter {
+    /// Returns a `FlowTestParameter` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        left_value_reference: impl Into<String>,
+        r#type: FlowTestParameterType,
+        value: FlowTestReferenceOrValue,
+    ) -> Self {
+        Self {
+            left_value_reference: left_value_reference.into(),
+            r#type,
+            value,
+        }
+    }
+    /// Sets `leftValueReference`.
+    #[must_use]
+    pub fn with_left_value_reference(mut self, left_value_reference: impl Into<String>) -> Self {
+        self.left_value_reference = left_value_reference.into();
+        self
+    }
+    /// Sets `type`.
+    #[must_use]
+    pub fn with_type(mut self, r#type: FlowTestParameterType) -> Self {
+        self.r#type = r#type;
+        self
+    }
+    /// Sets `value`.
+    #[must_use]
+    pub fn with_value(mut self, value: FlowTestReferenceOrValue) -> Self {
+        self.value = value;
+        self
+    }
 }
 /// The descriptor of [`FlowTestParameter`].
 pub(crate) static FLOW_TEST_PARAMETER_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -17277,6 +24849,59 @@ pub struct FlowTestPoint {
     )]
     pub path_after_mock_output: Option<String>,
 }
+#[cfg(feature = "builders")]
+impl FlowTestPoint {
+    /// Returns a `FlowTestPoint` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(element_api_name: impl Into<String>) -> Self {
+        Self {
+            assertions: Vec::new(),
+            element_api_name: element_api_name.into(),
+            is_use_mock_output: None,
+            parameters: Vec::new(),
+            path_after_mock_output: None,
+        }
+    }
+    /// Adds to `assertions`.
+    #[must_use]
+    pub fn with_assertions(
+        mut self,
+        assertions: impl IntoIterator<Item = FlowTestAssertion>,
+    ) -> Self {
+        self.assertions.extend(assertions);
+        self
+    }
+    /// Sets `elementApiName`.
+    #[must_use]
+    pub fn with_element_api_name(mut self, element_api_name: impl Into<String>) -> Self {
+        self.element_api_name = element_api_name.into();
+        self
+    }
+    /// Sets `isUseMockOutput`.
+    #[must_use]
+    pub fn with_is_use_mock_output(mut self, is_use_mock_output: bool) -> Self {
+        self.is_use_mock_output = Some(is_use_mock_output);
+        self
+    }
+    /// Adds to `parameters`.
+    #[must_use]
+    pub fn with_parameters(
+        mut self,
+        parameters: impl IntoIterator<Item = FlowTestParameter>,
+    ) -> Self {
+        self.parameters.extend(parameters);
+        self
+    }
+    /// Sets `pathAfterMockOutput`.
+    #[must_use]
+    pub fn with_path_after_mock_output(
+        mut self,
+        path_after_mock_output: impl Into<String>,
+    ) -> Self {
+        self.path_after_mock_output = Some(path_after_mock_output.into());
+        self
+    }
+}
 /// The descriptor of [`FlowTestPoint`].
 pub(crate) static FLOW_TEST_POINT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -17406,6 +25031,80 @@ pub struct FlowTestReferenceOrValue {
     pub string_value: Option<String>,
     #[serde(rename = "timeValue", default, skip_serializing_if = "Option::is_none")]
     pub time_value: Option<crate::temporal_value::TemporalValue>,
+}
+#[cfg(feature = "builders")]
+impl FlowTestReferenceOrValue {
+    /// Returns a `FlowTestReferenceOrValue` with every field absent or empty.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `booleanValue`.
+    #[must_use]
+    pub fn with_boolean_value(mut self, boolean_value: bool) -> Self {
+        self.boolean_value = Some(boolean_value);
+        self
+    }
+    /// Adds to `collectionElements`.
+    #[must_use]
+    pub fn with_collection_elements(
+        mut self,
+        collection_elements: impl IntoIterator<Item = FlowTestReferenceOrValue>,
+    ) -> Self {
+        self.collection_elements.extend(collection_elements);
+        self
+    }
+    /// Sets `dateTimeValue`.
+    #[must_use]
+    pub fn with_date_time_value(
+        mut self,
+        date_time_value: crate::temporal_value::TemporalValue,
+    ) -> Self {
+        self.date_time_value = Some(date_time_value);
+        self
+    }
+    /// Sets `dateValue`.
+    #[must_use]
+    pub fn with_date_value(mut self, date_value: crate::temporal_value::TemporalValue) -> Self {
+        self.date_value = Some(date_value);
+        self
+    }
+    /// Sets `elementReference`.
+    #[must_use]
+    pub fn with_element_reference(mut self, element_reference: impl Into<String>) -> Self {
+        self.element_reference = Some(element_reference.into());
+        self
+    }
+    /// Sets `jsonValue`.
+    #[must_use]
+    pub fn with_json_value(mut self, json_value: impl Into<String>) -> Self {
+        self.json_value = Some(json_value.into());
+        self
+    }
+    /// Sets `numberValue`.
+    #[must_use]
+    pub fn with_number_value(mut self, number_value: crate::Decimal) -> Self {
+        self.number_value = Some(number_value);
+        self
+    }
+    /// Sets `sobjectValue`.
+    #[must_use]
+    pub fn with_sobject_value(mut self, sobject_value: impl Into<String>) -> Self {
+        self.sobject_value = Some(sobject_value.into());
+        self
+    }
+    /// Sets `stringValue`.
+    #[must_use]
+    pub fn with_string_value(mut self, string_value: impl Into<String>) -> Self {
+        self.string_value = Some(string_value.into());
+        self
+    }
+    /// Sets `timeValue`.
+    #[must_use]
+    pub fn with_time_value(mut self, time_value: crate::temporal_value::TemporalValue) -> Self {
+        self.time_value = Some(time_value);
+        self
+    }
 }
 /// The descriptor of [`FlowTestReferenceOrValue`].
 pub(crate) static FLOW_TEST_REFERENCE_OR_VALUE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -17620,6 +25319,53 @@ pub struct FlowTextTemplate {
     #[serde(rename = "text", default)]
     pub text: String,
 }
+#[cfg(feature = "builders")]
+impl FlowTextTemplate {
+    /// Returns a `FlowTextTemplate` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(text: impl Into<String>) -> Self {
+        Self {
+            process_metadata_values: Vec::new(),
+            description: None,
+            name: None,
+            is_viewed_as_plain_text: None,
+            text: text.into(),
+        }
+    }
+    /// Adds to `processMetadataValues`.
+    #[must_use]
+    pub fn with_process_metadata_values(
+        mut self,
+        process_metadata_values: impl IntoIterator<Item = FlowMetadataValue>,
+    ) -> Self {
+        self.process_metadata_values.extend(process_metadata_values);
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = Some(name.into());
+        self
+    }
+    /// Sets `isViewedAsPlainText`.
+    #[must_use]
+    pub fn with_is_viewed_as_plain_text(mut self, is_viewed_as_plain_text: bool) -> Self {
+        self.is_viewed_as_plain_text = Some(is_viewed_as_plain_text);
+        self
+    }
+    /// Sets `text`.
+    #[must_use]
+    pub fn with_text(mut self, text: impl Into<String>) -> Self {
+        self.text = text.into();
+        self
+    }
+}
 /// The descriptor of [`FlowTextTemplate`].
 pub(crate) static FLOW_TEXT_TEMPLATE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -17829,6 +25575,140 @@ pub struct FlowTransform {
     pub store_output_automatically: Option<bool>,
     #[serde(rename = "transformValues", default)]
     pub transform_values: Vec<FlowTransformValue>,
+}
+#[cfg(feature = "builders")]
+impl FlowTransform {
+    /// Returns a `FlowTransform` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(location_x: i32, location_y: i32) -> Self {
+        Self {
+            process_metadata_values: Vec::new(),
+            description: None,
+            name: None,
+            element_subtype: None,
+            group: None,
+            label: None,
+            location_x,
+            location_y,
+            apex_class: None,
+            connector: None,
+            data_type: None,
+            is_collection: None,
+            object_type: None,
+            scale: None,
+            schema_uri: None,
+            store_output_automatically: None,
+            transform_values: Vec::new(),
+        }
+    }
+    /// Adds to `processMetadataValues`.
+    #[must_use]
+    pub fn with_process_metadata_values(
+        mut self,
+        process_metadata_values: impl IntoIterator<Item = FlowMetadataValue>,
+    ) -> Self {
+        self.process_metadata_values.extend(process_metadata_values);
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = Some(name.into());
+        self
+    }
+    /// Sets `elementSubtype`.
+    #[must_use]
+    pub fn with_element_subtype(mut self, element_subtype: FlowElementSubtype) -> Self {
+        self.element_subtype = Some(element_subtype);
+        self
+    }
+    /// Sets `group`.
+    #[must_use]
+    pub fn with_group(mut self, group: impl Into<String>) -> Self {
+        self.group = Some(group.into());
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = Some(label.into());
+        self
+    }
+    /// Sets `locationX`.
+    #[must_use]
+    pub fn with_location_x(mut self, location_x: i32) -> Self {
+        self.location_x = location_x;
+        self
+    }
+    /// Sets `locationY`.
+    #[must_use]
+    pub fn with_location_y(mut self, location_y: i32) -> Self {
+        self.location_y = location_y;
+        self
+    }
+    /// Sets `apexClass`.
+    #[must_use]
+    pub fn with_apex_class(mut self, apex_class: impl Into<String>) -> Self {
+        self.apex_class = Some(apex_class.into());
+        self
+    }
+    /// Sets `connector`.
+    #[must_use]
+    pub fn with_connector(mut self, connector: FlowConnector) -> Self {
+        self.connector = Some(connector);
+        self
+    }
+    /// Sets `dataType`.
+    #[must_use]
+    pub fn with_data_type(mut self, data_type: crate::common::FlowDataType) -> Self {
+        self.data_type = Some(data_type);
+        self
+    }
+    /// Sets `isCollection`.
+    #[must_use]
+    pub fn with_is_collection(mut self, is_collection: bool) -> Self {
+        self.is_collection = Some(is_collection);
+        self
+    }
+    /// Sets `objectType`.
+    #[must_use]
+    pub fn with_object_type(mut self, object_type: impl Into<String>) -> Self {
+        self.object_type = Some(object_type.into());
+        self
+    }
+    /// Sets `scale`.
+    #[must_use]
+    pub fn with_scale(mut self, scale: i32) -> Self {
+        self.scale = Some(scale);
+        self
+    }
+    /// Sets `schemaUri`.
+    #[must_use]
+    pub fn with_schema_uri(mut self, schema_uri: impl Into<String>) -> Self {
+        self.schema_uri = Some(schema_uri.into());
+        self
+    }
+    /// Sets `storeOutputAutomatically`.
+    #[must_use]
+    pub fn with_store_output_automatically(mut self, store_output_automatically: bool) -> Self {
+        self.store_output_automatically = Some(store_output_automatically);
+        self
+    }
+    /// Adds to `transformValues`.
+    #[must_use]
+    pub fn with_transform_values(
+        mut self,
+        transform_values: impl IntoIterator<Item = FlowTransformValue>,
+    ) -> Self {
+        self.transform_values.extend(transform_values);
+        self
+    }
 }
 /// The descriptor of [`FlowTransform`].
 pub(crate) static FLOW_TRANSFORM_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -18055,6 +25935,53 @@ pub struct FlowTransformValue {
     )]
     pub transform_value_name: Option<String>,
 }
+#[cfg(feature = "builders")]
+impl FlowTransformValue {
+    /// Returns a `FlowTransformValue` with every field absent or empty.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Adds to `processMetadataValues`.
+    #[must_use]
+    pub fn with_process_metadata_values(
+        mut self,
+        process_metadata_values: impl IntoIterator<Item = FlowMetadataValue>,
+    ) -> Self {
+        self.process_metadata_values.extend(process_metadata_values);
+        self
+    }
+    /// Adds to `transformValueActions`.
+    #[must_use]
+    pub fn with_transform_value_actions(
+        mut self,
+        transform_value_actions: impl IntoIterator<Item = FlowTransformValueAction>,
+    ) -> Self {
+        self.transform_value_actions.extend(transform_value_actions);
+        self
+    }
+    /// Sets `transformValueDescription`.
+    #[must_use]
+    pub fn with_transform_value_description(
+        mut self,
+        transform_value_description: impl Into<String>,
+    ) -> Self {
+        self.transform_value_description = Some(transform_value_description.into());
+        self
+    }
+    /// Sets `transformValueLabel`.
+    #[must_use]
+    pub fn with_transform_value_label(mut self, transform_value_label: impl Into<String>) -> Self {
+        self.transform_value_label = Some(transform_value_label.into());
+        self
+    }
+    /// Sets `transformValueName`.
+    #[must_use]
+    pub fn with_transform_value_name(mut self, transform_value_name: impl Into<String>) -> Self {
+        self.transform_value_name = Some(transform_value_name.into());
+        self
+    }
+}
 /// The descriptor of [`FlowTransformValue`].
 pub(crate) static FLOW_TRANSFORM_VALUE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -18174,6 +26101,91 @@ pub struct FlowTransformValueAction {
     pub transform_type: FlowTransformValueActionType,
     #[serde(rename = "value", default, skip_serializing_if = "Option::is_none")]
     pub value: Option<FlowElementReferenceOrValue>,
+}
+#[cfg(feature = "builders")]
+impl FlowTransformValueAction {
+    /// Returns a `FlowTransformValueAction` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(transform_type: FlowTransformValueActionType) -> Self {
+        Self {
+            process_metadata_values: Vec::new(),
+            action_name: None,
+            action_type: None,
+            action_version_string: None,
+            assign_to_reference: None,
+            input_parameters: Vec::new(),
+            name: None,
+            output_field_api_name: None,
+            transform_type,
+            value: None,
+        }
+    }
+    /// Adds to `processMetadataValues`.
+    #[must_use]
+    pub fn with_process_metadata_values(
+        mut self,
+        process_metadata_values: impl IntoIterator<Item = FlowMetadataValue>,
+    ) -> Self {
+        self.process_metadata_values.extend(process_metadata_values);
+        self
+    }
+    /// Sets `actionName`.
+    #[must_use]
+    pub fn with_action_name(mut self, action_name: impl Into<String>) -> Self {
+        self.action_name = Some(action_name.into());
+        self
+    }
+    /// Sets `actionType`.
+    #[must_use]
+    pub fn with_action_type(mut self, action_type: crate::common::InvocableActionType) -> Self {
+        self.action_type = Some(action_type);
+        self
+    }
+    /// Sets `actionVersionString`.
+    #[must_use]
+    pub fn with_action_version_string(mut self, action_version_string: impl Into<String>) -> Self {
+        self.action_version_string = Some(action_version_string.into());
+        self
+    }
+    /// Sets `assignToReference`.
+    #[must_use]
+    pub fn with_assign_to_reference(mut self, assign_to_reference: impl Into<String>) -> Self {
+        self.assign_to_reference = Some(assign_to_reference.into());
+        self
+    }
+    /// Adds to `inputParameters`.
+    #[must_use]
+    pub fn with_input_parameters(
+        mut self,
+        input_parameters: impl IntoIterator<Item = FlowTransformValueActionInputParameter>,
+    ) -> Self {
+        self.input_parameters.extend(input_parameters);
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = Some(name.into());
+        self
+    }
+    /// Sets `outputFieldApiName`.
+    #[must_use]
+    pub fn with_output_field_api_name(mut self, output_field_api_name: impl Into<String>) -> Self {
+        self.output_field_api_name = Some(output_field_api_name.into());
+        self
+    }
+    /// Sets `transformType`.
+    #[must_use]
+    pub fn with_transform_type(mut self, transform_type: FlowTransformValueActionType) -> Self {
+        self.transform_type = transform_type;
+        self
+    }
+    /// Sets `value`.
+    #[must_use]
+    pub fn with_value(mut self, value: FlowElementReferenceOrValue) -> Self {
+        self.value = Some(value);
+        self
+    }
 }
 /// The descriptor of [`FlowTransformValueAction`].
 pub(crate) static FLOW_TRANSFORM_VALUE_ACTION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -18315,6 +26327,39 @@ pub struct FlowTransformValueActionInputParameter {
     pub name: String,
     #[serde(rename = "value", default, skip_serializing_if = "Option::is_none")]
     pub value: Option<FlowElementReferenceOrValue>,
+}
+#[cfg(feature = "builders")]
+impl FlowTransformValueActionInputParameter {
+    /// Returns a `FlowTransformValueActionInputParameter` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(name: impl Into<String>) -> Self {
+        Self {
+            process_metadata_values: Vec::new(),
+            name: name.into(),
+            value: None,
+        }
+    }
+    /// Adds to `processMetadataValues`.
+    #[must_use]
+    pub fn with_process_metadata_values(
+        mut self,
+        process_metadata_values: impl IntoIterator<Item = FlowMetadataValue>,
+    ) -> Self {
+        self.process_metadata_values.extend(process_metadata_values);
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+    /// Sets `value`.
+    #[must_use]
+    pub fn with_value(mut self, value: FlowElementReferenceOrValue) -> Self {
+        self.value = Some(value);
+        self
+    }
 }
 /// The descriptor of [`FlowTransformValueActionInputParameter`].
 pub(crate) static FLOW_TRANSFORM_VALUE_ACTION_INPUT_PARAMETER_DESCRIPTOR:
@@ -18639,6 +26684,82 @@ pub struct FlowValueMap {
     #[serde(rename = "valueMapEntries", default)]
     pub value_map_entries: Vec<FlowValueMapEntry>,
 }
+#[cfg(feature = "builders")]
+impl FlowValueMap {
+    /// Returns a `FlowValueMap` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(
+        default_value_strategy: FlowValueMapDefaultStrategy,
+        label: impl Into<String>,
+        source_type: FlowValueMapDataType,
+        target_type: FlowValueMapDataType,
+    ) -> Self {
+        Self {
+            full_name: None,
+            default_value: None,
+            default_value_strategy,
+            description: None,
+            label: label.into(),
+            source_type,
+            target_type,
+            value_map_entries: Vec::new(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `defaultValue`.
+    #[must_use]
+    pub fn with_default_value(mut self, default_value: impl Into<String>) -> Self {
+        self.default_value = Some(default_value.into());
+        self
+    }
+    /// Sets `defaultValueStrategy`.
+    #[must_use]
+    pub fn with_default_value_strategy(
+        mut self,
+        default_value_strategy: FlowValueMapDefaultStrategy,
+    ) -> Self {
+        self.default_value_strategy = default_value_strategy;
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Sets `sourceType`.
+    #[must_use]
+    pub fn with_source_type(mut self, source_type: FlowValueMapDataType) -> Self {
+        self.source_type = source_type;
+        self
+    }
+    /// Sets `targetType`.
+    #[must_use]
+    pub fn with_target_type(mut self, target_type: FlowValueMapDataType) -> Self {
+        self.target_type = target_type;
+        self
+    }
+    /// Adds to `valueMapEntries`.
+    #[must_use]
+    pub fn with_value_map_entries(
+        mut self,
+        value_map_entries: impl IntoIterator<Item = FlowValueMapEntry>,
+    ) -> Self {
+        self.value_map_entries.extend(value_map_entries);
+        self
+    }
+}
 /// The descriptor of [`FlowValueMap`].
 pub(crate) static FLOW_VALUE_MAP_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -18898,6 +27019,29 @@ pub struct FlowValueMapEntry {
     #[serde(rename = "targetValue", default)]
     pub target_value: String,
 }
+#[cfg(feature = "builders")]
+impl FlowValueMapEntry {
+    /// Returns a `FlowValueMapEntry` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(source_value: impl Into<String>, target_value: impl Into<String>) -> Self {
+        Self {
+            source_value: source_value.into(),
+            target_value: target_value.into(),
+        }
+    }
+    /// Sets `sourceValue`.
+    #[must_use]
+    pub fn with_source_value(mut self, source_value: impl Into<String>) -> Self {
+        self.source_value = source_value.into();
+        self
+    }
+    /// Sets `targetValue`.
+    #[must_use]
+    pub fn with_target_value(mut self, target_value: impl Into<String>) -> Self {
+        self.target_value = target_value.into();
+        self
+    }
+}
 /// The descriptor of [`FlowValueMapEntry`].
 pub(crate) static FLOW_VALUE_MAP_ENTRY_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -19050,6 +27194,95 @@ pub struct FlowVariable {
     pub scale: Option<i32>,
     #[serde(rename = "value", default, skip_serializing_if = "Option::is_none")]
     pub value: Option<FlowElementReferenceOrValue>,
+}
+#[cfg(feature = "builders")]
+impl FlowVariable {
+    /// Returns a `FlowVariable` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(data_type: crate::common::FlowDataType) -> Self {
+        Self {
+            process_metadata_values: Vec::new(),
+            description: None,
+            name: None,
+            apex_class: None,
+            data_type,
+            is_collection: None,
+            is_input: None,
+            is_output: None,
+            object_type: None,
+            scale: None,
+            value: None,
+        }
+    }
+    /// Adds to `processMetadataValues`.
+    #[must_use]
+    pub fn with_process_metadata_values(
+        mut self,
+        process_metadata_values: impl IntoIterator<Item = FlowMetadataValue>,
+    ) -> Self {
+        self.process_metadata_values.extend(process_metadata_values);
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = Some(name.into());
+        self
+    }
+    /// Sets `apexClass`.
+    #[must_use]
+    pub fn with_apex_class(mut self, apex_class: impl Into<String>) -> Self {
+        self.apex_class = Some(apex_class.into());
+        self
+    }
+    /// Sets `dataType`.
+    #[must_use]
+    pub fn with_data_type(mut self, data_type: crate::common::FlowDataType) -> Self {
+        self.data_type = data_type;
+        self
+    }
+    /// Sets `isCollection`.
+    #[must_use]
+    pub fn with_is_collection(mut self, is_collection: bool) -> Self {
+        self.is_collection = Some(is_collection);
+        self
+    }
+    /// Sets `isInput`.
+    #[must_use]
+    pub fn with_is_input(mut self, is_input: bool) -> Self {
+        self.is_input = Some(is_input);
+        self
+    }
+    /// Sets `isOutput`.
+    #[must_use]
+    pub fn with_is_output(mut self, is_output: bool) -> Self {
+        self.is_output = Some(is_output);
+        self
+    }
+    /// Sets `objectType`.
+    #[must_use]
+    pub fn with_object_type(mut self, object_type: impl Into<String>) -> Self {
+        self.object_type = Some(object_type.into());
+        self
+    }
+    /// Sets `scale`.
+    #[must_use]
+    pub fn with_scale(mut self, scale: i32) -> Self {
+        self.scale = Some(scale);
+        self
+    }
+    /// Sets `value`.
+    #[must_use]
+    pub fn with_value(mut self, value: FlowElementReferenceOrValue) -> Self {
+        self.value = Some(value);
+        self
+    }
 }
 /// The descriptor of [`FlowVariable`].
 pub(crate) static FLOW_VARIABLE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -19273,6 +27506,35 @@ pub struct FlowVisibilityRule {
     #[serde(rename = "conditions", default)]
     pub conditions: Vec<FlowCondition>,
 }
+#[cfg(feature = "builders")]
+impl FlowVisibilityRule {
+    /// Returns a `FlowVisibilityRule` with every field absent or empty.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Adds to `processMetadataValues`.
+    #[must_use]
+    pub fn with_process_metadata_values(
+        mut self,
+        process_metadata_values: impl IntoIterator<Item = FlowMetadataValue>,
+    ) -> Self {
+        self.process_metadata_values.extend(process_metadata_values);
+        self
+    }
+    /// Sets `conditionLogic`.
+    #[must_use]
+    pub fn with_condition_logic(mut self, condition_logic: impl Into<String>) -> Self {
+        self.condition_logic = Some(condition_logic.into());
+        self
+    }
+    /// Adds to `conditions`.
+    #[must_use]
+    pub fn with_conditions(mut self, conditions: impl IntoIterator<Item = FlowCondition>) -> Self {
+        self.conditions.extend(conditions);
+        self
+    }
+}
 /// The descriptor of [`FlowVisibilityRule`].
 pub(crate) static FLOW_VISIBILITY_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -19376,6 +27638,119 @@ pub struct FlowWait {
     pub time_zone_id: Option<String>,
     #[serde(rename = "waitEvents", default)]
     pub wait_events: Vec<FlowWaitEvent>,
+}
+#[cfg(feature = "builders")]
+impl FlowWait {
+    /// Returns a `FlowWait` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(
+        location_x: i32,
+        location_y: i32,
+        default_connector_label: impl Into<String>,
+    ) -> Self {
+        Self {
+            process_metadata_values: Vec::new(),
+            description: None,
+            name: None,
+            element_subtype: None,
+            group: None,
+            label: None,
+            location_x,
+            location_y,
+            default_connector: None,
+            default_connector_label: default_connector_label.into(),
+            fault_connector: None,
+            time_zone_id: None,
+            wait_events: Vec::new(),
+        }
+    }
+    /// Adds to `processMetadataValues`.
+    #[must_use]
+    pub fn with_process_metadata_values(
+        mut self,
+        process_metadata_values: impl IntoIterator<Item = FlowMetadataValue>,
+    ) -> Self {
+        self.process_metadata_values.extend(process_metadata_values);
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = Some(name.into());
+        self
+    }
+    /// Sets `elementSubtype`.
+    #[must_use]
+    pub fn with_element_subtype(mut self, element_subtype: FlowElementSubtype) -> Self {
+        self.element_subtype = Some(element_subtype);
+        self
+    }
+    /// Sets `group`.
+    #[must_use]
+    pub fn with_group(mut self, group: impl Into<String>) -> Self {
+        self.group = Some(group.into());
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = Some(label.into());
+        self
+    }
+    /// Sets `locationX`.
+    #[must_use]
+    pub fn with_location_x(mut self, location_x: i32) -> Self {
+        self.location_x = location_x;
+        self
+    }
+    /// Sets `locationY`.
+    #[must_use]
+    pub fn with_location_y(mut self, location_y: i32) -> Self {
+        self.location_y = location_y;
+        self
+    }
+    /// Sets `defaultConnector`.
+    #[must_use]
+    pub fn with_default_connector(mut self, default_connector: FlowConnector) -> Self {
+        self.default_connector = Some(default_connector);
+        self
+    }
+    /// Sets `defaultConnectorLabel`.
+    #[must_use]
+    pub fn with_default_connector_label(
+        mut self,
+        default_connector_label: impl Into<String>,
+    ) -> Self {
+        self.default_connector_label = default_connector_label.into();
+        self
+    }
+    /// Sets `faultConnector`.
+    #[must_use]
+    pub fn with_fault_connector(mut self, fault_connector: FlowConnector) -> Self {
+        self.fault_connector = Some(fault_connector);
+        self
+    }
+    /// Sets `timeZoneId`.
+    #[must_use]
+    pub fn with_time_zone_id(mut self, time_zone_id: impl Into<String>) -> Self {
+        self.time_zone_id = Some(time_zone_id.into());
+        self
+    }
+    /// Adds to `waitEvents`.
+    #[must_use]
+    pub fn with_wait_events(
+        mut self,
+        wait_events: impl IntoIterator<Item = FlowWaitEvent>,
+    ) -> Self {
+        self.wait_events.extend(wait_events);
+        self
+    }
 }
 /// The descriptor of [`FlowWait`].
 pub(crate) static FLOW_WAIT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -19647,6 +28022,195 @@ pub struct FlowWaitEvent {
         skip_serializing_if = "Option::is_none"
     )]
     pub resume_time: Option<crate::temporal_value::TemporalValue>,
+}
+#[cfg(feature = "builders")]
+impl FlowWaitEvent {
+    /// Returns a `FlowWaitEvent` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(label: impl Into<String>) -> Self {
+        Self {
+            process_metadata_values: Vec::new(),
+            description: None,
+            name: None,
+            associated_element: None,
+            automation_event_name: None,
+            automation_event_type: None,
+            condition_logic: None,
+            conditions: Vec::new(),
+            connector: None,
+            event_type: None,
+            filter_logic: None,
+            filters: Vec::new(),
+            input_parameters: Vec::new(),
+            interaction_type: None,
+            label: label.into(),
+            max_batch_size: None,
+            object: None,
+            offset: None,
+            offset_unit: None,
+            output_parameters: Vec::new(),
+            record_trigger_type: None,
+            resume_date: None,
+            resume_date_reference: None,
+            resume_time: None,
+        }
+    }
+    /// Adds to `processMetadataValues`.
+    #[must_use]
+    pub fn with_process_metadata_values(
+        mut self,
+        process_metadata_values: impl IntoIterator<Item = FlowMetadataValue>,
+    ) -> Self {
+        self.process_metadata_values.extend(process_metadata_values);
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = Some(name.into());
+        self
+    }
+    /// Sets `associatedElement`.
+    #[must_use]
+    pub fn with_associated_element(mut self, associated_element: impl Into<String>) -> Self {
+        self.associated_element = Some(associated_element.into());
+        self
+    }
+    /// Sets `automationEventName`.
+    #[must_use]
+    pub fn with_automation_event_name(mut self, automation_event_name: impl Into<String>) -> Self {
+        self.automation_event_name = Some(automation_event_name.into());
+        self
+    }
+    /// Sets `automationEventType`.
+    #[must_use]
+    pub fn with_automation_event_type(
+        mut self,
+        automation_event_type: crate::common::InvocableActionType,
+    ) -> Self {
+        self.automation_event_type = Some(automation_event_type);
+        self
+    }
+    /// Sets `conditionLogic`.
+    #[must_use]
+    pub fn with_condition_logic(mut self, condition_logic: impl Into<String>) -> Self {
+        self.condition_logic = Some(condition_logic.into());
+        self
+    }
+    /// Adds to `conditions`.
+    #[must_use]
+    pub fn with_conditions(mut self, conditions: impl IntoIterator<Item = FlowCondition>) -> Self {
+        self.conditions.extend(conditions);
+        self
+    }
+    /// Sets `connector`.
+    #[must_use]
+    pub fn with_connector(mut self, connector: FlowConnector) -> Self {
+        self.connector = Some(connector);
+        self
+    }
+    /// Sets `eventType`.
+    #[must_use]
+    pub fn with_event_type(mut self, event_type: impl Into<String>) -> Self {
+        self.event_type = Some(event_type.into());
+        self
+    }
+    /// Sets `filterLogic`.
+    #[must_use]
+    pub fn with_filter_logic(mut self, filter_logic: impl Into<String>) -> Self {
+        self.filter_logic = Some(filter_logic.into());
+        self
+    }
+    /// Adds to `filters`.
+    #[must_use]
+    pub fn with_filters(mut self, filters: impl IntoIterator<Item = FlowRecordFilter>) -> Self {
+        self.filters.extend(filters);
+        self
+    }
+    /// Adds to `inputParameters`.
+    #[must_use]
+    pub fn with_input_parameters(
+        mut self,
+        input_parameters: impl IntoIterator<Item = FlowWaitEventInputParameter>,
+    ) -> Self {
+        self.input_parameters.extend(input_parameters);
+        self
+    }
+    /// Sets `interactionType`.
+    #[must_use]
+    pub fn with_interaction_type(mut self, interaction_type: FlowWaitInteractionType) -> Self {
+        self.interaction_type = Some(interaction_type);
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Sets `maxBatchSize`.
+    #[must_use]
+    pub fn with_max_batch_size(mut self, max_batch_size: i32) -> Self {
+        self.max_batch_size = Some(max_batch_size);
+        self
+    }
+    /// Sets `object`.
+    #[must_use]
+    pub fn with_object(mut self, object: impl Into<String>) -> Self {
+        self.object = Some(object.into());
+        self
+    }
+    /// Sets `offset`.
+    #[must_use]
+    pub fn with_offset(mut self, offset: i32) -> Self {
+        self.offset = Some(offset);
+        self
+    }
+    /// Sets `offsetUnit`.
+    #[must_use]
+    pub fn with_offset_unit(mut self, offset_unit: FlowScheduledPathOffsetUnit) -> Self {
+        self.offset_unit = Some(offset_unit);
+        self
+    }
+    /// Adds to `outputParameters`.
+    #[must_use]
+    pub fn with_output_parameters(
+        mut self,
+        output_parameters: impl IntoIterator<Item = FlowWaitEventOutputParameter>,
+    ) -> Self {
+        self.output_parameters.extend(output_parameters);
+        self
+    }
+    /// Sets `recordTriggerType`.
+    #[must_use]
+    pub fn with_record_trigger_type(mut self, record_trigger_type: RecordTriggerType) -> Self {
+        self.record_trigger_type = Some(record_trigger_type);
+        self
+    }
+    /// Sets `resumeDate`.
+    #[must_use]
+    pub fn with_resume_date(mut self, resume_date: crate::temporal_value::TemporalValue) -> Self {
+        self.resume_date = Some(resume_date);
+        self
+    }
+    /// Sets `resumeDateReference`.
+    #[must_use]
+    pub fn with_resume_date_reference(mut self, resume_date_reference: impl Into<String>) -> Self {
+        self.resume_date_reference = Some(resume_date_reference.into());
+        self
+    }
+    /// Sets `resumeTime`.
+    #[must_use]
+    pub fn with_resume_time(mut self, resume_time: crate::temporal_value::TemporalValue) -> Self {
+        self.resume_time = Some(resume_time);
+        self
+    }
 }
 /// The descriptor of [`FlowWaitEvent`].
 pub(crate) static FLOW_WAIT_EVENT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -19936,6 +28500,35 @@ pub struct FlowWaitEventInputParameter {
     #[serde(rename = "value", default, skip_serializing_if = "Option::is_none")]
     pub value: Option<FlowElementReferenceOrValue>,
 }
+#[cfg(feature = "builders")]
+impl FlowWaitEventInputParameter {
+    /// Returns a `FlowWaitEventInputParameter` with every field absent or empty.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Adds to `processMetadataValues`.
+    #[must_use]
+    pub fn with_process_metadata_values(
+        mut self,
+        process_metadata_values: impl IntoIterator<Item = FlowMetadataValue>,
+    ) -> Self {
+        self.process_metadata_values.extend(process_metadata_values);
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = Some(name.into());
+        self
+    }
+    /// Sets `value`.
+    #[must_use]
+    pub fn with_value(mut self, value: FlowElementReferenceOrValue) -> Self {
+        self.value = Some(value);
+        self
+    }
+}
 /// The descriptor of [`FlowWaitEventInputParameter`].
 pub(crate) static FLOW_WAIT_EVENT_INPUT_PARAMETER_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -19999,6 +28592,39 @@ pub struct FlowWaitEventOutputParameter {
     pub assign_to_reference: String,
     #[serde(rename = "name", default)]
     pub name: String,
+}
+#[cfg(feature = "builders")]
+impl FlowWaitEventOutputParameter {
+    /// Returns a `FlowWaitEventOutputParameter` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(assign_to_reference: impl Into<String>, name: impl Into<String>) -> Self {
+        Self {
+            process_metadata_values: Vec::new(),
+            assign_to_reference: assign_to_reference.into(),
+            name: name.into(),
+        }
+    }
+    /// Adds to `processMetadataValues`.
+    #[must_use]
+    pub fn with_process_metadata_values(
+        mut self,
+        process_metadata_values: impl IntoIterator<Item = FlowMetadataValue>,
+    ) -> Self {
+        self.process_metadata_values.extend(process_metadata_values);
+        self
+    }
+    /// Sets `assignToReference`.
+    #[must_use]
+    pub fn with_assign_to_reference(mut self, assign_to_reference: impl Into<String>) -> Self {
+        self.assign_to_reference = assign_to_reference.into();
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
 }
 /// The descriptor of [`FlowWaitEventOutputParameter`].
 pub(crate) static FLOW_WAIT_EVENT_OUTPUT_PARAMETER_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -20218,6 +28844,89 @@ pub struct ProcessFlowMigration {
     pub migrated_criteria_name: Option<String>,
     #[serde(rename = "processVersion", default)]
     pub process_version: String,
+}
+#[cfg(feature = "builders")]
+impl ProcessFlowMigration {
+    /// Returns a `ProcessFlowMigration` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        destination_flow_definition: impl Into<String>,
+        destination_flow_version: impl Into<String>,
+        developer_name: impl Into<String>,
+        master_label: impl Into<String>,
+        process_version: impl Into<String>,
+    ) -> Self {
+        Self {
+            full_name: None,
+            destination_flow_definition: destination_flow_definition.into(),
+            destination_flow_version: destination_flow_version.into(),
+            developer_name: developer_name.into(),
+            master_label: master_label.into(),
+            migrated_criteria_label: None,
+            migrated_criteria_name: None,
+            process_version: process_version.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `destinationFlowDefinition`.
+    #[must_use]
+    pub fn with_destination_flow_definition(
+        mut self,
+        destination_flow_definition: impl Into<String>,
+    ) -> Self {
+        self.destination_flow_definition = destination_flow_definition.into();
+        self
+    }
+    /// Sets `destinationFlowVersion`.
+    #[must_use]
+    pub fn with_destination_flow_version(
+        mut self,
+        destination_flow_version: impl Into<String>,
+    ) -> Self {
+        self.destination_flow_version = destination_flow_version.into();
+        self
+    }
+    /// Sets `developerName`.
+    #[must_use]
+    pub fn with_developer_name(mut self, developer_name: impl Into<String>) -> Self {
+        self.developer_name = developer_name.into();
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `migratedCriteriaLabel`.
+    #[must_use]
+    pub fn with_migrated_criteria_label(
+        mut self,
+        migrated_criteria_label: impl Into<String>,
+    ) -> Self {
+        self.migrated_criteria_label = Some(migrated_criteria_label.into());
+        self
+    }
+    /// Sets `migratedCriteriaName`.
+    #[must_use]
+    pub fn with_migrated_criteria_name(
+        mut self,
+        migrated_criteria_name: impl Into<String>,
+    ) -> Self {
+        self.migrated_criteria_name = Some(migrated_criteria_name.into());
+        self
+    }
+    /// Sets `processVersion`.
+    #[must_use]
+    pub fn with_process_version(mut self, process_version: impl Into<String>) -> Self {
+        self.process_version = process_version.into();
+        self
+    }
 }
 /// The descriptor of [`ProcessFlowMigration`].
 pub(crate) static PROCESS_FLOW_MIGRATION_DESCRIPTOR: crate::descriptor::TypeDescriptor =

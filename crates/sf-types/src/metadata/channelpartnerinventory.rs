@@ -13,6 +13,30 @@ pub struct IndustriesChannelPartnerInventorySettings {
     )]
     pub enable_channel_partner_inventory_tracking: Option<bool>,
 }
+#[cfg(feature = "builders")]
+impl IndustriesChannelPartnerInventorySettings {
+    /// Returns a `IndustriesChannelPartnerInventorySettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enableChannelPartnerInventoryTracking`.
+    #[must_use]
+    pub fn with_enable_channel_partner_inventory_tracking(
+        mut self,
+        enable_channel_partner_inventory_tracking: bool,
+    ) -> Self {
+        self.enable_channel_partner_inventory_tracking =
+            Some(enable_channel_partner_inventory_tracking);
+        self
+    }
+}
 /// The descriptor of [`IndustriesChannelPartnerInventorySettings`].
 pub(crate) static INDUSTRIES_CHANNEL_PARTNER_INVENTORY_SETTINGS_DESCRIPTOR:
     crate::descriptor::TypeDescriptor = crate::descriptor::TypeDescriptor {

@@ -22,6 +22,67 @@ pub struct WorkflowFlowAction {
     #[serde(rename = "protected", default)]
     pub protected: bool,
 }
+#[cfg(feature = "builders")]
+impl WorkflowFlowAction {
+    /// Returns a `WorkflowFlowAction` with the given fields set, each required `bool` `false` and every other field absent or empty.
+    #[must_use]
+    pub fn new(flow: impl Into<String>, label: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            description: None,
+            flow: flow.into(),
+            flow_inputs: Vec::new(),
+            label: label.into(),
+            language: None,
+            protected: false,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `flow`.
+    #[must_use]
+    pub fn with_flow(mut self, flow: impl Into<String>) -> Self {
+        self.flow = flow.into();
+        self
+    }
+    /// Adds to `flowInputs`.
+    #[must_use]
+    pub fn with_flow_inputs(
+        mut self,
+        flow_inputs: impl IntoIterator<Item = WorkflowFlowActionParameter>,
+    ) -> Self {
+        self.flow_inputs.extend(flow_inputs);
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Sets `language`.
+    #[must_use]
+    pub fn with_language(mut self, language: impl Into<String>) -> Self {
+        self.language = Some(language.into());
+        self
+    }
+    /// Sets `protected`.
+    #[must_use]
+    pub fn with_protected(mut self, protected: bool) -> Self {
+        self.protected = protected;
+        self
+    }
+}
 /// The descriptor of [`WorkflowFlowAction`].
 pub(crate) static WORKFLOW_FLOW_ACTION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -132,6 +193,29 @@ pub struct WorkflowFlowActionParameter {
     pub name: String,
     #[serde(rename = "value", default, skip_serializing_if = "Option::is_none")]
     pub value: Option<String>,
+}
+#[cfg(feature = "builders")]
+impl WorkflowFlowActionParameter {
+    /// Returns a `WorkflowFlowActionParameter` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(name: impl Into<String>) -> Self {
+        Self {
+            name: name.into(),
+            value: None,
+        }
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+    /// Sets `value`.
+    #[must_use]
+    pub fn with_value(mut self, value: impl Into<String>) -> Self {
+        self.value = Some(value.into());
+        self
+    }
 }
 /// The descriptor of [`WorkflowFlowActionParameter`].
 pub(crate) static WORKFLOW_FLOW_ACTION_PARAMETER_DESCRIPTOR: crate::descriptor::TypeDescriptor =

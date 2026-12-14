@@ -25,6 +25,70 @@ pub struct CallCenterRoutingMap {
     #[serde(rename = "referenceRecord", default)]
     pub reference_record: String,
 }
+#[cfg(feature = "builders")]
+impl CallCenterRoutingMap {
+    /// Returns a `CallCenterRoutingMap` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        call_center: impl Into<String>,
+        developer_name: impl Into<String>,
+        external_id: impl Into<String>,
+        master_label: impl Into<String>,
+        reference_record: impl Into<String>,
+    ) -> Self {
+        Self {
+            full_name: None,
+            call_center: call_center.into(),
+            developer_name: developer_name.into(),
+            external_id: external_id.into(),
+            master_label: master_label.into(),
+            quick_connect: None,
+            reference_record: reference_record.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `callCenter`.
+    #[must_use]
+    pub fn with_call_center(mut self, call_center: impl Into<String>) -> Self {
+        self.call_center = call_center.into();
+        self
+    }
+    /// Sets `developerName`.
+    #[must_use]
+    pub fn with_developer_name(mut self, developer_name: impl Into<String>) -> Self {
+        self.developer_name = developer_name.into();
+        self
+    }
+    /// Sets `externalId`.
+    #[must_use]
+    pub fn with_external_id(mut self, external_id: impl Into<String>) -> Self {
+        self.external_id = external_id.into();
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `quickConnect`.
+    #[must_use]
+    pub fn with_quick_connect(mut self, quick_connect: impl Into<String>) -> Self {
+        self.quick_connect = Some(quick_connect.into());
+        self
+    }
+    /// Sets `referenceRecord`.
+    #[must_use]
+    pub fn with_reference_record(mut self, reference_record: impl Into<String>) -> Self {
+        self.reference_record = reference_record.into();
+        self
+    }
+}
 /// The descriptor of [`CallCenterRoutingMap`].
 pub(crate) static CALL_CENTER_ROUTING_MAP_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {

@@ -70,6 +70,24 @@ pub struct PublicGroups {
     #[serde(rename = "publicGroup", default)]
     pub public_group: Vec<String>,
 }
+#[cfg(feature = "builders")]
+impl PublicGroups {
+    /// Returns a `PublicGroups` with every field absent or empty.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Adds to `publicGroup`.
+    #[must_use]
+    pub fn with_public_group(
+        mut self,
+        public_group: impl IntoIterator<Item = impl Into<String>>,
+    ) -> Self {
+        self.public_group
+            .extend(public_group.into_iter().map(Into::into));
+        self
+    }
+}
 /// The descriptor of [`PublicGroups`].
 pub(crate) static PUBLIC_GROUPS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -141,6 +159,81 @@ pub struct Queue {
     pub queue_routing_config: Option<String>,
     #[serde(rename = "queueSobject", default)]
     pub queue_sobject: Vec<QueueSobject>,
+}
+#[cfg(feature = "builders")]
+impl Queue {
+    /// Returns a `Queue` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(name: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            description: None,
+            does_include_bosses: None,
+            does_send_email_to_members: None,
+            email: None,
+            name: name.into(),
+            queue_members: None,
+            queue_routing_config: None,
+            queue_sobject: Vec::new(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `doesIncludeBosses`.
+    #[must_use]
+    pub fn with_does_include_bosses(mut self, does_include_bosses: bool) -> Self {
+        self.does_include_bosses = Some(does_include_bosses);
+        self
+    }
+    /// Sets `doesSendEmailToMembers`.
+    #[must_use]
+    pub fn with_does_send_email_to_members(mut self, does_send_email_to_members: bool) -> Self {
+        self.does_send_email_to_members = Some(does_send_email_to_members);
+        self
+    }
+    /// Sets `email`.
+    #[must_use]
+    pub fn with_email(mut self, email: impl Into<String>) -> Self {
+        self.email = Some(email.into());
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+    /// Sets `queueMembers`.
+    #[must_use]
+    pub fn with_queue_members(mut self, queue_members: QueueMembers) -> Self {
+        self.queue_members = Some(queue_members);
+        self
+    }
+    /// Sets `queueRoutingConfig`.
+    #[must_use]
+    pub fn with_queue_routing_config(mut self, queue_routing_config: impl Into<String>) -> Self {
+        self.queue_routing_config = Some(queue_routing_config.into());
+        self
+    }
+    /// Adds to `queueSobject`.
+    #[must_use]
+    pub fn with_queue_sobject(
+        mut self,
+        queue_sobject: impl IntoIterator<Item = QueueSobject>,
+    ) -> Self {
+        self.queue_sobject.extend(queue_sobject);
+        self
+    }
 }
 /// The descriptor of [`Queue`].
 pub(crate) static QUEUE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -292,6 +385,50 @@ pub struct QueueMembers {
     pub roles: Option<Roles>,
     #[serde(rename = "users", default, skip_serializing_if = "Option::is_none")]
     pub users: Option<Users>,
+}
+#[cfg(feature = "builders")]
+impl QueueMembers {
+    /// Returns a `QueueMembers` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `publicGroups`.
+    #[must_use]
+    pub fn with_public_groups(mut self, public_groups: PublicGroups) -> Self {
+        self.public_groups = Some(public_groups);
+        self
+    }
+    /// Sets `roleAndSubordinates`.
+    #[must_use]
+    pub fn with_role_and_subordinates(
+        mut self,
+        role_and_subordinates: RoleAndSubordinates,
+    ) -> Self {
+        self.role_and_subordinates = Some(role_and_subordinates);
+        self
+    }
+    /// Sets `roleAndSubordinatesInternal`.
+    #[must_use]
+    pub fn with_role_and_subordinates_internal(
+        mut self,
+        role_and_subordinates_internal: RoleAndSubordinatesInternal,
+    ) -> Self {
+        self.role_and_subordinates_internal = Some(role_and_subordinates_internal);
+        self
+    }
+    /// Sets `roles`.
+    #[must_use]
+    pub fn with_roles(mut self, roles: Roles) -> Self {
+        self.roles = Some(roles);
+        self
+    }
+    /// Sets `users`.
+    #[must_use]
+    pub fn with_users(mut self, users: Users) -> Self {
+        self.users = Some(users);
+        self
+    }
 }
 /// The descriptor of [`QueueMembers`].
 pub(crate) static QUEUE_MEMBERS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -478,6 +615,139 @@ pub struct QueueRoutingConfig {
         skip_serializing_if = "Option::is_none"
     )]
     pub user_overflow_assignee: Option<String>,
+}
+#[cfg(feature = "builders")]
+impl QueueRoutingConfig {
+    /// Returns a `QueueRoutingConfig` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(
+        label: impl Into<String>,
+        routing_model: RoutingModel,
+        routing_priority: i32,
+    ) -> Self {
+        Self {
+            full_name: None,
+            capacity_percentage: None,
+            capacity_type: None,
+            capacity_weight: None,
+            drop_additional_skills_timeout: None,
+            is_attribute_based: None,
+            label: label.into(),
+            paused_capacity_percentage: None,
+            paused_capacity_weight: None,
+            push_timeout: None,
+            queue_overflow_assignee: None,
+            routing_model,
+            routing_priority,
+            skills: Vec::new(),
+            user_overflow_assignee: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `capacityPercentage`.
+    #[must_use]
+    pub fn with_capacity_percentage(mut self, capacity_percentage: crate::Decimal) -> Self {
+        self.capacity_percentage = Some(capacity_percentage);
+        self
+    }
+    /// Sets `capacityType`.
+    #[must_use]
+    pub fn with_capacity_type(mut self, capacity_type: CapacityType) -> Self {
+        self.capacity_type = Some(capacity_type);
+        self
+    }
+    /// Sets `capacityWeight`.
+    #[must_use]
+    pub fn with_capacity_weight(mut self, capacity_weight: crate::Decimal) -> Self {
+        self.capacity_weight = Some(capacity_weight);
+        self
+    }
+    /// Sets `dropAdditionalSkillsTimeout`.
+    #[must_use]
+    pub fn with_drop_additional_skills_timeout(
+        mut self,
+        drop_additional_skills_timeout: i32,
+    ) -> Self {
+        self.drop_additional_skills_timeout = Some(drop_additional_skills_timeout);
+        self
+    }
+    /// Sets `isAttributeBased`.
+    #[must_use]
+    pub fn with_is_attribute_based(mut self, is_attribute_based: bool) -> Self {
+        self.is_attribute_based = Some(is_attribute_based);
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Sets `pausedCapacityPercentage`.
+    #[must_use]
+    pub fn with_paused_capacity_percentage(
+        mut self,
+        paused_capacity_percentage: crate::Decimal,
+    ) -> Self {
+        self.paused_capacity_percentage = Some(paused_capacity_percentage);
+        self
+    }
+    /// Sets `pausedCapacityWeight`.
+    #[must_use]
+    pub fn with_paused_capacity_weight(mut self, paused_capacity_weight: crate::Decimal) -> Self {
+        self.paused_capacity_weight = Some(paused_capacity_weight);
+        self
+    }
+    /// Sets `pushTimeout`.
+    #[must_use]
+    pub fn with_push_timeout(mut self, push_timeout: i32) -> Self {
+        self.push_timeout = Some(push_timeout);
+        self
+    }
+    /// Sets `queueOverflowAssignee`.
+    #[must_use]
+    pub fn with_queue_overflow_assignee(
+        mut self,
+        queue_overflow_assignee: impl Into<String>,
+    ) -> Self {
+        self.queue_overflow_assignee = Some(queue_overflow_assignee.into());
+        self
+    }
+    /// Sets `routingModel`.
+    #[must_use]
+    pub fn with_routing_model(mut self, routing_model: RoutingModel) -> Self {
+        self.routing_model = routing_model;
+        self
+    }
+    /// Sets `routingPriority`.
+    #[must_use]
+    pub fn with_routing_priority(mut self, routing_priority: i32) -> Self {
+        self.routing_priority = routing_priority;
+        self
+    }
+    /// Adds to `skills`.
+    #[must_use]
+    pub fn with_skills(
+        mut self,
+        skills: impl IntoIterator<Item = QueueRoutingConfigSkill>,
+    ) -> Self {
+        self.skills.extend(skills);
+        self
+    }
+    /// Sets `userOverflowAssignee`.
+    #[must_use]
+    pub fn with_user_overflow_assignee(
+        mut self,
+        user_overflow_assignee: impl Into<String>,
+    ) -> Self {
+        self.user_overflow_assignee = Some(user_overflow_assignee.into());
+        self
+    }
 }
 /// The descriptor of [`QueueRoutingConfig`].
 pub(crate) static QUEUE_ROUTING_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -670,6 +940,20 @@ pub struct QueueRoutingConfigSkill {
     #[serde(rename = "skill", default, skip_serializing_if = "Option::is_none")]
     pub skill: Option<String>,
 }
+#[cfg(feature = "builders")]
+impl QueueRoutingConfigSkill {
+    /// Returns a `QueueRoutingConfigSkill` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `skill`.
+    #[must_use]
+    pub fn with_skill(mut self, skill: impl Into<String>) -> Self {
+        self.skill = Some(skill.into());
+        self
+    }
+}
 /// The descriptor of [`QueueRoutingConfigSkill`].
 pub(crate) static QUEUE_ROUTING_CONFIG_SKILL_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -702,6 +986,22 @@ pub struct QueueSobject {
     #[serde(rename = "sobjectType", default)]
     pub sobject_type: String,
 }
+#[cfg(feature = "builders")]
+impl QueueSobject {
+    /// Returns a `QueueSobject` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(sobject_type: impl Into<String>) -> Self {
+        Self {
+            sobject_type: sobject_type.into(),
+        }
+    }
+    /// Sets `sobjectType`.
+    #[must_use]
+    pub fn with_sobject_type(mut self, sobject_type: impl Into<String>) -> Self {
+        self.sobject_type = sobject_type.into();
+        self
+    }
+}
 /// The descriptor of [`QueueSobject`].
 pub(crate) static QUEUE_SOBJECT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -732,6 +1032,24 @@ impl crate::descriptor::Described for QueueSobject {
 pub struct RoleAndSubordinates {
     #[serde(rename = "roleAndSubordinate", default)]
     pub role_and_subordinate: Vec<String>,
+}
+#[cfg(feature = "builders")]
+impl RoleAndSubordinates {
+    /// Returns a `RoleAndSubordinates` with every field absent or empty.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Adds to `roleAndSubordinate`.
+    #[must_use]
+    pub fn with_role_and_subordinate(
+        mut self,
+        role_and_subordinate: impl IntoIterator<Item = impl Into<String>>,
+    ) -> Self {
+        self.role_and_subordinate
+            .extend(role_and_subordinate.into_iter().map(Into::into));
+        self
+    }
 }
 /// The descriptor of [`RoleAndSubordinates`].
 pub(crate) static ROLE_AND_SUBORDINATES_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -765,6 +1083,24 @@ pub struct RoleAndSubordinatesInternal {
     #[serde(rename = "roleAndSubordinateInternal", default)]
     pub role_and_subordinate_internal: Vec<String>,
 }
+#[cfg(feature = "builders")]
+impl RoleAndSubordinatesInternal {
+    /// Returns a `RoleAndSubordinatesInternal` with every field absent or empty.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Adds to `roleAndSubordinateInternal`.
+    #[must_use]
+    pub fn with_role_and_subordinate_internal(
+        mut self,
+        role_and_subordinate_internal: impl IntoIterator<Item = impl Into<String>>,
+    ) -> Self {
+        self.role_and_subordinate_internal
+            .extend(role_and_subordinate_internal.into_iter().map(Into::into));
+        self
+    }
+}
 /// The descriptor of [`RoleAndSubordinatesInternal`].
 pub(crate) static ROLE_AND_SUBORDINATES_INTERNAL_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -796,6 +1132,20 @@ impl crate::descriptor::Described for RoleAndSubordinatesInternal {
 pub struct Roles {
     #[serde(rename = "role", default)]
     pub role: Vec<String>,
+}
+#[cfg(feature = "builders")]
+impl Roles {
+    /// Returns a `Roles` with every field absent or empty.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Adds to `role`.
+    #[must_use]
+    pub fn with_role(mut self, role: impl IntoIterator<Item = impl Into<String>>) -> Self {
+        self.role.extend(role.into_iter().map(Into::into));
+        self
+    }
 }
 /// The descriptor of [`Roles`].
 pub(crate) static ROLES_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -892,6 +1242,20 @@ impl crate::descriptor::Described for RoutingModel {
 pub struct Users {
     #[serde(rename = "user", default)]
     pub user: Vec<String>,
+}
+#[cfg(feature = "builders")]
+impl Users {
+    /// Returns a `Users` with every field absent or empty.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Adds to `user`.
+    #[must_use]
+    pub fn with_user(mut self, user: impl IntoIterator<Item = impl Into<String>>) -> Self {
+        self.user.extend(user.into_iter().map(Into::into));
+        self
+    }
 }
 /// The descriptor of [`Users`].
 pub(crate) static USERS_DESCRIPTOR: crate::descriptor::TypeDescriptor =

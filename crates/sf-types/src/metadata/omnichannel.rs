@@ -8,6 +8,26 @@ pub struct PresenceConfigAssignments {
     #[serde(rename = "users", default, skip_serializing_if = "Option::is_none")]
     pub users: Option<PresenceConfigUserAssignments>,
 }
+#[cfg(feature = "builders")]
+impl PresenceConfigAssignments {
+    /// Returns a `PresenceConfigAssignments` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `profiles`.
+    #[must_use]
+    pub fn with_profiles(mut self, profiles: PresenceConfigProfileAssignments) -> Self {
+        self.profiles = Some(profiles);
+        self
+    }
+    /// Sets `users`.
+    #[must_use]
+    pub fn with_users(mut self, users: PresenceConfigUserAssignments) -> Self {
+        self.users = Some(users);
+        self
+    }
+}
 /// The descriptor of [`PresenceConfigAssignments`].
 pub(crate) static PRESENCE_CONFIG_ASSIGNMENTS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -55,6 +75,20 @@ pub struct PresenceConfigProfileAssignments {
     #[serde(rename = "profile", default)]
     pub profile: Vec<String>,
 }
+#[cfg(feature = "builders")]
+impl PresenceConfigProfileAssignments {
+    /// Returns a `PresenceConfigProfileAssignments` with every field absent or empty.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Adds to `profile`.
+    #[must_use]
+    pub fn with_profile(mut self, profile: impl IntoIterator<Item = impl Into<String>>) -> Self {
+        self.profile.extend(profile.into_iter().map(Into::into));
+        self
+    }
+}
 /// The descriptor of [`PresenceConfigProfileAssignments`].
 pub(crate) static PRESENCE_CONFIG_PROFILE_ASSIGNMENTS_DESCRIPTOR:
     crate::descriptor::TypeDescriptor = crate::descriptor::TypeDescriptor {
@@ -86,6 +120,20 @@ impl crate::descriptor::Described for PresenceConfigProfileAssignments {
 pub struct PresenceConfigUserAssignments {
     #[serde(rename = "user", default)]
     pub user: Vec<String>,
+}
+#[cfg(feature = "builders")]
+impl PresenceConfigUserAssignments {
+    /// Returns a `PresenceConfigUserAssignments` with every field absent or empty.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Adds to `user`.
+    #[must_use]
+    pub fn with_user(mut self, user: impl IntoIterator<Item = impl Into<String>>) -> Self {
+        self.user.extend(user.into_iter().map(Into::into));
+        self
+    }
 }
 /// The descriptor of [`PresenceConfigUserAssignments`].
 pub(crate) static PRESENCE_CONFIG_USER_ASSIGNMENTS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -123,6 +171,29 @@ pub struct PresenceDeclineReason {
     pub full_name: Option<String>,
     #[serde(rename = "label", default)]
     pub label: String,
+}
+#[cfg(feature = "builders")]
+impl PresenceDeclineReason {
+    /// Returns a `PresenceDeclineReason` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(label: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            label: label.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
 }
 /// The descriptor of [`PresenceDeclineReason`].
 pub(crate) static PRESENCE_DECLINE_REASON_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -287,6 +358,158 @@ pub struct PresenceUserConfig {
         skip_serializing_if = "Option::is_none"
     )]
     pub user_display_name: Option<String>,
+}
+#[cfg(feature = "builders")]
+impl PresenceUserConfig {
+    /// Returns a `PresenceUserConfig` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(capacity: i32, label: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            acw_extension_duration: None,
+            after_convo_work_max_time: None,
+            assignments: None,
+            capacity,
+            decline_reasons: Vec::new(),
+            enable_auto_accept: None,
+            enable_decline: None,
+            enable_decline_reason: None,
+            enable_disconnect_sound: None,
+            enable_request_sound: None,
+            has_acw_extension_enabled: None,
+            has_after_convo_work_timer: None,
+            interruptible_capacity: None,
+            label: label.into(),
+            max_extensions: None,
+            presence_status_on_decline: None,
+            presence_status_on_push_timeout: None,
+            user_display_name: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `acwExtensionDuration`.
+    #[must_use]
+    pub fn with_acw_extension_duration(mut self, acw_extension_duration: i32) -> Self {
+        self.acw_extension_duration = Some(acw_extension_duration);
+        self
+    }
+    /// Sets `afterConvoWorkMaxTime`.
+    #[must_use]
+    pub fn with_after_convo_work_max_time(mut self, after_convo_work_max_time: i32) -> Self {
+        self.after_convo_work_max_time = Some(after_convo_work_max_time);
+        self
+    }
+    /// Sets `assignments`.
+    #[must_use]
+    pub fn with_assignments(mut self, assignments: PresenceConfigAssignments) -> Self {
+        self.assignments = Some(assignments);
+        self
+    }
+    /// Sets `capacity`.
+    #[must_use]
+    pub fn with_capacity(mut self, capacity: i32) -> Self {
+        self.capacity = capacity;
+        self
+    }
+    /// Adds to `declineReasons`.
+    #[must_use]
+    pub fn with_decline_reasons(
+        mut self,
+        decline_reasons: impl IntoIterator<Item = impl Into<String>>,
+    ) -> Self {
+        self.decline_reasons
+            .extend(decline_reasons.into_iter().map(Into::into));
+        self
+    }
+    /// Sets `enableAutoAccept`.
+    #[must_use]
+    pub fn with_enable_auto_accept(mut self, enable_auto_accept: bool) -> Self {
+        self.enable_auto_accept = Some(enable_auto_accept);
+        self
+    }
+    /// Sets `enableDecline`.
+    #[must_use]
+    pub fn with_enable_decline(mut self, enable_decline: bool) -> Self {
+        self.enable_decline = Some(enable_decline);
+        self
+    }
+    /// Sets `enableDeclineReason`.
+    #[must_use]
+    pub fn with_enable_decline_reason(mut self, enable_decline_reason: bool) -> Self {
+        self.enable_decline_reason = Some(enable_decline_reason);
+        self
+    }
+    /// Sets `enableDisconnectSound`.
+    #[must_use]
+    pub fn with_enable_disconnect_sound(mut self, enable_disconnect_sound: bool) -> Self {
+        self.enable_disconnect_sound = Some(enable_disconnect_sound);
+        self
+    }
+    /// Sets `enableRequestSound`.
+    #[must_use]
+    pub fn with_enable_request_sound(mut self, enable_request_sound: bool) -> Self {
+        self.enable_request_sound = Some(enable_request_sound);
+        self
+    }
+    /// Sets `hasAcwExtensionEnabled`.
+    #[must_use]
+    pub fn with_has_acw_extension_enabled(mut self, has_acw_extension_enabled: bool) -> Self {
+        self.has_acw_extension_enabled = Some(has_acw_extension_enabled);
+        self
+    }
+    /// Sets `hasAfterConvoWorkTimer`.
+    #[must_use]
+    pub fn with_has_after_convo_work_timer(mut self, has_after_convo_work_timer: bool) -> Self {
+        self.has_after_convo_work_timer = Some(has_after_convo_work_timer);
+        self
+    }
+    /// Sets `interruptibleCapacity`.
+    #[must_use]
+    pub fn with_interruptible_capacity(mut self, interruptible_capacity: i32) -> Self {
+        self.interruptible_capacity = Some(interruptible_capacity);
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Sets `maxExtensions`.
+    #[must_use]
+    pub fn with_max_extensions(mut self, max_extensions: impl Into<String>) -> Self {
+        self.max_extensions = Some(max_extensions.into());
+        self
+    }
+    /// Sets `presenceStatusOnDecline`.
+    #[must_use]
+    pub fn with_presence_status_on_decline(
+        mut self,
+        presence_status_on_decline: impl Into<String>,
+    ) -> Self {
+        self.presence_status_on_decline = Some(presence_status_on_decline.into());
+        self
+    }
+    /// Sets `presenceStatusOnPushTimeout`.
+    #[must_use]
+    pub fn with_presence_status_on_push_timeout(
+        mut self,
+        presence_status_on_push_timeout: impl Into<String>,
+    ) -> Self {
+        self.presence_status_on_push_timeout = Some(presence_status_on_push_timeout.into());
+        self
+    }
+    /// Sets `userDisplayName`.
+    #[must_use]
+    pub fn with_user_display_name(mut self, user_display_name: impl Into<String>) -> Self {
+        self.user_display_name = Some(user_display_name.into());
+        self
+    }
 }
 /// The descriptor of [`PresenceUserConfig`].
 pub(crate) static PRESENCE_USER_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -540,6 +763,50 @@ pub struct Skill {
     #[serde(rename = "skillType", default, skip_serializing_if = "Option::is_none")]
     pub skill_type: Option<String>,
 }
+#[cfg(feature = "builders")]
+impl Skill {
+    /// Returns a `Skill` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(label: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            assignments: None,
+            description: None,
+            label: label.into(),
+            skill_type: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `assignments`.
+    #[must_use]
+    pub fn with_assignments(mut self, assignments: SkillAssignments) -> Self {
+        self.assignments = Some(assignments);
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Sets `skillType`.
+    #[must_use]
+    pub fn with_skill_type(mut self, skill_type: impl Into<String>) -> Self {
+        self.skill_type = Some(skill_type.into());
+        self
+    }
+}
 /// The descriptor of [`Skill`].
 pub(crate) static SKILL_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -629,6 +896,26 @@ pub struct SkillAssignments {
     #[serde(rename = "users", default, skip_serializing_if = "Option::is_none")]
     pub users: Option<SkillUserAssignments>,
 }
+#[cfg(feature = "builders")]
+impl SkillAssignments {
+    /// Returns a `SkillAssignments` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `profiles`.
+    #[must_use]
+    pub fn with_profiles(mut self, profiles: SkillProfileAssignments) -> Self {
+        self.profiles = Some(profiles);
+        self
+    }
+    /// Sets `users`.
+    #[must_use]
+    pub fn with_users(mut self, users: SkillUserAssignments) -> Self {
+        self.users = Some(users);
+        self
+    }
+}
 /// The descriptor of [`SkillAssignments`].
 pub(crate) static SKILL_ASSIGNMENTS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -675,6 +962,20 @@ pub struct SkillProfileAssignments {
     #[serde(rename = "profile", default)]
     pub profile: Vec<String>,
 }
+#[cfg(feature = "builders")]
+impl SkillProfileAssignments {
+    /// Returns a `SkillProfileAssignments` with every field absent or empty.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Adds to `profile`.
+    #[must_use]
+    pub fn with_profile(mut self, profile: impl IntoIterator<Item = impl Into<String>>) -> Self {
+        self.profile.extend(profile.into_iter().map(Into::into));
+        self
+    }
+}
 /// The descriptor of [`SkillProfileAssignments`].
 pub(crate) static SKILL_PROFILE_ASSIGNMENTS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -708,6 +1009,29 @@ pub struct SkillType {
     pub full_name: Option<String>,
     #[serde(rename = "masterLabel", default)]
     pub master_label: String,
+}
+#[cfg(feature = "builders")]
+impl SkillType {
+    /// Returns a `SkillType` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(master_label: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            master_label: master_label.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
 }
 /// The descriptor of [`SkillType`].
 pub(crate) static SKILL_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -762,6 +1086,20 @@ impl crate::component::MetadataType for SkillType {
 pub struct SkillUserAssignments {
     #[serde(rename = "user", default)]
     pub user: Vec<String>,
+}
+#[cfg(feature = "builders")]
+impl SkillUserAssignments {
+    /// Returns a `SkillUserAssignments` with every field absent or empty.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Adds to `user`.
+    #[must_use]
+    pub fn with_user(mut self, user: impl IntoIterator<Item = impl Into<String>>) -> Self {
+        self.user.extend(user.into_iter().map(Into::into));
+        self
+    }
 }
 /// The descriptor of [`SkillUserAssignments`].
 pub(crate) static SKILL_USER_ASSIGNMENTS_DESCRIPTOR: crate::descriptor::TypeDescriptor =

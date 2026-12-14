@@ -43,6 +43,82 @@ pub struct ContentAsset {
     #[serde(rename = "versions", default)]
     pub versions: ContentAssetVersions,
 }
+#[cfg(feature = "builders")]
+impl ContentAsset {
+    /// Returns a `ContentAsset` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        language: impl Into<String>,
+        master_label: impl Into<String>,
+        versions: ContentAssetVersions,
+    ) -> Self {
+        Self {
+            full_name: None,
+            content: None,
+            format: None,
+            is_visible_by_external_users: None,
+            language: language.into(),
+            master_label: master_label.into(),
+            origin_network: None,
+            relationships: None,
+            versions,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `content`.
+    #[must_use]
+    pub fn with_content(mut self, content: impl Into<String>) -> Self {
+        self.content = Some(content.into());
+        self
+    }
+    /// Sets `format`.
+    #[must_use]
+    pub fn with_format(mut self, format: ContentAssetFormat) -> Self {
+        self.format = Some(format);
+        self
+    }
+    /// Sets `isVisibleByExternalUsers`.
+    #[must_use]
+    pub fn with_is_visible_by_external_users(mut self, is_visible_by_external_users: bool) -> Self {
+        self.is_visible_by_external_users = Some(is_visible_by_external_users);
+        self
+    }
+    /// Sets `language`.
+    #[must_use]
+    pub fn with_language(mut self, language: impl Into<String>) -> Self {
+        self.language = language.into();
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `originNetwork`.
+    #[must_use]
+    pub fn with_origin_network(mut self, origin_network: impl Into<String>) -> Self {
+        self.origin_network = Some(origin_network.into());
+        self
+    }
+    /// Sets `relationships`.
+    #[must_use]
+    pub fn with_relationships(mut self, relationships: ContentAssetRelationships) -> Self {
+        self.relationships = Some(relationships);
+        self
+    }
+    /// Sets `versions`.
+    #[must_use]
+    pub fn with_versions(mut self, versions: ContentAssetVersions) -> Self {
+        self.versions = versions;
+        self
+    }
+}
 /// The descriptor of [`ContentAsset`].
 pub(crate) static CONTENT_ASSET_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -313,6 +389,36 @@ pub struct ContentAssetLink {
     #[serde(rename = "name", default, skip_serializing_if = "Option::is_none")]
     pub name: Option<String>,
 }
+#[cfg(feature = "builders")]
+impl ContentAssetLink {
+    /// Returns a `ContentAssetLink` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(access: ContentAssetAccess) -> Self {
+        Self {
+            access,
+            is_managing_workspace: None,
+            name: None,
+        }
+    }
+    /// Sets `access`.
+    #[must_use]
+    pub fn with_access(mut self, access: ContentAssetAccess) -> Self {
+        self.access = access;
+        self
+    }
+    /// Sets `isManagingWorkspace`.
+    #[must_use]
+    pub fn with_is_managing_workspace(mut self, is_managing_workspace: bool) -> Self {
+        self.is_managing_workspace = Some(is_managing_workspace);
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = Some(name.into());
+        self
+    }
+}
 /// The descriptor of [`ContentAssetLink`].
 pub(crate) static CONTENT_ASSET_LINK_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -381,6 +487,50 @@ pub struct ContentAssetRelationships {
     pub organization: Option<ContentAssetLink>,
     #[serde(rename = "workspace", default)]
     pub workspace: Vec<ContentAssetLink>,
+}
+#[cfg(feature = "builders")]
+impl ContentAssetRelationships {
+    /// Returns a `ContentAssetRelationships` with every field absent or empty.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Adds to `emailTemplate`.
+    #[must_use]
+    pub fn with_email_template(
+        mut self,
+        email_template: impl IntoIterator<Item = ContentAssetLink>,
+    ) -> Self {
+        self.email_template.extend(email_template);
+        self
+    }
+    /// Adds to `insightsApplication`.
+    #[must_use]
+    pub fn with_insights_application(
+        mut self,
+        insights_application: impl IntoIterator<Item = ContentAssetLink>,
+    ) -> Self {
+        self.insights_application.extend(insights_application);
+        self
+    }
+    /// Adds to `network`.
+    #[must_use]
+    pub fn with_network(mut self, network: impl IntoIterator<Item = ContentAssetLink>) -> Self {
+        self.network.extend(network);
+        self
+    }
+    /// Sets `organization`.
+    #[must_use]
+    pub fn with_organization(mut self, organization: ContentAssetLink) -> Self {
+        self.organization = Some(organization);
+        self
+    }
+    /// Adds to `workspace`.
+    #[must_use]
+    pub fn with_workspace(mut self, workspace: impl IntoIterator<Item = ContentAssetLink>) -> Self {
+        self.workspace.extend(workspace);
+        self
+    }
 }
 /// The descriptor of [`ContentAssetRelationships`].
 pub(crate) static CONTENT_ASSET_RELATIONSHIPS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -466,6 +616,36 @@ pub struct ContentAssetVersion {
     #[serde(rename = "zipEntry", default, skip_serializing_if = "Option::is_none")]
     pub zip_entry: Option<String>,
 }
+#[cfg(feature = "builders")]
+impl ContentAssetVersion {
+    /// Returns a `ContentAssetVersion` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(number: impl Into<String>, path_on_client: impl Into<String>) -> Self {
+        Self {
+            number: number.into(),
+            path_on_client: path_on_client.into(),
+            zip_entry: None,
+        }
+    }
+    /// Sets `number`.
+    #[must_use]
+    pub fn with_number(mut self, number: impl Into<String>) -> Self {
+        self.number = number.into();
+        self
+    }
+    /// Sets `pathOnClient`.
+    #[must_use]
+    pub fn with_path_on_client(mut self, path_on_client: impl Into<String>) -> Self {
+        self.path_on_client = path_on_client.into();
+        self
+    }
+    /// Sets `zipEntry`.
+    #[must_use]
+    pub fn with_zip_entry(mut self, zip_entry: impl Into<String>) -> Self {
+        self.zip_entry = Some(zip_entry.into());
+        self
+    }
+}
 /// The descriptor of [`ContentAssetVersion`].
 pub(crate) static CONTENT_ASSET_VERSION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -524,6 +704,20 @@ pub struct ContentAssetVersions {
     #[serde(rename = "version", default)]
     pub version: Vec<ContentAssetVersion>,
 }
+#[cfg(feature = "builders")]
+impl ContentAssetVersions {
+    /// Returns a `ContentAssetVersions` with every field absent or empty.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Adds to `version`.
+    #[must_use]
+    pub fn with_version(mut self, version: impl IntoIterator<Item = ContentAssetVersion>) -> Self {
+        self.version.extend(version);
+        self
+    }
+}
 /// The descriptor of [`ContentAssetVersions`].
 pub(crate) static CONTENT_ASSET_VERSIONS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -570,6 +764,46 @@ pub struct ContentTypeBundle {
     pub master_label: String,
     #[serde(rename = "resources", default)]
     pub resources: Vec<ContentTypeBundleResource>,
+}
+#[cfg(feature = "builders")]
+impl ContentTypeBundle {
+    /// Returns a `ContentTypeBundle` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(master_label: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            description: None,
+            master_label: master_label.into(),
+            resources: Vec::new(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Adds to `resources`.
+    #[must_use]
+    pub fn with_resources(
+        mut self,
+        resources: impl IntoIterator<Item = ContentTypeBundleResource>,
+    ) -> Self {
+        self.resources.extend(resources);
+        self
+    }
 }
 /// The descriptor of [`ContentTypeBundle`].
 pub(crate) static CONTENT_TYPE_BUNDLE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -653,6 +887,48 @@ pub struct ContentTypeBundleResource {
     #[serde(rename = "source", default)]
     pub source: String,
 }
+#[cfg(feature = "builders")]
+impl ContentTypeBundleResource {
+    /// Returns a `ContentTypeBundleResource` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        file_name: impl Into<String>,
+        file_path: impl Into<String>,
+        file_type: impl Into<String>,
+        source: impl Into<String>,
+    ) -> Self {
+        Self {
+            file_name: file_name.into(),
+            file_path: file_path.into(),
+            file_type: file_type.into(),
+            source: source.into(),
+        }
+    }
+    /// Sets `fileName`.
+    #[must_use]
+    pub fn with_file_name(mut self, file_name: impl Into<String>) -> Self {
+        self.file_name = file_name.into();
+        self
+    }
+    /// Sets `filePath`.
+    #[must_use]
+    pub fn with_file_path(mut self, file_path: impl Into<String>) -> Self {
+        self.file_path = file_path.into();
+        self
+    }
+    /// Sets `fileType`.
+    #[must_use]
+    pub fn with_file_type(mut self, file_type: impl Into<String>) -> Self {
+        self.file_type = file_type.into();
+        self
+    }
+    /// Sets `source`.
+    #[must_use]
+    pub fn with_source(mut self, source: impl Into<String>) -> Self {
+        self.source = source.into();
+        self
+    }
+}
 /// The descriptor of [`ContentTypeBundleResource`].
 pub(crate) static CONTENT_TYPE_BUNDLE_RESOURCE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -732,6 +1008,36 @@ pub struct ContentWorkspace {
     pub description: Option<String>,
     #[serde(rename = "name", default)]
     pub name: String,
+}
+#[cfg(feature = "builders")]
+impl ContentWorkspace {
+    /// Returns a `ContentWorkspace` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(name: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            description: None,
+            name: name.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
 }
 /// The descriptor of [`ContentWorkspace`].
 pub(crate) static CONTENT_WORKSPACE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -904,6 +1210,110 @@ pub struct ContentWorkspacePermission {
         skip_serializing_if = "Option::is_none"
     )]
     pub view_comments: Option<bool>,
+}
+#[cfg(feature = "builders")]
+impl ContentWorkspacePermission {
+    /// Returns a `ContentWorkspacePermission` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `addComment`.
+    #[must_use]
+    pub fn with_add_comment(mut self, add_comment: bool) -> Self {
+        self.add_comment = Some(add_comment);
+        self
+    }
+    /// Sets `addContent`.
+    #[must_use]
+    pub fn with_add_content(mut self, add_content: bool) -> Self {
+        self.add_content = Some(add_content);
+        self
+    }
+    /// Sets `addContentOBO`.
+    #[must_use]
+    pub fn with_add_content_obo(mut self, add_content_obo: bool) -> Self {
+        self.add_content_obo = Some(add_content_obo);
+        self
+    }
+    /// Sets `archiveContent`.
+    #[must_use]
+    pub fn with_archive_content(mut self, archive_content: bool) -> Self {
+        self.archive_content = Some(archive_content);
+        self
+    }
+    /// Sets `chatterSharing`.
+    #[must_use]
+    pub fn with_chatter_sharing(mut self, chatter_sharing: bool) -> Self {
+        self.chatter_sharing = Some(chatter_sharing);
+        self
+    }
+    /// Sets `deleteContent`.
+    #[must_use]
+    pub fn with_delete_content(mut self, delete_content: bool) -> Self {
+        self.delete_content = Some(delete_content);
+        self
+    }
+    /// Sets `deliverContent`.
+    #[must_use]
+    pub fn with_deliver_content(mut self, deliver_content: bool) -> Self {
+        self.deliver_content = Some(deliver_content);
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `featureContent`.
+    #[must_use]
+    pub fn with_feature_content(mut self, feature_content: bool) -> Self {
+        self.feature_content = Some(feature_content);
+        self
+    }
+    /// Sets `manageWorkspace`.
+    #[must_use]
+    pub fn with_manage_workspace(mut self, manage_workspace: bool) -> Self {
+        self.manage_workspace = Some(manage_workspace);
+        self
+    }
+    /// Sets `modifyComments`.
+    #[must_use]
+    pub fn with_modify_comments(mut self, modify_comments: bool) -> Self {
+        self.modify_comments = Some(modify_comments);
+        self
+    }
+    /// Sets `organizeFileAndFolder`.
+    #[must_use]
+    pub fn with_organize_file_and_folder(mut self, organize_file_and_folder: bool) -> Self {
+        self.organize_file_and_folder = Some(organize_file_and_folder);
+        self
+    }
+    /// Sets `tagContent`.
+    #[must_use]
+    pub fn with_tag_content(mut self, tag_content: bool) -> Self {
+        self.tag_content = Some(tag_content);
+        self
+    }
+    /// Sets `type`.
+    #[must_use]
+    pub fn with_type(mut self, r#type: WsPermType) -> Self {
+        self.r#type = Some(r#type);
+        self
+    }
+    /// Sets `viewComments`.
+    #[must_use]
+    pub fn with_view_comments(mut self, view_comments: bool) -> Self {
+        self.view_comments = Some(view_comments);
+        self
+    }
 }
 /// The descriptor of [`ContentWorkspacePermission`].
 pub(crate) static CONTENT_WORKSPACE_PERMISSION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1133,6 +1543,60 @@ pub struct DocProcDefinition {
     #[serde(rename = "type")]
     pub r#type: DocProcDefinitionType,
 }
+#[cfg(feature = "builders")]
+impl DocProcDefinition {
+    /// Returns a `DocProcDefinition` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(label: impl Into<String>, r#type: DocProcDefinitionType) -> Self {
+        Self {
+            full_name: None,
+            description: None,
+            doc_proc_definition_ver: Vec::new(),
+            label: label.into(),
+            last_used_version_number: None,
+            r#type,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Adds to `docProcDefinitionVer`.
+    #[must_use]
+    pub fn with_doc_proc_definition_ver(
+        mut self,
+        doc_proc_definition_ver: impl IntoIterator<Item = DocProcDefinitionVer>,
+    ) -> Self {
+        self.doc_proc_definition_ver.extend(doc_proc_definition_ver);
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Sets `lastUsedVersionNumber`.
+    #[must_use]
+    pub fn with_last_used_version_number(mut self, last_used_version_number: i32) -> Self {
+        self.last_used_version_number = Some(last_used_version_number);
+        self
+    }
+    /// Sets `type`.
+    #[must_use]
+    pub fn with_type(mut self, r#type: DocProcDefinitionType) -> Self {
+        self.r#type = r#type;
+        self
+    }
+}
 /// The descriptor of [`DocProcDefinition`].
 pub(crate) static DOC_PROC_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -1313,6 +1777,60 @@ pub struct DocProcDefinitionVer {
     #[serde(rename = "versionNumber", default)]
     pub version_number: i32,
 }
+#[cfg(feature = "builders")]
+impl DocProcDefinitionVer {
+    /// Returns a `DocProcDefinitionVer` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(status: DocProcDefinitionVerStatus, version_number: i32) -> Self {
+        Self {
+            external_service_registration: None,
+            metadata: None,
+            ml_model_name: None,
+            schema_definition: None,
+            status,
+            version_number,
+        }
+    }
+    /// Sets `externalServiceRegistration`.
+    #[must_use]
+    pub fn with_external_service_registration(
+        mut self,
+        external_service_registration: impl Into<String>,
+    ) -> Self {
+        self.external_service_registration = Some(external_service_registration.into());
+        self
+    }
+    /// Sets `metadata`.
+    #[must_use]
+    pub fn with_metadata(mut self, metadata: impl Into<String>) -> Self {
+        self.metadata = Some(metadata.into());
+        self
+    }
+    /// Sets `mlModelName`.
+    #[must_use]
+    pub fn with_ml_model_name(mut self, ml_model_name: impl Into<String>) -> Self {
+        self.ml_model_name = Some(ml_model_name.into());
+        self
+    }
+    /// Sets `schemaDefinition`.
+    #[must_use]
+    pub fn with_schema_definition(mut self, schema_definition: impl Into<String>) -> Self {
+        self.schema_definition = Some(schema_definition.into());
+        self
+    }
+    /// Sets `status`.
+    #[must_use]
+    pub fn with_status(mut self, status: DocProcDefinitionVerStatus) -> Self {
+        self.status = status;
+        self
+    }
+    /// Sets `versionNumber`.
+    #[must_use]
+    pub fn with_version_number(mut self, version_number: i32) -> Self {
+        self.version_number = version_number;
+        self
+    }
+}
 /// The descriptor of [`DocProcDefinitionVer`].
 pub(crate) static DOC_PROC_DEFINITION_VER_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -1487,6 +2005,56 @@ pub struct Document {
     #[serde(rename = "public", default)]
     pub public: bool,
 }
+#[cfg(feature = "builders")]
+impl Document {
+    /// Returns a `Document` with each required `bool` `false` and every other field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `content`.
+    #[must_use]
+    pub fn with_content(mut self, content: impl Into<String>) -> Self {
+        self.content = Some(content.into());
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `internalUseOnly`.
+    #[must_use]
+    pub fn with_internal_use_only(mut self, internal_use_only: bool) -> Self {
+        self.internal_use_only = internal_use_only;
+        self
+    }
+    /// Sets `keywords`.
+    #[must_use]
+    pub fn with_keywords(mut self, keywords: impl Into<String>) -> Self {
+        self.keywords = Some(keywords.into());
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = Some(name.into());
+        self
+    }
+    /// Sets `public`.
+    #[must_use]
+    pub fn with_public(mut self, public: bool) -> Self {
+        self.public = public;
+        self
+    }
+}
 /// The descriptor of [`Document`].
 pub(crate) static DOCUMENT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -1620,6 +2188,63 @@ pub struct DocumentFolder {
     pub public_folder_access: Option<crate::common::PublicFolderAccess>,
     #[serde(rename = "sharedTo", default, skip_serializing_if = "Option::is_none")]
     pub shared_to: Option<crate::common::SharedTo>,
+}
+#[cfg(feature = "builders")]
+impl DocumentFolder {
+    /// Returns a `DocumentFolder` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(name: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            access_type: None,
+            folder_shares: Vec::new(),
+            name: name.into(),
+            public_folder_access: None,
+            shared_to: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `accessType`.
+    #[must_use]
+    pub fn with_access_type(mut self, access_type: crate::common::FolderAccessTypes) -> Self {
+        self.access_type = Some(access_type);
+        self
+    }
+    /// Adds to `folderShares`.
+    #[must_use]
+    pub fn with_folder_shares(
+        mut self,
+        folder_shares: impl IntoIterator<Item = crate::common::FolderShare>,
+    ) -> Self {
+        self.folder_shares.extend(folder_shares);
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+    /// Sets `publicFolderAccess`.
+    #[must_use]
+    pub fn with_public_folder_access(
+        mut self,
+        public_folder_access: crate::common::PublicFolderAccess,
+    ) -> Self {
+        self.public_folder_access = Some(public_folder_access);
+        self
+    }
+    /// Sets `sharedTo`.
+    #[must_use]
+    pub fn with_shared_to(mut self, shared_to: crate::common::SharedTo) -> Self {
+        self.shared_to = Some(shared_to);
+        self
+    }
 }
 /// The descriptor of [`DocumentFolder`].
 pub(crate) static DOCUMENT_FOLDER_DESCRIPTOR: crate::descriptor::TypeDescriptor =

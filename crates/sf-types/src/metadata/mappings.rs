@@ -28,6 +28,78 @@ pub struct StaticDynamicValMapping {
     )]
     pub unique_constraint_formula: Option<String>,
 }
+#[cfg(feature = "builders")]
+impl StaticDynamicValMapping {
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `attribute`.
+    #[must_use]
+    pub fn with_attribute(mut self, attribute: impl Into<String>) -> Self {
+        self.attribute = attribute.into();
+        self
+    }
+    /// Sets `dynamicValue`.
+    #[must_use]
+    pub fn with_dynamic_value(mut self, dynamic_value: impl Into<String>) -> Self {
+        self.dynamic_value = dynamic_value.into();
+        self
+    }
+    /// Sets `dynamicValueObject`.
+    #[must_use]
+    pub fn with_dynamic_value_object(mut self, dynamic_value_object: impl Into<String>) -> Self {
+        self.dynamic_value_object = dynamic_value_object.into();
+        self
+    }
+    /// Sets `dynamicValueObjectField`.
+    #[must_use]
+    pub fn with_dynamic_value_object_field(
+        mut self,
+        dynamic_value_object_field: impl Into<String>,
+    ) -> Self {
+        self.dynamic_value_object_field = dynamic_value_object_field.into();
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `staticValue`.
+    #[must_use]
+    pub fn with_static_value(mut self, static_value: impl Into<String>) -> Self {
+        self.static_value = static_value.into();
+        self
+    }
+    /// Sets `staticValueObject`.
+    #[must_use]
+    pub fn with_static_value_object(mut self, static_value_object: impl Into<String>) -> Self {
+        self.static_value_object = static_value_object.into();
+        self
+    }
+    /// Sets `staticValueObjectField`.
+    #[must_use]
+    pub fn with_static_value_object_field(
+        mut self,
+        static_value_object_field: impl Into<String>,
+    ) -> Self {
+        self.static_value_object_field = static_value_object_field.into();
+        self
+    }
+    /// Sets `uniqueConstraintFormula`.
+    #[must_use]
+    pub fn with_unique_constraint_formula(
+        mut self,
+        unique_constraint_formula: impl Into<String>,
+    ) -> Self {
+        self.unique_constraint_formula = Some(unique_constraint_formula.into());
+        self
+    }
+}
 /// The descriptor of [`StaticDynamicValMapping`].
 pub(crate) static STATIC_DYNAMIC_VAL_MAPPING_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {

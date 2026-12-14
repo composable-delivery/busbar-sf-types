@@ -121,6 +121,131 @@ pub struct IndustriesPricingSettings {
     )]
     pub enable_standard_quote_log: Option<bool>,
 }
+#[cfg(feature = "builders")]
+impl IndustriesPricingSettings {
+    /// Returns a `IndustriesPricingSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enableAbpLog`.
+    #[must_use]
+    pub fn with_enable_abp_log(mut self, enable_abp_log: bool) -> Self {
+        self.enable_abp_log = Some(enable_abp_log);
+        self
+    }
+    /// Sets `enableDebugPriceLogs`.
+    #[must_use]
+    pub fn with_enable_debug_price_logs(mut self, enable_debug_price_logs: bool) -> Self {
+        self.enable_debug_price_logs = Some(enable_debug_price_logs);
+        self
+    }
+    /// Sets `enableDerivedPricingLog`.
+    #[must_use]
+    pub fn with_enable_derived_pricing_log(mut self, enable_derived_pricing_log: bool) -> Self {
+        self.enable_derived_pricing_log = Some(enable_derived_pricing_log);
+        self
+    }
+    /// Sets `enableHighAvailability`.
+    #[must_use]
+    pub fn with_enable_high_availability(mut self, enable_high_availability: bool) -> Self {
+        self.enable_high_availability = Some(enable_high_availability);
+        self
+    }
+    /// Sets `enableHighestPriceCompliance`.
+    #[must_use]
+    pub fn with_enable_highest_price_compliance(
+        mut self,
+        enable_highest_price_compliance: bool,
+    ) -> Self {
+        self.enable_highest_price_compliance = Some(enable_highest_price_compliance);
+        self
+    }
+    /// Sets `enableLargeQuoteLog`.
+    #[must_use]
+    pub fn with_enable_large_quote_log(mut self, enable_large_quote_log: bool) -> Self {
+        self.enable_large_quote_log = Some(enable_large_quote_log);
+        self
+    }
+    /// Sets `enableLargeTransactionPricing`.
+    #[must_use]
+    pub fn with_enable_large_transaction_pricing(
+        mut self,
+        enable_large_transaction_pricing: bool,
+    ) -> Self {
+        self.enable_large_transaction_pricing = Some(enable_large_transaction_pricing);
+        self
+    }
+    /// Sets `enableLowestPriceCompliance`.
+    #[must_use]
+    pub fn with_enable_lowest_price_compliance(
+        mut self,
+        enable_lowest_price_compliance: bool,
+    ) -> Self {
+        self.enable_lowest_price_compliance = Some(enable_lowest_price_compliance);
+        self
+    }
+    /// Sets `enablePriceGuidanceAccess`.
+    #[must_use]
+    pub fn with_enable_price_guidance_access(mut self, enable_price_guidance_access: bool) -> Self {
+        self.enable_price_guidance_access = Some(enable_price_guidance_access);
+        self
+    }
+    /// Sets `enablePricingProcParallelization`.
+    #[must_use]
+    pub fn with_enable_pricing_proc_parallelization(
+        mut self,
+        enable_pricing_proc_parallelization: bool,
+    ) -> Self {
+        self.enable_pricing_proc_parallelization = Some(enable_pricing_proc_parallelization);
+        self
+    }
+    /// Sets `enablePricingWaterfall`.
+    #[must_use]
+    pub fn with_enable_pricing_waterfall(mut self, enable_pricing_waterfall: bool) -> Self {
+        self.enable_pricing_waterfall = Some(enable_pricing_waterfall);
+        self
+    }
+    /// Sets `enablePricingWaterfallPersistence`.
+    #[must_use]
+    pub fn with_enable_pricing_waterfall_persistence(
+        mut self,
+        enable_pricing_waterfall_persistence: bool,
+    ) -> Self {
+        self.enable_pricing_waterfall_persistence = Some(enable_pricing_waterfall_persistence);
+        self
+    }
+    /// Sets `enablePromotionLog`.
+    #[must_use]
+    pub fn with_enable_promotion_log(mut self, enable_promotion_log: bool) -> Self {
+        self.enable_promotion_log = Some(enable_promotion_log);
+        self
+    }
+    /// Sets `enablePropagationLog`.
+    #[must_use]
+    pub fn with_enable_propagation_log(mut self, enable_propagation_log: bool) -> Self {
+        self.enable_propagation_log = Some(enable_propagation_log);
+        self
+    }
+    /// Sets `enableSalesforcePricing`.
+    #[must_use]
+    pub fn with_enable_salesforce_pricing(mut self, enable_salesforce_pricing: bool) -> Self {
+        self.enable_salesforce_pricing = Some(enable_salesforce_pricing);
+        self
+    }
+    /// Sets `enableStandardQuoteLog`.
+    #[must_use]
+    pub fn with_enable_standard_quote_log(mut self, enable_standard_quote_log: bool) -> Self {
+        self.enable_standard_quote_log = Some(enable_standard_quote_log);
+        self
+    }
+}
 /// The descriptor of [`IndustriesPricingSettings`].
 pub(crate) static INDUSTRIES_PRICING_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -351,6 +476,46 @@ pub struct InsPlcyCoverageSpecConfig {
     pub is_network_tier_applicable: bool,
     #[serde(rename = "masterLabel", default)]
     pub master_label: String,
+}
+#[cfg(feature = "builders")]
+impl InsPlcyCoverageSpecConfig {
+    /// Returns a `InsPlcyCoverageSpecConfig` with the given fields set, each required `bool` `false` and every other field absent.
+    #[must_use]
+    pub fn new(coverage_specification: impl Into<String>, master_label: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            coverage_specification: coverage_specification.into(),
+            is_network_tier_applicable: false,
+            master_label: master_label.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `coverageSpecification`.
+    #[must_use]
+    pub fn with_coverage_specification(
+        mut self,
+        coverage_specification: impl Into<String>,
+    ) -> Self {
+        self.coverage_specification = coverage_specification.into();
+        self
+    }
+    /// Sets `isNetworkTierApplicable`.
+    #[must_use]
+    pub fn with_is_network_tier_applicable(mut self, is_network_tier_applicable: bool) -> Self {
+        self.is_network_tier_applicable = is_network_tier_applicable;
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
 }
 /// The descriptor of [`InsPlcyCoverageSpecConfig`].
 pub(crate) static INS_PLCY_COVERAGE_SPEC_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescriptor =

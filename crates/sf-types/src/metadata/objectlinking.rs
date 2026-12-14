@@ -153,6 +153,101 @@ pub struct ChannelObjectLinkingRule {
     #[serde(rename = "ruleName", default)]
     pub rule_name: String,
 }
+#[cfg(feature = "builders")]
+impl ChannelObjectLinkingRule {
+    /// Returns a `ChannelObjectLinkingRule` with the given fields set, each required `bool` `false` and every other field absent.
+    #[must_use]
+    pub fn new(
+        action_for_no_record_found: ActionForNoRecordFound,
+        action_for_single_record_found: ActionForSingleRecordFound,
+        channel_type: ChannelType,
+        master_label: impl Into<String>,
+        object_to_link: ObjectToLink,
+        rule_name: impl Into<String>,
+    ) -> Self {
+        Self {
+            full_name: None,
+            action_for_no_record_found,
+            action_for_single_record_found,
+            channel_type,
+            description: None,
+            is_linked_record_opened_as_sub_tab: false,
+            is_rule_active: false,
+            master_label: master_label.into(),
+            object_to_link,
+            rule_name: rule_name.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `actionForNoRecordFound`.
+    #[must_use]
+    pub fn with_action_for_no_record_found(
+        mut self,
+        action_for_no_record_found: ActionForNoRecordFound,
+    ) -> Self {
+        self.action_for_no_record_found = action_for_no_record_found;
+        self
+    }
+    /// Sets `actionForSingleRecordFound`.
+    #[must_use]
+    pub fn with_action_for_single_record_found(
+        mut self,
+        action_for_single_record_found: ActionForSingleRecordFound,
+    ) -> Self {
+        self.action_for_single_record_found = action_for_single_record_found;
+        self
+    }
+    /// Sets `channelType`.
+    #[must_use]
+    pub fn with_channel_type(mut self, channel_type: ChannelType) -> Self {
+        self.channel_type = channel_type;
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `isLinkedRecordOpenedAsSubTab`.
+    #[must_use]
+    pub fn with_is_linked_record_opened_as_sub_tab(
+        mut self,
+        is_linked_record_opened_as_sub_tab: bool,
+    ) -> Self {
+        self.is_linked_record_opened_as_sub_tab = is_linked_record_opened_as_sub_tab;
+        self
+    }
+    /// Sets `isRuleActive`.
+    #[must_use]
+    pub fn with_is_rule_active(mut self, is_rule_active: bool) -> Self {
+        self.is_rule_active = is_rule_active;
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `objectToLink`.
+    #[must_use]
+    pub fn with_object_to_link(mut self, object_to_link: ObjectToLink) -> Self {
+        self.object_to_link = object_to_link;
+        self
+    }
+    /// Sets `ruleName`.
+    #[must_use]
+    pub fn with_rule_name(mut self, rule_name: impl Into<String>) -> Self {
+        self.rule_name = rule_name.into();
+        self
+    }
+}
 /// The descriptor of [`ChannelObjectLinkingRule`].
 pub(crate) static CHANNEL_OBJECT_LINKING_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {

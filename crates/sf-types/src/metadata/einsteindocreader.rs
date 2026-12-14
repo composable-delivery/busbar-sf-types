@@ -156,6 +156,138 @@ pub struct VirtualVisitConfig {
     )]
     pub visit_region: Option<VirtualVisitVisitRegion>,
 }
+#[cfg(feature = "builders")]
+impl VirtualVisitConfig {
+    /// Returns a `VirtualVisitConfig` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(master_label: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            comprehend_service_type: None,
+            experience_cloud_site_url: None,
+            external_msg_service_identifier: None,
+            external_role_identifier: None,
+            external_user_identifier: None,
+            is_protected: None,
+            master_label: master_label.into(),
+            messaging_region: None,
+            named_credential: None,
+            storage_bucket_name: None,
+            usage_type: None,
+            video_call_appt_type_value: None,
+            video_control_region: None,
+            visit_region: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `comprehendServiceType`.
+    #[must_use]
+    pub fn with_comprehend_service_type(
+        mut self,
+        comprehend_service_type: VirtualVisitComprehendServiceType,
+    ) -> Self {
+        self.comprehend_service_type = Some(comprehend_service_type);
+        self
+    }
+    /// Sets `experienceCloudSiteUrl`.
+    #[must_use]
+    pub fn with_experience_cloud_site_url(
+        mut self,
+        experience_cloud_site_url: impl Into<String>,
+    ) -> Self {
+        self.experience_cloud_site_url = Some(experience_cloud_site_url.into());
+        self
+    }
+    /// Sets `externalMsgServiceIdentifier`.
+    #[must_use]
+    pub fn with_external_msg_service_identifier(
+        mut self,
+        external_msg_service_identifier: impl Into<String>,
+    ) -> Self {
+        self.external_msg_service_identifier = Some(external_msg_service_identifier.into());
+        self
+    }
+    /// Sets `externalRoleIdentifier`.
+    #[must_use]
+    pub fn with_external_role_identifier(
+        mut self,
+        external_role_identifier: impl Into<String>,
+    ) -> Self {
+        self.external_role_identifier = Some(external_role_identifier.into());
+        self
+    }
+    /// Sets `externalUserIdentifier`.
+    #[must_use]
+    pub fn with_external_user_identifier(
+        mut self,
+        external_user_identifier: impl Into<String>,
+    ) -> Self {
+        self.external_user_identifier = Some(external_user_identifier.into());
+        self
+    }
+    /// Sets `isProtected`.
+    #[must_use]
+    pub fn with_is_protected(mut self, is_protected: bool) -> Self {
+        self.is_protected = Some(is_protected);
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `messagingRegion`.
+    #[must_use]
+    pub fn with_messaging_region(mut self, messaging_region: impl Into<String>) -> Self {
+        self.messaging_region = Some(messaging_region.into());
+        self
+    }
+    /// Sets `namedCredential`.
+    #[must_use]
+    pub fn with_named_credential(mut self, named_credential: impl Into<String>) -> Self {
+        self.named_credential = Some(named_credential.into());
+        self
+    }
+    /// Sets `storageBucketName`.
+    #[must_use]
+    pub fn with_storage_bucket_name(mut self, storage_bucket_name: impl Into<String>) -> Self {
+        self.storage_bucket_name = Some(storage_bucket_name.into());
+        self
+    }
+    /// Sets `usageType`.
+    #[must_use]
+    pub fn with_usage_type(mut self, usage_type: VirtualVisitUsageType) -> Self {
+        self.usage_type = Some(usage_type);
+        self
+    }
+    /// Sets `videoCallApptTypeValue`.
+    #[must_use]
+    pub fn with_video_call_appt_type_value(
+        mut self,
+        video_call_appt_type_value: impl Into<String>,
+    ) -> Self {
+        self.video_call_appt_type_value = Some(video_call_appt_type_value.into());
+        self
+    }
+    /// Sets `videoControlRegion`.
+    #[must_use]
+    pub fn with_video_control_region(mut self, video_control_region: impl Into<String>) -> Self {
+        self.video_control_region = Some(video_control_region.into());
+        self
+    }
+    /// Sets `visitRegion`.
+    #[must_use]
+    pub fn with_visit_region(mut self, visit_region: VirtualVisitVisitRegion) -> Self {
+        self.visit_region = Some(visit_region);
+        self
+    }
+}
 /// The descriptor of [`VirtualVisitConfig`].
 pub(crate) static VIRTUAL_VISIT_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {

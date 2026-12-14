@@ -29,6 +29,63 @@ pub struct Folder {
     #[serde(rename = "sharedTo", default, skip_serializing_if = "Option::is_none")]
     pub shared_to: Option<crate::common::SharedTo>,
 }
+#[cfg(feature = "builders")]
+impl Folder {
+    /// Returns a `Folder` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(name: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            access_type: None,
+            folder_shares: Vec::new(),
+            name: name.into(),
+            public_folder_access: None,
+            shared_to: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `accessType`.
+    #[must_use]
+    pub fn with_access_type(mut self, access_type: crate::common::FolderAccessTypes) -> Self {
+        self.access_type = Some(access_type);
+        self
+    }
+    /// Adds to `folderShares`.
+    #[must_use]
+    pub fn with_folder_shares(
+        mut self,
+        folder_shares: impl IntoIterator<Item = crate::common::FolderShare>,
+    ) -> Self {
+        self.folder_shares.extend(folder_shares);
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+    /// Sets `publicFolderAccess`.
+    #[must_use]
+    pub fn with_public_folder_access(
+        mut self,
+        public_folder_access: crate::common::PublicFolderAccess,
+    ) -> Self {
+        self.public_folder_access = Some(public_folder_access);
+        self
+    }
+    /// Sets `sharedTo`.
+    #[must_use]
+    pub fn with_shared_to(mut self, shared_to: crate::common::SharedTo) -> Self {
+        self.shared_to = Some(shared_to);
+        self
+    }
+}
 /// The descriptor of [`Folder`].
 pub(crate) static FOLDER_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -151,6 +208,50 @@ pub struct Group {
     #[serde(rename = "name", default)]
     pub name: String,
 }
+#[cfg(feature = "builders")]
+impl Group {
+    /// Returns a `Group` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(name: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            description: None,
+            does_include_bosses: None,
+            enrichments: None,
+            name: name.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `doesIncludeBosses`.
+    #[must_use]
+    pub fn with_does_include_bosses(mut self, does_include_bosses: bool) -> Self {
+        self.does_include_bosses = Some(does_include_bosses);
+        self
+    }
+    /// Sets `enrichments`.
+    #[must_use]
+    pub fn with_enrichments(mut self, enrichments: crate::common::MetadataEnrichments) -> Self {
+        self.enrichments = Some(enrichments);
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+}
 /// The descriptor of [`Group`].
 pub(crate) static GROUP_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -261,6 +362,50 @@ pub struct PublicKeyCertificate {
     pub json_web_key: Option<String>,
     #[serde(rename = "masterLabel", default)]
     pub master_label: String,
+}
+#[cfg(feature = "builders")]
+impl PublicKeyCertificate {
+    /// Returns a `PublicKeyCertificate` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(master_label: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            description: None,
+            is_active: None,
+            json_web_key: None,
+            master_label: master_label.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `isActive`.
+    #[must_use]
+    pub fn with_is_active(mut self, is_active: bool) -> Self {
+        self.is_active = Some(is_active);
+        self
+    }
+    /// Sets `jsonWebKey`.
+    #[must_use]
+    pub fn with_json_web_key(mut self, json_web_key: impl Into<String>) -> Self {
+        self.json_web_key = Some(json_web_key.into());
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
 }
 /// The descriptor of [`PublicKeyCertificate`].
 pub(crate) static PUBLIC_KEY_CERTIFICATE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -373,6 +518,68 @@ pub struct PublicKeyCertificateSet {
     #[serde(rename = "type")]
     pub r#type: PublicKeyCertificateSetType,
 }
+#[cfg(feature = "builders")]
+impl PublicKeyCertificateSet {
+    /// Returns a `PublicKeyCertificateSet` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(master_label: impl Into<String>, r#type: PublicKeyCertificateSetType) -> Self {
+        Self {
+            full_name: None,
+            description: None,
+            jwks_end_point: None,
+            jwt_issuer: None,
+            master_label: master_label.into(),
+            public_key_certificate_set_keys: Vec::new(),
+            r#type,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `jwksEndPoint`.
+    #[must_use]
+    pub fn with_jwks_end_point(mut self, jwks_end_point: impl Into<String>) -> Self {
+        self.jwks_end_point = Some(jwks_end_point.into());
+        self
+    }
+    /// Sets `jwtIssuer`.
+    #[must_use]
+    pub fn with_jwt_issuer(mut self, jwt_issuer: impl Into<String>) -> Self {
+        self.jwt_issuer = Some(jwt_issuer.into());
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Adds to `publicKeyCertificateSetKeys`.
+    #[must_use]
+    pub fn with_public_key_certificate_set_keys(
+        mut self,
+        public_key_certificate_set_keys: impl IntoIterator<Item = PublicKeyCertificateSetKey>,
+    ) -> Self {
+        self.public_key_certificate_set_keys
+            .extend(public_key_certificate_set_keys);
+        self
+    }
+    /// Sets `type`.
+    #[must_use]
+    pub fn with_type(mut self, r#type: PublicKeyCertificateSetType) -> Self {
+        self.r#type = r#type;
+        self
+    }
+}
 /// The descriptor of [`PublicKeyCertificateSet`].
 pub(crate) static PUBLIC_KEY_CERTIFICATE_SET_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -482,6 +689,25 @@ impl crate::component::MetadataType for PublicKeyCertificateSet {
 pub struct PublicKeyCertificateSetKey {
     #[serde(rename = "publicKeyCertificate", default)]
     pub public_key_certificate: String,
+}
+#[cfg(feature = "builders")]
+impl PublicKeyCertificateSetKey {
+    /// Returns a `PublicKeyCertificateSetKey` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(public_key_certificate: impl Into<String>) -> Self {
+        Self {
+            public_key_certificate: public_key_certificate.into(),
+        }
+    }
+    /// Sets `publicKeyCertificate`.
+    #[must_use]
+    pub fn with_public_key_certificate(
+        mut self,
+        public_key_certificate: impl Into<String>,
+    ) -> Self {
+        self.public_key_certificate = public_key_certificate.into();
+        self
+    }
 }
 /// The descriptor of [`PublicKeyCertificateSetKey`].
 pub(crate) static PUBLIC_KEY_CERTIFICATE_SET_KEY_DESCRIPTOR: crate::descriptor::TypeDescriptor =

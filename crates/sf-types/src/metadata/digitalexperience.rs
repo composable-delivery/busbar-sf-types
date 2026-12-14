@@ -14,6 +14,50 @@ pub struct DigitalExperience {
     #[serde(rename = "format", default)]
     pub format: String,
 }
+#[cfg(feature = "builders")]
+impl DigitalExperience {
+    /// Returns a `DigitalExperience` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(file_name: impl Into<String>, format: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            content: None,
+            file_name: file_name.into(),
+            file_path: None,
+            format: format.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `content`.
+    #[must_use]
+    pub fn with_content(mut self, content: impl Into<String>) -> Self {
+        self.content = Some(content.into());
+        self
+    }
+    /// Sets `fileName`.
+    #[must_use]
+    pub fn with_file_name(mut self, file_name: impl Into<String>) -> Self {
+        self.file_name = file_name.into();
+        self
+    }
+    /// Sets `filePath`.
+    #[must_use]
+    pub fn with_file_path(mut self, file_path: impl Into<String>) -> Self {
+        self.file_path = Some(file_path.into());
+        self
+    }
+    /// Sets `format`.
+    #[must_use]
+    pub fn with_format(mut self, format: impl Into<String>) -> Self {
+        self.format = format.into();
+        self
+    }
+}
 /// The descriptor of [`DigitalExperience`].
 pub(crate) static DIGITAL_EXPERIENCE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -127,6 +171,63 @@ pub struct DigitalExperienceBundle {
     #[serde(rename = "spaceResources", default)]
     pub space_resources: Vec<DigitalExperience>,
 }
+#[cfg(feature = "builders")]
+impl DigitalExperienceBundle {
+    /// Returns a `DigitalExperienceBundle` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(label: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            description: None,
+            digital_experience_folder_shares: None,
+            label: label.into(),
+            modules: None,
+            space_resources: Vec::new(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `digitalExperienceFolderShares`.
+    #[must_use]
+    pub fn with_digital_experience_folder_shares(
+        mut self,
+        digital_experience_folder_shares: DigitalExperienceFolderShares,
+    ) -> Self {
+        self.digital_experience_folder_shares = Some(digital_experience_folder_shares);
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Sets `modules`.
+    #[must_use]
+    pub fn with_modules(mut self, modules: DigitalExperienceModuleCollection) -> Self {
+        self.modules = Some(modules);
+        self
+    }
+    /// Adds to `spaceResources`.
+    #[must_use]
+    pub fn with_space_resources(
+        mut self,
+        space_resources: impl IntoIterator<Item = DigitalExperience>,
+    ) -> Self {
+        self.space_resources.extend(space_resources);
+        self
+    }
+}
 /// The descriptor of [`DigitalExperienceBundle`].
 pub(crate) static DIGITAL_EXPERIENCE_BUNDLE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -228,6 +329,29 @@ pub struct DigitalExperienceFolderShare {
     #[serde(rename = "sharedWith", default)]
     pub shared_with: Vec<SharedWith>,
 }
+#[cfg(feature = "builders")]
+impl DigitalExperienceFolderShare {
+    /// Returns a `DigitalExperienceFolderShare` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(folder_path: impl Into<String>) -> Self {
+        Self {
+            folder_path: folder_path.into(),
+            shared_with: Vec::new(),
+        }
+    }
+    /// Sets `folderPath`.
+    #[must_use]
+    pub fn with_folder_path(mut self, folder_path: impl Into<String>) -> Self {
+        self.folder_path = folder_path.into();
+        self
+    }
+    /// Adds to `sharedWith`.
+    #[must_use]
+    pub fn with_shared_with(mut self, shared_with: impl IntoIterator<Item = SharedWith>) -> Self {
+        self.shared_with.extend(shared_with);
+        self
+    }
+}
 /// The descriptor of [`DigitalExperienceFolderShare`].
 pub(crate) static DIGITAL_EXPERIENCE_FOLDER_SHARE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -275,6 +399,24 @@ pub struct DigitalExperienceFolderShares {
     #[serde(rename = "digitalExperienceFolderShare", default)]
     pub digital_experience_folder_share: Vec<DigitalExperienceFolderShare>,
 }
+#[cfg(feature = "builders")]
+impl DigitalExperienceFolderShares {
+    /// Returns a `DigitalExperienceFolderShares` with every field absent or empty.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Adds to `digitalExperienceFolderShare`.
+    #[must_use]
+    pub fn with_digital_experience_folder_share(
+        mut self,
+        digital_experience_folder_share: impl IntoIterator<Item = DigitalExperienceFolderShare>,
+    ) -> Self {
+        self.digital_experience_folder_share
+            .extend(digital_experience_folder_share);
+        self
+    }
+}
 /// The descriptor of [`DigitalExperienceFolderShares`].
 pub(crate) static DIGITAL_EXPERIENCE_FOLDER_SHARES_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -316,6 +458,39 @@ pub struct DigitalExperienceModule {
     pub module_config: Option<String>,
     #[serde(rename = "status")]
     pub status: ManagedContentSpaceModuleStatusEnum,
+}
+#[cfg(feature = "builders")]
+impl DigitalExperienceModule {
+    /// Returns a `DigitalExperienceModule` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        fully_qualified_name: impl Into<String>,
+        status: ManagedContentSpaceModuleStatusEnum,
+    ) -> Self {
+        Self {
+            fully_qualified_name: fully_qualified_name.into(),
+            module_config: None,
+            status,
+        }
+    }
+    /// Sets `fullyQualifiedName`.
+    #[must_use]
+    pub fn with_fully_qualified_name(mut self, fully_qualified_name: impl Into<String>) -> Self {
+        self.fully_qualified_name = fully_qualified_name.into();
+        self
+    }
+    /// Sets `moduleConfig`.
+    #[must_use]
+    pub fn with_module_config(mut self, module_config: impl Into<String>) -> Self {
+        self.module_config = Some(module_config.into());
+        self
+    }
+    /// Sets `status`.
+    #[must_use]
+    pub fn with_status(mut self, status: ManagedContentSpaceModuleStatusEnum) -> Self {
+        self.status = status;
+        self
+    }
 }
 /// The descriptor of [`DigitalExperienceModule`].
 pub(crate) static DIGITAL_EXPERIENCE_MODULE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -374,6 +549,23 @@ impl crate::descriptor::Described for DigitalExperienceModule {
 pub struct DigitalExperienceModuleCollection {
     #[serde(rename = "module", default)]
     pub module: Vec<DigitalExperienceModule>,
+}
+#[cfg(feature = "builders")]
+impl DigitalExperienceModuleCollection {
+    /// Returns a `DigitalExperienceModuleCollection` with every field absent or empty.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Adds to `module`.
+    #[must_use]
+    pub fn with_module(
+        mut self,
+        module: impl IntoIterator<Item = DigitalExperienceModule>,
+    ) -> Self {
+        self.module.extend(module);
+        self
+    }
 }
 /// The descriptor of [`DigitalExperienceModuleCollection`].
 pub(crate) static DIGITAL_EXPERIENCE_MODULE_COLLECTION_DESCRIPTOR:
@@ -471,6 +663,22 @@ impl crate::descriptor::Described for ManagedContentSpaceModuleStatusEnum {
 pub struct SharedWith {
     #[serde(rename = "fullyQualifiedName", default)]
     pub fully_qualified_name: String,
+}
+#[cfg(feature = "builders")]
+impl SharedWith {
+    /// Returns a `SharedWith` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(fully_qualified_name: impl Into<String>) -> Self {
+        Self {
+            fully_qualified_name: fully_qualified_name.into(),
+        }
+    }
+    /// Sets `fullyQualifiedName`.
+    #[must_use]
+    pub fn with_fully_qualified_name(mut self, fully_qualified_name: impl Into<String>) -> Self {
+        self.fully_qualified_name = fully_qualified_name.into();
+        self
+    }
 }
 /// The descriptor of [`SharedWith`].
 pub(crate) static SHARED_WITH_DESCRIPTOR: crate::descriptor::TypeDescriptor =

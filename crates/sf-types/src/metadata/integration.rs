@@ -306,6 +306,73 @@ pub struct ApiNamedQuery {
     #[serde(rename = "masterLabel", default)]
     pub master_label: String,
 }
+#[cfg(feature = "builders")]
+impl ApiNamedQuery {
+    /// Returns a `ApiNamedQuery` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(
+        api_version: crate::Decimal,
+        body_2: impl Into<String>,
+        description: impl Into<String>,
+        master_label: impl Into<String>,
+    ) -> Self {
+        Self {
+            full_name: None,
+            api_named_query_parameters: Vec::new(),
+            api_version,
+            body_2: body_2.into(),
+            description: description.into(),
+            is_protected: None,
+            master_label: master_label.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Adds to `apiNamedQueryParameters`.
+    #[must_use]
+    pub fn with_api_named_query_parameters(
+        mut self,
+        api_named_query_parameters: impl IntoIterator<Item = ApiNamedQueryParameter>,
+    ) -> Self {
+        self.api_named_query_parameters
+            .extend(api_named_query_parameters);
+        self
+    }
+    /// Sets `apiVersion`.
+    #[must_use]
+    pub fn with_api_version(mut self, api_version: crate::Decimal) -> Self {
+        self.api_version = api_version;
+        self
+    }
+    /// Sets `body2`.
+    #[must_use]
+    pub fn with_body_2(mut self, body_2: impl Into<String>) -> Self {
+        self.body_2 = body_2.into();
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = description.into();
+        self
+    }
+    /// Sets `isProtected`.
+    #[must_use]
+    pub fn with_is_protected(mut self, is_protected: bool) -> Self {
+        self.is_protected = Some(is_protected);
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+}
 /// The descriptor of [`ApiNamedQuery`].
 pub(crate) static API_NAMED_QUERY_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -418,6 +485,40 @@ pub struct ApiNamedQueryParameter {
     pub parameter_label: String,
     #[serde(rename = "parameterName", default)]
     pub parameter_name: String,
+}
+#[cfg(feature = "builders")]
+impl ApiNamedQueryParameter {
+    /// Returns a `ApiNamedQueryParameter` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        description: impl Into<String>,
+        parameter_label: impl Into<String>,
+        parameter_name: impl Into<String>,
+    ) -> Self {
+        Self {
+            description: description.into(),
+            parameter_label: parameter_label.into(),
+            parameter_name: parameter_name.into(),
+        }
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = description.into();
+        self
+    }
+    /// Sets `parameterLabel`.
+    #[must_use]
+    pub fn with_parameter_label(mut self, parameter_label: impl Into<String>) -> Self {
+        self.parameter_label = parameter_label.into();
+        self
+    }
+    /// Sets `parameterName`.
+    #[must_use]
+    pub fn with_parameter_name(mut self, parameter_name: impl Into<String>) -> Self {
+        self.parameter_name = parameter_name.into();
+        self
+    }
 }
 /// The descriptor of [`ApiNamedQueryParameter`].
 pub(crate) static API_NAMED_QUERY_PARAMETER_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -656,6 +757,84 @@ pub struct CatalogedApi {
     #[serde(rename = "type")]
     pub r#type: APIType,
 }
+#[cfg(feature = "builders")]
+impl CatalogedApi {
+    /// Returns a `CatalogedApi` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(
+        label: impl Into<String>,
+        provider_type: ExternalServiceRegistrationProviderType,
+        r#type: APIType,
+    ) -> Self {
+        Self {
+            full_name: None,
+            description: None,
+            descriptor: None,
+            external_source_identifier: None,
+            instances: Vec::new(),
+            label: label.into(),
+            provider_type,
+            r#type,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `descriptor`.
+    #[must_use]
+    pub fn with_descriptor(mut self, descriptor: impl Into<String>) -> Self {
+        self.descriptor = Some(descriptor.into());
+        self
+    }
+    /// Sets `externalSourceIdentifier`.
+    #[must_use]
+    pub fn with_external_source_identifier(
+        mut self,
+        external_source_identifier: impl Into<String>,
+    ) -> Self {
+        self.external_source_identifier = Some(external_source_identifier.into());
+        self
+    }
+    /// Adds to `instances`.
+    #[must_use]
+    pub fn with_instances(
+        mut self,
+        instances: impl IntoIterator<Item = CatalogedApiInstance>,
+    ) -> Self {
+        self.instances.extend(instances);
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Sets `providerType`.
+    #[must_use]
+    pub fn with_provider_type(
+        mut self,
+        provider_type: ExternalServiceRegistrationProviderType,
+    ) -> Self {
+        self.provider_type = provider_type;
+        self
+    }
+    /// Sets `type`.
+    #[must_use]
+    pub fn with_type(mut self, r#type: APIType) -> Self {
+        self.r#type = r#type;
+        self
+    }
+}
 /// The descriptor of [`CatalogedApi`].
 pub(crate) static CATALOGED_API_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -796,6 +975,50 @@ pub struct CatalogedApiArtifactVersionInfo {
     #[serde(rename = "version", default)]
     pub version: String,
 }
+#[cfg(feature = "builders")]
+impl CatalogedApiArtifactVersionInfo {
+    /// Returns a `CatalogedApiArtifactVersionInfo` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(r#type: impl Into<String>, version: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            release_notes: None,
+            revision: None,
+            r#type: r#type.into(),
+            version: version.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `releaseNotes`.
+    #[must_use]
+    pub fn with_release_notes(mut self, release_notes: impl Into<String>) -> Self {
+        self.release_notes = Some(release_notes.into());
+        self
+    }
+    /// Sets `revision`.
+    #[must_use]
+    pub fn with_revision(mut self, revision: i32) -> Self {
+        self.revision = Some(revision);
+        self
+    }
+    /// Sets `type`.
+    #[must_use]
+    pub fn with_type(mut self, r#type: impl Into<String>) -> Self {
+        self.r#type = r#type.into();
+        self
+    }
+    /// Sets `version`.
+    #[must_use]
+    pub fn with_version(mut self, version: impl Into<String>) -> Self {
+        self.version = version.into();
+        self
+    }
+}
 /// The descriptor of [`CatalogedApiArtifactVersionInfo`].
 pub(crate) static CATALOGED_API_ARTIFACT_VERSION_INFO_DESCRIPTOR:
     crate::descriptor::TypeDescriptor = crate::descriptor::TypeDescriptor {
@@ -904,6 +1127,71 @@ pub struct CatalogedApiInstance {
     pub service_registration: String,
     #[serde(rename = "uri", default)]
     pub uri: String,
+}
+#[cfg(feature = "builders")]
+impl CatalogedApiInstance {
+    /// Returns a `CatalogedApiInstance` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        label: impl Into<String>,
+        service_registration: impl Into<String>,
+        uri: impl Into<String>,
+    ) -> Self {
+        Self {
+            access_status: None,
+            api_instance_descriptor: None,
+            approval_type: None,
+            endpoint_type: None,
+            label: label.into(),
+            service_registration: service_registration.into(),
+            uri: uri.into(),
+        }
+    }
+    /// Sets `accessStatus`.
+    #[must_use]
+    pub fn with_access_status(mut self, access_status: APIInstanceAccessStatus) -> Self {
+        self.access_status = Some(access_status);
+        self
+    }
+    /// Sets `apiInstanceDescriptor`.
+    #[must_use]
+    pub fn with_api_instance_descriptor(
+        mut self,
+        api_instance_descriptor: impl Into<String>,
+    ) -> Self {
+        self.api_instance_descriptor = Some(api_instance_descriptor.into());
+        self
+    }
+    /// Sets `approvalType`.
+    #[must_use]
+    pub fn with_approval_type(mut self, approval_type: APIInstanceApprovalType) -> Self {
+        self.approval_type = Some(approval_type);
+        self
+    }
+    /// Sets `endpointType`.
+    #[must_use]
+    pub fn with_endpoint_type(mut self, endpoint_type: APIInstanceEndpointType) -> Self {
+        self.endpoint_type = Some(endpoint_type);
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Sets `serviceRegistration`.
+    #[must_use]
+    pub fn with_service_registration(mut self, service_registration: impl Into<String>) -> Self {
+        self.service_registration = service_registration.into();
+        self
+    }
+    /// Sets `uri`.
+    #[must_use]
+    pub fn with_uri(mut self, uri: impl Into<String>) -> Self {
+        self.uri = uri.into();
+        self
+    }
 }
 /// The descriptor of [`CatalogedApiInstance`].
 pub(crate) static CATALOGED_API_INSTANCE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1027,6 +1315,64 @@ pub struct CatalogedApiVersion {
     pub label: String,
     #[serde(rename = "version", default)]
     pub version: String,
+}
+#[cfg(feature = "builders")]
+impl CatalogedApiVersion {
+    /// Returns a `CatalogedApiVersion` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        cataloged_api: impl Into<String>,
+        label: impl Into<String>,
+        version: impl Into<String>,
+    ) -> Self {
+        Self {
+            full_name: None,
+            cataloged_api: cataloged_api.into(),
+            description: None,
+            external_source_identifier: None,
+            label: label.into(),
+            version: version.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `catalogedApi`.
+    #[must_use]
+    pub fn with_cataloged_api(mut self, cataloged_api: impl Into<String>) -> Self {
+        self.cataloged_api = cataloged_api.into();
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `externalSourceIdentifier`.
+    #[must_use]
+    pub fn with_external_source_identifier(
+        mut self,
+        external_source_identifier: impl Into<String>,
+    ) -> Self {
+        self.external_source_identifier = Some(external_source_identifier.into());
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Sets `version`.
+    #[must_use]
+    pub fn with_version(mut self, version: impl Into<String>) -> Self {
+        self.version = version.into();
+        self
+    }
 }
 /// The descriptor of [`CatalogedApiVersion`].
 pub(crate) static CATALOGED_API_VERSION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1207,6 +1553,186 @@ pub struct ConnectedApp {
     pub session_policy: Option<ConnectedAppSessionPolicy>,
     #[serde(rename = "startUrl", default, skip_serializing_if = "Option::is_none")]
     pub start_url: Option<String>,
+}
+#[cfg(feature = "builders")]
+impl ConnectedApp {
+    /// Returns a `ConnectedApp` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(contact_email: impl Into<String>, label: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            attributes: Vec::new(),
+            canvas: None,
+            canvas_config: None,
+            contact_email: contact_email.into(),
+            contact_phone: None,
+            description: None,
+            icon_url: None,
+            info_url: None,
+            ip_ranges: Vec::new(),
+            label: label.into(),
+            logo_url: None,
+            mobile_app_config: None,
+            mobile_start_url: None,
+            oauth_config: None,
+            oauth_policy: None,
+            permission_set_name: Vec::new(),
+            plugin: None,
+            profile_name: Vec::new(),
+            saml_config: None,
+            session_policy: None,
+            start_url: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Adds to `attributes`.
+    #[must_use]
+    pub fn with_attributes(
+        mut self,
+        attributes: impl IntoIterator<Item = ConnectedAppAttribute>,
+    ) -> Self {
+        self.attributes.extend(attributes);
+        self
+    }
+    /// Sets `canvas`.
+    #[must_use]
+    pub fn with_canvas(mut self, canvas: crate::metadata::externalapps::CanvasMetadata) -> Self {
+        self.canvas = Some(canvas);
+        self
+    }
+    /// Sets `canvasConfig`.
+    #[must_use]
+    pub fn with_canvas_config(mut self, canvas_config: ConnectedAppCanvasConfig) -> Self {
+        self.canvas_config = Some(canvas_config);
+        self
+    }
+    /// Sets `contactEmail`.
+    #[must_use]
+    pub fn with_contact_email(mut self, contact_email: impl Into<String>) -> Self {
+        self.contact_email = contact_email.into();
+        self
+    }
+    /// Sets `contactPhone`.
+    #[must_use]
+    pub fn with_contact_phone(mut self, contact_phone: impl Into<String>) -> Self {
+        self.contact_phone = Some(contact_phone.into());
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `iconUrl`.
+    #[must_use]
+    pub fn with_icon_url(mut self, icon_url: impl Into<String>) -> Self {
+        self.icon_url = Some(icon_url.into());
+        self
+    }
+    /// Sets `infoUrl`.
+    #[must_use]
+    pub fn with_info_url(mut self, info_url: impl Into<String>) -> Self {
+        self.info_url = Some(info_url.into());
+        self
+    }
+    /// Adds to `ipRanges`.
+    #[must_use]
+    pub fn with_ip_ranges(
+        mut self,
+        ip_ranges: impl IntoIterator<Item = ConnectedAppIpRange>,
+    ) -> Self {
+        self.ip_ranges.extend(ip_ranges);
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Sets `logoUrl`.
+    #[must_use]
+    pub fn with_logo_url(mut self, logo_url: impl Into<String>) -> Self {
+        self.logo_url = Some(logo_url.into());
+        self
+    }
+    /// Sets `mobileAppConfig`.
+    #[must_use]
+    pub fn with_mobile_app_config(
+        mut self,
+        mobile_app_config: ConnectedAppMobileDetailConfig,
+    ) -> Self {
+        self.mobile_app_config = Some(mobile_app_config);
+        self
+    }
+    /// Sets `mobileStartUrl`.
+    #[must_use]
+    pub fn with_mobile_start_url(mut self, mobile_start_url: impl Into<String>) -> Self {
+        self.mobile_start_url = Some(mobile_start_url.into());
+        self
+    }
+    /// Sets `oauthConfig`.
+    #[must_use]
+    pub fn with_oauth_config(mut self, oauth_config: ConnectedAppOauthConfig) -> Self {
+        self.oauth_config = Some(oauth_config);
+        self
+    }
+    /// Sets `oauthPolicy`.
+    #[must_use]
+    pub fn with_oauth_policy(mut self, oauth_policy: ConnectedAppOauthPolicy) -> Self {
+        self.oauth_policy = Some(oauth_policy);
+        self
+    }
+    /// Adds to `permissionSetName`.
+    #[must_use]
+    pub fn with_permission_set_name(
+        mut self,
+        permission_set_name: impl IntoIterator<Item = impl Into<String>>,
+    ) -> Self {
+        self.permission_set_name
+            .extend(permission_set_name.into_iter().map(Into::into));
+        self
+    }
+    /// Sets `plugin`.
+    #[must_use]
+    pub fn with_plugin(mut self, plugin: impl Into<String>) -> Self {
+        self.plugin = Some(plugin.into());
+        self
+    }
+    /// Adds to `profileName`.
+    #[must_use]
+    pub fn with_profile_name(
+        mut self,
+        profile_name: impl IntoIterator<Item = impl Into<String>>,
+    ) -> Self {
+        self.profile_name
+            .extend(profile_name.into_iter().map(Into::into));
+        self
+    }
+    /// Sets `samlConfig`.
+    #[must_use]
+    pub fn with_saml_config(mut self, saml_config: ConnectedAppSamlConfig) -> Self {
+        self.saml_config = Some(saml_config);
+        self
+    }
+    /// Sets `sessionPolicy`.
+    #[must_use]
+    pub fn with_session_policy(mut self, session_policy: ConnectedAppSessionPolicy) -> Self {
+        self.session_policy = Some(session_policy);
+        self
+    }
+    /// Sets `startUrl`.
+    #[must_use]
+    pub fn with_start_url(mut self, start_url: impl Into<String>) -> Self {
+        self.start_url = Some(start_url.into());
+        self
+    }
 }
 /// The descriptor of [`ConnectedApp`].
 pub(crate) static CONNECTED_APP_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1484,6 +2010,29 @@ pub struct ConnectedAppAttribute {
     #[serde(rename = "key", default)]
     pub key: String,
 }
+#[cfg(feature = "builders")]
+impl ConnectedAppAttribute {
+    /// Returns a `ConnectedAppAttribute` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(formula: impl Into<String>, key: impl Into<String>) -> Self {
+        Self {
+            formula: formula.into(),
+            key: key.into(),
+        }
+    }
+    /// Sets `formula`.
+    #[must_use]
+    pub fn with_formula(mut self, formula: impl Into<String>) -> Self {
+        self.formula = formula.into();
+        self
+    }
+    /// Sets `key`.
+    #[must_use]
+    pub fn with_key(mut self, key: impl Into<String>) -> Self {
+        self.key = key.into();
+        self
+    }
+}
 /// The descriptor of [`ConnectedAppAttribute`].
 pub(crate) static CONNECTED_APP_ATTRIBUTE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -1557,6 +2106,66 @@ pub struct ConnectedAppCanvasConfig {
         skip_serializing_if = "Option::is_none"
     )]
     pub saml_initiation_method: Option<crate::common::SamlInitiationMethod>,
+}
+#[cfg(feature = "builders")]
+impl ConnectedAppCanvasConfig {
+    /// Returns a `ConnectedAppCanvasConfig` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(access_method: crate::common::AccessMethod, canvas_url: impl Into<String>) -> Self {
+        Self {
+            access_method,
+            canvas_url: canvas_url.into(),
+            lifecycle_class: None,
+            locations: Vec::new(),
+            options: Vec::new(),
+            saml_initiation_method: None,
+        }
+    }
+    /// Sets `accessMethod`.
+    #[must_use]
+    pub fn with_access_method(mut self, access_method: crate::common::AccessMethod) -> Self {
+        self.access_method = access_method;
+        self
+    }
+    /// Sets `canvasUrl`.
+    #[must_use]
+    pub fn with_canvas_url(mut self, canvas_url: impl Into<String>) -> Self {
+        self.canvas_url = canvas_url.into();
+        self
+    }
+    /// Sets `lifecycleClass`.
+    #[must_use]
+    pub fn with_lifecycle_class(mut self, lifecycle_class: impl Into<String>) -> Self {
+        self.lifecycle_class = Some(lifecycle_class.into());
+        self
+    }
+    /// Adds to `locations`.
+    #[must_use]
+    pub fn with_locations(
+        mut self,
+        locations: impl IntoIterator<Item = crate::common::CanvasLocationOptions>,
+    ) -> Self {
+        self.locations.extend(locations);
+        self
+    }
+    /// Adds to `options`.
+    #[must_use]
+    pub fn with_options(
+        mut self,
+        options: impl IntoIterator<Item = crate::common::CanvasOptions>,
+    ) -> Self {
+        self.options.extend(options);
+        self
+    }
+    /// Sets `samlInitiationMethod`.
+    #[must_use]
+    pub fn with_saml_initiation_method(
+        mut self,
+        saml_initiation_method: crate::common::SamlInitiationMethod,
+    ) -> Self {
+        self.saml_initiation_method = Some(saml_initiation_method);
+        self
+    }
 }
 /// The descriptor of [`ConnectedAppCanvasConfig`].
 pub(crate) static CONNECTED_APP_CANVAS_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1656,6 +2265,36 @@ pub struct ConnectedAppIpRange {
     pub end: String,
     #[serde(rename = "start", default)]
     pub start: String,
+}
+#[cfg(feature = "builders")]
+impl ConnectedAppIpRange {
+    /// Returns a `ConnectedAppIpRange` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(end: impl Into<String>, start: impl Into<String>) -> Self {
+        Self {
+            description: None,
+            end: end.into(),
+            start: start.into(),
+        }
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `end`.
+    #[must_use]
+    pub fn with_end(mut self, end: impl Into<String>) -> Self {
+        self.end = end.into();
+        self
+    }
+    /// Sets `start`.
+    #[must_use]
+    pub fn with_start(mut self, start: impl Into<String>) -> Self {
+        self.start = start.into();
+        self
+    }
 }
 /// The descriptor of [`ConnectedAppIpRange`].
 pub(crate) static CONNECTED_APP_IP_RANGE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1779,6 +2418,120 @@ pub struct ConnectedAppMobileDetailConfig {
     pub private_app: Option<bool>,
     #[serde(rename = "version", default)]
     pub version: String,
+}
+#[cfg(feature = "builders")]
+impl ConnectedAppMobileDetailConfig {
+    /// Returns a `ConnectedAppMobileDetailConfig` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        device_platform: crate::common::DevicePlatformType,
+        version: impl Into<String>,
+    ) -> Self {
+        Self {
+            application_binary_file: None,
+            application_binary_file_name: None,
+            application_bundle_identifier: None,
+            application_file_length: None,
+            application_icon_file: None,
+            application_icon_file_name: None,
+            application_install_url: None,
+            device_platform,
+            device_type: None,
+            minimum_os_version: None,
+            private_app: None,
+            version: version.into(),
+        }
+    }
+    /// Sets `applicationBinaryFile`.
+    #[must_use]
+    pub fn with_application_binary_file(
+        mut self,
+        application_binary_file: impl Into<String>,
+    ) -> Self {
+        self.application_binary_file = Some(application_binary_file.into());
+        self
+    }
+    /// Sets `applicationBinaryFileName`.
+    #[must_use]
+    pub fn with_application_binary_file_name(
+        mut self,
+        application_binary_file_name: impl Into<String>,
+    ) -> Self {
+        self.application_binary_file_name = Some(application_binary_file_name.into());
+        self
+    }
+    /// Sets `applicationBundleIdentifier`.
+    #[must_use]
+    pub fn with_application_bundle_identifier(
+        mut self,
+        application_bundle_identifier: impl Into<String>,
+    ) -> Self {
+        self.application_bundle_identifier = Some(application_bundle_identifier.into());
+        self
+    }
+    /// Sets `applicationFileLength`.
+    #[must_use]
+    pub fn with_application_file_length(mut self, application_file_length: i32) -> Self {
+        self.application_file_length = Some(application_file_length);
+        self
+    }
+    /// Sets `applicationIconFile`.
+    #[must_use]
+    pub fn with_application_icon_file(mut self, application_icon_file: impl Into<String>) -> Self {
+        self.application_icon_file = Some(application_icon_file.into());
+        self
+    }
+    /// Sets `applicationIconFileName`.
+    #[must_use]
+    pub fn with_application_icon_file_name(
+        mut self,
+        application_icon_file_name: impl Into<String>,
+    ) -> Self {
+        self.application_icon_file_name = Some(application_icon_file_name.into());
+        self
+    }
+    /// Sets `applicationInstallUrl`.
+    #[must_use]
+    pub fn with_application_install_url(
+        mut self,
+        application_install_url: impl Into<String>,
+    ) -> Self {
+        self.application_install_url = Some(application_install_url.into());
+        self
+    }
+    /// Sets `devicePlatform`.
+    #[must_use]
+    pub fn with_device_platform(
+        mut self,
+        device_platform: crate::common::DevicePlatformType,
+    ) -> Self {
+        self.device_platform = device_platform;
+        self
+    }
+    /// Sets `deviceType`.
+    #[must_use]
+    pub fn with_device_type(mut self, device_type: DeviceType) -> Self {
+        self.device_type = Some(device_type);
+        self
+    }
+    /// Sets `minimumOsVersion`.
+    #[must_use]
+    pub fn with_minimum_os_version(mut self, minimum_os_version: impl Into<String>) -> Self {
+        self.minimum_os_version = Some(minimum_os_version.into());
+        self
+    }
+    /// Sets `privateApp`.
+    #[must_use]
+    pub fn with_private_app(mut self, private_app: bool) -> Self {
+        self.private_app = Some(private_app);
+        self
+    }
+    /// Sets `version`.
+    #[must_use]
+    pub fn with_version(mut self, version: impl Into<String>) -> Self {
+        self.version = version.into();
+        self
+    }
 }
 /// The descriptor of [`ConnectedAppMobileDetailConfig`].
 pub(crate) static CONNECTED_APP_MOBILE_DETAIL_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -2157,6 +2910,54 @@ pub struct ConnectedAppOauthAssetToken {
     #[serde(rename = "assetValidityPeriod", default)]
     pub asset_validity_period: i32,
 }
+#[cfg(feature = "builders")]
+impl ConnectedAppOauthAssetToken {
+    /// Returns a `ConnectedAppOauthAssetToken` with the given fields set, each required `bool` `false` and every other field absent.
+    #[must_use]
+    pub fn new(
+        asset_audiences: impl Into<String>,
+        asset_signing_cert_id: impl Into<String>,
+        asset_validity_period: i32,
+    ) -> Self {
+        Self {
+            asset_audiences: asset_audiences.into(),
+            asset_include_attributes: false,
+            asset_include_custom_perms: false,
+            asset_signing_cert_id: asset_signing_cert_id.into(),
+            asset_validity_period,
+        }
+    }
+    /// Sets `assetAudiences`.
+    #[must_use]
+    pub fn with_asset_audiences(mut self, asset_audiences: impl Into<String>) -> Self {
+        self.asset_audiences = asset_audiences.into();
+        self
+    }
+    /// Sets `assetIncludeAttributes`.
+    #[must_use]
+    pub fn with_asset_include_attributes(mut self, asset_include_attributes: bool) -> Self {
+        self.asset_include_attributes = asset_include_attributes;
+        self
+    }
+    /// Sets `assetIncludeCustomPerms`.
+    #[must_use]
+    pub fn with_asset_include_custom_perms(mut self, asset_include_custom_perms: bool) -> Self {
+        self.asset_include_custom_perms = asset_include_custom_perms;
+        self
+    }
+    /// Sets `assetSigningCertId`.
+    #[must_use]
+    pub fn with_asset_signing_cert_id(mut self, asset_signing_cert_id: impl Into<String>) -> Self {
+        self.asset_signing_cert_id = asset_signing_cert_id.into();
+        self
+    }
+    /// Sets `assetValidityPeriod`.
+    #[must_use]
+    pub fn with_asset_validity_period(mut self, asset_validity_period: i32) -> Self {
+        self.asset_validity_period = asset_validity_period;
+        self
+    }
+}
 /// The descriptor of [`ConnectedAppOauthAssetToken`].
 pub(crate) static CONNECTED_APP_OAUTH_ASSET_TOKEN_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -2401,6 +3202,215 @@ pub struct ConnectedAppOauthConfig {
         skip_serializing_if = "Option::is_none"
     )]
     pub single_logout_url: Option<String>,
+}
+#[cfg(feature = "builders")]
+impl ConnectedAppOauthConfig {
+    /// Returns a `ConnectedAppOauthConfig` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(callback_url: impl Into<String>) -> Self {
+        Self {
+            asset_token_config: None,
+            callback_url: callback_url.into(),
+            certificate: None,
+            consumer_key: None,
+            consumer_secret: None,
+            id_token_config: None,
+            is_admin_approved: None,
+            is_client_credential_enabled: None,
+            is_code_credential_enabled: None,
+            is_code_credential_post_only: None,
+            is_consumer_secret_optional: None,
+            is_d_pop_enabled: None,
+            is_device_flow_enabled: None,
+            is_enforce_refresh_token_ttl: None,
+            is_introspect_all_tokens: None,
+            is_ip_binding_enabled: None,
+            is_named_user_jwt_enabled: None,
+            is_pk_im_tls_enabled: None,
+            is_pkce_required: None,
+            is_refresh_token_rotation_enabled: None,
+            is_secret_required_for_refresh_token: None,
+            is_secret_required_for_token_exchange: None,
+            is_token_exchange_enabled: None,
+            oauth_client_credential_user: None,
+            scopes: Vec::new(),
+            single_logout_url: None,
+        }
+    }
+    /// Sets `assetTokenConfig`.
+    #[must_use]
+    pub fn with_asset_token_config(
+        mut self,
+        asset_token_config: ConnectedAppOauthAssetToken,
+    ) -> Self {
+        self.asset_token_config = Some(asset_token_config);
+        self
+    }
+    /// Sets `callbackUrl`.
+    #[must_use]
+    pub fn with_callback_url(mut self, callback_url: impl Into<String>) -> Self {
+        self.callback_url = callback_url.into();
+        self
+    }
+    /// Sets `certificate`.
+    #[must_use]
+    pub fn with_certificate(mut self, certificate: impl Into<String>) -> Self {
+        self.certificate = Some(certificate.into());
+        self
+    }
+    /// Sets `consumerKey`.
+    #[must_use]
+    pub fn with_consumer_key(mut self, consumer_key: impl Into<String>) -> Self {
+        self.consumer_key = Some(consumer_key.into());
+        self
+    }
+    /// Sets `consumerSecret`.
+    #[must_use]
+    pub fn with_consumer_secret(mut self, consumer_secret: impl Into<String>) -> Self {
+        self.consumer_secret = Some(consumer_secret.into());
+        self
+    }
+    /// Sets `idTokenConfig`.
+    #[must_use]
+    pub fn with_id_token_config(mut self, id_token_config: ConnectedAppOauthIdToken) -> Self {
+        self.id_token_config = Some(id_token_config);
+        self
+    }
+    /// Sets `isAdminApproved`.
+    #[must_use]
+    pub fn with_is_admin_approved(mut self, is_admin_approved: bool) -> Self {
+        self.is_admin_approved = Some(is_admin_approved);
+        self
+    }
+    /// Sets `isClientCredentialEnabled`.
+    #[must_use]
+    pub fn with_is_client_credential_enabled(mut self, is_client_credential_enabled: bool) -> Self {
+        self.is_client_credential_enabled = Some(is_client_credential_enabled);
+        self
+    }
+    /// Sets `isCodeCredentialEnabled`.
+    #[must_use]
+    pub fn with_is_code_credential_enabled(mut self, is_code_credential_enabled: bool) -> Self {
+        self.is_code_credential_enabled = Some(is_code_credential_enabled);
+        self
+    }
+    /// Sets `isCodeCredentialPostOnly`.
+    #[must_use]
+    pub fn with_is_code_credential_post_only(mut self, is_code_credential_post_only: bool) -> Self {
+        self.is_code_credential_post_only = Some(is_code_credential_post_only);
+        self
+    }
+    /// Sets `isConsumerSecretOptional`.
+    #[must_use]
+    pub fn with_is_consumer_secret_optional(mut self, is_consumer_secret_optional: bool) -> Self {
+        self.is_consumer_secret_optional = Some(is_consumer_secret_optional);
+        self
+    }
+    /// Sets `isDPopEnabled`.
+    #[must_use]
+    pub fn with_is_d_pop_enabled(mut self, is_d_pop_enabled: bool) -> Self {
+        self.is_d_pop_enabled = Some(is_d_pop_enabled);
+        self
+    }
+    /// Sets `isDeviceFlowEnabled`.
+    #[must_use]
+    pub fn with_is_device_flow_enabled(mut self, is_device_flow_enabled: bool) -> Self {
+        self.is_device_flow_enabled = Some(is_device_flow_enabled);
+        self
+    }
+    /// Sets `isEnforceRefreshTokenTTL`.
+    #[must_use]
+    pub fn with_is_enforce_refresh_token_ttl(mut self, is_enforce_refresh_token_ttl: bool) -> Self {
+        self.is_enforce_refresh_token_ttl = Some(is_enforce_refresh_token_ttl);
+        self
+    }
+    /// Sets `isIntrospectAllTokens`.
+    #[must_use]
+    pub fn with_is_introspect_all_tokens(mut self, is_introspect_all_tokens: bool) -> Self {
+        self.is_introspect_all_tokens = Some(is_introspect_all_tokens);
+        self
+    }
+    /// Sets `isIpBindingEnabled`.
+    #[must_use]
+    pub fn with_is_ip_binding_enabled(mut self, is_ip_binding_enabled: bool) -> Self {
+        self.is_ip_binding_enabled = Some(is_ip_binding_enabled);
+        self
+    }
+    /// Sets `isNamedUserJwtEnabled`.
+    #[must_use]
+    pub fn with_is_named_user_jwt_enabled(mut self, is_named_user_jwt_enabled: bool) -> Self {
+        self.is_named_user_jwt_enabled = Some(is_named_user_jwt_enabled);
+        self
+    }
+    /// Sets `isPKImTLSEnabled`.
+    #[must_use]
+    pub fn with_is_pk_im_tls_enabled(mut self, is_pk_im_tls_enabled: bool) -> Self {
+        self.is_pk_im_tls_enabled = Some(is_pk_im_tls_enabled);
+        self
+    }
+    /// Sets `isPkceRequired`.
+    #[must_use]
+    pub fn with_is_pkce_required(mut self, is_pkce_required: bool) -> Self {
+        self.is_pkce_required = Some(is_pkce_required);
+        self
+    }
+    /// Sets `isRefreshTokenRotationEnabled`.
+    #[must_use]
+    pub fn with_is_refresh_token_rotation_enabled(
+        mut self,
+        is_refresh_token_rotation_enabled: bool,
+    ) -> Self {
+        self.is_refresh_token_rotation_enabled = Some(is_refresh_token_rotation_enabled);
+        self
+    }
+    /// Sets `isSecretRequiredForRefreshToken`.
+    #[must_use]
+    pub fn with_is_secret_required_for_refresh_token(
+        mut self,
+        is_secret_required_for_refresh_token: bool,
+    ) -> Self {
+        self.is_secret_required_for_refresh_token = Some(is_secret_required_for_refresh_token);
+        self
+    }
+    /// Sets `isSecretRequiredForTokenExchange`.
+    #[must_use]
+    pub fn with_is_secret_required_for_token_exchange(
+        mut self,
+        is_secret_required_for_token_exchange: bool,
+    ) -> Self {
+        self.is_secret_required_for_token_exchange = Some(is_secret_required_for_token_exchange);
+        self
+    }
+    /// Sets `isTokenExchangeEnabled`.
+    #[must_use]
+    pub fn with_is_token_exchange_enabled(mut self, is_token_exchange_enabled: bool) -> Self {
+        self.is_token_exchange_enabled = Some(is_token_exchange_enabled);
+        self
+    }
+    /// Sets `oauthClientCredentialUser`.
+    #[must_use]
+    pub fn with_oauth_client_credential_user(
+        mut self,
+        oauth_client_credential_user: impl Into<String>,
+    ) -> Self {
+        self.oauth_client_credential_user = Some(oauth_client_credential_user.into());
+        self
+    }
+    /// Adds to `scopes`.
+    #[must_use]
+    pub fn with_scopes(
+        mut self,
+        scopes: impl IntoIterator<Item = ConnectedAppOauthAccessScope>,
+    ) -> Self {
+        self.scopes.extend(scopes);
+        self
+    }
+    /// Sets `singleLogoutUrl`.
+    #[must_use]
+    pub fn with_single_logout_url(mut self, single_logout_url: impl Into<String>) -> Self {
+        self.single_logout_url = Some(single_logout_url.into());
+        self
+    }
 }
 /// The descriptor of [`ConnectedAppOauthConfig`].
 pub(crate) static CONNECTED_APP_OAUTH_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -2745,6 +3755,50 @@ pub struct ConnectedAppOauthIdToken {
     )]
     pub id_token_validity: Option<i32>,
 }
+#[cfg(feature = "builders")]
+impl ConnectedAppOauthIdToken {
+    /// Returns a `ConnectedAppOauthIdToken` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `idTokenAudience`.
+    #[must_use]
+    pub fn with_id_token_audience(mut self, id_token_audience: impl Into<String>) -> Self {
+        self.id_token_audience = Some(id_token_audience.into());
+        self
+    }
+    /// Sets `idTokenIncludeAttributes`.
+    #[must_use]
+    pub fn with_id_token_include_attributes(mut self, id_token_include_attributes: bool) -> Self {
+        self.id_token_include_attributes = Some(id_token_include_attributes);
+        self
+    }
+    /// Sets `idTokenIncludeCustomPerms`.
+    #[must_use]
+    pub fn with_id_token_include_custom_perms(
+        mut self,
+        id_token_include_custom_perms: bool,
+    ) -> Self {
+        self.id_token_include_custom_perms = Some(id_token_include_custom_perms);
+        self
+    }
+    /// Sets `idTokenIncludeStandardClaims`.
+    #[must_use]
+    pub fn with_id_token_include_standard_claims(
+        mut self,
+        id_token_include_standard_claims: bool,
+    ) -> Self {
+        self.id_token_include_standard_claims = Some(id_token_include_standard_claims);
+        self
+    }
+    /// Sets `idTokenValidity`.
+    #[must_use]
+    pub fn with_id_token_validity(mut self, id_token_validity: i32) -> Self {
+        self.id_token_validity = Some(id_token_validity);
+        self
+    }
+}
 /// The descriptor of [`ConnectedAppOauthIdToken`].
 pub(crate) static CONNECTED_APP_OAUTH_ID_TOKEN_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -2837,6 +3891,46 @@ pub struct ConnectedAppOauthPolicy {
         skip_serializing_if = "Option::is_none"
     )]
     pub single_logout_url: Option<String>,
+}
+#[cfg(feature = "builders")]
+impl ConnectedAppOauthPolicy {
+    /// Returns a `ConnectedAppOauthPolicy` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(ip_relaxation: impl Into<String>, refresh_token_policy: impl Into<String>) -> Self {
+        Self {
+            ip_relaxation: ip_relaxation.into(),
+            is_token_exchange_flow_enabled: None,
+            refresh_token_policy: refresh_token_policy.into(),
+            single_logout_url: None,
+        }
+    }
+    /// Sets `ipRelaxation`.
+    #[must_use]
+    pub fn with_ip_relaxation(mut self, ip_relaxation: impl Into<String>) -> Self {
+        self.ip_relaxation = ip_relaxation.into();
+        self
+    }
+    /// Sets `isTokenExchangeFlowEnabled`.
+    #[must_use]
+    pub fn with_is_token_exchange_flow_enabled(
+        mut self,
+        is_token_exchange_flow_enabled: bool,
+    ) -> Self {
+        self.is_token_exchange_flow_enabled = Some(is_token_exchange_flow_enabled);
+        self
+    }
+    /// Sets `refreshTokenPolicy`.
+    #[must_use]
+    pub fn with_refresh_token_policy(mut self, refresh_token_policy: impl Into<String>) -> Self {
+        self.refresh_token_policy = refresh_token_policy.into();
+        self
+    }
+    /// Sets `singleLogoutUrl`.
+    #[must_use]
+    pub fn with_single_logout_url(mut self, single_logout_url: impl Into<String>) -> Self {
+        self.single_logout_url = Some(single_logout_url.into());
+        self
+    }
 }
 /// The descriptor of [`ConnectedAppOauthPolicy`].
 pub(crate) static CONNECTED_APP_OAUTH_POLICY_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -2964,6 +4058,115 @@ pub struct ConnectedAppSamlConfig {
     pub saml_subject_custom_attr: Option<String>,
     #[serde(rename = "samlSubjectType")]
     pub saml_subject_type: SamlSubjectType,
+}
+#[cfg(feature = "builders")]
+impl ConnectedAppSamlConfig {
+    /// Returns a `ConnectedAppSamlConfig` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        acs_url: impl Into<String>,
+        entity_url: impl Into<String>,
+        saml_subject_type: SamlSubjectType,
+    ) -> Self {
+        Self {
+            acs_url: acs_url.into(),
+            certificate: None,
+            encryption_certificate: None,
+            encryption_type: None,
+            entity_url: entity_url.into(),
+            issuer: None,
+            saml_idp_slo_binding_enum: None,
+            saml_name_id_format: None,
+            saml_signing_algo_type: None,
+            saml_slo_url: None,
+            saml_subject_custom_attr: None,
+            saml_subject_type,
+        }
+    }
+    /// Sets `acsUrl`.
+    #[must_use]
+    pub fn with_acs_url(mut self, acs_url: impl Into<String>) -> Self {
+        self.acs_url = acs_url.into();
+        self
+    }
+    /// Sets `certificate`.
+    #[must_use]
+    pub fn with_certificate(mut self, certificate: impl Into<String>) -> Self {
+        self.certificate = Some(certificate.into());
+        self
+    }
+    /// Sets `encryptionCertificate`.
+    #[must_use]
+    pub fn with_encryption_certificate(
+        mut self,
+        encryption_certificate: impl Into<String>,
+    ) -> Self {
+        self.encryption_certificate = Some(encryption_certificate.into());
+        self
+    }
+    /// Sets `encryptionType`.
+    #[must_use]
+    pub fn with_encryption_type(mut self, encryption_type: SamlEncryptionType) -> Self {
+        self.encryption_type = Some(encryption_type);
+        self
+    }
+    /// Sets `entityUrl`.
+    #[must_use]
+    pub fn with_entity_url(mut self, entity_url: impl Into<String>) -> Self {
+        self.entity_url = entity_url.into();
+        self
+    }
+    /// Sets `issuer`.
+    #[must_use]
+    pub fn with_issuer(mut self, issuer: impl Into<String>) -> Self {
+        self.issuer = Some(issuer.into());
+        self
+    }
+    /// Sets `samlIdpSLOBindingEnum`.
+    #[must_use]
+    pub fn with_saml_idp_slo_binding_enum(
+        mut self,
+        saml_idp_slo_binding_enum: SamlIdpSLOBinding,
+    ) -> Self {
+        self.saml_idp_slo_binding_enum = Some(saml_idp_slo_binding_enum);
+        self
+    }
+    /// Sets `samlNameIdFormat`.
+    #[must_use]
+    pub fn with_saml_name_id_format(mut self, saml_name_id_format: SamlNameIdFormatType) -> Self {
+        self.saml_name_id_format = Some(saml_name_id_format);
+        self
+    }
+    /// Sets `samlSigningAlgoType`.
+    #[must_use]
+    pub fn with_saml_signing_algo_type(
+        mut self,
+        saml_signing_algo_type: SamlSigningAlgoType,
+    ) -> Self {
+        self.saml_signing_algo_type = Some(saml_signing_algo_type);
+        self
+    }
+    /// Sets `samlSloUrl`.
+    #[must_use]
+    pub fn with_saml_slo_url(mut self, saml_slo_url: impl Into<String>) -> Self {
+        self.saml_slo_url = Some(saml_slo_url.into());
+        self
+    }
+    /// Sets `samlSubjectCustomAttr`.
+    #[must_use]
+    pub fn with_saml_subject_custom_attr(
+        mut self,
+        saml_subject_custom_attr: impl Into<String>,
+    ) -> Self {
+        self.saml_subject_custom_attr = Some(saml_subject_custom_attr.into());
+        self
+    }
+    /// Sets `samlSubjectType`.
+    #[must_use]
+    pub fn with_saml_subject_type(mut self, saml_subject_type: SamlSubjectType) -> Self {
+        self.saml_subject_type = saml_subject_type;
+        self
+    }
 }
 /// The descriptor of [`ConnectedAppSamlConfig`].
 pub(crate) static CONNECTED_APP_SAML_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -3139,6 +4342,32 @@ pub struct ConnectedAppSessionPolicy {
     )]
     pub session_timeout: Option<i32>,
 }
+#[cfg(feature = "builders")]
+impl ConnectedAppSessionPolicy {
+    /// Returns a `ConnectedAppSessionPolicy` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `policyAction`.
+    #[must_use]
+    pub fn with_policy_action(mut self, policy_action: impl Into<String>) -> Self {
+        self.policy_action = Some(policy_action.into());
+        self
+    }
+    /// Sets `sessionLevel`.
+    #[must_use]
+    pub fn with_session_level(mut self, session_level: impl Into<String>) -> Self {
+        self.session_level = Some(session_level.into());
+        self
+    }
+    /// Sets `sessionTimeout`.
+    #[must_use]
+    pub fn with_session_timeout(mut self, session_timeout: i32) -> Self {
+        self.session_timeout = Some(session_timeout);
+        self
+    }
+}
 /// The descriptor of [`ConnectedAppSessionPolicy`].
 pub(crate) static CONNECTED_APP_SESSION_POLICY_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -3276,6 +4505,113 @@ pub struct CspTrustedSite {
         skip_serializing_if = "Option::is_none"
     )]
     pub mobile_extension: Option<String>,
+}
+#[cfg(feature = "builders")]
+impl CspTrustedSite {
+    /// Returns a `CspTrustedSite` with the given fields set, each required `bool` `false` and every other field absent.
+    #[must_use]
+    pub fn new(endpoint_url: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            can_access_camera: None,
+            can_access_microphone: None,
+            context: None,
+            description: None,
+            endpoint_url: endpoint_url.into(),
+            is_active: false,
+            is_applicable_to_connect_src: None,
+            is_applicable_to_font_src: None,
+            is_applicable_to_frame_src: None,
+            is_applicable_to_img_src: None,
+            is_applicable_to_media_src: None,
+            is_applicable_to_style_src: None,
+            mobile_extension: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `canAccessCamera`.
+    #[must_use]
+    pub fn with_can_access_camera(mut self, can_access_camera: bool) -> Self {
+        self.can_access_camera = Some(can_access_camera);
+        self
+    }
+    /// Sets `canAccessMicrophone`.
+    #[must_use]
+    pub fn with_can_access_microphone(mut self, can_access_microphone: bool) -> Self {
+        self.can_access_microphone = Some(can_access_microphone);
+        self
+    }
+    /// Sets `context`.
+    #[must_use]
+    pub fn with_context(mut self, context: CspTrustedSiteContext) -> Self {
+        self.context = Some(context);
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `endpointUrl`.
+    #[must_use]
+    pub fn with_endpoint_url(mut self, endpoint_url: impl Into<String>) -> Self {
+        self.endpoint_url = endpoint_url.into();
+        self
+    }
+    /// Sets `isActive`.
+    #[must_use]
+    pub fn with_is_active(mut self, is_active: bool) -> Self {
+        self.is_active = is_active;
+        self
+    }
+    /// Sets `isApplicableToConnectSrc`.
+    #[must_use]
+    pub fn with_is_applicable_to_connect_src(mut self, is_applicable_to_connect_src: bool) -> Self {
+        self.is_applicable_to_connect_src = Some(is_applicable_to_connect_src);
+        self
+    }
+    /// Sets `isApplicableToFontSrc`.
+    #[must_use]
+    pub fn with_is_applicable_to_font_src(mut self, is_applicable_to_font_src: bool) -> Self {
+        self.is_applicable_to_font_src = Some(is_applicable_to_font_src);
+        self
+    }
+    /// Sets `isApplicableToFrameSrc`.
+    #[must_use]
+    pub fn with_is_applicable_to_frame_src(mut self, is_applicable_to_frame_src: bool) -> Self {
+        self.is_applicable_to_frame_src = Some(is_applicable_to_frame_src);
+        self
+    }
+    /// Sets `isApplicableToImgSrc`.
+    #[must_use]
+    pub fn with_is_applicable_to_img_src(mut self, is_applicable_to_img_src: bool) -> Self {
+        self.is_applicable_to_img_src = Some(is_applicable_to_img_src);
+        self
+    }
+    /// Sets `isApplicableToMediaSrc`.
+    #[must_use]
+    pub fn with_is_applicable_to_media_src(mut self, is_applicable_to_media_src: bool) -> Self {
+        self.is_applicable_to_media_src = Some(is_applicable_to_media_src);
+        self
+    }
+    /// Sets `isApplicableToStyleSrc`.
+    #[must_use]
+    pub fn with_is_applicable_to_style_src(mut self, is_applicable_to_style_src: bool) -> Self {
+        self.is_applicable_to_style_src = Some(is_applicable_to_style_src);
+        self
+    }
+    /// Sets `mobileExtension`.
+    #[must_use]
+    pub fn with_mobile_extension(mut self, mobile_extension: impl Into<String>) -> Self {
+        self.mobile_extension = Some(mobile_extension.into());
+        self
+    }
 }
 /// The descriptor of [`CspTrustedSite`].
 pub(crate) static CSP_TRUSTED_SITE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -3559,6 +4895,46 @@ pub struct CustomHttpHeader {
     )]
     pub is_active: Option<bool>,
 }
+#[cfg(feature = "builders")]
+impl CustomHttpHeader {
+    /// Returns a `CustomHttpHeader` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        header_field_name: impl Into<String>,
+        header_field_value: impl Into<String>,
+    ) -> Self {
+        Self {
+            description: None,
+            header_field_name: header_field_name.into(),
+            header_field_value: header_field_value.into(),
+            is_active: None,
+        }
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `headerFieldName`.
+    #[must_use]
+    pub fn with_header_field_name(mut self, header_field_name: impl Into<String>) -> Self {
+        self.header_field_name = header_field_name.into();
+        self
+    }
+    /// Sets `headerFieldValue`.
+    #[must_use]
+    pub fn with_header_field_value(mut self, header_field_value: impl Into<String>) -> Self {
+        self.header_field_value = header_field_value.into();
+        self
+    }
+    /// Sets `isActive`.
+    #[must_use]
+    pub fn with_is_active(mut self, is_active: bool) -> Self {
+        self.is_active = Some(is_active);
+        self
+    }
+}
 /// The descriptor of [`CustomHttpHeader`].
 pub(crate) static CUSTOM_HTTP_HEADER_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -3691,6 +5067,20 @@ pub struct EnrichedField {
     #[serde(rename = "name", default)]
     pub name: String,
 }
+#[cfg(feature = "builders")]
+impl EnrichedField {
+    /// Returns a `EnrichedField` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(name: impl Into<String>) -> Self {
+        Self { name: name.into() }
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+}
 /// The descriptor of [`EnrichedField`].
 pub(crate) static ENRICHED_FIELD_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -3818,6 +5208,70 @@ pub struct EventRelayConfig {
         skip_serializing_if = "Option::is_none"
     )]
     pub usage_type: Option<EventRelayUsageType>,
+}
+#[cfg(feature = "builders")]
+impl EventRelayConfig {
+    /// Returns a `EventRelayConfig` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        destination_resource_name: impl Into<String>,
+        event_channel: impl Into<String>,
+    ) -> Self {
+        Self {
+            full_name: None,
+            destination_resource_name: destination_resource_name.into(),
+            event_channel: event_channel.into(),
+            label: None,
+            relay_option: None,
+            state: None,
+            usage_type: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `destinationResourceName`.
+    #[must_use]
+    pub fn with_destination_resource_name(
+        mut self,
+        destination_resource_name: impl Into<String>,
+    ) -> Self {
+        self.destination_resource_name = destination_resource_name.into();
+        self
+    }
+    /// Sets `eventChannel`.
+    #[must_use]
+    pub fn with_event_channel(mut self, event_channel: impl Into<String>) -> Self {
+        self.event_channel = event_channel.into();
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = Some(label.into());
+        self
+    }
+    /// Sets `relayOption`.
+    #[must_use]
+    pub fn with_relay_option(mut self, relay_option: impl Into<String>) -> Self {
+        self.relay_option = Some(relay_option.into());
+        self
+    }
+    /// Sets `state`.
+    #[must_use]
+    pub fn with_state(mut self, state: EventRelayAdminState) -> Self {
+        self.state = Some(state);
+        self
+    }
+    /// Sets `usageType`.
+    #[must_use]
+    pub fn with_usage_type(mut self, usage_type: EventRelayUsageType) -> Self {
+        self.usage_type = Some(usage_type);
+        self
+    }
 }
 /// The descriptor of [`EventRelayConfig`].
 pub(crate) static EVENT_RELAY_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -4019,6 +5473,57 @@ pub struct ExternalCredential {
     pub external_credential_parameters: Vec<ExternalCredentialParameter>,
     #[serde(rename = "label", default)]
     pub label: String,
+}
+#[cfg(feature = "builders")]
+impl ExternalCredential {
+    /// Returns a `ExternalCredential` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(authentication_protocol: AuthenticationProtocol, label: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            authentication_protocol,
+            description: None,
+            external_credential_parameters: Vec::new(),
+            label: label.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `authenticationProtocol`.
+    #[must_use]
+    pub fn with_authentication_protocol(
+        mut self,
+        authentication_protocol: AuthenticationProtocol,
+    ) -> Self {
+        self.authentication_protocol = authentication_protocol;
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Adds to `externalCredentialParameters`.
+    #[must_use]
+    pub fn with_external_credential_parameters(
+        mut self,
+        external_credential_parameters: impl IntoIterator<Item = ExternalCredentialParameter>,
+    ) -> Self {
+        self.external_credential_parameters
+            .extend(external_credential_parameters);
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
 }
 /// The descriptor of [`ExternalCredential`].
 pub(crate) static EXTERNAL_CREDENTIAL_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -4298,6 +5803,84 @@ pub struct ExternalCredentialParameter {
     )]
     pub sequence_number: Option<i32>,
 }
+#[cfg(feature = "builders")]
+impl ExternalCredentialParameter {
+    /// Returns a `ExternalCredentialParameter` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        parameter_name: impl Into<String>,
+        parameter_type: ExternalCredentialParamType,
+    ) -> Self {
+        Self {
+            auth_provider: None,
+            certificate: None,
+            description: None,
+            external_auth_identity_provider: None,
+            parameter_group: None,
+            parameter_name: parameter_name.into(),
+            parameter_type,
+            parameter_value: None,
+            sequence_number: None,
+        }
+    }
+    /// Sets `authProvider`.
+    #[must_use]
+    pub fn with_auth_provider(mut self, auth_provider: impl Into<String>) -> Self {
+        self.auth_provider = Some(auth_provider.into());
+        self
+    }
+    /// Sets `certificate`.
+    #[must_use]
+    pub fn with_certificate(mut self, certificate: impl Into<String>) -> Self {
+        self.certificate = Some(certificate.into());
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `externalAuthIdentityProvider`.
+    #[must_use]
+    pub fn with_external_auth_identity_provider(
+        mut self,
+        external_auth_identity_provider: impl Into<String>,
+    ) -> Self {
+        self.external_auth_identity_provider = Some(external_auth_identity_provider.into());
+        self
+    }
+    /// Sets `parameterGroup`.
+    #[must_use]
+    pub fn with_parameter_group(mut self, parameter_group: impl Into<String>) -> Self {
+        self.parameter_group = Some(parameter_group.into());
+        self
+    }
+    /// Sets `parameterName`.
+    #[must_use]
+    pub fn with_parameter_name(mut self, parameter_name: impl Into<String>) -> Self {
+        self.parameter_name = parameter_name.into();
+        self
+    }
+    /// Sets `parameterType`.
+    #[must_use]
+    pub fn with_parameter_type(mut self, parameter_type: ExternalCredentialParamType) -> Self {
+        self.parameter_type = parameter_type;
+        self
+    }
+    /// Sets `parameterValue`.
+    #[must_use]
+    pub fn with_parameter_value(mut self, parameter_value: impl Into<String>) -> Self {
+        self.parameter_value = Some(parameter_value.into());
+        self
+    }
+    /// Sets `sequenceNumber`.
+    #[must_use]
+    pub fn with_sequence_number(mut self, sequence_number: i32) -> Self {
+        self.sequence_number = Some(sequence_number);
+        self
+    }
+}
 /// The descriptor of [`ExternalCredentialParameter`].
 pub(crate) static EXTERNAL_CREDENTIAL_PARAMETER_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -4498,6 +6081,169 @@ pub struct ExternalDataSource {
     pub username: Option<String>,
     #[serde(rename = "version", default, skip_serializing_if = "Option::is_none")]
     pub version: Option<String>,
+}
+#[cfg(feature = "builders")]
+impl ExternalDataSource {
+    /// Returns a `ExternalDataSource` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(
+        label: impl Into<String>,
+        principal_type: ExternalPrincipalType,
+        protocol: AuthenticationProtocol,
+        r#type: ExternalDataSourceType,
+    ) -> Self {
+        Self {
+            full_name: None,
+            auth_provider: None,
+            certificate: None,
+            custom_configuration: None,
+            custom_http_headers: Vec::new(),
+            endpoint: None,
+            external_data_src_descriptors: Vec::new(),
+            is_writable: None,
+            label: label.into(),
+            named_credential: None,
+            oauth_refresh_token: None,
+            oauth_scope: None,
+            oauth_token: None,
+            password: None,
+            principal_type,
+            protocol,
+            repository: None,
+            r#type,
+            username: None,
+            version: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `authProvider`.
+    #[must_use]
+    pub fn with_auth_provider(mut self, auth_provider: impl Into<String>) -> Self {
+        self.auth_provider = Some(auth_provider.into());
+        self
+    }
+    /// Sets `certificate`.
+    #[must_use]
+    pub fn with_certificate(mut self, certificate: impl Into<String>) -> Self {
+        self.certificate = Some(certificate.into());
+        self
+    }
+    /// Sets `customConfiguration`.
+    #[must_use]
+    pub fn with_custom_configuration(mut self, custom_configuration: impl Into<String>) -> Self {
+        self.custom_configuration = Some(custom_configuration.into());
+        self
+    }
+    /// Adds to `customHttpHeaders`.
+    #[must_use]
+    pub fn with_custom_http_headers(
+        mut self,
+        custom_http_headers: impl IntoIterator<Item = CustomHttpHeader>,
+    ) -> Self {
+        self.custom_http_headers.extend(custom_http_headers);
+        self
+    }
+    /// Sets `endpoint`.
+    #[must_use]
+    pub fn with_endpoint(mut self, endpoint: impl Into<String>) -> Self {
+        self.endpoint = Some(endpoint.into());
+        self
+    }
+    /// Adds to `externalDataSrcDescriptors`.
+    #[must_use]
+    pub fn with_external_data_src_descriptors(
+        mut self,
+        external_data_src_descriptors: impl IntoIterator<
+            Item = crate::metadata::externalapps::ExternalDataSrcDescriptor,
+        >,
+    ) -> Self {
+        self.external_data_src_descriptors
+            .extend(external_data_src_descriptors);
+        self
+    }
+    /// Sets `isWritable`.
+    #[must_use]
+    pub fn with_is_writable(mut self, is_writable: bool) -> Self {
+        self.is_writable = Some(is_writable);
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Sets `namedCredential`.
+    #[must_use]
+    pub fn with_named_credential(mut self, named_credential: impl Into<String>) -> Self {
+        self.named_credential = Some(named_credential.into());
+        self
+    }
+    /// Sets `oauthRefreshToken`.
+    #[must_use]
+    pub fn with_oauth_refresh_token(mut self, oauth_refresh_token: impl Into<String>) -> Self {
+        self.oauth_refresh_token = Some(oauth_refresh_token.into());
+        self
+    }
+    /// Sets `oauthScope`.
+    #[must_use]
+    pub fn with_oauth_scope(mut self, oauth_scope: impl Into<String>) -> Self {
+        self.oauth_scope = Some(oauth_scope.into());
+        self
+    }
+    /// Sets `oauthToken`.
+    #[must_use]
+    pub fn with_oauth_token(mut self, oauth_token: impl Into<String>) -> Self {
+        self.oauth_token = Some(oauth_token.into());
+        self
+    }
+    /// Sets `password`.
+    #[must_use]
+    pub fn with_password(mut self, password: impl Into<String>) -> Self {
+        self.password = Some(password.into());
+        self
+    }
+    /// Sets `principalType`.
+    #[must_use]
+    pub fn with_principal_type(mut self, principal_type: ExternalPrincipalType) -> Self {
+        self.principal_type = principal_type;
+        self
+    }
+    /// Sets `protocol`.
+    #[must_use]
+    pub fn with_protocol(mut self, protocol: AuthenticationProtocol) -> Self {
+        self.protocol = protocol;
+        self
+    }
+    /// Sets `repository`.
+    #[must_use]
+    pub fn with_repository(mut self, repository: impl Into<String>) -> Self {
+        self.repository = Some(repository.into());
+        self
+    }
+    /// Sets `type`.
+    #[must_use]
+    pub fn with_type(mut self, r#type: ExternalDataSourceType) -> Self {
+        self.r#type = r#type;
+        self
+    }
+    /// Sets `username`.
+    #[must_use]
+    pub fn with_username(mut self, username: impl Into<String>) -> Self {
+        self.username = Some(username.into());
+        self
+    }
+    /// Sets `version`.
+    #[must_use]
+    pub fn with_version(mut self, version: impl Into<String>) -> Self {
+        self.version = Some(version.into());
+        self
+    }
 }
 /// The descriptor of [`ExternalDataSource`].
 pub(crate) static EXTERNAL_DATA_SOURCE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -5087,6 +6833,29 @@ pub struct ExternalServiceOperation {
     #[serde(rename = "name", default)]
     pub name: String,
 }
+#[cfg(feature = "builders")]
+impl ExternalServiceOperation {
+    /// Returns a `ExternalServiceOperation` with the given fields set, each required `bool` `false` and every other field absent.
+    #[must_use]
+    pub fn new(name: impl Into<String>) -> Self {
+        Self {
+            active: false,
+            name: name.into(),
+        }
+    }
+    /// Sets `active`.
+    #[must_use]
+    pub fn with_active(mut self, active: bool) -> Self {
+        self.active = active;
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+}
 /// The descriptor of [`ExternalServiceOperation`].
 pub(crate) static EXTERNAL_SERVICE_OPERATION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -5238,6 +7007,183 @@ pub struct ExternalServiceRegistration {
         skip_serializing_if = "Option::is_none"
     )]
     pub system_version: Option<i32>,
+}
+#[cfg(feature = "builders")]
+impl ExternalServiceRegistration {
+    /// Returns a `ExternalServiceRegistration` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(label: impl Into<String>, status: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            cataloged_api_version: None,
+            description: None,
+            label: label.into(),
+            named_credential: None,
+            named_credential_reference: None,
+            operations: Vec::new(),
+            provider_asset_endpoint: None,
+            registration_provider: None,
+            registration_provider_asset: None,
+            registration_provider_type: None,
+            schema: None,
+            schema_absolute_url: None,
+            schema_type: None,
+            schema_upload_file_extension: None,
+            schema_upload_file_name: None,
+            schema_url: None,
+            service_binding: None,
+            service_descriptor: None,
+            status: status.into(),
+            system_version: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `catalogedApiVersion`.
+    #[must_use]
+    pub fn with_cataloged_api_version(mut self, cataloged_api_version: impl Into<String>) -> Self {
+        self.cataloged_api_version = Some(cataloged_api_version.into());
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Sets `namedCredential`.
+    #[must_use]
+    pub fn with_named_credential(mut self, named_credential: impl Into<String>) -> Self {
+        self.named_credential = Some(named_credential.into());
+        self
+    }
+    /// Sets `namedCredentialReference`.
+    #[must_use]
+    pub fn with_named_credential_reference(
+        mut self,
+        named_credential_reference: impl Into<String>,
+    ) -> Self {
+        self.named_credential_reference = Some(named_credential_reference.into());
+        self
+    }
+    /// Adds to `operations`.
+    #[must_use]
+    pub fn with_operations(
+        mut self,
+        operations: impl IntoIterator<Item = ExternalServiceOperation>,
+    ) -> Self {
+        self.operations.extend(operations);
+        self
+    }
+    /// Sets `providerAssetEndpoint`.
+    #[must_use]
+    pub fn with_provider_asset_endpoint(
+        mut self,
+        provider_asset_endpoint: impl Into<String>,
+    ) -> Self {
+        self.provider_asset_endpoint = Some(provider_asset_endpoint.into());
+        self
+    }
+    /// Sets `registrationProvider`.
+    #[must_use]
+    pub fn with_registration_provider(mut self, registration_provider: impl Into<String>) -> Self {
+        self.registration_provider = Some(registration_provider.into());
+        self
+    }
+    /// Sets `registrationProviderAsset`.
+    #[must_use]
+    pub fn with_registration_provider_asset(
+        mut self,
+        registration_provider_asset: impl Into<String>,
+    ) -> Self {
+        self.registration_provider_asset = Some(registration_provider_asset.into());
+        self
+    }
+    /// Sets `registrationProviderType`.
+    #[must_use]
+    pub fn with_registration_provider_type(
+        mut self,
+        registration_provider_type: ExternalServiceRegistrationProviderType,
+    ) -> Self {
+        self.registration_provider_type = Some(registration_provider_type);
+        self
+    }
+    /// Sets `schema`.
+    #[must_use]
+    pub fn with_schema(mut self, schema: impl Into<String>) -> Self {
+        self.schema = Some(schema.into());
+        self
+    }
+    /// Sets `schemaAbsoluteUrl`.
+    #[must_use]
+    pub fn with_schema_absolute_url(mut self, schema_absolute_url: impl Into<String>) -> Self {
+        self.schema_absolute_url = Some(schema_absolute_url.into());
+        self
+    }
+    /// Sets `schemaType`.
+    #[must_use]
+    pub fn with_schema_type(mut self, schema_type: impl Into<String>) -> Self {
+        self.schema_type = Some(schema_type.into());
+        self
+    }
+    /// Sets `schemaUploadFileExtension`.
+    #[must_use]
+    pub fn with_schema_upload_file_extension(
+        mut self,
+        schema_upload_file_extension: impl Into<String>,
+    ) -> Self {
+        self.schema_upload_file_extension = Some(schema_upload_file_extension.into());
+        self
+    }
+    /// Sets `schemaUploadFileName`.
+    #[must_use]
+    pub fn with_schema_upload_file_name(
+        mut self,
+        schema_upload_file_name: impl Into<String>,
+    ) -> Self {
+        self.schema_upload_file_name = Some(schema_upload_file_name.into());
+        self
+    }
+    /// Sets `schemaUrl`.
+    #[must_use]
+    pub fn with_schema_url(mut self, schema_url: impl Into<String>) -> Self {
+        self.schema_url = Some(schema_url.into());
+        self
+    }
+    /// Sets `serviceBinding`.
+    #[must_use]
+    pub fn with_service_binding(mut self, service_binding: impl Into<String>) -> Self {
+        self.service_binding = Some(service_binding.into());
+        self
+    }
+    /// Sets `serviceDescriptor`.
+    #[must_use]
+    pub fn with_service_descriptor(mut self, service_descriptor: impl Into<String>) -> Self {
+        self.service_descriptor = Some(service_descriptor.into());
+        self
+    }
+    /// Sets `status`.
+    #[must_use]
+    pub fn with_status(mut self, status: impl Into<String>) -> Self {
+        self.status = status.into();
+        self
+    }
+    /// Sets `systemVersion`.
+    #[must_use]
+    pub fn with_system_version(mut self, system_version: i32) -> Self {
+        self.system_version = Some(system_version);
+        self
+    }
 }
 /// The descriptor of [`ExternalServiceRegistration`].
 pub(crate) static EXTERNAL_SERVICE_REGISTRATION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -5802,6 +7748,251 @@ pub struct NamedCredential {
     #[serde(rename = "username", default, skip_serializing_if = "Option::is_none")]
     pub username: Option<String>,
 }
+#[cfg(feature = "builders")]
+impl NamedCredential {
+    /// Returns a `NamedCredential` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(label: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            allow_merge_fields_in_body: None,
+            allow_merge_fields_in_header: None,
+            auth_provider: None,
+            auth_token_endpoint_url: None,
+            aws_access_key: None,
+            aws_access_secret: None,
+            aws_region: None,
+            aws_service: None,
+            callout_status: None,
+            certificate: None,
+            description: None,
+            endpoint: None,
+            generate_authorization_header: None,
+            jwt_audience: None,
+            jwt_formula_subject: None,
+            jwt_issuer: None,
+            jwt_signing_certificate: None,
+            jwt_text_subject: None,
+            jwt_validity_period_seconds: None,
+            label: label.into(),
+            named_credential_parameters: Vec::new(),
+            named_credential_type: None,
+            oauth_refresh_token: None,
+            oauth_scope: None,
+            oauth_token: None,
+            outbound_network_connection: None,
+            password: None,
+            principal_type: None,
+            protocol: None,
+            username: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `allowMergeFieldsInBody`.
+    #[must_use]
+    pub fn with_allow_merge_fields_in_body(mut self, allow_merge_fields_in_body: bool) -> Self {
+        self.allow_merge_fields_in_body = Some(allow_merge_fields_in_body);
+        self
+    }
+    /// Sets `allowMergeFieldsInHeader`.
+    #[must_use]
+    pub fn with_allow_merge_fields_in_header(mut self, allow_merge_fields_in_header: bool) -> Self {
+        self.allow_merge_fields_in_header = Some(allow_merge_fields_in_header);
+        self
+    }
+    /// Sets `authProvider`.
+    #[must_use]
+    pub fn with_auth_provider(mut self, auth_provider: impl Into<String>) -> Self {
+        self.auth_provider = Some(auth_provider.into());
+        self
+    }
+    /// Sets `authTokenEndpointUrl`.
+    #[must_use]
+    pub fn with_auth_token_endpoint_url(
+        mut self,
+        auth_token_endpoint_url: impl Into<String>,
+    ) -> Self {
+        self.auth_token_endpoint_url = Some(auth_token_endpoint_url.into());
+        self
+    }
+    /// Sets `awsAccessKey`.
+    #[must_use]
+    pub fn with_aws_access_key(mut self, aws_access_key: impl Into<String>) -> Self {
+        self.aws_access_key = Some(aws_access_key.into());
+        self
+    }
+    /// Sets `awsAccessSecret`.
+    #[must_use]
+    pub fn with_aws_access_secret(mut self, aws_access_secret: impl Into<String>) -> Self {
+        self.aws_access_secret = Some(aws_access_secret.into());
+        self
+    }
+    /// Sets `awsRegion`.
+    #[must_use]
+    pub fn with_aws_region(mut self, aws_region: impl Into<String>) -> Self {
+        self.aws_region = Some(aws_region.into());
+        self
+    }
+    /// Sets `awsService`.
+    #[must_use]
+    pub fn with_aws_service(mut self, aws_service: impl Into<String>) -> Self {
+        self.aws_service = Some(aws_service.into());
+        self
+    }
+    /// Sets `calloutStatus`.
+    #[must_use]
+    pub fn with_callout_status(mut self, callout_status: CalloutStatus) -> Self {
+        self.callout_status = Some(callout_status);
+        self
+    }
+    /// Sets `certificate`.
+    #[must_use]
+    pub fn with_certificate(mut self, certificate: impl Into<String>) -> Self {
+        self.certificate = Some(certificate.into());
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `endpoint`.
+    #[must_use]
+    pub fn with_endpoint(mut self, endpoint: impl Into<String>) -> Self {
+        self.endpoint = Some(endpoint.into());
+        self
+    }
+    /// Sets `generateAuthorizationHeader`.
+    #[must_use]
+    pub fn with_generate_authorization_header(
+        mut self,
+        generate_authorization_header: bool,
+    ) -> Self {
+        self.generate_authorization_header = Some(generate_authorization_header);
+        self
+    }
+    /// Sets `jwtAudience`.
+    #[must_use]
+    pub fn with_jwt_audience(mut self, jwt_audience: impl Into<String>) -> Self {
+        self.jwt_audience = Some(jwt_audience.into());
+        self
+    }
+    /// Sets `jwtFormulaSubject`.
+    #[must_use]
+    pub fn with_jwt_formula_subject(mut self, jwt_formula_subject: impl Into<String>) -> Self {
+        self.jwt_formula_subject = Some(jwt_formula_subject.into());
+        self
+    }
+    /// Sets `jwtIssuer`.
+    #[must_use]
+    pub fn with_jwt_issuer(mut self, jwt_issuer: impl Into<String>) -> Self {
+        self.jwt_issuer = Some(jwt_issuer.into());
+        self
+    }
+    /// Sets `jwtSigningCertificate`.
+    #[must_use]
+    pub fn with_jwt_signing_certificate(
+        mut self,
+        jwt_signing_certificate: impl Into<String>,
+    ) -> Self {
+        self.jwt_signing_certificate = Some(jwt_signing_certificate.into());
+        self
+    }
+    /// Sets `jwtTextSubject`.
+    #[must_use]
+    pub fn with_jwt_text_subject(mut self, jwt_text_subject: impl Into<String>) -> Self {
+        self.jwt_text_subject = Some(jwt_text_subject.into());
+        self
+    }
+    /// Sets `jwtValidityPeriodSeconds`.
+    #[must_use]
+    pub fn with_jwt_validity_period_seconds(mut self, jwt_validity_period_seconds: i32) -> Self {
+        self.jwt_validity_period_seconds = Some(jwt_validity_period_seconds);
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Adds to `namedCredentialParameters`.
+    #[must_use]
+    pub fn with_named_credential_parameters(
+        mut self,
+        named_credential_parameters: impl IntoIterator<Item = NamedCredentialParameter>,
+    ) -> Self {
+        self.named_credential_parameters
+            .extend(named_credential_parameters);
+        self
+    }
+    /// Sets `namedCredentialType`.
+    #[must_use]
+    pub fn with_named_credential_type(
+        mut self,
+        named_credential_type: NamedCredentialType,
+    ) -> Self {
+        self.named_credential_type = Some(named_credential_type);
+        self
+    }
+    /// Sets `oauthRefreshToken`.
+    #[must_use]
+    pub fn with_oauth_refresh_token(mut self, oauth_refresh_token: impl Into<String>) -> Self {
+        self.oauth_refresh_token = Some(oauth_refresh_token.into());
+        self
+    }
+    /// Sets `oauthScope`.
+    #[must_use]
+    pub fn with_oauth_scope(mut self, oauth_scope: impl Into<String>) -> Self {
+        self.oauth_scope = Some(oauth_scope.into());
+        self
+    }
+    /// Sets `oauthToken`.
+    #[must_use]
+    pub fn with_oauth_token(mut self, oauth_token: impl Into<String>) -> Self {
+        self.oauth_token = Some(oauth_token.into());
+        self
+    }
+    /// Sets `outboundNetworkConnection`.
+    #[must_use]
+    pub fn with_outbound_network_connection(
+        mut self,
+        outbound_network_connection: impl Into<String>,
+    ) -> Self {
+        self.outbound_network_connection = Some(outbound_network_connection.into());
+        self
+    }
+    /// Sets `password`.
+    #[must_use]
+    pub fn with_password(mut self, password: impl Into<String>) -> Self {
+        self.password = Some(password.into());
+        self
+    }
+    /// Sets `principalType`.
+    #[must_use]
+    pub fn with_principal_type(mut self, principal_type: ExternalPrincipalType) -> Self {
+        self.principal_type = Some(principal_type);
+        self
+    }
+    /// Sets `protocol`.
+    #[must_use]
+    pub fn with_protocol(mut self, protocol: AuthenticationProtocol) -> Self {
+        self.protocol = Some(protocol);
+        self
+    }
+    /// Sets `username`.
+    #[must_use]
+    pub fn with_username(mut self, username: impl Into<String>) -> Self {
+        self.username = Some(username.into());
+        self
+    }
+}
 /// The descriptor of [`NamedCredential`].
 pub(crate) static NAMED_CREDENTIAL_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -6357,6 +8548,111 @@ pub struct NamedCredentialParameter {
     )]
     pub system_user_named_credential: Option<bool>,
 }
+#[cfg(feature = "builders")]
+impl NamedCredentialParameter {
+    /// Returns a `NamedCredentialParameter` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        parameter_name: impl Into<String>,
+        parameter_type: NamedCredentialParamType,
+    ) -> Self {
+        Self {
+            certificate: None,
+            description: None,
+            external_credential: None,
+            global_named_principal_credential: None,
+            managed_feature_enabled_callout: None,
+            outbound_network_connection: None,
+            parameter_name: parameter_name.into(),
+            parameter_type,
+            parameter_value: None,
+            read_only_named_credential: None,
+            sequence_number: None,
+            system_user_named_credential: None,
+        }
+    }
+    /// Sets `certificate`.
+    #[must_use]
+    pub fn with_certificate(mut self, certificate: impl Into<String>) -> Self {
+        self.certificate = Some(certificate.into());
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `externalCredential`.
+    #[must_use]
+    pub fn with_external_credential(mut self, external_credential: impl Into<String>) -> Self {
+        self.external_credential = Some(external_credential.into());
+        self
+    }
+    /// Sets `globalNamedPrincipalCredential`.
+    #[must_use]
+    pub fn with_global_named_principal_credential(
+        mut self,
+        global_named_principal_credential: bool,
+    ) -> Self {
+        self.global_named_principal_credential = Some(global_named_principal_credential);
+        self
+    }
+    /// Sets `managedFeatureEnabledCallout`.
+    #[must_use]
+    pub fn with_managed_feature_enabled_callout(
+        mut self,
+        managed_feature_enabled_callout: bool,
+    ) -> Self {
+        self.managed_feature_enabled_callout = Some(managed_feature_enabled_callout);
+        self
+    }
+    /// Sets `outboundNetworkConnection`.
+    #[must_use]
+    pub fn with_outbound_network_connection(
+        mut self,
+        outbound_network_connection: impl Into<String>,
+    ) -> Self {
+        self.outbound_network_connection = Some(outbound_network_connection.into());
+        self
+    }
+    /// Sets `parameterName`.
+    #[must_use]
+    pub fn with_parameter_name(mut self, parameter_name: impl Into<String>) -> Self {
+        self.parameter_name = parameter_name.into();
+        self
+    }
+    /// Sets `parameterType`.
+    #[must_use]
+    pub fn with_parameter_type(mut self, parameter_type: NamedCredentialParamType) -> Self {
+        self.parameter_type = parameter_type;
+        self
+    }
+    /// Sets `parameterValue`.
+    #[must_use]
+    pub fn with_parameter_value(mut self, parameter_value: impl Into<String>) -> Self {
+        self.parameter_value = Some(parameter_value.into());
+        self
+    }
+    /// Sets `readOnlyNamedCredential`.
+    #[must_use]
+    pub fn with_read_only_named_credential(mut self, read_only_named_credential: bool) -> Self {
+        self.read_only_named_credential = Some(read_only_named_credential);
+        self
+    }
+    /// Sets `sequenceNumber`.
+    #[must_use]
+    pub fn with_sequence_number(mut self, sequence_number: i32) -> Self {
+        self.sequence_number = Some(sequence_number);
+        self
+    }
+    /// Sets `systemUserNamedCredential`.
+    #[must_use]
+    pub fn with_system_user_named_credential(mut self, system_user_named_credential: bool) -> Self {
+        self.system_user_named_credential = Some(system_user_named_credential);
+        self
+    }
+}
 /// The descriptor of [`NamedCredentialParameter`].
 pub(crate) static NAMED_CREDENTIAL_PARAMETER_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -6595,6 +8891,43 @@ pub struct PlatformEventChannel {
     #[serde(rename = "label", default)]
     pub label: String,
 }
+#[cfg(feature = "builders")]
+impl PlatformEventChannel {
+    /// Returns a `PlatformEventChannel` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(channel_type: PlatformEventChannelType, label: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            channel_type,
+            event_type: None,
+            label: label.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `channelType`.
+    #[must_use]
+    pub fn with_channel_type(mut self, channel_type: PlatformEventChannelType) -> Self {
+        self.channel_type = channel_type;
+        self
+    }
+    /// Sets `eventType`.
+    #[must_use]
+    pub fn with_event_type(mut self, event_type: PlatformEventChannelEventType) -> Self {
+        self.event_type = Some(event_type);
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+}
 /// The descriptor of [`PlatformEventChannel`].
 pub(crate) static PLATFORM_EVENT_CHANNEL_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -6755,6 +9088,53 @@ pub struct PlatformEventChannelMember {
     pub filter_expression: Option<String>,
     #[serde(rename = "selectedEntity", default)]
     pub selected_entity: String,
+}
+#[cfg(feature = "builders")]
+impl PlatformEventChannelMember {
+    /// Returns a `PlatformEventChannelMember` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(event_channel: impl Into<String>, selected_entity: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            enriched_fields: Vec::new(),
+            event_channel: event_channel.into(),
+            filter_expression: None,
+            selected_entity: selected_entity.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Adds to `enrichedFields`.
+    #[must_use]
+    pub fn with_enriched_fields(
+        mut self,
+        enriched_fields: impl IntoIterator<Item = EnrichedField>,
+    ) -> Self {
+        self.enriched_fields.extend(enriched_fields);
+        self
+    }
+    /// Sets `eventChannel`.
+    #[must_use]
+    pub fn with_event_channel(mut self, event_channel: impl Into<String>) -> Self {
+        self.event_channel = event_channel.into();
+        self
+    }
+    /// Sets `filterExpression`.
+    #[must_use]
+    pub fn with_filter_expression(mut self, filter_expression: impl Into<String>) -> Self {
+        self.filter_expression = Some(filter_expression.into());
+        self
+    }
+    /// Sets `selectedEntity`.
+    #[must_use]
+    pub fn with_selected_entity(mut self, selected_entity: impl Into<String>) -> Self {
+        self.selected_entity = selected_entity.into();
+        self
+    }
 }
 /// The descriptor of [`PlatformEventChannelMember`].
 pub(crate) static PLATFORM_EVENT_CHANNEL_MEMBER_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -6920,6 +9300,50 @@ pub struct RemoteSiteSetting {
     pub is_active: bool,
     #[serde(rename = "url", default)]
     pub url: String,
+}
+#[cfg(feature = "builders")]
+impl RemoteSiteSetting {
+    /// Returns a `RemoteSiteSetting` with the given fields set, each required `bool` `false` and every other field absent.
+    #[must_use]
+    pub fn new(url: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            description: None,
+            disable_protocol_security: false,
+            is_active: false,
+            url: url.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `disableProtocolSecurity`.
+    #[must_use]
+    pub fn with_disable_protocol_security(mut self, disable_protocol_security: bool) -> Self {
+        self.disable_protocol_security = disable_protocol_security;
+        self
+    }
+    /// Sets `isActive`.
+    #[must_use]
+    pub fn with_is_active(mut self, is_active: bool) -> Self {
+        self.is_active = is_active;
+        self
+    }
+    /// Sets `url`.
+    #[must_use]
+    pub fn with_url(mut self, url: impl Into<String>) -> Self {
+        self.url = url.into();
+        self
+    }
 }
 /// The descriptor of [`RemoteSiteSetting`].
 pub(crate) static REMOTE_SITE_SETTING_DESCRIPTOR: crate::descriptor::TypeDescriptor =

@@ -8,6 +8,29 @@ pub struct Attachment {
     #[serde(rename = "name", default)]
     pub name: String,
 }
+#[cfg(feature = "builders")]
+impl Attachment {
+    /// Returns a `Attachment` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(content: impl Into<String>, name: impl Into<String>) -> Self {
+        Self {
+            content: content.into(),
+            name: name.into(),
+        }
+    }
+    /// Sets `content`.
+    #[must_use]
+    pub fn with_content(mut self, content: impl Into<String>) -> Self {
+        self.content = content.into();
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+}
 /// The descriptor of [`Attachment`].
 pub(crate) static ATTACHMENT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -73,6 +96,63 @@ pub struct EmailFolder {
     pub public_folder_access: Option<crate::common::PublicFolderAccess>,
     #[serde(rename = "sharedTo", default, skip_serializing_if = "Option::is_none")]
     pub shared_to: Option<crate::common::SharedTo>,
+}
+#[cfg(feature = "builders")]
+impl EmailFolder {
+    /// Returns a `EmailFolder` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(name: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            access_type: None,
+            folder_shares: Vec::new(),
+            name: name.into(),
+            public_folder_access: None,
+            shared_to: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `accessType`.
+    #[must_use]
+    pub fn with_access_type(mut self, access_type: crate::common::FolderAccessTypes) -> Self {
+        self.access_type = Some(access_type);
+        self
+    }
+    /// Adds to `folderShares`.
+    #[must_use]
+    pub fn with_folder_shares(
+        mut self,
+        folder_shares: impl IntoIterator<Item = crate::common::FolderShare>,
+    ) -> Self {
+        self.folder_shares.extend(folder_shares);
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+    /// Sets `publicFolderAccess`.
+    #[must_use]
+    pub fn with_public_folder_access(
+        mut self,
+        public_folder_access: crate::common::PublicFolderAccess,
+    ) -> Self {
+        self.public_folder_access = Some(public_folder_access);
+        self
+    }
+    /// Sets `sharedTo`.
+    #[must_use]
+    pub fn with_shared_to(mut self, shared_to: crate::common::SharedTo) -> Self {
+        self.shared_to = Some(shared_to);
+        self
+    }
 }
 /// The descriptor of [`EmailFolder`].
 pub(crate) static EMAIL_FOLDER_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -188,6 +268,54 @@ pub struct EmailServicesAddress {
     pub local_part: String,
     #[serde(rename = "runAsUser", default)]
     pub run_as_user: String,
+}
+#[cfg(feature = "builders")]
+impl EmailServicesAddress {
+    /// Returns a `EmailServicesAddress` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        developer_name: impl Into<String>,
+        local_part: impl Into<String>,
+        run_as_user: impl Into<String>,
+    ) -> Self {
+        Self {
+            authorized_senders: None,
+            developer_name: developer_name.into(),
+            is_active: None,
+            local_part: local_part.into(),
+            run_as_user: run_as_user.into(),
+        }
+    }
+    /// Sets `authorizedSenders`.
+    #[must_use]
+    pub fn with_authorized_senders(mut self, authorized_senders: impl Into<String>) -> Self {
+        self.authorized_senders = Some(authorized_senders.into());
+        self
+    }
+    /// Sets `developerName`.
+    #[must_use]
+    pub fn with_developer_name(mut self, developer_name: impl Into<String>) -> Self {
+        self.developer_name = developer_name.into();
+        self
+    }
+    /// Sets `isActive`.
+    #[must_use]
+    pub fn with_is_active(mut self, is_active: bool) -> Self {
+        self.is_active = Some(is_active);
+        self
+    }
+    /// Sets `localPart`.
+    #[must_use]
+    pub fn with_local_part(mut self, local_part: impl Into<String>) -> Self {
+        self.local_part = local_part.into();
+        self
+    }
+    /// Sets `runAsUser`.
+    #[must_use]
+    pub fn with_run_as_user(mut self, run_as_user: impl Into<String>) -> Self {
+        self.run_as_user = run_as_user.into();
+        self
+    }
 }
 /// The descriptor of [`EmailServicesAddress`].
 pub(crate) static EMAIL_SERVICES_ADDRESS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -475,6 +603,151 @@ pub struct EmailServicesFunction {
     #[serde(rename = "overLimitAction")]
     pub over_limit_action: EmailServicesErrorAction,
 }
+#[cfg(feature = "builders")]
+impl EmailServicesFunction {
+    /// Returns a `EmailServicesFunction` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(
+        apex_class: impl Into<String>,
+        attachment_option: EmailServicesAttOptions,
+        authentication_failure_action: EmailServicesErrorAction,
+        authorization_failure_action: EmailServicesErrorAction,
+        function_inactive_action: EmailServicesErrorAction,
+        function_name: impl Into<String>,
+        over_limit_action: EmailServicesErrorAction,
+    ) -> Self {
+        Self {
+            full_name: None,
+            apex_class: apex_class.into(),
+            attachment_option,
+            authentication_failure_action,
+            authorization_failure_action,
+            authorized_senders: None,
+            email_services_addresses: Vec::new(),
+            error_routing_address: None,
+            function_inactive_action,
+            function_name: function_name.into(),
+            is_active: None,
+            is_authentication_required: None,
+            is_error_routing_enabled: None,
+            is_text_attachments_as_binary: None,
+            is_tls_required: None,
+            over_limit_action,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `apexClass`.
+    #[must_use]
+    pub fn with_apex_class(mut self, apex_class: impl Into<String>) -> Self {
+        self.apex_class = apex_class.into();
+        self
+    }
+    /// Sets `attachmentOption`.
+    #[must_use]
+    pub fn with_attachment_option(mut self, attachment_option: EmailServicesAttOptions) -> Self {
+        self.attachment_option = attachment_option;
+        self
+    }
+    /// Sets `authenticationFailureAction`.
+    #[must_use]
+    pub fn with_authentication_failure_action(
+        mut self,
+        authentication_failure_action: EmailServicesErrorAction,
+    ) -> Self {
+        self.authentication_failure_action = authentication_failure_action;
+        self
+    }
+    /// Sets `authorizationFailureAction`.
+    #[must_use]
+    pub fn with_authorization_failure_action(
+        mut self,
+        authorization_failure_action: EmailServicesErrorAction,
+    ) -> Self {
+        self.authorization_failure_action = authorization_failure_action;
+        self
+    }
+    /// Sets `authorizedSenders`.
+    #[must_use]
+    pub fn with_authorized_senders(mut self, authorized_senders: impl Into<String>) -> Self {
+        self.authorized_senders = Some(authorized_senders.into());
+        self
+    }
+    /// Adds to `emailServicesAddresses`.
+    #[must_use]
+    pub fn with_email_services_addresses(
+        mut self,
+        email_services_addresses: impl IntoIterator<Item = EmailServicesAddress>,
+    ) -> Self {
+        self.email_services_addresses
+            .extend(email_services_addresses);
+        self
+    }
+    /// Sets `errorRoutingAddress`.
+    #[must_use]
+    pub fn with_error_routing_address(mut self, error_routing_address: impl Into<String>) -> Self {
+        self.error_routing_address = Some(error_routing_address.into());
+        self
+    }
+    /// Sets `functionInactiveAction`.
+    #[must_use]
+    pub fn with_function_inactive_action(
+        mut self,
+        function_inactive_action: EmailServicesErrorAction,
+    ) -> Self {
+        self.function_inactive_action = function_inactive_action;
+        self
+    }
+    /// Sets `functionName`.
+    #[must_use]
+    pub fn with_function_name(mut self, function_name: impl Into<String>) -> Self {
+        self.function_name = function_name.into();
+        self
+    }
+    /// Sets `isActive`.
+    #[must_use]
+    pub fn with_is_active(mut self, is_active: bool) -> Self {
+        self.is_active = Some(is_active);
+        self
+    }
+    /// Sets `isAuthenticationRequired`.
+    #[must_use]
+    pub fn with_is_authentication_required(mut self, is_authentication_required: bool) -> Self {
+        self.is_authentication_required = Some(is_authentication_required);
+        self
+    }
+    /// Sets `isErrorRoutingEnabled`.
+    #[must_use]
+    pub fn with_is_error_routing_enabled(mut self, is_error_routing_enabled: bool) -> Self {
+        self.is_error_routing_enabled = Some(is_error_routing_enabled);
+        self
+    }
+    /// Sets `isTextAttachmentsAsBinary`.
+    #[must_use]
+    pub fn with_is_text_attachments_as_binary(
+        mut self,
+        is_text_attachments_as_binary: bool,
+    ) -> Self {
+        self.is_text_attachments_as_binary = Some(is_text_attachments_as_binary);
+        self
+    }
+    /// Sets `isTlsRequired`.
+    #[must_use]
+    pub fn with_is_tls_required(mut self, is_tls_required: bool) -> Self {
+        self.is_tls_required = Some(is_tls_required);
+        self
+    }
+    /// Sets `overLimitAction`.
+    #[must_use]
+    pub fn with_over_limit_action(mut self, over_limit_action: EmailServicesErrorAction) -> Self {
+        self.over_limit_action = over_limit_action;
+        self
+    }
+}
 /// The descriptor of [`EmailServicesFunction`].
 pub(crate) static EMAIL_SERVICES_FUNCTION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -754,6 +1027,153 @@ pub struct EmailTemplate {
     )]
     pub ui_type: Option<EmailTemplateUiType>,
 }
+#[cfg(feature = "builders")]
+impl EmailTemplate {
+    /// Returns a `EmailTemplate` with the given fields set, each required `bool` `false` and every other field absent or empty.
+    #[must_use]
+    pub fn new(
+        encoding_key: crate::common::Encoding,
+        name: impl Into<String>,
+        style: EmailTemplateStyle,
+        r#type: EmailTemplateType,
+    ) -> Self {
+        Self {
+            full_name: None,
+            content: None,
+            api_version: None,
+            attached_documents: Vec::new(),
+            attachments: Vec::new(),
+            available: false,
+            description: None,
+            encoding_key,
+            letterhead: None,
+            name: name.into(),
+            package_versions: Vec::new(),
+            page_dev_name: None,
+            related_entity_type: None,
+            style,
+            subject: None,
+            text_only: None,
+            r#type,
+            ui_type: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `content`.
+    #[must_use]
+    pub fn with_content(mut self, content: impl Into<String>) -> Self {
+        self.content = Some(content.into());
+        self
+    }
+    /// Sets `apiVersion`.
+    #[must_use]
+    pub fn with_api_version(mut self, api_version: crate::Decimal) -> Self {
+        self.api_version = Some(api_version);
+        self
+    }
+    /// Adds to `attachedDocuments`.
+    #[must_use]
+    pub fn with_attached_documents(
+        mut self,
+        attached_documents: impl IntoIterator<Item = impl Into<String>>,
+    ) -> Self {
+        self.attached_documents
+            .extend(attached_documents.into_iter().map(Into::into));
+        self
+    }
+    /// Adds to `attachments`.
+    #[must_use]
+    pub fn with_attachments(mut self, attachments: impl IntoIterator<Item = Attachment>) -> Self {
+        self.attachments.extend(attachments);
+        self
+    }
+    /// Sets `available`.
+    #[must_use]
+    pub fn with_available(mut self, available: bool) -> Self {
+        self.available = available;
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `encodingKey`.
+    #[must_use]
+    pub fn with_encoding_key(mut self, encoding_key: crate::common::Encoding) -> Self {
+        self.encoding_key = encoding_key;
+        self
+    }
+    /// Sets `letterhead`.
+    #[must_use]
+    pub fn with_letterhead(mut self, letterhead: impl Into<String>) -> Self {
+        self.letterhead = Some(letterhead.into());
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+    /// Adds to `packageVersions`.
+    #[must_use]
+    pub fn with_package_versions(
+        mut self,
+        package_versions: impl IntoIterator<Item = crate::packaging::packages::PackageVersion>,
+    ) -> Self {
+        self.package_versions.extend(package_versions);
+        self
+    }
+    /// Sets `pageDevName`.
+    #[must_use]
+    pub fn with_page_dev_name(mut self, page_dev_name: impl Into<String>) -> Self {
+        self.page_dev_name = Some(page_dev_name.into());
+        self
+    }
+    /// Sets `relatedEntityType`.
+    #[must_use]
+    pub fn with_related_entity_type(mut self, related_entity_type: impl Into<String>) -> Self {
+        self.related_entity_type = Some(related_entity_type.into());
+        self
+    }
+    /// Sets `style`.
+    #[must_use]
+    pub fn with_style(mut self, style: EmailTemplateStyle) -> Self {
+        self.style = style;
+        self
+    }
+    /// Sets `subject`.
+    #[must_use]
+    pub fn with_subject(mut self, subject: impl Into<String>) -> Self {
+        self.subject = Some(subject.into());
+        self
+    }
+    /// Sets `textOnly`.
+    #[must_use]
+    pub fn with_text_only(mut self, text_only: impl Into<String>) -> Self {
+        self.text_only = Some(text_only.into());
+        self
+    }
+    /// Sets `type`.
+    #[must_use]
+    pub fn with_type(mut self, r#type: EmailTemplateType) -> Self {
+        self.r#type = r#type;
+        self
+    }
+    /// Sets `uiType`.
+    #[must_use]
+    pub fn with_ui_type(mut self, ui_type: EmailTemplateUiType) -> Self {
+        self.ui_type = Some(ui_type);
+        self
+    }
+}
 /// The descriptor of [`EmailTemplate`].
 pub(crate) static EMAIL_TEMPLATE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -1008,6 +1428,63 @@ pub struct EmailTemplateFolder {
     pub public_folder_access: Option<crate::common::PublicFolderAccess>,
     #[serde(rename = "sharedTo", default, skip_serializing_if = "Option::is_none")]
     pub shared_to: Option<crate::common::SharedTo>,
+}
+#[cfg(feature = "builders")]
+impl EmailTemplateFolder {
+    /// Returns a `EmailTemplateFolder` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(name: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            access_type: None,
+            folder_shares: Vec::new(),
+            name: name.into(),
+            public_folder_access: None,
+            shared_to: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `accessType`.
+    #[must_use]
+    pub fn with_access_type(mut self, access_type: crate::common::FolderAccessTypes) -> Self {
+        self.access_type = Some(access_type);
+        self
+    }
+    /// Adds to `folderShares`.
+    #[must_use]
+    pub fn with_folder_shares(
+        mut self,
+        folder_shares: impl IntoIterator<Item = crate::common::FolderShare>,
+    ) -> Self {
+        self.folder_shares.extend(folder_shares);
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+    /// Sets `publicFolderAccess`.
+    #[must_use]
+    pub fn with_public_folder_access(
+        mut self,
+        public_folder_access: crate::common::PublicFolderAccess,
+    ) -> Self {
+        self.public_folder_access = Some(public_folder_access);
+        self
+    }
+    /// Sets `sharedTo`.
+    #[must_use]
+    pub fn with_shared_to(mut self, shared_to: crate::common::SharedTo) -> Self {
+        self.shared_to = Some(shared_to);
+        self
+    }
 }
 /// The descriptor of [`EmailTemplateFolder`].
 pub(crate) static EMAIL_TEMPLATE_FOLDER_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1351,6 +1828,75 @@ pub struct Letterhead {
     #[serde(rename = "topLine", default)]
     pub top_line: LetterheadLine,
 }
+#[cfg(feature = "builders")]
+impl Letterhead {
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `available`.
+    #[must_use]
+    pub fn with_available(mut self, available: bool) -> Self {
+        self.available = available;
+        self
+    }
+    /// Sets `backgroundColor`.
+    #[must_use]
+    pub fn with_background_color(mut self, background_color: impl Into<String>) -> Self {
+        self.background_color = background_color.into();
+        self
+    }
+    /// Sets `bodyColor`.
+    #[must_use]
+    pub fn with_body_color(mut self, body_color: impl Into<String>) -> Self {
+        self.body_color = body_color.into();
+        self
+    }
+    /// Sets `bottomLine`.
+    #[must_use]
+    pub fn with_bottom_line(mut self, bottom_line: LetterheadLine) -> Self {
+        self.bottom_line = bottom_line;
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `footer`.
+    #[must_use]
+    pub fn with_footer(mut self, footer: LetterheadHeaderFooter) -> Self {
+        self.footer = footer;
+        self
+    }
+    /// Sets `header`.
+    #[must_use]
+    pub fn with_header(mut self, header: LetterheadHeaderFooter) -> Self {
+        self.header = header;
+        self
+    }
+    /// Sets `middleLine`.
+    #[must_use]
+    pub fn with_middle_line(mut self, middle_line: LetterheadLine) -> Self {
+        self.middle_line = middle_line;
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+    /// Sets `topLine`.
+    #[must_use]
+    pub fn with_top_line(mut self, top_line: LetterheadLine) -> Self {
+        self.top_line = top_line;
+        self
+    }
+}
 /// The descriptor of [`Letterhead`].
 pub(crate) static LETTERHEAD_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -1522,6 +2068,56 @@ pub struct LetterheadHeaderFooter {
     )]
     pub vertical_alignment: Option<LetterheadVerticalAlignment>,
 }
+#[cfg(feature = "builders")]
+impl LetterheadHeaderFooter {
+    /// Returns a `LetterheadHeaderFooter` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(background_color: impl Into<String>, height: i32) -> Self {
+        Self {
+            background_color: background_color.into(),
+            height,
+            horizontal_alignment: None,
+            logo: None,
+            vertical_alignment: None,
+        }
+    }
+    /// Sets `backgroundColor`.
+    #[must_use]
+    pub fn with_background_color(mut self, background_color: impl Into<String>) -> Self {
+        self.background_color = background_color.into();
+        self
+    }
+    /// Sets `height`.
+    #[must_use]
+    pub fn with_height(mut self, height: i32) -> Self {
+        self.height = height;
+        self
+    }
+    /// Sets `horizontalAlignment`.
+    #[must_use]
+    pub fn with_horizontal_alignment(
+        mut self,
+        horizontal_alignment: LetterheadHorizontalAlignment,
+    ) -> Self {
+        self.horizontal_alignment = Some(horizontal_alignment);
+        self
+    }
+    /// Sets `logo`.
+    #[must_use]
+    pub fn with_logo(mut self, logo: impl Into<String>) -> Self {
+        self.logo = Some(logo.into());
+        self
+    }
+    /// Sets `verticalAlignment`.
+    #[must_use]
+    pub fn with_vertical_alignment(
+        mut self,
+        vertical_alignment: LetterheadVerticalAlignment,
+    ) -> Self {
+        self.vertical_alignment = Some(vertical_alignment);
+        self
+    }
+}
 /// The descriptor of [`LetterheadHeaderFooter`].
 pub(crate) static LETTERHEAD_HEADER_FOOTER_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -1671,6 +2267,29 @@ pub struct LetterheadLine {
     #[serde(rename = "height", default)]
     pub height: i32,
 }
+#[cfg(feature = "builders")]
+impl LetterheadLine {
+    /// Returns a `LetterheadLine` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(color: impl Into<String>, height: i32) -> Self {
+        Self {
+            color: color.into(),
+            height,
+        }
+    }
+    /// Sets `color`.
+    #[must_use]
+    pub fn with_color(mut self, color: impl Into<String>) -> Self {
+        self.color = color.into();
+        self
+    }
+    /// Sets `height`.
+    #[must_use]
+    pub fn with_height(mut self, height: i32) -> Self {
+        self.height = height;
+        self
+    }
+}
 /// The descriptor of [`LetterheadLine`].
 pub(crate) static LETTERHEAD_LINE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -1791,6 +2410,36 @@ pub struct MailAppOwaWhitelist {
     #[serde(rename = "label", default)]
     pub label: String,
 }
+#[cfg(feature = "builders")]
+impl MailAppOwaWhitelist {
+    /// Returns a `MailAppOwaWhitelist` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(domain: impl Into<String>, label: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            domain: domain.into(),
+            label: label.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `domain`.
+    #[must_use]
+    pub fn with_domain(mut self, domain: impl Into<String>) -> Self {
+        self.domain = domain.into();
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+}
 /// The descriptor of [`MailAppOwaWhitelist`].
 pub(crate) static MAIL_APP_OWA_WHITELIST_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -1886,6 +2535,91 @@ pub struct ReplyEmailConfig {
         skip_serializing_if = "Option::is_none"
     )]
     pub unsubscribe_terms: Option<String>,
+}
+#[cfg(feature = "builders")]
+impl ReplyEmailConfig {
+    /// Returns a `ReplyEmailConfig` with the given fields set, each required `bool` `false` and every other field absent.
+    #[must_use]
+    pub fn new(domain_name: impl Into<String>, label: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            auto_reply_message: None,
+            domain_name: domain_name.into(),
+            fwd_email_address: None,
+            is_auto_reply_enabled: false,
+            is_delete_auto_replies_enabled: false,
+            is_email_forwarding_enabled: false,
+            is_unsubscribe_manual_requests_enabled: false,
+            label: label.into(),
+            unsubscribe_terms: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `autoReplyMessage`.
+    #[must_use]
+    pub fn with_auto_reply_message(mut self, auto_reply_message: impl Into<String>) -> Self {
+        self.auto_reply_message = Some(auto_reply_message.into());
+        self
+    }
+    /// Sets `domainName`.
+    #[must_use]
+    pub fn with_domain_name(mut self, domain_name: impl Into<String>) -> Self {
+        self.domain_name = domain_name.into();
+        self
+    }
+    /// Sets `fwdEmailAddress`.
+    #[must_use]
+    pub fn with_fwd_email_address(mut self, fwd_email_address: impl Into<String>) -> Self {
+        self.fwd_email_address = Some(fwd_email_address.into());
+        self
+    }
+    /// Sets `isAutoReplyEnabled`.
+    #[must_use]
+    pub fn with_is_auto_reply_enabled(mut self, is_auto_reply_enabled: bool) -> Self {
+        self.is_auto_reply_enabled = is_auto_reply_enabled;
+        self
+    }
+    /// Sets `isDeleteAutoRepliesEnabled`.
+    #[must_use]
+    pub fn with_is_delete_auto_replies_enabled(
+        mut self,
+        is_delete_auto_replies_enabled: bool,
+    ) -> Self {
+        self.is_delete_auto_replies_enabled = is_delete_auto_replies_enabled;
+        self
+    }
+    /// Sets `isEmailForwardingEnabled`.
+    #[must_use]
+    pub fn with_is_email_forwarding_enabled(mut self, is_email_forwarding_enabled: bool) -> Self {
+        self.is_email_forwarding_enabled = is_email_forwarding_enabled;
+        self
+    }
+    /// Sets `isUnsubscribeManualRequestsEnabled`.
+    #[must_use]
+    pub fn with_is_unsubscribe_manual_requests_enabled(
+        mut self,
+        is_unsubscribe_manual_requests_enabled: bool,
+    ) -> Self {
+        self.is_unsubscribe_manual_requests_enabled = is_unsubscribe_manual_requests_enabled;
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Sets `unsubscribeTerms`.
+    #[must_use]
+    pub fn with_unsubscribe_terms(mut self, unsubscribe_terms: impl Into<String>) -> Self {
+        self.unsubscribe_terms = Some(unsubscribe_terms.into());
+        self
+    }
 }
 /// The descriptor of [`ReplyEmailConfig`].
 pub(crate) static REPLY_EMAIL_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescriptor =

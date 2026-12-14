@@ -37,6 +37,79 @@ pub struct BatchDataSource {
     )]
     pub source_object_field: Option<String>,
 }
+#[cfg(feature = "builders")]
+impl BatchDataSource {
+    /// Returns a `BatchDataSource` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(condition: impl Into<String>, source_object: impl Into<String>) -> Self {
+        Self {
+            condition: condition.into(),
+            criteria: None,
+            data_source_type: None,
+            filters: None,
+            order_fields: None,
+            related_sobjects: None,
+            source_object: source_object.into(),
+            source_object_field: None,
+        }
+    }
+    /// Sets `condition`.
+    #[must_use]
+    pub fn with_condition(mut self, condition: impl Into<String>) -> Self {
+        self.condition = condition.into();
+        self
+    }
+    /// Sets `criteria`.
+    #[must_use]
+    pub fn with_criteria(mut self, criteria: impl Into<String>) -> Self {
+        self.criteria = Some(criteria.into());
+        self
+    }
+    /// Sets `dataSourceType`.
+    #[must_use]
+    pub fn with_data_source_type(mut self, data_source_type: DataSourceType) -> Self {
+        self.data_source_type = Some(data_source_type);
+        self
+    }
+    /// Adds to `filters`.
+    #[must_use]
+    pub fn with_filters(
+        mut self,
+        filters: impl IntoIterator<Item = BatchDataSrcFilterCriteria>,
+    ) -> Self {
+        self.filters.get_or_insert_with(Vec::new).extend(filters);
+        self
+    }
+    /// Adds to `orderFields`.
+    #[must_use]
+    pub fn with_order_fields(
+        mut self,
+        order_fields: impl IntoIterator<Item = BatchDataSourceOrderField>,
+    ) -> Self {
+        self.order_fields
+            .get_or_insert_with(Vec::new)
+            .extend(order_fields);
+        self
+    }
+    /// Sets `relatedSobjects`.
+    #[must_use]
+    pub fn with_related_sobjects(mut self, related_sobjects: impl Into<String>) -> Self {
+        self.related_sobjects = Some(related_sobjects.into());
+        self
+    }
+    /// Sets `sourceObject`.
+    #[must_use]
+    pub fn with_source_object(mut self, source_object: impl Into<String>) -> Self {
+        self.source_object = source_object.into();
+        self
+    }
+    /// Sets `sourceObjectField`.
+    #[must_use]
+    pub fn with_source_object_field(mut self, source_object_field: impl Into<String>) -> Self {
+        self.source_object_field = Some(source_object_field.into());
+        self
+    }
+}
 /// The descriptor of [`BatchDataSource`].
 pub(crate) static BATCH_DATA_SOURCE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -153,6 +226,40 @@ pub struct BatchDataSourceOrderField {
     #[serde(rename = "fieldPath", default)]
     pub field_path: String,
 }
+#[cfg(feature = "builders")]
+impl BatchDataSourceOrderField {
+    /// Returns a `BatchDataSourceOrderField` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        domain_object_name: impl Into<String>,
+        field_name: impl Into<String>,
+        field_path: impl Into<String>,
+    ) -> Self {
+        Self {
+            domain_object_name: domain_object_name.into(),
+            field_name: field_name.into(),
+            field_path: field_path.into(),
+        }
+    }
+    /// Sets `domainObjectName`.
+    #[must_use]
+    pub fn with_domain_object_name(mut self, domain_object_name: impl Into<String>) -> Self {
+        self.domain_object_name = domain_object_name.into();
+        self
+    }
+    /// Sets `fieldName`.
+    #[must_use]
+    pub fn with_field_name(mut self, field_name: impl Into<String>) -> Self {
+        self.field_name = field_name.into();
+        self
+    }
+    /// Sets `fieldPath`.
+    #[must_use]
+    pub fn with_field_path(mut self, field_path: impl Into<String>) -> Self {
+        self.field_path = field_path.into();
+        self
+    }
+}
 /// The descriptor of [`BatchDataSourceOrderField`].
 pub(crate) static BATCH_DATA_SOURCE_ORDER_FIELD_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -232,6 +339,76 @@ pub struct BatchDataSrcFilterCriteria {
     pub operator: String,
     #[serde(rename = "sequenceNo", default)]
     pub sequence_no: i32,
+}
+#[cfg(feature = "builders")]
+impl BatchDataSrcFilterCriteria {
+    /// Returns a `BatchDataSrcFilterCriteria` with the given fields set, each required `bool` `false` and every other field absent.
+    #[must_use]
+    pub fn new(
+        field_name: impl Into<String>,
+        field_value: impl Into<String>,
+        operator: impl Into<String>,
+        sequence_no: i32,
+    ) -> Self {
+        Self {
+            domain_object_name: None,
+            dynamic_value: false,
+            dynamic_value_type: None,
+            field_name: field_name.into(),
+            field_path: None,
+            field_value: field_value.into(),
+            operator: operator.into(),
+            sequence_no,
+        }
+    }
+    /// Sets `domainObjectName`.
+    #[must_use]
+    pub fn with_domain_object_name(mut self, domain_object_name: impl Into<String>) -> Self {
+        self.domain_object_name = Some(domain_object_name.into());
+        self
+    }
+    /// Sets `dynamicValue`.
+    #[must_use]
+    pub fn with_dynamic_value(mut self, dynamic_value: bool) -> Self {
+        self.dynamic_value = dynamic_value;
+        self
+    }
+    /// Sets `dynamicValueType`.
+    #[must_use]
+    pub fn with_dynamic_value_type(mut self, dynamic_value_type: impl Into<String>) -> Self {
+        self.dynamic_value_type = Some(dynamic_value_type.into());
+        self
+    }
+    /// Sets `fieldName`.
+    #[must_use]
+    pub fn with_field_name(mut self, field_name: impl Into<String>) -> Self {
+        self.field_name = field_name.into();
+        self
+    }
+    /// Sets `fieldPath`.
+    #[must_use]
+    pub fn with_field_path(mut self, field_path: impl Into<String>) -> Self {
+        self.field_path = Some(field_path.into());
+        self
+    }
+    /// Sets `fieldValue`.
+    #[must_use]
+    pub fn with_field_value(mut self, field_value: impl Into<String>) -> Self {
+        self.field_value = field_value.into();
+        self
+    }
+    /// Sets `operator`.
+    #[must_use]
+    pub fn with_operator(mut self, operator: impl Into<String>) -> Self {
+        self.operator = operator.into();
+        self
+    }
+    /// Sets `sequenceNo`.
+    #[must_use]
+    pub fn with_sequence_no(mut self, sequence_no: i32) -> Self {
+        self.sequence_no = sequence_no;
+        self
+    }
 }
 /// The descriptor of [`BatchDataSrcFilterCriteria`].
 pub(crate) static BATCH_DATA_SRC_FILTER_CRITERIA_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -386,6 +563,116 @@ pub struct BatchProcessJobDefinition {
     pub status: Option<String>,
     #[serde(rename = "type", default, skip_serializing_if = "Option::is_none")]
     pub r#type: Option<String>,
+}
+#[cfg(feature = "builders")]
+impl BatchProcessJobDefinition {
+    /// Returns a `BatchProcessJobDefinition` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        batch_size: i32,
+        data_source: BatchDataSource,
+        master_label: impl Into<String>,
+        process_group: impl Into<String>,
+        retry_count: i32,
+        retry_interval: i32,
+    ) -> Self {
+        Self {
+            full_name: None,
+            batch_size,
+            data_source,
+            description: None,
+            execution_process_api_name: None,
+            flow_api_name: None,
+            flow_input_variable: None,
+            master_label: master_label.into(),
+            process_group: process_group.into(),
+            retry_count,
+            retry_interval,
+            status: None,
+            r#type: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `batchSize`.
+    #[must_use]
+    pub fn with_batch_size(mut self, batch_size: i32) -> Self {
+        self.batch_size = batch_size;
+        self
+    }
+    /// Sets `dataSource`.
+    #[must_use]
+    pub fn with_data_source(mut self, data_source: BatchDataSource) -> Self {
+        self.data_source = data_source;
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `executionProcessApiName`.
+    #[must_use]
+    pub fn with_execution_process_api_name(
+        mut self,
+        execution_process_api_name: impl Into<String>,
+    ) -> Self {
+        self.execution_process_api_name = Some(execution_process_api_name.into());
+        self
+    }
+    /// Sets `flowApiName`.
+    #[must_use]
+    pub fn with_flow_api_name(mut self, flow_api_name: impl Into<String>) -> Self {
+        self.flow_api_name = Some(flow_api_name.into());
+        self
+    }
+    /// Sets `flowInputVariable`.
+    #[must_use]
+    pub fn with_flow_input_variable(mut self, flow_input_variable: impl Into<String>) -> Self {
+        self.flow_input_variable = Some(flow_input_variable.into());
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `processGroup`.
+    #[must_use]
+    pub fn with_process_group(mut self, process_group: impl Into<String>) -> Self {
+        self.process_group = process_group.into();
+        self
+    }
+    /// Sets `retryCount`.
+    #[must_use]
+    pub fn with_retry_count(mut self, retry_count: i32) -> Self {
+        self.retry_count = retry_count;
+        self
+    }
+    /// Sets `retryInterval`.
+    #[must_use]
+    pub fn with_retry_interval(mut self, retry_interval: i32) -> Self {
+        self.retry_interval = retry_interval;
+        self
+    }
+    /// Sets `status`.
+    #[must_use]
+    pub fn with_status(mut self, status: impl Into<String>) -> Self {
+        self.status = Some(status.into());
+        self
+    }
+    /// Sets `type`.
+    #[must_use]
+    pub fn with_type(mut self, r#type: impl Into<String>) -> Self {
+        self.r#type = Some(r#type.into());
+        self
+    }
 }
 /// The descriptor of [`BatchProcessJobDefinition`].
 pub(crate) static BATCH_PROCESS_JOB_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1204,6 +1491,74 @@ pub struct DecisionMatrixDefinition {
     #[serde(rename = "versions", default, skip_serializing_if = "Option::is_none")]
     pub versions: Option<Vec<DecisionMatrixDefinitionVersion>>,
 }
+#[cfg(feature = "builders")]
+impl DecisionMatrixDefinition {
+    /// Returns a `DecisionMatrixDefinition` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(label: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            description: None,
+            group_key: None,
+            label: label.into(),
+            process_type: None,
+            sub_group_key: None,
+            r#type: None,
+            versions: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `groupKey`.
+    #[must_use]
+    pub fn with_group_key(mut self, group_key: impl Into<String>) -> Self {
+        self.group_key = Some(group_key.into());
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Sets `processType`.
+    #[must_use]
+    pub fn with_process_type(mut self, process_type: crate::common::ExpsSetProcessType) -> Self {
+        self.process_type = Some(process_type);
+        self
+    }
+    /// Sets `subGroupKey`.
+    #[must_use]
+    pub fn with_sub_group_key(mut self, sub_group_key: impl Into<String>) -> Self {
+        self.sub_group_key = Some(sub_group_key.into());
+        self
+    }
+    /// Sets `type`.
+    #[must_use]
+    pub fn with_type(mut self, r#type: DecisionMatrixType) -> Self {
+        self.r#type = Some(r#type);
+        self
+    }
+    /// Adds to `versions`.
+    #[must_use]
+    pub fn with_versions(
+        mut self,
+        versions: impl IntoIterator<Item = DecisionMatrixDefinitionVersion>,
+    ) -> Self {
+        self.versions.get_or_insert_with(Vec::new).extend(versions);
+        self
+    }
+}
 /// The descriptor of [`DecisionMatrixDefinition`].
 pub(crate) static DECISION_MATRIX_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -1361,6 +1716,103 @@ pub struct DecisionMatrixDefinitionVersion {
     pub sub_group_key_value: Option<String>,
     #[serde(rename = "versionNumber", default)]
     pub version_number: i32,
+}
+#[cfg(feature = "builders")]
+impl DecisionMatrixDefinitionVersion {
+    /// Returns a `DecisionMatrixDefinitionVersion` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        label: impl Into<String>,
+        start_date: impl Into<String>,
+        status: DecisionMatrixDefStatus,
+        version_number: i32,
+    ) -> Self {
+        Self {
+            full_name: None,
+            columns: None,
+            decision_matrix_definition: None,
+            end_date: None,
+            group_key_value: None,
+            label: label.into(),
+            rank: None,
+            start_date: start_date.into(),
+            status,
+            sub_group_key_value: None,
+            version_number,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Adds to `columns`.
+    #[must_use]
+    pub fn with_columns(
+        mut self,
+        columns: impl IntoIterator<Item = DecisionMatrixDefinitionVersionColumn>,
+    ) -> Self {
+        self.columns.get_or_insert_with(Vec::new).extend(columns);
+        self
+    }
+    /// Sets `decisionMatrixDefinition`.
+    #[must_use]
+    pub fn with_decision_matrix_definition(
+        mut self,
+        decision_matrix_definition: impl Into<String>,
+    ) -> Self {
+        self.decision_matrix_definition = Some(decision_matrix_definition.into());
+        self
+    }
+    /// Sets `endDate`.
+    #[must_use]
+    pub fn with_end_date(mut self, end_date: impl Into<String>) -> Self {
+        self.end_date = Some(end_date.into());
+        self
+    }
+    /// Sets `groupKeyValue`.
+    #[must_use]
+    pub fn with_group_key_value(mut self, group_key_value: impl Into<String>) -> Self {
+        self.group_key_value = Some(group_key_value.into());
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Sets `rank`.
+    #[must_use]
+    pub fn with_rank(mut self, rank: i32) -> Self {
+        self.rank = Some(rank);
+        self
+    }
+    /// Sets `startDate`.
+    #[must_use]
+    pub fn with_start_date(mut self, start_date: impl Into<String>) -> Self {
+        self.start_date = start_date.into();
+        self
+    }
+    /// Sets `status`.
+    #[must_use]
+    pub fn with_status(mut self, status: DecisionMatrixDefStatus) -> Self {
+        self.status = status;
+        self
+    }
+    /// Sets `subGroupKeyValue`.
+    #[must_use]
+    pub fn with_sub_group_key_value(mut self, sub_group_key_value: impl Into<String>) -> Self {
+        self.sub_group_key_value = Some(sub_group_key_value.into());
+        self
+    }
+    /// Sets `versionNumber`.
+    #[must_use]
+    pub fn with_version_number(mut self, version_number: i32) -> Self {
+        self.version_number = version_number;
+        self
+    }
 }
 /// The descriptor of [`DecisionMatrixDefinitionVersion`].
 pub(crate) static DECISION_MATRIX_DEFINITION_VERSION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1531,6 +1983,69 @@ pub struct DecisionMatrixDefinitionVersionColumn {
         skip_serializing_if = "Option::is_none"
     )]
     pub wildcard_value: Option<String>,
+}
+#[cfg(feature = "builders")]
+impl DecisionMatrixDefinitionVersionColumn {
+    /// Returns a `DecisionMatrixDefinitionVersionColumn` with the given fields set, each required `bool` `false` and every other field absent.
+    #[must_use]
+    pub fn new(
+        column_type: DecisionMatrixColumnType,
+        data_type: DecisionMatrixDataType,
+        display_sequence: i32,
+        name: impl Into<String>,
+    ) -> Self {
+        Self {
+            column_type,
+            data_type,
+            display_sequence,
+            is_wildcard_column: false,
+            name: name.into(),
+            range_value: None,
+            wildcard_value: None,
+        }
+    }
+    /// Sets `columnType`.
+    #[must_use]
+    pub fn with_column_type(mut self, column_type: DecisionMatrixColumnType) -> Self {
+        self.column_type = column_type;
+        self
+    }
+    /// Sets `dataType`.
+    #[must_use]
+    pub fn with_data_type(mut self, data_type: DecisionMatrixDataType) -> Self {
+        self.data_type = data_type;
+        self
+    }
+    /// Sets `displaySequence`.
+    #[must_use]
+    pub fn with_display_sequence(mut self, display_sequence: i32) -> Self {
+        self.display_sequence = display_sequence;
+        self
+    }
+    /// Sets `isWildcardColumn`.
+    #[must_use]
+    pub fn with_is_wildcard_column(mut self, is_wildcard_column: bool) -> Self {
+        self.is_wildcard_column = is_wildcard_column;
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+    /// Sets `rangeValue`.
+    #[must_use]
+    pub fn with_range_value(mut self, range_value: impl Into<String>) -> Self {
+        self.range_value = Some(range_value.into());
+        self
+    }
+    /// Sets `wildcardValue`.
+    #[must_use]
+    pub fn with_wildcard_value(mut self, wildcard_value: impl Into<String>) -> Self {
+        self.wildcard_value = Some(wildcard_value.into());
+        self
+    }
 }
 /// The descriptor of [`DecisionMatrixDefinitionVersionColumn`].
 pub(crate) static DECISION_MATRIX_DEFINITION_VERSION_COLUMN_DESCRIPTOR:
@@ -1871,6 +2386,263 @@ pub struct DecisionTable {
         skip_serializing_if = "Option::is_none"
     )]
     pub usage_type: Option<crate::common::ExpsSetProcessType>,
+}
+#[cfg(feature = "builders")]
+impl DecisionTable {
+    /// Returns a `DecisionTable` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        setup_name: impl Into<String>,
+        source_object: impl Into<String>,
+        status: DecisionTableStatus,
+    ) -> Self {
+        Self {
+            full_name: None,
+            additional_attribute: None,
+            collect_operator: None,
+            condition_criteria: None,
+            condition_type: None,
+            data_source_type: None,
+            data_space_name: None,
+            decision_table_file_import_versions: None,
+            decision_table_parameters: None,
+            decision_table_source_criterias: None,
+            description: None,
+            does_consider_null_value: None,
+            download_status: None,
+            dt_row_level_override_type: None,
+            execution_type: None,
+            filter_result_by: None,
+            has_incremental_sync_failed: None,
+            is_best_fit_enabled: None,
+            is_incremental_sync_enabled: None,
+            is_versioned: None,
+            last_incremental_sync_date: None,
+            last_sync_date: None,
+            refresh_failure_reason: None,
+            refresh_status: None,
+            setup_name: setup_name.into(),
+            source_condition_logic: None,
+            source_object: source_object.into(),
+            status,
+            r#type: None,
+            upload_status: None,
+            usage_type: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `additionalAttribute`.
+    #[must_use]
+    pub fn with_additional_attribute(mut self, additional_attribute: impl Into<String>) -> Self {
+        self.additional_attribute = Some(additional_attribute.into());
+        self
+    }
+    /// Sets `collectOperator`.
+    #[must_use]
+    pub fn with_collect_operator(mut self, collect_operator: DecisionTableCollectOperator) -> Self {
+        self.collect_operator = Some(collect_operator);
+        self
+    }
+    /// Sets `conditionCriteria`.
+    #[must_use]
+    pub fn with_condition_criteria(mut self, condition_criteria: impl Into<String>) -> Self {
+        self.condition_criteria = Some(condition_criteria.into());
+        self
+    }
+    /// Sets `conditionType`.
+    #[must_use]
+    pub fn with_condition_type(mut self, condition_type: DecisionTableConditionType) -> Self {
+        self.condition_type = Some(condition_type);
+        self
+    }
+    /// Sets `dataSourceType`.
+    #[must_use]
+    pub fn with_data_source_type(mut self, data_source_type: DecisionTableDataSourceType) -> Self {
+        self.data_source_type = Some(data_source_type);
+        self
+    }
+    /// Sets `dataSpaceName`.
+    #[must_use]
+    pub fn with_data_space_name(mut self, data_space_name: impl Into<String>) -> Self {
+        self.data_space_name = Some(data_space_name.into());
+        self
+    }
+    /// Adds to `decisionTableFileImportVersions`.
+    #[must_use]
+    pub fn with_decision_table_file_import_versions(
+        mut self,
+        decision_table_file_import_versions: impl IntoIterator<Item = DecisionTableFileImportVersion>,
+    ) -> Self {
+        self.decision_table_file_import_versions
+            .get_or_insert_with(Vec::new)
+            .extend(decision_table_file_import_versions);
+        self
+    }
+    /// Adds to `decisionTableParameters`.
+    #[must_use]
+    pub fn with_decision_table_parameters(
+        mut self,
+        decision_table_parameters: impl IntoIterator<Item = DecisionTableParameter>,
+    ) -> Self {
+        self.decision_table_parameters
+            .get_or_insert_with(Vec::new)
+            .extend(decision_table_parameters);
+        self
+    }
+    /// Adds to `decisionTableSourceCriterias`.
+    #[must_use]
+    pub fn with_decision_table_source_criterias(
+        mut self,
+        decision_table_source_criterias: impl IntoIterator<Item = DecisionTableSourceCriteria>,
+    ) -> Self {
+        self.decision_table_source_criterias
+            .get_or_insert_with(Vec::new)
+            .extend(decision_table_source_criterias);
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `doesConsiderNullValue`.
+    #[must_use]
+    pub fn with_does_consider_null_value(mut self, does_consider_null_value: bool) -> Self {
+        self.does_consider_null_value = Some(does_consider_null_value);
+        self
+    }
+    /// Sets `downloadStatus`.
+    #[must_use]
+    pub fn with_download_status(mut self, download_status: DecisionTableDownloadStatus) -> Self {
+        self.download_status = Some(download_status);
+        self
+    }
+    /// Sets `dtRowLevelOverrideType`.
+    #[must_use]
+    pub fn with_dt_row_level_override_type(
+        mut self,
+        dt_row_level_override_type: DTRowLevelOverrideType,
+    ) -> Self {
+        self.dt_row_level_override_type = Some(dt_row_level_override_type);
+        self
+    }
+    /// Sets `executionType`.
+    #[must_use]
+    pub fn with_execution_type(mut self, execution_type: DecisionTableExecutionType) -> Self {
+        self.execution_type = Some(execution_type);
+        self
+    }
+    /// Sets `filterResultBy`.
+    #[must_use]
+    pub fn with_filter_result_by(mut self, filter_result_by: DecisionTableHitPolicy) -> Self {
+        self.filter_result_by = Some(filter_result_by);
+        self
+    }
+    /// Sets `hasIncrementalSyncFailed`.
+    #[must_use]
+    pub fn with_has_incremental_sync_failed(mut self, has_incremental_sync_failed: bool) -> Self {
+        self.has_incremental_sync_failed = Some(has_incremental_sync_failed);
+        self
+    }
+    /// Sets `isBestFitEnabled`.
+    #[must_use]
+    pub fn with_is_best_fit_enabled(mut self, is_best_fit_enabled: bool) -> Self {
+        self.is_best_fit_enabled = Some(is_best_fit_enabled);
+        self
+    }
+    /// Sets `isIncrementalSyncEnabled`.
+    #[must_use]
+    pub fn with_is_incremental_sync_enabled(mut self, is_incremental_sync_enabled: bool) -> Self {
+        self.is_incremental_sync_enabled = Some(is_incremental_sync_enabled);
+        self
+    }
+    /// Sets `isVersioned`.
+    #[must_use]
+    pub fn with_is_versioned(mut self, is_versioned: bool) -> Self {
+        self.is_versioned = Some(is_versioned);
+        self
+    }
+    /// Sets `lastIncrementalSyncDate`.
+    #[must_use]
+    pub fn with_last_incremental_sync_date(
+        mut self,
+        last_incremental_sync_date: impl Into<String>,
+    ) -> Self {
+        self.last_incremental_sync_date = Some(last_incremental_sync_date.into());
+        self
+    }
+    /// Sets `lastSyncDate`.
+    #[must_use]
+    pub fn with_last_sync_date(mut self, last_sync_date: impl Into<String>) -> Self {
+        self.last_sync_date = Some(last_sync_date.into());
+        self
+    }
+    /// Sets `refreshFailureReason`.
+    #[must_use]
+    pub fn with_refresh_failure_reason(
+        mut self,
+        refresh_failure_reason: impl Into<String>,
+    ) -> Self {
+        self.refresh_failure_reason = Some(refresh_failure_reason.into());
+        self
+    }
+    /// Sets `refreshStatus`.
+    #[must_use]
+    pub fn with_refresh_status(mut self, refresh_status: DecisionTableRefreshStatus) -> Self {
+        self.refresh_status = Some(refresh_status);
+        self
+    }
+    /// Sets `setupName`.
+    #[must_use]
+    pub fn with_setup_name(mut self, setup_name: impl Into<String>) -> Self {
+        self.setup_name = setup_name.into();
+        self
+    }
+    /// Sets `sourceConditionLogic`.
+    #[must_use]
+    pub fn with_source_condition_logic(
+        mut self,
+        source_condition_logic: impl Into<String>,
+    ) -> Self {
+        self.source_condition_logic = Some(source_condition_logic.into());
+        self
+    }
+    /// Sets `sourceObject`.
+    #[must_use]
+    pub fn with_source_object(mut self, source_object: impl Into<String>) -> Self {
+        self.source_object = source_object.into();
+        self
+    }
+    /// Sets `status`.
+    #[must_use]
+    pub fn with_status(mut self, status: DecisionTableStatus) -> Self {
+        self.status = status;
+        self
+    }
+    /// Sets `type`.
+    #[must_use]
+    pub fn with_type(mut self, r#type: DecisionTableType) -> Self {
+        self.r#type = Some(r#type);
+        self
+    }
+    /// Sets `uploadStatus`.
+    #[must_use]
+    pub fn with_upload_status(mut self, upload_status: DecisionTableUploadStatus) -> Self {
+        self.upload_status = Some(upload_status);
+        self
+    }
+    /// Sets `usageType`.
+    #[must_use]
+    pub fn with_usage_type(mut self, usage_type: crate::common::ExpsSetProcessType) -> Self {
+        self.usage_type = Some(usage_type);
+        self
+    }
 }
 /// The descriptor of [`DecisionTable`].
 pub(crate) static DECISION_TABLE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -2489,6 +3261,69 @@ pub struct DecisionTableDatasetLink {
     )]
     pub source_object: Option<String>,
 }
+#[cfg(feature = "builders")]
+impl DecisionTableDatasetLink {
+    /// Returns a `DecisionTableDatasetLink` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(decision_table_name: impl Into<String>, setup_name: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            decision_table_name: decision_table_name.into(),
+            decision_tbl_dataset_parameters: None,
+            description: None,
+            is_default: None,
+            setup_name: setup_name.into(),
+            source_object: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `decisionTableName`.
+    #[must_use]
+    pub fn with_decision_table_name(mut self, decision_table_name: impl Into<String>) -> Self {
+        self.decision_table_name = decision_table_name.into();
+        self
+    }
+    /// Adds to `decisionTblDatasetParameters`.
+    #[must_use]
+    pub fn with_decision_tbl_dataset_parameters(
+        mut self,
+        decision_tbl_dataset_parameters: impl IntoIterator<Item = DecisionTblDatasetParameter>,
+    ) -> Self {
+        self.decision_tbl_dataset_parameters
+            .get_or_insert_with(Vec::new)
+            .extend(decision_tbl_dataset_parameters);
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `isDefault`.
+    #[must_use]
+    pub fn with_is_default(mut self, is_default: bool) -> Self {
+        self.is_default = Some(is_default);
+        self
+    }
+    /// Sets `setupName`.
+    #[must_use]
+    pub fn with_setup_name(mut self, setup_name: impl Into<String>) -> Self {
+        self.setup_name = setup_name.into();
+        self
+    }
+    /// Sets `sourceObject`.
+    #[must_use]
+    pub fn with_source_object(mut self, source_object: impl Into<String>) -> Self {
+        self.source_object = Some(source_object.into());
+        self
+    }
+}
 /// The descriptor of [`DecisionTableDatasetLink`].
 pub(crate) static DECISION_TABLE_DATASET_LINK_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -2778,6 +3613,101 @@ pub struct DecisionTableFileImportVersion {
     pub version_number: i32,
     #[serde(rename = "versionStatus")]
     pub version_status: DecisionTableStatus,
+}
+#[cfg(feature = "builders")]
+impl DecisionTableFileImportVersion {
+    /// Returns a `DecisionTableFileImportVersion` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        rank: i32,
+        start_date: impl Into<String>,
+        version_name: impl Into<String>,
+        version_number: i32,
+        version_status: DecisionTableStatus,
+    ) -> Self {
+        Self {
+            end_date: None,
+            last_incremental_sync_date: None,
+            last_sync_date: None,
+            rank,
+            refresh_failed_reason: None,
+            refresh_status: None,
+            start_date: start_date.into(),
+            upload_status: None,
+            version_name: version_name.into(),
+            version_number,
+            version_status,
+        }
+    }
+    /// Sets `endDate`.
+    #[must_use]
+    pub fn with_end_date(mut self, end_date: impl Into<String>) -> Self {
+        self.end_date = Some(end_date.into());
+        self
+    }
+    /// Sets `lastIncrementalSyncDate`.
+    #[must_use]
+    pub fn with_last_incremental_sync_date(
+        mut self,
+        last_incremental_sync_date: impl Into<String>,
+    ) -> Self {
+        self.last_incremental_sync_date = Some(last_incremental_sync_date.into());
+        self
+    }
+    /// Sets `lastSyncDate`.
+    #[must_use]
+    pub fn with_last_sync_date(mut self, last_sync_date: impl Into<String>) -> Self {
+        self.last_sync_date = Some(last_sync_date.into());
+        self
+    }
+    /// Sets `rank`.
+    #[must_use]
+    pub fn with_rank(mut self, rank: i32) -> Self {
+        self.rank = rank;
+        self
+    }
+    /// Sets `refreshFailedReason`.
+    #[must_use]
+    pub fn with_refresh_failed_reason(mut self, refresh_failed_reason: impl Into<String>) -> Self {
+        self.refresh_failed_reason = Some(refresh_failed_reason.into());
+        self
+    }
+    /// Sets `refreshStatus`.
+    #[must_use]
+    pub fn with_refresh_status(mut self, refresh_status: DecisionTableRefreshStatus) -> Self {
+        self.refresh_status = Some(refresh_status);
+        self
+    }
+    /// Sets `startDate`.
+    #[must_use]
+    pub fn with_start_date(mut self, start_date: impl Into<String>) -> Self {
+        self.start_date = start_date.into();
+        self
+    }
+    /// Sets `uploadStatus`.
+    #[must_use]
+    pub fn with_upload_status(mut self, upload_status: DecisionTableUploadStatus) -> Self {
+        self.upload_status = Some(upload_status);
+        self
+    }
+    /// Sets `versionName`.
+    #[must_use]
+    pub fn with_version_name(mut self, version_name: impl Into<String>) -> Self {
+        self.version_name = version_name.into();
+        self
+    }
+    /// Sets `versionNumber`.
+    #[must_use]
+    pub fn with_version_number(mut self, version_number: i32) -> Self {
+        self.version_number = version_number;
+        self
+    }
+    /// Sets `versionStatus`.
+    #[must_use]
+    pub fn with_version_status(mut self, version_status: DecisionTableStatus) -> Self {
+        self.version_status = version_status;
+        self
+    }
 }
 /// The descriptor of [`DecisionTableFileImportVersion`].
 pub(crate) static DECISION_TABLE_FILE_IMPORT_VERSION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -3188,6 +4118,106 @@ pub struct DecisionTableParameter {
     #[serde(rename = "usage")]
     pub usage: DecisionTableParameterType,
 }
+#[cfg(feature = "builders")]
+impl DecisionTableParameter {
+    /// Returns a `DecisionTableParameter` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(field_name: impl Into<String>, usage: DecisionTableParameterType) -> Self {
+        Self {
+            data_type: None,
+            decimal_scale: None,
+            domain_object: None,
+            field_name: field_name.into(),
+            field_path: None,
+            is_group_by_field: None,
+            is_priority_field: None,
+            is_required: None,
+            length: None,
+            operator: None,
+            sequence: None,
+            sort_type: None,
+            usage,
+        }
+    }
+    /// Sets `dataType`.
+    #[must_use]
+    pub fn with_data_type(mut self, data_type: DTParameterDataType) -> Self {
+        self.data_type = Some(data_type);
+        self
+    }
+    /// Sets `decimalScale`.
+    #[must_use]
+    pub fn with_decimal_scale(mut self, decimal_scale: i32) -> Self {
+        self.decimal_scale = Some(decimal_scale);
+        self
+    }
+    /// Sets `domainObject`.
+    #[must_use]
+    pub fn with_domain_object(mut self, domain_object: impl Into<String>) -> Self {
+        self.domain_object = Some(domain_object.into());
+        self
+    }
+    /// Sets `fieldName`.
+    #[must_use]
+    pub fn with_field_name(mut self, field_name: impl Into<String>) -> Self {
+        self.field_name = field_name.into();
+        self
+    }
+    /// Sets `fieldPath`.
+    #[must_use]
+    pub fn with_field_path(mut self, field_path: impl Into<String>) -> Self {
+        self.field_path = Some(field_path.into());
+        self
+    }
+    /// Sets `isGroupByField`.
+    #[must_use]
+    pub fn with_is_group_by_field(mut self, is_group_by_field: bool) -> Self {
+        self.is_group_by_field = Some(is_group_by_field);
+        self
+    }
+    /// Sets `isPriorityField`.
+    #[must_use]
+    pub fn with_is_priority_field(mut self, is_priority_field: bool) -> Self {
+        self.is_priority_field = Some(is_priority_field);
+        self
+    }
+    /// Sets `isRequired`.
+    #[must_use]
+    pub fn with_is_required(mut self, is_required: bool) -> Self {
+        self.is_required = Some(is_required);
+        self
+    }
+    /// Sets `length`.
+    #[must_use]
+    pub fn with_length(mut self, length: i32) -> Self {
+        self.length = Some(length);
+        self
+    }
+    /// Sets `operator`.
+    #[must_use]
+    pub fn with_operator(mut self, operator: DecisionTableOperator) -> Self {
+        self.operator = Some(operator);
+        self
+    }
+    /// Sets `sequence`.
+    #[must_use]
+    pub fn with_sequence(mut self, sequence: i32) -> Self {
+        self.sequence = Some(sequence);
+        self
+    }
+    /// Sets `sortType`.
+    #[must_use]
+    pub fn with_sort_type(mut self, sort_type: DecisionTableSortType) -> Self {
+        self.sort_type = Some(sort_type);
+        self
+    }
+    /// Sets `usage`.
+    #[must_use]
+    pub fn with_usage(mut self, usage: DecisionTableParameterType) -> Self {
+        self.usage = usage;
+        self
+    }
+}
 /// The descriptor of [`DecisionTableParameter`].
 pub(crate) static DECISION_TABLE_PARAMETER_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -3579,6 +4609,55 @@ pub struct DecisionTableSourceCriteria {
     #[serde(rename = "valueType")]
     pub value_type: DTSourceCriteriaValueType,
 }
+#[cfg(feature = "builders")]
+impl DecisionTableSourceCriteria {
+    /// Returns a `DecisionTableSourceCriteria` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        operator: DTSourceCriteriaOperator,
+        sequence_number: i32,
+        source_field_name: impl Into<String>,
+        value_type: DTSourceCriteriaValueType,
+    ) -> Self {
+        Self {
+            operator,
+            sequence_number,
+            source_field_name: source_field_name.into(),
+            value: None,
+            value_type,
+        }
+    }
+    /// Sets `operator`.
+    #[must_use]
+    pub fn with_operator(mut self, operator: DTSourceCriteriaOperator) -> Self {
+        self.operator = operator;
+        self
+    }
+    /// Sets `sequenceNumber`.
+    #[must_use]
+    pub fn with_sequence_number(mut self, sequence_number: i32) -> Self {
+        self.sequence_number = sequence_number;
+        self
+    }
+    /// Sets `sourceFieldName`.
+    #[must_use]
+    pub fn with_source_field_name(mut self, source_field_name: impl Into<String>) -> Self {
+        self.source_field_name = source_field_name.into();
+        self
+    }
+    /// Sets `value`.
+    #[must_use]
+    pub fn with_value(mut self, value: impl Into<String>) -> Self {
+        self.value = Some(value.into());
+        self
+    }
+    /// Sets `valueType`.
+    #[must_use]
+    pub fn with_value_type(mut self, value_type: DTSourceCriteriaValueType) -> Self {
+        self.value_type = value_type;
+        self
+    }
+}
 /// The descriptor of [`DecisionTableSourceCriteria`].
 pub(crate) static DECISION_TABLE_SOURCE_CRITERIA_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -3884,6 +4963,40 @@ pub struct DecisionTblDatasetParameter {
     #[serde(rename = "fieldName", default)]
     pub field_name: String,
 }
+#[cfg(feature = "builders")]
+impl DecisionTblDatasetParameter {
+    /// Returns a `DecisionTblDatasetParameter` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        dataset_field_name: impl Into<String>,
+        dataset_source_object: impl Into<String>,
+        field_name: impl Into<String>,
+    ) -> Self {
+        Self {
+            dataset_field_name: dataset_field_name.into(),
+            dataset_source_object: dataset_source_object.into(),
+            field_name: field_name.into(),
+        }
+    }
+    /// Sets `datasetFieldName`.
+    #[must_use]
+    pub fn with_dataset_field_name(mut self, dataset_field_name: impl Into<String>) -> Self {
+        self.dataset_field_name = dataset_field_name.into();
+        self
+    }
+    /// Sets `datasetSourceObject`.
+    #[must_use]
+    pub fn with_dataset_source_object(mut self, dataset_source_object: impl Into<String>) -> Self {
+        self.dataset_source_object = dataset_source_object.into();
+        self
+    }
+    /// Sets `fieldName`.
+    #[must_use]
+    pub fn with_field_name(mut self, field_name: impl Into<String>) -> Self {
+        self.field_name = field_name.into();
+        self
+    }
+}
 /// The descriptor of [`DecisionTblDatasetParameter`].
 pub(crate) static DECISION_TBL_DATASET_PARAMETER_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -4023,6 +5136,129 @@ pub struct ExpressionSetDefinition {
     #[serde(rename = "versions", default, skip_serializing_if = "Option::is_none")]
     pub versions:
         Option<Vec<crate::metadata::b2bloyaltymanagement::ExpressionSetDefinitionVersion>>,
+}
+#[cfg(feature = "builders")]
+impl ExpressionSetDefinition {
+    /// Returns a `ExpressionSetDefinition` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(label: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            additional_attribute: None,
+            context_definitions: None,
+            description: None,
+            execution_mode: None,
+            execution_scale: None,
+            interface_source_type: None,
+            label: label.into(),
+            process_type: None,
+            resource_initialization_type: None,
+            template: None,
+            r#type: None,
+            usage_subtype: None,
+            versions: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `additionalAttribute`.
+    #[must_use]
+    pub fn with_additional_attribute(mut self, additional_attribute: impl Into<String>) -> Self {
+        self.additional_attribute = Some(additional_attribute.into());
+        self
+    }
+    /// Adds to `contextDefinitions`.
+    #[must_use]
+    pub fn with_context_definitions(
+        mut self,
+        context_definitions: impl IntoIterator<Item = impl Into<String>>,
+    ) -> Self {
+        self.context_definitions
+            .get_or_insert_with(Vec::new)
+            .extend(context_definitions.into_iter().map(Into::into));
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `executionMode`.
+    #[must_use]
+    pub fn with_execution_mode(mut self, execution_mode: ExpsSetExecutionMode) -> Self {
+        self.execution_mode = Some(execution_mode);
+        self
+    }
+    /// Sets `executionScale`.
+    #[must_use]
+    pub fn with_execution_scale(mut self, execution_scale: ExpsSetExecutionScale) -> Self {
+        self.execution_scale = Some(execution_scale);
+        self
+    }
+    /// Sets `interfaceSourceType`.
+    #[must_use]
+    pub fn with_interface_source_type(
+        mut self,
+        interface_source_type: crate::common::ExpsSetInterfaceSourceType,
+    ) -> Self {
+        self.interface_source_type = Some(interface_source_type);
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Sets `processType`.
+    #[must_use]
+    pub fn with_process_type(mut self, process_type: crate::common::ExpsSetProcessType) -> Self {
+        self.process_type = Some(process_type);
+        self
+    }
+    /// Sets `resourceInitializationType`.
+    #[must_use]
+    pub fn with_resource_initialization_type(
+        mut self,
+        resource_initialization_type: ResourceInitializationType,
+    ) -> Self {
+        self.resource_initialization_type = Some(resource_initialization_type);
+        self
+    }
+    /// Sets `template`.
+    #[must_use]
+    pub fn with_template(mut self, template: bool) -> Self {
+        self.template = Some(template);
+        self
+    }
+    /// Sets `type`.
+    #[must_use]
+    pub fn with_type(mut self, r#type: ExpsSetType) -> Self {
+        self.r#type = Some(r#type);
+        self
+    }
+    /// Sets `usageSubtype`.
+    #[must_use]
+    pub fn with_usage_subtype(mut self, usage_subtype: ExpsSetUsageSubtype) -> Self {
+        self.usage_subtype = Some(usage_subtype);
+        self
+    }
+    /// Adds to `versions`.
+    #[must_use]
+    pub fn with_versions(
+        mut self,
+        versions: impl IntoIterator<
+            Item = crate::metadata::b2bloyaltymanagement::ExpressionSetDefinitionVersion,
+        >,
+    ) -> Self {
+        self.versions.get_or_insert_with(Vec::new).extend(versions);
+        self
+    }
 }
 /// The descriptor of [`ExpressionSetDefinition`].
 pub(crate) static EXPRESSION_SET_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescriptor = crate::descriptor::TypeDescriptor {

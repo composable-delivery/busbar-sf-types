@@ -31,6 +31,96 @@ pub struct AnimationRule {
     #[serde(rename = "targetFieldChangeToValues", default)]
     pub target_field_change_to_values: String,
 }
+#[cfg(feature = "builders")]
+impl AnimationRule {
+    /// Returns a `AnimationRule` with the given fields set, each required `bool` `false` and every other field absent.
+    #[must_use]
+    pub fn new(
+        animation_frequency: impl Into<String>,
+        developer_name: impl Into<String>,
+        master_label: impl Into<String>,
+        record_type_context: impl Into<String>,
+        sobject_type: impl Into<String>,
+        target_field: impl Into<String>,
+        target_field_change_to_values: impl Into<String>,
+    ) -> Self {
+        Self {
+            full_name: None,
+            animation_frequency: animation_frequency.into(),
+            developer_name: developer_name.into(),
+            is_active: false,
+            master_label: master_label.into(),
+            record_type_context: record_type_context.into(),
+            record_type_name: None,
+            sobject_type: sobject_type.into(),
+            target_field: target_field.into(),
+            target_field_change_to_values: target_field_change_to_values.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `animationFrequency`.
+    #[must_use]
+    pub fn with_animation_frequency(mut self, animation_frequency: impl Into<String>) -> Self {
+        self.animation_frequency = animation_frequency.into();
+        self
+    }
+    /// Sets `developerName`.
+    #[must_use]
+    pub fn with_developer_name(mut self, developer_name: impl Into<String>) -> Self {
+        self.developer_name = developer_name.into();
+        self
+    }
+    /// Sets `isActive`.
+    #[must_use]
+    pub fn with_is_active(mut self, is_active: bool) -> Self {
+        self.is_active = is_active;
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `recordTypeContext`.
+    #[must_use]
+    pub fn with_record_type_context(mut self, record_type_context: impl Into<String>) -> Self {
+        self.record_type_context = record_type_context.into();
+        self
+    }
+    /// Sets `recordTypeName`.
+    #[must_use]
+    pub fn with_record_type_name(mut self, record_type_name: impl Into<String>) -> Self {
+        self.record_type_name = Some(record_type_name.into());
+        self
+    }
+    /// Sets `sobjectType`.
+    #[must_use]
+    pub fn with_sobject_type(mut self, sobject_type: impl Into<String>) -> Self {
+        self.sobject_type = sobject_type.into();
+        self
+    }
+    /// Sets `targetField`.
+    #[must_use]
+    pub fn with_target_field(mut self, target_field: impl Into<String>) -> Self {
+        self.target_field = target_field.into();
+        self
+    }
+    /// Sets `targetFieldChangeToValues`.
+    #[must_use]
+    pub fn with_target_field_change_to_values(
+        mut self,
+        target_field_change_to_values: impl Into<String>,
+    ) -> Self {
+        self.target_field_change_to_values = target_field_change_to_values.into();
+        self
+    }
+}
 /// The descriptor of [`AnimationRule`].
 pub(crate) static ANIMATION_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -181,6 +271,54 @@ pub struct FulfillmentStepType {
     #[serde(rename = "masterLabel", default)]
     pub master_label: String,
 }
+#[cfg(feature = "builders")]
+impl FulfillmentStepType {
+    /// Returns a `FulfillmentStepType` with the given fields set, each required `bool` `false` and every other field absent.
+    #[must_use]
+    pub fn new(
+        developer_name: impl Into<String>,
+        handler: impl Into<String>,
+        master_label: impl Into<String>,
+    ) -> Self {
+        Self {
+            full_name: None,
+            developer_name: developer_name.into(),
+            handler: handler.into(),
+            is_active: false,
+            master_label: master_label.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `developerName`.
+    #[must_use]
+    pub fn with_developer_name(mut self, developer_name: impl Into<String>) -> Self {
+        self.developer_name = developer_name.into();
+        self
+    }
+    /// Sets `handler`.
+    #[must_use]
+    pub fn with_handler(mut self, handler: impl Into<String>) -> Self {
+        self.handler = handler.into();
+        self
+    }
+    /// Sets `isActive`.
+    #[must_use]
+    pub fn with_is_active(mut self, is_active: bool) -> Self {
+        self.is_active = is_active;
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+}
 /// The descriptor of [`FulfillmentStepType`].
 pub(crate) static FULFILLMENT_STEP_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -283,6 +421,72 @@ pub struct PathAssistant {
     pub path_assistant_steps: Vec<PathAssistantStep>,
     #[serde(rename = "recordTypeName", default)]
     pub record_type_name: String,
+}
+#[cfg(feature = "builders")]
+impl PathAssistant {
+    /// Returns a `PathAssistant` with the given fields set, each required `bool` `false` and every other field absent or empty.
+    #[must_use]
+    pub fn new(
+        entity_name: impl Into<String>,
+        field_name: impl Into<String>,
+        master_label: impl Into<String>,
+        record_type_name: impl Into<String>,
+    ) -> Self {
+        Self {
+            full_name: None,
+            active: false,
+            entity_name: entity_name.into(),
+            field_name: field_name.into(),
+            master_label: master_label.into(),
+            path_assistant_steps: Vec::new(),
+            record_type_name: record_type_name.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `active`.
+    #[must_use]
+    pub fn with_active(mut self, active: bool) -> Self {
+        self.active = active;
+        self
+    }
+    /// Sets `entityName`.
+    #[must_use]
+    pub fn with_entity_name(mut self, entity_name: impl Into<String>) -> Self {
+        self.entity_name = entity_name.into();
+        self
+    }
+    /// Sets `fieldName`.
+    #[must_use]
+    pub fn with_field_name(mut self, field_name: impl Into<String>) -> Self {
+        self.field_name = field_name.into();
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Adds to `pathAssistantSteps`.
+    #[must_use]
+    pub fn with_path_assistant_steps(
+        mut self,
+        path_assistant_steps: impl IntoIterator<Item = PathAssistantStep>,
+    ) -> Self {
+        self.path_assistant_steps.extend(path_assistant_steps);
+        self
+    }
+    /// Sets `recordTypeName`.
+    #[must_use]
+    pub fn with_record_type_name(mut self, record_type_name: impl Into<String>) -> Self {
+        self.record_type_name = record_type_name.into();
+        self
+    }
 }
 /// The descriptor of [`PathAssistant`].
 pub(crate) static PATH_ASSISTANT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -396,6 +600,40 @@ pub struct PathAssistantStep {
     pub info: Option<String>,
     #[serde(rename = "picklistValueName", default)]
     pub picklist_value_name: String,
+}
+#[cfg(feature = "builders")]
+impl PathAssistantStep {
+    /// Returns a `PathAssistantStep` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(picklist_value_name: impl Into<String>) -> Self {
+        Self {
+            field_names: Vec::new(),
+            info: None,
+            picklist_value_name: picklist_value_name.into(),
+        }
+    }
+    /// Adds to `fieldNames`.
+    #[must_use]
+    pub fn with_field_names(
+        mut self,
+        field_names: impl IntoIterator<Item = impl Into<String>>,
+    ) -> Self {
+        self.field_names
+            .extend(field_names.into_iter().map(Into::into));
+        self
+    }
+    /// Sets `info`.
+    #[must_use]
+    pub fn with_info(mut self, info: impl Into<String>) -> Self {
+        self.info = Some(info.into());
+        self
+    }
+    /// Sets `picklistValueName`.
+    #[must_use]
+    pub fn with_picklist_value_name(mut self, picklist_value_name: impl Into<String>) -> Self {
+        self.picklist_value_name = picklist_value_name.into();
+        self
+    }
 }
 /// The descriptor of [`PathAssistantStep`].
 pub(crate) static PATH_ASSISTANT_STEP_DESCRIPTOR: crate::descriptor::TypeDescriptor =

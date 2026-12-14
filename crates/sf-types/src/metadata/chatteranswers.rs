@@ -87,6 +87,98 @@ pub struct ChatterAnswersSettings {
     )]
     pub show_in_portals: Option<bool>,
 }
+#[cfg(feature = "builders")]
+impl ChatterAnswersSettings {
+    /// Returns a `ChatterAnswersSettings` with each required `bool` `false` and every other field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `emailFollowersOnBestAnswer`.
+    #[must_use]
+    pub fn with_email_followers_on_best_answer(
+        mut self,
+        email_followers_on_best_answer: bool,
+    ) -> Self {
+        self.email_followers_on_best_answer = Some(email_followers_on_best_answer);
+        self
+    }
+    /// Sets `emailFollowersOnReply`.
+    #[must_use]
+    pub fn with_email_followers_on_reply(mut self, email_followers_on_reply: bool) -> Self {
+        self.email_followers_on_reply = Some(email_followers_on_reply);
+        self
+    }
+    /// Sets `emailOwnerOnPrivateReply`.
+    #[must_use]
+    pub fn with_email_owner_on_private_reply(mut self, email_owner_on_private_reply: bool) -> Self {
+        self.email_owner_on_private_reply = Some(email_owner_on_private_reply);
+        self
+    }
+    /// Sets `emailOwnerOnReply`.
+    #[must_use]
+    pub fn with_email_owner_on_reply(mut self, email_owner_on_reply: bool) -> Self {
+        self.email_owner_on_reply = Some(email_owner_on_reply);
+        self
+    }
+    /// Sets `enableAnswerViaEmail`.
+    #[must_use]
+    pub fn with_enable_answer_via_email(mut self, enable_answer_via_email: bool) -> Self {
+        self.enable_answer_via_email = Some(enable_answer_via_email);
+        self
+    }
+    /// Sets `enableChatterAnswers`.
+    #[must_use]
+    pub fn with_enable_chatter_answers(mut self, enable_chatter_answers: bool) -> Self {
+        self.enable_chatter_answers = enable_chatter_answers;
+        self
+    }
+    /// Sets `enableFacebookSSO`.
+    #[must_use]
+    pub fn with_enable_facebook_sso(mut self, enable_facebook_sso: bool) -> Self {
+        self.enable_facebook_sso = Some(enable_facebook_sso);
+        self
+    }
+    /// Sets `enableInlinePublisher`.
+    #[must_use]
+    pub fn with_enable_inline_publisher(mut self, enable_inline_publisher: bool) -> Self {
+        self.enable_inline_publisher = Some(enable_inline_publisher);
+        self
+    }
+    /// Sets `enableReputation`.
+    #[must_use]
+    pub fn with_enable_reputation(mut self, enable_reputation: bool) -> Self {
+        self.enable_reputation = Some(enable_reputation);
+        self
+    }
+    /// Sets `enableRichTextEditor`.
+    #[must_use]
+    pub fn with_enable_rich_text_editor(mut self, enable_rich_text_editor: bool) -> Self {
+        self.enable_rich_text_editor = Some(enable_rich_text_editor);
+        self
+    }
+    /// Sets `facebookAuthProvider`.
+    #[must_use]
+    pub fn with_facebook_auth_provider(
+        mut self,
+        facebook_auth_provider: impl Into<String>,
+    ) -> Self {
+        self.facebook_auth_provider = Some(facebook_auth_provider.into());
+        self
+    }
+    /// Sets `showInPortals`.
+    #[must_use]
+    pub fn with_show_in_portals(mut self, show_in_portals: bool) -> Self {
+        self.show_in_portals = Some(show_in_portals);
+        self
+    }
+}
 /// The descriptor of [`ChatterAnswersSettings`].
 pub(crate) static CHATTER_ANSWERS_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {

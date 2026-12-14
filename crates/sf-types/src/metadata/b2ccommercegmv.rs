@@ -22,6 +22,54 @@ pub struct CustomFieldDisplay {
     #[serde(rename = "masterLabel", default)]
     pub master_label: String,
 }
+#[cfg(feature = "builders")]
+impl CustomFieldDisplay {
+    /// Returns a `CustomFieldDisplay` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        display_type: CustomFieldDisplayType,
+        field_api_name: impl Into<String>,
+        master_label: impl Into<String>,
+    ) -> Self {
+        Self {
+            full_name: None,
+            display_type,
+            field_api_name: field_api_name.into(),
+            is_protected: None,
+            master_label: master_label.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `displayType`.
+    #[must_use]
+    pub fn with_display_type(mut self, display_type: CustomFieldDisplayType) -> Self {
+        self.display_type = display_type;
+        self
+    }
+    /// Sets `fieldApiName`.
+    #[must_use]
+    pub fn with_field_api_name(mut self, field_api_name: impl Into<String>) -> Self {
+        self.field_api_name = field_api_name.into();
+        self
+    }
+    /// Sets `isProtected`.
+    #[must_use]
+    pub fn with_is_protected(mut self, is_protected: bool) -> Self {
+        self.is_protected = Some(is_protected);
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+}
 /// The descriptor of [`CustomFieldDisplay`].
 pub(crate) static CUSTOM_FIELD_DISPLAY_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -351,6 +399,295 @@ pub struct WebStoreTemplate {
     pub supported_ship_to_countries: Option<String>,
     #[serde(rename = "type")]
     pub r#type: crate::common::WebStoreType,
+}
+#[cfg(feature = "builders")]
+impl WebStoreTemplate {
+    /// Returns a `WebStoreTemplate` with the given fields set, each required `bool` `false` and every other field absent.
+    #[must_use]
+    pub fn new(
+        default_language: impl Into<String>,
+        default_tax_locale_type: crate::common::TaxLocaleType,
+        master_label: impl Into<String>,
+        pricing_strategy: crate::common::PricingStrategy,
+        supported_languages: impl Into<String>,
+        r#type: crate::common::WebStoreType,
+    ) -> Self {
+        Self {
+            full_name: None,
+            auto_faceting_enabled: None,
+            cart_async_processing_enabled: None,
+            cart_calculate_enabled: None,
+            cart_to_order_auto_custom_field_mapping: None,
+            checkout_time_to_live: None,
+            checkout_valid_after_date: None,
+            commerce_einstein_activities_tracked: None,
+            commerce_einstein_deployed: None,
+            country: None,
+            default_currency: None,
+            default_language: default_language.into(),
+            default_tax_locale_type,
+            description: None,
+            duplicate_cart_items_enabled: None,
+            guest_browsing_enabled: None,
+            guest_cart_enabled: false,
+            guest_cart_time_to_live: None,
+            guest_checkout_enabled: false,
+            master_label: master_label.into(),
+            max_values_per_facet: None,
+            order_activation_status: None,
+            order_life_cycle_type: None,
+            pagination_size: None,
+            preserve_guest_cart_enabled: false,
+            pricing_strategy,
+            product_grouping: None,
+            skip_additional_entitlement_check_for_search: None,
+            sku_detection_enabled: None,
+            split_shipment_enabled: false,
+            supported_currencies: None,
+            supported_languages: supported_languages.into(),
+            supported_ship_to_countries: None,
+            r#type,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `autoFacetingEnabled`.
+    #[must_use]
+    pub fn with_auto_faceting_enabled(mut self, auto_faceting_enabled: bool) -> Self {
+        self.auto_faceting_enabled = Some(auto_faceting_enabled);
+        self
+    }
+    /// Sets `cartAsyncProcessingEnabled`.
+    #[must_use]
+    pub fn with_cart_async_processing_enabled(
+        mut self,
+        cart_async_processing_enabled: bool,
+    ) -> Self {
+        self.cart_async_processing_enabled = Some(cart_async_processing_enabled);
+        self
+    }
+    /// Sets `cartCalculateEnabled`.
+    #[must_use]
+    pub fn with_cart_calculate_enabled(mut self, cart_calculate_enabled: bool) -> Self {
+        self.cart_calculate_enabled = Some(cart_calculate_enabled);
+        self
+    }
+    /// Sets `cartToOrderAutoCustomFieldMapping`.
+    #[must_use]
+    pub fn with_cart_to_order_auto_custom_field_mapping(
+        mut self,
+        cart_to_order_auto_custom_field_mapping: bool,
+    ) -> Self {
+        self.cart_to_order_auto_custom_field_mapping =
+            Some(cart_to_order_auto_custom_field_mapping);
+        self
+    }
+    /// Sets `checkoutTimeToLive`.
+    #[must_use]
+    pub fn with_checkout_time_to_live(mut self, checkout_time_to_live: i32) -> Self {
+        self.checkout_time_to_live = Some(checkout_time_to_live);
+        self
+    }
+    /// Sets `checkoutValidAfterDate`.
+    #[must_use]
+    pub fn with_checkout_valid_after_date(
+        mut self,
+        checkout_valid_after_date: crate::temporal_value::TemporalValue,
+    ) -> Self {
+        self.checkout_valid_after_date = Some(checkout_valid_after_date);
+        self
+    }
+    /// Sets `commerceEinsteinActivitiesTracked`.
+    #[must_use]
+    pub fn with_commerce_einstein_activities_tracked(
+        mut self,
+        commerce_einstein_activities_tracked: bool,
+    ) -> Self {
+        self.commerce_einstein_activities_tracked = Some(commerce_einstein_activities_tracked);
+        self
+    }
+    /// Sets `commerceEinsteinDeployed`.
+    #[must_use]
+    pub fn with_commerce_einstein_deployed(mut self, commerce_einstein_deployed: bool) -> Self {
+        self.commerce_einstein_deployed = Some(commerce_einstein_deployed);
+        self
+    }
+    /// Sets `country`.
+    #[must_use]
+    pub fn with_country(mut self, country: crate::common::CountryIsoCode) -> Self {
+        self.country = Some(country);
+        self
+    }
+    /// Sets `defaultCurrency`.
+    #[must_use]
+    pub fn with_default_currency(mut self, default_currency: impl Into<String>) -> Self {
+        self.default_currency = Some(default_currency.into());
+        self
+    }
+    /// Sets `defaultLanguage`.
+    #[must_use]
+    pub fn with_default_language(mut self, default_language: impl Into<String>) -> Self {
+        self.default_language = default_language.into();
+        self
+    }
+    /// Sets `defaultTaxLocaleType`.
+    #[must_use]
+    pub fn with_default_tax_locale_type(
+        mut self,
+        default_tax_locale_type: crate::common::TaxLocaleType,
+    ) -> Self {
+        self.default_tax_locale_type = default_tax_locale_type;
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `duplicateCartItemsEnabled`.
+    #[must_use]
+    pub fn with_duplicate_cart_items_enabled(mut self, duplicate_cart_items_enabled: bool) -> Self {
+        self.duplicate_cart_items_enabled = Some(duplicate_cart_items_enabled);
+        self
+    }
+    /// Sets `guestBrowsingEnabled`.
+    #[must_use]
+    pub fn with_guest_browsing_enabled(mut self, guest_browsing_enabled: bool) -> Self {
+        self.guest_browsing_enabled = Some(guest_browsing_enabled);
+        self
+    }
+    /// Sets `guestCartEnabled`.
+    #[must_use]
+    pub fn with_guest_cart_enabled(mut self, guest_cart_enabled: bool) -> Self {
+        self.guest_cart_enabled = guest_cart_enabled;
+        self
+    }
+    /// Sets `guestCartTimeToLive`.
+    #[must_use]
+    pub fn with_guest_cart_time_to_live(mut self, guest_cart_time_to_live: i32) -> Self {
+        self.guest_cart_time_to_live = Some(guest_cart_time_to_live);
+        self
+    }
+    /// Sets `guestCheckoutEnabled`.
+    #[must_use]
+    pub fn with_guest_checkout_enabled(mut self, guest_checkout_enabled: bool) -> Self {
+        self.guest_checkout_enabled = guest_checkout_enabled;
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `maxValuesPerFacet`.
+    #[must_use]
+    pub fn with_max_values_per_facet(mut self, max_values_per_facet: i32) -> Self {
+        self.max_values_per_facet = Some(max_values_per_facet);
+        self
+    }
+    /// Sets `orderActivationStatus`.
+    #[must_use]
+    pub fn with_order_activation_status(
+        mut self,
+        order_activation_status: impl Into<String>,
+    ) -> Self {
+        self.order_activation_status = Some(order_activation_status.into());
+        self
+    }
+    /// Sets `orderLifeCycleType`.
+    #[must_use]
+    pub fn with_order_life_cycle_type(
+        mut self,
+        order_life_cycle_type: crate::common::OrderLifeCycleType,
+    ) -> Self {
+        self.order_life_cycle_type = Some(order_life_cycle_type);
+        self
+    }
+    /// Sets `paginationSize`.
+    #[must_use]
+    pub fn with_pagination_size(mut self, pagination_size: i32) -> Self {
+        self.pagination_size = Some(pagination_size);
+        self
+    }
+    /// Sets `preserveGuestCartEnabled`.
+    #[must_use]
+    pub fn with_preserve_guest_cart_enabled(mut self, preserve_guest_cart_enabled: bool) -> Self {
+        self.preserve_guest_cart_enabled = preserve_guest_cart_enabled;
+        self
+    }
+    /// Sets `pricingStrategy`.
+    #[must_use]
+    pub fn with_pricing_strategy(
+        mut self,
+        pricing_strategy: crate::common::PricingStrategy,
+    ) -> Self {
+        self.pricing_strategy = pricing_strategy;
+        self
+    }
+    /// Sets `productGrouping`.
+    #[must_use]
+    pub fn with_product_grouping(
+        mut self,
+        product_grouping: crate::common::ProductGrouping,
+    ) -> Self {
+        self.product_grouping = Some(product_grouping);
+        self
+    }
+    /// Sets `skipAdditionalEntitlementCheckForSearch`.
+    #[must_use]
+    pub fn with_skip_additional_entitlement_check_for_search(
+        mut self,
+        skip_additional_entitlement_check_for_search: bool,
+    ) -> Self {
+        self.skip_additional_entitlement_check_for_search =
+            Some(skip_additional_entitlement_check_for_search);
+        self
+    }
+    /// Sets `skuDetectionEnabled`.
+    #[must_use]
+    pub fn with_sku_detection_enabled(mut self, sku_detection_enabled: bool) -> Self {
+        self.sku_detection_enabled = Some(sku_detection_enabled);
+        self
+    }
+    /// Sets `splitShipmentEnabled`.
+    #[must_use]
+    pub fn with_split_shipment_enabled(mut self, split_shipment_enabled: bool) -> Self {
+        self.split_shipment_enabled = split_shipment_enabled;
+        self
+    }
+    /// Sets `supportedCurrencies`.
+    #[must_use]
+    pub fn with_supported_currencies(mut self, supported_currencies: impl Into<String>) -> Self {
+        self.supported_currencies = Some(supported_currencies.into());
+        self
+    }
+    /// Sets `supportedLanguages`.
+    #[must_use]
+    pub fn with_supported_languages(mut self, supported_languages: impl Into<String>) -> Self {
+        self.supported_languages = supported_languages.into();
+        self
+    }
+    /// Sets `supportedShipToCountries`.
+    #[must_use]
+    pub fn with_supported_ship_to_countries(
+        mut self,
+        supported_ship_to_countries: impl Into<String>,
+    ) -> Self {
+        self.supported_ship_to_countries = Some(supported_ship_to_countries.into());
+        self
+    }
+    /// Sets `type`.
+    #[must_use]
+    pub fn with_type(mut self, r#type: crate::common::WebStoreType) -> Self {
+        self.r#type = r#type;
+        self
+    }
 }
 /// The descriptor of [`WebStoreTemplate`].
 pub(crate) static WEB_STORE_TEMPLATE_DESCRIPTOR: crate::descriptor::TypeDescriptor =

@@ -20,6 +20,57 @@ pub struct EmployeeDataSyncField {
     #[serde(rename = "targetField", default)]
     pub target_field: String,
 }
+#[cfg(feature = "builders")]
+impl EmployeeDataSyncField {
+    /// Returns a `EmployeeDataSyncField` with the given fields set, each required `bool` `false` and every other field absent.
+    #[must_use]
+    pub fn new(source_field: impl Into<String>, target_field: impl Into<String>) -> Self {
+        Self {
+            description: None,
+            is_active: false,
+            is_default: false,
+            is_required: false,
+            source_field: source_field.into(),
+            target_field: target_field.into(),
+        }
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `isActive`.
+    #[must_use]
+    pub fn with_is_active(mut self, is_active: bool) -> Self {
+        self.is_active = is_active;
+        self
+    }
+    /// Sets `isDefault`.
+    #[must_use]
+    pub fn with_is_default(mut self, is_default: bool) -> Self {
+        self.is_default = is_default;
+        self
+    }
+    /// Sets `isRequired`.
+    #[must_use]
+    pub fn with_is_required(mut self, is_required: bool) -> Self {
+        self.is_required = is_required;
+        self
+    }
+    /// Sets `sourceField`.
+    #[must_use]
+    pub fn with_source_field(mut self, source_field: impl Into<String>) -> Self {
+        self.source_field = source_field.into();
+        self
+    }
+    /// Sets `targetField`.
+    #[must_use]
+    pub fn with_target_field(mut self, target_field: impl Into<String>) -> Self {
+        self.target_field = target_field.into();
+        self
+    }
+}
 /// The descriptor of [`EmployeeDataSyncField`].
 pub(crate) static EMPLOYEE_DATA_SYNC_FIELD_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -129,6 +180,61 @@ pub struct EmployeeDataSyncProfile {
     pub is_protected: Option<bool>,
     #[serde(rename = "masterLabel", default)]
     pub master_label: String,
+}
+#[cfg(feature = "builders")]
+impl EmployeeDataSyncProfile {
+    /// Returns a `EmployeeDataSyncProfile` with the given fields set, each required `bool` `false` and every other field absent or empty.
+    #[must_use]
+    pub fn new(master_label: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            description: None,
+            employee_data_sync_field: Vec::new(),
+            is_active: false,
+            is_protected: None,
+            master_label: master_label.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Adds to `employeeDataSyncField`.
+    #[must_use]
+    pub fn with_employee_data_sync_field(
+        mut self,
+        employee_data_sync_field: impl IntoIterator<Item = EmployeeDataSyncField>,
+    ) -> Self {
+        self.employee_data_sync_field
+            .extend(employee_data_sync_field);
+        self
+    }
+    /// Sets `isActive`.
+    #[must_use]
+    pub fn with_is_active(mut self, is_active: bool) -> Self {
+        self.is_active = is_active;
+        self
+    }
+    /// Sets `isProtected`.
+    #[must_use]
+    pub fn with_is_protected(mut self, is_protected: bool) -> Self {
+        self.is_protected = Some(is_protected);
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
 }
 /// The descriptor of [`EmployeeDataSyncProfile`].
 pub(crate) static EMPLOYEE_DATA_SYNC_PROFILE_DESCRIPTOR: crate::descriptor::TypeDescriptor =

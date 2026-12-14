@@ -37,6 +37,84 @@ pub struct PricingActionParameters {
     )]
     pub pricing_procedure: Option<String>,
 }
+#[cfg(feature = "builders")]
+impl PricingActionParameters {
+    /// Returns a `PricingActionParameters` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        context_definition: impl Into<String>,
+        context_mapping: impl Into<String>,
+        developer_name: impl Into<String>,
+        effective_from: impl Into<String>,
+        master_label: impl Into<String>,
+    ) -> Self {
+        Self {
+            full_name: None,
+            context_definition: context_definition.into(),
+            context_mapping: context_mapping.into(),
+            developer_name: developer_name.into(),
+            effective_from: effective_from.into(),
+            effective_to: None,
+            master_label: master_label.into(),
+            object_name: None,
+            pricing_procedure: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `contextDefinition`.
+    #[must_use]
+    pub fn with_context_definition(mut self, context_definition: impl Into<String>) -> Self {
+        self.context_definition = context_definition.into();
+        self
+    }
+    /// Sets `contextMapping`.
+    #[must_use]
+    pub fn with_context_mapping(mut self, context_mapping: impl Into<String>) -> Self {
+        self.context_mapping = context_mapping.into();
+        self
+    }
+    /// Sets `developerName`.
+    #[must_use]
+    pub fn with_developer_name(mut self, developer_name: impl Into<String>) -> Self {
+        self.developer_name = developer_name.into();
+        self
+    }
+    /// Sets `effectiveFrom`.
+    #[must_use]
+    pub fn with_effective_from(mut self, effective_from: impl Into<String>) -> Self {
+        self.effective_from = effective_from.into();
+        self
+    }
+    /// Sets `effectiveTo`.
+    #[must_use]
+    pub fn with_effective_to(mut self, effective_to: impl Into<String>) -> Self {
+        self.effective_to = Some(effective_to.into());
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `objectName`.
+    #[must_use]
+    pub fn with_object_name(mut self, object_name: impl Into<String>) -> Self {
+        self.object_name = Some(object_name.into());
+        self
+    }
+    /// Sets `pricingProcedure`.
+    #[must_use]
+    pub fn with_pricing_procedure(mut self, pricing_procedure: impl Into<String>) -> Self {
+        self.pricing_procedure = Some(pricing_procedure.into());
+        self
+    }
+}
 /// The descriptor of [`PricingActionParameters`].
 pub(crate) static PRICING_ACTION_PARAMETERS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -309,6 +387,53 @@ pub struct PricingProcedureOutputMap {
     )]
     pub pricing_element_type: Option<PricingElementType>,
 }
+#[cfg(feature = "builders")]
+impl PricingProcedureOutputMap {
+    /// Returns a `PricingProcedureOutputMap` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fieldName`.
+    #[must_use]
+    pub fn with_field_name(mut self, field_name: impl Into<String>) -> Self {
+        self.field_name = Some(field_name.into());
+        self
+    }
+    /// Sets `isPricingRecipeActive`.
+    #[must_use]
+    pub fn with_is_pricing_recipe_active(mut self, is_pricing_recipe_active: bool) -> Self {
+        self.is_pricing_recipe_active = Some(is_pricing_recipe_active);
+        self
+    }
+    /// Sets `outputFieldName`.
+    #[must_use]
+    pub fn with_output_field_name(mut self, output_field_name: impl Into<String>) -> Self {
+        self.output_field_name = Some(output_field_name.into());
+        self
+    }
+    /// Sets `outputFieldNameString`.
+    #[must_use]
+    pub fn with_output_field_name_string(
+        mut self,
+        output_field_name_string: impl Into<String>,
+    ) -> Self {
+        self.output_field_name_string = Some(output_field_name_string.into());
+        self
+    }
+    /// Sets `outputType`.
+    #[must_use]
+    pub fn with_output_type(mut self, output_type: impl Into<String>) -> Self {
+        self.output_type = Some(output_type.into());
+        self
+    }
+    /// Sets `pricingElementType`.
+    #[must_use]
+    pub fn with_pricing_element_type(mut self, pricing_element_type: PricingElementType) -> Self {
+        self.pricing_element_type = Some(pricing_element_type);
+        self
+    }
+}
 /// The descriptor of [`PricingProcedureOutputMap`].
 pub(crate) static PRICING_PROCEDURE_OUTPUT_MAP_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -455,6 +580,103 @@ pub struct PricingRecipe {
         skip_serializing_if = "Option::is_none"
     )]
     pub pricing_usage_sub_type: Option<String>,
+}
+#[cfg(feature = "builders")]
+impl PricingRecipe {
+    /// Returns a `PricingRecipe` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(master_label: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            default_pricing_procedure: None,
+            default_pricing_procedure_developer_name: None,
+            default_pricing_procedure_id: None,
+            developer_name: None,
+            is_active: None,
+            is_internal: None,
+            master_label: master_label.into(),
+            pricing_recipe_table_mapping: None,
+            pricing_usage_sub_type: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `defaultPricingProcedure`.
+    #[must_use]
+    pub fn with_default_pricing_procedure(
+        mut self,
+        default_pricing_procedure: crate::metadata::advanceddecisiontable::ExpressionSetDefinition,
+    ) -> Self {
+        self.default_pricing_procedure = Some(default_pricing_procedure);
+        self
+    }
+    /// Sets `defaultPricingProcedureDeveloperName`.
+    #[must_use]
+    pub fn with_default_pricing_procedure_developer_name(
+        mut self,
+        default_pricing_procedure_developer_name: impl Into<String>,
+    ) -> Self {
+        self.default_pricing_procedure_developer_name =
+            Some(default_pricing_procedure_developer_name.into());
+        self
+    }
+    /// Sets `defaultPricingProcedureId`.
+    #[must_use]
+    pub fn with_default_pricing_procedure_id(
+        mut self,
+        default_pricing_procedure_id: impl Into<String>,
+    ) -> Self {
+        self.default_pricing_procedure_id = Some(default_pricing_procedure_id.into());
+        self
+    }
+    /// Sets `developerName`.
+    #[must_use]
+    pub fn with_developer_name(mut self, developer_name: impl Into<String>) -> Self {
+        self.developer_name = Some(developer_name.into());
+        self
+    }
+    /// Sets `isActive`.
+    #[must_use]
+    pub fn with_is_active(mut self, is_active: bool) -> Self {
+        self.is_active = Some(is_active);
+        self
+    }
+    /// Sets `isInternal`.
+    #[must_use]
+    pub fn with_is_internal(mut self, is_internal: bool) -> Self {
+        self.is_internal = Some(is_internal);
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Adds to `pricingRecipeTableMapping`.
+    #[must_use]
+    pub fn with_pricing_recipe_table_mapping(
+        mut self,
+        pricing_recipe_table_mapping: impl IntoIterator<Item = PricingRecipeTableMapping>,
+    ) -> Self {
+        self.pricing_recipe_table_mapping
+            .get_or_insert_with(Vec::new)
+            .extend(pricing_recipe_table_mapping);
+        self
+    }
+    /// Sets `pricingUsageSubType`.
+    #[must_use]
+    pub fn with_pricing_usage_sub_type(
+        mut self,
+        pricing_usage_sub_type: impl Into<String>,
+    ) -> Self {
+        self.pricing_usage_sub_type = Some(pricing_usage_sub_type.into());
+        self
+    }
 }
 /// The descriptor of [`PricingRecipe`].
 pub(crate) static PRICING_RECIPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -635,6 +857,78 @@ pub struct PricingRecipeTableMapping {
     #[serde(rename = "pricingRecipe", default)]
     pub pricing_recipe: String,
 }
+#[cfg(feature = "builders")]
+impl PricingRecipeTableMapping {
+    /// Returns a `PricingRecipeTableMapping` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(pricing_recipe: impl Into<String>) -> Self {
+        Self {
+            file_based_decision_table_name: None,
+            is_internal: None,
+            lookup_table: None,
+            lookup_table_developer_name: None,
+            pricing_component_type: None,
+            pricing_procedure_output_map_list: None,
+            pricing_recipe: pricing_recipe.into(),
+        }
+    }
+    /// Sets `fileBasedDecisionTableName`.
+    #[must_use]
+    pub fn with_file_based_decision_table_name(
+        mut self,
+        file_based_decision_table_name: impl Into<String>,
+    ) -> Self {
+        self.file_based_decision_table_name = Some(file_based_decision_table_name.into());
+        self
+    }
+    /// Sets `isInternal`.
+    #[must_use]
+    pub fn with_is_internal(mut self, is_internal: bool) -> Self {
+        self.is_internal = Some(is_internal);
+        self
+    }
+    /// Sets `lookupTable`.
+    #[must_use]
+    pub fn with_lookup_table(mut self, lookup_table: crate::common::Metadata) -> Self {
+        self.lookup_table = Some(lookup_table);
+        self
+    }
+    /// Sets `lookupTableDeveloperName`.
+    #[must_use]
+    pub fn with_lookup_table_developer_name(
+        mut self,
+        lookup_table_developer_name: impl Into<String>,
+    ) -> Self {
+        self.lookup_table_developer_name = Some(lookup_table_developer_name.into());
+        self
+    }
+    /// Sets `pricingComponentType`.
+    #[must_use]
+    pub fn with_pricing_component_type(
+        mut self,
+        pricing_component_type: impl Into<String>,
+    ) -> Self {
+        self.pricing_component_type = Some(pricing_component_type.into());
+        self
+    }
+    /// Adds to `pricingProcedureOutputMapList`.
+    #[must_use]
+    pub fn with_pricing_procedure_output_map_list(
+        mut self,
+        pricing_procedure_output_map_list: impl IntoIterator<Item = PricingProcedureOutputMap>,
+    ) -> Self {
+        self.pricing_procedure_output_map_list
+            .get_or_insert_with(Vec::new)
+            .extend(pricing_procedure_output_map_list);
+        self
+    }
+    /// Sets `pricingRecipe`.
+    #[must_use]
+    pub fn with_pricing_recipe(mut self, pricing_recipe: impl Into<String>) -> Self {
+        self.pricing_recipe = pricing_recipe.into();
+        self
+    }
+}
 /// The descriptor of [`PricingRecipeTableMapping`].
 pub(crate) static PRICING_RECIPE_TABLE_MAPPING_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -753,6 +1047,69 @@ pub struct ProcedureOutputResolution {
     pub master_label: String,
     #[serde(rename = "pricingElement", default)]
     pub pricing_element: String,
+}
+#[cfg(feature = "builders")]
+impl ProcedureOutputResolution {
+    /// Returns a `ProcedureOutputResolution` with the given fields set, each required `bool` `false` and every other field absent.
+    #[must_use]
+    pub fn new(
+        developer_name: impl Into<String>,
+        formula: impl Into<String>,
+        master_label: impl Into<String>,
+        pricing_element: impl Into<String>,
+    ) -> Self {
+        Self {
+            full_name: None,
+            developer_name: developer_name.into(),
+            formula: formula.into(),
+            is_active: false,
+            is_internal: None,
+            master_label: master_label.into(),
+            pricing_element: pricing_element.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `developerName`.
+    #[must_use]
+    pub fn with_developer_name(mut self, developer_name: impl Into<String>) -> Self {
+        self.developer_name = developer_name.into();
+        self
+    }
+    /// Sets `formula`.
+    #[must_use]
+    pub fn with_formula(mut self, formula: impl Into<String>) -> Self {
+        self.formula = formula.into();
+        self
+    }
+    /// Sets `isActive`.
+    #[must_use]
+    pub fn with_is_active(mut self, is_active: bool) -> Self {
+        self.is_active = is_active;
+        self
+    }
+    /// Sets `isInternal`.
+    #[must_use]
+    pub fn with_is_internal(mut self, is_internal: bool) -> Self {
+        self.is_internal = Some(is_internal);
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `pricingElement`.
+    #[must_use]
+    pub fn with_pricing_element(mut self, pricing_element: impl Into<String>) -> Self {
+        self.pricing_element = pricing_element.into();
+        self
+    }
 }
 /// The descriptor of [`ProcedureOutputResolution`].
 pub(crate) static PROCEDURE_OUTPUT_RESOLUTION_DESCRIPTOR: crate::descriptor::TypeDescriptor =

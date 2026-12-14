@@ -20,6 +20,38 @@ pub struct IndustriesConnectedServiceSettings {
     )]
     pub enable_telemetry_def_actn_mgmt: Option<bool>,
 }
+#[cfg(feature = "builders")]
+impl IndustriesConnectedServiceSettings {
+    /// Returns a `IndustriesConnectedServiceSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enablePrebuiltCmpntTlmtryMgmt`.
+    #[must_use]
+    pub fn with_enable_prebuilt_cmpnt_tlmtry_mgmt(
+        mut self,
+        enable_prebuilt_cmpnt_tlmtry_mgmt: bool,
+    ) -> Self {
+        self.enable_prebuilt_cmpnt_tlmtry_mgmt = Some(enable_prebuilt_cmpnt_tlmtry_mgmt);
+        self
+    }
+    /// Sets `enableTelemetryDefActnMgmt`.
+    #[must_use]
+    pub fn with_enable_telemetry_def_actn_mgmt(
+        mut self,
+        enable_telemetry_def_actn_mgmt: bool,
+    ) -> Self {
+        self.enable_telemetry_def_actn_mgmt = Some(enable_telemetry_def_actn_mgmt);
+        self
+    }
+}
 /// The descriptor of [`IndustriesConnectedServiceSettings`].
 pub(crate) static INDUSTRIES_CONNECTED_SERVICE_SETTINGS_DESCRIPTOR:
     crate::descriptor::TypeDescriptor = crate::descriptor::TypeDescriptor {
@@ -219,6 +251,102 @@ pub struct TelemetryActionDefStep {
     )]
     pub telemetry_def_version: Option<String>,
 }
+#[cfg(feature = "builders")]
+impl TelemetryActionDefStep {
+    /// Returns a `TelemetryActionDefStep` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        group_name: impl Into<String>,
+        master_label: impl Into<String>,
+        operation_type: TelemetryActnDefStepOpType,
+        sequence_number: i32,
+        target_component_path: impl Into<String>,
+        telemetry_action_definition: impl Into<String>,
+    ) -> Self {
+        Self {
+            full_name: None,
+            delay_in_seconds: None,
+            group_name: group_name.into(),
+            is_protected: None,
+            master_label: master_label.into(),
+            operation_type,
+            remote_end_point_url: None,
+            sequence_number,
+            target_component_path: target_component_path.into(),
+            telemetry_action_definition: telemetry_action_definition.into(),
+            telemetry_def_version: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `delayInSeconds`.
+    #[must_use]
+    pub fn with_delay_in_seconds(mut self, delay_in_seconds: i32) -> Self {
+        self.delay_in_seconds = Some(delay_in_seconds);
+        self
+    }
+    /// Sets `groupName`.
+    #[must_use]
+    pub fn with_group_name(mut self, group_name: impl Into<String>) -> Self {
+        self.group_name = group_name.into();
+        self
+    }
+    /// Sets `isProtected`.
+    #[must_use]
+    pub fn with_is_protected(mut self, is_protected: bool) -> Self {
+        self.is_protected = Some(is_protected);
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `operationType`.
+    #[must_use]
+    pub fn with_operation_type(mut self, operation_type: TelemetryActnDefStepOpType) -> Self {
+        self.operation_type = operation_type;
+        self
+    }
+    /// Sets `remoteEndPointUrl`.
+    #[must_use]
+    pub fn with_remote_end_point_url(mut self, remote_end_point_url: impl Into<String>) -> Self {
+        self.remote_end_point_url = Some(remote_end_point_url.into());
+        self
+    }
+    /// Sets `sequenceNumber`.
+    #[must_use]
+    pub fn with_sequence_number(mut self, sequence_number: i32) -> Self {
+        self.sequence_number = sequence_number;
+        self
+    }
+    /// Sets `targetComponentPath`.
+    #[must_use]
+    pub fn with_target_component_path(mut self, target_component_path: impl Into<String>) -> Self {
+        self.target_component_path = target_component_path.into();
+        self
+    }
+    /// Sets `telemetryActionDefinition`.
+    #[must_use]
+    pub fn with_telemetry_action_definition(
+        mut self,
+        telemetry_action_definition: impl Into<String>,
+    ) -> Self {
+        self.telemetry_action_definition = telemetry_action_definition.into();
+        self
+    }
+    /// Sets `telemetryDefVersion`.
+    #[must_use]
+    pub fn with_telemetry_def_version(mut self, telemetry_def_version: impl Into<String>) -> Self {
+        self.telemetry_def_version = Some(telemetry_def_version.into());
+        self
+    }
+}
 /// The descriptor of [`TelemetryActionDefStep`].
 pub(crate) static TELEMETRY_ACTION_DEF_STEP_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -394,6 +522,71 @@ pub struct TelemetryActionDefinition {
     #[serde(rename = "telemetryDefinitionVersion", default)]
     pub telemetry_definition_version: String,
 }
+#[cfg(feature = "builders")]
+impl TelemetryActionDefinition {
+    /// Returns a `TelemetryActionDefinition` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        action_name: impl Into<String>,
+        master_label: impl Into<String>,
+        telemetry_definition_version: impl Into<String>,
+    ) -> Self {
+        Self {
+            full_name: None,
+            action_name: action_name.into(),
+            description: None,
+            execution_procedure: None,
+            is_protected: None,
+            master_label: master_label.into(),
+            telemetry_definition_version: telemetry_definition_version.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `actionName`.
+    #[must_use]
+    pub fn with_action_name(mut self, action_name: impl Into<String>) -> Self {
+        self.action_name = action_name.into();
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `executionProcedure`.
+    #[must_use]
+    pub fn with_execution_procedure(mut self, execution_procedure: impl Into<String>) -> Self {
+        self.execution_procedure = Some(execution_procedure.into());
+        self
+    }
+    /// Sets `isProtected`.
+    #[must_use]
+    pub fn with_is_protected(mut self, is_protected: bool) -> Self {
+        self.is_protected = Some(is_protected);
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `telemetryDefinitionVersion`.
+    #[must_use]
+    pub fn with_telemetry_definition_version(
+        mut self,
+        telemetry_definition_version: impl Into<String>,
+    ) -> Self {
+        self.telemetry_definition_version = telemetry_definition_version.into();
+        self
+    }
+}
 /// The descriptor of [`TelemetryActionDefinition`].
 pub(crate) static TELEMETRY_ACTION_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -566,6 +759,108 @@ pub struct TelemetryActnDefStepAttr {
         skip_serializing_if = "Option::is_none"
     )]
     pub unit_of_measure: Option<String>,
+}
+#[cfg(feature = "builders")]
+impl TelemetryActnDefStepAttr {
+    /// Returns a `TelemetryActnDefStepAttr` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        attribute_name: impl Into<String>,
+        data_type: TelActnDefStepAttrDataType,
+        master_label: impl Into<String>,
+        telemetry_actn_def_step: impl Into<String>,
+        r#type: TelemetryActnDefStepAttrType,
+    ) -> Self {
+        Self {
+            full_name: None,
+            allowed_values: None,
+            attribute_name: attribute_name.into(),
+            data_type,
+            description: None,
+            is_protected: None,
+            master_label: master_label.into(),
+            maximum_value: None,
+            minimum_value: None,
+            telemetry_actn_def_step: telemetry_actn_def_step.into(),
+            r#type,
+            unit_of_measure: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `allowedValues`.
+    #[must_use]
+    pub fn with_allowed_values(mut self, allowed_values: impl Into<String>) -> Self {
+        self.allowed_values = Some(allowed_values.into());
+        self
+    }
+    /// Sets `attributeName`.
+    #[must_use]
+    pub fn with_attribute_name(mut self, attribute_name: impl Into<String>) -> Self {
+        self.attribute_name = attribute_name.into();
+        self
+    }
+    /// Sets `dataType`.
+    #[must_use]
+    pub fn with_data_type(mut self, data_type: TelActnDefStepAttrDataType) -> Self {
+        self.data_type = data_type;
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `isProtected`.
+    #[must_use]
+    pub fn with_is_protected(mut self, is_protected: bool) -> Self {
+        self.is_protected = Some(is_protected);
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `maximumValue`.
+    #[must_use]
+    pub fn with_maximum_value(mut self, maximum_value: crate::Decimal) -> Self {
+        self.maximum_value = Some(maximum_value);
+        self
+    }
+    /// Sets `minimumValue`.
+    #[must_use]
+    pub fn with_minimum_value(mut self, minimum_value: crate::Decimal) -> Self {
+        self.minimum_value = Some(minimum_value);
+        self
+    }
+    /// Sets `telemetryActnDefStep`.
+    #[must_use]
+    pub fn with_telemetry_actn_def_step(
+        mut self,
+        telemetry_actn_def_step: impl Into<String>,
+    ) -> Self {
+        self.telemetry_actn_def_step = telemetry_actn_def_step.into();
+        self
+    }
+    /// Sets `type`.
+    #[must_use]
+    pub fn with_type(mut self, r#type: TelemetryActnDefStepAttrType) -> Self {
+        self.r#type = r#type;
+        self
+    }
+    /// Sets `unitOfMeasure`.
+    #[must_use]
+    pub fn with_unit_of_measure(mut self, unit_of_measure: impl Into<String>) -> Self {
+        self.unit_of_measure = Some(unit_of_measure.into());
+        self
+    }
 }
 /// The descriptor of [`TelemetryActnDefStepAttr`].
 pub(crate) static TELEMETRY_ACTN_DEF_STEP_ATTR_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -877,6 +1172,57 @@ pub struct TelemetryDefinition {
     #[serde(rename = "usageType", default)]
     pub usage_type: String,
 }
+#[cfg(feature = "builders")]
+impl TelemetryDefinition {
+    /// Returns a `TelemetryDefinition` with the given fields set, each required `bool` `false` and every other field absent.
+    #[must_use]
+    pub fn new(master_label: impl Into<String>, usage_type: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            description: None,
+            is_protected: None,
+            is_template: false,
+            master_label: master_label.into(),
+            usage_type: usage_type.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `isProtected`.
+    #[must_use]
+    pub fn with_is_protected(mut self, is_protected: bool) -> Self {
+        self.is_protected = Some(is_protected);
+        self
+    }
+    /// Sets `isTemplate`.
+    #[must_use]
+    pub fn with_is_template(mut self, is_template: bool) -> Self {
+        self.is_template = is_template;
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `usageType`.
+    #[must_use]
+    pub fn with_usage_type(mut self, usage_type: impl Into<String>) -> Self {
+        self.usage_type = usage_type.into();
+        self
+    }
+}
 /// The descriptor of [`TelemetryDefinition`].
 pub(crate) static TELEMETRY_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -1006,6 +1352,74 @@ pub struct TelemetryDefinitionVersion {
         skip_serializing_if = "Option::is_none"
     )]
     pub version_number: Option<i32>,
+}
+#[cfg(feature = "builders")]
+impl TelemetryDefinitionVersion {
+    /// Returns a `TelemetryDefinitionVersion` with the given fields set, each required `bool` `false` and every other field absent.
+    #[must_use]
+    pub fn new(master_label: impl Into<String>, telemetry_definition: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            description: None,
+            is_active: false,
+            is_protected: None,
+            master_label: master_label.into(),
+            telemetry_component_structure: None,
+            telemetry_definition: telemetry_definition.into(),
+            version_number: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `isActive`.
+    #[must_use]
+    pub fn with_is_active(mut self, is_active: bool) -> Self {
+        self.is_active = is_active;
+        self
+    }
+    /// Sets `isProtected`.
+    #[must_use]
+    pub fn with_is_protected(mut self, is_protected: bool) -> Self {
+        self.is_protected = Some(is_protected);
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `telemetryComponentStructure`.
+    #[must_use]
+    pub fn with_telemetry_component_structure(
+        mut self,
+        telemetry_component_structure: impl Into<String>,
+    ) -> Self {
+        self.telemetry_component_structure = Some(telemetry_component_structure.into());
+        self
+    }
+    /// Sets `telemetryDefinition`.
+    #[must_use]
+    pub fn with_telemetry_definition(mut self, telemetry_definition: impl Into<String>) -> Self {
+        self.telemetry_definition = telemetry_definition.into();
+        self
+    }
+    /// Sets `versionNumber`.
+    #[must_use]
+    pub fn with_version_number(mut self, version_number: i32) -> Self {
+        self.version_number = Some(version_number);
+        self
+    }
 }
 /// The descriptor of [`TelemetryDefinitionVersion`].
 pub(crate) static TELEMETRY_DEFINITION_VERSION_DESCRIPTOR: crate::descriptor::TypeDescriptor =

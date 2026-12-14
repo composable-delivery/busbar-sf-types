@@ -36,6 +36,70 @@ pub struct MarketingAppExtActivity {
     #[serde(rename = "masterLabel", default)]
     pub master_label: String,
 }
+#[cfg(feature = "builders")]
+impl MarketingAppExtActivity {
+    /// Returns a `MarketingAppExtActivity` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        marketing_app_extension: impl Into<String>,
+        master_label: impl Into<String>,
+    ) -> Self {
+        Self {
+            full_name: None,
+            description: None,
+            endpoint_url: None,
+            is_active: None,
+            is_protected: None,
+            marketing_app_extension: marketing_app_extension.into(),
+            master_label: master_label.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `endpointUrl`.
+    #[must_use]
+    pub fn with_endpoint_url(mut self, endpoint_url: impl Into<String>) -> Self {
+        self.endpoint_url = Some(endpoint_url.into());
+        self
+    }
+    /// Sets `isActive`.
+    #[must_use]
+    pub fn with_is_active(mut self, is_active: bool) -> Self {
+        self.is_active = Some(is_active);
+        self
+    }
+    /// Sets `isProtected`.
+    #[must_use]
+    pub fn with_is_protected(mut self, is_protected: bool) -> Self {
+        self.is_protected = Some(is_protected);
+        self
+    }
+    /// Sets `marketingAppExtension`.
+    #[must_use]
+    pub fn with_marketing_app_extension(
+        mut self,
+        marketing_app_extension: impl Into<String>,
+    ) -> Self {
+        self.marketing_app_extension = marketing_app_extension.into();
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+}
 /// The descriptor of [`MarketingAppExtActivity`].
 pub(crate) static MARKETING_APP_EXT_ACTIVITY_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {

@@ -89,6 +89,50 @@ pub struct AsyncResult {
     )]
     pub status_code: Option<StatusCode>,
 }
+#[cfg(feature = "builders")]
+impl AsyncResult {
+    /// Returns a `AsyncResult` with the given fields set, each required `bool` `false` and every other field absent.
+    #[must_use]
+    pub fn new(id: impl Into<String>, state: AsyncRequestState) -> Self {
+        Self {
+            done: false,
+            id: id.into(),
+            message: None,
+            state,
+            status_code: None,
+        }
+    }
+    /// Sets `done`.
+    #[must_use]
+    pub fn with_done(mut self, done: bool) -> Self {
+        self.done = done;
+        self
+    }
+    /// Sets `id`.
+    #[must_use]
+    pub fn with_id(mut self, id: impl Into<String>) -> Self {
+        self.id = id.into();
+        self
+    }
+    /// Sets `message`.
+    #[must_use]
+    pub fn with_message(mut self, message: impl Into<String>) -> Self {
+        self.message = Some(message.into());
+        self
+    }
+    /// Sets `state`.
+    #[must_use]
+    pub fn with_state(mut self, state: AsyncRequestState) -> Self {
+        self.state = state;
+        self
+    }
+    /// Sets `statusCode`.
+    #[must_use]
+    pub fn with_status_code(mut self, status_code: StatusCode) -> Self {
+        self.status_code = Some(status_code);
+        self
+    }
+}
 /// The descriptor of [`AsyncResult`].
 pub(crate) static ASYNC_RESULT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -173,6 +217,29 @@ pub struct CancelDeployResult {
     #[serde(rename = "id", default)]
     pub id: String,
 }
+#[cfg(feature = "builders")]
+impl CancelDeployResult {
+    /// Returns a `CancelDeployResult` with the given fields set, each required `bool` `false` and every other field absent.
+    #[must_use]
+    pub fn new(id: impl Into<String>) -> Self {
+        Self {
+            done: false,
+            id: id.into(),
+        }
+    }
+    /// Sets `done`.
+    #[must_use]
+    pub fn with_done(mut self, done: bool) -> Self {
+        self.done = done;
+        self
+    }
+    /// Sets `id`.
+    #[must_use]
+    pub fn with_id(mut self, id: impl Into<String>) -> Self {
+        self.id = id.into();
+        self
+    }
+}
 /// The descriptor of [`CancelDeployResult`].
 pub(crate) static CANCEL_DEPLOY_RESULT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -240,6 +307,111 @@ pub struct CodeCoverageResult {
     pub sosl_info: Vec<CodeLocation>,
     #[serde(rename = "type", default)]
     pub r#type: String,
+}
+#[cfg(feature = "builders")]
+impl CodeCoverageResult {
+    /// Returns a `CodeCoverageResult` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(
+        id: impl Into<String>,
+        name: impl Into<String>,
+        num_locations: i32,
+        num_locations_not_covered: i32,
+        r#type: impl Into<String>,
+    ) -> Self {
+        Self {
+            dml_info: Vec::new(),
+            id: id.into(),
+            locations_covered: Vec::new(),
+            locations_not_covered: Vec::new(),
+            method_info: Vec::new(),
+            name: name.into(),
+            namespace: None,
+            num_locations,
+            num_locations_not_covered,
+            soql_info: Vec::new(),
+            sosl_info: Vec::new(),
+            r#type: r#type.into(),
+        }
+    }
+    /// Adds to `dmlInfo`.
+    #[must_use]
+    pub fn with_dml_info(mut self, dml_info: impl IntoIterator<Item = CodeLocation>) -> Self {
+        self.dml_info.extend(dml_info);
+        self
+    }
+    /// Sets `id`.
+    #[must_use]
+    pub fn with_id(mut self, id: impl Into<String>) -> Self {
+        self.id = id.into();
+        self
+    }
+    /// Adds to `locationsCovered`.
+    #[must_use]
+    pub fn with_locations_covered(
+        mut self,
+        locations_covered: impl IntoIterator<Item = CodeLocation>,
+    ) -> Self {
+        self.locations_covered.extend(locations_covered);
+        self
+    }
+    /// Adds to `locationsNotCovered`.
+    #[must_use]
+    pub fn with_locations_not_covered(
+        mut self,
+        locations_not_covered: impl IntoIterator<Item = CodeLocation>,
+    ) -> Self {
+        self.locations_not_covered.extend(locations_not_covered);
+        self
+    }
+    /// Adds to `methodInfo`.
+    #[must_use]
+    pub fn with_method_info(mut self, method_info: impl IntoIterator<Item = CodeLocation>) -> Self {
+        self.method_info.extend(method_info);
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+    /// Sets `namespace`.
+    #[must_use]
+    pub fn with_namespace(mut self, namespace: impl Into<String>) -> Self {
+        self.namespace = Some(namespace.into());
+        self
+    }
+    /// Sets `numLocations`.
+    #[must_use]
+    pub fn with_num_locations(mut self, num_locations: i32) -> Self {
+        self.num_locations = num_locations;
+        self
+    }
+    /// Sets `numLocationsNotCovered`.
+    #[must_use]
+    pub fn with_num_locations_not_covered(mut self, num_locations_not_covered: i32) -> Self {
+        self.num_locations_not_covered = num_locations_not_covered;
+        self
+    }
+    /// Adds to `soqlInfo`.
+    #[must_use]
+    pub fn with_soql_info(mut self, soql_info: impl IntoIterator<Item = CodeLocation>) -> Self {
+        self.soql_info.extend(soql_info);
+        self
+    }
+    /// Adds to `soslInfo`.
+    #[must_use]
+    pub fn with_sosl_info(mut self, sosl_info: impl IntoIterator<Item = CodeLocation>) -> Self {
+        self.sosl_info.extend(sosl_info);
+        self
+    }
+    /// Sets `type`.
+    #[must_use]
+    pub fn with_type(mut self, r#type: impl Into<String>) -> Self {
+        self.r#type = r#type.into();
+        self
+    }
 }
 /// The descriptor of [`CodeCoverageResult`].
 pub(crate) static CODE_COVERAGE_RESULT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -399,6 +571,43 @@ pub struct CodeCoverageWarning {
     #[serde(rename = "namespace", default, skip_serializing_if = "Option::is_none")]
     pub namespace: Option<String>,
 }
+#[cfg(feature = "builders")]
+impl CodeCoverageWarning {
+    /// Returns a `CodeCoverageWarning` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(id: impl Into<String>, message: impl Into<String>) -> Self {
+        Self {
+            id: id.into(),
+            message: message.into(),
+            name: None,
+            namespace: None,
+        }
+    }
+    /// Sets `id`.
+    #[must_use]
+    pub fn with_id(mut self, id: impl Into<String>) -> Self {
+        self.id = id.into();
+        self
+    }
+    /// Sets `message`.
+    #[must_use]
+    pub fn with_message(mut self, message: impl Into<String>) -> Self {
+        self.message = message.into();
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = Some(name.into());
+        self
+    }
+    /// Sets `namespace`.
+    #[must_use]
+    pub fn with_namespace(mut self, namespace: impl Into<String>) -> Self {
+        self.namespace = Some(namespace.into());
+        self
+    }
+}
 /// The descriptor of [`CodeCoverageWarning`].
 pub(crate) static CODE_COVERAGE_WARNING_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -481,6 +690,43 @@ pub struct CodeLocation {
     )]
     pub time: crate::Decimal,
 }
+#[cfg(feature = "builders")]
+impl CodeLocation {
+    /// Returns a `CodeLocation` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(column: i32, line: i32, num_executions: i32, time: crate::Decimal) -> Self {
+        Self {
+            column,
+            line,
+            num_executions,
+            time,
+        }
+    }
+    /// Sets `column`.
+    #[must_use]
+    pub fn with_column(mut self, column: i32) -> Self {
+        self.column = column;
+        self
+    }
+    /// Sets `line`.
+    #[must_use]
+    pub fn with_line(mut self, line: i32) -> Self {
+        self.line = line;
+        self
+    }
+    /// Sets `numExecutions`.
+    #[must_use]
+    pub fn with_num_executions(mut self, num_executions: i32) -> Self {
+        self.num_executions = num_executions;
+        self
+    }
+    /// Sets `time`.
+    #[must_use]
+    pub fn with_time(mut self, time: crate::Decimal) -> Self {
+        self.time = time;
+        self
+    }
+}
 /// The descriptor of [`CodeLocation`].
 pub(crate) static CODE_LOCATION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -549,6 +795,36 @@ pub struct DeleteResult {
     pub full_name: String,
     #[serde(rename = "success", default)]
     pub success: bool,
+}
+#[cfg(feature = "builders")]
+impl DeleteResult {
+    /// Returns a `DeleteResult` with the given fields set, each required `bool` `false` and every other field absent or empty.
+    #[must_use]
+    pub fn new(full_name: impl Into<String>) -> Self {
+        Self {
+            errors: Vec::new(),
+            full_name: full_name.into(),
+            success: false,
+        }
+    }
+    /// Adds to `errors`.
+    #[must_use]
+    pub fn with_errors(mut self, errors: impl IntoIterator<Item = Error>) -> Self {
+        self.errors.extend(errors);
+        self
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = full_name.into();
+        self
+    }
+    /// Sets `success`.
+    #[must_use]
+    pub fn with_success(mut self, success: bool) -> Self {
+        self.success = success;
+        self
+    }
 }
 /// The descriptor of [`DeleteResult`].
 pub(crate) static DELETE_RESULT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -621,6 +897,44 @@ pub struct DeployDetails {
     )]
     pub run_test_result: Option<RunTestsResult>,
 }
+#[cfg(feature = "builders")]
+impl DeployDetails {
+    /// Returns a `DeployDetails` with every field absent or empty.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Adds to `componentFailures`.
+    #[must_use]
+    pub fn with_component_failures(
+        mut self,
+        component_failures: impl IntoIterator<Item = DeployMessage>,
+    ) -> Self {
+        self.component_failures.extend(component_failures);
+        self
+    }
+    /// Adds to `componentSuccesses`.
+    #[must_use]
+    pub fn with_component_successes(
+        mut self,
+        component_successes: impl IntoIterator<Item = DeployMessage>,
+    ) -> Self {
+        self.component_successes.extend(component_successes);
+        self
+    }
+    /// Sets `retrieveResult`.
+    #[must_use]
+    pub fn with_retrieve_result(mut self, retrieve_result: RetrieveResult) -> Self {
+        self.retrieve_result = Some(retrieve_result);
+        self
+    }
+    /// Sets `runTestResult`.
+    #[must_use]
+    pub fn with_run_test_result(mut self, run_test_result: RunTestsResult) -> Self {
+        self.run_test_result = Some(run_test_result);
+        self
+    }
+}
 /// The descriptor of [`DeployDetails`].
 pub(crate) static DEPLOY_DETAILS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -692,6 +1006,36 @@ pub struct DeployExtensionResult {
     pub status: DeployExtensionStatus,
     #[serde(rename = "type", default)]
     pub r#type: String,
+}
+#[cfg(feature = "builders")]
+impl DeployExtensionResult {
+    /// Returns a `DeployExtensionResult` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(status: DeployExtensionStatus, r#type: impl Into<String>) -> Self {
+        Self {
+            message: None,
+            status,
+            r#type: r#type.into(),
+        }
+    }
+    /// Sets `message`.
+    #[must_use]
+    pub fn with_message(mut self, message: impl Into<String>) -> Self {
+        self.message = Some(message.into());
+        self
+    }
+    /// Sets `status`.
+    #[must_use]
+    pub fn with_status(mut self, status: DeployExtensionStatus) -> Self {
+        self.status = status;
+        self
+    }
+    /// Sets `type`.
+    #[must_use]
+    pub fn with_type(mut self, r#type: impl Into<String>) -> Self {
+        self.r#type = r#type.into();
+        self
+    }
 }
 /// The descriptor of [`DeployExtensionResult`].
 pub(crate) static DEPLOY_EXTENSION_RESULT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -862,6 +1206,110 @@ pub struct DeployMessage {
     #[serde(rename = "success", default)]
     pub success: bool,
 }
+#[cfg(feature = "builders")]
+impl DeployMessage {
+    /// Returns a `DeployMessage` with the given fields set, each required `bool` `false` and every other field absent.
+    #[must_use]
+    pub fn new(
+        created_date: crate::temporal_value::TemporalValue,
+        file_name: impl Into<String>,
+        full_name: impl Into<String>,
+    ) -> Self {
+        Self {
+            changed: false,
+            column_number: None,
+            component_type: None,
+            created: false,
+            created_date,
+            deleted: false,
+            file_name: file_name.into(),
+            full_name: full_name.into(),
+            id: None,
+            line_number: None,
+            problem: None,
+            problem_type: None,
+            success: false,
+        }
+    }
+    /// Sets `changed`.
+    #[must_use]
+    pub fn with_changed(mut self, changed: bool) -> Self {
+        self.changed = changed;
+        self
+    }
+    /// Sets `columnNumber`.
+    #[must_use]
+    pub fn with_column_number(mut self, column_number: i32) -> Self {
+        self.column_number = Some(column_number);
+        self
+    }
+    /// Sets `componentType`.
+    #[must_use]
+    pub fn with_component_type(mut self, component_type: impl Into<String>) -> Self {
+        self.component_type = Some(component_type.into());
+        self
+    }
+    /// Sets `created`.
+    #[must_use]
+    pub fn with_created(mut self, created: bool) -> Self {
+        self.created = created;
+        self
+    }
+    /// Sets `createdDate`.
+    #[must_use]
+    pub fn with_created_date(mut self, created_date: crate::temporal_value::TemporalValue) -> Self {
+        self.created_date = created_date;
+        self
+    }
+    /// Sets `deleted`.
+    #[must_use]
+    pub fn with_deleted(mut self, deleted: bool) -> Self {
+        self.deleted = deleted;
+        self
+    }
+    /// Sets `fileName`.
+    #[must_use]
+    pub fn with_file_name(mut self, file_name: impl Into<String>) -> Self {
+        self.file_name = file_name.into();
+        self
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = full_name.into();
+        self
+    }
+    /// Sets `id`.
+    #[must_use]
+    pub fn with_id(mut self, id: impl Into<String>) -> Self {
+        self.id = Some(id.into());
+        self
+    }
+    /// Sets `lineNumber`.
+    #[must_use]
+    pub fn with_line_number(mut self, line_number: i32) -> Self {
+        self.line_number = Some(line_number);
+        self
+    }
+    /// Sets `problem`.
+    #[must_use]
+    pub fn with_problem(mut self, problem: impl Into<String>) -> Self {
+        self.problem = Some(problem.into());
+        self
+    }
+    /// Sets `problemType`.
+    #[must_use]
+    pub fn with_problem_type(mut self, problem_type: DeployProblemType) -> Self {
+        self.problem_type = Some(problem_type);
+        self
+    }
+    /// Sets `success`.
+    #[must_use]
+    pub fn with_success(mut self, success: bool) -> Self {
+        self.success = success;
+        self
+    }
+}
 /// The descriptor of [`DeployMessage`].
 pub(crate) static DEPLOY_MESSAGE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -1026,6 +1474,29 @@ pub struct DeployNotification {
     pub message_code: String,
     #[serde(rename = "messageText", default)]
     pub message_text: String,
+}
+#[cfg(feature = "builders")]
+impl DeployNotification {
+    /// Returns a `DeployNotification` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(message_code: impl Into<String>, message_text: impl Into<String>) -> Self {
+        Self {
+            message_code: message_code.into(),
+            message_text: message_text.into(),
+        }
+    }
+    /// Sets `messageCode`.
+    #[must_use]
+    pub fn with_message_code(mut self, message_code: impl Into<String>) -> Self {
+        self.message_code = message_code.into();
+        self
+    }
+    /// Sets `messageText`.
+    #[must_use]
+    pub fn with_message_text(mut self, message_text: impl Into<String>) -> Self {
+        self.message_text = message_text.into();
+        self
+    }
 }
 /// The descriptor of [`DeployNotification`].
 pub(crate) static DEPLOY_NOTIFICATION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1236,6 +1707,202 @@ pub struct DeployResult {
         skip_serializing_if = "Option::is_none"
     )]
     pub zip_size: Option<i64>,
+}
+#[cfg(feature = "builders")]
+impl DeployResult {
+    /// Sets `canceledBy`.
+    #[must_use]
+    pub fn with_canceled_by(mut self, canceled_by: impl Into<String>) -> Self {
+        self.canceled_by = Some(canceled_by.into());
+        self
+    }
+    /// Sets `canceledByName`.
+    #[must_use]
+    pub fn with_canceled_by_name(mut self, canceled_by_name: impl Into<String>) -> Self {
+        self.canceled_by_name = Some(canceled_by_name.into());
+        self
+    }
+    /// Sets `checkOnly`.
+    #[must_use]
+    pub fn with_check_only(mut self, check_only: bool) -> Self {
+        self.check_only = check_only;
+        self
+    }
+    /// Sets `completedDate`.
+    #[must_use]
+    pub fn with_completed_date(
+        mut self,
+        completed_date: crate::temporal_value::TemporalValue,
+    ) -> Self {
+        self.completed_date = Some(completed_date);
+        self
+    }
+    /// Sets `createdBy`.
+    #[must_use]
+    pub fn with_created_by(mut self, created_by: impl Into<String>) -> Self {
+        self.created_by = created_by.into();
+        self
+    }
+    /// Sets `createdByName`.
+    #[must_use]
+    pub fn with_created_by_name(mut self, created_by_name: impl Into<String>) -> Self {
+        self.created_by_name = created_by_name.into();
+        self
+    }
+    /// Sets `createdDate`.
+    #[must_use]
+    pub fn with_created_date(mut self, created_date: crate::temporal_value::TemporalValue) -> Self {
+        self.created_date = created_date;
+        self
+    }
+    /// Adds to `deployExtensionResults`.
+    #[must_use]
+    pub fn with_deploy_extension_results(
+        mut self,
+        deploy_extension_results: impl IntoIterator<Item = DeployExtensionResult>,
+    ) -> Self {
+        self.deploy_extension_results
+            .extend(deploy_extension_results);
+        self
+    }
+    /// Sets `details`.
+    #[must_use]
+    pub fn with_details(mut self, details: DeployDetails) -> Self {
+        self.details = details;
+        self
+    }
+    /// Sets `done`.
+    #[must_use]
+    pub fn with_done(mut self, done: bool) -> Self {
+        self.done = done;
+        self
+    }
+    /// Sets `errorMessage`.
+    #[must_use]
+    pub fn with_error_message(mut self, error_message: impl Into<String>) -> Self {
+        self.error_message = Some(error_message.into());
+        self
+    }
+    /// Sets `errorStatusCode`.
+    #[must_use]
+    pub fn with_error_status_code(mut self, error_status_code: StatusCode) -> Self {
+        self.error_status_code = Some(error_status_code);
+        self
+    }
+    /// Sets `id`.
+    #[must_use]
+    pub fn with_id(mut self, id: impl Into<String>) -> Self {
+        self.id = id.into();
+        self
+    }
+    /// Sets `ignoreWarnings`.
+    #[must_use]
+    pub fn with_ignore_warnings(mut self, ignore_warnings: bool) -> Self {
+        self.ignore_warnings = ignore_warnings;
+        self
+    }
+    /// Sets `lastModifiedDate`.
+    #[must_use]
+    pub fn with_last_modified_date(
+        mut self,
+        last_modified_date: crate::temporal_value::TemporalValue,
+    ) -> Self {
+        self.last_modified_date = Some(last_modified_date);
+        self
+    }
+    /// Adds to `notifications`.
+    #[must_use]
+    pub fn with_notifications(
+        mut self,
+        notifications: impl IntoIterator<Item = DeployNotification>,
+    ) -> Self {
+        self.notifications.extend(notifications);
+        self
+    }
+    /// Sets `numberComponentErrors`.
+    #[must_use]
+    pub fn with_number_component_errors(mut self, number_component_errors: i32) -> Self {
+        self.number_component_errors = number_component_errors;
+        self
+    }
+    /// Sets `numberComponentsDeployed`.
+    #[must_use]
+    pub fn with_number_components_deployed(mut self, number_components_deployed: i32) -> Self {
+        self.number_components_deployed = number_components_deployed;
+        self
+    }
+    /// Sets `numberComponentsTotal`.
+    #[must_use]
+    pub fn with_number_components_total(mut self, number_components_total: i32) -> Self {
+        self.number_components_total = number_components_total;
+        self
+    }
+    /// Sets `numberFiles`.
+    #[must_use]
+    pub fn with_number_files(mut self, number_files: i32) -> Self {
+        self.number_files = Some(number_files);
+        self
+    }
+    /// Sets `numberTestErrors`.
+    #[must_use]
+    pub fn with_number_test_errors(mut self, number_test_errors: i32) -> Self {
+        self.number_test_errors = number_test_errors;
+        self
+    }
+    /// Sets `numberTestsCompleted`.
+    #[must_use]
+    pub fn with_number_tests_completed(mut self, number_tests_completed: i32) -> Self {
+        self.number_tests_completed = number_tests_completed;
+        self
+    }
+    /// Sets `numberTestsTotal`.
+    #[must_use]
+    pub fn with_number_tests_total(mut self, number_tests_total: i32) -> Self {
+        self.number_tests_total = number_tests_total;
+        self
+    }
+    /// Sets `rollbackOnError`.
+    #[must_use]
+    pub fn with_rollback_on_error(mut self, rollback_on_error: bool) -> Self {
+        self.rollback_on_error = rollback_on_error;
+        self
+    }
+    /// Sets `runTestsEnabled`.
+    #[must_use]
+    pub fn with_run_tests_enabled(mut self, run_tests_enabled: bool) -> Self {
+        self.run_tests_enabled = run_tests_enabled;
+        self
+    }
+    /// Sets `startDate`.
+    #[must_use]
+    pub fn with_start_date(mut self, start_date: crate::temporal_value::TemporalValue) -> Self {
+        self.start_date = Some(start_date);
+        self
+    }
+    /// Sets `stateDetail`.
+    #[must_use]
+    pub fn with_state_detail(mut self, state_detail: impl Into<String>) -> Self {
+        self.state_detail = Some(state_detail.into());
+        self
+    }
+    /// Sets `status`.
+    #[must_use]
+    pub fn with_status(mut self, status: DeployStatus) -> Self {
+        self.status = status;
+        self
+    }
+    /// Sets `success`.
+    #[must_use]
+    pub fn with_success(mut self, success: bool) -> Self {
+        self.success = success;
+        self
+    }
+    /// Sets `zipSize`.
+    #[must_use]
+    pub fn with_zip_size(mut self, zip_size: i64) -> Self {
+        self.zip_size = Some(zip_size);
+        self
+    }
 }
 /// The descriptor of [`DeployResult`].
 pub(crate) static DEPLOY_RESULT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1677,6 +2344,61 @@ pub struct DescribeMetadataObject {
     #[serde(rename = "xmlName", default)]
     pub xml_name: String,
 }
+#[cfg(feature = "builders")]
+impl DescribeMetadataObject {
+    /// Returns a `DescribeMetadataObject` with the given fields set, each required `bool` `false` and every other field absent or empty.
+    #[must_use]
+    pub fn new(directory_name: impl Into<String>, xml_name: impl Into<String>) -> Self {
+        Self {
+            child_xml_names: Vec::new(),
+            directory_name: directory_name.into(),
+            in_folder: false,
+            meta_file: false,
+            suffix: None,
+            xml_name: xml_name.into(),
+        }
+    }
+    /// Adds to `childXmlNames`.
+    #[must_use]
+    pub fn with_child_xml_names(
+        mut self,
+        child_xml_names: impl IntoIterator<Item = impl Into<String>>,
+    ) -> Self {
+        self.child_xml_names
+            .extend(child_xml_names.into_iter().map(Into::into));
+        self
+    }
+    /// Sets `directoryName`.
+    #[must_use]
+    pub fn with_directory_name(mut self, directory_name: impl Into<String>) -> Self {
+        self.directory_name = directory_name.into();
+        self
+    }
+    /// Sets `inFolder`.
+    #[must_use]
+    pub fn with_in_folder(mut self, in_folder: bool) -> Self {
+        self.in_folder = in_folder;
+        self
+    }
+    /// Sets `metaFile`.
+    #[must_use]
+    pub fn with_meta_file(mut self, meta_file: bool) -> Self {
+        self.meta_file = meta_file;
+        self
+    }
+    /// Sets `suffix`.
+    #[must_use]
+    pub fn with_suffix(mut self, suffix: impl Into<String>) -> Self {
+        self.suffix = Some(suffix.into());
+        self
+    }
+    /// Sets `xmlName`.
+    #[must_use]
+    pub fn with_xml_name(mut self, xml_name: impl Into<String>) -> Self {
+        self.xml_name = xml_name.into();
+        self
+    }
+}
 /// The descriptor of [`DescribeMetadataObject`].
 pub(crate) static DESCRIBE_METADATA_OBJECT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -1777,6 +2499,49 @@ pub struct DescribeMetadataResult {
     #[serde(rename = "testRequired", default)]
     pub test_required: bool,
 }
+#[cfg(feature = "builders")]
+impl DescribeMetadataResult {
+    /// Returns a `DescribeMetadataResult` with the given fields set, each required `bool` `false` and every other field absent or empty.
+    #[must_use]
+    pub fn new(organization_namespace: impl Into<String>) -> Self {
+        Self {
+            metadata_objects: Vec::new(),
+            organization_namespace: organization_namespace.into(),
+            partial_save_allowed: false,
+            test_required: false,
+        }
+    }
+    /// Adds to `metadataObjects`.
+    #[must_use]
+    pub fn with_metadata_objects(
+        mut self,
+        metadata_objects: impl IntoIterator<Item = DescribeMetadataObject>,
+    ) -> Self {
+        self.metadata_objects.extend(metadata_objects);
+        self
+    }
+    /// Sets `organizationNamespace`.
+    #[must_use]
+    pub fn with_organization_namespace(
+        mut self,
+        organization_namespace: impl Into<String>,
+    ) -> Self {
+        self.organization_namespace = organization_namespace.into();
+        self
+    }
+    /// Sets `partialSaveAllowed`.
+    #[must_use]
+    pub fn with_partial_save_allowed(mut self, partial_save_allowed: bool) -> Self {
+        self.partial_save_allowed = partial_save_allowed;
+        self
+    }
+    /// Sets `testRequired`.
+    #[must_use]
+    pub fn with_test_required(mut self, test_required: bool) -> Self {
+        self.test_required = test_required;
+        self
+    }
+}
 /// The descriptor of [`DescribeMetadataResult`].
 pub(crate) static DESCRIBE_METADATA_RESULT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -1862,6 +2627,53 @@ pub struct DescribeValueTypeResult {
     pub parent_field: Option<ValueTypeField>,
     #[serde(rename = "valueTypeFields", default)]
     pub value_type_fields: Vec<ValueTypeField>,
+}
+#[cfg(feature = "builders")]
+impl DescribeValueTypeResult {
+    /// Returns a `DescribeValueTypeResult` with each required `bool` `false` and every other field absent or empty.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `apiCreatable`.
+    #[must_use]
+    pub fn with_api_creatable(mut self, api_creatable: bool) -> Self {
+        self.api_creatable = api_creatable;
+        self
+    }
+    /// Sets `apiDeletable`.
+    #[must_use]
+    pub fn with_api_deletable(mut self, api_deletable: bool) -> Self {
+        self.api_deletable = api_deletable;
+        self
+    }
+    /// Sets `apiReadable`.
+    #[must_use]
+    pub fn with_api_readable(mut self, api_readable: bool) -> Self {
+        self.api_readable = api_readable;
+        self
+    }
+    /// Sets `apiUpdatable`.
+    #[must_use]
+    pub fn with_api_updatable(mut self, api_updatable: bool) -> Self {
+        self.api_updatable = api_updatable;
+        self
+    }
+    /// Sets `parentField`.
+    #[must_use]
+    pub fn with_parent_field(mut self, parent_field: ValueTypeField) -> Self {
+        self.parent_field = Some(parent_field);
+        self
+    }
+    /// Adds to `valueTypeFields`.
+    #[must_use]
+    pub fn with_value_type_fields(
+        mut self,
+        value_type_fields: impl IntoIterator<Item = ValueTypeField>,
+    ) -> Self {
+        self.value_type_fields.extend(value_type_fields);
+        self
+    }
 }
 /// The descriptor of [`DescribeValueTypeResult`].
 pub(crate) static DESCRIBE_VALUE_TYPE_RESULT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1962,6 +2774,46 @@ pub struct Error {
     pub message: String,
     #[serde(rename = "statusCode")]
     pub status_code: StatusCode,
+}
+#[cfg(feature = "builders")]
+impl Error {
+    /// Returns a `Error` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(message: impl Into<String>, status_code: StatusCode) -> Self {
+        Self {
+            extended_error_details: Vec::new(),
+            fields: Vec::new(),
+            message: message.into(),
+            status_code,
+        }
+    }
+    /// Adds to `extendedErrorDetails`.
+    #[must_use]
+    pub fn with_extended_error_details(
+        mut self,
+        extended_error_details: impl IntoIterator<Item = ExtendedErrorDetails>,
+    ) -> Self {
+        self.extended_error_details.extend(extended_error_details);
+        self
+    }
+    /// Adds to `fields`.
+    #[must_use]
+    pub fn with_fields(mut self, fields: impl IntoIterator<Item = impl Into<String>>) -> Self {
+        self.fields.extend(fields.into_iter().map(Into::into));
+        self
+    }
+    /// Sets `message`.
+    #[must_use]
+    pub fn with_message(mut self, message: impl Into<String>) -> Self {
+        self.message = message.into();
+        self
+    }
+    /// Sets `statusCode`.
+    #[must_use]
+    pub fn with_status_code(mut self, status_code: StatusCode) -> Self {
+        self.status_code = status_code;
+        self
+    }
 }
 /// The descriptor of [`Error`].
 pub(crate) static ERROR_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -8051,6 +8903,22 @@ pub struct ExtendedErrorDetails {
     #[serde(rename = "extendedErrorCode")]
     pub extended_error_code: ExtendedErrorCode,
 }
+#[cfg(feature = "builders")]
+impl ExtendedErrorDetails {
+    /// Returns a `ExtendedErrorDetails` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(extended_error_code: ExtendedErrorCode) -> Self {
+        Self {
+            extended_error_code,
+        }
+    }
+    /// Sets `extendedErrorCode`.
+    #[must_use]
+    pub fn with_extended_error_code(mut self, extended_error_code: ExtendedErrorCode) -> Self {
+        self.extended_error_code = extended_error_code;
+        self
+    }
+}
 /// The descriptor of [`ExtendedErrorDetails`].
 pub(crate) static EXTENDED_ERROR_DETAILS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -8115,6 +8983,84 @@ pub struct FileProperties {
     pub namespace_prefix: Option<String>,
     #[serde(rename = "type", default)]
     pub r#type: String,
+}
+#[cfg(feature = "builders")]
+impl FileProperties {
+    /// Sets `createdById`.
+    #[must_use]
+    pub fn with_created_by_id(mut self, created_by_id: impl Into<String>) -> Self {
+        self.created_by_id = created_by_id.into();
+        self
+    }
+    /// Sets `createdByName`.
+    #[must_use]
+    pub fn with_created_by_name(mut self, created_by_name: impl Into<String>) -> Self {
+        self.created_by_name = created_by_name.into();
+        self
+    }
+    /// Sets `createdDate`.
+    #[must_use]
+    pub fn with_created_date(mut self, created_date: crate::temporal_value::TemporalValue) -> Self {
+        self.created_date = created_date;
+        self
+    }
+    /// Sets `fileName`.
+    #[must_use]
+    pub fn with_file_name(mut self, file_name: impl Into<String>) -> Self {
+        self.file_name = file_name.into();
+        self
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = full_name.into();
+        self
+    }
+    /// Sets `id`.
+    #[must_use]
+    pub fn with_id(mut self, id: impl Into<String>) -> Self {
+        self.id = id.into();
+        self
+    }
+    /// Sets `lastModifiedById`.
+    #[must_use]
+    pub fn with_last_modified_by_id(mut self, last_modified_by_id: impl Into<String>) -> Self {
+        self.last_modified_by_id = last_modified_by_id.into();
+        self
+    }
+    /// Sets `lastModifiedByName`.
+    #[must_use]
+    pub fn with_last_modified_by_name(mut self, last_modified_by_name: impl Into<String>) -> Self {
+        self.last_modified_by_name = last_modified_by_name.into();
+        self
+    }
+    /// Sets `lastModifiedDate`.
+    #[must_use]
+    pub fn with_last_modified_date(
+        mut self,
+        last_modified_date: crate::temporal_value::TemporalValue,
+    ) -> Self {
+        self.last_modified_date = last_modified_date;
+        self
+    }
+    /// Sets `manageableState`.
+    #[must_use]
+    pub fn with_manageable_state(mut self, manageable_state: ManageableState) -> Self {
+        self.manageable_state = Some(manageable_state);
+        self
+    }
+    /// Sets `namespacePrefix`.
+    #[must_use]
+    pub fn with_namespace_prefix(mut self, namespace_prefix: impl Into<String>) -> Self {
+        self.namespace_prefix = Some(namespace_prefix.into());
+        self
+    }
+    /// Sets `type`.
+    #[must_use]
+    pub fn with_type(mut self, r#type: impl Into<String>) -> Self {
+        self.r#type = r#type.into();
+        self
+    }
 }
 /// The descriptor of [`FileProperties`].
 pub(crate) static FILE_PROPERTIES_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -8288,6 +9234,74 @@ pub struct FlowCoverageResult {
     #[serde(rename = "processType")]
     pub process_type: crate::common::FlowProcessType,
 }
+#[cfg(feature = "builders")]
+impl FlowCoverageResult {
+    /// Returns a `FlowCoverageResult` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(
+        flow_id: impl Into<String>,
+        flow_name: impl Into<String>,
+        num_elements: i32,
+        num_elements_not_covered: i32,
+        process_type: crate::common::FlowProcessType,
+    ) -> Self {
+        Self {
+            elements_not_covered: Vec::new(),
+            flow_id: flow_id.into(),
+            flow_name: flow_name.into(),
+            flow_namespace: None,
+            num_elements,
+            num_elements_not_covered,
+            process_type,
+        }
+    }
+    /// Adds to `elementsNotCovered`.
+    #[must_use]
+    pub fn with_elements_not_covered(
+        mut self,
+        elements_not_covered: impl IntoIterator<Item = impl Into<String>>,
+    ) -> Self {
+        self.elements_not_covered
+            .extend(elements_not_covered.into_iter().map(Into::into));
+        self
+    }
+    /// Sets `flowId`.
+    #[must_use]
+    pub fn with_flow_id(mut self, flow_id: impl Into<String>) -> Self {
+        self.flow_id = flow_id.into();
+        self
+    }
+    /// Sets `flowName`.
+    #[must_use]
+    pub fn with_flow_name(mut self, flow_name: impl Into<String>) -> Self {
+        self.flow_name = flow_name.into();
+        self
+    }
+    /// Sets `flowNamespace`.
+    #[must_use]
+    pub fn with_flow_namespace(mut self, flow_namespace: impl Into<String>) -> Self {
+        self.flow_namespace = Some(flow_namespace.into());
+        self
+    }
+    /// Sets `numElements`.
+    #[must_use]
+    pub fn with_num_elements(mut self, num_elements: i32) -> Self {
+        self.num_elements = num_elements;
+        self
+    }
+    /// Sets `numElementsNotCovered`.
+    #[must_use]
+    pub fn with_num_elements_not_covered(mut self, num_elements_not_covered: i32) -> Self {
+        self.num_elements_not_covered = num_elements_not_covered;
+        self
+    }
+    /// Sets `processType`.
+    #[must_use]
+    pub fn with_process_type(mut self, process_type: crate::common::FlowProcessType) -> Self {
+        self.process_type = process_type;
+        self
+    }
+}
 /// The descriptor of [`FlowCoverageResult`].
 pub(crate) static FLOW_COVERAGE_RESULT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -8395,6 +9409,43 @@ pub struct FlowCoverageWarning {
     #[serde(rename = "message", default)]
     pub message: String,
 }
+#[cfg(feature = "builders")]
+impl FlowCoverageWarning {
+    /// Returns a `FlowCoverageWarning` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(message: impl Into<String>) -> Self {
+        Self {
+            flow_id: None,
+            flow_name: None,
+            flow_namespace: None,
+            message: message.into(),
+        }
+    }
+    /// Sets `flowId`.
+    #[must_use]
+    pub fn with_flow_id(mut self, flow_id: impl Into<String>) -> Self {
+        self.flow_id = Some(flow_id.into());
+        self
+    }
+    /// Sets `flowName`.
+    #[must_use]
+    pub fn with_flow_name(mut self, flow_name: impl Into<String>) -> Self {
+        self.flow_name = Some(flow_name.into());
+        self
+    }
+    /// Sets `flowNamespace`.
+    #[must_use]
+    pub fn with_flow_namespace(mut self, flow_namespace: impl Into<String>) -> Self {
+        self.flow_namespace = Some(flow_namespace.into());
+        self
+    }
+    /// Sets `message`.
+    #[must_use]
+    pub fn with_message(mut self, message: impl Into<String>) -> Self {
+        self.message = message.into();
+        self
+    }
+}
 /// The descriptor of [`FlowCoverageWarning`].
 pub(crate) static FLOW_COVERAGE_WARNING_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -8474,6 +9525,36 @@ pub struct ListMetadataQuery {
     pub folder: Option<String>,
     #[serde(rename = "type", default)]
     pub r#type: String,
+}
+#[cfg(feature = "builders")]
+impl ListMetadataQuery {
+    /// Returns a `ListMetadataQuery` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(r#type: impl Into<String>) -> Self {
+        Self {
+            definition: None,
+            folder: None,
+            r#type: r#type.into(),
+        }
+    }
+    /// Sets `definition`.
+    #[must_use]
+    pub fn with_definition(mut self, definition: impl Into<String>) -> Self {
+        self.definition = Some(definition.into());
+        self
+    }
+    /// Sets `folder`.
+    #[must_use]
+    pub fn with_folder(mut self, folder: impl Into<String>) -> Self {
+        self.folder = Some(folder.into());
+        self
+    }
+    /// Sets `type`.
+    #[must_use]
+    pub fn with_type(mut self, r#type: impl Into<String>) -> Self {
+        self.r#type = r#type.into();
+        self
+    }
 }
 /// The descriptor of [`ListMetadataQuery`].
 pub(crate) static LIST_METADATA_QUERY_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -8719,6 +9800,26 @@ pub struct LogInfo {
     #[serde(rename = "level")]
     pub level: LogCategoryLevel,
 }
+#[cfg(feature = "builders")]
+impl LogInfo {
+    /// Returns a `LogInfo` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(category: LogCategory, level: LogCategoryLevel) -> Self {
+        Self { category, level }
+    }
+    /// Sets `category`.
+    #[must_use]
+    pub fn with_category(mut self, category: LogCategory) -> Self {
+        self.category = category;
+        self
+    }
+    /// Sets `level`.
+    #[must_use]
+    pub fn with_level(mut self, level: LogCategoryLevel) -> Self {
+        self.level = level;
+        self
+    }
+}
 /// The descriptor of [`LogInfo`].
 pub(crate) static LOG_INFO_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -8861,6 +9962,50 @@ pub struct PicklistEntry {
     #[serde(rename = "value", default)]
     pub value: String,
 }
+#[cfg(feature = "builders")]
+impl PicklistEntry {
+    /// Returns a `PicklistEntry` with the given fields set, each required `bool` `false` and every other field absent.
+    #[must_use]
+    pub fn new(label: impl Into<String>, value: impl Into<String>) -> Self {
+        Self {
+            active: false,
+            default_value: false,
+            label: label.into(),
+            valid_for: None,
+            value: value.into(),
+        }
+    }
+    /// Sets `active`.
+    #[must_use]
+    pub fn with_active(mut self, active: bool) -> Self {
+        self.active = active;
+        self
+    }
+    /// Sets `defaultValue`.
+    #[must_use]
+    pub fn with_default_value(mut self, default_value: bool) -> Self {
+        self.default_value = default_value;
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Sets `validFor`.
+    #[must_use]
+    pub fn with_valid_for(mut self, valid_for: impl Into<String>) -> Self {
+        self.valid_for = Some(valid_for.into());
+        self
+    }
+    /// Sets `value`.
+    #[must_use]
+    pub fn with_value(mut self, value: impl Into<String>) -> Self {
+        self.value = value.into();
+        self
+    }
+}
 /// The descriptor of [`PicklistEntry`].
 pub(crate) static PICKLIST_ENTRY_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -8943,6 +10088,23 @@ pub struct ReadResult {
     #[serde(rename = "records", default)]
     pub records: Vec<crate::common::Metadata>,
 }
+#[cfg(feature = "builders")]
+impl ReadResult {
+    /// Returns a `ReadResult` with every field absent or empty.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Adds to `records`.
+    #[must_use]
+    pub fn with_records(
+        mut self,
+        records: impl IntoIterator<Item = crate::common::Metadata>,
+    ) -> Self {
+        self.records.extend(records);
+        self
+    }
+}
 /// The descriptor of [`ReadResult`].
 pub(crate) static READ_RESULT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -8977,6 +10139,29 @@ pub struct RetrieveMessage {
     pub file_name: String,
     #[serde(rename = "problem", default)]
     pub problem: String,
+}
+#[cfg(feature = "builders")]
+impl RetrieveMessage {
+    /// Returns a `RetrieveMessage` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(file_name: impl Into<String>, problem: impl Into<String>) -> Self {
+        Self {
+            file_name: file_name.into(),
+            problem: problem.into(),
+        }
+    }
+    /// Sets `fileName`.
+    #[must_use]
+    pub fn with_file_name(mut self, file_name: impl Into<String>) -> Self {
+        self.file_name = file_name.into();
+        self
+    }
+    /// Sets `problem`.
+    #[must_use]
+    pub fn with_problem(mut self, problem: impl Into<String>) -> Self {
+        self.problem = problem.into();
+        self
+    }
 }
 /// The descriptor of [`RetrieveMessage`].
 pub(crate) static RETRIEVE_MESSAGE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -9047,6 +10232,69 @@ pub struct RetrieveRequest {
         skip_serializing_if = "Option::is_none"
     )]
     pub unpackaged: Option<crate::packaging::packages::Package>,
+}
+#[cfg(feature = "builders")]
+impl RetrieveRequest {
+    /// Returns a `RetrieveRequest` with the given fields set, each required `bool` `false` and every other field absent or empty.
+    #[must_use]
+    pub fn new(api_version: crate::Decimal) -> Self {
+        Self {
+            api_version,
+            package_names: Vec::new(),
+            root_types_with_dependencies: Vec::new(),
+            single_package: false,
+            specific_files: Vec::new(),
+            unpackaged: None,
+        }
+    }
+    /// Sets `apiVersion`.
+    #[must_use]
+    pub fn with_api_version(mut self, api_version: crate::Decimal) -> Self {
+        self.api_version = api_version;
+        self
+    }
+    /// Adds to `packageNames`.
+    #[must_use]
+    pub fn with_package_names(
+        mut self,
+        package_names: impl IntoIterator<Item = impl Into<String>>,
+    ) -> Self {
+        self.package_names
+            .extend(package_names.into_iter().map(Into::into));
+        self
+    }
+    /// Adds to `rootTypesWithDependencies`.
+    #[must_use]
+    pub fn with_root_types_with_dependencies(
+        mut self,
+        root_types_with_dependencies: impl IntoIterator<Item = impl Into<String>>,
+    ) -> Self {
+        self.root_types_with_dependencies
+            .extend(root_types_with_dependencies.into_iter().map(Into::into));
+        self
+    }
+    /// Sets `singlePackage`.
+    #[must_use]
+    pub fn with_single_package(mut self, single_package: bool) -> Self {
+        self.single_package = single_package;
+        self
+    }
+    /// Adds to `specificFiles`.
+    #[must_use]
+    pub fn with_specific_files(
+        mut self,
+        specific_files: impl IntoIterator<Item = impl Into<String>>,
+    ) -> Self {
+        self.specific_files
+            .extend(specific_files.into_iter().map(Into::into));
+        self
+    }
+    /// Sets `unpackaged`.
+    #[must_use]
+    pub fn with_unpackaged(mut self, unpackaged: crate::packaging::packages::Package) -> Self {
+        self.unpackaged = Some(unpackaged);
+        self
+    }
 }
 /// The descriptor of [`RetrieveRequest`].
 pub(crate) static RETRIEVE_REQUEST_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -9165,6 +10413,81 @@ pub struct RetrieveResult {
     pub success: bool,
     #[serde(rename = "zipFile", default)]
     pub zip_file: String,
+}
+#[cfg(feature = "builders")]
+impl RetrieveResult {
+    /// Returns a `RetrieveResult` with the given fields set, each required `bool` `false` and every other field absent or empty.
+    #[must_use]
+    pub fn new(id: impl Into<String>, status: RetrieveStatus, zip_file: impl Into<String>) -> Self {
+        Self {
+            done: false,
+            error_message: None,
+            error_status_code: None,
+            file_properties: Vec::new(),
+            id: id.into(),
+            messages: Vec::new(),
+            status,
+            success: false,
+            zip_file: zip_file.into(),
+        }
+    }
+    /// Sets `done`.
+    #[must_use]
+    pub fn with_done(mut self, done: bool) -> Self {
+        self.done = done;
+        self
+    }
+    /// Sets `errorMessage`.
+    #[must_use]
+    pub fn with_error_message(mut self, error_message: impl Into<String>) -> Self {
+        self.error_message = Some(error_message.into());
+        self
+    }
+    /// Sets `errorStatusCode`.
+    #[must_use]
+    pub fn with_error_status_code(mut self, error_status_code: StatusCode) -> Self {
+        self.error_status_code = Some(error_status_code);
+        self
+    }
+    /// Adds to `fileProperties`.
+    #[must_use]
+    pub fn with_file_properties(
+        mut self,
+        file_properties: impl IntoIterator<Item = FileProperties>,
+    ) -> Self {
+        self.file_properties.extend(file_properties);
+        self
+    }
+    /// Sets `id`.
+    #[must_use]
+    pub fn with_id(mut self, id: impl Into<String>) -> Self {
+        self.id = id.into();
+        self
+    }
+    /// Adds to `messages`.
+    #[must_use]
+    pub fn with_messages(mut self, messages: impl IntoIterator<Item = RetrieveMessage>) -> Self {
+        self.messages.extend(messages);
+        self
+    }
+    /// Sets `status`.
+    #[must_use]
+    pub fn with_status(mut self, status: RetrieveStatus) -> Self {
+        self.status = status;
+        self
+    }
+    /// Sets `success`.
+    #[must_use]
+    pub fn with_success(mut self, success: bool) -> Self {
+        self.success = success;
+        self
+    }
+    /// Sets `zipFile`.
+    #[must_use]
+    pub fn with_zip_file(mut self, zip_file: impl Into<String>) -> Self {
+        self.zip_file = zip_file.into();
+        self
+    }
 }
 /// The descriptor of [`RetrieveResult`].
 pub(crate) static RETRIEVE_RESULT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -9400,6 +10723,99 @@ pub struct RunTestFailure {
     #[serde(rename = "type", default)]
     pub r#type: String,
 }
+#[cfg(feature = "builders")]
+impl RunTestFailure {
+    /// Returns a `RunTestFailure` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        id: impl Into<String>,
+        message: impl Into<String>,
+        name: impl Into<String>,
+        package_name: impl Into<String>,
+        time: crate::Decimal,
+        r#type: impl Into<String>,
+    ) -> Self {
+        Self {
+            id: id.into(),
+            message: message.into(),
+            method_name: None,
+            name: name.into(),
+            namespace: None,
+            package_name: package_name.into(),
+            see_all_data: None,
+            stack_trace: None,
+            test_category: None,
+            time,
+            r#type: r#type.into(),
+        }
+    }
+    /// Sets `id`.
+    #[must_use]
+    pub fn with_id(mut self, id: impl Into<String>) -> Self {
+        self.id = id.into();
+        self
+    }
+    /// Sets `message`.
+    #[must_use]
+    pub fn with_message(mut self, message: impl Into<String>) -> Self {
+        self.message = message.into();
+        self
+    }
+    /// Sets `methodName`.
+    #[must_use]
+    pub fn with_method_name(mut self, method_name: impl Into<String>) -> Self {
+        self.method_name = Some(method_name.into());
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+    /// Sets `namespace`.
+    #[must_use]
+    pub fn with_namespace(mut self, namespace: impl Into<String>) -> Self {
+        self.namespace = Some(namespace.into());
+        self
+    }
+    /// Sets `packageName`.
+    #[must_use]
+    pub fn with_package_name(mut self, package_name: impl Into<String>) -> Self {
+        self.package_name = package_name.into();
+        self
+    }
+    /// Sets `seeAllData`.
+    #[must_use]
+    pub fn with_see_all_data(mut self, see_all_data: bool) -> Self {
+        self.see_all_data = Some(see_all_data);
+        self
+    }
+    /// Sets `stackTrace`.
+    #[must_use]
+    pub fn with_stack_trace(mut self, stack_trace: impl Into<String>) -> Self {
+        self.stack_trace = Some(stack_trace.into());
+        self
+    }
+    /// Sets `testCategory`.
+    #[must_use]
+    pub fn with_test_category(mut self, test_category: impl Into<String>) -> Self {
+        self.test_category = Some(test_category.into());
+        self
+    }
+    /// Sets `time`.
+    #[must_use]
+    pub fn with_time(mut self, time: crate::Decimal) -> Self {
+        self.time = time;
+        self
+    }
+    /// Sets `type`.
+    #[must_use]
+    pub fn with_type(mut self, r#type: impl Into<String>) -> Self {
+        self.r#type = r#type.into();
+        self
+    }
+}
 /// The descriptor of [`RunTestFailure`].
 pub(crate) static RUN_TEST_FAILURE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -9573,6 +10989,69 @@ pub struct RunTestSuccess {
     )]
     pub time: crate::Decimal,
 }
+#[cfg(feature = "builders")]
+impl RunTestSuccess {
+    /// Returns a `RunTestSuccess` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        id: impl Into<String>,
+        method_name: impl Into<String>,
+        name: impl Into<String>,
+        time: crate::Decimal,
+    ) -> Self {
+        Self {
+            id: id.into(),
+            method_name: method_name.into(),
+            name: name.into(),
+            namespace: None,
+            see_all_data: None,
+            test_category: None,
+            time,
+        }
+    }
+    /// Sets `id`.
+    #[must_use]
+    pub fn with_id(mut self, id: impl Into<String>) -> Self {
+        self.id = id.into();
+        self
+    }
+    /// Sets `methodName`.
+    #[must_use]
+    pub fn with_method_name(mut self, method_name: impl Into<String>) -> Self {
+        self.method_name = method_name.into();
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+    /// Sets `namespace`.
+    #[must_use]
+    pub fn with_namespace(mut self, namespace: impl Into<String>) -> Self {
+        self.namespace = Some(namespace.into());
+        self
+    }
+    /// Sets `seeAllData`.
+    #[must_use]
+    pub fn with_see_all_data(mut self, see_all_data: bool) -> Self {
+        self.see_all_data = Some(see_all_data);
+        self
+    }
+    /// Sets `testCategory`.
+    #[must_use]
+    pub fn with_test_category(mut self, test_category: impl Into<String>) -> Self {
+        self.test_category = Some(test_category.into());
+        self
+    }
+    /// Sets `time`.
+    #[must_use]
+    pub fn with_time(mut self, time: crate::Decimal) -> Self {
+        self.time = time;
+        self
+    }
+}
 /// The descriptor of [`RunTestSuccess`].
 pub(crate) static RUN_TEST_SUCCESS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -9698,6 +11177,97 @@ pub struct RunTestsResult {
         )
     )]
     pub total_time: crate::Decimal,
+}
+#[cfg(feature = "builders")]
+impl RunTestsResult {
+    /// Returns a `RunTestsResult` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(num_failures: i32, num_tests_run: i32, total_time: crate::Decimal) -> Self {
+        Self {
+            apex_log_id: None,
+            code_coverage: Vec::new(),
+            code_coverage_warnings: Vec::new(),
+            failures: Vec::new(),
+            flow_coverage: Vec::new(),
+            flow_coverage_warnings: Vec::new(),
+            num_failures,
+            num_tests_run,
+            successes: Vec::new(),
+            total_time,
+        }
+    }
+    /// Sets `apexLogId`.
+    #[must_use]
+    pub fn with_apex_log_id(mut self, apex_log_id: impl Into<String>) -> Self {
+        self.apex_log_id = Some(apex_log_id.into());
+        self
+    }
+    /// Adds to `codeCoverage`.
+    #[must_use]
+    pub fn with_code_coverage(
+        mut self,
+        code_coverage: impl IntoIterator<Item = CodeCoverageResult>,
+    ) -> Self {
+        self.code_coverage.extend(code_coverage);
+        self
+    }
+    /// Adds to `codeCoverageWarnings`.
+    #[must_use]
+    pub fn with_code_coverage_warnings(
+        mut self,
+        code_coverage_warnings: impl IntoIterator<Item = CodeCoverageWarning>,
+    ) -> Self {
+        self.code_coverage_warnings.extend(code_coverage_warnings);
+        self
+    }
+    /// Adds to `failures`.
+    #[must_use]
+    pub fn with_failures(mut self, failures: impl IntoIterator<Item = RunTestFailure>) -> Self {
+        self.failures.extend(failures);
+        self
+    }
+    /// Adds to `flowCoverage`.
+    #[must_use]
+    pub fn with_flow_coverage(
+        mut self,
+        flow_coverage: impl IntoIterator<Item = FlowCoverageResult>,
+    ) -> Self {
+        self.flow_coverage.extend(flow_coverage);
+        self
+    }
+    /// Adds to `flowCoverageWarnings`.
+    #[must_use]
+    pub fn with_flow_coverage_warnings(
+        mut self,
+        flow_coverage_warnings: impl IntoIterator<Item = FlowCoverageWarning>,
+    ) -> Self {
+        self.flow_coverage_warnings.extend(flow_coverage_warnings);
+        self
+    }
+    /// Sets `numFailures`.
+    #[must_use]
+    pub fn with_num_failures(mut self, num_failures: i32) -> Self {
+        self.num_failures = num_failures;
+        self
+    }
+    /// Sets `numTestsRun`.
+    #[must_use]
+    pub fn with_num_tests_run(mut self, num_tests_run: i32) -> Self {
+        self.num_tests_run = num_tests_run;
+        self
+    }
+    /// Adds to `successes`.
+    #[must_use]
+    pub fn with_successes(mut self, successes: impl IntoIterator<Item = RunTestSuccess>) -> Self {
+        self.successes.extend(successes);
+        self
+    }
+    /// Sets `totalTime`.
+    #[must_use]
+    pub fn with_total_time(mut self, total_time: crate::Decimal) -> Self {
+        self.total_time = total_time;
+        self
+    }
 }
 /// The descriptor of [`RunTestsResult`].
 pub(crate) static RUN_TESTS_RESULT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -9835,6 +11405,36 @@ pub struct SaveResult {
     pub full_name: String,
     #[serde(rename = "success", default)]
     pub success: bool,
+}
+#[cfg(feature = "builders")]
+impl SaveResult {
+    /// Returns a `SaveResult` with the given fields set, each required `bool` `false` and every other field absent or empty.
+    #[must_use]
+    pub fn new(full_name: impl Into<String>) -> Self {
+        Self {
+            errors: Vec::new(),
+            full_name: full_name.into(),
+            success: false,
+        }
+    }
+    /// Adds to `errors`.
+    #[must_use]
+    pub fn with_errors(mut self, errors: impl IntoIterator<Item = Error>) -> Self {
+        self.errors.extend(errors);
+        self
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = full_name.into();
+        self
+    }
+    /// Sets `success`.
+    #[must_use]
+    pub fn with_success(mut self, success: bool) -> Self {
+        self.success = success;
+        self
+    }
 }
 /// The descriptor of [`SaveResult`].
 pub(crate) static SAVE_RESULT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -12738,6 +14338,43 @@ pub struct UpsertResult {
     #[serde(rename = "success", default)]
     pub success: bool,
 }
+#[cfg(feature = "builders")]
+impl UpsertResult {
+    /// Returns a `UpsertResult` with the given fields set, each required `bool` `false` and every other field absent or empty.
+    #[must_use]
+    pub fn new(full_name: impl Into<String>) -> Self {
+        Self {
+            created: false,
+            errors: Vec::new(),
+            full_name: full_name.into(),
+            success: false,
+        }
+    }
+    /// Sets `created`.
+    #[must_use]
+    pub fn with_created(mut self, created: bool) -> Self {
+        self.created = created;
+        self
+    }
+    /// Adds to `errors`.
+    #[must_use]
+    pub fn with_errors(mut self, errors: impl IntoIterator<Item = Error>) -> Self {
+        self.errors.extend(errors);
+        self
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = full_name.into();
+        self
+    }
+    /// Sets `success`.
+    #[must_use]
+    pub fn with_success(mut self, success: bool) -> Self {
+        self.success = success;
+        self
+    }
+}
 /// The descriptor of [`UpsertResult`].
 pub(crate) static UPSERT_RESULT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -12821,6 +14458,85 @@ pub struct ValueTypeField {
     pub soap_type: String,
     #[serde(rename = "valueRequired", default)]
     pub value_required: bool,
+}
+#[cfg(feature = "builders")]
+impl ValueTypeField {
+    /// Returns a `ValueTypeField` with the given fields set, each required `bool` `false` and every other field absent or empty.
+    #[must_use]
+    pub fn new(min_occurs: i32, name: impl Into<String>, soap_type: impl Into<String>) -> Self {
+        Self {
+            fields: Vec::new(),
+            foreign_key_domain: Vec::new(),
+            is_foreign_key: false,
+            is_name_field: false,
+            min_occurs,
+            name: name.into(),
+            picklist_values: Vec::new(),
+            soap_type: soap_type.into(),
+            value_required: false,
+        }
+    }
+    /// Adds to `fields`.
+    #[must_use]
+    pub fn with_fields(mut self, fields: impl IntoIterator<Item = ValueTypeField>) -> Self {
+        self.fields.extend(fields);
+        self
+    }
+    /// Adds to `foreignKeyDomain`.
+    #[must_use]
+    pub fn with_foreign_key_domain(
+        mut self,
+        foreign_key_domain: impl IntoIterator<Item = impl Into<String>>,
+    ) -> Self {
+        self.foreign_key_domain
+            .extend(foreign_key_domain.into_iter().map(Into::into));
+        self
+    }
+    /// Sets `isForeignKey`.
+    #[must_use]
+    pub fn with_is_foreign_key(mut self, is_foreign_key: bool) -> Self {
+        self.is_foreign_key = is_foreign_key;
+        self
+    }
+    /// Sets `isNameField`.
+    #[must_use]
+    pub fn with_is_name_field(mut self, is_name_field: bool) -> Self {
+        self.is_name_field = is_name_field;
+        self
+    }
+    /// Sets `minOccurs`.
+    #[must_use]
+    pub fn with_min_occurs(mut self, min_occurs: i32) -> Self {
+        self.min_occurs = min_occurs;
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+    /// Adds to `picklistValues`.
+    #[must_use]
+    pub fn with_picklist_values(
+        mut self,
+        picklist_values: impl IntoIterator<Item = PicklistEntry>,
+    ) -> Self {
+        self.picklist_values.extend(picklist_values);
+        self
+    }
+    /// Sets `soapType`.
+    #[must_use]
+    pub fn with_soap_type(mut self, soap_type: impl Into<String>) -> Self {
+        self.soap_type = soap_type.into();
+        self
+    }
+    /// Sets `valueRequired`.
+    #[must_use]
+    pub fn with_value_required(mut self, value_required: bool) -> Self {
+        self.value_required = value_required;
+        self
+    }
 }
 /// The descriptor of [`ValueTypeField`].
 pub(crate) static VALUE_TYPE_FIELD_DESCRIPTOR: crate::descriptor::TypeDescriptor =

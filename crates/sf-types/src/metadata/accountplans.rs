@@ -10,6 +10,40 @@ pub struct AccountPlanObjMeasCalcCond {
     #[serde(rename = "value", default)]
     pub value: String,
 }
+#[cfg(feature = "builders")]
+impl AccountPlanObjMeasCalcCond {
+    /// Returns a `AccountPlanObjMeasCalcCond` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        field_name: impl Into<String>,
+        operation: impl Into<String>,
+        value: impl Into<String>,
+    ) -> Self {
+        Self {
+            field_name: field_name.into(),
+            operation: operation.into(),
+            value: value.into(),
+        }
+    }
+    /// Sets `fieldName`.
+    #[must_use]
+    pub fn with_field_name(mut self, field_name: impl Into<String>) -> Self {
+        self.field_name = field_name.into();
+        self
+    }
+    /// Sets `operation`.
+    #[must_use]
+    pub fn with_operation(mut self, operation: impl Into<String>) -> Self {
+        self.operation = operation.into();
+        self
+    }
+    /// Sets `value`.
+    #[must_use]
+    pub fn with_value(mut self, value: impl Into<String>) -> Self {
+        self.value = value.into();
+        self
+    }
+}
 /// The descriptor of [`AccountPlanObjMeasCalcCond`].
 pub(crate) static ACCOUNT_PLAN_OBJ_MEAS_CALC_COND_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -94,6 +128,87 @@ pub struct AccountPlanObjMeasCalcDef {
     pub target_field: Option<String>,
     #[serde(rename = "targetObject", default)]
     pub target_object: String,
+}
+#[cfg(feature = "builders")]
+impl AccountPlanObjMeasCalcDef {
+    /// Returns a `AccountPlanObjMeasCalcDef` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(
+        developer_name: impl Into<String>,
+        master_label: impl Into<String>,
+        rollup_type: impl Into<String>,
+        status: impl Into<String>,
+        target_object: impl Into<String>,
+    ) -> Self {
+        Self {
+            full_name: None,
+            conditions: Vec::new(),
+            description: None,
+            developer_name: developer_name.into(),
+            master_label: master_label.into(),
+            rollup_type: rollup_type.into(),
+            status: status.into(),
+            target_field: None,
+            target_object: target_object.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Adds to `conditions`.
+    #[must_use]
+    pub fn with_conditions(
+        mut self,
+        conditions: impl IntoIterator<Item = AccountPlanObjMeasCalcCond>,
+    ) -> Self {
+        self.conditions.extend(conditions);
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `developerName`.
+    #[must_use]
+    pub fn with_developer_name(mut self, developer_name: impl Into<String>) -> Self {
+        self.developer_name = developer_name.into();
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `rollupType`.
+    #[must_use]
+    pub fn with_rollup_type(mut self, rollup_type: impl Into<String>) -> Self {
+        self.rollup_type = rollup_type.into();
+        self
+    }
+    /// Sets `status`.
+    #[must_use]
+    pub fn with_status(mut self, status: impl Into<String>) -> Self {
+        self.status = status.into();
+        self
+    }
+    /// Sets `targetField`.
+    #[must_use]
+    pub fn with_target_field(mut self, target_field: impl Into<String>) -> Self {
+        self.target_field = Some(target_field.into());
+        self
+    }
+    /// Sets `targetObject`.
+    #[must_use]
+    pub fn with_target_object(mut self, target_object: impl Into<String>) -> Self {
+        self.target_object = target_object.into();
+        self
+    }
 }
 /// The descriptor of [`AccountPlanObjMeasCalcDef`].
 pub(crate) static ACCOUNT_PLAN_OBJ_MEAS_CALC_DEF_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -236,6 +351,26 @@ pub struct AccountPlanSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_account_plan: Option<bool>,
+}
+#[cfg(feature = "builders")]
+impl AccountPlanSettings {
+    /// Returns a `AccountPlanSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enableAccountPlan`.
+    #[must_use]
+    pub fn with_enable_account_plan(mut self, enable_account_plan: bool) -> Self {
+        self.enable_account_plan = Some(enable_account_plan);
+        self
+    }
 }
 /// The descriptor of [`AccountPlanSettings`].
 pub(crate) static ACCOUNT_PLAN_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =

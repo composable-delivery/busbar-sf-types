@@ -52,6 +52,107 @@ pub struct BenefitAction {
     #[serde(rename = "type", default)]
     pub r#type: String,
 }
+#[cfg(feature = "builders")]
+impl BenefitAction {
+    /// Returns a `BenefitAction` with the given fields set, each required `bool` `false` and every other field absent.
+    #[must_use]
+    pub fn new(
+        master_label: impl Into<String>,
+        process_type: impl Into<String>,
+        r#type: impl Into<String>,
+    ) -> Self {
+        Self {
+            full_name: None,
+            benefit_action_parameters: None,
+            description: None,
+            flow_definition: None,
+            is_active: false,
+            is_benefit_expiration_allowed: None,
+            is_benefit_update_allowed: None,
+            master_label: master_label.into(),
+            member_benefit_variable_name: None,
+            process_type: process_type.into(),
+            r#type: r#type.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Adds to `benefitActionParameters`.
+    #[must_use]
+    pub fn with_benefit_action_parameters(
+        mut self,
+        benefit_action_parameters: impl IntoIterator<Item = BenefitActionParameter>,
+    ) -> Self {
+        self.benefit_action_parameters
+            .get_or_insert_with(Vec::new)
+            .extend(benefit_action_parameters);
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `flowDefinition`.
+    #[must_use]
+    pub fn with_flow_definition(mut self, flow_definition: impl Into<String>) -> Self {
+        self.flow_definition = Some(flow_definition.into());
+        self
+    }
+    /// Sets `isActive`.
+    #[must_use]
+    pub fn with_is_active(mut self, is_active: bool) -> Self {
+        self.is_active = is_active;
+        self
+    }
+    /// Sets `isBenefitExpirationAllowed`.
+    #[must_use]
+    pub fn with_is_benefit_expiration_allowed(
+        mut self,
+        is_benefit_expiration_allowed: bool,
+    ) -> Self {
+        self.is_benefit_expiration_allowed = Some(is_benefit_expiration_allowed);
+        self
+    }
+    /// Sets `isBenefitUpdateAllowed`.
+    #[must_use]
+    pub fn with_is_benefit_update_allowed(mut self, is_benefit_update_allowed: bool) -> Self {
+        self.is_benefit_update_allowed = Some(is_benefit_update_allowed);
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `memberBenefitVariableName`.
+    #[must_use]
+    pub fn with_member_benefit_variable_name(
+        mut self,
+        member_benefit_variable_name: impl Into<String>,
+    ) -> Self {
+        self.member_benefit_variable_name = Some(member_benefit_variable_name.into());
+        self
+    }
+    /// Sets `processType`.
+    #[must_use]
+    pub fn with_process_type(mut self, process_type: impl Into<String>) -> Self {
+        self.process_type = process_type.into();
+        self
+    }
+    /// Sets `type`.
+    #[must_use]
+    pub fn with_type(mut self, r#type: impl Into<String>) -> Self {
+        self.r#type = r#type.into();
+        self
+    }
+}
 /// The descriptor of [`BenefitAction`].
 pub(crate) static BENEFIT_ACTION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -312,6 +413,62 @@ pub struct BenefitActionParameter {
     )]
     pub picklist_name: Option<String>,
 }
+#[cfg(feature = "builders")]
+impl BenefitActionParameter {
+    /// Returns a `BenefitActionParameter` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(data_type: BenefitActionDataType, master_label: impl Into<String>) -> Self {
+        Self {
+            data_type,
+            master_label: master_label.into(),
+            name: None,
+            object_name: None,
+            parameter_values: None,
+            picklist_name: None,
+        }
+    }
+    /// Sets `dataType`.
+    #[must_use]
+    pub fn with_data_type(mut self, data_type: BenefitActionDataType) -> Self {
+        self.data_type = data_type;
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = Some(name.into());
+        self
+    }
+    /// Sets `objectName`.
+    #[must_use]
+    pub fn with_object_name(mut self, object_name: impl Into<String>) -> Self {
+        self.object_name = Some(object_name.into());
+        self
+    }
+    /// Adds to `parameterValues`.
+    #[must_use]
+    pub fn with_parameter_values(
+        mut self,
+        parameter_values: impl IntoIterator<Item = BenefitActionParameterValue>,
+    ) -> Self {
+        self.parameter_values
+            .get_or_insert_with(Vec::new)
+            .extend(parameter_values);
+        self
+    }
+    /// Sets `picklistName`.
+    #[must_use]
+    pub fn with_picklist_name(mut self, picklist_name: impl Into<String>) -> Self {
+        self.picklist_name = Some(picklist_name.into());
+        self
+    }
+}
 /// The descriptor of [`BenefitActionParameter`].
 pub(crate) static BENEFIT_ACTION_PARAMETER_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -402,6 +559,22 @@ impl crate::descriptor::Described for BenefitActionParameter {
 pub struct BenefitActionParameterValue {
     #[serde(rename = "parameterValue", default)]
     pub parameter_value: String,
+}
+#[cfg(feature = "builders")]
+impl BenefitActionParameterValue {
+    /// Returns a `BenefitActionParameterValue` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(parameter_value: impl Into<String>) -> Self {
+        Self {
+            parameter_value: parameter_value.into(),
+        }
+    }
+    /// Sets `parameterValue`.
+    #[must_use]
+    pub fn with_parameter_value(mut self, parameter_value: impl Into<String>) -> Self {
+        self.parameter_value = parameter_value.into();
+        self
+    }
 }
 /// The descriptor of [`BenefitActionParameterValue`].
 pub(crate) static BENEFIT_ACTION_PARAMETER_VALUE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1040,6 +1213,35 @@ pub struct ExplainabilityMessageTemplateTokenMapping {
     #[serde(rename = "resourceReference", default)]
     pub resource_reference: String,
 }
+#[cfg(feature = "builders")]
+impl ExplainabilityMessageTemplateTokenMapping {
+    /// Returns a `ExplainabilityMessageTemplateTokenMapping` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        expression_set_message_token: impl Into<String>,
+        resource_reference: impl Into<String>,
+    ) -> Self {
+        Self {
+            expression_set_message_token: expression_set_message_token.into(),
+            resource_reference: resource_reference.into(),
+        }
+    }
+    /// Sets `expressionSetMessageToken`.
+    #[must_use]
+    pub fn with_expression_set_message_token(
+        mut self,
+        expression_set_message_token: impl Into<String>,
+    ) -> Self {
+        self.expression_set_message_token = expression_set_message_token.into();
+        self
+    }
+    /// Sets `resourceReference`.
+    #[must_use]
+    pub fn with_resource_reference(mut self, resource_reference: impl Into<String>) -> Self {
+        self.resource_reference = resource_reference.into();
+        self
+    }
+}
 /// The descriptor of [`ExplainabilityMessageTemplateTokenMapping`].
 pub(crate) static EXPLAINABILITY_MESSAGE_TEMPLATE_TOKEN_MAPPING_DESCRIPTOR:
     crate::descriptor::TypeDescriptor = crate::descriptor::TypeDescriptor {
@@ -1102,6 +1304,53 @@ pub struct ExpressionSetAdvancedCondition {
         skip_serializing_if = "Option::is_none"
     )]
     pub success_message: Option<String>,
+}
+#[cfg(feature = "builders")]
+impl ExpressionSetAdvancedCondition {
+    /// Returns a `ExpressionSetAdvancedCondition` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(condition_logic: impl Into<String>) -> Self {
+        Self {
+            condition_logic: condition_logic.into(),
+            criteria: None,
+            error_message: None,
+            result_parameter: None,
+            success_message: None,
+        }
+    }
+    /// Sets `conditionLogic`.
+    #[must_use]
+    pub fn with_condition_logic(mut self, condition_logic: impl Into<String>) -> Self {
+        self.condition_logic = condition_logic.into();
+        self
+    }
+    /// Adds to `criteria`.
+    #[must_use]
+    pub fn with_criteria(
+        mut self,
+        criteria: impl IntoIterator<Item = ExpressionSetConditionCriteria>,
+    ) -> Self {
+        self.criteria.get_or_insert_with(Vec::new).extend(criteria);
+        self
+    }
+    /// Sets `errorMessage`.
+    #[must_use]
+    pub fn with_error_message(mut self, error_message: impl Into<String>) -> Self {
+        self.error_message = Some(error_message.into());
+        self
+    }
+    /// Sets `resultParameter`.
+    #[must_use]
+    pub fn with_result_parameter(mut self, result_parameter: impl Into<String>) -> Self {
+        self.result_parameter = Some(result_parameter.into());
+        self
+    }
+    /// Sets `successMessage`.
+    #[must_use]
+    pub fn with_success_message(mut self, success_message: impl Into<String>) -> Self {
+        self.success_message = Some(success_message.into());
+        self
+    }
 }
 /// The descriptor of [`ExpressionSetAdvancedCondition`].
 pub(crate) static EXPRESSION_SET_ADVANCED_CONDITION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1187,6 +1436,43 @@ pub struct ExpressionSetAggregation {
     #[serde(rename = "expression", default)]
     pub expression: String,
 }
+#[cfg(feature = "builders")]
+impl ExpressionSetAggregation {
+    /// Returns a `ExpressionSetAggregation` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        aggergated_parameter: impl Into<String>,
+        aggregate_function: ExpsSetAggregationFunction,
+        expression: impl Into<String>,
+    ) -> Self {
+        Self {
+            aggergated_parameter: aggergated_parameter.into(),
+            aggregate_function,
+            expression: expression.into(),
+        }
+    }
+    /// Sets `aggergatedParameter`.
+    #[must_use]
+    pub fn with_aggergated_parameter(mut self, aggergated_parameter: impl Into<String>) -> Self {
+        self.aggergated_parameter = aggergated_parameter.into();
+        self
+    }
+    /// Sets `aggregateFunction`.
+    #[must_use]
+    pub fn with_aggregate_function(
+        mut self,
+        aggregate_function: ExpsSetAggregationFunction,
+    ) -> Self {
+        self.aggregate_function = aggregate_function;
+        self
+    }
+    /// Sets `expression`.
+    #[must_use]
+    pub fn with_expression(mut self, expression: impl Into<String>) -> Self {
+        self.expression = expression.into();
+        self
+    }
+}
 /// The descriptor of [`ExpressionSetAggregation`].
 pub(crate) static EXPRESSION_SET_AGGREGATION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -1247,6 +1533,29 @@ pub struct ExpressionSetAssignment {
     #[serde(rename = "expression", default)]
     pub expression: String,
 }
+#[cfg(feature = "builders")]
+impl ExpressionSetAssignment {
+    /// Returns a `ExpressionSetAssignment` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(assigned_parameter: impl Into<String>, expression: impl Into<String>) -> Self {
+        Self {
+            assigned_parameter: assigned_parameter.into(),
+            expression: expression.into(),
+        }
+    }
+    /// Sets `assignedParameter`.
+    #[must_use]
+    pub fn with_assigned_parameter(mut self, assigned_parameter: impl Into<String>) -> Self {
+        self.assigned_parameter = assigned_parameter.into();
+        self
+    }
+    /// Sets `expression`.
+    #[must_use]
+    pub fn with_expression(mut self, expression: impl Into<String>) -> Self {
+        self.expression = expression.into();
+        self
+    }
+}
 /// The descriptor of [`ExpressionSetAssignment`].
 pub(crate) static EXPRESSION_SET_ASSIGNMENT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -1306,6 +1615,54 @@ pub struct ExpressionSetConditionCriteria {
         skip_serializing_if = "Option::is_none"
     )]
     pub value_type: Option<ExpsSetValueType>,
+}
+#[cfg(feature = "builders")]
+impl ExpressionSetConditionCriteria {
+    /// Returns a `ExpressionSetConditionCriteria` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        operator: ExpsSetConditionOperator,
+        sequence_number: i32,
+        source_field_name: impl Into<String>,
+    ) -> Self {
+        Self {
+            operator,
+            sequence_number,
+            source_field_name: source_field_name.into(),
+            value: None,
+            value_type: None,
+        }
+    }
+    /// Sets `operator`.
+    #[must_use]
+    pub fn with_operator(mut self, operator: ExpsSetConditionOperator) -> Self {
+        self.operator = operator;
+        self
+    }
+    /// Sets `sequenceNumber`.
+    #[must_use]
+    pub fn with_sequence_number(mut self, sequence_number: i32) -> Self {
+        self.sequence_number = sequence_number;
+        self
+    }
+    /// Sets `sourceFieldName`.
+    #[must_use]
+    pub fn with_source_field_name(mut self, source_field_name: impl Into<String>) -> Self {
+        self.source_field_name = source_field_name.into();
+        self
+    }
+    /// Sets `value`.
+    #[must_use]
+    pub fn with_value(mut self, value: impl Into<String>) -> Self {
+        self.value = Some(value.into());
+        self
+    }
+    /// Sets `valueType`.
+    #[must_use]
+    pub fn with_value_type(mut self, value_type: ExpsSetValueType) -> Self {
+        self.value_type = Some(value_type);
+        self
+    }
 }
 /// The descriptor of [`ExpressionSetConditionCriteria`].
 pub(crate) static EXPRESSION_SET_CONDITION_CRITERIA_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1403,6 +1760,43 @@ pub struct ExpressionSetConditionExpression {
     )]
     pub success_message: Option<String>,
 }
+#[cfg(feature = "builders")]
+impl ExpressionSetConditionExpression {
+    /// Returns a `ExpressionSetConditionExpression` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(expression: impl Into<String>) -> Self {
+        Self {
+            error_message: None,
+            expression: expression.into(),
+            result_parameter: None,
+            success_message: None,
+        }
+    }
+    /// Sets `errorMessage`.
+    #[must_use]
+    pub fn with_error_message(mut self, error_message: impl Into<String>) -> Self {
+        self.error_message = Some(error_message.into());
+        self
+    }
+    /// Sets `expression`.
+    #[must_use]
+    pub fn with_expression(mut self, expression: impl Into<String>) -> Self {
+        self.expression = expression.into();
+        self
+    }
+    /// Sets `resultParameter`.
+    #[must_use]
+    pub fn with_result_parameter(mut self, result_parameter: impl Into<String>) -> Self {
+        self.result_parameter = Some(result_parameter.into());
+        self
+    }
+    /// Sets `successMessage`.
+    #[must_use]
+    pub fn with_success_message(mut self, success_message: impl Into<String>) -> Self {
+        self.success_message = Some(success_message.into());
+        self
+    }
+}
 /// The descriptor of [`ExpressionSetConditionExpression`].
 pub(crate) static EXPRESSION_SET_CONDITION_EXPRESSION_DESCRIPTOR:
     crate::descriptor::TypeDescriptor = crate::descriptor::TypeDescriptor {
@@ -1468,6 +1862,25 @@ pub struct ExpressionSetCustomElement {
     )]
     pub parameters: Option<Vec<ExpressionSetElementParameter>>,
 }
+#[cfg(feature = "builders")]
+impl ExpressionSetCustomElement {
+    /// Returns a `ExpressionSetCustomElement` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Adds to `parameters`.
+    #[must_use]
+    pub fn with_parameters(
+        mut self,
+        parameters: impl IntoIterator<Item = ExpressionSetElementParameter>,
+    ) -> Self {
+        self.parameters
+            .get_or_insert_with(Vec::new)
+            .extend(parameters);
+        self
+    }
+}
 /// The descriptor of [`ExpressionSetCustomElement`].
 pub(crate) static EXPRESSION_SET_CUSTOM_ELEMENT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -1505,6 +1918,39 @@ pub struct ExpressionSetDecisionTable {
     pub mappings: Option<Vec<ExpressionSetElementParameter>>,
     #[serde(rename = "type", default)]
     pub r#type: String,
+}
+#[cfg(feature = "builders")]
+impl ExpressionSetDecisionTable {
+    /// Returns a `ExpressionSetDecisionTable` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(decision_table_name: impl Into<String>, r#type: impl Into<String>) -> Self {
+        Self {
+            decision_table_name: decision_table_name.into(),
+            mappings: None,
+            r#type: r#type.into(),
+        }
+    }
+    /// Sets `decisionTableName`.
+    #[must_use]
+    pub fn with_decision_table_name(mut self, decision_table_name: impl Into<String>) -> Self {
+        self.decision_table_name = decision_table_name.into();
+        self
+    }
+    /// Adds to `mappings`.
+    #[must_use]
+    pub fn with_mappings(
+        mut self,
+        mappings: impl IntoIterator<Item = ExpressionSetElementParameter>,
+    ) -> Self {
+        self.mappings.get_or_insert_with(Vec::new).extend(mappings);
+        self
+    }
+    /// Sets `type`.
+    #[must_use]
+    pub fn with_type(mut self, r#type: impl Into<String>) -> Self {
+        self.r#type = r#type.into();
+        self
+    }
 }
 /// The descriptor of [`ExpressionSetDecisionTable`].
 pub(crate) static EXPRESSION_SET_DECISION_TABLE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1631,6 +2077,143 @@ pub struct ExpressionSetDefinitionVersion {
     pub variables: Option<Vec<ExpressionSetVariable>>,
     #[serde(rename = "versionNumber", default)]
     pub version_number: i32,
+}
+#[cfg(feature = "builders")]
+impl ExpressionSetDefinitionVersion {
+    /// Returns a `ExpressionSetDefinitionVersion` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        label: impl Into<String>,
+        start_date: impl Into<String>,
+        status: ExpsSetStatus,
+        version_number: i32,
+    ) -> Self {
+        Self {
+            full_name: None,
+            decimal_scale: None,
+            description: None,
+            end_date: None,
+            expression_set_definition: None,
+            interface_source_type: None,
+            label: label.into(),
+            process_type: None,
+            rank: None,
+            should_show_expl_externally: None,
+            start_date: start_date.into(),
+            status,
+            steps: None,
+            ui_tier: None,
+            variables: None,
+            version_number,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `decimalScale`.
+    #[must_use]
+    pub fn with_decimal_scale(mut self, decimal_scale: i32) -> Self {
+        self.decimal_scale = Some(decimal_scale);
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `endDate`.
+    #[must_use]
+    pub fn with_end_date(mut self, end_date: impl Into<String>) -> Self {
+        self.end_date = Some(end_date.into());
+        self
+    }
+    /// Sets `expressionSetDefinition`.
+    #[must_use]
+    pub fn with_expression_set_definition(
+        mut self,
+        expression_set_definition: impl Into<String>,
+    ) -> Self {
+        self.expression_set_definition = Some(expression_set_definition.into());
+        self
+    }
+    /// Sets `interfaceSourceType`.
+    #[must_use]
+    pub fn with_interface_source_type(
+        mut self,
+        interface_source_type: crate::common::ExpsSetInterfaceSourceType,
+    ) -> Self {
+        self.interface_source_type = Some(interface_source_type);
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Sets `processType`.
+    #[must_use]
+    pub fn with_process_type(mut self, process_type: crate::common::ExpsSetProcessType) -> Self {
+        self.process_type = Some(process_type);
+        self
+    }
+    /// Sets `rank`.
+    #[must_use]
+    pub fn with_rank(mut self, rank: i32) -> Self {
+        self.rank = Some(rank);
+        self
+    }
+    /// Sets `shouldShowExplExternally`.
+    #[must_use]
+    pub fn with_should_show_expl_externally(mut self, should_show_expl_externally: bool) -> Self {
+        self.should_show_expl_externally = Some(should_show_expl_externally);
+        self
+    }
+    /// Sets `startDate`.
+    #[must_use]
+    pub fn with_start_date(mut self, start_date: impl Into<String>) -> Self {
+        self.start_date = start_date.into();
+        self
+    }
+    /// Sets `status`.
+    #[must_use]
+    pub fn with_status(mut self, status: ExpsSetStatus) -> Self {
+        self.status = status;
+        self
+    }
+    /// Adds to `steps`.
+    #[must_use]
+    pub fn with_steps(mut self, steps: impl IntoIterator<Item = ExpressionSetStep>) -> Self {
+        self.steps.get_or_insert_with(Vec::new).extend(steps);
+        self
+    }
+    /// Sets `uiTier`.
+    #[must_use]
+    pub fn with_ui_tier(mut self, ui_tier: bool) -> Self {
+        self.ui_tier = Some(ui_tier);
+        self
+    }
+    /// Adds to `variables`.
+    #[must_use]
+    pub fn with_variables(
+        mut self,
+        variables: impl IntoIterator<Item = ExpressionSetVariable>,
+    ) -> Self {
+        self.variables
+            .get_or_insert_with(Vec::new)
+            .extend(variables);
+        self
+    }
+    /// Sets `versionNumber`.
+    #[must_use]
+    pub fn with_version_number(mut self, version_number: i32) -> Self {
+        self.version_number = version_number;
+        self
+    }
 }
 /// The descriptor of [`ExpressionSetDefinitionVersion`].
 pub(crate) static EXPRESSION_SET_DEFINITION_VERSION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1849,6 +2432,57 @@ pub struct ExpressionSetElementParameter {
     pub r#type: Option<ExpsSetValueType>,
     #[serde(rename = "value", default)]
     pub value: String,
+}
+#[cfg(feature = "builders")]
+impl ExpressionSetElementParameter {
+    /// Returns a `ExpressionSetElementParameter` with the given fields set, each required `bool` `false` and every other field absent.
+    #[must_use]
+    pub fn new(name: impl Into<String>, value: impl Into<String>) -> Self {
+        Self {
+            data_type: None,
+            input: false,
+            name: name.into(),
+            output: false,
+            r#type: None,
+            value: value.into(),
+        }
+    }
+    /// Sets `dataType`.
+    #[must_use]
+    pub fn with_data_type(mut self, data_type: impl Into<String>) -> Self {
+        self.data_type = Some(data_type.into());
+        self
+    }
+    /// Sets `input`.
+    #[must_use]
+    pub fn with_input(mut self, input: bool) -> Self {
+        self.input = input;
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+    /// Sets `output`.
+    #[must_use]
+    pub fn with_output(mut self, output: bool) -> Self {
+        self.output = output;
+        self
+    }
+    /// Sets `type`.
+    #[must_use]
+    pub fn with_type(mut self, r#type: ExpsSetValueType) -> Self {
+        self.r#type = Some(r#type);
+        self
+    }
+    /// Sets `value`.
+    #[must_use]
+    pub fn with_value(mut self, value: impl Into<String>) -> Self {
+        self.value = value.into();
+        self
+    }
 }
 /// The descriptor of [`ExpressionSetElementParameter`].
 pub(crate) static EXPRESSION_SET_ELEMENT_PARAMETER_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -2078,6 +2712,237 @@ pub struct ExpressionSetStep {
         skip_serializing_if = "Option::is_none"
     )]
     pub sub_expression: Option<ExpressionSetSubExpression>,
+}
+#[cfg(feature = "builders")]
+impl ExpressionSetStep {
+    /// Returns a `ExpressionSetStep` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        label: impl Into<String>,
+        name: impl Into<String>,
+        sequence_number: i32,
+        step_type: ExpsSetStepType,
+    ) -> Self {
+        Self {
+            action_type: None,
+            advanced_condition: None,
+            aggregation: None,
+            assignment: None,
+            condition_expression: None,
+            custom_element: None,
+            decision_table: None,
+            description: None,
+            failed_explainer_template: None,
+            failed_message_token_mappings: None,
+            has_nested_explainability: None,
+            label: label.into(),
+            name: name.into(),
+            no_result_explainer_template: None,
+            no_result_message_token_mappings: None,
+            parent_step: None,
+            passed_explainer_template: None,
+            passed_message_token_mappings: None,
+            result_included: None,
+            sequence_number,
+            should_expos_exec_path_msg_only: None,
+            should_expose_condition_details: None,
+            should_show_expl_externally: None,
+            step_type,
+            sub_expression: None,
+        }
+    }
+    /// Sets `actionType`.
+    #[must_use]
+    pub fn with_action_type(mut self, action_type: BusinessKnowledgeModel) -> Self {
+        self.action_type = Some(action_type);
+        self
+    }
+    /// Sets `advancedCondition`.
+    #[must_use]
+    pub fn with_advanced_condition(
+        mut self,
+        advanced_condition: ExpressionSetAdvancedCondition,
+    ) -> Self {
+        self.advanced_condition = Some(advanced_condition);
+        self
+    }
+    /// Sets `aggregation`.
+    #[must_use]
+    pub fn with_aggregation(mut self, aggregation: ExpressionSetAggregation) -> Self {
+        self.aggregation = Some(aggregation);
+        self
+    }
+    /// Sets `assignment`.
+    #[must_use]
+    pub fn with_assignment(mut self, assignment: ExpressionSetAssignment) -> Self {
+        self.assignment = Some(assignment);
+        self
+    }
+    /// Sets `conditionExpression`.
+    #[must_use]
+    pub fn with_condition_expression(
+        mut self,
+        condition_expression: ExpressionSetConditionExpression,
+    ) -> Self {
+        self.condition_expression = Some(condition_expression);
+        self
+    }
+    /// Sets `customElement`.
+    #[must_use]
+    pub fn with_custom_element(mut self, custom_element: ExpressionSetCustomElement) -> Self {
+        self.custom_element = Some(custom_element);
+        self
+    }
+    /// Sets `decisionTable`.
+    #[must_use]
+    pub fn with_decision_table(mut self, decision_table: ExpressionSetDecisionTable) -> Self {
+        self.decision_table = Some(decision_table);
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `failedExplainerTemplate`.
+    #[must_use]
+    pub fn with_failed_explainer_template(
+        mut self,
+        failed_explainer_template: impl Into<String>,
+    ) -> Self {
+        self.failed_explainer_template = Some(failed_explainer_template.into());
+        self
+    }
+    /// Adds to `failedMessageTokenMappings`.
+    #[must_use]
+    pub fn with_failed_message_token_mappings(
+        mut self,
+        failed_message_token_mappings: impl IntoIterator<
+            Item = ExplainabilityMessageTemplateTokenMapping,
+        >,
+    ) -> Self {
+        self.failed_message_token_mappings
+            .get_or_insert_with(Vec::new)
+            .extend(failed_message_token_mappings);
+        self
+    }
+    /// Sets `hasNestedExplainability`.
+    #[must_use]
+    pub fn with_has_nested_explainability(mut self, has_nested_explainability: bool) -> Self {
+        self.has_nested_explainability = Some(has_nested_explainability);
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+    /// Sets `noResultExplainerTemplate`.
+    #[must_use]
+    pub fn with_no_result_explainer_template(
+        mut self,
+        no_result_explainer_template: impl Into<String>,
+    ) -> Self {
+        self.no_result_explainer_template = Some(no_result_explainer_template.into());
+        self
+    }
+    /// Adds to `noResultMessageTokenMappings`.
+    #[must_use]
+    pub fn with_no_result_message_token_mappings(
+        mut self,
+        no_result_message_token_mappings: impl IntoIterator<
+            Item = ExplainabilityMessageTemplateTokenMapping,
+        >,
+    ) -> Self {
+        self.no_result_message_token_mappings
+            .get_or_insert_with(Vec::new)
+            .extend(no_result_message_token_mappings);
+        self
+    }
+    /// Sets `parentStep`.
+    #[must_use]
+    pub fn with_parent_step(mut self, parent_step: impl Into<String>) -> Self {
+        self.parent_step = Some(parent_step.into());
+        self
+    }
+    /// Sets `passedExplainerTemplate`.
+    #[must_use]
+    pub fn with_passed_explainer_template(
+        mut self,
+        passed_explainer_template: impl Into<String>,
+    ) -> Self {
+        self.passed_explainer_template = Some(passed_explainer_template.into());
+        self
+    }
+    /// Adds to `passedMessageTokenMappings`.
+    #[must_use]
+    pub fn with_passed_message_token_mappings(
+        mut self,
+        passed_message_token_mappings: impl IntoIterator<
+            Item = ExplainabilityMessageTemplateTokenMapping,
+        >,
+    ) -> Self {
+        self.passed_message_token_mappings
+            .get_or_insert_with(Vec::new)
+            .extend(passed_message_token_mappings);
+        self
+    }
+    /// Sets `resultIncluded`.
+    #[must_use]
+    pub fn with_result_included(mut self, result_included: bool) -> Self {
+        self.result_included = Some(result_included);
+        self
+    }
+    /// Sets `sequenceNumber`.
+    #[must_use]
+    pub fn with_sequence_number(mut self, sequence_number: i32) -> Self {
+        self.sequence_number = sequence_number;
+        self
+    }
+    /// Sets `shouldExposExecPathMsgOnly`.
+    #[must_use]
+    pub fn with_should_expos_exec_path_msg_only(
+        mut self,
+        should_expos_exec_path_msg_only: bool,
+    ) -> Self {
+        self.should_expos_exec_path_msg_only = Some(should_expos_exec_path_msg_only);
+        self
+    }
+    /// Sets `shouldExposeConditionDetails`.
+    #[must_use]
+    pub fn with_should_expose_condition_details(
+        mut self,
+        should_expose_condition_details: bool,
+    ) -> Self {
+        self.should_expose_condition_details = Some(should_expose_condition_details);
+        self
+    }
+    /// Sets `shouldShowExplExternally`.
+    #[must_use]
+    pub fn with_should_show_expl_externally(mut self, should_show_expl_externally: bool) -> Self {
+        self.should_show_expl_externally = Some(should_show_expl_externally);
+        self
+    }
+    /// Sets `stepType`.
+    #[must_use]
+    pub fn with_step_type(mut self, step_type: ExpsSetStepType) -> Self {
+        self.step_type = step_type;
+        self
+    }
+    /// Sets `subExpression`.
+    #[must_use]
+    pub fn with_sub_expression(mut self, sub_expression: ExpressionSetSubExpression) -> Self {
+        self.sub_expression = Some(sub_expression);
+        self
+    }
 }
 /// The descriptor of [`ExpressionSetStep`].
 pub(crate) static EXPRESSION_SET_STEP_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -2378,6 +3243,32 @@ pub struct ExpressionSetSubExpression {
     #[serde(rename = "mappings", default, skip_serializing_if = "Option::is_none")]
     pub mappings: Option<Vec<ExpressionSetElementParameter>>,
 }
+#[cfg(feature = "builders")]
+impl ExpressionSetSubExpression {
+    /// Returns a `ExpressionSetSubExpression` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(expression_set: impl Into<String>) -> Self {
+        Self {
+            expression_set: expression_set.into(),
+            mappings: None,
+        }
+    }
+    /// Sets `expressionSet`.
+    #[must_use]
+    pub fn with_expression_set(mut self, expression_set: impl Into<String>) -> Self {
+        self.expression_set = expression_set.into();
+        self
+    }
+    /// Adds to `mappings`.
+    #[must_use]
+    pub fn with_mappings(
+        mut self,
+        mappings: impl IntoIterator<Item = ExpressionSetElementParameter>,
+    ) -> Self {
+        self.mappings.get_or_insert_with(Vec::new).extend(mappings);
+        self
+    }
+}
 /// The descriptor of [`ExpressionSetSubExpression`].
 pub(crate) static EXPRESSION_SET_SUB_EXPRESSION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -2503,6 +3394,137 @@ pub struct ExpressionSetVariable {
     pub r#type: ExpsSetVariableType,
     #[serde(rename = "value", default, skip_serializing_if = "Option::is_none")]
     pub value: Option<String>,
+}
+#[cfg(feature = "builders")]
+impl ExpressionSetVariable {
+    /// Returns a `ExpressionSetVariable` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        data_type: crate::common::ExpsSetDataType,
+        name: impl Into<String>,
+        r#type: ExpsSetVariableType,
+    ) -> Self {
+        Self {
+            collection: None,
+            data_type,
+            decimal_places: None,
+            description: None,
+            fields: None,
+            input: None,
+            lookup_name: None,
+            lookup_type: None,
+            name: name.into(),
+            object_name: None,
+            output: None,
+            parent_context_node: None,
+            parent_local_node_name: None,
+            result_step: None,
+            r#type,
+            value: None,
+        }
+    }
+    /// Sets `collection`.
+    #[must_use]
+    pub fn with_collection(mut self, collection: bool) -> Self {
+        self.collection = Some(collection);
+        self
+    }
+    /// Sets `dataType`.
+    #[must_use]
+    pub fn with_data_type(mut self, data_type: crate::common::ExpsSetDataType) -> Self {
+        self.data_type = data_type;
+        self
+    }
+    /// Sets `decimalPlaces`.
+    #[must_use]
+    pub fn with_decimal_places(mut self, decimal_places: i32) -> Self {
+        self.decimal_places = Some(decimal_places);
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Adds to `fields`.
+    #[must_use]
+    pub fn with_fields(
+        mut self,
+        fields: impl IntoIterator<Item = ExpressionSetVariableField>,
+    ) -> Self {
+        self.fields.get_or_insert_with(Vec::new).extend(fields);
+        self
+    }
+    /// Sets `input`.
+    #[must_use]
+    pub fn with_input(mut self, input: bool) -> Self {
+        self.input = Some(input);
+        self
+    }
+    /// Sets `lookupName`.
+    #[must_use]
+    pub fn with_lookup_name(mut self, lookup_name: impl Into<String>) -> Self {
+        self.lookup_name = Some(lookup_name.into());
+        self
+    }
+    /// Sets `lookupType`.
+    #[must_use]
+    pub fn with_lookup_type(mut self, lookup_type: ExpsSetVariableLookupType) -> Self {
+        self.lookup_type = Some(lookup_type);
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+    /// Sets `objectName`.
+    #[must_use]
+    pub fn with_object_name(mut self, object_name: impl Into<String>) -> Self {
+        self.object_name = Some(object_name.into());
+        self
+    }
+    /// Sets `output`.
+    #[must_use]
+    pub fn with_output(mut self, output: bool) -> Self {
+        self.output = Some(output);
+        self
+    }
+    /// Sets `parentContextNode`.
+    #[must_use]
+    pub fn with_parent_context_node(mut self, parent_context_node: impl Into<String>) -> Self {
+        self.parent_context_node = Some(parent_context_node.into());
+        self
+    }
+    /// Sets `parentLocalNodeName`.
+    #[must_use]
+    pub fn with_parent_local_node_name(
+        mut self,
+        parent_local_node_name: impl Into<String>,
+    ) -> Self {
+        self.parent_local_node_name = Some(parent_local_node_name.into());
+        self
+    }
+    /// Sets `resultStep`.
+    #[must_use]
+    pub fn with_result_step(mut self, result_step: impl Into<String>) -> Self {
+        self.result_step = Some(result_step.into());
+        self
+    }
+    /// Sets `type`.
+    #[must_use]
+    pub fn with_type(mut self, r#type: ExpsSetVariableType) -> Self {
+        self.r#type = r#type;
+        self
+    }
+    /// Sets `value`.
+    #[must_use]
+    pub fn with_value(mut self, value: impl Into<String>) -> Self {
+        self.value = Some(value.into());
+        self
+    }
 }
 /// The descriptor of [`ExpressionSetVariable`].
 pub(crate) static EXPRESSION_SET_VARIABLE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -2732,6 +3754,67 @@ pub struct ExpressionSetVariableField {
         skip_serializing_if = "Option::is_none"
     )]
     pub object_name: Option<String>,
+}
+#[cfg(feature = "builders")]
+impl ExpressionSetVariableField {
+    /// Returns a `ExpressionSetVariableField` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(data_type: crate::common::ExpsSetDataType, name: impl Into<String>) -> Self {
+        Self {
+            data_type,
+            decimal_places: None,
+            fields: None,
+            lookup_name: None,
+            lookup_type: None,
+            name: name.into(),
+            object_name: None,
+        }
+    }
+    /// Sets `dataType`.
+    #[must_use]
+    pub fn with_data_type(mut self, data_type: crate::common::ExpsSetDataType) -> Self {
+        self.data_type = data_type;
+        self
+    }
+    /// Sets `decimalPlaces`.
+    #[must_use]
+    pub fn with_decimal_places(mut self, decimal_places: i32) -> Self {
+        self.decimal_places = Some(decimal_places);
+        self
+    }
+    /// Adds to `fields`.
+    #[must_use]
+    pub fn with_fields(
+        mut self,
+        fields: impl IntoIterator<Item = ExpressionSetVariableField>,
+    ) -> Self {
+        self.fields.get_or_insert_with(Vec::new).extend(fields);
+        self
+    }
+    /// Sets `lookupName`.
+    #[must_use]
+    pub fn with_lookup_name(mut self, lookup_name: impl Into<String>) -> Self {
+        self.lookup_name = Some(lookup_name.into());
+        self
+    }
+    /// Sets `lookupType`.
+    #[must_use]
+    pub fn with_lookup_type(mut self, lookup_type: ExpsSetVariableLookupType) -> Self {
+        self.lookup_type = Some(lookup_type);
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+    /// Sets `objectName`.
+    #[must_use]
+    pub fn with_object_name(mut self, object_name: impl Into<String>) -> Self {
+        self.object_name = Some(object_name.into());
+        self
+    }
 }
 /// The descriptor of [`ExpressionSetVariableField`].
 pub(crate) static EXPRESSION_SET_VARIABLE_FIELD_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -3409,6 +4492,26 @@ pub struct IndustriesGamificationSettings {
     )]
     pub enable_gamification: Option<bool>,
 }
+#[cfg(feature = "builders")]
+impl IndustriesGamificationSettings {
+    /// Returns a `IndustriesGamificationSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enableGamification`.
+    #[must_use]
+    pub fn with_enable_gamification(mut self, enable_gamification: bool) -> Self {
+        self.enable_gamification = Some(enable_gamification);
+        self
+    }
+}
 /// The descriptor of [`IndustriesGamificationSettings`].
 pub(crate) static INDUSTRIES_GAMIFICATION_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -3639,6 +4742,239 @@ pub struct IndustriesLoyaltySettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_mbr_engagement_attribute_retain_progress: Option<bool>,
+}
+#[cfg(feature = "builders")]
+impl IndustriesLoyaltySettings {
+    /// Returns a `IndustriesLoyaltySettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enableAutomaticMemberTierAssessmentSelection`.
+    #[must_use]
+    pub fn with_enable_automatic_member_tier_assessment_selection(
+        mut self,
+        enable_automatic_member_tier_assessment_selection: bool,
+    ) -> Self {
+        self.enable_automatic_member_tier_assessment_selection =
+            Some(enable_automatic_member_tier_assessment_selection);
+        self
+    }
+    /// Sets `enableAutomaticVoucherCodeGeneration`.
+    #[must_use]
+    pub fn with_enable_automatic_voucher_code_generation(
+        mut self,
+        enable_automatic_voucher_code_generation: bool,
+    ) -> Self {
+        self.enable_automatic_voucher_code_generation =
+            Some(enable_automatic_voucher_code_generation);
+        self
+    }
+    /// Sets `enableConfigureClubs`.
+    #[must_use]
+    pub fn with_enable_configure_clubs(mut self, enable_configure_clubs: bool) -> Self {
+        self.enable_configure_clubs = Some(enable_configure_clubs);
+        self
+    }
+    /// Sets `enableFixedTypeNQPAggregation`.
+    #[must_use]
+    pub fn with_enable_fixed_type_nqp_aggregation(
+        mut self,
+        enable_fixed_type_nqp_aggregation: bool,
+    ) -> Self {
+        self.enable_fixed_type_nqp_aggregation = Some(enable_fixed_type_nqp_aggregation);
+        self
+    }
+    /// Sets `enableLoyaltyActivityNQPTrace`.
+    #[must_use]
+    pub fn with_enable_loyalty_activity_nqp_trace(
+        mut self,
+        enable_loyalty_activity_nqp_trace: bool,
+    ) -> Self {
+        self.enable_loyalty_activity_nqp_trace = Some(enable_loyalty_activity_nqp_trace);
+        self
+    }
+    /// Sets `enableLoyaltyApiAccessForExternalSiteUsers`.
+    #[must_use]
+    pub fn with_enable_loyalty_api_access_for_external_site_users(
+        mut self,
+        enable_loyalty_api_access_for_external_site_users: bool,
+    ) -> Self {
+        self.enable_loyalty_api_access_for_external_site_users =
+            Some(enable_loyalty_api_access_for_external_site_users);
+        self
+    }
+    /// Sets `enableLoyaltyGenerativeAi`.
+    #[must_use]
+    pub fn with_enable_loyalty_generative_ai(mut self, enable_loyalty_generative_ai: bool) -> Self {
+        self.enable_loyalty_generative_ai = Some(enable_loyalty_generative_ai);
+        self
+    }
+    /// Sets `enableLoyaltyRedeemedPointsExpirationInfoPref`.
+    #[must_use]
+    pub fn with_enable_loyalty_redeemed_points_expiration_info_pref(
+        mut self,
+        enable_loyalty_redeemed_points_expiration_info_pref: bool,
+    ) -> Self {
+        self.enable_loyalty_redeemed_points_expiration_info_pref =
+            Some(enable_loyalty_redeemed_points_expiration_info_pref);
+        self
+    }
+    /// Sets `enableLoyaltyRulesVerifyCdpMemberSegment`.
+    #[must_use]
+    pub fn with_enable_loyalty_rules_verify_cdp_member_segment(
+        mut self,
+        enable_loyalty_rules_verify_cdp_member_segment: bool,
+    ) -> Self {
+        self.enable_loyalty_rules_verify_cdp_member_segment =
+            Some(enable_loyalty_rules_verify_cdp_member_segment);
+        self
+    }
+    /// Sets `enableLoyaltyServiceExcellence`.
+    #[must_use]
+    pub fn with_enable_loyalty_service_excellence(
+        mut self,
+        enable_loyalty_service_excellence: bool,
+    ) -> Self {
+        self.enable_loyalty_service_excellence = Some(enable_loyalty_service_excellence);
+        self
+    }
+    /// Sets `enableNQPRealTimePointBalance`.
+    #[must_use]
+    pub fn with_enable_nqp_real_time_point_balance(
+        mut self,
+        enable_nqp_real_time_point_balance: bool,
+    ) -> Self {
+        self.enable_nqp_real_time_point_balance = Some(enable_nqp_real_time_point_balance);
+        self
+    }
+    /// Sets `enableNegativePointBalance`.
+    #[must_use]
+    pub fn with_enable_negative_point_balance(
+        mut self,
+        enable_negative_point_balance: bool,
+    ) -> Self {
+        self.enable_negative_point_balance = Some(enable_negative_point_balance);
+        self
+    }
+    /// Sets `enableNonQualifyingPointsConsolidation`.
+    #[must_use]
+    pub fn with_enable_non_qualifying_points_consolidation(
+        mut self,
+        enable_non_qualifying_points_consolidation: bool,
+    ) -> Self {
+        self.enable_non_qualifying_points_consolidation =
+            Some(enable_non_qualifying_points_consolidation);
+        self
+    }
+    /// Sets `enableOnDemandMemberCurrencyCreation`.
+    #[must_use]
+    pub fn with_enable_on_demand_member_currency_creation(
+        mut self,
+        enable_on_demand_member_currency_creation: bool,
+    ) -> Self {
+        self.enable_on_demand_member_currency_creation =
+            Some(enable_on_demand_member_currency_creation);
+        self
+    }
+    /// Sets `enablePointsLifecycleTracking`.
+    #[must_use]
+    pub fn with_enable_points_lifecycle_tracking(
+        mut self,
+        enable_points_lifecycle_tracking: bool,
+    ) -> Self {
+        self.enable_points_lifecycle_tracking = Some(enable_points_lifecycle_tracking);
+        self
+    }
+    /// Sets `enableProcessTraceableTrxnAsync`.
+    #[must_use]
+    pub fn with_enable_process_traceable_trxn_async(
+        mut self,
+        enable_process_traceable_trxn_async: bool,
+    ) -> Self {
+        self.enable_process_traceable_trxn_async = Some(enable_process_traceable_trxn_async);
+        self
+    }
+    /// Sets `enablePromSetupProcRuleStatusInheritDplymt`.
+    #[must_use]
+    pub fn with_enable_prom_setup_proc_rule_status_inherit_dplymt(
+        mut self,
+        enable_prom_setup_proc_rule_status_inherit_dplymt: bool,
+    ) -> Self {
+        self.enable_prom_setup_proc_rule_status_inherit_dplymt =
+            Some(enable_prom_setup_proc_rule_status_inherit_dplymt);
+        self
+    }
+    /// Sets `enableQPRealTimePointBalance`.
+    #[must_use]
+    pub fn with_enable_qp_real_time_point_balance(
+        mut self,
+        enable_qp_real_time_point_balance: bool,
+    ) -> Self {
+        self.enable_qp_real_time_point_balance = Some(enable_qp_real_time_point_balance);
+        self
+    }
+    /// Sets `enableSegmentQueryApiMultipleDataSpace`.
+    #[must_use]
+    pub fn with_enable_segment_query_api_multiple_data_space(
+        mut self,
+        enable_segment_query_api_multiple_data_space: bool,
+    ) -> Self {
+        self.enable_segment_query_api_multiple_data_space =
+            Some(enable_segment_query_api_multiple_data_space);
+        self
+    }
+    /// Sets `enableSegmentQueryByDataGraph`.
+    #[must_use]
+    pub fn with_enable_segment_query_by_data_graph(
+        mut self,
+        enable_segment_query_by_data_graph: bool,
+    ) -> Self {
+        self.enable_segment_query_by_data_graph = Some(enable_segment_query_by_data_graph);
+        self
+    }
+    /// Sets `enableTJOnRewardOnly`.
+    #[must_use]
+    pub fn with_enable_tj_on_reward_only(mut self, enable_tj_on_reward_only: bool) -> Self {
+        self.enable_tj_on_reward_only = Some(enable_tj_on_reward_only);
+        self
+    }
+    /// Sets `enableTransferPointsToMemberGroupsRealtime`.
+    #[must_use]
+    pub fn with_enable_transfer_points_to_member_groups_realtime(
+        mut self,
+        enable_transfer_points_to_member_groups_realtime: bool,
+    ) -> Self {
+        self.enable_transfer_points_to_member_groups_realtime =
+            Some(enable_transfer_points_to_member_groups_realtime);
+        self
+    }
+    /// Sets `enableUsePromPtyUsageForEngmtTrail`.
+    #[must_use]
+    pub fn with_enable_use_prom_pty_usage_for_engmt_trail(
+        mut self,
+        enable_use_prom_pty_usage_for_engmt_trail: bool,
+    ) -> Self {
+        self.enable_use_prom_pty_usage_for_engmt_trail =
+            Some(enable_use_prom_pty_usage_for_engmt_trail);
+        self
+    }
+    /// Sets `enableMbrEngagementAttributeRetainProgress`.
+    #[must_use]
+    pub fn with_enable_mbr_engagement_attribute_retain_progress(
+        mut self,
+        enable_mbr_engagement_attribute_retain_progress: bool,
+    ) -> Self {
+        self.enable_mbr_engagement_attribute_retain_progress =
+            Some(enable_mbr_engagement_attribute_retain_progress);
+        self
+    }
 }
 /// The descriptor of [`IndustriesLoyaltySettings`].
 pub(crate) static INDUSTRIES_LOYALTY_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -4920,6 +6256,93 @@ pub struct LoyaltyProgramProcess {
     )]
     pub status: Option<LoyaltyPgmProcStatus>,
 }
+#[cfg(feature = "builders")]
+impl LoyaltyProgramProcess {
+    /// Returns a `LoyaltyProgramProcess` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(process_name: impl Into<String>, process_type: impl Into<String>) -> Self {
+        Self {
+            description: None,
+            execution_type: None,
+            journal_sub_type: None,
+            journal_type: None,
+            loyalty_tier_group: None,
+            parameters: None,
+            process_name: process_name.into(),
+            process_type: process_type.into(),
+            rules: None,
+            status: None,
+        }
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `executionType`.
+    #[must_use]
+    pub fn with_execution_type(mut self, execution_type: LoyaltyPgmProcExecutionType) -> Self {
+        self.execution_type = Some(execution_type);
+        self
+    }
+    /// Sets `journalSubType`.
+    #[must_use]
+    pub fn with_journal_sub_type(mut self, journal_sub_type: impl Into<String>) -> Self {
+        self.journal_sub_type = Some(journal_sub_type.into());
+        self
+    }
+    /// Sets `journalType`.
+    #[must_use]
+    pub fn with_journal_type(mut self, journal_type: impl Into<String>) -> Self {
+        self.journal_type = Some(journal_type.into());
+        self
+    }
+    /// Sets `loyaltyTierGroup`.
+    #[must_use]
+    pub fn with_loyalty_tier_group(mut self, loyalty_tier_group: impl Into<String>) -> Self {
+        self.loyalty_tier_group = Some(loyalty_tier_group.into());
+        self
+    }
+    /// Adds to `parameters`.
+    #[must_use]
+    pub fn with_parameters(
+        mut self,
+        parameters: impl IntoIterator<Item = LoyaltyProgramProcessParameter>,
+    ) -> Self {
+        self.parameters
+            .get_or_insert_with(Vec::new)
+            .extend(parameters);
+        self
+    }
+    /// Sets `processName`.
+    #[must_use]
+    pub fn with_process_name(mut self, process_name: impl Into<String>) -> Self {
+        self.process_name = process_name.into();
+        self
+    }
+    /// Sets `processType`.
+    #[must_use]
+    pub fn with_process_type(mut self, process_type: impl Into<String>) -> Self {
+        self.process_type = process_type.into();
+        self
+    }
+    /// Adds to `rules`.
+    #[must_use]
+    pub fn with_rules(
+        mut self,
+        rules: impl IntoIterator<Item = LoyaltyProgramProcessRule>,
+    ) -> Self {
+        self.rules.get_or_insert_with(Vec::new).extend(rules);
+        self
+    }
+    /// Sets `status`.
+    #[must_use]
+    pub fn with_status(mut self, status: LoyaltyPgmProcStatus) -> Self {
+        self.status = Some(status);
+        self
+    }
+}
 /// The descriptor of [`LoyaltyProgramProcess`].
 pub(crate) static LOYALTY_PROGRAM_PROCESS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -5100,6 +6523,89 @@ pub struct LoyaltyProgramProcessAction {
     )]
     pub loyalty_program_process: Option<String>,
 }
+#[cfg(feature = "builders")]
+impl LoyaltyProgramProcessAction {
+    /// Returns a `LoyaltyProgramProcessAction` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(action_name: impl Into<String>, action_type: LoyaltyPgmProcActionType) -> Self {
+        Self {
+            action_name: action_name.into(),
+            action_parameters: None,
+            action_type,
+            crud_action_type: None,
+            decision_table: None,
+            decision_table_dataset_link: None,
+            entity_api_name: None,
+            flow_definition: None,
+            loyalty_program_process: None,
+        }
+    }
+    /// Sets `actionName`.
+    #[must_use]
+    pub fn with_action_name(mut self, action_name: impl Into<String>) -> Self {
+        self.action_name = action_name.into();
+        self
+    }
+    /// Adds to `actionParameters`.
+    #[must_use]
+    pub fn with_action_parameters(
+        mut self,
+        action_parameters: impl IntoIterator<Item = LoyaltyProgramProcessActionParameter>,
+    ) -> Self {
+        self.action_parameters
+            .get_or_insert_with(Vec::new)
+            .extend(action_parameters);
+        self
+    }
+    /// Sets `actionType`.
+    #[must_use]
+    pub fn with_action_type(mut self, action_type: LoyaltyPgmProcActionType) -> Self {
+        self.action_type = action_type;
+        self
+    }
+    /// Sets `crudActionType`.
+    #[must_use]
+    pub fn with_crud_action_type(mut self, crud_action_type: LoyaltyPgmProcCrudActType) -> Self {
+        self.crud_action_type = Some(crud_action_type);
+        self
+    }
+    /// Sets `decisionTable`.
+    #[must_use]
+    pub fn with_decision_table(mut self, decision_table: impl Into<String>) -> Self {
+        self.decision_table = Some(decision_table.into());
+        self
+    }
+    /// Sets `decisionTableDatasetLink`.
+    #[must_use]
+    pub fn with_decision_table_dataset_link(
+        mut self,
+        decision_table_dataset_link: impl Into<String>,
+    ) -> Self {
+        self.decision_table_dataset_link = Some(decision_table_dataset_link.into());
+        self
+    }
+    /// Sets `entityApiName`.
+    #[must_use]
+    pub fn with_entity_api_name(mut self, entity_api_name: impl Into<String>) -> Self {
+        self.entity_api_name = Some(entity_api_name.into());
+        self
+    }
+    /// Sets `flowDefinition`.
+    #[must_use]
+    pub fn with_flow_definition(mut self, flow_definition: impl Into<String>) -> Self {
+        self.flow_definition = Some(flow_definition.into());
+        self
+    }
+    /// Sets `loyaltyProgramProcess`.
+    #[must_use]
+    pub fn with_loyalty_program_process(
+        mut self,
+        loyalty_program_process: impl Into<String>,
+    ) -> Self {
+        self.loyalty_program_process = Some(loyalty_program_process.into());
+        self
+    }
+}
 /// The descriptor of [`LoyaltyProgramProcessAction`].
 pub(crate) static LOYALTY_PROGRAM_PROCESS_ACTION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -5247,6 +6753,50 @@ pub struct LoyaltyProgramProcessActionParameter {
     )]
     pub value_type: Option<LoyaltyPgmProcActParamType>,
 }
+#[cfg(feature = "builders")]
+impl LoyaltyProgramProcessActionParameter {
+    /// Returns a `LoyaltyProgramProcessActionParameter` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(parameter_name: impl Into<String>, value: impl Into<String>) -> Self {
+        Self {
+            operator: None,
+            parameter_name: parameter_name.into(),
+            sequence_number: None,
+            value: value.into(),
+            value_type: None,
+        }
+    }
+    /// Sets `operator`.
+    #[must_use]
+    pub fn with_operator(mut self, operator: LoyaltyPgmProcActParamOper) -> Self {
+        self.operator = Some(operator);
+        self
+    }
+    /// Sets `parameterName`.
+    #[must_use]
+    pub fn with_parameter_name(mut self, parameter_name: impl Into<String>) -> Self {
+        self.parameter_name = parameter_name.into();
+        self
+    }
+    /// Sets `sequenceNumber`.
+    #[must_use]
+    pub fn with_sequence_number(mut self, sequence_number: i32) -> Self {
+        self.sequence_number = Some(sequence_number);
+        self
+    }
+    /// Sets `value`.
+    #[must_use]
+    pub fn with_value(mut self, value: impl Into<String>) -> Self {
+        self.value = value.into();
+        self
+    }
+    /// Sets `valueType`.
+    #[must_use]
+    pub fn with_value_type(mut self, value_type: LoyaltyPgmProcActParamType) -> Self {
+        self.value_type = Some(value_type);
+        self
+    }
+}
 /// The descriptor of [`LoyaltyProgramProcessActionParameter`].
 pub(crate) static LOYALTY_PROGRAM_PROCESS_ACTION_PARAMETER_DESCRIPTOR:
     crate::descriptor::TypeDescriptor = crate::descriptor::TypeDescriptor {
@@ -5340,6 +6890,50 @@ pub struct LoyaltyProgramProcessCondition {
     )]
     pub condition_type: Option<LoyaltyPgmProcRuleType>,
 }
+#[cfg(feature = "builders")]
+impl LoyaltyProgramProcessCondition {
+    /// Returns a `LoyaltyProgramProcessCondition` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(condition_name: impl Into<String>) -> Self {
+        Self {
+            condition_criteria: None,
+            condition_filter_criteria: None,
+            condition_name: condition_name.into(),
+            condition_type: None,
+        }
+    }
+    /// Sets `conditionCriteria`.
+    #[must_use]
+    pub fn with_condition_criteria(mut self, condition_criteria: impl Into<String>) -> Self {
+        self.condition_criteria = Some(condition_criteria.into());
+        self
+    }
+    /// Adds to `conditionFilterCriteria`.
+    #[must_use]
+    pub fn with_condition_filter_criteria(
+        mut self,
+        condition_filter_criteria: impl IntoIterator<
+            Item = LoyaltyProgramProcessConditionFilterCriteria,
+        >,
+    ) -> Self {
+        self.condition_filter_criteria
+            .get_or_insert_with(Vec::new)
+            .extend(condition_filter_criteria);
+        self
+    }
+    /// Sets `conditionName`.
+    #[must_use]
+    pub fn with_condition_name(mut self, condition_name: impl Into<String>) -> Self {
+        self.condition_name = condition_name.into();
+        self
+    }
+    /// Sets `conditionType`.
+    #[must_use]
+    pub fn with_condition_type(mut self, condition_type: LoyaltyPgmProcRuleType) -> Self {
+        self.condition_type = Some(condition_type);
+        self
+    }
+}
 /// The descriptor of [`LoyaltyProgramProcessCondition`].
 pub(crate) static LOYALTY_PROGRAM_PROCESS_CONDITION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -5416,6 +7010,55 @@ pub struct LoyaltyProgramProcessConditionFilterCriteria {
     pub value: Option<String>,
     #[serde(rename = "valueType")]
     pub value_type: LoyaltyPgmProcCondType,
+}
+#[cfg(feature = "builders")]
+impl LoyaltyProgramProcessConditionFilterCriteria {
+    /// Returns a `LoyaltyProgramProcessConditionFilterCriteria` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        operator: LoyaltyPgmProcCondOperator,
+        sequence: i32,
+        source_field_name: impl Into<String>,
+        value_type: LoyaltyPgmProcCondType,
+    ) -> Self {
+        Self {
+            operator,
+            sequence,
+            source_field_name: source_field_name.into(),
+            value: None,
+            value_type,
+        }
+    }
+    /// Sets `operator`.
+    #[must_use]
+    pub fn with_operator(mut self, operator: LoyaltyPgmProcCondOperator) -> Self {
+        self.operator = operator;
+        self
+    }
+    /// Sets `sequence`.
+    #[must_use]
+    pub fn with_sequence(mut self, sequence: i32) -> Self {
+        self.sequence = sequence;
+        self
+    }
+    /// Sets `sourceFieldName`.
+    #[must_use]
+    pub fn with_source_field_name(mut self, source_field_name: impl Into<String>) -> Self {
+        self.source_field_name = source_field_name.into();
+        self
+    }
+    /// Sets `value`.
+    #[must_use]
+    pub fn with_value(mut self, value: impl Into<String>) -> Self {
+        self.value = Some(value.into());
+        self
+    }
+    /// Sets `valueType`.
+    #[must_use]
+    pub fn with_value_type(mut self, value_type: LoyaltyPgmProcCondType) -> Self {
+        self.value_type = value_type;
+        self
+    }
 }
 /// The descriptor of [`LoyaltyProgramProcessConditionFilterCriteria`].
 pub(crate) static LOYALTY_PROGRAM_PROCESS_CONDITION_FILTER_CRITERIA_DESCRIPTOR:
@@ -5548,6 +7191,92 @@ pub struct LoyaltyProgramProcessParameter {
     pub parameter_type: Option<LoyaltyPgmProcParmType>,
     #[serde(rename = "value", default, skip_serializing_if = "Option::is_none")]
     pub value: Option<String>,
+}
+#[cfg(feature = "builders")]
+impl LoyaltyProgramProcessParameter {
+    /// Returns a `LoyaltyProgramProcessParameter` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(parameter_name: impl Into<String>) -> Self {
+        Self {
+            condition: None,
+            data_type: None,
+            decimal_places: None,
+            description: None,
+            is_collection: None,
+            is_input: None,
+            is_output: None,
+            object_name: None,
+            parameter_name: parameter_name.into(),
+            parameter_type: None,
+            value: None,
+        }
+    }
+    /// Sets `condition`.
+    #[must_use]
+    pub fn with_condition(mut self, condition: LoyaltyProgramProcessCondition) -> Self {
+        self.condition = Some(condition);
+        self
+    }
+    /// Sets `dataType`.
+    #[must_use]
+    pub fn with_data_type(mut self, data_type: LoyaltyPgmProcParmDataType) -> Self {
+        self.data_type = Some(data_type);
+        self
+    }
+    /// Sets `decimalPlaces`.
+    #[must_use]
+    pub fn with_decimal_places(mut self, decimal_places: i32) -> Self {
+        self.decimal_places = Some(decimal_places);
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `isCollection`.
+    #[must_use]
+    pub fn with_is_collection(mut self, is_collection: bool) -> Self {
+        self.is_collection = Some(is_collection);
+        self
+    }
+    /// Sets `isInput`.
+    #[must_use]
+    pub fn with_is_input(mut self, is_input: bool) -> Self {
+        self.is_input = Some(is_input);
+        self
+    }
+    /// Sets `isOutput`.
+    #[must_use]
+    pub fn with_is_output(mut self, is_output: bool) -> Self {
+        self.is_output = Some(is_output);
+        self
+    }
+    /// Sets `objectName`.
+    #[must_use]
+    pub fn with_object_name(mut self, object_name: impl Into<String>) -> Self {
+        self.object_name = Some(object_name.into());
+        self
+    }
+    /// Sets `parameterName`.
+    #[must_use]
+    pub fn with_parameter_name(mut self, parameter_name: impl Into<String>) -> Self {
+        self.parameter_name = parameter_name.into();
+        self
+    }
+    /// Sets `parameterType`.
+    #[must_use]
+    pub fn with_parameter_type(mut self, parameter_type: LoyaltyPgmProcParmType) -> Self {
+        self.parameter_type = Some(parameter_type);
+        self
+    }
+    /// Sets `value`.
+    #[must_use]
+    pub fn with_value(mut self, value: impl Into<String>) -> Self {
+        self.value = Some(value.into());
+        self
+    }
 }
 /// The descriptor of [`LoyaltyProgramProcessParameter`].
 pub(crate) static LOYALTY_PROGRAM_PROCESS_PARAMETER_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -5739,6 +7468,105 @@ pub struct LoyaltyProgramProcessRule {
     )]
     pub step_mappings: Option<Vec<LoyaltyProgramProcessRuleStepMapping>>,
 }
+#[cfg(feature = "builders")]
+impl LoyaltyProgramProcessRule {
+    /// Returns a `LoyaltyProgramProcessRule` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(rule_name: impl Into<String>) -> Self {
+        Self {
+            actions: None,
+            conditions: None,
+            description: None,
+            end_date: None,
+            is_process_eligibility_rule: None,
+            previous_rule: None,
+            promotion: None,
+            rule_name: rule_name.into(),
+            start_date: None,
+            status: None,
+            step_mappings: None,
+        }
+    }
+    /// Adds to `actions`.
+    #[must_use]
+    pub fn with_actions(
+        mut self,
+        actions: impl IntoIterator<Item = LoyaltyProgramProcessAction>,
+    ) -> Self {
+        self.actions.get_or_insert_with(Vec::new).extend(actions);
+        self
+    }
+    /// Adds to `conditions`.
+    #[must_use]
+    pub fn with_conditions(
+        mut self,
+        conditions: impl IntoIterator<Item = LoyaltyProgramProcessCondition>,
+    ) -> Self {
+        self.conditions
+            .get_or_insert_with(Vec::new)
+            .extend(conditions);
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `endDate`.
+    #[must_use]
+    pub fn with_end_date(mut self, end_date: impl Into<String>) -> Self {
+        self.end_date = Some(end_date.into());
+        self
+    }
+    /// Sets `isProcessEligibilityRule`.
+    #[must_use]
+    pub fn with_is_process_eligibility_rule(mut self, is_process_eligibility_rule: bool) -> Self {
+        self.is_process_eligibility_rule = Some(is_process_eligibility_rule);
+        self
+    }
+    /// Sets `previousRule`.
+    #[must_use]
+    pub fn with_previous_rule(mut self, previous_rule: impl Into<String>) -> Self {
+        self.previous_rule = Some(previous_rule.into());
+        self
+    }
+    /// Sets `promotion`.
+    #[must_use]
+    pub fn with_promotion(mut self, promotion: impl Into<String>) -> Self {
+        self.promotion = Some(promotion.into());
+        self
+    }
+    /// Sets `ruleName`.
+    #[must_use]
+    pub fn with_rule_name(mut self, rule_name: impl Into<String>) -> Self {
+        self.rule_name = rule_name.into();
+        self
+    }
+    /// Sets `startDate`.
+    #[must_use]
+    pub fn with_start_date(mut self, start_date: impl Into<String>) -> Self {
+        self.start_date = Some(start_date.into());
+        self
+    }
+    /// Sets `status`.
+    #[must_use]
+    pub fn with_status(mut self, status: LoyaltyPgmProcRuleStatus) -> Self {
+        self.status = Some(status);
+        self
+    }
+    /// Adds to `stepMappings`.
+    #[must_use]
+    pub fn with_step_mappings(
+        mut self,
+        step_mappings: impl IntoIterator<Item = LoyaltyProgramProcessRuleStepMapping>,
+    ) -> Self {
+        self.step_mappings
+            .get_or_insert_with(Vec::new)
+            .extend(step_mappings);
+        self
+    }
+}
 /// The descriptor of [`LoyaltyProgramProcessRule`].
 pub(crate) static LOYALTY_PROGRAM_PROCESS_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -5893,6 +7721,36 @@ pub struct LoyaltyProgramProcessRuleStepMapping {
     #[serde(rename = "sequence", default)]
     pub sequence: i32,
 }
+#[cfg(feature = "builders")]
+impl LoyaltyProgramProcessRuleStepMapping {
+    /// Returns a `LoyaltyProgramProcessRuleStepMapping` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(associated_step: impl Into<String>, sequence: i32) -> Self {
+        Self {
+            associated_step: associated_step.into(),
+            parent_step: None,
+            sequence,
+        }
+    }
+    /// Sets `associatedStep`.
+    #[must_use]
+    pub fn with_associated_step(mut self, associated_step: impl Into<String>) -> Self {
+        self.associated_step = associated_step.into();
+        self
+    }
+    /// Sets `parentStep`.
+    #[must_use]
+    pub fn with_parent_step(mut self, parent_step: impl Into<String>) -> Self {
+        self.parent_step = Some(parent_step.into());
+        self
+    }
+    /// Sets `sequence`.
+    #[must_use]
+    pub fn with_sequence(mut self, sequence: i32) -> Self {
+        self.sequence = sequence;
+        self
+    }
+}
 /// The descriptor of [`LoyaltyProgramProcessRuleStepMapping`].
 pub(crate) static LOYALTY_PROGRAM_PROCESS_RULE_STEP_MAPPING_DESCRIPTOR:
     crate::descriptor::TypeDescriptor = crate::descriptor::TypeDescriptor {
@@ -5955,6 +7813,37 @@ pub struct LoyaltyProgramSetup {
         skip_serializing_if = "Option::is_none"
     )]
     pub program_processes: Option<Vec<LoyaltyProgramProcess>>,
+}
+#[cfg(feature = "builders")]
+impl LoyaltyProgramSetup {
+    /// Returns a `LoyaltyProgramSetup` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = Some(label.into());
+        self
+    }
+    /// Adds to `programProcesses`.
+    #[must_use]
+    pub fn with_program_processes(
+        mut self,
+        program_processes: impl IntoIterator<Item = LoyaltyProgramProcess>,
+    ) -> Self {
+        self.program_processes
+            .get_or_insert_with(Vec::new)
+            .extend(program_processes);
+        self
+    }
 }
 /// The descriptor of [`LoyaltyProgramSetup`].
 pub(crate) static LOYALTY_PROGRAM_SETUP_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -6034,6 +7923,40 @@ pub struct ProductCatalogManagementSettings {
     )]
     pub product_deep_clone_expression_set_org_value: Option<String>,
 }
+#[cfg(feature = "builders")]
+impl ProductCatalogManagementSettings {
+    /// Returns a `ProductCatalogManagementSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `productDeepCloneContextDefOrgValue`.
+    #[must_use]
+    pub fn with_product_deep_clone_context_def_org_value(
+        mut self,
+        product_deep_clone_context_def_org_value: impl Into<String>,
+    ) -> Self {
+        self.product_deep_clone_context_def_org_value =
+            Some(product_deep_clone_context_def_org_value.into());
+        self
+    }
+    /// Sets `productDeepCloneExpressionSetOrgValue`.
+    #[must_use]
+    pub fn with_product_deep_clone_expression_set_org_value(
+        mut self,
+        product_deep_clone_expression_set_org_value: impl Into<String>,
+    ) -> Self {
+        self.product_deep_clone_expression_set_org_value =
+            Some(product_deep_clone_expression_set_org_value.into());
+        self
+    }
+}
 /// The descriptor of [`ProductCatalogManagementSettings`].
 pub(crate) static PRODUCT_CATALOG_MANAGEMENT_SETTINGS_DESCRIPTOR:
     crate::descriptor::TypeDescriptor = crate::descriptor::TypeDescriptor {
@@ -6106,6 +8029,57 @@ pub struct ProductSpecificationRecType {
     pub product_specification_type: String,
     #[serde(rename = "recordType", default)]
     pub record_type: String,
+}
+#[cfg(feature = "builders")]
+impl ProductSpecificationRecType {
+    /// Returns a `ProductSpecificationRecType` with the given fields set, each required `bool` `false` and every other field absent.
+    #[must_use]
+    pub fn new(
+        master_label: impl Into<String>,
+        product_specification_type: impl Into<String>,
+        record_type: impl Into<String>,
+    ) -> Self {
+        Self {
+            full_name: None,
+            is_commercial: false,
+            master_label: master_label.into(),
+            product_specification_type: product_specification_type.into(),
+            record_type: record_type.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `isCommercial`.
+    #[must_use]
+    pub fn with_is_commercial(mut self, is_commercial: bool) -> Self {
+        self.is_commercial = is_commercial;
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `productSpecificationType`.
+    #[must_use]
+    pub fn with_product_specification_type(
+        mut self,
+        product_specification_type: impl Into<String>,
+    ) -> Self {
+        self.product_specification_type = product_specification_type.into();
+        self
+    }
+    /// Sets `recordType`.
+    #[must_use]
+    pub fn with_record_type(mut self, record_type: impl Into<String>) -> Self {
+        self.record_type = record_type.into();
+        self
+    }
 }
 /// The descriptor of [`ProductSpecificationRecType`].
 pub(crate) static PRODUCT_SPECIFICATION_REC_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -6202,6 +8176,36 @@ pub struct ProductSpecificationType {
     pub description: Option<String>,
     #[serde(rename = "masterLabel", default)]
     pub master_label: String,
+}
+#[cfg(feature = "builders")]
+impl ProductSpecificationType {
+    /// Returns a `ProductSpecificationType` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(master_label: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            description: None,
+            master_label: master_label.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
 }
 /// The descriptor of [`ProductSpecificationType`].
 pub(crate) static PRODUCT_SPECIFICATION_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =

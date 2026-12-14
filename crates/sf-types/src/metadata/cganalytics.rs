@@ -14,6 +14,55 @@ pub struct AnalyticsDatasetDefinition {
     #[serde(rename = "usageCategory", default)]
     pub usage_category: String,
 }
+#[cfg(feature = "builders")]
+impl AnalyticsDatasetDefinition {
+    /// Returns a `AnalyticsDatasetDefinition` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        dataset_category: impl Into<String>,
+        dataset_name: impl Into<String>,
+        master_label: impl Into<String>,
+        usage_category: impl Into<String>,
+    ) -> Self {
+        Self {
+            full_name: None,
+            dataset_category: dataset_category.into(),
+            dataset_name: dataset_name.into(),
+            master_label: master_label.into(),
+            usage_category: usage_category.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `datasetCategory`.
+    #[must_use]
+    pub fn with_dataset_category(mut self, dataset_category: impl Into<String>) -> Self {
+        self.dataset_category = dataset_category.into();
+        self
+    }
+    /// Sets `datasetName`.
+    #[must_use]
+    pub fn with_dataset_name(mut self, dataset_name: impl Into<String>) -> Self {
+        self.dataset_name = dataset_name.into();
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `usageCategory`.
+    #[must_use]
+    pub fn with_usage_category(mut self, usage_category: impl Into<String>) -> Self {
+        self.usage_category = usage_category.into();
+        self
+    }
+}
 /// The descriptor of [`AnalyticsDatasetDefinition`].
 pub(crate) static ANALYTICS_DATASET_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -150,6 +199,133 @@ pub struct DiscoveryAIModel {
     pub training_metrics: Option<String>,
     #[serde(rename = "transformations", default)]
     pub transformations: Vec<DiscoveryModelTransform>,
+}
+#[cfg(feature = "builders")]
+impl DiscoveryAIModel {
+    /// Returns a `DiscoveryAIModel` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(
+        algorithm_type: DiscoveryAlgorithmType,
+        label: impl Into<String>,
+        model_runtime_type: DiscoveryModelRuntimeType,
+        predicted_field: impl Into<String>,
+        prediction_type: DiscoveryPredictionType,
+        source_type: DiscoveryModelSourceType,
+        status: DiscoveryAIModelStatus,
+    ) -> Self {
+        Self {
+            full_name: None,
+            content: None,
+            algorithm_type,
+            classification_threshold: None,
+            description: None,
+            label: label.into(),
+            model_fields: Vec::new(),
+            model_runtime_type,
+            predicted_field: predicted_field.into(),
+            prediction_type,
+            source_type,
+            status,
+            training_metrics: None,
+            transformations: Vec::new(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `content`.
+    #[must_use]
+    pub fn with_content(mut self, content: impl Into<String>) -> Self {
+        self.content = Some(content.into());
+        self
+    }
+    /// Sets `algorithmType`.
+    #[must_use]
+    pub fn with_algorithm_type(mut self, algorithm_type: DiscoveryAlgorithmType) -> Self {
+        self.algorithm_type = algorithm_type;
+        self
+    }
+    /// Sets `classificationThreshold`.
+    #[must_use]
+    pub fn with_classification_threshold(
+        mut self,
+        classification_threshold: crate::Decimal,
+    ) -> Self {
+        self.classification_threshold = Some(classification_threshold);
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Adds to `modelFields`.
+    #[must_use]
+    pub fn with_model_fields(
+        mut self,
+        model_fields: impl IntoIterator<Item = DiscoveryModelField>,
+    ) -> Self {
+        self.model_fields.extend(model_fields);
+        self
+    }
+    /// Sets `modelRuntimeType`.
+    #[must_use]
+    pub fn with_model_runtime_type(
+        mut self,
+        model_runtime_type: DiscoveryModelRuntimeType,
+    ) -> Self {
+        self.model_runtime_type = model_runtime_type;
+        self
+    }
+    /// Sets `predictedField`.
+    #[must_use]
+    pub fn with_predicted_field(mut self, predicted_field: impl Into<String>) -> Self {
+        self.predicted_field = predicted_field.into();
+        self
+    }
+    /// Sets `predictionType`.
+    #[must_use]
+    pub fn with_prediction_type(mut self, prediction_type: DiscoveryPredictionType) -> Self {
+        self.prediction_type = prediction_type;
+        self
+    }
+    /// Sets `sourceType`.
+    #[must_use]
+    pub fn with_source_type(mut self, source_type: DiscoveryModelSourceType) -> Self {
+        self.source_type = source_type;
+        self
+    }
+    /// Sets `status`.
+    #[must_use]
+    pub fn with_status(mut self, status: DiscoveryAIModelStatus) -> Self {
+        self.status = status;
+        self
+    }
+    /// Sets `trainingMetrics`.
+    #[must_use]
+    pub fn with_training_metrics(mut self, training_metrics: impl Into<String>) -> Self {
+        self.training_metrics = Some(training_metrics.into());
+        self
+    }
+    /// Adds to `transformations`.
+    #[must_use]
+    pub fn with_transformations(
+        mut self,
+        transformations: impl IntoIterator<Item = DiscoveryModelTransform>,
+    ) -> Self {
+        self.transformations.extend(transformations);
+        self
+    }
 }
 /// The descriptor of [`DiscoveryAIModel`].
 pub(crate) static DISCOVERY_AI_MODEL_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -477,6 +653,26 @@ pub struct DiscoveryCustomPrescribableFieldDefinition {
     #[serde(rename = "template", default, skip_serializing_if = "Option::is_none")]
     pub template: Option<String>,
 }
+#[cfg(feature = "builders")]
+impl DiscoveryCustomPrescribableFieldDefinition {
+    /// Returns a `DiscoveryCustomPrescribableFieldDefinition` with every field absent or empty.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Adds to `filters`.
+    #[must_use]
+    pub fn with_filters(mut self, filters: impl IntoIterator<Item = DiscoveryFilter>) -> Self {
+        self.filters.extend(filters);
+        self
+    }
+    /// Sets `template`.
+    #[must_use]
+    pub fn with_template(mut self, template: impl Into<String>) -> Self {
+        self.template = Some(template.into());
+        self
+    }
+}
 /// The descriptor of [`DiscoveryCustomPrescribableFieldDefinition`].
 pub(crate) static DISCOVERY_CUSTOM_PRESCRIBABLE_FIELD_DEFINITION_DESCRIPTOR:
     crate::descriptor::TypeDescriptor = crate::descriptor::TypeDescriptor {
@@ -547,6 +743,84 @@ pub struct DiscoveryDeployedModel {
     pub name: String,
     #[serde(rename = "prescribableFields", default)]
     pub prescribable_fields: Vec<DiscoveryPrescribableField>,
+}
+#[cfg(feature = "builders")]
+impl DiscoveryDeployedModel {
+    /// Returns a `DiscoveryDeployedModel` with the given fields set, each required `bool` `false` and every other field absent or empty.
+    #[must_use]
+    pub fn new(
+        ai_model: impl Into<String>,
+        label: impl Into<String>,
+        name: impl Into<String>,
+    ) -> Self {
+        Self {
+            active: false,
+            ai_model: ai_model.into(),
+            classification_threshold: None,
+            field_mappings: Vec::new(),
+            filters: Vec::new(),
+            label: label.into(),
+            name: name.into(),
+            prescribable_fields: Vec::new(),
+        }
+    }
+    /// Sets `active`.
+    #[must_use]
+    pub fn with_active(mut self, active: bool) -> Self {
+        self.active = active;
+        self
+    }
+    /// Sets `aiModel`.
+    #[must_use]
+    pub fn with_ai_model(mut self, ai_model: impl Into<String>) -> Self {
+        self.ai_model = ai_model.into();
+        self
+    }
+    /// Sets `classificationThreshold`.
+    #[must_use]
+    pub fn with_classification_threshold(
+        mut self,
+        classification_threshold: crate::Decimal,
+    ) -> Self {
+        self.classification_threshold = Some(classification_threshold);
+        self
+    }
+    /// Adds to `fieldMappings`.
+    #[must_use]
+    pub fn with_field_mappings(
+        mut self,
+        field_mappings: impl IntoIterator<Item = DiscoveryFieldMap>,
+    ) -> Self {
+        self.field_mappings.extend(field_mappings);
+        self
+    }
+    /// Adds to `filters`.
+    #[must_use]
+    pub fn with_filters(mut self, filters: impl IntoIterator<Item = DiscoveryFilter>) -> Self {
+        self.filters.extend(filters);
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+    /// Adds to `prescribableFields`.
+    #[must_use]
+    pub fn with_prescribable_fields(
+        mut self,
+        prescribable_fields: impl IntoIterator<Item = DiscoveryPrescribableField>,
+    ) -> Self {
+        self.prescribable_fields.extend(prescribable_fields);
+        self
+    }
 }
 /// The descriptor of [`DiscoveryDeployedModel`].
 pub(crate) static DISCOVERY_DEPLOYED_MODEL_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -678,6 +952,64 @@ pub struct DiscoveryFieldMap {
     pub source_field_join_key: Option<String>,
     #[serde(rename = "sourceType")]
     pub source_type: DiscoveryFieldMapSourceType,
+}
+#[cfg(feature = "builders")]
+impl DiscoveryFieldMap {
+    /// Returns a `DiscoveryFieldMap` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        mapped_field: impl Into<String>,
+        model_field: impl Into<String>,
+        source_type: DiscoveryFieldMapSourceType,
+    ) -> Self {
+        Self {
+            mapped_field: mapped_field.into(),
+            model_field: model_field.into(),
+            sobject_field_join_key: None,
+            source: None,
+            source_field_join_key: None,
+            source_type,
+        }
+    }
+    /// Sets `mappedField`.
+    #[must_use]
+    pub fn with_mapped_field(mut self, mapped_field: impl Into<String>) -> Self {
+        self.mapped_field = mapped_field.into();
+        self
+    }
+    /// Sets `modelField`.
+    #[must_use]
+    pub fn with_model_field(mut self, model_field: impl Into<String>) -> Self {
+        self.model_field = model_field.into();
+        self
+    }
+    /// Sets `sobjectFieldJoinKey`.
+    #[must_use]
+    pub fn with_sobject_field_join_key(
+        mut self,
+        sobject_field_join_key: impl Into<String>,
+    ) -> Self {
+        self.sobject_field_join_key = Some(sobject_field_join_key.into());
+        self
+    }
+    /// Sets `source`.
+    #[must_use]
+    pub fn with_source(mut self, source: impl Into<String>) -> Self {
+        self.source = Some(source.into());
+        self
+    }
+    /// Sets `sourceFieldJoinKey`.
+    #[must_use]
+    pub fn with_source_field_join_key(mut self, source_field_join_key: impl Into<String>) -> Self {
+        self.source_field_join_key = Some(source_field_join_key.into());
+        self
+    }
+    /// Sets `sourceType`.
+    #[must_use]
+    pub fn with_source_type(mut self, source_type: DiscoveryFieldMapSourceType) -> Self {
+        self.source_type = source_type;
+        self
+    }
 }
 /// The descriptor of [`DiscoveryFieldMap`].
 pub(crate) static DISCOVERY_FIELD_MAP_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -842,6 +1174,43 @@ pub struct DiscoveryFilter {
     pub r#type: Option<DiscoveryFilterFieldType>,
     #[serde(rename = "values", default)]
     pub values: Vec<DiscoveryFilterValue>,
+}
+#[cfg(feature = "builders")]
+impl DiscoveryFilter {
+    /// Returns a `DiscoveryFilter` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(field: impl Into<String>, operator: DiscoveryFilterOperator) -> Self {
+        Self {
+            field: field.into(),
+            operator,
+            r#type: None,
+            values: Vec::new(),
+        }
+    }
+    /// Sets `field`.
+    #[must_use]
+    pub fn with_field(mut self, field: impl Into<String>) -> Self {
+        self.field = field.into();
+        self
+    }
+    /// Sets `operator`.
+    #[must_use]
+    pub fn with_operator(mut self, operator: DiscoveryFilterOperator) -> Self {
+        self.operator = operator;
+        self
+    }
+    /// Sets `type`.
+    #[must_use]
+    pub fn with_type(mut self, r#type: DiscoveryFilterFieldType) -> Self {
+        self.r#type = Some(r#type);
+        self
+    }
+    /// Adds to `values`.
+    #[must_use]
+    pub fn with_values(mut self, values: impl IntoIterator<Item = DiscoveryFilterValue>) -> Self {
+        self.values.extend(values);
+        self
+    }
 }
 /// The descriptor of [`DiscoveryFilter`].
 pub(crate) static DISCOVERY_FILTER_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1101,6 +1470,29 @@ pub struct DiscoveryFilterValue {
     #[serde(rename = "value", default)]
     pub value: String,
 }
+#[cfg(feature = "builders")]
+impl DiscoveryFilterValue {
+    /// Returns a `DiscoveryFilterValue` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(r#type: DiscoveryFilterValueType, value: impl Into<String>) -> Self {
+        Self {
+            r#type,
+            value: value.into(),
+        }
+    }
+    /// Sets `type`.
+    #[must_use]
+    pub fn with_type(mut self, r#type: DiscoveryFilterValueType) -> Self {
+        self.r#type = r#type;
+        self
+    }
+    /// Sets `value`.
+    #[must_use]
+    pub fn with_value(mut self, value: impl Into<String>) -> Self {
+        self.value = value.into();
+        self
+    }
+}
 /// The descriptor of [`DiscoveryFilterValue`].
 pub(crate) static DISCOVERY_FILTER_VALUE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -1245,6 +1637,105 @@ pub struct DiscoveryGoal {
     pub subscribed_entity: Option<String>,
     #[serde(rename = "terminalStateFilters", default)]
     pub terminal_state_filters: Vec<DiscoveryFilter>,
+}
+#[cfg(feature = "builders")]
+impl DiscoveryGoal {
+    /// Returns a `DiscoveryGoal` with the given fields set, each required `bool` `false` and every other field absent or empty.
+    #[must_use]
+    pub fn new(
+        label: impl Into<String>,
+        outcome: DiscoveryGoalOutcome,
+        prediction_type: DiscoveryPredictionType,
+    ) -> Self {
+        Self {
+            full_name: None,
+            active: false,
+            deployed_models: Vec::new(),
+            label: label.into(),
+            model_cards: Vec::new(),
+            outcome,
+            prediction_type,
+            pushback_field: None,
+            pushback_type: None,
+            subscribed_entity: None,
+            terminal_state_filters: Vec::new(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `active`.
+    #[must_use]
+    pub fn with_active(mut self, active: bool) -> Self {
+        self.active = active;
+        self
+    }
+    /// Adds to `deployedModels`.
+    #[must_use]
+    pub fn with_deployed_models(
+        mut self,
+        deployed_models: impl IntoIterator<Item = DiscoveryDeployedModel>,
+    ) -> Self {
+        self.deployed_models.extend(deployed_models);
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Adds to `modelCards`.
+    #[must_use]
+    pub fn with_model_cards(
+        mut self,
+        model_cards: impl IntoIterator<Item = DiscoveryModelCard>,
+    ) -> Self {
+        self.model_cards.extend(model_cards);
+        self
+    }
+    /// Sets `outcome`.
+    #[must_use]
+    pub fn with_outcome(mut self, outcome: DiscoveryGoalOutcome) -> Self {
+        self.outcome = outcome;
+        self
+    }
+    /// Sets `predictionType`.
+    #[must_use]
+    pub fn with_prediction_type(mut self, prediction_type: DiscoveryPredictionType) -> Self {
+        self.prediction_type = prediction_type;
+        self
+    }
+    /// Sets `pushbackField`.
+    #[must_use]
+    pub fn with_pushback_field(mut self, pushback_field: impl Into<String>) -> Self {
+        self.pushback_field = Some(pushback_field.into());
+        self
+    }
+    /// Sets `pushbackType`.
+    #[must_use]
+    pub fn with_pushback_type(mut self, pushback_type: DiscoveryPushbackType) -> Self {
+        self.pushback_type = Some(pushback_type);
+        self
+    }
+    /// Sets `subscribedEntity`.
+    #[must_use]
+    pub fn with_subscribed_entity(mut self, subscribed_entity: impl Into<String>) -> Self {
+        self.subscribed_entity = Some(subscribed_entity.into());
+        self
+    }
+    /// Adds to `terminalStateFilters`.
+    #[must_use]
+    pub fn with_terminal_state_filters(
+        mut self,
+        terminal_state_filters: impl IntoIterator<Item = DiscoveryFilter>,
+    ) -> Self {
+        self.terminal_state_filters.extend(terminal_state_filters);
+        self
+    }
 }
 /// The descriptor of [`DiscoveryGoal`].
 pub(crate) static DISCOVERY_GOAL_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1409,6 +1900,47 @@ pub struct DiscoveryGoalOutcome {
     )]
     pub mapped_field: Option<String>,
 }
+#[cfg(feature = "builders")]
+impl DiscoveryGoalOutcome {
+    /// Returns a `DiscoveryGoalOutcome` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        field: impl Into<String>,
+        field_label: impl Into<String>,
+        goal: DiscoveryOutcomeGoal,
+    ) -> Self {
+        Self {
+            field: field.into(),
+            field_label: field_label.into(),
+            goal,
+            mapped_field: None,
+        }
+    }
+    /// Sets `field`.
+    #[must_use]
+    pub fn with_field(mut self, field: impl Into<String>) -> Self {
+        self.field = field.into();
+        self
+    }
+    /// Sets `fieldLabel`.
+    #[must_use]
+    pub fn with_field_label(mut self, field_label: impl Into<String>) -> Self {
+        self.field_label = field_label.into();
+        self
+    }
+    /// Sets `goal`.
+    #[must_use]
+    pub fn with_goal(mut self, goal: DiscoveryOutcomeGoal) -> Self {
+        self.goal = goal;
+        self
+    }
+    /// Sets `mappedField`.
+    #[must_use]
+    pub fn with_mapped_field(mut self, mapped_field: impl Into<String>) -> Self {
+        self.mapped_field = Some(mapped_field.into());
+        self
+    }
+}
 /// The descriptor of [`DiscoveryGoalOutcome`].
 pub(crate) static DISCOVERY_GOAL_OUTCOME_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -1491,6 +2023,38 @@ pub struct DiscoveryModelCard {
     pub label: Option<String>,
     #[serde(rename = "sections", default, skip_serializing_if = "Option::is_none")]
     pub sections: Option<String>,
+}
+#[cfg(feature = "builders")]
+impl DiscoveryModelCard {
+    /// Returns a `DiscoveryModelCard` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `contactEmail`.
+    #[must_use]
+    pub fn with_contact_email(mut self, contact_email: impl Into<String>) -> Self {
+        self.contact_email = Some(contact_email.into());
+        self
+    }
+    /// Sets `contactName`.
+    #[must_use]
+    pub fn with_contact_name(mut self, contact_name: impl Into<String>) -> Self {
+        self.contact_name = Some(contact_name.into());
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = Some(label.into());
+        self
+    }
+    /// Sets `sections`.
+    #[must_use]
+    pub fn with_sections(mut self, sections: impl Into<String>) -> Self {
+        self.sections = Some(sections.into());
+        self
+    }
 }
 /// The descriptor of [`DiscoveryModelCard`].
 pub(crate) static DISCOVERY_MODEL_CARD_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1579,6 +2143,61 @@ pub struct DiscoveryModelField {
     pub r#type: DiscoveryModelFieldType,
     #[serde(rename = "values", default)]
     pub values: Vec<String>,
+}
+#[cfg(feature = "builders")]
+impl DiscoveryModelField {
+    /// Returns a `DiscoveryModelField` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(
+        label: impl Into<String>,
+        name: impl Into<String>,
+        r#type: DiscoveryModelFieldType,
+    ) -> Self {
+        Self {
+            is_disparate_impact: None,
+            is_sensitive: None,
+            label: label.into(),
+            name: name.into(),
+            r#type,
+            values: Vec::new(),
+        }
+    }
+    /// Sets `isDisparateImpact`.
+    #[must_use]
+    pub fn with_is_disparate_impact(mut self, is_disparate_impact: bool) -> Self {
+        self.is_disparate_impact = Some(is_disparate_impact);
+        self
+    }
+    /// Sets `isSensitive`.
+    #[must_use]
+    pub fn with_is_sensitive(mut self, is_sensitive: bool) -> Self {
+        self.is_sensitive = Some(is_sensitive);
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+    /// Sets `type`.
+    #[must_use]
+    pub fn with_type(mut self, r#type: DiscoveryModelFieldType) -> Self {
+        self.r#type = r#type;
+        self
+    }
+    /// Adds to `values`.
+    #[must_use]
+    pub fn with_values(mut self, values: impl IntoIterator<Item = impl Into<String>>) -> Self {
+        self.values.extend(values.into_iter().map(Into::into));
+        self
+    }
 }
 /// The descriptor of [`DiscoveryModelField`].
 pub(crate) static DISCOVERY_MODEL_FIELD_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1867,6 +2486,51 @@ pub struct DiscoveryModelTransform {
     #[serde(rename = "type", default)]
     pub r#type: String,
 }
+#[cfg(feature = "builders")]
+impl DiscoveryModelTransform {
+    /// Returns a `DiscoveryModelTransform` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(r#type: impl Into<String>) -> Self {
+        Self {
+            config: None,
+            source_field_names: Vec::new(),
+            target_field_names: Vec::new(),
+            r#type: r#type.into(),
+        }
+    }
+    /// Sets `config`.
+    #[must_use]
+    pub fn with_config(mut self, config: impl Into<String>) -> Self {
+        self.config = Some(config.into());
+        self
+    }
+    /// Adds to `sourceFieldNames`.
+    #[must_use]
+    pub fn with_source_field_names(
+        mut self,
+        source_field_names: impl IntoIterator<Item = impl Into<String>>,
+    ) -> Self {
+        self.source_field_names
+            .extend(source_field_names.into_iter().map(Into::into));
+        self
+    }
+    /// Adds to `targetFieldNames`.
+    #[must_use]
+    pub fn with_target_field_names(
+        mut self,
+        target_field_names: impl IntoIterator<Item = impl Into<String>>,
+    ) -> Self {
+        self.target_field_names
+            .extend(target_field_names.into_iter().map(Into::into));
+        self
+    }
+    /// Sets `type`.
+    #[must_use]
+    pub fn with_type(mut self, r#type: impl Into<String>) -> Self {
+        self.r#type = r#type.into();
+        self
+    }
+}
 /// The descriptor of [`DiscoveryModelTransform`].
 pub(crate) static DISCOVERY_MODEL_TRANSFORM_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -2076,6 +2740,32 @@ pub struct DiscoveryPrescribableField {
     #[serde(rename = "name", default)]
     pub name: String,
 }
+#[cfg(feature = "builders")]
+impl DiscoveryPrescribableField {
+    /// Returns a `DiscoveryPrescribableField` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(name: impl Into<String>) -> Self {
+        Self {
+            custom_definitions: Vec::new(),
+            name: name.into(),
+        }
+    }
+    /// Adds to `customDefinitions`.
+    #[must_use]
+    pub fn with_custom_definitions(
+        mut self,
+        custom_definitions: impl IntoIterator<Item = DiscoveryCustomPrescribableFieldDefinition>,
+    ) -> Self {
+        self.custom_definitions.extend(custom_definitions);
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+}
 /// The descriptor of [`DiscoveryPrescribableField`].
 pub(crate) static DISCOVERY_PRESCRIBABLE_FIELD_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -2221,6 +2911,94 @@ pub struct DiscoveryStory {
         skip_serializing_if = "Option::is_none"
     )]
     pub validation_container: Option<String>,
+}
+#[cfg(feature = "builders")]
+impl DiscoveryStory {
+    /// Returns a `DiscoveryStory` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        application: impl Into<String>,
+        label: impl Into<String>,
+        outcome: DiscoveryStoryOutcome,
+        source_container: impl Into<String>,
+        source_type: impl Into<String>,
+    ) -> Self {
+        Self {
+            full_name: None,
+            content: None,
+            application: application.into(),
+            autopilot: None,
+            classification_threshold: None,
+            label: label.into(),
+            outcome,
+            source_container: source_container.into(),
+            source_type: source_type.into(),
+            validation_container: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `content`.
+    #[must_use]
+    pub fn with_content(mut self, content: impl Into<String>) -> Self {
+        self.content = Some(content.into());
+        self
+    }
+    /// Sets `application`.
+    #[must_use]
+    pub fn with_application(mut self, application: impl Into<String>) -> Self {
+        self.application = application.into();
+        self
+    }
+    /// Sets `autopilot`.
+    #[must_use]
+    pub fn with_autopilot(mut self, autopilot: impl Into<String>) -> Self {
+        self.autopilot = Some(autopilot.into());
+        self
+    }
+    /// Sets `classificationThreshold`.
+    #[must_use]
+    pub fn with_classification_threshold(
+        mut self,
+        classification_threshold: crate::Decimal,
+    ) -> Self {
+        self.classification_threshold = Some(classification_threshold);
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Sets `outcome`.
+    #[must_use]
+    pub fn with_outcome(mut self, outcome: DiscoveryStoryOutcome) -> Self {
+        self.outcome = outcome;
+        self
+    }
+    /// Sets `sourceContainer`.
+    #[must_use]
+    pub fn with_source_container(mut self, source_container: impl Into<String>) -> Self {
+        self.source_container = source_container.into();
+        self
+    }
+    /// Sets `sourceType`.
+    #[must_use]
+    pub fn with_source_type(mut self, source_type: impl Into<String>) -> Self {
+        self.source_type = source_type.into();
+        self
+    }
+    /// Sets `validationContainer`.
+    #[must_use]
+    pub fn with_validation_container(mut self, validation_container: impl Into<String>) -> Self {
+        self.validation_container = Some(validation_container.into());
+        self
+    }
 }
 /// The descriptor of [`DiscoveryStory`].
 pub(crate) static DISCOVERY_STORY_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -2386,6 +3164,62 @@ pub struct DiscoveryStoryOutcome {
     pub success_value: Option<String>,
     #[serde(rename = "type", default)]
     pub r#type: String,
+}
+#[cfg(feature = "builders")]
+impl DiscoveryStoryOutcome {
+    /// Returns a `DiscoveryStoryOutcome` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        field: impl Into<String>,
+        goal: impl Into<String>,
+        label: impl Into<String>,
+        r#type: impl Into<String>,
+    ) -> Self {
+        Self {
+            failure_value: None,
+            field: field.into(),
+            goal: goal.into(),
+            label: label.into(),
+            success_value: None,
+            r#type: r#type.into(),
+        }
+    }
+    /// Sets `failureValue`.
+    #[must_use]
+    pub fn with_failure_value(mut self, failure_value: impl Into<String>) -> Self {
+        self.failure_value = Some(failure_value.into());
+        self
+    }
+    /// Sets `field`.
+    #[must_use]
+    pub fn with_field(mut self, field: impl Into<String>) -> Self {
+        self.field = field.into();
+        self
+    }
+    /// Sets `goal`.
+    #[must_use]
+    pub fn with_goal(mut self, goal: impl Into<String>) -> Self {
+        self.goal = goal.into();
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Sets `successValue`.
+    #[must_use]
+    pub fn with_success_value(mut self, success_value: impl Into<String>) -> Self {
+        self.success_value = Some(success_value.into());
+        self
+    }
+    /// Sets `type`.
+    #[must_use]
+    pub fn with_type(mut self, r#type: impl Into<String>) -> Self {
+        self.r#type = r#type.into();
+        self
+    }
 }
 /// The descriptor of [`DiscoveryStoryOutcome`].
 pub(crate) static DISCOVERY_STORY_OUTCOME_DESCRIPTOR: crate::descriptor::TypeDescriptor =

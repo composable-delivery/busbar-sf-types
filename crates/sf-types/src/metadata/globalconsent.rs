@@ -233,6 +233,50 @@ pub struct GlobalConsentDefinition {
     #[serde(rename = "label", default)]
     pub label: String,
 }
+#[cfg(feature = "builders")]
+impl GlobalConsentDefinition {
+    /// Returns a `GlobalConsentDefinition` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(label: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            description: None,
+            is_active: None,
+            key_attributes: None,
+            label: label.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `isActive`.
+    #[must_use]
+    pub fn with_is_active(mut self, is_active: bool) -> Self {
+        self.is_active = Some(is_active);
+        self
+    }
+    /// Sets `keyAttributes`.
+    #[must_use]
+    pub fn with_key_attributes(mut self, key_attributes: impl Into<String>) -> Self {
+        self.key_attributes = Some(key_attributes.into());
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+}
 /// The descriptor of [`GlobalConsentDefinition`].
 pub(crate) static GLOBAL_CONSENT_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -346,6 +390,50 @@ pub struct GlobalConsentExtendedAttribute {
     )]
     pub picklist_values: Option<String>,
 }
+#[cfg(feature = "builders")]
+impl GlobalConsentExtendedAttribute {
+    /// Returns a `GlobalConsentExtendedAttribute` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(label: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            attribute_type: None,
+            field_type: None,
+            label: label.into(),
+            picklist_values: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `attributeType`.
+    #[must_use]
+    pub fn with_attribute_type(mut self, attribute_type: ExtendedAttributeType) -> Self {
+        self.attribute_type = Some(attribute_type);
+        self
+    }
+    /// Sets `fieldType`.
+    #[must_use]
+    pub fn with_field_type(mut self, field_type: ExtendedFieldType) -> Self {
+        self.field_type = Some(field_type);
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Sets `picklistValues`.
+    #[must_use]
+    pub fn with_picklist_values(mut self, picklist_values: impl Into<String>) -> Self {
+        self.picklist_values = Some(picklist_values.into());
+        self
+    }
+}
 /// The descriptor of [`GlobalConsentExtendedAttribute`].
 pub(crate) static GLOBAL_CONSENT_EXTENDED_ATTRIBUTE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -448,6 +536,50 @@ pub struct GlobalConsentManagementLayout {
     pub label: String,
     #[serde(rename = "layout", default, skip_serializing_if = "Option::is_none")]
     pub layout: Option<String>,
+}
+#[cfg(feature = "builders")]
+impl GlobalConsentManagementLayout {
+    /// Returns a `GlobalConsentManagementLayout` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(consent_type: GlblConsentMgmtConsentType, label: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            consent_type,
+            description: None,
+            label: label.into(),
+            layout: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `consentType`.
+    #[must_use]
+    pub fn with_consent_type(mut self, consent_type: GlblConsentMgmtConsentType) -> Self {
+        self.consent_type = consent_type;
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Sets `layout`.
+    #[must_use]
+    pub fn with_layout(mut self, layout: impl Into<String>) -> Self {
+        self.layout = Some(layout.into());
+        self
+    }
 }
 /// The descriptor of [`GlobalConsentManagementLayout`].
 pub(crate) static GLOBAL_CONSENT_MANAGEMENT_LAYOUT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -553,6 +685,43 @@ pub struct GlobalConsentPurpose {
     #[serde(rename = "label", default)]
     pub label: String,
 }
+#[cfg(feature = "builders")]
+impl GlobalConsentPurpose {
+    /// Returns a `GlobalConsentPurpose` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(label: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            consent_type: None,
+            is_active: None,
+            label: label.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `consentType`.
+    #[must_use]
+    pub fn with_consent_type(mut self, consent_type: GlblConsentMgmtConsentType) -> Self {
+        self.consent_type = Some(consent_type);
+        self
+    }
+    /// Sets `isActive`.
+    #[must_use]
+    pub fn with_is_active(mut self, is_active: bool) -> Self {
+        self.is_active = Some(is_active);
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+}
 /// The descriptor of [`GlobalConsentPurpose`].
 pub(crate) static GLOBAL_CONSENT_PURPOSE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -638,6 +807,36 @@ pub struct GlobalConsentStatus {
     pub is_active: Option<bool>,
     #[serde(rename = "label", default)]
     pub label: String,
+}
+#[cfg(feature = "builders")]
+impl GlobalConsentStatus {
+    /// Returns a `GlobalConsentStatus` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(label: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            is_active: None,
+            label: label.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `isActive`.
+    #[must_use]
+    pub fn with_is_active(mut self, is_active: bool) -> Self {
+        self.is_active = Some(is_active);
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
 }
 /// The descriptor of [`GlobalConsentStatus`].
 pub(crate) static GLOBAL_CONSENT_STATUS_DESCRIPTOR: crate::descriptor::TypeDescriptor =

@@ -107,6 +107,170 @@ pub struct BusinessHoursEntry {
     )]
     pub wednesday_start_time: Option<crate::temporal_value::TemporalValue>,
 }
+#[cfg(feature = "builders")]
+impl BusinessHoursEntry {
+    /// Returns a `BusinessHoursEntry` with each required `bool` `false` and every other field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `active`.
+    #[must_use]
+    pub fn with_active(mut self, active: bool) -> Self {
+        self.active = Some(active);
+        self
+    }
+    /// Sets `default`.
+    #[must_use]
+    pub fn with_default(mut self, default: bool) -> Self {
+        self.default = default;
+        self
+    }
+    /// Sets `fridayEndTime`.
+    #[must_use]
+    pub fn with_friday_end_time(
+        mut self,
+        friday_end_time: crate::temporal_value::TemporalValue,
+    ) -> Self {
+        self.friday_end_time = Some(friday_end_time);
+        self
+    }
+    /// Sets `fridayStartTime`.
+    #[must_use]
+    pub fn with_friday_start_time(
+        mut self,
+        friday_start_time: crate::temporal_value::TemporalValue,
+    ) -> Self {
+        self.friday_start_time = Some(friday_start_time);
+        self
+    }
+    /// Sets `mondayEndTime`.
+    #[must_use]
+    pub fn with_monday_end_time(
+        mut self,
+        monday_end_time: crate::temporal_value::TemporalValue,
+    ) -> Self {
+        self.monday_end_time = Some(monday_end_time);
+        self
+    }
+    /// Sets `mondayStartTime`.
+    #[must_use]
+    pub fn with_monday_start_time(
+        mut self,
+        monday_start_time: crate::temporal_value::TemporalValue,
+    ) -> Self {
+        self.monday_start_time = Some(monday_start_time);
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = Some(name.into());
+        self
+    }
+    /// Sets `saturdayEndTime`.
+    #[must_use]
+    pub fn with_saturday_end_time(
+        mut self,
+        saturday_end_time: crate::temporal_value::TemporalValue,
+    ) -> Self {
+        self.saturday_end_time = Some(saturday_end_time);
+        self
+    }
+    /// Sets `saturdayStartTime`.
+    #[must_use]
+    pub fn with_saturday_start_time(
+        mut self,
+        saturday_start_time: crate::temporal_value::TemporalValue,
+    ) -> Self {
+        self.saturday_start_time = Some(saturday_start_time);
+        self
+    }
+    /// Sets `sundayEndTime`.
+    #[must_use]
+    pub fn with_sunday_end_time(
+        mut self,
+        sunday_end_time: crate::temporal_value::TemporalValue,
+    ) -> Self {
+        self.sunday_end_time = Some(sunday_end_time);
+        self
+    }
+    /// Sets `sundayStartTime`.
+    #[must_use]
+    pub fn with_sunday_start_time(
+        mut self,
+        sunday_start_time: crate::temporal_value::TemporalValue,
+    ) -> Self {
+        self.sunday_start_time = Some(sunday_start_time);
+        self
+    }
+    /// Sets `thursdayEndTime`.
+    #[must_use]
+    pub fn with_thursday_end_time(
+        mut self,
+        thursday_end_time: crate::temporal_value::TemporalValue,
+    ) -> Self {
+        self.thursday_end_time = Some(thursday_end_time);
+        self
+    }
+    /// Sets `thursdayStartTime`.
+    #[must_use]
+    pub fn with_thursday_start_time(
+        mut self,
+        thursday_start_time: crate::temporal_value::TemporalValue,
+    ) -> Self {
+        self.thursday_start_time = Some(thursday_start_time);
+        self
+    }
+    /// Sets `timeZoneId`.
+    #[must_use]
+    pub fn with_time_zone_id(mut self, time_zone_id: impl Into<String>) -> Self {
+        self.time_zone_id = Some(time_zone_id.into());
+        self
+    }
+    /// Sets `tuesdayEndTime`.
+    #[must_use]
+    pub fn with_tuesday_end_time(
+        mut self,
+        tuesday_end_time: crate::temporal_value::TemporalValue,
+    ) -> Self {
+        self.tuesday_end_time = Some(tuesday_end_time);
+        self
+    }
+    /// Sets `tuesdayStartTime`.
+    #[must_use]
+    pub fn with_tuesday_start_time(
+        mut self,
+        tuesday_start_time: crate::temporal_value::TemporalValue,
+    ) -> Self {
+        self.tuesday_start_time = Some(tuesday_start_time);
+        self
+    }
+    /// Sets `wednesdayEndTime`.
+    #[must_use]
+    pub fn with_wednesday_end_time(
+        mut self,
+        wednesday_end_time: crate::temporal_value::TemporalValue,
+    ) -> Self {
+        self.wednesday_end_time = Some(wednesday_end_time);
+        self
+    }
+    /// Sets `wednesdayStartTime`.
+    #[must_use]
+    pub fn with_wednesday_start_time(
+        mut self,
+        wednesday_start_time: crate::temporal_value::TemporalValue,
+    ) -> Self {
+        self.wednesday_start_time = Some(wednesday_start_time);
+        self
+    }
+}
 /// The descriptor of [`BusinessHoursEntry`].
 pub(crate) static BUSINESS_HOURS_ENTRY_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -621,6 +785,92 @@ pub struct RuleDefinition {
     #[serde(rename = "usageType", default)]
     pub usage_type: String,
 }
+#[cfg(feature = "builders")]
+impl RuleDefinition {
+    /// Returns a `RuleDefinition` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        api_name: impl Into<String>,
+        label: impl Into<String>,
+        rule_payload: impl Into<String>,
+        rule_status: ContextRuleStatus,
+        start_date: crate::temporal_value::TemporalValue,
+        usage_type: impl Into<String>,
+    ) -> Self {
+        Self {
+            api_name: api_name.into(),
+            description: None,
+            end_date: None,
+            label: label.into(),
+            rule_payload: rule_payload.into(),
+            rule_status,
+            sequence_number: None,
+            start_date,
+            usage_sub_type: None,
+            usage_type: usage_type.into(),
+        }
+    }
+    /// Sets `apiName`.
+    #[must_use]
+    pub fn with_api_name(mut self, api_name: impl Into<String>) -> Self {
+        self.api_name = api_name.into();
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `endDate`.
+    #[must_use]
+    pub fn with_end_date(mut self, end_date: crate::temporal_value::TemporalValue) -> Self {
+        self.end_date = Some(end_date);
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Sets `rulePayload`.
+    #[must_use]
+    pub fn with_rule_payload(mut self, rule_payload: impl Into<String>) -> Self {
+        self.rule_payload = rule_payload.into();
+        self
+    }
+    /// Sets `ruleStatus`.
+    #[must_use]
+    pub fn with_rule_status(mut self, rule_status: ContextRuleStatus) -> Self {
+        self.rule_status = rule_status;
+        self
+    }
+    /// Sets `sequenceNumber`.
+    #[must_use]
+    pub fn with_sequence_number(mut self, sequence_number: i32) -> Self {
+        self.sequence_number = Some(sequence_number);
+        self
+    }
+    /// Sets `startDate`.
+    #[must_use]
+    pub fn with_start_date(mut self, start_date: crate::temporal_value::TemporalValue) -> Self {
+        self.start_date = start_date;
+        self
+    }
+    /// Sets `usageSubType`.
+    #[must_use]
+    pub fn with_usage_sub_type(mut self, usage_sub_type: impl Into<String>) -> Self {
+        self.usage_sub_type = Some(usage_sub_type.into());
+        self
+    }
+    /// Sets `usageType`.
+    #[must_use]
+    pub fn with_usage_type(mut self, usage_type: impl Into<String>) -> Self {
+        self.usage_type = usage_type.into();
+        self
+    }
+}
 /// The descriptor of [`RuleDefinition`].
 pub(crate) static RULE_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -772,6 +1022,72 @@ pub struct RuleLibraryDefinition {
     #[serde(rename = "usageType")]
     pub usage_type: ContextRuleUsageType,
 }
+#[cfg(feature = "builders")]
+impl RuleLibraryDefinition {
+    /// Returns a `RuleLibraryDefinition` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(
+        context_definition: impl Into<String>,
+        context_rule_status: ContextRuleStatus,
+        label: impl Into<String>,
+        usage_type: ContextRuleUsageType,
+    ) -> Self {
+        Self {
+            full_name: None,
+            context_definition: context_definition.into(),
+            context_rule_status,
+            description: None,
+            label: label.into(),
+            ruleset_definitions: Vec::new(),
+            usage_type,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `contextDefinition`.
+    #[must_use]
+    pub fn with_context_definition(mut self, context_definition: impl Into<String>) -> Self {
+        self.context_definition = context_definition.into();
+        self
+    }
+    /// Sets `contextRuleStatus`.
+    #[must_use]
+    pub fn with_context_rule_status(mut self, context_rule_status: ContextRuleStatus) -> Self {
+        self.context_rule_status = context_rule_status;
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Adds to `rulesetDefinitions`.
+    #[must_use]
+    pub fn with_ruleset_definitions(
+        mut self,
+        ruleset_definitions: impl IntoIterator<Item = RulesetDefinition>,
+    ) -> Self {
+        self.ruleset_definitions.extend(ruleset_definitions);
+        self
+    }
+    /// Sets `usageType`.
+    #[must_use]
+    pub fn with_usage_type(mut self, usage_type: ContextRuleUsageType) -> Self {
+        self.usage_type = usage_type;
+        self
+    }
+}
 /// The descriptor of [`RuleLibraryDefinition`].
 pub(crate) static RULE_LIBRARY_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -895,6 +1211,80 @@ pub struct RulesetDefinition {
     pub status: ContextRuleStatus,
     #[serde(rename = "usageType", default)]
     pub usage_type: String,
+}
+#[cfg(feature = "builders")]
+impl RulesetDefinition {
+    /// Returns a `RulesetDefinition` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(
+        api_name: impl Into<String>,
+        execution_type: ExecutionType,
+        label: impl Into<String>,
+        status: ContextRuleStatus,
+        usage_type: impl Into<String>,
+    ) -> Self {
+        Self {
+            api_name: api_name.into(),
+            end_date: None,
+            execution_type,
+            label: label.into(),
+            rule_definitions: Vec::new(),
+            start_date: None,
+            status,
+            usage_type: usage_type.into(),
+        }
+    }
+    /// Sets `apiName`.
+    #[must_use]
+    pub fn with_api_name(mut self, api_name: impl Into<String>) -> Self {
+        self.api_name = api_name.into();
+        self
+    }
+    /// Sets `endDate`.
+    #[must_use]
+    pub fn with_end_date(mut self, end_date: crate::temporal_value::TemporalValue) -> Self {
+        self.end_date = Some(end_date);
+        self
+    }
+    /// Sets `executionType`.
+    #[must_use]
+    pub fn with_execution_type(mut self, execution_type: ExecutionType) -> Self {
+        self.execution_type = execution_type;
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Adds to `ruleDefinitions`.
+    #[must_use]
+    pub fn with_rule_definitions(
+        mut self,
+        rule_definitions: impl IntoIterator<Item = RuleDefinition>,
+    ) -> Self {
+        self.rule_definitions.extend(rule_definitions);
+        self
+    }
+    /// Sets `startDate`.
+    #[must_use]
+    pub fn with_start_date(mut self, start_date: crate::temporal_value::TemporalValue) -> Self {
+        self.start_date = Some(start_date);
+        self
+    }
+    /// Sets `status`.
+    #[must_use]
+    pub fn with_status(mut self, status: ContextRuleStatus) -> Self {
+        self.status = status;
+        self
+    }
+    /// Sets `usageType`.
+    #[must_use]
+    pub fn with_usage_type(mut self, usage_type: impl Into<String>) -> Self {
+        self.usage_type = usage_type.into();
+        self
+    }
 }
 /// The descriptor of [`RulesetDefinition`].
 pub(crate) static RULESET_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescriptor =

@@ -40,6 +40,71 @@ pub struct ReferralIntakeConfiguration {
     )]
     pub omniscript_definition: Option<String>,
 }
+#[cfg(feature = "builders")]
+impl ReferralIntakeConfiguration {
+    /// Returns a `ReferralIntakeConfiguration` with the given fields set, each required `bool` `false` and every other field absent.
+    #[must_use]
+    pub fn new(label: impl Into<String>, master_label: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            context_definition: None,
+            description: None,
+            is_active: false,
+            is_configuration_data_synced: None,
+            label: label.into(),
+            master_label: master_label.into(),
+            omniscript_definition: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `contextDefinition`.
+    #[must_use]
+    pub fn with_context_definition(mut self, context_definition: impl Into<String>) -> Self {
+        self.context_definition = Some(context_definition.into());
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `isActive`.
+    #[must_use]
+    pub fn with_is_active(mut self, is_active: bool) -> Self {
+        self.is_active = is_active;
+        self
+    }
+    /// Sets `isConfigurationDataSynced`.
+    #[must_use]
+    pub fn with_is_configuration_data_synced(mut self, is_configuration_data_synced: bool) -> Self {
+        self.is_configuration_data_synced = Some(is_configuration_data_synced);
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `omniscriptDefinition`.
+    #[must_use]
+    pub fn with_omniscript_definition(mut self, omniscript_definition: impl Into<String>) -> Self {
+        self.omniscript_definition = Some(omniscript_definition.into());
+        self
+    }
+}
 /// The descriptor of [`ReferralIntakeConfiguration`].
 pub(crate) static REFERRAL_INTAKE_CONFIGURATION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -174,6 +239,61 @@ pub struct ReferralReceiverConfiguration {
     pub master_label: String,
     #[serde(rename = "omniscriptDefinition", default)]
     pub omniscript_definition: String,
+}
+#[cfg(feature = "builders")]
+impl ReferralReceiverConfiguration {
+    /// Returns a `ReferralReceiverConfiguration` with the given fields set, each required `bool` `false` and every other field absent.
+    #[must_use]
+    pub fn new(
+        label: impl Into<String>,
+        master_label: impl Into<String>,
+        omniscript_definition: impl Into<String>,
+    ) -> Self {
+        Self {
+            full_name: None,
+            description: None,
+            is_active: false,
+            label: label.into(),
+            master_label: master_label.into(),
+            omniscript_definition: omniscript_definition.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `isActive`.
+    #[must_use]
+    pub fn with_is_active(mut self, is_active: bool) -> Self {
+        self.is_active = is_active;
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `omniscriptDefinition`.
+    #[must_use]
+    pub fn with_omniscript_definition(mut self, omniscript_definition: impl Into<String>) -> Self {
+        self.omniscript_definition = omniscript_definition.into();
+        self
+    }
 }
 /// The descriptor of [`ReferralReceiverConfiguration`].
 pub(crate) static REFERRAL_RECEIVER_CONFIGURATION_DESCRIPTOR: crate::descriptor::TypeDescriptor =

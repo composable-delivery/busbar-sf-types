@@ -1,6 +1,7 @@
 //! The Rust sources of the generated crate, built as token trees with `quote` and printed
 //! with `prettyplease`.
 
+use super::constructors;
 use super::documents::{string_field, Document};
 use super::features::Features;
 use super::features::{API_VERSIONS, COMMON, SCRATCH_ORG_REQUIREMENTS};
@@ -635,8 +636,10 @@ impl<'m> Emitter<'m> {
         }
     }
 
-    fn field_type(&self, field: &Field, from: &str) -> TokenStream {
-        let mut inner = match &field.target {
+    /// The type of one value of `field`, written in `from`: the type without the `Box`, the
+    /// `Vec` or map and the `Option` that [`Emitter::field_type`] puts around it.
+    fn element_type(&self, field: &Field, from: &str) -> TokenStream {
+        match &field.target {
             Target::Type(id) => self.type_path(*id, from),
             Target::Scalar(ScalarKind::String) => match field.text_kind {
                 Some(kind) => {
@@ -655,7 +658,11 @@ impl<'m> Emitter<'m> {
             }
             Target::Scalar(ScalarKind::XsiValue) => quote! { crate::xsi_value::XsiValue },
             Target::Untyped(..) => quote! { serde_json::Value },
-        };
+        }
+    }
+
+    fn field_type(&self, field: &Field, from: &str) -> TokenStream {
+        let mut inner = self.element_type(field, from);
         if field.boxed {
             inner = quote! { Box<#inner> };
         }
@@ -842,9 +849,20 @@ impl<'m> Emitter<'m> {
                 }
             }
         };
+        // A declared struct is an object's record type, whose tokens `declared` holds and whose
+        // fields are read from what an org returns, not written by a caller, so it has no
+        // constructor or setters.
+        let constructors = match &t.body {
+            Body::Struct(fields) if !self.declared.contains_key(&id) => {
+                constructors::impl_block(&name, t.default, fields, |field| {
+                    self.element_type(field, &t.module)
+                })
+            }
+            _ => TokenStream::new(),
+        };
         let descriptor = self.descriptor(id);
         let impls = self.impls(id);
-        quote! { #definition #descriptor #impls }
+        quote! { #definition #constructors #descriptor #impls }
     }
 
     fn descriptor(&self, id: TypeId) -> TokenStream {

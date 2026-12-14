@@ -12,6 +12,43 @@ pub struct Orchestration {
     #[serde(rename = "masterLabel", default)]
     pub master_label: String,
 }
+#[cfg(feature = "builders")]
+impl Orchestration {
+    /// Returns a `Orchestration` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(context: impl Into<String>, master_label: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            content: None,
+            context: context.into(),
+            master_label: master_label.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `content`.
+    #[must_use]
+    pub fn with_content(mut self, content: impl Into<String>) -> Self {
+        self.content = Some(content.into());
+        self
+    }
+    /// Sets `context`.
+    #[must_use]
+    pub fn with_context(mut self, context: impl Into<String>) -> Self {
+        self.context = context.into();
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+}
 /// The descriptor of [`Orchestration`].
 pub(crate) static ORCHESTRATION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -122,6 +159,99 @@ pub struct OrchestrationContext {
         skip_serializing_if = "Option::is_none"
     )]
     pub salesforce_object_primary_key: Option<String>,
+}
+#[cfg(feature = "builders")]
+impl OrchestrationContext {
+    /// Returns a `OrchestrationContext` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(
+        image_file: impl Into<String>,
+        image_scale: i32,
+        master_label: impl Into<String>,
+        runtime_type: impl Into<String>,
+    ) -> Self {
+        Self {
+            full_name: None,
+            datasets: Vec::new(),
+            description: None,
+            events: Vec::new(),
+            image_file: image_file.into(),
+            image_scale,
+            master_label: master_label.into(),
+            runtime_type: runtime_type.into(),
+            salesforce_object: None,
+            salesforce_object_primary_key: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Adds to `datasets`.
+    #[must_use]
+    pub fn with_datasets(
+        mut self,
+        datasets: impl IntoIterator<Item = OrchestrationContextDataset>,
+    ) -> Self {
+        self.datasets.extend(datasets);
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Adds to `events`.
+    #[must_use]
+    pub fn with_events(
+        mut self,
+        events: impl IntoIterator<Item = OrchestrationContextEvent>,
+    ) -> Self {
+        self.events.extend(events);
+        self
+    }
+    /// Sets `imageFile`.
+    #[must_use]
+    pub fn with_image_file(mut self, image_file: impl Into<String>) -> Self {
+        self.image_file = image_file.into();
+        self
+    }
+    /// Sets `imageScale`.
+    #[must_use]
+    pub fn with_image_scale(mut self, image_scale: i32) -> Self {
+        self.image_scale = image_scale;
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `runtimeType`.
+    #[must_use]
+    pub fn with_runtime_type(mut self, runtime_type: impl Into<String>) -> Self {
+        self.runtime_type = runtime_type.into();
+        self
+    }
+    /// Sets `salesforceObject`.
+    #[must_use]
+    pub fn with_salesforce_object(mut self, salesforce_object: impl Into<String>) -> Self {
+        self.salesforce_object = Some(salesforce_object.into());
+        self
+    }
+    /// Sets `salesforceObjectPrimaryKey`.
+    #[must_use]
+    pub fn with_salesforce_object_primary_key(
+        mut self,
+        salesforce_object_primary_key: impl Into<String>,
+    ) -> Self {
+        self.salesforce_object_primary_key = Some(salesforce_object_primary_key.into());
+        self
+    }
 }
 /// The descriptor of [`OrchestrationContext`].
 pub(crate) static ORCHESTRATION_CONTEXT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -266,6 +396,29 @@ pub struct OrchestrationContextDataset {
     #[serde(rename = "orchestrationDataset", default)]
     pub orchestration_dataset: String,
 }
+#[cfg(feature = "builders")]
+impl OrchestrationContextDataset {
+    /// Returns a `OrchestrationContextDataset` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(dataset_type: impl Into<String>, orchestration_dataset: impl Into<String>) -> Self {
+        Self {
+            dataset_type: dataset_type.into(),
+            orchestration_dataset: orchestration_dataset.into(),
+        }
+    }
+    /// Sets `datasetType`.
+    #[must_use]
+    pub fn with_dataset_type(mut self, dataset_type: impl Into<String>) -> Self {
+        self.dataset_type = dataset_type.into();
+        self
+    }
+    /// Sets `orchestrationDataset`.
+    #[must_use]
+    pub fn with_orchestration_dataset(mut self, orchestration_dataset: impl Into<String>) -> Self {
+        self.orchestration_dataset = orchestration_dataset.into();
+        self
+    }
+}
 /// The descriptor of [`OrchestrationContextDataset`].
 pub(crate) static ORCHESTRATION_CONTEXT_DATASET_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -318,6 +471,51 @@ pub struct OrchestrationContextEvent {
     pub platform_event: String,
     #[serde(rename = "platformEventPrimaryKey", default)]
     pub platform_event_primary_key: String,
+}
+#[cfg(feature = "builders")]
+impl OrchestrationContextEvent {
+    /// Returns a `OrchestrationContextEvent` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        event_type: impl Into<String>,
+        orchestration_event: impl Into<String>,
+        platform_event: impl Into<String>,
+        platform_event_primary_key: impl Into<String>,
+    ) -> Self {
+        Self {
+            event_type: event_type.into(),
+            orchestration_event: orchestration_event.into(),
+            platform_event: platform_event.into(),
+            platform_event_primary_key: platform_event_primary_key.into(),
+        }
+    }
+    /// Sets `eventType`.
+    #[must_use]
+    pub fn with_event_type(mut self, event_type: impl Into<String>) -> Self {
+        self.event_type = event_type.into();
+        self
+    }
+    /// Sets `orchestrationEvent`.
+    #[must_use]
+    pub fn with_orchestration_event(mut self, orchestration_event: impl Into<String>) -> Self {
+        self.orchestration_event = orchestration_event.into();
+        self
+    }
+    /// Sets `platformEvent`.
+    #[must_use]
+    pub fn with_platform_event(mut self, platform_event: impl Into<String>) -> Self {
+        self.platform_event = platform_event.into();
+        self
+    }
+    /// Sets `platformEventPrimaryKey`.
+    #[must_use]
+    pub fn with_platform_event_primary_key(
+        mut self,
+        platform_event_primary_key: impl Into<String>,
+    ) -> Self {
+        self.platform_event_primary_key = platform_event_primary_key.into();
+        self
+    }
 }
 /// The descriptor of [`OrchestrationContextEvent`].
 pub(crate) static ORCHESTRATION_CONTEXT_EVENT_DESCRIPTOR: crate::descriptor::TypeDescriptor =

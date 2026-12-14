@@ -27,6 +27,48 @@ pub struct EinsteinAssistantSettings {
     )]
     pub enable_einstein_enable_voice_logging: Option<bool>,
 }
+#[cfg(feature = "builders")]
+impl EinsteinAssistantSettings {
+    /// Returns a `EinsteinAssistantSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enableEinsteinAssistantDataExtractionEnabled`.
+    #[must_use]
+    pub fn with_enable_einstein_assistant_data_extraction_enabled(
+        mut self,
+        enable_einstein_assistant_data_extraction_enabled: bool,
+    ) -> Self {
+        self.enable_einstein_assistant_data_extraction_enabled =
+            Some(enable_einstein_assistant_data_extraction_enabled);
+        self
+    }
+    /// Sets `enableEinsteinAssistantEnabled`.
+    #[must_use]
+    pub fn with_enable_einstein_assistant_enabled(
+        mut self,
+        enable_einstein_assistant_enabled: bool,
+    ) -> Self {
+        self.enable_einstein_assistant_enabled = Some(enable_einstein_assistant_enabled);
+        self
+    }
+    /// Sets `enableEinsteinEnableVoiceLogging`.
+    #[must_use]
+    pub fn with_enable_einstein_enable_voice_logging(
+        mut self,
+        enable_einstein_enable_voice_logging: bool,
+    ) -> Self {
+        self.enable_einstein_enable_voice_logging = Some(enable_einstein_enable_voice_logging);
+        self
+    }
+}
 /// The descriptor of [`EinsteinAssistantSettings`].
 pub(crate) static EINSTEIN_ASSISTANT_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {

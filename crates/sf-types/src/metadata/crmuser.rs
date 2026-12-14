@@ -163,6 +163,192 @@ pub struct HighVelocitySalesSettings {
     )]
     pub enable_task_logging_pref: Option<bool>,
 }
+#[cfg(feature = "builders")]
+impl HighVelocitySalesSettings {
+    /// Returns a `HighVelocitySalesSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enableACAutoSendEmail`.
+    #[must_use]
+    pub fn with_enable_ac_auto_send_email(mut self, enable_ac_auto_send_email: bool) -> Self {
+        self.enable_ac_auto_send_email = Some(enable_ac_auto_send_email);
+        self
+    }
+    /// Sets `enableACChangeTargetAssignee`.
+    #[must_use]
+    pub fn with_enable_ac_change_target_assignee(
+        mut self,
+        enable_ac_change_target_assignee: bool,
+    ) -> Self {
+        self.enable_ac_change_target_assignee = Some(enable_ac_change_target_assignee);
+        self
+    }
+    /// Sets `enableACSkipWeekends`.
+    #[must_use]
+    pub fn with_enable_ac_skip_weekends(mut self, enable_ac_skip_weekends: bool) -> Self {
+        self.enable_ac_skip_weekends = Some(enable_ac_skip_weekends);
+        self
+    }
+    /// Sets `enableAssistiveCdncAgent`.
+    #[must_use]
+    pub fn with_enable_assistive_cdnc_agent(mut self, enable_assistive_cdnc_agent: bool) -> Self {
+        self.enable_assistive_cdnc_agent = Some(enable_assistive_cdnc_agent);
+        self
+    }
+    /// Sets `enableAutoBdrEmailPref`.
+    #[must_use]
+    pub fn with_enable_auto_bdr_email_pref(mut self, enable_auto_bdr_email_pref: bool) -> Self {
+        self.enable_auto_bdr_email_pref = Some(enable_auto_bdr_email_pref);
+        self
+    }
+    /// Sets `enableAutoBdrVoicePref`.
+    #[must_use]
+    pub fn with_enable_auto_bdr_voice_pref(mut self, enable_auto_bdr_voice_pref: bool) -> Self {
+        self.enable_auto_bdr_voice_pref = Some(enable_auto_bdr_voice_pref);
+        self
+    }
+    /// Sets `enableBusinessHours`.
+    #[must_use]
+    pub fn with_enable_business_hours(mut self, enable_business_hours: bool) -> Self {
+        self.enable_business_hours = Some(enable_business_hours);
+        self
+    }
+    /// Sets `enableCadenceVariantTestingPref`.
+    #[must_use]
+    pub fn with_enable_cadence_variant_testing_pref(
+        mut self,
+        enable_cadence_variant_testing_pref: bool,
+    ) -> Self {
+        self.enable_cadence_variant_testing_pref = Some(enable_cadence_variant_testing_pref);
+        self
+    }
+    /// Sets `enableChgTgtAssigneeUsrPermPref`.
+    #[must_use]
+    pub fn with_enable_chg_tgt_assignee_usr_perm_pref(
+        mut self,
+        enable_chg_tgt_assignee_usr_perm_pref: bool,
+    ) -> Self {
+        self.enable_chg_tgt_assignee_usr_perm_pref = Some(enable_chg_tgt_assignee_usr_perm_pref);
+        self
+    }
+    /// Sets `enableDispositionCategory`.
+    #[must_use]
+    pub fn with_enable_disposition_category(mut self, enable_disposition_category: bool) -> Self {
+        self.enable_disposition_category = Some(enable_disposition_category);
+        self
+    }
+    /// Sets `enableEinsteinSdrEmailPref`.
+    #[must_use]
+    pub fn with_enable_einstein_sdr_email_pref(
+        mut self,
+        enable_einstein_sdr_email_pref: bool,
+    ) -> Self {
+        self.enable_einstein_sdr_email_pref = Some(enable_einstein_sdr_email_pref);
+        self
+    }
+    /// Sets `enableEngagementWaveAnalyticsPref`.
+    #[must_use]
+    pub fn with_enable_engagement_wave_analytics_pref(
+        mut self,
+        enable_engagement_wave_analytics_pref: bool,
+    ) -> Self {
+        self.enable_engagement_wave_analytics_pref = Some(enable_engagement_wave_analytics_pref);
+        self
+    }
+    /// Sets `enableHighVelocitySales`.
+    #[must_use]
+    pub fn with_enable_high_velocity_sales(mut self, enable_high_velocity_sales: bool) -> Self {
+        self.enable_high_velocity_sales = Some(enable_high_velocity_sales);
+        self
+    }
+    /// Sets `enableHighVelocitySalesSetup`.
+    #[must_use]
+    pub fn with_enable_high_velocity_sales_setup(
+        mut self,
+        enable_high_velocity_sales_setup: bool,
+    ) -> Self {
+        self.enable_high_velocity_sales_setup = Some(enable_high_velocity_sales_setup);
+        self
+    }
+    /// Sets `enableInvoiceAttributionPref`.
+    #[must_use]
+    pub fn with_enable_invoice_attribution_pref(
+        mut self,
+        enable_invoice_attribution_pref: bool,
+    ) -> Self {
+        self.enable_invoice_attribution_pref = Some(enable_invoice_attribution_pref);
+        self
+    }
+    /// Sets `enableLogACallForCTIPref`.
+    #[must_use]
+    pub fn with_enable_log_a_call_for_cti_pref(
+        mut self,
+        enable_log_a_call_for_cti_pref: bool,
+    ) -> Self {
+        self.enable_log_a_call_for_cti_pref = Some(enable_log_a_call_for_cti_pref);
+        self
+    }
+    /// Sets `enableLogTasksForLinkedInPref`.
+    #[must_use]
+    pub fn with_enable_log_tasks_for_linked_in_pref(
+        mut self,
+        enable_log_tasks_for_linked_in_pref: bool,
+    ) -> Self {
+        self.enable_log_tasks_for_linked_in_pref = Some(enable_log_tasks_for_linked_in_pref);
+        self
+    }
+    /// Sets `enableMultipleCadencesPref`.
+    #[must_use]
+    pub fn with_enable_multiple_cadences_pref(
+        mut self,
+        enable_multiple_cadences_pref: bool,
+    ) -> Self {
+        self.enable_multiple_cadences_pref = Some(enable_multiple_cadences_pref);
+        self
+    }
+    /// Sets `enableOpportunityAttributionPermPref`.
+    #[must_use]
+    pub fn with_enable_opportunity_attribution_perm_pref(
+        mut self,
+        enable_opportunity_attribution_perm_pref: bool,
+    ) -> Self {
+        self.enable_opportunity_attribution_perm_pref =
+            Some(enable_opportunity_attribution_perm_pref);
+        self
+    }
+    /// Sets `enableProspectingCenterPref`.
+    #[must_use]
+    pub fn with_enable_prospecting_center_pref(
+        mut self,
+        enable_prospecting_center_pref: bool,
+    ) -> Self {
+        self.enable_prospecting_center_pref = Some(enable_prospecting_center_pref);
+        self
+    }
+    /// Sets `enableQuickCadenceAutoSendEmail`.
+    #[must_use]
+    pub fn with_enable_quick_cadence_auto_send_email(
+        mut self,
+        enable_quick_cadence_auto_send_email: bool,
+    ) -> Self {
+        self.enable_quick_cadence_auto_send_email = Some(enable_quick_cadence_auto_send_email);
+        self
+    }
+    /// Sets `enableTaskLoggingPref`.
+    #[must_use]
+    pub fn with_enable_task_logging_pref(mut self, enable_task_logging_pref: bool) -> Self {
+        self.enable_task_logging_pref = Some(enable_task_logging_pref);
+        self
+    }
+}
 /// The descriptor of [`HighVelocitySalesSettings`].
 pub(crate) static HIGH_VELOCITY_SALES_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -462,6 +648,47 @@ pub struct SalesWorkQueueSettings {
     pub target_entity: String,
     #[serde(rename = "targetField", default)]
     pub target_field: String,
+}
+#[cfg(feature = "builders")]
+impl SalesWorkQueueSettings {
+    /// Returns a `SalesWorkQueueSettings` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        feature_name: impl Into<String>,
+        target_entity: impl Into<String>,
+        target_field: impl Into<String>,
+    ) -> Self {
+        Self {
+            full_name: None,
+            feature_name: feature_name.into(),
+            target_entity: target_entity.into(),
+            target_field: target_field.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `featureName`.
+    #[must_use]
+    pub fn with_feature_name(mut self, feature_name: impl Into<String>) -> Self {
+        self.feature_name = feature_name.into();
+        self
+    }
+    /// Sets `targetEntity`.
+    #[must_use]
+    pub fn with_target_entity(mut self, target_entity: impl Into<String>) -> Self {
+        self.target_entity = target_entity.into();
+        self
+    }
+    /// Sets `targetField`.
+    #[must_use]
+    pub fn with_target_field(mut self, target_field: impl Into<String>) -> Self {
+        self.target_field = target_field.into();
+        self
+    }
 }
 /// The descriptor of [`SalesWorkQueueSettings`].
 pub(crate) static SALES_WORK_QUEUE_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =

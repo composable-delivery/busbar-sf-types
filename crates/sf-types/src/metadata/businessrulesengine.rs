@@ -17,6 +17,57 @@ pub struct ExpressionSetObjectAlias {
     #[serde(rename = "usageType")]
     pub usage_type: crate::common::ExpsSetProcessType,
 }
+#[cfg(feature = "builders")]
+impl ExpressionSetObjectAlias {
+    /// Returns a `ExpressionSetObjectAlias` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        data_type: ExpsSetObjectDataType,
+        object_api_name: impl Into<String>,
+        usage_type: crate::common::ExpsSetProcessType,
+    ) -> Self {
+        Self {
+            full_name: None,
+            data_type,
+            mappings: None,
+            object_api_name: object_api_name.into(),
+            usage_type,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `dataType`.
+    #[must_use]
+    pub fn with_data_type(mut self, data_type: ExpsSetObjectDataType) -> Self {
+        self.data_type = data_type;
+        self
+    }
+    /// Adds to `mappings`.
+    #[must_use]
+    pub fn with_mappings(
+        mut self,
+        mappings: impl IntoIterator<Item = ExpressionSetObjectAliasField>,
+    ) -> Self {
+        self.mappings.get_or_insert_with(Vec::new).extend(mappings);
+        self
+    }
+    /// Sets `objectApiName`.
+    #[must_use]
+    pub fn with_object_api_name(mut self, object_api_name: impl Into<String>) -> Self {
+        self.object_api_name = object_api_name.into();
+        self
+    }
+    /// Sets `usageType`.
+    #[must_use]
+    pub fn with_usage_type(mut self, usage_type: crate::common::ExpsSetProcessType) -> Self {
+        self.usage_type = usage_type;
+        self
+    }
+}
 /// The descriptor of [`ExpressionSetObjectAlias`].
 pub(crate) static EXPRESSION_SET_OBJECT_ALIAS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -120,6 +171,43 @@ pub struct ExpressionSetObjectAliasField {
     pub field_alias: String,
     #[serde(rename = "sourceFieldName", default)]
     pub source_field_name: String,
+}
+#[cfg(feature = "builders")]
+impl ExpressionSetObjectAliasField {
+    /// Returns a `ExpressionSetObjectAliasField` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(field_alias: impl Into<String>, source_field_name: impl Into<String>) -> Self {
+        Self {
+            data_type: None,
+            decimal_scale: None,
+            field_alias: field_alias.into(),
+            source_field_name: source_field_name.into(),
+        }
+    }
+    /// Sets `dataType`.
+    #[must_use]
+    pub fn with_data_type(mut self, data_type: crate::common::ExpsSetDataType) -> Self {
+        self.data_type = Some(data_type);
+        self
+    }
+    /// Sets `decimalScale`.
+    #[must_use]
+    pub fn with_decimal_scale(mut self, decimal_scale: i32) -> Self {
+        self.decimal_scale = Some(decimal_scale);
+        self
+    }
+    /// Sets `fieldAlias`.
+    #[must_use]
+    pub fn with_field_alias(mut self, field_alias: impl Into<String>) -> Self {
+        self.field_alias = field_alias.into();
+        self
+    }
+    /// Sets `sourceFieldName`.
+    #[must_use]
+    pub fn with_source_field_name(mut self, source_field_name: impl Into<String>) -> Self {
+        self.source_field_name = source_field_name.into();
+        self
+    }
 }
 /// The descriptor of [`ExpressionSetObjectAliasField`].
 pub(crate) static EXPRESSION_SET_OBJECT_ALIAS_FIELD_DESCRIPTOR: crate::descriptor::TypeDescriptor =

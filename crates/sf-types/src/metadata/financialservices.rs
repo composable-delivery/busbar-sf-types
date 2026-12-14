@@ -384,6 +384,68 @@ pub struct FinancialAppUiConfig {
     #[serde(rename = "tabs", default)]
     pub tabs: Vec<FinancialAppUiTabConfig>,
 }
+#[cfg(feature = "builders")]
+impl FinancialAppUiConfig {
+    /// Returns a `FinancialAppUiConfig` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(
+        app_domain: FinancialAppDomain,
+        label: impl Into<String>,
+        platform_type: FinancialAppPlatformType,
+    ) -> Self {
+        Self {
+            full_name: None,
+            app_domain,
+            description: None,
+            is_active: None,
+            label: label.into(),
+            platform_type,
+            tabs: Vec::new(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `appDomain`.
+    #[must_use]
+    pub fn with_app_domain(mut self, app_domain: FinancialAppDomain) -> Self {
+        self.app_domain = app_domain;
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `isActive`.
+    #[must_use]
+    pub fn with_is_active(mut self, is_active: bool) -> Self {
+        self.is_active = Some(is_active);
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Sets `platformType`.
+    #[must_use]
+    pub fn with_platform_type(mut self, platform_type: FinancialAppPlatformType) -> Self {
+        self.platform_type = platform_type;
+        self
+    }
+    /// Adds to `tabs`.
+    #[must_use]
+    pub fn with_tabs(mut self, tabs: impl IntoIterator<Item = FinancialAppUiTabConfig>) -> Self {
+        self.tabs.extend(tabs);
+        self
+    }
+}
 /// The descriptor of [`FinancialAppUiConfig`].
 pub(crate) static FINANCIAL_APP_UI_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -511,6 +573,53 @@ pub struct FinancialAppUiTabConfig {
     #[serde(rename = "tabType")]
     pub tab_type: FinancialAppTabType,
 }
+#[cfg(feature = "builders")]
+impl FinancialAppUiTabConfig {
+    /// Returns a `FinancialAppUiTabConfig` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(tab_level: FinancialAppTabLevel, tab_type: FinancialAppTabType) -> Self {
+        Self {
+            components: Vec::new(),
+            display_label: None,
+            display_order: None,
+            tab_level,
+            tab_type,
+        }
+    }
+    /// Adds to `components`.
+    #[must_use]
+    pub fn with_components(
+        mut self,
+        components: impl IntoIterator<Item = FinancialAppUiTabCpntConfig>,
+    ) -> Self {
+        self.components.extend(components);
+        self
+    }
+    /// Sets `displayLabel`.
+    #[must_use]
+    pub fn with_display_label(mut self, display_label: impl Into<String>) -> Self {
+        self.display_label = Some(display_label.into());
+        self
+    }
+    /// Sets `displayOrder`.
+    #[must_use]
+    pub fn with_display_order(mut self, display_order: i32) -> Self {
+        self.display_order = Some(display_order);
+        self
+    }
+    /// Sets `tabLevel`.
+    #[must_use]
+    pub fn with_tab_level(mut self, tab_level: FinancialAppTabLevel) -> Self {
+        self.tab_level = tab_level;
+        self
+    }
+    /// Sets `tabType`.
+    #[must_use]
+    pub fn with_tab_type(mut self, tab_type: FinancialAppTabType) -> Self {
+        self.tab_type = tab_type;
+        self
+    }
+}
 /// The descriptor of [`FinancialAppUiTabConfig`].
 pub(crate) static FINANCIAL_APP_UI_TAB_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -609,6 +718,43 @@ pub struct FinancialAppUiTabCpntConfig {
     )]
     pub is_visible: Option<bool>,
 }
+#[cfg(feature = "builders")]
+impl FinancialAppUiTabCpntConfig {
+    /// Returns a `FinancialAppUiTabCpntConfig` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(component_type: FinancialAppComponentType) -> Self {
+        Self {
+            component_properties: None,
+            component_type,
+            display_order: None,
+            is_visible: None,
+        }
+    }
+    /// Sets `componentProperties`.
+    #[must_use]
+    pub fn with_component_properties(mut self, component_properties: impl Into<String>) -> Self {
+        self.component_properties = Some(component_properties.into());
+        self
+    }
+    /// Sets `componentType`.
+    #[must_use]
+    pub fn with_component_type(mut self, component_type: FinancialAppComponentType) -> Self {
+        self.component_type = component_type;
+        self
+    }
+    /// Sets `displayOrder`.
+    #[must_use]
+    pub fn with_display_order(mut self, display_order: i32) -> Self {
+        self.display_order = Some(display_order);
+        self
+    }
+    /// Sets `isVisible`.
+    #[must_use]
+    pub fn with_is_visible(mut self, is_visible: bool) -> Self {
+        self.is_visible = Some(is_visible);
+        self
+    }
+}
 /// The descriptor of [`FinancialAppUiTabCpntConfig`].
 pub(crate) static FINANCIAL_APP_UI_TAB_CPNT_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -692,6 +838,50 @@ pub struct FinancialClientComponentConfig {
     pub is_default: Option<bool>,
     #[serde(rename = "label", default)]
     pub label: String,
+}
+#[cfg(feature = "builders")]
+impl FinancialClientComponentConfig {
+    /// Returns a `FinancialClientComponentConfig` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(component_type: FinancialAppComponentType, label: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            component_properties: None,
+            component_type,
+            is_default: None,
+            label: label.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `componentProperties`.
+    #[must_use]
+    pub fn with_component_properties(mut self, component_properties: impl Into<String>) -> Self {
+        self.component_properties = Some(component_properties.into());
+        self
+    }
+    /// Sets `componentType`.
+    #[must_use]
+    pub fn with_component_type(mut self, component_type: FinancialAppComponentType) -> Self {
+        self.component_type = component_type;
+        self
+    }
+    /// Sets `isDefault`.
+    #[must_use]
+    pub fn with_is_default(mut self, is_default: bool) -> Self {
+        self.is_default = Some(is_default);
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
 }
 /// The descriptor of [`FinancialClientComponentConfig`].
 pub(crate) static FINANCIAL_CLIENT_COMPONENT_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -790,6 +980,43 @@ pub struct FinancialEvaluationDef {
     pub master_label: String,
     #[serde(rename = "rootObject", default)]
     pub root_object: String,
+}
+#[cfg(feature = "builders")]
+impl FinancialEvaluationDef {
+    /// Returns a `FinancialEvaluationDef` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(master_label: impl Into<String>, root_object: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            description: None,
+            master_label: master_label.into(),
+            root_object: root_object.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `rootObject`.
+    #[must_use]
+    pub fn with_root_object(mut self, root_object: impl Into<String>) -> Self {
+        self.root_object = root_object.into();
+        self
+    }
 }
 /// The descriptor of [`FinancialEvaluationDef`].
 pub(crate) static FINANCIAL_EVALUATION_DEF_DESCRIPTOR: crate::descriptor::TypeDescriptor =

@@ -33,6 +33,67 @@ pub struct FinancialPortfolioUiConfig {
     #[serde(rename = "label", default)]
     pub label: String,
 }
+#[cfg(feature = "builders")]
+impl FinancialPortfolioUiConfig {
+    /// Returns a `FinancialPortfolioUiConfig` with the given fields set, each required `bool` `false` and every other field absent.
+    #[must_use]
+    pub fn new(label: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            configuration_data: None,
+            dataspace: None,
+            description: None,
+            identity_resolution_identifier: None,
+            is_active: false,
+            label: label.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `configurationData`.
+    #[must_use]
+    pub fn with_configuration_data(mut self, configuration_data: impl Into<String>) -> Self {
+        self.configuration_data = Some(configuration_data.into());
+        self
+    }
+    /// Sets `dataspace`.
+    #[must_use]
+    pub fn with_dataspace(mut self, dataspace: impl Into<String>) -> Self {
+        self.dataspace = Some(dataspace.into());
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `identityResolutionIdentifier`.
+    #[must_use]
+    pub fn with_identity_resolution_identifier(
+        mut self,
+        identity_resolution_identifier: impl Into<String>,
+    ) -> Self {
+        self.identity_resolution_identifier = Some(identity_resolution_identifier.into());
+        self
+    }
+    /// Sets `isActive`.
+    #[must_use]
+    pub fn with_is_active(mut self, is_active: bool) -> Self {
+        self.is_active = is_active;
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+}
 /// The descriptor of [`FinancialPortfolioUiConfig`].
 pub(crate) static FINANCIAL_PORTFOLIO_UI_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -174,6 +235,93 @@ pub struct IdentityRsolDataSyncDef {
     pub processor_type: Option<IntegrationDataProcessorType>,
     #[serde(rename = "status")]
     pub status: IntegrationDataStatus,
+}
+#[cfg(feature = "builders")]
+impl IdentityRsolDataSyncDef {
+    /// Returns a `IdentityRsolDataSyncDef` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        dataspace: impl Into<String>,
+        identity_resolution_identifier: impl Into<String>,
+        label: impl Into<String>,
+        object_type: IntegrationDataObjectType,
+        status: IntegrationDataStatus,
+    ) -> Self {
+        Self {
+            full_name: None,
+            dataspace: dataspace.into(),
+            flow_definition_reference: None,
+            identity_resolution_identifier: identity_resolution_identifier.into(),
+            label: label.into(),
+            object_type,
+            processor_record_identifier: None,
+            processor_type: None,
+            status,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `dataspace`.
+    #[must_use]
+    pub fn with_dataspace(mut self, dataspace: impl Into<String>) -> Self {
+        self.dataspace = dataspace.into();
+        self
+    }
+    /// Sets `flowDefinitionReference`.
+    #[must_use]
+    pub fn with_flow_definition_reference(
+        mut self,
+        flow_definition_reference: impl Into<String>,
+    ) -> Self {
+        self.flow_definition_reference = Some(flow_definition_reference.into());
+        self
+    }
+    /// Sets `identityResolutionIdentifier`.
+    #[must_use]
+    pub fn with_identity_resolution_identifier(
+        mut self,
+        identity_resolution_identifier: impl Into<String>,
+    ) -> Self {
+        self.identity_resolution_identifier = identity_resolution_identifier.into();
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Sets `objectType`.
+    #[must_use]
+    pub fn with_object_type(mut self, object_type: IntegrationDataObjectType) -> Self {
+        self.object_type = object_type;
+        self
+    }
+    /// Sets `processorRecordIdentifier`.
+    #[must_use]
+    pub fn with_processor_record_identifier(
+        mut self,
+        processor_record_identifier: impl Into<String>,
+    ) -> Self {
+        self.processor_record_identifier = Some(processor_record_identifier.into());
+        self
+    }
+    /// Sets `processorType`.
+    #[must_use]
+    pub fn with_processor_type(mut self, processor_type: IntegrationDataProcessorType) -> Self {
+        self.processor_type = Some(processor_type);
+        self
+    }
+    /// Sets `status`.
+    #[must_use]
+    pub fn with_status(mut self, status: IntegrationDataStatus) -> Self {
+        self.status = status;
+        self
+    }
 }
 /// The descriptor of [`IdentityRsolDataSyncDef`].
 pub(crate) static IDENTITY_RSOL_DATA_SYNC_DEF_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -494,6 +642,35 @@ pub struct MeetingPlaybookDefPermSet {
     #[serde(rename = "permissionSet", default)]
     pub permission_set: String,
 }
+#[cfg(feature = "builders")]
+impl MeetingPlaybookDefPermSet {
+    /// Returns a `MeetingPlaybookDefPermSet` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        meeting_playbook_definition: impl Into<String>,
+        permission_set: impl Into<String>,
+    ) -> Self {
+        Self {
+            meeting_playbook_definition: meeting_playbook_definition.into(),
+            permission_set: permission_set.into(),
+        }
+    }
+    /// Sets `meetingPlaybookDefinition`.
+    #[must_use]
+    pub fn with_meeting_playbook_definition(
+        mut self,
+        meeting_playbook_definition: impl Into<String>,
+    ) -> Self {
+        self.meeting_playbook_definition = meeting_playbook_definition.into();
+        self
+    }
+    /// Sets `permissionSet`.
+    #[must_use]
+    pub fn with_permission_set(mut self, permission_set: impl Into<String>) -> Self {
+        self.permission_set = permission_set.into();
+        self
+    }
+}
 /// The descriptor of [`MeetingPlaybookDefPermSet`].
 pub(crate) static MEETING_PLAYBOOK_DEF_PERM_SET_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -550,6 +727,50 @@ pub struct MeetingPlaybookDefStage {
     pub stage_order: i32,
     #[serde(rename = "stageType")]
     pub stage_type: MeetingPlaybookStageType,
+}
+#[cfg(feature = "builders")]
+impl MeetingPlaybookDefStage {
+    /// Returns a `MeetingPlaybookDefStage` with its required fields set and every other field absent or empty.
+    #[must_use]
+    pub fn new(stage_order: i32, stage_type: MeetingPlaybookStageType) -> Self {
+        Self {
+            action_plan_tmpl_pkg_config: None,
+            mtg_plbk_def_stg_capability: Vec::new(),
+            stage_order,
+            stage_type,
+        }
+    }
+    /// Sets `actionPlanTmplPkgConfig`.
+    #[must_use]
+    pub fn with_action_plan_tmpl_pkg_config(
+        mut self,
+        action_plan_tmpl_pkg_config: impl Into<String>,
+    ) -> Self {
+        self.action_plan_tmpl_pkg_config = Some(action_plan_tmpl_pkg_config.into());
+        self
+    }
+    /// Adds to `mtgPlbkDefStgCapability`.
+    #[must_use]
+    pub fn with_mtg_plbk_def_stg_capability(
+        mut self,
+        mtg_plbk_def_stg_capability: impl IntoIterator<Item = MtgPlbkDefStgCapability>,
+    ) -> Self {
+        self.mtg_plbk_def_stg_capability
+            .extend(mtg_plbk_def_stg_capability);
+        self
+    }
+    /// Sets `stageOrder`.
+    #[must_use]
+    pub fn with_stage_order(mut self, stage_order: i32) -> Self {
+        self.stage_order = stage_order;
+        self
+    }
+    /// Sets `stageType`.
+    #[must_use]
+    pub fn with_stage_type(mut self, stage_type: MeetingPlaybookStageType) -> Self {
+        self.stage_type = stage_type;
+        self
+    }
 }
 /// The descriptor of [`MeetingPlaybookDefStage`].
 pub(crate) static MEETING_PLAYBOOK_DEF_STAGE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -646,6 +867,79 @@ pub struct MeetingPlaybookDefinition {
     pub meeting_playbook_def_perm_set: Vec<MeetingPlaybookDefPermSet>,
     #[serde(rename = "meetingPlaybookDefStage", default)]
     pub meeting_playbook_def_stage: Vec<MeetingPlaybookDefStage>,
+}
+#[cfg(feature = "builders")]
+impl MeetingPlaybookDefinition {
+    /// Returns a `MeetingPlaybookDefinition` with the given fields set, each required `bool` `false` and every other field absent or empty.
+    #[must_use]
+    pub fn new(label: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            cloned_from: None,
+            compatible_object: None,
+            description: None,
+            is_active: false,
+            label: label.into(),
+            meeting_playbook_def_perm_set: Vec::new(),
+            meeting_playbook_def_stage: Vec::new(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `clonedFrom`.
+    #[must_use]
+    pub fn with_cloned_from(mut self, cloned_from: impl Into<String>) -> Self {
+        self.cloned_from = Some(cloned_from.into());
+        self
+    }
+    /// Sets `compatibleObject`.
+    #[must_use]
+    pub fn with_compatible_object(mut self, compatible_object: impl Into<String>) -> Self {
+        self.compatible_object = Some(compatible_object.into());
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `isActive`.
+    #[must_use]
+    pub fn with_is_active(mut self, is_active: bool) -> Self {
+        self.is_active = is_active;
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Adds to `meetingPlaybookDefPermSet`.
+    #[must_use]
+    pub fn with_meeting_playbook_def_perm_set(
+        mut self,
+        meeting_playbook_def_perm_set: impl IntoIterator<Item = MeetingPlaybookDefPermSet>,
+    ) -> Self {
+        self.meeting_playbook_def_perm_set
+            .extend(meeting_playbook_def_perm_set);
+        self
+    }
+    /// Adds to `meetingPlaybookDefStage`.
+    #[must_use]
+    pub fn with_meeting_playbook_def_stage(
+        mut self,
+        meeting_playbook_def_stage: impl IntoIterator<Item = MeetingPlaybookDefStage>,
+    ) -> Self {
+        self.meeting_playbook_def_stage
+            .extend(meeting_playbook_def_stage);
+        self
+    }
 }
 /// The descriptor of [`MeetingPlaybookDefinition`].
 pub(crate) static MEETING_PLAYBOOK_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -990,6 +1284,74 @@ pub struct MtgPlbkDefStgCapability {
         skip_serializing_if = "Option::is_none"
     )]
     pub reference_record: Option<String>,
+}
+#[cfg(feature = "builders")]
+impl MtgPlbkDefStgCapability {
+    /// Returns a `MtgPlbkDefStgCapability` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(capability_order: i32) -> Self {
+        Self {
+            capability_order,
+            description: None,
+            flow: None,
+            is_allow_multiple_use: None,
+            master_label: None,
+            prompt_generated_text_type: None,
+            prompt_template: None,
+            reference_record: None,
+        }
+    }
+    /// Sets `capabilityOrder`.
+    #[must_use]
+    pub fn with_capability_order(mut self, capability_order: i32) -> Self {
+        self.capability_order = capability_order;
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `flow`.
+    #[must_use]
+    pub fn with_flow(mut self, flow: impl Into<String>) -> Self {
+        self.flow = Some(flow.into());
+        self
+    }
+    /// Sets `isAllowMultipleUse`.
+    #[must_use]
+    pub fn with_is_allow_multiple_use(mut self, is_allow_multiple_use: bool) -> Self {
+        self.is_allow_multiple_use = Some(is_allow_multiple_use);
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = Some(master_label.into());
+        self
+    }
+    /// Sets `promptGeneratedTextType`.
+    #[must_use]
+    pub fn with_prompt_generated_text_type(
+        mut self,
+        prompt_generated_text_type: MeetingPlaybookStageTextType,
+    ) -> Self {
+        self.prompt_generated_text_type = Some(prompt_generated_text_type);
+        self
+    }
+    /// Sets `promptTemplate`.
+    #[must_use]
+    pub fn with_prompt_template(mut self, prompt_template: impl Into<String>) -> Self {
+        self.prompt_template = Some(prompt_template.into());
+        self
+    }
+    /// Sets `referenceRecord`.
+    #[must_use]
+    pub fn with_reference_record(mut self, reference_record: impl Into<String>) -> Self {
+        self.reference_record = Some(reference_record.into());
+        self
+    }
 }
 /// The descriptor of [`MtgPlbkDefStgCapability`].
 pub(crate) static MTG_PLBK_DEF_STG_CAPABILITY_DESCRIPTOR: crate::descriptor::TypeDescriptor =

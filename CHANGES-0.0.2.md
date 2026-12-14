@@ -41,6 +41,7 @@ The crate documentation and README of 0.0.1 named the dependency `sf-generated-t
 - `component::WithContent` gives the `content` of a component whose body is a file, such as `ApexClass`.
 - 953 types are added, and the doc comment of 711 types links to the type's page of the Metadata API Developer Guide.
 - Generated structs derive `PartialEq`, and generated enums derive `Copy`.
+- With `builders`, every generated struct except the records of `sobjects` has a chained `with_<field>` setter for each field, and a `new` that takes its required fields (those that are neither an `Option` nor a `Vec`) other than `bool`, in declaration order. A required `bool` starts `false` and is set with its setter. A struct with more than seven such arguments has no `new` and is built as a struct literal. A setter of a list or a map adds to it. A string is passed as `impl Into<String>` and a boxed field as the unboxed type. `full` does not enable `builders`.
 
 ## Breaking: import paths
 
@@ -173,7 +174,7 @@ A refusal is an `XmlError::Deserialize`. To read under other bounds, parse with 
 | `ai-dev` | `ai`, `bots`, `discovery` | `ai`, `bots`, `cganalytics` |
 | `industry-dev` | `industries`, `servicecloud`, `commerce`, `lifesciences` | `industries`, `servicecloud`, `commerce`, `industriesunifiedinventory` |
 | `packaging` | `packaging::packages` | `packaging::packages`, and the dependency `secrecy`; `packaging::bundles` and `packaging::versions` are behind `packagebundles` and `packageversions` |
-| `full` | every category, and the module `uncategorized` | every category, `settings`, `scratch-org-settings`, `packaging`, `api-versions` and `scratch-org-requirements`. It does not enable `dyn-component`, `registry`, `schemars`, `text-pattern`, `origin` or any `sobject-…` feature |
+| `full` | every category, and the module `uncategorized` | every category, `settings`, `scratch-org-settings`, `packaging`, `api-versions` and `scratch-org-requirements`. It does not enable `dyn-component`, `registry`, `builders`, `schemars`, `text-pattern`, `origin` or any `sobject-…` feature |
 | `schemars` | `JsonSchema` on every type and `schema_registry` | the same; `schema_registry::all_schema_types` is removed |
 
 What to change: replace a removed feature by the feature of the module that holds the type in 0.0.2, which `descriptor::Described::DESCRIPTOR` states as `feature()`, and replace `settings` by `scratch-org-settings` where `ScratchOrgSettings` or a settings type of a category module is used.

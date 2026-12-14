@@ -434,6 +434,123 @@ pub struct CnfgItemAttrDef {
     )]
     pub matching_type: Option<CnfgItemAttrDefMatchingType>,
 }
+#[cfg(feature = "builders")]
+impl CnfgItemAttrDef {
+    /// Returns a `CnfgItemAttrDef` with the given fields set, each required `bool` `false` and every other field absent.
+    #[must_use]
+    pub fn new(
+        data_type: CIAttributeDataType,
+        display_name: impl Into<String>,
+        label: impl Into<String>,
+    ) -> Self {
+        Self {
+            full_name: None,
+            cnfg_item_attr_picklist_def: None,
+            cnfg_item_type_column_name: None,
+            data_type,
+            display_name: display_name.into(),
+            is_active: false,
+            is_hidden: None,
+            is_main: None,
+            is_required: None,
+            is_used_for_correlation: None,
+            label: label.into(),
+            reference_object: None,
+            is_filterable: None,
+            matching_type: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `cnfgItemAttrPicklistDef`.
+    #[must_use]
+    pub fn with_cnfg_item_attr_picklist_def(
+        mut self,
+        cnfg_item_attr_picklist_def: impl Into<String>,
+    ) -> Self {
+        self.cnfg_item_attr_picklist_def = Some(cnfg_item_attr_picklist_def.into());
+        self
+    }
+    /// Sets `cnfgItemTypeColumnName`.
+    #[must_use]
+    pub fn with_cnfg_item_type_column_name(
+        mut self,
+        cnfg_item_type_column_name: impl Into<String>,
+    ) -> Self {
+        self.cnfg_item_type_column_name = Some(cnfg_item_type_column_name.into());
+        self
+    }
+    /// Sets `dataType`.
+    #[must_use]
+    pub fn with_data_type(mut self, data_type: CIAttributeDataType) -> Self {
+        self.data_type = data_type;
+        self
+    }
+    /// Sets `displayName`.
+    #[must_use]
+    pub fn with_display_name(mut self, display_name: impl Into<String>) -> Self {
+        self.display_name = display_name.into();
+        self
+    }
+    /// Sets `isActive`.
+    #[must_use]
+    pub fn with_is_active(mut self, is_active: bool) -> Self {
+        self.is_active = is_active;
+        self
+    }
+    /// Sets `isHidden`.
+    #[must_use]
+    pub fn with_is_hidden(mut self, is_hidden: bool) -> Self {
+        self.is_hidden = Some(is_hidden);
+        self
+    }
+    /// Sets `isMain`.
+    #[must_use]
+    pub fn with_is_main(mut self, is_main: bool) -> Self {
+        self.is_main = Some(is_main);
+        self
+    }
+    /// Sets `isRequired`.
+    #[must_use]
+    pub fn with_is_required(mut self, is_required: bool) -> Self {
+        self.is_required = Some(is_required);
+        self
+    }
+    /// Sets `isUsedForCorrelation`.
+    #[must_use]
+    pub fn with_is_used_for_correlation(mut self, is_used_for_correlation: bool) -> Self {
+        self.is_used_for_correlation = Some(is_used_for_correlation);
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Sets `referenceObject`.
+    #[must_use]
+    pub fn with_reference_object(mut self, reference_object: impl Into<String>) -> Self {
+        self.reference_object = Some(reference_object.into());
+        self
+    }
+    /// Sets `isFilterable`.
+    #[must_use]
+    pub fn with_is_filterable(mut self, is_filterable: bool) -> Self {
+        self.is_filterable = Some(is_filterable);
+        self
+    }
+    /// Sets `matchingType`.
+    #[must_use]
+    pub fn with_matching_type(mut self, matching_type: CnfgItemAttrDefMatchingType) -> Self {
+        self.matching_type = Some(matching_type);
+        self
+    }
+}
 /// The descriptor of [`CnfgItemAttrDef`].
 pub(crate) static CNFG_ITEM_ATTR_DEF_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -689,6 +806,50 @@ pub struct CnfgItemAttrPcklstValDef {
     #[serde(rename = "picklistValueName", default)]
     pub picklist_value_name: String,
 }
+#[cfg(feature = "builders")]
+impl CnfgItemAttrPcklstValDef {
+    /// Returns a `CnfgItemAttrPcklstValDef` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        cnfg_item_attr_picklist_def: impl Into<String>,
+        label: impl Into<String>,
+        picklist_value_name: impl Into<String>,
+    ) -> Self {
+        Self {
+            full_name: None,
+            cnfg_item_attr_picklist_def: cnfg_item_attr_picklist_def.into(),
+            label: label.into(),
+            picklist_value_name: picklist_value_name.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `cnfgItemAttrPicklistDef`.
+    #[must_use]
+    pub fn with_cnfg_item_attr_picklist_def(
+        mut self,
+        cnfg_item_attr_picklist_def: impl Into<String>,
+    ) -> Self {
+        self.cnfg_item_attr_picklist_def = cnfg_item_attr_picklist_def.into();
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Sets `picklistValueName`.
+    #[must_use]
+    pub fn with_picklist_value_name(mut self, picklist_value_name: impl Into<String>) -> Self {
+        self.picklist_value_name = picklist_value_name.into();
+        self
+    }
+}
 /// The descriptor of [`CnfgItemAttrPcklstValDef`].
 pub(crate) static CNFG_ITEM_ATTR_PCKLST_VAL_DEF_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -770,6 +931,36 @@ pub struct CnfgItemAttrPicklistDef {
     #[serde(rename = "label", default)]
     pub label: String,
 }
+#[cfg(feature = "builders")]
+impl CnfgItemAttrPicklistDef {
+    /// Returns a `CnfgItemAttrPicklistDef` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(display_name: impl Into<String>, label: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            display_name: display_name.into(),
+            label: label.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `displayName`.
+    #[must_use]
+    pub fn with_display_name(mut self, display_name: impl Into<String>) -> Self {
+        self.display_name = display_name.into();
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+}
 /// The descriptor of [`CnfgItemAttrPicklistDef`].
 pub(crate) static CNFG_ITEM_ATTR_PICKLIST_DEF_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -841,6 +1032,53 @@ pub struct CnfgItemAttrSetAttr {
     pub configuration_item_attribute: String,
     #[serde(rename = "label", default)]
     pub label: String,
+}
+#[cfg(feature = "builders")]
+impl CnfgItemAttrSetAttr {
+    /// Returns a `CnfgItemAttrSetAttr` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        cnfg_item_attr_display_group: impl Into<String>,
+        configuration_item_attribute: impl Into<String>,
+        label: impl Into<String>,
+    ) -> Self {
+        Self {
+            full_name: None,
+            cnfg_item_attr_display_group: cnfg_item_attr_display_group.into(),
+            configuration_item_attribute: configuration_item_attribute.into(),
+            label: label.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `cnfgItemAttrDisplayGroup`.
+    #[must_use]
+    pub fn with_cnfg_item_attr_display_group(
+        mut self,
+        cnfg_item_attr_display_group: impl Into<String>,
+    ) -> Self {
+        self.cnfg_item_attr_display_group = cnfg_item_attr_display_group.into();
+        self
+    }
+    /// Sets `configurationItemAttribute`.
+    #[must_use]
+    pub fn with_configuration_item_attribute(
+        mut self,
+        configuration_item_attribute: impl Into<String>,
+    ) -> Self {
+        self.configuration_item_attribute = configuration_item_attribute.into();
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
 }
 /// The descriptor of [`CnfgItemAttrSetAttr`].
 pub(crate) static CNFG_ITEM_ATTR_SET_ATTR_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -924,6 +1162,43 @@ pub struct CnfgItemAttrSetDef {
     pub is_active: bool,
     #[serde(rename = "label", default)]
     pub label: String,
+}
+#[cfg(feature = "builders")]
+impl CnfgItemAttrSetDef {
+    /// Returns a `CnfgItemAttrSetDef` with the given fields set, each required `bool` `false` and every other field absent.
+    #[must_use]
+    pub fn new(display_name: impl Into<String>, label: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            display_name: display_name.into(),
+            is_active: false,
+            label: label.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `displayName`.
+    #[must_use]
+    pub fn with_display_name(mut self, display_name: impl Into<String>) -> Self {
+        self.display_name = display_name.into();
+        self
+    }
+    /// Sets `isActive`.
+    #[must_use]
+    pub fn with_is_active(mut self, is_active: bool) -> Self {
+        self.is_active = is_active;
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
 }
 /// The descriptor of [`CnfgItemAttrSetDef`].
 pub(crate) static CNFG_ITEM_ATTR_SET_DEF_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1023,6 +1298,75 @@ pub struct CnfgItemSourceDefinition {
     pub label: String,
     #[serde(rename = "sourceName", default)]
     pub source_name: String,
+}
+#[cfg(feature = "builders")]
+impl CnfgItemSourceDefinition {
+    /// Returns a `CnfgItemSourceDefinition` with the given fields set, each required `bool` `false` and every other field absent.
+    #[must_use]
+    pub fn new(
+        description: impl Into<String>,
+        label: impl Into<String>,
+        source_name: impl Into<String>,
+    ) -> Self {
+        Self {
+            full_name: None,
+            description: description.into(),
+            is_active: false,
+            is_custom: false,
+            is_enabled: false,
+            is_icplt_cnfg_itm_allowed: None,
+            label: label.into(),
+            source_name: source_name.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = description.into();
+        self
+    }
+    /// Sets `isActive`.
+    #[must_use]
+    pub fn with_is_active(mut self, is_active: bool) -> Self {
+        self.is_active = is_active;
+        self
+    }
+    /// Sets `isCustom`.
+    #[must_use]
+    pub fn with_is_custom(mut self, is_custom: bool) -> Self {
+        self.is_custom = is_custom;
+        self
+    }
+    /// Sets `isEnabled`.
+    #[must_use]
+    pub fn with_is_enabled(mut self, is_enabled: bool) -> Self {
+        self.is_enabled = is_enabled;
+        self
+    }
+    /// Sets `isIcpltCnfgItmAllowed`.
+    #[must_use]
+    pub fn with_is_icplt_cnfg_itm_allowed(mut self, is_icplt_cnfg_itm_allowed: bool) -> Self {
+        self.is_icplt_cnfg_itm_allowed = Some(is_icplt_cnfg_itm_allowed);
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Sets `sourceName`.
+    #[must_use]
+    pub fn with_source_name(mut self, source_name: impl Into<String>) -> Self {
+        self.source_name = source_name.into();
+        self
+    }
 }
 /// The descriptor of [`CnfgItemSourceDefinition`].
 pub(crate) static CNFG_ITEM_SOURCE_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1194,6 +1538,96 @@ pub struct CnfgItemTypeAttrRelDef {
     pub is_used_in_rel_map: Option<bool>,
     #[serde(rename = "label", default)]
     pub label: String,
+}
+#[cfg(feature = "builders")]
+impl CnfgItemTypeAttrRelDef {
+    /// Returns a `CnfgItemTypeAttrRelDef` with the given fields set, each required `bool` `false` and every other field absent.
+    #[must_use]
+    pub fn new(
+        cnfg_item_attr_def: impl Into<String>,
+        cnfg_item_type_def: impl Into<String>,
+        label: impl Into<String>,
+    ) -> Self {
+        Self {
+            full_name: None,
+            cnfg_item_attr_def: cnfg_item_attr_def.into(),
+            cnfg_item_type_def: cnfg_item_type_def.into(),
+            is_active: None,
+            is_hidden: None,
+            is_main: None,
+            is_primary: None,
+            is_read_only: None,
+            is_required: false,
+            is_used_in_rel_map: None,
+            label: label.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `cnfgItemAttrDef`.
+    #[must_use]
+    pub fn with_cnfg_item_attr_def(mut self, cnfg_item_attr_def: impl Into<String>) -> Self {
+        self.cnfg_item_attr_def = cnfg_item_attr_def.into();
+        self
+    }
+    /// Sets `cnfgItemTypeDef`.
+    #[must_use]
+    pub fn with_cnfg_item_type_def(mut self, cnfg_item_type_def: impl Into<String>) -> Self {
+        self.cnfg_item_type_def = cnfg_item_type_def.into();
+        self
+    }
+    /// Sets `isActive`.
+    #[must_use]
+    pub fn with_is_active(mut self, is_active: bool) -> Self {
+        self.is_active = Some(is_active);
+        self
+    }
+    /// Sets `isHidden`.
+    #[must_use]
+    pub fn with_is_hidden(mut self, is_hidden: bool) -> Self {
+        self.is_hidden = Some(is_hidden);
+        self
+    }
+    /// Sets `isMain`.
+    #[must_use]
+    pub fn with_is_main(mut self, is_main: bool) -> Self {
+        self.is_main = Some(is_main);
+        self
+    }
+    /// Sets `isPrimary`.
+    #[must_use]
+    pub fn with_is_primary(mut self, is_primary: bool) -> Self {
+        self.is_primary = Some(is_primary);
+        self
+    }
+    /// Sets `isReadOnly`.
+    #[must_use]
+    pub fn with_is_read_only(mut self, is_read_only: bool) -> Self {
+        self.is_read_only = Some(is_read_only);
+        self
+    }
+    /// Sets `isRequired`.
+    #[must_use]
+    pub fn with_is_required(mut self, is_required: bool) -> Self {
+        self.is_required = is_required;
+        self
+    }
+    /// Sets `isUsedInRelMap`.
+    #[must_use]
+    pub fn with_is_used_in_rel_map(mut self, is_used_in_rel_map: bool) -> Self {
+        self.is_used_in_rel_map = Some(is_used_in_rel_map);
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
 }
 /// The descriptor of [`CnfgItemTypeAttrRelDef`].
 pub(crate) static CNFG_ITEM_TYPE_ATTR_REL_DEF_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1389,6 +1823,85 @@ pub struct CnfgItemTypeDef {
     )]
     pub status: Option<CnfgUsageStatus>,
 }
+#[cfg(feature = "builders")]
+impl CnfgItemTypeDef {
+    /// Returns a `CnfgItemTypeDef` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        description: impl Into<String>,
+        display_name: impl Into<String>,
+        label: impl Into<String>,
+    ) -> Self {
+        Self {
+            full_name: None,
+            content_asset: None,
+            description: description.into(),
+            display_name: display_name.into(),
+            is_asset_tracking: None,
+            is_component: None,
+            is_used_for_transient_cnfg_itm: None,
+            label: label.into(),
+            status: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `contentAsset`.
+    #[must_use]
+    pub fn with_content_asset(mut self, content_asset: impl Into<String>) -> Self {
+        self.content_asset = Some(content_asset.into());
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = description.into();
+        self
+    }
+    /// Sets `displayName`.
+    #[must_use]
+    pub fn with_display_name(mut self, display_name: impl Into<String>) -> Self {
+        self.display_name = display_name.into();
+        self
+    }
+    /// Sets `isAssetTracking`.
+    #[must_use]
+    pub fn with_is_asset_tracking(mut self, is_asset_tracking: bool) -> Self {
+        self.is_asset_tracking = Some(is_asset_tracking);
+        self
+    }
+    /// Sets `isComponent`.
+    #[must_use]
+    pub fn with_is_component(mut self, is_component: bool) -> Self {
+        self.is_component = Some(is_component);
+        self
+    }
+    /// Sets `isUsedForTransientCnfgItm`.
+    #[must_use]
+    pub fn with_is_used_for_transient_cnfg_itm(
+        mut self,
+        is_used_for_transient_cnfg_itm: bool,
+    ) -> Self {
+        self.is_used_for_transient_cnfg_itm = Some(is_used_for_transient_cnfg_itm);
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Sets `status`.
+    #[must_use]
+    pub fn with_status(mut self, status: CnfgUsageStatus) -> Self {
+        self.status = Some(status);
+        self
+    }
+}
 /// The descriptor of [`CnfgItemTypeDef`].
 pub(crate) static CNFG_ITEM_TYPE_DEF_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -1540,6 +2053,59 @@ pub struct CnfgItemTypeIdentFieldMap {
     #[serde(rename = "label", default)]
     pub label: String,
 }
+#[cfg(feature = "builders")]
+impl CnfgItemTypeIdentFieldMap {
+    /// Returns a `CnfgItemTypeIdentFieldMap` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(cnfg_item_type_ident_rule: impl Into<String>, label: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            attribute_purpose: None,
+            cnfg_item_type_attr_rel_def: None,
+            cnfg_item_type_ident_rule: cnfg_item_type_ident_rule.into(),
+            label: label.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `attributePurpose`.
+    #[must_use]
+    pub fn with_attribute_purpose(
+        mut self,
+        attribute_purpose: IdentificationRuleAttributePurpose,
+    ) -> Self {
+        self.attribute_purpose = Some(attribute_purpose);
+        self
+    }
+    /// Sets `cnfgItemTypeAttrRelDef`.
+    #[must_use]
+    pub fn with_cnfg_item_type_attr_rel_def(
+        mut self,
+        cnfg_item_type_attr_rel_def: impl Into<String>,
+    ) -> Self {
+        self.cnfg_item_type_attr_rel_def = Some(cnfg_item_type_attr_rel_def.into());
+        self
+    }
+    /// Sets `cnfgItemTypeIdentRule`.
+    #[must_use]
+    pub fn with_cnfg_item_type_ident_rule(
+        mut self,
+        cnfg_item_type_ident_rule: impl Into<String>,
+    ) -> Self {
+        self.cnfg_item_type_ident_rule = cnfg_item_type_ident_rule.into();
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+}
 /// The descriptor of [`CnfgItemTypeIdentFieldMap`].
 pub(crate) static CNFG_ITEM_TYPE_IDENT_FIELD_MAP_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -1644,6 +2210,54 @@ pub struct CnfgItemTypeIdentRule {
     )]
     pub priority: Option<i32>,
 }
+#[cfg(feature = "builders")]
+impl CnfgItemTypeIdentRule {
+    /// Returns a `CnfgItemTypeIdentRule` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        cnfg_item_type_def: impl Into<String>,
+        display_name: impl Into<String>,
+        label: impl Into<String>,
+    ) -> Self {
+        Self {
+            full_name: None,
+            cnfg_item_type_def: cnfg_item_type_def.into(),
+            display_name: display_name.into(),
+            label: label.into(),
+            priority: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `cnfgItemTypeDef`.
+    #[must_use]
+    pub fn with_cnfg_item_type_def(mut self, cnfg_item_type_def: impl Into<String>) -> Self {
+        self.cnfg_item_type_def = cnfg_item_type_def.into();
+        self
+    }
+    /// Sets `displayName`.
+    #[must_use]
+    pub fn with_display_name(mut self, display_name: impl Into<String>) -> Self {
+        self.display_name = display_name.into();
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Sets `priority`.
+    #[must_use]
+    pub fn with_priority(mut self, priority: i32) -> Self {
+        self.priority = Some(priority);
+        self
+    }
+}
 /// The descriptor of [`CnfgItemTypeIdentRule`].
 pub(crate) static CNFG_ITEM_TYPE_IDENT_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -1741,6 +2355,63 @@ pub struct CnfgItemTypeRelationDef {
     pub source_configuration_item_type: String,
     #[serde(rename = "targetConfigurationItemType", default)]
     pub target_configuration_item_type: String,
+}
+#[cfg(feature = "builders")]
+impl CnfgItemTypeRelationDef {
+    /// Returns a `CnfgItemTypeRelationDef` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        label: impl Into<String>,
+        source_configuration_item_type: impl Into<String>,
+        target_configuration_item_type: impl Into<String>,
+    ) -> Self {
+        Self {
+            full_name: None,
+            cnfg_mgmt_relation_type_def: None,
+            label: label.into(),
+            source_configuration_item_type: source_configuration_item_type.into(),
+            target_configuration_item_type: target_configuration_item_type.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `cnfgMgmtRelationTypeDef`.
+    #[must_use]
+    pub fn with_cnfg_mgmt_relation_type_def(
+        mut self,
+        cnfg_mgmt_relation_type_def: impl Into<String>,
+    ) -> Self {
+        self.cnfg_mgmt_relation_type_def = Some(cnfg_mgmt_relation_type_def.into());
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Sets `sourceConfigurationItemType`.
+    #[must_use]
+    pub fn with_source_configuration_item_type(
+        mut self,
+        source_configuration_item_type: impl Into<String>,
+    ) -> Self {
+        self.source_configuration_item_type = source_configuration_item_type.into();
+        self
+    }
+    /// Sets `targetConfigurationItemType`.
+    #[must_use]
+    pub fn with_target_configuration_item_type(
+        mut self,
+        target_configuration_item_type: impl Into<String>,
+    ) -> Self {
+        self.target_configuration_item_type = target_configuration_item_type.into();
+        self
+    }
 }
 /// The descriptor of [`CnfgItemTypeRelationDef`].
 pub(crate) static CNFG_ITEM_TYPE_RELATION_DEF_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1842,6 +2513,43 @@ pub struct CnfgItmAstSyncRule {
     pub is_active: bool,
     #[serde(rename = "label", default)]
     pub label: String,
+}
+#[cfg(feature = "builders")]
+impl CnfgItmAstSyncRule {
+    /// Returns a `CnfgItmAstSyncRule` with the given fields set, each required `bool` `false` and every other field absent.
+    #[must_use]
+    pub fn new(label: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            cnfg_itm_type_def: None,
+            is_active: false,
+            label: label.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `cnfgItmTypeDef`.
+    #[must_use]
+    pub fn with_cnfg_itm_type_def(mut self, cnfg_itm_type_def: impl Into<String>) -> Self {
+        self.cnfg_itm_type_def = Some(cnfg_itm_type_def.into());
+        self
+    }
+    /// Sets `isActive`.
+    #[must_use]
+    pub fn with_is_active(mut self, is_active: bool) -> Self {
+        self.is_active = is_active;
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
 }
 /// The descriptor of [`CnfgItmAstSyncRule`].
 pub(crate) static CNFG_ITM_AST_SYNC_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -2060,6 +2768,65 @@ pub struct CnfgItmTypAttrSrcRcnRule {
     #[serde(rename = "priority", default)]
     pub priority: i32,
 }
+#[cfg(feature = "builders")]
+impl CnfgItmTypAttrSrcRcnRule {
+    /// Returns a `CnfgItmTypAttrSrcRcnRule` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        cnfg_item_source_def: impl Into<String>,
+        cnfg_item_type_attr_rel_def: impl Into<String>,
+        label: impl Into<String>,
+        priority: i32,
+    ) -> Self {
+        Self {
+            full_name: None,
+            cnfg_item_source_def: cnfg_item_source_def.into(),
+            cnfg_item_type_attr_rel_def: cnfg_item_type_attr_rel_def.into(),
+            decay_threshold_days: None,
+            label: label.into(),
+            priority,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `cnfgItemSourceDef`.
+    #[must_use]
+    pub fn with_cnfg_item_source_def(mut self, cnfg_item_source_def: impl Into<String>) -> Self {
+        self.cnfg_item_source_def = cnfg_item_source_def.into();
+        self
+    }
+    /// Sets `cnfgItemTypeAttrRelDef`.
+    #[must_use]
+    pub fn with_cnfg_item_type_attr_rel_def(
+        mut self,
+        cnfg_item_type_attr_rel_def: impl Into<String>,
+    ) -> Self {
+        self.cnfg_item_type_attr_rel_def = cnfg_item_type_attr_rel_def.into();
+        self
+    }
+    /// Sets `decayThresholdDays`.
+    #[must_use]
+    pub fn with_decay_threshold_days(mut self, decay_threshold_days: i32) -> Self {
+        self.decay_threshold_days = Some(decay_threshold_days);
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Sets `priority`.
+    #[must_use]
+    pub fn with_priority(mut self, priority: i32) -> Self {
+        self.priority = priority;
+        self
+    }
+}
 /// The descriptor of [`CnfgItmTypAttrSrcRcnRule`].
 pub(crate) static CNFG_ITM_TYP_ATTR_SRC_RCN_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -2204,6 +2971,116 @@ pub struct CnfgItmTypCmplCond {
     pub sequence_number: i32,
     #[serde(rename = "value", default, skip_serializing_if = "Option::is_none")]
     pub value: Option<String>,
+}
+#[cfg(feature = "builders")]
+impl CnfgItmTypCmplCond {
+    /// Returns a `CnfgItmTypCmplCond` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        cnfg_itm_typ_cmpl_crit: impl Into<String>,
+        condition_type: CnfgComplianceCondType,
+        label: impl Into<String>,
+        sequence_number: i32,
+    ) -> Self {
+        Self {
+            full_name: None,
+            cnfg_item_attr_def: None,
+            cnfg_itm_typ_cmpl_crit: cnfg_itm_typ_cmpl_crit.into(),
+            cnfg_mgmt_relation_type_def: None,
+            component_cnfg_item_type_def: None,
+            condition_type,
+            label: label.into(),
+            operator: None,
+            parent_condition: None,
+            related_cnfg_item_type_def: None,
+            sequence_number,
+            value: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `cnfgItemAttrDef`.
+    #[must_use]
+    pub fn with_cnfg_item_attr_def(mut self, cnfg_item_attr_def: impl Into<String>) -> Self {
+        self.cnfg_item_attr_def = Some(cnfg_item_attr_def.into());
+        self
+    }
+    /// Sets `cnfgItmTypCmplCrit`.
+    #[must_use]
+    pub fn with_cnfg_itm_typ_cmpl_crit(
+        mut self,
+        cnfg_itm_typ_cmpl_crit: impl Into<String>,
+    ) -> Self {
+        self.cnfg_itm_typ_cmpl_crit = cnfg_itm_typ_cmpl_crit.into();
+        self
+    }
+    /// Sets `cnfgMgmtRelationTypeDef`.
+    #[must_use]
+    pub fn with_cnfg_mgmt_relation_type_def(
+        mut self,
+        cnfg_mgmt_relation_type_def: impl Into<String>,
+    ) -> Self {
+        self.cnfg_mgmt_relation_type_def = Some(cnfg_mgmt_relation_type_def.into());
+        self
+    }
+    /// Sets `componentCnfgItemTypeDef`.
+    #[must_use]
+    pub fn with_component_cnfg_item_type_def(
+        mut self,
+        component_cnfg_item_type_def: impl Into<String>,
+    ) -> Self {
+        self.component_cnfg_item_type_def = Some(component_cnfg_item_type_def.into());
+        self
+    }
+    /// Sets `conditionType`.
+    #[must_use]
+    pub fn with_condition_type(mut self, condition_type: CnfgComplianceCondType) -> Self {
+        self.condition_type = condition_type;
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Sets `operator`.
+    #[must_use]
+    pub fn with_operator(mut self, operator: CnfgComplianceCondOperator) -> Self {
+        self.operator = Some(operator);
+        self
+    }
+    /// Sets `parentCondition`.
+    #[must_use]
+    pub fn with_parent_condition(mut self, parent_condition: impl Into<String>) -> Self {
+        self.parent_condition = Some(parent_condition.into());
+        self
+    }
+    /// Sets `relatedCnfgItemTypeDef`.
+    #[must_use]
+    pub fn with_related_cnfg_item_type_def(
+        mut self,
+        related_cnfg_item_type_def: impl Into<String>,
+    ) -> Self {
+        self.related_cnfg_item_type_def = Some(related_cnfg_item_type_def.into());
+        self
+    }
+    /// Sets `sequenceNumber`.
+    #[must_use]
+    pub fn with_sequence_number(mut self, sequence_number: i32) -> Self {
+        self.sequence_number = sequence_number;
+        self
+    }
+    /// Sets `value`.
+    #[must_use]
+    pub fn with_value(mut self, value: impl Into<String>) -> Self {
+        self.value = Some(value.into());
+        self
+    }
 }
 /// The descriptor of [`CnfgItmTypCmplCond`].
 pub(crate) static CNFG_ITM_TYP_CMPL_COND_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -2411,6 +3288,97 @@ pub struct CnfgItmTypCmplCrit {
     #[serde(rename = "status")]
     pub status: CnfgComplianceRuleStatus,
 }
+#[cfg(feature = "builders")]
+impl CnfgItmTypCmplCrit {
+    /// Returns a `CnfgItmTypCmplCrit` with the given fields set, each required `bool` `false` and every other field absent.
+    #[must_use]
+    pub fn new(
+        criteria_type: CnfgComplianceRuleLogic,
+        display_name: impl Into<String>,
+        label: impl Into<String>,
+        status: CnfgComplianceRuleStatus,
+    ) -> Self {
+        Self {
+            full_name: None,
+            criteria_type,
+            custom_logic: None,
+            data_action_name: None,
+            description: None,
+            display_name: display_name.into(),
+            generated_query: None,
+            insights_api_name: None,
+            is_applicable_to_all_ci_type: false,
+            label: label.into(),
+            status,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `criteriaType`.
+    #[must_use]
+    pub fn with_criteria_type(mut self, criteria_type: CnfgComplianceRuleLogic) -> Self {
+        self.criteria_type = criteria_type;
+        self
+    }
+    /// Sets `customLogic`.
+    #[must_use]
+    pub fn with_custom_logic(mut self, custom_logic: impl Into<String>) -> Self {
+        self.custom_logic = Some(custom_logic.into());
+        self
+    }
+    /// Sets `dataActionName`.
+    #[must_use]
+    pub fn with_data_action_name(mut self, data_action_name: impl Into<String>) -> Self {
+        self.data_action_name = Some(data_action_name.into());
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `displayName`.
+    #[must_use]
+    pub fn with_display_name(mut self, display_name: impl Into<String>) -> Self {
+        self.display_name = display_name.into();
+        self
+    }
+    /// Sets `generatedQuery`.
+    #[must_use]
+    pub fn with_generated_query(mut self, generated_query: impl Into<String>) -> Self {
+        self.generated_query = Some(generated_query.into());
+        self
+    }
+    /// Sets `insightsApiName`.
+    #[must_use]
+    pub fn with_insights_api_name(mut self, insights_api_name: impl Into<String>) -> Self {
+        self.insights_api_name = Some(insights_api_name.into());
+        self
+    }
+    /// Sets `isApplicableToAllCiType`.
+    #[must_use]
+    pub fn with_is_applicable_to_all_ci_type(mut self, is_applicable_to_all_ci_type: bool) -> Self {
+        self.is_applicable_to_all_ci_type = is_applicable_to_all_ci_type;
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Sets `status`.
+    #[must_use]
+    pub fn with_status(mut self, status: CnfgComplianceRuleStatus) -> Self {
+        self.status = status;
+        self
+    }
+}
 /// The descriptor of [`CnfgItmTypCmplCrit`].
 pub(crate) static CNFG_ITM_TYP_CMPL_CRIT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -2578,6 +3546,46 @@ pub struct CnfgItmTypDefCmplCrit {
     #[serde(rename = "label", default)]
     pub label: String,
 }
+#[cfg(feature = "builders")]
+impl CnfgItmTypDefCmplCrit {
+    /// Returns a `CnfgItmTypDefCmplCrit` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(cnfg_itm_typ_cmpl_crit: impl Into<String>, label: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            cnfg_item_type_def: None,
+            cnfg_itm_typ_cmpl_crit: cnfg_itm_typ_cmpl_crit.into(),
+            label: label.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `cnfgItemTypeDef`.
+    #[must_use]
+    pub fn with_cnfg_item_type_def(mut self, cnfg_item_type_def: impl Into<String>) -> Self {
+        self.cnfg_item_type_def = Some(cnfg_item_type_def.into());
+        self
+    }
+    /// Sets `cnfgItmTypCmplCrit`.
+    #[must_use]
+    pub fn with_cnfg_itm_typ_cmpl_crit(
+        mut self,
+        cnfg_itm_typ_cmpl_crit: impl Into<String>,
+    ) -> Self {
+        self.cnfg_itm_typ_cmpl_crit = cnfg_itm_typ_cmpl_crit.into();
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+}
 /// The descriptor of [`CnfgItmTypDefCmplCrit`].
 pub(crate) static CNFG_ITM_TYP_DEF_CMPL_CRIT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -2675,6 +3683,72 @@ pub struct CnfgItmTypSrcRcnRule {
     pub parent_cnfg_item_type: Option<String>,
     #[serde(rename = "priority", default)]
     pub priority: i32,
+}
+#[cfg(feature = "builders")]
+impl CnfgItmTypSrcRcnRule {
+    /// Returns a `CnfgItmTypSrcRcnRule` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        cnfg_item_source_definition: impl Into<String>,
+        cnfg_item_type_def: impl Into<String>,
+        label: impl Into<String>,
+        priority: i32,
+    ) -> Self {
+        Self {
+            full_name: None,
+            cnfg_item_source_definition: cnfg_item_source_definition.into(),
+            cnfg_item_type_def: cnfg_item_type_def.into(),
+            decay_days: None,
+            label: label.into(),
+            parent_cnfg_item_type: None,
+            priority,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `cnfgItemSourceDefinition`.
+    #[must_use]
+    pub fn with_cnfg_item_source_definition(
+        mut self,
+        cnfg_item_source_definition: impl Into<String>,
+    ) -> Self {
+        self.cnfg_item_source_definition = cnfg_item_source_definition.into();
+        self
+    }
+    /// Sets `cnfgItemTypeDef`.
+    #[must_use]
+    pub fn with_cnfg_item_type_def(mut self, cnfg_item_type_def: impl Into<String>) -> Self {
+        self.cnfg_item_type_def = cnfg_item_type_def.into();
+        self
+    }
+    /// Sets `decayDays`.
+    #[must_use]
+    pub fn with_decay_days(mut self, decay_days: i32) -> Self {
+        self.decay_days = Some(decay_days);
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Sets `parentCnfgItemType`.
+    #[must_use]
+    pub fn with_parent_cnfg_item_type(mut self, parent_cnfg_item_type: impl Into<String>) -> Self {
+        self.parent_cnfg_item_type = Some(parent_cnfg_item_type.into());
+        self
+    }
+    /// Sets `priority`.
+    #[must_use]
+    pub fn with_priority(mut self, priority: i32) -> Self {
+        self.priority = priority;
+        self
+    }
 }
 /// The descriptor of [`CnfgItmTypSrcRcnRule`].
 pub(crate) static CNFG_ITM_TYP_SRC_RCN_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -2793,6 +3867,55 @@ pub struct CnfgMgmtAssetStsQual {
     #[serde(rename = "qualifierValue")]
     pub qualifier_value: QualifierValue,
 }
+#[cfg(feature = "builders")]
+impl CnfgMgmtAssetStsQual {
+    /// Returns a `CnfgMgmtAssetStsQual` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        asset_status_value: impl Into<String>,
+        label: impl Into<String>,
+        qualifier_type: QualifierType,
+        qualifier_value: QualifierValue,
+    ) -> Self {
+        Self {
+            full_name: None,
+            asset_status_value: asset_status_value.into(),
+            label: label.into(),
+            qualifier_type,
+            qualifier_value,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `assetStatusValue`.
+    #[must_use]
+    pub fn with_asset_status_value(mut self, asset_status_value: impl Into<String>) -> Self {
+        self.asset_status_value = asset_status_value.into();
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Sets `qualifierType`.
+    #[must_use]
+    pub fn with_qualifier_type(mut self, qualifier_type: QualifierType) -> Self {
+        self.qualifier_type = qualifier_type;
+        self
+    }
+    /// Sets `qualifierValue`.
+    #[must_use]
+    pub fn with_qualifier_value(mut self, qualifier_value: QualifierValue) -> Self {
+        self.qualifier_value = qualifier_value;
+        self
+    }
+}
 /// The descriptor of [`CnfgMgmtAssetStsQual`].
 pub(crate) static CNFG_MGMT_ASSET_STS_QUAL_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -2898,6 +4021,64 @@ pub struct CnfgMgmtDataBndl {
     pub label: String,
     #[serde(rename = "nonBaseType")]
     pub non_base_type: CnfgMgmtDataBndlNonBaseType,
+}
+#[cfg(feature = "builders")]
+impl CnfgMgmtDataBndl {
+    /// Returns a `CnfgMgmtDataBndl` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        bundle_type: CnfgMgmtDataBndlType,
+        label: impl Into<String>,
+        non_base_type: CnfgMgmtDataBndlNonBaseType,
+    ) -> Self {
+        Self {
+            full_name: None,
+            base_bundle_dependency: None,
+            bundle_type,
+            bundle_version: None,
+            label: label.into(),
+            non_base_type,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `baseBundleDependency`.
+    #[must_use]
+    pub fn with_base_bundle_dependency(
+        mut self,
+        base_bundle_dependency: impl Into<String>,
+    ) -> Self {
+        self.base_bundle_dependency = Some(base_bundle_dependency.into());
+        self
+    }
+    /// Sets `bundleType`.
+    #[must_use]
+    pub fn with_bundle_type(mut self, bundle_type: CnfgMgmtDataBndlType) -> Self {
+        self.bundle_type = bundle_type;
+        self
+    }
+    /// Sets `bundleVersion`.
+    #[must_use]
+    pub fn with_bundle_version(mut self, bundle_version: impl Into<String>) -> Self {
+        self.bundle_version = Some(bundle_version.into());
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Sets `nonBaseType`.
+    #[must_use]
+    pub fn with_non_base_type(mut self, non_base_type: CnfgMgmtDataBndlNonBaseType) -> Self {
+        self.non_base_type = non_base_type;
+        self
+    }
 }
 /// The descriptor of [`CnfgMgmtDataBndl`].
 pub(crate) static CNFG_MGMT_DATA_BNDL_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -3164,6 +4345,71 @@ pub struct CnfgMgmtItemFieldMap {
     #[serde(rename = "sourceOfTruth")]
     pub source_of_truth: CnfgItmObjSourceOfTruthType,
 }
+#[cfg(feature = "builders")]
+impl CnfgMgmtItemFieldMap {
+    /// Returns a `CnfgMgmtItemFieldMap` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        config_item_field: impl Into<String>,
+        label: impl Into<String>,
+        object_field: impl Into<String>,
+        object_name: CnfgItmSyncObjectType,
+        sequence_number: i32,
+        source_of_truth: CnfgItmObjSourceOfTruthType,
+    ) -> Self {
+        Self {
+            full_name: None,
+            config_item_field: config_item_field.into(),
+            label: label.into(),
+            object_field: object_field.into(),
+            object_name,
+            sequence_number,
+            source_of_truth,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `configItemField`.
+    #[must_use]
+    pub fn with_config_item_field(mut self, config_item_field: impl Into<String>) -> Self {
+        self.config_item_field = config_item_field.into();
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Sets `objectField`.
+    #[must_use]
+    pub fn with_object_field(mut self, object_field: impl Into<String>) -> Self {
+        self.object_field = object_field.into();
+        self
+    }
+    /// Sets `objectName`.
+    #[must_use]
+    pub fn with_object_name(mut self, object_name: CnfgItmSyncObjectType) -> Self {
+        self.object_name = object_name;
+        self
+    }
+    /// Sets `sequenceNumber`.
+    #[must_use]
+    pub fn with_sequence_number(mut self, sequence_number: i32) -> Self {
+        self.sequence_number = sequence_number;
+        self
+    }
+    /// Sets `sourceOfTruth`.
+    #[must_use]
+    pub fn with_source_of_truth(mut self, source_of_truth: CnfgItmObjSourceOfTruthType) -> Self {
+        self.source_of_truth = source_of_truth;
+        self
+    }
+}
 /// The descriptor of [`CnfgMgmtItemFieldMap`].
 pub(crate) static CNFG_MGMT_ITEM_FIELD_MAP_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -3284,6 +4530,69 @@ pub struct CnfgMgmtItemValueMap {
     pub object_field_value: String,
     #[serde(rename = "sequenceNumber", default)]
     pub sequence_number: i32,
+}
+#[cfg(feature = "builders")]
+impl CnfgMgmtItemValueMap {
+    /// Returns a `CnfgMgmtItemValueMap` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        cnfg_mgmt_item_field_map: impl Into<String>,
+        config_item_field_value: impl Into<String>,
+        label: impl Into<String>,
+        object_field_value: impl Into<String>,
+        sequence_number: i32,
+    ) -> Self {
+        Self {
+            full_name: None,
+            cnfg_mgmt_item_field_map: cnfg_mgmt_item_field_map.into(),
+            config_item_field_value: config_item_field_value.into(),
+            label: label.into(),
+            object_field_value: object_field_value.into(),
+            sequence_number,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `cnfgMgmtItemFieldMap`.
+    #[must_use]
+    pub fn with_cnfg_mgmt_item_field_map(
+        mut self,
+        cnfg_mgmt_item_field_map: impl Into<String>,
+    ) -> Self {
+        self.cnfg_mgmt_item_field_map = cnfg_mgmt_item_field_map.into();
+        self
+    }
+    /// Sets `configItemFieldValue`.
+    #[must_use]
+    pub fn with_config_item_field_value(
+        mut self,
+        config_item_field_value: impl Into<String>,
+    ) -> Self {
+        self.config_item_field_value = config_item_field_value.into();
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Sets `objectFieldValue`.
+    #[must_use]
+    pub fn with_object_field_value(mut self, object_field_value: impl Into<String>) -> Self {
+        self.object_field_value = object_field_value.into();
+        self
+    }
+    /// Sets `sequenceNumber`.
+    #[must_use]
+    pub fn with_sequence_number(mut self, sequence_number: i32) -> Self {
+        self.sequence_number = sequence_number;
+        self
+    }
 }
 /// The descriptor of [`CnfgMgmtItemValueMap`].
 pub(crate) static CNFG_MGMT_ITEM_VALUE_MAP_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -3410,6 +4719,114 @@ pub struct CnfgMgmtRcnRuleSugg {
     pub cnfg_mgmt_rcn_rule_sugg_type: String,
     #[serde(rename = "label", default)]
     pub label: String,
+}
+#[cfg(feature = "builders")]
+impl CnfgMgmtRcnRuleSugg {
+    /// Returns a `CnfgMgmtRcnRuleSugg` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        cnfg_item_type_def: impl Into<String>,
+        cnfg_mgmt_rcn_rule_sugg_gen_at: crate::temporal_value::TemporalValue,
+        cnfg_mgmt_rcn_rule_sugg_priorities: impl Into<String>,
+        cnfg_mgmt_rcn_rule_sugg_reasoning: impl Into<String>,
+        cnfg_mgmt_rcn_rule_sugg_status: impl Into<String>,
+        cnfg_mgmt_rcn_rule_sugg_type: impl Into<String>,
+        label: impl Into<String>,
+    ) -> Self {
+        Self {
+            full_name: None,
+            cnfg_item_comp_ci_type: None,
+            cnfg_item_type_attr_rel_def: None,
+            cnfg_item_type_def: cnfg_item_type_def.into(),
+            cnfg_mgmt_rcn_rule_sugg_gen_at,
+            cnfg_mgmt_rcn_rule_sugg_priorities: cnfg_mgmt_rcn_rule_sugg_priorities.into(),
+            cnfg_mgmt_rcn_rule_sugg_reasoning: cnfg_mgmt_rcn_rule_sugg_reasoning.into(),
+            cnfg_mgmt_rcn_rule_sugg_status: cnfg_mgmt_rcn_rule_sugg_status.into(),
+            cnfg_mgmt_rcn_rule_sugg_type: cnfg_mgmt_rcn_rule_sugg_type.into(),
+            label: label.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `cnfgItemCompCiType`.
+    #[must_use]
+    pub fn with_cnfg_item_comp_ci_type(
+        mut self,
+        cnfg_item_comp_ci_type: impl Into<String>,
+    ) -> Self {
+        self.cnfg_item_comp_ci_type = Some(cnfg_item_comp_ci_type.into());
+        self
+    }
+    /// Sets `cnfgItemTypeAttrRelDef`.
+    #[must_use]
+    pub fn with_cnfg_item_type_attr_rel_def(
+        mut self,
+        cnfg_item_type_attr_rel_def: impl Into<String>,
+    ) -> Self {
+        self.cnfg_item_type_attr_rel_def = Some(cnfg_item_type_attr_rel_def.into());
+        self
+    }
+    /// Sets `cnfgItemTypeDef`.
+    #[must_use]
+    pub fn with_cnfg_item_type_def(mut self, cnfg_item_type_def: impl Into<String>) -> Self {
+        self.cnfg_item_type_def = cnfg_item_type_def.into();
+        self
+    }
+    /// Sets `cnfgMgmtRcnRuleSuggGenAt`.
+    #[must_use]
+    pub fn with_cnfg_mgmt_rcn_rule_sugg_gen_at(
+        mut self,
+        cnfg_mgmt_rcn_rule_sugg_gen_at: crate::temporal_value::TemporalValue,
+    ) -> Self {
+        self.cnfg_mgmt_rcn_rule_sugg_gen_at = cnfg_mgmt_rcn_rule_sugg_gen_at;
+        self
+    }
+    /// Sets `cnfgMgmtRcnRuleSuggPriorities`.
+    #[must_use]
+    pub fn with_cnfg_mgmt_rcn_rule_sugg_priorities(
+        mut self,
+        cnfg_mgmt_rcn_rule_sugg_priorities: impl Into<String>,
+    ) -> Self {
+        self.cnfg_mgmt_rcn_rule_sugg_priorities = cnfg_mgmt_rcn_rule_sugg_priorities.into();
+        self
+    }
+    /// Sets `cnfgMgmtRcnRuleSuggReasoning`.
+    #[must_use]
+    pub fn with_cnfg_mgmt_rcn_rule_sugg_reasoning(
+        mut self,
+        cnfg_mgmt_rcn_rule_sugg_reasoning: impl Into<String>,
+    ) -> Self {
+        self.cnfg_mgmt_rcn_rule_sugg_reasoning = cnfg_mgmt_rcn_rule_sugg_reasoning.into();
+        self
+    }
+    /// Sets `cnfgMgmtRcnRuleSuggStatus`.
+    #[must_use]
+    pub fn with_cnfg_mgmt_rcn_rule_sugg_status(
+        mut self,
+        cnfg_mgmt_rcn_rule_sugg_status: impl Into<String>,
+    ) -> Self {
+        self.cnfg_mgmt_rcn_rule_sugg_status = cnfg_mgmt_rcn_rule_sugg_status.into();
+        self
+    }
+    /// Sets `cnfgMgmtRcnRuleSuggType`.
+    #[must_use]
+    pub fn with_cnfg_mgmt_rcn_rule_sugg_type(
+        mut self,
+        cnfg_mgmt_rcn_rule_sugg_type: impl Into<String>,
+    ) -> Self {
+        self.cnfg_mgmt_rcn_rule_sugg_type = cnfg_mgmt_rcn_rule_sugg_type.into();
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
 }
 /// The descriptor of [`CnfgMgmtRcnRuleSugg`].
 pub(crate) static CNFG_MGMT_RCN_RULE_SUGG_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -3575,6 +4992,77 @@ pub struct CnfgMgmtRelationTypeDef {
     )]
     pub usage_status: Option<CnfgUsageStatus>,
 }
+#[cfg(feature = "builders")]
+impl CnfgMgmtRelationTypeDef {
+    /// Returns a `CnfgMgmtRelationTypeDef` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        direct_relationship_name: impl Into<String>,
+        inverse_relationship_name: impl Into<String>,
+        label: impl Into<String>,
+    ) -> Self {
+        Self {
+            full_name: None,
+            color_code: None,
+            direct_relationship_name: direct_relationship_name.into(),
+            inverse_relationship_name: inverse_relationship_name.into(),
+            label: label.into(),
+            line_stroke_specification: None,
+            usage_status: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `colorCode`.
+    #[must_use]
+    pub fn with_color_code(mut self, color_code: impl Into<String>) -> Self {
+        self.color_code = Some(color_code.into());
+        self
+    }
+    /// Sets `directRelationshipName`.
+    #[must_use]
+    pub fn with_direct_relationship_name(
+        mut self,
+        direct_relationship_name: impl Into<String>,
+    ) -> Self {
+        self.direct_relationship_name = direct_relationship_name.into();
+        self
+    }
+    /// Sets `inverseRelationshipName`.
+    #[must_use]
+    pub fn with_inverse_relationship_name(
+        mut self,
+        inverse_relationship_name: impl Into<String>,
+    ) -> Self {
+        self.inverse_relationship_name = inverse_relationship_name.into();
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Sets `lineStrokeSpecification`.
+    #[must_use]
+    pub fn with_line_stroke_specification(
+        mut self,
+        line_stroke_specification: impl Into<String>,
+    ) -> Self {
+        self.line_stroke_specification = Some(line_stroke_specification.into());
+        self
+    }
+    /// Sets `usageStatus`.
+    #[must_use]
+    pub fn with_usage_status(mut self, usage_status: CnfgUsageStatus) -> Self {
+        self.usage_status = Some(usage_status);
+        self
+    }
+}
 /// The descriptor of [`CnfgMgmtRelationTypeDef`].
 pub(crate) static CNFG_MGMT_RELATION_TYPE_DEF_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -3711,6 +5199,71 @@ pub struct CnfgMgmtSvcMapLyot {
     pub is_predefined_svc_map_lyot: bool,
     #[serde(rename = "label", default)]
     pub label: String,
+}
+#[cfg(feature = "builders")]
+impl CnfgMgmtSvcMapLyot {
+    /// Returns a `CnfgMgmtSvcMapLyot` with the given fields set, each required `bool` `false` and every other field absent.
+    #[must_use]
+    pub fn new(display_name: impl Into<String>, label: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            cnfg_mgmt_data_bndl: None,
+            display_name: display_name.into(),
+            includes_external_cnfg_itms: None,
+            internal_name: None,
+            is_active: false,
+            is_predefined_svc_map_lyot: false,
+            label: label.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `cnfgMgmtDataBndl`.
+    #[must_use]
+    pub fn with_cnfg_mgmt_data_bndl(mut self, cnfg_mgmt_data_bndl: impl Into<String>) -> Self {
+        self.cnfg_mgmt_data_bndl = Some(cnfg_mgmt_data_bndl.into());
+        self
+    }
+    /// Sets `displayName`.
+    #[must_use]
+    pub fn with_display_name(mut self, display_name: impl Into<String>) -> Self {
+        self.display_name = display_name.into();
+        self
+    }
+    /// Sets `includesExternalCnfgItms`.
+    #[must_use]
+    pub fn with_includes_external_cnfg_itms(mut self, includes_external_cnfg_itms: bool) -> Self {
+        self.includes_external_cnfg_itms = Some(includes_external_cnfg_itms);
+        self
+    }
+    /// Sets `internalName`.
+    #[must_use]
+    pub fn with_internal_name(mut self, internal_name: impl Into<String>) -> Self {
+        self.internal_name = Some(internal_name.into());
+        self
+    }
+    /// Sets `isActive`.
+    #[must_use]
+    pub fn with_is_active(mut self, is_active: bool) -> Self {
+        self.is_active = is_active;
+        self
+    }
+    /// Sets `isPredefinedSvcMapLyot`.
+    #[must_use]
+    pub fn with_is_predefined_svc_map_lyot(mut self, is_predefined_svc_map_lyot: bool) -> Self {
+        self.is_predefined_svc_map_lyot = is_predefined_svc_map_lyot;
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
 }
 /// The descriptor of [`CnfgMgmtSvcMapLyot`].
 pub(crate) static CNFG_MGMT_SVC_MAP_LYOT_DESCRIPTOR: crate::descriptor::TypeDescriptor =

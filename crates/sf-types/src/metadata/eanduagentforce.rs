@@ -6,6 +6,22 @@ pub struct OmniSpvsrConfigAIAgent {
     #[serde(rename = "botDefinition", default)]
     pub bot_definition: String,
 }
+#[cfg(feature = "builders")]
+impl OmniSpvsrConfigAIAgent {
+    /// Returns a `OmniSpvsrConfigAIAgent` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(bot_definition: impl Into<String>) -> Self {
+        Self {
+            bot_definition: bot_definition.into(),
+        }
+    }
+    /// Sets `botDefinition`.
+    #[must_use]
+    pub fn with_bot_definition(mut self, bot_definition: impl Into<String>) -> Self {
+        self.bot_definition = bot_definition.into();
+        self
+    }
+}
 /// The descriptor of [`OmniSpvsrConfigAIAgent`].
 pub(crate) static OMNI_SPVSR_CONFIG_AI_AGENT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -305,6 +321,131 @@ pub struct OmniSupervisorConfig {
     )]
     pub skill_visibility: Option<OmniSuperSkillVisibilityType>,
 }
+#[cfg(feature = "builders")]
+impl OmniSupervisorConfig {
+    /// Returns a `OmniSupervisorConfig` with the given fields set, each required `bool` `false` and every other field absent or empty.
+    #[must_use]
+    pub fn new(master_label: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            is_timeline_hidden: false,
+            master_label: master_label.into(),
+            omni_spvsr_config_ai_agent: Vec::new(),
+            omni_supervisor_config_action: Vec::new(),
+            omni_supervisor_config_group: Vec::new(),
+            omni_supervisor_config_profile: Vec::new(),
+            omni_supervisor_config_queue: Vec::new(),
+            omni_supervisor_config_skill: Vec::new(),
+            omni_supervisor_config_tab: Vec::new(),
+            omni_supervisor_config_user: Vec::new(),
+            skill_visibility: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `isTimelineHidden`.
+    #[must_use]
+    pub fn with_is_timeline_hidden(mut self, is_timeline_hidden: bool) -> Self {
+        self.is_timeline_hidden = is_timeline_hidden;
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Adds to `omniSpvsrConfigAIAgent`.
+    #[must_use]
+    pub fn with_omni_spvsr_config_ai_agent(
+        mut self,
+        omni_spvsr_config_ai_agent: impl IntoIterator<Item = OmniSpvsrConfigAIAgent>,
+    ) -> Self {
+        self.omni_spvsr_config_ai_agent
+            .extend(omni_spvsr_config_ai_agent);
+        self
+    }
+    /// Adds to `omniSupervisorConfigAction`.
+    #[must_use]
+    pub fn with_omni_supervisor_config_action(
+        mut self,
+        omni_supervisor_config_action: impl IntoIterator<Item = OmniSupervisorConfigAction>,
+    ) -> Self {
+        self.omni_supervisor_config_action
+            .extend(omni_supervisor_config_action);
+        self
+    }
+    /// Adds to `omniSupervisorConfigGroup`.
+    #[must_use]
+    pub fn with_omni_supervisor_config_group(
+        mut self,
+        omni_supervisor_config_group: impl IntoIterator<Item = OmniSupervisorConfigGroup>,
+    ) -> Self {
+        self.omni_supervisor_config_group
+            .extend(omni_supervisor_config_group);
+        self
+    }
+    /// Adds to `omniSupervisorConfigProfile`.
+    #[must_use]
+    pub fn with_omni_supervisor_config_profile(
+        mut self,
+        omni_supervisor_config_profile: impl IntoIterator<Item = OmniSupervisorConfigProfile>,
+    ) -> Self {
+        self.omni_supervisor_config_profile
+            .extend(omni_supervisor_config_profile);
+        self
+    }
+    /// Adds to `omniSupervisorConfigQueue`.
+    #[must_use]
+    pub fn with_omni_supervisor_config_queue(
+        mut self,
+        omni_supervisor_config_queue: impl IntoIterator<Item = OmniSupervisorConfigQueue>,
+    ) -> Self {
+        self.omni_supervisor_config_queue
+            .extend(omni_supervisor_config_queue);
+        self
+    }
+    /// Adds to `omniSupervisorConfigSkill`.
+    #[must_use]
+    pub fn with_omni_supervisor_config_skill(
+        mut self,
+        omni_supervisor_config_skill: impl IntoIterator<Item = OmniSupervisorConfigSkill>,
+    ) -> Self {
+        self.omni_supervisor_config_skill
+            .extend(omni_supervisor_config_skill);
+        self
+    }
+    /// Adds to `omniSupervisorConfigTab`.
+    #[must_use]
+    pub fn with_omni_supervisor_config_tab(
+        mut self,
+        omni_supervisor_config_tab: impl IntoIterator<Item = OmniSupervisorConfigTab>,
+    ) -> Self {
+        self.omni_supervisor_config_tab
+            .extend(omni_supervisor_config_tab);
+        self
+    }
+    /// Adds to `omniSupervisorConfigUser`.
+    #[must_use]
+    pub fn with_omni_supervisor_config_user(
+        mut self,
+        omni_supervisor_config_user: impl IntoIterator<Item = OmniSupervisorConfigUser>,
+    ) -> Self {
+        self.omni_supervisor_config_user
+            .extend(omni_supervisor_config_user);
+        self
+    }
+    /// Sets `skillVisibility`.
+    #[must_use]
+    pub fn with_skill_visibility(mut self, skill_visibility: OmniSuperSkillVisibilityType) -> Self {
+        self.skill_visibility = Some(skill_visibility);
+        self
+    }
+}
 /// The descriptor of [`OmniSupervisorConfig`].
 pub(crate) static OMNI_SUPERVISOR_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -480,6 +621,47 @@ pub struct OmniSupervisorConfigAction {
     #[serde(rename = "displayOrder", default)]
     pub display_order: i32,
 }
+#[cfg(feature = "builders")]
+impl OmniSupervisorConfigAction {
+    /// Returns a `OmniSupervisorConfigAction` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        action_name: OmniSupervisorActionName,
+        action_tab: OmniSupervisorActionTab,
+        display_order: i32,
+    ) -> Self {
+        Self {
+            action_name,
+            action_tab,
+            custom_action_flow: None,
+            display_order,
+        }
+    }
+    /// Sets `actionName`.
+    #[must_use]
+    pub fn with_action_name(mut self, action_name: OmniSupervisorActionName) -> Self {
+        self.action_name = action_name;
+        self
+    }
+    /// Sets `actionTab`.
+    #[must_use]
+    pub fn with_action_tab(mut self, action_tab: OmniSupervisorActionTab) -> Self {
+        self.action_tab = action_tab;
+        self
+    }
+    /// Sets `customActionFlow`.
+    #[must_use]
+    pub fn with_custom_action_flow(mut self, custom_action_flow: impl Into<String>) -> Self {
+        self.custom_action_flow = Some(custom_action_flow.into());
+        self
+    }
+    /// Sets `displayOrder`.
+    #[must_use]
+    pub fn with_display_order(mut self, display_order: i32) -> Self {
+        self.display_order = display_order;
+        self
+    }
+}
 /// The descriptor of [`OmniSupervisorConfigAction`].
 pub(crate) static OMNI_SUPERVISOR_CONFIG_ACTION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -547,6 +729,22 @@ pub struct OmniSupervisorConfigGroup {
     #[serde(rename = "group", default)]
     pub group: String,
 }
+#[cfg(feature = "builders")]
+impl OmniSupervisorConfigGroup {
+    /// Returns a `OmniSupervisorConfigGroup` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(group: impl Into<String>) -> Self {
+        Self {
+            group: group.into(),
+        }
+    }
+    /// Sets `group`.
+    #[must_use]
+    pub fn with_group(mut self, group: impl Into<String>) -> Self {
+        self.group = group.into();
+        self
+    }
+}
 /// The descriptor of [`OmniSupervisorConfigGroup`].
 pub(crate) static OMNI_SUPERVISOR_CONFIG_GROUP_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -578,6 +776,22 @@ impl crate::descriptor::Described for OmniSupervisorConfigGroup {
 pub struct OmniSupervisorConfigProfile {
     #[serde(rename = "profile", default)]
     pub profile: String,
+}
+#[cfg(feature = "builders")]
+impl OmniSupervisorConfigProfile {
+    /// Returns a `OmniSupervisorConfigProfile` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(profile: impl Into<String>) -> Self {
+        Self {
+            profile: profile.into(),
+        }
+    }
+    /// Sets `profile`.
+    #[must_use]
+    pub fn with_profile(mut self, profile: impl Into<String>) -> Self {
+        self.profile = profile.into();
+        self
+    }
 }
 /// The descriptor of [`OmniSupervisorConfigProfile`].
 pub(crate) static OMNI_SUPERVISOR_CONFIG_PROFILE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -611,6 +825,22 @@ pub struct OmniSupervisorConfigQueue {
     #[serde(rename = "queue", default)]
     pub queue: String,
 }
+#[cfg(feature = "builders")]
+impl OmniSupervisorConfigQueue {
+    /// Returns a `OmniSupervisorConfigQueue` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(queue: impl Into<String>) -> Self {
+        Self {
+            queue: queue.into(),
+        }
+    }
+    /// Sets `queue`.
+    #[must_use]
+    pub fn with_queue(mut self, queue: impl Into<String>) -> Self {
+        self.queue = queue.into();
+        self
+    }
+}
 /// The descriptor of [`OmniSupervisorConfigQueue`].
 pub(crate) static OMNI_SUPERVISOR_CONFIG_QUEUE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -642,6 +872,22 @@ impl crate::descriptor::Described for OmniSupervisorConfigQueue {
 pub struct OmniSupervisorConfigSkill {
     #[serde(rename = "skill", default)]
     pub skill: String,
+}
+#[cfg(feature = "builders")]
+impl OmniSupervisorConfigSkill {
+    /// Returns a `OmniSupervisorConfigSkill` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(skill: impl Into<String>) -> Self {
+        Self {
+            skill: skill.into(),
+        }
+    }
+    /// Sets `skill`.
+    #[must_use]
+    pub fn with_skill(mut self, skill: impl Into<String>) -> Self {
+        self.skill = skill.into();
+        self
+    }
 }
 /// The descriptor of [`OmniSupervisorConfigSkill`].
 pub(crate) static OMNI_SUPERVISOR_CONFIG_SKILL_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -678,6 +924,36 @@ pub struct OmniSupervisorConfigTab {
     pub flexi_page: Option<String>,
     #[serde(rename = "tabType")]
     pub tab_type: OmniSupervisorTabType,
+}
+#[cfg(feature = "builders")]
+impl OmniSupervisorConfigTab {
+    /// Returns a `OmniSupervisorConfigTab` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(display_order: i32, tab_type: OmniSupervisorTabType) -> Self {
+        Self {
+            display_order,
+            flexi_page: None,
+            tab_type,
+        }
+    }
+    /// Sets `displayOrder`.
+    #[must_use]
+    pub fn with_display_order(mut self, display_order: i32) -> Self {
+        self.display_order = display_order;
+        self
+    }
+    /// Sets `flexiPage`.
+    #[must_use]
+    pub fn with_flexi_page(mut self, flexi_page: impl Into<String>) -> Self {
+        self.flexi_page = Some(flexi_page.into());
+        self
+    }
+    /// Sets `tabType`.
+    #[must_use]
+    pub fn with_tab_type(mut self, tab_type: OmniSupervisorTabType) -> Self {
+        self.tab_type = tab_type;
+        self
+    }
 }
 /// The descriptor of [`OmniSupervisorConfigTab`].
 pub(crate) static OMNI_SUPERVISOR_CONFIG_TAB_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -734,6 +1010,20 @@ impl crate::descriptor::Described for OmniSupervisorConfigTab {
 pub struct OmniSupervisorConfigUser {
     #[serde(rename = "user", default)]
     pub user: String,
+}
+#[cfg(feature = "builders")]
+impl OmniSupervisorConfigUser {
+    /// Returns a `OmniSupervisorConfigUser` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(user: impl Into<String>) -> Self {
+        Self { user: user.into() }
+    }
+    /// Sets `user`.
+    #[must_use]
+    pub fn with_user(mut self, user: impl Into<String>) -> Self {
+        self.user = user.into();
+        self
+    }
 }
 /// The descriptor of [`OmniSupervisorConfigUser`].
 pub(crate) static OMNI_SUPERVISOR_CONFIG_USER_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -870,6 +1160,26 @@ pub struct TmshtLaborCostOptimAiSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_timesheets_ai: Option<bool>,
+}
+#[cfg(feature = "builders")]
+impl TmshtLaborCostOptimAiSettings {
+    /// Returns a `TmshtLaborCostOptimAiSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enableTimesheetsAI`.
+    #[must_use]
+    pub fn with_enable_timesheets_ai(mut self, enable_timesheets_ai: bool) -> Self {
+        self.enable_timesheets_ai = Some(enable_timesheets_ai);
+        self
+    }
 }
 /// The descriptor of [`TmshtLaborCostOptimAiSettings`].
 pub(crate) static TMSHT_LABOR_COST_OPTIM_AI_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =

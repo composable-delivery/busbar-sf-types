@@ -26,6 +26,64 @@ pub struct CourseWaitlistConfig {
     )]
     pub waitlist_position_field_order: Option<i32>,
 }
+#[cfg(feature = "builders")]
+impl CourseWaitlistConfig {
+    /// Returns a `CourseWaitlistConfig` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        label: impl Into<String>,
+        r#type: CourseWaitlistConfigType,
+        value: impl Into<String>,
+    ) -> Self {
+        Self {
+            full_name: None,
+            label: label.into(),
+            sort_order: None,
+            r#type,
+            value: value.into(),
+            waitlist_position_field_order: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Sets `sortOrder`.
+    #[must_use]
+    pub fn with_sort_order(mut self, sort_order: CourseWaitlistConfigSortOrder) -> Self {
+        self.sort_order = Some(sort_order);
+        self
+    }
+    /// Sets `type`.
+    #[must_use]
+    pub fn with_type(mut self, r#type: CourseWaitlistConfigType) -> Self {
+        self.r#type = r#type;
+        self
+    }
+    /// Sets `value`.
+    #[must_use]
+    pub fn with_value(mut self, value: impl Into<String>) -> Self {
+        self.value = value.into();
+        self
+    }
+    /// Sets `waitlistPositionFieldOrder`.
+    #[must_use]
+    pub fn with_waitlist_position_field_order(
+        mut self,
+        waitlist_position_field_order: i32,
+    ) -> Self {
+        self.waitlist_position_field_order = Some(waitlist_position_field_order);
+        self
+    }
+}
 /// The descriptor of [`CourseWaitlistConfig`].
 pub(crate) static COURSE_WAITLIST_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -261,6 +319,50 @@ pub struct DelegateAccessDataSet {
     #[serde(rename = "usageType", default, skip_serializing_if = "Option::is_none")]
     pub usage_type: Option<String>,
 }
+#[cfg(feature = "builders")]
+impl DelegateAccessDataSet {
+    /// Returns a `DelegateAccessDataSet` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(description: impl Into<String>, label: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            description: description.into(),
+            is_active: None,
+            label: label.into(),
+            usage_type: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = description.into();
+        self
+    }
+    /// Sets `isActive`.
+    #[must_use]
+    pub fn with_is_active(mut self, is_active: bool) -> Self {
+        self.is_active = Some(is_active);
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Sets `usageType`.
+    #[must_use]
+    pub fn with_usage_type(mut self, usage_type: impl Into<String>) -> Self {
+        self.usage_type = Some(usage_type.into());
+        self
+    }
+}
 /// The descriptor of [`DelegateAccessDataSet`].
 pub(crate) static DELEGATE_ACCESS_DATA_SET_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -378,6 +480,67 @@ pub struct DelegateAccessDef {
         skip_serializing_if = "Option::is_none"
     )]
     pub status: Option<DelegateAccessDefStatus>,
+}
+#[cfg(feature = "builders")]
+impl DelegateAccessDef {
+    /// Returns a `DelegateAccessDef` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(delegate_access_data_set: impl Into<String>, label: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            delegate_access_data_set: delegate_access_data_set.into(),
+            description: None,
+            label: label.into(),
+            permission_set: None,
+            should_show_on_portal: None,
+            status: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `delegateAccessDataSet`.
+    #[must_use]
+    pub fn with_delegate_access_data_set(
+        mut self,
+        delegate_access_data_set: impl Into<String>,
+    ) -> Self {
+        self.delegate_access_data_set = delegate_access_data_set.into();
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Sets `permissionSet`.
+    #[must_use]
+    pub fn with_permission_set(mut self, permission_set: impl Into<String>) -> Self {
+        self.permission_set = Some(permission_set.into());
+        self
+    }
+    /// Sets `shouldShowOnPortal`.
+    #[must_use]
+    pub fn with_should_show_on_portal(mut self, should_show_on_portal: bool) -> Self {
+        self.should_show_on_portal = Some(should_show_on_portal);
+        self
+    }
+    /// Sets `status`.
+    #[must_use]
+    pub fn with_status(mut self, status: DelegateAccessDefStatus) -> Self {
+        self.status = Some(status);
+        self
+    }
 }
 /// The descriptor of [`DelegateAccessDef`].
 pub(crate) static DELEGATE_ACCESS_DEF_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -569,6 +732,79 @@ pub struct DelegateAccsDataSetObj {
     pub destination_object: String,
     #[serde(rename = "label", default)]
     pub label: String,
+}
+#[cfg(feature = "builders")]
+impl DelegateAccsDataSetObj {
+    /// Returns a `DelegateAccsDataSetObj` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        access_level: DelegateAccsDataSetObjAccessLevel,
+        delegate_access_data_set: impl Into<String>,
+        destination_field_path: impl Into<String>,
+        destination_object: impl Into<String>,
+        label: impl Into<String>,
+    ) -> Self {
+        Self {
+            full_name: None,
+            access_level,
+            delegate_access_data_set: delegate_access_data_set.into(),
+            destination_field_path: destination_field_path.into(),
+            destination_field_type: None,
+            destination_object: destination_object.into(),
+            label: label.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `accessLevel`.
+    #[must_use]
+    pub fn with_access_level(mut self, access_level: DelegateAccsDataSetObjAccessLevel) -> Self {
+        self.access_level = access_level;
+        self
+    }
+    /// Sets `delegateAccessDataSet`.
+    #[must_use]
+    pub fn with_delegate_access_data_set(
+        mut self,
+        delegate_access_data_set: impl Into<String>,
+    ) -> Self {
+        self.delegate_access_data_set = delegate_access_data_set.into();
+        self
+    }
+    /// Sets `destinationFieldPath`.
+    #[must_use]
+    pub fn with_destination_field_path(
+        mut self,
+        destination_field_path: impl Into<String>,
+    ) -> Self {
+        self.destination_field_path = destination_field_path.into();
+        self
+    }
+    /// Sets `destinationFieldType`.
+    #[must_use]
+    pub fn with_destination_field_type(
+        mut self,
+        destination_field_type: DelegateAccsDataSetObjFieldType,
+    ) -> Self {
+        self.destination_field_type = Some(destination_field_type);
+        self
+    }
+    /// Sets `destinationObject`.
+    #[must_use]
+    pub fn with_destination_object(mut self, destination_object: impl Into<String>) -> Self {
+        self.destination_object = destination_object.into();
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
 }
 /// The descriptor of [`DelegateAccsDataSetObj`].
 pub(crate) static DELEGATE_ACCS_DATA_SET_OBJ_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -833,6 +1069,74 @@ pub struct LearningAchievementConfig {
     #[serde(rename = "masterLabel", default)]
     pub master_label: String,
 }
+#[cfg(feature = "builders")]
+impl LearningAchievementConfig {
+    /// Returns a `LearningAchievementConfig` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        learning_achievement_type: LearningAchievementType,
+        learning_achv_record_type: impl Into<String>,
+        master_label: impl Into<String>,
+    ) -> Self {
+        Self {
+            full_name: None,
+            description: None,
+            icon_name: None,
+            is_protected: None,
+            learning_achievement_type,
+            learning_achv_record_type: learning_achv_record_type.into(),
+            master_label: master_label.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `iconName`.
+    #[must_use]
+    pub fn with_icon_name(mut self, icon_name: impl Into<String>) -> Self {
+        self.icon_name = Some(icon_name.into());
+        self
+    }
+    /// Sets `isProtected`.
+    #[must_use]
+    pub fn with_is_protected(mut self, is_protected: bool) -> Self {
+        self.is_protected = Some(is_protected);
+        self
+    }
+    /// Sets `learningAchievementType`.
+    #[must_use]
+    pub fn with_learning_achievement_type(
+        mut self,
+        learning_achievement_type: LearningAchievementType,
+    ) -> Self {
+        self.learning_achievement_type = learning_achievement_type;
+        self
+    }
+    /// Sets `learningAchvRecordType`.
+    #[must_use]
+    pub fn with_learning_achv_record_type(
+        mut self,
+        learning_achv_record_type: impl Into<String>,
+    ) -> Self {
+        self.learning_achv_record_type = learning_achv_record_type.into();
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+}
 /// The descriptor of [`LearningAchievementConfig`].
 pub(crate) static LEARNING_ACHIEVEMENT_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -1043,6 +1347,57 @@ pub struct LocationUse {
     pub master_label: String,
     #[serde(rename = "use", default, skip_serializing_if = "Option::is_none")]
     pub r#use: Option<String>,
+}
+#[cfg(feature = "builders")]
+impl LocationUse {
+    /// Returns a `LocationUse` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(location_type: impl Into<String>, master_label: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            is_bookable: None,
+            is_protected: None,
+            location_type: location_type.into(),
+            master_label: master_label.into(),
+            r#use: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `isBookable`.
+    #[must_use]
+    pub fn with_is_bookable(mut self, is_bookable: bool) -> Self {
+        self.is_bookable = Some(is_bookable);
+        self
+    }
+    /// Sets `isProtected`.
+    #[must_use]
+    pub fn with_is_protected(mut self, is_protected: bool) -> Self {
+        self.is_protected = Some(is_protected);
+        self
+    }
+    /// Sets `locationType`.
+    #[must_use]
+    pub fn with_location_type(mut self, location_type: impl Into<String>) -> Self {
+        self.location_type = location_type.into();
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `use`.
+    #[must_use]
+    pub fn with_use(mut self, r#use: impl Into<String>) -> Self {
+        self.r#use = Some(r#use.into());
+        self
+    }
 }
 /// The descriptor of [`LocationUse`].
 pub(crate) static LOCATION_USE_DESCRIPTOR: crate::descriptor::TypeDescriptor =

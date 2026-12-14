@@ -29,6 +29,77 @@ pub struct DeployOptions {
     )]
     pub test_level: Option<TestLevel>,
 }
+#[cfg(feature = "builders")]
+impl DeployOptions {
+    /// Returns a `DeployOptions` with each required `bool` `false` and every other field absent or empty.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `allowMissingFiles`.
+    #[must_use]
+    pub fn with_allow_missing_files(mut self, allow_missing_files: bool) -> Self {
+        self.allow_missing_files = allow_missing_files;
+        self
+    }
+    /// Sets `autoUpdatePackage`.
+    #[must_use]
+    pub fn with_auto_update_package(mut self, auto_update_package: bool) -> Self {
+        self.auto_update_package = auto_update_package;
+        self
+    }
+    /// Sets `checkOnly`.
+    #[must_use]
+    pub fn with_check_only(mut self, check_only: bool) -> Self {
+        self.check_only = check_only;
+        self
+    }
+    /// Sets `ignoreWarnings`.
+    #[must_use]
+    pub fn with_ignore_warnings(mut self, ignore_warnings: bool) -> Self {
+        self.ignore_warnings = ignore_warnings;
+        self
+    }
+    /// Sets `performRetrieve`.
+    #[must_use]
+    pub fn with_perform_retrieve(mut self, perform_retrieve: bool) -> Self {
+        self.perform_retrieve = perform_retrieve;
+        self
+    }
+    /// Sets `purgeOnDelete`.
+    #[must_use]
+    pub fn with_purge_on_delete(mut self, purge_on_delete: bool) -> Self {
+        self.purge_on_delete = purge_on_delete;
+        self
+    }
+    /// Sets `rollbackOnError`.
+    #[must_use]
+    pub fn with_rollback_on_error(mut self, rollback_on_error: bool) -> Self {
+        self.rollback_on_error = rollback_on_error;
+        self
+    }
+    /// Adds to `runTests`.
+    #[must_use]
+    pub fn with_run_tests(
+        mut self,
+        run_tests: impl IntoIterator<Item = impl Into<String>>,
+    ) -> Self {
+        self.run_tests.extend(run_tests.into_iter().map(Into::into));
+        self
+    }
+    /// Sets `singlePackage`.
+    #[must_use]
+    pub fn with_single_package(mut self, single_package: bool) -> Self {
+        self.single_package = single_package;
+        self
+    }
+    /// Sets `testLevel`.
+    #[must_use]
+    pub fn with_test_level(mut self, test_level: TestLevel) -> Self {
+        self.test_level = Some(test_level);
+        self
+    }
+}
 /// The descriptor of [`DeployOptions`].
 pub(crate) static DEPLOY_OPTIONS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {

@@ -13,6 +13,26 @@ pub struct UnifiedSalesIntelligenceSettings {
     )]
     pub enable_deal_intelligence: Option<bool>,
 }
+#[cfg(feature = "builders")]
+impl UnifiedSalesIntelligenceSettings {
+    /// Returns a `UnifiedSalesIntelligenceSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enableDealIntelligence`.
+    #[must_use]
+    pub fn with_enable_deal_intelligence(mut self, enable_deal_intelligence: bool) -> Self {
+        self.enable_deal_intelligence = Some(enable_deal_intelligence);
+        self
+    }
+}
 /// The descriptor of [`UnifiedSalesIntelligenceSettings`].
 pub(crate) static UNIFIED_SALES_INTELLIGENCE_SETTINGS_DESCRIPTOR:
     crate::descriptor::TypeDescriptor = crate::descriptor::TypeDescriptor {

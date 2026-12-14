@@ -51,6 +51,93 @@ pub struct AccountingFieldMapping {
     #[serde(rename = "targetField", default)]
     pub target_field: String,
 }
+#[cfg(feature = "builders")]
+impl AccountingFieldMapping {
+    /// Returns a `AccountingFieldMapping` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        accounting_model_config: impl Into<String>,
+        mapping_behavior: MappingBehaviorType,
+        master_label: impl Into<String>,
+        target_field: impl Into<String>,
+    ) -> Self {
+        Self {
+            full_name: None,
+            accounting_model_config: accounting_model_config.into(),
+            is_for_allocation_type: None,
+            is_for_payment_type: None,
+            is_for_transaction_type: None,
+            is_protected: None,
+            mapping_behavior,
+            master_label: master_label.into(),
+            source_field: None,
+            target_field: target_field.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `accountingModelConfig`.
+    #[must_use]
+    pub fn with_accounting_model_config(
+        mut self,
+        accounting_model_config: impl Into<String>,
+    ) -> Self {
+        self.accounting_model_config = accounting_model_config.into();
+        self
+    }
+    /// Sets `isForAllocationType`.
+    #[must_use]
+    pub fn with_is_for_allocation_type(mut self, is_for_allocation_type: bool) -> Self {
+        self.is_for_allocation_type = Some(is_for_allocation_type);
+        self
+    }
+    /// Sets `isForPaymentType`.
+    #[must_use]
+    pub fn with_is_for_payment_type(mut self, is_for_payment_type: bool) -> Self {
+        self.is_for_payment_type = Some(is_for_payment_type);
+        self
+    }
+    /// Sets `isForTransactionType`.
+    #[must_use]
+    pub fn with_is_for_transaction_type(mut self, is_for_transaction_type: bool) -> Self {
+        self.is_for_transaction_type = Some(is_for_transaction_type);
+        self
+    }
+    /// Sets `isProtected`.
+    #[must_use]
+    pub fn with_is_protected(mut self, is_protected: bool) -> Self {
+        self.is_protected = Some(is_protected);
+        self
+    }
+    /// Sets `mappingBehavior`.
+    #[must_use]
+    pub fn with_mapping_behavior(mut self, mapping_behavior: MappingBehaviorType) -> Self {
+        self.mapping_behavior = mapping_behavior;
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `sourceField`.
+    #[must_use]
+    pub fn with_source_field(mut self, source_field: impl Into<String>) -> Self {
+        self.source_field = Some(source_field.into());
+        self
+    }
+    /// Sets `targetField`.
+    #[must_use]
+    pub fn with_target_field(mut self, target_field: impl Into<String>) -> Self {
+        self.target_field = target_field.into();
+        self
+    }
+}
 /// The descriptor of [`AccountingFieldMapping`].
 pub(crate) static ACCOUNTING_FIELD_MAPPING_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -266,6 +353,147 @@ pub struct AccountingModelConfig {
         skip_serializing_if = "Option::is_none"
     )]
     pub run_order: Option<i32>,
+}
+#[cfg(feature = "builders")]
+impl AccountingModelConfig {
+    /// Returns a `AccountingModelConfig` with the given fields set, each required `bool` `false` and every other field absent.
+    #[must_use]
+    pub fn new(
+        accounting_type: AccountingType,
+        earliest_created_date: impl Into<String>,
+        internal_mapping_details: impl Into<String>,
+        master_label: impl Into<String>,
+    ) -> Self {
+        Self {
+            full_name: None,
+            accounting_type,
+            default_accrual_account_code: None,
+            default_write_off_account_code: None,
+            earliest_created_date: earliest_created_date.into(),
+            expected_cash_flow_grouping: None,
+            finance_book: None,
+            internal_mapping_details: internal_mapping_details.into(),
+            is_active: false,
+            is_grouped_by_fund_account: None,
+            is_used: false,
+            job_filter_criteria: None,
+            master_label: master_label.into(),
+            paid_cash_flow_grouping: None,
+            record_type_filter: None,
+            run_order: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `accountingType`.
+    #[must_use]
+    pub fn with_accounting_type(mut self, accounting_type: AccountingType) -> Self {
+        self.accounting_type = accounting_type;
+        self
+    }
+    /// Sets `defaultAccrualAccountCode`.
+    #[must_use]
+    pub fn with_default_accrual_account_code(
+        mut self,
+        default_accrual_account_code: impl Into<String>,
+    ) -> Self {
+        self.default_accrual_account_code = Some(default_accrual_account_code.into());
+        self
+    }
+    /// Sets `defaultWriteOffAccountCode`.
+    #[must_use]
+    pub fn with_default_write_off_account_code(
+        mut self,
+        default_write_off_account_code: impl Into<String>,
+    ) -> Self {
+        self.default_write_off_account_code = Some(default_write_off_account_code.into());
+        self
+    }
+    /// Sets `earliestCreatedDate`.
+    #[must_use]
+    pub fn with_earliest_created_date(mut self, earliest_created_date: impl Into<String>) -> Self {
+        self.earliest_created_date = earliest_created_date.into();
+        self
+    }
+    /// Sets `expectedCashFlowGrouping`.
+    #[must_use]
+    pub fn with_expected_cash_flow_grouping(
+        mut self,
+        expected_cash_flow_grouping: ExpectedCashFlowGrouping,
+    ) -> Self {
+        self.expected_cash_flow_grouping = Some(expected_cash_flow_grouping);
+        self
+    }
+    /// Sets `financeBook`.
+    #[must_use]
+    pub fn with_finance_book(mut self, finance_book: impl Into<String>) -> Self {
+        self.finance_book = Some(finance_book.into());
+        self
+    }
+    /// Sets `internalMappingDetails`.
+    #[must_use]
+    pub fn with_internal_mapping_details(
+        mut self,
+        internal_mapping_details: impl Into<String>,
+    ) -> Self {
+        self.internal_mapping_details = internal_mapping_details.into();
+        self
+    }
+    /// Sets `isActive`.
+    #[must_use]
+    pub fn with_is_active(mut self, is_active: bool) -> Self {
+        self.is_active = is_active;
+        self
+    }
+    /// Sets `isGroupedByFundAccount`.
+    #[must_use]
+    pub fn with_is_grouped_by_fund_account(mut self, is_grouped_by_fund_account: bool) -> Self {
+        self.is_grouped_by_fund_account = Some(is_grouped_by_fund_account);
+        self
+    }
+    /// Sets `isUsed`.
+    #[must_use]
+    pub fn with_is_used(mut self, is_used: bool) -> Self {
+        self.is_used = is_used;
+        self
+    }
+    /// Sets `jobFilterCriteria`.
+    #[must_use]
+    pub fn with_job_filter_criteria(mut self, job_filter_criteria: impl Into<String>) -> Self {
+        self.job_filter_criteria = Some(job_filter_criteria.into());
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+    /// Sets `paidCashFlowGrouping`.
+    #[must_use]
+    pub fn with_paid_cash_flow_grouping(
+        mut self,
+        paid_cash_flow_grouping: PaidCashFlowGrouping,
+    ) -> Self {
+        self.paid_cash_flow_grouping = Some(paid_cash_flow_grouping);
+        self
+    }
+    /// Sets `recordTypeFilter`.
+    #[must_use]
+    pub fn with_record_type_filter(mut self, record_type_filter: impl Into<String>) -> Self {
+        self.record_type_filter = Some(record_type_filter.into());
+        self
+    }
+    /// Sets `runOrder`.
+    #[must_use]
+    pub fn with_run_order(mut self, run_order: i32) -> Self {
+        self.run_order = Some(run_order);
+        self
+    }
 }
 /// The descriptor of [`AccountingModelConfig`].
 pub(crate) static ACCOUNTING_MODEL_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -519,6 +747,56 @@ pub struct AccountingSettings {
     )]
     pub enable_skip_reversal_logic: Option<bool>,
 }
+#[cfg(feature = "builders")]
+impl AccountingSettings {
+    /// Returns a `AccountingSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enableAccountingSubledger`.
+    #[must_use]
+    pub fn with_enable_accounting_subledger(mut self, enable_accounting_subledger: bool) -> Self {
+        self.enable_accounting_subledger = Some(enable_accounting_subledger);
+        self
+    }
+    /// Sets `enableAslDataCloud`.
+    #[must_use]
+    pub fn with_enable_asl_data_cloud(mut self, enable_asl_data_cloud: bool) -> Self {
+        self.enable_asl_data_cloud = Some(enable_asl_data_cloud);
+        self
+    }
+    /// Sets `enableFinancePeriod`.
+    #[must_use]
+    pub fn with_enable_finance_period(mut self, enable_finance_period: bool) -> Self {
+        self.enable_finance_period = Some(enable_finance_period);
+        self
+    }
+    /// Sets `enablePaymentMethodAdjust`.
+    #[must_use]
+    pub fn with_enable_payment_method_adjust(mut self, enable_payment_method_adjust: bool) -> Self {
+        self.enable_payment_method_adjust = Some(enable_payment_method_adjust);
+        self
+    }
+    /// Sets `enableScheduledJob`.
+    #[must_use]
+    pub fn with_enable_scheduled_job(mut self, enable_scheduled_job: bool) -> Self {
+        self.enable_scheduled_job = Some(enable_scheduled_job);
+        self
+    }
+    /// Sets `enableSkipReversalLogic`.
+    #[must_use]
+    pub fn with_enable_skip_reversal_logic(mut self, enable_skip_reversal_logic: bool) -> Self {
+        self.enable_skip_reversal_logic = Some(enable_skip_reversal_logic);
+        self
+    }
+}
 /// The descriptor of [`AccountingSettings`].
 pub(crate) static ACCOUNTING_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -691,6 +969,14 @@ impl crate::descriptor::Described for AccountingType {
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct BatchCalcJobAbstractMetadataValue {}
+#[cfg(feature = "builders")]
+impl BatchCalcJobAbstractMetadataValue {
+    /// Returns a `BatchCalcJobAbstractMetadataValue` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
 /// The descriptor of [`BatchCalcJobAbstractMetadataValue`].
 pub(crate) static BATCH_CALC_JOB_ABSTRACT_METADATA_VALUE_DESCRIPTOR:
     crate::descriptor::TypeDescriptor = crate::descriptor::TypeDescriptor {
@@ -722,6 +1008,47 @@ pub struct BatchCalcJobActivity {
     pub label: Option<String>,
     #[serde(rename = "name", default)]
     pub name: String,
+}
+#[cfg(feature = "builders")]
+impl BatchCalcJobActivity {
+    /// Returns a `BatchCalcJobActivity` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        activity_name: impl Into<String>,
+        activity_type: BatchCalcJobActivityType,
+        name: impl Into<String>,
+    ) -> Self {
+        Self {
+            activity_name: activity_name.into(),
+            activity_type,
+            label: None,
+            name: name.into(),
+        }
+    }
+    /// Sets `activityName`.
+    #[must_use]
+    pub fn with_activity_name(mut self, activity_name: impl Into<String>) -> Self {
+        self.activity_name = activity_name.into();
+        self
+    }
+    /// Sets `activityType`.
+    #[must_use]
+    pub fn with_activity_type(mut self, activity_type: BatchCalcJobActivityType) -> Self {
+        self.activity_type = activity_type;
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = Some(label.into());
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
 }
 /// The descriptor of [`BatchCalcJobActivity`].
 pub(crate) static BATCH_CALC_JOB_ACTIVITY_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -893,6 +1220,66 @@ pub struct BatchCalcJobAggregate {
     #[serde(rename = "sourceName", default)]
     pub source_name: String,
 }
+#[cfg(feature = "builders")]
+impl BatchCalcJobAggregate {
+    /// Returns a `BatchCalcJobAggregate` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        label: impl Into<String>,
+        name: impl Into<String>,
+        source_name: impl Into<String>,
+    ) -> Self {
+        Self {
+            description: None,
+            fields: None,
+            group_by: None,
+            label: label.into(),
+            name: name.into(),
+            source_name: source_name.into(),
+        }
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Adds to `fields`.
+    #[must_use]
+    pub fn with_fields(
+        mut self,
+        fields: impl IntoIterator<Item = BatchCalcJobAggregateField>,
+    ) -> Self {
+        self.fields.get_or_insert_with(Vec::new).extend(fields);
+        self
+    }
+    /// Adds to `groupBy`.
+    #[must_use]
+    pub fn with_group_by(mut self, group_by: impl IntoIterator<Item = impl Into<String>>) -> Self {
+        self.group_by
+            .get_or_insert_with(Vec::new)
+            .extend(group_by.into_iter().map(Into::into));
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+    /// Sets `sourceName`.
+    #[must_use]
+    pub fn with_source_name(mut self, source_name: impl Into<String>) -> Self {
+        self.source_name = source_name.into();
+        self
+    }
+}
 /// The descriptor of [`BatchCalcJobAggregate`].
 pub(crate) static BATCH_CALC_JOB_AGGREGATE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -989,6 +1376,43 @@ pub struct BatchCalcJobAggregateField {
     pub alias: String,
     #[serde(rename = "sourceFieldName", default)]
     pub source_field_name: String,
+}
+#[cfg(feature = "builders")]
+impl BatchCalcJobAggregateField {
+    /// Returns a `BatchCalcJobAggregateField` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        aggregate_function: BatchCalcJobAggregateFunction,
+        alias: impl Into<String>,
+        source_field_name: impl Into<String>,
+    ) -> Self {
+        Self {
+            aggregate_function,
+            alias: alias.into(),
+            source_field_name: source_field_name.into(),
+        }
+    }
+    /// Sets `aggregateFunction`.
+    #[must_use]
+    pub fn with_aggregate_function(
+        mut self,
+        aggregate_function: BatchCalcJobAggregateFunction,
+    ) -> Self {
+        self.aggregate_function = aggregate_function;
+        self
+    }
+    /// Sets `alias`.
+    #[must_use]
+    pub fn with_alias(mut self, alias: impl Into<String>) -> Self {
+        self.alias = alias.into();
+        self
+    }
+    /// Sets `sourceFieldName`.
+    #[must_use]
+    pub fn with_source_field_name(mut self, source_field_name: impl Into<String>) -> Self {
+        self.source_field_name = source_field_name.into();
+        self
+    }
 }
 /// The descriptor of [`BatchCalcJobAggregateField`].
 pub(crate) static BATCH_CALC_JOB_AGGREGATE_FIELD_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1158,6 +1582,57 @@ pub struct BatchCalcJobAtomicWriteback {
     )]
     pub writeback_sequence: Option<i32>,
 }
+#[cfg(feature = "builders")]
+impl BatchCalcJobAtomicWriteback {
+    /// Returns a `BatchCalcJobAtomicWriteback` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(label: impl Into<String>, name: impl Into<String>) -> Self {
+        Self {
+            description: None,
+            label: label.into(),
+            name: name.into(),
+            writeback_object_relationships: None,
+            writeback_sequence: None,
+        }
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+    /// Adds to `writebackObjectRelationships`.
+    #[must_use]
+    pub fn with_writeback_object_relationships(
+        mut self,
+        writeback_object_relationships: impl IntoIterator<
+            Item = BatchCalcJobAtomicWritebackRelationship,
+        >,
+    ) -> Self {
+        self.writeback_object_relationships
+            .get_or_insert_with(Vec::new)
+            .extend(writeback_object_relationships);
+        self
+    }
+    /// Sets `writebackSequence`.
+    #[must_use]
+    pub fn with_writeback_sequence(mut self, writeback_sequence: i32) -> Self {
+        self.writeback_sequence = Some(writeback_sequence);
+        self
+    }
+}
 /// The descriptor of [`BatchCalcJobAtomicWriteback`].
 pub(crate) static BATCH_CALC_JOB_ATOMIC_WRITEBACK_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -1263,6 +1738,69 @@ pub struct BatchCalcJobAtomicWritebackRelationship {
     pub relationship_name: Option<String>,
     #[serde(rename = "sequenceNumber", default)]
     pub sequence_number: i32,
+}
+#[cfg(feature = "builders")]
+impl BatchCalcJobAtomicWritebackRelationship {
+    /// Returns a `BatchCalcJobAtomicWritebackRelationship` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(parent_writeback_object_name: impl Into<String>, sequence_number: i32) -> Self {
+        Self {
+            child_writeback_object_field: None,
+            child_writeback_object_name: None,
+            parent_writeback_object_field: None,
+            parent_writeback_object_name: parent_writeback_object_name.into(),
+            relationship_name: None,
+            sequence_number,
+        }
+    }
+    /// Sets `childWritebackObjectField`.
+    #[must_use]
+    pub fn with_child_writeback_object_field(
+        mut self,
+        child_writeback_object_field: impl Into<String>,
+    ) -> Self {
+        self.child_writeback_object_field = Some(child_writeback_object_field.into());
+        self
+    }
+    /// Sets `childWritebackObjectName`.
+    #[must_use]
+    pub fn with_child_writeback_object_name(
+        mut self,
+        child_writeback_object_name: impl Into<String>,
+    ) -> Self {
+        self.child_writeback_object_name = Some(child_writeback_object_name.into());
+        self
+    }
+    /// Sets `parentWritebackObjectField`.
+    #[must_use]
+    pub fn with_parent_writeback_object_field(
+        mut self,
+        parent_writeback_object_field: impl Into<String>,
+    ) -> Self {
+        self.parent_writeback_object_field = Some(parent_writeback_object_field.into());
+        self
+    }
+    /// Sets `parentWritebackObjectName`.
+    #[must_use]
+    pub fn with_parent_writeback_object_name(
+        mut self,
+        parent_writeback_object_name: impl Into<String>,
+    ) -> Self {
+        self.parent_writeback_object_name = parent_writeback_object_name.into();
+        self
+    }
+    /// Sets `relationshipName`.
+    #[must_use]
+    pub fn with_relationship_name(mut self, relationship_name: impl Into<String>) -> Self {
+        self.relationship_name = Some(relationship_name.into());
+        self
+    }
+    /// Sets `sequenceNumber`.
+    #[must_use]
+    pub fn with_sequence_number(mut self, sequence_number: i32) -> Self {
+        self.sequence_number = sequence_number;
+        self
+    }
 }
 /// The descriptor of [`BatchCalcJobAtomicWritebackRelationship`].
 pub(crate) static BATCH_CALC_JOB_ATOMIC_WRITEBACK_RELATIONSHIP_DESCRIPTOR:
@@ -1438,6 +1976,76 @@ pub struct BatchCalcJobCustomNode {
     #[serde(rename = "sources", default, skip_serializing_if = "Option::is_none")]
     pub sources: Option<Vec<String>>,
 }
+#[cfg(feature = "builders")]
+impl BatchCalcJobCustomNode {
+    /// Returns a `BatchCalcJobCustomNode` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        extension_name: impl Into<String>,
+        extension_namespace: impl Into<String>,
+        label: impl Into<String>,
+        name: impl Into<String>,
+    ) -> Self {
+        Self {
+            description: None,
+            extension_name: extension_name.into(),
+            extension_namespace: extension_namespace.into(),
+            label: label.into(),
+            name: name.into(),
+            parameters: None,
+            sources: None,
+        }
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `extensionName`.
+    #[must_use]
+    pub fn with_extension_name(mut self, extension_name: impl Into<String>) -> Self {
+        self.extension_name = extension_name.into();
+        self
+    }
+    /// Sets `extensionNamespace`.
+    #[must_use]
+    pub fn with_extension_namespace(mut self, extension_namespace: impl Into<String>) -> Self {
+        self.extension_namespace = extension_namespace.into();
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+    /// Adds to `parameters`.
+    #[must_use]
+    pub fn with_parameters(
+        mut self,
+        parameters: impl IntoIterator<Item = BatchCalcJobCustomNodeParameter>,
+    ) -> Self {
+        self.parameters
+            .get_or_insert_with(Vec::new)
+            .extend(parameters);
+        self
+    }
+    /// Adds to `sources`.
+    #[must_use]
+    pub fn with_sources(mut self, sources: impl IntoIterator<Item = impl Into<String>>) -> Self {
+        self.sources
+            .get_or_insert_with(Vec::new)
+            .extend(sources.into_iter().map(Into::into));
+        self
+    }
+}
 /// The descriptor of [`BatchCalcJobCustomNode`].
 pub(crate) static BATCH_CALC_JOB_CUSTOM_NODE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -1543,6 +2151,29 @@ pub struct BatchCalcJobCustomNodeParameter {
     pub name: String,
     #[serde(rename = "value", default, skip_serializing_if = "Option::is_none")]
     pub value: Option<String>,
+}
+#[cfg(feature = "builders")]
+impl BatchCalcJobCustomNodeParameter {
+    /// Returns a `BatchCalcJobCustomNodeParameter` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(name: impl Into<String>) -> Self {
+        Self {
+            name: name.into(),
+            value: None,
+        }
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+    /// Sets `value`.
+    #[must_use]
+    pub fn with_value(mut self, value: impl Into<String>) -> Self {
+        self.value = Some(value.into());
+        self
+    }
 }
 /// The descriptor of [`BatchCalcJobCustomNodeParameter`].
 pub(crate) static BATCH_CALC_JOB_CUSTOM_NODE_PARAMETER_DESCRIPTOR:
@@ -1716,6 +2347,107 @@ pub struct BatchCalcJobDatasource {
     pub subtype: Option<BatchCalcJobSubtype>,
     #[serde(rename = "type")]
     pub r#type: BatchCalcJobDatasourceType,
+}
+#[cfg(feature = "builders")]
+impl BatchCalcJobDatasource {
+    /// Returns a `BatchCalcJobDatasource` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        label: impl Into<String>,
+        name: impl Into<String>,
+        source_name: impl Into<String>,
+        r#type: BatchCalcJobDatasourceType,
+    ) -> Self {
+        Self {
+            csv_delimiter: None,
+            description: None,
+            fields: None,
+            file_identifier: None,
+            file_path: None,
+            file_source: None,
+            label: label.into(),
+            name: name.into(),
+            parent_data_source: None,
+            source_name: source_name.into(),
+            subtype: None,
+            r#type,
+        }
+    }
+    /// Sets `CSVDelimiter`.
+    #[must_use]
+    pub fn with_csv_delimiter(mut self, csv_delimiter: BatchCalcJobCSVDelimiter) -> Self {
+        self.csv_delimiter = Some(csv_delimiter);
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Adds to `fields`.
+    #[must_use]
+    pub fn with_fields(
+        mut self,
+        fields: impl IntoIterator<Item = BatchCalcJobDatasourceField>,
+    ) -> Self {
+        self.fields.get_or_insert_with(Vec::new).extend(fields);
+        self
+    }
+    /// Sets `fileIdentifier`.
+    #[must_use]
+    pub fn with_file_identifier(mut self, file_identifier: impl Into<String>) -> Self {
+        self.file_identifier = Some(file_identifier.into());
+        self
+    }
+    /// Sets `filePath`.
+    #[must_use]
+    pub fn with_file_path(mut self, file_path: impl Into<String>) -> Self {
+        self.file_path = Some(file_path.into());
+        self
+    }
+    /// Sets `fileSource`.
+    #[must_use]
+    pub fn with_file_source(mut self, file_source: BatchCalcJobFileSource) -> Self {
+        self.file_source = Some(file_source);
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+    /// Sets `parentDataSource`.
+    #[must_use]
+    pub fn with_parent_data_source(mut self, parent_data_source: impl Into<String>) -> Self {
+        self.parent_data_source = Some(parent_data_source.into());
+        self
+    }
+    /// Sets `sourceName`.
+    #[must_use]
+    pub fn with_source_name(mut self, source_name: impl Into<String>) -> Self {
+        self.source_name = source_name.into();
+        self
+    }
+    /// Sets `subtype`.
+    #[must_use]
+    pub fn with_subtype(mut self, subtype: BatchCalcJobSubtype) -> Self {
+        self.subtype = Some(subtype);
+        self
+    }
+    /// Sets `type`.
+    #[must_use]
+    pub fn with_type(mut self, r#type: BatchCalcJobDatasourceType) -> Self {
+        self.r#type = r#type;
+        self
+    }
 }
 /// The descriptor of [`BatchCalcJobDatasource`].
 pub(crate) static BATCH_CALC_JOB_DATASOURCE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -1891,6 +2623,43 @@ pub struct BatchCalcJobDatasourceField {
     pub is_primary_key: Option<bool>,
     #[serde(rename = "name", default)]
     pub name: String,
+}
+#[cfg(feature = "builders")]
+impl BatchCalcJobDatasourceField {
+    /// Returns a `BatchCalcJobDatasourceField` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(name: impl Into<String>) -> Self {
+        Self {
+            alias: None,
+            data_type: None,
+            is_primary_key: None,
+            name: name.into(),
+        }
+    }
+    /// Sets `alias`.
+    #[must_use]
+    pub fn with_alias(mut self, alias: impl Into<String>) -> Self {
+        self.alias = Some(alias.into());
+        self
+    }
+    /// Sets `dataType`.
+    #[must_use]
+    pub fn with_data_type(mut self, data_type: BatchCalcJobDataType) -> Self {
+        self.data_type = Some(data_type);
+        self
+    }
+    /// Sets `isPrimaryKey`.
+    #[must_use]
+    pub fn with_is_primary_key(mut self, is_primary_key: bool) -> Self {
+        self.is_primary_key = Some(is_primary_key);
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
 }
 /// The descriptor of [`BatchCalcJobDatasourceField`].
 pub(crate) static BATCH_CALC_JOB_DATASOURCE_FIELD_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -2326,6 +3095,277 @@ pub struct BatchCalcJobDefinition {
         skip_serializing_if = "Option::is_none"
     )]
     pub writebacks: Option<Vec<BatchCalcJobWritebackObject>>,
+}
+#[cfg(feature = "builders")]
+impl BatchCalcJobDefinition {
+    /// Returns a `BatchCalcJobDefinition` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(status: BatchJobDefinitionStatus) -> Self {
+        Self {
+            full_name: None,
+            activities: None,
+            aggregates: None,
+            api_version: None,
+            appends: None,
+            atomic_writebacks: None,
+            currency_conversion: None,
+            custom_nodes: None,
+            data_space_api_name: None,
+            datasources: None,
+            definition_run_mode: None,
+            definition_type: None,
+            description: None,
+            does_gen_all_failed_records: None,
+            execution_platform_object_type: None,
+            execution_platform_type: None,
+            filters: None,
+            forecasts: None,
+            hierarchy_paths: None,
+            is_template: None,
+            joins: None,
+            label: None,
+            parameters: None,
+            process_type: None,
+            status,
+            steps: None,
+            target_currency_iso_code: None,
+            transforms: None,
+            writebacks: None,
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Adds to `activities`.
+    #[must_use]
+    pub fn with_activities(
+        mut self,
+        activities: impl IntoIterator<Item = BatchCalcJobActivity>,
+    ) -> Self {
+        self.activities
+            .get_or_insert_with(Vec::new)
+            .extend(activities);
+        self
+    }
+    /// Adds to `aggregates`.
+    #[must_use]
+    pub fn with_aggregates(
+        mut self,
+        aggregates: impl IntoIterator<Item = BatchCalcJobAggregate>,
+    ) -> Self {
+        self.aggregates
+            .get_or_insert_with(Vec::new)
+            .extend(aggregates);
+        self
+    }
+    /// Sets `apiVersion`.
+    #[must_use]
+    pub fn with_api_version(mut self, api_version: impl Into<String>) -> Self {
+        self.api_version = Some(api_version.into());
+        self
+    }
+    /// Adds to `appends`.
+    #[must_use]
+    pub fn with_appends(mut self, appends: impl IntoIterator<Item = BatchCalcJobUnion>) -> Self {
+        self.appends.get_or_insert_with(Vec::new).extend(appends);
+        self
+    }
+    /// Adds to `atomicWritebacks`.
+    #[must_use]
+    pub fn with_atomic_writebacks(
+        mut self,
+        atomic_writebacks: impl IntoIterator<Item = BatchCalcJobAtomicWriteback>,
+    ) -> Self {
+        self.atomic_writebacks
+            .get_or_insert_with(Vec::new)
+            .extend(atomic_writebacks);
+        self
+    }
+    /// Sets `currencyConversion`.
+    #[must_use]
+    pub fn with_currency_conversion(mut self, currency_conversion: CurrencyConversion) -> Self {
+        self.currency_conversion = Some(currency_conversion);
+        self
+    }
+    /// Adds to `customNodes`.
+    #[must_use]
+    pub fn with_custom_nodes(
+        mut self,
+        custom_nodes: impl IntoIterator<Item = BatchCalcJobCustomNode>,
+    ) -> Self {
+        self.custom_nodes
+            .get_or_insert_with(Vec::new)
+            .extend(custom_nodes);
+        self
+    }
+    /// Sets `dataSpaceApiName`.
+    #[must_use]
+    pub fn with_data_space_api_name(mut self, data_space_api_name: impl Into<String>) -> Self {
+        self.data_space_api_name = Some(data_space_api_name.into());
+        self
+    }
+    /// Adds to `datasources`.
+    #[must_use]
+    pub fn with_datasources(
+        mut self,
+        datasources: impl IntoIterator<Item = BatchCalcJobDatasource>,
+    ) -> Self {
+        self.datasources
+            .get_or_insert_with(Vec::new)
+            .extend(datasources);
+        self
+    }
+    /// Sets `definitionRunMode`.
+    #[must_use]
+    pub fn with_definition_run_mode(mut self, definition_run_mode: BatchCalcJobDefRunMode) -> Self {
+        self.definition_run_mode = Some(definition_run_mode);
+        self
+    }
+    /// Sets `definitionType`.
+    #[must_use]
+    pub fn with_definition_type(mut self, definition_type: BatchCalcJobDefType) -> Self {
+        self.definition_type = Some(definition_type);
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `doesGenAllFailedRecords`.
+    #[must_use]
+    pub fn with_does_gen_all_failed_records(mut self, does_gen_all_failed_records: bool) -> Self {
+        self.does_gen_all_failed_records = Some(does_gen_all_failed_records);
+        self
+    }
+    /// Sets `executionPlatformObjectType`.
+    #[must_use]
+    pub fn with_execution_platform_object_type(
+        mut self,
+        execution_platform_object_type: ExecutionPlatformObjectType,
+    ) -> Self {
+        self.execution_platform_object_type = Some(execution_platform_object_type);
+        self
+    }
+    /// Sets `executionPlatformType`.
+    #[must_use]
+    pub fn with_execution_platform_type(
+        mut self,
+        execution_platform_type: ExecutionPlatformType,
+    ) -> Self {
+        self.execution_platform_type = Some(execution_platform_type);
+        self
+    }
+    /// Adds to `filters`.
+    #[must_use]
+    pub fn with_filters(mut self, filters: impl IntoIterator<Item = BatchCalcJobFilter>) -> Self {
+        self.filters.get_or_insert_with(Vec::new).extend(filters);
+        self
+    }
+    /// Adds to `forecasts`.
+    #[must_use]
+    pub fn with_forecasts(
+        mut self,
+        forecasts: impl IntoIterator<Item = BatchCalcJobForecast>,
+    ) -> Self {
+        self.forecasts
+            .get_or_insert_with(Vec::new)
+            .extend(forecasts);
+        self
+    }
+    /// Adds to `hierarchyPaths`.
+    #[must_use]
+    pub fn with_hierarchy_paths(
+        mut self,
+        hierarchy_paths: impl IntoIterator<Item = BatchCalcJobHierarchyPath>,
+    ) -> Self {
+        self.hierarchy_paths
+            .get_or_insert_with(Vec::new)
+            .extend(hierarchy_paths);
+        self
+    }
+    /// Sets `isTemplate`.
+    #[must_use]
+    pub fn with_is_template(mut self, is_template: bool) -> Self {
+        self.is_template = Some(is_template);
+        self
+    }
+    /// Adds to `joins`.
+    #[must_use]
+    pub fn with_joins(mut self, joins: impl IntoIterator<Item = BatchCalcJobSourceJoin>) -> Self {
+        self.joins.get_or_insert_with(Vec::new).extend(joins);
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = Some(label.into());
+        self
+    }
+    /// Adds to `parameters`.
+    #[must_use]
+    pub fn with_parameters(
+        mut self,
+        parameters: impl IntoIterator<Item = BatchCalcJobParameter>,
+    ) -> Self {
+        self.parameters
+            .get_or_insert_with(Vec::new)
+            .extend(parameters);
+        self
+    }
+    /// Sets `processType`.
+    #[must_use]
+    pub fn with_process_type(mut self, process_type: BatchCalcProcessType) -> Self {
+        self.process_type = Some(process_type);
+        self
+    }
+    /// Sets `status`.
+    #[must_use]
+    pub fn with_status(mut self, status: BatchJobDefinitionStatus) -> Self {
+        self.status = status;
+        self
+    }
+    /// Adds to `steps`.
+    #[must_use]
+    pub fn with_steps(mut self, steps: impl IntoIterator<Item = BatchCalcJobStep>) -> Self {
+        self.steps.get_or_insert_with(Vec::new).extend(steps);
+        self
+    }
+    /// Sets `targetCurrencyIsoCode`.
+    #[must_use]
+    pub fn with_target_currency_iso_code(
+        mut self,
+        target_currency_iso_code: crate::common::CurrencyIsoCode,
+    ) -> Self {
+        self.target_currency_iso_code = Some(target_currency_iso_code);
+        self
+    }
+    /// Adds to `transforms`.
+    #[must_use]
+    pub fn with_transforms(
+        mut self,
+        transforms: impl IntoIterator<Item = BatchCalcJobTransform>,
+    ) -> Self {
+        self.transforms
+            .get_or_insert_with(Vec::new)
+            .extend(transforms);
+        self
+    }
+    /// Adds to `writebacks`.
+    #[must_use]
+    pub fn with_writebacks(
+        mut self,
+        writebacks: impl IntoIterator<Item = BatchCalcJobWritebackObject>,
+    ) -> Self {
+        self.writebacks
+            .get_or_insert_with(Vec::new)
+            .extend(writebacks);
+        self
+    }
 }
 /// The descriptor of [`BatchCalcJobDefinition`].
 pub(crate) static BATCH_CALC_JOB_DEFINITION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -2772,6 +3812,78 @@ pub struct BatchCalcJobFilter {
     #[serde(rename = "sourceName", default)]
     pub source_name: String,
 }
+#[cfg(feature = "builders")]
+impl BatchCalcJobFilter {
+    /// Returns a `BatchCalcJobFilter` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        label: impl Into<String>,
+        name: impl Into<String>,
+        source_name: impl Into<String>,
+    ) -> Self {
+        Self {
+            criteria: None,
+            description: None,
+            filter_condition: None,
+            filter_parameter_name: None,
+            is_dynamic_filter: None,
+            label: label.into(),
+            name: name.into(),
+            source_name: source_name.into(),
+        }
+    }
+    /// Adds to `criteria`.
+    #[must_use]
+    pub fn with_criteria(
+        mut self,
+        criteria: impl IntoIterator<Item = BatchCalcJobFilterCriteria>,
+    ) -> Self {
+        self.criteria.get_or_insert_with(Vec::new).extend(criteria);
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `filterCondition`.
+    #[must_use]
+    pub fn with_filter_condition(mut self, filter_condition: impl Into<String>) -> Self {
+        self.filter_condition = Some(filter_condition.into());
+        self
+    }
+    /// Sets `filterParameterName`.
+    #[must_use]
+    pub fn with_filter_parameter_name(mut self, filter_parameter_name: impl Into<String>) -> Self {
+        self.filter_parameter_name = Some(filter_parameter_name.into());
+        self
+    }
+    /// Sets `isDynamicFilter`.
+    #[must_use]
+    pub fn with_is_dynamic_filter(mut self, is_dynamic_filter: bool) -> Self {
+        self.is_dynamic_filter = Some(is_dynamic_filter);
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+    /// Sets `sourceName`.
+    #[must_use]
+    pub fn with_source_name(mut self, source_name: impl Into<String>) -> Self {
+        self.source_name = source_name.into();
+        self
+    }
+}
 /// The descriptor of [`BatchCalcJobFilter`].
 pub(crate) static BATCH_CALC_JOB_FILTER_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -2898,6 +4010,54 @@ pub struct BatchCalcJobFilterCriteria {
     pub source_field_name: String,
     #[serde(rename = "value", default, skip_serializing_if = "Option::is_none")]
     pub value: Option<String>,
+}
+#[cfg(feature = "builders")]
+impl BatchCalcJobFilterCriteria {
+    /// Returns a `BatchCalcJobFilterCriteria` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        operator: BatchCalcJobFilterOperator,
+        sequence: i32,
+        source_field_name: impl Into<String>,
+    ) -> Self {
+        Self {
+            input_variable: None,
+            operator,
+            sequence,
+            source_field_name: source_field_name.into(),
+            value: None,
+        }
+    }
+    /// Sets `inputVariable`.
+    #[must_use]
+    pub fn with_input_variable(mut self, input_variable: impl Into<String>) -> Self {
+        self.input_variable = Some(input_variable.into());
+        self
+    }
+    /// Sets `operator`.
+    #[must_use]
+    pub fn with_operator(mut self, operator: BatchCalcJobFilterOperator) -> Self {
+        self.operator = operator;
+        self
+    }
+    /// Sets `sequence`.
+    #[must_use]
+    pub fn with_sequence(mut self, sequence: i32) -> Self {
+        self.sequence = sequence;
+        self
+    }
+    /// Sets `sourceFieldName`.
+    #[must_use]
+    pub fn with_source_field_name(mut self, source_field_name: impl Into<String>) -> Self {
+        self.source_field_name = source_field_name.into();
+        self
+    }
+    /// Sets `value`.
+    #[must_use]
+    pub fn with_value(mut self, value: impl Into<String>) -> Self {
+        self.value = Some(value.into());
+        self
+    }
 }
 /// The descriptor of [`BatchCalcJobFilterCriteria`].
 pub(crate) static BATCH_CALC_JOB_FILTER_CRITERIA_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -3154,6 +4314,136 @@ pub struct BatchCalcJobForecast {
     #[serde(rename = "sourceName", default)]
     pub source_name: String,
 }
+#[cfg(feature = "builders")]
+impl BatchCalcJobForecast {
+    /// Returns a `BatchCalcJobForecast` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        date_field_name: impl Into<String>,
+        forecast_period_type: BatchCalcJobFrcstPeriodType,
+        label: impl Into<String>,
+        name: impl Into<String>,
+        period_start_date_name: impl Into<String>,
+        source_name: impl Into<String>,
+    ) -> Self {
+        Self {
+            accuracy_percent: None,
+            aggregation_fields: None,
+            date_field_name: date_field_name.into(),
+            description: None,
+            forecast_model_type: None,
+            forecast_period_count: None,
+            forecast_period_type,
+            group_fields: None,
+            label: label.into(),
+            name: name.into(),
+            period_start_date_name: period_start_date_name.into(),
+            seasonality: None,
+            should_exclude_last_period: None,
+            source_name: source_name.into(),
+        }
+    }
+    /// Sets `accuracyPercent`.
+    #[must_use]
+    pub fn with_accuracy_percent(mut self, accuracy_percent: BatchCalcJobFrcstAccuracy) -> Self {
+        self.accuracy_percent = Some(accuracy_percent);
+        self
+    }
+    /// Adds to `aggregationFields`.
+    #[must_use]
+    pub fn with_aggregation_fields(
+        mut self,
+        aggregation_fields: impl IntoIterator<Item = BtchCalcJobFrcstAggrFld>,
+    ) -> Self {
+        self.aggregation_fields
+            .get_or_insert_with(Vec::new)
+            .extend(aggregation_fields);
+        self
+    }
+    /// Sets `dateFieldName`.
+    #[must_use]
+    pub fn with_date_field_name(mut self, date_field_name: impl Into<String>) -> Self {
+        self.date_field_name = date_field_name.into();
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `forecastModelType`.
+    #[must_use]
+    pub fn with_forecast_model_type(mut self, forecast_model_type: BatchCalcJobFrcstModel) -> Self {
+        self.forecast_model_type = Some(forecast_model_type);
+        self
+    }
+    /// Sets `forecastPeriodCount`.
+    #[must_use]
+    pub fn with_forecast_period_count(mut self, forecast_period_count: i32) -> Self {
+        self.forecast_period_count = Some(forecast_period_count);
+        self
+    }
+    /// Sets `forecastPeriodType`.
+    #[must_use]
+    pub fn with_forecast_period_type(
+        mut self,
+        forecast_period_type: BatchCalcJobFrcstPeriodType,
+    ) -> Self {
+        self.forecast_period_type = forecast_period_type;
+        self
+    }
+    /// Adds to `groupFields`.
+    #[must_use]
+    pub fn with_group_fields(
+        mut self,
+        group_fields: impl IntoIterator<Item = BatchCalcJobFrcstGrpFld>,
+    ) -> Self {
+        self.group_fields
+            .get_or_insert_with(Vec::new)
+            .extend(group_fields);
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+    /// Sets `periodStartDateName`.
+    #[must_use]
+    pub fn with_period_start_date_name(
+        mut self,
+        period_start_date_name: impl Into<String>,
+    ) -> Self {
+        self.period_start_date_name = period_start_date_name.into();
+        self
+    }
+    /// Sets `seasonality`.
+    #[must_use]
+    pub fn with_seasonality(mut self, seasonality: BatchCalcJobFrcstSeasonality) -> Self {
+        self.seasonality = Some(seasonality);
+        self
+    }
+    /// Sets `shouldExcludeLastPeriod`.
+    #[must_use]
+    pub fn with_should_exclude_last_period(mut self, should_exclude_last_period: bool) -> Self {
+        self.should_exclude_last_period = Some(should_exclude_last_period);
+        self
+    }
+    /// Sets `sourceName`.
+    #[must_use]
+    pub fn with_source_name(mut self, source_name: impl Into<String>) -> Self {
+        self.source_name = source_name.into();
+        self
+    }
+}
 /// The descriptor of [`BatchCalcJobForecast`].
 pub(crate) static BATCH_CALC_JOB_FORECAST_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -3400,6 +4690,29 @@ pub struct BatchCalcJobFrcstGrpFld {
     pub field_name: String,
     #[serde(rename = "groupBy", default, skip_serializing_if = "Option::is_none")]
     pub group_by: Option<String>,
+}
+#[cfg(feature = "builders")]
+impl BatchCalcJobFrcstGrpFld {
+    /// Returns a `BatchCalcJobFrcstGrpFld` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(field_name: impl Into<String>) -> Self {
+        Self {
+            field_name: field_name.into(),
+            group_by: None,
+        }
+    }
+    /// Sets `fieldName`.
+    #[must_use]
+    pub fn with_field_name(mut self, field_name: impl Into<String>) -> Self {
+        self.field_name = field_name.into();
+        self
+    }
+    /// Sets `groupBy`.
+    #[must_use]
+    pub fn with_group_by(mut self, group_by: impl Into<String>) -> Self {
+        self.group_by = Some(group_by.into());
+        self
+    }
 }
 /// The descriptor of [`BatchCalcJobFrcstGrpFld`].
 pub(crate) static BATCH_CALC_JOB_FRCST_GRP_FLD_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -3870,6 +5183,107 @@ pub struct BatchCalcJobHierarchyPath {
     #[serde(rename = "sourceName", default)]
     pub source_name: String,
 }
+#[cfg(feature = "builders")]
+impl BatchCalcJobHierarchyPath {
+    /// Returns a `BatchCalcJobHierarchyPath` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        hierarchy_field_name: impl Into<String>,
+        label: impl Into<String>,
+        name: impl Into<String>,
+        parent_field_name: impl Into<String>,
+        self_field_name: impl Into<String>,
+        source_name: impl Into<String>,
+    ) -> Self {
+        Self {
+            aggregate_fields: None,
+            description: None,
+            hierarchy_field_name: hierarchy_field_name.into(),
+            is_aggregation_required: None,
+            is_self_field_value_included: None,
+            label: label.into(),
+            name: name.into(),
+            parent_field_name: parent_field_name.into(),
+            rollup_percentage_field_name: None,
+            self_field_name: self_field_name.into(),
+            source_name: source_name.into(),
+        }
+    }
+    /// Adds to `aggregateFields`.
+    #[must_use]
+    pub fn with_aggregate_fields(
+        mut self,
+        aggregate_fields: impl IntoIterator<Item = BatchCalcJobHierarchyPathAggregateField>,
+    ) -> Self {
+        self.aggregate_fields
+            .get_or_insert_with(Vec::new)
+            .extend(aggregate_fields);
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `hierarchyFieldName`.
+    #[must_use]
+    pub fn with_hierarchy_field_name(mut self, hierarchy_field_name: impl Into<String>) -> Self {
+        self.hierarchy_field_name = hierarchy_field_name.into();
+        self
+    }
+    /// Sets `isAggregationRequired`.
+    #[must_use]
+    pub fn with_is_aggregation_required(mut self, is_aggregation_required: bool) -> Self {
+        self.is_aggregation_required = Some(is_aggregation_required);
+        self
+    }
+    /// Sets `isSelfFieldValueIncluded`.
+    #[must_use]
+    pub fn with_is_self_field_value_included(mut self, is_self_field_value_included: bool) -> Self {
+        self.is_self_field_value_included = Some(is_self_field_value_included);
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+    /// Sets `parentFieldName`.
+    #[must_use]
+    pub fn with_parent_field_name(mut self, parent_field_name: impl Into<String>) -> Self {
+        self.parent_field_name = parent_field_name.into();
+        self
+    }
+    /// Sets `rollupPercentageFieldName`.
+    #[must_use]
+    pub fn with_rollup_percentage_field_name(
+        mut self,
+        rollup_percentage_field_name: impl Into<String>,
+    ) -> Self {
+        self.rollup_percentage_field_name = Some(rollup_percentage_field_name.into());
+        self
+    }
+    /// Sets `selfFieldName`.
+    #[must_use]
+    pub fn with_self_field_name(mut self, self_field_name: impl Into<String>) -> Self {
+        self.self_field_name = self_field_name.into();
+        self
+    }
+    /// Sets `sourceName`.
+    #[must_use]
+    pub fn with_source_name(mut self, source_name: impl Into<String>) -> Self {
+        self.source_name = source_name.into();
+        self
+    }
+}
 /// The descriptor of [`BatchCalcJobHierarchyPath`].
 pub(crate) static BATCH_CALC_JOB_HIERARCHY_PATH_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -4033,6 +5447,55 @@ pub struct BatchCalcJobHierarchyPathAggregateField {
     )]
     pub should_exclude_parent_value: Option<bool>,
 }
+#[cfg(feature = "builders")]
+impl BatchCalcJobHierarchyPathAggregateField {
+    /// Returns a `BatchCalcJobHierarchyPathAggregateField` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        aggregate_function: BatchCalcJobHierPathAggrFunc,
+        aggregation_field_name: impl Into<String>,
+    ) -> Self {
+        Self {
+            aggregate_field_alias_name: None,
+            aggregate_function,
+            aggregation_field_name: aggregation_field_name.into(),
+            should_exclude_parent_value: None,
+        }
+    }
+    /// Sets `aggregateFieldAliasName`.
+    #[must_use]
+    pub fn with_aggregate_field_alias_name(
+        mut self,
+        aggregate_field_alias_name: impl Into<String>,
+    ) -> Self {
+        self.aggregate_field_alias_name = Some(aggregate_field_alias_name.into());
+        self
+    }
+    /// Sets `aggregateFunction`.
+    #[must_use]
+    pub fn with_aggregate_function(
+        mut self,
+        aggregate_function: BatchCalcJobHierPathAggrFunc,
+    ) -> Self {
+        self.aggregate_function = aggregate_function;
+        self
+    }
+    /// Sets `aggregationFieldName`.
+    #[must_use]
+    pub fn with_aggregation_field_name(
+        mut self,
+        aggregation_field_name: impl Into<String>,
+    ) -> Self {
+        self.aggregation_field_name = aggregation_field_name.into();
+        self
+    }
+    /// Sets `shouldExcludeParentValue`.
+    #[must_use]
+    pub fn with_should_exclude_parent_value(mut self, should_exclude_parent_value: bool) -> Self {
+        self.should_exclude_parent_value = Some(should_exclude_parent_value);
+        self
+    }
+}
 /// The descriptor of [`BatchCalcJobHierarchyPathAggregateField`].
 pub(crate) static BATCH_CALC_JOB_HIERARCHY_PATH_AGGREGATE_FIELD_DESCRIPTOR:
     crate::descriptor::TypeDescriptor = crate::descriptor::TypeDescriptor {
@@ -4098,6 +5561,38 @@ pub struct BatchCalcJobJoinKey {
     #[serde(rename = "secondarySourceFieldName", default)]
     pub secondary_source_field_name: String,
 }
+#[cfg(feature = "builders")]
+impl BatchCalcJobJoinKey {
+    /// Returns a `BatchCalcJobJoinKey` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        primary_source_field_name: impl Into<String>,
+        secondary_source_field_name: impl Into<String>,
+    ) -> Self {
+        Self {
+            primary_source_field_name: primary_source_field_name.into(),
+            secondary_source_field_name: secondary_source_field_name.into(),
+        }
+    }
+    /// Sets `primarySourceFieldName`.
+    #[must_use]
+    pub fn with_primary_source_field_name(
+        mut self,
+        primary_source_field_name: impl Into<String>,
+    ) -> Self {
+        self.primary_source_field_name = primary_source_field_name.into();
+        self
+    }
+    /// Sets `secondarySourceFieldName`.
+    #[must_use]
+    pub fn with_secondary_source_field_name(
+        mut self,
+        secondary_source_field_name: impl Into<String>,
+    ) -> Self {
+        self.secondary_source_field_name = secondary_source_field_name.into();
+        self
+    }
+}
 /// The descriptor of [`BatchCalcJobJoinKey`].
 pub(crate) static BATCH_CALC_JOB_JOIN_KEY_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -4148,6 +5643,40 @@ pub struct BatchCalcJobJoinResultField {
     pub source_field_name: String,
     #[serde(rename = "sourceName", default)]
     pub source_name: String,
+}
+#[cfg(feature = "builders")]
+impl BatchCalcJobJoinResultField {
+    /// Returns a `BatchCalcJobJoinResultField` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        alias: impl Into<String>,
+        source_field_name: impl Into<String>,
+        source_name: impl Into<String>,
+    ) -> Self {
+        Self {
+            alias: alias.into(),
+            source_field_name: source_field_name.into(),
+            source_name: source_name.into(),
+        }
+    }
+    /// Sets `alias`.
+    #[must_use]
+    pub fn with_alias(mut self, alias: impl Into<String>) -> Self {
+        self.alias = alias.into();
+        self
+    }
+    /// Sets `sourceFieldName`.
+    #[must_use]
+    pub fn with_source_field_name(mut self, source_field_name: impl Into<String>) -> Self {
+        self.source_field_name = source_field_name.into();
+        self
+    }
+    /// Sets `sourceName`.
+    #[must_use]
+    pub fn with_source_name(mut self, source_name: impl Into<String>) -> Self {
+        self.source_name = source_name.into();
+        self
+    }
 }
 /// The descriptor of [`BatchCalcJobJoinResultField`].
 pub(crate) static BATCH_CALC_JOB_JOIN_RESULT_FIELD_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -4208,6 +5737,29 @@ pub struct BatchCalcJobOrderByField {
     pub name: String,
     #[serde(rename = "orderType")]
     pub order_type: BatchCalcJobOrderType,
+}
+#[cfg(feature = "builders")]
+impl BatchCalcJobOrderByField {
+    /// Returns a `BatchCalcJobOrderByField` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(name: impl Into<String>, order_type: BatchCalcJobOrderType) -> Self {
+        Self {
+            name: name.into(),
+            order_type,
+        }
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+    /// Sets `orderType`.
+    #[must_use]
+    pub fn with_order_type(mut self, order_type: BatchCalcJobOrderType) -> Self {
+        self.order_type = order_type;
+        self
+    }
 }
 /// The descriptor of [`BatchCalcJobOrderByField`].
 pub(crate) static BATCH_CALC_JOB_ORDER_BY_FIELD_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -4335,6 +5887,61 @@ pub struct BatchCalcJobParameter {
     pub label: String,
     #[serde(rename = "name", default)]
     pub name: String,
+}
+#[cfg(feature = "builders")]
+impl BatchCalcJobParameter {
+    /// Returns a `BatchCalcJobParameter` with the given fields set, each required `bool` `false` and every other field absent.
+    #[must_use]
+    pub fn new(
+        data_type: BatchCalcJobParameterDataType,
+        label: impl Into<String>,
+        name: impl Into<String>,
+    ) -> Self {
+        Self {
+            data_type,
+            default_value: None,
+            description: None,
+            is_multi_value: false,
+            label: label.into(),
+            name: name.into(),
+        }
+    }
+    /// Sets `dataType`.
+    #[must_use]
+    pub fn with_data_type(mut self, data_type: BatchCalcJobParameterDataType) -> Self {
+        self.data_type = data_type;
+        self
+    }
+    /// Sets `defaultValue`.
+    #[must_use]
+    pub fn with_default_value(mut self, default_value: impl Into<String>) -> Self {
+        self.default_value = Some(default_value.into());
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `isMultiValue`.
+    #[must_use]
+    pub fn with_is_multi_value(mut self, is_multi_value: bool) -> Self {
+        self.is_multi_value = is_multi_value;
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
 }
 /// The descriptor of [`BatchCalcJobParameter`].
 pub(crate) static BATCH_CALC_JOB_PARAMETER_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -4543,6 +6150,92 @@ pub struct BatchCalcJobSourceJoin {
     pub secondary_source_name: String,
     #[serde(rename = "type")]
     pub r#type: BatchCalcJobSourceJoinType,
+}
+#[cfg(feature = "builders")]
+impl BatchCalcJobSourceJoin {
+    /// Returns a `BatchCalcJobSourceJoin` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        label: impl Into<String>,
+        name: impl Into<String>,
+        primary_source_name: impl Into<String>,
+        secondary_source_name: impl Into<String>,
+        r#type: BatchCalcJobSourceJoinType,
+    ) -> Self {
+        Self {
+            description: None,
+            fields: None,
+            has_look_up_multiple_values: None,
+            join_keys: None,
+            label: label.into(),
+            name: name.into(),
+            primary_source_name: primary_source_name.into(),
+            secondary_source_name: secondary_source_name.into(),
+            r#type,
+        }
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Adds to `fields`.
+    #[must_use]
+    pub fn with_fields(
+        mut self,
+        fields: impl IntoIterator<Item = BatchCalcJobJoinResultField>,
+    ) -> Self {
+        self.fields.get_or_insert_with(Vec::new).extend(fields);
+        self
+    }
+    /// Sets `hasLookUpMultipleValues`.
+    #[must_use]
+    pub fn with_has_look_up_multiple_values(mut self, has_look_up_multiple_values: bool) -> Self {
+        self.has_look_up_multiple_values = Some(has_look_up_multiple_values);
+        self
+    }
+    /// Adds to `joinKeys`.
+    #[must_use]
+    pub fn with_join_keys(
+        mut self,
+        join_keys: impl IntoIterator<Item = BatchCalcJobJoinKey>,
+    ) -> Self {
+        self.join_keys
+            .get_or_insert_with(Vec::new)
+            .extend(join_keys);
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+    /// Sets `primarySourceName`.
+    #[must_use]
+    pub fn with_primary_source_name(mut self, primary_source_name: impl Into<String>) -> Self {
+        self.primary_source_name = primary_source_name.into();
+        self
+    }
+    /// Sets `secondarySourceName`.
+    #[must_use]
+    pub fn with_secondary_source_name(mut self, secondary_source_name: impl Into<String>) -> Self {
+        self.secondary_source_name = secondary_source_name.into();
+        self
+    }
+    /// Sets `type`.
+    #[must_use]
+    pub fn with_type(mut self, r#type: BatchCalcJobSourceJoinType) -> Self {
+        self.r#type = r#type;
+        self
+    }
 }
 /// The descriptor of [`BatchCalcJobSourceJoin`].
 pub(crate) static BATCH_CALC_JOB_SOURCE_JOIN_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -4753,6 +6446,45 @@ pub struct BatchCalcJobStep {
     #[serde(rename = "sources", default, skip_serializing_if = "Option::is_none")]
     pub sources: Option<Vec<String>>,
 }
+#[cfg(feature = "builders")]
+impl BatchCalcJobStep {
+    /// Returns a `BatchCalcJobStep` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = Some(label.into());
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = Some(name.into());
+        self
+    }
+    /// Adds to `processNodes`.
+    #[must_use]
+    pub fn with_process_nodes(
+        mut self,
+        process_nodes: impl IntoIterator<Item = BatchCalcJobStepProcNode>,
+    ) -> Self {
+        self.process_nodes
+            .get_or_insert_with(Vec::new)
+            .extend(process_nodes);
+        self
+    }
+    /// Adds to `sources`.
+    #[must_use]
+    pub fn with_sources(mut self, sources: impl IntoIterator<Item = impl Into<String>>) -> Self {
+        self.sources
+            .get_or_insert_with(Vec::new)
+            .extend(sources.into_iter().map(Into::into));
+        self
+    }
+}
 /// The descriptor of [`BatchCalcJobStep`].
 pub(crate) static BATCH_CALC_JOB_STEP_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -4829,6 +6561,32 @@ pub struct BatchCalcJobStepProcNode {
         skip_serializing_if = "Option::is_none"
     )]
     pub sequence_number: Option<i32>,
+}
+#[cfg(feature = "builders")]
+impl BatchCalcJobStepProcNode {
+    /// Returns a `BatchCalcJobStepProcNode` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(process_node_reference_record: impl Into<String>) -> Self {
+        Self {
+            process_node_reference_record: process_node_reference_record.into(),
+            sequence_number: None,
+        }
+    }
+    /// Sets `processNodeReferenceRecord`.
+    #[must_use]
+    pub fn with_process_node_reference_record(
+        mut self,
+        process_node_reference_record: impl Into<String>,
+    ) -> Self {
+        self.process_node_reference_record = process_node_reference_record.into();
+        self
+    }
+    /// Sets `sequenceNumber`.
+    #[must_use]
+    pub fn with_sequence_number(mut self, sequence_number: i32) -> Self {
+        self.sequence_number = Some(sequence_number);
+        self
+    }
 }
 /// The descriptor of [`BatchCalcJobStepProcNode`].
 pub(crate) static BATCH_CALC_JOB_STEP_PROC_NODE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -4965,6 +6723,104 @@ pub struct BatchCalcJobTransform {
     pub source_name: String,
     #[serde(rename = "transformationType")]
     pub transformation_type: BatchCalcJobTransformType,
+}
+#[cfg(feature = "builders")]
+impl BatchCalcJobTransform {
+    /// Returns a `BatchCalcJobTransform` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        label: impl Into<String>,
+        name: impl Into<String>,
+        source_name: impl Into<String>,
+        transformation_type: BatchCalcJobTransformType,
+    ) -> Self {
+        Self {
+            description: None,
+            dropped_fields: None,
+            expression_fields: None,
+            label: label.into(),
+            name: name.into(),
+            order_by: None,
+            partition_by: None,
+            source_name: source_name.into(),
+            transformation_type,
+        }
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Adds to `droppedFields`.
+    #[must_use]
+    pub fn with_dropped_fields(
+        mut self,
+        dropped_fields: impl IntoIterator<Item = BatchCalcJobTransformDroppedField>,
+    ) -> Self {
+        self.dropped_fields
+            .get_or_insert_with(Vec::new)
+            .extend(dropped_fields);
+        self
+    }
+    /// Adds to `expressionFields`.
+    #[must_use]
+    pub fn with_expression_fields(
+        mut self,
+        expression_fields: impl IntoIterator<Item = BatchCalcJobTransformAddedField>,
+    ) -> Self {
+        self.expression_fields
+            .get_or_insert_with(Vec::new)
+            .extend(expression_fields);
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+    /// Adds to `orderBy`.
+    #[must_use]
+    pub fn with_order_by(
+        mut self,
+        order_by: impl IntoIterator<Item = BatchCalcJobOrderByField>,
+    ) -> Self {
+        self.order_by.get_or_insert_with(Vec::new).extend(order_by);
+        self
+    }
+    /// Adds to `partitionBy`.
+    #[must_use]
+    pub fn with_partition_by(
+        mut self,
+        partition_by: impl IntoIterator<Item = impl Into<String>>,
+    ) -> Self {
+        self.partition_by
+            .get_or_insert_with(Vec::new)
+            .extend(partition_by.into_iter().map(Into::into));
+        self
+    }
+    /// Sets `sourceName`.
+    #[must_use]
+    pub fn with_source_name(mut self, source_name: impl Into<String>) -> Self {
+        self.source_name = source_name.into();
+        self
+    }
+    /// Sets `transformationType`.
+    #[must_use]
+    pub fn with_transformation_type(
+        mut self,
+        transformation_type: BatchCalcJobTransformType,
+    ) -> Self {
+        self.transformation_type = transformation_type;
+        self
+    }
 }
 /// The descriptor of [`BatchCalcJobTransform`].
 pub(crate) static BATCH_CALC_JOB_TRANSFORM_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -5117,6 +6973,61 @@ pub struct BatchCalcJobTransformAddedField {
     )]
     pub length: Option<i32>,
 }
+#[cfg(feature = "builders")]
+impl BatchCalcJobTransformAddedField {
+    /// Returns a `BatchCalcJobTransformAddedField` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        alias: impl Into<String>,
+        data_type: BatchCalcJobDataType,
+        expression: impl Into<String>,
+    ) -> Self {
+        Self {
+            alias: alias.into(),
+            data_type,
+            decimal_places: None,
+            display_order: None,
+            expression: expression.into(),
+            length: None,
+        }
+    }
+    /// Sets `alias`.
+    #[must_use]
+    pub fn with_alias(mut self, alias: impl Into<String>) -> Self {
+        self.alias = alias.into();
+        self
+    }
+    /// Sets `dataType`.
+    #[must_use]
+    pub fn with_data_type(mut self, data_type: BatchCalcJobDataType) -> Self {
+        self.data_type = data_type;
+        self
+    }
+    /// Sets `decimalPlaces`.
+    #[must_use]
+    pub fn with_decimal_places(mut self, decimal_places: i32) -> Self {
+        self.decimal_places = Some(decimal_places);
+        self
+    }
+    /// Sets `displayOrder`.
+    #[must_use]
+    pub fn with_display_order(mut self, display_order: i32) -> Self {
+        self.display_order = Some(display_order);
+        self
+    }
+    /// Sets `expression`.
+    #[must_use]
+    pub fn with_expression(mut self, expression: impl Into<String>) -> Self {
+        self.expression = expression.into();
+        self
+    }
+    /// Sets `length`.
+    #[must_use]
+    pub fn with_length(mut self, length: i32) -> Self {
+        self.length = Some(length);
+        self
+    }
+}
 /// The descriptor of [`BatchCalcJobTransformAddedField`].
 pub(crate) static BATCH_CALC_JOB_TRANSFORM_ADDED_FIELD_DESCRIPTOR:
     crate::descriptor::TypeDescriptor = crate::descriptor::TypeDescriptor {
@@ -5197,6 +7108,22 @@ impl crate::descriptor::Described for BatchCalcJobTransformAddedField {
 pub struct BatchCalcJobTransformDroppedField {
     #[serde(rename = "sourceFieldName", default)]
     pub source_field_name: String,
+}
+#[cfg(feature = "builders")]
+impl BatchCalcJobTransformDroppedField {
+    /// Returns a `BatchCalcJobTransformDroppedField` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(source_field_name: impl Into<String>) -> Self {
+        Self {
+            source_field_name: source_field_name.into(),
+        }
+    }
+    /// Sets `sourceFieldName`.
+    #[must_use]
+    pub fn with_source_field_name(mut self, source_field_name: impl Into<String>) -> Self {
+        self.source_field_name = source_field_name.into();
+        self
+    }
 }
 /// The descriptor of [`BatchCalcJobTransformDroppedField`].
 pub(crate) static BATCH_CALC_JOB_TRANSFORM_DROPPED_FIELD_DESCRIPTOR:
@@ -5312,6 +7239,52 @@ pub struct BatchCalcJobUnion {
     pub name: String,
     #[serde(rename = "sources", default, skip_serializing_if = "Option::is_none")]
     pub sources: Option<Vec<String>>,
+}
+#[cfg(feature = "builders")]
+impl BatchCalcJobUnion {
+    /// Returns a `BatchCalcJobUnion` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(label: impl Into<String>, name: impl Into<String>) -> Self {
+        Self {
+            description: None,
+            is_disjointed_schema: None,
+            label: label.into(),
+            name: name.into(),
+            sources: None,
+        }
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `isDisjointedSchema`.
+    #[must_use]
+    pub fn with_is_disjointed_schema(mut self, is_disjointed_schema: bool) -> Self {
+        self.is_disjointed_schema = Some(is_disjointed_schema);
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+    /// Adds to `sources`.
+    #[must_use]
+    pub fn with_sources(mut self, sources: impl IntoIterator<Item = impl Into<String>>) -> Self {
+        self.sources
+            .get_or_insert_with(Vec::new)
+            .extend(sources.into_iter().map(Into::into));
+        self
+    }
 }
 /// The descriptor of [`BatchCalcJobUnion`].
 pub(crate) static BATCH_CALC_JOB_UNION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -5643,6 +7616,64 @@ pub struct BatchCalcJobWritebackMapping {
     )]
     pub target_field_name: Option<String>,
 }
+#[cfg(feature = "builders")]
+impl BatchCalcJobWritebackMapping {
+    /// Returns a `BatchCalcJobWritebackMapping` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(source_field_name: impl Into<String>) -> Self {
+        Self {
+            field_type: None,
+            is_autogenerated: None,
+            parent_name: None,
+            relationship_name: None,
+            runtime_parameter: None,
+            source_field_name: source_field_name.into(),
+            target_field_name: None,
+        }
+    }
+    /// Sets `fieldType`.
+    #[must_use]
+    pub fn with_field_type(mut self, field_type: BatchCalcJobWritebackKeyType) -> Self {
+        self.field_type = Some(field_type);
+        self
+    }
+    /// Sets `isAutogenerated`.
+    #[must_use]
+    pub fn with_is_autogenerated(mut self, is_autogenerated: bool) -> Self {
+        self.is_autogenerated = Some(is_autogenerated);
+        self
+    }
+    /// Sets `parentName`.
+    #[must_use]
+    pub fn with_parent_name(mut self, parent_name: impl Into<String>) -> Self {
+        self.parent_name = Some(parent_name.into());
+        self
+    }
+    /// Sets `relationshipName`.
+    #[must_use]
+    pub fn with_relationship_name(mut self, relationship_name: impl Into<String>) -> Self {
+        self.relationship_name = Some(relationship_name.into());
+        self
+    }
+    /// Sets `runtimeParameter`.
+    #[must_use]
+    pub fn with_runtime_parameter(mut self, runtime_parameter: bool) -> Self {
+        self.runtime_parameter = Some(runtime_parameter);
+        self
+    }
+    /// Sets `sourceFieldName`.
+    #[must_use]
+    pub fn with_source_field_name(mut self, source_field_name: impl Into<String>) -> Self {
+        self.source_field_name = source_field_name.into();
+        self
+    }
+    /// Sets `targetFieldName`.
+    #[must_use]
+    pub fn with_target_field_name(mut self, target_field_name: impl Into<String>) -> Self {
+        self.target_field_name = Some(target_field_name.into());
+        self
+    }
+}
 /// The descriptor of [`BatchCalcJobWritebackMapping`].
 pub(crate) static BATCH_CALC_JOB_WRITEBACK_MAPPING_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -5867,6 +7898,202 @@ pub struct BatchCalcJobWritebackObject {
         skip_serializing_if = "Option::is_none"
     )]
     pub writeback_user: Option<String>,
+}
+#[cfg(feature = "builders")]
+impl BatchCalcJobWritebackObject {
+    /// Returns a `BatchCalcJobWritebackObject` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        label: impl Into<String>,
+        name: impl Into<String>,
+        source_name: impl Into<String>,
+        target_object_name: impl Into<String>,
+    ) -> Self {
+        Self {
+            can_wrtbck_to_non_editable_fields: None,
+            description: None,
+            external_id_field_name: None,
+            fields: None,
+            filter_condition: None,
+            folder_name: None,
+            group_by: None,
+            is_changed_row: None,
+            is_existing_dataset: None,
+            json_structure_type: None,
+            label: label.into(),
+            name: name.into(),
+            operation_type: None,
+            sharing_inheritance_object_name: None,
+            should_create_target_object: None,
+            should_mng_row_lock_for_grouped_rec: None,
+            source_name: source_name.into(),
+            storage_type: None,
+            target_object_category: None,
+            target_object_name: target_object_name.into(),
+            writeback_record_max_limit: None,
+            writeback_sequence: None,
+            writeback_user: None,
+        }
+    }
+    /// Sets `canWrtbckToNonEditableFields`.
+    #[must_use]
+    pub fn with_can_wrtbck_to_non_editable_fields(
+        mut self,
+        can_wrtbck_to_non_editable_fields: bool,
+    ) -> Self {
+        self.can_wrtbck_to_non_editable_fields = Some(can_wrtbck_to_non_editable_fields);
+        self
+    }
+    /// Sets `description`.
+    #[must_use]
+    pub fn with_description(mut self, description: impl Into<String>) -> Self {
+        self.description = Some(description.into());
+        self
+    }
+    /// Sets `externalIdFieldName`.
+    #[must_use]
+    pub fn with_external_id_field_name(
+        mut self,
+        external_id_field_name: impl Into<String>,
+    ) -> Self {
+        self.external_id_field_name = Some(external_id_field_name.into());
+        self
+    }
+    /// Adds to `fields`.
+    #[must_use]
+    pub fn with_fields(
+        mut self,
+        fields: impl IntoIterator<Item = BatchCalcJobWritebackMapping>,
+    ) -> Self {
+        self.fields.get_or_insert_with(Vec::new).extend(fields);
+        self
+    }
+    /// Sets `filterCondition`.
+    #[must_use]
+    pub fn with_filter_condition(mut self, filter_condition: impl Into<String>) -> Self {
+        self.filter_condition = Some(filter_condition.into());
+        self
+    }
+    /// Sets `folderName`.
+    #[must_use]
+    pub fn with_folder_name(mut self, folder_name: impl Into<String>) -> Self {
+        self.folder_name = Some(folder_name.into());
+        self
+    }
+    /// Sets `groupBy`.
+    #[must_use]
+    pub fn with_group_by(mut self, group_by: impl Into<String>) -> Self {
+        self.group_by = Some(group_by.into());
+        self
+    }
+    /// Sets `isChangedRow`.
+    #[must_use]
+    pub fn with_is_changed_row(mut self, is_changed_row: bool) -> Self {
+        self.is_changed_row = Some(is_changed_row);
+        self
+    }
+    /// Sets `isExistingDataset`.
+    #[must_use]
+    pub fn with_is_existing_dataset(mut self, is_existing_dataset: bool) -> Self {
+        self.is_existing_dataset = Some(is_existing_dataset);
+        self
+    }
+    /// Sets `jsonStructureType`.
+    #[must_use]
+    pub fn with_json_structure_type(
+        mut self,
+        json_structure_type: BatchCalcJobWbJsonStructType,
+    ) -> Self {
+        self.json_structure_type = Some(json_structure_type);
+        self
+    }
+    /// Sets `label`.
+    #[must_use]
+    pub fn with_label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+    /// Sets `name`.
+    #[must_use]
+    pub fn with_name(mut self, name: impl Into<String>) -> Self {
+        self.name = name.into();
+        self
+    }
+    /// Sets `operationType`.
+    #[must_use]
+    pub fn with_operation_type(mut self, operation_type: BatchCalcJobWritebackOpn) -> Self {
+        self.operation_type = Some(operation_type);
+        self
+    }
+    /// Sets `sharingInheritanceObjectName`.
+    #[must_use]
+    pub fn with_sharing_inheritance_object_name(
+        mut self,
+        sharing_inheritance_object_name: impl Into<String>,
+    ) -> Self {
+        self.sharing_inheritance_object_name = Some(sharing_inheritance_object_name.into());
+        self
+    }
+    /// Sets `shouldCreateTargetObject`.
+    #[must_use]
+    pub fn with_should_create_target_object(mut self, should_create_target_object: bool) -> Self {
+        self.should_create_target_object = Some(should_create_target_object);
+        self
+    }
+    /// Sets `shouldMngRowLockForGroupedRec`.
+    #[must_use]
+    pub fn with_should_mng_row_lock_for_grouped_rec(
+        mut self,
+        should_mng_row_lock_for_grouped_rec: bool,
+    ) -> Self {
+        self.should_mng_row_lock_for_grouped_rec = Some(should_mng_row_lock_for_grouped_rec);
+        self
+    }
+    /// Sets `sourceName`.
+    #[must_use]
+    pub fn with_source_name(mut self, source_name: impl Into<String>) -> Self {
+        self.source_name = source_name.into();
+        self
+    }
+    /// Sets `storageType`.
+    #[must_use]
+    pub fn with_storage_type(mut self, storage_type: BatchCalcJobWritebackType) -> Self {
+        self.storage_type = Some(storage_type);
+        self
+    }
+    /// Sets `targetObjectCategory`.
+    #[must_use]
+    pub fn with_target_object_category(
+        mut self,
+        target_object_category: BatchCalcJobWbTargetObjCateg,
+    ) -> Self {
+        self.target_object_category = Some(target_object_category);
+        self
+    }
+    /// Sets `targetObjectName`.
+    #[must_use]
+    pub fn with_target_object_name(mut self, target_object_name: impl Into<String>) -> Self {
+        self.target_object_name = target_object_name.into();
+        self
+    }
+    /// Sets `writebackRecordMaxLimit`.
+    #[must_use]
+    pub fn with_writeback_record_max_limit(mut self, writeback_record_max_limit: i32) -> Self {
+        self.writeback_record_max_limit = Some(writeback_record_max_limit);
+        self
+    }
+    /// Sets `writebackSequence`.
+    #[must_use]
+    pub fn with_writeback_sequence(mut self, writeback_sequence: i32) -> Self {
+        self.writeback_sequence = Some(writeback_sequence);
+        self
+    }
+    /// Sets `writebackUser`.
+    #[must_use]
+    pub fn with_writeback_user(mut self, writeback_user: impl Into<String>) -> Self {
+        self.writeback_user = Some(writeback_user.into());
+        self
+    }
 }
 /// The descriptor of [`BatchCalcJobWritebackObject`].
 pub(crate) static BATCH_CALC_JOB_WRITEBACK_OBJECT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -6667,6 +8894,46 @@ pub struct BtchCalcJobFrcstAggrFld {
     #[serde(rename = "fieldName", default)]
     pub field_name: String,
 }
+#[cfg(feature = "builders")]
+impl BtchCalcJobFrcstAggrFld {
+    /// Returns a `BtchCalcJobFrcstAggrFld` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        aggregate_function: BatchCalcJobAggregateFunction,
+        aggregation_result_label: impl Into<String>,
+        field_name: impl Into<String>,
+    ) -> Self {
+        Self {
+            aggregate_function,
+            aggregation_result_label: aggregation_result_label.into(),
+            field_name: field_name.into(),
+        }
+    }
+    /// Sets `aggregateFunction`.
+    #[must_use]
+    pub fn with_aggregate_function(
+        mut self,
+        aggregate_function: BatchCalcJobAggregateFunction,
+    ) -> Self {
+        self.aggregate_function = aggregate_function;
+        self
+    }
+    /// Sets `aggregationResultLabel`.
+    #[must_use]
+    pub fn with_aggregation_result_label(
+        mut self,
+        aggregation_result_label: impl Into<String>,
+    ) -> Self {
+        self.aggregation_result_label = aggregation_result_label.into();
+        self
+    }
+    /// Sets `fieldName`.
+    #[must_use]
+    pub fn with_field_name(mut self, field_name: impl Into<String>) -> Self {
+        self.field_name = field_name.into();
+        self
+    }
+}
 /// The descriptor of [`BtchCalcJobFrcstAggrFld`].
 pub(crate) static BTCH_CALC_JOB_FRCST_AGGR_FLD_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -6786,6 +9053,14 @@ impl crate::descriptor::Described for CurrencyConversion {
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct DpeToRecipeTranslateAbstractMetadataValue {}
+#[cfg(feature = "builders")]
+impl DpeToRecipeTranslateAbstractMetadataValue {
+    /// Returns a `DpeToRecipeTranslateAbstractMetadataValue` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
 /// The descriptor of [`DpeToRecipeTranslateAbstractMetadataValue`].
 pub(crate) static DPE_TO_RECIPE_TRANSLATE_ABSTRACT_METADATA_VALUE_DESCRIPTOR:
     crate::descriptor::TypeDescriptor = crate::descriptor::TypeDescriptor {

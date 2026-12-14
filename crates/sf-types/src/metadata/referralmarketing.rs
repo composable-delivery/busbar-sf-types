@@ -10,6 +10,36 @@ pub struct CommunicationChannelType {
     #[serde(rename = "masterLabel", default)]
     pub master_label: String,
 }
+#[cfg(feature = "builders")]
+impl CommunicationChannelType {
+    /// Returns a `CommunicationChannelType` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(channel_name: impl Into<String>, master_label: impl Into<String>) -> Self {
+        Self {
+            full_name: None,
+            channel_name: channel_name.into(),
+            master_label: master_label.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `channelName`.
+    #[must_use]
+    pub fn with_channel_name(mut self, channel_name: impl Into<String>) -> Self {
+        self.channel_name = channel_name.into();
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
+}
 /// The descriptor of [`CommunicationChannelType`].
 pub(crate) static COMMUNICATION_CHANNEL_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
     crate::descriptor::TypeDescriptor {
@@ -79,6 +109,42 @@ pub struct ReferralMarketingConfig {
     pub integration_system_type: String,
     #[serde(rename = "masterLabel", default)]
     pub master_label: String,
+}
+#[cfg(feature = "builders")]
+impl ReferralMarketingConfig {
+    /// Returns a `ReferralMarketingConfig` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        integration_system_type: impl Into<String>,
+        master_label: impl Into<String>,
+    ) -> Self {
+        Self {
+            full_name: None,
+            integration_system_type: integration_system_type.into(),
+            master_label: master_label.into(),
+        }
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `integrationSystemType`.
+    #[must_use]
+    pub fn with_integration_system_type(
+        mut self,
+        integration_system_type: impl Into<String>,
+    ) -> Self {
+        self.integration_system_type = integration_system_type.into();
+        self
+    }
+    /// Sets `masterLabel`.
+    #[must_use]
+    pub fn with_master_label(mut self, master_label: impl Into<String>) -> Self {
+        self.master_label = master_label.into();
+        self
+    }
 }
 /// The descriptor of [`ReferralMarketingConfig`].
 pub(crate) static REFERRAL_MARKETING_CONFIG_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -152,6 +218,29 @@ pub struct ReferralMarketingSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_marketing_cloud_integration: Option<bool>,
+}
+#[cfg(feature = "builders")]
+impl ReferralMarketingSettings {
+    /// Returns a `ReferralMarketingSettings` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `fullName`.
+    #[must_use]
+    pub fn with_full_name(mut self, full_name: impl Into<String>) -> Self {
+        self.full_name = Some(full_name.into());
+        self
+    }
+    /// Sets `enableMarketingCloudIntegration`.
+    #[must_use]
+    pub fn with_enable_marketing_cloud_integration(
+        mut self,
+        enable_marketing_cloud_integration: bool,
+    ) -> Self {
+        self.enable_marketing_cloud_integration = Some(enable_marketing_cloud_integration);
+        self
+    }
 }
 /// The descriptor of [`ReferralMarketingSettings`].
 pub(crate) static REFERRAL_MARKETING_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
