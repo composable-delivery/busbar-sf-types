@@ -7352,6 +7352,12 @@ pub struct PackageVersionDependencyOptions {
         skip_serializing_if = "Option::is_none"
     )]
     pub edge_direction: Option<PackageVersionDependencyOptionsEdgeDirection>,
+    #[serde(
+        rename = "installationKey",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub installation_key: Option<String>,
 }
 /// The descriptor of [`PackageVersionDependencyOptions`].
 pub(crate) static PACKAGE_VERSION_DEPENDENCY_OPTIONS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
@@ -7411,6 +7417,17 @@ pub(crate) static PACKAGE_VERSION_DEPENDENCY_OPTIONS_DESCRIPTOR: crate::descript
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &PACKAGE_VERSION_DEPENDENCY_OPTIONS_EDGE_DIRECTION_DESCRIPTOR,
                 )),
+                list_semantics: None,
+                text_kind: None,
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "installation_key",
+                wire_name: "installationKey",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
                 list_semantics: None,
                 text_kind: None,
             },
