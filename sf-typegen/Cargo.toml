@@ -29,7 +29,7 @@ quick-xml = "0.42.0"
 oxc_parser = "0.134.0"
 oxc_ast = "0.134.0"
 oxc_allocator = "0.134.0"
-oxc_span = "0.134.0"
+oxc_span = "0.162.0"
 
 # Code generation utilities
 convert_case = "0.11"
