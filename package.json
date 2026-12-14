@@ -9,7 +9,7 @@
     "url": "https://github.com/composable-delivery/busbar-sf-types"
   },
   "dependencies": {
-    "@salesforce/packaging": "^4.25.1",
+    "@salesforce/packaging": "^5.0.38",
     "@salesforce/types": "1.9.0"
   }
 }
