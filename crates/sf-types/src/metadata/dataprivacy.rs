@@ -735,6 +735,9 @@ impl crate::descriptor::Described for ConsentPrefCstmzFormItemType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &CONSENT_PREF_CSTMZ_FORM_ITEM_TYPE_DESCRIPTOR;
 }
+/// The Metadata API type `ConsentPrefFormAllowedDmn`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-consentprefformalloweddmn.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ConsentPrefFormAllowedDmn {
@@ -968,6 +971,9 @@ impl crate::descriptor::Described for ConsentPrefFormCmpntType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &CONSENT_PREF_FORM_CMPNT_TYPE_DESCRIPTOR;
 }
+/// The Metadata API type `ConsentPreferenceFormCmpnt`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-consentpreferenceformcmpnt.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ConsentPreferenceFormCmpnt {
@@ -1479,6 +1485,9 @@ impl crate::component::MetadataType for ConsentPreferenceFormDef {
         self.full_name.as_deref()
     }
 }
+/// The Metadata API type `ConsentPreferenceFormSect`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-consentpreferenceformsect.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ConsentPreferenceFormSect {
@@ -1673,6 +1682,9 @@ impl crate::descriptor::Described for ConsentPreferenceFormType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &CONSENT_PREFERENCE_FORM_TYPE_DESCRIPTOR;
 }
+/// The Metadata API type `ConsentPreferenceFormVer`.
+///
+/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-consentpreferenceformver.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ConsentPreferenceFormVer {
