@@ -73,7 +73,7 @@ impl crate::descriptor::Described for SupportedChannel {
 /// The Metadata API type `UiPreviewMessageTabDef`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-uipreviewmessagetabdef.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct UiPreviewMessageTabDef {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -83,7 +83,6 @@ pub struct UiPreviewMessageTabDef {
     #[serde(
         rename = "isProtected",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_protected: Option<bool>,
@@ -95,6 +94,59 @@ pub struct UiPreviewMessageTabDef {
     pub supported_channel: SupportedChannel,
     #[serde(rename = "tabName", default)]
     pub tab_name: String,
+}
+impl<'de> serde::Deserialize<'de> for UiPreviewMessageTabDef {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for UiPreviewMessageTabDef {
+    const NAME: &'static str = "UiPreviewMessageTabDef";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "isActive",
+        "isProtected",
+        "label",
+        "lightningComponentDef",
+        "supportedChannel",
+        "tabName",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{ignore, Key, Keys};
+        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
+        let mut slot_is_active = crate::struct_reader::Single::new("isActive");
+        let mut slot_is_protected = crate::struct_reader::Single::new("isProtected");
+        let mut slot_label = crate::struct_reader::Single::new("label");
+        let mut slot_lightning_component_def =
+            crate::struct_reader::Single::new("lightningComponentDef");
+        let mut slot_supported_channel = crate::struct_reader::Single::new("supportedChannel");
+        let mut slot_tab_name = crate::struct_reader::Single::new("tabName");
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
+                Key::Declared("isActive") => slot_is_active.read(&mut map)?,
+                Key::Declared("isProtected") => {
+                    slot_is_protected.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
+                }
+                Key::Declared("label") => slot_label.read(&mut map)?,
+                Key::Declared("lightningComponentDef") => {
+                    slot_lightning_component_def.read(&mut map)?
+                }
+                Key::Declared("supportedChannel") => slot_supported_channel.read(&mut map)?,
+                Key::Declared("tabName") => slot_tab_name.read(&mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.or_default(),
+            is_active: slot_is_active.or_default(),
+            is_protected: slot_is_protected.or_default(),
+            label: slot_label.or_default(),
+            lightning_component_def: slot_lightning_component_def.or_default(),
+            supported_channel: slot_supported_channel.required(&map)?,
+            tab_name: slot_tab_name.or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl UiPreviewMessageTabDef {

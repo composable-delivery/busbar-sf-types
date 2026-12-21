@@ -3,7 +3,7 @@
 /// The Metadata API type `InboundCertificate`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-inboundcertificate.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct InboundCertificate {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -18,6 +18,50 @@ pub struct InboundCertificate {
     pub master_label: String,
     #[serde(rename = "serialId", default)]
     pub serial_id: String,
+}
+impl<'de> serde::Deserialize<'de> for InboundCertificate {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for InboundCertificate {
+    const NAME: &'static str = "InboundCertificate";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "content",
+        "expirationDate",
+        "issuer",
+        "masterLabel",
+        "serialId",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{ignore, Key, Keys};
+        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
+        let mut slot_content = crate::struct_reader::Single::new("content");
+        let mut slot_expiration_date = crate::struct_reader::Single::new("expirationDate");
+        let mut slot_issuer = crate::struct_reader::Single::new("issuer");
+        let mut slot_master_label = crate::struct_reader::Single::new("masterLabel");
+        let mut slot_serial_id = crate::struct_reader::Single::new("serialId");
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
+                Key::Declared("content") => slot_content.read(&mut map)?,
+                Key::Declared("expirationDate") => slot_expiration_date.read(&mut map)?,
+                Key::Declared("issuer") => slot_issuer.read(&mut map)?,
+                Key::Declared("masterLabel") => slot_master_label.read(&mut map)?,
+                Key::Declared("serialId") => slot_serial_id.read(&mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.or_default(),
+            content: slot_content.or_default(),
+            expiration_date: slot_expiration_date.required(&map)?,
+            issuer: slot_issuer.or_default(),
+            master_label: slot_master_label.or_default(),
+            serial_id: slot_serial_id.or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl InboundCertificate {

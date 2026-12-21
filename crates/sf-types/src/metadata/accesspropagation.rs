@@ -427,7 +427,7 @@ pub(crate) static RRAF_OPERATOR_DESCRIPTOR: crate::descriptor::TypeDescriptor =
 impl crate::descriptor::Described for RRAFOperator {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &RRAF_OPERATOR_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct RelatedRecordAccessDef {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -441,7 +441,6 @@ pub struct RelatedRecordAccessDef {
     #[serde(
         rename = "isProtected",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_protected: Option<bool>,
@@ -454,7 +453,6 @@ pub struct RelatedRecordAccessDef {
     #[serde(
         rename = "jctObjectFilterLogic",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub jct_object_filter_logic: Option<RRADJctObjFilterLogic>,
@@ -470,12 +468,7 @@ pub struct RelatedRecordAccessDef {
     pub related_record_access_fltr: Vec<RelatedRecordAccessFltr>,
     #[serde(rename = "relatedRecordAccessMap", default)]
     pub related_record_access_map: Vec<RelatedRecordAccessMap>,
-    #[serde(
-        rename = "shareTo",
-        default,
-        deserialize_with = "crate::empty_element::none_if_empty",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "shareTo", default, skip_serializing_if = "Option::is_none")]
     pub share_to: Option<RelatedRecordAccessDefShareTo>,
     #[serde(rename = "sourceObject", default)]
     pub source_object: String,
@@ -488,7 +481,6 @@ pub struct RelatedRecordAccessDef {
     #[serde(
         rename = "sourceObjectFilterLogic",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub source_object_filter_logic: Option<RRADSourceObjFilterLogic>,
@@ -505,10 +497,126 @@ pub struct RelatedRecordAccessDef {
     #[serde(
         rename = "targetObjectFilterLogic",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub target_object_filter_logic: Option<RRADTargetObjFilterLogic>,
+}
+impl<'de> serde::Deserialize<'de> for RelatedRecordAccessDef {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for RelatedRecordAccessDef {
+    const NAME: &'static str = "RelatedRecordAccessDef";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "description",
+        "isProtected",
+        "jctObjectCstmFilterExps",
+        "jctObjectFilterLogic",
+        "junctionObject",
+        "masterLabel",
+        "relatedRecordAccessFltr",
+        "relatedRecordAccessMap",
+        "shareTo",
+        "sourceObject",
+        "sourceObjectCstmFilterExps",
+        "sourceObjectFilterLogic",
+        "status",
+        "targetObject",
+        "targetObjectCstmFilterExps",
+        "targetObjectFilterLogic",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{ignore, Key, Keys};
+        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
+        let mut slot_description = crate::struct_reader::Single::new("description");
+        let mut slot_is_protected = crate::struct_reader::Single::new("isProtected");
+        let mut slot_jct_object_cstm_filter_exps =
+            crate::struct_reader::Single::new("jctObjectCstmFilterExps");
+        let mut slot_jct_object_filter_logic =
+            crate::struct_reader::Single::new("jctObjectFilterLogic");
+        let mut slot_junction_object = crate::struct_reader::Single::new("junctionObject");
+        let mut slot_master_label = crate::struct_reader::Single::new("masterLabel");
+        let mut slot_related_record_access_fltr = crate::struct_reader::List::new();
+        let mut slot_related_record_access_map = crate::struct_reader::List::new();
+        let mut slot_share_to = crate::struct_reader::Single::new("shareTo");
+        let mut slot_source_object = crate::struct_reader::Single::new("sourceObject");
+        let mut slot_source_object_cstm_filter_exps =
+            crate::struct_reader::Single::new("sourceObjectCstmFilterExps");
+        let mut slot_source_object_filter_logic =
+            crate::struct_reader::Single::new("sourceObjectFilterLogic");
+        let mut slot_status = crate::struct_reader::Single::new("status");
+        let mut slot_target_object = crate::struct_reader::Single::new("targetObject");
+        let mut slot_target_object_cstm_filter_exps =
+            crate::struct_reader::Single::new("targetObjectCstmFilterExps");
+        let mut slot_target_object_filter_logic =
+            crate::struct_reader::Single::new("targetObjectFilterLogic");
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
+                Key::Declared("description") => slot_description.read(&mut map)?,
+                Key::Declared("isProtected") => {
+                    slot_is_protected.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
+                }
+                Key::Declared("jctObjectCstmFilterExps") => {
+                    slot_jct_object_cstm_filter_exps.read(&mut map)?
+                }
+                Key::Declared("jctObjectFilterLogic") => {
+                    slot_jct_object_filter_logic
+                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
+                }
+                Key::Declared("junctionObject") => slot_junction_object.read(&mut map)?,
+                Key::Declared("masterLabel") => slot_master_label.read(&mut map)?,
+                Key::Declared("relatedRecordAccessFltr") => {
+                    slot_related_record_access_fltr.read(&mut map)?
+                }
+                Key::Declared("relatedRecordAccessMap") => {
+                    slot_related_record_access_map.read(&mut map)?
+                }
+                Key::Declared("shareTo") => {
+                    slot_share_to.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
+                }
+                Key::Declared("sourceObject") => slot_source_object.read(&mut map)?,
+                Key::Declared("sourceObjectCstmFilterExps") => {
+                    slot_source_object_cstm_filter_exps.read(&mut map)?
+                }
+                Key::Declared("sourceObjectFilterLogic") => {
+                    slot_source_object_filter_logic
+                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
+                }
+                Key::Declared("status") => slot_status.read(&mut map)?,
+                Key::Declared("targetObject") => slot_target_object.read(&mut map)?,
+                Key::Declared("targetObjectCstmFilterExps") => {
+                    slot_target_object_cstm_filter_exps.read(&mut map)?
+                }
+                Key::Declared("targetObjectFilterLogic") => {
+                    slot_target_object_filter_logic
+                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
+                }
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.or_default(),
+            description: slot_description.or_default(),
+            is_protected: slot_is_protected.or_default(),
+            jct_object_cstm_filter_exps: slot_jct_object_cstm_filter_exps.or_default(),
+            jct_object_filter_logic: slot_jct_object_filter_logic.or_default(),
+            junction_object: slot_junction_object.or_default(),
+            master_label: slot_master_label.or_default(),
+            related_record_access_fltr: slot_related_record_access_fltr.finish(),
+            related_record_access_map: slot_related_record_access_map.finish(),
+            share_to: slot_share_to.or_default(),
+            source_object: slot_source_object.or_default(),
+            source_object_cstm_filter_exps: slot_source_object_cstm_filter_exps.or_default(),
+            source_object_filter_logic: slot_source_object_filter_logic.or_default(),
+            status: slot_status.required(&map)?,
+            target_object: slot_target_object.or_default(),
+            target_object_cstm_filter_exps: slot_target_object_cstm_filter_exps.or_default(),
+            target_object_filter_logic: slot_target_object_filter_logic.or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl RelatedRecordAccessDef {
@@ -1015,7 +1123,7 @@ impl crate::descriptor::Described for RelatedRecordAccessDefStatus {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &RELATED_RECORD_ACCESS_DEF_STATUS_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct RelatedRecordAccessFltr {
     #[serde(rename = "field", default)]
@@ -1028,6 +1136,41 @@ pub struct RelatedRecordAccessFltr {
     pub sequence_number: i32,
     #[serde(rename = "value", default)]
     pub value: String,
+}
+impl<'de> serde::Deserialize<'de> for RelatedRecordAccessFltr {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for RelatedRecordAccessFltr {
+    const NAME: &'static str = "RelatedRecordAccessFltr";
+    const FIELDS: &'static [&'static str] =
+        &["field", "objectType", "operator", "sequenceNumber", "value"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{ignore, Key, Keys};
+        let mut slot_field = crate::struct_reader::Single::new("field");
+        let mut slot_object_type = crate::struct_reader::Single::new("objectType");
+        let mut slot_operator = crate::struct_reader::Single::new("operator");
+        let mut slot_sequence_number = crate::struct_reader::Single::new("sequenceNumber");
+        let mut slot_value = crate::struct_reader::Single::new("value");
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Key::Declared("field") => slot_field.read(&mut map)?,
+                Key::Declared("objectType") => slot_object_type.read(&mut map)?,
+                Key::Declared("operator") => slot_operator.read(&mut map)?,
+                Key::Declared("sequenceNumber") => slot_sequence_number.read(&mut map)?,
+                Key::Declared("value") => slot_value.read(&mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            field: slot_field.or_default(),
+            object_type: slot_object_type.required(&map)?,
+            operator: slot_operator.required(&map)?,
+            sequence_number: slot_sequence_number.or_default(),
+            value: slot_value.or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl RelatedRecordAccessFltr {
@@ -1151,7 +1294,7 @@ impl crate::descriptor::Described for RelatedRecordAccessFltr {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &RELATED_RECORD_ACCESS_FLTR_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct RelatedRecordAccessMap {
     #[serde(rename = "sourceObjAccessLevel")]
@@ -1170,6 +1313,54 @@ pub struct RelatedRecordAccessMap {
         skip_serializing_if = "Option::is_none"
     )]
     pub target_obj_participant_role: Option<String>,
+}
+impl<'de> serde::Deserialize<'de> for RelatedRecordAccessMap {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for RelatedRecordAccessMap {
+    const NAME: &'static str = "RelatedRecordAccessMap";
+    const FIELDS: &'static [&'static str] = &[
+        "sourceObjAccessLevel",
+        "sourceObjParticipantRole",
+        "targetObjAccessLevel",
+        "targetObjParticipantRole",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{ignore, Key, Keys};
+        let mut slot_source_obj_access_level =
+            crate::struct_reader::Single::new("sourceObjAccessLevel");
+        let mut slot_source_obj_participant_role =
+            crate::struct_reader::Single::new("sourceObjParticipantRole");
+        let mut slot_target_obj_access_level =
+            crate::struct_reader::Single::new("targetObjAccessLevel");
+        let mut slot_target_obj_participant_role =
+            crate::struct_reader::Single::new("targetObjParticipantRole");
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Key::Declared("sourceObjAccessLevel") => {
+                    slot_source_obj_access_level.read(&mut map)?
+                }
+                Key::Declared("sourceObjParticipantRole") => {
+                    slot_source_obj_participant_role.read(&mut map)?
+                }
+                Key::Declared("targetObjAccessLevel") => {
+                    slot_target_obj_access_level.read(&mut map)?
+                }
+                Key::Declared("targetObjParticipantRole") => {
+                    slot_target_obj_participant_role.read(&mut map)?
+                }
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            source_obj_access_level: slot_source_obj_access_level.required(&map)?,
+            source_obj_participant_role: slot_source_obj_participant_role.or_default(),
+            target_obj_access_level: slot_target_obj_access_level.required(&map)?,
+            target_obj_participant_role: slot_target_obj_participant_role.or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl RelatedRecordAccessMap {

@@ -3,22 +3,50 @@
 /// The Metadata API type `SecurityCustomBaseline`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-securitycustombaseline.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct SecurityCustomBaseline {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
     #[serde(rename = "baseline", default, skip_serializing_if = "Option::is_none")]
     pub baseline: Option<String>,
-    #[serde(
-        rename = "isDefault",
-        default,
-        deserialize_with = "crate::empty_element::none_if_empty",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "isDefault", default, skip_serializing_if = "Option::is_none")]
     pub is_default: Option<bool>,
     #[serde(rename = "label", default)]
     pub label: String,
+}
+impl<'de> serde::Deserialize<'de> for SecurityCustomBaseline {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for SecurityCustomBaseline {
+    const NAME: &'static str = "SecurityCustomBaseline";
+    const FIELDS: &'static [&'static str] = &["fullName", "baseline", "isDefault", "label"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{ignore, Key, Keys};
+        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
+        let mut slot_baseline = crate::struct_reader::Single::new("baseline");
+        let mut slot_is_default = crate::struct_reader::Single::new("isDefault");
+        let mut slot_label = crate::struct_reader::Single::new("label");
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
+                Key::Declared("baseline") => slot_baseline.read(&mut map)?,
+                Key::Declared("isDefault") => {
+                    slot_is_default.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
+                }
+                Key::Declared("label") => slot_label.read(&mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.or_default(),
+            baseline: slot_baseline.or_default(),
+            is_default: slot_is_default.or_default(),
+            label: slot_label.or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl SecurityCustomBaseline {
@@ -128,7 +156,7 @@ impl crate::component::MetadataType for SecurityCustomBaseline {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct SecuritySignalSourceDef {
     #[serde(rename = "displayName", default)]
@@ -141,6 +169,46 @@ pub struct SecuritySignalSourceDef {
     pub status: SecuritySignalStatus,
     #[serde(rename = "type", default)]
     pub r#type: String,
+}
+impl<'de> serde::Deserialize<'de> for SecuritySignalSourceDef {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for SecuritySignalSourceDef {
+    const NAME: &'static str = "SecuritySignalSourceDef";
+    const FIELDS: &'static [&'static str] = &[
+        "displayName",
+        "dominoApp",
+        "mktDataConnection",
+        "status",
+        "type",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{ignore, Key, Keys};
+        let mut slot_display_name = crate::struct_reader::Single::new("displayName");
+        let mut slot_domino_app = crate::struct_reader::Single::new("dominoApp");
+        let mut slot_mkt_data_connection = crate::struct_reader::Single::new("mktDataConnection");
+        let mut slot_status = crate::struct_reader::Single::new("status");
+        let mut slot_type = crate::struct_reader::Single::new("type");
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Key::Declared("displayName") => slot_display_name.read(&mut map)?,
+                Key::Declared("dominoApp") => slot_domino_app.read(&mut map)?,
+                Key::Declared("mktDataConnection") => slot_mkt_data_connection.read(&mut map)?,
+                Key::Declared("status") => slot_status.read(&mut map)?,
+                Key::Declared("type") => slot_type.read(&mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            display_name: slot_display_name.or_default(),
+            domino_app: slot_domino_app.or_default(),
+            mkt_data_connection: slot_mkt_data_connection.or_default(),
+            status: slot_status.required(&map)?,
+            r#type: slot_type.or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl SecuritySignalSourceDef {
@@ -338,7 +406,7 @@ impl crate::descriptor::Described for SecuritySignalStatus {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &SECURITY_SIGNAL_STATUS_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct SecuritySignalWorkspace {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -349,6 +417,40 @@ pub struct SecuritySignalWorkspace {
     pub label: String,
     #[serde(rename = "securitySignalSourceDefs", default)]
     pub security_signal_source_defs: Vec<SecuritySignalSourceDef>,
+}
+impl<'de> serde::Deserialize<'de> for SecuritySignalWorkspace {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for SecuritySignalWorkspace {
+    const NAME: &'static str = "SecuritySignalWorkspace";
+    const FIELDS: &'static [&'static str] =
+        &["fullName", "dataSpace", "label", "securitySignalSourceDefs"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{ignore, Key, Keys};
+        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
+        let mut slot_data_space = crate::struct_reader::Single::new("dataSpace");
+        let mut slot_label = crate::struct_reader::Single::new("label");
+        let mut slot_security_signal_source_defs = crate::struct_reader::List::new();
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
+                Key::Declared("dataSpace") => slot_data_space.read(&mut map)?,
+                Key::Declared("label") => slot_label.read(&mut map)?,
+                Key::Declared("securitySignalSourceDefs") => {
+                    slot_security_signal_source_defs.read(&mut map)?
+                }
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.or_default(),
+            data_space: slot_data_space.or_default(),
+            label: slot_label.or_default(),
+            security_signal_source_defs: slot_security_signal_source_defs.finish(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl SecuritySignalWorkspace {

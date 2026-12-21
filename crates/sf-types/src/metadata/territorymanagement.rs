@@ -3,7 +3,7 @@
 /// The Metadata API type `Territory`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-territory.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct Territory {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -29,7 +29,6 @@ pub struct Territory {
     #[serde(
         rename = "mayForecastManagerShare",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub may_forecast_manager_share: Option<bool>,
@@ -53,6 +52,69 @@ pub struct Territory {
         skip_serializing_if = "Option::is_none"
     )]
     pub parent_territory: Option<String>,
+}
+impl<'de> serde::Deserialize<'de> for Territory {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for Territory {
+    const NAME: &'static str = "Territory";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "caseAccessLevel",
+        "contactAccessLevel",
+        "description",
+        "mayForecastManagerShare",
+        "name",
+        "opportunityAccessLevel",
+        "accountAccessLevel",
+        "parentTerritory",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{ignore, Key, Keys};
+        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
+        let mut slot_case_access_level = crate::struct_reader::Single::new("caseAccessLevel");
+        let mut slot_contact_access_level = crate::struct_reader::Single::new("contactAccessLevel");
+        let mut slot_description = crate::struct_reader::Single::new("description");
+        let mut slot_may_forecast_manager_share =
+            crate::struct_reader::Single::new("mayForecastManagerShare");
+        let mut slot_name = crate::struct_reader::Single::new("name");
+        let mut slot_opportunity_access_level =
+            crate::struct_reader::Single::new("opportunityAccessLevel");
+        let mut slot_account_access_level = crate::struct_reader::Single::new("accountAccessLevel");
+        let mut slot_parent_territory = crate::struct_reader::Single::new("parentTerritory");
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
+                Key::Declared("caseAccessLevel") => slot_case_access_level.read(&mut map)?,
+                Key::Declared("contactAccessLevel") => slot_contact_access_level.read(&mut map)?,
+                Key::Declared("description") => slot_description.read(&mut map)?,
+                Key::Declared("mayForecastManagerShare") => {
+                    slot_may_forecast_manager_share
+                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
+                }
+                Key::Declared("name") => slot_name.read(&mut map)?,
+                Key::Declared("opportunityAccessLevel") => {
+                    slot_opportunity_access_level.read(&mut map)?
+                }
+                Key::Declared("accountAccessLevel") => slot_account_access_level.read(&mut map)?,
+                Key::Declared("parentTerritory") => slot_parent_territory.read(&mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.or_default(),
+            case_access_level: slot_case_access_level.or_default(),
+            contact_access_level: slot_contact_access_level.or_default(),
+            description: slot_description.or_default(),
+            may_forecast_manager_share: slot_may_forecast_manager_share.or_default(),
+            name: slot_name.or_default(),
+            opportunity_access_level: slot_opportunity_access_level.or_default(),
+            account_access_level: slot_account_access_level.or_default(),
+            parent_territory: slot_parent_territory.or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl Territory {

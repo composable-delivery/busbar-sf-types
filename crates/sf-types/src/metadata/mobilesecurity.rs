@@ -3,7 +3,7 @@
 /// The Metadata API type `MobSecurityCertPinConfig`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-mobsecuritycertpinconfig.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct MobSecurityCertPinConfig {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -17,7 +17,6 @@ pub struct MobSecurityCertPinConfig {
     #[serde(
         rename = "isProtected",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_protected: Option<bool>,
@@ -28,7 +27,6 @@ pub struct MobSecurityCertPinConfig {
     #[serde(
         rename = "mobilePlatform",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub mobile_platform: Option<MobileSecurityMobilePlatform>,
@@ -42,6 +40,81 @@ pub struct MobSecurityCertPinConfig {
     pub severity_level: MobileSecurityPolicySeverityLevel,
     #[serde(rename = "type")]
     pub r#type: MobileSecurityCertPinType,
+}
+impl<'de> serde::Deserialize<'de> for MobSecurityCertPinConfig {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for MobSecurityCertPinConfig {
+    const NAME: &'static str = "MobSecurityCertPinConfig";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "certificateHash",
+        "domainName",
+        "isEnabled",
+        "isProtected",
+        "isSubdomainIncluded",
+        "masterLabel",
+        "mobilePlatform",
+        "mobileSecurityAssignment",
+        "severityLevel",
+        "type",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{ignore, Key, Keys};
+        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
+        let mut slot_certificate_hash = crate::struct_reader::Single::new("certificateHash");
+        let mut slot_domain_name = crate::struct_reader::Single::new("domainName");
+        let mut slot_is_enabled = crate::struct_reader::Single::new("isEnabled");
+        let mut slot_is_protected = crate::struct_reader::Single::new("isProtected");
+        let mut slot_is_subdomain_included =
+            crate::struct_reader::Single::new("isSubdomainIncluded");
+        let mut slot_master_label = crate::struct_reader::Single::new("masterLabel");
+        let mut slot_mobile_platform = crate::struct_reader::Single::new("mobilePlatform");
+        let mut slot_mobile_security_assignment =
+            crate::struct_reader::Single::new("mobileSecurityAssignment");
+        let mut slot_severity_level = crate::struct_reader::Single::new("severityLevel");
+        let mut slot_type = crate::struct_reader::Single::new("type");
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
+                Key::Declared("certificateHash") => slot_certificate_hash.read(&mut map)?,
+                Key::Declared("domainName") => slot_domain_name.read(&mut map)?,
+                Key::Declared("isEnabled") => slot_is_enabled.read(&mut map)?,
+                Key::Declared("isProtected") => {
+                    slot_is_protected.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
+                }
+                Key::Declared("isSubdomainIncluded") => {
+                    slot_is_subdomain_included.read(&mut map)?
+                }
+                Key::Declared("masterLabel") => slot_master_label.read(&mut map)?,
+                Key::Declared("mobilePlatform") => {
+                    slot_mobile_platform
+                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
+                }
+                Key::Declared("mobileSecurityAssignment") => {
+                    slot_mobile_security_assignment.read(&mut map)?
+                }
+                Key::Declared("severityLevel") => slot_severity_level.read(&mut map)?,
+                Key::Declared("type") => slot_type.read(&mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.or_default(),
+            certificate_hash: slot_certificate_hash.or_default(),
+            domain_name: slot_domain_name.or_default(),
+            is_enabled: slot_is_enabled.or_default(),
+            is_protected: slot_is_protected.or_default(),
+            is_subdomain_included: slot_is_subdomain_included.or_default(),
+            master_label: slot_master_label.or_default(),
+            mobile_platform: slot_mobile_platform.or_default(),
+            mobile_security_assignment: slot_mobile_security_assignment.or_default(),
+            severity_level: slot_severity_level.required(&map)?,
+            r#type: slot_type.required(&map)?,
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl MobSecurityCertPinConfig {
@@ -289,7 +362,7 @@ impl crate::component::MetadataType for MobSecurityCertPinConfig {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct MobileAppNewsflashTopic {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -314,6 +387,57 @@ pub struct MobileAppNewsflashTopic {
     pub state: Option<String>,
     #[serde(rename = "topicName", default)]
     pub topic_name: String,
+}
+impl<'de> serde::Deserialize<'de> for MobileAppNewsflashTopic {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for MobileAppNewsflashTopic {
+    const NAME: &'static str = "MobileAppNewsflashTopic";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "filterDefinition",
+        "isActive",
+        "label",
+        "messagingMobileAppChannel",
+        "state",
+        "topicName",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{ignore, Key, Keys};
+        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
+        let mut slot_filter_definition = crate::struct_reader::Single::new("filterDefinition");
+        let mut slot_is_active = crate::struct_reader::Single::new("isActive");
+        let mut slot_label = crate::struct_reader::Single::new("label");
+        let mut slot_messaging_mobile_app_channel =
+            crate::struct_reader::Single::new("messagingMobileAppChannel");
+        let mut slot_state = crate::struct_reader::Single::new("state");
+        let mut slot_topic_name = crate::struct_reader::Single::new("topicName");
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
+                Key::Declared("filterDefinition") => slot_filter_definition.read(&mut map)?,
+                Key::Declared("isActive") => slot_is_active.read(&mut map)?,
+                Key::Declared("label") => slot_label.read(&mut map)?,
+                Key::Declared("messagingMobileAppChannel") => {
+                    slot_messaging_mobile_app_channel.read(&mut map)?
+                }
+                Key::Declared("state") => slot_state.read(&mut map)?,
+                Key::Declared("topicName") => slot_topic_name.read(&mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.or_default(),
+            filter_definition: slot_filter_definition.or_default(),
+            is_active: slot_is_active.or_default(),
+            label: slot_label.or_default(),
+            messaging_mobile_app_channel: slot_messaging_mobile_app_channel.or_default(),
+            state: slot_state.or_default(),
+            topic_name: slot_topic_name.or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl MobileAppNewsflashTopic {
@@ -483,7 +607,7 @@ impl crate::component::MetadataType for MobileAppNewsflashTopic {
 /// The Metadata API type `MobileApplicationDetail`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-mobileapplicationdetail.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct MobileApplicationDetail {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -509,7 +633,6 @@ pub struct MobileApplicationDetail {
     #[serde(
         rename = "applicationFileLength",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub application_file_length: Option<i32>,
@@ -548,12 +671,107 @@ pub struct MobileApplicationDetail {
     #[serde(
         rename = "privateApp",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub private_app: Option<bool>,
     #[serde(rename = "version", default)]
     pub version: String,
+}
+impl<'de> serde::Deserialize<'de> for MobileApplicationDetail {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for MobileApplicationDetail {
+    const NAME: &'static str = "MobileApplicationDetail";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "applicationBinaryFile",
+        "applicationBinaryFileName",
+        "applicationBundleIdentifier",
+        "applicationFileLength",
+        "applicationIconFile",
+        "applicationIconFileName",
+        "applicationInstallUrl",
+        "devicePlatform",
+        "deviceType",
+        "minimumOsVersion",
+        "privateApp",
+        "version",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{ignore, Key, Keys};
+        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
+        let mut slot_application_binary_file =
+            crate::struct_reader::Single::new("applicationBinaryFile");
+        let mut slot_application_binary_file_name =
+            crate::struct_reader::Single::new("applicationBinaryFileName");
+        let mut slot_application_bundle_identifier =
+            crate::struct_reader::Single::new("applicationBundleIdentifier");
+        let mut slot_application_file_length =
+            crate::struct_reader::Single::new("applicationFileLength");
+        let mut slot_application_icon_file =
+            crate::struct_reader::Single::new("applicationIconFile");
+        let mut slot_application_icon_file_name =
+            crate::struct_reader::Single::new("applicationIconFileName");
+        let mut slot_application_install_url =
+            crate::struct_reader::Single::new("applicationInstallUrl");
+        let mut slot_device_platform = crate::struct_reader::Single::new("devicePlatform");
+        let mut slot_device_type = crate::struct_reader::Single::new("deviceType");
+        let mut slot_minimum_os_version = crate::struct_reader::Single::new("minimumOsVersion");
+        let mut slot_private_app = crate::struct_reader::Single::new("privateApp");
+        let mut slot_version = crate::struct_reader::Single::new("version");
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
+                Key::Declared("applicationBinaryFile") => {
+                    slot_application_binary_file.read(&mut map)?
+                }
+                Key::Declared("applicationBinaryFileName") => {
+                    slot_application_binary_file_name.read(&mut map)?
+                }
+                Key::Declared("applicationBundleIdentifier") => {
+                    slot_application_bundle_identifier.read(&mut map)?
+                }
+                Key::Declared("applicationFileLength") => {
+                    slot_application_file_length
+                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
+                }
+                Key::Declared("applicationIconFile") => {
+                    slot_application_icon_file.read(&mut map)?
+                }
+                Key::Declared("applicationIconFileName") => {
+                    slot_application_icon_file_name.read(&mut map)?
+                }
+                Key::Declared("applicationInstallUrl") => {
+                    slot_application_install_url.read(&mut map)?
+                }
+                Key::Declared("devicePlatform") => slot_device_platform.read(&mut map)?,
+                Key::Declared("deviceType") => slot_device_type.read(&mut map)?,
+                Key::Declared("minimumOsVersion") => slot_minimum_os_version.read(&mut map)?,
+                Key::Declared("privateApp") => {
+                    slot_private_app.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
+                }
+                Key::Declared("version") => slot_version.read(&mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.or_default(),
+            application_binary_file: slot_application_binary_file.or_default(),
+            application_binary_file_name: slot_application_binary_file_name.or_default(),
+            application_bundle_identifier: slot_application_bundle_identifier.or_default(),
+            application_file_length: slot_application_file_length.or_default(),
+            application_icon_file: slot_application_icon_file.or_default(),
+            application_icon_file_name: slot_application_icon_file_name.or_default(),
+            application_install_url: slot_application_install_url.or_default(),
+            device_platform: slot_device_platform.required(&map)?,
+            device_type: slot_device_type.or_default(),
+            minimum_os_version: slot_minimum_os_version.or_default(),
+            private_app: slot_private_app.or_default(),
+            version: slot_version.or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl MobileApplicationDetail {
@@ -847,7 +1065,7 @@ impl crate::component::MetadataType for MobileApplicationDetail {
 /// The Metadata API type `MobileSecurityAssignment`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-mobilesecurityassignment.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct MobileSecurityAssignment {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -861,7 +1079,6 @@ pub struct MobileSecurityAssignment {
     #[serde(
         rename = "isProtected",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_protected: Option<bool>,
@@ -869,6 +1086,51 @@ pub struct MobileSecurityAssignment {
     pub master_label: String,
     #[serde(rename = "profile", default, skip_serializing_if = "Option::is_none")]
     pub profile: Option<String>,
+}
+impl<'de> serde::Deserialize<'de> for MobileSecurityAssignment {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for MobileSecurityAssignment {
+    const NAME: &'static str = "MobileSecurityAssignment";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "connectedApplication",
+        "isProtected",
+        "masterLabel",
+        "profile",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{ignore, Key, Keys};
+        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
+        let mut slot_connected_application =
+            crate::struct_reader::Single::new("connectedApplication");
+        let mut slot_is_protected = crate::struct_reader::Single::new("isProtected");
+        let mut slot_master_label = crate::struct_reader::Single::new("masterLabel");
+        let mut slot_profile = crate::struct_reader::Single::new("profile");
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
+                Key::Declared("connectedApplication") => {
+                    slot_connected_application.read(&mut map)?
+                }
+                Key::Declared("isProtected") => {
+                    slot_is_protected.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
+                }
+                Key::Declared("masterLabel") => slot_master_label.read(&mut map)?,
+                Key::Declared("profile") => slot_profile.read(&mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.or_default(),
+            connected_application: slot_connected_application.or_default(),
+            is_protected: slot_is_protected.or_default(),
+            master_label: slot_master_label.or_default(),
+            profile: slot_profile.or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl MobileSecurityAssignment {
@@ -1125,7 +1387,7 @@ impl crate::descriptor::Described for MobileSecurityMobilePlatform {
 /// The Metadata API type `MobileSecurityPolicy`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-mobilesecuritypolicy.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct MobileSecurityPolicy {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -1141,7 +1403,6 @@ pub struct MobileSecurityPolicy {
     #[serde(
         rename = "isProtected",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_protected: Option<bool>,
@@ -1150,7 +1411,6 @@ pub struct MobileSecurityPolicy {
     #[serde(
         rename = "mobilePlatform",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub mobile_platform: Option<MobileSecurityMobilePlatform>,
@@ -1168,6 +1428,78 @@ pub struct MobileSecurityPolicy {
     pub severity_level: MobileSecurityPolicySeverityLevel,
     #[serde(rename = "type")]
     pub r#type: MobileSecurityPolicyType,
+}
+impl<'de> serde::Deserialize<'de> for MobileSecurityPolicy {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for MobileSecurityPolicy {
+    const NAME: &'static str = "MobileSecurityPolicy";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "effectiveDate",
+        "isEnabled",
+        "isProtected",
+        "masterLabel",
+        "mobilePlatform",
+        "mobileSecurityAssignment",
+        "ruleValue",
+        "ruleValueType",
+        "severityLevel",
+        "type",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{ignore, Key, Keys};
+        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
+        let mut slot_effective_date = crate::struct_reader::Single::new("effectiveDate");
+        let mut slot_is_enabled = crate::struct_reader::Single::new("isEnabled");
+        let mut slot_is_protected = crate::struct_reader::Single::new("isProtected");
+        let mut slot_master_label = crate::struct_reader::Single::new("masterLabel");
+        let mut slot_mobile_platform = crate::struct_reader::Single::new("mobilePlatform");
+        let mut slot_mobile_security_assignment =
+            crate::struct_reader::Single::new("mobileSecurityAssignment");
+        let mut slot_rule_value = crate::struct_reader::Single::new("ruleValue");
+        let mut slot_rule_value_type = crate::struct_reader::Single::new("ruleValueType");
+        let mut slot_severity_level = crate::struct_reader::Single::new("severityLevel");
+        let mut slot_type = crate::struct_reader::Single::new("type");
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
+                Key::Declared("effectiveDate") => slot_effective_date.read(&mut map)?,
+                Key::Declared("isEnabled") => slot_is_enabled.read(&mut map)?,
+                Key::Declared("isProtected") => {
+                    slot_is_protected.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
+                }
+                Key::Declared("masterLabel") => slot_master_label.read(&mut map)?,
+                Key::Declared("mobilePlatform") => {
+                    slot_mobile_platform
+                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
+                }
+                Key::Declared("mobileSecurityAssignment") => {
+                    slot_mobile_security_assignment.read(&mut map)?
+                }
+                Key::Declared("ruleValue") => slot_rule_value.read(&mut map)?,
+                Key::Declared("ruleValueType") => slot_rule_value_type.read(&mut map)?,
+                Key::Declared("severityLevel") => slot_severity_level.read(&mut map)?,
+                Key::Declared("type") => slot_type.read(&mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.or_default(),
+            effective_date: slot_effective_date.or_default(),
+            is_enabled: slot_is_enabled.or_default(),
+            is_protected: slot_is_protected.or_default(),
+            master_label: slot_master_label.or_default(),
+            mobile_platform: slot_mobile_platform.or_default(),
+            mobile_security_assignment: slot_mobile_security_assignment.or_default(),
+            rule_value: slot_rule_value.or_default(),
+            rule_value_type: slot_rule_value_type.required(&map)?,
+            severity_level: slot_severity_level.required(&map)?,
+            r#type: slot_type.required(&map)?,
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl MobileSecurityPolicy {

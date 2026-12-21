@@ -76,7 +76,7 @@ impl crate::descriptor::Described for ActualsCalculationMode {
 /// The Metadata API type `SalesAgreementSettings`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-salesagreementsettings.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct SalesAgreementSettings {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -86,14 +86,12 @@ pub struct SalesAgreementSettings {
     #[serde(
         rename = "arePredfndStatusValOveride",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub are_predfnd_status_val_overide: Option<bool>,
     #[serde(
         rename = "decimalScale",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub decimal_scale: Option<i32>,
@@ -108,7 +106,6 @@ pub struct SalesAgreementSettings {
     #[serde(
         rename = "futureActCalcSchedules",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub future_act_calc_schedules: Option<i32>,
@@ -135,7 +132,6 @@ pub struct SalesAgreementSettings {
     #[serde(
         rename = "renewalPeriodDayCount",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub renewal_period_day_count: Option<i32>,
@@ -148,10 +144,116 @@ pub struct SalesAgreementSettings {
     #[serde(
         rename = "transactionGraceDay",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub transaction_grace_day: Option<i32>,
+}
+impl<'de> serde::Deserialize<'de> for SalesAgreementSettings {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for SalesAgreementSettings {
+    const NAME: &'static str = "SalesAgreementSettings";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "actualsCalculationMode",
+        "arePredfndStatusValOveride",
+        "decimalScale",
+        "displayGroups",
+        "displayedAgreementTermsMetrics",
+        "futureActCalcSchedules",
+        "isOnlyApprovalProcessUsed",
+        "measureDefinitions",
+        "objectMapping",
+        "primaryNotifEmailAddress",
+        "renewalPeriodDayCount",
+        "secondaryNotifEmailAddress",
+        "transactionGraceDay",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{ignore, Key, Keys};
+        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
+        let mut slot_actuals_calculation_mode =
+            crate::struct_reader::Single::new("actualsCalculationMode");
+        let mut slot_are_predfnd_status_val_overide =
+            crate::struct_reader::Single::new("arePredfndStatusValOveride");
+        let mut slot_decimal_scale = crate::struct_reader::Single::new("decimalScale");
+        let mut slot_display_groups = crate::struct_reader::List::new();
+        let mut slot_displayed_agreement_terms_metrics =
+            crate::struct_reader::Single::new("displayedAgreementTermsMetrics");
+        let mut slot_future_act_calc_schedules =
+            crate::struct_reader::Single::new("futureActCalcSchedules");
+        let mut slot_is_only_approval_process_used =
+            crate::struct_reader::Single::new("isOnlyApprovalProcessUsed");
+        let mut slot_measure_definitions = crate::struct_reader::List::new();
+        let mut slot_object_mapping = crate::struct_reader::Single::new("objectMapping");
+        let mut slot_primary_notif_email_address =
+            crate::struct_reader::Single::new("primaryNotifEmailAddress");
+        let mut slot_renewal_period_day_count =
+            crate::struct_reader::Single::new("renewalPeriodDayCount");
+        let mut slot_secondary_notif_email_address =
+            crate::struct_reader::Single::new("secondaryNotifEmailAddress");
+        let mut slot_transaction_grace_day =
+            crate::struct_reader::Single::new("transactionGraceDay");
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
+                Key::Declared("actualsCalculationMode") => {
+                    slot_actuals_calculation_mode.read(&mut map)?
+                }
+                Key::Declared("arePredfndStatusValOveride") => slot_are_predfnd_status_val_overide
+                    .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?,
+                Key::Declared("decimalScale") => {
+                    slot_decimal_scale.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
+                }
+                Key::Declared("displayGroups") => slot_display_groups.read(&mut map)?,
+                Key::Declared("displayedAgreementTermsMetrics") => {
+                    slot_displayed_agreement_terms_metrics.read(&mut map)?
+                }
+                Key::Declared("futureActCalcSchedules") => {
+                    slot_future_act_calc_schedules
+                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
+                }
+                Key::Declared("isOnlyApprovalProcessUsed") => {
+                    slot_is_only_approval_process_used.read(&mut map)?
+                }
+                Key::Declared("measureDefinitions") => slot_measure_definitions.read(&mut map)?,
+                Key::Declared("objectMapping") => slot_object_mapping.read(&mut map)?,
+                Key::Declared("primaryNotifEmailAddress") => {
+                    slot_primary_notif_email_address.read(&mut map)?
+                }
+                Key::Declared("renewalPeriodDayCount") => {
+                    slot_renewal_period_day_count
+                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
+                }
+                Key::Declared("secondaryNotifEmailAddress") => {
+                    slot_secondary_notif_email_address.read(&mut map)?
+                }
+                Key::Declared("transactionGraceDay") => {
+                    slot_transaction_grace_day
+                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
+                }
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.or_default(),
+            actuals_calculation_mode: slot_actuals_calculation_mode.required(&map)?,
+            are_predfnd_status_val_overide: slot_are_predfnd_status_val_overide.or_default(),
+            decimal_scale: slot_decimal_scale.or_default(),
+            display_groups: slot_display_groups.finish(),
+            displayed_agreement_terms_metrics: slot_displayed_agreement_terms_metrics.or_default(),
+            future_act_calc_schedules: slot_future_act_calc_schedules.or_default(),
+            is_only_approval_process_used: slot_is_only_approval_process_used.or_default(),
+            measure_definitions: slot_measure_definitions.finish(),
+            object_mapping: slot_object_mapping.or_default(),
+            primary_notif_email_address: slot_primary_notif_email_address.or_default(),
+            renewal_period_day_count: slot_renewal_period_day_count.or_default(),
+            secondary_notif_email_address: slot_secondary_notif_email_address.or_default(),
+            transaction_grace_day: slot_transaction_grace_day.or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl SalesAgreementSettings {

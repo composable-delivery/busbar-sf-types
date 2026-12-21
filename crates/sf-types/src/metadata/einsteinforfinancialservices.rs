@@ -3,7 +3,7 @@
 /// The Metadata API type `FinancialPortfolioUiConfig`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-financialportfoliouiconfig.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct FinancialPortfolioUiConfig {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -32,6 +32,57 @@ pub struct FinancialPortfolioUiConfig {
     pub is_active: bool,
     #[serde(rename = "label", default)]
     pub label: String,
+}
+impl<'de> serde::Deserialize<'de> for FinancialPortfolioUiConfig {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for FinancialPortfolioUiConfig {
+    const NAME: &'static str = "FinancialPortfolioUiConfig";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "configurationData",
+        "dataspace",
+        "description",
+        "identityResolutionIdentifier",
+        "isActive",
+        "label",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{ignore, Key, Keys};
+        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
+        let mut slot_configuration_data = crate::struct_reader::Single::new("configurationData");
+        let mut slot_dataspace = crate::struct_reader::Single::new("dataspace");
+        let mut slot_description = crate::struct_reader::Single::new("description");
+        let mut slot_identity_resolution_identifier =
+            crate::struct_reader::Single::new("identityResolutionIdentifier");
+        let mut slot_is_active = crate::struct_reader::Single::new("isActive");
+        let mut slot_label = crate::struct_reader::Single::new("label");
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
+                Key::Declared("configurationData") => slot_configuration_data.read(&mut map)?,
+                Key::Declared("dataspace") => slot_dataspace.read(&mut map)?,
+                Key::Declared("description") => slot_description.read(&mut map)?,
+                Key::Declared("identityResolutionIdentifier") => {
+                    slot_identity_resolution_identifier.read(&mut map)?
+                }
+                Key::Declared("isActive") => slot_is_active.read(&mut map)?,
+                Key::Declared("label") => slot_label.read(&mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.or_default(),
+            configuration_data: slot_configuration_data.or_default(),
+            dataspace: slot_dataspace.or_default(),
+            description: slot_description.or_default(),
+            identity_resolution_identifier: slot_identity_resolution_identifier.or_default(),
+            is_active: slot_is_active.or_default(),
+            label: slot_label.or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl FinancialPortfolioUiConfig {
@@ -201,7 +252,7 @@ impl crate::component::MetadataType for FinancialPortfolioUiConfig {
 /// The Metadata API type `IdentityRsolDataSyncDef`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-identityrsoldatasyncdef.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct IdentityRsolDataSyncDef {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -229,12 +280,78 @@ pub struct IdentityRsolDataSyncDef {
     #[serde(
         rename = "processorType",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub processor_type: Option<IntegrationDataProcessorType>,
     #[serde(rename = "status")]
     pub status: IntegrationDataStatus,
+}
+impl<'de> serde::Deserialize<'de> for IdentityRsolDataSyncDef {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for IdentityRsolDataSyncDef {
+    const NAME: &'static str = "IdentityRsolDataSyncDef";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "dataspace",
+        "flowDefinitionReference",
+        "identityResolutionIdentifier",
+        "label",
+        "objectType",
+        "processorRecordIdentifier",
+        "processorType",
+        "status",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{ignore, Key, Keys};
+        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
+        let mut slot_dataspace = crate::struct_reader::Single::new("dataspace");
+        let mut slot_flow_definition_reference =
+            crate::struct_reader::Single::new("flowDefinitionReference");
+        let mut slot_identity_resolution_identifier =
+            crate::struct_reader::Single::new("identityResolutionIdentifier");
+        let mut slot_label = crate::struct_reader::Single::new("label");
+        let mut slot_object_type = crate::struct_reader::Single::new("objectType");
+        let mut slot_processor_record_identifier =
+            crate::struct_reader::Single::new("processorRecordIdentifier");
+        let mut slot_processor_type = crate::struct_reader::Single::new("processorType");
+        let mut slot_status = crate::struct_reader::Single::new("status");
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
+                Key::Declared("dataspace") => slot_dataspace.read(&mut map)?,
+                Key::Declared("flowDefinitionReference") => {
+                    slot_flow_definition_reference.read(&mut map)?
+                }
+                Key::Declared("identityResolutionIdentifier") => {
+                    slot_identity_resolution_identifier.read(&mut map)?
+                }
+                Key::Declared("label") => slot_label.read(&mut map)?,
+                Key::Declared("objectType") => slot_object_type.read(&mut map)?,
+                Key::Declared("processorRecordIdentifier") => {
+                    slot_processor_record_identifier.read(&mut map)?
+                }
+                Key::Declared("processorType") => {
+                    slot_processor_type.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
+                }
+                Key::Declared("status") => slot_status.read(&mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.or_default(),
+            dataspace: slot_dataspace.or_default(),
+            flow_definition_reference: slot_flow_definition_reference.or_default(),
+            identity_resolution_identifier: slot_identity_resolution_identifier.or_default(),
+            label: slot_label.or_default(),
+            object_type: slot_object_type.required(&map)?,
+            processor_record_identifier: slot_processor_record_identifier.or_default(),
+            processor_type: slot_processor_type.or_default(),
+            status: slot_status.required(&map)?,
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl IdentityRsolDataSyncDef {
@@ -634,13 +751,41 @@ impl crate::descriptor::Described for IntegrationDataStatus {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &INTEGRATION_DATA_STATUS_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct MeetingPlaybookDefPermSet {
     #[serde(rename = "meetingPlaybookDefinition", default)]
     pub meeting_playbook_definition: String,
     #[serde(rename = "permissionSet", default)]
     pub permission_set: String,
+}
+impl<'de> serde::Deserialize<'de> for MeetingPlaybookDefPermSet {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for MeetingPlaybookDefPermSet {
+    const NAME: &'static str = "MeetingPlaybookDefPermSet";
+    const FIELDS: &'static [&'static str] = &["meetingPlaybookDefinition", "permissionSet"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{ignore, Key, Keys};
+        let mut slot_meeting_playbook_definition =
+            crate::struct_reader::Single::new("meetingPlaybookDefinition");
+        let mut slot_permission_set = crate::struct_reader::Single::new("permissionSet");
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Key::Declared("meetingPlaybookDefinition") => {
+                    slot_meeting_playbook_definition.read(&mut map)?
+                }
+                Key::Declared("permissionSet") => slot_permission_set.read(&mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            meeting_playbook_definition: slot_meeting_playbook_definition.or_default(),
+            permission_set: slot_permission_set.or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl MeetingPlaybookDefPermSet {
@@ -712,7 +857,7 @@ impl crate::descriptor::Described for MeetingPlaybookDefPermSet {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &MEETING_PLAYBOOK_DEF_PERM_SET_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct MeetingPlaybookDefStage {
     #[serde(
@@ -727,6 +872,47 @@ pub struct MeetingPlaybookDefStage {
     pub stage_order: i32,
     #[serde(rename = "stageType")]
     pub stage_type: MeetingPlaybookStageType,
+}
+impl<'de> serde::Deserialize<'de> for MeetingPlaybookDefStage {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for MeetingPlaybookDefStage {
+    const NAME: &'static str = "MeetingPlaybookDefStage";
+    const FIELDS: &'static [&'static str] = &[
+        "actionPlanTmplPkgConfig",
+        "mtgPlbkDefStgCapability",
+        "stageOrder",
+        "stageType",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{ignore, Key, Keys};
+        let mut slot_action_plan_tmpl_pkg_config =
+            crate::struct_reader::Single::new("actionPlanTmplPkgConfig");
+        let mut slot_mtg_plbk_def_stg_capability = crate::struct_reader::List::new();
+        let mut slot_stage_order = crate::struct_reader::Single::new("stageOrder");
+        let mut slot_stage_type = crate::struct_reader::Single::new("stageType");
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Key::Declared("actionPlanTmplPkgConfig") => {
+                    slot_action_plan_tmpl_pkg_config.read(&mut map)?
+                }
+                Key::Declared("mtgPlbkDefStgCapability") => {
+                    slot_mtg_plbk_def_stg_capability.read(&mut map)?
+                }
+                Key::Declared("stageOrder") => slot_stage_order.read(&mut map)?,
+                Key::Declared("stageType") => slot_stage_type.read(&mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            action_plan_tmpl_pkg_config: slot_action_plan_tmpl_pkg_config.or_default(),
+            mtg_plbk_def_stg_capability: slot_mtg_plbk_def_stg_capability.finish(),
+            stage_order: slot_stage_order.or_default(),
+            stage_type: slot_stage_type.required(&map)?,
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl MeetingPlaybookDefStage {
@@ -836,7 +1022,7 @@ impl crate::descriptor::Described for MeetingPlaybookDefStage {
 /// The Metadata API type `MeetingPlaybookDefinition`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-meetingplaybookdefinition.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct MeetingPlaybookDefinition {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -867,6 +1053,62 @@ pub struct MeetingPlaybookDefinition {
     pub meeting_playbook_def_perm_set: Vec<MeetingPlaybookDefPermSet>,
     #[serde(rename = "meetingPlaybookDefStage", default)]
     pub meeting_playbook_def_stage: Vec<MeetingPlaybookDefStage>,
+}
+impl<'de> serde::Deserialize<'de> for MeetingPlaybookDefinition {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for MeetingPlaybookDefinition {
+    const NAME: &'static str = "MeetingPlaybookDefinition";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "clonedFrom",
+        "compatibleObject",
+        "description",
+        "isActive",
+        "label",
+        "meetingPlaybookDefPermSet",
+        "meetingPlaybookDefStage",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{ignore, Key, Keys};
+        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
+        let mut slot_cloned_from = crate::struct_reader::Single::new("clonedFrom");
+        let mut slot_compatible_object = crate::struct_reader::Single::new("compatibleObject");
+        let mut slot_description = crate::struct_reader::Single::new("description");
+        let mut slot_is_active = crate::struct_reader::Single::new("isActive");
+        let mut slot_label = crate::struct_reader::Single::new("label");
+        let mut slot_meeting_playbook_def_perm_set = crate::struct_reader::List::new();
+        let mut slot_meeting_playbook_def_stage = crate::struct_reader::List::new();
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
+                Key::Declared("clonedFrom") => slot_cloned_from.read(&mut map)?,
+                Key::Declared("compatibleObject") => slot_compatible_object.read(&mut map)?,
+                Key::Declared("description") => slot_description.read(&mut map)?,
+                Key::Declared("isActive") => slot_is_active.read(&mut map)?,
+                Key::Declared("label") => slot_label.read(&mut map)?,
+                Key::Declared("meetingPlaybookDefPermSet") => {
+                    slot_meeting_playbook_def_perm_set.read(&mut map)?
+                }
+                Key::Declared("meetingPlaybookDefStage") => {
+                    slot_meeting_playbook_def_stage.read(&mut map)?
+                }
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.or_default(),
+            cloned_from: slot_cloned_from.or_default(),
+            compatible_object: slot_compatible_object.or_default(),
+            description: slot_description.or_default(),
+            is_active: slot_is_active.or_default(),
+            label: slot_label.or_default(),
+            meeting_playbook_def_perm_set: slot_meeting_playbook_def_perm_set.finish(),
+            meeting_playbook_def_stage: slot_meeting_playbook_def_stage.finish(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl MeetingPlaybookDefinition {
@@ -1239,7 +1481,7 @@ impl crate::descriptor::Described for MeetingPlaybookStageType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &MEETING_PLAYBOOK_STAGE_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct MtgPlbkDefStgCapability {
     #[serde(rename = "capabilityOrder", default)]
@@ -1255,7 +1497,6 @@ pub struct MtgPlbkDefStgCapability {
     #[serde(
         rename = "isAllowMultipleUse",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_allow_multiple_use: Option<bool>,
@@ -1268,7 +1509,6 @@ pub struct MtgPlbkDefStgCapability {
     #[serde(
         rename = "promptGeneratedTextType",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub prompt_generated_text_type: Option<MeetingPlaybookStageTextType>,
@@ -1284,6 +1524,66 @@ pub struct MtgPlbkDefStgCapability {
         skip_serializing_if = "Option::is_none"
     )]
     pub reference_record: Option<String>,
+}
+impl<'de> serde::Deserialize<'de> for MtgPlbkDefStgCapability {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for MtgPlbkDefStgCapability {
+    const NAME: &'static str = "MtgPlbkDefStgCapability";
+    const FIELDS: &'static [&'static str] = &[
+        "capabilityOrder",
+        "description",
+        "flow",
+        "isAllowMultipleUse",
+        "masterLabel",
+        "promptGeneratedTextType",
+        "promptTemplate",
+        "referenceRecord",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{ignore, Key, Keys};
+        let mut slot_capability_order = crate::struct_reader::Single::new("capabilityOrder");
+        let mut slot_description = crate::struct_reader::Single::new("description");
+        let mut slot_flow = crate::struct_reader::Single::new("flow");
+        let mut slot_is_allow_multiple_use =
+            crate::struct_reader::Single::new("isAllowMultipleUse");
+        let mut slot_master_label = crate::struct_reader::Single::new("masterLabel");
+        let mut slot_prompt_generated_text_type =
+            crate::struct_reader::Single::new("promptGeneratedTextType");
+        let mut slot_prompt_template = crate::struct_reader::Single::new("promptTemplate");
+        let mut slot_reference_record = crate::struct_reader::Single::new("referenceRecord");
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Key::Declared("capabilityOrder") => slot_capability_order.read(&mut map)?,
+                Key::Declared("description") => slot_description.read(&mut map)?,
+                Key::Declared("flow") => slot_flow.read(&mut map)?,
+                Key::Declared("isAllowMultipleUse") => {
+                    slot_is_allow_multiple_use
+                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
+                }
+                Key::Declared("masterLabel") => slot_master_label.read(&mut map)?,
+                Key::Declared("promptGeneratedTextType") => {
+                    slot_prompt_generated_text_type
+                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
+                }
+                Key::Declared("promptTemplate") => slot_prompt_template.read(&mut map)?,
+                Key::Declared("referenceRecord") => slot_reference_record.read(&mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            capability_order: slot_capability_order.or_default(),
+            description: slot_description.or_default(),
+            flow: slot_flow.or_default(),
+            is_allow_multiple_use: slot_is_allow_multiple_use.or_default(),
+            master_label: slot_master_label.or_default(),
+            prompt_generated_text_type: slot_prompt_generated_text_type.or_default(),
+            prompt_template: slot_prompt_template.or_default(),
+            reference_record: slot_reference_record.or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl MtgPlbkDefStgCapability {

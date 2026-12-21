@@ -70,7 +70,7 @@ impl crate::descriptor::Described for ActivationFlowType {
 /// The Metadata API type `ActivationPlatform`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-activationplatform.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ActivationPlatform {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -78,7 +78,6 @@ pub struct ActivationPlatform {
     #[serde(
         rename = "activationFlowType",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub activation_flow_type: Option<ActivationFlowType>,
@@ -91,14 +90,12 @@ pub struct ActivationPlatform {
     #[serde(
         rename = "activationPlatformConnectorType",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub activation_platform_connector_type: Option<ActivationPlatformConnectorType>,
     #[serde(
         rename = "activationPlatformCreationType",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub activation_platform_creation_type: Option<ActivationPlatformCreationType>,
@@ -115,7 +112,6 @@ pub struct ActivationPlatform {
     #[serde(
         rename = "includeSegmentNames",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub include_segment_names: Option<bool>,
@@ -132,14 +128,12 @@ pub struct ActivationPlatform {
     #[serde(
         rename = "periodicRefreshFrequecy",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub periodic_refresh_frequecy: Option<ActivationPlatformPeriodicFullRefresh>,
     #[serde(
         rename = "platformProcessingType",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub platform_processing_type: Option<ActivationPlatformProcessingType>,
@@ -149,6 +143,130 @@ pub struct ActivationPlatform {
     pub refresh_frequency: ActivationPlatformRefreshFrequency,
     #[serde(rename = "refreshMode")]
     pub refresh_mode: ActivationPlatformRefreshMode,
+}
+impl<'de> serde::Deserialize<'de> for ActivationPlatform {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for ActivationPlatform {
+    const NAME: &'static str = "ActivationPlatform";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "activationFlowType",
+        "activationPlatformAdditionalMetadata",
+        "activationPlatformConnectorType",
+        "activationPlatformCreationType",
+        "dataConnector",
+        "description",
+        "enabled",
+        "includeSegmentNames",
+        "logoUrl",
+        "masterLabel",
+        "notes",
+        "outputFormat",
+        "outputGrouping",
+        "periodicRefreshFrequecy",
+        "platformProcessingType",
+        "platformType",
+        "refreshFrequency",
+        "refreshMode",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{ignore, Key, Keys};
+        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
+        let mut slot_activation_flow_type = crate::struct_reader::Single::new("activationFlowType");
+        let mut slot_activation_platform_additional_metadata =
+            crate::struct_reader::Single::new("activationPlatformAdditionalMetadata");
+        let mut slot_activation_platform_connector_type =
+            crate::struct_reader::Single::new("activationPlatformConnectorType");
+        let mut slot_activation_platform_creation_type =
+            crate::struct_reader::Single::new("activationPlatformCreationType");
+        let mut slot_data_connector = crate::struct_reader::Single::new("dataConnector");
+        let mut slot_description = crate::struct_reader::Single::new("description");
+        let mut slot_enabled = crate::struct_reader::Single::new("enabled");
+        let mut slot_include_segment_names =
+            crate::struct_reader::Single::new("includeSegmentNames");
+        let mut slot_logo_url = crate::struct_reader::Single::new("logoUrl");
+        let mut slot_master_label = crate::struct_reader::Single::new("masterLabel");
+        let mut slot_notes = crate::struct_reader::Single::new("notes");
+        let mut slot_output_format = crate::struct_reader::Single::new("outputFormat");
+        let mut slot_output_grouping = crate::struct_reader::Single::new("outputGrouping");
+        let mut slot_periodic_refresh_frequecy =
+            crate::struct_reader::Single::new("periodicRefreshFrequecy");
+        let mut slot_platform_processing_type =
+            crate::struct_reader::Single::new("platformProcessingType");
+        let mut slot_platform_type = crate::struct_reader::Single::new("platformType");
+        let mut slot_refresh_frequency = crate::struct_reader::Single::new("refreshFrequency");
+        let mut slot_refresh_mode = crate::struct_reader::Single::new("refreshMode");
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
+                Key::Declared("activationFlowType") => {
+                    slot_activation_flow_type
+                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
+                }
+                Key::Declared("activationPlatformAdditionalMetadata") => {
+                    slot_activation_platform_additional_metadata.read(&mut map)?
+                }
+                Key::Declared("activationPlatformConnectorType") => {
+                    slot_activation_platform_connector_type
+                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
+                }
+                Key::Declared("activationPlatformCreationType") => {
+                    slot_activation_platform_creation_type
+                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
+                }
+                Key::Declared("dataConnector") => slot_data_connector.read(&mut map)?,
+                Key::Declared("description") => slot_description.read(&mut map)?,
+                Key::Declared("enabled") => slot_enabled.read(&mut map)?,
+                Key::Declared("includeSegmentNames") => {
+                    slot_include_segment_names
+                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
+                }
+                Key::Declared("logoUrl") => slot_logo_url.read(&mut map)?,
+                Key::Declared("masterLabel") => slot_master_label.read(&mut map)?,
+                Key::Declared("notes") => slot_notes.read(&mut map)?,
+                Key::Declared("outputFormat") => slot_output_format.read(&mut map)?,
+                Key::Declared("outputGrouping") => slot_output_grouping.read(&mut map)?,
+                Key::Declared("periodicRefreshFrequecy") => {
+                    slot_periodic_refresh_frequecy
+                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
+                }
+                Key::Declared("platformProcessingType") => {
+                    slot_platform_processing_type
+                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
+                }
+                Key::Declared("platformType") => slot_platform_type.read(&mut map)?,
+                Key::Declared("refreshFrequency") => slot_refresh_frequency.read(&mut map)?,
+                Key::Declared("refreshMode") => slot_refresh_mode.read(&mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.or_default(),
+            activation_flow_type: slot_activation_flow_type.or_default(),
+            activation_platform_additional_metadata: slot_activation_platform_additional_metadata
+                .or_default(),
+            activation_platform_connector_type: slot_activation_platform_connector_type
+                .or_default(),
+            activation_platform_creation_type: slot_activation_platform_creation_type.or_default(),
+            data_connector: slot_data_connector.or_default(),
+            description: slot_description.or_default(),
+            enabled: slot_enabled.or_default(),
+            include_segment_names: slot_include_segment_names.or_default(),
+            logo_url: slot_logo_url.or_default(),
+            master_label: slot_master_label.or_default(),
+            notes: slot_notes.or_default(),
+            output_format: slot_output_format.required(&map)?,
+            output_grouping: slot_output_grouping.required(&map)?,
+            periodic_refresh_frequecy: slot_periodic_refresh_frequecy.or_default(),
+            platform_processing_type: slot_platform_processing_type.or_default(),
+            platform_type: slot_platform_type.required(&map)?,
+            refresh_frequency: slot_refresh_frequency.required(&map)?,
+            refresh_mode: slot_refresh_mode.required(&map)?,
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl ActivationPlatform {
@@ -560,7 +678,7 @@ impl crate::component::MetadataType for ActivationPlatform {
 /// The Metadata API type `ActivationPlatformActvAttr`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-activationplatformactvattr.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ActivationPlatformActvAttr {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -573,12 +691,7 @@ pub struct ActivationPlatformActvAttr {
         skip_serializing_if = "Option::is_none"
     )]
     pub actv_platform_adnc_identifier: Option<String>,
-    #[serde(
-        rename = "applyHash",
-        default,
-        deserialize_with = "crate::empty_element::none_if_empty",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "applyHash", default, skip_serializing_if = "Option::is_none")]
     pub apply_hash: Option<bool>,
     #[serde(
         rename = "attributeMappingSchemas",
@@ -597,14 +710,12 @@ pub struct ActivationPlatformActvAttr {
     #[serde(
         rename = "isFromSourceObject",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_from_source_object: Option<bool>,
     #[serde(
         rename = "isIdentifier",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_identifier: Option<bool>,
@@ -618,6 +729,88 @@ pub struct ActivationPlatformActvAttr {
         skip_serializing_if = "Option::is_none"
     )]
     pub object_name: Option<String>,
+}
+impl<'de> serde::Deserialize<'de> for ActivationPlatformActvAttr {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for ActivationPlatformActvAttr {
+    const NAME: &'static str = "ActivationPlatformActvAttr";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "activationPlatform",
+        "actvPlatformAdncIdentifier",
+        "applyHash",
+        "attributeMappingSchemas",
+        "destinationName",
+        "fieldName",
+        "isFromSourceObject",
+        "isIdentifier",
+        "isRequired",
+        "masterLabel",
+        "objectName",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{ignore, Key, Keys};
+        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
+        let mut slot_activation_platform = crate::struct_reader::Single::new("activationPlatform");
+        let mut slot_actv_platform_adnc_identifier =
+            crate::struct_reader::Single::new("actvPlatformAdncIdentifier");
+        let mut slot_apply_hash = crate::struct_reader::Single::new("applyHash");
+        let mut slot_attribute_mapping_schemas =
+            crate::struct_reader::Single::new("attributeMappingSchemas");
+        let mut slot_destination_name = crate::struct_reader::Single::new("destinationName");
+        let mut slot_field_name = crate::struct_reader::Single::new("fieldName");
+        let mut slot_is_from_source_object =
+            crate::struct_reader::Single::new("isFromSourceObject");
+        let mut slot_is_identifier = crate::struct_reader::Single::new("isIdentifier");
+        let mut slot_is_required = crate::struct_reader::Single::new("isRequired");
+        let mut slot_master_label = crate::struct_reader::Single::new("masterLabel");
+        let mut slot_object_name = crate::struct_reader::Single::new("objectName");
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
+                Key::Declared("activationPlatform") => slot_activation_platform.read(&mut map)?,
+                Key::Declared("actvPlatformAdncIdentifier") => {
+                    slot_actv_platform_adnc_identifier.read(&mut map)?
+                }
+                Key::Declared("applyHash") => {
+                    slot_apply_hash.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
+                }
+                Key::Declared("attributeMappingSchemas") => {
+                    slot_attribute_mapping_schemas.read(&mut map)?
+                }
+                Key::Declared("destinationName") => slot_destination_name.read(&mut map)?,
+                Key::Declared("fieldName") => slot_field_name.read(&mut map)?,
+                Key::Declared("isFromSourceObject") => {
+                    slot_is_from_source_object
+                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
+                }
+                Key::Declared("isIdentifier") => {
+                    slot_is_identifier.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
+                }
+                Key::Declared("isRequired") => slot_is_required.read(&mut map)?,
+                Key::Declared("masterLabel") => slot_master_label.read(&mut map)?,
+                Key::Declared("objectName") => slot_object_name.read(&mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.or_default(),
+            activation_platform: slot_activation_platform.or_default(),
+            actv_platform_adnc_identifier: slot_actv_platform_adnc_identifier.or_default(),
+            apply_hash: slot_apply_hash.or_default(),
+            attribute_mapping_schemas: slot_attribute_mapping_schemas.or_default(),
+            destination_name: slot_destination_name.or_default(),
+            field_name: slot_field_name.or_default(),
+            is_from_source_object: slot_is_from_source_object.or_default(),
+            is_identifier: slot_is_identifier.or_default(),
+            is_required: slot_is_required.or_default(),
+            master_label: slot_master_label.or_default(),
+            object_name: slot_object_name.or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl ActivationPlatformActvAttr {
@@ -1006,7 +1199,7 @@ impl crate::descriptor::Described for ActivationPlatformCreationType {
 /// The Metadata API type `ActivationPlatformField`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-activationplatformfield.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ActivationPlatformField {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -1021,13 +1214,58 @@ pub struct ActivationPlatformField {
     pub is_required: bool,
     #[serde(rename = "masterLabel", default)]
     pub master_label: String,
-    #[serde(
-        rename = "type",
-        default,
-        deserialize_with = "crate::empty_element::none_if_empty",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "type", default, skip_serializing_if = "Option::is_none")]
     pub r#type: Option<ActivationPlatformFieldDataType>,
+}
+impl<'de> serde::Deserialize<'de> for ActivationPlatformField {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for ActivationPlatformField {
+    const NAME: &'static str = "ActivationPlatformField";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "activationPlatform",
+        "helpText",
+        "isHidden",
+        "isRequired",
+        "masterLabel",
+        "type",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{ignore, Key, Keys};
+        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
+        let mut slot_activation_platform = crate::struct_reader::Single::new("activationPlatform");
+        let mut slot_help_text = crate::struct_reader::Single::new("helpText");
+        let mut slot_is_hidden = crate::struct_reader::Single::new("isHidden");
+        let mut slot_is_required = crate::struct_reader::Single::new("isRequired");
+        let mut slot_master_label = crate::struct_reader::Single::new("masterLabel");
+        let mut slot_type = crate::struct_reader::Single::new("type");
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
+                Key::Declared("activationPlatform") => slot_activation_platform.read(&mut map)?,
+                Key::Declared("helpText") => slot_help_text.read(&mut map)?,
+                Key::Declared("isHidden") => slot_is_hidden.read(&mut map)?,
+                Key::Declared("isRequired") => slot_is_required.read(&mut map)?,
+                Key::Declared("masterLabel") => slot_master_label.read(&mut map)?,
+                Key::Declared("type") => {
+                    slot_type.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
+                }
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.or_default(),
+            activation_platform: slot_activation_platform.or_default(),
+            help_text: slot_help_text.or_default(),
+            is_hidden: slot_is_hidden.or_default(),
+            is_required: slot_is_required.or_default(),
+            master_label: slot_master_label.or_default(),
+            r#type: slot_type.or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl ActivationPlatformField {
@@ -1859,11 +2097,33 @@ impl crate::descriptor::Described for ActivationPlatformType {
 /// The Metadata API type `ActivationTarget`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-activationtarget.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ActivationTarget {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
+}
+impl<'de> serde::Deserialize<'de> for ActivationTarget {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for ActivationTarget {
+    const NAME: &'static str = "ActivationTarget";
+    const FIELDS: &'static [&'static str] = &["fullName"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{ignore, Key, Keys};
+        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl ActivationTarget {
@@ -1915,7 +2175,7 @@ impl crate::component::MetadataType for ActivationTarget {
 /// The Metadata API type `ActvPfrmDataConnectorS3`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-actvpfrmdataconnectors3.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ActvPfrmDataConnectorS3 {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -1926,6 +2186,38 @@ pub struct ActvPfrmDataConnectorS3 {
     pub export_directory: String,
     #[serde(rename = "masterLabel", default)]
     pub master_label: String,
+}
+impl<'de> serde::Deserialize<'de> for ActvPfrmDataConnectorS3 {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for ActvPfrmDataConnectorS3 {
+    const NAME: &'static str = "ActvPfrmDataConnectorS3";
+    const FIELDS: &'static [&'static str] =
+        &["fullName", "bucketName", "exportDirectory", "masterLabel"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{ignore, Key, Keys};
+        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
+        let mut slot_bucket_name = crate::struct_reader::Single::new("bucketName");
+        let mut slot_export_directory = crate::struct_reader::Single::new("exportDirectory");
+        let mut slot_master_label = crate::struct_reader::Single::new("masterLabel");
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
+                Key::Declared("bucketName") => slot_bucket_name.read(&mut map)?,
+                Key::Declared("exportDirectory") => slot_export_directory.read(&mut map)?,
+                Key::Declared("masterLabel") => slot_master_label.read(&mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.or_default(),
+            bucket_name: slot_bucket_name.or_default(),
+            export_directory: slot_export_directory.or_default(),
+            master_label: slot_master_label.or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl ActvPfrmDataConnectorS3 {
@@ -2042,7 +2334,7 @@ impl crate::component::MetadataType for ActvPfrmDataConnectorS3 {
 /// The Metadata API type `ActvPlatformAdncIdentifier`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-actvplatformadncidentifier.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ActvPlatformAdncIdentifier {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -2052,7 +2344,6 @@ pub struct ActvPlatformAdncIdentifier {
     #[serde(
         rename = "identifierHashMethod",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub identifier_hash_method: Option<ActivationPlatformIdentifierHashMethod>,
@@ -2060,6 +2351,50 @@ pub struct ActvPlatformAdncIdentifier {
     pub identifier_type: ActivationPlatformIdentifierType,
     #[serde(rename = "masterLabel", default)]
     pub master_label: String,
+}
+impl<'de> serde::Deserialize<'de> for ActvPlatformAdncIdentifier {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for ActvPlatformAdncIdentifier {
+    const NAME: &'static str = "ActvPlatformAdncIdentifier";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "activationPlatform",
+        "identifierHashMethod",
+        "identifierType",
+        "masterLabel",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{ignore, Key, Keys};
+        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
+        let mut slot_activation_platform = crate::struct_reader::Single::new("activationPlatform");
+        let mut slot_identifier_hash_method =
+            crate::struct_reader::Single::new("identifierHashMethod");
+        let mut slot_identifier_type = crate::struct_reader::Single::new("identifierType");
+        let mut slot_master_label = crate::struct_reader::Single::new("masterLabel");
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
+                Key::Declared("activationPlatform") => slot_activation_platform.read(&mut map)?,
+                Key::Declared("identifierHashMethod") => {
+                    slot_identifier_hash_method
+                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
+                }
+                Key::Declared("identifierType") => slot_identifier_type.read(&mut map)?,
+                Key::Declared("masterLabel") => slot_master_label.read(&mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.or_default(),
+            activation_platform: slot_activation_platform.or_default(),
+            identifier_hash_method: slot_identifier_hash_method.or_default(),
+            identifier_type: slot_identifier_type.required(&map)?,
+            master_label: slot_master_label.or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl ActvPlatformAdncIdentifier {
@@ -2200,7 +2535,7 @@ impl crate::component::MetadataType for ActvPlatformAdncIdentifier {
 /// The Metadata API type `ActvPlatformFieldValue`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-actvplatformfieldvalue.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ActvPlatformFieldValue {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -2213,6 +2548,49 @@ pub struct ActvPlatformFieldValue {
     pub master_label: String,
     #[serde(rename = "value", default, skip_serializing_if = "Option::is_none")]
     pub value: Option<String>,
+}
+impl<'de> serde::Deserialize<'de> for ActvPlatformFieldValue {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for ActvPlatformFieldValue {
+    const NAME: &'static str = "ActvPlatformFieldValue";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "activationPlatformField",
+        "isDefault",
+        "masterLabel",
+        "value",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{ignore, Key, Keys};
+        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
+        let mut slot_activation_platform_field =
+            crate::struct_reader::Single::new("activationPlatformField");
+        let mut slot_is_default = crate::struct_reader::Single::new("isDefault");
+        let mut slot_master_label = crate::struct_reader::Single::new("masterLabel");
+        let mut slot_value = crate::struct_reader::Single::new("value");
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
+                Key::Declared("activationPlatformField") => {
+                    slot_activation_platform_field.read(&mut map)?
+                }
+                Key::Declared("isDefault") => slot_is_default.read(&mut map)?,
+                Key::Declared("masterLabel") => slot_master_label.read(&mut map)?,
+                Key::Declared("value") => slot_value.read(&mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.or_default(),
+            activation_platform_field: slot_activation_platform_field.or_default(),
+            is_default: slot_is_default.or_default(),
+            master_label: slot_master_label.or_default(),
+            value: slot_value.or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl ActvPlatformFieldValue {
@@ -2349,7 +2727,7 @@ impl crate::component::MetadataType for ActvPlatformFieldValue {
 /// The Metadata API type `ActvPlatformOAuthConnector`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-actvplatformoauthconnector.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ActvPlatformOAuthConnector {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -2360,6 +2738,38 @@ pub struct ActvPlatformOAuthConnector {
     pub oauth_provider: OAuthProviderType,
     #[serde(rename = "oauthUrl", default)]
     pub oauth_url: String,
+}
+impl<'de> serde::Deserialize<'de> for ActvPlatformOAuthConnector {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for ActvPlatformOAuthConnector {
+    const NAME: &'static str = "ActvPlatformOAuthConnector";
+    const FIELDS: &'static [&'static str] =
+        &["fullName", "masterLabel", "oauthProvider", "oauthUrl"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{ignore, Key, Keys};
+        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
+        let mut slot_master_label = crate::struct_reader::Single::new("masterLabel");
+        let mut slot_oauth_provider = crate::struct_reader::Single::new("oauthProvider");
+        let mut slot_oauth_url = crate::struct_reader::Single::new("oauthUrl");
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
+                Key::Declared("masterLabel") => slot_master_label.read(&mut map)?,
+                Key::Declared("oauthProvider") => slot_oauth_provider.read(&mut map)?,
+                Key::Declared("oauthUrl") => slot_oauth_url.read(&mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.or_default(),
+            master_label: slot_master_label.or_default(),
+            oauth_provider: slot_oauth_provider.required(&map)?,
+            oauth_url: slot_oauth_url.or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl ActvPlatformOAuthConnector {
@@ -2476,7 +2886,7 @@ impl crate::component::MetadataType for ActvPlatformOAuthConnector {
 /// The Metadata API type `EnablementCompetencyDef`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-enablementcompetencydef.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct EnablementCompetencyDef {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -2507,6 +2917,67 @@ pub struct EnablementCompetencyDef {
         skip_serializing_if = "Option::is_none"
     )]
     pub source_competency_template: Option<String>,
+}
+impl<'de> serde::Deserialize<'de> for EnablementCompetencyDef {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for EnablementCompetencyDef {
+    const NAME: &'static str = "EnablementCompetencyDef";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "description",
+        "evaluationConditions",
+        "evaluationInstructions",
+        "evaluationScope",
+        "isActive",
+        "label",
+        "sourceCompetencyTemplate",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{ignore, Key, Keys};
+        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
+        let mut slot_description = crate::struct_reader::Single::new("description");
+        let mut slot_evaluation_conditions =
+            crate::struct_reader::Single::new("evaluationConditions");
+        let mut slot_evaluation_instructions =
+            crate::struct_reader::Single::new("evaluationInstructions");
+        let mut slot_evaluation_scope = crate::struct_reader::Single::new("evaluationScope");
+        let mut slot_is_active = crate::struct_reader::Single::new("isActive");
+        let mut slot_label = crate::struct_reader::Single::new("label");
+        let mut slot_source_competency_template =
+            crate::struct_reader::Single::new("sourceCompetencyTemplate");
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
+                Key::Declared("description") => slot_description.read(&mut map)?,
+                Key::Declared("evaluationConditions") => {
+                    slot_evaluation_conditions.read(&mut map)?
+                }
+                Key::Declared("evaluationInstructions") => {
+                    slot_evaluation_instructions.read(&mut map)?
+                }
+                Key::Declared("evaluationScope") => slot_evaluation_scope.read(&mut map)?,
+                Key::Declared("isActive") => slot_is_active.read(&mut map)?,
+                Key::Declared("label") => slot_label.read(&mut map)?,
+                Key::Declared("sourceCompetencyTemplate") => {
+                    slot_source_competency_template.read(&mut map)?
+                }
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.or_default(),
+            description: slot_description.or_default(),
+            evaluation_conditions: slot_evaluation_conditions.or_default(),
+            evaluation_instructions: slot_evaluation_instructions.or_default(),
+            evaluation_scope: slot_evaluation_scope.required(&map)?,
+            is_active: slot_is_active.or_default(),
+            label: slot_label.or_default(),
+            source_competency_template: slot_source_competency_template.or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl EnablementCompetencyDef {

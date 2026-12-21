@@ -907,24 +907,62 @@ impl Generated {
         default
     }
 
-    /// The path named by the `deserialize_with` of field `field` (its Rust name) of struct
-    /// `owner`, if it has one.
-    pub fn deserialize_with(&self, owner: &str, field: &str) -> Option<String> {
-        let found = self.field(owner, field);
-        let mut with = None;
-        for attr in found.attrs.iter().filter(|a| a.path().is_ident("serde")) {
-            attr.parse_nested_meta(|meta| {
-                if meta.path.is_ident("deserialize_with") {
-                    let value: syn::LitStr = meta.value()?.parse()?;
-                    with = Some(value.value());
-                } else if meta.input.peek(syn::Token![=]) {
-                    let _: Expr = meta.value()?.parse()?;
+    /// The path of the type that the `impl FromMap` of struct `owner` reads field `field` (its
+    /// Rust name) through, in `slot.read_as::<Reader, _>(..)`, if it reads it through one.
+    pub fn reader(&self, owner: &str, field: &str) -> Option<String> {
+        /// The turbofish type of each `read_as` call, with the slot it is called on.
+        #[derive(Default)]
+        struct Readers(Vec<(String, String)>);
+
+        impl<'ast> Visit<'ast> for Readers {
+            fn visit_expr_method_call(&mut self, call: &'ast syn::ExprMethodCall) {
+                if call.method == "read_as" {
+                    let slot = match &*call.receiver {
+                        Expr::Path(path) => path.path.get_ident().map(ToString::to_string),
+                        _ => None,
+                    };
+                    let reader = call.turbofish.as_ref().and_then(|arguments| {
+                        arguments.args.iter().find_map(|argument| match argument {
+                            GenericArgument::Type(Type::Path(path)) => Some(
+                                path.path
+                                    .segments
+                                    .iter()
+                                    .map(|segment| segment.ident.to_string())
+                                    .collect::<Vec<_>>()
+                                    .join("::"),
+                            ),
+                            _ => None,
+                        })
+                    });
+                    if let (Some(slot), Some(reader)) = (slot, reader) {
+                        self.0.push((slot, reader));
+                    }
                 }
-                Ok(())
-            })
-            .unwrap_or_else(|e| panic!("a serde attribute: {e}"));
+                syn::visit::visit_expr_method_call(self, call);
+            }
         }
-        with
+
+        let (module, _) = self.struct_named(owner);
+        let mut readers = Readers::default();
+        for item in &self.modules[module].items {
+            if let Item::Impl(implementation) = item {
+                let reads_map = implementation
+                    .trait_
+                    .as_ref()
+                    .and_then(|(path, _)| path.segments.last())
+                    .is_some_and(|segment| segment.ident == "FromMap");
+                let for_owner = matches!(&*implementation.self_ty,
+                    Type::Path(path) if path.path.is_ident(owner));
+                if reads_map && for_owner {
+                    readers.visit_item_impl(implementation);
+                }
+            }
+        }
+        let slot = format!("slot_{field}");
+        readers
+            .0
+            .into_iter()
+            .find_map(|(name, reader)| (name == slot).then_some(reader))
     }
 
     /// Every field of every generated struct, as (module, struct, field, shape).

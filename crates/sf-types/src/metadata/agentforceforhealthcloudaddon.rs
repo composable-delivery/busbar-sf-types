@@ -146,7 +146,7 @@ impl crate::descriptor::Described for DocExtractReqStepType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &DOC_EXTRACT_REQ_STEP_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct DocumentExtractionDef {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -174,26 +174,93 @@ pub struct DocumentExtractionDef {
     #[serde(
         rename = "isReviewRequired",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_review_required: Option<bool>,
     #[serde(rename = "label", default)]
     pub label: String,
-    #[serde(
-        rename = "status",
-        default,
-        deserialize_with = "crate::empty_element::none_if_empty",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "status", default, skip_serializing_if = "Option::is_none")]
     pub status: Option<DocumentExtractionDefStatus>,
-    #[serde(
-        rename = "type",
-        default,
-        deserialize_with = "crate::empty_element::none_if_empty",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "type", default, skip_serializing_if = "Option::is_none")]
     pub r#type: Option<DocumentExtractionDefType>,
+}
+impl<'de> serde::Deserialize<'de> for DocumentExtractionDef {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for DocumentExtractionDef {
+    const NAME: &'static str = "DocumentExtractionDef";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "batchProcessingStartTime",
+        "batchUser",
+        "description",
+        "documentExtractionDefVer",
+        "documentExtrctDefProcFldr",
+        "isActive",
+        "isReviewRequired",
+        "label",
+        "status",
+        "type",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{ignore, Key, Keys};
+        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
+        let mut slot_batch_processing_start_time =
+            crate::struct_reader::Single::new("batchProcessingStartTime");
+        let mut slot_batch_user = crate::struct_reader::Single::new("batchUser");
+        let mut slot_description = crate::struct_reader::Single::new("description");
+        let mut slot_document_extraction_def_ver = crate::struct_reader::List::new();
+        let mut slot_document_extrct_def_proc_fldr = crate::struct_reader::List::new();
+        let mut slot_is_active = crate::struct_reader::Single::new("isActive");
+        let mut slot_is_review_required = crate::struct_reader::Single::new("isReviewRequired");
+        let mut slot_label = crate::struct_reader::Single::new("label");
+        let mut slot_status = crate::struct_reader::Single::new("status");
+        let mut slot_type = crate::struct_reader::Single::new("type");
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
+                Key::Declared("batchProcessingStartTime") => {
+                    slot_batch_processing_start_time.read(&mut map)?
+                }
+                Key::Declared("batchUser") => slot_batch_user.read(&mut map)?,
+                Key::Declared("description") => slot_description.read(&mut map)?,
+                Key::Declared("documentExtractionDefVer") => {
+                    slot_document_extraction_def_ver.read(&mut map)?
+                }
+                Key::Declared("documentExtrctDefProcFldr") => {
+                    slot_document_extrct_def_proc_fldr.read(&mut map)?
+                }
+                Key::Declared("isActive") => slot_is_active.read(&mut map)?,
+                Key::Declared("isReviewRequired") => {
+                    slot_is_review_required
+                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
+                }
+                Key::Declared("label") => slot_label.read(&mut map)?,
+                Key::Declared("status") => {
+                    slot_status.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
+                }
+                Key::Declared("type") => {
+                    slot_type.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
+                }
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.or_default(),
+            batch_processing_start_time: slot_batch_processing_start_time.or_default(),
+            batch_user: slot_batch_user.or_default(),
+            description: slot_description.or_default(),
+            document_extraction_def_ver: slot_document_extraction_def_ver.finish(),
+            document_extrct_def_proc_fldr: slot_document_extrct_def_proc_fldr.finish(),
+            is_active: slot_is_active.or_default(),
+            is_review_required: slot_is_review_required.or_default(),
+            label: slot_label.or_default(),
+            status: slot_status.or_default(),
+            r#type: slot_type.or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl DocumentExtractionDef {
@@ -503,7 +570,7 @@ impl crate::descriptor::Described for DocumentExtractionDefStatus {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &DOCUMENT_EXTRACTION_DEF_STATUS_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct DocumentExtractionDefStep {
     #[serde(rename = "executionProcessReference", default)]
@@ -511,12 +578,45 @@ pub struct DocumentExtractionDefStep {
     #[serde(
         rename = "stepNumber",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub step_number: Option<i32>,
     #[serde(rename = "stepType")]
     pub step_type: DocExtractReqStepType,
+}
+impl<'de> serde::Deserialize<'de> for DocumentExtractionDefStep {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for DocumentExtractionDefStep {
+    const NAME: &'static str = "DocumentExtractionDefStep";
+    const FIELDS: &'static [&'static str] =
+        &["executionProcessReference", "stepNumber", "stepType"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{ignore, Key, Keys};
+        let mut slot_execution_process_reference =
+            crate::struct_reader::Single::new("executionProcessReference");
+        let mut slot_step_number = crate::struct_reader::Single::new("stepNumber");
+        let mut slot_step_type = crate::struct_reader::Single::new("stepType");
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Key::Declared("executionProcessReference") => {
+                    slot_execution_process_reference.read(&mut map)?
+                }
+                Key::Declared("stepNumber") => {
+                    slot_step_number.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
+                }
+                Key::Declared("stepType") => slot_step_type.read(&mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            execution_process_reference: slot_execution_process_reference.or_default(),
+            step_number: slot_step_number.or_default(),
+            step_type: slot_step_type.required(&map)?,
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl DocumentExtractionDefStep {
@@ -667,7 +767,7 @@ impl crate::descriptor::Described for DocumentExtractionDefType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &DOCUMENT_EXTRACTION_DEF_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct DocumentExtractionDefVer {
     #[serde(rename = "confidenceThreshold", default)]
@@ -698,6 +798,64 @@ pub struct DocumentExtractionDefVer {
     pub llm_input_prompt: Option<String>,
     #[serde(rename = "versionNumber", default)]
     pub version_number: i32,
+}
+impl<'de> serde::Deserialize<'de> for DocumentExtractionDefVer {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for DocumentExtractionDefVer {
+    const NAME: &'static str = "DocumentExtractionDefVer";
+    const FIELDS: &'static [&'static str] = &[
+        "confidenceThreshold",
+        "contextMappingConfig",
+        "description",
+        "documentExtractionDefStep",
+        "isActive",
+        "largeLanguageModel",
+        "llmInputPrompt",
+        "versionNumber",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{ignore, Key, Keys};
+        let mut slot_confidence_threshold =
+            crate::struct_reader::Single::new("confidenceThreshold");
+        let mut slot_context_mapping_config =
+            crate::struct_reader::Single::new("contextMappingConfig");
+        let mut slot_description = crate::struct_reader::Single::new("description");
+        let mut slot_document_extraction_def_step = crate::struct_reader::List::new();
+        let mut slot_is_active = crate::struct_reader::Single::new("isActive");
+        let mut slot_large_language_model = crate::struct_reader::Single::new("largeLanguageModel");
+        let mut slot_llm_input_prompt = crate::struct_reader::Single::new("llmInputPrompt");
+        let mut slot_version_number = crate::struct_reader::Single::new("versionNumber");
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Key::Declared("confidenceThreshold") => slot_confidence_threshold.read(&mut map)?,
+                Key::Declared("contextMappingConfig") => {
+                    slot_context_mapping_config.read(&mut map)?
+                }
+                Key::Declared("description") => slot_description.read(&mut map)?,
+                Key::Declared("documentExtractionDefStep") => {
+                    slot_document_extraction_def_step.read(&mut map)?
+                }
+                Key::Declared("isActive") => slot_is_active.read(&mut map)?,
+                Key::Declared("largeLanguageModel") => slot_large_language_model.read(&mut map)?,
+                Key::Declared("llmInputPrompt") => slot_llm_input_prompt.read(&mut map)?,
+                Key::Declared("versionNumber") => slot_version_number.read(&mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            confidence_threshold: slot_confidence_threshold.or_default(),
+            context_mapping_config: slot_context_mapping_config.or_default(),
+            description: slot_description.or_default(),
+            document_extraction_def_step: slot_document_extraction_def_step.finish(),
+            is_active: slot_is_active.or_default(),
+            large_language_model: slot_large_language_model.or_default(),
+            llm_input_prompt: slot_llm_input_prompt.or_default(),
+            version_number: slot_version_number.or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl DocumentExtractionDefVer {
@@ -878,7 +1036,7 @@ impl crate::descriptor::Described for DocumentExtractionDefVer {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &DOCUMENT_EXTRACTION_DEF_VER_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct DocumentExtrctDefProcFldr {
     #[serde(
@@ -897,6 +1055,45 @@ pub struct DocumentExtrctDefProcFldr {
         skip_serializing_if = "Option::is_none"
     )]
     pub last_processed_time: Option<crate::temporal_value::TemporalValue>,
+}
+impl<'de> serde::Deserialize<'de> for DocumentExtrctDefProcFldr {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for DocumentExtrctDefProcFldr {
+    const NAME: &'static str = "DocumentExtrctDefProcFldr";
+    const FIELDS: &'static [&'static str] = &[
+        "contentHubRepository",
+        "folderPath",
+        "folderType",
+        "lastProcessedTime",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{ignore, Key, Keys};
+        let mut slot_content_hub_repository =
+            crate::struct_reader::Single::new("contentHubRepository");
+        let mut slot_folder_path = crate::struct_reader::Single::new("folderPath");
+        let mut slot_folder_type = crate::struct_reader::Single::new("folderType");
+        let mut slot_last_processed_time = crate::struct_reader::Single::new("lastProcessedTime");
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Key::Declared("contentHubRepository") => {
+                    slot_content_hub_repository.read(&mut map)?
+                }
+                Key::Declared("folderPath") => slot_folder_path.read(&mut map)?,
+                Key::Declared("folderType") => slot_folder_type.read(&mut map)?,
+                Key::Declared("lastProcessedTime") => slot_last_processed_time.read(&mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            content_hub_repository: slot_content_hub_repository.or_default(),
+            folder_path: slot_folder_path.or_default(),
+            folder_type: slot_folder_type.required(&map)?,
+            last_processed_time: slot_last_processed_time.or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl DocumentExtrctDefProcFldr {
@@ -1007,7 +1204,7 @@ impl crate::descriptor::Described for DocumentExtrctDefProcFldr {
 /// The Metadata API type `EinsteinAISettings`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-einsteinaisettings.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct EinsteinAISettings {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -1015,38 +1212,99 @@ pub struct EinsteinAISettings {
     #[serde(
         rename = "enableAIFeedbackWithDC",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_ai_feedback_with_dc: Option<bool>,
     #[serde(
         rename = "enableAITrustInputToxicityDetection",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_ai_trust_input_toxicity_detection: Option<bool>,
     #[serde(
         rename = "enableAITrustPromptInjectionDetection",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_ai_trust_prompt_injection_detection: Option<bool>,
     #[serde(
         rename = "enableAgentHealthMonitoringGA",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_agent_health_monitoring_ga: Option<bool>,
     #[serde(
         rename = "enableTrustPIIMasking",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_trust_pii_masking: Option<bool>,
+}
+impl<'de> serde::Deserialize<'de> for EinsteinAISettings {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for EinsteinAISettings {
+    const NAME: &'static str = "EinsteinAISettings";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "enableAIFeedbackWithDC",
+        "enableAITrustInputToxicityDetection",
+        "enableAITrustPromptInjectionDetection",
+        "enableAgentHealthMonitoringGA",
+        "enableTrustPIIMasking",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{ignore, Key, Keys};
+        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
+        let mut slot_enable_ai_feedback_with_dc =
+            crate::struct_reader::Single::new("enableAIFeedbackWithDC");
+        let mut slot_enable_ai_trust_input_toxicity_detection =
+            crate::struct_reader::Single::new("enableAITrustInputToxicityDetection");
+        let mut slot_enable_ai_trust_prompt_injection_detection =
+            crate::struct_reader::Single::new("enableAITrustPromptInjectionDetection");
+        let mut slot_enable_agent_health_monitoring_ga =
+            crate::struct_reader::Single::new("enableAgentHealthMonitoringGA");
+        let mut slot_enable_trust_pii_masking =
+            crate::struct_reader::Single::new("enableTrustPIIMasking");
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
+                Key::Declared("enableAIFeedbackWithDC") => {
+                    slot_enable_ai_feedback_with_dc
+                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
+                }
+                Key::Declared("enableAITrustInputToxicityDetection") => {
+                    slot_enable_ai_trust_input_toxicity_detection
+                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
+                }
+                Key::Declared("enableAITrustPromptInjectionDetection") => {
+                    slot_enable_ai_trust_prompt_injection_detection
+                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
+                }
+                Key::Declared("enableAgentHealthMonitoringGA") => {
+                    slot_enable_agent_health_monitoring_ga
+                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
+                }
+                Key::Declared("enableTrustPIIMasking") => {
+                    slot_enable_trust_pii_masking
+                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
+                }
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.or_default(),
+            enable_ai_feedback_with_dc: slot_enable_ai_feedback_with_dc.or_default(),
+            enable_ai_trust_input_toxicity_detection: slot_enable_ai_trust_input_toxicity_detection
+                .or_default(),
+            enable_ai_trust_prompt_injection_detection:
+                slot_enable_ai_trust_prompt_injection_detection.or_default(),
+            enable_agent_health_monitoring_ga: slot_enable_agent_health_monitoring_ga.or_default(),
+            enable_trust_pii_masking: slot_enable_trust_pii_masking.or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl EinsteinAISettings {
@@ -1203,7 +1461,7 @@ impl crate::traits::SettingsType for EinsteinAISettings {
 /// The Metadata API type `EinsteinGptSettings`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-einsteingptsettings.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct EinsteinGptSettings {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -1211,108 +1469,239 @@ pub struct EinsteinGptSettings {
     #[serde(
         rename = "disableAIProvAWSBedrock",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub disable_ai_prov_aws_bedrock: Option<bool>,
     #[serde(
         rename = "disableAIProvAzureOpenAI",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub disable_ai_prov_azure_open_ai: Option<bool>,
     #[serde(
         rename = "disableAIProvOpenAI",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub disable_ai_prov_open_ai: Option<bool>,
     #[serde(
         rename = "disableAIProvVertexGemini",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub disable_ai_prov_vertex_gemini: Option<bool>,
     #[serde(
         rename = "disableAIProviderRegionFallback",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub disable_ai_provider_region_fallback: Option<bool>,
     #[serde(
         rename = "enableAIModelBeta",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_ai_model_beta: Option<bool>,
     #[serde(
         rename = "enableDeployOnlyActivePromptTemplateVersion",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_deploy_only_active_prompt_template_version: Option<bool>,
     #[serde(
         rename = "enableEinsteinGPTDeployPromptTemplatesAsActive",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_einstein_gpt_deploy_prompt_templates_as_active: Option<bool>,
     #[serde(
         rename = "enableEinsteinGptAllowUnsafePTInputChanges",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_einstein_gpt_allow_unsafe_pt_input_changes: Option<bool>,
     #[serde(
         rename = "enableEinsteinGptGlobalLangSupport",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_einstein_gpt_global_lang_support: Option<bool>,
     #[serde(
         rename = "enableEinsteinGptPlatform",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_einstein_gpt_platform: Option<bool>,
     #[serde(
         rename = "enableEnhancedPromptSecurity",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_enhanced_prompt_security: Option<bool>,
     #[serde(
         rename = "enablePBJinjaSyntaxBeta",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_pb_jinja_syntax_beta: Option<bool>,
     #[serde(
         rename = "enableAiSkillRoleHierarchy",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_ai_skill_role_hierarchy: Option<bool>,
     #[serde(
         rename = "enablePBPreviewStartsWith",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_pb_preview_starts_with: Option<bool>,
+}
+impl<'de> serde::Deserialize<'de> for EinsteinGptSettings {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for EinsteinGptSettings {
+    const NAME: &'static str = "EinsteinGptSettings";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "disableAIProvAWSBedrock",
+        "disableAIProvAzureOpenAI",
+        "disableAIProvOpenAI",
+        "disableAIProvVertexGemini",
+        "disableAIProviderRegionFallback",
+        "enableAIModelBeta",
+        "enableDeployOnlyActivePromptTemplateVersion",
+        "enableEinsteinGPTDeployPromptTemplatesAsActive",
+        "enableEinsteinGptAllowUnsafePTInputChanges",
+        "enableEinsteinGptGlobalLangSupport",
+        "enableEinsteinGptPlatform",
+        "enableEnhancedPromptSecurity",
+        "enablePBJinjaSyntaxBeta",
+        "enableAiSkillRoleHierarchy",
+        "enablePBPreviewStartsWith",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{ignore, Key, Keys};
+        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
+        let mut slot_disable_ai_prov_aws_bedrock =
+            crate::struct_reader::Single::new("disableAIProvAWSBedrock");
+        let mut slot_disable_ai_prov_azure_open_ai =
+            crate::struct_reader::Single::new("disableAIProvAzureOpenAI");
+        let mut slot_disable_ai_prov_open_ai =
+            crate::struct_reader::Single::new("disableAIProvOpenAI");
+        let mut slot_disable_ai_prov_vertex_gemini =
+            crate::struct_reader::Single::new("disableAIProvVertexGemini");
+        let mut slot_disable_ai_provider_region_fallback =
+            crate::struct_reader::Single::new("disableAIProviderRegionFallback");
+        let mut slot_enable_ai_model_beta = crate::struct_reader::Single::new("enableAIModelBeta");
+        let mut slot_enable_deploy_only_active_prompt_template_version =
+            crate::struct_reader::Single::new("enableDeployOnlyActivePromptTemplateVersion");
+        let mut slot_enable_einstein_gpt_deploy_prompt_templates_as_active =
+            crate::struct_reader::Single::new("enableEinsteinGPTDeployPromptTemplatesAsActive");
+        let mut slot_enable_einstein_gpt_allow_unsafe_pt_input_changes =
+            crate::struct_reader::Single::new("enableEinsteinGptAllowUnsafePTInputChanges");
+        let mut slot_enable_einstein_gpt_global_lang_support =
+            crate::struct_reader::Single::new("enableEinsteinGptGlobalLangSupport");
+        let mut slot_enable_einstein_gpt_platform =
+            crate::struct_reader::Single::new("enableEinsteinGptPlatform");
+        let mut slot_enable_enhanced_prompt_security =
+            crate::struct_reader::Single::new("enableEnhancedPromptSecurity");
+        let mut slot_enable_pb_jinja_syntax_beta =
+            crate::struct_reader::Single::new("enablePBJinjaSyntaxBeta");
+        let mut slot_enable_ai_skill_role_hierarchy =
+            crate::struct_reader::Single::new("enableAiSkillRoleHierarchy");
+        let mut slot_enable_pb_preview_starts_with =
+            crate::struct_reader::Single::new("enablePBPreviewStartsWith");
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
+                Key::Declared("disableAIProvAWSBedrock") => {
+                    slot_disable_ai_prov_aws_bedrock
+                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
+                }
+                Key::Declared("disableAIProvAzureOpenAI") => {
+                    slot_disable_ai_prov_azure_open_ai
+                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
+                }
+                Key::Declared("disableAIProvOpenAI") => {
+                    slot_disable_ai_prov_open_ai
+                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
+                }
+                Key::Declared("disableAIProvVertexGemini") => {
+                    slot_disable_ai_prov_vertex_gemini
+                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
+                }
+                Key::Declared("disableAIProviderRegionFallback") => {
+                    slot_disable_ai_provider_region_fallback
+                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
+                }
+                Key::Declared("enableAIModelBeta") => {
+                    slot_enable_ai_model_beta
+                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
+                }
+                Key::Declared("enableDeployOnlyActivePromptTemplateVersion") => {
+                    slot_enable_deploy_only_active_prompt_template_version
+                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
+                }
+                Key::Declared("enableEinsteinGPTDeployPromptTemplatesAsActive") => {
+                    slot_enable_einstein_gpt_deploy_prompt_templates_as_active
+                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
+                }
+                Key::Declared("enableEinsteinGptAllowUnsafePTInputChanges") => {
+                    slot_enable_einstein_gpt_allow_unsafe_pt_input_changes
+                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
+                }
+                Key::Declared("enableEinsteinGptGlobalLangSupport") => {
+                    slot_enable_einstein_gpt_global_lang_support
+                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
+                }
+                Key::Declared("enableEinsteinGptPlatform") => {
+                    slot_enable_einstein_gpt_platform
+                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
+                }
+                Key::Declared("enableEnhancedPromptSecurity") => {
+                    slot_enable_enhanced_prompt_security
+                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
+                }
+                Key::Declared("enablePBJinjaSyntaxBeta") => {
+                    slot_enable_pb_jinja_syntax_beta
+                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
+                }
+                Key::Declared("enableAiSkillRoleHierarchy") => slot_enable_ai_skill_role_hierarchy
+                    .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?,
+                Key::Declared("enablePBPreviewStartsWith") => {
+                    slot_enable_pb_preview_starts_with
+                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
+                }
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.or_default(),
+            disable_ai_prov_aws_bedrock: slot_disable_ai_prov_aws_bedrock.or_default(),
+            disable_ai_prov_azure_open_ai: slot_disable_ai_prov_azure_open_ai.or_default(),
+            disable_ai_prov_open_ai: slot_disable_ai_prov_open_ai.or_default(),
+            disable_ai_prov_vertex_gemini: slot_disable_ai_prov_vertex_gemini.or_default(),
+            disable_ai_provider_region_fallback: slot_disable_ai_provider_region_fallback
+                .or_default(),
+            enable_ai_model_beta: slot_enable_ai_model_beta.or_default(),
+            enable_deploy_only_active_prompt_template_version:
+                slot_enable_deploy_only_active_prompt_template_version.or_default(),
+            enable_einstein_gpt_deploy_prompt_templates_as_active:
+                slot_enable_einstein_gpt_deploy_prompt_templates_as_active.or_default(),
+            enable_einstein_gpt_allow_unsafe_pt_input_changes:
+                slot_enable_einstein_gpt_allow_unsafe_pt_input_changes.or_default(),
+            enable_einstein_gpt_global_lang_support: slot_enable_einstein_gpt_global_lang_support
+                .or_default(),
+            enable_einstein_gpt_platform: slot_enable_einstein_gpt_platform.or_default(),
+            enable_enhanced_prompt_security: slot_enable_enhanced_prompt_security.or_default(),
+            enable_pb_jinja_syntax_beta: slot_enable_pb_jinja_syntax_beta.or_default(),
+            enable_ai_skill_role_hierarchy: slot_enable_ai_skill_role_hierarchy.or_default(),
+            enable_pb_preview_starts_with: slot_enable_pb_preview_starts_with.or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl EinsteinGptSettings {

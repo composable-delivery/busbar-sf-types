@@ -76,7 +76,7 @@ pub(crate) static MONITORED_EVENTS_DESCRIPTOR: crate::descriptor::TypeDescriptor
 impl crate::descriptor::Described for MonitoredEvents {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &MONITORED_EVENTS_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct TransactionSecurityAction {
     #[serde(rename = "block", default)]
@@ -89,13 +89,57 @@ pub struct TransactionSecurityAction {
     pub notifications: Vec<TransactionSecurityNotification>,
     #[serde(rename = "twoFactorAuthentication", default)]
     pub two_factor_authentication: bool,
-    #[serde(
-        rename = "useStepUp",
-        default,
-        deserialize_with = "crate::empty_element::none_if_empty",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "useStepUp", default, skip_serializing_if = "Option::is_none")]
     pub use_step_up: Option<bool>,
+}
+impl<'de> serde::Deserialize<'de> for TransactionSecurityAction {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for TransactionSecurityAction {
+    const NAME: &'static str = "TransactionSecurityAction";
+    const FIELDS: &'static [&'static str] = &[
+        "block",
+        "endSession",
+        "freezeUser",
+        "notifications",
+        "twoFactorAuthentication",
+        "useStepUp",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{ignore, Key, Keys};
+        let mut slot_block = crate::struct_reader::Single::new("block");
+        let mut slot_end_session = crate::struct_reader::Single::new("endSession");
+        let mut slot_freeze_user = crate::struct_reader::Single::new("freezeUser");
+        let mut slot_notifications = crate::struct_reader::List::new();
+        let mut slot_two_factor_authentication =
+            crate::struct_reader::Single::new("twoFactorAuthentication");
+        let mut slot_use_step_up = crate::struct_reader::Single::new("useStepUp");
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Key::Declared("block") => slot_block.read(&mut map)?,
+                Key::Declared("endSession") => slot_end_session.read(&mut map)?,
+                Key::Declared("freezeUser") => slot_freeze_user.read(&mut map)?,
+                Key::Declared("notifications") => slot_notifications.read(&mut map)?,
+                Key::Declared("twoFactorAuthentication") => {
+                    slot_two_factor_authentication.read(&mut map)?
+                }
+                Key::Declared("useStepUp") => {
+                    slot_use_step_up.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
+                }
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            block: slot_block.or_default(),
+            end_session: slot_end_session.or_default(),
+            freeze_user: slot_freeze_user.or_default(),
+            notifications: slot_notifications.finish(),
+            two_factor_authentication: slot_two_factor_authentication.or_default(),
+            use_step_up: slot_use_step_up.or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl TransactionSecurityAction {
@@ -351,7 +395,7 @@ impl crate::descriptor::Described for TransactionSecurityEventName {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &TRANSACTION_SECURITY_EVENT_NAME_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct TransactionSecurityNotification {
     #[serde(rename = "inApp", default)]
@@ -360,6 +404,34 @@ pub struct TransactionSecurityNotification {
     pub send_email: bool,
     #[serde(rename = "user", default)]
     pub user: String,
+}
+impl<'de> serde::Deserialize<'de> for TransactionSecurityNotification {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for TransactionSecurityNotification {
+    const NAME: &'static str = "TransactionSecurityNotification";
+    const FIELDS: &'static [&'static str] = &["inApp", "sendEmail", "user"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{ignore, Key, Keys};
+        let mut slot_in_app = crate::struct_reader::Single::new("inApp");
+        let mut slot_send_email = crate::struct_reader::Single::new("sendEmail");
+        let mut slot_user = crate::struct_reader::Single::new("user");
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Key::Declared("inApp") => slot_in_app.read(&mut map)?,
+                Key::Declared("sendEmail") => slot_send_email.read(&mut map)?,
+                Key::Declared("user") => slot_user.read(&mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            in_app: slot_in_app.or_default(),
+            send_email: slot_send_email.or_default(),
+            user: slot_user.or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl TransactionSecurityNotification {
@@ -446,7 +518,7 @@ impl crate::descriptor::Described for TransactionSecurityNotification {
 /// The Metadata API type `TransactionSecurityPolicy`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-transactionsecuritypolicy.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct TransactionSecurityPolicy {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -481,19 +553,9 @@ pub struct TransactionSecurityPolicy {
         skip_serializing_if = "Option::is_none"
     )]
     pub developer_name: Option<String>,
-    #[serde(
-        rename = "eventName",
-        default,
-        deserialize_with = "crate::empty_element::none_if_empty",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "eventName", default, skip_serializing_if = "Option::is_none")]
     pub event_name: Option<TransactionSecurityEventName>,
-    #[serde(
-        rename = "eventType",
-        default,
-        deserialize_with = "crate::empty_element::none_if_empty",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "eventType", default, skip_serializing_if = "Option::is_none")]
     pub event_type: Option<MonitoredEvents>,
     #[serde(
         rename = "executionUser",
@@ -515,13 +577,94 @@ pub struct TransactionSecurityPolicy {
         skip_serializing_if = "Option::is_none"
     )]
     pub resource_name: Option<String>,
-    #[serde(
-        rename = "type",
-        default,
-        deserialize_with = "crate::empty_element::none_if_empty",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "type", default, skip_serializing_if = "Option::is_none")]
     pub r#type: Option<TxnSecurityPolicyType>,
+}
+impl<'de> serde::Deserialize<'de> for TransactionSecurityPolicy {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for TransactionSecurityPolicy {
+    const NAME: &'static str = "TransactionSecurityPolicy";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "action",
+        "active",
+        "apexClass",
+        "blockMessage",
+        "customEmailContent",
+        "description",
+        "developerName",
+        "eventName",
+        "eventType",
+        "executionUser",
+        "flow",
+        "masterLabel",
+        "resourceName",
+        "type",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{ignore, Key, Keys};
+        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
+        let mut slot_action = crate::struct_reader::Single::new("action");
+        let mut slot_active = crate::struct_reader::Single::new("active");
+        let mut slot_apex_class = crate::struct_reader::Single::new("apexClass");
+        let mut slot_block_message = crate::struct_reader::Single::new("blockMessage");
+        let mut slot_custom_email_content = crate::struct_reader::Single::new("customEmailContent");
+        let mut slot_description = crate::struct_reader::Single::new("description");
+        let mut slot_developer_name = crate::struct_reader::Single::new("developerName");
+        let mut slot_event_name = crate::struct_reader::Single::new("eventName");
+        let mut slot_event_type = crate::struct_reader::Single::new("eventType");
+        let mut slot_execution_user = crate::struct_reader::Single::new("executionUser");
+        let mut slot_flow = crate::struct_reader::Single::new("flow");
+        let mut slot_master_label = crate::struct_reader::Single::new("masterLabel");
+        let mut slot_resource_name = crate::struct_reader::Single::new("resourceName");
+        let mut slot_type = crate::struct_reader::Single::new("type");
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
+                Key::Declared("action") => slot_action.read(&mut map)?,
+                Key::Declared("active") => slot_active.read(&mut map)?,
+                Key::Declared("apexClass") => slot_apex_class.read(&mut map)?,
+                Key::Declared("blockMessage") => slot_block_message.read(&mut map)?,
+                Key::Declared("customEmailContent") => slot_custom_email_content.read(&mut map)?,
+                Key::Declared("description") => slot_description.read(&mut map)?,
+                Key::Declared("developerName") => slot_developer_name.read(&mut map)?,
+                Key::Declared("eventName") => {
+                    slot_event_name.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
+                }
+                Key::Declared("eventType") => {
+                    slot_event_type.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
+                }
+                Key::Declared("executionUser") => slot_execution_user.read(&mut map)?,
+                Key::Declared("flow") => slot_flow.read(&mut map)?,
+                Key::Declared("masterLabel") => slot_master_label.read(&mut map)?,
+                Key::Declared("resourceName") => slot_resource_name.read(&mut map)?,
+                Key::Declared("type") => {
+                    slot_type.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
+                }
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.or_default(),
+            action: slot_action.or_default(),
+            active: slot_active.or_default(),
+            apex_class: slot_apex_class.or_default(),
+            block_message: slot_block_message.or_default(),
+            custom_email_content: slot_custom_email_content.or_default(),
+            description: slot_description.or_default(),
+            developer_name: slot_developer_name.or_default(),
+            event_name: slot_event_name.or_default(),
+            event_type: slot_event_type.or_default(),
+            execution_user: slot_execution_user.or_default(),
+            flow: slot_flow.or_default(),
+            master_label: slot_master_label.or_default(),
+            resource_name: slot_resource_name.or_default(),
+            r#type: slot_type.or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl TransactionSecurityPolicy {

@@ -3,19 +3,14 @@
 /// The Metadata API type `HomePageComponent`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-homepagecomponent.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct HomePageComponent {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
     #[serde(rename = "body", default, skip_serializing_if = "Option::is_none")]
     pub body: Option<String>,
-    #[serde(
-        rename = "height",
-        default,
-        deserialize_with = "crate::empty_element::none_if_empty",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "height", default, skip_serializing_if = "Option::is_none")]
     pub height: Option<i32>,
     #[serde(rename = "links", default)]
     pub links: Vec<String>,
@@ -23,27 +18,81 @@ pub struct HomePageComponent {
     pub page: Option<String>,
     #[serde(rename = "pageComponentType")]
     pub page_component_type: PageComponentType,
-    #[serde(
-        rename = "showLabel",
-        default,
-        deserialize_with = "crate::empty_element::none_if_empty",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "showLabel", default, skip_serializing_if = "Option::is_none")]
     pub show_label: Option<bool>,
     #[serde(
         rename = "showScrollbars",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub show_scrollbars: Option<bool>,
-    #[serde(
-        rename = "width",
-        default,
-        deserialize_with = "crate::empty_element::none_if_empty",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "width", default, skip_serializing_if = "Option::is_none")]
     pub width: Option<PageComponentWidth>,
+}
+impl<'de> serde::Deserialize<'de> for HomePageComponent {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for HomePageComponent {
+    const NAME: &'static str = "HomePageComponent";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "body",
+        "height",
+        "links",
+        "page",
+        "pageComponentType",
+        "showLabel",
+        "showScrollbars",
+        "width",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{ignore, Key, Keys};
+        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
+        let mut slot_body = crate::struct_reader::Single::new("body");
+        let mut slot_height = crate::struct_reader::Single::new("height");
+        let mut slot_links = crate::struct_reader::List::new();
+        let mut slot_page = crate::struct_reader::Single::new("page");
+        let mut slot_page_component_type = crate::struct_reader::Single::new("pageComponentType");
+        let mut slot_show_label = crate::struct_reader::Single::new("showLabel");
+        let mut slot_show_scrollbars = crate::struct_reader::Single::new("showScrollbars");
+        let mut slot_width = crate::struct_reader::Single::new("width");
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
+                Key::Declared("body") => slot_body.read(&mut map)?,
+                Key::Declared("height") => {
+                    slot_height.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
+                }
+                Key::Declared("links") => slot_links.read(&mut map)?,
+                Key::Declared("page") => slot_page.read(&mut map)?,
+                Key::Declared("pageComponentType") => slot_page_component_type.read(&mut map)?,
+                Key::Declared("showLabel") => {
+                    slot_show_label.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
+                }
+                Key::Declared("showScrollbars") => {
+                    slot_show_scrollbars
+                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
+                }
+                Key::Declared("width") => {
+                    slot_width.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
+                }
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.or_default(),
+            body: slot_body.or_default(),
+            height: slot_height.or_default(),
+            links: slot_links.finish(),
+            page: slot_page.or_default(),
+            page_component_type: slot_page_component_type.required(&map)?,
+            show_label: slot_show_label.or_default(),
+            show_scrollbars: slot_show_scrollbars.or_default(),
+            width: slot_width.or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl HomePageComponent {
@@ -243,7 +292,7 @@ impl crate::component::MetadataType for HomePageComponent {
 /// The Metadata API type `HomePageLayout`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-homepagelayout.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct HomePageLayout {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -252,6 +301,34 @@ pub struct HomePageLayout {
     pub narrow_components: Vec<String>,
     #[serde(rename = "wideComponents", default)]
     pub wide_components: Vec<String>,
+}
+impl<'de> serde::Deserialize<'de> for HomePageLayout {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for HomePageLayout {
+    const NAME: &'static str = "HomePageLayout";
+    const FIELDS: &'static [&'static str] = &["fullName", "narrowComponents", "wideComponents"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{ignore, Key, Keys};
+        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
+        let mut slot_narrow_components = crate::struct_reader::List::new();
+        let mut slot_wide_components = crate::struct_reader::List::new();
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
+                Key::Declared("narrowComponents") => slot_narrow_components.read(&mut map)?,
+                Key::Declared("wideComponents") => slot_wide_components.read(&mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.or_default(),
+            narrow_components: slot_narrow_components.finish(),
+            wide_components: slot_wide_components.finish(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl HomePageLayout {

@@ -3,7 +3,7 @@
 /// The Metadata API type `WebStoreBundle`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-webstorebundle.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct WebStoreBundle {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -11,37 +11,28 @@ pub struct WebStoreBundle {
     #[serde(
         rename = "autoFacetingEnabled",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub auto_faceting_enabled: Option<bool>,
     #[serde(
         rename = "cartToOrderAutoCustomFieldMapping",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub cart_to_order_auto_custom_field_mapping: Option<bool>,
     #[serde(
         rename = "commerceEinsteinActivitiesTracked",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub commerce_einstein_activities_tracked: Option<bool>,
     #[serde(
         rename = "commerceEinsteinDeployed",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub commerce_einstein_deployed: Option<bool>,
-    #[serde(
-        rename = "country",
-        default,
-        deserialize_with = "crate::empty_element::none_if_empty",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "country", default, skip_serializing_if = "Option::is_none")]
     pub country: Option<crate::common::CountryIsoCode>,
     #[serde(
         rename = "defaultCurrency",
@@ -66,14 +57,12 @@ pub struct WebStoreBundle {
     #[serde(
         rename = "guestBrowsingEnabled",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub guest_browsing_enabled: Option<bool>,
     #[serde(
         rename = "guestCartTimeToLive",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub guest_cart_time_to_live: Option<i32>,
@@ -82,7 +71,6 @@ pub struct WebStoreBundle {
     #[serde(
         rename = "orderLifeCycleType",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub order_life_cycle_type: Option<crate::common::OrderLifeCycleType>,
@@ -91,21 +79,18 @@ pub struct WebStoreBundle {
     #[serde(
         rename = "productGrouping",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub product_grouping: Option<crate::common::ProductGrouping>,
     #[serde(
         rename = "skipAdditionalEntitlementCheckForSearch",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub skip_additional_entitlement_check_for_search: Option<bool>,
     #[serde(
         rename = "skuDetectionEnabled",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub sku_detection_enabled: Option<bool>,
@@ -131,6 +116,169 @@ pub struct WebStoreBundle {
     pub supported_ship_to_countries: Option<String>,
     #[serde(rename = "type")]
     pub r#type: crate::common::WebStoreType,
+}
+impl<'de> serde::Deserialize<'de> for WebStoreBundle {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for WebStoreBundle {
+    const NAME: &'static str = "WebStoreBundle";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "autoFacetingEnabled",
+        "cartToOrderAutoCustomFieldMapping",
+        "commerceEinsteinActivitiesTracked",
+        "commerceEinsteinDeployed",
+        "country",
+        "defaultCurrency",
+        "defaultLanguage",
+        "defaultTaxLocaleType",
+        "description",
+        "guestBrowsingEnabled",
+        "guestCartTimeToLive",
+        "label",
+        "orderLifeCycleType",
+        "pricingStrategy",
+        "productGrouping",
+        "skipAdditionalEntitlementCheckForSearch",
+        "skuDetectionEnabled",
+        "storeName",
+        "supportedCurrencies",
+        "supportedLanguages",
+        "supportedShipToCountries",
+        "type",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{ignore, Key, Keys};
+        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
+        let mut slot_auto_faceting_enabled =
+            crate::struct_reader::Single::new("autoFacetingEnabled");
+        let mut slot_cart_to_order_auto_custom_field_mapping =
+            crate::struct_reader::Single::new("cartToOrderAutoCustomFieldMapping");
+        let mut slot_commerce_einstein_activities_tracked =
+            crate::struct_reader::Single::new("commerceEinsteinActivitiesTracked");
+        let mut slot_commerce_einstein_deployed =
+            crate::struct_reader::Single::new("commerceEinsteinDeployed");
+        let mut slot_country = crate::struct_reader::Single::new("country");
+        let mut slot_default_currency = crate::struct_reader::Single::new("defaultCurrency");
+        let mut slot_default_language = crate::struct_reader::Single::new("defaultLanguage");
+        let mut slot_default_tax_locale_type =
+            crate::struct_reader::Single::new("defaultTaxLocaleType");
+        let mut slot_description = crate::struct_reader::Single::new("description");
+        let mut slot_guest_browsing_enabled =
+            crate::struct_reader::Single::new("guestBrowsingEnabled");
+        let mut slot_guest_cart_time_to_live =
+            crate::struct_reader::Single::new("guestCartTimeToLive");
+        let mut slot_label = crate::struct_reader::Single::new("label");
+        let mut slot_order_life_cycle_type =
+            crate::struct_reader::Single::new("orderLifeCycleType");
+        let mut slot_pricing_strategy = crate::struct_reader::Single::new("pricingStrategy");
+        let mut slot_product_grouping = crate::struct_reader::Single::new("productGrouping");
+        let mut slot_skip_additional_entitlement_check_for_search =
+            crate::struct_reader::Single::new("skipAdditionalEntitlementCheckForSearch");
+        let mut slot_sku_detection_enabled =
+            crate::struct_reader::Single::new("skuDetectionEnabled");
+        let mut slot_store_name = crate::struct_reader::Single::new("storeName");
+        let mut slot_supported_currencies =
+            crate::struct_reader::Single::new("supportedCurrencies");
+        let mut slot_supported_languages = crate::struct_reader::Single::new("supportedLanguages");
+        let mut slot_supported_ship_to_countries =
+            crate::struct_reader::Single::new("supportedShipToCountries");
+        let mut slot_type = crate::struct_reader::Single::new("type");
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
+                Key::Declared("autoFacetingEnabled") => {
+                    slot_auto_faceting_enabled
+                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
+                }
+                Key::Declared("cartToOrderAutoCustomFieldMapping") => {
+                    slot_cart_to_order_auto_custom_field_mapping
+                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
+                }
+                Key::Declared("commerceEinsteinActivitiesTracked") => {
+                    slot_commerce_einstein_activities_tracked
+                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
+                }
+                Key::Declared("commerceEinsteinDeployed") => {
+                    slot_commerce_einstein_deployed
+                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
+                }
+                Key::Declared("country") => {
+                    slot_country.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
+                }
+                Key::Declared("defaultCurrency") => slot_default_currency.read(&mut map)?,
+                Key::Declared("defaultLanguage") => slot_default_language.read(&mut map)?,
+                Key::Declared("defaultTaxLocaleType") => {
+                    slot_default_tax_locale_type.read(&mut map)?
+                }
+                Key::Declared("description") => slot_description.read(&mut map)?,
+                Key::Declared("guestBrowsingEnabled") => {
+                    slot_guest_browsing_enabled
+                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
+                }
+                Key::Declared("guestCartTimeToLive") => {
+                    slot_guest_cart_time_to_live
+                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
+                }
+                Key::Declared("label") => slot_label.read(&mut map)?,
+                Key::Declared("orderLifeCycleType") => {
+                    slot_order_life_cycle_type
+                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
+                }
+                Key::Declared("pricingStrategy") => slot_pricing_strategy.read(&mut map)?,
+                Key::Declared("productGrouping") => {
+                    slot_product_grouping
+                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
+                }
+                Key::Declared("skipAdditionalEntitlementCheckForSearch") => {
+                    slot_skip_additional_entitlement_check_for_search
+                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
+                }
+                Key::Declared("skuDetectionEnabled") => {
+                    slot_sku_detection_enabled
+                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
+                }
+                Key::Declared("storeName") => slot_store_name.read(&mut map)?,
+                Key::Declared("supportedCurrencies") => slot_supported_currencies.read(&mut map)?,
+                Key::Declared("supportedLanguages") => slot_supported_languages.read(&mut map)?,
+                Key::Declared("supportedShipToCountries") => {
+                    slot_supported_ship_to_countries.read(&mut map)?
+                }
+                Key::Declared("type") => slot_type.read(&mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.or_default(),
+            auto_faceting_enabled: slot_auto_faceting_enabled.or_default(),
+            cart_to_order_auto_custom_field_mapping: slot_cart_to_order_auto_custom_field_mapping
+                .or_default(),
+            commerce_einstein_activities_tracked: slot_commerce_einstein_activities_tracked
+                .or_default(),
+            commerce_einstein_deployed: slot_commerce_einstein_deployed.or_default(),
+            country: slot_country.or_default(),
+            default_currency: slot_default_currency.or_default(),
+            default_language: slot_default_language.or_default(),
+            default_tax_locale_type: slot_default_tax_locale_type.required(&map)?,
+            description: slot_description.or_default(),
+            guest_browsing_enabled: slot_guest_browsing_enabled.or_default(),
+            guest_cart_time_to_live: slot_guest_cart_time_to_live.or_default(),
+            label: slot_label.or_default(),
+            order_life_cycle_type: slot_order_life_cycle_type.or_default(),
+            pricing_strategy: slot_pricing_strategy.required(&map)?,
+            product_grouping: slot_product_grouping.or_default(),
+            skip_additional_entitlement_check_for_search:
+                slot_skip_additional_entitlement_check_for_search.or_default(),
+            sku_detection_enabled: slot_sku_detection_enabled.or_default(),
+            store_name: slot_store_name.or_default(),
+            supported_currencies: slot_supported_currencies.or_default(),
+            supported_languages: slot_supported_languages.or_default(),
+            supported_ship_to_countries: slot_supported_ship_to_countries.or_default(),
+            r#type: slot_type.required(&map)?,
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl WebStoreBundle {

@@ -3,7 +3,7 @@
 /// The Metadata API type `CareBenefitVerifySettings`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-carebenefitverifysettings.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct CareBenefitVerifySettings {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -26,12 +26,7 @@ pub struct CareBenefitVerifySettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub general_plan_service_type_code: Option<String>,
-    #[serde(
-        rename = "isDefault",
-        default,
-        deserialize_with = "crate::empty_element::none_if_empty",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "isDefault", default, skip_serializing_if = "Option::is_none")]
     pub is_default: Option<bool>,
     #[serde(rename = "masterLabel", default)]
     pub master_label: String,
@@ -61,6 +56,81 @@ pub struct CareBenefitVerifySettings {
     pub service_type_source_system: Option<String>,
     #[serde(rename = "uriPath", default, skip_serializing_if = "Option::is_none")]
     pub uri_path: Option<String>,
+}
+impl<'de> serde::Deserialize<'de> for CareBenefitVerifySettings {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for CareBenefitVerifySettings {
+    const NAME: &'static str = "CareBenefitVerifySettings";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "codeSetType",
+        "defaultNpi",
+        "generalPlanServiceTypeCode",
+        "isDefault",
+        "masterLabel",
+        "organizationName",
+        "serviceApexClass",
+        "serviceNamedCredential",
+        "serviceTypeSourceSystem",
+        "uriPath",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{ignore, Key, Keys};
+        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
+        let mut slot_code_set_type = crate::struct_reader::Single::new("codeSetType");
+        let mut slot_default_npi = crate::struct_reader::Single::new("defaultNpi");
+        let mut slot_general_plan_service_type_code =
+            crate::struct_reader::Single::new("generalPlanServiceTypeCode");
+        let mut slot_is_default = crate::struct_reader::Single::new("isDefault");
+        let mut slot_master_label = crate::struct_reader::Single::new("masterLabel");
+        let mut slot_organization_name = crate::struct_reader::Single::new("organizationName");
+        let mut slot_service_apex_class = crate::struct_reader::Single::new("serviceApexClass");
+        let mut slot_service_named_credential =
+            crate::struct_reader::Single::new("serviceNamedCredential");
+        let mut slot_service_type_source_system =
+            crate::struct_reader::Single::new("serviceTypeSourceSystem");
+        let mut slot_uri_path = crate::struct_reader::Single::new("uriPath");
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
+                Key::Declared("codeSetType") => slot_code_set_type.read(&mut map)?,
+                Key::Declared("defaultNpi") => slot_default_npi.read(&mut map)?,
+                Key::Declared("generalPlanServiceTypeCode") => {
+                    slot_general_plan_service_type_code.read(&mut map)?
+                }
+                Key::Declared("isDefault") => {
+                    slot_is_default.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
+                }
+                Key::Declared("masterLabel") => slot_master_label.read(&mut map)?,
+                Key::Declared("organizationName") => slot_organization_name.read(&mut map)?,
+                Key::Declared("serviceApexClass") => slot_service_apex_class.read(&mut map)?,
+                Key::Declared("serviceNamedCredential") => {
+                    slot_service_named_credential.read(&mut map)?
+                }
+                Key::Declared("serviceTypeSourceSystem") => {
+                    slot_service_type_source_system.read(&mut map)?
+                }
+                Key::Declared("uriPath") => slot_uri_path.read(&mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.or_default(),
+            code_set_type: slot_code_set_type.or_default(),
+            default_npi: slot_default_npi.or_default(),
+            general_plan_service_type_code: slot_general_plan_service_type_code.or_default(),
+            is_default: slot_is_default.or_default(),
+            master_label: slot_master_label.or_default(),
+            organization_name: slot_organization_name.or_default(),
+            service_apex_class: slot_service_apex_class.or_default(),
+            service_named_credential: slot_service_named_credential.or_default(),
+            service_type_source_system: slot_service_type_source_system.or_default(),
+            uri_path: slot_uri_path.or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl CareBenefitVerifySettings {
@@ -308,7 +378,7 @@ impl crate::component::MetadataType for CareBenefitVerifySettings {
 /// The Metadata API type `CareLimitType`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-carelimittype.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct CareLimitType {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -316,7 +386,6 @@ pub struct CareLimitType {
     #[serde(
         rename = "isProtected",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_protected: Option<bool>,
@@ -327,10 +396,53 @@ pub struct CareLimitType {
     #[serde(
         rename = "metricType",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub metric_type: Option<CareLimitTypeMetricType>,
+}
+impl<'de> serde::Deserialize<'de> for CareLimitType {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for CareLimitType {
+    const NAME: &'static str = "CareLimitType";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "isProtected",
+        "limitType",
+        "masterLabel",
+        "metricType",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{ignore, Key, Keys};
+        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
+        let mut slot_is_protected = crate::struct_reader::Single::new("isProtected");
+        let mut slot_limit_type = crate::struct_reader::Single::new("limitType");
+        let mut slot_master_label = crate::struct_reader::Single::new("masterLabel");
+        let mut slot_metric_type = crate::struct_reader::Single::new("metricType");
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
+                Key::Declared("isProtected") => {
+                    slot_is_protected.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
+                }
+                Key::Declared("limitType") => slot_limit_type.read(&mut map)?,
+                Key::Declared("masterLabel") => slot_master_label.read(&mut map)?,
+                Key::Declared("metricType") => {
+                    slot_metric_type.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
+                }
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.or_default(),
+            is_protected: slot_is_protected.or_default(),
+            limit_type: slot_limit_type.or_default(),
+            master_label: slot_master_label.or_default(),
+            metric_type: slot_metric_type.or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl CareLimitType {
@@ -525,7 +637,7 @@ impl crate::descriptor::Described for CareLimitTypeMetricType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &CARE_LIMIT_TYPE_METRIC_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct CareProviderAfflRoleConfig {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -533,14 +645,12 @@ pub struct CareProviderAfflRoleConfig {
     #[serde(
         rename = "affiliationType",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub affiliation_type: Option<CareProviderAfflType>,
     #[serde(
         rename = "isProtected",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_protected: Option<bool>,
@@ -552,6 +662,51 @@ pub struct CareProviderAfflRoleConfig {
         skip_serializing_if = "Option::is_none"
     )]
     pub provider_role: Option<String>,
+}
+impl<'de> serde::Deserialize<'de> for CareProviderAfflRoleConfig {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for CareProviderAfflRoleConfig {
+    const NAME: &'static str = "CareProviderAfflRoleConfig";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "affiliationType",
+        "isProtected",
+        "masterLabel",
+        "providerRole",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{ignore, Key, Keys};
+        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
+        let mut slot_affiliation_type = crate::struct_reader::Single::new("affiliationType");
+        let mut slot_is_protected = crate::struct_reader::Single::new("isProtected");
+        let mut slot_master_label = crate::struct_reader::Single::new("masterLabel");
+        let mut slot_provider_role = crate::struct_reader::Single::new("providerRole");
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
+                Key::Declared("affiliationType") => {
+                    slot_affiliation_type
+                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
+                }
+                Key::Declared("isProtected") => {
+                    slot_is_protected.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
+                }
+                Key::Declared("masterLabel") => slot_master_label.read(&mut map)?,
+                Key::Declared("providerRole") => slot_provider_role.read(&mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.or_default(),
+            affiliation_type: slot_affiliation_type.or_default(),
+            is_protected: slot_is_protected.or_default(),
+            master_label: slot_master_label.or_default(),
+            provider_role: slot_provider_role.or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl CareProviderAfflRoleConfig {
@@ -741,22 +896,16 @@ impl crate::descriptor::Described for CareProviderAfflType {
 /// The Metadata API type `CareProviderSearchConfig`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-careprovidersearchconfig.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct CareProviderSearchConfig {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
-    #[serde(
-        rename = "isActive",
-        default,
-        deserialize_with = "crate::empty_element::none_if_empty",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "isActive", default, skip_serializing_if = "Option::is_none")]
     pub is_active: Option<bool>,
     #[serde(
         rename = "isProtected",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_protected: Option<bool>,
@@ -776,6 +925,58 @@ pub struct CareProviderSearchConfig {
         skip_serializing_if = "Option::is_none"
     )]
     pub target_field: Option<String>,
+}
+impl<'de> serde::Deserialize<'de> for CareProviderSearchConfig {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for CareProviderSearchConfig {
+    const NAME: &'static str = "CareProviderSearchConfig";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "isActive",
+        "isProtected",
+        "mappedObject",
+        "masterLabel",
+        "sourceField",
+        "targetField",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{ignore, Key, Keys};
+        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
+        let mut slot_is_active = crate::struct_reader::Single::new("isActive");
+        let mut slot_is_protected = crate::struct_reader::Single::new("isProtected");
+        let mut slot_mapped_object = crate::struct_reader::Single::new("mappedObject");
+        let mut slot_master_label = crate::struct_reader::Single::new("masterLabel");
+        let mut slot_source_field = crate::struct_reader::Single::new("sourceField");
+        let mut slot_target_field = crate::struct_reader::Single::new("targetField");
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
+                Key::Declared("isActive") => {
+                    slot_is_active.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
+                }
+                Key::Declared("isProtected") => {
+                    slot_is_protected.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
+                }
+                Key::Declared("mappedObject") => slot_mapped_object.read(&mut map)?,
+                Key::Declared("masterLabel") => slot_master_label.read(&mut map)?,
+                Key::Declared("sourceField") => slot_source_field.read(&mut map)?,
+                Key::Declared("targetField") => slot_target_field.read(&mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.or_default(),
+            is_active: slot_is_active.or_default(),
+            is_protected: slot_is_protected.or_default(),
+            mapped_object: slot_mapped_object.required(&map)?,
+            master_label: slot_master_label.or_default(),
+            source_field: slot_source_field.or_default(),
+            target_field: slot_target_field.or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl CareProviderSearchConfig {
@@ -945,7 +1146,7 @@ impl crate::component::MetadataType for CareProviderSearchConfig {
 /// The Metadata API type `CareSystemFieldMapping`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-caresystemfieldmapping.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct CareSystemFieldMapping {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -956,17 +1157,11 @@ pub struct CareSystemFieldMapping {
         skip_serializing_if = "Option::is_none"
     )]
     pub external_id_field: Option<String>,
-    #[serde(
-        rename = "isActive",
-        default,
-        deserialize_with = "crate::empty_element::none_if_empty",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "isActive", default, skip_serializing_if = "Option::is_none")]
     pub is_active: Option<bool>,
     #[serde(
         rename = "isProtected",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_protected: Option<bool>,
@@ -986,6 +1181,62 @@ pub struct CareSystemFieldMapping {
         skip_serializing_if = "Option::is_none"
     )]
     pub target_object: Option<String>,
+}
+impl<'de> serde::Deserialize<'de> for CareSystemFieldMapping {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for CareSystemFieldMapping {
+    const NAME: &'static str = "CareSystemFieldMapping";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "externalIdField",
+        "isActive",
+        "isProtected",
+        "masterLabel",
+        "role",
+        "sourceSystem",
+        "targetObject",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{ignore, Key, Keys};
+        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
+        let mut slot_external_id_field = crate::struct_reader::Single::new("externalIdField");
+        let mut slot_is_active = crate::struct_reader::Single::new("isActive");
+        let mut slot_is_protected = crate::struct_reader::Single::new("isProtected");
+        let mut slot_master_label = crate::struct_reader::Single::new("masterLabel");
+        let mut slot_role = crate::struct_reader::Single::new("role");
+        let mut slot_source_system = crate::struct_reader::Single::new("sourceSystem");
+        let mut slot_target_object = crate::struct_reader::Single::new("targetObject");
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
+                Key::Declared("externalIdField") => slot_external_id_field.read(&mut map)?,
+                Key::Declared("isActive") => {
+                    slot_is_active.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
+                }
+                Key::Declared("isProtected") => {
+                    slot_is_protected.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
+                }
+                Key::Declared("masterLabel") => slot_master_label.read(&mut map)?,
+                Key::Declared("role") => slot_role.read(&mut map)?,
+                Key::Declared("sourceSystem") => slot_source_system.read(&mut map)?,
+                Key::Declared("targetObject") => slot_target_object.read(&mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.or_default(),
+            external_id_field: slot_external_id_field.or_default(),
+            is_active: slot_is_active.or_default(),
+            is_protected: slot_is_protected.or_default(),
+            master_label: slot_master_label.or_default(),
+            role: slot_role.required(&map)?,
+            source_system: slot_source_system.or_default(),
+            target_object: slot_target_object.or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl CareSystemFieldMapping {
@@ -1167,7 +1418,7 @@ impl crate::component::MetadataType for CareSystemFieldMapping {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ExternalStoragePrvdConfig {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -1190,6 +1441,43 @@ pub struct ExternalStoragePrvdConfig {
         skip_serializing_if = "Option::is_none"
     )]
     pub flow_definition: Option<String>,
+}
+impl<'de> serde::Deserialize<'de> for ExternalStoragePrvdConfig {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for ExternalStoragePrvdConfig {
+    const NAME: &'static str = "ExternalStoragePrvdConfig";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "customConfiguration",
+        "externalDataSource",
+        "flowDefinition",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{ignore, Key, Keys};
+        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
+        let mut slot_custom_configuration =
+            crate::struct_reader::Single::new("customConfiguration");
+        let mut slot_external_data_source = crate::struct_reader::Single::new("externalDataSource");
+        let mut slot_flow_definition = crate::struct_reader::Single::new("flowDefinition");
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
+                Key::Declared("customConfiguration") => slot_custom_configuration.read(&mut map)?,
+                Key::Declared("externalDataSource") => slot_external_data_source.read(&mut map)?,
+                Key::Declared("flowDefinition") => slot_flow_definition.read(&mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.or_default(),
+            custom_configuration: slot_custom_configuration.or_default(),
+            external_data_source: slot_external_data_source.or_default(),
+            flow_definition: slot_flow_definition.or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl ExternalStoragePrvdConfig {
@@ -1294,7 +1582,7 @@ impl crate::component::MetadataType for ExternalStoragePrvdConfig {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct IndustriesLsCommercialSettings {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -1302,10 +1590,39 @@ pub struct IndustriesLsCommercialSettings {
     #[serde(
         rename = "enableLsPtntSuptPgmGenAIPref",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_ls_ptnt_supt_pgm_gen_ai_pref: Option<bool>,
+}
+impl<'de> serde::Deserialize<'de> for IndustriesLsCommercialSettings {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for IndustriesLsCommercialSettings {
+    const NAME: &'static str = "IndustriesLsCommercialSettings";
+    const FIELDS: &'static [&'static str] = &["fullName", "enableLsPtntSuptPgmGenAIPref"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{ignore, Key, Keys};
+        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
+        let mut slot_enable_ls_ptnt_supt_pgm_gen_ai_pref =
+            crate::struct_reader::Single::new("enableLsPtntSuptPgmGenAIPref");
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
+                Key::Declared("enableLsPtntSuptPgmGenAIPref") => {
+                    slot_enable_ls_ptnt_supt_pgm_gen_ai_pref
+                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
+                }
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.or_default(),
+            enable_ls_ptnt_supt_pgm_gen_ai_pref: slot_enable_ls_ptnt_supt_pgm_gen_ai_pref
+                .or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl IndustriesLsCommercialSettings {
@@ -1516,7 +1833,7 @@ impl crate::descriptor::Described for ProviderSearchObjectMapping {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &PROVIDER_SEARCH_OBJECT_MAPPING_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ScoreCategory {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -1549,6 +1866,66 @@ pub struct ScoreCategory {
         skip_serializing_if = "Option::is_none"
     )]
     pub score_range_classifications: Option<Vec<ScoreRangeClassification>>,
+}
+impl<'de> serde::Deserialize<'de> for ScoreCategory {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for ScoreCategory {
+    const NAME: &'static str = "ScoreCategory";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "categoryName",
+        "description",
+        "developerName",
+        "iconUrl",
+        "masterLabel",
+        "parentCategoryId",
+        "scoreCategoryCalcInsights",
+        "scoreRangeClassifications",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{ignore, Key, Keys};
+        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
+        let mut slot_category_name = crate::struct_reader::Single::new("categoryName");
+        let mut slot_description = crate::struct_reader::Single::new("description");
+        let mut slot_developer_name = crate::struct_reader::Single::new("developerName");
+        let mut slot_icon_url = crate::struct_reader::Single::new("iconUrl");
+        let mut slot_master_label = crate::struct_reader::Single::new("masterLabel");
+        let mut slot_parent_category_id = crate::struct_reader::Single::new("parentCategoryId");
+        let mut slot_score_category_calc_insights = crate::struct_reader::List::new();
+        let mut slot_score_range_classifications = crate::struct_reader::List::new();
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
+                Key::Declared("categoryName") => slot_category_name.read(&mut map)?,
+                Key::Declared("description") => slot_description.read(&mut map)?,
+                Key::Declared("developerName") => slot_developer_name.read(&mut map)?,
+                Key::Declared("iconUrl") => slot_icon_url.read(&mut map)?,
+                Key::Declared("masterLabel") => slot_master_label.read(&mut map)?,
+                Key::Declared("parentCategoryId") => slot_parent_category_id.read(&mut map)?,
+                Key::Declared("scoreCategoryCalcInsights") => {
+                    slot_score_category_calc_insights.read(&mut map)?
+                }
+                Key::Declared("scoreRangeClassifications") => {
+                    slot_score_range_classifications.read(&mut map)?
+                }
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.or_default(),
+            category_name: slot_category_name.or_default(),
+            description: slot_description.or_default(),
+            developer_name: slot_developer_name.or_default(),
+            icon_url: slot_icon_url.or_default(),
+            master_label: slot_master_label.or_default(),
+            parent_category_id: slot_parent_category_id.or_default(),
+            score_category_calc_insights: slot_score_category_calc_insights.finish(),
+            score_range_classifications: slot_score_range_classifications.finish(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl ScoreCategory {
@@ -1763,7 +2140,7 @@ impl crate::component::MetadataType for ScoreCategory {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ScoreCategoryCalcInsight {
     #[serde(rename = "insightDateFieldName", default)]
@@ -1774,6 +2151,51 @@ pub struct ScoreCategoryCalcInsight {
     pub insight_score_field_name: String,
     #[serde(rename = "insightSubjectFieldName", default)]
     pub insight_subject_field_name: String,
+}
+impl<'de> serde::Deserialize<'de> for ScoreCategoryCalcInsight {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for ScoreCategoryCalcInsight {
+    const NAME: &'static str = "ScoreCategoryCalcInsight";
+    const FIELDS: &'static [&'static str] = &[
+        "insightDateFieldName",
+        "insightName",
+        "insightScoreFieldName",
+        "insightSubjectFieldName",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{ignore, Key, Keys};
+        let mut slot_insight_date_field_name =
+            crate::struct_reader::Single::new("insightDateFieldName");
+        let mut slot_insight_name = crate::struct_reader::Single::new("insightName");
+        let mut slot_insight_score_field_name =
+            crate::struct_reader::Single::new("insightScoreFieldName");
+        let mut slot_insight_subject_field_name =
+            crate::struct_reader::Single::new("insightSubjectFieldName");
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Key::Declared("insightDateFieldName") => {
+                    slot_insight_date_field_name.read(&mut map)?
+                }
+                Key::Declared("insightName") => slot_insight_name.read(&mut map)?,
+                Key::Declared("insightScoreFieldName") => {
+                    slot_insight_score_field_name.read(&mut map)?
+                }
+                Key::Declared("insightSubjectFieldName") => {
+                    slot_insight_subject_field_name.read(&mut map)?
+                }
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            insight_date_field_name: slot_insight_date_field_name.or_default(),
+            insight_name: slot_insight_name.or_default(),
+            insight_score_field_name: slot_insight_score_field_name.or_default(),
+            insight_subject_field_name: slot_insight_subject_field_name.or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl ScoreCategoryCalcInsight {
@@ -1889,7 +2311,7 @@ impl crate::descriptor::Described for ScoreCategoryCalcInsight {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &SCORE_CATEGORY_CALC_INSIGHT_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ScoreRangeClassification {
     #[serde(rename = "classificationName", default)]
@@ -1914,6 +2336,45 @@ pub struct ScoreRangeClassification {
         )
     )]
     pub range_start_value: crate::Decimal,
+}
+impl<'de> serde::Deserialize<'de> for ScoreRangeClassification {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for ScoreRangeClassification {
+    const NAME: &'static str = "ScoreRangeClassification";
+    const FIELDS: &'static [&'static str] = &[
+        "classificationName",
+        "colorHexadecimalCode",
+        "rangeEndValue",
+        "rangeStartValue",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{ignore, Key, Keys};
+        let mut slot_classification_name = crate::struct_reader::Single::new("classificationName");
+        let mut slot_color_hexadecimal_code =
+            crate::struct_reader::Single::new("colorHexadecimalCode");
+        let mut slot_range_end_value = crate::struct_reader::Single::new("rangeEndValue");
+        let mut slot_range_start_value = crate::struct_reader::Single::new("rangeStartValue");
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Key::Declared("classificationName") => slot_classification_name.read(&mut map)?,
+                Key::Declared("colorHexadecimalCode") => {
+                    slot_color_hexadecimal_code.read(&mut map)?
+                }
+                Key::Declared("rangeEndValue") => slot_range_end_value.read(&mut map)?,
+                Key::Declared("rangeStartValue") => slot_range_start_value.read(&mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            classification_name: slot_classification_name.or_default(),
+            color_hexadecimal_code: slot_color_hexadecimal_code.or_default(),
+            range_end_value: slot_range_end_value.or_default(),
+            range_start_value: slot_range_start_value.or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl ScoreRangeClassification {
@@ -2103,7 +2564,7 @@ impl crate::descriptor::Described for SourceSystemFieldRole {
 /// The Metadata API type `UIObjectRelationConfig`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-uiobjectrelationconfig.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct UIObjectRelationConfig {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -2142,12 +2603,7 @@ pub struct UIObjectRelationConfig {
         skip_serializing_if = "Option::is_none"
     )]
     pub indirect_relationship_object: Option<String>,
-    #[serde(
-        rename = "isActive",
-        default,
-        deserialize_with = "crate::empty_element::none_if_empty",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "isActive", default, skip_serializing_if = "Option::is_none")]
     pub is_active: Option<bool>,
     #[serde(rename = "masterLabel", default)]
     pub master_label: String,
@@ -2161,6 +2617,100 @@ pub struct UIObjectRelationConfig {
     pub related_object_record_type: Option<String>,
     #[serde(rename = "relationshipType")]
     pub relationship_type: ObjectRelationshipType,
+}
+impl<'de> serde::Deserialize<'de> for UIObjectRelationConfig {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for UIObjectRelationConfig {
+    const NAME: &'static str = "UIObjectRelationConfig";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "UIObjectRelationFieldConfigs",
+        "contextObject",
+        "contextObjectRecordType",
+        "directRelationshipField",
+        "indirectObjectContextField",
+        "indirectObjectRelatedField",
+        "indirectRelationshipObject",
+        "isActive",
+        "masterLabel",
+        "relatedObject",
+        "relatedObjectRecordType",
+        "relationshipType",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{ignore, Key, Keys};
+        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
+        let mut slot_ui_object_relation_field_configs = crate::struct_reader::List::new();
+        let mut slot_context_object = crate::struct_reader::Single::new("contextObject");
+        let mut slot_context_object_record_type =
+            crate::struct_reader::Single::new("contextObjectRecordType");
+        let mut slot_direct_relationship_field =
+            crate::struct_reader::Single::new("directRelationshipField");
+        let mut slot_indirect_object_context_field =
+            crate::struct_reader::Single::new("indirectObjectContextField");
+        let mut slot_indirect_object_related_field =
+            crate::struct_reader::Single::new("indirectObjectRelatedField");
+        let mut slot_indirect_relationship_object =
+            crate::struct_reader::Single::new("indirectRelationshipObject");
+        let mut slot_is_active = crate::struct_reader::Single::new("isActive");
+        let mut slot_master_label = crate::struct_reader::Single::new("masterLabel");
+        let mut slot_related_object = crate::struct_reader::Single::new("relatedObject");
+        let mut slot_related_object_record_type =
+            crate::struct_reader::Single::new("relatedObjectRecordType");
+        let mut slot_relationship_type = crate::struct_reader::Single::new("relationshipType");
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
+                Key::Declared("UIObjectRelationFieldConfigs") => {
+                    slot_ui_object_relation_field_configs.read(&mut map)?
+                }
+                Key::Declared("contextObject") => slot_context_object.read(&mut map)?,
+                Key::Declared("contextObjectRecordType") => {
+                    slot_context_object_record_type.read(&mut map)?
+                }
+                Key::Declared("directRelationshipField") => {
+                    slot_direct_relationship_field.read(&mut map)?
+                }
+                Key::Declared("indirectObjectContextField") => {
+                    slot_indirect_object_context_field.read(&mut map)?
+                }
+                Key::Declared("indirectObjectRelatedField") => {
+                    slot_indirect_object_related_field.read(&mut map)?
+                }
+                Key::Declared("indirectRelationshipObject") => {
+                    slot_indirect_relationship_object.read(&mut map)?
+                }
+                Key::Declared("isActive") => {
+                    slot_is_active.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
+                }
+                Key::Declared("masterLabel") => slot_master_label.read(&mut map)?,
+                Key::Declared("relatedObject") => slot_related_object.read(&mut map)?,
+                Key::Declared("relatedObjectRecordType") => {
+                    slot_related_object_record_type.read(&mut map)?
+                }
+                Key::Declared("relationshipType") => slot_relationship_type.read(&mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.or_default(),
+            ui_object_relation_field_configs: slot_ui_object_relation_field_configs.finish(),
+            context_object: slot_context_object.or_default(),
+            context_object_record_type: slot_context_object_record_type.or_default(),
+            direct_relationship_field: slot_direct_relationship_field.or_default(),
+            indirect_object_context_field: slot_indirect_object_context_field.or_default(),
+            indirect_object_related_field: slot_indirect_object_related_field.or_default(),
+            indirect_relationship_object: slot_indirect_relationship_object.or_default(),
+            is_active: slot_is_active.or_default(),
+            master_label: slot_master_label.or_default(),
+            related_object: slot_related_object.or_default(),
+            related_object_record_type: slot_related_object_record_type.or_default(),
+            relationship_type: slot_relationship_type.required(&map)?,
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl UIObjectRelationConfig {
@@ -2459,7 +3009,7 @@ impl crate::component::MetadataType for UIObjectRelationConfig {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct UIObjectRelationFieldConfig {
     #[serde(rename = "displayLabel", default)]
@@ -2468,6 +3018,34 @@ pub struct UIObjectRelationFieldConfig {
     pub query_text: String,
     #[serde(rename = "rowOrder", default)]
     pub row_order: i32,
+}
+impl<'de> serde::Deserialize<'de> for UIObjectRelationFieldConfig {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for UIObjectRelationFieldConfig {
+    const NAME: &'static str = "UIObjectRelationFieldConfig";
+    const FIELDS: &'static [&'static str] = &["displayLabel", "queryText", "rowOrder"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{ignore, Key, Keys};
+        let mut slot_display_label = crate::struct_reader::Single::new("displayLabel");
+        let mut slot_query_text = crate::struct_reader::Single::new("queryText");
+        let mut slot_row_order = crate::struct_reader::Single::new("rowOrder");
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Key::Declared("displayLabel") => slot_display_label.read(&mut map)?,
+                Key::Declared("queryText") => slot_query_text.read(&mut map)?,
+                Key::Declared("rowOrder") => slot_row_order.read(&mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            display_label: slot_display_label.or_default(),
+            query_text: slot_query_text.or_default(),
+            row_order: slot_row_order.or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl UIObjectRelationFieldConfig {

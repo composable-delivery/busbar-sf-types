@@ -221,7 +221,7 @@ pub(crate) static MC_NODE_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
 impl crate::descriptor::Described for MCNodeType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &MC_NODE_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ManagedContentNodeType {
     #[serde(rename = "helpText", default, skip_serializing_if = "Option::is_none")]
@@ -229,14 +229,12 @@ pub struct ManagedContentNodeType {
     #[serde(
         rename = "isLocalizable",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_localizable: Option<bool>,
     #[serde(
         rename = "isRequired",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_required: Option<bool>,
@@ -252,6 +250,58 @@ pub struct ManagedContentNodeType {
         skip_serializing_if = "Option::is_none"
     )]
     pub placeholder_text: Option<String>,
+}
+impl<'de> serde::Deserialize<'de> for ManagedContentNodeType {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for ManagedContentNodeType {
+    const NAME: &'static str = "ManagedContentNodeType";
+    const FIELDS: &'static [&'static str] = &[
+        "helpText",
+        "isLocalizable",
+        "isRequired",
+        "nodeLabel",
+        "nodeName",
+        "nodeType",
+        "placeholderText",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{ignore, Key, Keys};
+        let mut slot_help_text = crate::struct_reader::Single::new("helpText");
+        let mut slot_is_localizable = crate::struct_reader::Single::new("isLocalizable");
+        let mut slot_is_required = crate::struct_reader::Single::new("isRequired");
+        let mut slot_node_label = crate::struct_reader::Single::new("nodeLabel");
+        let mut slot_node_name = crate::struct_reader::Single::new("nodeName");
+        let mut slot_node_type = crate::struct_reader::Single::new("nodeType");
+        let mut slot_placeholder_text = crate::struct_reader::Single::new("placeholderText");
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Key::Declared("helpText") => slot_help_text.read(&mut map)?,
+                Key::Declared("isLocalizable") => {
+                    slot_is_localizable.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
+                }
+                Key::Declared("isRequired") => {
+                    slot_is_required.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
+                }
+                Key::Declared("nodeLabel") => slot_node_label.read(&mut map)?,
+                Key::Declared("nodeName") => slot_node_name.read(&mut map)?,
+                Key::Declared("nodeType") => slot_node_type.read(&mut map)?,
+                Key::Declared("placeholderText") => slot_placeholder_text.read(&mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            help_text: slot_help_text.or_default(),
+            is_localizable: slot_is_localizable.or_default(),
+            is_required: slot_is_required.or_default(),
+            node_label: slot_node_label.or_default(),
+            node_name: slot_node_name.or_default(),
+            node_type: slot_node_type.required(&map)?,
+            placeholder_text: slot_placeholder_text.or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl ManagedContentNodeType {
@@ -414,7 +464,7 @@ impl crate::descriptor::Described for ManagedContentNodeType {
 /// The Metadata API type `ManagedContentType`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-managedcontenttype.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ManagedContentType {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -430,7 +480,6 @@ pub struct ManagedContentType {
     #[serde(
         rename = "isMetadataContent",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_metadata_content: Option<bool>,
@@ -438,6 +487,55 @@ pub struct ManagedContentType {
     pub managed_content_node_types: Vec<ManagedContentNodeType>,
     #[serde(rename = "masterLabel", default)]
     pub master_label: String,
+}
+impl<'de> serde::Deserialize<'de> for ManagedContentType {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for ManagedContentType {
+    const NAME: &'static str = "ManagedContentType";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "description",
+        "developerName",
+        "isMetadataContent",
+        "managedContentNodeTypes",
+        "masterLabel",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{ignore, Key, Keys};
+        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
+        let mut slot_description = crate::struct_reader::Single::new("description");
+        let mut slot_developer_name = crate::struct_reader::Single::new("developerName");
+        let mut slot_is_metadata_content = crate::struct_reader::Single::new("isMetadataContent");
+        let mut slot_managed_content_node_types = crate::struct_reader::List::new();
+        let mut slot_master_label = crate::struct_reader::Single::new("masterLabel");
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
+                Key::Declared("description") => slot_description.read(&mut map)?,
+                Key::Declared("developerName") => slot_developer_name.read(&mut map)?,
+                Key::Declared("isMetadataContent") => {
+                    slot_is_metadata_content
+                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
+                }
+                Key::Declared("managedContentNodeTypes") => {
+                    slot_managed_content_node_types.read(&mut map)?
+                }
+                Key::Declared("masterLabel") => slot_master_label.read(&mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.or_default(),
+            description: slot_description.or_default(),
+            developer_name: slot_developer_name.or_default(),
+            is_metadata_content: slot_is_metadata_content.or_default(),
+            managed_content_node_types: slot_managed_content_node_types.finish(),
+            master_label: slot_master_label.or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl ManagedContentType {
@@ -589,7 +687,7 @@ impl crate::component::MetadataType for ManagedContentType {
 /// The Metadata API type `ManagedEventSubscription`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-managedeventsubscription.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ManagedEventSubscription {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -597,30 +695,79 @@ pub struct ManagedEventSubscription {
     #[serde(
         rename = "defaultReplay",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub default_replay: Option<EventSubscriptionReplayPreset>,
     #[serde(
         rename = "errorRecoveryReplay",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub error_recovery_replay: Option<EventSubscriptionReplayPreset>,
     #[serde(rename = "label", default, skip_serializing_if = "Option::is_none")]
     pub label: Option<String>,
-    #[serde(
-        rename = "state",
-        default,
-        deserialize_with = "crate::empty_element::none_if_empty",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "state", default, skip_serializing_if = "Option::is_none")]
     pub state: Option<EventSubscriptionAdminState>,
     #[serde(rename = "topicName", default, skip_serializing_if = "Option::is_none")]
     pub topic_name: Option<String>,
     #[serde(rename = "version", default, skip_serializing_if = "Option::is_none")]
     pub version: Option<String>,
+}
+impl<'de> serde::Deserialize<'de> for ManagedEventSubscription {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for ManagedEventSubscription {
+    const NAME: &'static str = "ManagedEventSubscription";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "defaultReplay",
+        "errorRecoveryReplay",
+        "label",
+        "state",
+        "topicName",
+        "version",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{ignore, Key, Keys};
+        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
+        let mut slot_default_replay = crate::struct_reader::Single::new("defaultReplay");
+        let mut slot_error_recovery_replay =
+            crate::struct_reader::Single::new("errorRecoveryReplay");
+        let mut slot_label = crate::struct_reader::Single::new("label");
+        let mut slot_state = crate::struct_reader::Single::new("state");
+        let mut slot_topic_name = crate::struct_reader::Single::new("topicName");
+        let mut slot_version = crate::struct_reader::Single::new("version");
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
+                Key::Declared("defaultReplay") => {
+                    slot_default_replay.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
+                }
+                Key::Declared("errorRecoveryReplay") => {
+                    slot_error_recovery_replay
+                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
+                }
+                Key::Declared("label") => slot_label.read(&mut map)?,
+                Key::Declared("state") => {
+                    slot_state.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
+                }
+                Key::Declared("topicName") => slot_topic_name.read(&mut map)?,
+                Key::Declared("version") => slot_version.read(&mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.or_default(),
+            default_replay: slot_default_replay.or_default(),
+            error_recovery_replay: slot_error_recovery_replay.or_default(),
+            label: slot_label.or_default(),
+            state: slot_state.or_default(),
+            topic_name: slot_topic_name.or_default(),
+            version: slot_version.or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl ManagedEventSubscription {
@@ -779,7 +926,7 @@ impl crate::component::MetadataType for ManagedEventSubscription {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ManagedTopic {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -794,6 +941,50 @@ pub struct ManagedTopic {
     pub position: i32,
     #[serde(rename = "topicDescription", default)]
     pub topic_description: String,
+}
+impl<'de> serde::Deserialize<'de> for ManagedTopic {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for ManagedTopic {
+    const NAME: &'static str = "ManagedTopic";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "managedTopicType",
+        "name",
+        "parentName",
+        "position",
+        "topicDescription",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{ignore, Key, Keys};
+        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
+        let mut slot_managed_topic_type = crate::struct_reader::Single::new("managedTopicType");
+        let mut slot_name = crate::struct_reader::Single::new("name");
+        let mut slot_parent_name = crate::struct_reader::Single::new("parentName");
+        let mut slot_position = crate::struct_reader::Single::new("position");
+        let mut slot_topic_description = crate::struct_reader::Single::new("topicDescription");
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
+                Key::Declared("managedTopicType") => slot_managed_topic_type.read(&mut map)?,
+                Key::Declared("name") => slot_name.read(&mut map)?,
+                Key::Declared("parentName") => slot_parent_name.read(&mut map)?,
+                Key::Declared("position") => slot_position.read(&mut map)?,
+                Key::Declared("topicDescription") => slot_topic_description.read(&mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.or_default(),
+            managed_topic_type: slot_managed_topic_type.or_default(),
+            name: slot_name.or_default(),
+            parent_name: slot_parent_name.or_default(),
+            position: slot_position.or_default(),
+            topic_description: slot_topic_description.or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl ManagedTopic {
@@ -945,7 +1136,7 @@ impl crate::component::MetadataType for ManagedTopic {
 /// The Metadata API type `TopicsForObjects`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-topicsforobjects.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct TopicsForObjects {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -954,6 +1145,34 @@ pub struct TopicsForObjects {
     pub enable_topics: bool,
     #[serde(rename = "entityApiName", default)]
     pub entity_api_name: String,
+}
+impl<'de> serde::Deserialize<'de> for TopicsForObjects {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for TopicsForObjects {
+    const NAME: &'static str = "TopicsForObjects";
+    const FIELDS: &'static [&'static str] = &["fullName", "enableTopics", "entityApiName"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{ignore, Key, Keys};
+        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
+        let mut slot_enable_topics = crate::struct_reader::Single::new("enableTopics");
+        let mut slot_entity_api_name = crate::struct_reader::Single::new("entityApiName");
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
+                Key::Declared("enableTopics") => slot_enable_topics.read(&mut map)?,
+                Key::Declared("entityApiName") => slot_entity_api_name.read(&mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.or_default(),
+            enable_topics: slot_enable_topics.or_default(),
+            entity_api_name: slot_entity_api_name.or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl TopicsForObjects {

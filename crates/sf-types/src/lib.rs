@@ -229,6 +229,8 @@ mod requirement_table;
 pub mod schema_registry;
 pub mod settings;
 pub mod sobjects;
+#[doc(hidden)]
+pub mod struct_reader;
 pub mod temporal_value;
 pub mod text;
 pub mod traits;

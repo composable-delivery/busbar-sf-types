@@ -1,10 +1,13 @@
-//! A list whose items have other elements of the same parent between them is read in full, in
-//! document order. The Metadata API does not promise the order of a parent's elements.
+//! A list whose items have other elements of the same parent between them is read in full: the
+//! items of one list are in the order they have in the document. The Metadata API does not
+//! promise the order of a parent's elements. A field that is not a list and comes up twice is
+//! refused. No bound limits what lies between two items, because the elements between them are
+//! read in the same pass and not held.
 
 use busbar_sf_types::common::ReportSummaryType;
 use busbar_sf_types::metadata::permissions::{PermissionSet, PermissionSetGroup};
 use busbar_sf_types::metadata::reports::Report;
-use busbar_sf_types::traits::{XmlSerializable, SEPARATED_LIST_MAX_EVENTS};
+use busbar_sf_types::traits::XmlSerializable;
 
 const NAMESPACE: &str = "http://soap.sforce.com/2006/04/metadata";
 
@@ -116,10 +119,14 @@ fn two_lists_of_one_parent_interleaved() {
 
 const FIELD_ITEM: &str = "<fieldPermissions><field>Account.A</field></fieldPermissions>";
 
-/// A `PermissionSet` whose two `fieldPermissions` items have `padding` between them, each
-/// `<pad/>` being two events.
+/// The number of elements between two items in the tests below. No number of them is refused,
+/// so the size is chosen for the time the tests take: this many parse in milliseconds, and are
+/// far more than any real document puts between two items of one list.
+const ELEMENTS_BETWEEN: usize = 50_000;
+
+/// A `PermissionSet` whose two `fieldPermissions` items have `padding` elements between them.
 fn set_with_padding(padding: usize) -> String {
-    let between = "<pad/>".repeat(padding);
+    let between = "<pad><inner/></pad>".repeat(padding);
     document(
         "PermissionSet",
         &format!("{FIELD_ITEM}{between}{FIELD_ITEM}"),
@@ -127,27 +134,65 @@ fn set_with_padding(padding: usize) -> String {
 }
 
 #[test]
-fn more_events_between_two_items_than_the_limit_is_an_error() {
-    let xml = set_with_padding(SEPARATED_LIST_MAX_EVENTS / 2 + 1);
-    let error = PermissionSet::from_metadata_xml(&xml).expect_err("over the limit");
-    let cause = std::error::Error::source(&error).expect("the parser's error is the source");
-    assert!(cause.to_string().contains("limit exceeded"), "{cause}");
-}
-
-#[test]
-fn fewer_events_between_two_items_than_the_limit_parses() {
-    let set = PermissionSet::from_metadata_xml(&set_with_padding(3_000)).expect("under the limit");
+fn many_elements_between_two_items_are_read() {
+    let set = PermissionSet::from_metadata_xml(&set_with_padding(ELEMENTS_BETWEEN))
+        .expect("no bound limits the elements between two items");
     assert_eq!(set.field_permissions.len(), 2);
 }
 
 #[test]
-fn adjacent_items_are_not_limited_by_the_limit() {
-    // Five events per item, so the document has more than twice the limit.
-    let items = FIELD_ITEM.repeat(SEPARATED_LIST_MAX_EVENTS * 2 / 5 + 1);
+fn many_items_that_are_adjacent_are_read_in_order() {
+    let count = 100_000;
+    let items: String = (0..count)
+        .map(|n| format!("<fieldPermissions><field>Account.F{n}</field></fieldPermissions>"))
+        .collect();
     let set = PermissionSet::from_metadata_xml(&document("PermissionSet", &items))
-        .expect("adjacent items hold no events");
-    assert_eq!(
-        set.field_permissions.len(),
-        SEPARATED_LIST_MAX_EVENTS * 2 / 5 + 1
+        .expect("adjacent items");
+    let fields: Vec<&str> = set
+        .field_permissions
+        .iter()
+        .map(|permission| permission.field.as_str())
+        .collect();
+    let expected: Vec<String> = (0..count).map(|n| format!("Account.F{n}")).collect();
+    assert_eq!(fields, expected);
+}
+
+#[test]
+fn runs_of_items_between_many_elements_keep_the_document_order() {
+    let run = |object: &str| {
+        format!(
+            "<fieldPermissions><field>{object}.F1</field></fieldPermissions>\
+             <fieldPermissions><field>{object}.F2</field></fieldPermissions>"
+        )
+    };
+    let between = "<pad/>".repeat(ELEMENTS_BETWEEN);
+    let xml = document(
+        "PermissionSet",
+        &format!("{}{between}{}{between}{}", run("A"), run("B"), run("C")),
     );
+    let set = PermissionSet::from_metadata_xml(&xml).expect("three runs");
+    let fields: Vec<&str> = set
+        .field_permissions
+        .iter()
+        .map(|permission| permission.field.as_str())
+        .collect();
+    assert_eq!(fields, ["A.F1", "A.F2", "B.F1", "B.F2", "C.F1", "C.F2"]);
+}
+
+#[test]
+fn a_field_that_is_not_a_list_and_comes_up_twice_is_an_error() {
+    for xml in [
+        document("PermissionSet", "<label>One</label><label>Two</label>"),
+        document(
+            "PermissionSet",
+            "<label>One</label><description>D</description><label>Two</label>",
+        ),
+    ] {
+        let error = PermissionSet::from_metadata_xml(&xml).expect_err("a repeated label");
+        let cause = std::error::Error::source(&error).expect("the parser's error is the source");
+        assert!(
+            cause.to_string().contains("duplicate field `label`"),
+            "{cause}"
+        );
+    }
 }

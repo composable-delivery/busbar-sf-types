@@ -56,6 +56,9 @@ A type whose name no other generated type has is also exported at the crate root
 | Size | the text passes one of `document::Limits::DEFAULT`: 32 MiB, 128 open elements, a name of 255 bytes, 64 attributes on an element, 4 000 000 nodes |
 | An element whose field is an enum | its text is not a value the enum declares |
 | A required element whose type is an enum or a date | it is absent |
+| An element whose field is not a list | it comes up twice |
+
+The items of a list may have other elements between them. A read takes them as one list, in the order they have in the document, and reads the elements between them in the same pass, so what lies between two items is not limited.
 
 A read does not refuse an element the type does not declare: it ignores it. To find such elements, use the checks in [Parse a document by the name of its type](./parse-by-type-name.md#report-what-a-document-holds-that-its-type-does-not-declare).
 

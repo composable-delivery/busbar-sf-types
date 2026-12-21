@@ -3,7 +3,7 @@
 /// The Metadata API type `CallCenterRoutingMap`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-callcenterroutingmap.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct CallCenterRoutingMap {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -24,6 +24,54 @@ pub struct CallCenterRoutingMap {
     pub quick_connect: Option<String>,
     #[serde(rename = "referenceRecord", default)]
     pub reference_record: String,
+}
+impl<'de> serde::Deserialize<'de> for CallCenterRoutingMap {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for CallCenterRoutingMap {
+    const NAME: &'static str = "CallCenterRoutingMap";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "callCenter",
+        "developerName",
+        "externalId",
+        "masterLabel",
+        "quickConnect",
+        "referenceRecord",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{ignore, Key, Keys};
+        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
+        let mut slot_call_center = crate::struct_reader::Single::new("callCenter");
+        let mut slot_developer_name = crate::struct_reader::Single::new("developerName");
+        let mut slot_external_id = crate::struct_reader::Single::new("externalId");
+        let mut slot_master_label = crate::struct_reader::Single::new("masterLabel");
+        let mut slot_quick_connect = crate::struct_reader::Single::new("quickConnect");
+        let mut slot_reference_record = crate::struct_reader::Single::new("referenceRecord");
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
+                Key::Declared("callCenter") => slot_call_center.read(&mut map)?,
+                Key::Declared("developerName") => slot_developer_name.read(&mut map)?,
+                Key::Declared("externalId") => slot_external_id.read(&mut map)?,
+                Key::Declared("masterLabel") => slot_master_label.read(&mut map)?,
+                Key::Declared("quickConnect") => slot_quick_connect.read(&mut map)?,
+                Key::Declared("referenceRecord") => slot_reference_record.read(&mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.or_default(),
+            call_center: slot_call_center.or_default(),
+            developer_name: slot_developer_name.or_default(),
+            external_id: slot_external_id.or_default(),
+            master_label: slot_master_label.or_default(),
+            quick_connect: slot_quick_connect.or_default(),
+            reference_record: slot_reference_record.or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl CallCenterRoutingMap {

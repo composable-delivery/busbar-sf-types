@@ -3,7 +3,7 @@
 /// The Metadata API type `EinsteinAgentSettings`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-einsteinagentsettings.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct EinsteinAgentSettings {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -11,66 +11,150 @@ pub struct EinsteinAgentSettings {
     #[serde(
         rename = "einsteinAgentRecommendations",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub einstein_agent_recommendations: Option<bool>,
     #[serde(
         rename = "reRunAttributeBasedRules",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub re_run_attribute_based_rules: Option<bool>,
     #[serde(
         rename = "realTimeClassificationEnabled",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub real_time_classification_enabled: Option<bool>,
     #[serde(
         rename = "runAssignmentRules",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub run_assignment_rules: Option<bool>,
     #[serde(
         rename = "summariesUserLanguage",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub summaries_user_language: Option<bool>,
     #[serde(
         rename = "summarizationCopilot",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub summarization_copilot: Option<bool>,
     #[serde(
         rename = "summarizationRecs",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub summarization_recs: Option<bool>,
     #[serde(
         rename = "unifiedSummarization",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub unified_summarization: Option<bool>,
     #[serde(
         rename = "voiceWrapUpRecs",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub voice_wrap_up_recs: Option<bool>,
+}
+impl<'de> serde::Deserialize<'de> for EinsteinAgentSettings {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for EinsteinAgentSettings {
+    const NAME: &'static str = "EinsteinAgentSettings";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "einsteinAgentRecommendations",
+        "reRunAttributeBasedRules",
+        "realTimeClassificationEnabled",
+        "runAssignmentRules",
+        "summariesUserLanguage",
+        "summarizationCopilot",
+        "summarizationRecs",
+        "unifiedSummarization",
+        "voiceWrapUpRecs",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{ignore, Key, Keys};
+        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
+        let mut slot_einstein_agent_recommendations =
+            crate::struct_reader::Single::new("einsteinAgentRecommendations");
+        let mut slot_re_run_attribute_based_rules =
+            crate::struct_reader::Single::new("reRunAttributeBasedRules");
+        let mut slot_real_time_classification_enabled =
+            crate::struct_reader::Single::new("realTimeClassificationEnabled");
+        let mut slot_run_assignment_rules = crate::struct_reader::Single::new("runAssignmentRules");
+        let mut slot_summaries_user_language =
+            crate::struct_reader::Single::new("summariesUserLanguage");
+        let mut slot_summarization_copilot =
+            crate::struct_reader::Single::new("summarizationCopilot");
+        let mut slot_summarization_recs = crate::struct_reader::Single::new("summarizationRecs");
+        let mut slot_unified_summarization =
+            crate::struct_reader::Single::new("unifiedSummarization");
+        let mut slot_voice_wrap_up_recs = crate::struct_reader::Single::new("voiceWrapUpRecs");
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
+                Key::Declared("einsteinAgentRecommendations") => {
+                    slot_einstein_agent_recommendations
+                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
+                }
+                Key::Declared("reRunAttributeBasedRules") => {
+                    slot_re_run_attribute_based_rules
+                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
+                }
+                Key::Declared("realTimeClassificationEnabled") => {
+                    slot_real_time_classification_enabled
+                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
+                }
+                Key::Declared("runAssignmentRules") => {
+                    slot_run_assignment_rules
+                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
+                }
+                Key::Declared("summariesUserLanguage") => {
+                    slot_summaries_user_language
+                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
+                }
+                Key::Declared("summarizationCopilot") => {
+                    slot_summarization_copilot
+                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
+                }
+                Key::Declared("summarizationRecs") => {
+                    slot_summarization_recs
+                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
+                }
+                Key::Declared("unifiedSummarization") => {
+                    slot_unified_summarization
+                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
+                }
+                Key::Declared("voiceWrapUpRecs") => {
+                    slot_voice_wrap_up_recs
+                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
+                }
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.or_default(),
+            einstein_agent_recommendations: slot_einstein_agent_recommendations.or_default(),
+            re_run_attribute_based_rules: slot_re_run_attribute_based_rules.or_default(),
+            real_time_classification_enabled: slot_real_time_classification_enabled.or_default(),
+            run_assignment_rules: slot_run_assignment_rules.or_default(),
+            summaries_user_language: slot_summaries_user_language.or_default(),
+            summarization_copilot: slot_summarization_copilot.or_default(),
+            summarization_recs: slot_summarization_recs.or_default(),
+            unified_summarization: slot_unified_summarization.or_default(),
+            voice_wrap_up_recs: slot_voice_wrap_up_recs.or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl EinsteinAgentSettings {

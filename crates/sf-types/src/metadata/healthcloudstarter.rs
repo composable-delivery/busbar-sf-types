@@ -3,7 +3,7 @@
 /// The Metadata API type `CareRequestConfiguration`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-carerequestconfiguration.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct CareRequestConfiguration {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -14,22 +14,73 @@ pub struct CareRequestConfiguration {
     pub care_request_records: Vec<CareRequestRecords>,
     #[serde(rename = "careRequestType", default)]
     pub care_request_type: String,
-    #[serde(
-        rename = "isActive",
-        default,
-        deserialize_with = "crate::empty_element::none_if_empty",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "isActive", default, skip_serializing_if = "Option::is_none")]
     pub is_active: Option<bool>,
     #[serde(
         rename = "isDefaultRecordType",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_default_record_type: Option<bool>,
     #[serde(rename = "masterLabel", default)]
     pub master_label: String,
+}
+impl<'de> serde::Deserialize<'de> for CareRequestConfiguration {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for CareRequestConfiguration {
+    const NAME: &'static str = "CareRequestConfiguration";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "careRequestRecordType",
+        "careRequestRecords",
+        "careRequestType",
+        "isActive",
+        "isDefaultRecordType",
+        "masterLabel",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{ignore, Key, Keys};
+        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
+        let mut slot_care_request_record_type =
+            crate::struct_reader::Single::new("careRequestRecordType");
+        let mut slot_care_request_records = crate::struct_reader::List::new();
+        let mut slot_care_request_type = crate::struct_reader::Single::new("careRequestType");
+        let mut slot_is_active = crate::struct_reader::Single::new("isActive");
+        let mut slot_is_default_record_type =
+            crate::struct_reader::Single::new("isDefaultRecordType");
+        let mut slot_master_label = crate::struct_reader::Single::new("masterLabel");
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
+                Key::Declared("careRequestRecordType") => {
+                    slot_care_request_record_type.read(&mut map)?
+                }
+                Key::Declared("careRequestRecords") => slot_care_request_records.read(&mut map)?,
+                Key::Declared("careRequestType") => slot_care_request_type.read(&mut map)?,
+                Key::Declared("isActive") => {
+                    slot_is_active.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
+                }
+                Key::Declared("isDefaultRecordType") => {
+                    slot_is_default_record_type
+                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
+                }
+                Key::Declared("masterLabel") => slot_master_label.read(&mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.or_default(),
+            care_request_record_type: slot_care_request_record_type.or_default(),
+            care_request_records: slot_care_request_records.finish(),
+            care_request_type: slot_care_request_type.or_default(),
+            is_active: slot_is_active.or_default(),
+            is_default_record_type: slot_is_default_record_type.or_default(),
+            master_label: slot_master_label.or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl CareRequestConfiguration {
@@ -203,11 +254,33 @@ impl crate::component::MetadataType for CareRequestConfiguration {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct CareRequestRecords {
     #[serde(rename = "careRequestRecord", default)]
     pub care_request_record: String,
+}
+impl<'de> serde::Deserialize<'de> for CareRequestRecords {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for CareRequestRecords {
+    const NAME: &'static str = "CareRequestRecords";
+    const FIELDS: &'static [&'static str] = &["careRequestRecord"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{ignore, Key, Keys};
+        let mut slot_care_request_record = crate::struct_reader::Single::new("careRequestRecord");
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Key::Declared("careRequestRecord") => slot_care_request_record.read(&mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            care_request_record: slot_care_request_record.or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl CareRequestRecords {

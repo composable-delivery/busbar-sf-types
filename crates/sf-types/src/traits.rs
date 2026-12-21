@@ -16,7 +16,6 @@
 use crate::descriptor::UNDECLARED_MAX_DEPTH;
 use crate::document::check_root;
 use serde::{de::DeserializeOwned, Serialize};
-use std::num::NonZeroUsize;
 use thiserror::Error;
 
 /// The error returned by [`XmlSerializable::to_metadata_xml`] and
@@ -232,9 +231,9 @@ pub trait XmlSerializable: MetadataType {
 
     /// Deserialize from Salesforce Metadata API XML format.
     ///
-    /// The items of a list may have other elements of the same parent between them. The events
-    /// of those elements are held until the next item is read, up to
-    /// [`SEPARATED_LIST_MAX_EVENTS`].
+    /// The items of a list may have other elements of the same parent between them: the items
+    /// of one list are read as one list, in the order they have in the document, and the
+    /// elements between them are read in the same pass, without being held.
     ///
     /// The text is scanned once, without building a tree, under
     /// [`Limits::DEFAULT`](crate::document::Limits::DEFAULT); the scan also checks that the
@@ -248,9 +247,8 @@ pub trait XmlSerializable: MetadataType {
     /// Returns [`XmlError::Deserialize`] when the document is not well-formed, exceeds a bound
     /// of [`Limits::DEFAULT`](crate::document::Limits::DEFAULT), has a root element of
     /// another name, has other content after the
-    /// root element, is not valid for the type, or has more than
-    /// [`SEPARATED_LIST_MAX_EVENTS`] events between two items of one list. The source of a
-    /// refusal by the scan does not quote the document.
+    /// root element, or is not valid for the type, an element that is not a list among them
+    /// that comes up twice. The source of a refusal by the scan does not quote the document.
     fn from_metadata_xml(xml: &str) -> Result<Self, XmlError> {
         check_root(xml, Self::XML_ROOT_ELEMENT)?;
         deserialize_unchecked(xml, &Limits::DEFAULT)
@@ -280,7 +278,6 @@ pub(crate) fn deserialize_unchecked<T: MetadataType>(
     limits: &Limits,
 ) -> Result<T, XmlError> {
     let mut deserializer = quick_xml::de::Deserializer::from_str(xml);
-    deserializer.event_buffer_size(NonZeroUsize::new(SEPARATED_LIST_MAX_EVENTS));
     deserializer
         .resolver_mut()
         .set_max_namespace_bindings(namespace_bindings_bound(limits));
@@ -299,15 +296,6 @@ fn typed_read_depth(limits: &Limits) -> usize {
 fn namespace_bindings_bound(limits: &Limits) -> usize {
     limits.max_attributes().saturating_mul(limits.max_depth())
 }
-
-/// The most XML events [`XmlSerializable::from_metadata_xml`] holds between two items of one
-/// list that are not adjacent.
-///
-/// An element, its end, and a run of text each count as events, so an element with children
-/// counts every event inside it. A document whose list items are adjacent holds no events, so
-/// its size is not limited by this constant. A document with more events than this between two
-/// items of one list is an [`XmlError::Deserialize`].
-pub const SEPARATED_LIST_MAX_EVENTS: usize = 1_000_000;
 
 /// Blanket implementation: all MetadataType types automatically support XML serialization
 impl<T: MetadataType> XmlSerializable for T {}

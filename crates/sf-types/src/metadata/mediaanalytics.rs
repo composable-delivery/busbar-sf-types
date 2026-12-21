@@ -3,7 +3,7 @@
 /// The Metadata API type `OpportunityScoreSettings`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-opportunityscoresettings.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct OpportunityScoreSettings {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -11,10 +11,38 @@ pub struct OpportunityScoreSettings {
     #[serde(
         rename = "enableOpportunityScoring",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_opportunity_scoring: Option<bool>,
+}
+impl<'de> serde::Deserialize<'de> for OpportunityScoreSettings {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for OpportunityScoreSettings {
+    const NAME: &'static str = "OpportunityScoreSettings";
+    const FIELDS: &'static [&'static str] = &["fullName", "enableOpportunityScoring"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{ignore, Key, Keys};
+        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
+        let mut slot_enable_opportunity_scoring =
+            crate::struct_reader::Single::new("enableOpportunityScoring");
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
+                Key::Declared("enableOpportunityScoring") => {
+                    slot_enable_opportunity_scoring
+                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
+                }
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.or_default(),
+            enable_opportunity_scoring: slot_enable_opportunity_scoring.or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl OpportunityScoreSettings {
@@ -93,7 +121,7 @@ impl crate::traits::SettingsType for OpportunityScoreSettings {
 /// The Metadata API type `PipelineInspMetricConfig`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-pipelineinspmetricconfig.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct PipelineInspMetricConfig {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -103,7 +131,6 @@ pub struct PipelineInspMetricConfig {
     #[serde(
         rename = "isProtected",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_protected: Option<bool>,
@@ -111,6 +138,48 @@ pub struct PipelineInspMetricConfig {
     pub master_label: String,
     #[serde(rename = "metric")]
     pub metric: PipelineInspectionMetric,
+}
+impl<'de> serde::Deserialize<'de> for PipelineInspMetricConfig {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for PipelineInspMetricConfig {
+    const NAME: &'static str = "PipelineInspMetricConfig";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "isCumulative",
+        "isProtected",
+        "masterLabel",
+        "metric",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{ignore, Key, Keys};
+        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
+        let mut slot_is_cumulative = crate::struct_reader::Single::new("isCumulative");
+        let mut slot_is_protected = crate::struct_reader::Single::new("isProtected");
+        let mut slot_master_label = crate::struct_reader::Single::new("masterLabel");
+        let mut slot_metric = crate::struct_reader::Single::new("metric");
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
+                Key::Declared("isCumulative") => slot_is_cumulative.read(&mut map)?,
+                Key::Declared("isProtected") => {
+                    slot_is_protected.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
+                }
+                Key::Declared("masterLabel") => slot_master_label.read(&mut map)?,
+                Key::Declared("metric") => slot_metric.read(&mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.or_default(),
+            is_cumulative: slot_is_cumulative.or_default(),
+            is_protected: slot_is_protected.or_default(),
+            master_label: slot_master_label.or_default(),
+            metric: slot_metric.required(&map)?,
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl PipelineInspMetricConfig {

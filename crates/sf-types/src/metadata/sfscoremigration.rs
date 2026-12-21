@@ -126,7 +126,7 @@ pub(crate) static SCHEDULING_MODE_DESCRIPTOR: crate::descriptor::TypeDescriptor 
 impl crate::descriptor::Described for SchedulingMode {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &SCHEDULING_MODE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ServiceScheduleConfig {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -134,14 +134,12 @@ pub struct ServiceScheduleConfig {
     #[serde(
         rename = "areOnlyApprovedAbsnConsidered",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub are_only_approved_absn_considered: Option<bool>,
     #[serde(
         rename = "defaultAerialTravelSpeed",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub default_aerial_travel_speed: Option<i32>,
@@ -150,21 +148,18 @@ pub struct ServiceScheduleConfig {
     #[serde(
         rename = "isCmplxWrkSldngByTerrEnabled",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_cmplx_wrk_sldng_by_terr_enabled: Option<bool>,
     #[serde(
         rename = "isIndvRsrcCrewSchdConsidered",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_indv_rsrc_crew_schd_considered: Option<bool>,
     #[serde(
         rename = "isSvcRsrcCrewsSkillAgg",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_svc_rsrc_crews_skill_agg: Option<bool>,
@@ -173,24 +168,119 @@ pub struct ServiceScheduleConfig {
     #[serde(
         rename = "maxDaysForSchedulingHorizon",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub max_days_for_scheduling_horizon: Option<i32>,
     #[serde(
         rename = "schedulingMode",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub scheduling_mode: Option<SchedulingMode>,
     #[serde(
         rename = "travelTimeBuffer",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub travel_time_buffer: Option<i32>,
+}
+impl<'de> serde::Deserialize<'de> for ServiceScheduleConfig {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for ServiceScheduleConfig {
+    const NAME: &'static str = "ServiceScheduleConfig";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "areOnlyApprovedAbsnConsidered",
+        "defaultAerialTravelSpeed",
+        "distanceMeasurementUnit",
+        "isCmplxWrkSldngByTerrEnabled",
+        "isIndvRsrcCrewSchdConsidered",
+        "isSvcRsrcCrewsSkillAgg",
+        "masterLabel",
+        "maxDaysForSchedulingHorizon",
+        "schedulingMode",
+        "travelTimeBuffer",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{ignore, Key, Keys};
+        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
+        let mut slot_are_only_approved_absn_considered =
+            crate::struct_reader::Single::new("areOnlyApprovedAbsnConsidered");
+        let mut slot_default_aerial_travel_speed =
+            crate::struct_reader::Single::new("defaultAerialTravelSpeed");
+        let mut slot_distance_measurement_unit =
+            crate::struct_reader::Single::new("distanceMeasurementUnit");
+        let mut slot_is_cmplx_wrk_sldng_by_terr_enabled =
+            crate::struct_reader::Single::new("isCmplxWrkSldngByTerrEnabled");
+        let mut slot_is_indv_rsrc_crew_schd_considered =
+            crate::struct_reader::Single::new("isIndvRsrcCrewSchdConsidered");
+        let mut slot_is_svc_rsrc_crews_skill_agg =
+            crate::struct_reader::Single::new("isSvcRsrcCrewsSkillAgg");
+        let mut slot_master_label = crate::struct_reader::Single::new("masterLabel");
+        let mut slot_max_days_for_scheduling_horizon =
+            crate::struct_reader::Single::new("maxDaysForSchedulingHorizon");
+        let mut slot_scheduling_mode = crate::struct_reader::Single::new("schedulingMode");
+        let mut slot_travel_time_buffer = crate::struct_reader::Single::new("travelTimeBuffer");
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
+                Key::Declared("areOnlyApprovedAbsnConsidered") => {
+                    slot_are_only_approved_absn_considered
+                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
+                }
+                Key::Declared("defaultAerialTravelSpeed") => {
+                    slot_default_aerial_travel_speed
+                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
+                }
+                Key::Declared("distanceMeasurementUnit") => {
+                    slot_distance_measurement_unit.read(&mut map)?
+                }
+                Key::Declared("isCmplxWrkSldngByTerrEnabled") => {
+                    slot_is_cmplx_wrk_sldng_by_terr_enabled
+                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
+                }
+                Key::Declared("isIndvRsrcCrewSchdConsidered") => {
+                    slot_is_indv_rsrc_crew_schd_considered
+                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
+                }
+                Key::Declared("isSvcRsrcCrewsSkillAgg") => {
+                    slot_is_svc_rsrc_crews_skill_agg
+                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
+                }
+                Key::Declared("masterLabel") => slot_master_label.read(&mut map)?,
+                Key::Declared("maxDaysForSchedulingHorizon") => {
+                    slot_max_days_for_scheduling_horizon
+                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
+                }
+                Key::Declared("schedulingMode") => {
+                    slot_scheduling_mode
+                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
+                }
+                Key::Declared("travelTimeBuffer") => {
+                    slot_travel_time_buffer
+                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
+                }
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.or_default(),
+            are_only_approved_absn_considered: slot_are_only_approved_absn_considered.or_default(),
+            default_aerial_travel_speed: slot_default_aerial_travel_speed.or_default(),
+            distance_measurement_unit: slot_distance_measurement_unit.required(&map)?,
+            is_cmplx_wrk_sldng_by_terr_enabled: slot_is_cmplx_wrk_sldng_by_terr_enabled
+                .or_default(),
+            is_indv_rsrc_crew_schd_considered: slot_is_indv_rsrc_crew_schd_considered.or_default(),
+            is_svc_rsrc_crews_skill_agg: slot_is_svc_rsrc_crews_skill_agg.or_default(),
+            master_label: slot_master_label.or_default(),
+            max_days_for_scheduling_horizon: slot_max_days_for_scheduling_horizon.or_default(),
+            scheduling_mode: slot_scheduling_mode.or_default(),
+            travel_time_buffer: slot_travel_time_buffer.or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl ServiceScheduleConfig {

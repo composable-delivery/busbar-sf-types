@@ -3,7 +3,7 @@
 /// The Metadata API type `CollectionsDashboardSettings`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-collectionsdashboardsettings.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct CollectionsDashboardSettings {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -11,10 +11,38 @@ pub struct CollectionsDashboardSettings {
     #[serde(
         rename = "enableCollectionsDashboard",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_collections_dashboard: Option<bool>,
+}
+impl<'de> serde::Deserialize<'de> for CollectionsDashboardSettings {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for CollectionsDashboardSettings {
+    const NAME: &'static str = "CollectionsDashboardSettings";
+    const FIELDS: &'static [&'static str] = &["fullName", "enableCollectionsDashboard"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{ignore, Key, Keys};
+        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
+        let mut slot_enable_collections_dashboard =
+            crate::struct_reader::Single::new("enableCollectionsDashboard");
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
+                Key::Declared("enableCollectionsDashboard") => {
+                    slot_enable_collections_dashboard
+                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
+                }
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.or_default(),
+            enable_collections_dashboard: slot_enable_collections_dashboard.or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl CollectionsDashboardSettings {
@@ -90,7 +118,7 @@ impl crate::traits::SettingsType for CollectionsDashboardSettings {
     const SCRATCH_DEF_KEY: &'static str = "collectionsDashboardSettings";
     const MEMBER_NAME: &'static str = "CollectionsDashboard";
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct IncludeEstTaxInQuoteSettings {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -98,10 +126,38 @@ pub struct IncludeEstTaxInQuoteSettings {
     #[serde(
         rename = "enableQuoteEstimatedTax",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_quote_estimated_tax: Option<bool>,
+}
+impl<'de> serde::Deserialize<'de> for IncludeEstTaxInQuoteSettings {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for IncludeEstTaxInQuoteSettings {
+    const NAME: &'static str = "IncludeEstTaxInQuoteSettings";
+    const FIELDS: &'static [&'static str] = &["fullName", "enableQuoteEstimatedTax"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{ignore, Key, Keys};
+        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
+        let mut slot_enable_quote_estimated_tax =
+            crate::struct_reader::Single::new("enableQuoteEstimatedTax");
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
+                Key::Declared("enableQuoteEstimatedTax") => {
+                    slot_enable_quote_estimated_tax
+                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
+                }
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.or_default(),
+            enable_quote_estimated_tax: slot_enable_quote_estimated_tax.or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl IncludeEstTaxInQuoteSettings {
@@ -180,7 +236,7 @@ impl crate::traits::SettingsType for IncludeEstTaxInQuoteSettings {
 /// The Metadata API type `InvLatePymntRiskCalcSettings`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-invlatepymntriskcalcsettings.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct InvLatePymntRiskCalcSettings {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -188,10 +244,36 @@ pub struct InvLatePymntRiskCalcSettings {
     #[serde(
         rename = "enableInvLatePymntRiskCalc",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_inv_late_pymnt_risk_calc: Option<bool>,
+}
+impl<'de> serde::Deserialize<'de> for InvLatePymntRiskCalcSettings {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for InvLatePymntRiskCalcSettings {
+    const NAME: &'static str = "InvLatePymntRiskCalcSettings";
+    const FIELDS: &'static [&'static str] = &["fullName", "enableInvLatePymntRiskCalc"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{ignore, Key, Keys};
+        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
+        let mut slot_enable_inv_late_pymnt_risk_calc =
+            crate::struct_reader::Single::new("enableInvLatePymntRiskCalc");
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
+                Key::Declared("enableInvLatePymntRiskCalc") => slot_enable_inv_late_pymnt_risk_calc
+                    .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.or_default(),
+            enable_inv_late_pymnt_risk_calc: slot_enable_inv_late_pymnt_risk_calc.or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl InvLatePymntRiskCalcSettings {

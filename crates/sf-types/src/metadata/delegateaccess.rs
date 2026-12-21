@@ -3,7 +3,7 @@
 /// The Metadata API type `DelegateGroup`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-delegategroup.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct DelegateGroup {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -24,6 +24,64 @@ pub struct DelegateGroup {
     pub profiles: Vec<String>,
     #[serde(rename = "roles", default)]
     pub roles: Vec<String>,
+}
+impl<'de> serde::Deserialize<'de> for DelegateGroup {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for DelegateGroup {
+    const NAME: &'static str = "DelegateGroup";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "customObjects",
+        "groups",
+        "label",
+        "loginAccess",
+        "permissionSetGroups",
+        "permissionSets",
+        "profiles",
+        "roles",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{ignore, Key, Keys};
+        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
+        let mut slot_custom_objects = crate::struct_reader::List::new();
+        let mut slot_groups = crate::struct_reader::List::new();
+        let mut slot_label = crate::struct_reader::Single::new("label");
+        let mut slot_login_access = crate::struct_reader::Single::new("loginAccess");
+        let mut slot_permission_set_groups = crate::struct_reader::List::new();
+        let mut slot_permission_sets = crate::struct_reader::List::new();
+        let mut slot_profiles = crate::struct_reader::List::new();
+        let mut slot_roles = crate::struct_reader::List::new();
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
+                Key::Declared("customObjects") => slot_custom_objects.read(&mut map)?,
+                Key::Declared("groups") => slot_groups.read(&mut map)?,
+                Key::Declared("label") => slot_label.read(&mut map)?,
+                Key::Declared("loginAccess") => slot_login_access.read(&mut map)?,
+                Key::Declared("permissionSetGroups") => {
+                    slot_permission_set_groups.read(&mut map)?
+                }
+                Key::Declared("permissionSets") => slot_permission_sets.read(&mut map)?,
+                Key::Declared("profiles") => slot_profiles.read(&mut map)?,
+                Key::Declared("roles") => slot_roles.read(&mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.or_default(),
+            custom_objects: slot_custom_objects.finish(),
+            groups: slot_groups.finish(),
+            label: slot_label.or_default(),
+            login_access: slot_login_access.or_default(),
+            permission_set_groups: slot_permission_set_groups.finish(),
+            permission_sets: slot_permission_sets.finish(),
+            profiles: slot_profiles.finish(),
+            roles: slot_roles.finish(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl DelegateGroup {

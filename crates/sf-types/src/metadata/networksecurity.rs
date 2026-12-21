@@ -3,7 +3,7 @@
 /// The Metadata API type `BlacklistedConsumer`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-blacklistedconsumer.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct BlacklistedConsumer {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -16,6 +16,49 @@ pub struct BlacklistedConsumer {
     pub consumer_name: String,
     #[serde(rename = "masterLabel", default)]
     pub master_label: String,
+}
+impl<'de> serde::Deserialize<'de> for BlacklistedConsumer {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for BlacklistedConsumer {
+    const NAME: &'static str = "BlacklistedConsumer";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "blockedByApiWhitelisting",
+        "consumerKey",
+        "consumerName",
+        "masterLabel",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{ignore, Key, Keys};
+        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
+        let mut slot_blocked_by_api_whitelisting =
+            crate::struct_reader::Single::new("blockedByApiWhitelisting");
+        let mut slot_consumer_key = crate::struct_reader::Single::new("consumerKey");
+        let mut slot_consumer_name = crate::struct_reader::Single::new("consumerName");
+        let mut slot_master_label = crate::struct_reader::Single::new("masterLabel");
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
+                Key::Declared("blockedByApiWhitelisting") => {
+                    slot_blocked_by_api_whitelisting.read(&mut map)?
+                }
+                Key::Declared("consumerKey") => slot_consumer_key.read(&mut map)?,
+                Key::Declared("consumerName") => slot_consumer_name.read(&mut map)?,
+                Key::Declared("masterLabel") => slot_master_label.read(&mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.or_default(),
+            blocked_by_api_whitelisting: slot_blocked_by_api_whitelisting.or_default(),
+            consumer_key: slot_consumer_key.or_default(),
+            consumer_name: slot_consumer_name.or_default(),
+            master_label: slot_master_label.or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl BlacklistedConsumer {
@@ -149,13 +192,38 @@ impl crate::component::MetadataType for BlacklistedConsumer {
 /// The Metadata API type `CorsWhitelistOrigin`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-corswhitelistorigin.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct CorsWhitelistOrigin {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
     #[serde(rename = "urlPattern", default)]
     pub url_pattern: String,
+}
+impl<'de> serde::Deserialize<'de> for CorsWhitelistOrigin {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for CorsWhitelistOrigin {
+    const NAME: &'static str = "CorsWhitelistOrigin";
+    const FIELDS: &'static [&'static str] = &["fullName", "urlPattern"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{ignore, Key, Keys};
+        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
+        let mut slot_url_pattern = crate::struct_reader::Single::new("urlPattern");
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
+                Key::Declared("urlPattern") => slot_url_pattern.read(&mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.or_default(),
+            url_pattern: slot_url_pattern.or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl CorsWhitelistOrigin {
@@ -441,7 +509,7 @@ impl crate::descriptor::Described for IPAddressFeature {
 /// The Metadata API type `IPAddressRange`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-ipaddressrange.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct IPAddressRange {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -461,7 +529,6 @@ pub struct IPAddressRange {
     #[serde(
         rename = "isProtected",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_protected: Option<bool>,
@@ -469,6 +536,63 @@ pub struct IPAddressRange {
     pub master_label: String,
     #[serde(rename = "startIpAddress", default)]
     pub start_ip_address: String,
+}
+impl<'de> serde::Deserialize<'de> for IPAddressRange {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for IPAddressRange {
+    const NAME: &'static str = "IPAddressRange";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "description",
+        "endIpAddress",
+        "ipAddressFeature",
+        "ipAddressUsageScope",
+        "isProtected",
+        "masterLabel",
+        "startIpAddress",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{ignore, Key, Keys};
+        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
+        let mut slot_description = crate::struct_reader::Single::new("description");
+        let mut slot_end_ip_address = crate::struct_reader::Single::new("endIpAddress");
+        let mut slot_ip_address_feature = crate::struct_reader::Single::new("ipAddressFeature");
+        let mut slot_ip_address_usage_scope =
+            crate::struct_reader::Single::new("ipAddressUsageScope");
+        let mut slot_is_protected = crate::struct_reader::Single::new("isProtected");
+        let mut slot_master_label = crate::struct_reader::Single::new("masterLabel");
+        let mut slot_start_ip_address = crate::struct_reader::Single::new("startIpAddress");
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
+                Key::Declared("description") => slot_description.read(&mut map)?,
+                Key::Declared("endIpAddress") => slot_end_ip_address.read(&mut map)?,
+                Key::Declared("ipAddressFeature") => slot_ip_address_feature.read(&mut map)?,
+                Key::Declared("ipAddressUsageScope") => {
+                    slot_ip_address_usage_scope.read(&mut map)?
+                }
+                Key::Declared("isProtected") => {
+                    slot_is_protected.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
+                }
+                Key::Declared("masterLabel") => slot_master_label.read(&mut map)?,
+                Key::Declared("startIpAddress") => slot_start_ip_address.read(&mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.or_default(),
+            description: slot_description.or_default(),
+            end_ip_address: slot_end_ip_address.or_default(),
+            ip_address_feature: slot_ip_address_feature.required(&map)?,
+            ip_address_usage_scope: slot_ip_address_usage_scope.required(&map)?,
+            is_protected: slot_is_protected.or_default(),
+            master_label: slot_master_label.or_default(),
+            start_ip_address: slot_start_ip_address.or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl IPAddressRange {
@@ -785,13 +909,38 @@ impl crate::descriptor::Described for InboundConnPropertyName {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &INBOUND_CONN_PROPERTY_NAME_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct InboundNetworkConnProperty {
     #[serde(rename = "propertyName")]
     pub property_name: InboundConnPropertyName,
     #[serde(rename = "propertyValue", default)]
     pub property_value: String,
+}
+impl<'de> serde::Deserialize<'de> for InboundNetworkConnProperty {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for InboundNetworkConnProperty {
+    const NAME: &'static str = "InboundNetworkConnProperty";
+    const FIELDS: &'static [&'static str] = &["propertyName", "propertyValue"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{ignore, Key, Keys};
+        let mut slot_property_name = crate::struct_reader::Single::new("propertyName");
+        let mut slot_property_value = crate::struct_reader::Single::new("propertyValue");
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Key::Declared("propertyName") => slot_property_name.read(&mut map)?,
+                Key::Declared("propertyValue") => slot_property_value.read(&mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            property_name: slot_property_name.required(&map)?,
+            property_value: slot_property_value.or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl InboundNetworkConnProperty {
@@ -860,7 +1009,7 @@ impl crate::descriptor::Described for InboundNetworkConnProperty {
 /// The Metadata API type `InboundNetworkConnection`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-inboundnetworkconnection.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct InboundNetworkConnection {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -877,6 +1026,56 @@ pub struct InboundNetworkConnection {
     pub label: String,
     #[serde(rename = "status")]
     pub status: ExternalConnectionStatus,
+}
+impl<'de> serde::Deserialize<'de> for InboundNetworkConnection {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for InboundNetworkConnection {
+    const NAME: &'static str = "InboundNetworkConnection";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "connectionType",
+        "description",
+        "inboundNetworkConnProperties",
+        "isActive",
+        "label",
+        "status",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{ignore, Key, Keys};
+        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
+        let mut slot_connection_type = crate::struct_reader::Single::new("connectionType");
+        let mut slot_description = crate::struct_reader::Single::new("description");
+        let mut slot_inbound_network_conn_properties = crate::struct_reader::List::new();
+        let mut slot_is_active = crate::struct_reader::Single::new("isActive");
+        let mut slot_label = crate::struct_reader::Single::new("label");
+        let mut slot_status = crate::struct_reader::Single::new("status");
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
+                Key::Declared("connectionType") => slot_connection_type.read(&mut map)?,
+                Key::Declared("description") => slot_description.read(&mut map)?,
+                Key::Declared("inboundNetworkConnProperties") => {
+                    slot_inbound_network_conn_properties.read(&mut map)?
+                }
+                Key::Declared("isActive") => slot_is_active.read(&mut map)?,
+                Key::Declared("label") => slot_label.read(&mut map)?,
+                Key::Declared("status") => slot_status.read(&mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.or_default(),
+            connection_type: slot_connection_type.required(&map)?,
+            description: slot_description.or_default(),
+            inbound_network_conn_properties: slot_inbound_network_conn_properties.finish(),
+            is_active: slot_is_active.or_default(),
+            label: slot_label.or_default(),
+            status: slot_status.required(&map)?,
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl InboundNetworkConnection {
@@ -1200,13 +1399,38 @@ impl crate::descriptor::Described for OutboundConnPropertyName {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &OUTBOUND_CONN_PROPERTY_NAME_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct OutboundNetworkConnProperty {
     #[serde(rename = "propertyName")]
     pub property_name: OutboundConnPropertyName,
     #[serde(rename = "propertyValue", default)]
     pub property_value: String,
+}
+impl<'de> serde::Deserialize<'de> for OutboundNetworkConnProperty {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for OutboundNetworkConnProperty {
+    const NAME: &'static str = "OutboundNetworkConnProperty";
+    const FIELDS: &'static [&'static str] = &["propertyName", "propertyValue"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{ignore, Key, Keys};
+        let mut slot_property_name = crate::struct_reader::Single::new("propertyName");
+        let mut slot_property_value = crate::struct_reader::Single::new("propertyValue");
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Key::Declared("propertyName") => slot_property_name.read(&mut map)?,
+                Key::Declared("propertyValue") => slot_property_value.read(&mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            property_name: slot_property_name.required(&map)?,
+            property_value: slot_property_value.or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl OutboundNetworkConnProperty {
@@ -1275,7 +1499,7 @@ impl crate::descriptor::Described for OutboundNetworkConnProperty {
 /// The Metadata API type `OutboundNetworkConnection`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-outboundnetworkconnection.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct OutboundNetworkConnection {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -1296,6 +1520,56 @@ pub struct OutboundNetworkConnection {
     pub outbound_network_conn_properties: Vec<OutboundNetworkConnProperty>,
     #[serde(rename = "status")]
     pub status: ExternalConnectionStatus,
+}
+impl<'de> serde::Deserialize<'de> for OutboundNetworkConnection {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for OutboundNetworkConnection {
+    const NAME: &'static str = "OutboundNetworkConnection";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "connectionType",
+        "description",
+        "isActive",
+        "label",
+        "outboundNetworkConnProperties",
+        "status",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{ignore, Key, Keys};
+        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
+        let mut slot_connection_type = crate::struct_reader::Single::new("connectionType");
+        let mut slot_description = crate::struct_reader::Single::new("description");
+        let mut slot_is_active = crate::struct_reader::Single::new("isActive");
+        let mut slot_label = crate::struct_reader::Single::new("label");
+        let mut slot_outbound_network_conn_properties = crate::struct_reader::List::new();
+        let mut slot_status = crate::struct_reader::Single::new("status");
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
+                Key::Declared("connectionType") => slot_connection_type.read(&mut map)?,
+                Key::Declared("description") => slot_description.read(&mut map)?,
+                Key::Declared("isActive") => slot_is_active.read(&mut map)?,
+                Key::Declared("label") => slot_label.read(&mut map)?,
+                Key::Declared("outboundNetworkConnProperties") => {
+                    slot_outbound_network_conn_properties.read(&mut map)?
+                }
+                Key::Declared("status") => slot_status.read(&mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.or_default(),
+            connection_type: slot_connection_type.required(&map)?,
+            description: slot_description.or_default(),
+            is_active: slot_is_active.or_default(),
+            label: slot_label.or_default(),
+            outbound_network_conn_properties: slot_outbound_network_conn_properties.finish(),
+            status: slot_status.required(&map)?,
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl OutboundNetworkConnection {
@@ -1470,13 +1744,38 @@ impl crate::component::MetadataType for OutboundNetworkConnection {
 /// The Metadata API type `RedirectWhitelistUrl`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-redirectwhitelisturl.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct RedirectWhitelistUrl {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
     #[serde(rename = "url", default)]
     pub url: String,
+}
+impl<'de> serde::Deserialize<'de> for RedirectWhitelistUrl {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for RedirectWhitelistUrl {
+    const NAME: &'static str = "RedirectWhitelistUrl";
+    const FIELDS: &'static [&'static str] = &["fullName", "url"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{ignore, Key, Keys};
+        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
+        let mut slot_url = crate::struct_reader::Single::new("url");
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
+                Key::Declared("url") => slot_url.read(&mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.or_default(),
+            url: slot_url.or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl RedirectWhitelistUrl {

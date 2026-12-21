@@ -6,7 +6,7 @@ use crate::generated::{generate, Generated};
 const HOLDER: &str = "CustomObjectHolder";
 
 fn with(generated: &Generated, field: &str) -> Option<String> {
-    generated.deserialize_with(HOLDER, field)
+    generated.reader(HOLDER, field)
 }
 
 #[test]
@@ -14,7 +14,7 @@ fn a_list_of_an_enum_reads_its_items_from_text() {
     let generated = generate("cross_file_references");
     assert_eq!(
         with(&generated, "list_kind").as_deref(),
-        Some("crate::enum_list::from_text")
+        Some("crate::enum_list::EnumText")
     );
 }
 
@@ -23,7 +23,7 @@ fn an_optional_list_of_an_enum_reads_its_items_from_text() {
     let generated = generate("cross_file_references");
     assert_eq!(
         with(&generated, "optional_list_kind").as_deref(),
-        Some("crate::enum_list::from_text")
+        Some("crate::enum_list::EnumText")
     );
 }
 
@@ -59,6 +59,6 @@ fn an_optional_enum_keeps_the_empty_element_reader() {
     let generated = generate("cross_file_references");
     assert_eq!(
         with(&generated, "optional_kind").as_deref(),
-        Some("crate::empty_element::none_if_empty")
+        Some("crate::empty_element::NoneIfEmpty")
     );
 }
