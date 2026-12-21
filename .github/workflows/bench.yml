@@ -29,7 +29,7 @@ env:
 jobs:
   corpus:
     name: Fixture benchmarks (ubuntu-latest)
-    runs-on: ubuntu-x64-16GB
+    runs-on: ubuntu-x64-32GB
     timeout-minutes: 90
     steps:
       # The fixtures are a submodule: the retrieves of one org at each supported API version.
