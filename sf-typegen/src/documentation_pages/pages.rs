@@ -67,6 +67,10 @@ impl DocumentationPages {
     /// item is that of the page's Markdown text and ends in `.md`; the URL kept is that of
     /// the page a browser shows, which ends in `.html`.
     ///
+    /// The index also lists the page of a type as it was in one release, under a path
+    /// segment such as `v68.0`. Such an item is not kept: the page kept names no release, so
+    /// it leads to the current one.
+    ///
     /// # Errors
     ///
     /// Returns [`DocumentationPagesError::NoGuide`] when `index` has no such section or the
@@ -85,7 +89,7 @@ impl DocumentationPages {
             let Some((title, markdown)) = in_guide.then(|| list_item(line)).flatten() else {
                 continue;
             };
-            if !is_type_name(title) {
+            if !is_type_name(title) || names_release(markdown) {
                 continue;
             }
             let Some(stem) = markdown.strip_suffix(MARKDOWN_EXTENSION) else {
@@ -186,6 +190,18 @@ fn is_type_name(title: &str) -> bool {
         && title
             .bytes()
             .all(|byte| byte.is_ascii_alphanumeric() || byte == b'_')
+}
+
+/// Whether a path segment of `url` names a release: `v`, digits, `.` and digits, such as
+/// `v68.0`.
+fn names_release(url: &str) -> bool {
+    let digits = |text: &str| !text.is_empty() && text.bytes().all(|byte| byte.is_ascii_digit());
+    url.split('/').any(|segment| {
+        segment
+            .strip_prefix('v')
+            .and_then(|version| version.split_once('.'))
+            .is_some_and(|(major, minor)| digits(major) && digits(minor))
+    })
 }
 
 /// The error of reading [`DocumentationPages`].
