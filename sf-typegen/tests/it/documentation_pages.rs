@@ -88,6 +88,29 @@ fn one_name_with_two_pages_is_refused_and_with_one_page_twice_is_not() {
 }
 
 #[test]
+fn the_page_of_one_release_is_not_kept() {
+    let index = "\
+## Metadata API Developer Guide
+- [Flow](https://example.test/docs/meta/v68.0/flow.md)
+- [Flow](https://example.test/docs/meta/flow.md)
+- [Flow](https://example.test/docs/meta/v67.0/flow.md)
+- [Bot](https://example.test/docs/meta/v68.0/bot.md)
+- [Vote](https://example.test/docs/meta/v2/video.overview/vote.md)
+";
+    let pages = DocumentationPages::from_index(index).expect("an index");
+    assert_eq!(pages.type_names().collect::<Vec<_>>(), ["Flow", "Vote"]);
+    assert_eq!(
+        pages.url("Flow"),
+        Some("https://example.test/docs/meta/flow.html")
+    );
+    // Only `v`, digits, `.` and digits is a release: `v2` and `video.overview` are not.
+    assert_eq!(
+        pages.url("Vote"),
+        Some("https://example.test/docs/meta/v2/video.overview/vote.html")
+    );
+}
+
+#[test]
 fn a_type_whose_url_is_not_markdown_is_refused() {
     let index = "## Metadata API Developer Guide\n- [Flow](https://example.test/flow.htm)\n";
     let error = DocumentationPages::from_index(index).expect_err("not Markdown");
