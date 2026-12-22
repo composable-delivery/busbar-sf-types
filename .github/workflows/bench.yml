@@ -1,7 +1,8 @@
 name: Benchmarks
 
-# Runs the two benchmarks of busbar-sf-types over the fixtures: `corpus` (throughput) and
-# `corpus_memory` (heap memory). The results are in the summary of the run and in its artifact.
+# Runs the benchmarks of busbar-sf-types over the latest default API version's fixtures:
+# `corpus_memory` (heap memory + per-feature breakdown), `corpus` (overall throughput), and
+# `by_feature` (per-feature throughput). The results are in the summary and artifact.
 
 on:
   push:
@@ -13,6 +14,12 @@ on:
       - "rust-toolchain.toml"
       - ".github/workflows/bench.yml"
   workflow_dispatch:
+    inputs:
+      features:
+        description: "Comma-separated Cargo features to benchmark (empty = full corpus + all features)"
+        required: false
+        default: ""
+        type: string
 
 permissions:
   contents: read
@@ -48,19 +55,43 @@ jobs:
         env:
           CARGO_PROFILE_BENCH_OPT_LEVEL: 1
           CARGO_PROFILE_BENCH_LTO: "false"
+          BENCH_FEATURES: ${{ inputs.features }}
         run: |
           set -o pipefail
-          cargo bench -p busbar-sf-types --bench corpus_memory --locked \
-            --features full,dyn-component | tee memory.log
+          if [ -n "$BENCH_FEATURES" ]; then
+            cargo bench -p busbar-sf-types --bench corpus_memory --locked \
+              --no-default-features --features "${BENCH_FEATURES},dyn-component" \
+              | tee memory.log
+          else
+            cargo bench -p busbar-sf-types --bench corpus_memory --locked \
+              --features full,dyn-component | tee memory.log
+          fi
 
       # The throughput numbers are those of a shared runner: compare them within one run.
       - name: Measure throughput
+        if: ${{ inputs.features == '' }}
         shell: bash
         run: |
           set -o pipefail
           cargo bench -p busbar-sf-types --bench corpus --locked \
             --features full,dyn-component -- --warm-up-time 1 --measurement-time 5 \
             | tee throughput.log
+
+      - name: Measure per-feature throughput
+        shell: bash
+        env:
+          BENCH_FEATURES: ${{ inputs.features }}
+        run: |
+          set -o pipefail
+          if [ -n "$BENCH_FEATURES" ]; then
+            cargo bench -p busbar-sf-types --bench by_feature --locked \
+              --no-default-features --features "${BENCH_FEATURES},dyn-component" \
+              -- --warm-up-time 1 --measurement-time 3 | tee by_feature.log
+          else
+            cargo bench -p busbar-sf-types --bench by_feature --locked \
+              --features full,dyn-component -- --warm-up-time 0.5 --measurement-time 1 \
+              | tee by_feature.log
+          fi
 
       - name: Summarize
         if: always()
@@ -74,14 +105,22 @@ jobs:
               cat memory.log
             fi
             echo '```'
-            echo ""
-            echo "### Throughput on \`ubuntu-latest\` (\`corpus\`)"
-            echo ""
-            echo '```text'
             if [ -f throughput.log ]; then
+              echo ""
+              echo "### Throughput on \`ubuntu-latest\` (\`corpus\`)"
+              echo ""
+              echo '```text'
               grep -E "documents,|time:|thrpt:|^[0-9.]+/" throughput.log || cat throughput.log
+              echo '```'
             fi
-            echo '```'
+            if [ -f by_feature.log ]; then
+              echo ""
+              echo "### Per-feature throughput on \`ubuntu-latest\` (\`by_feature\`)"
+              echo ""
+              echo '```text'
+              grep -E "documents,|time:|thrpt:|^[0-9.]+/" by_feature.log || cat by_feature.log
+              echo '```'
+            fi
           } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Upload the results
@@ -92,5 +131,6 @@ jobs:
           path: |
             memory.log
             throughput.log
+            by_feature.log
             target/criterion/
           retention-days: 30

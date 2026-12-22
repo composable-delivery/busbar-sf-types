@@ -1,9 +1,14 @@
-//! Heap memory of reading, parsing and writing the metadata documents, retrieved from one org
-//! at three API versions, that parse strictly.
+//! Heap memory of reading, parsing and writing the metadata documents of the latest default API
+//! version ([`busbar_sf_types::API_VERSION`]) that parse strictly.
+//!
+//! Runs over all enabled metadata categories: pass `--features full,dyn-component` for the full
+//! corpus, or a subset such as `--no-default-features --features permissions,dyn-component` for
+//! fast single-feature measurement.
 //!
 //! The program measures with a global allocator that counts, so its numbers are exact and the
-//! same on every run of one build: it takes no samples and reports no time. It prints one
-//! table for each corpus. Each row is one operation, applied to every document on its own:
+//! same on every run of one build: it takes no samples and reports no time. It prints an overall
+//! summary table followed by a per-feature breakdown sorted descending by total XML bytes. Each
+//! row in the summary table is one operation, applied to every document on its own:
 //!
 //! | Row | Operation |
 //! |---|---|
@@ -22,6 +27,7 @@
 //! The peak of an operation is the most heap in use at one moment during it, above what was
 //! in use before it. The text of the document is not counted: the caller holds it.
 use std::alloc::{GlobalAlloc, Layout, System};
+use std::collections::BTreeMap;
 use std::hint::black_box;
 use std::sync::atomic::{AtomicUsize, Ordering};
 
@@ -30,7 +36,7 @@ use busbar_sf_types::dyn_component::{parse_component, parse_component_strict, Dy
 
 mod parsing_documents;
 
-use parsing_documents::{load, CorpusDocument, CORPORA};
+use parsing_documents::{load_latest, LoadedDocument};
 
 /// The bytes in use, the most in use since the last [`Heap::start`], and the allocations made.
 struct Heap {
@@ -144,7 +150,7 @@ struct Row<'a> {
     peak: usize,
     kept: usize,
     allocations: usize,
-    largest: Option<(usize, &'a CorpusDocument)>,
+    largest: Option<(usize, &'a LoadedDocument)>,
 }
 
 impl<'a> Row<'a> {
@@ -158,7 +164,7 @@ impl<'a> Row<'a> {
         }
     }
 
-    fn add(&mut self, used: Used, document: &'a CorpusDocument) {
+    fn add(&mut self, used: Used, document: &'a LoadedDocument) {
         self.peak += used.peak;
         self.kept += used.kept;
         self.allocations += used.allocations;
@@ -182,38 +188,101 @@ impl<'a> Row<'a> {
     }
 }
 
-fn parsed(document: &CorpusDocument) -> Box<dyn DynComponent> {
+/// Per-feature heap accumulators collected during the corpus pass.
+struct FeatureStats<'a> {
+    docs: usize,
+    bytes: usize,
+    lenient: Row<'a>,
+    strict: Row<'a>,
+    write: Row<'a>,
+}
+
+impl<'a> FeatureStats<'a> {
+    fn new() -> Self {
+        Self {
+            docs: 0,
+            bytes: 0,
+            lenient: Row::new("parse_lenient"),
+            strict: Row::new("parse_strict"),
+            write: Row::new("write"),
+        }
+    }
+}
+
+fn parsed(document: &LoadedDocument) -> Box<dyn DynComponent> {
     parse_component(&document.root, &document.xml).expect("a strictly parsed document parses")
 }
 
 fn main() {
-    for (name, directory) in CORPORA {
-        let documents = load(name, directory);
-        let bytes: usize = documents.iter().map(|document| document.xml.len()).sum();
-        let mut tree = Row::new("document_tree");
-        let mut lenient = Row::new("parse_lenient");
-        let mut strict = Row::new("parse_strict");
-        let mut write = Row::new("write");
-        for document in &documents {
-            tree.add(measure(|| Document::parse(&document.xml)), document);
-            lenient.add(
-                measure(|| parse_component(&document.root, &document.xml)),
-                document,
-            );
-            strict.add(
-                measure(|| parse_component_strict(&document.root, &document.xml)),
-                document,
-            );
-            let component = parsed(document);
-            write.add(measure(|| component.erased_to_metadata_xml()), document);
-        }
-        println!("\n{name}: {} documents, {bytes} bytes", documents.len());
+    let (name, documents) = load_latest();
+    let bytes: usize = documents.iter().map(|document| document.xml.len()).sum();
+    let mut tree = Row::new("document_tree");
+    let mut lenient = Row::new("parse_lenient");
+    let mut strict = Row::new("parse_strict");
+    let mut write = Row::new("write");
+    let mut by_feature: BTreeMap<&'static str, FeatureStats<'_>> = BTreeMap::new();
+    for document in &documents {
+        let tree_used = measure(|| Document::parse(&document.xml));
+        let lenient_used = measure(|| parse_component(&document.root, &document.xml));
+        let strict_used = measure(|| parse_component_strict(&document.root, &document.xml));
+        let component = parsed(document);
+        let write_used = measure(|| component.erased_to_metadata_xml());
+
+        tree.add(tree_used, document);
+        lenient.add(lenient_used, document);
+        strict.add(strict_used, document);
+        write.add(write_used, document);
+
+        let stats = by_feature
+            .entry(document.feature)
+            .or_insert_with(FeatureStats::new);
+        stats.docs += 1;
+        stats.bytes += document.xml.len();
+        stats.lenient.add(lenient_used, document);
+        stats.strict.add(strict_used, document);
+        stats.write.add(write_used, document);
+    }
+    println!("\n{name}: {} documents, {bytes} bytes", documents.len());
+    println!(
+        "{:<14} {:>9} {:>9} {:>10}   largest peak",
+        "", "peak/byte", "kept/byte", "allocs/doc"
+    );
+    for row in [&tree, &lenient, &strict, &write] {
+        row.print(documents.len(), bytes);
+    }
+
+    let mut features: Vec<(&'static str, FeatureStats<'_>)> = by_feature.into_iter().collect();
+    features
+        .sort_by(|(feat_a, a), (feat_b, b)| b.bytes.cmp(&a.bytes).then_with(|| feat_a.cmp(feat_b)));
+    println!("\n{name} by feature (sorted by bytes):");
+    println!(
+        "{:<24} {:>5} {:>10} {:>14} {:>7} {:>10} {:>17} {:>12}   largest lenient peak",
+        "feature",
+        "docs",
+        "bytes",
+        "lenient peak/B",
+        "kept/B",
+        "allocs/doc",
+        "strict allocs/doc",
+        "write peak/B"
+    );
+    for (feature, stats) in features {
+        let (largest, document) = stats
+            .lenient
+            .largest
+            .expect("a feature group has at least one document");
         println!(
-            "{:<14} {:>9} {:>9} {:>10}   largest peak",
-            "", "peak/byte", "kept/byte", "allocs/doc"
+            "{feature:<24} {:>5} {:>10} {:>14.2} {:>7.2} {:>10.1} {:>17.1} {:>12.2}   {} bytes for {} bytes of {}",
+            stats.docs,
+            stats.bytes,
+            stats.lenient.peak as f64 / stats.bytes as f64,
+            stats.lenient.kept as f64 / stats.bytes as f64,
+            stats.lenient.allocations as f64 / stats.docs as f64,
+            stats.strict.allocations as f64 / stats.docs as f64,
+            stats.write.peak as f64 / stats.bytes as f64,
+            largest,
+            document.xml.len(),
+            document.path,
         );
-        for row in [&tree, &lenient, &strict, &write] {
-            row.print(documents.len(), bytes);
-        }
     }
 }

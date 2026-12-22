@@ -46,7 +46,12 @@ required-features = ["full", "dyn-component"]
 [[bench]]
 name = "corpus_memory"
 harness = false
-required-features = ["full", "dyn-component"]
+required-features = ["dyn-component"]
+
+[[bench]]
+name = "by_feature"
+harness = false
+required-features = ["dyn-component"]
 
 [[bench]]
 name = "canonical"
