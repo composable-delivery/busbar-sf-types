@@ -3,7 +3,7 @@
 /// The Metadata API type `ScopedAccess`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-scopedaccess.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ScopedAccess {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -18,6 +18,38 @@ pub struct ScopedAccess {
     pub label: String,
     #[serde(rename = "scopedAccessRules", default)]
     pub scoped_access_rules: Vec<ScopedAccessRule>,
+}
+impl<'de> serde::Deserialize<'de> for ScopedAccess {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for ScopedAccess {
+    const NAME: &'static str = "ScopedAccess";
+    const FIELDS: &'static [&'static str] =
+        &["fullName", "description", "label", "scopedAccessRules"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_full_name = None;
+        let mut slot_description = None;
+        let mut slot_label = None;
+        let mut slot_scoped_access_rules = Default::default();
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(2) => read_single(&mut slot_label, "label", &mut map)?,
+                Some(3) => append(&mut slot_scoped_access_rules, &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            description: slot_description.unwrap_or_default(),
+            label: slot_label.unwrap_or_default(),
+            scoped_access_rules: slot_scoped_access_rules,
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl ScopedAccess {
@@ -487,7 +519,7 @@ pub struct UserProvisioningConfig {
     #[serde(
         rename = "enabled",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enabled: Option<bool>,

@@ -8,140 +8,140 @@ pub struct IndustriesManufacturingSettings {
     #[serde(
         rename = "enableConnectedAssetSrvcsCmpnt",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_connected_asset_srvcs_cmpnt: Option<bool>,
     #[serde(
         rename = "enableFleetManagement",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_fleet_management: Option<bool>,
     #[serde(
         rename = "enableFundingWorkbench",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_funding_workbench: Option<bool>,
     #[serde(
         rename = "enableIndManufacturing",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_ind_manufacturing: Option<bool>,
     #[serde(
         rename = "enableIndustriesMfgAccountForecast",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_industries_mfg_account_forecast: Option<bool>,
     #[serde(
         rename = "enableIndustriesMfgAdvForecast",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_industries_mfg_adv_forecast: Option<bool>,
     #[serde(
         rename = "enableIndustriesMfgIAS",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_industries_mfg_ias: Option<bool>,
     #[serde(
         rename = "enableIndustriesMfgProgram",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_industries_mfg_program: Option<bool>,
     #[serde(
         rename = "enableIndustriesMfgTargets",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_industries_mfg_targets: Option<bool>,
     #[serde(
         rename = "enableMfgAgents",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_mfg_agents: Option<bool>,
     #[serde(
         rename = "enableMfgAgentsExprcCloud",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_mfg_agents_exprc_cloud: Option<bool>,
     #[serde(
         rename = "enableMfgAgentsPilot",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_mfg_agents_pilot: Option<bool>,
     #[serde(
         rename = "enablePartnerLeadManagement",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_partner_lead_management: Option<bool>,
     #[serde(
         rename = "enablePartnerPerformanceManagement",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_partner_performance_management: Option<bool>,
     #[serde(
         rename = "enablePartnerVisitManagement",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_partner_visit_management: Option<bool>,
     #[serde(
         rename = "enablePtnrLeadMgmtMappings",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_ptnr_lead_mgmt_mappings: Option<bool>,
     #[serde(
         rename = "enableRevMgmtForSlsAgr",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_rev_mgmt_for_sls_agr: Option<bool>,
     #[serde(
         rename = "enableVehAndAstLending",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_veh_and_ast_lending: Option<bool>,
     #[serde(
         rename = "enableVehAssetFinAddtnlCmpnts",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_veh_asset_fin_addtnl_cmpnts: Option<bool>,
     #[serde(
         rename = "enableVehicleAndAssetFinance",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_vehicle_and_asset_finance: Option<bool>,

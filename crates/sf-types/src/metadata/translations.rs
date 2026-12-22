@@ -112,13 +112,38 @@ impl crate::descriptor::Described for AiCoachAgentScnrDefTranslation {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &AI_COACH_AGENT_SCNR_DEF_TRANSLATION_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct BotBlockTranslation {
     #[serde(rename = "botBlockVersions", default)]
     pub bot_block_versions: Vec<BotBlockVersionTranslation>,
     #[serde(rename = "fullName", default)]
     pub full_name: String,
+}
+impl<'de> serde::Deserialize<'de> for BotBlockTranslation {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for BotBlockTranslation {
+    const NAME: &'static str = "BotBlockTranslation";
+    const FIELDS: &'static [&'static str] = &["botBlockVersions", "fullName"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_bot_block_versions = Default::default();
+        let mut slot_full_name = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => append(&mut slot_bot_block_versions, &mut map)?,
+                Some(1) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            bot_block_versions: slot_bot_block_versions,
+            full_name: slot_full_name.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl BotBlockTranslation {
@@ -187,13 +212,38 @@ impl crate::descriptor::Described for BotBlockTranslation {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &BOT_BLOCK_TRANSLATION_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct BotBlockVersionTranslation {
     #[serde(rename = "botDialogs", default)]
     pub bot_dialogs: Vec<BotDialogTranslation>,
     #[serde(rename = "fullName", default)]
     pub full_name: String,
+}
+impl<'de> serde::Deserialize<'de> for BotBlockVersionTranslation {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for BotBlockVersionTranslation {
+    const NAME: &'static str = "BotBlockVersionTranslation";
+    const FIELDS: &'static [&'static str] = &["botDialogs", "fullName"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_bot_dialogs = Default::default();
+        let mut slot_full_name = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => append(&mut slot_bot_dialogs, &mut map)?,
+                Some(1) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            bot_dialogs: slot_bot_dialogs,
+            full_name: slot_full_name.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl BotBlockVersionTranslation {
@@ -262,7 +312,7 @@ impl crate::descriptor::Described for BotBlockVersionTranslation {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &BOT_BLOCK_VERSION_TRANSLATION_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct BotDialogTranslation {
     #[serde(rename = "botSteps", default)]
@@ -271,6 +321,34 @@ pub struct BotDialogTranslation {
     pub developer_name: String,
     #[serde(rename = "label", default, skip_serializing_if = "Option::is_none")]
     pub label: Option<String>,
+}
+impl<'de> serde::Deserialize<'de> for BotDialogTranslation {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for BotDialogTranslation {
+    const NAME: &'static str = "BotDialogTranslation";
+    const FIELDS: &'static [&'static str] = &["botSteps", "developerName", "label"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_bot_steps = Default::default();
+        let mut slot_developer_name = None;
+        let mut slot_label = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => append(&mut slot_bot_steps, &mut map)?,
+                Some(1) => read_single(&mut slot_developer_name, "developerName", &mut map)?,
+                Some(2) => read_single(&mut slot_label, "label", &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            bot_steps: slot_bot_steps,
+            developer_name: slot_developer_name.unwrap_or_default(),
+            label: slot_label.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl BotDialogTranslation {
@@ -508,7 +586,7 @@ impl crate::descriptor::Described for BotQuickReplyOptionTranslation {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &BOT_QUICK_REPLY_OPTION_TRANSLATION_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct BotStepTranslation {
     #[serde(rename = "botMessages", default)]
@@ -525,6 +603,51 @@ pub struct BotStepTranslation {
     pub step_identifier: String,
     #[serde(rename = "type")]
     pub r#type: crate::common::BotStepType,
+}
+impl<'de> serde::Deserialize<'de> for BotStepTranslation {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for BotStepTranslation {
+    const NAME: &'static str = "BotStepTranslation";
+    const FIELDS: &'static [&'static str] = &[
+        "botMessages",
+        "botSteps",
+        "botVariableOperation",
+        "stepIdentifier",
+        "type",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, required, Keys};
+        let mut slot_bot_messages = Default::default();
+        let mut slot_bot_steps = Default::default();
+        let mut slot_bot_variable_operation = None;
+        let mut slot_step_identifier = None;
+        let mut slot_type = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => append(&mut slot_bot_messages, &mut map)?,
+                Some(1) => append(&mut slot_bot_steps, &mut map)?,
+                Some(2) => read_single(
+                    &mut slot_bot_variable_operation,
+                    "botVariableOperation",
+                    &mut map,
+                )?,
+                Some(3) => read_single(&mut slot_step_identifier, "stepIdentifier", &mut map)?,
+                Some(4) => read_single(&mut slot_type, "type", &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        let slot_type = required(slot_type, "type", &map)?;
+        Ok(Self {
+            bot_messages: slot_bot_messages,
+            bot_steps: slot_bot_steps,
+            bot_variable_operation: slot_bot_variable_operation.unwrap_or_default(),
+            step_identifier: slot_step_identifier.unwrap_or_default(),
+            r#type: slot_type,
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl BotStepTranslation {
@@ -652,13 +775,38 @@ pub(crate) static BOT_STEP_TRANSLATION_DESCRIPTOR: crate::descriptor::TypeDescri
 impl crate::descriptor::Described for BotStepTranslation {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &BOT_STEP_TRANSLATION_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct BotTemplateTranslation {
     #[serde(rename = "botDialogs", default)]
     pub bot_dialogs: Vec<BotDialogTranslation>,
     #[serde(rename = "fullName", default)]
     pub full_name: String,
+}
+impl<'de> serde::Deserialize<'de> for BotTemplateTranslation {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for BotTemplateTranslation {
+    const NAME: &'static str = "BotTemplateTranslation";
+    const FIELDS: &'static [&'static str] = &["botDialogs", "fullName"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_bot_dialogs = Default::default();
+        let mut slot_full_name = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => append(&mut slot_bot_dialogs, &mut map)?,
+                Some(1) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            bot_dialogs: slot_bot_dialogs,
+            full_name: slot_full_name.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl BotTemplateTranslation {
@@ -727,13 +875,38 @@ impl crate::descriptor::Described for BotTemplateTranslation {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &BOT_TEMPLATE_TRANSLATION_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct BotTranslation {
     #[serde(rename = "botVersions", default)]
     pub bot_versions: Vec<BotVersionTranslation>,
     #[serde(rename = "fullName", default)]
     pub full_name: String,
+}
+impl<'de> serde::Deserialize<'de> for BotTranslation {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for BotTranslation {
+    const NAME: &'static str = "BotTranslation";
+    const FIELDS: &'static [&'static str] = &["botVersions", "fullName"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_bot_versions = Default::default();
+        let mut slot_full_name = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => append(&mut slot_bot_versions, &mut map)?,
+                Some(1) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            bot_versions: slot_bot_versions,
+            full_name: slot_full_name.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl BotTranslation {
@@ -801,7 +974,7 @@ pub(crate) static BOT_TRANSLATION_DESCRIPTOR: crate::descriptor::TypeDescriptor 
 impl crate::descriptor::Described for BotTranslation {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &BOT_TRANSLATION_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct BotVariableOperationTranslation {
     #[serde(rename = "botMessages", default)]
@@ -822,6 +995,63 @@ pub struct BotVariableOperationTranslation {
     pub r#type: crate::common::BotVariableOperationType,
     #[serde(rename = "variableOperationIdentifier", default)]
     pub variable_operation_identifier: String,
+}
+impl<'de> serde::Deserialize<'de> for BotVariableOperationTranslation {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for BotVariableOperationTranslation {
+    const NAME: &'static str = "BotVariableOperationTranslation";
+    const FIELDS: &'static [&'static str] = &[
+        "botMessages",
+        "botQuickReplyOptions",
+        "quickReplyOptionTemplate",
+        "retryMessages",
+        "successMessages",
+        "type",
+        "variableOperationIdentifier",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, required, Keys};
+        let mut slot_bot_messages = Default::default();
+        let mut slot_bot_quick_reply_options = Default::default();
+        let mut slot_quick_reply_option_template = None;
+        let mut slot_retry_messages = Default::default();
+        let mut slot_success_messages = Default::default();
+        let mut slot_type = None;
+        let mut slot_variable_operation_identifier = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => append(&mut slot_bot_messages, &mut map)?,
+                Some(1) => append(&mut slot_bot_quick_reply_options, &mut map)?,
+                Some(2) => read_single(
+                    &mut slot_quick_reply_option_template,
+                    "quickReplyOptionTemplate",
+                    &mut map,
+                )?,
+                Some(3) => append(&mut slot_retry_messages, &mut map)?,
+                Some(4) => append(&mut slot_success_messages, &mut map)?,
+                Some(5) => read_single(&mut slot_type, "type", &mut map)?,
+                Some(6) => read_single(
+                    &mut slot_variable_operation_identifier,
+                    "variableOperationIdentifier",
+                    &mut map,
+                )?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        let slot_type = required(slot_type, "type", &map)?;
+        Ok(Self {
+            bot_messages: slot_bot_messages,
+            bot_quick_reply_options: slot_bot_quick_reply_options,
+            quick_reply_option_template: slot_quick_reply_option_template.unwrap_or_default(),
+            retry_messages: slot_retry_messages,
+            success_messages: slot_success_messages,
+            r#type: slot_type,
+            variable_operation_identifier: slot_variable_operation_identifier.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl BotVariableOperationTranslation {
@@ -998,13 +1228,38 @@ impl crate::descriptor::Described for BotVariableOperationTranslation {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &BOT_VARIABLE_OPERATION_TRANSLATION_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct BotVersionTranslation {
     #[serde(rename = "botDialogs", default)]
     pub bot_dialogs: Vec<BotDialogTranslation>,
     #[serde(rename = "fullName", default)]
     pub full_name: String,
+}
+impl<'de> serde::Deserialize<'de> for BotVersionTranslation {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for BotVersionTranslation {
+    const NAME: &'static str = "BotVersionTranslation";
+    const FIELDS: &'static [&'static str] = &["botDialogs", "fullName"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_bot_dialogs = Default::default();
+        let mut slot_full_name = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => append(&mut slot_bot_dialogs, &mut map)?,
+                Some(1) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            bot_dialogs: slot_bot_dialogs,
+            full_name: slot_full_name.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl BotVersionTranslation {
@@ -1240,7 +1495,7 @@ impl crate::descriptor::Described for ConversationMessageConstantValueTranslatio
 /// The Metadata API type `ConversationMessageDefinitionTranslation`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-conversationmessagedefinitiontranslation.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ConversationMessageDefinitionTranslation {
     #[serde(rename = "constantValueTranslations", default)]
@@ -1249,6 +1504,34 @@ pub struct ConversationMessageDefinitionTranslation {
     pub label: String,
     #[serde(rename = "name", default)]
     pub name: String,
+}
+impl<'de> serde::Deserialize<'de> for ConversationMessageDefinitionTranslation {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for ConversationMessageDefinitionTranslation {
+    const NAME: &'static str = "ConversationMessageDefinitionTranslation";
+    const FIELDS: &'static [&'static str] = &["constantValueTranslations", "label", "name"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_constant_value_translations = Default::default();
+        let mut slot_label = None;
+        let mut slot_name = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => append(&mut slot_constant_value_translations, &mut map)?,
+                Some(1) => read_single(&mut slot_label, "label", &mut map)?,
+                Some(2) => read_single(&mut slot_name, "name", &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            constant_value_translations: slot_constant_value_translations,
+            label: slot_label.unwrap_or_default(),
+            name: slot_name.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl ConversationMessageDefinitionTranslation {
@@ -1926,7 +2209,7 @@ impl crate::descriptor::Described for DataConnectorAttributeOptTranslation {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &DATA_CONNECTOR_ATTRIBUTE_OPT_TRANSLATION_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct DataConnectorAttributeTranslation {
     #[serde(
@@ -1953,6 +2236,50 @@ pub struct DataConnectorAttributeTranslation {
     pub name: String,
     #[serde(rename = "options", default)]
     pub options: Vec<DataConnectorAttributeOptTranslation>,
+}
+impl<'de> serde::Deserialize<'de> for DataConnectorAttributeTranslation {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for DataConnectorAttributeTranslation {
+    const NAME: &'static str = "DataConnectorAttributeTranslation";
+    const FIELDS: &'static [&'static str] = &[
+        "errorMessage",
+        "infoMessage",
+        "inputLabel",
+        "label",
+        "name",
+        "options",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_error_message = None;
+        let mut slot_info_message = None;
+        let mut slot_input_label = None;
+        let mut slot_label = None;
+        let mut slot_name = None;
+        let mut slot_options = Default::default();
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_error_message, "errorMessage", &mut map)?,
+                Some(1) => read_single(&mut slot_info_message, "infoMessage", &mut map)?,
+                Some(2) => read_single(&mut slot_input_label, "inputLabel", &mut map)?,
+                Some(3) => read_single(&mut slot_label, "label", &mut map)?,
+                Some(4) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(5) => append(&mut slot_options, &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            error_message: slot_error_message.unwrap_or_default(),
+            info_message: slot_info_message.unwrap_or_default(),
+            input_label: slot_input_label.unwrap_or_default(),
+            label: slot_label.unwrap_or_default(),
+            name: slot_name.unwrap_or_default(),
+            options: slot_options,
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl DataConnectorAttributeTranslation {
@@ -2155,7 +2482,7 @@ impl crate::descriptor::Described for DataConnectorErrorTranslation {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &DATA_CONNECTOR_ERROR_TRANSLATION_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct DataConnectorTranslation {
     #[serde(rename = "attributes", default)]
@@ -2176,6 +2503,54 @@ pub struct DataConnectorTranslation {
     pub language: Option<String>,
     #[serde(rename = "name", default, skip_serializing_if = "Option::is_none")]
     pub name: Option<String>,
+}
+impl<'de> serde::Deserialize<'de> for DataConnectorTranslation {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for DataConnectorTranslation {
+    const NAME: &'static str = "DataConnectorTranslation";
+    const FIELDS: &'static [&'static str] = &[
+        "attributes",
+        "description",
+        "errors",
+        "help",
+        "label",
+        "language",
+        "name",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_attributes = Default::default();
+        let mut slot_description = None;
+        let mut slot_errors = Default::default();
+        let mut slot_help = None;
+        let mut slot_label = None;
+        let mut slot_language = None;
+        let mut slot_name = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => append(&mut slot_attributes, &mut map)?,
+                Some(1) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(2) => append(&mut slot_errors, &mut map)?,
+                Some(3) => read_single(&mut slot_help, "help", &mut map)?,
+                Some(4) => read_single(&mut slot_label, "label", &mut map)?,
+                Some(5) => read_single(&mut slot_language, "language", &mut map)?,
+                Some(6) => read_single(&mut slot_name, "name", &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            attributes: slot_attributes,
+            description: slot_description.unwrap_or_default(),
+            errors: slot_errors,
+            help: slot_help.unwrap_or_default(),
+            label: slot_label.unwrap_or_default(),
+            language: slot_language.unwrap_or_default(),
+            name: slot_name.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl DataConnectorTranslation {
@@ -2780,7 +3155,7 @@ impl crate::descriptor::Described for FlowCustomErrorMessageTranslation {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &FLOW_CUSTOM_ERROR_MESSAGE_TRANSLATION_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct FlowDefinitionTranslation {
     #[serde(rename = "flows", default)]
@@ -2789,6 +3164,34 @@ pub struct FlowDefinitionTranslation {
     pub full_name: String,
     #[serde(rename = "label", default, skip_serializing_if = "Option::is_none")]
     pub label: Option<String>,
+}
+impl<'de> serde::Deserialize<'de> for FlowDefinitionTranslation {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for FlowDefinitionTranslation {
+    const NAME: &'static str = "FlowDefinitionTranslation";
+    const FIELDS: &'static [&'static str] = &["flows", "fullName", "label"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_flows = Default::default();
+        let mut slot_full_name = None;
+        let mut slot_label = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => append(&mut slot_flows, &mut map)?,
+                Some(1) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(2) => read_single(&mut slot_label, "label", &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            flows: slot_flows,
+            full_name: slot_full_name.unwrap_or_default(),
+            label: slot_label.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl FlowDefinitionTranslation {
@@ -2872,7 +3275,7 @@ impl crate::descriptor::Described for FlowDefinitionTranslation {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &FLOW_DEFINITION_TRANSLATION_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct FlowFerovTranslation {
     #[serde(rename = "complexValues", default)]
@@ -2883,6 +3286,31 @@ pub struct FlowFerovTranslation {
         skip_serializing_if = "Option::is_none"
     )]
     pub string_value: Option<String>,
+}
+impl<'de> serde::Deserialize<'de> for FlowFerovTranslation {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for FlowFerovTranslation {
+    const NAME: &'static str = "FlowFerovTranslation";
+    const FIELDS: &'static [&'static str] = &["complexValues", "stringValue"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_complex_values = Default::default();
+        let mut slot_string_value = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => append(&mut slot_complex_values, &mut map)?,
+                Some(1) => read_single(&mut slot_string_value, "stringValue", &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            complex_values: slot_complex_values,
+            string_value: slot_string_value.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl FlowFerovTranslation {
@@ -3210,7 +3638,7 @@ impl crate::descriptor::Described for FlowOrchestrationStepTranslation {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &FLOW_ORCHESTRATION_STEP_TRANSLATION_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct FlowScreenFieldTranslation {
     #[serde(rename = "fieldText", default, skip_serializing_if = "Option::is_none")]
@@ -3227,6 +3655,46 @@ pub struct FlowScreenFieldTranslation {
         skip_serializing_if = "Option::is_none"
     )]
     pub validation_rule: Option<FlowInputValidationRuleTranslation>,
+}
+impl<'de> serde::Deserialize<'de> for FlowScreenFieldTranslation {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for FlowScreenFieldTranslation {
+    const NAME: &'static str = "FlowScreenFieldTranslation";
+    const FIELDS: &'static [&'static str] = &[
+        "fieldText",
+        "helpText",
+        "inputParameters",
+        "name",
+        "validationRule",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_field_text = None;
+        let mut slot_help_text = None;
+        let mut slot_input_parameters = Default::default();
+        let mut slot_name = None;
+        let mut slot_validation_rule = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_field_text, "fieldText", &mut map)?,
+                Some(1) => read_single(&mut slot_help_text, "helpText", &mut map)?,
+                Some(2) => append(&mut slot_input_parameters, &mut map)?,
+                Some(3) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(4) => read_single(&mut slot_validation_rule, "validationRule", &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            field_text: slot_field_text.unwrap_or_default(),
+            help_text: slot_help_text.unwrap_or_default(),
+            input_parameters: slot_input_parameters,
+            name: slot_name.unwrap_or_default(),
+            validation_rule: slot_validation_rule.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl FlowScreenFieldTranslation {
@@ -3352,7 +3820,7 @@ impl crate::descriptor::Described for FlowScreenFieldTranslation {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &FLOW_SCREEN_FIELD_TRANSLATION_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct FlowScreenTranslation {
     #[serde(
@@ -3385,6 +3853,58 @@ pub struct FlowScreenTranslation {
         skip_serializing_if = "Option::is_none"
     )]
     pub paused_text: Option<String>,
+}
+impl<'de> serde::Deserialize<'de> for FlowScreenTranslation {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for FlowScreenTranslation {
+    const NAME: &'static str = "FlowScreenTranslation";
+    const FIELDS: &'static [&'static str] = &[
+        "backButtonLabel",
+        "fields",
+        "helpText",
+        "name",
+        "nextOrFinishButtonLabel",
+        "pauseButtonLabel",
+        "pausedText",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_back_button_label = None;
+        let mut slot_fields = Default::default();
+        let mut slot_help_text = None;
+        let mut slot_name = None;
+        let mut slot_next_or_finish_button_label = None;
+        let mut slot_pause_button_label = None;
+        let mut slot_paused_text = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_back_button_label, "backButtonLabel", &mut map)?,
+                Some(1) => append(&mut slot_fields, &mut map)?,
+                Some(2) => read_single(&mut slot_help_text, "helpText", &mut map)?,
+                Some(3) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(4) => read_single(
+                    &mut slot_next_or_finish_button_label,
+                    "nextOrFinishButtonLabel",
+                    &mut map,
+                )?,
+                Some(5) => read_single(&mut slot_pause_button_label, "pauseButtonLabel", &mut map)?,
+                Some(6) => read_single(&mut slot_paused_text, "pausedText", &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            back_button_label: slot_back_button_label.unwrap_or_default(),
+            fields: slot_fields,
+            help_text: slot_help_text.unwrap_or_default(),
+            name: slot_name.unwrap_or_default(),
+            next_or_finish_button_label: slot_next_or_finish_button_label.unwrap_or_default(),
+            pause_button_label: slot_pause_button_label.unwrap_or_default(),
+            paused_text: slot_paused_text.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl FlowScreenTranslation {
@@ -3690,7 +4210,7 @@ impl crate::descriptor::Described for FlowTextTemplateTranslation {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &FLOW_TEXT_TEMPLATE_TRANSLATION_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct FlowTranslation {
     #[serde(rename = "choices", default)]
@@ -3711,6 +4231,62 @@ pub struct FlowTranslation {
     pub stages: Vec<FlowStageTranslation>,
     #[serde(rename = "textTemplates", default)]
     pub text_templates: Vec<FlowTextTemplateTranslation>,
+}
+impl<'de> serde::Deserialize<'de> for FlowTranslation {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for FlowTranslation {
+    const NAME: &'static str = "FlowTranslation";
+    const FIELDS: &'static [&'static str] = &[
+        "choices",
+        "customErrorMessages",
+        "fullName",
+        "label",
+        "orchestrationStages",
+        "orchestrationSteps",
+        "screens",
+        "stages",
+        "textTemplates",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_choices = Default::default();
+        let mut slot_custom_error_messages = Default::default();
+        let mut slot_full_name = None;
+        let mut slot_label = None;
+        let mut slot_orchestration_stages = Default::default();
+        let mut slot_orchestration_steps = Default::default();
+        let mut slot_screens = Default::default();
+        let mut slot_stages = Default::default();
+        let mut slot_text_templates = Default::default();
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => append(&mut slot_choices, &mut map)?,
+                Some(1) => append(&mut slot_custom_error_messages, &mut map)?,
+                Some(2) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(3) => read_single(&mut slot_label, "label", &mut map)?,
+                Some(4) => append(&mut slot_orchestration_stages, &mut map)?,
+                Some(5) => append(&mut slot_orchestration_steps, &mut map)?,
+                Some(6) => append(&mut slot_screens, &mut map)?,
+                Some(7) => append(&mut slot_stages, &mut map)?,
+                Some(8) => append(&mut slot_text_templates, &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            choices: slot_choices,
+            custom_error_messages: slot_custom_error_messages,
+            full_name: slot_full_name.unwrap_or_default(),
+            label: slot_label.unwrap_or_default(),
+            orchestration_stages: slot_orchestration_stages,
+            orchestration_steps: slot_orchestration_steps,
+            screens: slot_screens,
+            stages: slot_stages,
+            text_templates: slot_text_templates,
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl FlowTranslation {
@@ -4411,7 +4987,7 @@ impl crate::descriptor::Described for ProductSpecificationTypeTranslation {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &PRODUCT_SPECIFICATION_TYPE_TRANSLATION_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct PromptTranslation {
     #[serde(
@@ -4426,6 +5002,37 @@ pub struct PromptTranslation {
     pub name: String,
     #[serde(rename = "promptVersions", default)]
     pub prompt_versions: Vec<PromptVersionTranslation>,
+}
+impl<'de> serde::Deserialize<'de> for PromptTranslation {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for PromptTranslation {
+    const NAME: &'static str = "PromptTranslation";
+    const FIELDS: &'static [&'static str] = &["description", "label", "name", "promptVersions"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_description = None;
+        let mut slot_label = None;
+        let mut slot_name = None;
+        let mut slot_prompt_versions = Default::default();
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(1) => read_single(&mut slot_label, "label", &mut map)?,
+                Some(2) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(3) => append(&mut slot_prompt_versions, &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            description: slot_description.unwrap_or_default(),
+            label: slot_label.unwrap_or_default(),
+            name: slot_name.unwrap_or_default(),
+            prompt_versions: slot_prompt_versions,
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl PromptTranslation {
@@ -4575,7 +5182,7 @@ pub struct PromptVersionTranslation {
     #[serde(
         rename = "stepNumber",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub step_number: Option<i32>,
@@ -5479,7 +6086,7 @@ impl crate::descriptor::Described for ReportTypeColumnTranslation {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &REPORT_TYPE_COLUMN_TRANSLATION_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ReportTypeSectionTranslation {
     #[serde(rename = "columns", default)]
@@ -5488,6 +6095,34 @@ pub struct ReportTypeSectionTranslation {
     pub label: Option<String>,
     #[serde(rename = "name", default)]
     pub name: String,
+}
+impl<'de> serde::Deserialize<'de> for ReportTypeSectionTranslation {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for ReportTypeSectionTranslation {
+    const NAME: &'static str = "ReportTypeSectionTranslation";
+    const FIELDS: &'static [&'static str] = &["columns", "label", "name"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_columns = Default::default();
+        let mut slot_label = None;
+        let mut slot_name = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => append(&mut slot_columns, &mut map)?,
+                Some(1) => read_single(&mut slot_label, "label", &mut map)?,
+                Some(2) => read_single(&mut slot_name, "name", &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            columns: slot_columns,
+            label: slot_label.unwrap_or_default(),
+            name: slot_name.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl ReportTypeSectionTranslation {
@@ -5574,7 +6209,7 @@ impl crate::descriptor::Described for ReportTypeSectionTranslation {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &REPORT_TYPE_SECTION_TRANSLATION_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ReportTypeTranslation {
     #[serde(
@@ -5589,6 +6224,37 @@ pub struct ReportTypeTranslation {
     pub name: String,
     #[serde(rename = "sections", default)]
     pub sections: Vec<ReportTypeSectionTranslation>,
+}
+impl<'de> serde::Deserialize<'de> for ReportTypeTranslation {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for ReportTypeTranslation {
+    const NAME: &'static str = "ReportTypeTranslation";
+    const FIELDS: &'static [&'static str] = &["description", "label", "name", "sections"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_description = None;
+        let mut slot_label = None;
+        let mut slot_name = None;
+        let mut slot_sections = Default::default();
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(1) => read_single(&mut slot_label, "label", &mut map)?,
+                Some(2) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(3) => append(&mut slot_sections, &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            description: slot_description.unwrap_or_default(),
+            label: slot_label.unwrap_or_default(),
+            name: slot_name.unwrap_or_default(),
+            sections: slot_sections,
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl ReportTypeTranslation {
@@ -6015,7 +6681,7 @@ impl crate::descriptor::Described for TimelineObjectDefinitionTranslation {
 /// The Metadata API type `Translations`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-translations.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct Translations {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -6086,6 +6752,166 @@ pub struct Translations {
     pub svc_catalog_item_groups: Vec<ServiceProcessItemGroupTranslation>,
     #[serde(rename = "timelineObjectDefinitions", default)]
     pub timeline_object_definitions: Vec<TimelineObjectDefinitionTranslation>,
+}
+impl<'de> serde::Deserialize<'de> for Translations {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for Translations {
+    const NAME: &'static str = "Translations";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "aiCoachAgentScnrDefs",
+        "botBlocks",
+        "botTemplates",
+        "bots",
+        "contextDefinitions",
+        "conversationMessageDefinitions",
+        "customApplications",
+        "customLabels",
+        "customPageWebLinks",
+        "customTabs",
+        "dashboardComponents",
+        "dashboards",
+        "dataConnectors",
+        "desFieldTemplateMessages",
+        "flowDefinitions",
+        "identityVerificationCustomFieldLabels",
+        "lifeSciConfigCategories",
+        "lifeSciConfigRecords",
+        "pipelineInspMetricConfigs",
+        "productSpecificationTypes",
+        "prompts",
+        "quickActions",
+        "recordAlertCategories",
+        "recordAlertTemplates",
+        "reportAggregateTranslations",
+        "reportBucketFieldTranslations",
+        "reportChartTranslations",
+        "reportTypes",
+        "reports",
+        "scontrols",
+        "svcCatalogItemAttributes",
+        "svcCatalogItemGroups",
+        "timelineObjectDefinitions",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_full_name = None;
+        let mut slot_ai_coach_agent_scnr_defs = Default::default();
+        let mut slot_bot_blocks = Default::default();
+        let mut slot_bot_templates = Default::default();
+        let mut slot_bots = Default::default();
+        let mut slot_context_definitions = Default::default();
+        let mut slot_conversation_message_definitions = Default::default();
+        let mut slot_custom_applications = Default::default();
+        let mut slot_custom_labels = Default::default();
+        let mut slot_custom_page_web_links = Default::default();
+        let mut slot_custom_tabs = Default::default();
+        let mut slot_dashboard_components = Default::default();
+        let mut slot_dashboards = Default::default();
+        let mut slot_data_connectors = Default::default();
+        let mut slot_des_field_template_messages = Default::default();
+        let mut slot_flow_definitions = Default::default();
+        let mut slot_identity_verification_custom_field_labels = Default::default();
+        let mut slot_life_sci_config_categories = Default::default();
+        let mut slot_life_sci_config_records = Default::default();
+        let mut slot_pipeline_insp_metric_configs = Default::default();
+        let mut slot_product_specification_types = Default::default();
+        let mut slot_prompts = Default::default();
+        let mut slot_quick_actions = Default::default();
+        let mut slot_record_alert_categories = Default::default();
+        let mut slot_record_alert_templates = Default::default();
+        let mut slot_report_aggregate_translations = Default::default();
+        let mut slot_report_bucket_field_translations = Default::default();
+        let mut slot_report_chart_translations = Default::default();
+        let mut slot_report_types = Default::default();
+        let mut slot_reports = Default::default();
+        let mut slot_scontrols = Default::default();
+        let mut slot_svc_catalog_item_attributes = Default::default();
+        let mut slot_svc_catalog_item_groups = Default::default();
+        let mut slot_timeline_object_definitions = Default::default();
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => append(&mut slot_ai_coach_agent_scnr_defs, &mut map)?,
+                Some(2) => append(&mut slot_bot_blocks, &mut map)?,
+                Some(3) => append(&mut slot_bot_templates, &mut map)?,
+                Some(4) => append(&mut slot_bots, &mut map)?,
+                Some(5) => append(&mut slot_context_definitions, &mut map)?,
+                Some(6) => append(&mut slot_conversation_message_definitions, &mut map)?,
+                Some(7) => append(&mut slot_custom_applications, &mut map)?,
+                Some(8) => append(&mut slot_custom_labels, &mut map)?,
+                Some(9) => append(&mut slot_custom_page_web_links, &mut map)?,
+                Some(10) => append(&mut slot_custom_tabs, &mut map)?,
+                Some(11) => append(&mut slot_dashboard_components, &mut map)?,
+                Some(12) => append(&mut slot_dashboards, &mut map)?,
+                Some(13) => append(&mut slot_data_connectors, &mut map)?,
+                Some(14) => append(&mut slot_des_field_template_messages, &mut map)?,
+                Some(15) => append(&mut slot_flow_definitions, &mut map)?,
+                Some(16) => append(
+                    &mut slot_identity_verification_custom_field_labels,
+                    &mut map,
+                )?,
+                Some(17) => append(&mut slot_life_sci_config_categories, &mut map)?,
+                Some(18) => append(&mut slot_life_sci_config_records, &mut map)?,
+                Some(19) => append(&mut slot_pipeline_insp_metric_configs, &mut map)?,
+                Some(20) => append(&mut slot_product_specification_types, &mut map)?,
+                Some(21) => append(&mut slot_prompts, &mut map)?,
+                Some(22) => append(&mut slot_quick_actions, &mut map)?,
+                Some(23) => append(&mut slot_record_alert_categories, &mut map)?,
+                Some(24) => append(&mut slot_record_alert_templates, &mut map)?,
+                Some(25) => append(&mut slot_report_aggregate_translations, &mut map)?,
+                Some(26) => append(&mut slot_report_bucket_field_translations, &mut map)?,
+                Some(27) => append(&mut slot_report_chart_translations, &mut map)?,
+                Some(28) => append(&mut slot_report_types, &mut map)?,
+                Some(29) => append(&mut slot_reports, &mut map)?,
+                Some(30) => append(&mut slot_scontrols, &mut map)?,
+                Some(31) => append(&mut slot_svc_catalog_item_attributes, &mut map)?,
+                Some(32) => append(&mut slot_svc_catalog_item_groups, &mut map)?,
+                Some(33) => append(&mut slot_timeline_object_definitions, &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            ai_coach_agent_scnr_defs: slot_ai_coach_agent_scnr_defs,
+            bot_blocks: slot_bot_blocks,
+            bot_templates: slot_bot_templates,
+            bots: slot_bots,
+            context_definitions: slot_context_definitions,
+            conversation_message_definitions: slot_conversation_message_definitions,
+            custom_applications: slot_custom_applications,
+            custom_labels: slot_custom_labels,
+            custom_page_web_links: slot_custom_page_web_links,
+            custom_tabs: slot_custom_tabs,
+            dashboard_components: slot_dashboard_components,
+            dashboards: slot_dashboards,
+            data_connectors: slot_data_connectors,
+            des_field_template_messages: slot_des_field_template_messages,
+            flow_definitions: slot_flow_definitions,
+            identity_verification_custom_field_labels:
+                slot_identity_verification_custom_field_labels,
+            life_sci_config_categories: slot_life_sci_config_categories,
+            life_sci_config_records: slot_life_sci_config_records,
+            pipeline_insp_metric_configs: slot_pipeline_insp_metric_configs,
+            product_specification_types: slot_product_specification_types,
+            prompts: slot_prompts,
+            quick_actions: slot_quick_actions,
+            record_alert_categories: slot_record_alert_categories,
+            record_alert_templates: slot_record_alert_templates,
+            report_aggregate_translations: slot_report_aggregate_translations,
+            report_bucket_field_translations: slot_report_bucket_field_translations,
+            report_chart_translations: slot_report_chart_translations,
+            report_types: slot_report_types,
+            reports: slot_reports,
+            scontrols: slot_scontrols,
+            svc_catalog_item_attributes: slot_svc_catalog_item_attributes,
+            svc_catalog_item_groups: slot_svc_catalog_item_groups,
+            timeline_object_definitions: slot_timeline_object_definitions,
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl Translations {

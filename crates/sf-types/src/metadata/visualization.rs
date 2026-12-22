@@ -3,7 +3,7 @@
 /// The Metadata API type `EclairGeoData`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-eclairgeodata.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct EclairGeoData {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -14,6 +14,37 @@ pub struct EclairGeoData {
     pub maps: Vec<EclairMap>,
     #[serde(rename = "masterLabel", default)]
     pub master_label: String,
+}
+impl<'de> serde::Deserialize<'de> for EclairGeoData {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for EclairGeoData {
+    const NAME: &'static str = "EclairGeoData";
+    const FIELDS: &'static [&'static str] = &["fullName", "content", "maps", "masterLabel"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_full_name = None;
+        let mut slot_content = None;
+        let mut slot_maps = Default::default();
+        let mut slot_master_label = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(&mut slot_content, "content", &mut map)?,
+                Some(2) => append(&mut slot_maps, &mut map)?,
+                Some(3) => read_single(&mut slot_master_label, "masterLabel", &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            content: slot_content.unwrap_or_default(),
+            maps: slot_maps,
+            master_label: slot_master_label.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl EclairGeoData {
@@ -133,7 +164,7 @@ pub struct EclairMap {
     #[serde(
         rename = "boundingBoxBottom",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     #[cfg_attr(
@@ -147,7 +178,7 @@ pub struct EclairMap {
     #[serde(
         rename = "boundingBoxLeft",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     #[cfg_attr(
@@ -161,7 +192,7 @@ pub struct EclairMap {
     #[serde(
         rename = "boundingBoxRight",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     #[cfg_attr(
@@ -175,7 +206,7 @@ pub struct EclairMap {
     #[serde(
         rename = "boundingBoxTop",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     #[cfg_attr(

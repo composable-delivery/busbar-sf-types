@@ -470,7 +470,7 @@ pub struct AncestryRepresentationProducerOptions {
     #[serde(
         rename = "verbose",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub verbose: Option<bool>,
@@ -569,7 +569,7 @@ impl crate::descriptor::Described for AncestryRepresentationProducerOptions {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &ANCESTRY_REPRESENTATION_PRODUCER_OPTIONS_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct DependencyGraphData {
     #[serde(rename = "creator", default)]
@@ -578,6 +578,34 @@ pub struct DependencyGraphData {
     pub nodes: Vec<DependencyGraphNode>,
     #[serde(rename = "edges", default)]
     pub edges: Vec<DependencyGraphEdge>,
+}
+impl<'de> serde::Deserialize<'de> for DependencyGraphData {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for DependencyGraphData {
+    const NAME: &'static str = "DependencyGraphData";
+    const FIELDS: &'static [&'static str] = &["creator", "nodes", "edges"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_creator = None;
+        let mut slot_nodes = Default::default();
+        let mut slot_edges = Default::default();
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_creator, "creator", &mut map)?,
+                Some(1) => append(&mut slot_nodes, &mut map)?,
+                Some(2) => append(&mut slot_edges, &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            creator: slot_creator.unwrap_or_default(),
+            nodes: slot_nodes,
+            edges: slot_edges,
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl DependencyGraphData {
@@ -888,7 +916,7 @@ impl crate::descriptor::Described for IPackageVersion2GP {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &I_PACKAGE_VERSION_2_GP_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct MDFolderForArtifactOptions {
     #[serde(
@@ -923,6 +951,58 @@ pub struct MDFolderForArtifactOptions {
         skip_serializing_if = "Option::is_none"
     )]
     pub source_api_version: Option<String>,
+}
+impl<'de> serde::Deserialize<'de> for MDFolderForArtifactOptions {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for MDFolderForArtifactOptions {
+    const NAME: &'static str = "MDFolderForArtifactOptions";
+    const FIELDS: &'static [&'static str] = &[
+        "packageName",
+        "sourceDir",
+        "outputDir",
+        "manifest",
+        "sourcePaths",
+        "metadataPaths",
+        "deploydir",
+        "sourceApiVersion",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_package_name = None;
+        let mut slot_source_dir = None;
+        let mut slot_output_dir = None;
+        let mut slot_manifest = None;
+        let mut slot_source_paths = Default::default();
+        let mut slot_metadata_paths = Default::default();
+        let mut slot_deploydir = None;
+        let mut slot_source_api_version = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_package_name, "packageName", &mut map)?,
+                Some(1) => read_single(&mut slot_source_dir, "sourceDir", &mut map)?,
+                Some(2) => read_single(&mut slot_output_dir, "outputDir", &mut map)?,
+                Some(3) => read_single(&mut slot_manifest, "manifest", &mut map)?,
+                Some(4) => append(&mut slot_source_paths, &mut map)?,
+                Some(5) => append(&mut slot_metadata_paths, &mut map)?,
+                Some(6) => read_single(&mut slot_deploydir, "deploydir", &mut map)?,
+                Some(7) => read_single(&mut slot_source_api_version, "sourceApiVersion", &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            package_name: slot_package_name.unwrap_or_default(),
+            source_dir: slot_source_dir.unwrap_or_default(),
+            output_dir: slot_output_dir.unwrap_or_default(),
+            manifest: slot_manifest.unwrap_or_default(),
+            source_paths: slot_source_paths,
+            metadata_paths: slot_metadata_paths,
+            deploydir: slot_deploydir.unwrap_or_default(),
+            source_api_version: slot_source_api_version.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl MDFolderForArtifactOptions {

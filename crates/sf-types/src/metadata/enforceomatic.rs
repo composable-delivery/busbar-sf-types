@@ -144,7 +144,7 @@ pub(crate) static EFFECT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
 impl crate::descriptor::Described for Effect {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &EFFECT_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct PolicyRuleDefinition {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -172,7 +172,6 @@ pub struct PolicyRuleDefinition {
     #[serde(
         rename = "principalAuthenticationLevel",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub principal_authentication_level: Option<PrincipalAuthenticationLevel>,
@@ -191,21 +190,18 @@ pub struct PolicyRuleDefinition {
     #[serde(
         rename = "resourceTransform",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub resource_transform: Option<ResourceTransform>,
     #[serde(
         rename = "ruleConsumer",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub rule_consumer: Option<RuleConsumer>,
     #[serde(
         rename = "transformPrecedence",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub transform_precedence: Option<f64>,
@@ -221,6 +217,157 @@ pub struct PolicyRuleDefinition {
         skip_serializing_if = "Option::is_none"
     )]
     pub when_policy_rule_definition_clause_conjunction: Option<serde_json::Value>,
+}
+impl<'de> serde::Deserialize<'de> for PolicyRuleDefinition {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for PolicyRuleDefinition {
+    const NAME: &'static str = "PolicyRuleDefinition";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "action",
+        "actionScope",
+        "category",
+        "effect",
+        "label",
+        "policyRuleDefinitionSetName",
+        "policyRulePrincipalDomains",
+        "policyRuleResourceDomains",
+        "principalAuthenticationLevel",
+        "principalDomain",
+        "principalScopeType",
+        "resourceExpression",
+        "resourceScopeType",
+        "resourceTransform",
+        "ruleConsumer",
+        "transformPrecedence",
+        "unlessPolicyRuleDefinitionClauseConjunction",
+        "whenPolicyRuleDefinitionClauseConjunction",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, required, Keys};
+        let mut slot_full_name = None;
+        let mut slot_action = Default::default();
+        let mut slot_action_scope = None;
+        let mut slot_category = None;
+        let mut slot_effect = None;
+        let mut slot_label = None;
+        let mut slot_policy_rule_definition_set_name = None;
+        let mut slot_policy_rule_principal_domains = None;
+        let mut slot_policy_rule_resource_domains = None;
+        let mut slot_principal_authentication_level = None;
+        let mut slot_principal_domain = Default::default();
+        let mut slot_principal_scope_type = None;
+        let mut slot_resource_expression = None;
+        let mut slot_resource_scope_type = None;
+        let mut slot_resource_transform = None;
+        let mut slot_rule_consumer = None;
+        let mut slot_transform_precedence = None;
+        let mut slot_unless_policy_rule_definition_clause_conjunction = None;
+        let mut slot_when_policy_rule_definition_clause_conjunction = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => append(&mut slot_action, &mut map)?,
+                Some(2) => read_single(&mut slot_action_scope, "actionScope", &mut map)?,
+                Some(3) => read_single(&mut slot_category, "category", &mut map)?,
+                Some(4) => read_single(&mut slot_effect, "effect", &mut map)?,
+                Some(5) => read_single(&mut slot_label, "label", &mut map)?,
+                Some(6) => read_single(
+                    &mut slot_policy_rule_definition_set_name,
+                    "policyRuleDefinitionSetName",
+                    &mut map,
+                )?,
+                Some(7) => read_single(
+                    &mut slot_policy_rule_principal_domains,
+                    "policyRulePrincipalDomains",
+                    &mut map,
+                )?,
+                Some(8) => read_single(
+                    &mut slot_policy_rule_resource_domains,
+                    "policyRuleResourceDomains",
+                    &mut map,
+                )?,
+                Some(9) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_principal_authentication_level,
+                    "principalAuthenticationLevel",
+                    &mut map,
+                )?,
+                Some(10) => append(&mut slot_principal_domain, &mut map)?,
+                Some(11) => read_single(
+                    &mut slot_principal_scope_type,
+                    "principalScopeType",
+                    &mut map,
+                )?,
+                Some(12) => read_single(
+                    &mut slot_resource_expression,
+                    "resourceExpression",
+                    &mut map,
+                )?,
+                Some(13) => {
+                    read_single(&mut slot_resource_scope_type, "resourceScopeType", &mut map)?
+                }
+                Some(14) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_resource_transform,
+                    "resourceTransform",
+                    &mut map,
+                )?,
+                Some(15) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_rule_consumer,
+                    "ruleConsumer",
+                    &mut map,
+                )?,
+                Some(16) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_transform_precedence,
+                    "transformPrecedence",
+                    &mut map,
+                )?,
+                Some(17) => read_single(
+                    &mut slot_unless_policy_rule_definition_clause_conjunction,
+                    "unlessPolicyRuleDefinitionClauseConjunction",
+                    &mut map,
+                )?,
+                Some(18) => read_single(
+                    &mut slot_when_policy_rule_definition_clause_conjunction,
+                    "whenPolicyRuleDefinitionClauseConjunction",
+                    &mut map,
+                )?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        let slot_category = required(slot_category, "category", &map)?;
+        let slot_effect = required(slot_effect, "effect", &map)?;
+        let slot_principal_scope_type =
+            required(slot_principal_scope_type, "principalScopeType", &map)?;
+        let slot_resource_scope_type =
+            required(slot_resource_scope_type, "resourceScopeType", &map)?;
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            action: slot_action,
+            action_scope: slot_action_scope.unwrap_or_default(),
+            category: slot_category,
+            effect: slot_effect,
+            label: slot_label.unwrap_or_default(),
+            policy_rule_definition_set_name: slot_policy_rule_definition_set_name
+                .unwrap_or_default(),
+            policy_rule_principal_domains: slot_policy_rule_principal_domains.unwrap_or_default(),
+            policy_rule_resource_domains: slot_policy_rule_resource_domains.unwrap_or_default(),
+            principal_authentication_level: slot_principal_authentication_level.unwrap_or_default(),
+            principal_domain: slot_principal_domain,
+            principal_scope_type: slot_principal_scope_type,
+            resource_expression: slot_resource_expression.unwrap_or_default(),
+            resource_scope_type: slot_resource_scope_type,
+            resource_transform: slot_resource_transform.unwrap_or_default(),
+            rule_consumer: slot_rule_consumer.unwrap_or_default(),
+            transform_precedence: slot_transform_precedence.unwrap_or_default(),
+            unless_policy_rule_definition_clause_conjunction:
+                slot_unless_policy_rule_definition_clause_conjunction.unwrap_or_default(),
+            when_policy_rule_definition_clause_conjunction:
+                slot_when_policy_rule_definition_clause_conjunction.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl PolicyRuleDefinition {
@@ -600,14 +747,14 @@ pub struct PolicyRuleDefinitionSet {
     #[serde(
         rename = "builderCompatible",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub builder_compatible: Option<bool>,
     #[serde(
         rename = "builderValidated",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub builder_validated: Option<bool>,
@@ -622,7 +769,7 @@ pub struct PolicyRuleDefinitionSet {
     #[serde(
         rename = "replicated",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub replicated: Option<bool>,

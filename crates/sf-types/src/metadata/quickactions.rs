@@ -301,7 +301,7 @@ impl crate::descriptor::Described for ActionLinkExecutionsAllowed {
 /// The Metadata API type `ActionLinkGroupTemplate`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-actionlinkgrouptemplate.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ActionLinkGroupTemplate {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -315,7 +315,6 @@ pub struct ActionLinkGroupTemplate {
     #[serde(
         rename = "hoursUntilExpiration",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub hours_until_expiration: Option<i32>,
@@ -323,6 +322,62 @@ pub struct ActionLinkGroupTemplate {
     pub is_published: bool,
     #[serde(rename = "name", default)]
     pub name: String,
+}
+impl<'de> serde::Deserialize<'de> for ActionLinkGroupTemplate {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for ActionLinkGroupTemplate {
+    const NAME: &'static str = "ActionLinkGroupTemplate";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "actionLinkTemplates",
+        "category",
+        "executionsAllowed",
+        "hoursUntilExpiration",
+        "isPublished",
+        "name",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, required, Keys};
+        let mut slot_full_name = None;
+        let mut slot_action_link_templates = Default::default();
+        let mut slot_category = None;
+        let mut slot_executions_allowed = None;
+        let mut slot_hours_until_expiration = None;
+        let mut slot_is_published = None;
+        let mut slot_name = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => append(&mut slot_action_link_templates, &mut map)?,
+                Some(2) => read_single(&mut slot_category, "category", &mut map)?,
+                Some(3) => {
+                    read_single(&mut slot_executions_allowed, "executionsAllowed", &mut map)?
+                }
+                Some(4) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_hours_until_expiration,
+                    "hoursUntilExpiration",
+                    &mut map,
+                )?,
+                Some(5) => read_single(&mut slot_is_published, "isPublished", &mut map)?,
+                Some(6) => read_single(&mut slot_name, "name", &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        let slot_category = required(slot_category, "category", &map)?;
+        let slot_executions_allowed = required(slot_executions_allowed, "executionsAllowed", &map)?;
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            action_link_templates: slot_action_link_templates,
+            category: slot_category,
+            executions_allowed: slot_executions_allowed,
+            hours_until_expiration: slot_hours_until_expiration.unwrap_or_default(),
+            is_published: slot_is_published.unwrap_or_default(),
+            name: slot_name.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl ActionLinkGroupTemplate {
@@ -1356,7 +1411,7 @@ impl crate::descriptor::Described for PlatformActionGroupCategory {
 /// The Metadata API type `QuickAction`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-quickaction.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct QuickAction {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -1364,7 +1419,6 @@ pub struct QuickAction {
     #[serde(
         rename = "actionSubtype",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub action_subtype: Option<ActionSubtype>,
@@ -1386,19 +1440,13 @@ pub struct QuickAction {
         skip_serializing_if = "Option::is_none"
     )]
     pub flow_definition: Option<String>,
-    #[serde(
-        rename = "height",
-        default,
-        deserialize_with = "crate::empty_element::none_if_empty",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "height", default, skip_serializing_if = "Option::is_none")]
     pub height: Option<i32>,
     #[serde(rename = "icon", default, skip_serializing_if = "Option::is_none")]
     pub icon: Option<String>,
     #[serde(
         rename = "isProtected",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_protected: Option<bool>,
@@ -1416,12 +1464,7 @@ pub struct QuickAction {
         skip_serializing_if = "Option::is_none"
     )]
     pub lightning_web_component: Option<String>,
-    #[serde(
-        rename = "modalSize",
-        default,
-        deserialize_with = "crate::empty_element::none_if_empty",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "modalSize", default, skip_serializing_if = "Option::is_none")]
     pub modal_size: Option<QuickActionModalSize>,
     #[serde(rename = "optionsCreateFeedItem", default)]
     pub options_create_feed_item: bool,
@@ -1442,7 +1485,6 @@ pub struct QuickAction {
     #[serde(
         rename = "standardLabel",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub standard_label: Option<QuickActionLabel>,
@@ -1455,7 +1497,6 @@ pub struct QuickAction {
     #[serde(
         rename = "targetObject",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub target_object: Option<crate::text::ObjectName>,
@@ -1473,13 +1514,180 @@ pub struct QuickAction {
     pub target_record_type: Option<String>,
     #[serde(rename = "type")]
     pub r#type: QuickActionType,
-    #[serde(
-        rename = "width",
-        default,
-        deserialize_with = "crate::empty_element::none_if_empty",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "width", default, skip_serializing_if = "Option::is_none")]
     pub width: Option<i32>,
+}
+impl<'de> serde::Deserialize<'de> for QuickAction {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for QuickAction {
+    const NAME: &'static str = "QuickAction";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "actionSubtype",
+        "canvas",
+        "description",
+        "fieldOverrides",
+        "flexiPage",
+        "flowDefinition",
+        "height",
+        "icon",
+        "isProtected",
+        "label",
+        "lightningComponent",
+        "lightningWebComponent",
+        "modalSize",
+        "optionsCreateFeedItem",
+        "page",
+        "quickActionLayout",
+        "quickActionSendEmailOptions",
+        "standardLabel",
+        "successMessage",
+        "targetObject",
+        "targetParentField",
+        "targetRecordType",
+        "type",
+        "width",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, required, Keys};
+        let mut slot_full_name = None;
+        let mut slot_action_subtype = None;
+        let mut slot_canvas = None;
+        let mut slot_description = None;
+        let mut slot_field_overrides = Default::default();
+        let mut slot_flexi_page = None;
+        let mut slot_flow_definition = None;
+        let mut slot_height = None;
+        let mut slot_icon = None;
+        let mut slot_is_protected = None;
+        let mut slot_label = None;
+        let mut slot_lightning_component = None;
+        let mut slot_lightning_web_component = None;
+        let mut slot_modal_size = None;
+        let mut slot_options_create_feed_item = None;
+        let mut slot_page = None;
+        let mut slot_quick_action_layout = None;
+        let mut slot_quick_action_send_email_options = None;
+        let mut slot_standard_label = None;
+        let mut slot_success_message = None;
+        let mut slot_target_object = None;
+        let mut slot_target_parent_field = None;
+        let mut slot_target_record_type = None;
+        let mut slot_type = None;
+        let mut slot_width = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_action_subtype,
+                    "actionSubtype",
+                    &mut map,
+                )?,
+                Some(2) => read_single(&mut slot_canvas, "canvas", &mut map)?,
+                Some(3) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(4) => append(&mut slot_field_overrides, &mut map)?,
+                Some(5) => read_single(&mut slot_flexi_page, "flexiPage", &mut map)?,
+                Some(6) => read_single(&mut slot_flow_definition, "flowDefinition", &mut map)?,
+                Some(7) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_height,
+                    "height",
+                    &mut map,
+                )?,
+                Some(8) => read_single(&mut slot_icon, "icon", &mut map)?,
+                Some(9) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_protected,
+                    "isProtected",
+                    &mut map,
+                )?,
+                Some(10) => read_single(&mut slot_label, "label", &mut map)?,
+                Some(11) => read_single(
+                    &mut slot_lightning_component,
+                    "lightningComponent",
+                    &mut map,
+                )?,
+                Some(12) => read_single(
+                    &mut slot_lightning_web_component,
+                    "lightningWebComponent",
+                    &mut map,
+                )?,
+                Some(13) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_modal_size,
+                    "modalSize",
+                    &mut map,
+                )?,
+                Some(14) => read_single(
+                    &mut slot_options_create_feed_item,
+                    "optionsCreateFeedItem",
+                    &mut map,
+                )?,
+                Some(15) => read_single(&mut slot_page, "page", &mut map)?,
+                Some(16) => {
+                    read_single(&mut slot_quick_action_layout, "quickActionLayout", &mut map)?
+                }
+                Some(17) => read_single(
+                    &mut slot_quick_action_send_email_options,
+                    "quickActionSendEmailOptions",
+                    &mut map,
+                )?,
+                Some(18) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_standard_label,
+                    "standardLabel",
+                    &mut map,
+                )?,
+                Some(19) => read_single(&mut slot_success_message, "successMessage", &mut map)?,
+                Some(20) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_target_object,
+                    "targetObject",
+                    &mut map,
+                )?,
+                Some(21) => {
+                    read_single(&mut slot_target_parent_field, "targetParentField", &mut map)?
+                }
+                Some(22) => {
+                    read_single(&mut slot_target_record_type, "targetRecordType", &mut map)?
+                }
+                Some(23) => read_single(&mut slot_type, "type", &mut map)?,
+                Some(24) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_width,
+                    "width",
+                    &mut map,
+                )?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        let slot_type = required(slot_type, "type", &map)?;
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            action_subtype: slot_action_subtype.unwrap_or_default(),
+            canvas: slot_canvas.unwrap_or_default(),
+            description: slot_description.unwrap_or_default(),
+            field_overrides: slot_field_overrides,
+            flexi_page: slot_flexi_page.unwrap_or_default(),
+            flow_definition: slot_flow_definition.unwrap_or_default(),
+            height: slot_height.unwrap_or_default(),
+            icon: slot_icon.unwrap_or_default(),
+            is_protected: slot_is_protected.unwrap_or_default(),
+            label: slot_label.unwrap_or_default(),
+            lightning_component: slot_lightning_component.unwrap_or_default(),
+            lightning_web_component: slot_lightning_web_component.unwrap_or_default(),
+            modal_size: slot_modal_size.unwrap_or_default(),
+            options_create_feed_item: slot_options_create_feed_item.unwrap_or_default(),
+            page: slot_page.unwrap_or_default(),
+            quick_action_layout: slot_quick_action_layout.unwrap_or_default(),
+            quick_action_send_email_options: slot_quick_action_send_email_options
+                .unwrap_or_default(),
+            standard_label: slot_standard_label.unwrap_or_default(),
+            success_message: slot_success_message.unwrap_or_default(),
+            target_object: slot_target_object.unwrap_or_default(),
+            target_parent_field: slot_target_parent_field.unwrap_or_default(),
+            target_record_type: slot_target_record_type.unwrap_or_default(),
+            r#type: slot_type,
+            width: slot_width.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl QuickAction {
@@ -2207,13 +2415,44 @@ pub(crate) static QUICK_ACTION_LABEL_DESCRIPTOR: crate::descriptor::TypeDescript
 impl crate::descriptor::Described for QuickActionLabel {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &QUICK_ACTION_LABEL_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct QuickActionLayout {
     #[serde(rename = "layoutSectionStyle")]
     pub layout_section_style: crate::common::LayoutSectionStyle,
     #[serde(rename = "quickActionLayoutColumns", default)]
     pub quick_action_layout_columns: Vec<QuickActionLayoutColumn>,
+}
+impl<'de> serde::Deserialize<'de> for QuickActionLayout {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for QuickActionLayout {
+    const NAME: &'static str = "QuickActionLayout";
+    const FIELDS: &'static [&'static str] = &["layoutSectionStyle", "quickActionLayoutColumns"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, required, Keys};
+        let mut slot_layout_section_style = None;
+        let mut slot_quick_action_layout_columns = Default::default();
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(
+                    &mut slot_layout_section_style,
+                    "layoutSectionStyle",
+                    &mut map,
+                )?,
+                Some(1) => append(&mut slot_quick_action_layout_columns, &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        let slot_layout_section_style =
+            required(slot_layout_section_style, "layoutSectionStyle", &map)?;
+        Ok(Self {
+            layout_section_style: slot_layout_section_style,
+            quick_action_layout_columns: slot_quick_action_layout_columns,
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl QuickActionLayout {
@@ -2285,11 +2524,33 @@ pub(crate) static QUICK_ACTION_LAYOUT_DESCRIPTOR: crate::descriptor::TypeDescrip
 impl crate::descriptor::Described for QuickActionLayout {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &QUICK_ACTION_LAYOUT_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct QuickActionLayoutColumn {
     #[serde(rename = "quickActionLayoutItems", default)]
     pub quick_action_layout_items: Vec<QuickActionLayoutItem>,
+}
+impl<'de> serde::Deserialize<'de> for QuickActionLayoutColumn {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for QuickActionLayoutColumn {
+    const NAME: &'static str = "QuickActionLayoutColumn";
+    const FIELDS: &'static [&'static str] = &["quickActionLayoutItems"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, Keys};
+        let mut slot_quick_action_layout_items = Default::default();
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => append(&mut slot_quick_action_layout_items, &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            quick_action_layout_items: slot_quick_action_layout_items,
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl QuickActionLayoutColumn {
@@ -2343,7 +2604,7 @@ pub struct QuickActionLayoutItem {
     #[serde(
         rename = "emptySpace",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub empty_space: Option<bool>,
@@ -2352,7 +2613,7 @@ pub struct QuickActionLayoutItem {
     #[serde(
         rename = "uiBehavior",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub ui_behavior: Option<crate::common::UiBehavior>,

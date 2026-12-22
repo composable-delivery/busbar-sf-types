@@ -288,7 +288,7 @@ impl crate::descriptor::Described for OmniSupervisorActionTab {
 /// The Metadata API type `OmniSupervisorConfig`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-omnisupervisorconfig.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct OmniSupervisorConfig {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -316,10 +316,81 @@ pub struct OmniSupervisorConfig {
     #[serde(
         rename = "skillVisibility",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub skill_visibility: Option<OmniSuperSkillVisibilityType>,
+}
+impl<'de> serde::Deserialize<'de> for OmniSupervisorConfig {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for OmniSupervisorConfig {
+    const NAME: &'static str = "OmniSupervisorConfig";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "isTimelineHidden",
+        "masterLabel",
+        "omniSpvsrConfigAIAgent",
+        "omniSupervisorConfigAction",
+        "omniSupervisorConfigGroup",
+        "omniSupervisorConfigProfile",
+        "omniSupervisorConfigQueue",
+        "omniSupervisorConfigSkill",
+        "omniSupervisorConfigTab",
+        "omniSupervisorConfigUser",
+        "skillVisibility",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        let mut slot_full_name = None;
+        let mut slot_is_timeline_hidden = None;
+        let mut slot_master_label = None;
+        let mut slot_omni_spvsr_config_ai_agent = Default::default();
+        let mut slot_omni_supervisor_config_action = Default::default();
+        let mut slot_omni_supervisor_config_group = Default::default();
+        let mut slot_omni_supervisor_config_profile = Default::default();
+        let mut slot_omni_supervisor_config_queue = Default::default();
+        let mut slot_omni_supervisor_config_skill = Default::default();
+        let mut slot_omni_supervisor_config_tab = Default::default();
+        let mut slot_omni_supervisor_config_user = Default::default();
+        let mut slot_skill_visibility = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(&mut slot_is_timeline_hidden, "isTimelineHidden", &mut map)?,
+                Some(2) => read_single(&mut slot_master_label, "masterLabel", &mut map)?,
+                Some(3) => append(&mut slot_omni_spvsr_config_ai_agent, &mut map)?,
+                Some(4) => append(&mut slot_omni_supervisor_config_action, &mut map)?,
+                Some(5) => append(&mut slot_omni_supervisor_config_group, &mut map)?,
+                Some(6) => append(&mut slot_omni_supervisor_config_profile, &mut map)?,
+                Some(7) => append(&mut slot_omni_supervisor_config_queue, &mut map)?,
+                Some(8) => append(&mut slot_omni_supervisor_config_skill, &mut map)?,
+                Some(9) => append(&mut slot_omni_supervisor_config_tab, &mut map)?,
+                Some(10) => append(&mut slot_omni_supervisor_config_user, &mut map)?,
+                Some(11) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_skill_visibility,
+                    "skillVisibility",
+                    &mut map,
+                )?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            is_timeline_hidden: slot_is_timeline_hidden.unwrap_or_default(),
+            master_label: slot_master_label.unwrap_or_default(),
+            omni_spvsr_config_ai_agent: slot_omni_spvsr_config_ai_agent,
+            omni_supervisor_config_action: slot_omni_supervisor_config_action,
+            omni_supervisor_config_group: slot_omni_supervisor_config_group,
+            omni_supervisor_config_profile: slot_omni_supervisor_config_profile,
+            omni_supervisor_config_queue: slot_omni_supervisor_config_queue,
+            omni_supervisor_config_skill: slot_omni_supervisor_config_skill,
+            omni_supervisor_config_tab: slot_omni_supervisor_config_tab,
+            omni_supervisor_config_user: slot_omni_supervisor_config_user,
+            skill_visibility: slot_skill_visibility.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl OmniSupervisorConfig {
@@ -1156,7 +1227,7 @@ pub struct TmshtLaborCostOptimAiSettings {
     #[serde(
         rename = "enableTimesheetsAI",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_timesheets_ai: Option<bool>,

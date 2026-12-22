@@ -215,7 +215,7 @@ pub struct LifeSciConfigCategory {
     #[serde(
         rename = "isProtected",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_protected: Option<bool>,
@@ -224,7 +224,7 @@ pub struct LifeSciConfigCategory {
     #[serde(
         rename = "type",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub r#type: Option<LifeSciCategoryType>,
@@ -869,14 +869,14 @@ pub struct LifeSciConfigFieldValue {
     #[serde(
         rename = "hasBooleanValue",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub has_boolean_value: Option<bool>,
     #[serde(
         rename = "integerValue",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub integer_value: Option<i32>,
@@ -889,7 +889,7 @@ pub struct LifeSciConfigFieldValue {
     #[serde(
         rename = "numberValue",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     #[cfg_attr(
@@ -1201,7 +1201,7 @@ impl crate::descriptor::Described for LifeSciConfigFieldValue {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &LIFE_SCI_CONFIG_FIELD_VALUE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct LifeSciConfigRecord {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -1218,24 +1218,17 @@ pub struct LifeSciConfigRecord {
         skip_serializing_if = "Option::is_none"
     )]
     pub field_values: Option<Vec<LifeSciConfigFieldValue>>,
-    #[serde(
-        rename = "isActive",
-        default,
-        deserialize_with = "crate::empty_element::none_if_empty",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "isActive", default, skip_serializing_if = "Option::is_none")]
     pub is_active: Option<bool>,
     #[serde(
         rename = "isOrgLevel",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_org_level: Option<bool>,
     #[serde(
         rename = "isProtected",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_protected: Option<bool>,
@@ -1251,6 +1244,86 @@ pub struct LifeSciConfigRecord {
     pub parent_config_record: Option<String>,
     #[serde(rename = "type", default, skip_serializing_if = "Option::is_none")]
     pub r#type: Option<String>,
+}
+impl<'de> serde::Deserialize<'de> for LifeSciConfigRecord {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for LifeSciConfigRecord {
+    const NAME: &'static str = "LifeSciConfigRecord";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "assignments",
+        "fieldValues",
+        "isActive",
+        "isOrgLevel",
+        "isProtected",
+        "lifeSciConfigCategory",
+        "masterLabel",
+        "parentConfigRecord",
+        "type",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        let mut slot_full_name = None;
+        let mut slot_assignments = Default::default();
+        let mut slot_field_values = Default::default();
+        let mut slot_is_active = None;
+        let mut slot_is_org_level = None;
+        let mut slot_is_protected = None;
+        let mut slot_life_sci_config_category = None;
+        let mut slot_master_label = None;
+        let mut slot_parent_config_record = None;
+        let mut slot_type = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => append(&mut slot_assignments, &mut map)?,
+                Some(2) => append(&mut slot_field_values, &mut map)?,
+                Some(3) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_active,
+                    "isActive",
+                    &mut map,
+                )?,
+                Some(4) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_org_level,
+                    "isOrgLevel",
+                    &mut map,
+                )?,
+                Some(5) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_protected,
+                    "isProtected",
+                    &mut map,
+                )?,
+                Some(6) => read_single(
+                    &mut slot_life_sci_config_category,
+                    "lifeSciConfigCategory",
+                    &mut map,
+                )?,
+                Some(7) => read_single(&mut slot_master_label, "masterLabel", &mut map)?,
+                Some(8) => read_single(
+                    &mut slot_parent_config_record,
+                    "parentConfigRecord",
+                    &mut map,
+                )?,
+                Some(9) => read_single(&mut slot_type, "type", &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            assignments: slot_assignments,
+            field_values: slot_field_values,
+            is_active: slot_is_active.unwrap_or_default(),
+            is_org_level: slot_is_org_level.unwrap_or_default(),
+            is_protected: slot_is_protected.unwrap_or_default(),
+            life_sci_config_category: slot_life_sci_config_category.unwrap_or_default(),
+            master_label: slot_master_label.unwrap_or_default(),
+            parent_config_record: slot_parent_config_record.unwrap_or_default(),
+            r#type: slot_type.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl LifeSciConfigRecord {
@@ -1496,21 +1569,21 @@ pub struct ProviderSampleLimitTemplate {
     #[serde(
         rename = "isAdvanced",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_advanced: Option<bool>,
     #[serde(
         rename = "isCloned",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_cloned: Option<bool>,
     #[serde(
         rename = "isLawBased",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_law_based: Option<bool>,
@@ -1519,7 +1592,7 @@ pub struct ProviderSampleLimitTemplate {
     #[serde(
         rename = "priorityNumber",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub priority_number: Option<i32>,

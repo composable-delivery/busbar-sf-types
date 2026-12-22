@@ -80,21 +80,21 @@ pub struct ActionOverride {
     #[serde(
         rename = "formFactor",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub form_factor: Option<FormFactor>,
     #[serde(
         rename = "skipRecordTypeSelect",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub skip_record_type_select: Option<bool>,
     #[serde(
         rename = "type",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub r#type: Option<ActionOverrideType>,
@@ -517,14 +517,14 @@ pub struct AdvAcctForecastMeasureDef {
     #[serde(
         rename = "aggregationType",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub aggregation_type: Option<AdvAcctFcstAggregationType>,
     #[serde(
         rename = "computationMethod",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub computation_method: Option<AdvAcctFcstComputationMethod>,
@@ -537,7 +537,7 @@ pub struct AdvAcctForecastMeasureDef {
     #[serde(
         rename = "isAdjustmentTracked",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_adjustment_tracked: Option<bool>,
@@ -713,7 +713,7 @@ impl crate::descriptor::Described for AdvAcctForecastMeasureDef {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &ADV_ACCT_FORECAST_MEASURE_DEF_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct AdvAcctFrcstDisplayGroup {
     #[serde(rename = "advAcctFrcstDisplayGroupName", default)]
@@ -727,16 +727,10 @@ pub struct AdvAcctFrcstDisplayGroup {
     #[serde(
         rename = "displayGroupType",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub display_group_type: Option<AdvAcctFrcstDisplayGroupType>,
-    #[serde(
-        rename = "isDefault",
-        default,
-        deserialize_with = "crate::empty_element::none_if_empty",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "isDefault", default, skip_serializing_if = "Option::is_none")]
     pub is_default: Option<bool>,
     #[serde(
         rename = "userProfileName",
@@ -744,6 +738,59 @@ pub struct AdvAcctFrcstDisplayGroup {
         skip_serializing_if = "Option::is_none"
     )]
     pub user_profile_name: Option<String>,
+}
+impl<'de> serde::Deserialize<'de> for AdvAcctFrcstDisplayGroup {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for AdvAcctFrcstDisplayGroup {
+    const NAME: &'static str = "AdvAcctFrcstDisplayGroup";
+    const FIELDS: &'static [&'static str] = &[
+        "advAcctFrcstDisplayGroupName",
+        "displayGroupItems",
+        "displayGroupType",
+        "isDefault",
+        "userProfileName",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        let mut slot_adv_acct_frcst_display_group_name = None;
+        let mut slot_display_group_items = Default::default();
+        let mut slot_display_group_type = None;
+        let mut slot_is_default = None;
+        let mut slot_user_profile_name = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(
+                    &mut slot_adv_acct_frcst_display_group_name,
+                    "advAcctFrcstDisplayGroupName",
+                    &mut map,
+                )?,
+                Some(1) => append(&mut slot_display_group_items, &mut map)?,
+                Some(2) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_display_group_type,
+                    "displayGroupType",
+                    &mut map,
+                )?,
+                Some(3) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_default,
+                    "isDefault",
+                    &mut map,
+                )?,
+                Some(4) => read_single(&mut slot_user_profile_name, "userProfileName", &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            adv_acct_frcst_display_group_name: slot_adv_acct_frcst_display_group_name
+                .unwrap_or_default(),
+            display_group_items: slot_display_group_items,
+            display_group_type: slot_display_group_type.unwrap_or_default(),
+            is_default: slot_is_default.unwrap_or_default(),
+            user_profile_name: slot_user_profile_name.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl AdvAcctFrcstDisplayGroup {
@@ -1151,7 +1198,7 @@ impl crate::descriptor::Described for ApplicationSourceType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &APPLICATION_SOURCE_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct BotDialog {
     #[serde(
@@ -1173,7 +1220,6 @@ pub struct BotDialog {
     #[serde(
         rename = "isPlaceholderDialog",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_placeholder_dialog: Option<bool>,
@@ -1184,17 +1230,83 @@ pub struct BotDialog {
     #[serde(
         rename = "mlIntentTrainingEnabled",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub ml_intent_training_enabled: Option<bool>,
     #[serde(
         rename = "showInFooterMenu",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub show_in_footer_menu: Option<bool>,
+}
+impl<'de> serde::Deserialize<'de> for BotDialog {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for BotDialog {
+    const NAME: &'static str = "BotDialog";
+    const FIELDS: &'static [&'static str] = &[
+        "botDialogGroup",
+        "botSteps",
+        "description",
+        "developerName",
+        "isPlaceholderDialog",
+        "label",
+        "mlIntent",
+        "mlIntentTrainingEnabled",
+        "showInFooterMenu",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        let mut slot_bot_dialog_group = None;
+        let mut slot_bot_steps = Default::default();
+        let mut slot_description = None;
+        let mut slot_developer_name = None;
+        let mut slot_is_placeholder_dialog = None;
+        let mut slot_label = None;
+        let mut slot_ml_intent = None;
+        let mut slot_ml_intent_training_enabled = None;
+        let mut slot_show_in_footer_menu = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_bot_dialog_group, "botDialogGroup", &mut map)?,
+                Some(1) => append(&mut slot_bot_steps, &mut map)?,
+                Some(2) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(3) => read_single(&mut slot_developer_name, "developerName", &mut map)?,
+                Some(4) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_placeholder_dialog,
+                    "isPlaceholderDialog",
+                    &mut map,
+                )?,
+                Some(5) => read_single(&mut slot_label, "label", &mut map)?,
+                Some(6) => read_single(&mut slot_ml_intent, "mlIntent", &mut map)?,
+                Some(7) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_ml_intent_training_enabled,
+                    "mlIntentTrainingEnabled",
+                    &mut map,
+                )?,
+                Some(8) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_show_in_footer_menu,
+                    "showInFooterMenu",
+                    &mut map,
+                )?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            bot_dialog_group: slot_bot_dialog_group.unwrap_or_default(),
+            bot_steps: slot_bot_steps,
+            description: slot_description.unwrap_or_default(),
+            developer_name: slot_developer_name.unwrap_or_default(),
+            is_placeholder_dialog: slot_is_placeholder_dialog.unwrap_or_default(),
+            label: slot_label.unwrap_or_default(),
+            ml_intent: slot_ml_intent.unwrap_or_default(),
+            ml_intent_training_enabled: slot_ml_intent_training_enabled.unwrap_or_default(),
+            show_in_footer_menu: slot_show_in_footer_menu.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl BotDialog {
@@ -1385,7 +1497,7 @@ pub(crate) static BOT_DIALOG_DESCRIPTOR: crate::descriptor::TypeDescriptor =
 impl crate::descriptor::Described for BotDialog {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &BOT_DIALOG_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct BotInvocation {
     #[serde(
@@ -1397,12 +1509,51 @@ pub struct BotInvocation {
     #[serde(
         rename = "invocationActionType",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub invocation_action_type: Option<ConversationInvocableTargetType>,
     #[serde(rename = "invocationMappings", default)]
     pub invocation_mappings: Vec<BotInvocationMapping>,
+}
+impl<'de> serde::Deserialize<'de> for BotInvocation {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for BotInvocation {
+    const NAME: &'static str = "BotInvocation";
+    const FIELDS: &'static [&'static str] = &[
+        "invocationActionName",
+        "invocationActionType",
+        "invocationMappings",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        let mut slot_invocation_action_name = None;
+        let mut slot_invocation_action_type = None;
+        let mut slot_invocation_mappings = Default::default();
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(
+                    &mut slot_invocation_action_name,
+                    "invocationActionName",
+                    &mut map,
+                )?,
+                Some(1) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_invocation_action_type,
+                    "invocationActionType",
+                    &mut map,
+                )?,
+                Some(2) => append(&mut slot_invocation_mappings, &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            invocation_action_name: slot_invocation_action_name.unwrap_or_default(),
+            invocation_action_type: slot_invocation_action_type.unwrap_or_default(),
+            invocation_mappings: slot_invocation_mappings,
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl BotInvocation {
@@ -1514,7 +1665,7 @@ pub struct BotInvocationMapping {
     #[serde(
         rename = "variableType",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub variable_type: Option<ConversationVariableType>,
@@ -1795,13 +1946,39 @@ pub(crate) static BOT_MESSAGE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
 impl crate::descriptor::Described for BotMessage {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &BOT_MESSAGE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct BotNavigation {
     #[serde(rename = "botNavigationLinks", default)]
     pub bot_navigation_links: Vec<BotNavigationLink>,
     #[serde(rename = "type")]
     pub r#type: BotNavigationType,
+}
+impl<'de> serde::Deserialize<'de> for BotNavigation {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for BotNavigation {
+    const NAME: &'static str = "BotNavigation";
+    const FIELDS: &'static [&'static str] = &["botNavigationLinks", "type"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, required, Keys};
+        let mut slot_bot_navigation_links = Default::default();
+        let mut slot_type = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => append(&mut slot_bot_navigation_links, &mut map)?,
+                Some(1) => read_single(&mut slot_type, "type", &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        let slot_type = required(slot_type, "type", &map)?;
+        Ok(Self {
+            bot_navigation_links: slot_bot_navigation_links,
+            r#type: slot_type,
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl BotNavigation {
@@ -1889,7 +2066,7 @@ pub struct BotNavigationLink {
     #[serde(
         rename = "targetVariableType",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub target_variable_type: Option<ConversationVariableType>,
@@ -2195,7 +2372,7 @@ pub(crate) static BOT_QUICK_REPLY_TYPE_DESCRIPTOR: crate::descriptor::TypeDescri
 impl crate::descriptor::Described for BotQuickReplyType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &BOT_QUICK_REPLY_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct BotStep {
     #[serde(
@@ -2231,7 +2408,6 @@ pub struct BotStep {
     #[serde(
         rename = "conditionLogicType",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub condition_logic_type: Option<ConversationDefinitionLogicalOperatorType>,
@@ -2263,6 +2439,101 @@ pub struct BotStep {
     pub step_identifier: Option<String>,
     #[serde(rename = "type")]
     pub r#type: BotStepType,
+}
+impl<'de> serde::Deserialize<'de> for BotStep {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for BotStep {
+    const NAME: &'static str = "BotStep";
+    const FIELDS: &'static [&'static str] = &[
+        "booleanFilter",
+        "botInvocation",
+        "botMessages",
+        "botNavigation",
+        "botStepConditions",
+        "botSteps",
+        "botVariableOperation",
+        "conditionLogicType",
+        "conversationRecordLookup",
+        "conversationStepGoalMappings",
+        "conversationSystemMessage",
+        "messageDefinition",
+        "stepIdentifier",
+        "type",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, required, Keys};
+        let mut slot_boolean_filter = None;
+        let mut slot_bot_invocation = None;
+        let mut slot_bot_messages = Default::default();
+        let mut slot_bot_navigation = None;
+        let mut slot_bot_step_conditions = Default::default();
+        let mut slot_bot_steps = Default::default();
+        let mut slot_bot_variable_operation = None;
+        let mut slot_condition_logic_type = None;
+        let mut slot_conversation_record_lookup = None;
+        let mut slot_conversation_step_goal_mappings = Default::default();
+        let mut slot_conversation_system_message = None;
+        let mut slot_message_definition = None;
+        let mut slot_step_identifier = None;
+        let mut slot_type = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_boolean_filter, "booleanFilter", &mut map)?,
+                Some(1) => read_single(&mut slot_bot_invocation, "botInvocation", &mut map)?,
+                Some(2) => append(&mut slot_bot_messages, &mut map)?,
+                Some(3) => read_single(&mut slot_bot_navigation, "botNavigation", &mut map)?,
+                Some(4) => append(&mut slot_bot_step_conditions, &mut map)?,
+                Some(5) => append(&mut slot_bot_steps, &mut map)?,
+                Some(6) => read_single(
+                    &mut slot_bot_variable_operation,
+                    "botVariableOperation",
+                    &mut map,
+                )?,
+                Some(7) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_condition_logic_type,
+                    "conditionLogicType",
+                    &mut map,
+                )?,
+                Some(8) => read_single(
+                    &mut slot_conversation_record_lookup,
+                    "conversationRecordLookup",
+                    &mut map,
+                )?,
+                Some(9) => append(&mut slot_conversation_step_goal_mappings, &mut map)?,
+                Some(10) => read_single(
+                    &mut slot_conversation_system_message,
+                    "conversationSystemMessage",
+                    &mut map,
+                )?,
+                Some(11) => {
+                    read_single(&mut slot_message_definition, "messageDefinition", &mut map)?
+                }
+                Some(12) => read_single(&mut slot_step_identifier, "stepIdentifier", &mut map)?,
+                Some(13) => read_single(&mut slot_type, "type", &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        let slot_type = required(slot_type, "type", &map)?;
+        Ok(Self {
+            boolean_filter: slot_boolean_filter.unwrap_or_default(),
+            bot_invocation: slot_bot_invocation.unwrap_or_default(),
+            bot_messages: slot_bot_messages,
+            bot_navigation: slot_bot_navigation.unwrap_or_default(),
+            bot_step_conditions: slot_bot_step_conditions,
+            bot_steps: slot_bot_steps,
+            bot_variable_operation: slot_bot_variable_operation.unwrap_or_default(),
+            condition_logic_type: slot_condition_logic_type.unwrap_or_default(),
+            conversation_record_lookup: slot_conversation_record_lookup.unwrap_or_default(),
+            conversation_step_goal_mappings: slot_conversation_step_goal_mappings,
+            conversation_system_message: slot_conversation_system_message.unwrap_or_default(),
+            message_definition: slot_message_definition.unwrap_or_default(),
+            step_identifier: slot_step_identifier.unwrap_or_default(),
+            r#type: slot_type,
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl BotStep {
@@ -2948,7 +3219,7 @@ pub struct BotVariableOperand {
     #[serde(
         rename = "disableAutoFill",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub disable_auto_fill: Option<bool>,
@@ -2961,7 +3232,7 @@ pub struct BotVariableOperand {
     #[serde(
         rename = "sourceType",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub source_type: Option<ConversationVariableOperandSourceType>,
@@ -3111,20 +3382,18 @@ pub(crate) static BOT_VARIABLE_OPERAND_DESCRIPTOR: crate::descriptor::TypeDescri
 impl crate::descriptor::Described for BotVariableOperand {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &BOT_VARIABLE_OPERAND_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct BotVariableOperation {
     #[serde(
         rename = "askCollectIfSet",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub ask_collect_if_set: Option<bool>,
     #[serde(
         rename = "autoSelectIfSingleChoice",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub auto_select_if_single_choice: Option<bool>,
@@ -3143,7 +3412,6 @@ pub struct BotVariableOperation {
     #[serde(
         rename = "ignoreIntentRecognition",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub ignore_intent_recognition: Option<bool>,
@@ -3162,7 +3430,6 @@ pub struct BotVariableOperation {
     #[serde(
         rename = "optionalCollect",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub optional_collect: Option<bool>,
@@ -3175,14 +3442,12 @@ pub struct BotVariableOperation {
     #[serde(
         rename = "quickReplyType",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub quick_reply_type: Option<BotQuickReplyType>,
     #[serde(
         rename = "quickReplyWidgetType",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub quick_reply_widget_type: Option<BotWidgetType>,
@@ -3197,7 +3462,6 @@ pub struct BotVariableOperation {
     #[serde(
         rename = "sourceVariableType",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub source_variable_type: Option<ConversationVariableType>,
@@ -3211,6 +3475,149 @@ pub struct BotVariableOperation {
         skip_serializing_if = "Option::is_none"
     )]
     pub variable_operation_identifier: Option<String>,
+}
+impl<'de> serde::Deserialize<'de> for BotVariableOperation {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for BotVariableOperation {
+    const NAME: &'static str = "BotVariableOperation";
+    const FIELDS: &'static [&'static str] = &[
+        "askCollectIfSet",
+        "autoSelectIfSingleChoice",
+        "botInvocation",
+        "botMessages",
+        "botQuickReplyOptions",
+        "botVariableOperands",
+        "ignoreIntentRecognition",
+        "invalidInputBotNavigation",
+        "messageDefinition",
+        "optionalCollect",
+        "quickReplyOptionTemplate",
+        "quickReplyType",
+        "quickReplyWidgetType",
+        "retryMessages",
+        "sourceVariableName",
+        "sourceVariableType",
+        "successMessages",
+        "type",
+        "variableOperationIdentifier",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, required, Keys};
+        let mut slot_ask_collect_if_set = None;
+        let mut slot_auto_select_if_single_choice = None;
+        let mut slot_bot_invocation = None;
+        let mut slot_bot_messages = Default::default();
+        let mut slot_bot_quick_reply_options = Default::default();
+        let mut slot_bot_variable_operands = Default::default();
+        let mut slot_ignore_intent_recognition = None;
+        let mut slot_invalid_input_bot_navigation = None;
+        let mut slot_message_definition = None;
+        let mut slot_optional_collect = None;
+        let mut slot_quick_reply_option_template = None;
+        let mut slot_quick_reply_type = None;
+        let mut slot_quick_reply_widget_type = None;
+        let mut slot_retry_messages = Default::default();
+        let mut slot_source_variable_name = None;
+        let mut slot_source_variable_type = None;
+        let mut slot_success_messages = Default::default();
+        let mut slot_type = None;
+        let mut slot_variable_operation_identifier = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_ask_collect_if_set,
+                    "askCollectIfSet",
+                    &mut map,
+                )?,
+                Some(1) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_auto_select_if_single_choice,
+                    "autoSelectIfSingleChoice",
+                    &mut map,
+                )?,
+                Some(2) => read_single(&mut slot_bot_invocation, "botInvocation", &mut map)?,
+                Some(3) => append(&mut slot_bot_messages, &mut map)?,
+                Some(4) => append(&mut slot_bot_quick_reply_options, &mut map)?,
+                Some(5) => append(&mut slot_bot_variable_operands, &mut map)?,
+                Some(6) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_ignore_intent_recognition,
+                    "ignoreIntentRecognition",
+                    &mut map,
+                )?,
+                Some(7) => read_single(
+                    &mut slot_invalid_input_bot_navigation,
+                    "invalidInputBotNavigation",
+                    &mut map,
+                )?,
+                Some(8) => {
+                    read_single(&mut slot_message_definition, "messageDefinition", &mut map)?
+                }
+                Some(9) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_optional_collect,
+                    "optionalCollect",
+                    &mut map,
+                )?,
+                Some(10) => read_single(
+                    &mut slot_quick_reply_option_template,
+                    "quickReplyOptionTemplate",
+                    &mut map,
+                )?,
+                Some(11) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_quick_reply_type,
+                    "quickReplyType",
+                    &mut map,
+                )?,
+                Some(12) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_quick_reply_widget_type,
+                    "quickReplyWidgetType",
+                    &mut map,
+                )?,
+                Some(13) => append(&mut slot_retry_messages, &mut map)?,
+                Some(14) => read_single(
+                    &mut slot_source_variable_name,
+                    "sourceVariableName",
+                    &mut map,
+                )?,
+                Some(15) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_source_variable_type,
+                    "sourceVariableType",
+                    &mut map,
+                )?,
+                Some(16) => append(&mut slot_success_messages, &mut map)?,
+                Some(17) => read_single(&mut slot_type, "type", &mut map)?,
+                Some(18) => read_single(
+                    &mut slot_variable_operation_identifier,
+                    "variableOperationIdentifier",
+                    &mut map,
+                )?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        let slot_type = required(slot_type, "type", &map)?;
+        Ok(Self {
+            ask_collect_if_set: slot_ask_collect_if_set.unwrap_or_default(),
+            auto_select_if_single_choice: slot_auto_select_if_single_choice.unwrap_or_default(),
+            bot_invocation: slot_bot_invocation.unwrap_or_default(),
+            bot_messages: slot_bot_messages,
+            bot_quick_reply_options: slot_bot_quick_reply_options,
+            bot_variable_operands: slot_bot_variable_operands,
+            ignore_intent_recognition: slot_ignore_intent_recognition.unwrap_or_default(),
+            invalid_input_bot_navigation: slot_invalid_input_bot_navigation.unwrap_or_default(),
+            message_definition: slot_message_definition.unwrap_or_default(),
+            optional_collect: slot_optional_collect.unwrap_or_default(),
+            quick_reply_option_template: slot_quick_reply_option_template.unwrap_or_default(),
+            quick_reply_type: slot_quick_reply_type.unwrap_or_default(),
+            quick_reply_widget_type: slot_quick_reply_widget_type.unwrap_or_default(),
+            retry_messages: slot_retry_messages,
+            source_variable_name: slot_source_variable_name.unwrap_or_default(),
+            source_variable_type: slot_source_variable_type.unwrap_or_default(),
+            success_messages: slot_success_messages,
+            r#type: slot_type,
+            variable_operation_identifier: slot_variable_operation_identifier.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl BotVariableOperation {
@@ -3979,7 +4386,7 @@ pub(crate) static CANVAS_OPTIONS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
 impl crate::descriptor::Described for CanvasOptions {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &CANVAS_OPTIONS_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ConversationContextVariable {
     #[serde(
@@ -4003,12 +4410,64 @@ pub struct ConversationContextVariable {
     #[serde(
         rename = "includeInPrompt",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub include_in_prompt: Option<bool>,
     #[serde(rename = "label", default)]
     pub label: String,
+}
+impl<'de> serde::Deserialize<'de> for ConversationContextVariable {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for ConversationContextVariable {
+    const NAME: &'static str = "ConversationContextVariable";
+    const FIELDS: &'static [&'static str] = &[
+        "SObjectType",
+        "contextVariableMappings",
+        "dataType",
+        "description",
+        "developerName",
+        "includeInPrompt",
+        "label",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, required, Keys};
+        let mut slot_s_object_type = None;
+        let mut slot_context_variable_mappings = Default::default();
+        let mut slot_data_type = None;
+        let mut slot_description = None;
+        let mut slot_developer_name = None;
+        let mut slot_include_in_prompt = None;
+        let mut slot_label = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_s_object_type, "SObjectType", &mut map)?,
+                Some(1) => append(&mut slot_context_variable_mappings, &mut map)?,
+                Some(2) => read_single(&mut slot_data_type, "dataType", &mut map)?,
+                Some(3) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(4) => read_single(&mut slot_developer_name, "developerName", &mut map)?,
+                Some(5) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_include_in_prompt,
+                    "includeInPrompt",
+                    &mut map,
+                )?,
+                Some(6) => read_single(&mut slot_label, "label", &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        let slot_data_type = required(slot_data_type, "dataType", &map)?;
+        Ok(Self {
+            s_object_type: slot_s_object_type.unwrap_or_default(),
+            context_variable_mappings: slot_context_variable_mappings,
+            data_type: slot_data_type,
+            description: slot_description.unwrap_or_default(),
+            developer_name: slot_developer_name.unwrap_or_default(),
+            include_in_prompt: slot_include_in_prompt.unwrap_or_default(),
+            label: slot_label.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl ConversationContextVariable {
@@ -4413,13 +4872,12 @@ impl crate::descriptor::Described for ConversationDefinitionLogicalOperatorType 
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &CONVERSATION_DEFINITION_LOGICAL_OPERATOR_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ConversationDefinitionRichMessage {
     #[serde(
         rename = "executionType",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub execution_type: Option<ConversationMessageExecutionType>,
@@ -4427,6 +4885,46 @@ pub struct ConversationDefinitionRichMessage {
     pub message_definition_mappings: Vec<BotInvocationMapping>,
     #[serde(rename = "messageDefinitionName", default)]
     pub message_definition_name: String,
+}
+impl<'de> serde::Deserialize<'de> for ConversationDefinitionRichMessage {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for ConversationDefinitionRichMessage {
+    const NAME: &'static str = "ConversationDefinitionRichMessage";
+    const FIELDS: &'static [&'static str] = &[
+        "executionType",
+        "messageDefinitionMappings",
+        "messageDefinitionName",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        let mut slot_execution_type = None;
+        let mut slot_message_definition_mappings = Default::default();
+        let mut slot_message_definition_name = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_execution_type,
+                    "executionType",
+                    &mut map,
+                )?,
+                Some(1) => append(&mut slot_message_definition_mappings, &mut map)?,
+                Some(2) => read_single(
+                    &mut slot_message_definition_name,
+                    "messageDefinitionName",
+                    &mut map,
+                )?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            execution_type: slot_execution_type.unwrap_or_default(),
+            message_definition_mappings: slot_message_definition_mappings,
+            message_definition_name: slot_message_definition_name.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl ConversationDefinitionRichMessage {
@@ -4786,7 +5284,7 @@ impl crate::descriptor::Described for ConversationMessageExecutionType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &CONVERSATION_MESSAGE_EXECUTION_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ConversationRecordLookup {
     #[serde(rename = "SObjectType", default)]
@@ -4809,12 +5307,7 @@ pub struct ConversationRecordLookup {
         skip_serializing_if = "Option::is_none"
     )]
     pub sort_field_name: Option<String>,
-    #[serde(
-        rename = "sortOrder",
-        default,
-        deserialize_with = "crate::empty_element::none_if_empty",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "sortOrder", default, skip_serializing_if = "Option::is_none")]
     pub sort_order: Option<SortOrder>,
     #[serde(
         rename = "sourceVariableName",
@@ -4825,12 +5318,87 @@ pub struct ConversationRecordLookup {
     #[serde(
         rename = "sourceVariableType",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub source_variable_type: Option<ConversationVariableType>,
     #[serde(rename = "targetVariableName", default)]
     pub target_variable_name: String,
+}
+impl<'de> serde::Deserialize<'de> for ConversationRecordLookup {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for ConversationRecordLookup {
+    const NAME: &'static str = "ConversationRecordLookup";
+    const FIELDS: &'static [&'static str] = &[
+        "SObjectType",
+        "conditions",
+        "filterLogic",
+        "lookupFields",
+        "maxLookupResults",
+        "sortFieldName",
+        "sortOrder",
+        "sourceVariableName",
+        "sourceVariableType",
+        "targetVariableName",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        let mut slot_s_object_type = None;
+        let mut slot_conditions = Default::default();
+        let mut slot_filter_logic = None;
+        let mut slot_lookup_fields = Default::default();
+        let mut slot_max_lookup_results = None;
+        let mut slot_sort_field_name = None;
+        let mut slot_sort_order = None;
+        let mut slot_source_variable_name = None;
+        let mut slot_source_variable_type = None;
+        let mut slot_target_variable_name = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_s_object_type, "SObjectType", &mut map)?,
+                Some(1) => append(&mut slot_conditions, &mut map)?,
+                Some(2) => read_single(&mut slot_filter_logic, "filterLogic", &mut map)?,
+                Some(3) => append(&mut slot_lookup_fields, &mut map)?,
+                Some(4) => read_single(&mut slot_max_lookup_results, "maxLookupResults", &mut map)?,
+                Some(5) => read_single(&mut slot_sort_field_name, "sortFieldName", &mut map)?,
+                Some(6) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_sort_order,
+                    "sortOrder",
+                    &mut map,
+                )?,
+                Some(7) => read_single(
+                    &mut slot_source_variable_name,
+                    "sourceVariableName",
+                    &mut map,
+                )?,
+                Some(8) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_source_variable_type,
+                    "sourceVariableType",
+                    &mut map,
+                )?,
+                Some(9) => read_single(
+                    &mut slot_target_variable_name,
+                    "targetVariableName",
+                    &mut map,
+                )?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            s_object_type: slot_s_object_type.unwrap_or_default(),
+            conditions: slot_conditions,
+            filter_logic: slot_filter_logic.unwrap_or_default(),
+            lookup_fields: slot_lookup_fields,
+            max_lookup_results: slot_max_lookup_results.unwrap_or_default(),
+            sort_field_name: slot_sort_field_name.unwrap_or_default(),
+            sort_order: slot_sort_order.unwrap_or_default(),
+            source_variable_name: slot_source_variable_name.unwrap_or_default(),
+            source_variable_type: slot_source_variable_type.unwrap_or_default(),
+            target_variable_name: slot_target_variable_name.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl ConversationRecordLookup {
@@ -5067,7 +5635,7 @@ pub struct ConversationRecordLookupCondition {
     #[serde(
         rename = "rightOperandType",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub right_operand_type: Option<ConversationVariableType>,
@@ -5258,13 +5826,39 @@ impl crate::descriptor::Described for ConversationRecordLookupField {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &CONVERSATION_RECORD_LOOKUP_FIELD_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ConversationSystemMessage {
     #[serde(rename = "systemMessageMappings", default)]
     pub system_message_mappings: Vec<ConversationSystemMessageMapping>,
     #[serde(rename = "type")]
     pub r#type: ConversationSystemMessageType,
+}
+impl<'de> serde::Deserialize<'de> for ConversationSystemMessage {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for ConversationSystemMessage {
+    const NAME: &'static str = "ConversationSystemMessage";
+    const FIELDS: &'static [&'static str] = &["systemMessageMappings", "type"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, required, Keys};
+        let mut slot_system_message_mappings = Default::default();
+        let mut slot_type = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => append(&mut slot_system_message_mappings, &mut map)?,
+                Some(1) => read_single(&mut slot_type, "type", &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        let slot_type = required(slot_type, "type", &map)?;
+        Ok(Self {
+            system_message_mappings: slot_system_message_mappings,
+            r#type: slot_type,
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl ConversationSystemMessage {
@@ -5565,7 +6159,7 @@ pub struct ConversationVariable {
     #[serde(
         rename = "collectionType",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub collection_type: Option<ConversationVariableCollectionType>,
@@ -5582,7 +6176,7 @@ pub struct ConversationVariable {
     #[serde(
         rename = "includeInPrompt",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub include_in_prompt: Option<bool>,
@@ -5591,7 +6185,7 @@ pub struct ConversationVariable {
     #[serde(
         rename = "visibility",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub visibility: Option<ConversationVariableVisibilityType>,
@@ -7989,14 +8583,14 @@ pub struct EmbeddedServiceCustomLabel {
     #[serde(
         rename = "feature",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub feature: Option<EmbeddedServiceFeature>,
     #[serde(
         rename = "labelKey",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub label_key: Option<EmbeddedServiceLabelKey>,
@@ -8079,7 +8673,7 @@ impl crate::descriptor::Described for EmbeddedServiceCustomLabel {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &EMBEDDED_SERVICE_CUSTOM_LABEL_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct EmbeddedServiceCustomization {
     #[serde(rename = "customizationName", default)]
@@ -8092,6 +8686,40 @@ pub struct EmbeddedServiceCustomization {
     pub description: Option<String>,
     #[serde(rename = "embeddedServiceResources", default)]
     pub embedded_service_resources: Vec<EmbeddedServiceResource>,
+}
+impl<'de> serde::Deserialize<'de> for EmbeddedServiceCustomization {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for EmbeddedServiceCustomization {
+    const NAME: &'static str = "EmbeddedServiceCustomization";
+    const FIELDS: &'static [&'static str] = &[
+        "customizationName",
+        "description",
+        "embeddedServiceResources",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_customization_name = None;
+        let mut slot_description = None;
+        let mut slot_embedded_service_resources = Default::default();
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => {
+                    read_single(&mut slot_customization_name, "customizationName", &mut map)?
+                }
+                Some(1) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(2) => append(&mut slot_embedded_service_resources, &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            customization_name: slot_customization_name.unwrap_or_default(),
+            description: slot_description.unwrap_or_default(),
+            embedded_service_resources: slot_embedded_service_resources,
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl EmbeddedServiceCustomization {
@@ -22580,7 +23208,7 @@ impl crate::descriptor::Described for MetadataWithContent {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &METADATA_WITH_CONTENT_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ObjectMapping {
     #[serde(rename = "inputObject", default)]
@@ -22589,6 +23217,34 @@ pub struct ObjectMapping {
     pub mapping_fields: Vec<ObjectMappingField>,
     #[serde(rename = "outputObject", default)]
     pub output_object: String,
+}
+impl<'de> serde::Deserialize<'de> for ObjectMapping {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for ObjectMapping {
+    const NAME: &'static str = "ObjectMapping";
+    const FIELDS: &'static [&'static str] = &["inputObject", "mappingFields", "outputObject"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_input_object = None;
+        let mut slot_mapping_fields = Default::default();
+        let mut slot_output_object = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_input_object, "inputObject", &mut map)?,
+                Some(1) => append(&mut slot_mapping_fields, &mut map)?,
+                Some(2) => read_single(&mut slot_output_object, "outputObject", &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            input_object: slot_input_object.unwrap_or_default(),
+            mapping_fields: slot_mapping_fields,
+            output_object: slot_output_object.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl ObjectMapping {
@@ -22751,56 +23407,56 @@ pub struct OmniScriptPropertySetConfig {
     #[serde(
         rename = "accessibilityToggle",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub accessibility_toggle: Option<bool>,
     #[serde(
         rename = "allowCancel",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub allow_cancel: Option<bool>,
     #[serde(
         rename = "allowSaveChanges",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub allow_save_changes: Option<bool>,
     #[serde(
         rename = "allowSaveForLater",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub allow_save_for_later: Option<bool>,
     #[serde(
         rename = "autoFocus",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub auto_focus: Option<bool>,
     #[serde(
         rename = "autoSaveChanges",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub auto_save_changes: Option<bool>,
     #[serde(
         rename = "autoSaveOnStepNext",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub auto_save_on_step_next: Option<bool>,
     #[serde(
         rename = "bulk",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub bulk: Option<bool>,
@@ -22861,7 +23517,7 @@ pub struct OmniScriptPropertySetConfig {
     #[serde(
         rename = "disableUnloadWarn",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub disable_unload_warn: Option<bool>,
@@ -22880,7 +23536,7 @@ pub struct OmniScriptPropertySetConfig {
     #[serde(
         rename = "enableKnowledge",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_knowledge: Option<bool>,
@@ -22893,7 +23549,7 @@ pub struct OmniScriptPropertySetConfig {
     #[serde(
         rename = "hideStepChart",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub hide_step_chart: Option<bool>,
@@ -22908,7 +23564,7 @@ pub struct OmniScriptPropertySetConfig {
     #[serde(
         rename = "mergeSavedData",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub merge_saved_data: Option<bool>,
@@ -22923,28 +23579,28 @@ pub struct OmniScriptPropertySetConfig {
     #[serde(
         rename = "pubsub",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub pubsub: Option<bool>,
     #[serde(
         rename = "rtpSeed",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub rtp_seed: Option<bool>,
     #[serde(
         rename = "saveContentEncoded",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub save_content_encoded: Option<bool>,
     #[serde(
         rename = "saveExpireInDays",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub save_expire_in_days: Option<i32>,
@@ -22993,14 +23649,14 @@ pub struct OmniScriptPropertySetConfig {
     #[serde(
         rename = "showInputWidth",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub show_input_width: Option<bool>,
     #[serde(
         rename = "ssm",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub ssm: Option<bool>,
@@ -23019,7 +23675,7 @@ pub struct OmniScriptPropertySetConfig {
     #[serde(
         rename = "timeTracking",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub time_tracking: Option<bool>,
@@ -23038,7 +23694,7 @@ pub struct OmniScriptPropertySetConfig {
     #[serde(
         rename = "wpm",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub wpm: Option<bool>,
@@ -24021,7 +24677,7 @@ pub(crate) static PERIOD_TYPES_DESCRIPTOR: crate::descriptor::TypeDescriptor =
 impl crate::descriptor::Described for PeriodTypes {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &PERIOD_TYPES_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct PlatformActionList {
     #[serde(rename = "actionListContext")]
@@ -24034,6 +24690,46 @@ pub struct PlatformActionList {
         skip_serializing_if = "Option::is_none"
     )]
     pub related_source_entity: Option<String>,
+}
+impl<'de> serde::Deserialize<'de> for PlatformActionList {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for PlatformActionList {
+    const NAME: &'static str = "PlatformActionList";
+    const FIELDS: &'static [&'static str] = &[
+        "actionListContext",
+        "platformActionListItems",
+        "relatedSourceEntity",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, required, Keys};
+        let mut slot_action_list_context = None;
+        let mut slot_platform_action_list_items = Default::default();
+        let mut slot_related_source_entity = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => {
+                    read_single(&mut slot_action_list_context, "actionListContext", &mut map)?
+                }
+                Some(1) => append(&mut slot_platform_action_list_items, &mut map)?,
+                Some(2) => read_single(
+                    &mut slot_related_source_entity,
+                    "relatedSourceEntity",
+                    &mut map,
+                )?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        let slot_action_list_context =
+            required(slot_action_list_context, "actionListContext", &map)?;
+        Ok(Self {
+            action_list_context: slot_action_list_context,
+            platform_action_list_items: slot_platform_action_list_items,
+            related_source_entity: slot_related_source_entity.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl PlatformActionList {
@@ -24746,35 +25442,35 @@ pub struct ProfileObjectPermissions {
     #[serde(
         rename = "allowCreate",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub allow_create: Option<bool>,
     #[serde(
         rename = "allowDelete",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub allow_delete: Option<bool>,
     #[serde(
         rename = "allowEdit",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub allow_edit: Option<bool>,
     #[serde(
         rename = "allowRead",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub allow_read: Option<bool>,
     #[serde(
         rename = "modifyAllRecords",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub modify_all_records: Option<bool>,
@@ -24783,14 +25479,14 @@ pub struct ProfileObjectPermissions {
     #[serde(
         rename = "viewAllFields",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub view_all_fields: Option<bool>,
     #[serde(
         rename = "viewAllRecords",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub view_all_records: Option<bool>,
@@ -25028,11 +25724,33 @@ pub(crate) static PUBLIC_FOLDER_ACCESS_DESCRIPTOR: crate::descriptor::TypeDescri
 impl crate::descriptor::Described for PublicFolderAccess {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &PUBLIC_FOLDER_ACCESS_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct QuickActionList {
     #[serde(rename = "quickActionListItems", default)]
     pub quick_action_list_items: Vec<QuickActionListItem>,
+}
+impl<'de> serde::Deserialize<'de> for QuickActionList {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for QuickActionList {
+    const NAME: &'static str = "QuickActionList";
+    const FIELDS: &'static [&'static str] = &["quickActionListItems"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, Keys};
+        let mut slot_quick_action_list_items = Default::default();
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => append(&mut slot_quick_action_list_items, &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            quick_action_list_items: slot_quick_action_list_items,
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl QuickActionList {
@@ -25236,7 +25954,7 @@ pub struct RoleOrTerritory {
     #[serde(
         rename = "mayForecastManagerShare",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub may_forecast_manager_share: Option<bool>,
@@ -25538,7 +26256,7 @@ impl crate::descriptor::Described for SessionSecurityLevel {
 /// The Metadata API type `SharedTo`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-sharedto.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct SharedTo {
     #[serde(
@@ -25603,6 +26321,126 @@ pub struct SharedTo {
     pub territory: Vec<String>,
     #[serde(rename = "territoryAndSubordinates", default)]
     pub territory_and_subordinates: Vec<String>,
+}
+impl<'de> serde::Deserialize<'de> for SharedTo {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for SharedTo {
+    const NAME: &'static str = "SharedTo";
+    const FIELDS: &'static [&'static str] = &[
+        "allCustomerPortalUsers",
+        "allInternalUsers",
+        "allPartnerUsers",
+        "allRestrictedEmployeeUsers",
+        "channelProgramGroup",
+        "channelProgramGroups",
+        "group",
+        "groups",
+        "guestUser",
+        "managerSubordinates",
+        "managers",
+        "portalRole",
+        "portalRoleAndSubordinates",
+        "queue",
+        "role",
+        "roleAndSubordinates",
+        "roleAndSubordinatesInternal",
+        "roles",
+        "rolesAndSubordinates",
+        "territories",
+        "territoriesAndSubordinates",
+        "territory",
+        "territoryAndSubordinates",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_all_customer_portal_users = None;
+        let mut slot_all_internal_users = None;
+        let mut slot_all_partner_users = None;
+        let mut slot_all_restricted_employee_users = None;
+        let mut slot_channel_program_group = Default::default();
+        let mut slot_channel_program_groups = Default::default();
+        let mut slot_group = Default::default();
+        let mut slot_groups = Default::default();
+        let mut slot_guest_user = Default::default();
+        let mut slot_manager_subordinates = Default::default();
+        let mut slot_managers = Default::default();
+        let mut slot_portal_role = Default::default();
+        let mut slot_portal_role_and_subordinates = Default::default();
+        let mut slot_queue = Default::default();
+        let mut slot_role = Default::default();
+        let mut slot_role_and_subordinates = Default::default();
+        let mut slot_role_and_subordinates_internal = Default::default();
+        let mut slot_roles = Default::default();
+        let mut slot_roles_and_subordinates = Default::default();
+        let mut slot_territories = Default::default();
+        let mut slot_territories_and_subordinates = Default::default();
+        let mut slot_territory = Default::default();
+        let mut slot_territory_and_subordinates = Default::default();
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(
+                    &mut slot_all_customer_portal_users,
+                    "allCustomerPortalUsers",
+                    &mut map,
+                )?,
+                Some(1) => read_single(&mut slot_all_internal_users, "allInternalUsers", &mut map)?,
+                Some(2) => read_single(&mut slot_all_partner_users, "allPartnerUsers", &mut map)?,
+                Some(3) => read_single(
+                    &mut slot_all_restricted_employee_users,
+                    "allRestrictedEmployeeUsers",
+                    &mut map,
+                )?,
+                Some(4) => append(&mut slot_channel_program_group, &mut map)?,
+                Some(5) => append(&mut slot_channel_program_groups, &mut map)?,
+                Some(6) => append(&mut slot_group, &mut map)?,
+                Some(7) => append(&mut slot_groups, &mut map)?,
+                Some(8) => append(&mut slot_guest_user, &mut map)?,
+                Some(9) => append(&mut slot_manager_subordinates, &mut map)?,
+                Some(10) => append(&mut slot_managers, &mut map)?,
+                Some(11) => append(&mut slot_portal_role, &mut map)?,
+                Some(12) => append(&mut slot_portal_role_and_subordinates, &mut map)?,
+                Some(13) => append(&mut slot_queue, &mut map)?,
+                Some(14) => append(&mut slot_role, &mut map)?,
+                Some(15) => append(&mut slot_role_and_subordinates, &mut map)?,
+                Some(16) => append(&mut slot_role_and_subordinates_internal, &mut map)?,
+                Some(17) => append(&mut slot_roles, &mut map)?,
+                Some(18) => append(&mut slot_roles_and_subordinates, &mut map)?,
+                Some(19) => append(&mut slot_territories, &mut map)?,
+                Some(20) => append(&mut slot_territories_and_subordinates, &mut map)?,
+                Some(21) => append(&mut slot_territory, &mut map)?,
+                Some(22) => append(&mut slot_territory_and_subordinates, &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            all_customer_portal_users: slot_all_customer_portal_users.unwrap_or_default(),
+            all_internal_users: slot_all_internal_users.unwrap_or_default(),
+            all_partner_users: slot_all_partner_users.unwrap_or_default(),
+            all_restricted_employee_users: slot_all_restricted_employee_users.unwrap_or_default(),
+            channel_program_group: slot_channel_program_group,
+            channel_program_groups: slot_channel_program_groups,
+            group: slot_group,
+            groups: slot_groups,
+            guest_user: slot_guest_user,
+            manager_subordinates: slot_manager_subordinates,
+            managers: slot_managers,
+            portal_role: slot_portal_role,
+            portal_role_and_subordinates: slot_portal_role_and_subordinates,
+            queue: slot_queue,
+            role: slot_role,
+            role_and_subordinates: slot_role_and_subordinates,
+            role_and_subordinates_internal: slot_role_and_subordinates_internal,
+            roles: slot_roles,
+            roles_and_subordinates: slot_roles_and_subordinates,
+            territories: slot_territories,
+            territories_and_subordinates: slot_territories_and_subordinates,
+            territory: slot_territory,
+            territory_and_subordinates: slot_territory_and_subordinates,
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl SharedTo {
@@ -26211,17 +27049,40 @@ pub(crate) static SORT_ORDER_DESCRIPTOR: crate::descriptor::TypeDescriptor =
 impl crate::descriptor::Described for SortOrder {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &SORT_ORDER_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct SynonymGroup {
-    #[serde(
-        rename = "languages",
-        default,
-        deserialize_with = "crate::enum_list::from_text"
-    )]
+    #[serde(rename = "languages", default)]
     pub languages: Vec<Language>,
     #[serde(rename = "terms", default)]
     pub terms: Vec<String>,
+}
+impl<'de> serde::Deserialize<'de> for SynonymGroup {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for SynonymGroup {
+    const NAME: &'static str = "SynonymGroup";
+    const FIELDS: &'static [&'static str] = &["languages", "terms"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, append_as, ignore, Keys};
+        let mut slot_languages = Default::default();
+        let mut slot_terms = Default::default();
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => {
+                    append_as::<crate::enum_list::EnumText, _, _>(&mut slot_languages, &mut map)?
+                }
+                Some(1) => append(&mut slot_terms, &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            languages: slot_languages,
+            terms: slot_terms,
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl SynonymGroup {
@@ -26506,7 +27367,7 @@ pub(crate) static UI_FORMULA_CRITERION_DESCRIPTOR: crate::descriptor::TypeDescri
 impl crate::descriptor::Described for UiFormulaCriterion {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &UI_FORMULA_CRITERION_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct UiFormulaRule {
     #[serde(
@@ -26517,6 +27378,31 @@ pub struct UiFormulaRule {
     pub boolean_filter: Option<String>,
     #[serde(rename = "criteria", default)]
     pub criteria: Vec<UiFormulaCriterion>,
+}
+impl<'de> serde::Deserialize<'de> for UiFormulaRule {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for UiFormulaRule {
+    const NAME: &'static str = "UiFormulaRule";
+    const FIELDS: &'static [&'static str] = &["booleanFilter", "criteria"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_boolean_filter = None;
+        let mut slot_criteria = Default::default();
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_boolean_filter, "booleanFilter", &mut map)?,
+                Some(1) => append(&mut slot_criteria, &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            boolean_filter: slot_boolean_filter.unwrap_or_default(),
+            criteria: slot_criteria,
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl UiFormulaRule {

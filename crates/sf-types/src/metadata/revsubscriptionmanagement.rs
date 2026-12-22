@@ -11,7 +11,7 @@ pub struct CollectionsDashboardSettings {
     #[serde(
         rename = "enableCollectionsDashboard",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_collections_dashboard: Option<bool>,
@@ -98,7 +98,7 @@ pub struct IncludeEstTaxInQuoteSettings {
     #[serde(
         rename = "enableQuoteEstimatedTax",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_quote_estimated_tax: Option<bool>,
@@ -188,7 +188,7 @@ pub struct InvLatePymntRiskCalcSettings {
     #[serde(
         rename = "enableInvLatePymntRiskCalc",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_inv_late_pymnt_risk_calc: Option<bool>,

@@ -147,7 +147,7 @@ impl crate::component::WithContent for DigitalExperience {
 /// The Metadata API type `DigitalExperienceBundle`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-digitalexperiencebundle.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct DigitalExperienceBundle {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -170,6 +170,55 @@ pub struct DigitalExperienceBundle {
     pub modules: Option<DigitalExperienceModuleCollection>,
     #[serde(rename = "spaceResources", default)]
     pub space_resources: Vec<DigitalExperience>,
+}
+impl<'de> serde::Deserialize<'de> for DigitalExperienceBundle {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for DigitalExperienceBundle {
+    const NAME: &'static str = "DigitalExperienceBundle";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "description",
+        "digitalExperienceFolderShares",
+        "label",
+        "modules",
+        "spaceResources",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_full_name = None;
+        let mut slot_description = None;
+        let mut slot_digital_experience_folder_shares = None;
+        let mut slot_label = None;
+        let mut slot_modules = None;
+        let mut slot_space_resources = Default::default();
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(2) => read_single(
+                    &mut slot_digital_experience_folder_shares,
+                    "digitalExperienceFolderShares",
+                    &mut map,
+                )?,
+                Some(3) => read_single(&mut slot_label, "label", &mut map)?,
+                Some(4) => read_single(&mut slot_modules, "modules", &mut map)?,
+                Some(5) => append(&mut slot_space_resources, &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            description: slot_description.unwrap_or_default(),
+            digital_experience_folder_shares: slot_digital_experience_folder_shares
+                .unwrap_or_default(),
+            label: slot_label.unwrap_or_default(),
+            modules: slot_modules.unwrap_or_default(),
+            space_resources: slot_space_resources,
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl DigitalExperienceBundle {
@@ -321,13 +370,38 @@ impl crate::component::MetadataType for DigitalExperienceBundle {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct DigitalExperienceFolderShare {
     #[serde(rename = "folderPath", default)]
     pub folder_path: String,
     #[serde(rename = "sharedWith", default)]
     pub shared_with: Vec<SharedWith>,
+}
+impl<'de> serde::Deserialize<'de> for DigitalExperienceFolderShare {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for DigitalExperienceFolderShare {
+    const NAME: &'static str = "DigitalExperienceFolderShare";
+    const FIELDS: &'static [&'static str] = &["folderPath", "sharedWith"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_folder_path = None;
+        let mut slot_shared_with = Default::default();
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_folder_path, "folderPath", &mut map)?,
+                Some(1) => append(&mut slot_shared_with, &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            folder_path: slot_folder_path.unwrap_or_default(),
+            shared_with: slot_shared_with,
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl DigitalExperienceFolderShare {
@@ -393,11 +467,33 @@ impl crate::descriptor::Described for DigitalExperienceFolderShare {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &DIGITAL_EXPERIENCE_FOLDER_SHARE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct DigitalExperienceFolderShares {
     #[serde(rename = "digitalExperienceFolderShare", default)]
     pub digital_experience_folder_share: Vec<DigitalExperienceFolderShare>,
+}
+impl<'de> serde::Deserialize<'de> for DigitalExperienceFolderShares {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for DigitalExperienceFolderShares {
+    const NAME: &'static str = "DigitalExperienceFolderShares";
+    const FIELDS: &'static [&'static str] = &["digitalExperienceFolderShare"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, Keys};
+        let mut slot_digital_experience_folder_share = Default::default();
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => append(&mut slot_digital_experience_folder_share, &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            digital_experience_folder_share: slot_digital_experience_folder_share,
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl DigitalExperienceFolderShares {
@@ -544,11 +640,33 @@ impl crate::descriptor::Described for DigitalExperienceModule {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &DIGITAL_EXPERIENCE_MODULE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct DigitalExperienceModuleCollection {
     #[serde(rename = "module", default)]
     pub module: Vec<DigitalExperienceModule>,
+}
+impl<'de> serde::Deserialize<'de> for DigitalExperienceModuleCollection {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for DigitalExperienceModuleCollection {
+    const NAME: &'static str = "DigitalExperienceModuleCollection";
+    const FIELDS: &'static [&'static str] = &["module"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, Keys};
+        let mut slot_module = Default::default();
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => append(&mut slot_module, &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            module: slot_module,
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl DigitalExperienceModuleCollection {

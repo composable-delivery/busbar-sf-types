@@ -11,7 +11,7 @@ pub struct AssociationEngineSettings {
     #[serde(
         rename = "enableAssociationEngine",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_association_engine: Option<bool>,
@@ -286,7 +286,7 @@ pub struct BranchManagementSettings {
     #[serde(
         rename = "associateAccountWithBranch",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub associate_account_with_branch: Option<bool>,
@@ -395,14 +395,14 @@ pub struct DocumentType {
     #[serde(
         rename = "maximumFileSize",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub maximum_file_size: Option<i32>,
     #[serde(
         rename = "maximumFileUploadCount",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub maximum_file_upload_count: Option<i32>,
@@ -779,7 +779,7 @@ pub struct IndustriesContextSettings {
     #[serde(
         rename = "enableContextDefinitions",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_context_definitions: Option<bool>,
@@ -866,7 +866,7 @@ pub struct IndustriesEventOrchSettings {
     #[serde(
         rename = "enableEventOrchDecisionTable",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_event_orch_decision_table: Option<bool>,
@@ -956,7 +956,7 @@ pub struct IndustriesMfgSampleManagementSettings {
     #[serde(
         rename = "enableSampleManagement",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_sample_management: Option<bool>,
@@ -1042,7 +1042,7 @@ pub struct InterestTaggingSettings {
     #[serde(
         rename = "enableInterestTagging",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_interest_tagging: Option<bool>,
@@ -1134,7 +1134,7 @@ pub struct ParticipantRole {
     #[serde(
         rename = "isActive",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_active: Option<bool>,
@@ -1368,7 +1368,7 @@ pub struct RelatedRecordAssocCriteria {
     #[serde(
         rename = "isProtected",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_protected: Option<bool>,
@@ -1706,7 +1706,7 @@ impl crate::descriptor::Described for RelationshipGraphDefVersion {
 /// The Metadata API type `RelationshipGraphDefinition`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-relationshipgraphdefinition.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct RelationshipGraphDefinition {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -1719,6 +1719,46 @@ pub struct RelationshipGraphDefinition {
     pub master_label: String,
     #[serde(rename = "relationshipGraphDefVersions", default)]
     pub relationship_graph_def_versions: Vec<RelationshipGraphDefVersion>,
+}
+impl<'de> serde::Deserialize<'de> for RelationshipGraphDefinition {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for RelationshipGraphDefinition {
+    const NAME: &'static str = "RelationshipGraphDefinition";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "isActive",
+        "isTemplate",
+        "masterLabel",
+        "relationshipGraphDefVersions",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_full_name = None;
+        let mut slot_is_active = None;
+        let mut slot_is_template = None;
+        let mut slot_master_label = None;
+        let mut slot_relationship_graph_def_versions = Default::default();
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(&mut slot_is_active, "isActive", &mut map)?,
+                Some(2) => read_single(&mut slot_is_template, "isTemplate", &mut map)?,
+                Some(3) => read_single(&mut slot_master_label, "masterLabel", &mut map)?,
+                Some(4) => append(&mut slot_relationship_graph_def_versions, &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            is_active: slot_is_active.unwrap_or_default(),
+            is_template: slot_is_template.unwrap_or_default(),
+            master_label: slot_master_label.unwrap_or_default(),
+            relationship_graph_def_versions: slot_relationship_graph_def_versions,
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl RelationshipGraphDefinition {
@@ -1865,7 +1905,7 @@ pub struct TimelineObjectDefinition {
     #[serde(
         rename = "isActive",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_active: Option<bool>,

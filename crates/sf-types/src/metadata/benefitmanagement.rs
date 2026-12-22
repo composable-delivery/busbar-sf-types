@@ -817,7 +817,7 @@ pub struct DocumentCategory {
     #[serde(
         rename = "isProtected",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_protected: Option<bool>,
@@ -946,7 +946,7 @@ pub struct DocumentCategoryDocumentType {
     #[serde(
         rename = "isProtected",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_protected: Option<bool>,
@@ -1157,7 +1157,7 @@ pub struct DocumentGenerationSetting {
     #[serde(
         rename = "batchDocGnrnPctLimitPerHour",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     #[cfg_attr(
@@ -1173,7 +1173,7 @@ pub struct DocumentGenerationSetting {
     #[serde(
         rename = "generationMechanism",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub generation_mechanism: Option<GenerationMechanism>,
@@ -1186,28 +1186,28 @@ pub struct DocumentGenerationSetting {
     #[serde(
         rename = "inProgDocGenRqstTmot",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub in_prog_doc_gen_rqst_tmot: Option<i32>,
     #[serde(
         rename = "isBatchDocGnrnEnabled",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_batch_doc_gnrn_enabled: Option<bool>,
     #[serde(
         rename = "isInProgRqstTmotEnab",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_in_prog_rqst_tmot_enab: Option<bool>,
     #[serde(
         rename = "isServerSideDocGenEnabled",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_server_side_doc_gen_enabled: Option<bool>,
@@ -1216,7 +1216,7 @@ pub struct DocumentGenerationSetting {
     #[serde(
         rename = "previewType",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub preview_type: Option<PreviewType>,
@@ -1529,7 +1529,7 @@ pub struct DocumentTemplate {
     #[serde(
         rename = "documentGenerationMechanism",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub document_generation_mechanism: Option<DocumentGenerationMechanism>,
@@ -1548,21 +1548,21 @@ pub struct DocumentTemplate {
     #[serde(
         rename = "hasBatchableSection",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub has_batchable_section: Option<bool>,
     #[serde(
         rename = "isActive",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_active: Option<bool>,
     #[serde(
         rename = "isSectionProcessed",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_section_processed: Option<bool>,
@@ -1603,35 +1603,35 @@ pub struct DocumentTemplate {
     #[serde(
         rename = "shouldDisplayUnmappedToken",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub should_display_unmapped_token: Option<bool>,
     #[serde(
         rename = "shouldExtractEmbeddedTmplToken",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub should_extract_embedded_tmpl_token: Option<bool>,
     #[serde(
         rename = "status",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub status: Option<DocumentTemplateStatus>,
     #[serde(
         rename = "targetTokenItemObject",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub target_token_item_object: Option<TargetTokenItemObject>,
     #[serde(
         rename = "targetTokenObject",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub target_token_object: Option<TargetTokenObject>,
@@ -1640,7 +1640,7 @@ pub struct DocumentTemplate {
     #[serde(
         rename = "tokenMappingMethodType",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub token_mapping_method_type: Option<TokenMappingMethodType>,
@@ -1657,7 +1657,7 @@ pub struct DocumentTemplate {
     #[serde(
         rename = "usageType",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub usage_type: Option<DocumentTemplateUsageType>,
@@ -2602,7 +2602,7 @@ pub struct ESignatureConfig {
     #[serde(
         rename = "configType",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub config_type: Option<ConfigType>,
@@ -2621,7 +2621,7 @@ pub struct ESignatureConfig {
     #[serde(
         rename = "groupType",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub group_type: Option<ConfigGroup>,
@@ -2799,42 +2799,42 @@ pub struct ESignatureEnvelopeConfig {
     #[serde(
         rename = "expirationPeriod",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub expiration_period: Option<i32>,
     #[serde(
         rename = "expirationWarningPeriod",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub expiration_warning_period: Option<i32>,
     #[serde(
         rename = "firstReminderPeriod",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub first_reminder_period: Option<i32>,
     #[serde(
         rename = "isExpirationEnabled",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_expiration_enabled: Option<bool>,
     #[serde(
         rename = "isReminderEnabled",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_reminder_enabled: Option<bool>,
     #[serde(
         rename = "isVendorDefaultNtfcnEnabled",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_vendor_default_ntfcn_enabled: Option<bool>,
@@ -2843,7 +2843,7 @@ pub struct ESignatureEnvelopeConfig {
     #[serde(
         rename = "reminderIntervalPeriod",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub reminder_interval_period: Option<i32>,
@@ -3234,7 +3234,7 @@ pub(crate) static PREVIEW_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
 impl crate::descriptor::Described for PreviewType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &PREVIEW_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct SelfSvcPortalTopic {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -3261,6 +3261,66 @@ pub struct SelfSvcPortalTopic {
     pub self_svc_portal_topic_item: Vec<SelfSvcPortalTopicItem>,
     #[serde(rename = "selfSvcPortalTopicProfile", default)]
     pub self_svc_portal_topic_profile: Vec<SelfSvcPortalTopicProfile>,
+}
+impl<'de> serde::Deserialize<'de> for SelfSvcPortalTopic {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for SelfSvcPortalTopic {
+    const NAME: &'static str = "SelfSvcPortalTopic";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "description",
+        "displayOrder",
+        "isActive",
+        "isHomePage",
+        "isLeftNav",
+        "label",
+        "network",
+        "selfSvcPortalTopicItem",
+        "selfSvcPortalTopicProfile",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_full_name = None;
+        let mut slot_description = None;
+        let mut slot_display_order = None;
+        let mut slot_is_active = None;
+        let mut slot_is_home_page = None;
+        let mut slot_is_left_nav = None;
+        let mut slot_label = None;
+        let mut slot_network = None;
+        let mut slot_self_svc_portal_topic_item = Default::default();
+        let mut slot_self_svc_portal_topic_profile = Default::default();
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(2) => read_single(&mut slot_display_order, "displayOrder", &mut map)?,
+                Some(3) => read_single(&mut slot_is_active, "isActive", &mut map)?,
+                Some(4) => read_single(&mut slot_is_home_page, "isHomePage", &mut map)?,
+                Some(5) => read_single(&mut slot_is_left_nav, "isLeftNav", &mut map)?,
+                Some(6) => read_single(&mut slot_label, "label", &mut map)?,
+                Some(7) => read_single(&mut slot_network, "network", &mut map)?,
+                Some(8) => append(&mut slot_self_svc_portal_topic_item, &mut map)?,
+                Some(9) => append(&mut slot_self_svc_portal_topic_profile, &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            description: slot_description.unwrap_or_default(),
+            display_order: slot_display_order.unwrap_or_default(),
+            is_active: slot_is_active.unwrap_or_default(),
+            is_home_page: slot_is_home_page.unwrap_or_default(),
+            is_left_nav: slot_is_left_nav.unwrap_or_default(),
+            label: slot_label.unwrap_or_default(),
+            network: slot_network.unwrap_or_default(),
+            self_svc_portal_topic_item: slot_self_svc_portal_topic_item,
+            self_svc_portal_topic_profile: slot_self_svc_portal_topic_profile,
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl SelfSvcPortalTopic {

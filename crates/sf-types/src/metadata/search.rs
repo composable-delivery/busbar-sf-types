@@ -26,7 +26,7 @@ pub struct SearchCriteriaConfiguration {
     #[serde(
         rename = "configurationType",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub configuration_type: Option<SearchCriteriaConfigurationConfigurationType>,
@@ -45,21 +45,21 @@ pub struct SearchCriteriaConfiguration {
     #[serde(
         rename = "filterType",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub filter_type: Option<SearchCriteriaConfigurationFilterType>,
     #[serde(
         rename = "isActive",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_active: Option<bool>,
     #[serde(
         rename = "isSingleFieldSort",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_single_field_sort: Option<bool>,
@@ -68,7 +68,7 @@ pub struct SearchCriteriaConfiguration {
     #[serde(
         rename = "resultDisplayFormat",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub result_display_format: Option<SearchCriteriaConfigurationResultDisplayFormat>,
@@ -682,7 +682,7 @@ impl crate::descriptor::Described for SearchCriteriaConfigurationResultDisplayFo
 /// The Metadata API type `SearchCustomization`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-searchcustomization.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct SearchCustomization {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -699,6 +699,54 @@ pub struct SearchCustomization {
     pub selected_object: Vec<String>,
     #[serde(rename = "selectedProfile", default)]
     pub selected_profile: Vec<String>,
+}
+impl<'de> serde::Deserialize<'de> for SearchCustomization {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for SearchCustomization {
+    const NAME: &'static str = "SearchCustomization";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "channel",
+        "masterLabel",
+        "objectOverride",
+        "objectToAlwaysSearch",
+        "selectedObject",
+        "selectedProfile",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_full_name = None;
+        let mut slot_channel = None;
+        let mut slot_master_label = None;
+        let mut slot_object_override = Default::default();
+        let mut slot_object_to_always_search = Default::default();
+        let mut slot_selected_object = Default::default();
+        let mut slot_selected_profile = Default::default();
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(&mut slot_channel, "channel", &mut map)?,
+                Some(2) => read_single(&mut slot_master_label, "masterLabel", &mut map)?,
+                Some(3) => append(&mut slot_object_override, &mut map)?,
+                Some(4) => append(&mut slot_object_to_always_search, &mut map)?,
+                Some(5) => append(&mut slot_selected_object, &mut map)?,
+                Some(6) => append(&mut slot_selected_profile, &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            channel: slot_channel.unwrap_or_default(),
+            master_label: slot_master_label.unwrap_or_default(),
+            object_override: slot_object_override,
+            object_to_always_search: slot_object_to_always_search,
+            selected_object: slot_selected_object,
+            selected_profile: slot_selected_profile,
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl SearchCustomization {
@@ -1012,7 +1060,7 @@ impl crate::descriptor::Described for SearchCustomizationFieldOverride {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &SEARCH_CUSTOMIZATION_FIELD_OVERRIDE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct SearchCustomizationObjectOverride {
     #[serde(rename = "explicitFilter", default)]
@@ -1026,10 +1074,53 @@ pub struct SearchCustomizationObjectOverride {
     #[serde(
         rename = "searchable",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub searchable: Option<bool>,
+}
+impl<'de> serde::Deserialize<'de> for SearchCustomizationObjectOverride {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for SearchCustomizationObjectOverride {
+    const NAME: &'static str = "SearchCustomizationObjectOverride";
+    const FIELDS: &'static [&'static str] = &[
+        "explicitFilter",
+        "fieldOverride",
+        "objectApiName",
+        "rule",
+        "searchable",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        let mut slot_explicit_filter = Default::default();
+        let mut slot_field_override = Default::default();
+        let mut slot_object_api_name = None;
+        let mut slot_rule = Default::default();
+        let mut slot_searchable = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => append(&mut slot_explicit_filter, &mut map)?,
+                Some(1) => append(&mut slot_field_override, &mut map)?,
+                Some(2) => read_single(&mut slot_object_api_name, "objectApiName", &mut map)?,
+                Some(3) => append(&mut slot_rule, &mut map)?,
+                Some(4) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_searchable,
+                    "searchable",
+                    &mut map,
+                )?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            explicit_filter: slot_explicit_filter,
+            field_override: slot_field_override,
+            object_api_name: slot_object_api_name.unwrap_or_default(),
+            rule: slot_rule,
+            searchable: slot_searchable.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl SearchCustomizationObjectOverride {
@@ -1151,7 +1242,7 @@ impl crate::descriptor::Described for SearchCustomizationObjectOverride {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &SEARCH_CUSTOMIZATION_OBJECT_OVERRIDE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct SearchCustomizationRule {
     #[serde(rename = "fieldApiName", default)]
@@ -1160,6 +1251,34 @@ pub struct SearchCustomizationRule {
     pub operator: String,
     #[serde(rename = "ruleValue", default)]
     pub rule_value: Vec<SearchCustomizationRuleValue>,
+}
+impl<'de> serde::Deserialize<'de> for SearchCustomizationRule {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for SearchCustomizationRule {
+    const NAME: &'static str = "SearchCustomizationRule";
+    const FIELDS: &'static [&'static str] = &["fieldApiName", "operator", "ruleValue"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_field_api_name = None;
+        let mut slot_operator = None;
+        let mut slot_rule_value = Default::default();
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_field_api_name, "fieldApiName", &mut map)?,
+                Some(1) => read_single(&mut slot_operator, "operator", &mut map)?,
+                Some(2) => append(&mut slot_rule_value, &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            field_api_name: slot_field_api_name.unwrap_or_default(),
+            operator: slot_operator.unwrap_or_default(),
+            rule_value: slot_rule_value,
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl SearchCustomizationRule {
@@ -1333,14 +1452,14 @@ pub struct SearchOrgWideFieldConfig {
     #[serde(
         rename = "isSearchable",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_searchable: Option<bool>,
     #[serde(
         rename = "isSecure",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_secure: Option<bool>,
@@ -1430,7 +1549,7 @@ impl crate::descriptor::Described for SearchOrgWideFieldConfig {
 /// The Metadata API type `SearchOrgWideObjectConfig`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-searchorgwideobjectconfig.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct SearchOrgWideObjectConfig {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -1441,6 +1560,42 @@ pub struct SearchOrgWideObjectConfig {
     pub object_reference: String,
     #[serde(rename = "searchOrgWideFieldConfig", default)]
     pub search_org_wide_field_config: Vec<SearchOrgWideFieldConfig>,
+}
+impl<'de> serde::Deserialize<'de> for SearchOrgWideObjectConfig {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for SearchOrgWideObjectConfig {
+    const NAME: &'static str = "SearchOrgWideObjectConfig";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "masterLabel",
+        "objectReference",
+        "searchOrgWideFieldConfig",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_full_name = None;
+        let mut slot_master_label = None;
+        let mut slot_object_reference = None;
+        let mut slot_search_org_wide_field_config = Default::default();
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(&mut slot_master_label, "masterLabel", &mut map)?,
+                Some(2) => read_single(&mut slot_object_reference, "objectReference", &mut map)?,
+                Some(3) => append(&mut slot_search_org_wide_field_config, &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            master_label: slot_master_label.unwrap_or_default(),
+            object_reference: slot_object_reference.unwrap_or_default(),
+            search_org_wide_field_config: slot_search_org_wide_field_config,
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl SearchOrgWideObjectConfig {
@@ -1568,7 +1723,7 @@ pub struct SearchResultActionConfig {
     #[serde(
         rename = "actionVisibility",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub action_visibility: Option<SearchResultActionVisibility>,
@@ -1587,7 +1742,7 @@ pub struct SearchResultActionConfig {
     #[serde(
         rename = "isAiAction",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_ai_action: Option<bool>,
@@ -2001,7 +2156,7 @@ impl crate::descriptor::Described for SearchResultActionVisibility {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &SEARCH_RESULT_ACTION_VISIBILITY_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct SearchableObjDataSyncInfo {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -2009,7 +2164,6 @@ pub struct SearchableObjDataSyncInfo {
     #[serde(
         rename = "dataSyncActive",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub data_sync_active: Option<bool>,
@@ -2071,6 +2225,90 @@ pub struct SearchableObjDataSyncInfo {
         skip_serializing_if = "Option::is_none"
     )]
     pub type_ahead_mappings: Option<Vec<crate::common::ObjectMapping>>,
+}
+impl<'de> serde::Deserialize<'de> for SearchableObjDataSyncInfo {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for SearchableObjDataSyncInfo {
+    const NAME: &'static str = "SearchableObjDataSyncInfo";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "dataSyncActive",
+        "dataSyncJob",
+        "description",
+        "displayFieldSet",
+        "lastDataSyncRunDate",
+        "lookupMappings",
+        "masterLabel",
+        "parsingFieldSet",
+        "picklistMappings",
+        "scheduleFrequencyInHours",
+        "searchableObject",
+        "typeAheadMappings",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        let mut slot_full_name = None;
+        let mut slot_data_sync_active = None;
+        let mut slot_data_sync_job = None;
+        let mut slot_description = None;
+        let mut slot_display_field_set = None;
+        let mut slot_last_data_sync_run_date = None;
+        let mut slot_lookup_mappings = None;
+        let mut slot_master_label = None;
+        let mut slot_parsing_field_set = None;
+        let mut slot_picklist_mappings = Default::default();
+        let mut slot_schedule_frequency_in_hours = None;
+        let mut slot_searchable_object = None;
+        let mut slot_type_ahead_mappings = Default::default();
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_data_sync_active,
+                    "dataSyncActive",
+                    &mut map,
+                )?,
+                Some(2) => read_single(&mut slot_data_sync_job, "dataSyncJob", &mut map)?,
+                Some(3) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(4) => read_single(&mut slot_display_field_set, "displayFieldSet", &mut map)?,
+                Some(5) => read_single(
+                    &mut slot_last_data_sync_run_date,
+                    "lastDataSyncRunDate",
+                    &mut map,
+                )?,
+                Some(6) => read_single(&mut slot_lookup_mappings, "lookupMappings", &mut map)?,
+                Some(7) => read_single(&mut slot_master_label, "masterLabel", &mut map)?,
+                Some(8) => read_single(&mut slot_parsing_field_set, "parsingFieldSet", &mut map)?,
+                Some(9) => append(&mut slot_picklist_mappings, &mut map)?,
+                Some(10) => read_single(
+                    &mut slot_schedule_frequency_in_hours,
+                    "scheduleFrequencyInHours",
+                    &mut map,
+                )?,
+                Some(11) => read_single(&mut slot_searchable_object, "searchableObject", &mut map)?,
+                Some(12) => append(&mut slot_type_ahead_mappings, &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            data_sync_active: slot_data_sync_active.unwrap_or_default(),
+            data_sync_job: slot_data_sync_job.unwrap_or_default(),
+            description: slot_description.unwrap_or_default(),
+            display_field_set: slot_display_field_set.unwrap_or_default(),
+            last_data_sync_run_date: slot_last_data_sync_run_date.unwrap_or_default(),
+            lookup_mappings: slot_lookup_mappings.unwrap_or_default(),
+            master_label: slot_master_label.unwrap_or_default(),
+            parsing_field_set: slot_parsing_field_set.unwrap_or_default(),
+            picklist_mappings: slot_picklist_mappings,
+            schedule_frequency_in_hours: slot_schedule_frequency_in_hours.unwrap_or_default(),
+            searchable_object: slot_searchable_object.unwrap_or_default(),
+            type_ahead_mappings: slot_type_ahead_mappings,
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl SearchableObjDataSyncInfo {
@@ -2367,7 +2605,7 @@ impl crate::component::MetadataType for SearchableObjDataSyncInfo {
 /// The Metadata API type `SynonymDictionary`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-synonymdictionary.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct SynonymDictionary {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -2377,12 +2615,46 @@ pub struct SynonymDictionary {
     #[serde(
         rename = "isProtected",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_protected: Option<bool>,
     #[serde(rename = "label", default)]
     pub label: String,
+}
+impl<'de> serde::Deserialize<'de> for SynonymDictionary {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for SynonymDictionary {
+    const NAME: &'static str = "SynonymDictionary";
+    const FIELDS: &'static [&'static str] = &["fullName", "groups", "isProtected", "label"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        let mut slot_full_name = None;
+        let mut slot_groups = Default::default();
+        let mut slot_is_protected = None;
+        let mut slot_label = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => append(&mut slot_groups, &mut map)?,
+                Some(2) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_protected,
+                    "isProtected",
+                    &mut map,
+                )?,
+                Some(3) => read_single(&mut slot_label, "label", &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            groups: slot_groups,
+            is_protected: slot_is_protected.unwrap_or_default(),
+            label: slot_label.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl SynonymDictionary {

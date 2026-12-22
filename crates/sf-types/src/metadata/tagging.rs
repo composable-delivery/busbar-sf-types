@@ -3,7 +3,7 @@
 /// The Metadata API type `Tag`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-tag.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct Tag {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -22,6 +22,50 @@ pub struct Tag {
     pub options: Vec<TagOption>,
     #[serde(rename = "properties", default)]
     pub properties: Vec<TagProperty>,
+}
+impl<'de> serde::Deserialize<'de> for Tag {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for Tag {
+    const NAME: &'static str = "Tag";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "description",
+        "label",
+        "name",
+        "options",
+        "properties",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_full_name = None;
+        let mut slot_description = None;
+        let mut slot_label = None;
+        let mut slot_name = None;
+        let mut slot_options = Default::default();
+        let mut slot_properties = Default::default();
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(2) => read_single(&mut slot_label, "label", &mut map)?,
+                Some(3) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(4) => append(&mut slot_options, &mut map)?,
+                Some(5) => append(&mut slot_properties, &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            description: slot_description.unwrap_or_default(),
+            label: slot_label.unwrap_or_default(),
+            name: slot_name.unwrap_or_default(),
+            options: slot_options,
+            properties: slot_properties,
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl Tag {
@@ -311,7 +355,7 @@ impl crate::descriptor::Described for TagProperty {
 /// The Metadata API type `TagSet`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-tagset.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct TagSet {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -332,6 +376,54 @@ pub struct TagSet {
     pub properties: Vec<TagProperty>,
     #[serde(rename = "tags", default)]
     pub tags: Vec<Tag>,
+}
+impl<'de> serde::Deserialize<'de> for TagSet {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for TagSet {
+    const NAME: &'static str = "TagSet";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "description",
+        "label",
+        "name",
+        "options",
+        "properties",
+        "tags",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_full_name = None;
+        let mut slot_description = None;
+        let mut slot_label = None;
+        let mut slot_name = None;
+        let mut slot_options = Default::default();
+        let mut slot_properties = Default::default();
+        let mut slot_tags = Default::default();
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(2) => read_single(&mut slot_label, "label", &mut map)?,
+                Some(3) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(4) => append(&mut slot_options, &mut map)?,
+                Some(5) => append(&mut slot_properties, &mut map)?,
+                Some(6) => append(&mut slot_tags, &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            description: slot_description.unwrap_or_default(),
+            label: slot_label.unwrap_or_default(),
+            name: slot_name.unwrap_or_default(),
+            options: slot_options,
+            properties: slot_properties,
+            tags: slot_tags,
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl TagSet {

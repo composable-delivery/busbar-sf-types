@@ -6,7 +6,7 @@ pub struct AppSettings {
     #[serde(
         rename = "appType",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub app_type: Option<ConnectedAppType>,
@@ -15,7 +15,7 @@ pub struct AppSettings {
     #[serde(
         rename = "enabled",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enabled: Option<bool>,
@@ -168,21 +168,21 @@ pub struct NotificationChannels {
     #[serde(
         rename = "desktopEnabled",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub desktop_enabled: Option<bool>,
     #[serde(
         rename = "mobileEnabled",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub mobile_enabled: Option<bool>,
     #[serde(
         rename = "slackEnabled",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub slack_enabled: Option<bool>,
@@ -268,13 +268,38 @@ impl crate::descriptor::Described for NotificationChannels {
 /// The Metadata API type `NotificationTypeConfig`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-notificationtypeconfig.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct NotificationTypeConfig {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
     #[serde(rename = "notificationTypeSettings", default)]
     pub notification_type_settings: Vec<NotificationTypeSettings>,
+}
+impl<'de> serde::Deserialize<'de> for NotificationTypeConfig {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for NotificationTypeConfig {
+    const NAME: &'static str = "NotificationTypeConfig";
+    const FIELDS: &'static [&'static str] = &["fullName", "notificationTypeSettings"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_full_name = None;
+        let mut slot_notification_type_settings = Default::default();
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => append(&mut slot_notification_type_settings, &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            notification_type_settings: slot_notification_type_settings,
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl NotificationTypeConfig {
@@ -349,7 +374,7 @@ impl crate::component::MetadataType for NotificationTypeConfig {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct NotificationTypeSettings {
     #[serde(rename = "appSettings", default)]
@@ -362,6 +387,39 @@ pub struct NotificationTypeSettings {
     pub notification_channels: Option<NotificationChannels>,
     #[serde(rename = "notificationType", default)]
     pub notification_type: String,
+}
+impl<'de> serde::Deserialize<'de> for NotificationTypeSettings {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for NotificationTypeSettings {
+    const NAME: &'static str = "NotificationTypeSettings";
+    const FIELDS: &'static [&'static str] =
+        &["appSettings", "notificationChannels", "notificationType"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_app_settings = Default::default();
+        let mut slot_notification_channels = None;
+        let mut slot_notification_type = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => append(&mut slot_app_settings, &mut map)?,
+                Some(1) => read_single(
+                    &mut slot_notification_channels,
+                    "notificationChannels",
+                    &mut map,
+                )?,
+                Some(2) => read_single(&mut slot_notification_type, "notificationType", &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            app_settings: slot_app_settings,
+            notification_channels: slot_notification_channels.unwrap_or_default(),
+            notification_type: slot_notification_type.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl NotificationTypeSettings {
@@ -696,15 +754,10 @@ pub(crate) static NTFCN_CHANNEL_CONT_DESCRIPTOR: crate::descriptor::TypeDescript
 impl crate::descriptor::Described for NtfcnChannelCont {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &NTFCN_CHANNEL_CONT_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct NtfcnChannelDef {
-    #[serde(
-        rename = "active",
-        default,
-        deserialize_with = "crate::empty_element::none_if_empty",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "active", default, skip_serializing_if = "Option::is_none")]
     pub active: Option<bool>,
     #[serde(rename = "channelType", default)]
     pub channel_type: String,
@@ -726,6 +779,50 @@ pub struct NtfcnChannelDef {
         skip_serializing_if = "Option::is_none"
     )]
     pub ntfcn_channel_recs: Option<Vec<NtfcnChannelRec>>,
+}
+impl<'de> serde::Deserialize<'de> for NtfcnChannelDef {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for NtfcnChannelDef {
+    const NAME: &'static str = "NtfcnChannelDef";
+    const FIELDS: &'static [&'static str] = &[
+        "active",
+        "channelType",
+        "ntfcnChannelActionDefs",
+        "ntfcnChannelConts",
+        "ntfcnChannelRecs",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        let mut slot_active = None;
+        let mut slot_channel_type = None;
+        let mut slot_ntfcn_channel_action_defs = Default::default();
+        let mut slot_ntfcn_channel_conts = Default::default();
+        let mut slot_ntfcn_channel_recs = Default::default();
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_active,
+                    "active",
+                    &mut map,
+                )?,
+                Some(1) => read_single(&mut slot_channel_type, "channelType", &mut map)?,
+                Some(2) => append(&mut slot_ntfcn_channel_action_defs, &mut map)?,
+                Some(3) => append(&mut slot_ntfcn_channel_conts, &mut map)?,
+                Some(4) => append(&mut slot_ntfcn_channel_recs, &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            active: slot_active.unwrap_or_default(),
+            channel_type: slot_channel_type.unwrap_or_default(),
+            ntfcn_channel_action_defs: slot_ntfcn_channel_action_defs,
+            ntfcn_channel_conts: slot_ntfcn_channel_conts,
+            ntfcn_channel_recs: slot_ntfcn_channel_recs,
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl NtfcnChannelDef {
@@ -865,7 +962,7 @@ pub struct NtfcnChannelRec {
     #[serde(
         rename = "active",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub active: Option<bool>,
@@ -1117,7 +1214,7 @@ pub(crate) static NTFCN_CONDITION_DESCRIPTOR: crate::descriptor::TypeDescriptor 
 impl crate::descriptor::Described for NtfcnCondition {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &NTFCN_CONDITION_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct NtfcnCriteria {
     #[serde(rename = "condition", default, skip_serializing_if = "Option::is_none")]
@@ -1136,6 +1233,42 @@ pub struct NtfcnCriteria {
     pub custom_expression: Option<String>,
     #[serde(rename = "expressionType", default)]
     pub expression_type: String,
+}
+impl<'de> serde::Deserialize<'de> for NtfcnCriteria {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for NtfcnCriteria {
+    const NAME: &'static str = "NtfcnCriteria";
+    const FIELDS: &'static [&'static str] = &[
+        "condition",
+        "criteriaName",
+        "customExpression",
+        "expressionType",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_condition = Default::default();
+        let mut slot_criteria_name = None;
+        let mut slot_custom_expression = None;
+        let mut slot_expression_type = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => append(&mut slot_condition, &mut map)?,
+                Some(1) => read_single(&mut slot_criteria_name, "criteriaName", &mut map)?,
+                Some(2) => read_single(&mut slot_custom_expression, "customExpression", &mut map)?,
+                Some(3) => read_single(&mut slot_expression_type, "expressionType", &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            condition: slot_condition,
+            criteria_name: slot_criteria_name.unwrap_or_default(),
+            custom_expression: slot_custom_expression.unwrap_or_default(),
+            expression_type: slot_expression_type.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl NtfcnCriteria {
@@ -1238,7 +1371,7 @@ pub(crate) static NTFCN_CRITERIA_DESCRIPTOR: crate::descriptor::TypeDescriptor =
 impl crate::descriptor::Described for NtfcnCriteria {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &NTFCN_CRITERIA_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct NtfcnDefinition {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -1285,6 +1418,82 @@ pub struct NtfcnDefinition {
     pub trigger_event_type: String,
     #[serde(rename = "usageType", default)]
     pub usage_type: String,
+}
+impl<'de> serde::Deserialize<'de> for NtfcnDefinition {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for NtfcnDefinition {
+    const NAME: &'static str = "NtfcnDefinition";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "description",
+        "masterLabel",
+        "notificationCriteria",
+        "notificationType",
+        "ntfcnChannelDefs",
+        "refObjectApiName",
+        "referenceObject",
+        "relatedObjectApiRef",
+        "status",
+        "triggerEventType",
+        "usageType",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_full_name = None;
+        let mut slot_description = None;
+        let mut slot_master_label = None;
+        let mut slot_notification_criteria = Default::default();
+        let mut slot_notification_type = None;
+        let mut slot_ntfcn_channel_defs = Default::default();
+        let mut slot_ref_object_api_name = None;
+        let mut slot_reference_object = None;
+        let mut slot_related_object_api_ref = None;
+        let mut slot_status = None;
+        let mut slot_trigger_event_type = None;
+        let mut slot_usage_type = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(2) => read_single(&mut slot_master_label, "masterLabel", &mut map)?,
+                Some(3) => append(&mut slot_notification_criteria, &mut map)?,
+                Some(4) => read_single(&mut slot_notification_type, "notificationType", &mut map)?,
+                Some(5) => append(&mut slot_ntfcn_channel_defs, &mut map)?,
+                Some(6) => {
+                    read_single(&mut slot_ref_object_api_name, "refObjectApiName", &mut map)?
+                }
+                Some(7) => read_single(&mut slot_reference_object, "referenceObject", &mut map)?,
+                Some(8) => read_single(
+                    &mut slot_related_object_api_ref,
+                    "relatedObjectApiRef",
+                    &mut map,
+                )?,
+                Some(9) => read_single(&mut slot_status, "status", &mut map)?,
+                Some(10) => {
+                    read_single(&mut slot_trigger_event_type, "triggerEventType", &mut map)?
+                }
+                Some(11) => read_single(&mut slot_usage_type, "usageType", &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            description: slot_description.unwrap_or_default(),
+            master_label: slot_master_label.unwrap_or_default(),
+            notification_criteria: slot_notification_criteria,
+            notification_type: slot_notification_type.unwrap_or_default(),
+            ntfcn_channel_defs: slot_ntfcn_channel_defs,
+            ref_object_api_name: slot_ref_object_api_name.unwrap_or_default(),
+            reference_object: slot_reference_object.unwrap_or_default(),
+            related_object_api_ref: slot_related_object_api_ref.unwrap_or_default(),
+            status: slot_status.unwrap_or_default(),
+            trigger_event_type: slot_trigger_event_type.unwrap_or_default(),
+            usage_type: slot_usage_type.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl NtfcnDefinition {
@@ -1559,7 +1768,7 @@ impl crate::component::MetadataType for NtfcnDefinition {
 /// The Metadata API type `PlatformCachePartition`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-platformcachepartition.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct PlatformCachePartition {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -1576,6 +1785,50 @@ pub struct PlatformCachePartition {
     pub master_label: String,
     #[serde(rename = "platformCachePartitionTypes", default)]
     pub platform_cache_partition_types: Vec<PlatformCachePartitionType>,
+}
+impl<'de> serde::Deserialize<'de> for PlatformCachePartition {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for PlatformCachePartition {
+    const NAME: &'static str = "PlatformCachePartition";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "description",
+        "isDefaultPartition",
+        "masterLabel",
+        "platformCachePartitionTypes",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_full_name = None;
+        let mut slot_description = None;
+        let mut slot_is_default_partition = None;
+        let mut slot_master_label = None;
+        let mut slot_platform_cache_partition_types = Default::default();
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(2) => read_single(
+                    &mut slot_is_default_partition,
+                    "isDefaultPartition",
+                    &mut map,
+                )?,
+                Some(3) => read_single(&mut slot_master_label, "masterLabel", &mut map)?,
+                Some(4) => append(&mut slot_platform_cache_partition_types, &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            description: slot_description.unwrap_or_default(),
+            is_default_partition: slot_is_default_partition.unwrap_or_default(),
+            master_label: slot_master_label.unwrap_or_default(),
+            platform_cache_partition_types: slot_platform_cache_partition_types,
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl PlatformCachePartition {
@@ -1913,7 +2166,7 @@ pub struct PlatformEventMigration {
     #[serde(
         rename = "highVolumePosition",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub high_volume_position: Option<i32>,
@@ -1922,7 +2175,7 @@ pub struct PlatformEventMigration {
     #[serde(
         rename = "migrationStatus",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub migration_status: Option<PlatformEventsMigrationStatus>,
@@ -2103,14 +2356,14 @@ pub struct PlatformEventSubscriberConfig {
     #[serde(
         rename = "batchSize",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub batch_size: Option<i32>,
     #[serde(
         rename = "isProtected",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_protected: Option<bool>,
@@ -2119,7 +2372,7 @@ pub struct PlatformEventSubscriberConfig {
     #[serde(
         rename = "numPartitions",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub num_partitions: Option<i32>,

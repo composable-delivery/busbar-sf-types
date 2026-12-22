@@ -3,7 +3,7 @@
 /// The Metadata API type `Flow`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-flow.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct Flow {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -11,7 +11,6 @@ pub struct Flow {
     #[serde(
         rename = "accessType",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub access_type: Option<FlowAccessType>,
@@ -22,7 +21,6 @@ pub struct Flow {
     #[serde(
         rename = "apiVersion",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     #[cfg_attr(
@@ -36,7 +34,6 @@ pub struct Flow {
     #[serde(
         rename = "areMetricsLoggedToDataCloud",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub are_metrics_logged_to_data_cloud: Option<bool>,
@@ -70,11 +67,7 @@ pub struct Flow {
     pub dynamic_choice_sets: Vec<FlowDynamicChoiceSet>,
     #[serde(rename = "ends", default)]
     pub ends: Vec<FlowEnd>,
-    #[serde(
-        rename = "environments",
-        default,
-        deserialize_with = "crate::enum_list::from_text"
-    )]
+    #[serde(rename = "environments", default)]
     pub environments: Vec<FlowEnvironment>,
     #[serde(rename = "exitRules", default)]
     pub exit_rules: Vec<FlowExitRule>,
@@ -93,21 +86,18 @@ pub struct Flow {
     #[serde(
         rename = "isAdditionalPermissionRequiredToRun",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_additional_permission_required_to_run: Option<bool>,
     #[serde(
         rename = "isOverridable",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_overridable: Option<bool>,
     #[serde(
         rename = "isTemplate",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_template: Option<bool>,
@@ -134,7 +124,6 @@ pub struct Flow {
     #[serde(
         rename = "processType",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub process_type: Option<crate::common::FlowProcessType>,
@@ -148,12 +137,7 @@ pub struct Flow {
     pub record_rollbacks: Vec<FlowRecordRollback>,
     #[serde(rename = "recordUpdates", default)]
     pub record_updates: Vec<FlowRecordUpdate>,
-    #[serde(
-        rename = "runInMode",
-        default,
-        deserialize_with = "crate::empty_element::none_if_empty",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "runInMode", default, skip_serializing_if = "Option::is_none")]
     pub run_in_mode: Option<FlowRunInMode>,
     #[serde(rename = "screens", default)]
     pub screens: Vec<FlowScreen>,
@@ -173,12 +157,7 @@ pub struct Flow {
         skip_serializing_if = "Option::is_none"
     )]
     pub start_element_reference: Option<String>,
-    #[serde(
-        rename = "status",
-        default,
-        deserialize_with = "crate::empty_element::none_if_empty",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "status", default, skip_serializing_if = "Option::is_none")]
     pub status: Option<FlowVersionStatus>,
     #[serde(rename = "steps", default)]
     pub steps: Vec<FlowStep>,
@@ -197,7 +176,6 @@ pub struct Flow {
     #[serde(
         rename = "triggerOrder",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub trigger_order: Option<i32>,
@@ -205,6 +183,299 @@ pub struct Flow {
     pub variables: Vec<FlowVariable>,
     #[serde(rename = "waits", default)]
     pub waits: Vec<FlowWait>,
+}
+impl<'de> serde::Deserialize<'de> for Flow {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for Flow {
+    const NAME: &'static str = "Flow";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "accessType",
+        "actionCalls",
+        "apexPluginCalls",
+        "apiVersion",
+        "areMetricsLoggedToDataCloud",
+        "assignments",
+        "choices",
+        "collectionFilterCriteria",
+        "collectionProcessors",
+        "constants",
+        "customErrors",
+        "customProperties",
+        "dataLookups",
+        "dataSpace",
+        "decisions",
+        "description",
+        "dynamicChoiceSets",
+        "ends",
+        "environments",
+        "exitRules",
+        "experiments",
+        "formulas",
+        "groups",
+        "interviewLabel",
+        "isAdditionalPermissionRequiredToRun",
+        "isOverridable",
+        "isTemplate",
+        "label",
+        "loops",
+        "migratedFromWorkflowRuleName",
+        "orchestratedStages",
+        "overriddenFlow",
+        "processMetadataValues",
+        "processType",
+        "recordCreates",
+        "recordDeletes",
+        "recordLookups",
+        "recordRollbacks",
+        "recordUpdates",
+        "runInMode",
+        "screens",
+        "sourceTemplate",
+        "stages",
+        "start",
+        "startElementReference",
+        "status",
+        "steps",
+        "subflows",
+        "textTemplates",
+        "timeZoneSidKey",
+        "transforms",
+        "triggerOrder",
+        "variables",
+        "waits",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, append_as, ignore, read_single, read_single_as, Keys};
+        let mut slot_full_name = None;
+        let mut slot_access_type = None;
+        let mut slot_action_calls = Default::default();
+        let mut slot_apex_plugin_calls = Default::default();
+        let mut slot_api_version = None;
+        let mut slot_are_metrics_logged_to_data_cloud = None;
+        let mut slot_assignments = Default::default();
+        let mut slot_choices = Default::default();
+        let mut slot_collection_filter_criteria = Default::default();
+        let mut slot_collection_processors = Default::default();
+        let mut slot_constants = Default::default();
+        let mut slot_custom_errors = Default::default();
+        let mut slot_custom_properties = Default::default();
+        let mut slot_data_lookups = Default::default();
+        let mut slot_data_space = None;
+        let mut slot_decisions = Default::default();
+        let mut slot_description = None;
+        let mut slot_dynamic_choice_sets = Default::default();
+        let mut slot_ends = Default::default();
+        let mut slot_environments = Default::default();
+        let mut slot_exit_rules = Default::default();
+        let mut slot_experiments = Default::default();
+        let mut slot_formulas = Default::default();
+        let mut slot_groups = Default::default();
+        let mut slot_interview_label = None;
+        let mut slot_is_additional_permission_required_to_run = None;
+        let mut slot_is_overridable = None;
+        let mut slot_is_template = None;
+        let mut slot_label = None;
+        let mut slot_loops = Default::default();
+        let mut slot_migrated_from_workflow_rule_name = None;
+        let mut slot_orchestrated_stages = Default::default();
+        let mut slot_overridden_flow = None;
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_process_type = None;
+        let mut slot_record_creates = Default::default();
+        let mut slot_record_deletes = Default::default();
+        let mut slot_record_lookups = Default::default();
+        let mut slot_record_rollbacks = Default::default();
+        let mut slot_record_updates = Default::default();
+        let mut slot_run_in_mode = None;
+        let mut slot_screens = Default::default();
+        let mut slot_source_template = None;
+        let mut slot_stages = Default::default();
+        let mut slot_start = None;
+        let mut slot_start_element_reference = None;
+        let mut slot_status = None;
+        let mut slot_steps = Default::default();
+        let mut slot_subflows = Default::default();
+        let mut slot_text_templates = Default::default();
+        let mut slot_time_zone_sid_key = None;
+        let mut slot_transforms = Default::default();
+        let mut slot_trigger_order = None;
+        let mut slot_variables = Default::default();
+        let mut slot_waits = Default::default();
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_access_type,
+                    "accessType",
+                    &mut map,
+                )?,
+                Some(2) => append(&mut slot_action_calls, &mut map)?,
+                Some(3) => append(&mut slot_apex_plugin_calls, &mut map)?,
+                Some(4) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_api_version,
+                    "apiVersion",
+                    &mut map,
+                )?,
+                Some(5) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_are_metrics_logged_to_data_cloud,
+                    "areMetricsLoggedToDataCloud",
+                    &mut map,
+                )?,
+                Some(6) => append(&mut slot_assignments, &mut map)?,
+                Some(7) => append(&mut slot_choices, &mut map)?,
+                Some(8) => append(&mut slot_collection_filter_criteria, &mut map)?,
+                Some(9) => append(&mut slot_collection_processors, &mut map)?,
+                Some(10) => append(&mut slot_constants, &mut map)?,
+                Some(11) => append(&mut slot_custom_errors, &mut map)?,
+                Some(12) => append(&mut slot_custom_properties, &mut map)?,
+                Some(13) => append(&mut slot_data_lookups, &mut map)?,
+                Some(14) => read_single(&mut slot_data_space, "dataSpace", &mut map)?,
+                Some(15) => append(&mut slot_decisions, &mut map)?,
+                Some(16) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(17) => append(&mut slot_dynamic_choice_sets, &mut map)?,
+                Some(18) => append(&mut slot_ends, &mut map)?,
+                Some(19) => {
+                    append_as::<crate::enum_list::EnumText, _, _>(&mut slot_environments, &mut map)?
+                }
+                Some(20) => append(&mut slot_exit_rules, &mut map)?,
+                Some(21) => append(&mut slot_experiments, &mut map)?,
+                Some(22) => append(&mut slot_formulas, &mut map)?,
+                Some(23) => append(&mut slot_groups, &mut map)?,
+                Some(24) => read_single(&mut slot_interview_label, "interviewLabel", &mut map)?,
+                Some(25) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_additional_permission_required_to_run,
+                    "isAdditionalPermissionRequiredToRun",
+                    &mut map,
+                )?,
+                Some(26) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_overridable,
+                    "isOverridable",
+                    &mut map,
+                )?,
+                Some(27) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_template,
+                    "isTemplate",
+                    &mut map,
+                )?,
+                Some(28) => read_single(&mut slot_label, "label", &mut map)?,
+                Some(29) => append(&mut slot_loops, &mut map)?,
+                Some(30) => read_single(
+                    &mut slot_migrated_from_workflow_rule_name,
+                    "migratedFromWorkflowRuleName",
+                    &mut map,
+                )?,
+                Some(31) => append(&mut slot_orchestrated_stages, &mut map)?,
+                Some(32) => read_single(&mut slot_overridden_flow, "overriddenFlow", &mut map)?,
+                Some(33) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(34) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_process_type,
+                    "processType",
+                    &mut map,
+                )?,
+                Some(35) => append(&mut slot_record_creates, &mut map)?,
+                Some(36) => append(&mut slot_record_deletes, &mut map)?,
+                Some(37) => append(&mut slot_record_lookups, &mut map)?,
+                Some(38) => append(&mut slot_record_rollbacks, &mut map)?,
+                Some(39) => append(&mut slot_record_updates, &mut map)?,
+                Some(40) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_run_in_mode,
+                    "runInMode",
+                    &mut map,
+                )?,
+                Some(41) => append(&mut slot_screens, &mut map)?,
+                Some(42) => read_single(&mut slot_source_template, "sourceTemplate", &mut map)?,
+                Some(43) => append(&mut slot_stages, &mut map)?,
+                Some(44) => read_single(&mut slot_start, "start", &mut map)?,
+                Some(45) => read_single(
+                    &mut slot_start_element_reference,
+                    "startElementReference",
+                    &mut map,
+                )?,
+                Some(46) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_status,
+                    "status",
+                    &mut map,
+                )?,
+                Some(47) => append(&mut slot_steps, &mut map)?,
+                Some(48) => append(&mut slot_subflows, &mut map)?,
+                Some(49) => append(&mut slot_text_templates, &mut map)?,
+                Some(50) => read_single(&mut slot_time_zone_sid_key, "timeZoneSidKey", &mut map)?,
+                Some(51) => append(&mut slot_transforms, &mut map)?,
+                Some(52) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_trigger_order,
+                    "triggerOrder",
+                    &mut map,
+                )?,
+                Some(53) => append(&mut slot_variables, &mut map)?,
+                Some(54) => append(&mut slot_waits, &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            access_type: slot_access_type.unwrap_or_default(),
+            action_calls: slot_action_calls,
+            apex_plugin_calls: slot_apex_plugin_calls,
+            api_version: slot_api_version.unwrap_or_default(),
+            are_metrics_logged_to_data_cloud: slot_are_metrics_logged_to_data_cloud
+                .unwrap_or_default(),
+            assignments: slot_assignments,
+            choices: slot_choices,
+            collection_filter_criteria: slot_collection_filter_criteria,
+            collection_processors: slot_collection_processors,
+            constants: slot_constants,
+            custom_errors: slot_custom_errors,
+            custom_properties: slot_custom_properties,
+            data_lookups: slot_data_lookups,
+            data_space: slot_data_space.unwrap_or_default(),
+            decisions: slot_decisions,
+            description: slot_description.unwrap_or_default(),
+            dynamic_choice_sets: slot_dynamic_choice_sets,
+            ends: slot_ends,
+            environments: slot_environments,
+            exit_rules: slot_exit_rules,
+            experiments: slot_experiments,
+            formulas: slot_formulas,
+            groups: slot_groups,
+            interview_label: slot_interview_label.unwrap_or_default(),
+            is_additional_permission_required_to_run: slot_is_additional_permission_required_to_run
+                .unwrap_or_default(),
+            is_overridable: slot_is_overridable.unwrap_or_default(),
+            is_template: slot_is_template.unwrap_or_default(),
+            label: slot_label.unwrap_or_default(),
+            loops: slot_loops,
+            migrated_from_workflow_rule_name: slot_migrated_from_workflow_rule_name
+                .unwrap_or_default(),
+            orchestrated_stages: slot_orchestrated_stages,
+            overridden_flow: slot_overridden_flow.unwrap_or_default(),
+            process_metadata_values: slot_process_metadata_values,
+            process_type: slot_process_type.unwrap_or_default(),
+            record_creates: slot_record_creates,
+            record_deletes: slot_record_deletes,
+            record_lookups: slot_record_lookups,
+            record_rollbacks: slot_record_rollbacks,
+            record_updates: slot_record_updates,
+            run_in_mode: slot_run_in_mode.unwrap_or_default(),
+            screens: slot_screens,
+            source_template: slot_source_template.unwrap_or_default(),
+            stages: slot_stages,
+            start: slot_start.unwrap_or_default(),
+            start_element_reference: slot_start_element_reference.unwrap_or_default(),
+            status: slot_status.unwrap_or_default(),
+            steps: slot_steps,
+            subflows: slot_subflows,
+            text_templates: slot_text_templates,
+            time_zone_sid_key: slot_time_zone_sid_key.unwrap_or_default(),
+            transforms: slot_transforms,
+            trigger_order: slot_trigger_order.unwrap_or_default(),
+            variables: slot_variables,
+            waits: slot_waits,
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl Flow {
@@ -1361,7 +1632,7 @@ pub(crate) static FLOW_ACCESS_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor
 impl crate::descriptor::Described for FlowAccessType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_ACCESS_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct FlowActionCall {
     #[serde(rename = "processMetadataValues", default)]
@@ -1377,7 +1648,6 @@ pub struct FlowActionCall {
     #[serde(
         rename = "elementSubtype",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub element_subtype: Option<FlowElementSubtype>,
@@ -1400,7 +1670,6 @@ pub struct FlowActionCall {
     #[serde(
         rename = "actionType",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub action_type: Option<crate::common::InvocableActionType>,
@@ -1417,7 +1686,6 @@ pub struct FlowActionCall {
     #[serde(
         rename = "flowTransactionModel",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub flow_transaction_model: Option<FlowTransactionModel>,
@@ -1426,7 +1694,6 @@ pub struct FlowActionCall {
     #[serde(
         rename = "isWaitUntilCompleted",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_wait_until_completed: Option<bool>,
@@ -1436,17 +1703,11 @@ pub struct FlowActionCall {
         skip_serializing_if = "Option::is_none"
     )]
     pub name_segment: Option<String>,
-    #[serde(
-        rename = "offset",
-        default,
-        deserialize_with = "crate::empty_element::none_if_empty",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "offset", default, skip_serializing_if = "Option::is_none")]
     pub offset: Option<i32>,
     #[serde(
         rename = "offsetUnit",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub offset_unit: Option<FlowScheduledPathOffsetUnit>,
@@ -1455,7 +1716,6 @@ pub struct FlowActionCall {
     #[serde(
         rename = "storeOutputAutomatically",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub store_output_automatically: Option<bool>,
@@ -1468,7 +1728,6 @@ pub struct FlowActionCall {
     #[serde(
         rename = "timeoutPathUsage",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub timeout_path_usage: Option<FlowActionCallTimeoutPath>,
@@ -1478,6 +1737,158 @@ pub struct FlowActionCall {
         skip_serializing_if = "Option::is_none"
     )]
     pub version_string: Option<String>,
+}
+impl<'de> serde::Deserialize<'de> for FlowActionCall {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for FlowActionCall {
+    const NAME: &'static str = "FlowActionCall";
+    const FIELDS: &'static [&'static str] = &[
+        "processMetadataValues",
+        "description",
+        "name",
+        "elementSubtype",
+        "group",
+        "label",
+        "locationX",
+        "locationY",
+        "actionCallPaths",
+        "actionName",
+        "actionType",
+        "connector",
+        "dataTypeMappings",
+        "faultConnector",
+        "flowTransactionModel",
+        "inputParameters",
+        "isWaitUntilCompleted",
+        "nameSegment",
+        "offset",
+        "offsetUnit",
+        "outputParameters",
+        "storeOutputAutomatically",
+        "timeoutConnector",
+        "timeoutPathUsage",
+        "versionString",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_description = None;
+        let mut slot_name = None;
+        let mut slot_element_subtype = None;
+        let mut slot_group = None;
+        let mut slot_label = None;
+        let mut slot_location_x = None;
+        let mut slot_location_y = None;
+        let mut slot_action_call_paths = Default::default();
+        let mut slot_action_name = None;
+        let mut slot_action_type = None;
+        let mut slot_connector = None;
+        let mut slot_data_type_mappings = Default::default();
+        let mut slot_fault_connector = None;
+        let mut slot_flow_transaction_model = None;
+        let mut slot_input_parameters = Default::default();
+        let mut slot_is_wait_until_completed = None;
+        let mut slot_name_segment = None;
+        let mut slot_offset = None;
+        let mut slot_offset_unit = None;
+        let mut slot_output_parameters = Default::default();
+        let mut slot_store_output_automatically = None;
+        let mut slot_timeout_connector = None;
+        let mut slot_timeout_path_usage = None;
+        let mut slot_version_string = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(2) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(3) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_element_subtype,
+                    "elementSubtype",
+                    &mut map,
+                )?,
+                Some(4) => read_single(&mut slot_group, "group", &mut map)?,
+                Some(5) => read_single(&mut slot_label, "label", &mut map)?,
+                Some(6) => read_single(&mut slot_location_x, "locationX", &mut map)?,
+                Some(7) => read_single(&mut slot_location_y, "locationY", &mut map)?,
+                Some(8) => append(&mut slot_action_call_paths, &mut map)?,
+                Some(9) => read_single(&mut slot_action_name, "actionName", &mut map)?,
+                Some(10) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_action_type,
+                    "actionType",
+                    &mut map,
+                )?,
+                Some(11) => read_single(&mut slot_connector, "connector", &mut map)?,
+                Some(12) => append(&mut slot_data_type_mappings, &mut map)?,
+                Some(13) => read_single(&mut slot_fault_connector, "faultConnector", &mut map)?,
+                Some(14) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_flow_transaction_model,
+                    "flowTransactionModel",
+                    &mut map,
+                )?,
+                Some(15) => append(&mut slot_input_parameters, &mut map)?,
+                Some(16) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_wait_until_completed,
+                    "isWaitUntilCompleted",
+                    &mut map,
+                )?,
+                Some(17) => read_single(&mut slot_name_segment, "nameSegment", &mut map)?,
+                Some(18) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_offset,
+                    "offset",
+                    &mut map,
+                )?,
+                Some(19) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_offset_unit,
+                    "offsetUnit",
+                    &mut map,
+                )?,
+                Some(20) => append(&mut slot_output_parameters, &mut map)?,
+                Some(21) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_store_output_automatically,
+                    "storeOutputAutomatically",
+                    &mut map,
+                )?,
+                Some(22) => read_single(&mut slot_timeout_connector, "timeoutConnector", &mut map)?,
+                Some(23) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_timeout_path_usage,
+                    "timeoutPathUsage",
+                    &mut map,
+                )?,
+                Some(24) => read_single(&mut slot_version_string, "versionString", &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            process_metadata_values: slot_process_metadata_values,
+            description: slot_description.unwrap_or_default(),
+            name: slot_name.unwrap_or_default(),
+            element_subtype: slot_element_subtype.unwrap_or_default(),
+            group: slot_group.unwrap_or_default(),
+            label: slot_label.unwrap_or_default(),
+            location_x: slot_location_x.unwrap_or_default(),
+            location_y: slot_location_y.unwrap_or_default(),
+            action_call_paths: slot_action_call_paths,
+            action_name: slot_action_name.unwrap_or_default(),
+            action_type: slot_action_type.unwrap_or_default(),
+            connector: slot_connector.unwrap_or_default(),
+            data_type_mappings: slot_data_type_mappings,
+            fault_connector: slot_fault_connector.unwrap_or_default(),
+            flow_transaction_model: slot_flow_transaction_model.unwrap_or_default(),
+            input_parameters: slot_input_parameters,
+            is_wait_until_completed: slot_is_wait_until_completed.unwrap_or_default(),
+            name_segment: slot_name_segment.unwrap_or_default(),
+            offset: slot_offset.unwrap_or_default(),
+            offset_unit: slot_offset_unit.unwrap_or_default(),
+            output_parameters: slot_output_parameters,
+            store_output_automatically: slot_store_output_automatically.unwrap_or_default(),
+            timeout_connector: slot_timeout_connector.unwrap_or_default(),
+            timeout_path_usage: slot_timeout_path_usage.unwrap_or_default(),
+            version_string: slot_version_string.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl FlowActionCall {
@@ -1971,7 +2382,7 @@ pub(crate) static FLOW_ACTION_CALL_DESCRIPTOR: crate::descriptor::TypeDescriptor
 impl crate::descriptor::Described for FlowActionCall {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_ACTION_CALL_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct FlowActionCallInputParameter {
     #[serde(rename = "processMetadataValues", default)]
@@ -1980,6 +2391,34 @@ pub struct FlowActionCallInputParameter {
     pub name: String,
     #[serde(rename = "value", default, skip_serializing_if = "Option::is_none")]
     pub value: Option<FlowElementReferenceOrValue>,
+}
+impl<'de> serde::Deserialize<'de> for FlowActionCallInputParameter {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for FlowActionCallInputParameter {
+    const NAME: &'static str = "FlowActionCallInputParameter";
+    const FIELDS: &'static [&'static str] = &["processMetadataValues", "name", "value"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_name = None;
+        let mut slot_value = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(2) => read_single(&mut slot_value, "value", &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            process_metadata_values: slot_process_metadata_values,
+            name: slot_name.unwrap_or_default(),
+            value: slot_value.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl FlowActionCallInputParameter {
@@ -2068,7 +2507,7 @@ impl crate::descriptor::Described for FlowActionCallInputParameter {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &FLOW_ACTION_CALL_INPUT_PARAMETER_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct FlowActionCallOutputParameter {
     #[serde(rename = "processMetadataValues", default)]
@@ -2077,6 +2516,36 @@ pub struct FlowActionCallOutputParameter {
     pub assign_to_reference: String,
     #[serde(rename = "name", default)]
     pub name: String,
+}
+impl<'de> serde::Deserialize<'de> for FlowActionCallOutputParameter {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for FlowActionCallOutputParameter {
+    const NAME: &'static str = "FlowActionCallOutputParameter";
+    const FIELDS: &'static [&'static str] = &["processMetadataValues", "assignToReference", "name"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_assign_to_reference = None;
+        let mut slot_name = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => {
+                    read_single(&mut slot_assign_to_reference, "assignToReference", &mut map)?
+                }
+                Some(2) => read_single(&mut slot_name, "name", &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            process_metadata_values: slot_process_metadata_values,
+            assign_to_reference: slot_assign_to_reference.unwrap_or_default(),
+            name: slot_name.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl FlowActionCallOutputParameter {
@@ -2165,7 +2634,7 @@ impl crate::descriptor::Described for FlowActionCallOutputParameter {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &FLOW_ACTION_CALL_OUTPUT_PARAMETER_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct FlowActionCallPath {
     #[serde(rename = "processMetadataValues", default)]
@@ -2174,6 +2643,34 @@ pub struct FlowActionCallPath {
     pub connector: FlowConnector,
     #[serde(rename = "pathName", default)]
     pub path_name: String,
+}
+impl<'de> serde::Deserialize<'de> for FlowActionCallPath {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for FlowActionCallPath {
+    const NAME: &'static str = "FlowActionCallPath";
+    const FIELDS: &'static [&'static str] = &["processMetadataValues", "connector", "pathName"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_connector = None;
+        let mut slot_path_name = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => read_single(&mut slot_connector, "connector", &mut map)?,
+                Some(2) => read_single(&mut slot_path_name, "pathName", &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            process_metadata_values: slot_process_metadata_values,
+            connector: slot_connector.unwrap_or_default(),
+            path_name: slot_path_name.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl FlowActionCallPath {
@@ -2325,7 +2822,7 @@ impl crate::descriptor::Described for FlowActionCallTimeoutPath {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &FLOW_ACTION_CALL_TIMEOUT_PATH_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct FlowApexPluginCall {
     #[serde(rename = "processMetadataValues", default)]
@@ -2341,7 +2838,6 @@ pub struct FlowApexPluginCall {
     #[serde(
         rename = "elementSubtype",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub element_subtype: Option<FlowElementSubtype>,
@@ -2367,6 +2863,82 @@ pub struct FlowApexPluginCall {
     pub input_parameters: Vec<FlowApexPluginCallInputParameter>,
     #[serde(rename = "outputParameters", default)]
     pub output_parameters: Vec<FlowApexPluginCallOutputParameter>,
+}
+impl<'de> serde::Deserialize<'de> for FlowApexPluginCall {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for FlowApexPluginCall {
+    const NAME: &'static str = "FlowApexPluginCall";
+    const FIELDS: &'static [&'static str] = &[
+        "processMetadataValues",
+        "description",
+        "name",
+        "elementSubtype",
+        "group",
+        "label",
+        "locationX",
+        "locationY",
+        "apexClass",
+        "connector",
+        "faultConnector",
+        "inputParameters",
+        "outputParameters",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_description = None;
+        let mut slot_name = None;
+        let mut slot_element_subtype = None;
+        let mut slot_group = None;
+        let mut slot_label = None;
+        let mut slot_location_x = None;
+        let mut slot_location_y = None;
+        let mut slot_apex_class = None;
+        let mut slot_connector = None;
+        let mut slot_fault_connector = None;
+        let mut slot_input_parameters = Default::default();
+        let mut slot_output_parameters = Default::default();
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(2) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(3) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_element_subtype,
+                    "elementSubtype",
+                    &mut map,
+                )?,
+                Some(4) => read_single(&mut slot_group, "group", &mut map)?,
+                Some(5) => read_single(&mut slot_label, "label", &mut map)?,
+                Some(6) => read_single(&mut slot_location_x, "locationX", &mut map)?,
+                Some(7) => read_single(&mut slot_location_y, "locationY", &mut map)?,
+                Some(8) => read_single(&mut slot_apex_class, "apexClass", &mut map)?,
+                Some(9) => read_single(&mut slot_connector, "connector", &mut map)?,
+                Some(10) => read_single(&mut slot_fault_connector, "faultConnector", &mut map)?,
+                Some(11) => append(&mut slot_input_parameters, &mut map)?,
+                Some(12) => append(&mut slot_output_parameters, &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            process_metadata_values: slot_process_metadata_values,
+            description: slot_description.unwrap_or_default(),
+            name: slot_name.unwrap_or_default(),
+            element_subtype: slot_element_subtype.unwrap_or_default(),
+            group: slot_group.unwrap_or_default(),
+            label: slot_label.unwrap_or_default(),
+            location_x: slot_location_x.unwrap_or_default(),
+            location_y: slot_location_y.unwrap_or_default(),
+            apex_class: slot_apex_class.unwrap_or_default(),
+            connector: slot_connector.unwrap_or_default(),
+            fault_connector: slot_fault_connector.unwrap_or_default(),
+            input_parameters: slot_input_parameters,
+            output_parameters: slot_output_parameters,
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl FlowApexPluginCall {
@@ -2635,7 +3207,7 @@ impl crate::descriptor::Described for FlowApexPluginCall {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &FLOW_APEX_PLUGIN_CALL_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct FlowApexPluginCallInputParameter {
     #[serde(rename = "processMetadataValues", default)]
@@ -2644,6 +3216,34 @@ pub struct FlowApexPluginCallInputParameter {
     pub name: String,
     #[serde(rename = "value", default, skip_serializing_if = "Option::is_none")]
     pub value: Option<FlowElementReferenceOrValue>,
+}
+impl<'de> serde::Deserialize<'de> for FlowApexPluginCallInputParameter {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for FlowApexPluginCallInputParameter {
+    const NAME: &'static str = "FlowApexPluginCallInputParameter";
+    const FIELDS: &'static [&'static str] = &["processMetadataValues", "name", "value"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_name = None;
+        let mut slot_value = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(2) => read_single(&mut slot_value, "value", &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            process_metadata_values: slot_process_metadata_values,
+            name: slot_name.unwrap_or_default(),
+            value: slot_value.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl FlowApexPluginCallInputParameter {
@@ -2730,7 +3330,7 @@ impl crate::descriptor::Described for FlowApexPluginCallInputParameter {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &FLOW_APEX_PLUGIN_CALL_INPUT_PARAMETER_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct FlowApexPluginCallOutputParameter {
     #[serde(rename = "processMetadataValues", default)]
@@ -2739,6 +3339,36 @@ pub struct FlowApexPluginCallOutputParameter {
     pub assign_to_reference: String,
     #[serde(rename = "name", default)]
     pub name: String,
+}
+impl<'de> serde::Deserialize<'de> for FlowApexPluginCallOutputParameter {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for FlowApexPluginCallOutputParameter {
+    const NAME: &'static str = "FlowApexPluginCallOutputParameter";
+    const FIELDS: &'static [&'static str] = &["processMetadataValues", "assignToReference", "name"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_assign_to_reference = None;
+        let mut slot_name = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => {
+                    read_single(&mut slot_assign_to_reference, "assignToReference", &mut map)?
+                }
+                Some(2) => read_single(&mut slot_name, "name", &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            process_metadata_values: slot_process_metadata_values,
+            assign_to_reference: slot_assign_to_reference.unwrap_or_default(),
+            name: slot_name.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl FlowApexPluginCallOutputParameter {
@@ -2823,7 +3453,7 @@ impl crate::descriptor::Described for FlowApexPluginCallOutputParameter {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &FLOW_APEX_PLUGIN_CALL_OUTPUT_PARAMETER_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct FlowAssignment {
     #[serde(rename = "processMetadataValues", default)]
@@ -2839,7 +3469,6 @@ pub struct FlowAssignment {
     #[serde(
         rename = "elementSubtype",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub element_subtype: Option<FlowElementSubtype>,
@@ -2855,6 +3484,70 @@ pub struct FlowAssignment {
     pub assignment_items: Vec<FlowAssignmentItem>,
     #[serde(rename = "connector", default, skip_serializing_if = "Option::is_none")]
     pub connector: Option<FlowConnector>,
+}
+impl<'de> serde::Deserialize<'de> for FlowAssignment {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for FlowAssignment {
+    const NAME: &'static str = "FlowAssignment";
+    const FIELDS: &'static [&'static str] = &[
+        "processMetadataValues",
+        "description",
+        "name",
+        "elementSubtype",
+        "group",
+        "label",
+        "locationX",
+        "locationY",
+        "assignmentItems",
+        "connector",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_description = None;
+        let mut slot_name = None;
+        let mut slot_element_subtype = None;
+        let mut slot_group = None;
+        let mut slot_label = None;
+        let mut slot_location_x = None;
+        let mut slot_location_y = None;
+        let mut slot_assignment_items = Default::default();
+        let mut slot_connector = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(2) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(3) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_element_subtype,
+                    "elementSubtype",
+                    &mut map,
+                )?,
+                Some(4) => read_single(&mut slot_group, "group", &mut map)?,
+                Some(5) => read_single(&mut slot_label, "label", &mut map)?,
+                Some(6) => read_single(&mut slot_location_x, "locationX", &mut map)?,
+                Some(7) => read_single(&mut slot_location_y, "locationY", &mut map)?,
+                Some(8) => append(&mut slot_assignment_items, &mut map)?,
+                Some(9) => read_single(&mut slot_connector, "connector", &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            process_metadata_values: slot_process_metadata_values,
+            description: slot_description.unwrap_or_default(),
+            name: slot_name.unwrap_or_default(),
+            element_subtype: slot_element_subtype.unwrap_or_default(),
+            group: slot_group.unwrap_or_default(),
+            label: slot_label.unwrap_or_default(),
+            location_x: slot_location_x.unwrap_or_default(),
+            location_y: slot_location_y.unwrap_or_default(),
+            assignment_items: slot_assignment_items,
+            connector: slot_connector.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl FlowAssignment {
@@ -3065,7 +3758,7 @@ pub(crate) static FLOW_ASSIGNMENT_DESCRIPTOR: crate::descriptor::TypeDescriptor 
 impl crate::descriptor::Described for FlowAssignment {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_ASSIGNMENT_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct FlowAssignmentItem {
     #[serde(rename = "processMetadataValues", default)]
@@ -3076,15 +3769,52 @@ pub struct FlowAssignmentItem {
         skip_serializing_if = "Option::is_none"
     )]
     pub assign_to_reference: Option<String>,
-    #[serde(
-        rename = "operator",
-        default,
-        deserialize_with = "crate::empty_element::none_if_empty",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "operator", default, skip_serializing_if = "Option::is_none")]
     pub operator: Option<FlowAssignmentOperator>,
     #[serde(rename = "value", default, skip_serializing_if = "Option::is_none")]
     pub value: Option<FlowElementReferenceOrValue>,
+}
+impl<'de> serde::Deserialize<'de> for FlowAssignmentItem {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for FlowAssignmentItem {
+    const NAME: &'static str = "FlowAssignmentItem";
+    const FIELDS: &'static [&'static str] = &[
+        "processMetadataValues",
+        "assignToReference",
+        "operator",
+        "value",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_assign_to_reference = None;
+        let mut slot_operator = None;
+        let mut slot_value = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => {
+                    read_single(&mut slot_assign_to_reference, "assignToReference", &mut map)?
+                }
+                Some(2) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_operator,
+                    "operator",
+                    &mut map,
+                )?,
+                Some(3) => read_single(&mut slot_value, "value", &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            process_metadata_values: slot_process_metadata_values,
+            assign_to_reference: slot_assign_to_reference.unwrap_or_default(),
+            operator: slot_operator.unwrap_or_default(),
+            value: slot_value.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl FlowAssignmentItem {
@@ -3294,7 +4024,7 @@ impl crate::descriptor::Described for FlowAssignmentOperator {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &FLOW_ASSIGNMENT_OPERATOR_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct FlowAttribute {
     #[serde(rename = "processMetadataValues", default)]
@@ -3303,6 +4033,35 @@ pub struct FlowAttribute {
     pub r#type: FlowAttributeType,
     #[serde(rename = "value", default, skip_serializing_if = "Option::is_none")]
     pub value: Option<String>,
+}
+impl<'de> serde::Deserialize<'de> for FlowAttribute {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for FlowAttribute {
+    const NAME: &'static str = "FlowAttribute";
+    const FIELDS: &'static [&'static str] = &["processMetadataValues", "type", "value"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, required, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_type = None;
+        let mut slot_value = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => read_single(&mut slot_type, "type", &mut map)?,
+                Some(2) => read_single(&mut slot_value, "value", &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        let slot_type = required(slot_type, "type", &map)?;
+        Ok(Self {
+            process_metadata_values: slot_process_metadata_values,
+            r#type: slot_type,
+            value: slot_value.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl FlowAttribute {
@@ -3451,11 +4210,33 @@ pub(crate) static FLOW_ATTRIBUTE_TYPE_DESCRIPTOR: crate::descriptor::TypeDescrip
 impl crate::descriptor::Described for FlowAttributeType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_ATTRIBUTE_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct FlowBaseElement {
     #[serde(rename = "processMetadataValues", default)]
     pub process_metadata_values: Vec<FlowMetadataValue>,
+}
+impl<'de> serde::Deserialize<'de> for FlowBaseElement {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for FlowBaseElement {
+    const NAME: &'static str = "FlowBaseElement";
+    const FIELDS: &'static [&'static str] = &["processMetadataValues"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            process_metadata_values: slot_process_metadata_values,
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl FlowBaseElement {
@@ -3501,7 +4282,7 @@ pub(crate) static FLOW_BASE_ELEMENT_DESCRIPTOR: crate::descriptor::TypeDescripto
 impl crate::descriptor::Described for FlowBaseElement {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_BASE_ELEMENT_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct FlowCapability {
     #[serde(rename = "processMetadataValues", default)]
@@ -3518,6 +4299,46 @@ pub struct FlowCapability {
     pub capability_name: String,
     #[serde(rename = "inputs", default)]
     pub inputs: Vec<FlowCapabilityInput>,
+}
+impl<'de> serde::Deserialize<'de> for FlowCapability {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for FlowCapability {
+    const NAME: &'static str = "FlowCapability";
+    const FIELDS: &'static [&'static str] = &[
+        "processMetadataValues",
+        "description",
+        "name",
+        "capabilityName",
+        "inputs",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_description = None;
+        let mut slot_name = None;
+        let mut slot_capability_name = None;
+        let mut slot_inputs = Default::default();
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(2) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(3) => read_single(&mut slot_capability_name, "capabilityName", &mut map)?,
+                Some(4) => append(&mut slot_inputs, &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            process_metadata_values: slot_process_metadata_values,
+            description: slot_description.unwrap_or_default(),
+            name: slot_name.unwrap_or_default(),
+            capability_name: slot_capability_name.unwrap_or_default(),
+            inputs: slot_inputs,
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl FlowCapability {
@@ -3639,7 +4460,7 @@ pub(crate) static FLOW_CAPABILITY_DESCRIPTOR: crate::descriptor::TypeDescriptor 
 impl crate::descriptor::Described for FlowCapability {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_CAPABILITY_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct FlowCapabilityInput {
     #[serde(rename = "processMetadataValues", default)]
@@ -3658,6 +4479,54 @@ pub struct FlowCapabilityInput {
     pub data_type: Option<String>,
     #[serde(rename = "isCollection", default)]
     pub is_collection: bool,
+}
+impl<'de> serde::Deserialize<'de> for FlowCapabilityInput {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for FlowCapabilityInput {
+    const NAME: &'static str = "FlowCapabilityInput";
+    const FIELDS: &'static [&'static str] = &[
+        "processMetadataValues",
+        "description",
+        "name",
+        "capabilityInputName",
+        "dataType",
+        "isCollection",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_description = None;
+        let mut slot_name = None;
+        let mut slot_capability_input_name = None;
+        let mut slot_data_type = None;
+        let mut slot_is_collection = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(2) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(3) => read_single(
+                    &mut slot_capability_input_name,
+                    "capabilityInputName",
+                    &mut map,
+                )?,
+                Some(4) => read_single(&mut slot_data_type, "dataType", &mut map)?,
+                Some(5) => read_single(&mut slot_is_collection, "isCollection", &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            process_metadata_values: slot_process_metadata_values,
+            description: slot_description.unwrap_or_default(),
+            name: slot_name.unwrap_or_default(),
+            capability_input_name: slot_capability_input_name.unwrap_or_default(),
+            data_type: slot_data_type.unwrap_or_default(),
+            is_collection: slot_is_collection.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl FlowCapabilityInput {
@@ -3801,7 +4670,7 @@ impl crate::descriptor::Described for FlowCapabilityInput {
 /// The Metadata API type `FlowCategory`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-flowcategory.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct FlowCategory {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -3816,6 +4685,42 @@ pub struct FlowCategory {
     pub flow_category_items: Vec<FlowCategoryItems>,
     #[serde(rename = "masterLabel", default)]
     pub master_label: String,
+}
+impl<'de> serde::Deserialize<'de> for FlowCategory {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for FlowCategory {
+    const NAME: &'static str = "FlowCategory";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "description",
+        "flowCategoryItems",
+        "masterLabel",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_full_name = None;
+        let mut slot_description = None;
+        let mut slot_flow_category_items = Default::default();
+        let mut slot_master_label = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(2) => append(&mut slot_flow_category_items, &mut map)?,
+                Some(3) => read_single(&mut slot_master_label, "masterLabel", &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            description: slot_description.unwrap_or_default(),
+            flow_category_items: slot_flow_category_items,
+            master_label: slot_master_label.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl FlowCategory {
@@ -3972,7 +4877,7 @@ pub(crate) static FLOW_CATEGORY_ITEMS_DESCRIPTOR: crate::descriptor::TypeDescrip
 impl crate::descriptor::Described for FlowCategoryItems {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_CATEGORY_ITEMS_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct FlowChoice {
     #[serde(rename = "processMetadataValues", default)]
@@ -3999,6 +4904,59 @@ pub struct FlowChoice {
     pub user_input: Option<FlowChoiceUserInput>,
     #[serde(rename = "value", default, skip_serializing_if = "Option::is_none")]
     pub value: Option<FlowElementReferenceOrValue>,
+}
+impl<'de> serde::Deserialize<'de> for FlowChoice {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for FlowChoice {
+    const NAME: &'static str = "FlowChoice";
+    const FIELDS: &'static [&'static str] = &[
+        "processMetadataValues",
+        "description",
+        "name",
+        "choiceIcon",
+        "choiceText",
+        "dataType",
+        "userInput",
+        "value",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, required, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_description = None;
+        let mut slot_name = None;
+        let mut slot_choice_icon = None;
+        let mut slot_choice_text = None;
+        let mut slot_data_type = None;
+        let mut slot_user_input = None;
+        let mut slot_value = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(2) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(3) => read_single(&mut slot_choice_icon, "choiceIcon", &mut map)?,
+                Some(4) => read_single(&mut slot_choice_text, "choiceText", &mut map)?,
+                Some(5) => read_single(&mut slot_data_type, "dataType", &mut map)?,
+                Some(6) => read_single(&mut slot_user_input, "userInput", &mut map)?,
+                Some(7) => read_single(&mut slot_value, "value", &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        let slot_data_type = required(slot_data_type, "dataType", &map)?;
+        Ok(Self {
+            process_metadata_values: slot_process_metadata_values,
+            description: slot_description.unwrap_or_default(),
+            name: slot_name.unwrap_or_default(),
+            choice_icon: slot_choice_icon.unwrap_or_default(),
+            choice_text: slot_choice_text.unwrap_or_default(),
+            data_type: slot_data_type,
+            user_input: slot_user_input.unwrap_or_default(),
+            value: slot_value.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl FlowChoice {
@@ -4174,7 +5132,7 @@ pub(crate) static FLOW_CHOICE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
 impl crate::descriptor::Described for FlowChoice {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_CHOICE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct FlowChoiceUserInput {
     #[serde(rename = "processMetadataValues", default)]
@@ -4182,7 +5140,6 @@ pub struct FlowChoiceUserInput {
     #[serde(
         rename = "isRequired",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_required: Option<bool>,
@@ -4198,6 +5155,46 @@ pub struct FlowChoiceUserInput {
         skip_serializing_if = "Option::is_none"
     )]
     pub validation_rule: Option<FlowInputValidationRule>,
+}
+impl<'de> serde::Deserialize<'de> for FlowChoiceUserInput {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for FlowChoiceUserInput {
+    const NAME: &'static str = "FlowChoiceUserInput";
+    const FIELDS: &'static [&'static str] = &[
+        "processMetadataValues",
+        "isRequired",
+        "promptText",
+        "validationRule",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_is_required = None;
+        let mut slot_prompt_text = None;
+        let mut slot_validation_rule = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_required,
+                    "isRequired",
+                    &mut map,
+                )?,
+                Some(2) => read_single(&mut slot_prompt_text, "promptText", &mut map)?,
+                Some(3) => read_single(&mut slot_validation_rule, "validationRule", &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            process_metadata_values: slot_process_metadata_values,
+            is_required: slot_is_required.unwrap_or_default(),
+            prompt_text: slot_prompt_text.unwrap_or_default(),
+            validation_rule: slot_validation_rule.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl FlowChoiceUserInput {
@@ -4299,7 +5296,7 @@ impl crate::descriptor::Described for FlowChoiceUserInput {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &FLOW_CHOICE_USER_INPUT_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct FlowCollectionFilterCondition {
     #[serde(rename = "processMetadataValues", default)]
@@ -4322,12 +5319,7 @@ pub struct FlowCollectionFilterCondition {
         skip_serializing_if = "Option::is_none"
     )]
     pub object_reference_path: Option<String>,
-    #[serde(
-        rename = "operator",
-        default,
-        deserialize_with = "crate::empty_element::none_if_empty",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "operator", default, skip_serializing_if = "Option::is_none")]
     pub operator: Option<FlowComparisonOperator>,
     #[serde(
         rename = "rightValue",
@@ -4335,6 +5327,62 @@ pub struct FlowCollectionFilterCondition {
         skip_serializing_if = "Option::is_none"
     )]
     pub right_value: Option<FlowElementReferenceOrValue>,
+}
+impl<'de> serde::Deserialize<'de> for FlowCollectionFilterCondition {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for FlowCollectionFilterCondition {
+    const NAME: &'static str = "FlowCollectionFilterCondition";
+    const FIELDS: &'static [&'static str] = &[
+        "processMetadataValues",
+        "leftValueReference",
+        "objectFieldName",
+        "objectReferencePath",
+        "operator",
+        "rightValue",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_left_value_reference = None;
+        let mut slot_object_field_name = None;
+        let mut slot_object_reference_path = None;
+        let mut slot_operator = None;
+        let mut slot_right_value = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => read_single(
+                    &mut slot_left_value_reference,
+                    "leftValueReference",
+                    &mut map,
+                )?,
+                Some(2) => read_single(&mut slot_object_field_name, "objectFieldName", &mut map)?,
+                Some(3) => read_single(
+                    &mut slot_object_reference_path,
+                    "objectReferencePath",
+                    &mut map,
+                )?,
+                Some(4) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_operator,
+                    "operator",
+                    &mut map,
+                )?,
+                Some(5) => read_single(&mut slot_right_value, "rightValue", &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            process_metadata_values: slot_process_metadata_values,
+            left_value_reference: slot_left_value_reference.unwrap_or_default(),
+            object_field_name: slot_object_field_name.unwrap_or_default(),
+            object_reference_path: slot_object_reference_path.unwrap_or_default(),
+            operator: slot_operator.unwrap_or_default(),
+            right_value: slot_right_value.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl FlowCollectionFilterCondition {
@@ -4470,7 +5518,7 @@ impl crate::descriptor::Described for FlowCollectionFilterCondition {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &FLOW_COLLECTION_FILTER_CONDITION_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct FlowCollectionFilterCriteria {
     #[serde(rename = "processMetadataValues", default)]
@@ -4489,12 +5537,7 @@ pub struct FlowCollectionFilterCriteria {
         skip_serializing_if = "Option::is_none"
     )]
     pub complex_condition_logic: Option<String>,
-    #[serde(
-        rename = "dataType",
-        default,
-        deserialize_with = "crate::empty_element::none_if_empty",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "dataType", default, skip_serializing_if = "Option::is_none")]
     pub data_type: Option<crate::common::FlowDataType>,
     #[serde(rename = "filterCondition", default)]
     pub filter_condition: String,
@@ -4509,7 +5552,6 @@ pub struct FlowCollectionFilterCriteria {
     #[serde(
         rename = "isGroupedConditions",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_grouped_conditions: Option<bool>,
@@ -4523,6 +5565,90 @@ pub struct FlowCollectionFilterCriteria {
     pub sort_options: Vec<FlowCollectionFilterSortOption>,
     #[serde(rename = "subType", default, skip_serializing_if = "Option::is_none")]
     pub sub_type: Option<String>,
+}
+impl<'de> serde::Deserialize<'de> for FlowCollectionFilterCriteria {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for FlowCollectionFilterCriteria {
+    const NAME: &'static str = "FlowCollectionFilterCriteria";
+    const FIELDS: &'static [&'static str] = &[
+        "processMetadataValues",
+        "description",
+        "name",
+        "complexConditionLogic",
+        "dataType",
+        "filterCondition",
+        "filterOptions",
+        "formatType",
+        "isGroupedConditions",
+        "objectReferencePath",
+        "sortOptions",
+        "subType",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_description = None;
+        let mut slot_name = None;
+        let mut slot_complex_condition_logic = None;
+        let mut slot_data_type = None;
+        let mut slot_filter_condition = None;
+        let mut slot_filter_options = Default::default();
+        let mut slot_format_type = None;
+        let mut slot_is_grouped_conditions = None;
+        let mut slot_object_reference_path = None;
+        let mut slot_sort_options = Default::default();
+        let mut slot_sub_type = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(2) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(3) => read_single(
+                    &mut slot_complex_condition_logic,
+                    "complexConditionLogic",
+                    &mut map,
+                )?,
+                Some(4) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_data_type,
+                    "dataType",
+                    &mut map,
+                )?,
+                Some(5) => read_single(&mut slot_filter_condition, "filterCondition", &mut map)?,
+                Some(6) => append(&mut slot_filter_options, &mut map)?,
+                Some(7) => read_single(&mut slot_format_type, "formatType", &mut map)?,
+                Some(8) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_grouped_conditions,
+                    "isGroupedConditions",
+                    &mut map,
+                )?,
+                Some(9) => read_single(
+                    &mut slot_object_reference_path,
+                    "objectReferencePath",
+                    &mut map,
+                )?,
+                Some(10) => append(&mut slot_sort_options, &mut map)?,
+                Some(11) => read_single(&mut slot_sub_type, "subType", &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            process_metadata_values: slot_process_metadata_values,
+            description: slot_description.unwrap_or_default(),
+            name: slot_name.unwrap_or_default(),
+            complex_condition_logic: slot_complex_condition_logic.unwrap_or_default(),
+            data_type: slot_data_type.unwrap_or_default(),
+            filter_condition: slot_filter_condition.unwrap_or_default(),
+            filter_options: slot_filter_options,
+            format_type: slot_format_type.unwrap_or_default(),
+            is_grouped_conditions: slot_is_grouped_conditions.unwrap_or_default(),
+            object_reference_path: slot_object_reference_path.unwrap_or_default(),
+            sort_options: slot_sort_options,
+            sub_type: slot_sub_type.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl FlowCollectionFilterCriteria {
@@ -4780,7 +5906,7 @@ impl crate::descriptor::Described for FlowCollectionFilterCriteria {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &FLOW_COLLECTION_FILTER_CRITERIA_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct FlowCollectionFilterSortOption {
     #[serde(rename = "processMetadataValues", default)]
@@ -4788,7 +5914,6 @@ pub struct FlowCollectionFilterSortOption {
     #[serde(
         rename = "nullsFirst",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub nulls_first: Option<bool>,
@@ -4800,13 +5925,60 @@ pub struct FlowCollectionFilterSortOption {
     pub object_reference_path: Option<String>,
     #[serde(rename = "sortField", default, skip_serializing_if = "Option::is_none")]
     pub sort_field: Option<String>,
-    #[serde(
-        rename = "sortOrder",
-        default,
-        deserialize_with = "crate::empty_element::none_if_empty",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "sortOrder", default, skip_serializing_if = "Option::is_none")]
     pub sort_order: Option<crate::common::SortOrder>,
+}
+impl<'de> serde::Deserialize<'de> for FlowCollectionFilterSortOption {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for FlowCollectionFilterSortOption {
+    const NAME: &'static str = "FlowCollectionFilterSortOption";
+    const FIELDS: &'static [&'static str] = &[
+        "processMetadataValues",
+        "nullsFirst",
+        "objectReferencePath",
+        "sortField",
+        "sortOrder",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_nulls_first = None;
+        let mut slot_object_reference_path = None;
+        let mut slot_sort_field = None;
+        let mut slot_sort_order = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_nulls_first,
+                    "nullsFirst",
+                    &mut map,
+                )?,
+                Some(2) => read_single(
+                    &mut slot_object_reference_path,
+                    "objectReferencePath",
+                    &mut map,
+                )?,
+                Some(3) => read_single(&mut slot_sort_field, "sortField", &mut map)?,
+                Some(4) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_sort_order,
+                    "sortOrder",
+                    &mut map,
+                )?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            process_metadata_values: slot_process_metadata_values,
+            nulls_first: slot_nulls_first.unwrap_or_default(),
+            object_reference_path: slot_object_reference_path.unwrap_or_default(),
+            sort_field: slot_sort_field.unwrap_or_default(),
+            sort_order: slot_sort_order.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl FlowCollectionFilterSortOption {
@@ -4925,7 +6097,7 @@ impl crate::descriptor::Described for FlowCollectionFilterSortOption {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &FLOW_COLLECTION_FILTER_SORT_OPTION_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct FlowCollectionMapItem {
     #[serde(rename = "processMetadataValues", default)]
@@ -4936,6 +6108,47 @@ pub struct FlowCollectionMapItem {
     pub operator: FlowAssignmentOperator,
     #[serde(rename = "value", default)]
     pub value: FlowElementReferenceOrValue,
+}
+impl<'de> serde::Deserialize<'de> for FlowCollectionMapItem {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for FlowCollectionMapItem {
+    const NAME: &'static str = "FlowCollectionMapItem";
+    const FIELDS: &'static [&'static str] = &[
+        "processMetadataValues",
+        "assignToFieldReference",
+        "operator",
+        "value",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, required, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_assign_to_field_reference = None;
+        let mut slot_operator = None;
+        let mut slot_value = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => read_single(
+                    &mut slot_assign_to_field_reference,
+                    "assignToFieldReference",
+                    &mut map,
+                )?,
+                Some(2) => read_single(&mut slot_operator, "operator", &mut map)?,
+                Some(3) => read_single(&mut slot_value, "value", &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        let slot_operator = required(slot_operator, "operator", &map)?;
+        Ok(Self {
+            process_metadata_values: slot_process_metadata_values,
+            assign_to_field_reference: slot_assign_to_field_reference.unwrap_or_default(),
+            operator: slot_operator,
+            value: slot_value.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl FlowCollectionMapItem {
@@ -5049,7 +6262,7 @@ impl crate::descriptor::Described for FlowCollectionMapItem {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &FLOW_COLLECTION_MAP_ITEM_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct FlowCollectionProcessor {
     #[serde(rename = "processMetadataValues", default)]
@@ -5065,7 +6278,6 @@ pub struct FlowCollectionProcessor {
     #[serde(
         rename = "elementSubtype",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub element_subtype: Option<FlowElementSubtype>,
@@ -5099,12 +6311,7 @@ pub struct FlowCollectionProcessor {
     pub connector: Option<FlowConnector>,
     #[serde(rename = "formula", default, skip_serializing_if = "Option::is_none")]
     pub formula: Option<String>,
-    #[serde(
-        rename = "limit",
-        default,
-        deserialize_with = "crate::empty_element::none_if_empty",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "limit", default, skip_serializing_if = "Option::is_none")]
     pub limit: Option<i32>,
     #[serde(rename = "mapItems", default)]
     pub map_items: Vec<FlowCollectionMapItem>,
@@ -5116,6 +6323,131 @@ pub struct FlowCollectionProcessor {
     pub output_s_object_type: Option<String>,
     #[serde(rename = "sortOptions", default)]
     pub sort_options: Vec<FlowCollectionSortOption>,
+}
+impl<'de> serde::Deserialize<'de> for FlowCollectionProcessor {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for FlowCollectionProcessor {
+    const NAME: &'static str = "FlowCollectionProcessor";
+    const FIELDS: &'static [&'static str] = &[
+        "processMetadataValues",
+        "description",
+        "name",
+        "elementSubtype",
+        "group",
+        "label",
+        "locationX",
+        "locationY",
+        "assignNextValueToReference",
+        "collectionProcessorType",
+        "collectionReference",
+        "conditionLogic",
+        "conditions",
+        "connector",
+        "formula",
+        "limit",
+        "mapItems",
+        "outputSObjectType",
+        "sortOptions",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, required, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_description = None;
+        let mut slot_name = None;
+        let mut slot_element_subtype = None;
+        let mut slot_group = None;
+        let mut slot_label = None;
+        let mut slot_location_x = None;
+        let mut slot_location_y = None;
+        let mut slot_assign_next_value_to_reference = None;
+        let mut slot_collection_processor_type = None;
+        let mut slot_collection_reference = None;
+        let mut slot_condition_logic = None;
+        let mut slot_conditions = Default::default();
+        let mut slot_connector = None;
+        let mut slot_formula = None;
+        let mut slot_limit = None;
+        let mut slot_map_items = Default::default();
+        let mut slot_output_s_object_type = None;
+        let mut slot_sort_options = Default::default();
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(2) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(3) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_element_subtype,
+                    "elementSubtype",
+                    &mut map,
+                )?,
+                Some(4) => read_single(&mut slot_group, "group", &mut map)?,
+                Some(5) => read_single(&mut slot_label, "label", &mut map)?,
+                Some(6) => read_single(&mut slot_location_x, "locationX", &mut map)?,
+                Some(7) => read_single(&mut slot_location_y, "locationY", &mut map)?,
+                Some(8) => read_single(
+                    &mut slot_assign_next_value_to_reference,
+                    "assignNextValueToReference",
+                    &mut map,
+                )?,
+                Some(9) => read_single(
+                    &mut slot_collection_processor_type,
+                    "collectionProcessorType",
+                    &mut map,
+                )?,
+                Some(10) => read_single(
+                    &mut slot_collection_reference,
+                    "collectionReference",
+                    &mut map,
+                )?,
+                Some(11) => read_single(&mut slot_condition_logic, "conditionLogic", &mut map)?,
+                Some(12) => append(&mut slot_conditions, &mut map)?,
+                Some(13) => read_single(&mut slot_connector, "connector", &mut map)?,
+                Some(14) => read_single(&mut slot_formula, "formula", &mut map)?,
+                Some(15) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_limit,
+                    "limit",
+                    &mut map,
+                )?,
+                Some(16) => append(&mut slot_map_items, &mut map)?,
+                Some(17) => read_single(
+                    &mut slot_output_s_object_type,
+                    "outputSObjectType",
+                    &mut map,
+                )?,
+                Some(18) => append(&mut slot_sort_options, &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        let slot_collection_processor_type = required(
+            slot_collection_processor_type,
+            "collectionProcessorType",
+            &map,
+        )?;
+        Ok(Self {
+            process_metadata_values: slot_process_metadata_values,
+            description: slot_description.unwrap_or_default(),
+            name: slot_name.unwrap_or_default(),
+            element_subtype: slot_element_subtype.unwrap_or_default(),
+            group: slot_group.unwrap_or_default(),
+            label: slot_label.unwrap_or_default(),
+            location_x: slot_location_x.unwrap_or_default(),
+            location_y: slot_location_y.unwrap_or_default(),
+            assign_next_value_to_reference: slot_assign_next_value_to_reference.unwrap_or_default(),
+            collection_processor_type: slot_collection_processor_type,
+            collection_reference: slot_collection_reference.unwrap_or_default(),
+            condition_logic: slot_condition_logic.unwrap_or_default(),
+            conditions: slot_conditions,
+            connector: slot_connector.unwrap_or_default(),
+            formula: slot_formula.unwrap_or_default(),
+            limit: slot_limit.unwrap_or_default(),
+            map_items: slot_map_items,
+            output_s_object_type: slot_output_s_object_type.unwrap_or_default(),
+            sort_options: slot_sort_options,
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl FlowCollectionProcessor {
@@ -5573,7 +6905,7 @@ impl crate::descriptor::Described for FlowCollectionProcessorType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &FLOW_COLLECTION_PROCESSOR_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct FlowCollectionSortOption {
     #[serde(rename = "processMetadataValues", default)]
@@ -5584,6 +6916,48 @@ pub struct FlowCollectionSortOption {
     pub sort_field: Option<String>,
     #[serde(rename = "sortOrder")]
     pub sort_order: crate::common::SortOrder,
+}
+impl<'de> serde::Deserialize<'de> for FlowCollectionSortOption {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for FlowCollectionSortOption {
+    const NAME: &'static str = "FlowCollectionSortOption";
+    const FIELDS: &'static [&'static str] = &[
+        "processMetadataValues",
+        "doesPutEmptyStringAndNullFirst",
+        "sortField",
+        "sortOrder",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, required, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_does_put_empty_string_and_null_first = None;
+        let mut slot_sort_field = None;
+        let mut slot_sort_order = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => read_single(
+                    &mut slot_does_put_empty_string_and_null_first,
+                    "doesPutEmptyStringAndNullFirst",
+                    &mut map,
+                )?,
+                Some(2) => read_single(&mut slot_sort_field, "sortField", &mut map)?,
+                Some(3) => read_single(&mut slot_sort_order, "sortOrder", &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        let slot_sort_order = required(slot_sort_order, "sortOrder", &map)?;
+        Ok(Self {
+            process_metadata_values: slot_process_metadata_values,
+            does_put_empty_string_and_null_first: slot_does_put_empty_string_and_null_first
+                .unwrap_or_default(),
+            sort_field: slot_sort_field.unwrap_or_default(),
+            sort_order: slot_sort_order,
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl FlowCollectionSortOption {
@@ -5999,7 +7373,7 @@ impl crate::descriptor::Described for FlowComplexValueType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &FLOW_COMPLEX_VALUE_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct FlowCondition {
     #[serde(rename = "processMetadataValues", default)]
@@ -6044,6 +7418,71 @@ pub struct FlowCondition {
         skip_serializing_if = "Option::is_none"
     )]
     pub right_value: Option<FlowElementReferenceOrValue>,
+}
+impl<'de> serde::Deserialize<'de> for FlowCondition {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for FlowCondition {
+    const NAME: &'static str = "FlowCondition";
+    const FIELDS: &'static [&'static str] = &[
+        "processMetadataValues",
+        "aggregationField",
+        "aggregationOperator",
+        "conditionLogic",
+        "conditionType",
+        "conditions",
+        "leftValueReference",
+        "operator",
+        "rightValue",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, required, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_aggregation_field = None;
+        let mut slot_aggregation_operator = None;
+        let mut slot_condition_logic = None;
+        let mut slot_condition_type = None;
+        let mut slot_conditions = Default::default();
+        let mut slot_left_value_reference = None;
+        let mut slot_operator = None;
+        let mut slot_right_value = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => read_single(&mut slot_aggregation_field, "aggregationField", &mut map)?,
+                Some(2) => read_single(
+                    &mut slot_aggregation_operator,
+                    "aggregationOperator",
+                    &mut map,
+                )?,
+                Some(3) => read_single(&mut slot_condition_logic, "conditionLogic", &mut map)?,
+                Some(4) => read_single(&mut slot_condition_type, "conditionType", &mut map)?,
+                Some(5) => append(&mut slot_conditions, &mut map)?,
+                Some(6) => read_single(
+                    &mut slot_left_value_reference,
+                    "leftValueReference",
+                    &mut map,
+                )?,
+                Some(7) => read_single(&mut slot_operator, "operator", &mut map)?,
+                Some(8) => read_single(&mut slot_right_value, "rightValue", &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        let slot_operator = required(slot_operator, "operator", &map)?;
+        Ok(Self {
+            process_metadata_values: slot_process_metadata_values,
+            aggregation_field: slot_aggregation_field.unwrap_or_default(),
+            aggregation_operator: slot_aggregation_operator.unwrap_or_default(),
+            condition_logic: slot_condition_logic.unwrap_or_default(),
+            condition_type: slot_condition_type.unwrap_or_default(),
+            conditions: slot_conditions,
+            left_value_reference: slot_left_value_reference.unwrap_or_default(),
+            operator: slot_operator,
+            right_value: slot_right_value.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl FlowCondition {
@@ -6239,20 +7678,47 @@ pub(crate) static FLOW_CONDITION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
 impl crate::descriptor::Described for FlowCondition {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_CONDITION_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct FlowConnector {
     #[serde(rename = "processMetadataValues", default)]
     pub process_metadata_values: Vec<FlowMetadataValue>,
-    #[serde(
-        rename = "isGoTo",
-        default,
-        deserialize_with = "crate::empty_element::none_if_empty",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "isGoTo", default, skip_serializing_if = "Option::is_none")]
     pub is_go_to: Option<bool>,
     #[serde(rename = "targetReference", default)]
     pub target_reference: String,
+}
+impl<'de> serde::Deserialize<'de> for FlowConnector {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for FlowConnector {
+    const NAME: &'static str = "FlowConnector";
+    const FIELDS: &'static [&'static str] = &["processMetadataValues", "isGoTo", "targetReference"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_is_go_to = None;
+        let mut slot_target_reference = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_go_to,
+                    "isGoTo",
+                    &mut map,
+                )?,
+                Some(2) => read_single(&mut slot_target_reference, "targetReference", &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            process_metadata_values: slot_process_metadata_values,
+            is_go_to: slot_is_go_to.unwrap_or_default(),
+            target_reference: slot_target_reference.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl FlowConnector {
@@ -6340,7 +7806,7 @@ pub(crate) static FLOW_CONNECTOR_DESCRIPTOR: crate::descriptor::TypeDescriptor =
 impl crate::descriptor::Described for FlowConnector {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_CONNECTOR_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct FlowConstant {
     #[serde(rename = "processMetadataValues", default)]
@@ -6357,6 +7823,47 @@ pub struct FlowConstant {
     pub data_type: crate::common::FlowDataType,
     #[serde(rename = "value", default, skip_serializing_if = "Option::is_none")]
     pub value: Option<FlowElementReferenceOrValue>,
+}
+impl<'de> serde::Deserialize<'de> for FlowConstant {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for FlowConstant {
+    const NAME: &'static str = "FlowConstant";
+    const FIELDS: &'static [&'static str] = &[
+        "processMetadataValues",
+        "description",
+        "name",
+        "dataType",
+        "value",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, required, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_description = None;
+        let mut slot_name = None;
+        let mut slot_data_type = None;
+        let mut slot_value = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(2) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(3) => read_single(&mut slot_data_type, "dataType", &mut map)?,
+                Some(4) => read_single(&mut slot_value, "value", &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        let slot_data_type = required(slot_data_type, "dataType", &map)?;
+        Ok(Self {
+            process_metadata_values: slot_process_metadata_values,
+            description: slot_description.unwrap_or_default(),
+            name: slot_name.unwrap_or_default(),
+            data_type: slot_data_type,
+            value: slot_value.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl FlowConstant {
@@ -6478,7 +7985,7 @@ pub(crate) static FLOW_CONSTANT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
 impl crate::descriptor::Described for FlowConstant {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_CONSTANT_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct FlowCustomError {
     #[serde(rename = "processMetadataValues", default)]
@@ -6494,7 +8001,6 @@ pub struct FlowCustomError {
     #[serde(
         rename = "elementSubtype",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub element_subtype: Option<FlowElementSubtype>,
@@ -6510,6 +8016,70 @@ pub struct FlowCustomError {
     pub connector: Option<FlowConnector>,
     #[serde(rename = "customErrorMessages", default)]
     pub custom_error_messages: Vec<FlowCustomErrorMessage>,
+}
+impl<'de> serde::Deserialize<'de> for FlowCustomError {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for FlowCustomError {
+    const NAME: &'static str = "FlowCustomError";
+    const FIELDS: &'static [&'static str] = &[
+        "processMetadataValues",
+        "description",
+        "name",
+        "elementSubtype",
+        "group",
+        "label",
+        "locationX",
+        "locationY",
+        "connector",
+        "customErrorMessages",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_description = None;
+        let mut slot_name = None;
+        let mut slot_element_subtype = None;
+        let mut slot_group = None;
+        let mut slot_label = None;
+        let mut slot_location_x = None;
+        let mut slot_location_y = None;
+        let mut slot_connector = None;
+        let mut slot_custom_error_messages = Default::default();
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(2) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(3) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_element_subtype,
+                    "elementSubtype",
+                    &mut map,
+                )?,
+                Some(4) => read_single(&mut slot_group, "group", &mut map)?,
+                Some(5) => read_single(&mut slot_label, "label", &mut map)?,
+                Some(6) => read_single(&mut slot_location_x, "locationX", &mut map)?,
+                Some(7) => read_single(&mut slot_location_y, "locationY", &mut map)?,
+                Some(8) => read_single(&mut slot_connector, "connector", &mut map)?,
+                Some(9) => append(&mut slot_custom_error_messages, &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            process_metadata_values: slot_process_metadata_values,
+            description: slot_description.unwrap_or_default(),
+            name: slot_name.unwrap_or_default(),
+            element_subtype: slot_element_subtype.unwrap_or_default(),
+            group: slot_group.unwrap_or_default(),
+            label: slot_label.unwrap_or_default(),
+            location_x: slot_location_x.unwrap_or_default(),
+            location_y: slot_location_y.unwrap_or_default(),
+            connector: slot_connector.unwrap_or_default(),
+            custom_error_messages: slot_custom_error_messages,
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl FlowCustomError {
@@ -6720,7 +8290,7 @@ pub(crate) static FLOW_CUSTOM_ERROR_DESCRIPTOR: crate::descriptor::TypeDescripto
 impl crate::descriptor::Described for FlowCustomError {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_CUSTOM_ERROR_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct FlowCustomErrorMessage {
     #[serde(rename = "processMetadataValues", default)]
@@ -6735,6 +8305,42 @@ pub struct FlowCustomErrorMessage {
     pub field_selection: Option<String>,
     #[serde(rename = "isFieldError", default)]
     pub is_field_error: bool,
+}
+impl<'de> serde::Deserialize<'de> for FlowCustomErrorMessage {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for FlowCustomErrorMessage {
+    const NAME: &'static str = "FlowCustomErrorMessage";
+    const FIELDS: &'static [&'static str] = &[
+        "processMetadataValues",
+        "errorMessage",
+        "fieldSelection",
+        "isFieldError",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_error_message = None;
+        let mut slot_field_selection = None;
+        let mut slot_is_field_error = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => read_single(&mut slot_error_message, "errorMessage", &mut map)?,
+                Some(2) => read_single(&mut slot_field_selection, "fieldSelection", &mut map)?,
+                Some(3) => read_single(&mut slot_is_field_error, "isFieldError", &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            process_metadata_values: slot_process_metadata_values,
+            error_message: slot_error_message.unwrap_or_default(),
+            field_selection: slot_field_selection.unwrap_or_default(),
+            is_field_error: slot_is_field_error.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl FlowCustomErrorMessage {
@@ -6912,7 +8518,7 @@ pub(crate) static FLOW_CUSTOM_PROPERTY_DESCRIPTOR: crate::descriptor::TypeDescri
 impl crate::descriptor::Described for FlowCustomProperty {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_CUSTOM_PROPERTY_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct FlowDataLookup {
     #[serde(rename = "processMetadataValues", default)]
@@ -6949,6 +8555,54 @@ pub struct FlowDataLookup {
         skip_serializing_if = "Option::is_none"
     )]
     pub source_type: Option<String>,
+}
+impl<'de> serde::Deserialize<'de> for FlowDataLookup {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for FlowDataLookup {
+    const NAME: &'static str = "FlowDataLookup";
+    const FIELDS: &'static [&'static str] = &[
+        "processMetadataValues",
+        "description",
+        "name",
+        "lookupField",
+        "lookupReference",
+        "sourceApiName",
+        "sourceType",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_description = None;
+        let mut slot_name = None;
+        let mut slot_lookup_field = None;
+        let mut slot_lookup_reference = None;
+        let mut slot_source_api_name = None;
+        let mut slot_source_type = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(2) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(3) => read_single(&mut slot_lookup_field, "lookupField", &mut map)?,
+                Some(4) => read_single(&mut slot_lookup_reference, "lookupReference", &mut map)?,
+                Some(5) => read_single(&mut slot_source_api_name, "sourceApiName", &mut map)?,
+                Some(6) => read_single(&mut slot_source_type, "sourceType", &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            process_metadata_values: slot_process_metadata_values,
+            description: slot_description.unwrap_or_default(),
+            name: slot_name.unwrap_or_default(),
+            lookup_field: slot_lookup_field.unwrap_or_default(),
+            lookup_reference: slot_lookup_reference.unwrap_or_default(),
+            source_api_name: slot_source_api_name.unwrap_or_default(),
+            source_type: slot_source_type.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl FlowDataLookup {
@@ -7098,7 +8752,7 @@ pub(crate) static FLOW_DATA_LOOKUP_DESCRIPTOR: crate::descriptor::TypeDescriptor
 impl crate::descriptor::Described for FlowDataLookup {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_DATA_LOOKUP_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct FlowDataTypeMapping {
     #[serde(rename = "processMetadataValues", default)]
@@ -7126,10 +8780,69 @@ pub struct FlowDataTypeMapping {
     #[serde(
         rename = "valueMappingTransformType",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub value_mapping_transform_type: Option<FlowValueMappingType>,
+}
+impl<'de> serde::Deserialize<'de> for FlowDataTypeMapping {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for FlowDataTypeMapping {
+    const NAME: &'static str = "FlowDataTypeMapping";
+    const FIELDS: &'static [&'static str] = &[
+        "processMetadataValues",
+        "apexClass",
+        "schemaUri",
+        "typeName",
+        "typeValue",
+        "valueMappingKey",
+        "valueMappingTarget",
+        "valueMappingTransformType",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_apex_class = None;
+        let mut slot_schema_uri = None;
+        let mut slot_type_name = None;
+        let mut slot_type_value = None;
+        let mut slot_value_mapping_key = None;
+        let mut slot_value_mapping_target = None;
+        let mut slot_value_mapping_transform_type = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => read_single(&mut slot_apex_class, "apexClass", &mut map)?,
+                Some(2) => read_single(&mut slot_schema_uri, "schemaUri", &mut map)?,
+                Some(3) => read_single(&mut slot_type_name, "typeName", &mut map)?,
+                Some(4) => read_single(&mut slot_type_value, "typeValue", &mut map)?,
+                Some(5) => read_single(&mut slot_value_mapping_key, "valueMappingKey", &mut map)?,
+                Some(6) => read_single(
+                    &mut slot_value_mapping_target,
+                    "valueMappingTarget",
+                    &mut map,
+                )?,
+                Some(7) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_value_mapping_transform_type,
+                    "valueMappingTransformType",
+                    &mut map,
+                )?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            process_metadata_values: slot_process_metadata_values,
+            apex_class: slot_apex_class.unwrap_or_default(),
+            schema_uri: slot_schema_uri.unwrap_or_default(),
+            type_name: slot_type_name.unwrap_or_default(),
+            type_value: slot_type_value.unwrap_or_default(),
+            value_mapping_key: slot_value_mapping_key.unwrap_or_default(),
+            value_mapping_target: slot_value_mapping_target.unwrap_or_default(),
+            value_mapping_transform_type: slot_value_mapping_transform_type.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl FlowDataTypeMapping {
@@ -7302,7 +9015,7 @@ impl crate::descriptor::Described for FlowDataTypeMapping {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &FLOW_DATA_TYPE_MAPPING_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct FlowDecision {
     #[serde(rename = "processMetadataValues", default)]
@@ -7318,7 +9031,6 @@ pub struct FlowDecision {
     #[serde(
         rename = "elementSubtype",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub element_subtype: Option<FlowElementSubtype>,
@@ -7346,6 +9058,82 @@ pub struct FlowDecision {
     pub default_connector_label: Option<String>,
     #[serde(rename = "rules", default)]
     pub rules: Vec<FlowRule>,
+}
+impl<'de> serde::Deserialize<'de> for FlowDecision {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for FlowDecision {
+    const NAME: &'static str = "FlowDecision";
+    const FIELDS: &'static [&'static str] = &[
+        "processMetadataValues",
+        "description",
+        "name",
+        "elementSubtype",
+        "group",
+        "label",
+        "locationX",
+        "locationY",
+        "attributes",
+        "defaultConnector",
+        "defaultConnectorLabel",
+        "rules",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_description = None;
+        let mut slot_name = None;
+        let mut slot_element_subtype = None;
+        let mut slot_group = None;
+        let mut slot_label = None;
+        let mut slot_location_x = None;
+        let mut slot_location_y = None;
+        let mut slot_attributes = Default::default();
+        let mut slot_default_connector = None;
+        let mut slot_default_connector_label = None;
+        let mut slot_rules = Default::default();
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(2) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(3) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_element_subtype,
+                    "elementSubtype",
+                    &mut map,
+                )?,
+                Some(4) => read_single(&mut slot_group, "group", &mut map)?,
+                Some(5) => read_single(&mut slot_label, "label", &mut map)?,
+                Some(6) => read_single(&mut slot_location_x, "locationX", &mut map)?,
+                Some(7) => read_single(&mut slot_location_y, "locationY", &mut map)?,
+                Some(8) => append(&mut slot_attributes, &mut map)?,
+                Some(9) => read_single(&mut slot_default_connector, "defaultConnector", &mut map)?,
+                Some(10) => read_single(
+                    &mut slot_default_connector_label,
+                    "defaultConnectorLabel",
+                    &mut map,
+                )?,
+                Some(11) => append(&mut slot_rules, &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            process_metadata_values: slot_process_metadata_values,
+            description: slot_description.unwrap_or_default(),
+            name: slot_name.unwrap_or_default(),
+            element_subtype: slot_element_subtype.unwrap_or_default(),
+            group: slot_group.unwrap_or_default(),
+            label: slot_label.unwrap_or_default(),
+            location_x: slot_location_x.unwrap_or_default(),
+            location_y: slot_location_y.unwrap_or_default(),
+            attributes: slot_attributes,
+            default_connector: slot_default_connector.unwrap_or_default(),
+            default_connector_label: slot_default_connector_label.unwrap_or_default(),
+            rules: slot_rules,
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl FlowDecision {
@@ -7603,7 +9391,7 @@ pub struct FlowDefinition {
     #[serde(
         rename = "activeVersionNumber",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub active_version_number: Option<i32>,
@@ -7743,7 +9531,7 @@ impl crate::component::MetadataType for FlowDefinition {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct FlowDynamicChoiceSet {
     #[serde(rename = "processMetadataValues", default)]
@@ -7774,12 +9562,7 @@ pub struct FlowDynamicChoiceSet {
     pub filter_logic: Option<String>,
     #[serde(rename = "filters", default)]
     pub filters: Vec<FlowRecordFilter>,
-    #[serde(
-        rename = "limit",
-        default,
-        deserialize_with = "crate::empty_element::none_if_empty",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "limit", default, skip_serializing_if = "Option::is_none")]
     pub limit: Option<i32>,
     #[serde(rename = "object", default)]
     pub object: String,
@@ -7799,12 +9582,7 @@ pub struct FlowDynamicChoiceSet {
     pub picklist_object: Option<String>,
     #[serde(rename = "sortField", default, skip_serializing_if = "Option::is_none")]
     pub sort_field: Option<String>,
-    #[serde(
-        rename = "sortOrder",
-        default,
-        deserialize_with = "crate::empty_element::none_if_empty",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "sortOrder", default, skip_serializing_if = "Option::is_none")]
     pub sort_order: Option<crate::common::SortOrder>,
     #[serde(
         rename = "valueField",
@@ -7812,6 +9590,103 @@ pub struct FlowDynamicChoiceSet {
         skip_serializing_if = "Option::is_none"
     )]
     pub value_field: Option<String>,
+}
+impl<'de> serde::Deserialize<'de> for FlowDynamicChoiceSet {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for FlowDynamicChoiceSet {
+    const NAME: &'static str = "FlowDynamicChoiceSet";
+    const FIELDS: &'static [&'static str] = &[
+        "processMetadataValues",
+        "description",
+        "name",
+        "collectionReference",
+        "dataType",
+        "displayField",
+        "filterLogic",
+        "filters",
+        "limit",
+        "object",
+        "outputAssignments",
+        "picklistField",
+        "picklistObject",
+        "sortField",
+        "sortOrder",
+        "valueField",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, required, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_description = None;
+        let mut slot_name = None;
+        let mut slot_collection_reference = None;
+        let mut slot_data_type = None;
+        let mut slot_display_field = None;
+        let mut slot_filter_logic = None;
+        let mut slot_filters = Default::default();
+        let mut slot_limit = None;
+        let mut slot_object = None;
+        let mut slot_output_assignments = Default::default();
+        let mut slot_picklist_field = None;
+        let mut slot_picklist_object = None;
+        let mut slot_sort_field = None;
+        let mut slot_sort_order = None;
+        let mut slot_value_field = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(2) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(3) => read_single(
+                    &mut slot_collection_reference,
+                    "collectionReference",
+                    &mut map,
+                )?,
+                Some(4) => read_single(&mut slot_data_type, "dataType", &mut map)?,
+                Some(5) => read_single(&mut slot_display_field, "displayField", &mut map)?,
+                Some(6) => read_single(&mut slot_filter_logic, "filterLogic", &mut map)?,
+                Some(7) => append(&mut slot_filters, &mut map)?,
+                Some(8) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_limit,
+                    "limit",
+                    &mut map,
+                )?,
+                Some(9) => read_single(&mut slot_object, "object", &mut map)?,
+                Some(10) => append(&mut slot_output_assignments, &mut map)?,
+                Some(11) => read_single(&mut slot_picklist_field, "picklistField", &mut map)?,
+                Some(12) => read_single(&mut slot_picklist_object, "picklistObject", &mut map)?,
+                Some(13) => read_single(&mut slot_sort_field, "sortField", &mut map)?,
+                Some(14) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_sort_order,
+                    "sortOrder",
+                    &mut map,
+                )?,
+                Some(15) => read_single(&mut slot_value_field, "valueField", &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        let slot_data_type = required(slot_data_type, "dataType", &map)?;
+        Ok(Self {
+            process_metadata_values: slot_process_metadata_values,
+            description: slot_description.unwrap_or_default(),
+            name: slot_name.unwrap_or_default(),
+            collection_reference: slot_collection_reference.unwrap_or_default(),
+            data_type: slot_data_type,
+            display_field: slot_display_field.unwrap_or_default(),
+            filter_logic: slot_filter_logic.unwrap_or_default(),
+            filters: slot_filters,
+            limit: slot_limit.unwrap_or_default(),
+            object: slot_object.unwrap_or_default(),
+            output_assignments: slot_output_assignments,
+            picklist_field: slot_picklist_field.unwrap_or_default(),
+            picklist_object: slot_picklist_object.unwrap_or_default(),
+            sort_field: slot_sort_field.unwrap_or_default(),
+            sort_order: slot_sort_order.unwrap_or_default(),
+            value_field: slot_value_field.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl FlowDynamicChoiceSet {
@@ -8137,7 +10012,7 @@ impl crate::descriptor::Described for FlowDynamicChoiceSet {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &FLOW_DYNAMIC_CHOICE_SET_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct FlowElement {
     #[serde(rename = "processMetadataValues", default)]
@@ -8150,6 +10025,34 @@ pub struct FlowElement {
     pub description: Option<String>,
     #[serde(rename = "name", default, skip_serializing_if = "Option::is_none")]
     pub name: Option<String>,
+}
+impl<'de> serde::Deserialize<'de> for FlowElement {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for FlowElement {
+    const NAME: &'static str = "FlowElement";
+    const FIELDS: &'static [&'static str] = &["processMetadataValues", "description", "name"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_description = None;
+        let mut slot_name = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(2) => read_single(&mut slot_name, "name", &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            process_metadata_values: slot_process_metadata_values,
+            description: slot_description.unwrap_or_default(),
+            name: slot_name.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl FlowElement {
@@ -8233,7 +10136,7 @@ pub(crate) static FLOW_ELEMENT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
 impl crate::descriptor::Described for FlowElement {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_ELEMENT_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct FlowElementReferenceOrValue {
     #[serde(rename = "apexValue", default, skip_serializing_if = "Option::is_none")]
@@ -8241,7 +10144,6 @@ pub struct FlowElementReferenceOrValue {
     #[serde(
         rename = "booleanValue",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub boolean_value: Option<bool>,
@@ -8256,7 +10158,6 @@ pub struct FlowElementReferenceOrValue {
     #[serde(
         rename = "complexValueType",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub complex_value_type: Option<FlowComplexValueType>,
@@ -8277,7 +10178,6 @@ pub struct FlowElementReferenceOrValue {
     #[serde(
         rename = "formulaDataType",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub formula_data_type: Option<crate::common::FlowDataType>,
@@ -8290,21 +10190,18 @@ pub struct FlowElementReferenceOrValue {
     #[serde(
         rename = "inputConfiguratorMode",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub input_configurator_mode: Option<FlowInputConfiguratorMode>,
     #[serde(
         rename = "isReverseValueMapping",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_reverse_value_mapping: Option<bool>,
     #[serde(
         rename = "numberValue",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     #[cfg_attr(
@@ -8355,6 +10252,144 @@ pub struct FlowElementReferenceOrValue {
         skip_serializing_if = "Option::is_none"
     )]
     pub value_map_name: Option<String>,
+}
+impl<'de> serde::Deserialize<'de> for FlowElementReferenceOrValue {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for FlowElementReferenceOrValue {
+    const NAME: &'static str = "FlowElementReferenceOrValue";
+    const FIELDS: &'static [&'static str] = &[
+        "apexValue",
+        "booleanValue",
+        "collectionElements",
+        "complexValue",
+        "complexValueType",
+        "dateTimeValue",
+        "dateValue",
+        "elementReference",
+        "formulaDataType",
+        "formulaExpression",
+        "inputConfiguratorMode",
+        "isReverseValueMapping",
+        "numberValue",
+        "setupReference",
+        "setupReferenceType",
+        "sobjectValue",
+        "stringValue",
+        "timeValue",
+        "transform",
+        "transformValueReference",
+        "valueMapName",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        let mut slot_apex_value = None;
+        let mut slot_boolean_value = None;
+        let mut slot_collection_elements = Default::default();
+        let mut slot_complex_value = None;
+        let mut slot_complex_value_type = None;
+        let mut slot_date_time_value = None;
+        let mut slot_date_value = None;
+        let mut slot_element_reference = None;
+        let mut slot_formula_data_type = None;
+        let mut slot_formula_expression = None;
+        let mut slot_input_configurator_mode = None;
+        let mut slot_is_reverse_value_mapping = None;
+        let mut slot_number_value = None;
+        let mut slot_setup_reference = None;
+        let mut slot_setup_reference_type = None;
+        let mut slot_sobject_value = None;
+        let mut slot_string_value = None;
+        let mut slot_time_value = None;
+        let mut slot_transform = None;
+        let mut slot_transform_value_reference = None;
+        let mut slot_value_map_name = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_apex_value, "apexValue", &mut map)?,
+                Some(1) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_boolean_value,
+                    "booleanValue",
+                    &mut map,
+                )?,
+                Some(2) => append(&mut slot_collection_elements, &mut map)?,
+                Some(3) => read_single(&mut slot_complex_value, "complexValue", &mut map)?,
+                Some(4) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_complex_value_type,
+                    "complexValueType",
+                    &mut map,
+                )?,
+                Some(5) => read_single(&mut slot_date_time_value, "dateTimeValue", &mut map)?,
+                Some(6) => read_single(&mut slot_date_value, "dateValue", &mut map)?,
+                Some(7) => read_single(&mut slot_element_reference, "elementReference", &mut map)?,
+                Some(8) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_formula_data_type,
+                    "formulaDataType",
+                    &mut map,
+                )?,
+                Some(9) => {
+                    read_single(&mut slot_formula_expression, "formulaExpression", &mut map)?
+                }
+                Some(10) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_input_configurator_mode,
+                    "inputConfiguratorMode",
+                    &mut map,
+                )?,
+                Some(11) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_reverse_value_mapping,
+                    "isReverseValueMapping",
+                    &mut map,
+                )?,
+                Some(12) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_number_value,
+                    "numberValue",
+                    &mut map,
+                )?,
+                Some(13) => read_single(&mut slot_setup_reference, "setupReference", &mut map)?,
+                Some(14) => read_single(
+                    &mut slot_setup_reference_type,
+                    "setupReferenceType",
+                    &mut map,
+                )?,
+                Some(15) => read_single(&mut slot_sobject_value, "sobjectValue", &mut map)?,
+                Some(16) => read_single(&mut slot_string_value, "stringValue", &mut map)?,
+                Some(17) => read_single(&mut slot_time_value, "timeValue", &mut map)?,
+                Some(18) => read_single(&mut slot_transform, "transform", &mut map)?,
+                Some(19) => read_single(
+                    &mut slot_transform_value_reference,
+                    "transformValueReference",
+                    &mut map,
+                )?,
+                Some(20) => read_single(&mut slot_value_map_name, "valueMapName", &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            apex_value: slot_apex_value.unwrap_or_default(),
+            boolean_value: slot_boolean_value.unwrap_or_default(),
+            collection_elements: slot_collection_elements,
+            complex_value: slot_complex_value.unwrap_or_default(),
+            complex_value_type: slot_complex_value_type.unwrap_or_default(),
+            date_time_value: slot_date_time_value.unwrap_or_default(),
+            date_value: slot_date_value.unwrap_or_default(),
+            element_reference: slot_element_reference.unwrap_or_default(),
+            formula_data_type: slot_formula_data_type.unwrap_or_default(),
+            formula_expression: slot_formula_expression.unwrap_or_default(),
+            input_configurator_mode: slot_input_configurator_mode.unwrap_or_default(),
+            is_reverse_value_mapping: slot_is_reverse_value_mapping.unwrap_or_default(),
+            number_value: slot_number_value.unwrap_or_default(),
+            setup_reference: slot_setup_reference.unwrap_or_default(),
+            setup_reference_type: slot_setup_reference_type.unwrap_or_default(),
+            sobject_value: slot_sobject_value.unwrap_or_default(),
+            string_value: slot_string_value.unwrap_or_default(),
+            time_value: slot_time_value.unwrap_or_default(),
+            transform: slot_transform.unwrap_or_default(),
+            transform_value_reference: slot_transform_value_reference.unwrap_or_default(),
+            value_map_name: slot_value_map_name.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl FlowElementReferenceOrValue {
@@ -8921,7 +10956,7 @@ pub(crate) static FLOW_ELEMENT_SUBTYPE_DESCRIPTOR: crate::descriptor::TypeDescri
 impl crate::descriptor::Described for FlowElementSubtype {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_ELEMENT_SUBTYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct FlowEnd {
     #[serde(rename = "processMetadataValues", default)]
@@ -8937,7 +10972,6 @@ pub struct FlowEnd {
     #[serde(
         rename = "elementSubtype",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub element_subtype: Option<FlowElementSubtype>,
@@ -8949,6 +10983,62 @@ pub struct FlowEnd {
     pub location_x: i32,
     #[serde(rename = "locationY", default)]
     pub location_y: i32,
+}
+impl<'de> serde::Deserialize<'de> for FlowEnd {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for FlowEnd {
+    const NAME: &'static str = "FlowEnd";
+    const FIELDS: &'static [&'static str] = &[
+        "processMetadataValues",
+        "description",
+        "name",
+        "elementSubtype",
+        "group",
+        "label",
+        "locationX",
+        "locationY",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_description = None;
+        let mut slot_name = None;
+        let mut slot_element_subtype = None;
+        let mut slot_group = None;
+        let mut slot_label = None;
+        let mut slot_location_x = None;
+        let mut slot_location_y = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(2) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(3) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_element_subtype,
+                    "elementSubtype",
+                    &mut map,
+                )?,
+                Some(4) => read_single(&mut slot_group, "group", &mut map)?,
+                Some(5) => read_single(&mut slot_label, "label", &mut map)?,
+                Some(6) => read_single(&mut slot_location_x, "locationX", &mut map)?,
+                Some(7) => read_single(&mut slot_location_y, "locationY", &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            process_metadata_values: slot_process_metadata_values,
+            description: slot_description.unwrap_or_default(),
+            name: slot_name.unwrap_or_default(),
+            element_subtype: slot_element_subtype.unwrap_or_default(),
+            group: slot_group.unwrap_or_default(),
+            label: slot_label.unwrap_or_default(),
+            location_x: slot_location_x.unwrap_or_default(),
+            location_y: slot_location_y.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl FlowEnd {
@@ -9248,7 +11338,7 @@ pub(crate) static FLOW_ENVIRONMENT_DESCRIPTOR: crate::descriptor::TypeDescriptor
 impl crate::descriptor::Described for FlowEnvironment {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_ENVIRONMENT_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct FlowExitEventInputParameter {
     #[serde(rename = "processMetadataValues", default)]
@@ -9257,6 +11347,34 @@ pub struct FlowExitEventInputParameter {
     pub name: Option<String>,
     #[serde(rename = "value", default, skip_serializing_if = "Option::is_none")]
     pub value: Option<FlowElementReferenceOrValue>,
+}
+impl<'de> serde::Deserialize<'de> for FlowExitEventInputParameter {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for FlowExitEventInputParameter {
+    const NAME: &'static str = "FlowExitEventInputParameter";
+    const FIELDS: &'static [&'static str] = &["processMetadataValues", "name", "value"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_name = None;
+        let mut slot_value = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(2) => read_single(&mut slot_value, "value", &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            process_metadata_values: slot_process_metadata_values,
+            name: slot_name.unwrap_or_default(),
+            value: slot_value.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl FlowExitEventInputParameter {
@@ -9341,7 +11459,7 @@ impl crate::descriptor::Described for FlowExitEventInputParameter {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &FLOW_EXIT_EVENT_INPUT_PARAMETER_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct FlowExitEventOutputParameter {
     #[serde(rename = "processMetadataValues", default)]
@@ -9350,6 +11468,36 @@ pub struct FlowExitEventOutputParameter {
     pub assign_to_reference: String,
     #[serde(rename = "name", default)]
     pub name: String,
+}
+impl<'de> serde::Deserialize<'de> for FlowExitEventOutputParameter {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for FlowExitEventOutputParameter {
+    const NAME: &'static str = "FlowExitEventOutputParameter";
+    const FIELDS: &'static [&'static str] = &["processMetadataValues", "assignToReference", "name"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_assign_to_reference = None;
+        let mut slot_name = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => {
+                    read_single(&mut slot_assign_to_reference, "assignToReference", &mut map)?
+                }
+                Some(2) => read_single(&mut slot_name, "name", &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            process_metadata_values: slot_process_metadata_values,
+            assign_to_reference: slot_assign_to_reference.unwrap_or_default(),
+            name: slot_name.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl FlowExitEventOutputParameter {
@@ -9438,7 +11586,7 @@ impl crate::descriptor::Described for FlowExitEventOutputParameter {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &FLOW_EXIT_EVENT_OUTPUT_PARAMETER_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct FlowExitRule {
     #[serde(rename = "processMetadataValues", default)]
@@ -9460,7 +11608,6 @@ pub struct FlowExitRule {
     #[serde(
         rename = "automationEventType",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub automation_event_type: Option<crate::common::InvocableActionType>,
@@ -9480,6 +11627,78 @@ pub struct FlowExitRule {
     pub output_parameters: Vec<FlowExitEventOutputParameter>,
     #[serde(rename = "ruleOrder", default)]
     pub rule_order: i32,
+}
+impl<'de> serde::Deserialize<'de> for FlowExitRule {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for FlowExitRule {
+    const NAME: &'static str = "FlowExitRule";
+    const FIELDS: &'static [&'static str] = &[
+        "processMetadataValues",
+        "description",
+        "name",
+        "automationEventName",
+        "automationEventType",
+        "conditions",
+        "inputParameters",
+        "label",
+        "logicalOperator",
+        "outputParameters",
+        "ruleOrder",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_description = None;
+        let mut slot_name = None;
+        let mut slot_automation_event_name = None;
+        let mut slot_automation_event_type = None;
+        let mut slot_conditions = Default::default();
+        let mut slot_input_parameters = Default::default();
+        let mut slot_label = None;
+        let mut slot_logical_operator = None;
+        let mut slot_output_parameters = Default::default();
+        let mut slot_rule_order = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(2) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(3) => read_single(
+                    &mut slot_automation_event_name,
+                    "automationEventName",
+                    &mut map,
+                )?,
+                Some(4) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_automation_event_type,
+                    "automationEventType",
+                    &mut map,
+                )?,
+                Some(5) => append(&mut slot_conditions, &mut map)?,
+                Some(6) => append(&mut slot_input_parameters, &mut map)?,
+                Some(7) => read_single(&mut slot_label, "label", &mut map)?,
+                Some(8) => read_single(&mut slot_logical_operator, "logicalOperator", &mut map)?,
+                Some(9) => append(&mut slot_output_parameters, &mut map)?,
+                Some(10) => read_single(&mut slot_rule_order, "ruleOrder", &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            process_metadata_values: slot_process_metadata_values,
+            description: slot_description.unwrap_or_default(),
+            name: slot_name.unwrap_or_default(),
+            automation_event_name: slot_automation_event_name.unwrap_or_default(),
+            automation_event_type: slot_automation_event_type.unwrap_or_default(),
+            conditions: slot_conditions,
+            input_parameters: slot_input_parameters,
+            label: slot_label.unwrap_or_default(),
+            logical_operator: slot_logical_operator.unwrap_or_default(),
+            output_parameters: slot_output_parameters,
+            rule_order: slot_rule_order.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl FlowExitRule {
@@ -9716,13 +11935,38 @@ pub(crate) static FLOW_EXIT_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
 impl crate::descriptor::Described for FlowExitRule {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_EXIT_RULE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct FlowExpEngmtSignal {
     #[serde(rename = "processMetadataValues", default)]
     pub process_metadata_values: Vec<FlowMetadataValue>,
     #[serde(rename = "engagementSignal", default)]
     pub engagement_signal: String,
+}
+impl<'de> serde::Deserialize<'de> for FlowExpEngmtSignal {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for FlowExpEngmtSignal {
+    const NAME: &'static str = "FlowExpEngmtSignal";
+    const FIELDS: &'static [&'static str] = &["processMetadataValues", "engagementSignal"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_engagement_signal = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => read_single(&mut slot_engagement_signal, "engagementSignal", &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            process_metadata_values: slot_process_metadata_values,
+            engagement_signal: slot_engagement_signal.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl FlowExpEngmtSignal {
@@ -9793,7 +12037,7 @@ impl crate::descriptor::Described for FlowExpEngmtSignal {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &FLOW_EXP_ENGMT_SIGNAL_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct FlowExperiment {
     #[serde(rename = "processMetadataValues", default)]
@@ -9809,7 +12053,6 @@ pub struct FlowExperiment {
     #[serde(
         rename = "elementSubtype",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub element_subtype: Option<FlowElementSubtype>,
@@ -9821,17 +12064,11 @@ pub struct FlowExperiment {
     pub location_x: i32,
     #[serde(rename = "locationY", default)]
     pub location_y: i32,
-    #[serde(
-        rename = "duration",
-        default,
-        deserialize_with = "crate::empty_element::none_if_empty",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "duration", default, skip_serializing_if = "Option::is_none")]
     pub duration: Option<i32>,
     #[serde(
         rename = "durationUnit",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub duration_unit: Option<FlowScheduledPathOffsetUnit>,
@@ -9840,7 +12077,6 @@ pub struct FlowExperiment {
     #[serde(
         rename = "fallbackMode",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub fallback_mode: Option<FlowExperimentFallbackMode>,
@@ -9861,12 +12097,123 @@ pub struct FlowExperiment {
     #[serde(
         rename = "testGroupPercentage",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub test_group_percentage: Option<i32>,
     #[serde(rename = "type", default)]
     pub r#type: String,
+}
+impl<'de> serde::Deserialize<'de> for FlowExperiment {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for FlowExperiment {
+    const NAME: &'static str = "FlowExperiment";
+    const FIELDS: &'static [&'static str] = &[
+        "processMetadataValues",
+        "description",
+        "name",
+        "elementSubtype",
+        "group",
+        "label",
+        "locationX",
+        "locationY",
+        "duration",
+        "durationUnit",
+        "engagementSignals",
+        "fallbackMode",
+        "paths",
+        "personalizationEndDate",
+        "primaryMetric",
+        "testGroupPercentage",
+        "type",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_description = None;
+        let mut slot_name = None;
+        let mut slot_element_subtype = None;
+        let mut slot_group = None;
+        let mut slot_label = None;
+        let mut slot_location_x = None;
+        let mut slot_location_y = None;
+        let mut slot_duration = None;
+        let mut slot_duration_unit = None;
+        let mut slot_engagement_signals = Default::default();
+        let mut slot_fallback_mode = None;
+        let mut slot_paths = Default::default();
+        let mut slot_personalization_end_date = None;
+        let mut slot_primary_metric = None;
+        let mut slot_test_group_percentage = None;
+        let mut slot_type = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(2) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(3) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_element_subtype,
+                    "elementSubtype",
+                    &mut map,
+                )?,
+                Some(4) => read_single(&mut slot_group, "group", &mut map)?,
+                Some(5) => read_single(&mut slot_label, "label", &mut map)?,
+                Some(6) => read_single(&mut slot_location_x, "locationX", &mut map)?,
+                Some(7) => read_single(&mut slot_location_y, "locationY", &mut map)?,
+                Some(8) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_duration,
+                    "duration",
+                    &mut map,
+                )?,
+                Some(9) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_duration_unit,
+                    "durationUnit",
+                    &mut map,
+                )?,
+                Some(10) => append(&mut slot_engagement_signals, &mut map)?,
+                Some(11) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_fallback_mode,
+                    "fallbackMode",
+                    &mut map,
+                )?,
+                Some(12) => append(&mut slot_paths, &mut map)?,
+                Some(13) => read_single(
+                    &mut slot_personalization_end_date,
+                    "personalizationEndDate",
+                    &mut map,
+                )?,
+                Some(14) => read_single(&mut slot_primary_metric, "primaryMetric", &mut map)?,
+                Some(15) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_test_group_percentage,
+                    "testGroupPercentage",
+                    &mut map,
+                )?,
+                Some(16) => read_single(&mut slot_type, "type", &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            process_metadata_values: slot_process_metadata_values,
+            description: slot_description.unwrap_or_default(),
+            name: slot_name.unwrap_or_default(),
+            element_subtype: slot_element_subtype.unwrap_or_default(),
+            group: slot_group.unwrap_or_default(),
+            label: slot_label.unwrap_or_default(),
+            location_x: slot_location_x.unwrap_or_default(),
+            location_y: slot_location_y.unwrap_or_default(),
+            duration: slot_duration.unwrap_or_default(),
+            duration_unit: slot_duration_unit.unwrap_or_default(),
+            engagement_signals: slot_engagement_signals,
+            fallback_mode: slot_fallback_mode.unwrap_or_default(),
+            paths: slot_paths,
+            personalization_end_date: slot_personalization_end_date.unwrap_or_default(),
+            primary_metric: slot_primary_metric.unwrap_or_default(),
+            test_group_percentage: slot_test_group_percentage.unwrap_or_default(),
+            r#type: slot_type.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl FlowExperiment {
@@ -10265,7 +12612,7 @@ impl crate::descriptor::Described for FlowExperimentFallbackMode {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &FLOW_EXPERIMENT_FALLBACK_MODE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct FlowExperimentPath {
     #[serde(rename = "processMetadataValues", default)]
@@ -10284,6 +12631,50 @@ pub struct FlowExperimentPath {
     pub label: String,
     #[serde(rename = "percentage", default)]
     pub percentage: i32,
+}
+impl<'de> serde::Deserialize<'de> for FlowExperimentPath {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for FlowExperimentPath {
+    const NAME: &'static str = "FlowExperimentPath";
+    const FIELDS: &'static [&'static str] = &[
+        "processMetadataValues",
+        "description",
+        "name",
+        "connector",
+        "label",
+        "percentage",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_description = None;
+        let mut slot_name = None;
+        let mut slot_connector = None;
+        let mut slot_label = None;
+        let mut slot_percentage = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(2) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(3) => read_single(&mut slot_connector, "connector", &mut map)?,
+                Some(4) => read_single(&mut slot_label, "label", &mut map)?,
+                Some(5) => read_single(&mut slot_percentage, "percentage", &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            process_metadata_values: slot_process_metadata_values,
+            description: slot_description.unwrap_or_default(),
+            name: slot_name.unwrap_or_default(),
+            connector: slot_connector.unwrap_or_default(),
+            label: slot_label.unwrap_or_default(),
+            percentage: slot_percentage.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl FlowExperimentPath {
@@ -10421,7 +12812,7 @@ pub(crate) static FLOW_EXPERIMENT_PATH_DESCRIPTOR: crate::descriptor::TypeDescri
 impl crate::descriptor::Described for FlowExperimentPath {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_EXPERIMENT_PATH_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct FlowFormula {
     #[serde(rename = "processMetadataValues", default)]
@@ -10434,22 +12825,64 @@ pub struct FlowFormula {
     pub description: Option<String>,
     #[serde(rename = "name", default, skip_serializing_if = "Option::is_none")]
     pub name: Option<String>,
-    #[serde(
-        rename = "dataType",
-        default,
-        deserialize_with = "crate::empty_element::none_if_empty",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "dataType", default, skip_serializing_if = "Option::is_none")]
     pub data_type: Option<crate::common::FlowDataType>,
     #[serde(rename = "expression", default)]
     pub expression: String,
-    #[serde(
-        rename = "scale",
-        default,
-        deserialize_with = "crate::empty_element::none_if_empty",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "scale", default, skip_serializing_if = "Option::is_none")]
     pub scale: Option<i32>,
+}
+impl<'de> serde::Deserialize<'de> for FlowFormula {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for FlowFormula {
+    const NAME: &'static str = "FlowFormula";
+    const FIELDS: &'static [&'static str] = &[
+        "processMetadataValues",
+        "description",
+        "name",
+        "dataType",
+        "expression",
+        "scale",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_description = None;
+        let mut slot_name = None;
+        let mut slot_data_type = None;
+        let mut slot_expression = None;
+        let mut slot_scale = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(2) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(3) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_data_type,
+                    "dataType",
+                    &mut map,
+                )?,
+                Some(4) => read_single(&mut slot_expression, "expression", &mut map)?,
+                Some(5) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_scale,
+                    "scale",
+                    &mut map,
+                )?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            process_metadata_values: slot_process_metadata_values,
+            description: slot_description.unwrap_or_default(),
+            name: slot_name.unwrap_or_default(),
+            data_type: slot_data_type.unwrap_or_default(),
+            expression: slot_expression.unwrap_or_default(),
+            scale: slot_scale.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl FlowFormula {
@@ -10632,24 +13065,18 @@ pub(crate) static FLOW_ICON_DESCRIPTOR: crate::descriptor::TypeDescriptor =
 impl crate::descriptor::Described for FlowIcon {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_ICON_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct FlowInlineTransform {
     #[serde(rename = "processMetadataValues", default)]
     pub process_metadata_values: Vec<FlowMetadataValue>,
     #[serde(rename = "apexClass", default, skip_serializing_if = "Option::is_none")]
     pub apex_class: Option<String>,
-    #[serde(
-        rename = "dataType",
-        default,
-        deserialize_with = "crate::empty_element::none_if_empty",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "dataType", default, skip_serializing_if = "Option::is_none")]
     pub data_type: Option<crate::common::FlowDataType>,
     #[serde(
         rename = "isCollection",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_collection: Option<bool>,
@@ -10663,6 +13090,62 @@ pub struct FlowInlineTransform {
     pub schema_uri: Option<String>,
     #[serde(rename = "transformValues", default)]
     pub transform_values: Vec<FlowTransformValue>,
+}
+impl<'de> serde::Deserialize<'de> for FlowInlineTransform {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for FlowInlineTransform {
+    const NAME: &'static str = "FlowInlineTransform";
+    const FIELDS: &'static [&'static str] = &[
+        "processMetadataValues",
+        "apexClass",
+        "dataType",
+        "isCollection",
+        "objectType",
+        "schemaUri",
+        "transformValues",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_apex_class = None;
+        let mut slot_data_type = None;
+        let mut slot_is_collection = None;
+        let mut slot_object_type = None;
+        let mut slot_schema_uri = None;
+        let mut slot_transform_values = Default::default();
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => read_single(&mut slot_apex_class, "apexClass", &mut map)?,
+                Some(2) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_data_type,
+                    "dataType",
+                    &mut map,
+                )?,
+                Some(3) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_collection,
+                    "isCollection",
+                    &mut map,
+                )?,
+                Some(4) => read_single(&mut slot_object_type, "objectType", &mut map)?,
+                Some(5) => read_single(&mut slot_schema_uri, "schemaUri", &mut map)?,
+                Some(6) => append(&mut slot_transform_values, &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            process_metadata_values: slot_process_metadata_values,
+            apex_class: slot_apex_class.unwrap_or_default(),
+            data_type: slot_data_type.unwrap_or_default(),
+            is_collection: slot_is_collection.unwrap_or_default(),
+            object_type: slot_object_type.unwrap_or_default(),
+            schema_uri: slot_schema_uri.unwrap_or_default(),
+            transform_values: slot_transform_values,
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl FlowInlineTransform {
@@ -10891,7 +13374,7 @@ impl crate::descriptor::Described for FlowInputConfiguratorMode {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &FLOW_INPUT_CONFIGURATOR_MODE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct FlowInputFieldAssignment {
     #[serde(rename = "processMetadataValues", default)]
@@ -10900,6 +13383,34 @@ pub struct FlowInputFieldAssignment {
     pub field: Option<String>,
     #[serde(rename = "value", default, skip_serializing_if = "Option::is_none")]
     pub value: Option<FlowElementReferenceOrValue>,
+}
+impl<'de> serde::Deserialize<'de> for FlowInputFieldAssignment {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for FlowInputFieldAssignment {
+    const NAME: &'static str = "FlowInputFieldAssignment";
+    const FIELDS: &'static [&'static str] = &["processMetadataValues", "field", "value"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_field = None;
+        let mut slot_value = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => read_single(&mut slot_field, "field", &mut map)?,
+                Some(2) => read_single(&mut slot_value, "value", &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            process_metadata_values: slot_process_metadata_values,
+            field: slot_field.unwrap_or_default(),
+            value: slot_value.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl FlowInputFieldAssignment {
@@ -11056,7 +13567,7 @@ impl crate::descriptor::Described for FlowInputValidationRule {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &FLOW_INPUT_VALIDATION_RULE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct FlowLoop {
     #[serde(rename = "processMetadataValues", default)]
@@ -11072,7 +13583,6 @@ pub struct FlowLoop {
     #[serde(
         rename = "elementSubtype",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub element_subtype: Option<FlowElementSubtype>,
@@ -11099,7 +13609,6 @@ pub struct FlowLoop {
     #[serde(
         rename = "iterationOrder",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub iteration_order: Option<IterationOrder>,
@@ -11115,6 +13624,102 @@ pub struct FlowLoop {
         skip_serializing_if = "Option::is_none"
     )]
     pub no_more_values_connector: Option<FlowConnector>,
+}
+impl<'de> serde::Deserialize<'de> for FlowLoop {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for FlowLoop {
+    const NAME: &'static str = "FlowLoop";
+    const FIELDS: &'static [&'static str] = &[
+        "processMetadataValues",
+        "description",
+        "name",
+        "elementSubtype",
+        "group",
+        "label",
+        "locationX",
+        "locationY",
+        "assignNextValueToReference",
+        "collectionReference",
+        "iterationOrder",
+        "nextValueConnector",
+        "noMoreValuesConnector",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_description = None;
+        let mut slot_name = None;
+        let mut slot_element_subtype = None;
+        let mut slot_group = None;
+        let mut slot_label = None;
+        let mut slot_location_x = None;
+        let mut slot_location_y = None;
+        let mut slot_assign_next_value_to_reference = None;
+        let mut slot_collection_reference = None;
+        let mut slot_iteration_order = None;
+        let mut slot_next_value_connector = None;
+        let mut slot_no_more_values_connector = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(2) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(3) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_element_subtype,
+                    "elementSubtype",
+                    &mut map,
+                )?,
+                Some(4) => read_single(&mut slot_group, "group", &mut map)?,
+                Some(5) => read_single(&mut slot_label, "label", &mut map)?,
+                Some(6) => read_single(&mut slot_location_x, "locationX", &mut map)?,
+                Some(7) => read_single(&mut slot_location_y, "locationY", &mut map)?,
+                Some(8) => read_single(
+                    &mut slot_assign_next_value_to_reference,
+                    "assignNextValueToReference",
+                    &mut map,
+                )?,
+                Some(9) => read_single(
+                    &mut slot_collection_reference,
+                    "collectionReference",
+                    &mut map,
+                )?,
+                Some(10) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_iteration_order,
+                    "iterationOrder",
+                    &mut map,
+                )?,
+                Some(11) => read_single(
+                    &mut slot_next_value_connector,
+                    "nextValueConnector",
+                    &mut map,
+                )?,
+                Some(12) => read_single(
+                    &mut slot_no_more_values_connector,
+                    "noMoreValuesConnector",
+                    &mut map,
+                )?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            process_metadata_values: slot_process_metadata_values,
+            description: slot_description.unwrap_or_default(),
+            name: slot_name.unwrap_or_default(),
+            element_subtype: slot_element_subtype.unwrap_or_default(),
+            group: slot_group.unwrap_or_default(),
+            label: slot_label.unwrap_or_default(),
+            location_x: slot_location_x.unwrap_or_default(),
+            location_y: slot_location_y.unwrap_or_default(),
+            assign_next_value_to_reference: slot_assign_next_value_to_reference.unwrap_or_default(),
+            collection_reference: slot_collection_reference.unwrap_or_default(),
+            iteration_order: slot_iteration_order.unwrap_or_default(),
+            next_value_connector: slot_next_value_connector.unwrap_or_default(),
+            no_more_values_connector: slot_no_more_values_connector.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl FlowLoop {
@@ -11453,7 +14058,7 @@ pub(crate) static FLOW_METADATA_VALUE_DESCRIPTOR: crate::descriptor::TypeDescrip
 impl crate::descriptor::Described for FlowMetadataValue {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_METADATA_VALUE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct FlowNode {
     #[serde(rename = "processMetadataValues", default)]
@@ -11469,7 +14074,6 @@ pub struct FlowNode {
     #[serde(
         rename = "elementSubtype",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub element_subtype: Option<FlowElementSubtype>,
@@ -11481,6 +14085,62 @@ pub struct FlowNode {
     pub location_x: i32,
     #[serde(rename = "locationY", default)]
     pub location_y: i32,
+}
+impl<'de> serde::Deserialize<'de> for FlowNode {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for FlowNode {
+    const NAME: &'static str = "FlowNode";
+    const FIELDS: &'static [&'static str] = &[
+        "processMetadataValues",
+        "description",
+        "name",
+        "elementSubtype",
+        "group",
+        "label",
+        "locationX",
+        "locationY",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_description = None;
+        let mut slot_name = None;
+        let mut slot_element_subtype = None;
+        let mut slot_group = None;
+        let mut slot_label = None;
+        let mut slot_location_x = None;
+        let mut slot_location_y = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(2) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(3) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_element_subtype,
+                    "elementSubtype",
+                    &mut map,
+                )?,
+                Some(4) => read_single(&mut slot_group, "group", &mut map)?,
+                Some(5) => read_single(&mut slot_label, "label", &mut map)?,
+                Some(6) => read_single(&mut slot_location_x, "locationX", &mut map)?,
+                Some(7) => read_single(&mut slot_location_y, "locationY", &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            process_metadata_values: slot_process_metadata_values,
+            description: slot_description.unwrap_or_default(),
+            name: slot_name.unwrap_or_default(),
+            element_subtype: slot_element_subtype.unwrap_or_default(),
+            group: slot_group.unwrap_or_default(),
+            label: slot_label.unwrap_or_default(),
+            location_x: slot_location_x.unwrap_or_default(),
+            location_y: slot_location_y.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl FlowNode {
@@ -11652,7 +14312,7 @@ pub(crate) static FLOW_NODE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
 impl crate::descriptor::Described for FlowNode {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_NODE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct FlowNodeGroup {
     #[serde(rename = "processMetadataValues", default)]
@@ -11668,7 +14328,6 @@ pub struct FlowNodeGroup {
     #[serde(
         rename = "elementSubtype",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub element_subtype: Option<FlowElementSubtype>,
@@ -11700,6 +14359,83 @@ pub struct FlowNodeGroup {
         skip_serializing_if = "Option::is_none"
     )]
     pub source_reference: Option<String>,
+}
+impl<'de> serde::Deserialize<'de> for FlowNodeGroup {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for FlowNodeGroup {
+    const NAME: &'static str = "FlowNodeGroup";
+    const FIELDS: &'static [&'static str] = &[
+        "processMetadataValues",
+        "description",
+        "name",
+        "elementSubtype",
+        "group",
+        "label",
+        "locationX",
+        "locationY",
+        "faultConnector",
+        "groupType",
+        "sourceBranchApiName",
+        "sourceReference",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, required, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_description = None;
+        let mut slot_name = None;
+        let mut slot_element_subtype = None;
+        let mut slot_group = None;
+        let mut slot_label = None;
+        let mut slot_location_x = None;
+        let mut slot_location_y = None;
+        let mut slot_fault_connector = None;
+        let mut slot_group_type = None;
+        let mut slot_source_branch_api_name = None;
+        let mut slot_source_reference = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(2) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(3) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_element_subtype,
+                    "elementSubtype",
+                    &mut map,
+                )?,
+                Some(4) => read_single(&mut slot_group, "group", &mut map)?,
+                Some(5) => read_single(&mut slot_label, "label", &mut map)?,
+                Some(6) => read_single(&mut slot_location_x, "locationX", &mut map)?,
+                Some(7) => read_single(&mut slot_location_y, "locationY", &mut map)?,
+                Some(8) => read_single(&mut slot_fault_connector, "faultConnector", &mut map)?,
+                Some(9) => read_single(&mut slot_group_type, "groupType", &mut map)?,
+                Some(10) => read_single(
+                    &mut slot_source_branch_api_name,
+                    "sourceBranchApiName",
+                    &mut map,
+                )?,
+                Some(11) => read_single(&mut slot_source_reference, "sourceReference", &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        let slot_group_type = required(slot_group_type, "groupType", &map)?;
+        Ok(Self {
+            process_metadata_values: slot_process_metadata_values,
+            description: slot_description.unwrap_or_default(),
+            name: slot_name.unwrap_or_default(),
+            element_subtype: slot_element_subtype.unwrap_or_default(),
+            group: slot_group.unwrap_or_default(),
+            label: slot_label.unwrap_or_default(),
+            location_x: slot_location_x.unwrap_or_default(),
+            location_y: slot_location_y.unwrap_or_default(),
+            fault_connector: slot_fault_connector.unwrap_or_default(),
+            group_type: slot_group_type,
+            source_branch_api_name: slot_source_branch_api_name.unwrap_or_default(),
+            source_reference: slot_source_reference.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl FlowNodeGroup {
@@ -12004,7 +14740,7 @@ pub(crate) static FLOW_NODE_GROUP_TYPE_DESCRIPTOR: crate::descriptor::TypeDescri
 impl crate::descriptor::Described for FlowNodeGroupType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_NODE_GROUP_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct FlowObjectTrigger {
     #[serde(rename = "processMetadataValues", default)]
@@ -12021,6 +14757,46 @@ pub struct FlowObjectTrigger {
     pub label: Option<String>,
     #[serde(rename = "object", default, skip_serializing_if = "Option::is_none")]
     pub object: Option<String>,
+}
+impl<'de> serde::Deserialize<'de> for FlowObjectTrigger {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for FlowObjectTrigger {
+    const NAME: &'static str = "FlowObjectTrigger";
+    const FIELDS: &'static [&'static str] = &[
+        "processMetadataValues",
+        "conditions",
+        "filterLogic",
+        "label",
+        "object",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_conditions = Default::default();
+        let mut slot_filter_logic = None;
+        let mut slot_label = None;
+        let mut slot_object = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => append(&mut slot_conditions, &mut map)?,
+                Some(2) => read_single(&mut slot_filter_logic, "filterLogic", &mut map)?,
+                Some(3) => read_single(&mut slot_label, "label", &mut map)?,
+                Some(4) => read_single(&mut slot_object, "object", &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            process_metadata_values: slot_process_metadata_values,
+            conditions: slot_conditions,
+            filter_logic: slot_filter_logic.unwrap_or_default(),
+            label: slot_label.unwrap_or_default(),
+            object: slot_object.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl FlowObjectTrigger {
@@ -12138,7 +14914,7 @@ pub(crate) static FLOW_OBJECT_TRIGGER_DESCRIPTOR: crate::descriptor::TypeDescrip
 impl crate::descriptor::Described for FlowObjectTrigger {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_OBJECT_TRIGGER_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct FlowOrchestratedStage {
     #[serde(rename = "processMetadataValues", default)]
@@ -12154,7 +14930,6 @@ pub struct FlowOrchestratedStage {
     #[serde(
         rename = "elementSubtype",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub element_subtype: Option<FlowElementSubtype>,
@@ -12181,7 +14956,6 @@ pub struct FlowOrchestratedStage {
     #[serde(
         rename = "exitActionType",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub exit_action_type: Option<crate::common::InvocableActionType>,
@@ -12201,6 +14975,106 @@ pub struct FlowOrchestratedStage {
     pub fault_connector: Option<FlowConnector>,
     #[serde(rename = "stageSteps", default)]
     pub stage_steps: Vec<FlowStageStep>,
+}
+impl<'de> serde::Deserialize<'de> for FlowOrchestratedStage {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for FlowOrchestratedStage {
+    const NAME: &'static str = "FlowOrchestratedStage";
+    const FIELDS: &'static [&'static str] = &[
+        "processMetadataValues",
+        "description",
+        "name",
+        "elementSubtype",
+        "group",
+        "label",
+        "locationX",
+        "locationY",
+        "connector",
+        "exitActionInputParameters",
+        "exitActionName",
+        "exitActionOutputParameters",
+        "exitActionType",
+        "exitConditionLogic",
+        "exitConditions",
+        "faultConnector",
+        "stageSteps",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_description = None;
+        let mut slot_name = None;
+        let mut slot_element_subtype = None;
+        let mut slot_group = None;
+        let mut slot_label = None;
+        let mut slot_location_x = None;
+        let mut slot_location_y = None;
+        let mut slot_connector = None;
+        let mut slot_exit_action_input_parameters = Default::default();
+        let mut slot_exit_action_name = None;
+        let mut slot_exit_action_output_parameters = Default::default();
+        let mut slot_exit_action_type = None;
+        let mut slot_exit_condition_logic = None;
+        let mut slot_exit_conditions = Default::default();
+        let mut slot_fault_connector = None;
+        let mut slot_stage_steps = Default::default();
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(2) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(3) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_element_subtype,
+                    "elementSubtype",
+                    &mut map,
+                )?,
+                Some(4) => read_single(&mut slot_group, "group", &mut map)?,
+                Some(5) => read_single(&mut slot_label, "label", &mut map)?,
+                Some(6) => read_single(&mut slot_location_x, "locationX", &mut map)?,
+                Some(7) => read_single(&mut slot_location_y, "locationY", &mut map)?,
+                Some(8) => read_single(&mut slot_connector, "connector", &mut map)?,
+                Some(9) => append(&mut slot_exit_action_input_parameters, &mut map)?,
+                Some(10) => read_single(&mut slot_exit_action_name, "exitActionName", &mut map)?,
+                Some(11) => append(&mut slot_exit_action_output_parameters, &mut map)?,
+                Some(12) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_exit_action_type,
+                    "exitActionType",
+                    &mut map,
+                )?,
+                Some(13) => read_single(
+                    &mut slot_exit_condition_logic,
+                    "exitConditionLogic",
+                    &mut map,
+                )?,
+                Some(14) => append(&mut slot_exit_conditions, &mut map)?,
+                Some(15) => read_single(&mut slot_fault_connector, "faultConnector", &mut map)?,
+                Some(16) => append(&mut slot_stage_steps, &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            process_metadata_values: slot_process_metadata_values,
+            description: slot_description.unwrap_or_default(),
+            name: slot_name.unwrap_or_default(),
+            element_subtype: slot_element_subtype.unwrap_or_default(),
+            group: slot_group.unwrap_or_default(),
+            label: slot_label.unwrap_or_default(),
+            location_x: slot_location_x.unwrap_or_default(),
+            location_y: slot_location_y.unwrap_or_default(),
+            connector: slot_connector.unwrap_or_default(),
+            exit_action_input_parameters: slot_exit_action_input_parameters,
+            exit_action_name: slot_exit_action_name.unwrap_or_default(),
+            exit_action_output_parameters: slot_exit_action_output_parameters,
+            exit_action_type: slot_exit_action_type.unwrap_or_default(),
+            exit_condition_logic: slot_exit_condition_logic.unwrap_or_default(),
+            exit_conditions: slot_exit_conditions,
+            fault_connector: slot_fault_connector.unwrap_or_default(),
+            stage_steps: slot_stage_steps,
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl FlowOrchestratedStage {
@@ -12552,7 +15426,7 @@ impl crate::descriptor::Described for FlowOrchestratedStage {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &FLOW_ORCHESTRATED_STAGE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct FlowOutputFieldAssignment {
     #[serde(rename = "processMetadataValues", default)]
@@ -12561,6 +15435,37 @@ pub struct FlowOutputFieldAssignment {
     pub assign_to_reference: String,
     #[serde(rename = "field", default)]
     pub field: String,
+}
+impl<'de> serde::Deserialize<'de> for FlowOutputFieldAssignment {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for FlowOutputFieldAssignment {
+    const NAME: &'static str = "FlowOutputFieldAssignment";
+    const FIELDS: &'static [&'static str] =
+        &["processMetadataValues", "assignToReference", "field"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_assign_to_reference = None;
+        let mut slot_field = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => {
+                    read_single(&mut slot_assign_to_reference, "assignToReference", &mut map)?
+                }
+                Some(2) => read_single(&mut slot_field, "field", &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            process_metadata_values: slot_process_metadata_values,
+            assign_to_reference: slot_assign_to_reference.unwrap_or_default(),
+            field: slot_field.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl FlowOutputFieldAssignment {
@@ -12649,7 +15554,7 @@ impl crate::descriptor::Described for FlowOutputFieldAssignment {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &FLOW_OUTPUT_FIELD_ASSIGNMENT_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct FlowRecordCreate {
     #[serde(rename = "processMetadataValues", default)]
@@ -12665,7 +15570,6 @@ pub struct FlowRecordCreate {
     #[serde(
         rename = "elementSubtype",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub element_subtype: Option<FlowElementSubtype>,
@@ -12688,14 +15592,12 @@ pub struct FlowRecordCreate {
     #[serde(
         rename = "doesUpsert",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub does_upsert: Option<bool>,
     #[serde(
         rename = "doesUpsertAllOrNone",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub does_upsert_all_or_none: Option<bool>,
@@ -12721,12 +15623,7 @@ pub struct FlowRecordCreate {
         skip_serializing_if = "Option::is_none"
     )]
     pub input_reference: Option<String>,
-    #[serde(
-        rename = "object",
-        default,
-        deserialize_with = "crate::empty_element::none_if_empty",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "object", default, skip_serializing_if = "Option::is_none")]
     pub object: Option<crate::text::ObjectName>,
     #[serde(
         rename = "operationMultMatchingRecords",
@@ -12749,7 +15646,6 @@ pub struct FlowRecordCreate {
     #[serde(
         rename = "storeOutputAutomatically",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub store_output_automatically: Option<bool>,
@@ -12765,6 +15661,168 @@ pub struct FlowRecordCreate {
         skip_serializing_if = "Option::is_none"
     )]
     pub upsert_standard_id_field: Option<String>,
+}
+impl<'de> serde::Deserialize<'de> for FlowRecordCreate {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for FlowRecordCreate {
+    const NAME: &'static str = "FlowRecordCreate";
+    const FIELDS: &'static [&'static str] = &[
+        "processMetadataValues",
+        "description",
+        "name",
+        "elementSubtype",
+        "group",
+        "label",
+        "locationX",
+        "locationY",
+        "assignRecordIdToReference",
+        "connector",
+        "doesUpsert",
+        "doesUpsertAllOrNone",
+        "faultConnector",
+        "filterLogic",
+        "filters",
+        "inputAssignments",
+        "inputReference",
+        "object",
+        "operationMultMatchingRecords",
+        "operationOneMatchingRecord",
+        "operationZeroMatchingRecords",
+        "storeOutputAutomatically",
+        "upsertExternalIdField",
+        "upsertStandardIdField",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_description = None;
+        let mut slot_name = None;
+        let mut slot_element_subtype = None;
+        let mut slot_group = None;
+        let mut slot_label = None;
+        let mut slot_location_x = None;
+        let mut slot_location_y = None;
+        let mut slot_assign_record_id_to_reference = None;
+        let mut slot_connector = None;
+        let mut slot_does_upsert = None;
+        let mut slot_does_upsert_all_or_none = None;
+        let mut slot_fault_connector = None;
+        let mut slot_filter_logic = None;
+        let mut slot_filters = Default::default();
+        let mut slot_input_assignments = Default::default();
+        let mut slot_input_reference = None;
+        let mut slot_object = None;
+        let mut slot_operation_mult_matching_records = None;
+        let mut slot_operation_one_matching_record = None;
+        let mut slot_operation_zero_matching_records = None;
+        let mut slot_store_output_automatically = None;
+        let mut slot_upsert_external_id_field = None;
+        let mut slot_upsert_standard_id_field = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(2) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(3) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_element_subtype,
+                    "elementSubtype",
+                    &mut map,
+                )?,
+                Some(4) => read_single(&mut slot_group, "group", &mut map)?,
+                Some(5) => read_single(&mut slot_label, "label", &mut map)?,
+                Some(6) => read_single(&mut slot_location_x, "locationX", &mut map)?,
+                Some(7) => read_single(&mut slot_location_y, "locationY", &mut map)?,
+                Some(8) => read_single(
+                    &mut slot_assign_record_id_to_reference,
+                    "assignRecordIdToReference",
+                    &mut map,
+                )?,
+                Some(9) => read_single(&mut slot_connector, "connector", &mut map)?,
+                Some(10) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_does_upsert,
+                    "doesUpsert",
+                    &mut map,
+                )?,
+                Some(11) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_does_upsert_all_or_none,
+                    "doesUpsertAllOrNone",
+                    &mut map,
+                )?,
+                Some(12) => read_single(&mut slot_fault_connector, "faultConnector", &mut map)?,
+                Some(13) => read_single(&mut slot_filter_logic, "filterLogic", &mut map)?,
+                Some(14) => append(&mut slot_filters, &mut map)?,
+                Some(15) => append(&mut slot_input_assignments, &mut map)?,
+                Some(16) => read_single(&mut slot_input_reference, "inputReference", &mut map)?,
+                Some(17) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_object,
+                    "object",
+                    &mut map,
+                )?,
+                Some(18) => read_single(
+                    &mut slot_operation_mult_matching_records,
+                    "operationMultMatchingRecords",
+                    &mut map,
+                )?,
+                Some(19) => read_single(
+                    &mut slot_operation_one_matching_record,
+                    "operationOneMatchingRecord",
+                    &mut map,
+                )?,
+                Some(20) => read_single(
+                    &mut slot_operation_zero_matching_records,
+                    "operationZeroMatchingRecords",
+                    &mut map,
+                )?,
+                Some(21) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_store_output_automatically,
+                    "storeOutputAutomatically",
+                    &mut map,
+                )?,
+                Some(22) => read_single(
+                    &mut slot_upsert_external_id_field,
+                    "upsertExternalIdField",
+                    &mut map,
+                )?,
+                Some(23) => read_single(
+                    &mut slot_upsert_standard_id_field,
+                    "upsertStandardIdField",
+                    &mut map,
+                )?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            process_metadata_values: slot_process_metadata_values,
+            description: slot_description.unwrap_or_default(),
+            name: slot_name.unwrap_or_default(),
+            element_subtype: slot_element_subtype.unwrap_or_default(),
+            group: slot_group.unwrap_or_default(),
+            label: slot_label.unwrap_or_default(),
+            location_x: slot_location_x.unwrap_or_default(),
+            location_y: slot_location_y.unwrap_or_default(),
+            assign_record_id_to_reference: slot_assign_record_id_to_reference.unwrap_or_default(),
+            connector: slot_connector.unwrap_or_default(),
+            does_upsert: slot_does_upsert.unwrap_or_default(),
+            does_upsert_all_or_none: slot_does_upsert_all_or_none.unwrap_or_default(),
+            fault_connector: slot_fault_connector.unwrap_or_default(),
+            filter_logic: slot_filter_logic.unwrap_or_default(),
+            filters: slot_filters,
+            input_assignments: slot_input_assignments,
+            input_reference: slot_input_reference.unwrap_or_default(),
+            object: slot_object.unwrap_or_default(),
+            operation_mult_matching_records: slot_operation_mult_matching_records
+                .unwrap_or_default(),
+            operation_one_matching_record: slot_operation_one_matching_record.unwrap_or_default(),
+            operation_zero_matching_records: slot_operation_zero_matching_records
+                .unwrap_or_default(),
+            store_output_automatically: slot_store_output_automatically.unwrap_or_default(),
+            upsert_external_id_field: slot_upsert_external_id_field.unwrap_or_default(),
+            upsert_standard_id_field: slot_upsert_standard_id_field.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl FlowRecordCreate {
@@ -13245,7 +16303,7 @@ pub(crate) static FLOW_RECORD_CREATE_DESCRIPTOR: crate::descriptor::TypeDescript
 impl crate::descriptor::Described for FlowRecordCreate {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_RECORD_CREATE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct FlowRecordDelete {
     #[serde(rename = "processMetadataValues", default)]
@@ -13261,7 +16319,6 @@ pub struct FlowRecordDelete {
     #[serde(
         rename = "elementSubtype",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub element_subtype: Option<FlowElementSubtype>,
@@ -13295,13 +16352,92 @@ pub struct FlowRecordDelete {
         skip_serializing_if = "Option::is_none"
     )]
     pub input_reference: Option<String>,
-    #[serde(
-        rename = "object",
-        default,
-        deserialize_with = "crate::empty_element::none_if_empty",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "object", default, skip_serializing_if = "Option::is_none")]
     pub object: Option<crate::text::ObjectName>,
+}
+impl<'de> serde::Deserialize<'de> for FlowRecordDelete {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for FlowRecordDelete {
+    const NAME: &'static str = "FlowRecordDelete";
+    const FIELDS: &'static [&'static str] = &[
+        "processMetadataValues",
+        "description",
+        "name",
+        "elementSubtype",
+        "group",
+        "label",
+        "locationX",
+        "locationY",
+        "connector",
+        "faultConnector",
+        "filterLogic",
+        "filters",
+        "inputReference",
+        "object",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_description = None;
+        let mut slot_name = None;
+        let mut slot_element_subtype = None;
+        let mut slot_group = None;
+        let mut slot_label = None;
+        let mut slot_location_x = None;
+        let mut slot_location_y = None;
+        let mut slot_connector = None;
+        let mut slot_fault_connector = None;
+        let mut slot_filter_logic = None;
+        let mut slot_filters = Default::default();
+        let mut slot_input_reference = None;
+        let mut slot_object = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(2) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(3) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_element_subtype,
+                    "elementSubtype",
+                    &mut map,
+                )?,
+                Some(4) => read_single(&mut slot_group, "group", &mut map)?,
+                Some(5) => read_single(&mut slot_label, "label", &mut map)?,
+                Some(6) => read_single(&mut slot_location_x, "locationX", &mut map)?,
+                Some(7) => read_single(&mut slot_location_y, "locationY", &mut map)?,
+                Some(8) => read_single(&mut slot_connector, "connector", &mut map)?,
+                Some(9) => read_single(&mut slot_fault_connector, "faultConnector", &mut map)?,
+                Some(10) => read_single(&mut slot_filter_logic, "filterLogic", &mut map)?,
+                Some(11) => append(&mut slot_filters, &mut map)?,
+                Some(12) => read_single(&mut slot_input_reference, "inputReference", &mut map)?,
+                Some(13) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_object,
+                    "object",
+                    &mut map,
+                )?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            process_metadata_values: slot_process_metadata_values,
+            description: slot_description.unwrap_or_default(),
+            name: slot_name.unwrap_or_default(),
+            element_subtype: slot_element_subtype.unwrap_or_default(),
+            group: slot_group.unwrap_or_default(),
+            label: slot_label.unwrap_or_default(),
+            location_x: slot_location_x.unwrap_or_default(),
+            location_y: slot_location_y.unwrap_or_default(),
+            connector: slot_connector.unwrap_or_default(),
+            fault_connector: slot_fault_connector.unwrap_or_default(),
+            filter_logic: slot_filter_logic.unwrap_or_default(),
+            filters: slot_filters,
+            input_reference: slot_input_reference.unwrap_or_default(),
+            object: slot_object.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl FlowRecordDelete {
@@ -13581,22 +16717,53 @@ pub(crate) static FLOW_RECORD_DELETE_DESCRIPTOR: crate::descriptor::TypeDescript
 impl crate::descriptor::Described for FlowRecordDelete {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_RECORD_DELETE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct FlowRecordFilter {
     #[serde(rename = "processMetadataValues", default)]
     pub process_metadata_values: Vec<FlowMetadataValue>,
     #[serde(rename = "field", default, skip_serializing_if = "Option::is_none")]
     pub field: Option<String>,
-    #[serde(
-        rename = "operator",
-        default,
-        deserialize_with = "crate::empty_element::none_if_empty",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "operator", default, skip_serializing_if = "Option::is_none")]
     pub operator: Option<FlowRecordFilterOperator>,
     #[serde(rename = "value", default, skip_serializing_if = "Option::is_none")]
     pub value: Option<FlowElementReferenceOrValue>,
+}
+impl<'de> serde::Deserialize<'de> for FlowRecordFilter {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for FlowRecordFilter {
+    const NAME: &'static str = "FlowRecordFilter";
+    const FIELDS: &'static [&'static str] =
+        &["processMetadataValues", "field", "operator", "value"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_field = None;
+        let mut slot_operator = None;
+        let mut slot_value = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => read_single(&mut slot_field, "field", &mut map)?,
+                Some(2) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_operator,
+                    "operator",
+                    &mut map,
+                )?,
+                Some(3) => read_single(&mut slot_value, "value", &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            process_metadata_values: slot_process_metadata_values,
+            field: slot_field.unwrap_or_default(),
+            operator: slot_operator.unwrap_or_default(),
+            value: slot_value.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl FlowRecordFilter {
@@ -13806,7 +16973,7 @@ impl crate::descriptor::Described for FlowRecordFilterOperator {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &FLOW_RECORD_FILTER_OPERATOR_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct FlowRecordLookup {
     #[serde(rename = "processMetadataValues", default)]
@@ -13822,7 +16989,6 @@ pub struct FlowRecordLookup {
     #[serde(
         rename = "elementSubtype",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub element_subtype: Option<FlowElementSubtype>,
@@ -13837,7 +17003,6 @@ pub struct FlowRecordLookup {
     #[serde(
         rename = "assignNullValuesIfNoRecordsFound",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub assign_null_values_if_no_records_found: Option<bool>,
@@ -13860,18 +17025,12 @@ pub struct FlowRecordLookup {
     #[serde(
         rename = "getFirstRecordOnly",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub get_first_record_only: Option<bool>,
     #[serde(rename = "limit", default, skip_serializing_if = "Option::is_none")]
     pub limit: Option<FlowElementReferenceOrValue>,
-    #[serde(
-        rename = "object",
-        default,
-        deserialize_with = "crate::empty_element::none_if_empty",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "object", default, skip_serializing_if = "Option::is_none")]
     pub object: Option<crate::text::ObjectName>,
     #[serde(rename = "outputAssignments", default)]
     pub output_assignments: Vec<FlowOutputFieldAssignment>,
@@ -13891,20 +17050,151 @@ pub struct FlowRecordLookup {
     pub related_records: Option<Vec<FlowRelatedRecordLookup>>,
     #[serde(rename = "sortField", default, skip_serializing_if = "Option::is_none")]
     pub sort_field: Option<String>,
-    #[serde(
-        rename = "sortOrder",
-        default,
-        deserialize_with = "crate::empty_element::none_if_empty",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "sortOrder", default, skip_serializing_if = "Option::is_none")]
     pub sort_order: Option<crate::common::SortOrder>,
     #[serde(
         rename = "storeOutputAutomatically",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub store_output_automatically: Option<bool>,
+}
+impl<'de> serde::Deserialize<'de> for FlowRecordLookup {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for FlowRecordLookup {
+    const NAME: &'static str = "FlowRecordLookup";
+    const FIELDS: &'static [&'static str] = &[
+        "processMetadataValues",
+        "description",
+        "name",
+        "elementSubtype",
+        "group",
+        "label",
+        "locationX",
+        "locationY",
+        "assignNullValuesIfNoRecordsFound",
+        "connector",
+        "faultConnector",
+        "filterLogic",
+        "filters",
+        "getFirstRecordOnly",
+        "limit",
+        "object",
+        "outputAssignments",
+        "outputReference",
+        "queriedFields",
+        "relatedRecords",
+        "sortField",
+        "sortOrder",
+        "storeOutputAutomatically",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_description = None;
+        let mut slot_name = None;
+        let mut slot_element_subtype = None;
+        let mut slot_group = None;
+        let mut slot_label = None;
+        let mut slot_location_x = None;
+        let mut slot_location_y = None;
+        let mut slot_assign_null_values_if_no_records_found = None;
+        let mut slot_connector = None;
+        let mut slot_fault_connector = None;
+        let mut slot_filter_logic = None;
+        let mut slot_filters = Default::default();
+        let mut slot_get_first_record_only = None;
+        let mut slot_limit = None;
+        let mut slot_object = None;
+        let mut slot_output_assignments = Default::default();
+        let mut slot_output_reference = None;
+        let mut slot_queried_fields = Default::default();
+        let mut slot_related_records = Default::default();
+        let mut slot_sort_field = None;
+        let mut slot_sort_order = None;
+        let mut slot_store_output_automatically = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(2) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(3) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_element_subtype,
+                    "elementSubtype",
+                    &mut map,
+                )?,
+                Some(4) => read_single(&mut slot_group, "group", &mut map)?,
+                Some(5) => read_single(&mut slot_label, "label", &mut map)?,
+                Some(6) => read_single(&mut slot_location_x, "locationX", &mut map)?,
+                Some(7) => read_single(&mut slot_location_y, "locationY", &mut map)?,
+                Some(8) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_assign_null_values_if_no_records_found,
+                    "assignNullValuesIfNoRecordsFound",
+                    &mut map,
+                )?,
+                Some(9) => read_single(&mut slot_connector, "connector", &mut map)?,
+                Some(10) => read_single(&mut slot_fault_connector, "faultConnector", &mut map)?,
+                Some(11) => read_single(&mut slot_filter_logic, "filterLogic", &mut map)?,
+                Some(12) => append(&mut slot_filters, &mut map)?,
+                Some(13) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_get_first_record_only,
+                    "getFirstRecordOnly",
+                    &mut map,
+                )?,
+                Some(14) => read_single(&mut slot_limit, "limit", &mut map)?,
+                Some(15) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_object,
+                    "object",
+                    &mut map,
+                )?,
+                Some(16) => append(&mut slot_output_assignments, &mut map)?,
+                Some(17) => read_single(&mut slot_output_reference, "outputReference", &mut map)?,
+                Some(18) => append(&mut slot_queried_fields, &mut map)?,
+                Some(19) => append(&mut slot_related_records, &mut map)?,
+                Some(20) => read_single(&mut slot_sort_field, "sortField", &mut map)?,
+                Some(21) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_sort_order,
+                    "sortOrder",
+                    &mut map,
+                )?,
+                Some(22) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_store_output_automatically,
+                    "storeOutputAutomatically",
+                    &mut map,
+                )?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            process_metadata_values: slot_process_metadata_values,
+            description: slot_description.unwrap_or_default(),
+            name: slot_name.unwrap_or_default(),
+            element_subtype: slot_element_subtype.unwrap_or_default(),
+            group: slot_group.unwrap_or_default(),
+            label: slot_label.unwrap_or_default(),
+            location_x: slot_location_x.unwrap_or_default(),
+            location_y: slot_location_y.unwrap_or_default(),
+            assign_null_values_if_no_records_found: slot_assign_null_values_if_no_records_found
+                .unwrap_or_default(),
+            connector: slot_connector.unwrap_or_default(),
+            fault_connector: slot_fault_connector.unwrap_or_default(),
+            filter_logic: slot_filter_logic.unwrap_or_default(),
+            filters: slot_filters,
+            get_first_record_only: slot_get_first_record_only.unwrap_or_default(),
+            limit: slot_limit.unwrap_or_default(),
+            object: slot_object.unwrap_or_default(),
+            output_assignments: slot_output_assignments,
+            output_reference: slot_output_reference.unwrap_or_default(),
+            queried_fields: slot_queried_fields,
+            related_records: slot_related_records,
+            sort_field: slot_sort_field.unwrap_or_default(),
+            sort_order: slot_sort_order.unwrap_or_default(),
+            store_output_automatically: slot_store_output_automatically.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl FlowRecordLookup {
@@ -14361,7 +17651,7 @@ pub(crate) static FLOW_RECORD_LOOKUP_DESCRIPTOR: crate::descriptor::TypeDescript
 impl crate::descriptor::Described for FlowRecordLookup {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_RECORD_LOOKUP_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct FlowRecordRollback {
     #[serde(rename = "processMetadataValues", default)]
@@ -14377,7 +17667,6 @@ pub struct FlowRecordRollback {
     #[serde(
         rename = "elementSubtype",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub element_subtype: Option<FlowElementSubtype>,
@@ -14391,6 +17680,66 @@ pub struct FlowRecordRollback {
     pub location_y: i32,
     #[serde(rename = "connector", default, skip_serializing_if = "Option::is_none")]
     pub connector: Option<FlowConnector>,
+}
+impl<'de> serde::Deserialize<'de> for FlowRecordRollback {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for FlowRecordRollback {
+    const NAME: &'static str = "FlowRecordRollback";
+    const FIELDS: &'static [&'static str] = &[
+        "processMetadataValues",
+        "description",
+        "name",
+        "elementSubtype",
+        "group",
+        "label",
+        "locationX",
+        "locationY",
+        "connector",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_description = None;
+        let mut slot_name = None;
+        let mut slot_element_subtype = None;
+        let mut slot_group = None;
+        let mut slot_label = None;
+        let mut slot_location_x = None;
+        let mut slot_location_y = None;
+        let mut slot_connector = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(2) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(3) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_element_subtype,
+                    "elementSubtype",
+                    &mut map,
+                )?,
+                Some(4) => read_single(&mut slot_group, "group", &mut map)?,
+                Some(5) => read_single(&mut slot_label, "label", &mut map)?,
+                Some(6) => read_single(&mut slot_location_x, "locationX", &mut map)?,
+                Some(7) => read_single(&mut slot_location_y, "locationY", &mut map)?,
+                Some(8) => read_single(&mut slot_connector, "connector", &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            process_metadata_values: slot_process_metadata_values,
+            description: slot_description.unwrap_or_default(),
+            name: slot_name.unwrap_or_default(),
+            element_subtype: slot_element_subtype.unwrap_or_default(),
+            group: slot_group.unwrap_or_default(),
+            label: slot_label.unwrap_or_default(),
+            location_x: slot_location_x.unwrap_or_default(),
+            location_y: slot_location_y.unwrap_or_default(),
+            connector: slot_connector.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl FlowRecordRollback {
@@ -14580,7 +17929,7 @@ pub(crate) static FLOW_RECORD_ROLLBACK_DESCRIPTOR: crate::descriptor::TypeDescri
 impl crate::descriptor::Described for FlowRecordRollback {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_RECORD_ROLLBACK_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct FlowRecordUpdate {
     #[serde(rename = "processMetadataValues", default)]
@@ -14596,7 +17945,6 @@ pub struct FlowRecordUpdate {
     #[serde(
         rename = "elementSubtype",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub element_subtype: Option<FlowElementSubtype>,
@@ -14632,13 +17980,96 @@ pub struct FlowRecordUpdate {
         skip_serializing_if = "Option::is_none"
     )]
     pub input_reference: Option<String>,
-    #[serde(
-        rename = "object",
-        default,
-        deserialize_with = "crate::empty_element::none_if_empty",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "object", default, skip_serializing_if = "Option::is_none")]
     pub object: Option<crate::text::ObjectName>,
+}
+impl<'de> serde::Deserialize<'de> for FlowRecordUpdate {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for FlowRecordUpdate {
+    const NAME: &'static str = "FlowRecordUpdate";
+    const FIELDS: &'static [&'static str] = &[
+        "processMetadataValues",
+        "description",
+        "name",
+        "elementSubtype",
+        "group",
+        "label",
+        "locationX",
+        "locationY",
+        "connector",
+        "faultConnector",
+        "filterLogic",
+        "filters",
+        "inputAssignments",
+        "inputReference",
+        "object",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_description = None;
+        let mut slot_name = None;
+        let mut slot_element_subtype = None;
+        let mut slot_group = None;
+        let mut slot_label = None;
+        let mut slot_location_x = None;
+        let mut slot_location_y = None;
+        let mut slot_connector = None;
+        let mut slot_fault_connector = None;
+        let mut slot_filter_logic = None;
+        let mut slot_filters = Default::default();
+        let mut slot_input_assignments = Default::default();
+        let mut slot_input_reference = None;
+        let mut slot_object = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(2) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(3) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_element_subtype,
+                    "elementSubtype",
+                    &mut map,
+                )?,
+                Some(4) => read_single(&mut slot_group, "group", &mut map)?,
+                Some(5) => read_single(&mut slot_label, "label", &mut map)?,
+                Some(6) => read_single(&mut slot_location_x, "locationX", &mut map)?,
+                Some(7) => read_single(&mut slot_location_y, "locationY", &mut map)?,
+                Some(8) => read_single(&mut slot_connector, "connector", &mut map)?,
+                Some(9) => read_single(&mut slot_fault_connector, "faultConnector", &mut map)?,
+                Some(10) => read_single(&mut slot_filter_logic, "filterLogic", &mut map)?,
+                Some(11) => append(&mut slot_filters, &mut map)?,
+                Some(12) => append(&mut slot_input_assignments, &mut map)?,
+                Some(13) => read_single(&mut slot_input_reference, "inputReference", &mut map)?,
+                Some(14) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_object,
+                    "object",
+                    &mut map,
+                )?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            process_metadata_values: slot_process_metadata_values,
+            description: slot_description.unwrap_or_default(),
+            name: slot_name.unwrap_or_default(),
+            element_subtype: slot_element_subtype.unwrap_or_default(),
+            group: slot_group.unwrap_or_default(),
+            label: slot_label.unwrap_or_default(),
+            location_x: slot_location_x.unwrap_or_default(),
+            location_y: slot_location_y.unwrap_or_default(),
+            connector: slot_connector.unwrap_or_default(),
+            fault_connector: slot_fault_connector.unwrap_or_default(),
+            filter_logic: slot_filter_logic.unwrap_or_default(),
+            filters: slot_filters,
+            input_assignments: slot_input_assignments,
+            input_reference: slot_input_reference.unwrap_or_default(),
+            object: slot_object.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl FlowRecordUpdate {
@@ -15062,7 +18493,7 @@ impl crate::descriptor::Described for FlowRegionContainerType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &FLOW_REGION_CONTAINER_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct FlowRelatedRecordLookup {
     #[serde(rename = "processMetadataValues", default)]
@@ -15078,7 +18509,6 @@ pub struct FlowRelatedRecordLookup {
     #[serde(
         rename = "getFirstRecordOnly",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub get_first_record_only: Option<bool>,
@@ -15110,13 +18540,82 @@ pub struct FlowRelatedRecordLookup {
     pub relationship_field: Option<String>,
     #[serde(rename = "sortField", default, skip_serializing_if = "Option::is_none")]
     pub sort_field: Option<String>,
-    #[serde(
-        rename = "sortOrder",
-        default,
-        deserialize_with = "crate::empty_element::none_if_empty",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "sortOrder", default, skip_serializing_if = "Option::is_none")]
     pub sort_order: Option<crate::common::SortOrder>,
+}
+impl<'de> serde::Deserialize<'de> for FlowRelatedRecordLookup {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for FlowRelatedRecordLookup {
+    const NAME: &'static str = "FlowRelatedRecordLookup";
+    const FIELDS: &'static [&'static str] = &[
+        "processMetadataValues",
+        "filterLogic",
+        "filters",
+        "getFirstRecordOnly",
+        "limit",
+        "queriedFields",
+        "relatedObject",
+        "relatedRecords",
+        "relationshipField",
+        "sortField",
+        "sortOrder",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_filter_logic = None;
+        let mut slot_filters = Default::default();
+        let mut slot_get_first_record_only = None;
+        let mut slot_limit = None;
+        let mut slot_queried_fields = Default::default();
+        let mut slot_related_object = None;
+        let mut slot_related_records = Default::default();
+        let mut slot_relationship_field = None;
+        let mut slot_sort_field = None;
+        let mut slot_sort_order = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => read_single(&mut slot_filter_logic, "filterLogic", &mut map)?,
+                Some(2) => append(&mut slot_filters, &mut map)?,
+                Some(3) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_get_first_record_only,
+                    "getFirstRecordOnly",
+                    &mut map,
+                )?,
+                Some(4) => read_single(&mut slot_limit, "limit", &mut map)?,
+                Some(5) => append(&mut slot_queried_fields, &mut map)?,
+                Some(6) => read_single(&mut slot_related_object, "relatedObject", &mut map)?,
+                Some(7) => append(&mut slot_related_records, &mut map)?,
+                Some(8) => {
+                    read_single(&mut slot_relationship_field, "relationshipField", &mut map)?
+                }
+                Some(9) => read_single(&mut slot_sort_field, "sortField", &mut map)?,
+                Some(10) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_sort_order,
+                    "sortOrder",
+                    &mut map,
+                )?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            process_metadata_values: slot_process_metadata_values,
+            filter_logic: slot_filter_logic.unwrap_or_default(),
+            filters: slot_filters,
+            get_first_record_only: slot_get_first_record_only.unwrap_or_default(),
+            limit: slot_limit.unwrap_or_default(),
+            queried_fields: slot_queried_fields,
+            related_object: slot_related_object.unwrap_or_default(),
+            related_records: slot_related_records,
+            relationship_field: slot_relationship_field.unwrap_or_default(),
+            sort_field: slot_sort_field.unwrap_or_default(),
+            sort_order: slot_sort_order.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl FlowRelatedRecordLookup {
@@ -15347,7 +18846,7 @@ impl crate::descriptor::Described for FlowRelatedRecordLookup {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &FLOW_RELATED_RECORD_LOOKUP_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct FlowRule {
     #[serde(rename = "processMetadataValues", default)]
@@ -15371,19 +18870,86 @@ pub struct FlowRule {
     #[serde(
         rename = "doesRequireRecordChangedToMeetCriteria",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub does_require_record_changed_to_meet_criteria: Option<bool>,
     #[serde(
         rename = "isGroupedConditions",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_grouped_conditions: Option<bool>,
     #[serde(rename = "label", default)]
     pub label: String,
+}
+impl<'de> serde::Deserialize<'de> for FlowRule {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for FlowRule {
+    const NAME: &'static str = "FlowRule";
+    const FIELDS: &'static [&'static str] = &[
+        "processMetadataValues",
+        "description",
+        "name",
+        "attributes",
+        "conditionLogic",
+        "conditions",
+        "connector",
+        "doesRequireRecordChangedToMeetCriteria",
+        "isGroupedConditions",
+        "label",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_description = None;
+        let mut slot_name = None;
+        let mut slot_attributes = Default::default();
+        let mut slot_condition_logic = None;
+        let mut slot_conditions = Default::default();
+        let mut slot_connector = None;
+        let mut slot_does_require_record_changed_to_meet_criteria = None;
+        let mut slot_is_grouped_conditions = None;
+        let mut slot_label = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(2) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(3) => append(&mut slot_attributes, &mut map)?,
+                Some(4) => read_single(&mut slot_condition_logic, "conditionLogic", &mut map)?,
+                Some(5) => append(&mut slot_conditions, &mut map)?,
+                Some(6) => read_single(&mut slot_connector, "connector", &mut map)?,
+                Some(7) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_does_require_record_changed_to_meet_criteria,
+                    "doesRequireRecordChangedToMeetCriteria",
+                    &mut map,
+                )?,
+                Some(8) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_grouped_conditions,
+                    "isGroupedConditions",
+                    &mut map,
+                )?,
+                Some(9) => read_single(&mut slot_label, "label", &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            process_metadata_values: slot_process_metadata_values,
+            description: slot_description.unwrap_or_default(),
+            name: slot_name.unwrap_or_default(),
+            attributes: slot_attributes,
+            condition_logic: slot_condition_logic.unwrap_or_default(),
+            conditions: slot_conditions,
+            connector: slot_connector.unwrap_or_default(),
+            does_require_record_changed_to_meet_criteria:
+                slot_does_require_record_changed_to_meet_criteria.unwrap_or_default(),
+            is_grouped_conditions: slot_is_grouped_conditions.unwrap_or_default(),
+            label: slot_label.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl FlowRule {
@@ -15738,7 +19304,7 @@ pub struct FlowSchedule {
     #[serde(
         rename = "dayOfMonthToRun",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub day_of_month_to_run: Option<i32>,
@@ -15755,14 +19321,14 @@ pub struct FlowSchedule {
     #[serde(
         rename = "frequency",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub frequency: Option<FlowStartFrequency>,
     #[serde(
         rename = "frequencyNumber",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub frequency_number: Option<i32>,
@@ -15929,7 +19495,7 @@ pub(crate) static FLOW_SCHEDULE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
 impl crate::descriptor::Described for FlowSchedule {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_SCHEDULE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct FlowScheduledPath {
     #[serde(rename = "processMetadataValues", default)]
@@ -15949,30 +19515,22 @@ pub struct FlowScheduledPath {
     #[serde(
         rename = "maxBatchSize",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub max_batch_size: Option<i32>,
     #[serde(
         rename = "offsetNumber",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub offset_number: Option<i32>,
     #[serde(
         rename = "offsetUnit",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub offset_unit: Option<FlowScheduledPathOffsetUnit>,
-    #[serde(
-        rename = "pathType",
-        default,
-        deserialize_with = "crate::empty_element::none_if_empty",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "pathType", default, skip_serializing_if = "Option::is_none")]
     pub path_type: Option<FlowScheduledPathType>,
     #[serde(
         rename = "recordField",
@@ -15983,10 +19541,93 @@ pub struct FlowScheduledPath {
     #[serde(
         rename = "timeSource",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub time_source: Option<FlowScheduledPathTimeSource>,
+}
+impl<'de> serde::Deserialize<'de> for FlowScheduledPath {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for FlowScheduledPath {
+    const NAME: &'static str = "FlowScheduledPath";
+    const FIELDS: &'static [&'static str] = &[
+        "processMetadataValues",
+        "description",
+        "name",
+        "connector",
+        "label",
+        "maxBatchSize",
+        "offsetNumber",
+        "offsetUnit",
+        "pathType",
+        "recordField",
+        "timeSource",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_description = None;
+        let mut slot_name = None;
+        let mut slot_connector = None;
+        let mut slot_label = None;
+        let mut slot_max_batch_size = None;
+        let mut slot_offset_number = None;
+        let mut slot_offset_unit = None;
+        let mut slot_path_type = None;
+        let mut slot_record_field = None;
+        let mut slot_time_source = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(2) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(3) => read_single(&mut slot_connector, "connector", &mut map)?,
+                Some(4) => read_single(&mut slot_label, "label", &mut map)?,
+                Some(5) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_max_batch_size,
+                    "maxBatchSize",
+                    &mut map,
+                )?,
+                Some(6) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_offset_number,
+                    "offsetNumber",
+                    &mut map,
+                )?,
+                Some(7) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_offset_unit,
+                    "offsetUnit",
+                    &mut map,
+                )?,
+                Some(8) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_path_type,
+                    "pathType",
+                    &mut map,
+                )?,
+                Some(9) => read_single(&mut slot_record_field, "recordField", &mut map)?,
+                Some(10) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_time_source,
+                    "timeSource",
+                    &mut map,
+                )?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            process_metadata_values: slot_process_metadata_values,
+            description: slot_description.unwrap_or_default(),
+            name: slot_name.unwrap_or_default(),
+            connector: slot_connector.unwrap_or_default(),
+            label: slot_label.unwrap_or_default(),
+            max_batch_size: slot_max_batch_size.unwrap_or_default(),
+            offset_number: slot_offset_number.unwrap_or_default(),
+            offset_unit: slot_offset_unit.unwrap_or_default(),
+            path_type: slot_path_type.unwrap_or_default(),
+            record_field: slot_record_field.unwrap_or_default(),
+            time_source: slot_time_source.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl FlowScheduledPath {
@@ -16397,7 +20038,7 @@ impl crate::descriptor::Described for FlowScheduledPathType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &FLOW_SCHEDULED_PATH_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct FlowScreen {
     #[serde(rename = "processMetadataValues", default)]
@@ -16413,7 +20054,6 @@ pub struct FlowScreen {
     #[serde(
         rename = "elementSubtype",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub element_subtype: Option<FlowElementSubtype>,
@@ -16427,24 +20067,17 @@ pub struct FlowScreen {
     pub location_y: i32,
     #[serde(rename = "actions", default)]
     pub actions: Vec<FlowScreenAction>,
-    #[serde(
-        rename = "allowBack",
-        default,
-        deserialize_with = "crate::empty_element::none_if_empty",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "allowBack", default, skip_serializing_if = "Option::is_none")]
     pub allow_back: Option<bool>,
     #[serde(
         rename = "allowFinish",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub allow_finish: Option<bool>,
     #[serde(
         rename = "allowPause",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub allow_pause: Option<bool>,
@@ -16463,7 +20096,6 @@ pub struct FlowScreen {
     #[serde(
         rename = "isAsyncLoadingScreen",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_async_loading_screen: Option<bool>,
@@ -16496,14 +20128,12 @@ pub struct FlowScreen {
     #[serde(
         rename = "showFooter",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub show_footer: Option<bool>,
     #[serde(
         rename = "showHeader",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub show_header: Option<bool>,
@@ -16517,6 +20147,168 @@ pub struct FlowScreen {
     pub style_settings: Vec<FlowScreenStyleSetting>,
     #[serde(rename = "triggers", default)]
     pub triggers: Vec<FlowScreenTrigger>,
+}
+impl<'de> serde::Deserialize<'de> for FlowScreen {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for FlowScreen {
+    const NAME: &'static str = "FlowScreen";
+    const FIELDS: &'static [&'static str] = &[
+        "processMetadataValues",
+        "description",
+        "name",
+        "elementSubtype",
+        "group",
+        "label",
+        "locationX",
+        "locationY",
+        "actions",
+        "allowBack",
+        "allowFinish",
+        "allowPause",
+        "backButtonLabel",
+        "connector",
+        "fields",
+        "helpText",
+        "isAsyncLoadingScreen",
+        "loadingMessage",
+        "nextOrFinishButtonLabel",
+        "pauseButtonLabel",
+        "pausedText",
+        "rules",
+        "showFooter",
+        "showHeader",
+        "stageReference",
+        "styleSettings",
+        "triggers",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_description = None;
+        let mut slot_name = None;
+        let mut slot_element_subtype = None;
+        let mut slot_group = None;
+        let mut slot_label = None;
+        let mut slot_location_x = None;
+        let mut slot_location_y = None;
+        let mut slot_actions = Default::default();
+        let mut slot_allow_back = None;
+        let mut slot_allow_finish = None;
+        let mut slot_allow_pause = None;
+        let mut slot_back_button_label = None;
+        let mut slot_connector = None;
+        let mut slot_fields = Default::default();
+        let mut slot_help_text = None;
+        let mut slot_is_async_loading_screen = None;
+        let mut slot_loading_message = None;
+        let mut slot_next_or_finish_button_label = None;
+        let mut slot_pause_button_label = None;
+        let mut slot_paused_text = None;
+        let mut slot_rules = Default::default();
+        let mut slot_show_footer = None;
+        let mut slot_show_header = None;
+        let mut slot_stage_reference = None;
+        let mut slot_style_settings = Default::default();
+        let mut slot_triggers = Default::default();
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(2) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(3) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_element_subtype,
+                    "elementSubtype",
+                    &mut map,
+                )?,
+                Some(4) => read_single(&mut slot_group, "group", &mut map)?,
+                Some(5) => read_single(&mut slot_label, "label", &mut map)?,
+                Some(6) => read_single(&mut slot_location_x, "locationX", &mut map)?,
+                Some(7) => read_single(&mut slot_location_y, "locationY", &mut map)?,
+                Some(8) => append(&mut slot_actions, &mut map)?,
+                Some(9) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_allow_back,
+                    "allowBack",
+                    &mut map,
+                )?,
+                Some(10) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_allow_finish,
+                    "allowFinish",
+                    &mut map,
+                )?,
+                Some(11) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_allow_pause,
+                    "allowPause",
+                    &mut map,
+                )?,
+                Some(12) => read_single(&mut slot_back_button_label, "backButtonLabel", &mut map)?,
+                Some(13) => read_single(&mut slot_connector, "connector", &mut map)?,
+                Some(14) => append(&mut slot_fields, &mut map)?,
+                Some(15) => read_single(&mut slot_help_text, "helpText", &mut map)?,
+                Some(16) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_async_loading_screen,
+                    "isAsyncLoadingScreen",
+                    &mut map,
+                )?,
+                Some(17) => read_single(&mut slot_loading_message, "loadingMessage", &mut map)?,
+                Some(18) => read_single(
+                    &mut slot_next_or_finish_button_label,
+                    "nextOrFinishButtonLabel",
+                    &mut map,
+                )?,
+                Some(19) => {
+                    read_single(&mut slot_pause_button_label, "pauseButtonLabel", &mut map)?
+                }
+                Some(20) => read_single(&mut slot_paused_text, "pausedText", &mut map)?,
+                Some(21) => append(&mut slot_rules, &mut map)?,
+                Some(22) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_show_footer,
+                    "showFooter",
+                    &mut map,
+                )?,
+                Some(23) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_show_header,
+                    "showHeader",
+                    &mut map,
+                )?,
+                Some(24) => read_single(&mut slot_stage_reference, "stageReference", &mut map)?,
+                Some(25) => append(&mut slot_style_settings, &mut map)?,
+                Some(26) => append(&mut slot_triggers, &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            process_metadata_values: slot_process_metadata_values,
+            description: slot_description.unwrap_or_default(),
+            name: slot_name.unwrap_or_default(),
+            element_subtype: slot_element_subtype.unwrap_or_default(),
+            group: slot_group.unwrap_or_default(),
+            label: slot_label.unwrap_or_default(),
+            location_x: slot_location_x.unwrap_or_default(),
+            location_y: slot_location_y.unwrap_or_default(),
+            actions: slot_actions,
+            allow_back: slot_allow_back.unwrap_or_default(),
+            allow_finish: slot_allow_finish.unwrap_or_default(),
+            allow_pause: slot_allow_pause.unwrap_or_default(),
+            back_button_label: slot_back_button_label.unwrap_or_default(),
+            connector: slot_connector.unwrap_or_default(),
+            fields: slot_fields,
+            help_text: slot_help_text.unwrap_or_default(),
+            is_async_loading_screen: slot_is_async_loading_screen.unwrap_or_default(),
+            loading_message: slot_loading_message.unwrap_or_default(),
+            next_or_finish_button_label: slot_next_or_finish_button_label.unwrap_or_default(),
+            pause_button_label: slot_pause_button_label.unwrap_or_default(),
+            paused_text: slot_paused_text.unwrap_or_default(),
+            rules: slot_rules,
+            show_footer: slot_show_footer.unwrap_or_default(),
+            show_header: slot_show_header.unwrap_or_default(),
+            stage_reference: slot_stage_reference.unwrap_or_default(),
+            style_settings: slot_style_settings,
+            triggers: slot_triggers,
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl FlowScreen {
@@ -17036,7 +20828,7 @@ pub(crate) static FLOW_SCREEN_DESCRIPTOR: crate::descriptor::TypeDescriptor =
 impl crate::descriptor::Described for FlowScreen {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_SCREEN_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct FlowScreenAction {
     #[serde(rename = "processMetadataValues", default)]
@@ -17058,7 +20850,6 @@ pub struct FlowScreenAction {
     #[serde(
         rename = "actionType",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub action_type: Option<crate::common::InvocableActionType>,
@@ -17078,6 +20869,66 @@ pub struct FlowScreenAction {
         skip_serializing_if = "Option::is_none"
     )]
     pub version_string: Option<String>,
+}
+impl<'de> serde::Deserialize<'de> for FlowScreenAction {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for FlowScreenAction {
+    const NAME: &'static str = "FlowScreenAction";
+    const FIELDS: &'static [&'static str] = &[
+        "processMetadataValues",
+        "description",
+        "name",
+        "actionName",
+        "actionType",
+        "inputParameters",
+        "label",
+        "nameSegment",
+        "versionString",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_description = None;
+        let mut slot_name = None;
+        let mut slot_action_name = None;
+        let mut slot_action_type = None;
+        let mut slot_input_parameters = Default::default();
+        let mut slot_label = None;
+        let mut slot_name_segment = None;
+        let mut slot_version_string = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(2) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(3) => read_single(&mut slot_action_name, "actionName", &mut map)?,
+                Some(4) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_action_type,
+                    "actionType",
+                    &mut map,
+                )?,
+                Some(5) => append(&mut slot_input_parameters, &mut map)?,
+                Some(6) => read_single(&mut slot_label, "label", &mut map)?,
+                Some(7) => read_single(&mut slot_name_segment, "nameSegment", &mut map)?,
+                Some(8) => read_single(&mut slot_version_string, "versionString", &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            process_metadata_values: slot_process_metadata_values,
+            description: slot_description.unwrap_or_default(),
+            name: slot_name.unwrap_or_default(),
+            action_name: slot_action_name.unwrap_or_default(),
+            action_type: slot_action_type.unwrap_or_default(),
+            input_parameters: slot_input_parameters,
+            label: slot_label.unwrap_or_default(),
+            name_segment: slot_name_segment.unwrap_or_default(),
+            version_string: slot_version_string.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl FlowScreenAction {
@@ -17274,7 +21125,7 @@ pub(crate) static FLOW_SCREEN_ACTION_DESCRIPTOR: crate::descriptor::TypeDescript
 impl crate::descriptor::Described for FlowScreenAction {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_SCREEN_ACTION_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct FlowScreenActionInputParameter {
     #[serde(rename = "processMetadataValues", default)]
@@ -17283,6 +21134,34 @@ pub struct FlowScreenActionInputParameter {
     pub name: String,
     #[serde(rename = "value", default, skip_serializing_if = "Option::is_none")]
     pub value: Option<FlowElementReferenceOrValue>,
+}
+impl<'de> serde::Deserialize<'de> for FlowScreenActionInputParameter {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for FlowScreenActionInputParameter {
+    const NAME: &'static str = "FlowScreenActionInputParameter";
+    const FIELDS: &'static [&'static str] = &["processMetadataValues", "name", "value"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_name = None;
+        let mut slot_value = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(2) => read_single(&mut slot_value, "value", &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            process_metadata_values: slot_process_metadata_values,
+            name: slot_name.unwrap_or_default(),
+            value: slot_value.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl FlowScreenActionInputParameter {
@@ -17371,7 +21250,7 @@ impl crate::descriptor::Described for FlowScreenActionInputParameter {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &FLOW_SCREEN_ACTION_INPUT_PARAMETER_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct FlowScreenField {
     #[serde(rename = "processMetadataValues", default)]
@@ -17388,12 +21267,7 @@ pub struct FlowScreenField {
     pub attributes: Vec<FlowAttribute>,
     #[serde(rename = "choiceReferences", default)]
     pub choice_references: Vec<String>,
-    #[serde(
-        rename = "dataType",
-        default,
-        deserialize_with = "crate::empty_element::none_if_empty",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "dataType", default, skip_serializing_if = "Option::is_none")]
     pub data_type: Option<crate::common::FlowDataType>,
     #[serde(rename = "dataTypeMappings", default)]
     pub data_type_mappings: Vec<FlowDataTypeMapping>,
@@ -17428,7 +21302,6 @@ pub struct FlowScreenField {
     #[serde(
         rename = "inputsOnNextNavToAssocScrn",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub inputs_on_next_nav_to_assoc_scrn: Option<FlowScreenFieldInputsRevisited>,
@@ -17447,16 +21320,10 @@ pub struct FlowScreenField {
     #[serde(
         rename = "isRequired",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_required: Option<bool>,
-    #[serde(
-        rename = "isVisible",
-        default,
-        deserialize_with = "crate::empty_element::none_if_empty",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "isVisible", default, skip_serializing_if = "Option::is_none")]
     pub is_visible: Option<bool>,
     #[serde(
         rename = "objectFieldReference",
@@ -17469,16 +21336,10 @@ pub struct FlowScreenField {
     #[serde(
         rename = "regionContainerType",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub region_container_type: Option<FlowRegionContainerType>,
-    #[serde(
-        rename = "scale",
-        default,
-        deserialize_with = "crate::empty_element::none_if_empty",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "scale", default, skip_serializing_if = "Option::is_none")]
     pub scale: Option<i32>,
     #[serde(
         rename = "sourceTemplateApiName",
@@ -17495,7 +21356,6 @@ pub struct FlowScreenField {
     #[serde(
         rename = "storeOutputAutomatically",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub store_output_automatically: Option<bool>,
@@ -17517,6 +21377,193 @@ pub struct FlowScreenField {
         skip_serializing_if = "Option::is_none"
     )]
     pub visibility_rule: Option<FlowVisibilityRule>,
+}
+impl<'de> serde::Deserialize<'de> for FlowScreenField {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for FlowScreenField {
+    const NAME: &'static str = "FlowScreenField";
+    const FIELDS: &'static [&'static str] = &[
+        "processMetadataValues",
+        "description",
+        "name",
+        "attributes",
+        "choiceReferences",
+        "dataType",
+        "dataTypeMappings",
+        "defaultSelectedChoiceReference",
+        "defaultValue",
+        "extensionName",
+        "fieldText",
+        "fieldType",
+        "fields",
+        "helpText",
+        "inputParameters",
+        "inputsOnNextNavToAssocScrn",
+        "isDisabled",
+        "isReadOnly",
+        "isRequired",
+        "isVisible",
+        "objectFieldReference",
+        "outputParameters",
+        "regionContainerType",
+        "scale",
+        "sourceTemplateApiName",
+        "sourceTemplateProviderType",
+        "storeOutputAutomatically",
+        "styleProperties",
+        "validationRule",
+        "visibilityRule",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, required, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_description = None;
+        let mut slot_name = None;
+        let mut slot_attributes = Default::default();
+        let mut slot_choice_references = Default::default();
+        let mut slot_data_type = None;
+        let mut slot_data_type_mappings = Default::default();
+        let mut slot_default_selected_choice_reference = None;
+        let mut slot_default_value = None;
+        let mut slot_extension_name = None;
+        let mut slot_field_text = None;
+        let mut slot_field_type = None;
+        let mut slot_fields = Default::default();
+        let mut slot_help_text = None;
+        let mut slot_input_parameters = Default::default();
+        let mut slot_inputs_on_next_nav_to_assoc_scrn = None;
+        let mut slot_is_disabled = None;
+        let mut slot_is_read_only = None;
+        let mut slot_is_required = None;
+        let mut slot_is_visible = None;
+        let mut slot_object_field_reference = None;
+        let mut slot_output_parameters = Default::default();
+        let mut slot_region_container_type = None;
+        let mut slot_scale = None;
+        let mut slot_source_template_api_name = None;
+        let mut slot_source_template_provider_type = None;
+        let mut slot_store_output_automatically = None;
+        let mut slot_style_properties = None;
+        let mut slot_validation_rule = None;
+        let mut slot_visibility_rule = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(2) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(3) => append(&mut slot_attributes, &mut map)?,
+                Some(4) => append(&mut slot_choice_references, &mut map)?,
+                Some(5) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_data_type,
+                    "dataType",
+                    &mut map,
+                )?,
+                Some(6) => append(&mut slot_data_type_mappings, &mut map)?,
+                Some(7) => read_single(
+                    &mut slot_default_selected_choice_reference,
+                    "defaultSelectedChoiceReference",
+                    &mut map,
+                )?,
+                Some(8) => read_single(&mut slot_default_value, "defaultValue", &mut map)?,
+                Some(9) => read_single(&mut slot_extension_name, "extensionName", &mut map)?,
+                Some(10) => read_single(&mut slot_field_text, "fieldText", &mut map)?,
+                Some(11) => read_single(&mut slot_field_type, "fieldType", &mut map)?,
+                Some(12) => append(&mut slot_fields, &mut map)?,
+                Some(13) => read_single(&mut slot_help_text, "helpText", &mut map)?,
+                Some(14) => append(&mut slot_input_parameters, &mut map)?,
+                Some(15) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_inputs_on_next_nav_to_assoc_scrn,
+                    "inputsOnNextNavToAssocScrn",
+                    &mut map,
+                )?,
+                Some(16) => read_single(&mut slot_is_disabled, "isDisabled", &mut map)?,
+                Some(17) => read_single(&mut slot_is_read_only, "isReadOnly", &mut map)?,
+                Some(18) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_required,
+                    "isRequired",
+                    &mut map,
+                )?,
+                Some(19) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_visible,
+                    "isVisible",
+                    &mut map,
+                )?,
+                Some(20) => read_single(
+                    &mut slot_object_field_reference,
+                    "objectFieldReference",
+                    &mut map,
+                )?,
+                Some(21) => append(&mut slot_output_parameters, &mut map)?,
+                Some(22) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_region_container_type,
+                    "regionContainerType",
+                    &mut map,
+                )?,
+                Some(23) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_scale,
+                    "scale",
+                    &mut map,
+                )?,
+                Some(24) => read_single(
+                    &mut slot_source_template_api_name,
+                    "sourceTemplateApiName",
+                    &mut map,
+                )?,
+                Some(25) => read_single(
+                    &mut slot_source_template_provider_type,
+                    "sourceTemplateProviderType",
+                    &mut map,
+                )?,
+                Some(26) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_store_output_automatically,
+                    "storeOutputAutomatically",
+                    &mut map,
+                )?,
+                Some(27) => read_single(&mut slot_style_properties, "styleProperties", &mut map)?,
+                Some(28) => read_single(&mut slot_validation_rule, "validationRule", &mut map)?,
+                Some(29) => read_single(&mut slot_visibility_rule, "visibilityRule", &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        let slot_field_type = required(slot_field_type, "fieldType", &map)?;
+        Ok(Self {
+            process_metadata_values: slot_process_metadata_values,
+            description: slot_description.unwrap_or_default(),
+            name: slot_name.unwrap_or_default(),
+            attributes: slot_attributes,
+            choice_references: slot_choice_references,
+            data_type: slot_data_type.unwrap_or_default(),
+            data_type_mappings: slot_data_type_mappings,
+            default_selected_choice_reference: slot_default_selected_choice_reference
+                .unwrap_or_default(),
+            default_value: slot_default_value.unwrap_or_default(),
+            extension_name: slot_extension_name.unwrap_or_default(),
+            field_text: slot_field_text.unwrap_or_default(),
+            field_type: slot_field_type,
+            fields: slot_fields,
+            help_text: slot_help_text.unwrap_or_default(),
+            input_parameters: slot_input_parameters,
+            inputs_on_next_nav_to_assoc_scrn: slot_inputs_on_next_nav_to_assoc_scrn
+                .unwrap_or_default(),
+            is_disabled: slot_is_disabled.unwrap_or_default(),
+            is_read_only: slot_is_read_only.unwrap_or_default(),
+            is_required: slot_is_required.unwrap_or_default(),
+            is_visible: slot_is_visible.unwrap_or_default(),
+            object_field_reference: slot_object_field_reference.unwrap_or_default(),
+            output_parameters: slot_output_parameters,
+            region_container_type: slot_region_container_type.unwrap_or_default(),
+            scale: slot_scale.unwrap_or_default(),
+            source_template_api_name: slot_source_template_api_name.unwrap_or_default(),
+            source_template_provider_type: slot_source_template_provider_type.unwrap_or_default(),
+            store_output_automatically: slot_store_output_automatically.unwrap_or_default(),
+            style_properties: slot_style_properties.unwrap_or_default(),
+            validation_rule: slot_validation_rule.unwrap_or_default(),
+            visibility_rule: slot_visibility_rule.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl FlowScreenField {
@@ -18120,7 +22167,7 @@ pub(crate) static FLOW_SCREEN_FIELD_DESCRIPTOR: crate::descriptor::TypeDescripto
 impl crate::descriptor::Described for FlowScreenField {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_SCREEN_FIELD_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct FlowScreenFieldInputParameter {
     #[serde(rename = "processMetadataValues", default)]
@@ -18129,6 +22176,34 @@ pub struct FlowScreenFieldInputParameter {
     pub name: String,
     #[serde(rename = "value", default, skip_serializing_if = "Option::is_none")]
     pub value: Option<FlowElementReferenceOrValue>,
+}
+impl<'de> serde::Deserialize<'de> for FlowScreenFieldInputParameter {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for FlowScreenFieldInputParameter {
+    const NAME: &'static str = "FlowScreenFieldInputParameter";
+    const FIELDS: &'static [&'static str] = &["processMetadataValues", "name", "value"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_name = None;
+        let mut slot_value = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(2) => read_single(&mut slot_value, "value", &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            process_metadata_values: slot_process_metadata_values,
+            name: slot_name.unwrap_or_default(),
+            value: slot_value.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl FlowScreenFieldInputParameter {
@@ -18280,7 +22355,7 @@ impl crate::descriptor::Described for FlowScreenFieldInputsRevisited {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &FLOW_SCREEN_FIELD_INPUTS_REVISITED_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct FlowScreenFieldOutputParameter {
     #[serde(rename = "processMetadataValues", default)]
@@ -18289,6 +22364,36 @@ pub struct FlowScreenFieldOutputParameter {
     pub assign_to_reference: String,
     #[serde(rename = "name", default)]
     pub name: String,
+}
+impl<'de> serde::Deserialize<'de> for FlowScreenFieldOutputParameter {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for FlowScreenFieldOutputParameter {
+    const NAME: &'static str = "FlowScreenFieldOutputParameter";
+    const FIELDS: &'static [&'static str] = &["processMetadataValues", "assignToReference", "name"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_assign_to_reference = None;
+        let mut slot_name = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => {
+                    read_single(&mut slot_assign_to_reference, "assignToReference", &mut map)?
+                }
+                Some(2) => read_single(&mut slot_name, "name", &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            process_metadata_values: slot_process_metadata_values,
+            assign_to_reference: slot_assign_to_reference.unwrap_or_default(),
+            name: slot_name.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl FlowScreenFieldOutputParameter {
@@ -18377,7 +22482,7 @@ impl crate::descriptor::Described for FlowScreenFieldOutputParameter {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &FLOW_SCREEN_FIELD_OUTPUT_PARAMETER_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct FlowScreenFieldStyleProperties {
     #[serde(
@@ -18390,6 +22495,36 @@ pub struct FlowScreenFieldStyleProperties {
     pub vertical_alignment: FlowElementReferenceOrValue,
     #[serde(rename = "width", default)]
     pub width: FlowElementReferenceOrValue,
+}
+impl<'de> serde::Deserialize<'de> for FlowScreenFieldStyleProperties {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for FlowScreenFieldStyleProperties {
+    const NAME: &'static str = "FlowScreenFieldStyleProperties";
+    const FIELDS: &'static [&'static str] = &["styleSettings", "verticalAlignment", "width"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_style_settings = Default::default();
+        let mut slot_vertical_alignment = None;
+        let mut slot_width = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => append(&mut slot_style_settings, &mut map)?,
+                Some(1) => {
+                    read_single(&mut slot_vertical_alignment, "verticalAlignment", &mut map)?
+                }
+                Some(2) => read_single(&mut slot_width, "width", &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            style_settings: slot_style_settings,
+            vertical_alignment: slot_vertical_alignment.unwrap_or_default(),
+            width: slot_width.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl FlowScreenFieldStyleProperties {
@@ -18613,7 +22748,7 @@ impl crate::descriptor::Described for FlowScreenFieldType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &FLOW_SCREEN_FIELD_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct FlowScreenRule {
     #[serde(rename = "processMetadataValues", default)]
@@ -18630,6 +22765,46 @@ pub struct FlowScreenRule {
     pub label: String,
     #[serde(rename = "ruleActions", default)]
     pub rule_actions: Vec<FlowScreenRuleAction>,
+}
+impl<'de> serde::Deserialize<'de> for FlowScreenRule {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for FlowScreenRule {
+    const NAME: &'static str = "FlowScreenRule";
+    const FIELDS: &'static [&'static str] = &[
+        "processMetadataValues",
+        "conditionLogic",
+        "conditions",
+        "label",
+        "ruleActions",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_condition_logic = None;
+        let mut slot_conditions = Default::default();
+        let mut slot_label = None;
+        let mut slot_rule_actions = Default::default();
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => read_single(&mut slot_condition_logic, "conditionLogic", &mut map)?,
+                Some(2) => append(&mut slot_conditions, &mut map)?,
+                Some(3) => read_single(&mut slot_label, "label", &mut map)?,
+                Some(4) => append(&mut slot_rule_actions, &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            process_metadata_values: slot_process_metadata_values,
+            condition_logic: slot_condition_logic.unwrap_or_default(),
+            conditions: slot_conditions,
+            label: slot_label.unwrap_or_default(),
+            rule_actions: slot_rule_actions,
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl FlowScreenRule {
@@ -18756,7 +22931,7 @@ pub(crate) static FLOW_SCREEN_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor
 impl crate::descriptor::Described for FlowScreenRule {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_SCREEN_RULE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct FlowScreenRuleAction {
     #[serde(rename = "processMetadataValues", default)]
@@ -18767,6 +22942,42 @@ pub struct FlowScreenRuleAction {
     pub field_reference: String,
     #[serde(rename = "value", default, skip_serializing_if = "Option::is_none")]
     pub value: Option<FlowElementReferenceOrValue>,
+}
+impl<'de> serde::Deserialize<'de> for FlowScreenRuleAction {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for FlowScreenRuleAction {
+    const NAME: &'static str = "FlowScreenRuleAction";
+    const FIELDS: &'static [&'static str] = &[
+        "processMetadataValues",
+        "attribute",
+        "fieldReference",
+        "value",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_attribute = None;
+        let mut slot_field_reference = None;
+        let mut slot_value = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => read_single(&mut slot_attribute, "attribute", &mut map)?,
+                Some(2) => read_single(&mut slot_field_reference, "fieldReference", &mut map)?,
+                Some(3) => read_single(&mut slot_value, "value", &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            process_metadata_values: slot_process_metadata_values,
+            attribute: slot_attribute.unwrap_or_default(),
+            field_reference: slot_field_reference.unwrap_or_default(),
+            value: slot_value.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl FlowScreenRuleAction {
@@ -18873,7 +23084,7 @@ impl crate::descriptor::Described for FlowScreenRuleAction {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &FLOW_SCREEN_RULE_ACTION_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct FlowScreenStyleSetting {
     #[serde(rename = "processMetadataValues", default)]
@@ -18884,6 +23095,42 @@ pub struct FlowScreenStyleSetting {
     pub property_value: FlowElementReferenceOrValue,
     #[serde(rename = "scope", default, skip_serializing_if = "Option::is_none")]
     pub scope: Option<String>,
+}
+impl<'de> serde::Deserialize<'de> for FlowScreenStyleSetting {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for FlowScreenStyleSetting {
+    const NAME: &'static str = "FlowScreenStyleSetting";
+    const FIELDS: &'static [&'static str] = &[
+        "processMetadataValues",
+        "propertyName",
+        "propertyValue",
+        "scope",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_property_name = None;
+        let mut slot_property_value = None;
+        let mut slot_scope = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => read_single(&mut slot_property_name, "propertyName", &mut map)?,
+                Some(2) => read_single(&mut slot_property_value, "propertyValue", &mut map)?,
+                Some(3) => read_single(&mut slot_scope, "scope", &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            process_metadata_values: slot_process_metadata_values,
+            property_name: slot_property_name.unwrap_or_default(),
+            property_value: slot_property_value.unwrap_or_default(),
+            scope: slot_scope.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl FlowScreenStyleSetting {
@@ -18993,7 +23240,7 @@ impl crate::descriptor::Described for FlowScreenStyleSetting {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &FLOW_SCREEN_STYLE_SETTING_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct FlowScreenTrigger {
     #[serde(rename = "processMetadataValues", default)]
@@ -19004,6 +23251,42 @@ pub struct FlowScreenTrigger {
     pub event_source: String,
     #[serde(rename = "handlers", default)]
     pub handlers: Vec<FlowScreenTriggerHandler>,
+}
+impl<'de> serde::Deserialize<'de> for FlowScreenTrigger {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for FlowScreenTrigger {
+    const NAME: &'static str = "FlowScreenTrigger";
+    const FIELDS: &'static [&'static str] = &[
+        "processMetadataValues",
+        "eventName",
+        "eventSource",
+        "handlers",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_event_name = None;
+        let mut slot_event_source = None;
+        let mut slot_handlers = Default::default();
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => read_single(&mut slot_event_name, "eventName", &mut map)?,
+                Some(2) => read_single(&mut slot_event_source, "eventSource", &mut map)?,
+                Some(3) => append(&mut slot_handlers, &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            process_metadata_values: slot_process_metadata_values,
+            event_name: slot_event_name.unwrap_or_default(),
+            event_source: slot_event_source.unwrap_or_default(),
+            handlers: slot_handlers,
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl FlowScreenTrigger {
@@ -19112,7 +23395,7 @@ pub(crate) static FLOW_SCREEN_TRIGGER_DESCRIPTOR: crate::descriptor::TypeDescrip
 impl crate::descriptor::Described for FlowScreenTrigger {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_SCREEN_TRIGGER_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct FlowScreenTriggerHandler {
     #[serde(rename = "processMetadataValues", default)]
@@ -19133,6 +23416,46 @@ pub struct FlowScreenTriggerHandler {
     pub init_behavior: Option<String>,
     #[serde(rename = "screenActionName", default)]
     pub screen_action_name: String,
+}
+impl<'de> serde::Deserialize<'de> for FlowScreenTriggerHandler {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for FlowScreenTriggerHandler {
+    const NAME: &'static str = "FlowScreenTriggerHandler";
+    const FIELDS: &'static [&'static str] = &[
+        "processMetadataValues",
+        "conditionLogic",
+        "conditions",
+        "initBehavior",
+        "screenActionName",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_condition_logic = None;
+        let mut slot_conditions = Default::default();
+        let mut slot_init_behavior = None;
+        let mut slot_screen_action_name = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => read_single(&mut slot_condition_logic, "conditionLogic", &mut map)?,
+                Some(2) => append(&mut slot_conditions, &mut map)?,
+                Some(3) => read_single(&mut slot_init_behavior, "initBehavior", &mut map)?,
+                Some(4) => read_single(&mut slot_screen_action_name, "screenActionName", &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            process_metadata_values: slot_process_metadata_values,
+            condition_logic: slot_condition_logic.unwrap_or_default(),
+            conditions: slot_conditions,
+            init_behavior: slot_init_behavior.unwrap_or_default(),
+            screen_action_name: slot_screen_action_name.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl FlowScreenTriggerHandler {
@@ -19257,7 +23580,7 @@ impl crate::descriptor::Described for FlowScreenTriggerHandler {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &FLOW_SCREEN_TRIGGER_HANDLER_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct FlowSendToFlow {
     #[serde(rename = "processMetadataValues", default)]
@@ -19273,7 +23596,6 @@ pub struct FlowSendToFlow {
     #[serde(
         rename = "elementSubtype",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub element_subtype: Option<FlowElementSubtype>,
@@ -19296,10 +23618,89 @@ pub struct FlowSendToFlow {
     #[serde(
         rename = "storeOutputAutomatically",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub store_output_automatically: Option<bool>,
+}
+impl<'de> serde::Deserialize<'de> for FlowSendToFlow {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for FlowSendToFlow {
+    const NAME: &'static str = "FlowSendToFlow";
+    const FIELDS: &'static [&'static str] = &[
+        "processMetadataValues",
+        "description",
+        "name",
+        "elementSubtype",
+        "group",
+        "label",
+        "locationX",
+        "locationY",
+        "connector",
+        "flowName",
+        "inputAssignments",
+        "outputAssignments",
+        "storeOutputAutomatically",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_description = None;
+        let mut slot_name = None;
+        let mut slot_element_subtype = None;
+        let mut slot_group = None;
+        let mut slot_label = None;
+        let mut slot_location_x = None;
+        let mut slot_location_y = None;
+        let mut slot_connector = None;
+        let mut slot_flow_name = None;
+        let mut slot_input_assignments = Default::default();
+        let mut slot_output_assignments = Default::default();
+        let mut slot_store_output_automatically = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(2) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(3) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_element_subtype,
+                    "elementSubtype",
+                    &mut map,
+                )?,
+                Some(4) => read_single(&mut slot_group, "group", &mut map)?,
+                Some(5) => read_single(&mut slot_label, "label", &mut map)?,
+                Some(6) => read_single(&mut slot_location_x, "locationX", &mut map)?,
+                Some(7) => read_single(&mut slot_location_y, "locationY", &mut map)?,
+                Some(8) => read_single(&mut slot_connector, "connector", &mut map)?,
+                Some(9) => read_single(&mut slot_flow_name, "flowName", &mut map)?,
+                Some(10) => append(&mut slot_input_assignments, &mut map)?,
+                Some(11) => append(&mut slot_output_assignments, &mut map)?,
+                Some(12) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_store_output_automatically,
+                    "storeOutputAutomatically",
+                    &mut map,
+                )?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            process_metadata_values: slot_process_metadata_values,
+            description: slot_description.unwrap_or_default(),
+            name: slot_name.unwrap_or_default(),
+            element_subtype: slot_element_subtype.unwrap_or_default(),
+            group: slot_group.unwrap_or_default(),
+            label: slot_label.unwrap_or_default(),
+            location_x: slot_location_x.unwrap_or_default(),
+            location_y: slot_location_y.unwrap_or_default(),
+            connector: slot_connector.unwrap_or_default(),
+            flow_name: slot_flow_name.unwrap_or_default(),
+            input_assignments: slot_input_assignments,
+            output_assignments: slot_output_assignments,
+            store_output_automatically: slot_store_output_automatically.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl FlowSendToFlow {
@@ -19567,7 +23968,7 @@ pub(crate) static FLOW_SEND_TO_FLOW_DESCRIPTOR: crate::descriptor::TypeDescripto
 impl crate::descriptor::Described for FlowSendToFlow {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_SEND_TO_FLOW_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct FlowStage {
     #[serde(rename = "processMetadataValues", default)]
@@ -19586,6 +23987,50 @@ pub struct FlowStage {
     pub label: String,
     #[serde(rename = "stageOrder", default)]
     pub stage_order: i32,
+}
+impl<'de> serde::Deserialize<'de> for FlowStage {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for FlowStage {
+    const NAME: &'static str = "FlowStage";
+    const FIELDS: &'static [&'static str] = &[
+        "processMetadataValues",
+        "description",
+        "name",
+        "isActive",
+        "label",
+        "stageOrder",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_description = None;
+        let mut slot_name = None;
+        let mut slot_is_active = None;
+        let mut slot_label = None;
+        let mut slot_stage_order = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(2) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(3) => read_single(&mut slot_is_active, "isActive", &mut map)?,
+                Some(4) => read_single(&mut slot_label, "label", &mut map)?,
+                Some(5) => read_single(&mut slot_stage_order, "stageOrder", &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            process_metadata_values: slot_process_metadata_values,
+            description: slot_description.unwrap_or_default(),
+            name: slot_name.unwrap_or_default(),
+            is_active: slot_is_active.unwrap_or_default(),
+            label: slot_label.unwrap_or_default(),
+            stage_order: slot_stage_order.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl FlowStage {
@@ -19723,7 +24168,7 @@ pub(crate) static FLOW_STAGE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
 impl crate::descriptor::Described for FlowStage {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_STAGE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct FlowStageStep {
     #[serde(rename = "processMetadataValues", default)]
@@ -19745,7 +24190,6 @@ pub struct FlowStageStep {
     #[serde(
         rename = "actionType",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub action_type: Option<crate::common::InvocableActionType>,
@@ -19764,21 +24208,18 @@ pub struct FlowStageStep {
     #[serde(
         rename = "autoApprovalActionType",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub auto_approval_action_type: Option<crate::common::InvocableActionType>,
     #[serde(
         rename = "canAssigneeEdit",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub can_assignee_edit: Option<bool>,
     #[serde(
         rename = "debugSimulateStep",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub debug_simulate_step: Option<bool>,
@@ -19795,7 +24236,6 @@ pub struct FlowStageStep {
     #[serde(
         rename = "entryActionType",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub entry_action_type: Option<crate::common::InvocableActionType>,
@@ -19816,7 +24256,6 @@ pub struct FlowStageStep {
     #[serde(
         rename = "exitActionType",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub exit_action_type: Option<crate::common::InvocableActionType>,
@@ -19839,7 +24278,6 @@ pub struct FlowStageStep {
     #[serde(
         rename = "requiresAsyncProcessing",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub requires_async_processing: Option<bool>,
@@ -19849,17 +24287,11 @@ pub struct FlowStageStep {
         skip_serializing_if = "Option::is_none"
     )]
     pub requires_multi_member_approval: Option<String>,
-    #[serde(
-        rename = "runAsUser",
-        default,
-        deserialize_with = "crate::empty_element::none_if_empty",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "runAsUser", default, skip_serializing_if = "Option::is_none")]
     pub run_as_user: Option<bool>,
     #[serde(
         rename = "shouldLock",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub should_lock: Option<bool>,
@@ -19868,10 +24300,221 @@ pub struct FlowStageStep {
     #[serde(
         rename = "stepSubtype",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub step_subtype: Option<FlowElementSubtype>,
+}
+impl<'de> serde::Deserialize<'de> for FlowStageStep {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for FlowStageStep {
+    const NAME: &'static str = "FlowStageStep";
+    const FIELDS: &'static [&'static str] = &[
+        "processMetadataValues",
+        "description",
+        "name",
+        "actionName",
+        "actionType",
+        "assignees",
+        "autoApprovalActionInputParameters",
+        "autoApprovalActionName",
+        "autoApprovalActionOutputParameters",
+        "autoApprovalActionType",
+        "canAssigneeEdit",
+        "debugSimulateStep",
+        "entryActionInputParameters",
+        "entryActionName",
+        "entryActionOutputParameters",
+        "entryActionType",
+        "entryConditionLogic",
+        "entryConditions",
+        "exitActionInputParameters",
+        "exitActionName",
+        "exitActionOutputParameters",
+        "exitActionType",
+        "exitConditionLogic",
+        "exitConditions",
+        "inputParameters",
+        "label",
+        "outputConfigParams",
+        "outputParameters",
+        "requiresAsyncProcessing",
+        "requiresMultiMemberApproval",
+        "runAsUser",
+        "shouldLock",
+        "sldsIcon",
+        "stepSubtype",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_description = None;
+        let mut slot_name = None;
+        let mut slot_action_name = None;
+        let mut slot_action_type = None;
+        let mut slot_assignees = Default::default();
+        let mut slot_auto_approval_action_input_parameters = Default::default();
+        let mut slot_auto_approval_action_name = None;
+        let mut slot_auto_approval_action_output_parameters = Default::default();
+        let mut slot_auto_approval_action_type = None;
+        let mut slot_can_assignee_edit = None;
+        let mut slot_debug_simulate_step = None;
+        let mut slot_entry_action_input_parameters = Default::default();
+        let mut slot_entry_action_name = None;
+        let mut slot_entry_action_output_parameters = Default::default();
+        let mut slot_entry_action_type = None;
+        let mut slot_entry_condition_logic = None;
+        let mut slot_entry_conditions = Default::default();
+        let mut slot_exit_action_input_parameters = Default::default();
+        let mut slot_exit_action_name = None;
+        let mut slot_exit_action_output_parameters = Default::default();
+        let mut slot_exit_action_type = None;
+        let mut slot_exit_condition_logic = None;
+        let mut slot_exit_conditions = Default::default();
+        let mut slot_input_parameters = Default::default();
+        let mut slot_label = None;
+        let mut slot_output_config_params = Default::default();
+        let mut slot_output_parameters = Default::default();
+        let mut slot_requires_async_processing = None;
+        let mut slot_requires_multi_member_approval = None;
+        let mut slot_run_as_user = None;
+        let mut slot_should_lock = None;
+        let mut slot_slds_icon = None;
+        let mut slot_step_subtype = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(2) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(3) => read_single(&mut slot_action_name, "actionName", &mut map)?,
+                Some(4) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_action_type,
+                    "actionType",
+                    &mut map,
+                )?,
+                Some(5) => append(&mut slot_assignees, &mut map)?,
+                Some(6) => append(&mut slot_auto_approval_action_input_parameters, &mut map)?,
+                Some(7) => read_single(
+                    &mut slot_auto_approval_action_name,
+                    "autoApprovalActionName",
+                    &mut map,
+                )?,
+                Some(8) => append(&mut slot_auto_approval_action_output_parameters, &mut map)?,
+                Some(9) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_auto_approval_action_type,
+                    "autoApprovalActionType",
+                    &mut map,
+                )?,
+                Some(10) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_can_assignee_edit,
+                    "canAssigneeEdit",
+                    &mut map,
+                )?,
+                Some(11) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_debug_simulate_step,
+                    "debugSimulateStep",
+                    &mut map,
+                )?,
+                Some(12) => append(&mut slot_entry_action_input_parameters, &mut map)?,
+                Some(13) => read_single(&mut slot_entry_action_name, "entryActionName", &mut map)?,
+                Some(14) => append(&mut slot_entry_action_output_parameters, &mut map)?,
+                Some(15) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_entry_action_type,
+                    "entryActionType",
+                    &mut map,
+                )?,
+                Some(16) => read_single(
+                    &mut slot_entry_condition_logic,
+                    "entryConditionLogic",
+                    &mut map,
+                )?,
+                Some(17) => append(&mut slot_entry_conditions, &mut map)?,
+                Some(18) => append(&mut slot_exit_action_input_parameters, &mut map)?,
+                Some(19) => read_single(&mut slot_exit_action_name, "exitActionName", &mut map)?,
+                Some(20) => append(&mut slot_exit_action_output_parameters, &mut map)?,
+                Some(21) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_exit_action_type,
+                    "exitActionType",
+                    &mut map,
+                )?,
+                Some(22) => read_single(
+                    &mut slot_exit_condition_logic,
+                    "exitConditionLogic",
+                    &mut map,
+                )?,
+                Some(23) => append(&mut slot_exit_conditions, &mut map)?,
+                Some(24) => append(&mut slot_input_parameters, &mut map)?,
+                Some(25) => read_single(&mut slot_label, "label", &mut map)?,
+                Some(26) => append(&mut slot_output_config_params, &mut map)?,
+                Some(27) => append(&mut slot_output_parameters, &mut map)?,
+                Some(28) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_requires_async_processing,
+                    "requiresAsyncProcessing",
+                    &mut map,
+                )?,
+                Some(29) => read_single(
+                    &mut slot_requires_multi_member_approval,
+                    "requiresMultiMemberApproval",
+                    &mut map,
+                )?,
+                Some(30) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_run_as_user,
+                    "runAsUser",
+                    &mut map,
+                )?,
+                Some(31) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_should_lock,
+                    "shouldLock",
+                    &mut map,
+                )?,
+                Some(32) => read_single(&mut slot_slds_icon, "sldsIcon", &mut map)?,
+                Some(33) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_step_subtype,
+                    "stepSubtype",
+                    &mut map,
+                )?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            process_metadata_values: slot_process_metadata_values,
+            description: slot_description.unwrap_or_default(),
+            name: slot_name.unwrap_or_default(),
+            action_name: slot_action_name.unwrap_or_default(),
+            action_type: slot_action_type.unwrap_or_default(),
+            assignees: slot_assignees,
+            auto_approval_action_input_parameters: slot_auto_approval_action_input_parameters,
+            auto_approval_action_name: slot_auto_approval_action_name.unwrap_or_default(),
+            auto_approval_action_output_parameters: slot_auto_approval_action_output_parameters,
+            auto_approval_action_type: slot_auto_approval_action_type.unwrap_or_default(),
+            can_assignee_edit: slot_can_assignee_edit.unwrap_or_default(),
+            debug_simulate_step: slot_debug_simulate_step.unwrap_or_default(),
+            entry_action_input_parameters: slot_entry_action_input_parameters,
+            entry_action_name: slot_entry_action_name.unwrap_or_default(),
+            entry_action_output_parameters: slot_entry_action_output_parameters,
+            entry_action_type: slot_entry_action_type.unwrap_or_default(),
+            entry_condition_logic: slot_entry_condition_logic.unwrap_or_default(),
+            entry_conditions: slot_entry_conditions,
+            exit_action_input_parameters: slot_exit_action_input_parameters,
+            exit_action_name: slot_exit_action_name.unwrap_or_default(),
+            exit_action_output_parameters: slot_exit_action_output_parameters,
+            exit_action_type: slot_exit_action_type.unwrap_or_default(),
+            exit_condition_logic: slot_exit_condition_logic.unwrap_or_default(),
+            exit_conditions: slot_exit_conditions,
+            input_parameters: slot_input_parameters,
+            label: slot_label.unwrap_or_default(),
+            output_config_params: slot_output_config_params,
+            output_parameters: slot_output_parameters,
+            requires_async_processing: slot_requires_async_processing.unwrap_or_default(),
+            requires_multi_member_approval: slot_requires_multi_member_approval.unwrap_or_default(),
+            run_as_user: slot_run_as_user.unwrap_or_default(),
+            should_lock: slot_should_lock.unwrap_or_default(),
+            slds_icon: slot_slds_icon.unwrap_or_default(),
+            step_subtype: slot_step_subtype.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl FlowStageStep {
@@ -20578,7 +25221,7 @@ pub(crate) static FLOW_STAGE_STEP_DESCRIPTOR: crate::descriptor::TypeDescriptor 
 impl crate::descriptor::Described for FlowStageStep {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_STAGE_STEP_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct FlowStageStepAssignee {
     #[serde(rename = "processMetadataValues", default)]
@@ -20587,6 +25230,35 @@ pub struct FlowStageStepAssignee {
     pub assignee: Option<FlowElementReferenceOrValue>,
     #[serde(rename = "assigneeType")]
     pub assignee_type: FlowStageStepAssigneeType,
+}
+impl<'de> serde::Deserialize<'de> for FlowStageStepAssignee {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for FlowStageStepAssignee {
+    const NAME: &'static str = "FlowStageStepAssignee";
+    const FIELDS: &'static [&'static str] = &["processMetadataValues", "assignee", "assigneeType"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, required, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_assignee = None;
+        let mut slot_assignee_type = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => read_single(&mut slot_assignee, "assignee", &mut map)?,
+                Some(2) => read_single(&mut slot_assignee_type, "assigneeType", &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        let slot_assignee_type = required(slot_assignee_type, "assigneeType", &map)?;
+        Ok(Self {
+            process_metadata_values: slot_process_metadata_values,
+            assignee: slot_assignee.unwrap_or_default(),
+            assignee_type: slot_assignee_type,
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl FlowStageStepAssignee {
@@ -20747,7 +25419,7 @@ impl crate::descriptor::Described for FlowStageStepAssigneeType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &FLOW_STAGE_STEP_ASSIGNEE_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct FlowStageStepAutoApprovalActionInputParameter {
     #[serde(rename = "processMetadataValues", default)]
@@ -20756,6 +25428,34 @@ pub struct FlowStageStepAutoApprovalActionInputParameter {
     pub name: String,
     #[serde(rename = "value", default, skip_serializing_if = "Option::is_none")]
     pub value: Option<FlowElementReferenceOrValue>,
+}
+impl<'de> serde::Deserialize<'de> for FlowStageStepAutoApprovalActionInputParameter {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for FlowStageStepAutoApprovalActionInputParameter {
+    const NAME: &'static str = "FlowStageStepAutoApprovalActionInputParameter";
+    const FIELDS: &'static [&'static str] = &["processMetadataValues", "name", "value"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_name = None;
+        let mut slot_value = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(2) => read_single(&mut slot_value, "value", &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            process_metadata_values: slot_process_metadata_values,
+            name: slot_name.unwrap_or_default(),
+            value: slot_value.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl FlowStageStepAutoApprovalActionInputParameter {
@@ -20842,7 +25542,7 @@ impl crate::descriptor::Described for FlowStageStepAutoApprovalActionInputParame
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &FLOW_STAGE_STEP_AUTO_APPROVAL_ACTION_INPUT_PARAMETER_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct FlowStageStepAutoApprovalActionOutputParameter {
     #[serde(rename = "processMetadataValues", default)]
@@ -20851,6 +25551,36 @@ pub struct FlowStageStepAutoApprovalActionOutputParameter {
     pub assign_to_reference: String,
     #[serde(rename = "name", default)]
     pub name: String,
+}
+impl<'de> serde::Deserialize<'de> for FlowStageStepAutoApprovalActionOutputParameter {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for FlowStageStepAutoApprovalActionOutputParameter {
+    const NAME: &'static str = "FlowStageStepAutoApprovalActionOutputParameter";
+    const FIELDS: &'static [&'static str] = &["processMetadataValues", "assignToReference", "name"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_assign_to_reference = None;
+        let mut slot_name = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => {
+                    read_single(&mut slot_assign_to_reference, "assignToReference", &mut map)?
+                }
+                Some(2) => read_single(&mut slot_name, "name", &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            process_metadata_values: slot_process_metadata_values,
+            assign_to_reference: slot_assign_to_reference.unwrap_or_default(),
+            name: slot_name.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl FlowStageStepAutoApprovalActionOutputParameter {
@@ -20935,7 +25665,7 @@ impl crate::descriptor::Described for FlowStageStepAutoApprovalActionOutputParam
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &FLOW_STAGE_STEP_AUTO_APPROVAL_ACTION_OUTPUT_PARAMETER_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct FlowStageStepEntryActionInputParameter {
     #[serde(rename = "processMetadataValues", default)]
@@ -20944,6 +25674,34 @@ pub struct FlowStageStepEntryActionInputParameter {
     pub name: String,
     #[serde(rename = "value", default, skip_serializing_if = "Option::is_none")]
     pub value: Option<FlowElementReferenceOrValue>,
+}
+impl<'de> serde::Deserialize<'de> for FlowStageStepEntryActionInputParameter {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for FlowStageStepEntryActionInputParameter {
+    const NAME: &'static str = "FlowStageStepEntryActionInputParameter";
+    const FIELDS: &'static [&'static str] = &["processMetadataValues", "name", "value"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_name = None;
+        let mut slot_value = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(2) => read_single(&mut slot_value, "value", &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            process_metadata_values: slot_process_metadata_values,
+            name: slot_name.unwrap_or_default(),
+            value: slot_value.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl FlowStageStepEntryActionInputParameter {
@@ -21030,7 +25788,7 @@ impl crate::descriptor::Described for FlowStageStepEntryActionInputParameter {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &FLOW_STAGE_STEP_ENTRY_ACTION_INPUT_PARAMETER_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct FlowStageStepEntryActionOutputParameter {
     #[serde(rename = "processMetadataValues", default)]
@@ -21039,6 +25797,36 @@ pub struct FlowStageStepEntryActionOutputParameter {
     pub assign_to_reference: String,
     #[serde(rename = "name", default)]
     pub name: String,
+}
+impl<'de> serde::Deserialize<'de> for FlowStageStepEntryActionOutputParameter {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for FlowStageStepEntryActionOutputParameter {
+    const NAME: &'static str = "FlowStageStepEntryActionOutputParameter";
+    const FIELDS: &'static [&'static str] = &["processMetadataValues", "assignToReference", "name"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_assign_to_reference = None;
+        let mut slot_name = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => {
+                    read_single(&mut slot_assign_to_reference, "assignToReference", &mut map)?
+                }
+                Some(2) => read_single(&mut slot_name, "name", &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            process_metadata_values: slot_process_metadata_values,
+            assign_to_reference: slot_assign_to_reference.unwrap_or_default(),
+            name: slot_name.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl FlowStageStepEntryActionOutputParameter {
@@ -21123,7 +25911,7 @@ impl crate::descriptor::Described for FlowStageStepEntryActionOutputParameter {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &FLOW_STAGE_STEP_ENTRY_ACTION_OUTPUT_PARAMETER_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct FlowStageStepExitActionInputParameter {
     #[serde(rename = "processMetadataValues", default)]
@@ -21132,6 +25920,34 @@ pub struct FlowStageStepExitActionInputParameter {
     pub name: String,
     #[serde(rename = "value", default, skip_serializing_if = "Option::is_none")]
     pub value: Option<FlowElementReferenceOrValue>,
+}
+impl<'de> serde::Deserialize<'de> for FlowStageStepExitActionInputParameter {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for FlowStageStepExitActionInputParameter {
+    const NAME: &'static str = "FlowStageStepExitActionInputParameter";
+    const FIELDS: &'static [&'static str] = &["processMetadataValues", "name", "value"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_name = None;
+        let mut slot_value = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(2) => read_single(&mut slot_value, "value", &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            process_metadata_values: slot_process_metadata_values,
+            name: slot_name.unwrap_or_default(),
+            value: slot_value.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl FlowStageStepExitActionInputParameter {
@@ -21218,7 +26034,7 @@ impl crate::descriptor::Described for FlowStageStepExitActionInputParameter {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &FLOW_STAGE_STEP_EXIT_ACTION_INPUT_PARAMETER_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct FlowStageStepExitActionOutputParameter {
     #[serde(rename = "processMetadataValues", default)]
@@ -21227,6 +26043,36 @@ pub struct FlowStageStepExitActionOutputParameter {
     pub assign_to_reference: String,
     #[serde(rename = "name", default)]
     pub name: String,
+}
+impl<'de> serde::Deserialize<'de> for FlowStageStepExitActionOutputParameter {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for FlowStageStepExitActionOutputParameter {
+    const NAME: &'static str = "FlowStageStepExitActionOutputParameter";
+    const FIELDS: &'static [&'static str] = &["processMetadataValues", "assignToReference", "name"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_assign_to_reference = None;
+        let mut slot_name = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => {
+                    read_single(&mut slot_assign_to_reference, "assignToReference", &mut map)?
+                }
+                Some(2) => read_single(&mut slot_name, "name", &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            process_metadata_values: slot_process_metadata_values,
+            assign_to_reference: slot_assign_to_reference.unwrap_or_default(),
+            name: slot_name.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl FlowStageStepExitActionOutputParameter {
@@ -21311,7 +26157,7 @@ impl crate::descriptor::Described for FlowStageStepExitActionOutputParameter {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &FLOW_STAGE_STEP_EXIT_ACTION_OUTPUT_PARAMETER_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct FlowStageStepInputParameter {
     #[serde(rename = "processMetadataValues", default)]
@@ -21320,6 +26166,34 @@ pub struct FlowStageStepInputParameter {
     pub name: String,
     #[serde(rename = "value", default, skip_serializing_if = "Option::is_none")]
     pub value: Option<FlowElementReferenceOrValue>,
+}
+impl<'de> serde::Deserialize<'de> for FlowStageStepInputParameter {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for FlowStageStepInputParameter {
+    const NAME: &'static str = "FlowStageStepInputParameter";
+    const FIELDS: &'static [&'static str] = &["processMetadataValues", "name", "value"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_name = None;
+        let mut slot_value = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(2) => read_single(&mut slot_value, "value", &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            process_metadata_values: slot_process_metadata_values,
+            name: slot_name.unwrap_or_default(),
+            value: slot_value.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl FlowStageStepInputParameter {
@@ -21408,7 +26282,7 @@ impl crate::descriptor::Described for FlowStageStepInputParameter {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &FLOW_STAGE_STEP_INPUT_PARAMETER_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct FlowStageStepOutputConfigParam {
     #[serde(rename = "processMetadataValues", default)]
@@ -21417,6 +26291,34 @@ pub struct FlowStageStepOutputConfigParam {
     pub name: String,
     #[serde(rename = "value", default)]
     pub value: FlowElementReferenceOrValue,
+}
+impl<'de> serde::Deserialize<'de> for FlowStageStepOutputConfigParam {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for FlowStageStepOutputConfigParam {
+    const NAME: &'static str = "FlowStageStepOutputConfigParam";
+    const FIELDS: &'static [&'static str] = &["processMetadataValues", "name", "value"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_name = None;
+        let mut slot_value = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(2) => read_single(&mut slot_value, "value", &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            process_metadata_values: slot_process_metadata_values,
+            name: slot_name.unwrap_or_default(),
+            value: slot_value.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl FlowStageStepOutputConfigParam {
@@ -21503,7 +26405,7 @@ impl crate::descriptor::Described for FlowStageStepOutputConfigParam {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &FLOW_STAGE_STEP_OUTPUT_CONFIG_PARAM_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct FlowStageStepOutputParameter {
     #[serde(rename = "processMetadataValues", default)]
@@ -21512,6 +26414,36 @@ pub struct FlowStageStepOutputParameter {
     pub assign_to_reference: String,
     #[serde(rename = "name", default)]
     pub name: String,
+}
+impl<'de> serde::Deserialize<'de> for FlowStageStepOutputParameter {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for FlowStageStepOutputParameter {
+    const NAME: &'static str = "FlowStageStepOutputParameter";
+    const FIELDS: &'static [&'static str] = &["processMetadataValues", "assignToReference", "name"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_assign_to_reference = None;
+        let mut slot_name = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => {
+                    read_single(&mut slot_assign_to_reference, "assignToReference", &mut map)?
+                }
+                Some(2) => read_single(&mut slot_name, "name", &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            process_metadata_values: slot_process_metadata_values,
+            assign_to_reference: slot_assign_to_reference.unwrap_or_default(),
+            name: slot_name.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl FlowStageStepOutputParameter {
@@ -21600,7 +26532,7 @@ impl crate::descriptor::Described for FlowStageStepOutputParameter {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &FLOW_STAGE_STEP_OUTPUT_PARAMETER_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct FlowStart {
     #[serde(rename = "processMetadataValues", default)]
@@ -21616,7 +26548,6 @@ pub struct FlowStart {
     #[serde(
         rename = "elementSubtype",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub element_subtype: Option<FlowElementSubtype>,
@@ -21661,7 +26592,6 @@ pub struct FlowStart {
     #[serde(
         rename = "contactPointDedupeWindowDays",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub contact_point_dedupe_window_days: Option<i32>,
@@ -21672,25 +26602,14 @@ pub struct FlowStart {
     #[serde(
         rename = "doesRequireRecordChangedToMeetCriteria",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub does_require_record_changed_to_meet_criteria: Option<bool>,
-    #[serde(
-        rename = "entryType",
-        default,
-        deserialize_with = "crate::empty_element::none_if_empty",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "entryType", default, skip_serializing_if = "Option::is_none")]
     pub entry_type: Option<FlowEntryType>,
     #[serde(rename = "eventName", default, skip_serializing_if = "Option::is_none")]
     pub event_name: Option<String>,
-    #[serde(
-        rename = "eventType",
-        default,
-        deserialize_with = "crate::empty_element::none_if_empty",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "eventType", default, skip_serializing_if = "Option::is_none")]
     pub event_type: Option<crate::common::InvocableActionType>,
     #[serde(
         rename = "fanOutAction",
@@ -21715,7 +26634,6 @@ pub struct FlowStart {
     #[serde(
         rename = "flowRunAsUser",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub flow_run_as_user: Option<FlowRunAsUser>,
@@ -21729,17 +26647,11 @@ pub struct FlowStart {
     pub individual_object_related_field: Option<String>,
     #[serde(rename = "inputs", default)]
     pub inputs: Vec<FlowStartInputParameter>,
-    #[serde(
-        rename = "isAsync",
-        default,
-        deserialize_with = "crate::empty_element::none_if_empty",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "isAsync", default, skip_serializing_if = "Option::is_none")]
     pub is_async: Option<bool>,
     #[serde(
         rename = "isContactPointDedupeEnabled",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_contact_point_dedupe_enabled: Option<bool>,
@@ -21752,7 +26664,6 @@ pub struct FlowStart {
     #[serde(
         rename = "maxBatchSize",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub max_batch_size: Option<i32>,
@@ -21779,21 +26690,18 @@ pub struct FlowStart {
     #[serde(
         rename = "publishSegment",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub publish_segment: Option<bool>,
     #[serde(
         rename = "recordTriggerType",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub record_trigger_type: Option<RecordTriggerType>,
     #[serde(
         rename = "reentryMode",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub reentry_mode: Option<FlowReentryMode>,
@@ -21824,14 +26732,12 @@ pub struct FlowStart {
     #[serde(
         rename = "sendMsgToOneContactPtPerIndv",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub send_msg_to_one_contact_pt_per_indv: Option<bool>,
     #[serde(
         rename = "triggerType",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub trigger_type: Option<FlowTriggerType>,
@@ -21855,6 +26761,335 @@ pub struct FlowStart {
         skip_serializing_if = "Option::is_none"
     )]
     pub version_string: Option<String>,
+}
+impl<'de> serde::Deserialize<'de> for FlowStart {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for FlowStart {
+    const NAME: &'static str = "FlowStart";
+    const FIELDS: &'static [&'static str] = &[
+        "processMetadataValues",
+        "description",
+        "name",
+        "elementSubtype",
+        "group",
+        "label",
+        "locationX",
+        "locationY",
+        "activation",
+        "activationDef",
+        "activationTemplate",
+        "capabilityTypes",
+        "conditionLogic",
+        "conditions",
+        "connector",
+        "contactPointDedupeWindowDays",
+        "dataGraph",
+        "dataTypeMappings",
+        "doesRequireRecordChangedToMeetCriteria",
+        "entryType",
+        "eventName",
+        "eventType",
+        "fanOutAction",
+        "filterFormula",
+        "filterLogic",
+        "filters",
+        "flowRunAsUser",
+        "form",
+        "individualObjectRelatedField",
+        "inputs",
+        "isAsync",
+        "isContactPointDedupeEnabled",
+        "listAction",
+        "maxBatchSize",
+        "object",
+        "objectContainer",
+        "platformDataType",
+        "prioritizedContactPointsList",
+        "publishSegment",
+        "recordTriggerType",
+        "reentryMode",
+        "relatedRecordObject",
+        "relatedRecordPrimaryField",
+        "relatedRecordReferenceField",
+        "schedule",
+        "scheduledPaths",
+        "segment",
+        "sendMsgToOneContactPtPerIndv",
+        "triggerType",
+        "triggeringDataGraph",
+        "triggeringDataModelObjectPath",
+        "triggers",
+        "versionString",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_description = None;
+        let mut slot_name = None;
+        let mut slot_element_subtype = None;
+        let mut slot_group = None;
+        let mut slot_label = None;
+        let mut slot_location_x = None;
+        let mut slot_location_y = None;
+        let mut slot_activation = None;
+        let mut slot_activation_def = None;
+        let mut slot_activation_template = None;
+        let mut slot_capability_types = Default::default();
+        let mut slot_condition_logic = None;
+        let mut slot_conditions = Default::default();
+        let mut slot_connector = None;
+        let mut slot_contact_point_dedupe_window_days = None;
+        let mut slot_data_graph = None;
+        let mut slot_data_type_mappings = Default::default();
+        let mut slot_does_require_record_changed_to_meet_criteria = None;
+        let mut slot_entry_type = None;
+        let mut slot_event_name = None;
+        let mut slot_event_type = None;
+        let mut slot_fan_out_action = None;
+        let mut slot_filter_formula = None;
+        let mut slot_filter_logic = None;
+        let mut slot_filters = Default::default();
+        let mut slot_flow_run_as_user = None;
+        let mut slot_form = None;
+        let mut slot_individual_object_related_field = None;
+        let mut slot_inputs = Default::default();
+        let mut slot_is_async = None;
+        let mut slot_is_contact_point_dedupe_enabled = None;
+        let mut slot_list_action = None;
+        let mut slot_max_batch_size = None;
+        let mut slot_object = None;
+        let mut slot_object_container = None;
+        let mut slot_platform_data_type = None;
+        let mut slot_prioritized_contact_points_list = None;
+        let mut slot_publish_segment = None;
+        let mut slot_record_trigger_type = None;
+        let mut slot_reentry_mode = None;
+        let mut slot_related_record_object = None;
+        let mut slot_related_record_primary_field = None;
+        let mut slot_related_record_reference_field = None;
+        let mut slot_schedule = None;
+        let mut slot_scheduled_paths = Default::default();
+        let mut slot_segment = None;
+        let mut slot_send_msg_to_one_contact_pt_per_indv = None;
+        let mut slot_trigger_type = None;
+        let mut slot_triggering_data_graph = None;
+        let mut slot_triggering_data_model_object_path = None;
+        let mut slot_triggers = Default::default();
+        let mut slot_version_string = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(2) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(3) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_element_subtype,
+                    "elementSubtype",
+                    &mut map,
+                )?,
+                Some(4) => read_single(&mut slot_group, "group", &mut map)?,
+                Some(5) => read_single(&mut slot_label, "label", &mut map)?,
+                Some(6) => read_single(&mut slot_location_x, "locationX", &mut map)?,
+                Some(7) => read_single(&mut slot_location_y, "locationY", &mut map)?,
+                Some(8) => read_single(&mut slot_activation, "activation", &mut map)?,
+                Some(9) => read_single(&mut slot_activation_def, "activationDef", &mut map)?,
+                Some(10) => read_single(
+                    &mut slot_activation_template,
+                    "activationTemplate",
+                    &mut map,
+                )?,
+                Some(11) => append(&mut slot_capability_types, &mut map)?,
+                Some(12) => read_single(&mut slot_condition_logic, "conditionLogic", &mut map)?,
+                Some(13) => append(&mut slot_conditions, &mut map)?,
+                Some(14) => read_single(&mut slot_connector, "connector", &mut map)?,
+                Some(15) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_contact_point_dedupe_window_days,
+                    "contactPointDedupeWindowDays",
+                    &mut map,
+                )?,
+                Some(16) => read_single(&mut slot_data_graph, "dataGraph", &mut map)?,
+                Some(17) => append(&mut slot_data_type_mappings, &mut map)?,
+                Some(18) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_does_require_record_changed_to_meet_criteria,
+                    "doesRequireRecordChangedToMeetCriteria",
+                    &mut map,
+                )?,
+                Some(19) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_entry_type,
+                    "entryType",
+                    &mut map,
+                )?,
+                Some(20) => read_single(&mut slot_event_name, "eventName", &mut map)?,
+                Some(21) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_event_type,
+                    "eventType",
+                    &mut map,
+                )?,
+                Some(22) => read_single(&mut slot_fan_out_action, "fanOutAction", &mut map)?,
+                Some(23) => read_single(&mut slot_filter_formula, "filterFormula", &mut map)?,
+                Some(24) => read_single(&mut slot_filter_logic, "filterLogic", &mut map)?,
+                Some(25) => append(&mut slot_filters, &mut map)?,
+                Some(26) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_flow_run_as_user,
+                    "flowRunAsUser",
+                    &mut map,
+                )?,
+                Some(27) => read_single(&mut slot_form, "form", &mut map)?,
+                Some(28) => read_single(
+                    &mut slot_individual_object_related_field,
+                    "individualObjectRelatedField",
+                    &mut map,
+                )?,
+                Some(29) => append(&mut slot_inputs, &mut map)?,
+                Some(30) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_async,
+                    "isAsync",
+                    &mut map,
+                )?,
+                Some(31) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_contact_point_dedupe_enabled,
+                    "isContactPointDedupeEnabled",
+                    &mut map,
+                )?,
+                Some(32) => read_single(&mut slot_list_action, "listAction", &mut map)?,
+                Some(33) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_max_batch_size,
+                    "maxBatchSize",
+                    &mut map,
+                )?,
+                Some(34) => read_single(&mut slot_object, "object", &mut map)?,
+                Some(35) => read_single(&mut slot_object_container, "objectContainer", &mut map)?,
+                Some(36) => {
+                    read_single(&mut slot_platform_data_type, "platformDataType", &mut map)?
+                }
+                Some(37) => read_single(
+                    &mut slot_prioritized_contact_points_list,
+                    "prioritizedContactPointsList",
+                    &mut map,
+                )?,
+                Some(38) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_publish_segment,
+                    "publishSegment",
+                    &mut map,
+                )?,
+                Some(39) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_record_trigger_type,
+                    "recordTriggerType",
+                    &mut map,
+                )?,
+                Some(40) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_reentry_mode,
+                    "reentryMode",
+                    &mut map,
+                )?,
+                Some(41) => read_single(
+                    &mut slot_related_record_object,
+                    "relatedRecordObject",
+                    &mut map,
+                )?,
+                Some(42) => read_single(
+                    &mut slot_related_record_primary_field,
+                    "relatedRecordPrimaryField",
+                    &mut map,
+                )?,
+                Some(43) => read_single(
+                    &mut slot_related_record_reference_field,
+                    "relatedRecordReferenceField",
+                    &mut map,
+                )?,
+                Some(44) => read_single(&mut slot_schedule, "schedule", &mut map)?,
+                Some(45) => append(&mut slot_scheduled_paths, &mut map)?,
+                Some(46) => read_single(&mut slot_segment, "segment", &mut map)?,
+                Some(47) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_send_msg_to_one_contact_pt_per_indv,
+                    "sendMsgToOneContactPtPerIndv",
+                    &mut map,
+                )?,
+                Some(48) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_trigger_type,
+                    "triggerType",
+                    &mut map,
+                )?,
+                Some(49) => read_single(
+                    &mut slot_triggering_data_graph,
+                    "triggeringDataGraph",
+                    &mut map,
+                )?,
+                Some(50) => read_single(
+                    &mut slot_triggering_data_model_object_path,
+                    "triggeringDataModelObjectPath",
+                    &mut map,
+                )?,
+                Some(51) => append(&mut slot_triggers, &mut map)?,
+                Some(52) => read_single(&mut slot_version_string, "versionString", &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            process_metadata_values: slot_process_metadata_values,
+            description: slot_description.unwrap_or_default(),
+            name: slot_name.unwrap_or_default(),
+            element_subtype: slot_element_subtype.unwrap_or_default(),
+            group: slot_group.unwrap_or_default(),
+            label: slot_label.unwrap_or_default(),
+            location_x: slot_location_x.unwrap_or_default(),
+            location_y: slot_location_y.unwrap_or_default(),
+            activation: slot_activation.unwrap_or_default(),
+            activation_def: slot_activation_def.unwrap_or_default(),
+            activation_template: slot_activation_template.unwrap_or_default(),
+            capability_types: slot_capability_types,
+            condition_logic: slot_condition_logic.unwrap_or_default(),
+            conditions: slot_conditions,
+            connector: slot_connector.unwrap_or_default(),
+            contact_point_dedupe_window_days: slot_contact_point_dedupe_window_days
+                .unwrap_or_default(),
+            data_graph: slot_data_graph.unwrap_or_default(),
+            data_type_mappings: slot_data_type_mappings,
+            does_require_record_changed_to_meet_criteria:
+                slot_does_require_record_changed_to_meet_criteria.unwrap_or_default(),
+            entry_type: slot_entry_type.unwrap_or_default(),
+            event_name: slot_event_name.unwrap_or_default(),
+            event_type: slot_event_type.unwrap_or_default(),
+            fan_out_action: slot_fan_out_action.unwrap_or_default(),
+            filter_formula: slot_filter_formula.unwrap_or_default(),
+            filter_logic: slot_filter_logic.unwrap_or_default(),
+            filters: slot_filters,
+            flow_run_as_user: slot_flow_run_as_user.unwrap_or_default(),
+            form: slot_form.unwrap_or_default(),
+            individual_object_related_field: slot_individual_object_related_field
+                .unwrap_or_default(),
+            inputs: slot_inputs,
+            is_async: slot_is_async.unwrap_or_default(),
+            is_contact_point_dedupe_enabled: slot_is_contact_point_dedupe_enabled
+                .unwrap_or_default(),
+            list_action: slot_list_action.unwrap_or_default(),
+            max_batch_size: slot_max_batch_size.unwrap_or_default(),
+            object: slot_object.unwrap_or_default(),
+            object_container: slot_object_container.unwrap_or_default(),
+            platform_data_type: slot_platform_data_type.unwrap_or_default(),
+            prioritized_contact_points_list: slot_prioritized_contact_points_list
+                .unwrap_or_default(),
+            publish_segment: slot_publish_segment.unwrap_or_default(),
+            record_trigger_type: slot_record_trigger_type.unwrap_or_default(),
+            reentry_mode: slot_reentry_mode.unwrap_or_default(),
+            related_record_object: slot_related_record_object.unwrap_or_default(),
+            related_record_primary_field: slot_related_record_primary_field.unwrap_or_default(),
+            related_record_reference_field: slot_related_record_reference_field.unwrap_or_default(),
+            schedule: slot_schedule.unwrap_or_default(),
+            scheduled_paths: slot_scheduled_paths,
+            segment: slot_segment.unwrap_or_default(),
+            send_msg_to_one_contact_pt_per_indv: slot_send_msg_to_one_contact_pt_per_indv
+                .unwrap_or_default(),
+            trigger_type: slot_trigger_type.unwrap_or_default(),
+            triggering_data_graph: slot_triggering_data_graph.unwrap_or_default(),
+            triggering_data_model_object_path: slot_triggering_data_model_object_path
+                .unwrap_or_default(),
+            triggers: slot_triggers,
+            version_string: slot_version_string.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl FlowStart {
@@ -22960,7 +28195,7 @@ pub(crate) static FLOW_START_FREQUENCY_DESCRIPTOR: crate::descriptor::TypeDescri
 impl crate::descriptor::Described for FlowStartFrequency {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_START_FREQUENCY_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct FlowStartInputParameter {
     #[serde(rename = "processMetadataValues", default)]
@@ -22969,6 +28204,34 @@ pub struct FlowStartInputParameter {
     pub name: String,
     #[serde(rename = "value", default, skip_serializing_if = "Option::is_none")]
     pub value: Option<FlowElementReferenceOrValue>,
+}
+impl<'de> serde::Deserialize<'de> for FlowStartInputParameter {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for FlowStartInputParameter {
+    const NAME: &'static str = "FlowStartInputParameter";
+    const FIELDS: &'static [&'static str] = &["processMetadataValues", "name", "value"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_name = None;
+        let mut slot_value = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(2) => read_single(&mut slot_value, "value", &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            process_metadata_values: slot_process_metadata_values,
+            name: slot_name.unwrap_or_default(),
+            value: slot_value.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl FlowStartInputParameter {
@@ -23057,7 +28320,7 @@ impl crate::descriptor::Described for FlowStartInputParameter {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &FLOW_START_INPUT_PARAMETER_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct FlowStep {
     #[serde(rename = "processMetadataValues", default)]
@@ -23073,7 +28336,6 @@ pub struct FlowStep {
     #[serde(
         rename = "elementSubtype",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub element_subtype: Option<FlowElementSubtype>,
@@ -23087,6 +28349,66 @@ pub struct FlowStep {
     pub location_y: i32,
     #[serde(rename = "connectors", default)]
     pub connectors: Vec<FlowConnector>,
+}
+impl<'de> serde::Deserialize<'de> for FlowStep {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for FlowStep {
+    const NAME: &'static str = "FlowStep";
+    const FIELDS: &'static [&'static str] = &[
+        "processMetadataValues",
+        "description",
+        "name",
+        "elementSubtype",
+        "group",
+        "label",
+        "locationX",
+        "locationY",
+        "connectors",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_description = None;
+        let mut slot_name = None;
+        let mut slot_element_subtype = None;
+        let mut slot_group = None;
+        let mut slot_label = None;
+        let mut slot_location_x = None;
+        let mut slot_location_y = None;
+        let mut slot_connectors = Default::default();
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(2) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(3) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_element_subtype,
+                    "elementSubtype",
+                    &mut map,
+                )?,
+                Some(4) => read_single(&mut slot_group, "group", &mut map)?,
+                Some(5) => read_single(&mut slot_label, "label", &mut map)?,
+                Some(6) => read_single(&mut slot_location_x, "locationX", &mut map)?,
+                Some(7) => read_single(&mut slot_location_y, "locationY", &mut map)?,
+                Some(8) => append(&mut slot_connectors, &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            process_metadata_values: slot_process_metadata_values,
+            description: slot_description.unwrap_or_default(),
+            name: slot_name.unwrap_or_default(),
+            element_subtype: slot_element_subtype.unwrap_or_default(),
+            group: slot_group.unwrap_or_default(),
+            label: slot_label.unwrap_or_default(),
+            location_x: slot_location_x.unwrap_or_default(),
+            location_y: slot_location_y.unwrap_or_default(),
+            connectors: slot_connectors,
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl FlowStep {
@@ -23276,7 +28598,7 @@ pub(crate) static FLOW_STEP_DESCRIPTOR: crate::descriptor::TypeDescriptor =
 impl crate::descriptor::Described for FlowStep {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_STEP_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct FlowSubflow {
     #[serde(rename = "processMetadataValues", default)]
@@ -23292,7 +28614,6 @@ pub struct FlowSubflow {
     #[serde(
         rename = "elementSubtype",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub element_subtype: Option<FlowElementSubtype>,
@@ -23315,10 +28636,89 @@ pub struct FlowSubflow {
     #[serde(
         rename = "storeOutputAutomatically",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub store_output_automatically: Option<bool>,
+}
+impl<'de> serde::Deserialize<'de> for FlowSubflow {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for FlowSubflow {
+    const NAME: &'static str = "FlowSubflow";
+    const FIELDS: &'static [&'static str] = &[
+        "processMetadataValues",
+        "description",
+        "name",
+        "elementSubtype",
+        "group",
+        "label",
+        "locationX",
+        "locationY",
+        "connector",
+        "flowName",
+        "inputAssignments",
+        "outputAssignments",
+        "storeOutputAutomatically",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_description = None;
+        let mut slot_name = None;
+        let mut slot_element_subtype = None;
+        let mut slot_group = None;
+        let mut slot_label = None;
+        let mut slot_location_x = None;
+        let mut slot_location_y = None;
+        let mut slot_connector = None;
+        let mut slot_flow_name = None;
+        let mut slot_input_assignments = Default::default();
+        let mut slot_output_assignments = Default::default();
+        let mut slot_store_output_automatically = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(2) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(3) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_element_subtype,
+                    "elementSubtype",
+                    &mut map,
+                )?,
+                Some(4) => read_single(&mut slot_group, "group", &mut map)?,
+                Some(5) => read_single(&mut slot_label, "label", &mut map)?,
+                Some(6) => read_single(&mut slot_location_x, "locationX", &mut map)?,
+                Some(7) => read_single(&mut slot_location_y, "locationY", &mut map)?,
+                Some(8) => read_single(&mut slot_connector, "connector", &mut map)?,
+                Some(9) => read_single(&mut slot_flow_name, "flowName", &mut map)?,
+                Some(10) => append(&mut slot_input_assignments, &mut map)?,
+                Some(11) => append(&mut slot_output_assignments, &mut map)?,
+                Some(12) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_store_output_automatically,
+                    "storeOutputAutomatically",
+                    &mut map,
+                )?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            process_metadata_values: slot_process_metadata_values,
+            description: slot_description.unwrap_or_default(),
+            name: slot_name.unwrap_or_default(),
+            element_subtype: slot_element_subtype.unwrap_or_default(),
+            group: slot_group.unwrap_or_default(),
+            label: slot_label.unwrap_or_default(),
+            location_x: slot_location_x.unwrap_or_default(),
+            location_y: slot_location_y.unwrap_or_default(),
+            connector: slot_connector.unwrap_or_default(),
+            flow_name: slot_flow_name.unwrap_or_default(),
+            input_assignments: slot_input_assignments,
+            output_assignments: slot_output_assignments,
+            store_output_automatically: slot_store_output_automatically.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl FlowSubflow {
@@ -23586,7 +28986,7 @@ pub(crate) static FLOW_SUBFLOW_DESCRIPTOR: crate::descriptor::TypeDescriptor =
 impl crate::descriptor::Described for FlowSubflow {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_SUBFLOW_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct FlowSubflowInputAssignment {
     #[serde(rename = "processMetadataValues", default)]
@@ -23595,6 +28995,34 @@ pub struct FlowSubflowInputAssignment {
     pub name: String,
     #[serde(rename = "value", default, skip_serializing_if = "Option::is_none")]
     pub value: Option<FlowElementReferenceOrValue>,
+}
+impl<'de> serde::Deserialize<'de> for FlowSubflowInputAssignment {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for FlowSubflowInputAssignment {
+    const NAME: &'static str = "FlowSubflowInputAssignment";
+    const FIELDS: &'static [&'static str] = &["processMetadataValues", "name", "value"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_name = None;
+        let mut slot_value = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(2) => read_single(&mut slot_value, "value", &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            process_metadata_values: slot_process_metadata_values,
+            name: slot_name.unwrap_or_default(),
+            value: slot_value.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl FlowSubflowInputAssignment {
@@ -23683,7 +29111,7 @@ impl crate::descriptor::Described for FlowSubflowInputAssignment {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &FLOW_SUBFLOW_INPUT_ASSIGNMENT_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct FlowSubflowOutputAssignment {
     #[serde(rename = "processMetadataValues", default)]
@@ -23696,6 +29124,36 @@ pub struct FlowSubflowOutputAssignment {
     pub assign_to_reference: Option<String>,
     #[serde(rename = "name", default)]
     pub name: String,
+}
+impl<'de> serde::Deserialize<'de> for FlowSubflowOutputAssignment {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for FlowSubflowOutputAssignment {
+    const NAME: &'static str = "FlowSubflowOutputAssignment";
+    const FIELDS: &'static [&'static str] = &["processMetadataValues", "assignToReference", "name"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_assign_to_reference = None;
+        let mut slot_name = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => {
+                    read_single(&mut slot_assign_to_reference, "assignToReference", &mut map)?
+                }
+                Some(2) => read_single(&mut slot_name, "name", &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            process_metadata_values: slot_process_metadata_values,
+            assign_to_reference: slot_assign_to_reference.unwrap_or_default(),
+            name: slot_name.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl FlowSubflowOutputAssignment {
@@ -23787,7 +29245,7 @@ impl crate::descriptor::Described for FlowSubflowOutputAssignment {
 /// The Metadata API type `FlowTest`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-flowtest.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct FlowTest {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -23801,21 +29259,18 @@ pub struct FlowTest {
     #[serde(
         rename = "doesCommitChanges",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub does_commit_changes: Option<bool>,
     #[serde(
         rename = "doesSkipStartConditions",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub does_skip_start_conditions: Option<bool>,
     #[serde(
         rename = "doesTestWaitElement",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub does_test_wait_element: Option<bool>,
@@ -23828,7 +29283,6 @@ pub struct FlowTest {
     #[serde(
         rename = "isSubflowUseLatestFlowVer",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_subflow_use_latest_flow_ver: Option<bool>,
@@ -23844,13 +29298,104 @@ pub struct FlowTest {
     pub run_test_as_user: Option<String>,
     #[serde(rename = "testPoints", default)]
     pub test_points: Vec<FlowTestPoint>,
-    #[serde(
-        rename = "testType",
-        default,
-        deserialize_with = "crate::empty_element::none_if_empty",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "testType", default, skip_serializing_if = "Option::is_none")]
     pub test_type: Option<FlowTestType>,
+}
+impl<'de> serde::Deserialize<'de> for FlowTest {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for FlowTest {
+    const NAME: &'static str = "FlowTest";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "description",
+        "doesCommitChanges",
+        "doesSkipStartConditions",
+        "doesTestWaitElement",
+        "flowApiName",
+        "flowTestDataSources",
+        "flowTestFlowVersions",
+        "isSubflowUseLatestFlowVer",
+        "isolatedObjectExternalKeys",
+        "label",
+        "runTestAsUser",
+        "testPoints",
+        "testType",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        let mut slot_full_name = None;
+        let mut slot_description = None;
+        let mut slot_does_commit_changes = None;
+        let mut slot_does_skip_start_conditions = None;
+        let mut slot_does_test_wait_element = None;
+        let mut slot_flow_api_name = None;
+        let mut slot_flow_test_data_sources = Default::default();
+        let mut slot_flow_test_flow_versions = Default::default();
+        let mut slot_is_subflow_use_latest_flow_ver = None;
+        let mut slot_isolated_object_external_keys = Default::default();
+        let mut slot_label = None;
+        let mut slot_run_test_as_user = None;
+        let mut slot_test_points = Default::default();
+        let mut slot_test_type = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(2) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_does_commit_changes,
+                    "doesCommitChanges",
+                    &mut map,
+                )?,
+                Some(3) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_does_skip_start_conditions,
+                    "doesSkipStartConditions",
+                    &mut map,
+                )?,
+                Some(4) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_does_test_wait_element,
+                    "doesTestWaitElement",
+                    &mut map,
+                )?,
+                Some(5) => read_single(&mut slot_flow_api_name, "flowApiName", &mut map)?,
+                Some(6) => append(&mut slot_flow_test_data_sources, &mut map)?,
+                Some(7) => append(&mut slot_flow_test_flow_versions, &mut map)?,
+                Some(8) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_subflow_use_latest_flow_ver,
+                    "isSubflowUseLatestFlowVer",
+                    &mut map,
+                )?,
+                Some(9) => append(&mut slot_isolated_object_external_keys, &mut map)?,
+                Some(10) => read_single(&mut slot_label, "label", &mut map)?,
+                Some(11) => read_single(&mut slot_run_test_as_user, "runTestAsUser", &mut map)?,
+                Some(12) => append(&mut slot_test_points, &mut map)?,
+                Some(13) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_test_type,
+                    "testType",
+                    &mut map,
+                )?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            description: slot_description.unwrap_or_default(),
+            does_commit_changes: slot_does_commit_changes.unwrap_or_default(),
+            does_skip_start_conditions: slot_does_skip_start_conditions.unwrap_or_default(),
+            does_test_wait_element: slot_does_test_wait_element.unwrap_or_default(),
+            flow_api_name: slot_flow_api_name.unwrap_or_default(),
+            flow_test_data_sources: slot_flow_test_data_sources,
+            flow_test_flow_versions: slot_flow_test_flow_versions,
+            is_subflow_use_latest_flow_ver: slot_is_subflow_use_latest_flow_ver.unwrap_or_default(),
+            isolated_object_external_keys: slot_isolated_object_external_keys,
+            label: slot_label.unwrap_or_default(),
+            run_test_as_user: slot_run_test_as_user.unwrap_or_default(),
+            test_points: slot_test_points,
+            test_type: slot_test_type.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl FlowTest {
@@ -24155,7 +29700,7 @@ impl crate::component::MetadataType for FlowTest {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct FlowTestAssertion {
     #[serde(rename = "conditions", default)]
@@ -24166,6 +29711,31 @@ pub struct FlowTestAssertion {
         skip_serializing_if = "Option::is_none"
     )]
     pub error_message: Option<String>,
+}
+impl<'de> serde::Deserialize<'de> for FlowTestAssertion {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for FlowTestAssertion {
+    const NAME: &'static str = "FlowTestAssertion";
+    const FIELDS: &'static [&'static str] = &["conditions", "errorMessage"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_conditions = Default::default();
+        let mut slot_error_message = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => append(&mut slot_conditions, &mut map)?,
+                Some(1) => read_single(&mut slot_error_message, "errorMessage", &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            conditions: slot_conditions,
+            error_message: slot_error_message.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl FlowTestAssertion {
@@ -24579,13 +30149,38 @@ impl crate::descriptor::Described for FlowTestFlowVersion {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &FLOW_TEST_FLOW_VERSION_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct FlowTestIsolObjExtlKey {
     #[serde(rename = "keyFields", default)]
     pub key_fields: Vec<FlowTestExtKeyField>,
     #[serde(rename = "objectType", default)]
     pub object_type: String,
+}
+impl<'de> serde::Deserialize<'de> for FlowTestIsolObjExtlKey {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for FlowTestIsolObjExtlKey {
+    const NAME: &'static str = "FlowTestIsolObjExtlKey";
+    const FIELDS: &'static [&'static str] = &["keyFields", "objectType"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_key_fields = Default::default();
+        let mut slot_object_type = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => append(&mut slot_key_fields, &mut map)?,
+                Some(1) => read_single(&mut slot_object_type, "objectType", &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            key_fields: slot_key_fields,
+            object_type: slot_object_type.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl FlowTestIsolObjExtlKey {
@@ -24826,7 +30421,7 @@ impl crate::descriptor::Described for FlowTestParameterType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &FLOW_TEST_PARAMETER_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct FlowTestPoint {
     #[serde(rename = "assertions", default)]
@@ -24836,7 +30431,6 @@ pub struct FlowTestPoint {
     #[serde(
         rename = "isUseMockOutput",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_use_mock_output: Option<bool>,
@@ -24848,6 +30442,54 @@ pub struct FlowTestPoint {
         skip_serializing_if = "Option::is_none"
     )]
     pub path_after_mock_output: Option<String>,
+}
+impl<'de> serde::Deserialize<'de> for FlowTestPoint {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for FlowTestPoint {
+    const NAME: &'static str = "FlowTestPoint";
+    const FIELDS: &'static [&'static str] = &[
+        "assertions",
+        "elementApiName",
+        "isUseMockOutput",
+        "parameters",
+        "pathAfterMockOutput",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        let mut slot_assertions = Default::default();
+        let mut slot_element_api_name = None;
+        let mut slot_is_use_mock_output = None;
+        let mut slot_parameters = Default::default();
+        let mut slot_path_after_mock_output = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => append(&mut slot_assertions, &mut map)?,
+                Some(1) => read_single(&mut slot_element_api_name, "elementApiName", &mut map)?,
+                Some(2) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_use_mock_output,
+                    "isUseMockOutput",
+                    &mut map,
+                )?,
+                Some(3) => append(&mut slot_parameters, &mut map)?,
+                Some(4) => read_single(
+                    &mut slot_path_after_mock_output,
+                    "pathAfterMockOutput",
+                    &mut map,
+                )?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            assertions: slot_assertions,
+            element_api_name: slot_element_api_name.unwrap_or_default(),
+            is_use_mock_output: slot_is_use_mock_output.unwrap_or_default(),
+            parameters: slot_parameters,
+            path_after_mock_output: slot_path_after_mock_output.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl FlowTestPoint {
@@ -24975,13 +30617,12 @@ pub(crate) static FLOW_TEST_POINT_DESCRIPTOR: crate::descriptor::TypeDescriptor 
 impl crate::descriptor::Described for FlowTestPoint {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_TEST_POINT_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct FlowTestReferenceOrValue {
     #[serde(
         rename = "booleanValue",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub boolean_value: Option<bool>,
@@ -25006,7 +30647,6 @@ pub struct FlowTestReferenceOrValue {
     #[serde(
         rename = "numberValue",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     #[cfg_attr(
@@ -25031,6 +30671,74 @@ pub struct FlowTestReferenceOrValue {
     pub string_value: Option<String>,
     #[serde(rename = "timeValue", default, skip_serializing_if = "Option::is_none")]
     pub time_value: Option<crate::temporal_value::TemporalValue>,
+}
+impl<'de> serde::Deserialize<'de> for FlowTestReferenceOrValue {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for FlowTestReferenceOrValue {
+    const NAME: &'static str = "FlowTestReferenceOrValue";
+    const FIELDS: &'static [&'static str] = &[
+        "booleanValue",
+        "collectionElements",
+        "dateTimeValue",
+        "dateValue",
+        "elementReference",
+        "jsonValue",
+        "numberValue",
+        "sobjectValue",
+        "stringValue",
+        "timeValue",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        let mut slot_boolean_value = None;
+        let mut slot_collection_elements = Default::default();
+        let mut slot_date_time_value = None;
+        let mut slot_date_value = None;
+        let mut slot_element_reference = None;
+        let mut slot_json_value = None;
+        let mut slot_number_value = None;
+        let mut slot_sobject_value = None;
+        let mut slot_string_value = None;
+        let mut slot_time_value = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_boolean_value,
+                    "booleanValue",
+                    &mut map,
+                )?,
+                Some(1) => append(&mut slot_collection_elements, &mut map)?,
+                Some(2) => read_single(&mut slot_date_time_value, "dateTimeValue", &mut map)?,
+                Some(3) => read_single(&mut slot_date_value, "dateValue", &mut map)?,
+                Some(4) => read_single(&mut slot_element_reference, "elementReference", &mut map)?,
+                Some(5) => read_single(&mut slot_json_value, "jsonValue", &mut map)?,
+                Some(6) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_number_value,
+                    "numberValue",
+                    &mut map,
+                )?,
+                Some(7) => read_single(&mut slot_sobject_value, "sobjectValue", &mut map)?,
+                Some(8) => read_single(&mut slot_string_value, "stringValue", &mut map)?,
+                Some(9) => read_single(&mut slot_time_value, "timeValue", &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            boolean_value: slot_boolean_value.unwrap_or_default(),
+            collection_elements: slot_collection_elements,
+            date_time_value: slot_date_time_value.unwrap_or_default(),
+            date_value: slot_date_value.unwrap_or_default(),
+            element_reference: slot_element_reference.unwrap_or_default(),
+            json_value: slot_json_value.unwrap_or_default(),
+            number_value: slot_number_value.unwrap_or_default(),
+            sobject_value: slot_sobject_value.unwrap_or_default(),
+            string_value: slot_string_value.unwrap_or_default(),
+            time_value: slot_time_value.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl FlowTestReferenceOrValue {
@@ -25296,7 +31004,7 @@ pub(crate) static FLOW_TEST_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
 impl crate::descriptor::Described for FlowTestType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_TEST_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct FlowTextTemplate {
     #[serde(rename = "processMetadataValues", default)]
@@ -25312,12 +31020,55 @@ pub struct FlowTextTemplate {
     #[serde(
         rename = "isViewedAsPlainText",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_viewed_as_plain_text: Option<bool>,
     #[serde(rename = "text", default)]
     pub text: String,
+}
+impl<'de> serde::Deserialize<'de> for FlowTextTemplate {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for FlowTextTemplate {
+    const NAME: &'static str = "FlowTextTemplate";
+    const FIELDS: &'static [&'static str] = &[
+        "processMetadataValues",
+        "description",
+        "name",
+        "isViewedAsPlainText",
+        "text",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_description = None;
+        let mut slot_name = None;
+        let mut slot_is_viewed_as_plain_text = None;
+        let mut slot_text = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(2) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(3) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_viewed_as_plain_text,
+                    "isViewedAsPlainText",
+                    &mut map,
+                )?,
+                Some(4) => read_single(&mut slot_text, "text", &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            process_metadata_values: slot_process_metadata_values,
+            description: slot_description.unwrap_or_default(),
+            name: slot_name.unwrap_or_default(),
+            is_viewed_as_plain_text: slot_is_viewed_as_plain_text.unwrap_or_default(),
+            text: slot_text.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl FlowTextTemplate {
@@ -25505,7 +31256,7 @@ impl crate::descriptor::Described for FlowTransactionModel {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &FLOW_TRANSACTION_MODEL_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct FlowTransform {
     #[serde(rename = "processMetadataValues", default)]
@@ -25521,7 +31272,6 @@ pub struct FlowTransform {
     #[serde(
         rename = "elementSubtype",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub element_subtype: Option<FlowElementSubtype>,
@@ -25537,17 +31287,11 @@ pub struct FlowTransform {
     pub apex_class: Option<String>,
     #[serde(rename = "connector", default, skip_serializing_if = "Option::is_none")]
     pub connector: Option<FlowConnector>,
-    #[serde(
-        rename = "dataType",
-        default,
-        deserialize_with = "crate::empty_element::none_if_empty",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "dataType", default, skip_serializing_if = "Option::is_none")]
     pub data_type: Option<crate::common::FlowDataType>,
     #[serde(
         rename = "isCollection",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_collection: Option<bool>,
@@ -25557,24 +31301,126 @@ pub struct FlowTransform {
         skip_serializing_if = "Option::is_none"
     )]
     pub object_type: Option<String>,
-    #[serde(
-        rename = "scale",
-        default,
-        deserialize_with = "crate::empty_element::none_if_empty",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "scale", default, skip_serializing_if = "Option::is_none")]
     pub scale: Option<i32>,
     #[serde(rename = "schemaUri", default, skip_serializing_if = "Option::is_none")]
     pub schema_uri: Option<String>,
     #[serde(
         rename = "storeOutputAutomatically",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub store_output_automatically: Option<bool>,
     #[serde(rename = "transformValues", default)]
     pub transform_values: Vec<FlowTransformValue>,
+}
+impl<'de> serde::Deserialize<'de> for FlowTransform {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for FlowTransform {
+    const NAME: &'static str = "FlowTransform";
+    const FIELDS: &'static [&'static str] = &[
+        "processMetadataValues",
+        "description",
+        "name",
+        "elementSubtype",
+        "group",
+        "label",
+        "locationX",
+        "locationY",
+        "apexClass",
+        "connector",
+        "dataType",
+        "isCollection",
+        "objectType",
+        "scale",
+        "schemaUri",
+        "storeOutputAutomatically",
+        "transformValues",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_description = None;
+        let mut slot_name = None;
+        let mut slot_element_subtype = None;
+        let mut slot_group = None;
+        let mut slot_label = None;
+        let mut slot_location_x = None;
+        let mut slot_location_y = None;
+        let mut slot_apex_class = None;
+        let mut slot_connector = None;
+        let mut slot_data_type = None;
+        let mut slot_is_collection = None;
+        let mut slot_object_type = None;
+        let mut slot_scale = None;
+        let mut slot_schema_uri = None;
+        let mut slot_store_output_automatically = None;
+        let mut slot_transform_values = Default::default();
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(2) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(3) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_element_subtype,
+                    "elementSubtype",
+                    &mut map,
+                )?,
+                Some(4) => read_single(&mut slot_group, "group", &mut map)?,
+                Some(5) => read_single(&mut slot_label, "label", &mut map)?,
+                Some(6) => read_single(&mut slot_location_x, "locationX", &mut map)?,
+                Some(7) => read_single(&mut slot_location_y, "locationY", &mut map)?,
+                Some(8) => read_single(&mut slot_apex_class, "apexClass", &mut map)?,
+                Some(9) => read_single(&mut slot_connector, "connector", &mut map)?,
+                Some(10) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_data_type,
+                    "dataType",
+                    &mut map,
+                )?,
+                Some(11) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_collection,
+                    "isCollection",
+                    &mut map,
+                )?,
+                Some(12) => read_single(&mut slot_object_type, "objectType", &mut map)?,
+                Some(13) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_scale,
+                    "scale",
+                    &mut map,
+                )?,
+                Some(14) => read_single(&mut slot_schema_uri, "schemaUri", &mut map)?,
+                Some(15) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_store_output_automatically,
+                    "storeOutputAutomatically",
+                    &mut map,
+                )?,
+                Some(16) => append(&mut slot_transform_values, &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            process_metadata_values: slot_process_metadata_values,
+            description: slot_description.unwrap_or_default(),
+            name: slot_name.unwrap_or_default(),
+            element_subtype: slot_element_subtype.unwrap_or_default(),
+            group: slot_group.unwrap_or_default(),
+            label: slot_label.unwrap_or_default(),
+            location_x: slot_location_x.unwrap_or_default(),
+            location_y: slot_location_y.unwrap_or_default(),
+            apex_class: slot_apex_class.unwrap_or_default(),
+            connector: slot_connector.unwrap_or_default(),
+            data_type: slot_data_type.unwrap_or_default(),
+            is_collection: slot_is_collection.unwrap_or_default(),
+            object_type: slot_object_type.unwrap_or_default(),
+            scale: slot_scale.unwrap_or_default(),
+            schema_uri: slot_schema_uri.unwrap_or_default(),
+            store_output_automatically: slot_store_output_automatically.unwrap_or_default(),
+            transform_values: slot_transform_values,
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl FlowTransform {
@@ -25909,7 +31755,7 @@ pub(crate) static FLOW_TRANSFORM_DESCRIPTOR: crate::descriptor::TypeDescriptor =
 impl crate::descriptor::Described for FlowTransform {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_TRANSFORM_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct FlowTransformValue {
     #[serde(rename = "processMetadataValues", default)]
@@ -25934,6 +31780,58 @@ pub struct FlowTransformValue {
         skip_serializing_if = "Option::is_none"
     )]
     pub transform_value_name: Option<String>,
+}
+impl<'de> serde::Deserialize<'de> for FlowTransformValue {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for FlowTransformValue {
+    const NAME: &'static str = "FlowTransformValue";
+    const FIELDS: &'static [&'static str] = &[
+        "processMetadataValues",
+        "transformValueActions",
+        "transformValueDescription",
+        "transformValueLabel",
+        "transformValueName",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_transform_value_actions = Default::default();
+        let mut slot_transform_value_description = None;
+        let mut slot_transform_value_label = None;
+        let mut slot_transform_value_name = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => append(&mut slot_transform_value_actions, &mut map)?,
+                Some(2) => read_single(
+                    &mut slot_transform_value_description,
+                    "transformValueDescription",
+                    &mut map,
+                )?,
+                Some(3) => read_single(
+                    &mut slot_transform_value_label,
+                    "transformValueLabel",
+                    &mut map,
+                )?,
+                Some(4) => read_single(
+                    &mut slot_transform_value_name,
+                    "transformValueName",
+                    &mut map,
+                )?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            process_metadata_values: slot_process_metadata_values,
+            transform_value_actions: slot_transform_value_actions,
+            transform_value_description: slot_transform_value_description.unwrap_or_default(),
+            transform_value_label: slot_transform_value_label.unwrap_or_default(),
+            transform_value_name: slot_transform_value_name.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl FlowTransformValue {
@@ -26057,7 +31955,7 @@ pub(crate) static FLOW_TRANSFORM_VALUE_DESCRIPTOR: crate::descriptor::TypeDescri
 impl crate::descriptor::Described for FlowTransformValue {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_TRANSFORM_VALUE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct FlowTransformValueAction {
     #[serde(rename = "processMetadataValues", default)]
@@ -26071,7 +31969,6 @@ pub struct FlowTransformValueAction {
     #[serde(
         rename = "actionType",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub action_type: Option<crate::common::InvocableActionType>,
@@ -26101,6 +31998,81 @@ pub struct FlowTransformValueAction {
     pub transform_type: FlowTransformValueActionType,
     #[serde(rename = "value", default, skip_serializing_if = "Option::is_none")]
     pub value: Option<FlowElementReferenceOrValue>,
+}
+impl<'de> serde::Deserialize<'de> for FlowTransformValueAction {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for FlowTransformValueAction {
+    const NAME: &'static str = "FlowTransformValueAction";
+    const FIELDS: &'static [&'static str] = &[
+        "processMetadataValues",
+        "actionName",
+        "actionType",
+        "actionVersionString",
+        "assignToReference",
+        "inputParameters",
+        "name",
+        "outputFieldApiName",
+        "transformType",
+        "value",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, required, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_action_name = None;
+        let mut slot_action_type = None;
+        let mut slot_action_version_string = None;
+        let mut slot_assign_to_reference = None;
+        let mut slot_input_parameters = Default::default();
+        let mut slot_name = None;
+        let mut slot_output_field_api_name = None;
+        let mut slot_transform_type = None;
+        let mut slot_value = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => read_single(&mut slot_action_name, "actionName", &mut map)?,
+                Some(2) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_action_type,
+                    "actionType",
+                    &mut map,
+                )?,
+                Some(3) => read_single(
+                    &mut slot_action_version_string,
+                    "actionVersionString",
+                    &mut map,
+                )?,
+                Some(4) => {
+                    read_single(&mut slot_assign_to_reference, "assignToReference", &mut map)?
+                }
+                Some(5) => append(&mut slot_input_parameters, &mut map)?,
+                Some(6) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(7) => read_single(
+                    &mut slot_output_field_api_name,
+                    "outputFieldApiName",
+                    &mut map,
+                )?,
+                Some(8) => read_single(&mut slot_transform_type, "transformType", &mut map)?,
+                Some(9) => read_single(&mut slot_value, "value", &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        let slot_transform_type = required(slot_transform_type, "transformType", &map)?;
+        Ok(Self {
+            process_metadata_values: slot_process_metadata_values,
+            action_name: slot_action_name.unwrap_or_default(),
+            action_type: slot_action_type.unwrap_or_default(),
+            action_version_string: slot_action_version_string.unwrap_or_default(),
+            assign_to_reference: slot_assign_to_reference.unwrap_or_default(),
+            input_parameters: slot_input_parameters,
+            name: slot_name.unwrap_or_default(),
+            output_field_api_name: slot_output_field_api_name.unwrap_or_default(),
+            transform_type: slot_transform_type,
+            value: slot_value.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl FlowTransformValueAction {
@@ -26318,7 +32290,7 @@ impl crate::descriptor::Described for FlowTransformValueAction {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &FLOW_TRANSFORM_VALUE_ACTION_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct FlowTransformValueActionInputParameter {
     #[serde(rename = "processMetadataValues", default)]
@@ -26327,6 +32299,34 @@ pub struct FlowTransformValueActionInputParameter {
     pub name: String,
     #[serde(rename = "value", default, skip_serializing_if = "Option::is_none")]
     pub value: Option<FlowElementReferenceOrValue>,
+}
+impl<'de> serde::Deserialize<'de> for FlowTransformValueActionInputParameter {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for FlowTransformValueActionInputParameter {
+    const NAME: &'static str = "FlowTransformValueActionInputParameter";
+    const FIELDS: &'static [&'static str] = &["processMetadataValues", "name", "value"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_name = None;
+        let mut slot_value = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(2) => read_single(&mut slot_value, "value", &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            process_metadata_values: slot_process_metadata_values,
+            name: slot_name.unwrap_or_default(),
+            value: slot_value.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl FlowTransformValueActionInputParameter {
@@ -26656,7 +32656,7 @@ impl crate::descriptor::Described for FlowTriggerType {
 /// The Metadata API type `FlowValueMap`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-flowvaluemap.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct FlowValueMap {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -26683,6 +32683,66 @@ pub struct FlowValueMap {
     pub target_type: FlowValueMapDataType,
     #[serde(rename = "valueMapEntries", default)]
     pub value_map_entries: Vec<FlowValueMapEntry>,
+}
+impl<'de> serde::Deserialize<'de> for FlowValueMap {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for FlowValueMap {
+    const NAME: &'static str = "FlowValueMap";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "defaultValue",
+        "defaultValueStrategy",
+        "description",
+        "label",
+        "sourceType",
+        "targetType",
+        "valueMapEntries",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, required, Keys};
+        let mut slot_full_name = None;
+        let mut slot_default_value = None;
+        let mut slot_default_value_strategy = None;
+        let mut slot_description = None;
+        let mut slot_label = None;
+        let mut slot_source_type = None;
+        let mut slot_target_type = None;
+        let mut slot_value_map_entries = Default::default();
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(&mut slot_default_value, "defaultValue", &mut map)?,
+                Some(2) => read_single(
+                    &mut slot_default_value_strategy,
+                    "defaultValueStrategy",
+                    &mut map,
+                )?,
+                Some(3) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(4) => read_single(&mut slot_label, "label", &mut map)?,
+                Some(5) => read_single(&mut slot_source_type, "sourceType", &mut map)?,
+                Some(6) => read_single(&mut slot_target_type, "targetType", &mut map)?,
+                Some(7) => append(&mut slot_value_map_entries, &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        let slot_default_value_strategy =
+            required(slot_default_value_strategy, "defaultValueStrategy", &map)?;
+        let slot_source_type = required(slot_source_type, "sourceType", &map)?;
+        let slot_target_type = required(slot_target_type, "targetType", &map)?;
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            default_value: slot_default_value.unwrap_or_default(),
+            default_value_strategy: slot_default_value_strategy,
+            description: slot_description.unwrap_or_default(),
+            label: slot_label.unwrap_or_default(),
+            source_type: slot_source_type,
+            target_type: slot_target_type,
+            value_map_entries: slot_value_map_entries,
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl FlowValueMap {
@@ -27141,7 +33201,7 @@ impl crate::descriptor::Described for FlowValueMappingType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &FLOW_VALUE_MAPPING_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct FlowVariable {
     #[serde(rename = "processMetadataValues", default)]
@@ -27161,23 +33221,12 @@ pub struct FlowVariable {
     #[serde(
         rename = "isCollection",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_collection: Option<bool>,
-    #[serde(
-        rename = "isInput",
-        default,
-        deserialize_with = "crate::empty_element::none_if_empty",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "isInput", default, skip_serializing_if = "Option::is_none")]
     pub is_input: Option<bool>,
-    #[serde(
-        rename = "isOutput",
-        default,
-        deserialize_with = "crate::empty_element::none_if_empty",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "isOutput", default, skip_serializing_if = "Option::is_none")]
     pub is_output: Option<bool>,
     #[serde(
         rename = "objectType",
@@ -27185,15 +33234,91 @@ pub struct FlowVariable {
         skip_serializing_if = "Option::is_none"
     )]
     pub object_type: Option<String>,
-    #[serde(
-        rename = "scale",
-        default,
-        deserialize_with = "crate::empty_element::none_if_empty",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "scale", default, skip_serializing_if = "Option::is_none")]
     pub scale: Option<i32>,
     #[serde(rename = "value", default, skip_serializing_if = "Option::is_none")]
     pub value: Option<FlowElementReferenceOrValue>,
+}
+impl<'de> serde::Deserialize<'de> for FlowVariable {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for FlowVariable {
+    const NAME: &'static str = "FlowVariable";
+    const FIELDS: &'static [&'static str] = &[
+        "processMetadataValues",
+        "description",
+        "name",
+        "apexClass",
+        "dataType",
+        "isCollection",
+        "isInput",
+        "isOutput",
+        "objectType",
+        "scale",
+        "value",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, required, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_description = None;
+        let mut slot_name = None;
+        let mut slot_apex_class = None;
+        let mut slot_data_type = None;
+        let mut slot_is_collection = None;
+        let mut slot_is_input = None;
+        let mut slot_is_output = None;
+        let mut slot_object_type = None;
+        let mut slot_scale = None;
+        let mut slot_value = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(2) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(3) => read_single(&mut slot_apex_class, "apexClass", &mut map)?,
+                Some(4) => read_single(&mut slot_data_type, "dataType", &mut map)?,
+                Some(5) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_collection,
+                    "isCollection",
+                    &mut map,
+                )?,
+                Some(6) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_input,
+                    "isInput",
+                    &mut map,
+                )?,
+                Some(7) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_output,
+                    "isOutput",
+                    &mut map,
+                )?,
+                Some(8) => read_single(&mut slot_object_type, "objectType", &mut map)?,
+                Some(9) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_scale,
+                    "scale",
+                    &mut map,
+                )?,
+                Some(10) => read_single(&mut slot_value, "value", &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        let slot_data_type = required(slot_data_type, "dataType", &map)?;
+        Ok(Self {
+            process_metadata_values: slot_process_metadata_values,
+            description: slot_description.unwrap_or_default(),
+            name: slot_name.unwrap_or_default(),
+            apex_class: slot_apex_class.unwrap_or_default(),
+            data_type: slot_data_type,
+            is_collection: slot_is_collection.unwrap_or_default(),
+            is_input: slot_is_input.unwrap_or_default(),
+            is_output: slot_is_output.unwrap_or_default(),
+            object_type: slot_object_type.unwrap_or_default(),
+            scale: slot_scale.unwrap_or_default(),
+            value: slot_value.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl FlowVariable {
@@ -27492,7 +33617,7 @@ pub(crate) static FLOW_VERSION_STATUS_DESCRIPTOR: crate::descriptor::TypeDescrip
 impl crate::descriptor::Described for FlowVersionStatus {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_VERSION_STATUS_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct FlowVisibilityRule {
     #[serde(rename = "processMetadataValues", default)]
@@ -27505,6 +33630,35 @@ pub struct FlowVisibilityRule {
     pub condition_logic: Option<String>,
     #[serde(rename = "conditions", default)]
     pub conditions: Vec<FlowCondition>,
+}
+impl<'de> serde::Deserialize<'de> for FlowVisibilityRule {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for FlowVisibilityRule {
+    const NAME: &'static str = "FlowVisibilityRule";
+    const FIELDS: &'static [&'static str] =
+        &["processMetadataValues", "conditionLogic", "conditions"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_condition_logic = None;
+        let mut slot_conditions = Default::default();
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => read_single(&mut slot_condition_logic, "conditionLogic", &mut map)?,
+                Some(2) => append(&mut slot_conditions, &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            process_metadata_values: slot_process_metadata_values,
+            condition_logic: slot_condition_logic.unwrap_or_default(),
+            conditions: slot_conditions,
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl FlowVisibilityRule {
@@ -27588,7 +33742,7 @@ pub(crate) static FLOW_VISIBILITY_RULE_DESCRIPTOR: crate::descriptor::TypeDescri
 impl crate::descriptor::Described for FlowVisibilityRule {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_VISIBILITY_RULE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct FlowWait {
     #[serde(rename = "processMetadataValues", default)]
@@ -27604,7 +33758,6 @@ pub struct FlowWait {
     #[serde(
         rename = "elementSubtype",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub element_subtype: Option<FlowElementSubtype>,
@@ -27638,6 +33791,86 @@ pub struct FlowWait {
     pub time_zone_id: Option<String>,
     #[serde(rename = "waitEvents", default)]
     pub wait_events: Vec<FlowWaitEvent>,
+}
+impl<'de> serde::Deserialize<'de> for FlowWait {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for FlowWait {
+    const NAME: &'static str = "FlowWait";
+    const FIELDS: &'static [&'static str] = &[
+        "processMetadataValues",
+        "description",
+        "name",
+        "elementSubtype",
+        "group",
+        "label",
+        "locationX",
+        "locationY",
+        "defaultConnector",
+        "defaultConnectorLabel",
+        "faultConnector",
+        "timeZoneId",
+        "waitEvents",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_description = None;
+        let mut slot_name = None;
+        let mut slot_element_subtype = None;
+        let mut slot_group = None;
+        let mut slot_label = None;
+        let mut slot_location_x = None;
+        let mut slot_location_y = None;
+        let mut slot_default_connector = None;
+        let mut slot_default_connector_label = None;
+        let mut slot_fault_connector = None;
+        let mut slot_time_zone_id = None;
+        let mut slot_wait_events = Default::default();
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(2) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(3) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_element_subtype,
+                    "elementSubtype",
+                    &mut map,
+                )?,
+                Some(4) => read_single(&mut slot_group, "group", &mut map)?,
+                Some(5) => read_single(&mut slot_label, "label", &mut map)?,
+                Some(6) => read_single(&mut slot_location_x, "locationX", &mut map)?,
+                Some(7) => read_single(&mut slot_location_y, "locationY", &mut map)?,
+                Some(8) => read_single(&mut slot_default_connector, "defaultConnector", &mut map)?,
+                Some(9) => read_single(
+                    &mut slot_default_connector_label,
+                    "defaultConnectorLabel",
+                    &mut map,
+                )?,
+                Some(10) => read_single(&mut slot_fault_connector, "faultConnector", &mut map)?,
+                Some(11) => read_single(&mut slot_time_zone_id, "timeZoneId", &mut map)?,
+                Some(12) => append(&mut slot_wait_events, &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            process_metadata_values: slot_process_metadata_values,
+            description: slot_description.unwrap_or_default(),
+            name: slot_name.unwrap_or_default(),
+            element_subtype: slot_element_subtype.unwrap_or_default(),
+            group: slot_group.unwrap_or_default(),
+            label: slot_label.unwrap_or_default(),
+            location_x: slot_location_x.unwrap_or_default(),
+            location_y: slot_location_y.unwrap_or_default(),
+            default_connector: slot_default_connector.unwrap_or_default(),
+            default_connector_label: slot_default_connector_label.unwrap_or_default(),
+            fault_connector: slot_fault_connector.unwrap_or_default(),
+            time_zone_id: slot_time_zone_id.unwrap_or_default(),
+            wait_events: slot_wait_events,
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl FlowWait {
@@ -27909,7 +34142,7 @@ pub(crate) static FLOW_WAIT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
 impl crate::descriptor::Described for FlowWait {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_WAIT_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct FlowWaitEvent {
     #[serde(rename = "processMetadataValues", default)]
@@ -27937,7 +34170,6 @@ pub struct FlowWaitEvent {
     #[serde(
         rename = "automationEventType",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub automation_event_type: Option<crate::common::InvocableActionType>,
@@ -27966,7 +34198,6 @@ pub struct FlowWaitEvent {
     #[serde(
         rename = "interactionType",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub interaction_type: Option<FlowWaitInteractionType>,
@@ -27975,23 +34206,16 @@ pub struct FlowWaitEvent {
     #[serde(
         rename = "maxBatchSize",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub max_batch_size: Option<i32>,
     #[serde(rename = "object", default, skip_serializing_if = "Option::is_none")]
     pub object: Option<String>,
-    #[serde(
-        rename = "offset",
-        default,
-        deserialize_with = "crate::empty_element::none_if_empty",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "offset", default, skip_serializing_if = "Option::is_none")]
     pub offset: Option<i32>,
     #[serde(
         rename = "offsetUnit",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub offset_unit: Option<FlowScheduledPathOffsetUnit>,
@@ -28000,7 +34224,6 @@ pub struct FlowWaitEvent {
     #[serde(
         rename = "recordTriggerType",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub record_trigger_type: Option<RecordTriggerType>,
@@ -28022,6 +34245,156 @@ pub struct FlowWaitEvent {
         skip_serializing_if = "Option::is_none"
     )]
     pub resume_time: Option<crate::temporal_value::TemporalValue>,
+}
+impl<'de> serde::Deserialize<'de> for FlowWaitEvent {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for FlowWaitEvent {
+    const NAME: &'static str = "FlowWaitEvent";
+    const FIELDS: &'static [&'static str] = &[
+        "processMetadataValues",
+        "description",
+        "name",
+        "associatedElement",
+        "automationEventName",
+        "automationEventType",
+        "conditionLogic",
+        "conditions",
+        "connector",
+        "eventType",
+        "filterLogic",
+        "filters",
+        "inputParameters",
+        "interactionType",
+        "label",
+        "maxBatchSize",
+        "object",
+        "offset",
+        "offsetUnit",
+        "outputParameters",
+        "recordTriggerType",
+        "resumeDate",
+        "resumeDateReference",
+        "resumeTime",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_description = None;
+        let mut slot_name = None;
+        let mut slot_associated_element = None;
+        let mut slot_automation_event_name = None;
+        let mut slot_automation_event_type = None;
+        let mut slot_condition_logic = None;
+        let mut slot_conditions = Default::default();
+        let mut slot_connector = None;
+        let mut slot_event_type = None;
+        let mut slot_filter_logic = None;
+        let mut slot_filters = Default::default();
+        let mut slot_input_parameters = Default::default();
+        let mut slot_interaction_type = None;
+        let mut slot_label = None;
+        let mut slot_max_batch_size = None;
+        let mut slot_object = None;
+        let mut slot_offset = None;
+        let mut slot_offset_unit = None;
+        let mut slot_output_parameters = Default::default();
+        let mut slot_record_trigger_type = None;
+        let mut slot_resume_date = None;
+        let mut slot_resume_date_reference = None;
+        let mut slot_resume_time = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(2) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(3) => {
+                    read_single(&mut slot_associated_element, "associatedElement", &mut map)?
+                }
+                Some(4) => read_single(
+                    &mut slot_automation_event_name,
+                    "automationEventName",
+                    &mut map,
+                )?,
+                Some(5) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_automation_event_type,
+                    "automationEventType",
+                    &mut map,
+                )?,
+                Some(6) => read_single(&mut slot_condition_logic, "conditionLogic", &mut map)?,
+                Some(7) => append(&mut slot_conditions, &mut map)?,
+                Some(8) => read_single(&mut slot_connector, "connector", &mut map)?,
+                Some(9) => read_single(&mut slot_event_type, "eventType", &mut map)?,
+                Some(10) => read_single(&mut slot_filter_logic, "filterLogic", &mut map)?,
+                Some(11) => append(&mut slot_filters, &mut map)?,
+                Some(12) => append(&mut slot_input_parameters, &mut map)?,
+                Some(13) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_interaction_type,
+                    "interactionType",
+                    &mut map,
+                )?,
+                Some(14) => read_single(&mut slot_label, "label", &mut map)?,
+                Some(15) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_max_batch_size,
+                    "maxBatchSize",
+                    &mut map,
+                )?,
+                Some(16) => read_single(&mut slot_object, "object", &mut map)?,
+                Some(17) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_offset,
+                    "offset",
+                    &mut map,
+                )?,
+                Some(18) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_offset_unit,
+                    "offsetUnit",
+                    &mut map,
+                )?,
+                Some(19) => append(&mut slot_output_parameters, &mut map)?,
+                Some(20) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_record_trigger_type,
+                    "recordTriggerType",
+                    &mut map,
+                )?,
+                Some(21) => read_single(&mut slot_resume_date, "resumeDate", &mut map)?,
+                Some(22) => read_single(
+                    &mut slot_resume_date_reference,
+                    "resumeDateReference",
+                    &mut map,
+                )?,
+                Some(23) => read_single(&mut slot_resume_time, "resumeTime", &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            process_metadata_values: slot_process_metadata_values,
+            description: slot_description.unwrap_or_default(),
+            name: slot_name.unwrap_or_default(),
+            associated_element: slot_associated_element.unwrap_or_default(),
+            automation_event_name: slot_automation_event_name.unwrap_or_default(),
+            automation_event_type: slot_automation_event_type.unwrap_or_default(),
+            condition_logic: slot_condition_logic.unwrap_or_default(),
+            conditions: slot_conditions,
+            connector: slot_connector.unwrap_or_default(),
+            event_type: slot_event_type.unwrap_or_default(),
+            filter_logic: slot_filter_logic.unwrap_or_default(),
+            filters: slot_filters,
+            input_parameters: slot_input_parameters,
+            interaction_type: slot_interaction_type.unwrap_or_default(),
+            label: slot_label.unwrap_or_default(),
+            max_batch_size: slot_max_batch_size.unwrap_or_default(),
+            object: slot_object.unwrap_or_default(),
+            offset: slot_offset.unwrap_or_default(),
+            offset_unit: slot_offset_unit.unwrap_or_default(),
+            output_parameters: slot_output_parameters,
+            record_trigger_type: slot_record_trigger_type.unwrap_or_default(),
+            resume_date: slot_resume_date.unwrap_or_default(),
+            resume_date_reference: slot_resume_date_reference.unwrap_or_default(),
+            resume_time: slot_resume_time.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl FlowWaitEvent {
@@ -28490,7 +34863,7 @@ pub(crate) static FLOW_WAIT_EVENT_DESCRIPTOR: crate::descriptor::TypeDescriptor 
 impl crate::descriptor::Described for FlowWaitEvent {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_WAIT_EVENT_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct FlowWaitEventInputParameter {
     #[serde(rename = "processMetadataValues", default)]
@@ -28499,6 +34872,34 @@ pub struct FlowWaitEventInputParameter {
     pub name: Option<String>,
     #[serde(rename = "value", default, skip_serializing_if = "Option::is_none")]
     pub value: Option<FlowElementReferenceOrValue>,
+}
+impl<'de> serde::Deserialize<'de> for FlowWaitEventInputParameter {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for FlowWaitEventInputParameter {
+    const NAME: &'static str = "FlowWaitEventInputParameter";
+    const FIELDS: &'static [&'static str] = &["processMetadataValues", "name", "value"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_name = None;
+        let mut slot_value = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(2) => read_single(&mut slot_value, "value", &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            process_metadata_values: slot_process_metadata_values,
+            name: slot_name.unwrap_or_default(),
+            value: slot_value.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl FlowWaitEventInputParameter {
@@ -28583,7 +34984,7 @@ impl crate::descriptor::Described for FlowWaitEventInputParameter {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &FLOW_WAIT_EVENT_INPUT_PARAMETER_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct FlowWaitEventOutputParameter {
     #[serde(rename = "processMetadataValues", default)]
@@ -28592,6 +34993,36 @@ pub struct FlowWaitEventOutputParameter {
     pub assign_to_reference: String,
     #[serde(rename = "name", default)]
     pub name: String,
+}
+impl<'de> serde::Deserialize<'de> for FlowWaitEventOutputParameter {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for FlowWaitEventOutputParameter {
+    const NAME: &'static str = "FlowWaitEventOutputParameter";
+    const FIELDS: &'static [&'static str] = &["processMetadataValues", "assignToReference", "name"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_assign_to_reference = None;
+        let mut slot_name = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => {
+                    read_single(&mut slot_assign_to_reference, "assignToReference", &mut map)?
+                }
+                Some(2) => read_single(&mut slot_name, "name", &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            process_metadata_values: slot_process_metadata_values,
+            assign_to_reference: slot_assign_to_reference.unwrap_or_default(),
+            name: slot_name.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl FlowWaitEventOutputParameter {

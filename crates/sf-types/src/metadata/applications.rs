@@ -16,21 +16,21 @@ pub struct AppActionOverride {
     #[serde(
         rename = "formFactor",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub form_factor: Option<crate::common::FormFactor>,
     #[serde(
         rename = "skipRecordTypeSelect",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub skip_record_type_select: Option<bool>,
     #[serde(
         rename = "type",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub r#type: Option<crate::common::ActionOverrideType>,
@@ -212,14 +212,14 @@ pub struct AppBrand {
     #[serde(
         rename = "logoVersion",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub logo_version: Option<i32>,
     #[serde(
         rename = "shouldOverrideOrgTheme",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub should_override_org_theme: Option<bool>,
@@ -333,13 +333,38 @@ pub(crate) static APP_BRAND_DESCRIPTOR: crate::descriptor::TypeDescriptor =
 impl crate::descriptor::Described for AppBrand {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &APP_BRAND_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct AppComponentList {
     #[serde(rename = "alignment", default)]
     pub alignment: String,
     #[serde(rename = "components", default)]
     pub components: Vec<String>,
+}
+impl<'de> serde::Deserialize<'de> for AppComponentList {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for AppComponentList {
+    const NAME: &'static str = "AppComponentList";
+    const FIELDS: &'static [&'static str] = &["alignment", "components"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_alignment = None;
+        let mut slot_components = Default::default();
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_alignment, "alignment", &mut map)?,
+                Some(1) => append(&mut slot_components, &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            alignment: slot_alignment.unwrap_or_default(),
+            components: slot_components,
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl AppComponentList {
@@ -411,7 +436,7 @@ impl crate::descriptor::Described for AppComponentList {
 /// The Metadata API type `AppFrameworkApp`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-appframeworkapp.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct AppFrameworkApp {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -419,7 +444,6 @@ pub struct AppFrameworkApp {
     #[serde(
         rename = "appAssetVersion",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     #[cfg_attr(
@@ -464,6 +488,66 @@ pub struct AppFrameworkApp {
         skip_serializing_if = "Option::is_none"
     )]
     pub template_version: Option<String>,
+}
+impl<'de> serde::Deserialize<'de> for AppFrameworkApp {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for AppFrameworkApp {
+    const NAME: &'static str = "AppFrameworkApp";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "appAssetVersion",
+        "appTemplate",
+        "description",
+        "installedAssets",
+        "label",
+        "templateSubtype",
+        "templateType",
+        "templateVersion",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        let mut slot_full_name = None;
+        let mut slot_app_asset_version = None;
+        let mut slot_app_template = None;
+        let mut slot_description = None;
+        let mut slot_installed_assets = Default::default();
+        let mut slot_label = None;
+        let mut slot_template_subtype = None;
+        let mut slot_template_type = None;
+        let mut slot_template_version = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_app_asset_version,
+                    "appAssetVersion",
+                    &mut map,
+                )?,
+                Some(2) => read_single(&mut slot_app_template, "appTemplate", &mut map)?,
+                Some(3) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(4) => append(&mut slot_installed_assets, &mut map)?,
+                Some(5) => read_single(&mut slot_label, "label", &mut map)?,
+                Some(6) => read_single(&mut slot_template_subtype, "templateSubtype", &mut map)?,
+                Some(7) => read_single(&mut slot_template_type, "templateType", &mut map)?,
+                Some(8) => read_single(&mut slot_template_version, "templateVersion", &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            app_asset_version: slot_app_asset_version.unwrap_or_default(),
+            app_template: slot_app_template.unwrap_or_default(),
+            description: slot_description.unwrap_or_default(),
+            installed_assets: slot_installed_assets,
+            label: slot_label.unwrap_or_default(),
+            template_subtype: slot_template_subtype.unwrap_or_default(),
+            template_type: slot_template_type.unwrap_or_default(),
+            template_version: slot_template_version.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl AppFrameworkApp {
@@ -671,7 +755,7 @@ pub struct AppFrameworkInstalledAsset {
     #[serde(
         rename = "appAssetVersion",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     #[cfg_attr(
@@ -827,7 +911,7 @@ pub struct AppFrameworkTemplateBundle {
     #[serde(
         rename = "assetVersion",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     #[cfg_attr(
@@ -849,7 +933,7 @@ pub struct AppFrameworkTemplateBundle {
     #[serde(
         rename = "maxAppCount",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub max_app_count: Option<i32>,
@@ -1073,13 +1157,38 @@ impl crate::component::MetadataType for AppFrameworkTemplateBundle {
 /// The Metadata API type `AppMenu`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-appmenu.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct AppMenu {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
     #[serde(rename = "appMenuItems", default)]
     pub app_menu_items: Vec<AppMenuItem>,
+}
+impl<'de> serde::Deserialize<'de> for AppMenu {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for AppMenu {
+    const NAME: &'static str = "AppMenu";
+    const FIELDS: &'static [&'static str] = &["fullName", "appMenuItems"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_full_name = None;
+        let mut slot_app_menu_items = Default::default();
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => append(&mut slot_app_menu_items, &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            app_menu_items: slot_app_menu_items,
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl AppMenu {
@@ -1611,11 +1720,33 @@ impl crate::descriptor::Described for AppProfileActionOverride {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &APP_PROFILE_ACTION_OVERRIDE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct AppWorkspaceConfig {
     #[serde(rename = "mappings", default)]
     pub mappings: Vec<WorkspaceMapping>,
+}
+impl<'de> serde::Deserialize<'de> for AppWorkspaceConfig {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for AppWorkspaceConfig {
+    const NAME: &'static str = "AppWorkspaceConfig";
+    const FIELDS: &'static [&'static str] = &["mappings"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, Keys};
+        let mut slot_mappings = Default::default();
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => append(&mut slot_mappings, &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            mappings: slot_mappings,
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl AppWorkspaceConfig {
@@ -1758,14 +1889,14 @@ pub struct ApptBookingConfig {
     #[serde(
         rename = "attendanceDaysCount",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub attendance_days_count: Option<i32>,
     #[serde(
         rename = "attendanceThresholdPct",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     #[cfg_attr(
@@ -1787,21 +1918,21 @@ pub struct ApptBookingConfig {
     #[serde(
         rename = "getSlotStatusTimeout",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub get_slot_status_timeout: Option<i32>,
     #[serde(
         rename = "isActive",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_active: Option<bool>,
     #[serde(
         rename = "isSingleSourceSystem",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_single_source_system: Option<bool>,
@@ -2271,7 +2402,7 @@ impl crate::component::MetadataType for ApptBookingUrlConfig {
 /// The Metadata API type `CustomApplication`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-customapplication.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct CustomApplication {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -2298,44 +2429,35 @@ pub struct CustomApplication {
         skip_serializing_if = "Option::is_none"
     )]
     pub description: Option<String>,
-    #[serde(
-        rename = "formFactors",
-        default,
-        deserialize_with = "crate::enum_list::from_text"
-    )]
+    #[serde(rename = "formFactors", default)]
     pub form_factors: Vec<crate::common::FormFactor>,
     #[serde(
         rename = "isNavAutoTempTabsDisabled",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_nav_auto_temp_tabs_disabled: Option<bool>,
     #[serde(
         rename = "isNavPersonalizationDisabled",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_nav_personalization_disabled: Option<bool>,
     #[serde(
         rename = "isNavTabPersistenceDisabled",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_nav_tab_persistence_disabled: Option<bool>,
     #[serde(
         rename = "isOmniPinnedViewEnabled",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_omni_pinned_view_enabled: Option<bool>,
     #[serde(
         rename = "isServiceCloudConsole",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_service_cloud_console: Option<bool>,
@@ -2343,12 +2465,7 @@ pub struct CustomApplication {
     pub label: Option<String>,
     #[serde(rename = "logo", default, skip_serializing_if = "Option::is_none")]
     pub logo: Option<String>,
-    #[serde(
-        rename = "navType",
-        default,
-        deserialize_with = "crate::empty_element::none_if_empty",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "navType", default, skip_serializing_if = "Option::is_none")]
     pub nav_type: Option<NavType>,
     #[serde(
         rename = "preferences",
@@ -2370,12 +2487,7 @@ pub struct CustomApplication {
     pub tabs: Vec<String>,
     #[serde(rename = "uiBundle", default, skip_serializing_if = "Option::is_none")]
     pub ui_bundle: Option<String>,
-    #[serde(
-        rename = "uiType",
-        default,
-        deserialize_with = "crate::empty_element::none_if_empty",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "uiType", default, skip_serializing_if = "Option::is_none")]
     pub ui_type: Option<UiType>,
     #[serde(
         rename = "utilityBar",
@@ -2389,6 +2501,156 @@ pub struct CustomApplication {
         skip_serializing_if = "Option::is_none"
     )]
     pub workspace_config: Option<AppWorkspaceConfig>,
+}
+impl<'de> serde::Deserialize<'de> for CustomApplication {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for CustomApplication {
+    const NAME: &'static str = "CustomApplication";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "actionOverrides",
+        "brand",
+        "consoleConfig",
+        "defaultLandingTab",
+        "description",
+        "formFactors",
+        "isNavAutoTempTabsDisabled",
+        "isNavPersonalizationDisabled",
+        "isNavTabPersistenceDisabled",
+        "isOmniPinnedViewEnabled",
+        "isServiceCloudConsole",
+        "label",
+        "logo",
+        "navType",
+        "preferences",
+        "profileActionOverrides",
+        "setupExperience",
+        "subscriberTabs",
+        "tabs",
+        "uiBundle",
+        "uiType",
+        "utilityBar",
+        "workspaceConfig",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, append_as, ignore, read_single, read_single_as, Keys};
+        let mut slot_full_name = None;
+        let mut slot_action_overrides = Default::default();
+        let mut slot_brand = None;
+        let mut slot_console_config = None;
+        let mut slot_default_landing_tab = None;
+        let mut slot_description = None;
+        let mut slot_form_factors = Default::default();
+        let mut slot_is_nav_auto_temp_tabs_disabled = None;
+        let mut slot_is_nav_personalization_disabled = None;
+        let mut slot_is_nav_tab_persistence_disabled = None;
+        let mut slot_is_omni_pinned_view_enabled = None;
+        let mut slot_is_service_cloud_console = None;
+        let mut slot_label = None;
+        let mut slot_logo = None;
+        let mut slot_nav_type = None;
+        let mut slot_preferences = None;
+        let mut slot_profile_action_overrides = Default::default();
+        let mut slot_setup_experience = None;
+        let mut slot_subscriber_tabs = Default::default();
+        let mut slot_tabs = Default::default();
+        let mut slot_ui_bundle = None;
+        let mut slot_ui_type = None;
+        let mut slot_utility_bar = None;
+        let mut slot_workspace_config = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => append(&mut slot_action_overrides, &mut map)?,
+                Some(2) => read_single(&mut slot_brand, "brand", &mut map)?,
+                Some(3) => read_single(&mut slot_console_config, "consoleConfig", &mut map)?,
+                Some(4) => {
+                    read_single(&mut slot_default_landing_tab, "defaultLandingTab", &mut map)?
+                }
+                Some(5) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(6) => {
+                    append_as::<crate::enum_list::EnumText, _, _>(&mut slot_form_factors, &mut map)?
+                }
+                Some(7) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_nav_auto_temp_tabs_disabled,
+                    "isNavAutoTempTabsDisabled",
+                    &mut map,
+                )?,
+                Some(8) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_nav_personalization_disabled,
+                    "isNavPersonalizationDisabled",
+                    &mut map,
+                )?,
+                Some(9) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_nav_tab_persistence_disabled,
+                    "isNavTabPersistenceDisabled",
+                    &mut map,
+                )?,
+                Some(10) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_omni_pinned_view_enabled,
+                    "isOmniPinnedViewEnabled",
+                    &mut map,
+                )?,
+                Some(11) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_service_cloud_console,
+                    "isServiceCloudConsole",
+                    &mut map,
+                )?,
+                Some(12) => read_single(&mut slot_label, "label", &mut map)?,
+                Some(13) => read_single(&mut slot_logo, "logo", &mut map)?,
+                Some(14) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_nav_type,
+                    "navType",
+                    &mut map,
+                )?,
+                Some(15) => read_single(&mut slot_preferences, "preferences", &mut map)?,
+                Some(16) => append(&mut slot_profile_action_overrides, &mut map)?,
+                Some(17) => read_single(&mut slot_setup_experience, "setupExperience", &mut map)?,
+                Some(18) => append(&mut slot_subscriber_tabs, &mut map)?,
+                Some(19) => append(&mut slot_tabs, &mut map)?,
+                Some(20) => read_single(&mut slot_ui_bundle, "uiBundle", &mut map)?,
+                Some(21) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_ui_type,
+                    "uiType",
+                    &mut map,
+                )?,
+                Some(22) => read_single(&mut slot_utility_bar, "utilityBar", &mut map)?,
+                Some(23) => read_single(&mut slot_workspace_config, "workspaceConfig", &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            action_overrides: slot_action_overrides,
+            brand: slot_brand.unwrap_or_default(),
+            console_config: slot_console_config.unwrap_or_default(),
+            default_landing_tab: slot_default_landing_tab.unwrap_or_default(),
+            description: slot_description.unwrap_or_default(),
+            form_factors: slot_form_factors,
+            is_nav_auto_temp_tabs_disabled: slot_is_nav_auto_temp_tabs_disabled.unwrap_or_default(),
+            is_nav_personalization_disabled: slot_is_nav_personalization_disabled
+                .unwrap_or_default(),
+            is_nav_tab_persistence_disabled: slot_is_nav_tab_persistence_disabled
+                .unwrap_or_default(),
+            is_omni_pinned_view_enabled: slot_is_omni_pinned_view_enabled.unwrap_or_default(),
+            is_service_cloud_console: slot_is_service_cloud_console.unwrap_or_default(),
+            label: slot_label.unwrap_or_default(),
+            logo: slot_logo.unwrap_or_default(),
+            nav_type: slot_nav_type.unwrap_or_default(),
+            preferences: slot_preferences.unwrap_or_default(),
+            profile_action_overrides: slot_profile_action_overrides,
+            setup_experience: slot_setup_experience.unwrap_or_default(),
+            subscriber_tabs: slot_subscriber_tabs,
+            tabs: slot_tabs,
+            ui_bundle: slot_ui_bundle.unwrap_or_default(),
+            ui_type: slot_ui_type.unwrap_or_default(),
+            utility_bar: slot_utility_bar.unwrap_or_default(),
+            workspace_config: slot_workspace_config.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl CustomApplication {
@@ -3087,13 +3349,38 @@ pub(crate) static DEFAULT_SHORTCUT_DESCRIPTOR: crate::descriptor::TypeDescriptor
 impl crate::descriptor::Described for DefaultShortcut {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &DEFAULT_SHORTCUT_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct KeyboardShortcuts {
     #[serde(rename = "customShortcuts", default)]
     pub custom_shortcuts: Vec<CustomShortcut>,
     #[serde(rename = "defaultShortcuts", default)]
     pub default_shortcuts: Vec<DefaultShortcut>,
+}
+impl<'de> serde::Deserialize<'de> for KeyboardShortcuts {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for KeyboardShortcuts {
+    const NAME: &'static str = "KeyboardShortcuts";
+    const FIELDS: &'static [&'static str] = &["customShortcuts", "defaultShortcuts"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, Keys};
+        let mut slot_custom_shortcuts = Default::default();
+        let mut slot_default_shortcuts = Default::default();
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => append(&mut slot_custom_shortcuts, &mut map)?,
+                Some(1) => append(&mut slot_default_shortcuts, &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            custom_shortcuts: slot_custom_shortcuts,
+            default_shortcuts: slot_default_shortcuts,
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl KeyboardShortcuts {
@@ -3167,7 +3454,7 @@ pub struct ListPlacement {
     #[serde(
         rename = "height",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub height: Option<i32>,
@@ -3178,7 +3465,7 @@ pub struct ListPlacement {
     #[serde(
         rename = "width",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub width: Option<i32>,
@@ -3278,48 +3565,42 @@ pub(crate) static LIST_PLACEMENT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
 impl crate::descriptor::Described for ListPlacement {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &LIST_PLACEMENT_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct LiveAgentConfig {
     #[serde(
         rename = "enableLiveChat",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_live_chat: Option<bool>,
     #[serde(
         rename = "openNewAccountSubtab",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub open_new_account_subtab: Option<bool>,
     #[serde(
         rename = "openNewCaseSubtab",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub open_new_case_subtab: Option<bool>,
     #[serde(
         rename = "openNewContactSubtab",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub open_new_contact_subtab: Option<bool>,
     #[serde(
         rename = "openNewLeadSubtab",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub open_new_lead_subtab: Option<bool>,
     #[serde(
         rename = "openNewVFPageSubtab",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub open_new_vf_page_subtab: Option<bool>,
@@ -3328,10 +3609,89 @@ pub struct LiveAgentConfig {
     #[serde(
         rename = "showKnowledgeArticles",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub show_knowledge_articles: Option<bool>,
+}
+impl<'de> serde::Deserialize<'de> for LiveAgentConfig {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for LiveAgentConfig {
+    const NAME: &'static str = "LiveAgentConfig";
+    const FIELDS: &'static [&'static str] = &[
+        "enableLiveChat",
+        "openNewAccountSubtab",
+        "openNewCaseSubtab",
+        "openNewContactSubtab",
+        "openNewLeadSubtab",
+        "openNewVFPageSubtab",
+        "pageNamesToOpen",
+        "showKnowledgeArticles",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single_as, Keys};
+        let mut slot_enable_live_chat = None;
+        let mut slot_open_new_account_subtab = None;
+        let mut slot_open_new_case_subtab = None;
+        let mut slot_open_new_contact_subtab = None;
+        let mut slot_open_new_lead_subtab = None;
+        let mut slot_open_new_vf_page_subtab = None;
+        let mut slot_page_names_to_open = Default::default();
+        let mut slot_show_knowledge_articles = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_enable_live_chat,
+                    "enableLiveChat",
+                    &mut map,
+                )?,
+                Some(1) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_open_new_account_subtab,
+                    "openNewAccountSubtab",
+                    &mut map,
+                )?,
+                Some(2) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_open_new_case_subtab,
+                    "openNewCaseSubtab",
+                    &mut map,
+                )?,
+                Some(3) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_open_new_contact_subtab,
+                    "openNewContactSubtab",
+                    &mut map,
+                )?,
+                Some(4) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_open_new_lead_subtab,
+                    "openNewLeadSubtab",
+                    &mut map,
+                )?,
+                Some(5) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_open_new_vf_page_subtab,
+                    "openNewVFPageSubtab",
+                    &mut map,
+                )?,
+                Some(6) => append(&mut slot_page_names_to_open, &mut map)?,
+                Some(7) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_show_knowledge_articles,
+                    "showKnowledgeArticles",
+                    &mut map,
+                )?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            enable_live_chat: slot_enable_live_chat.unwrap_or_default(),
+            open_new_account_subtab: slot_open_new_account_subtab.unwrap_or_default(),
+            open_new_case_subtab: slot_open_new_case_subtab.unwrap_or_default(),
+            open_new_contact_subtab: slot_open_new_contact_subtab.unwrap_or_default(),
+            open_new_lead_subtab: slot_open_new_lead_subtab.unwrap_or_default(),
+            open_new_vf_page_subtab: slot_open_new_vf_page_subtab.unwrap_or_default(),
+            page_names_to_open: slot_page_names_to_open,
+            show_knowledge_articles: slot_show_knowledge_articles.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl LiveAgentConfig {
@@ -3560,13 +3920,38 @@ pub(crate) static NAV_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
 impl crate::descriptor::Described for NavType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &NAV_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct PushNotification {
     #[serde(rename = "fieldNames", default)]
     pub field_names: Vec<String>,
     #[serde(rename = "objectName", default)]
     pub object_name: String,
+}
+impl<'de> serde::Deserialize<'de> for PushNotification {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for PushNotification {
+    const NAME: &'static str = "PushNotification";
+    const FIELDS: &'static [&'static str] = &["fieldNames", "objectName"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_field_names = Default::default();
+        let mut slot_object_name = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => append(&mut slot_field_names, &mut map)?,
+                Some(1) => read_single(&mut slot_object_name, "objectName", &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            field_names: slot_field_names,
+            object_name: slot_object_name.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl PushNotification {
@@ -3635,7 +4020,7 @@ pub(crate) static PUSH_NOTIFICATION_DESCRIPTOR: crate::descriptor::TypeDescripto
 impl crate::descriptor::Described for PushNotification {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &PUSH_NOTIFICATION_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ServiceCloudConsoleConfig {
     #[serde(
@@ -3686,6 +4071,82 @@ pub struct ServiceCloudConsoleConfig {
     pub tab_limit_config: Option<TabLimitConfig>,
     #[serde(rename = "whitelistedDomains", default)]
     pub whitelisted_domains: Vec<String>,
+}
+impl<'de> serde::Deserialize<'de> for ServiceCloudConsoleConfig {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for ServiceCloudConsoleConfig {
+    const NAME: &'static str = "ServiceCloudConsoleConfig";
+    const FIELDS: &'static [&'static str] = &[
+        "componentList",
+        "detailPageRefreshMethod",
+        "footerColor",
+        "headerColor",
+        "keyboardShortcuts",
+        "listPlacement",
+        "listRefreshMethod",
+        "liveAgentConfig",
+        "primaryTabColor",
+        "pushNotifications",
+        "tabLimitConfig",
+        "whitelistedDomains",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_component_list = None;
+        let mut slot_detail_page_refresh_method = None;
+        let mut slot_footer_color = None;
+        let mut slot_header_color = None;
+        let mut slot_keyboard_shortcuts = None;
+        let mut slot_list_placement = None;
+        let mut slot_list_refresh_method = None;
+        let mut slot_live_agent_config = None;
+        let mut slot_primary_tab_color = None;
+        let mut slot_push_notifications = Default::default();
+        let mut slot_tab_limit_config = None;
+        let mut slot_whitelisted_domains = Default::default();
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_component_list, "componentList", &mut map)?,
+                Some(1) => read_single(
+                    &mut slot_detail_page_refresh_method,
+                    "detailPageRefreshMethod",
+                    &mut map,
+                )?,
+                Some(2) => read_single(&mut slot_footer_color, "footerColor", &mut map)?,
+                Some(3) => read_single(&mut slot_header_color, "headerColor", &mut map)?,
+                Some(4) => {
+                    read_single(&mut slot_keyboard_shortcuts, "keyboardShortcuts", &mut map)?
+                }
+                Some(5) => read_single(&mut slot_list_placement, "listPlacement", &mut map)?,
+                Some(6) => {
+                    read_single(&mut slot_list_refresh_method, "listRefreshMethod", &mut map)?
+                }
+                Some(7) => read_single(&mut slot_live_agent_config, "liveAgentConfig", &mut map)?,
+                Some(8) => read_single(&mut slot_primary_tab_color, "primaryTabColor", &mut map)?,
+                Some(9) => append(&mut slot_push_notifications, &mut map)?,
+                Some(10) => read_single(&mut slot_tab_limit_config, "tabLimitConfig", &mut map)?,
+                Some(11) => append(&mut slot_whitelisted_domains, &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            component_list: slot_component_list.unwrap_or_default(),
+            detail_page_refresh_method: slot_detail_page_refresh_method.unwrap_or_default(),
+            footer_color: slot_footer_color.unwrap_or_default(),
+            header_color: slot_header_color.unwrap_or_default(),
+            keyboard_shortcuts: slot_keyboard_shortcuts.unwrap_or_default(),
+            list_placement: slot_list_placement.unwrap_or_default(),
+            list_refresh_method: slot_list_refresh_method.unwrap_or_default(),
+            live_agent_config: slot_live_agent_config.unwrap_or_default(),
+            primary_tab_color: slot_primary_tab_color.unwrap_or_default(),
+            push_notifications: slot_push_notifications,
+            tab_limit_config: slot_tab_limit_config.unwrap_or_default(),
+            whitelisted_domains: slot_whitelisted_domains,
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl ServiceCloudConsoleConfig {

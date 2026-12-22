@@ -461,7 +461,7 @@ impl crate::descriptor::Described for EnablementMeasureFilterDefinition {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &ENABLEMENT_MEASURE_FILTER_DEFINITION_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct EnablementMeasureRelatedObjectDefinition {
     #[serde(
@@ -476,6 +476,38 @@ pub struct EnablementMeasureRelatedObjectDefinition {
     pub id_field_api_name: String,
     #[serde(rename = "objectApiName", default)]
     pub object_api_name: String,
+}
+impl<'de> serde::Deserialize<'de> for EnablementMeasureRelatedObjectDefinition {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for EnablementMeasureRelatedObjectDefinition {
+    const NAME: &'static str = "EnablementMeasureRelatedObjectDefinition";
+    const FIELDS: &'static [&'static str] =
+        &["filterLogic", "filters", "idFieldApiName", "objectApiName"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_filter_logic = None;
+        let mut slot_filters = Default::default();
+        let mut slot_id_field_api_name = None;
+        let mut slot_object_api_name = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_filter_logic, "filterLogic", &mut map)?,
+                Some(1) => append(&mut slot_filters, &mut map)?,
+                Some(2) => read_single(&mut slot_id_field_api_name, "idFieldApiName", &mut map)?,
+                Some(3) => read_single(&mut slot_object_api_name, "objectApiName", &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            filter_logic: slot_filter_logic.unwrap_or_default(),
+            filters: slot_filters,
+            id_field_api_name: slot_id_field_api_name.unwrap_or_default(),
+            object_api_name: slot_object_api_name.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl EnablementMeasureRelatedObjectDefinition {
@@ -574,7 +606,7 @@ impl crate::descriptor::Described for EnablementMeasureRelatedObjectDefinition {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &ENABLEMENT_MEASURE_RELATED_OBJECT_DEFINITION_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct EnablementMeasureSourceObjectDefinition {
     #[serde(
@@ -607,6 +639,77 @@ pub struct EnablementMeasureSourceObjectDefinition {
     pub related_measure_objects: Option<Vec<EnablementMeasureRelatedObjectDefinition>>,
     #[serde(rename = "userFieldApiName", default)]
     pub user_field_api_name: String,
+}
+impl<'de> serde::Deserialize<'de> for EnablementMeasureSourceObjectDefinition {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for EnablementMeasureSourceObjectDefinition {
+    const NAME: &'static str = "EnablementMeasureSourceObjectDefinition";
+    const FIELDS: &'static [&'static str] = &[
+        "aggregateFieldApiName",
+        "aggregateFunction",
+        "dateFieldApiName",
+        "displayFieldApiName",
+        "filterLogic",
+        "filters",
+        "objectApiName",
+        "relatedMeasureObjects",
+        "userFieldApiName",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, required, Keys};
+        let mut slot_aggregate_field_api_name = None;
+        let mut slot_aggregate_function = None;
+        let mut slot_date_field_api_name = None;
+        let mut slot_display_field_api_name = None;
+        let mut slot_filter_logic = None;
+        let mut slot_filters = Default::default();
+        let mut slot_object_api_name = None;
+        let mut slot_related_measure_objects = Default::default();
+        let mut slot_user_field_api_name = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(
+                    &mut slot_aggregate_field_api_name,
+                    "aggregateFieldApiName",
+                    &mut map,
+                )?,
+                Some(1) => {
+                    read_single(&mut slot_aggregate_function, "aggregateFunction", &mut map)?
+                }
+                Some(2) => {
+                    read_single(&mut slot_date_field_api_name, "dateFieldApiName", &mut map)?
+                }
+                Some(3) => read_single(
+                    &mut slot_display_field_api_name,
+                    "displayFieldApiName",
+                    &mut map,
+                )?,
+                Some(4) => read_single(&mut slot_filter_logic, "filterLogic", &mut map)?,
+                Some(5) => append(&mut slot_filters, &mut map)?,
+                Some(6) => read_single(&mut slot_object_api_name, "objectApiName", &mut map)?,
+                Some(7) => append(&mut slot_related_measure_objects, &mut map)?,
+                Some(8) => {
+                    read_single(&mut slot_user_field_api_name, "userFieldApiName", &mut map)?
+                }
+                _ => ignore(&mut map)?,
+            }
+        }
+        let slot_aggregate_function = required(slot_aggregate_function, "aggregateFunction", &map)?;
+        Ok(Self {
+            aggregate_field_api_name: slot_aggregate_field_api_name.unwrap_or_default(),
+            aggregate_function: slot_aggregate_function,
+            date_field_api_name: slot_date_field_api_name.unwrap_or_default(),
+            display_field_api_name: slot_display_field_api_name.unwrap_or_default(),
+            filter_logic: slot_filter_logic.unwrap_or_default(),
+            filters: slot_filters,
+            object_api_name: slot_object_api_name.unwrap_or_default(),
+            related_measure_objects: slot_related_measure_objects,
+            user_field_api_name: slot_user_field_api_name.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl EnablementMeasureSourceObjectDefinition {
@@ -812,7 +915,7 @@ impl crate::descriptor::Described for EnablementMeasureSourceObjectDefinition {
 /// The Metadata API type `EnablementProgramDefinition`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-enablementprogramdefinition.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct EnablementProgramDefinition {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -824,7 +927,6 @@ pub struct EnablementProgramDefinition {
     #[serde(
         rename = "doesAllowSelfEnrollment",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub does_allow_self_enrollment: Option<bool>,
@@ -840,6 +942,70 @@ pub struct EnablementProgramDefinition {
     pub tasks: Option<Vec<EnablementProgramTask>>,
     #[serde(rename = "type", default)]
     pub r#type: String,
+}
+impl<'de> serde::Deserialize<'de> for EnablementProgramDefinition {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for EnablementProgramDefinition {
+    const NAME: &'static str = "EnablementProgramDefinition";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "description",
+        "developerName",
+        "doesAllowSelfEnrollment",
+        "masterLabel",
+        "name",
+        "network",
+        "sections",
+        "tasks",
+        "type",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        let mut slot_full_name = None;
+        let mut slot_description = None;
+        let mut slot_developer_name = None;
+        let mut slot_does_allow_self_enrollment = None;
+        let mut slot_master_label = None;
+        let mut slot_name = None;
+        let mut slot_network = None;
+        let mut slot_sections = Default::default();
+        let mut slot_tasks = Default::default();
+        let mut slot_type = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(2) => read_single(&mut slot_developer_name, "developerName", &mut map)?,
+                Some(3) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_does_allow_self_enrollment,
+                    "doesAllowSelfEnrollment",
+                    &mut map,
+                )?,
+                Some(4) => read_single(&mut slot_master_label, "masterLabel", &mut map)?,
+                Some(5) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(6) => read_single(&mut slot_network, "network", &mut map)?,
+                Some(7) => append(&mut slot_sections, &mut map)?,
+                Some(8) => append(&mut slot_tasks, &mut map)?,
+                Some(9) => read_single(&mut slot_type, "type", &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            description: slot_description.unwrap_or_default(),
+            developer_name: slot_developer_name.unwrap_or_default(),
+            does_allow_self_enrollment: slot_does_allow_self_enrollment.unwrap_or_default(),
+            master_label: slot_master_label.unwrap_or_default(),
+            name: slot_name.unwrap_or_default(),
+            network: slot_network.unwrap_or_default(),
+            sections: slot_sections,
+            tasks: slot_tasks,
+            r#type: slot_type.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl EnablementProgramDefinition {
@@ -1066,7 +1232,7 @@ impl crate::component::MetadataType for EnablementProgramDefinition {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct EnablementProgramSection {
     #[serde(rename = "developerName", default)]
@@ -1077,6 +1243,37 @@ pub struct EnablementProgramSection {
     pub sequence_number: i32,
     #[serde(rename = "tasks", default, skip_serializing_if = "Option::is_none")]
     pub tasks: Option<Vec<EnablementProgramTask>>,
+}
+impl<'de> serde::Deserialize<'de> for EnablementProgramSection {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for EnablementProgramSection {
+    const NAME: &'static str = "EnablementProgramSection";
+    const FIELDS: &'static [&'static str] = &["developerName", "name", "sequenceNumber", "tasks"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_developer_name = None;
+        let mut slot_name = None;
+        let mut slot_sequence_number = None;
+        let mut slot_tasks = Default::default();
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_developer_name, "developerName", &mut map)?,
+                Some(1) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(2) => read_single(&mut slot_sequence_number, "sequenceNumber", &mut map)?,
+                Some(3) => append(&mut slot_tasks, &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            developer_name: slot_developer_name.unwrap_or_default(),
+            name: slot_name.unwrap_or_default(),
+            sequence_number: slot_sequence_number.unwrap_or_default(),
+            tasks: slot_tasks,
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl EnablementProgramSection {
@@ -1752,7 +1949,7 @@ pub struct EnablementProgramTaskFeedbackContent {
     #[serde(
         rename = "inviteeCount",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub invitee_count: Option<i32>,
@@ -1863,13 +2060,12 @@ impl crate::descriptor::Described for EnablementProgramTaskFeedbackContent {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &ENABLEMENT_PROGRAM_TASK_FEEDBACK_CONTENT_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct EnablementProgramTaskMilestone {
     #[serde(
         rename = "compositeMilestoneType",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub composite_milestone_type: Option<EnblCompositeMilestoneType>,
@@ -1884,7 +2080,6 @@ pub struct EnablementProgramTaskMilestone {
     #[serde(
         rename = "milestoneTarget",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     #[cfg_attr(
@@ -1898,17 +2093,75 @@ pub struct EnablementProgramTaskMilestone {
     #[serde(
         rename = "minimumSampleSize",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub minimum_sample_size: Option<i32>,
-    #[serde(
-        rename = "startDay",
-        default,
-        deserialize_with = "crate::empty_element::none_if_empty",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "startDay", default, skip_serializing_if = "Option::is_none")]
     pub start_day: Option<i32>,
+}
+impl<'de> serde::Deserialize<'de> for EnablementProgramTaskMilestone {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for EnablementProgramTaskMilestone {
+    const NAME: &'static str = "EnablementProgramTaskMilestone";
+    const FIELDS: &'static [&'static str] = &[
+        "compositeMilestoneType",
+        "isMilestoneAnOutcome",
+        "milestoneMeasures",
+        "milestoneTarget",
+        "minimumSampleSize",
+        "startDay",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        let mut slot_composite_milestone_type = None;
+        let mut slot_is_milestone_an_outcome = None;
+        let mut slot_milestone_measures = Default::default();
+        let mut slot_milestone_target = None;
+        let mut slot_minimum_sample_size = None;
+        let mut slot_start_day = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_composite_milestone_type,
+                    "compositeMilestoneType",
+                    &mut map,
+                )?,
+                Some(1) => read_single(
+                    &mut slot_is_milestone_an_outcome,
+                    "isMilestoneAnOutcome",
+                    &mut map,
+                )?,
+                Some(2) => append(&mut slot_milestone_measures, &mut map)?,
+                Some(3) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_milestone_target,
+                    "milestoneTarget",
+                    &mut map,
+                )?,
+                Some(4) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_minimum_sample_size,
+                    "minimumSampleSize",
+                    &mut map,
+                )?,
+                Some(5) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_start_day,
+                    "startDay",
+                    &mut map,
+                )?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            composite_milestone_type: slot_composite_milestone_type.unwrap_or_default(),
+            is_milestone_an_outcome: slot_is_milestone_an_outcome.unwrap_or_default(),
+            milestone_measures: slot_milestone_measures,
+            milestone_target: slot_milestone_target.unwrap_or_default(),
+            minimum_sample_size: slot_minimum_sample_size.unwrap_or_default(),
+            start_day: slot_start_day.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl EnablementProgramTaskMilestone {
@@ -2051,7 +2304,7 @@ pub struct EnablementProgramTaskMilestoneMeasure {
     #[serde(
         rename = "sequenceNumber",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub sequence_number: Option<i32>,

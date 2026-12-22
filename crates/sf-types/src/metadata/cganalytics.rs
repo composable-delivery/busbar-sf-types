@@ -148,7 +148,7 @@ impl crate::component::MetadataType for AnalyticsDatasetDefinition {
 /// The Metadata API type `DiscoveryAIModel`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-discoveryaimodel.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct DiscoveryAIModel {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -160,7 +160,6 @@ pub struct DiscoveryAIModel {
     #[serde(
         rename = "classificationThreshold",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     #[cfg_attr(
@@ -199,6 +198,91 @@ pub struct DiscoveryAIModel {
     pub training_metrics: Option<String>,
     #[serde(rename = "transformations", default)]
     pub transformations: Vec<DiscoveryModelTransform>,
+}
+impl<'de> serde::Deserialize<'de> for DiscoveryAIModel {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for DiscoveryAIModel {
+    const NAME: &'static str = "DiscoveryAIModel";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "content",
+        "algorithmType",
+        "classificationThreshold",
+        "description",
+        "label",
+        "modelFields",
+        "modelRuntimeType",
+        "predictedField",
+        "predictionType",
+        "sourceType",
+        "status",
+        "trainingMetrics",
+        "transformations",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, required, Keys};
+        let mut slot_full_name = None;
+        let mut slot_content = None;
+        let mut slot_algorithm_type = None;
+        let mut slot_classification_threshold = None;
+        let mut slot_description = None;
+        let mut slot_label = None;
+        let mut slot_model_fields = Default::default();
+        let mut slot_model_runtime_type = None;
+        let mut slot_predicted_field = None;
+        let mut slot_prediction_type = None;
+        let mut slot_source_type = None;
+        let mut slot_status = None;
+        let mut slot_training_metrics = None;
+        let mut slot_transformations = Default::default();
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(&mut slot_content, "content", &mut map)?,
+                Some(2) => read_single(&mut slot_algorithm_type, "algorithmType", &mut map)?,
+                Some(3) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_classification_threshold,
+                    "classificationThreshold",
+                    &mut map,
+                )?,
+                Some(4) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(5) => read_single(&mut slot_label, "label", &mut map)?,
+                Some(6) => append(&mut slot_model_fields, &mut map)?,
+                Some(7) => read_single(&mut slot_model_runtime_type, "modelRuntimeType", &mut map)?,
+                Some(8) => read_single(&mut slot_predicted_field, "predictedField", &mut map)?,
+                Some(9) => read_single(&mut slot_prediction_type, "predictionType", &mut map)?,
+                Some(10) => read_single(&mut slot_source_type, "sourceType", &mut map)?,
+                Some(11) => read_single(&mut slot_status, "status", &mut map)?,
+                Some(12) => read_single(&mut slot_training_metrics, "trainingMetrics", &mut map)?,
+                Some(13) => append(&mut slot_transformations, &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        let slot_algorithm_type = required(slot_algorithm_type, "algorithmType", &map)?;
+        let slot_model_runtime_type = required(slot_model_runtime_type, "modelRuntimeType", &map)?;
+        let slot_prediction_type = required(slot_prediction_type, "predictionType", &map)?;
+        let slot_source_type = required(slot_source_type, "sourceType", &map)?;
+        let slot_status = required(slot_status, "status", &map)?;
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            content: slot_content.unwrap_or_default(),
+            algorithm_type: slot_algorithm_type,
+            classification_threshold: slot_classification_threshold.unwrap_or_default(),
+            description: slot_description.unwrap_or_default(),
+            label: slot_label.unwrap_or_default(),
+            model_fields: slot_model_fields,
+            model_runtime_type: slot_model_runtime_type,
+            predicted_field: slot_predicted_field.unwrap_or_default(),
+            prediction_type: slot_prediction_type,
+            source_type: slot_source_type,
+            status: slot_status,
+            training_metrics: slot_training_metrics.unwrap_or_default(),
+            transformations: slot_transformations,
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl DiscoveryAIModel {
@@ -645,13 +729,38 @@ impl crate::descriptor::Described for DiscoveryAlgorithmType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &DISCOVERY_ALGORITHM_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct DiscoveryCustomPrescribableFieldDefinition {
     #[serde(rename = "filters", default)]
     pub filters: Vec<DiscoveryFilter>,
     #[serde(rename = "template", default, skip_serializing_if = "Option::is_none")]
     pub template: Option<String>,
+}
+impl<'de> serde::Deserialize<'de> for DiscoveryCustomPrescribableFieldDefinition {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for DiscoveryCustomPrescribableFieldDefinition {
+    const NAME: &'static str = "DiscoveryCustomPrescribableFieldDefinition";
+    const FIELDS: &'static [&'static str] = &["filters", "template"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_filters = Default::default();
+        let mut slot_template = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => append(&mut slot_filters, &mut map)?,
+                Some(1) => read_single(&mut slot_template, "template", &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            filters: slot_filters,
+            template: slot_template.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl DiscoveryCustomPrescribableFieldDefinition {
@@ -712,7 +821,7 @@ impl crate::descriptor::Described for DiscoveryCustomPrescribableFieldDefinition
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &DISCOVERY_CUSTOM_PRESCRIBABLE_FIELD_DEFINITION_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct DiscoveryDeployedModel {
     #[serde(rename = "active", default)]
@@ -722,7 +831,6 @@ pub struct DiscoveryDeployedModel {
     #[serde(
         rename = "classificationThreshold",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     #[cfg_attr(
@@ -743,6 +851,62 @@ pub struct DiscoveryDeployedModel {
     pub name: String,
     #[serde(rename = "prescribableFields", default)]
     pub prescribable_fields: Vec<DiscoveryPrescribableField>,
+}
+impl<'de> serde::Deserialize<'de> for DiscoveryDeployedModel {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for DiscoveryDeployedModel {
+    const NAME: &'static str = "DiscoveryDeployedModel";
+    const FIELDS: &'static [&'static str] = &[
+        "active",
+        "aiModel",
+        "classificationThreshold",
+        "fieldMappings",
+        "filters",
+        "label",
+        "name",
+        "prescribableFields",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        let mut slot_active = None;
+        let mut slot_ai_model = None;
+        let mut slot_classification_threshold = None;
+        let mut slot_field_mappings = Default::default();
+        let mut slot_filters = Default::default();
+        let mut slot_label = None;
+        let mut slot_name = None;
+        let mut slot_prescribable_fields = Default::default();
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_active, "active", &mut map)?,
+                Some(1) => read_single(&mut slot_ai_model, "aiModel", &mut map)?,
+                Some(2) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_classification_threshold,
+                    "classificationThreshold",
+                    &mut map,
+                )?,
+                Some(3) => append(&mut slot_field_mappings, &mut map)?,
+                Some(4) => append(&mut slot_filters, &mut map)?,
+                Some(5) => read_single(&mut slot_label, "label", &mut map)?,
+                Some(6) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(7) => append(&mut slot_prescribable_fields, &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            active: slot_active.unwrap_or_default(),
+            ai_model: slot_ai_model.unwrap_or_default(),
+            classification_threshold: slot_classification_threshold.unwrap_or_default(),
+            field_mappings: slot_field_mappings,
+            filters: slot_filters,
+            label: slot_label.unwrap_or_default(),
+            name: slot_name.unwrap_or_default(),
+            prescribable_fields: slot_prescribable_fields,
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl DiscoveryDeployedModel {
@@ -1158,22 +1322,53 @@ impl crate::descriptor::Described for DiscoveryFieldMapSourceType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &DISCOVERY_FIELD_MAP_SOURCE_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct DiscoveryFilter {
     #[serde(rename = "field", default)]
     pub field: String,
     #[serde(rename = "operator")]
     pub operator: DiscoveryFilterOperator,
-    #[serde(
-        rename = "type",
-        default,
-        deserialize_with = "crate::empty_element::none_if_empty",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "type", default, skip_serializing_if = "Option::is_none")]
     pub r#type: Option<DiscoveryFilterFieldType>,
     #[serde(rename = "values", default)]
     pub values: Vec<DiscoveryFilterValue>,
+}
+impl<'de> serde::Deserialize<'de> for DiscoveryFilter {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for DiscoveryFilter {
+    const NAME: &'static str = "DiscoveryFilter";
+    const FIELDS: &'static [&'static str] = &["field", "operator", "type", "values"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, required, Keys};
+        let mut slot_field = None;
+        let mut slot_operator = None;
+        let mut slot_type = None;
+        let mut slot_values = Default::default();
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_field, "field", &mut map)?,
+                Some(1) => read_single(&mut slot_operator, "operator", &mut map)?,
+                Some(2) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_type,
+                    "type",
+                    &mut map,
+                )?,
+                Some(3) => append(&mut slot_values, &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        let slot_operator = required(slot_operator, "operator", &map)?;
+        Ok(Self {
+            field: slot_field.unwrap_or_default(),
+            operator: slot_operator,
+            r#type: slot_type.unwrap_or_default(),
+            values: slot_values,
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl DiscoveryFilter {
@@ -1599,7 +1794,7 @@ impl crate::descriptor::Described for DiscoveryFilterValueType {
 /// The Metadata API type `DiscoveryGoal`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-discoverygoal.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct DiscoveryGoal {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -1625,7 +1820,6 @@ pub struct DiscoveryGoal {
     #[serde(
         rename = "pushbackType",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub pushback_type: Option<DiscoveryPushbackType>,
@@ -1637,6 +1831,75 @@ pub struct DiscoveryGoal {
     pub subscribed_entity: Option<String>,
     #[serde(rename = "terminalStateFilters", default)]
     pub terminal_state_filters: Vec<DiscoveryFilter>,
+}
+impl<'de> serde::Deserialize<'de> for DiscoveryGoal {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for DiscoveryGoal {
+    const NAME: &'static str = "DiscoveryGoal";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "active",
+        "deployedModels",
+        "label",
+        "modelCards",
+        "outcome",
+        "predictionType",
+        "pushbackField",
+        "pushbackType",
+        "subscribedEntity",
+        "terminalStateFilters",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, required, Keys};
+        let mut slot_full_name = None;
+        let mut slot_active = None;
+        let mut slot_deployed_models = Default::default();
+        let mut slot_label = None;
+        let mut slot_model_cards = Default::default();
+        let mut slot_outcome = None;
+        let mut slot_prediction_type = None;
+        let mut slot_pushback_field = None;
+        let mut slot_pushback_type = None;
+        let mut slot_subscribed_entity = None;
+        let mut slot_terminal_state_filters = Default::default();
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(&mut slot_active, "active", &mut map)?,
+                Some(2) => append(&mut slot_deployed_models, &mut map)?,
+                Some(3) => read_single(&mut slot_label, "label", &mut map)?,
+                Some(4) => append(&mut slot_model_cards, &mut map)?,
+                Some(5) => read_single(&mut slot_outcome, "outcome", &mut map)?,
+                Some(6) => read_single(&mut slot_prediction_type, "predictionType", &mut map)?,
+                Some(7) => read_single(&mut slot_pushback_field, "pushbackField", &mut map)?,
+                Some(8) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_pushback_type,
+                    "pushbackType",
+                    &mut map,
+                )?,
+                Some(9) => read_single(&mut slot_subscribed_entity, "subscribedEntity", &mut map)?,
+                Some(10) => append(&mut slot_terminal_state_filters, &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        let slot_prediction_type = required(slot_prediction_type, "predictionType", &map)?;
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            active: slot_active.unwrap_or_default(),
+            deployed_models: slot_deployed_models,
+            label: slot_label.unwrap_or_default(),
+            model_cards: slot_model_cards,
+            outcome: slot_outcome.unwrap_or_default(),
+            prediction_type: slot_prediction_type,
+            pushback_field: slot_pushback_field.unwrap_or_default(),
+            pushback_type: slot_pushback_type.unwrap_or_default(),
+            subscribed_entity: slot_subscribed_entity.unwrap_or_default(),
+            terminal_state_filters: slot_terminal_state_filters,
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl DiscoveryGoal {
@@ -2118,20 +2381,18 @@ pub(crate) static DISCOVERY_MODEL_CARD_DESCRIPTOR: crate::descriptor::TypeDescri
 impl crate::descriptor::Described for DiscoveryModelCard {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &DISCOVERY_MODEL_CARD_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct DiscoveryModelField {
     #[serde(
         rename = "isDisparateImpact",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_disparate_impact: Option<bool>,
     #[serde(
         rename = "isSensitive",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_sensitive: Option<bool>,
@@ -2143,6 +2404,59 @@ pub struct DiscoveryModelField {
     pub r#type: DiscoveryModelFieldType,
     #[serde(rename = "values", default)]
     pub values: Vec<String>,
+}
+impl<'de> serde::Deserialize<'de> for DiscoveryModelField {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for DiscoveryModelField {
+    const NAME: &'static str = "DiscoveryModelField";
+    const FIELDS: &'static [&'static str] = &[
+        "isDisparateImpact",
+        "isSensitive",
+        "label",
+        "name",
+        "type",
+        "values",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, required, Keys};
+        let mut slot_is_disparate_impact = None;
+        let mut slot_is_sensitive = None;
+        let mut slot_label = None;
+        let mut slot_name = None;
+        let mut slot_type = None;
+        let mut slot_values = Default::default();
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_disparate_impact,
+                    "isDisparateImpact",
+                    &mut map,
+                )?,
+                Some(1) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_sensitive,
+                    "isSensitive",
+                    &mut map,
+                )?,
+                Some(2) => read_single(&mut slot_label, "label", &mut map)?,
+                Some(3) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(4) => read_single(&mut slot_type, "type", &mut map)?,
+                Some(5) => append(&mut slot_values, &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        let slot_type = required(slot_type, "type", &map)?;
+        Ok(Self {
+            is_disparate_impact: slot_is_disparate_impact.unwrap_or_default(),
+            is_sensitive: slot_is_sensitive.unwrap_or_default(),
+            label: slot_label.unwrap_or_default(),
+            name: slot_name.unwrap_or_default(),
+            r#type: slot_type,
+            values: slot_values,
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl DiscoveryModelField {
@@ -2474,7 +2788,7 @@ impl crate::descriptor::Described for DiscoveryModelSourceType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &DISCOVERY_MODEL_SOURCE_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct DiscoveryModelTransform {
     #[serde(rename = "config", default, skip_serializing_if = "Option::is_none")]
@@ -2485,6 +2799,38 @@ pub struct DiscoveryModelTransform {
     pub target_field_names: Vec<String>,
     #[serde(rename = "type", default)]
     pub r#type: String,
+}
+impl<'de> serde::Deserialize<'de> for DiscoveryModelTransform {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for DiscoveryModelTransform {
+    const NAME: &'static str = "DiscoveryModelTransform";
+    const FIELDS: &'static [&'static str] =
+        &["config", "sourceFieldNames", "targetFieldNames", "type"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_config = None;
+        let mut slot_source_field_names = Default::default();
+        let mut slot_target_field_names = Default::default();
+        let mut slot_type = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_config, "config", &mut map)?,
+                Some(1) => append(&mut slot_source_field_names, &mut map)?,
+                Some(2) => append(&mut slot_target_field_names, &mut map)?,
+                Some(3) => read_single(&mut slot_type, "type", &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            config: slot_config.unwrap_or_default(),
+            source_field_names: slot_source_field_names,
+            target_field_names: slot_target_field_names,
+            r#type: slot_type.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl DiscoveryModelTransform {
@@ -2732,13 +3078,38 @@ impl crate::descriptor::Described for DiscoveryPredictionType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &DISCOVERY_PREDICTION_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct DiscoveryPrescribableField {
     #[serde(rename = "customDefinitions", default)]
     pub custom_definitions: Vec<DiscoveryCustomPrescribableFieldDefinition>,
     #[serde(rename = "name", default)]
     pub name: String,
+}
+impl<'de> serde::Deserialize<'de> for DiscoveryPrescribableField {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for DiscoveryPrescribableField {
+    const NAME: &'static str = "DiscoveryPrescribableField";
+    const FIELDS: &'static [&'static str] = &["customDefinitions", "name"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_custom_definitions = Default::default();
+        let mut slot_name = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => append(&mut slot_custom_definitions, &mut map)?,
+                Some(1) => read_single(&mut slot_name, "name", &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            custom_definitions: slot_custom_definitions,
+            name: slot_name.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl DiscoveryPrescribableField {
@@ -2886,7 +3257,7 @@ pub struct DiscoveryStory {
     #[serde(
         rename = "classificationThreshold",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     #[cfg_attr(

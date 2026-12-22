@@ -195,7 +195,7 @@ impl crate::descriptor::Described for ExtensionPointName {
 /// The Metadata API type `ProductAttributeSet`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-productattributeset.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ProductAttributeSet {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -212,6 +212,46 @@ pub struct ProductAttributeSet {
     pub master_label: String,
     #[serde(rename = "productAttributeSetItems", default)]
     pub product_attribute_set_items: Vec<ProductAttributeSetItem>,
+}
+impl<'de> serde::Deserialize<'de> for ProductAttributeSet {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for ProductAttributeSet {
+    const NAME: &'static str = "ProductAttributeSet";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "description",
+        "developerName",
+        "masterLabel",
+        "productAttributeSetItems",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_full_name = None;
+        let mut slot_description = None;
+        let mut slot_developer_name = None;
+        let mut slot_master_label = None;
+        let mut slot_product_attribute_set_items = Default::default();
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(2) => read_single(&mut slot_developer_name, "developerName", &mut map)?,
+                Some(3) => read_single(&mut slot_master_label, "masterLabel", &mut map)?,
+                Some(4) => append(&mut slot_product_attribute_set_items, &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            description: slot_description.unwrap_or_default(),
+            developer_name: slot_developer_name.unwrap_or_default(),
+            master_label: slot_master_label.unwrap_or_default(),
+            product_attribute_set_items: slot_product_attribute_set_items,
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl ProductAttributeSet {
@@ -351,7 +391,7 @@ pub struct ProductAttributeSetItem {
     #[serde(
         rename = "isGroupedBy",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_grouped_by: Option<bool>,
@@ -463,7 +503,7 @@ pub struct RegisteredExternalService {
     #[serde(
         rename = "extensionPointName",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub extension_point_name: Option<ExtensionPointName>,
@@ -476,14 +516,14 @@ pub struct RegisteredExternalService {
     #[serde(
         rename = "isApplication",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_application: Option<bool>,
     #[serde(
         rename = "isProtected",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_protected: Option<bool>,

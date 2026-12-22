@@ -507,7 +507,7 @@ impl crate::descriptor::Described for RecommendationLoadCondition {
 /// The Metadata API type `RecommendationStrategy`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-recommendationstrategy.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct RecommendationStrategy {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -535,7 +535,6 @@ pub struct RecommendationStrategy {
     #[serde(
         rename = "isTemplate",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_template: Option<bool>,
@@ -559,6 +558,100 @@ pub struct RecommendationStrategy {
     pub sort: Vec<StrategyNodeSort>,
     #[serde(rename = "union", default)]
     pub union: Vec<StrategyNodeUnion>,
+}
+impl<'de> serde::Deserialize<'de> for RecommendationStrategy {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for RecommendationStrategy {
+    const NAME: &'static str = "RecommendationStrategy";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "actionContext",
+        "contextRecordType",
+        "description",
+        "filter",
+        "if",
+        "invocableAction",
+        "isTemplate",
+        "label",
+        "map",
+        "mutuallyExclusive",
+        "onBehalfOfExpression",
+        "recommendationLimit",
+        "recommendationLoad",
+        "sort",
+        "union",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        let mut slot_full_name = None;
+        let mut slot_action_context = Default::default();
+        let mut slot_context_record_type = None;
+        let mut slot_description = None;
+        let mut slot_filter = Default::default();
+        let mut slot_if = Default::default();
+        let mut slot_invocable_action = Default::default();
+        let mut slot_is_template = None;
+        let mut slot_label = None;
+        let mut slot_map = Default::default();
+        let mut slot_mutually_exclusive = Default::default();
+        let mut slot_on_behalf_of_expression = None;
+        let mut slot_recommendation_limit = Default::default();
+        let mut slot_recommendation_load = Default::default();
+        let mut slot_sort = Default::default();
+        let mut slot_union = Default::default();
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => append(&mut slot_action_context, &mut map)?,
+                Some(2) => {
+                    read_single(&mut slot_context_record_type, "contextRecordType", &mut map)?
+                }
+                Some(3) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(4) => append(&mut slot_filter, &mut map)?,
+                Some(5) => append(&mut slot_if, &mut map)?,
+                Some(6) => append(&mut slot_invocable_action, &mut map)?,
+                Some(7) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_template,
+                    "isTemplate",
+                    &mut map,
+                )?,
+                Some(8) => read_single(&mut slot_label, "label", &mut map)?,
+                Some(9) => append(&mut slot_map, &mut map)?,
+                Some(10) => append(&mut slot_mutually_exclusive, &mut map)?,
+                Some(11) => read_single(
+                    &mut slot_on_behalf_of_expression,
+                    "onBehalfOfExpression",
+                    &mut map,
+                )?,
+                Some(12) => append(&mut slot_recommendation_limit, &mut map)?,
+                Some(13) => append(&mut slot_recommendation_load, &mut map)?,
+                Some(14) => append(&mut slot_sort, &mut map)?,
+                Some(15) => append(&mut slot_union, &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            action_context: slot_action_context,
+            context_record_type: slot_context_record_type.unwrap_or_default(),
+            description: slot_description.unwrap_or_default(),
+            filter: slot_filter,
+            r#if: slot_if,
+            invocable_action: slot_invocable_action,
+            is_template: slot_is_template.unwrap_or_default(),
+            label: slot_label.unwrap_or_default(),
+            map: slot_map,
+            mutually_exclusive: slot_mutually_exclusive,
+            on_behalf_of_expression: slot_on_behalf_of_expression.unwrap_or_default(),
+            recommendation_limit: slot_recommendation_limit,
+            recommendation_load: slot_recommendation_load,
+            sort: slot_sort,
+            union: slot_union,
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl RecommendationStrategy {
@@ -902,7 +995,7 @@ impl crate::component::MetadataType for RecommendationStrategy {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct StrategyAction {
     #[serde(rename = "action", default)]
@@ -921,6 +1014,45 @@ pub struct StrategyAction {
     pub name: String,
     #[serde(rename = "type")]
     pub r#type: crate::common::InvocableActionType,
+}
+impl<'de> serde::Deserialize<'de> for StrategyAction {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for StrategyAction {
+    const NAME: &'static str = "StrategyAction";
+    const FIELDS: &'static [&'static str] =
+        &["action", "argument", "description", "label", "name", "type"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, required, Keys};
+        let mut slot_action = None;
+        let mut slot_argument = Default::default();
+        let mut slot_description = None;
+        let mut slot_label = None;
+        let mut slot_name = None;
+        let mut slot_type = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_action, "action", &mut map)?,
+                Some(1) => append(&mut slot_argument, &mut map)?,
+                Some(2) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(3) => read_single(&mut slot_label, "label", &mut map)?,
+                Some(4) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(5) => read_single(&mut slot_type, "type", &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        let slot_type = required(slot_type, "type", &map)?;
+        Ok(Self {
+            action: slot_action.unwrap_or_default(),
+            argument: slot_argument,
+            description: slot_description.unwrap_or_default(),
+            label: slot_label.unwrap_or_default(),
+            name: slot_name.unwrap_or_default(),
+            r#type: slot_type,
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl StrategyAction {
@@ -1132,7 +1264,7 @@ pub(crate) static STRATEGY_ACTION_ARG_DESCRIPTOR: crate::descriptor::TypeDescrip
 impl crate::descriptor::Described for StrategyActionArg {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &STRATEGY_ACTION_ARG_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct StrategyNodeAiLoad {
     #[serde(rename = "childNode", default)]
@@ -1147,12 +1279,7 @@ pub struct StrategyNodeAiLoad {
     pub label: Option<String>,
     #[serde(rename = "name", default)]
     pub name: String,
-    #[serde(
-        rename = "limit",
-        default,
-        deserialize_with = "crate::empty_element::none_if_empty",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "limit", default, skip_serializing_if = "Option::is_none")]
     pub limit: Option<i32>,
     #[serde(rename = "acceptanceLabel", default)]
     pub acceptance_label: String,
@@ -1170,6 +1297,79 @@ pub struct StrategyNodeAiLoad {
     pub rejection_label: Option<String>,
     #[serde(rename = "titleField", default)]
     pub title_field: String,
+}
+impl<'de> serde::Deserialize<'de> for StrategyNodeAiLoad {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for StrategyNodeAiLoad {
+    const NAME: &'static str = "StrategyNodeAiLoad";
+    const FIELDS: &'static [&'static str] = &[
+        "childNode",
+        "description",
+        "label",
+        "name",
+        "limit",
+        "acceptanceLabel",
+        "actionReference",
+        "descriptionField",
+        "recommendationDefinitionDevName",
+        "rejectionLabel",
+        "titleField",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        let mut slot_child_node = Default::default();
+        let mut slot_description = None;
+        let mut slot_label = None;
+        let mut slot_name = None;
+        let mut slot_limit = None;
+        let mut slot_acceptance_label = None;
+        let mut slot_action_reference = None;
+        let mut slot_description_field = None;
+        let mut slot_recommendation_definition_dev_name = None;
+        let mut slot_rejection_label = None;
+        let mut slot_title_field = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => append(&mut slot_child_node, &mut map)?,
+                Some(1) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(2) => read_single(&mut slot_label, "label", &mut map)?,
+                Some(3) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(4) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_limit,
+                    "limit",
+                    &mut map,
+                )?,
+                Some(5) => read_single(&mut slot_acceptance_label, "acceptanceLabel", &mut map)?,
+                Some(6) => read_single(&mut slot_action_reference, "actionReference", &mut map)?,
+                Some(7) => read_single(&mut slot_description_field, "descriptionField", &mut map)?,
+                Some(8) => read_single(
+                    &mut slot_recommendation_definition_dev_name,
+                    "recommendationDefinitionDevName",
+                    &mut map,
+                )?,
+                Some(9) => read_single(&mut slot_rejection_label, "rejectionLabel", &mut map)?,
+                Some(10) => read_single(&mut slot_title_field, "titleField", &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            child_node: slot_child_node,
+            description: slot_description.unwrap_or_default(),
+            label: slot_label.unwrap_or_default(),
+            name: slot_name.unwrap_or_default(),
+            limit: slot_limit.unwrap_or_default(),
+            acceptance_label: slot_acceptance_label.unwrap_or_default(),
+            action_reference: slot_action_reference.unwrap_or_default(),
+            description_field: slot_description_field.unwrap_or_default(),
+            recommendation_definition_dev_name: slot_recommendation_definition_dev_name
+                .unwrap_or_default(),
+            rejection_label: slot_rejection_label.unwrap_or_default(),
+            title_field: slot_title_field.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl StrategyNodeAiLoad {
@@ -1411,7 +1611,7 @@ impl crate::descriptor::Described for StrategyNodeAiLoad {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &STRATEGY_NODE_AI_LOAD_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct StrategyNodeAiSort {
     #[serde(rename = "childNode", default)]
@@ -1426,13 +1626,46 @@ pub struct StrategyNodeAiSort {
     pub label: Option<String>,
     #[serde(rename = "name", default)]
     pub name: String,
-    #[serde(
-        rename = "limit",
-        default,
-        deserialize_with = "crate::empty_element::none_if_empty",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "limit", default, skip_serializing_if = "Option::is_none")]
     pub limit: Option<i32>,
+}
+impl<'de> serde::Deserialize<'de> for StrategyNodeAiSort {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for StrategyNodeAiSort {
+    const NAME: &'static str = "StrategyNodeAiSort";
+    const FIELDS: &'static [&'static str] = &["childNode", "description", "label", "name", "limit"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        let mut slot_child_node = Default::default();
+        let mut slot_description = None;
+        let mut slot_label = None;
+        let mut slot_name = None;
+        let mut slot_limit = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => append(&mut slot_child_node, &mut map)?,
+                Some(1) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(2) => read_single(&mut slot_label, "label", &mut map)?,
+                Some(3) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(4) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_limit,
+                    "limit",
+                    &mut map,
+                )?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            child_node: slot_child_node,
+            description: slot_description.unwrap_or_default(),
+            label: slot_label.unwrap_or_default(),
+            name: slot_name.unwrap_or_default(),
+            limit: slot_limit.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl StrategyNodeAiSort {
@@ -1556,7 +1789,7 @@ impl crate::descriptor::Described for StrategyNodeAiSort {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &STRATEGY_NODE_AI_SORT_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct StrategyNodeBase {
     #[serde(rename = "childNode", default)]
@@ -1571,6 +1804,37 @@ pub struct StrategyNodeBase {
     pub label: Option<String>,
     #[serde(rename = "name", default)]
     pub name: String,
+}
+impl<'de> serde::Deserialize<'de> for StrategyNodeBase {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for StrategyNodeBase {
+    const NAME: &'static str = "StrategyNodeBase";
+    const FIELDS: &'static [&'static str] = &["childNode", "description", "label", "name"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_child_node = Default::default();
+        let mut slot_description = None;
+        let mut slot_label = None;
+        let mut slot_name = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => append(&mut slot_child_node, &mut map)?,
+                Some(1) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(2) => read_single(&mut slot_label, "label", &mut map)?,
+                Some(3) => read_single(&mut slot_name, "name", &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            child_node: slot_child_node,
+            description: slot_description.unwrap_or_default(),
+            label: slot_label.unwrap_or_default(),
+            name: slot_name.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl StrategyNodeBase {
@@ -1675,7 +1939,7 @@ pub(crate) static STRATEGY_NODE_BASE_DESCRIPTOR: crate::descriptor::TypeDescript
 impl crate::descriptor::Described for StrategyNodeBase {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &STRATEGY_NODE_BASE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct StrategyNodeExclusive {
     #[serde(rename = "childNode", default)]
@@ -1690,13 +1954,46 @@ pub struct StrategyNodeExclusive {
     pub label: Option<String>,
     #[serde(rename = "name", default)]
     pub name: String,
-    #[serde(
-        rename = "limit",
-        default,
-        deserialize_with = "crate::empty_element::none_if_empty",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "limit", default, skip_serializing_if = "Option::is_none")]
     pub limit: Option<i32>,
+}
+impl<'de> serde::Deserialize<'de> for StrategyNodeExclusive {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for StrategyNodeExclusive {
+    const NAME: &'static str = "StrategyNodeExclusive";
+    const FIELDS: &'static [&'static str] = &["childNode", "description", "label", "name", "limit"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        let mut slot_child_node = Default::default();
+        let mut slot_description = None;
+        let mut slot_label = None;
+        let mut slot_name = None;
+        let mut slot_limit = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => append(&mut slot_child_node, &mut map)?,
+                Some(1) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(2) => read_single(&mut slot_label, "label", &mut map)?,
+                Some(3) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(4) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_limit,
+                    "limit",
+                    &mut map,
+                )?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            child_node: slot_child_node,
+            description: slot_description.unwrap_or_default(),
+            label: slot_label.unwrap_or_default(),
+            name: slot_name.unwrap_or_default(),
+            limit: slot_limit.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl StrategyNodeExclusive {
@@ -1820,7 +2117,7 @@ impl crate::descriptor::Described for StrategyNodeExclusive {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &STRATEGY_NODE_EXCLUSIVE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct StrategyNodeFilter {
     #[serde(rename = "childNode", default)]
@@ -1835,15 +2132,58 @@ pub struct StrategyNodeFilter {
     pub label: Option<String>,
     #[serde(rename = "name", default)]
     pub name: String,
-    #[serde(
-        rename = "limit",
-        default,
-        deserialize_with = "crate::empty_element::none_if_empty",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "limit", default, skip_serializing_if = "Option::is_none")]
     pub limit: Option<i32>,
     #[serde(rename = "expression", default)]
     pub expression: String,
+}
+impl<'de> serde::Deserialize<'de> for StrategyNodeFilter {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for StrategyNodeFilter {
+    const NAME: &'static str = "StrategyNodeFilter";
+    const FIELDS: &'static [&'static str] = &[
+        "childNode",
+        "description",
+        "label",
+        "name",
+        "limit",
+        "expression",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        let mut slot_child_node = Default::default();
+        let mut slot_description = None;
+        let mut slot_label = None;
+        let mut slot_name = None;
+        let mut slot_limit = None;
+        let mut slot_expression = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => append(&mut slot_child_node, &mut map)?,
+                Some(1) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(2) => read_single(&mut slot_label, "label", &mut map)?,
+                Some(3) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(4) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_limit,
+                    "limit",
+                    &mut map,
+                )?,
+                Some(5) => read_single(&mut slot_expression, "expression", &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            child_node: slot_child_node,
+            description: slot_description.unwrap_or_default(),
+            label: slot_label.unwrap_or_default(),
+            name: slot_name.unwrap_or_default(),
+            limit: slot_limit.unwrap_or_default(),
+            expression: slot_expression.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl StrategyNodeFilter {
@@ -1984,7 +2324,7 @@ pub(crate) static STRATEGY_NODE_FILTER_DESCRIPTOR: crate::descriptor::TypeDescri
 impl crate::descriptor::Described for StrategyNodeFilter {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &STRATEGY_NODE_FILTER_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct StrategyNodeIf {
     #[serde(rename = "childNode", default)]
@@ -1999,22 +2339,72 @@ pub struct StrategyNodeIf {
     pub label: Option<String>,
     #[serde(rename = "name", default)]
     pub name: String,
-    #[serde(
-        rename = "limit",
-        default,
-        deserialize_with = "crate::empty_element::none_if_empty",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "limit", default, skip_serializing_if = "Option::is_none")]
     pub limit: Option<i32>,
     #[serde(rename = "childNodeExpression", default)]
     pub child_node_expression: Vec<IfExpression>,
     #[serde(
         rename = "onlyFirstMatch",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub only_first_match: Option<bool>,
+}
+impl<'de> serde::Deserialize<'de> for StrategyNodeIf {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for StrategyNodeIf {
+    const NAME: &'static str = "StrategyNodeIf";
+    const FIELDS: &'static [&'static str] = &[
+        "childNode",
+        "description",
+        "label",
+        "name",
+        "limit",
+        "childNodeExpression",
+        "onlyFirstMatch",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        let mut slot_child_node = Default::default();
+        let mut slot_description = None;
+        let mut slot_label = None;
+        let mut slot_name = None;
+        let mut slot_limit = None;
+        let mut slot_child_node_expression = Default::default();
+        let mut slot_only_first_match = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => append(&mut slot_child_node, &mut map)?,
+                Some(1) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(2) => read_single(&mut slot_label, "label", &mut map)?,
+                Some(3) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(4) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_limit,
+                    "limit",
+                    &mut map,
+                )?,
+                Some(5) => append(&mut slot_child_node_expression, &mut map)?,
+                Some(6) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_only_first_match,
+                    "onlyFirstMatch",
+                    &mut map,
+                )?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            child_node: slot_child_node,
+            description: slot_description.unwrap_or_default(),
+            label: slot_label.unwrap_or_default(),
+            name: slot_name.unwrap_or_default(),
+            limit: slot_limit.unwrap_or_default(),
+            child_node_expression: slot_child_node_expression,
+            only_first_match: slot_only_first_match.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl StrategyNodeIf {
@@ -2176,7 +2566,7 @@ pub(crate) static STRATEGY_NODE_IF_DESCRIPTOR: crate::descriptor::TypeDescriptor
 impl crate::descriptor::Described for StrategyNodeIf {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &STRATEGY_NODE_IF_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct StrategyNodeInvocableAction {
     #[serde(rename = "childNode", default)]
@@ -2191,12 +2581,7 @@ pub struct StrategyNodeInvocableAction {
     pub label: Option<String>,
     #[serde(rename = "name", default)]
     pub name: String,
-    #[serde(
-        rename = "limit",
-        default,
-        deserialize_with = "crate::empty_element::none_if_empty",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "limit", default, skip_serializing_if = "Option::is_none")]
     pub limit: Option<i32>,
     #[serde(rename = "action", default)]
     pub action: String,
@@ -2206,6 +2591,67 @@ pub struct StrategyNodeInvocableAction {
     pub is_generator: bool,
     #[serde(rename = "type")]
     pub r#type: crate::common::InvocableActionType,
+}
+impl<'de> serde::Deserialize<'de> for StrategyNodeInvocableAction {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for StrategyNodeInvocableAction {
+    const NAME: &'static str = "StrategyNodeInvocableAction";
+    const FIELDS: &'static [&'static str] = &[
+        "childNode",
+        "description",
+        "label",
+        "name",
+        "limit",
+        "action",
+        "argument",
+        "isGenerator",
+        "type",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, required, Keys};
+        let mut slot_child_node = Default::default();
+        let mut slot_description = None;
+        let mut slot_label = None;
+        let mut slot_name = None;
+        let mut slot_limit = None;
+        let mut slot_action = None;
+        let mut slot_argument = Default::default();
+        let mut slot_is_generator = None;
+        let mut slot_type = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => append(&mut slot_child_node, &mut map)?,
+                Some(1) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(2) => read_single(&mut slot_label, "label", &mut map)?,
+                Some(3) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(4) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_limit,
+                    "limit",
+                    &mut map,
+                )?,
+                Some(5) => read_single(&mut slot_action, "action", &mut map)?,
+                Some(6) => append(&mut slot_argument, &mut map)?,
+                Some(7) => read_single(&mut slot_is_generator, "isGenerator", &mut map)?,
+                Some(8) => read_single(&mut slot_type, "type", &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        let slot_type = required(slot_type, "type", &map)?;
+        Ok(Self {
+            child_node: slot_child_node,
+            description: slot_description.unwrap_or_default(),
+            label: slot_label.unwrap_or_default(),
+            name: slot_name.unwrap_or_default(),
+            limit: slot_limit.unwrap_or_default(),
+            action: slot_action.unwrap_or_default(),
+            argument: slot_argument,
+            is_generator: slot_is_generator.unwrap_or_default(),
+            r#type: slot_type,
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl StrategyNodeInvocableAction {
@@ -2480,7 +2926,7 @@ impl crate::descriptor::Described for StrategyNodeInvocableActionArg {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &STRATEGY_NODE_INVOCABLE_ACTION_ARG_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct StrategyNodeMap {
     #[serde(rename = "childNode", default)]
@@ -2495,15 +2941,58 @@ pub struct StrategyNodeMap {
     pub label: Option<String>,
     #[serde(rename = "name", default)]
     pub name: String,
-    #[serde(
-        rename = "limit",
-        default,
-        deserialize_with = "crate::empty_element::none_if_empty",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "limit", default, skip_serializing_if = "Option::is_none")]
     pub limit: Option<i32>,
     #[serde(rename = "mapExpression", default)]
     pub map_expression: Vec<MapExpression>,
+}
+impl<'de> serde::Deserialize<'de> for StrategyNodeMap {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for StrategyNodeMap {
+    const NAME: &'static str = "StrategyNodeMap";
+    const FIELDS: &'static [&'static str] = &[
+        "childNode",
+        "description",
+        "label",
+        "name",
+        "limit",
+        "mapExpression",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        let mut slot_child_node = Default::default();
+        let mut slot_description = None;
+        let mut slot_label = None;
+        let mut slot_name = None;
+        let mut slot_limit = None;
+        let mut slot_map_expression = Default::default();
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => append(&mut slot_child_node, &mut map)?,
+                Some(1) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(2) => read_single(&mut slot_label, "label", &mut map)?,
+                Some(3) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(4) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_limit,
+                    "limit",
+                    &mut map,
+                )?,
+                Some(5) => append(&mut slot_map_expression, &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            child_node: slot_child_node,
+            description: slot_description.unwrap_or_default(),
+            label: slot_label.unwrap_or_default(),
+            name: slot_name.unwrap_or_default(),
+            limit: slot_limit.unwrap_or_default(),
+            map_expression: slot_map_expression,
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl StrategyNodeMap {
@@ -2647,7 +3136,7 @@ pub(crate) static STRATEGY_NODE_MAP_DESCRIPTOR: crate::descriptor::TypeDescripto
 impl crate::descriptor::Described for StrategyNodeMap {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &STRATEGY_NODE_MAP_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct StrategyNodeRecommendationLimit {
     #[serde(rename = "childNode", default)]
@@ -2662,33 +3151,88 @@ pub struct StrategyNodeRecommendationLimit {
     pub label: Option<String>,
     #[serde(rename = "name", default)]
     pub name: String,
-    #[serde(
-        rename = "limit",
-        default,
-        deserialize_with = "crate::empty_element::none_if_empty",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "limit", default, skip_serializing_if = "Option::is_none")]
     pub limit: Option<i32>,
-    #[serde(
-        rename = "filterMode",
-        default,
-        deserialize_with = "crate::enum_list::from_text"
-    )]
+    #[serde(rename = "filterMode", default)]
     pub filter_mode: Vec<StrategyReactionType>,
     #[serde(
         rename = "lookbackDuration",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub lookback_duration: Option<i32>,
     #[serde(
         rename = "maxRecommendationCount",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub max_recommendation_count: Option<i32>,
+}
+impl<'de> serde::Deserialize<'de> for StrategyNodeRecommendationLimit {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for StrategyNodeRecommendationLimit {
+    const NAME: &'static str = "StrategyNodeRecommendationLimit";
+    const FIELDS: &'static [&'static str] = &[
+        "childNode",
+        "description",
+        "label",
+        "name",
+        "limit",
+        "filterMode",
+        "lookbackDuration",
+        "maxRecommendationCount",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, append_as, ignore, read_single, read_single_as, Keys};
+        let mut slot_child_node = Default::default();
+        let mut slot_description = None;
+        let mut slot_label = None;
+        let mut slot_name = None;
+        let mut slot_limit = None;
+        let mut slot_filter_mode = Default::default();
+        let mut slot_lookback_duration = None;
+        let mut slot_max_recommendation_count = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => append(&mut slot_child_node, &mut map)?,
+                Some(1) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(2) => read_single(&mut slot_label, "label", &mut map)?,
+                Some(3) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(4) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_limit,
+                    "limit",
+                    &mut map,
+                )?,
+                Some(5) => {
+                    append_as::<crate::enum_list::EnumText, _, _>(&mut slot_filter_mode, &mut map)?
+                }
+                Some(6) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_lookback_duration,
+                    "lookbackDuration",
+                    &mut map,
+                )?,
+                Some(7) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_max_recommendation_count,
+                    "maxRecommendationCount",
+                    &mut map,
+                )?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            child_node: slot_child_node,
+            description: slot_description.unwrap_or_default(),
+            label: slot_label.unwrap_or_default(),
+            name: slot_name.unwrap_or_default(),
+            limit: slot_limit.unwrap_or_default(),
+            filter_mode: slot_filter_mode,
+            lookback_duration: slot_lookback_duration.unwrap_or_default(),
+            max_recommendation_count: slot_max_recommendation_count.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl StrategyNodeRecommendationLimit {
@@ -2865,7 +3409,7 @@ impl crate::descriptor::Described for StrategyNodeRecommendationLimit {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &STRATEGY_NODE_RECOMMENDATION_LIMIT_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct StrategyNodeRecommendationLoad {
     #[serde(rename = "childNode", default)]
@@ -2880,12 +3424,7 @@ pub struct StrategyNodeRecommendationLoad {
     pub label: Option<String>,
     #[serde(rename = "name", default)]
     pub name: String,
-    #[serde(
-        rename = "limit",
-        default,
-        deserialize_with = "crate::empty_element::none_if_empty",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "limit", default, skip_serializing_if = "Option::is_none")]
     pub limit: Option<i32>,
     #[serde(rename = "condition", default)]
     pub condition: Vec<RecommendationLoadCondition>,
@@ -2899,6 +3438,66 @@ pub struct StrategyNodeRecommendationLoad {
     pub object: String,
     #[serde(rename = "sortField", default)]
     pub sort_field: Vec<StrategyNodeSortField>,
+}
+impl<'de> serde::Deserialize<'de> for StrategyNodeRecommendationLoad {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for StrategyNodeRecommendationLoad {
+    const NAME: &'static str = "StrategyNodeRecommendationLoad";
+    const FIELDS: &'static [&'static str] = &[
+        "childNode",
+        "description",
+        "label",
+        "name",
+        "limit",
+        "condition",
+        "conditionLogic",
+        "object",
+        "sortField",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        let mut slot_child_node = Default::default();
+        let mut slot_description = None;
+        let mut slot_label = None;
+        let mut slot_name = None;
+        let mut slot_limit = None;
+        let mut slot_condition = Default::default();
+        let mut slot_condition_logic = None;
+        let mut slot_object = None;
+        let mut slot_sort_field = Default::default();
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => append(&mut slot_child_node, &mut map)?,
+                Some(1) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(2) => read_single(&mut slot_label, "label", &mut map)?,
+                Some(3) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(4) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_limit,
+                    "limit",
+                    &mut map,
+                )?,
+                Some(5) => append(&mut slot_condition, &mut map)?,
+                Some(6) => read_single(&mut slot_condition_logic, "conditionLogic", &mut map)?,
+                Some(7) => read_single(&mut slot_object, "object", &mut map)?,
+                Some(8) => append(&mut slot_sort_field, &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            child_node: slot_child_node,
+            description: slot_description.unwrap_or_default(),
+            label: slot_label.unwrap_or_default(),
+            name: slot_name.unwrap_or_default(),
+            limit: slot_limit.unwrap_or_default(),
+            condition: slot_condition,
+            condition_logic: slot_condition_logic.unwrap_or_default(),
+            object: slot_object.unwrap_or_default(),
+            sort_field: slot_sort_field,
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl StrategyNodeRecommendationLoad {
@@ -3100,7 +3699,7 @@ impl crate::descriptor::Described for StrategyNodeRecommendationLoad {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &STRATEGY_NODE_RECOMMENDATION_LOAD_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct StrategyNodeSort {
     #[serde(rename = "childNode", default)]
@@ -3115,15 +3714,58 @@ pub struct StrategyNodeSort {
     pub label: Option<String>,
     #[serde(rename = "name", default)]
     pub name: String,
-    #[serde(
-        rename = "limit",
-        default,
-        deserialize_with = "crate::empty_element::none_if_empty",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "limit", default, skip_serializing_if = "Option::is_none")]
     pub limit: Option<i32>,
     #[serde(rename = "field", default)]
     pub field: Vec<StrategyNodeSortField>,
+}
+impl<'de> serde::Deserialize<'de> for StrategyNodeSort {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for StrategyNodeSort {
+    const NAME: &'static str = "StrategyNodeSort";
+    const FIELDS: &'static [&'static str] = &[
+        "childNode",
+        "description",
+        "label",
+        "name",
+        "limit",
+        "field",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        let mut slot_child_node = Default::default();
+        let mut slot_description = None;
+        let mut slot_label = None;
+        let mut slot_name = None;
+        let mut slot_limit = None;
+        let mut slot_field = Default::default();
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => append(&mut slot_child_node, &mut map)?,
+                Some(1) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(2) => read_single(&mut slot_label, "label", &mut map)?,
+                Some(3) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(4) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_limit,
+                    "limit",
+                    &mut map,
+                )?,
+                Some(5) => append(&mut slot_field, &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            child_node: slot_child_node,
+            description: slot_description.unwrap_or_default(),
+            label: slot_label.unwrap_or_default(),
+            name: slot_name.unwrap_or_default(),
+            limit: slot_limit.unwrap_or_default(),
+            field: slot_field,
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl StrategyNodeSort {
@@ -3272,14 +3914,14 @@ pub struct StrategyNodeSortField {
     #[serde(
         rename = "nullsFirst",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub nulls_first: Option<bool>,
     #[serde(
         rename = "order",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub order: Option<crate::common::SortOrder>,
@@ -3366,7 +4008,7 @@ impl crate::descriptor::Described for StrategyNodeSortField {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &STRATEGY_NODE_SORT_FIELD_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct StrategyNodeUnion {
     #[serde(rename = "childNode", default)]
@@ -3381,13 +4023,46 @@ pub struct StrategyNodeUnion {
     pub label: Option<String>,
     #[serde(rename = "name", default)]
     pub name: String,
-    #[serde(
-        rename = "limit",
-        default,
-        deserialize_with = "crate::empty_element::none_if_empty",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "limit", default, skip_serializing_if = "Option::is_none")]
     pub limit: Option<i32>,
+}
+impl<'de> serde::Deserialize<'de> for StrategyNodeUnion {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for StrategyNodeUnion {
+    const NAME: &'static str = "StrategyNodeUnion";
+    const FIELDS: &'static [&'static str] = &["childNode", "description", "label", "name", "limit"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        let mut slot_child_node = Default::default();
+        let mut slot_description = None;
+        let mut slot_label = None;
+        let mut slot_name = None;
+        let mut slot_limit = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => append(&mut slot_child_node, &mut map)?,
+                Some(1) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(2) => read_single(&mut slot_label, "label", &mut map)?,
+                Some(3) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(4) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_limit,
+                    "limit",
+                    &mut map,
+                )?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            child_node: slot_child_node,
+            description: slot_description.unwrap_or_default(),
+            label: slot_label.unwrap_or_default(),
+            name: slot_name.unwrap_or_default(),
+            limit: slot_limit.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl StrategyNodeUnion {
@@ -3510,7 +4185,7 @@ pub(crate) static STRATEGY_NODE_UNION_DESCRIPTOR: crate::descriptor::TypeDescrip
 impl crate::descriptor::Described for StrategyNodeUnion {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &STRATEGY_NODE_UNION_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct StrategyNodeUnionBase {
     #[serde(rename = "childNode", default)]
@@ -3525,13 +4200,46 @@ pub struct StrategyNodeUnionBase {
     pub label: Option<String>,
     #[serde(rename = "name", default)]
     pub name: String,
-    #[serde(
-        rename = "limit",
-        default,
-        deserialize_with = "crate::empty_element::none_if_empty",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "limit", default, skip_serializing_if = "Option::is_none")]
     pub limit: Option<i32>,
+}
+impl<'de> serde::Deserialize<'de> for StrategyNodeUnionBase {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for StrategyNodeUnionBase {
+    const NAME: &'static str = "StrategyNodeUnionBase";
+    const FIELDS: &'static [&'static str] = &["childNode", "description", "label", "name", "limit"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        let mut slot_child_node = Default::default();
+        let mut slot_description = None;
+        let mut slot_label = None;
+        let mut slot_name = None;
+        let mut slot_limit = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => append(&mut slot_child_node, &mut map)?,
+                Some(1) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(2) => read_single(&mut slot_label, "label", &mut map)?,
+                Some(3) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(4) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_limit,
+                    "limit",
+                    &mut map,
+                )?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            child_node: slot_child_node,
+            description: slot_description.unwrap_or_default(),
+            label: slot_label.unwrap_or_default(),
+            name: slot_name.unwrap_or_default(),
+            limit: slot_limit.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl StrategyNodeUnionBase {

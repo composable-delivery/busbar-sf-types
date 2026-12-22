@@ -14,35 +14,35 @@ pub struct AnalyticsCloudComponentLayoutItem {
     #[serde(
         rename = "height",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub height: Option<i32>,
     #[serde(
         rename = "hideOnError",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub hide_on_error: Option<bool>,
     #[serde(
         rename = "showHeader",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub show_header: Option<bool>,
     #[serde(
         rename = "showSharing",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub show_sharing: Option<bool>,
     #[serde(
         rename = "showTitle",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub show_title: Option<bool>,
@@ -237,15 +237,10 @@ impl crate::descriptor::Described for AnalyticsCloudComponentLayoutItem {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &ANALYTICS_CLOUD_COMPONENT_LAYOUT_ITEM_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct Container {
-    #[serde(
-        rename = "height",
-        default,
-        deserialize_with = "crate::empty_element::none_if_empty",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "height", default, skip_serializing_if = "Option::is_none")]
     pub height: Option<i32>,
     #[serde(rename = "isContainerAutoSizeEnabled", default)]
     pub is_container_auto_size_enabled: bool,
@@ -257,13 +252,68 @@ pub struct Container {
     pub style: String,
     #[serde(rename = "unit", default)]
     pub unit: String,
-    #[serde(
-        rename = "width",
-        default,
-        deserialize_with = "crate::empty_element::none_if_empty",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "width", default, skip_serializing_if = "Option::is_none")]
     pub width: Option<i32>,
+}
+impl<'de> serde::Deserialize<'de> for Container {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for Container {
+    const NAME: &'static str = "Container";
+    const FIELDS: &'static [&'static str] = &[
+        "height",
+        "isContainerAutoSizeEnabled",
+        "region",
+        "sidebarComponents",
+        "style",
+        "unit",
+        "width",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        let mut slot_height = None;
+        let mut slot_is_container_auto_size_enabled = None;
+        let mut slot_region = None;
+        let mut slot_sidebar_components = Default::default();
+        let mut slot_style = None;
+        let mut slot_unit = None;
+        let mut slot_width = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_height,
+                    "height",
+                    &mut map,
+                )?,
+                Some(1) => read_single(
+                    &mut slot_is_container_auto_size_enabled,
+                    "isContainerAutoSizeEnabled",
+                    &mut map,
+                )?,
+                Some(2) => read_single(&mut slot_region, "region", &mut map)?,
+                Some(3) => append(&mut slot_sidebar_components, &mut map)?,
+                Some(4) => read_single(&mut slot_style, "style", &mut map)?,
+                Some(5) => read_single(&mut slot_unit, "unit", &mut map)?,
+                Some(6) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_width,
+                    "width",
+                    &mut map,
+                )?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            height: slot_height.unwrap_or_default(),
+            is_container_auto_size_enabled: slot_is_container_auto_size_enabled.unwrap_or_default(),
+            region: slot_region.unwrap_or_default(),
+            sidebar_components: slot_sidebar_components,
+            style: slot_style.unwrap_or_default(),
+            unit: slot_unit.unwrap_or_default(),
+            width: slot_width.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl Container {
@@ -504,27 +554,24 @@ impl crate::descriptor::Described for CustomConsoleComponents {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &CUSTOM_CONSOLE_COMPONENTS_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct FeedLayout {
     #[serde(
         rename = "autocollapsePublisher",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub autocollapse_publisher: Option<bool>,
     #[serde(
         rename = "compactFeed",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub compact_feed: Option<bool>,
     #[serde(
         rename = "feedFilterPosition",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub feed_filter_position: Option<FeedLayoutFilterPosition>,
@@ -533,21 +580,18 @@ pub struct FeedLayout {
     #[serde(
         rename = "fullWidthFeed",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub full_width_feed: Option<bool>,
     #[serde(
         rename = "hideSidebar",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub hide_sidebar: Option<bool>,
     #[serde(
         rename = "highlightExternalFeedItems",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub highlight_external_feed_items: Option<bool>,
@@ -558,10 +602,97 @@ pub struct FeedLayout {
     #[serde(
         rename = "useInlineFiltersInConsole",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub use_inline_filters_in_console: Option<bool>,
+}
+impl<'de> serde::Deserialize<'de> for FeedLayout {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for FeedLayout {
+    const NAME: &'static str = "FeedLayout";
+    const FIELDS: &'static [&'static str] = &[
+        "autocollapsePublisher",
+        "compactFeed",
+        "feedFilterPosition",
+        "feedFilters",
+        "fullWidthFeed",
+        "hideSidebar",
+        "highlightExternalFeedItems",
+        "leftComponents",
+        "rightComponents",
+        "useInlineFiltersInConsole",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single_as, Keys};
+        let mut slot_autocollapse_publisher = None;
+        let mut slot_compact_feed = None;
+        let mut slot_feed_filter_position = None;
+        let mut slot_feed_filters = Default::default();
+        let mut slot_full_width_feed = None;
+        let mut slot_hide_sidebar = None;
+        let mut slot_highlight_external_feed_items = None;
+        let mut slot_left_components = Default::default();
+        let mut slot_right_components = Default::default();
+        let mut slot_use_inline_filters_in_console = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_autocollapse_publisher,
+                    "autocollapsePublisher",
+                    &mut map,
+                )?,
+                Some(1) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_compact_feed,
+                    "compactFeed",
+                    &mut map,
+                )?,
+                Some(2) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_feed_filter_position,
+                    "feedFilterPosition",
+                    &mut map,
+                )?,
+                Some(3) => append(&mut slot_feed_filters, &mut map)?,
+                Some(4) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_full_width_feed,
+                    "fullWidthFeed",
+                    &mut map,
+                )?,
+                Some(5) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_hide_sidebar,
+                    "hideSidebar",
+                    &mut map,
+                )?,
+                Some(6) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_highlight_external_feed_items,
+                    "highlightExternalFeedItems",
+                    &mut map,
+                )?,
+                Some(7) => append(&mut slot_left_components, &mut map)?,
+                Some(8) => append(&mut slot_right_components, &mut map)?,
+                Some(9) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_use_inline_filters_in_console,
+                    "useInlineFiltersInConsole",
+                    &mut map,
+                )?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            autocollapse_publisher: slot_autocollapse_publisher.unwrap_or_default(),
+            compact_feed: slot_compact_feed.unwrap_or_default(),
+            feed_filter_position: slot_feed_filter_position.unwrap_or_default(),
+            feed_filters: slot_feed_filters,
+            full_width_feed: slot_full_width_feed.unwrap_or_default(),
+            hide_sidebar: slot_hide_sidebar.unwrap_or_default(),
+            highlight_external_feed_items: slot_highlight_external_feed_items.unwrap_or_default(),
+            left_components: slot_left_components,
+            right_components: slot_right_components,
+            use_inline_filters_in_console: slot_use_inline_filters_in_console.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl FeedLayout {
@@ -785,7 +916,7 @@ pub struct FeedLayoutComponent {
     #[serde(
         rename = "height",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub height: Option<i32>,
@@ -979,7 +1110,7 @@ pub struct FeedLayoutFilter {
     #[serde(
         rename = "feedItemType",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub feed_item_type: Option<crate::common::FeedItemType>,
@@ -1198,7 +1329,7 @@ impl crate::descriptor::Described for FeedLayoutFilterType {
 /// Represents a page layout for a standard or custom object.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-layout.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct Layout {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -1214,7 +1345,6 @@ pub struct Layout {
     #[serde(
         rename = "emailDefault",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub email_default: Option<bool>,
@@ -1226,11 +1356,7 @@ pub struct Layout {
         skip_serializing_if = "Option::is_none"
     )]
     pub feed_layout: Option<FeedLayout>,
-    #[serde(
-        rename = "headers",
-        default,
-        deserialize_with = "crate::enum_list::from_text"
-    )]
+    #[serde(rename = "headers", default)]
     pub headers: Vec<LayoutHeader>,
     /// Sections containing fields and other components in the layout.
     #[serde(rename = "layoutSections", default)]
@@ -1268,56 +1394,48 @@ pub struct Layout {
     #[serde(
         rename = "runAssignmentRulesDefault",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub run_assignment_rules_default: Option<bool>,
     #[serde(
         rename = "showEmailCheckbox",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub show_email_checkbox: Option<bool>,
     #[serde(
         rename = "showHighlightsPanel",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub show_highlights_panel: Option<bool>,
     #[serde(
         rename = "showInteractionLogPanel",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub show_interaction_log_panel: Option<bool>,
     #[serde(
         rename = "showKnowledgeComponent",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub show_knowledge_component: Option<bool>,
     #[serde(
         rename = "showRunAssignmentRulesCheckbox",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub show_run_assignment_rules_checkbox: Option<bool>,
     #[serde(
         rename = "showSolutionSection",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub show_solution_section: Option<bool>,
     #[serde(
         rename = "showSubmitAndAttachButton",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub show_submit_and_attach_button: Option<bool>,
@@ -1327,6 +1445,169 @@ pub struct Layout {
         skip_serializing_if = "Option::is_none"
     )]
     pub summary_layout: Option<SummaryLayout>,
+}
+impl<'de> serde::Deserialize<'de> for Layout {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for Layout {
+    const NAME: &'static str = "Layout";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "customButtons",
+        "customConsoleComponents",
+        "emailDefault",
+        "excludeButtons",
+        "feedLayout",
+        "headers",
+        "layoutSections",
+        "miniLayout",
+        "multilineLayoutFields",
+        "platformActionList",
+        "quickActionList",
+        "relatedContent",
+        "relatedLists",
+        "relatedObjects",
+        "runAssignmentRulesDefault",
+        "showEmailCheckbox",
+        "showHighlightsPanel",
+        "showInteractionLogPanel",
+        "showKnowledgeComponent",
+        "showRunAssignmentRulesCheckbox",
+        "showSolutionSection",
+        "showSubmitAndAttachButton",
+        "summaryLayout",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, append_as, ignore, read_single, read_single_as, Keys};
+        let mut slot_full_name = None;
+        let mut slot_custom_buttons = Default::default();
+        let mut slot_custom_console_components = None;
+        let mut slot_email_default = None;
+        let mut slot_exclude_buttons = Default::default();
+        let mut slot_feed_layout = None;
+        let mut slot_headers = Default::default();
+        let mut slot_layout_sections = Default::default();
+        let mut slot_mini_layout = None;
+        let mut slot_multiline_layout_fields = Default::default();
+        let mut slot_platform_action_list = None;
+        let mut slot_quick_action_list = None;
+        let mut slot_related_content = None;
+        let mut slot_related_lists = Default::default();
+        let mut slot_related_objects = Default::default();
+        let mut slot_run_assignment_rules_default = None;
+        let mut slot_show_email_checkbox = None;
+        let mut slot_show_highlights_panel = None;
+        let mut slot_show_interaction_log_panel = None;
+        let mut slot_show_knowledge_component = None;
+        let mut slot_show_run_assignment_rules_checkbox = None;
+        let mut slot_show_solution_section = None;
+        let mut slot_show_submit_and_attach_button = None;
+        let mut slot_summary_layout = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => append(&mut slot_custom_buttons, &mut map)?,
+                Some(2) => read_single(
+                    &mut slot_custom_console_components,
+                    "customConsoleComponents",
+                    &mut map,
+                )?,
+                Some(3) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_email_default,
+                    "emailDefault",
+                    &mut map,
+                )?,
+                Some(4) => append(&mut slot_exclude_buttons, &mut map)?,
+                Some(5) => read_single(&mut slot_feed_layout, "feedLayout", &mut map)?,
+                Some(6) => {
+                    append_as::<crate::enum_list::EnumText, _, _>(&mut slot_headers, &mut map)?
+                }
+                Some(7) => append(&mut slot_layout_sections, &mut map)?,
+                Some(8) => read_single(&mut slot_mini_layout, "miniLayout", &mut map)?,
+                Some(9) => append(&mut slot_multiline_layout_fields, &mut map)?,
+                Some(10) => read_single(
+                    &mut slot_platform_action_list,
+                    "platformActionList",
+                    &mut map,
+                )?,
+                Some(11) => read_single(&mut slot_quick_action_list, "quickActionList", &mut map)?,
+                Some(12) => read_single(&mut slot_related_content, "relatedContent", &mut map)?,
+                Some(13) => append(&mut slot_related_lists, &mut map)?,
+                Some(14) => append(&mut slot_related_objects, &mut map)?,
+                Some(15) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_run_assignment_rules_default,
+                    "runAssignmentRulesDefault",
+                    &mut map,
+                )?,
+                Some(16) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_show_email_checkbox,
+                    "showEmailCheckbox",
+                    &mut map,
+                )?,
+                Some(17) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_show_highlights_panel,
+                    "showHighlightsPanel",
+                    &mut map,
+                )?,
+                Some(18) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_show_interaction_log_panel,
+                    "showInteractionLogPanel",
+                    &mut map,
+                )?,
+                Some(19) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_show_knowledge_component,
+                    "showKnowledgeComponent",
+                    &mut map,
+                )?,
+                Some(20) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_show_run_assignment_rules_checkbox,
+                    "showRunAssignmentRulesCheckbox",
+                    &mut map,
+                )?,
+                Some(21) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_show_solution_section,
+                    "showSolutionSection",
+                    &mut map,
+                )?,
+                Some(22) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_show_submit_and_attach_button,
+                    "showSubmitAndAttachButton",
+                    &mut map,
+                )?,
+                Some(23) => read_single(&mut slot_summary_layout, "summaryLayout", &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            custom_buttons: slot_custom_buttons,
+            custom_console_components: slot_custom_console_components.unwrap_or_default(),
+            email_default: slot_email_default.unwrap_or_default(),
+            exclude_buttons: slot_exclude_buttons,
+            feed_layout: slot_feed_layout.unwrap_or_default(),
+            headers: slot_headers,
+            layout_sections: slot_layout_sections,
+            mini_layout: slot_mini_layout.unwrap_or_default(),
+            multiline_layout_fields: slot_multiline_layout_fields,
+            platform_action_list: slot_platform_action_list.unwrap_or_default(),
+            quick_action_list: slot_quick_action_list.unwrap_or_default(),
+            related_content: slot_related_content.unwrap_or_default(),
+            related_lists: slot_related_lists,
+            related_objects: slot_related_objects,
+            run_assignment_rules_default: slot_run_assignment_rules_default.unwrap_or_default(),
+            show_email_checkbox: slot_show_email_checkbox.unwrap_or_default(),
+            show_highlights_panel: slot_show_highlights_panel.unwrap_or_default(),
+            show_interaction_log_panel: slot_show_interaction_log_panel.unwrap_or_default(),
+            show_knowledge_component: slot_show_knowledge_component.unwrap_or_default(),
+            show_run_assignment_rules_checkbox: slot_show_run_assignment_rules_checkbox
+                .unwrap_or_default(),
+            show_solution_section: slot_show_solution_section.unwrap_or_default(),
+            show_submit_and_attach_button: slot_show_submit_and_attach_button.unwrap_or_default(),
+            summary_layout: slot_summary_layout.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl Layout {
@@ -1807,13 +2088,38 @@ impl crate::component::MetadataType for Layout {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct LayoutColumn {
     #[serde(rename = "layoutItems", default)]
     pub layout_items: Vec<LayoutItem>,
     #[serde(rename = "reserved", default, skip_serializing_if = "Option::is_none")]
     pub reserved: Option<String>,
+}
+impl<'de> serde::Deserialize<'de> for LayoutColumn {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for LayoutColumn {
+    const NAME: &'static str = "LayoutColumn";
+    const FIELDS: &'static [&'static str] = &["layoutItems", "reserved"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_layout_items = Default::default();
+        let mut slot_reserved = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => append(&mut slot_layout_items, &mut map)?,
+                Some(1) => read_single(&mut slot_reserved, "reserved", &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            layout_items: slot_layout_items,
+            reserved: slot_reserved.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl LayoutColumn {
@@ -1948,7 +2254,7 @@ pub struct LayoutItem {
     #[serde(
         rename = "behavior",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub behavior: Option<crate::common::UiBehavior>,
@@ -1965,7 +2271,7 @@ pub struct LayoutItem {
     #[serde(
         rename = "emptySpace",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub empty_space: Option<bool>,
@@ -1974,7 +2280,7 @@ pub struct LayoutItem {
     #[serde(
         rename = "height",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub height: Option<i32>,
@@ -1991,14 +2297,14 @@ pub struct LayoutItem {
     #[serde(
         rename = "showLabel",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub show_label: Option<bool>,
     #[serde(
         rename = "showScrollbars",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub show_scrollbars: Option<bool>,
@@ -2273,27 +2579,24 @@ pub(crate) static LAYOUT_ITEM_DESCRIPTOR: crate::descriptor::TypeDescriptor =
 impl crate::descriptor::Described for LayoutItem {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &LAYOUT_ITEM_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct LayoutSection {
     #[serde(
         rename = "customLabel",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub custom_label: Option<bool>,
     #[serde(
         rename = "detailHeading",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub detail_heading: Option<bool>,
     #[serde(
         rename = "editHeading",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub edit_heading: Option<bool>,
@@ -2303,6 +2606,63 @@ pub struct LayoutSection {
     pub layout_columns: Vec<LayoutColumn>,
     #[serde(rename = "style")]
     pub style: crate::common::LayoutSectionStyle,
+}
+impl<'de> serde::Deserialize<'de> for LayoutSection {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for LayoutSection {
+    const NAME: &'static str = "LayoutSection";
+    const FIELDS: &'static [&'static str] = &[
+        "customLabel",
+        "detailHeading",
+        "editHeading",
+        "label",
+        "layoutColumns",
+        "style",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, required, Keys};
+        let mut slot_custom_label = None;
+        let mut slot_detail_heading = None;
+        let mut slot_edit_heading = None;
+        let mut slot_label = None;
+        let mut slot_layout_columns = Default::default();
+        let mut slot_style = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_custom_label,
+                    "customLabel",
+                    &mut map,
+                )?,
+                Some(1) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_detail_heading,
+                    "detailHeading",
+                    &mut map,
+                )?,
+                Some(2) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_edit_heading,
+                    "editHeading",
+                    &mut map,
+                )?,
+                Some(3) => read_single(&mut slot_label, "label", &mut map)?,
+                Some(4) => append(&mut slot_layout_columns, &mut map)?,
+                Some(5) => read_single(&mut slot_style, "style", &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        let slot_style = required(slot_style, "style", &map)?;
+        Ok(Self {
+            custom_label: slot_custom_label.unwrap_or_default(),
+            detail_heading: slot_detail_heading.unwrap_or_default(),
+            edit_heading: slot_edit_heading.unwrap_or_default(),
+            label: slot_label.unwrap_or_default(),
+            layout_columns: slot_layout_columns,
+            style: slot_style,
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl LayoutSection {
@@ -2442,13 +2802,38 @@ pub(crate) static LAYOUT_SECTION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
 impl crate::descriptor::Described for LayoutSection {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &LAYOUT_SECTION_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct MiniLayout {
     #[serde(rename = "fields", default)]
     pub fields: Vec<String>,
     #[serde(rename = "relatedLists", default)]
     pub related_lists: Vec<RelatedListItem>,
+}
+impl<'de> serde::Deserialize<'de> for MiniLayout {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for MiniLayout {
+    const NAME: &'static str = "MiniLayout";
+    const FIELDS: &'static [&'static str] = &["fields", "relatedLists"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, Keys};
+        let mut slot_fields = Default::default();
+        let mut slot_related_lists = Default::default();
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => append(&mut slot_fields, &mut map)?,
+                Some(1) => append(&mut slot_related_lists, &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            fields: slot_fields,
+            related_lists: slot_related_lists,
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl MiniLayout {
@@ -2513,11 +2898,33 @@ pub(crate) static MINI_LAYOUT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
 impl crate::descriptor::Described for MiniLayout {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &MINI_LAYOUT_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct PrimaryTabComponents {
     #[serde(rename = "containers", default)]
     pub containers: Vec<Container>,
+}
+impl<'de> serde::Deserialize<'de> for PrimaryTabComponents {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for PrimaryTabComponents {
+    const NAME: &'static str = "PrimaryTabComponents";
+    const FIELDS: &'static [&'static str] = &["containers"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, Keys};
+        let mut slot_containers = Default::default();
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => append(&mut slot_containers, &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            containers: slot_containers,
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl PrimaryTabComponents {
@@ -2561,11 +2968,33 @@ impl crate::descriptor::Described for PrimaryTabComponents {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &PRIMARY_TAB_COMPONENTS_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct RelatedContent {
     #[serde(rename = "relatedContentItems", default)]
     pub related_content_items: Vec<RelatedContentItem>,
+}
+impl<'de> serde::Deserialize<'de> for RelatedContent {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for RelatedContent {
+    const NAME: &'static str = "RelatedContent";
+    const FIELDS: &'static [&'static str] = &["relatedContentItems"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, Keys};
+        let mut slot_related_content_items = Default::default();
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => append(&mut slot_related_content_items, &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            related_content_items: slot_related_content_items,
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl RelatedContent {
@@ -2729,7 +3158,7 @@ pub(crate) static RELATED_LIST_DESCRIPTOR: crate::descriptor::TypeDescriptor =
 impl crate::descriptor::Described for RelatedList {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &RELATED_LIST_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct RelatedListItem {
     #[serde(rename = "customButtons", default)]
@@ -2744,13 +3173,60 @@ pub struct RelatedListItem {
     pub related_list: String,
     #[serde(rename = "sortField", default, skip_serializing_if = "Option::is_none")]
     pub sort_field: Option<String>,
-    #[serde(
-        rename = "sortOrder",
-        default,
-        deserialize_with = "crate::empty_element::none_if_empty",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "sortOrder", default, skip_serializing_if = "Option::is_none")]
     pub sort_order: Option<crate::common::SortOrder>,
+}
+impl<'de> serde::Deserialize<'de> for RelatedListItem {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for RelatedListItem {
+    const NAME: &'static str = "RelatedListItem";
+    const FIELDS: &'static [&'static str] = &[
+        "customButtons",
+        "excludeButtons",
+        "fields",
+        "quickActions",
+        "relatedList",
+        "sortField",
+        "sortOrder",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        let mut slot_custom_buttons = Default::default();
+        let mut slot_exclude_buttons = Default::default();
+        let mut slot_fields = Default::default();
+        let mut slot_quick_actions = Default::default();
+        let mut slot_related_list = None;
+        let mut slot_sort_field = None;
+        let mut slot_sort_order = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => append(&mut slot_custom_buttons, &mut map)?,
+                Some(1) => append(&mut slot_exclude_buttons, &mut map)?,
+                Some(2) => append(&mut slot_fields, &mut map)?,
+                Some(3) => append(&mut slot_quick_actions, &mut map)?,
+                Some(4) => read_single(&mut slot_related_list, "relatedList", &mut map)?,
+                Some(5) => read_single(&mut slot_sort_field, "sortField", &mut map)?,
+                Some(6) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_sort_order,
+                    "sortOrder",
+                    &mut map,
+                )?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            custom_buttons: slot_custom_buttons,
+            exclude_buttons: slot_exclude_buttons,
+            fields: slot_fields,
+            quick_actions: slot_quick_actions,
+            related_list: slot_related_list.unwrap_or_default(),
+            sort_field: slot_sort_field.unwrap_or_default(),
+            sort_order: slot_sort_order.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl RelatedListItem {
@@ -2923,7 +3399,7 @@ pub struct ReportChartComponentLayoutItem {
     #[serde(
         rename = "cacheData",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub cache_data: Option<bool>,
@@ -2938,14 +3414,14 @@ pub struct ReportChartComponentLayoutItem {
     #[serde(
         rename = "hideOnError",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub hide_on_error: Option<bool>,
     #[serde(
         rename = "includeContext",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub include_context: Option<bool>,
@@ -2954,14 +3430,14 @@ pub struct ReportChartComponentLayoutItem {
     #[serde(
         rename = "showTitle",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub show_title: Option<bool>,
     #[serde(
         rename = "size",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub size: Option<ReportChartComponentSize>,
@@ -3206,7 +3682,7 @@ impl crate::descriptor::Described for ReportChartComponentSize {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &REPORT_CHART_COMPONENT_SIZE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct SidebarComponent {
     #[serde(rename = "componentType", default)]
@@ -3220,16 +3696,10 @@ pub struct SidebarComponent {
     #[serde(
         rename = "enableLinking",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_linking: Option<bool>,
-    #[serde(
-        rename = "height",
-        default,
-        deserialize_with = "crate::empty_element::none_if_empty",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "height", default, skip_serializing_if = "Option::is_none")]
     pub height: Option<i32>,
     #[serde(rename = "label", default, skip_serializing_if = "Option::is_none")]
     pub label: Option<String>,
@@ -3247,13 +3717,84 @@ pub struct SidebarComponent {
         skip_serializing_if = "Option::is_none"
     )]
     pub update_action: Option<String>,
-    #[serde(
-        rename = "width",
-        default,
-        deserialize_with = "crate::empty_element::none_if_empty",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "width", default, skip_serializing_if = "Option::is_none")]
     pub width: Option<i32>,
+}
+impl<'de> serde::Deserialize<'de> for SidebarComponent {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for SidebarComponent {
+    const NAME: &'static str = "SidebarComponent";
+    const FIELDS: &'static [&'static str] = &[
+        "componentType",
+        "createAction",
+        "enableLinking",
+        "height",
+        "label",
+        "lookup",
+        "page",
+        "relatedLists",
+        "unit",
+        "updateAction",
+        "width",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        let mut slot_component_type = None;
+        let mut slot_create_action = None;
+        let mut slot_enable_linking = None;
+        let mut slot_height = None;
+        let mut slot_label = None;
+        let mut slot_lookup = None;
+        let mut slot_page = None;
+        let mut slot_related_lists = Default::default();
+        let mut slot_unit = None;
+        let mut slot_update_action = None;
+        let mut slot_width = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_component_type, "componentType", &mut map)?,
+                Some(1) => read_single(&mut slot_create_action, "createAction", &mut map)?,
+                Some(2) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_enable_linking,
+                    "enableLinking",
+                    &mut map,
+                )?,
+                Some(3) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_height,
+                    "height",
+                    &mut map,
+                )?,
+                Some(4) => read_single(&mut slot_label, "label", &mut map)?,
+                Some(5) => read_single(&mut slot_lookup, "lookup", &mut map)?,
+                Some(6) => read_single(&mut slot_page, "page", &mut map)?,
+                Some(7) => append(&mut slot_related_lists, &mut map)?,
+                Some(8) => read_single(&mut slot_unit, "unit", &mut map)?,
+                Some(9) => read_single(&mut slot_update_action, "updateAction", &mut map)?,
+                Some(10) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_width,
+                    "width",
+                    &mut map,
+                )?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            component_type: slot_component_type.unwrap_or_default(),
+            create_action: slot_create_action.unwrap_or_default(),
+            enable_linking: slot_enable_linking.unwrap_or_default(),
+            height: slot_height.unwrap_or_default(),
+            label: slot_label.unwrap_or_default(),
+            lookup: slot_lookup.unwrap_or_default(),
+            page: slot_page.unwrap_or_default(),
+            related_lists: slot_related_lists,
+            unit: slot_unit.unwrap_or_default(),
+            update_action: slot_update_action.unwrap_or_default(),
+            width: slot_width.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl SidebarComponent {
@@ -3479,11 +4020,33 @@ pub(crate) static SIDEBAR_COMPONENT_DESCRIPTOR: crate::descriptor::TypeDescripto
 impl crate::descriptor::Described for SidebarComponent {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &SIDEBAR_COMPONENT_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct SubtabComponents {
     #[serde(rename = "containers", default)]
     pub containers: Vec<Container>,
+}
+impl<'de> serde::Deserialize<'de> for SubtabComponents {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for SubtabComponents {
+    const NAME: &'static str = "SubtabComponents";
+    const FIELDS: &'static [&'static str] = &["containers"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, Keys};
+        let mut slot_containers = Default::default();
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => append(&mut slot_containers, &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            containers: slot_containers,
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl SubtabComponents {
@@ -3526,31 +4089,79 @@ pub(crate) static SUBTAB_COMPONENTS_DESCRIPTOR: crate::descriptor::TypeDescripto
 impl crate::descriptor::Described for SubtabComponents {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &SUBTAB_COMPONENTS_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct SummaryLayout {
     #[serde(rename = "masterLabel", default)]
     pub master_label: String,
     #[serde(rename = "sizeX", default)]
     pub size_x: i32,
-    #[serde(
-        rename = "sizeY",
-        default,
-        deserialize_with = "crate::empty_element::none_if_empty",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "sizeY", default, skip_serializing_if = "Option::is_none")]
     pub size_y: Option<i32>,
-    #[serde(
-        rename = "sizeZ",
-        default,
-        deserialize_with = "crate::empty_element::none_if_empty",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "sizeZ", default, skip_serializing_if = "Option::is_none")]
     pub size_z: Option<i32>,
     #[serde(rename = "summaryLayoutItems", default)]
     pub summary_layout_items: Vec<SummaryLayoutItem>,
     #[serde(rename = "summaryLayoutStyle")]
     pub summary_layout_style: SummaryLayoutStyle,
+}
+impl<'de> serde::Deserialize<'de> for SummaryLayout {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for SummaryLayout {
+    const NAME: &'static str = "SummaryLayout";
+    const FIELDS: &'static [&'static str] = &[
+        "masterLabel",
+        "sizeX",
+        "sizeY",
+        "sizeZ",
+        "summaryLayoutItems",
+        "summaryLayoutStyle",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, required, Keys};
+        let mut slot_master_label = None;
+        let mut slot_size_x = None;
+        let mut slot_size_y = None;
+        let mut slot_size_z = None;
+        let mut slot_summary_layout_items = Default::default();
+        let mut slot_summary_layout_style = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_master_label, "masterLabel", &mut map)?,
+                Some(1) => read_single(&mut slot_size_x, "sizeX", &mut map)?,
+                Some(2) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_size_y,
+                    "sizeY",
+                    &mut map,
+                )?,
+                Some(3) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_size_z,
+                    "sizeZ",
+                    &mut map,
+                )?,
+                Some(4) => append(&mut slot_summary_layout_items, &mut map)?,
+                Some(5) => read_single(
+                    &mut slot_summary_layout_style,
+                    "summaryLayoutStyle",
+                    &mut map,
+                )?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        let slot_summary_layout_style =
+            required(slot_summary_layout_style, "summaryLayoutStyle", &map)?;
+        Ok(Self {
+            master_label: slot_master_label.unwrap_or_default(),
+            size_x: slot_size_x.unwrap_or_default(),
+            size_y: slot_size_y.unwrap_or_default(),
+            size_z: slot_size_z.unwrap_or_default(),
+            summary_layout_items: slot_summary_layout_items,
+            summary_layout_style: slot_summary_layout_style,
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl SummaryLayout {
@@ -3704,14 +4315,14 @@ pub struct SummaryLayoutItem {
     #[serde(
         rename = "posY",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub pos_y: Option<i32>,
     #[serde(
         rename = "posZ",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub pos_z: Option<i32>,

@@ -3,7 +3,7 @@
 /// The Metadata API type `Folder`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-folder.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct Folder {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -11,7 +11,6 @@ pub struct Folder {
     #[serde(
         rename = "accessType",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub access_type: Option<crate::common::FolderAccessTypes>,
@@ -22,12 +21,63 @@ pub struct Folder {
     #[serde(
         rename = "publicFolderAccess",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub public_folder_access: Option<crate::common::PublicFolderAccess>,
     #[serde(rename = "sharedTo", default, skip_serializing_if = "Option::is_none")]
     pub shared_to: Option<crate::common::SharedTo>,
+}
+impl<'de> serde::Deserialize<'de> for Folder {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for Folder {
+    const NAME: &'static str = "Folder";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "accessType",
+        "folderShares",
+        "name",
+        "publicFolderAccess",
+        "sharedTo",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        let mut slot_full_name = None;
+        let mut slot_access_type = None;
+        let mut slot_folder_shares = Default::default();
+        let mut slot_name = None;
+        let mut slot_public_folder_access = None;
+        let mut slot_shared_to = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_access_type,
+                    "accessType",
+                    &mut map,
+                )?,
+                Some(2) => append(&mut slot_folder_shares, &mut map)?,
+                Some(3) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(4) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_public_folder_access,
+                    "publicFolderAccess",
+                    &mut map,
+                )?,
+                Some(5) => read_single(&mut slot_shared_to, "sharedTo", &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            access_type: slot_access_type.unwrap_or_default(),
+            folder_shares: slot_folder_shares,
+            name: slot_name.unwrap_or_default(),
+            public_folder_access: slot_public_folder_access.unwrap_or_default(),
+            shared_to: slot_shared_to.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl Folder {
@@ -195,7 +245,7 @@ pub struct Group {
     #[serde(
         rename = "doesIncludeBosses",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub does_include_bosses: Option<bool>,
@@ -350,7 +400,7 @@ pub struct PublicKeyCertificate {
     #[serde(
         rename = "isActive",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_active: Option<bool>,
@@ -492,7 +542,7 @@ impl crate::component::MetadataType for PublicKeyCertificate {
 /// The Metadata API type `PublicKeyCertificateSet`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-publickeycertificateset.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct PublicKeyCertificateSet {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -517,6 +567,55 @@ pub struct PublicKeyCertificateSet {
     pub public_key_certificate_set_keys: Vec<PublicKeyCertificateSetKey>,
     #[serde(rename = "type")]
     pub r#type: PublicKeyCertificateSetType,
+}
+impl<'de> serde::Deserialize<'de> for PublicKeyCertificateSet {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for PublicKeyCertificateSet {
+    const NAME: &'static str = "PublicKeyCertificateSet";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "description",
+        "jwksEndPoint",
+        "jwtIssuer",
+        "masterLabel",
+        "publicKeyCertificateSetKeys",
+        "type",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, required, Keys};
+        let mut slot_full_name = None;
+        let mut slot_description = None;
+        let mut slot_jwks_end_point = None;
+        let mut slot_jwt_issuer = None;
+        let mut slot_master_label = None;
+        let mut slot_public_key_certificate_set_keys = Default::default();
+        let mut slot_type = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(2) => read_single(&mut slot_jwks_end_point, "jwksEndPoint", &mut map)?,
+                Some(3) => read_single(&mut slot_jwt_issuer, "jwtIssuer", &mut map)?,
+                Some(4) => read_single(&mut slot_master_label, "masterLabel", &mut map)?,
+                Some(5) => append(&mut slot_public_key_certificate_set_keys, &mut map)?,
+                Some(6) => read_single(&mut slot_type, "type", &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        let slot_type = required(slot_type, "type", &map)?;
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            description: slot_description.unwrap_or_default(),
+            jwks_end_point: slot_jwks_end_point.unwrap_or_default(),
+            jwt_issuer: slot_jwt_issuer.unwrap_or_default(),
+            master_label: slot_master_label.unwrap_or_default(),
+            public_key_certificate_set_keys: slot_public_key_certificate_set_keys,
+            r#type: slot_type,
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl PublicKeyCertificateSet {

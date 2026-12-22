@@ -13,7 +13,7 @@ pub struct SecurityCustomBaseline {
     #[serde(
         rename = "isDefault",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_default: Option<bool>,
@@ -338,7 +338,7 @@ impl crate::descriptor::Described for SecuritySignalStatus {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &SECURITY_SIGNAL_STATUS_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct SecuritySignalWorkspace {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -349,6 +349,38 @@ pub struct SecuritySignalWorkspace {
     pub label: String,
     #[serde(rename = "securitySignalSourceDefs", default)]
     pub security_signal_source_defs: Vec<SecuritySignalSourceDef>,
+}
+impl<'de> serde::Deserialize<'de> for SecuritySignalWorkspace {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for SecuritySignalWorkspace {
+    const NAME: &'static str = "SecuritySignalWorkspace";
+    const FIELDS: &'static [&'static str] =
+        &["fullName", "dataSpace", "label", "securitySignalSourceDefs"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_full_name = None;
+        let mut slot_data_space = None;
+        let mut slot_label = None;
+        let mut slot_security_signal_source_defs = Default::default();
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(&mut slot_data_space, "dataSpace", &mut map)?,
+                Some(2) => read_single(&mut slot_label, "label", &mut map)?,
+                Some(3) => append(&mut slot_security_signal_source_defs, &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            data_space: slot_data_space.unwrap_or_default(),
+            label: slot_label.unwrap_or_default(),
+            security_signal_source_defs: slot_security_signal_source_defs,
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl SecuritySignalWorkspace {

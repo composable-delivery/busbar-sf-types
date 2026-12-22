@@ -113,7 +113,7 @@ impl crate::descriptor::Described for AccountForecastFormula {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &ACCOUNT_FORECAST_FORMULA_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct AccountForecastSettings {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -133,7 +133,6 @@ pub struct AccountForecastSettings {
     #[serde(
         rename = "acctPrdctPrdFrcstVolCnt",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub acct_prdct_prd_frcst_vol_cnt: Option<i32>,
@@ -160,14 +159,12 @@ pub struct AccountForecastSettings {
     #[serde(
         rename = "opportunityItemScheduleEnabled",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub opportunity_item_schedule_enabled: Option<bool>,
     #[serde(
         rename = "opportunityProbabilityEnabled",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub opportunity_probability_enabled: Option<bool>,
@@ -186,14 +183,12 @@ pub struct AccountForecastSettings {
     #[serde(
         rename = "recalculateAllFrcstCnt",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub recalculate_all_frcst_cnt: Option<i32>,
     #[serde(
         rename = "regenerateForecastCnt",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub regenerate_forecast_cnt: Option<i32>,
@@ -211,6 +206,165 @@ pub struct AccountForecastSettings {
     pub secondary_notif_email_address: Option<String>,
     #[serde(rename = "startingPeriod", default)]
     pub starting_period: i32,
+}
+impl<'de> serde::Deserialize<'de> for AccountForecastSettings {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for AccountForecastSettings {
+    const NAME: &'static str = "AccountForecastSettings";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "accountFilterId",
+        "accountForecastFormulas",
+        "acctPrdctPrdFrcstVolCnt",
+        "calculationFrequency",
+        "displayDuration",
+        "displayedForecastMetrics",
+        "displayedRevenueMetrics",
+        "editableAtStartOfPeriod",
+        "editsAllowedFor",
+        "forecastFrequency",
+        "objectMapping",
+        "opportunityItemScheduleEnabled",
+        "opportunityProbabilityEnabled",
+        "primaryNotifEmailAddress",
+        "productFilterId",
+        "recalculateAllFrcstCnt",
+        "regenerateForecastCnt",
+        "salesAgreementFilterId",
+        "secondaryNotifEmailAddress",
+        "startingPeriod",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, required, Keys};
+        let mut slot_full_name = None;
+        let mut slot_account_filter_id = None;
+        let mut slot_account_forecast_formulas = Default::default();
+        let mut slot_acct_prdct_prd_frcst_vol_cnt = None;
+        let mut slot_calculation_frequency = None;
+        let mut slot_display_duration = None;
+        let mut slot_displayed_forecast_metrics = None;
+        let mut slot_displayed_revenue_metrics = None;
+        let mut slot_editable_at_start_of_period = None;
+        let mut slot_edits_allowed_for = None;
+        let mut slot_forecast_frequency = None;
+        let mut slot_object_mapping = None;
+        let mut slot_opportunity_item_schedule_enabled = None;
+        let mut slot_opportunity_probability_enabled = None;
+        let mut slot_primary_notif_email_address = None;
+        let mut slot_product_filter_id = None;
+        let mut slot_recalculate_all_frcst_cnt = None;
+        let mut slot_regenerate_forecast_cnt = None;
+        let mut slot_sales_agreement_filter_id = None;
+        let mut slot_secondary_notif_email_address = None;
+        let mut slot_starting_period = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(&mut slot_account_filter_id, "accountFilterId", &mut map)?,
+                Some(2) => append(&mut slot_account_forecast_formulas, &mut map)?,
+                Some(3) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_acct_prdct_prd_frcst_vol_cnt,
+                    "acctPrdctPrdFrcstVolCnt",
+                    &mut map,
+                )?,
+                Some(4) => read_single(
+                    &mut slot_calculation_frequency,
+                    "calculationFrequency",
+                    &mut map,
+                )?,
+                Some(5) => read_single(&mut slot_display_duration, "displayDuration", &mut map)?,
+                Some(6) => read_single(
+                    &mut slot_displayed_forecast_metrics,
+                    "displayedForecastMetrics",
+                    &mut map,
+                )?,
+                Some(7) => read_single(
+                    &mut slot_displayed_revenue_metrics,
+                    "displayedRevenueMetrics",
+                    &mut map,
+                )?,
+                Some(8) => read_single(
+                    &mut slot_editable_at_start_of_period,
+                    "editableAtStartOfPeriod",
+                    &mut map,
+                )?,
+                Some(9) => read_single(&mut slot_edits_allowed_for, "editsAllowedFor", &mut map)?,
+                Some(10) => {
+                    read_single(&mut slot_forecast_frequency, "forecastFrequency", &mut map)?
+                }
+                Some(11) => read_single(&mut slot_object_mapping, "objectMapping", &mut map)?,
+                Some(12) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_opportunity_item_schedule_enabled,
+                    "opportunityItemScheduleEnabled",
+                    &mut map,
+                )?,
+                Some(13) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_opportunity_probability_enabled,
+                    "opportunityProbabilityEnabled",
+                    &mut map,
+                )?,
+                Some(14) => read_single(
+                    &mut slot_primary_notif_email_address,
+                    "primaryNotifEmailAddress",
+                    &mut map,
+                )?,
+                Some(15) => read_single(&mut slot_product_filter_id, "productFilterId", &mut map)?,
+                Some(16) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_recalculate_all_frcst_cnt,
+                    "recalculateAllFrcstCnt",
+                    &mut map,
+                )?,
+                Some(17) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_regenerate_forecast_cnt,
+                    "regenerateForecastCnt",
+                    &mut map,
+                )?,
+                Some(18) => read_single(
+                    &mut slot_sales_agreement_filter_id,
+                    "salesAgreementFilterId",
+                    &mut map,
+                )?,
+                Some(19) => read_single(
+                    &mut slot_secondary_notif_email_address,
+                    "secondaryNotifEmailAddress",
+                    &mut map,
+                )?,
+                Some(20) => read_single(&mut slot_starting_period, "startingPeriod", &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        let slot_calculation_frequency =
+            required(slot_calculation_frequency, "calculationFrequency", &map)?;
+        let slot_forecast_frequency = required(slot_forecast_frequency, "forecastFrequency", &map)?;
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            account_filter_id: slot_account_filter_id.unwrap_or_default(),
+            account_forecast_formulas: slot_account_forecast_formulas,
+            acct_prdct_prd_frcst_vol_cnt: slot_acct_prdct_prd_frcst_vol_cnt.unwrap_or_default(),
+            calculation_frequency: slot_calculation_frequency,
+            display_duration: slot_display_duration.unwrap_or_default(),
+            displayed_forecast_metrics: slot_displayed_forecast_metrics.unwrap_or_default(),
+            displayed_revenue_metrics: slot_displayed_revenue_metrics.unwrap_or_default(),
+            editable_at_start_of_period: slot_editable_at_start_of_period.unwrap_or_default(),
+            edits_allowed_for: slot_edits_allowed_for.unwrap_or_default(),
+            forecast_frequency: slot_forecast_frequency,
+            object_mapping: slot_object_mapping.unwrap_or_default(),
+            opportunity_item_schedule_enabled: slot_opportunity_item_schedule_enabled
+                .unwrap_or_default(),
+            opportunity_probability_enabled: slot_opportunity_probability_enabled
+                .unwrap_or_default(),
+            primary_notif_email_address: slot_primary_notif_email_address.unwrap_or_default(),
+            product_filter_id: slot_product_filter_id.unwrap_or_default(),
+            recalculate_all_frcst_cnt: slot_recalculate_all_frcst_cnt.unwrap_or_default(),
+            regenerate_forecast_cnt: slot_regenerate_forecast_cnt.unwrap_or_default(),
+            sales_agreement_filter_id: slot_sales_agreement_filter_id.unwrap_or_default(),
+            secondary_notif_email_address: slot_secondary_notif_email_address.unwrap_or_default(),
+            starting_period: slot_starting_period.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl AccountForecastSettings {
@@ -659,7 +813,7 @@ pub struct AcctMgrTargetSettings {
     #[serde(
         rename = "acctMgrPeriodicTargetDstrCnt",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub acct_mgr_periodic_target_dstr_cnt: Option<i32>,
@@ -1077,7 +1231,7 @@ impl crate::descriptor::Described for AdvAccountForecastPeriod {
 /// The Metadata API type `AdvAccountForecastSet`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-advaccountforecastset.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct AdvAccountForecastSet {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -1091,7 +1245,6 @@ pub struct AdvAccountForecastSet {
     #[serde(
         rename = "calculationFrequency",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub calculation_frequency: Option<AdvAcctFcstCalcFrequency>,
@@ -1194,12 +1347,172 @@ pub struct AdvAccountForecastSet {
     #[serde(
         rename = "rolloverFrequency",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub rollover_frequency: Option<AdvAcctFcstCalcFrequency>,
     #[serde(rename = "status")]
     pub status: AdvAccForecastSetStatus,
+}
+impl<'de> serde::Deserialize<'de> for AdvAccountForecastSet {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for AdvAccountForecastSet {
+    const NAME: &'static str = "AdvAccountForecastSet";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "accountFieldName",
+        "calculationFrequency",
+        "description",
+        "dimensions",
+        "displayGroups",
+        "forecastAdjPeriods",
+        "forecastFactObjectName",
+        "forecastFormulas",
+        "forecastPeriodGroupName",
+        "forecastQuantityFieldName",
+        "forecastRevenueFieldName",
+        "forecastSetFieldName",
+        "forecastSetName",
+        "forecastStatusFieldName",
+        "generationDpeDefName",
+        "measureDefinitions",
+        "periodFieldName",
+        "recalculateDpeDefName",
+        "regenerationDpeDefName",
+        "rolloverDpeDefName",
+        "rolloverFrequency",
+        "status",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, required, Keys};
+        let mut slot_full_name = None;
+        let mut slot_account_field_name = None;
+        let mut slot_calculation_frequency = None;
+        let mut slot_description = None;
+        let mut slot_dimensions = Default::default();
+        let mut slot_display_groups = Default::default();
+        let mut slot_forecast_adj_periods = Default::default();
+        let mut slot_forecast_fact_object_name = None;
+        let mut slot_forecast_formulas = Default::default();
+        let mut slot_forecast_period_group_name = None;
+        let mut slot_forecast_quantity_field_name = None;
+        let mut slot_forecast_revenue_field_name = None;
+        let mut slot_forecast_set_field_name = None;
+        let mut slot_forecast_set_name = None;
+        let mut slot_forecast_status_field_name = None;
+        let mut slot_generation_dpe_def_name = None;
+        let mut slot_measure_definitions = Default::default();
+        let mut slot_period_field_name = None;
+        let mut slot_recalculate_dpe_def_name = None;
+        let mut slot_regeneration_dpe_def_name = None;
+        let mut slot_rollover_dpe_def_name = None;
+        let mut slot_rollover_frequency = None;
+        let mut slot_status = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(&mut slot_account_field_name, "accountFieldName", &mut map)?,
+                Some(2) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_calculation_frequency,
+                    "calculationFrequency",
+                    &mut map,
+                )?,
+                Some(3) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(4) => append(&mut slot_dimensions, &mut map)?,
+                Some(5) => append(&mut slot_display_groups, &mut map)?,
+                Some(6) => append(&mut slot_forecast_adj_periods, &mut map)?,
+                Some(7) => read_single(
+                    &mut slot_forecast_fact_object_name,
+                    "forecastFactObjectName",
+                    &mut map,
+                )?,
+                Some(8) => append(&mut slot_forecast_formulas, &mut map)?,
+                Some(9) => read_single(
+                    &mut slot_forecast_period_group_name,
+                    "forecastPeriodGroupName",
+                    &mut map,
+                )?,
+                Some(10) => read_single(
+                    &mut slot_forecast_quantity_field_name,
+                    "forecastQuantityFieldName",
+                    &mut map,
+                )?,
+                Some(11) => read_single(
+                    &mut slot_forecast_revenue_field_name,
+                    "forecastRevenueFieldName",
+                    &mut map,
+                )?,
+                Some(12) => read_single(
+                    &mut slot_forecast_set_field_name,
+                    "forecastSetFieldName",
+                    &mut map,
+                )?,
+                Some(13) => read_single(&mut slot_forecast_set_name, "forecastSetName", &mut map)?,
+                Some(14) => read_single(
+                    &mut slot_forecast_status_field_name,
+                    "forecastStatusFieldName",
+                    &mut map,
+                )?,
+                Some(15) => read_single(
+                    &mut slot_generation_dpe_def_name,
+                    "generationDpeDefName",
+                    &mut map,
+                )?,
+                Some(16) => append(&mut slot_measure_definitions, &mut map)?,
+                Some(17) => read_single(&mut slot_period_field_name, "periodFieldName", &mut map)?,
+                Some(18) => read_single(
+                    &mut slot_recalculate_dpe_def_name,
+                    "recalculateDpeDefName",
+                    &mut map,
+                )?,
+                Some(19) => read_single(
+                    &mut slot_regeneration_dpe_def_name,
+                    "regenerationDpeDefName",
+                    &mut map,
+                )?,
+                Some(20) => read_single(
+                    &mut slot_rollover_dpe_def_name,
+                    "rolloverDpeDefName",
+                    &mut map,
+                )?,
+                Some(21) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_rollover_frequency,
+                    "rolloverFrequency",
+                    &mut map,
+                )?,
+                Some(22) => read_single(&mut slot_status, "status", &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        let slot_status = required(slot_status, "status", &map)?;
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            account_field_name: slot_account_field_name.unwrap_or_default(),
+            calculation_frequency: slot_calculation_frequency.unwrap_or_default(),
+            description: slot_description.unwrap_or_default(),
+            dimensions: slot_dimensions,
+            display_groups: slot_display_groups,
+            forecast_adj_periods: slot_forecast_adj_periods,
+            forecast_fact_object_name: slot_forecast_fact_object_name.unwrap_or_default(),
+            forecast_formulas: slot_forecast_formulas,
+            forecast_period_group_name: slot_forecast_period_group_name.unwrap_or_default(),
+            forecast_quantity_field_name: slot_forecast_quantity_field_name.unwrap_or_default(),
+            forecast_revenue_field_name: slot_forecast_revenue_field_name.unwrap_or_default(),
+            forecast_set_field_name: slot_forecast_set_field_name.unwrap_or_default(),
+            forecast_set_name: slot_forecast_set_name.unwrap_or_default(),
+            forecast_status_field_name: slot_forecast_status_field_name.unwrap_or_default(),
+            generation_dpe_def_name: slot_generation_dpe_def_name.unwrap_or_default(),
+            measure_definitions: slot_measure_definitions,
+            period_field_name: slot_period_field_name.unwrap_or_default(),
+            recalculate_dpe_def_name: slot_recalculate_dpe_def_name.unwrap_or_default(),
+            regeneration_dpe_def_name: slot_regeneration_dpe_def_name.unwrap_or_default(),
+            rollover_dpe_def_name: slot_rollover_dpe_def_name.unwrap_or_default(),
+            rollover_frequency: slot_rollover_frequency.unwrap_or_default(),
+            status: slot_status,
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl AdvAccountForecastSet {
@@ -2184,7 +2497,7 @@ impl crate::descriptor::Described for AdvAcctForecastDimension {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &ADV_ACCT_FORECAST_DIMENSION_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct AdvAcctForecastPeriodGroup {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -2201,6 +2514,51 @@ pub struct AdvAcctForecastPeriodGroup {
     pub start_period: i32,
     #[serde(rename = "status")]
     pub status: ForecastPeriodGroupStatus,
+}
+impl<'de> serde::Deserialize<'de> for AdvAcctForecastPeriodGroup {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for AdvAcctForecastPeriodGroup {
+    const NAME: &'static str = "AdvAcctForecastPeriodGroup";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "forecastPeriodGroupName",
+        "forecastPeriods",
+        "startPeriod",
+        "status",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, required, Keys};
+        let mut slot_full_name = None;
+        let mut slot_forecast_period_group_name = None;
+        let mut slot_forecast_periods = Default::default();
+        let mut slot_start_period = None;
+        let mut slot_status = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(
+                    &mut slot_forecast_period_group_name,
+                    "forecastPeriodGroupName",
+                    &mut map,
+                )?,
+                Some(2) => append(&mut slot_forecast_periods, &mut map)?,
+                Some(3) => read_single(&mut slot_start_period, "startPeriod", &mut map)?,
+                Some(4) => read_single(&mut slot_status, "status", &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        let slot_status = required(slot_status, "status", &map)?;
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            forecast_period_group_name: slot_forecast_period_group_name.unwrap_or_default(),
+            forecast_periods: slot_forecast_periods,
+            start_period: slot_start_period.unwrap_or_default(),
+            status: slot_status,
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl AdvAcctForecastPeriodGroup {
@@ -2664,7 +3022,7 @@ impl crate::descriptor::Described for MappingUsageType {
 /// The Metadata API type `MfgProgramTemplate`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-mfgprogramtemplate.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct MfgProgramTemplate {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -2685,6 +3043,51 @@ pub struct MfgProgramTemplate {
     pub program_template_name: String,
     #[serde(rename = "status")]
     pub status: MfgProgramTemplateStatus,
+}
+impl<'de> serde::Deserialize<'de> for MfgProgramTemplate {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for MfgProgramTemplate {
+    const NAME: &'static str = "MfgProgramTemplate";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "description",
+        "programTemplateItems",
+        "programTemplateName",
+        "status",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, required, Keys};
+        let mut slot_full_name = None;
+        let mut slot_description = None;
+        let mut slot_program_template_items = Default::default();
+        let mut slot_program_template_name = None;
+        let mut slot_status = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(2) => append(&mut slot_program_template_items, &mut map)?,
+                Some(3) => read_single(
+                    &mut slot_program_template_name,
+                    "programTemplateName",
+                    &mut map,
+                )?,
+                Some(4) => read_single(&mut slot_status, "status", &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        let slot_status = required(slot_status, "status", &map)?;
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            description: slot_description.unwrap_or_default(),
+            program_template_items: slot_program_template_items,
+            program_template_name: slot_program_template_name.unwrap_or_default(),
+            status: slot_status,
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl MfgProgramTemplate {
@@ -3268,7 +3671,7 @@ pub struct ObjectHierarchyRelationship {
     #[serde(
         rename = "mappingType",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub mapping_type: Option<ObjHierarchyMappingType>,

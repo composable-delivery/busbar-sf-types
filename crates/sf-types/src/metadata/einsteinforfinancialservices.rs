@@ -229,7 +229,7 @@ pub struct IdentityRsolDataSyncDef {
     #[serde(
         rename = "processorType",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub processor_type: Option<IntegrationDataProcessorType>,
@@ -712,7 +712,7 @@ impl crate::descriptor::Described for MeetingPlaybookDefPermSet {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &MEETING_PLAYBOOK_DEF_PERM_SET_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct MeetingPlaybookDefStage {
     #[serde(
@@ -727,6 +727,47 @@ pub struct MeetingPlaybookDefStage {
     pub stage_order: i32,
     #[serde(rename = "stageType")]
     pub stage_type: MeetingPlaybookStageType,
+}
+impl<'de> serde::Deserialize<'de> for MeetingPlaybookDefStage {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for MeetingPlaybookDefStage {
+    const NAME: &'static str = "MeetingPlaybookDefStage";
+    const FIELDS: &'static [&'static str] = &[
+        "actionPlanTmplPkgConfig",
+        "mtgPlbkDefStgCapability",
+        "stageOrder",
+        "stageType",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, required, Keys};
+        let mut slot_action_plan_tmpl_pkg_config = None;
+        let mut slot_mtg_plbk_def_stg_capability = Default::default();
+        let mut slot_stage_order = None;
+        let mut slot_stage_type = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(
+                    &mut slot_action_plan_tmpl_pkg_config,
+                    "actionPlanTmplPkgConfig",
+                    &mut map,
+                )?,
+                Some(1) => append(&mut slot_mtg_plbk_def_stg_capability, &mut map)?,
+                Some(2) => read_single(&mut slot_stage_order, "stageOrder", &mut map)?,
+                Some(3) => read_single(&mut slot_stage_type, "stageType", &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        let slot_stage_type = required(slot_stage_type, "stageType", &map)?;
+        Ok(Self {
+            action_plan_tmpl_pkg_config: slot_action_plan_tmpl_pkg_config.unwrap_or_default(),
+            mtg_plbk_def_stg_capability: slot_mtg_plbk_def_stg_capability,
+            stage_order: slot_stage_order.unwrap_or_default(),
+            stage_type: slot_stage_type,
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl MeetingPlaybookDefStage {
@@ -836,7 +877,7 @@ impl crate::descriptor::Described for MeetingPlaybookDefStage {
 /// The Metadata API type `MeetingPlaybookDefinition`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-meetingplaybookdefinition.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct MeetingPlaybookDefinition {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -867,6 +908,58 @@ pub struct MeetingPlaybookDefinition {
     pub meeting_playbook_def_perm_set: Vec<MeetingPlaybookDefPermSet>,
     #[serde(rename = "meetingPlaybookDefStage", default)]
     pub meeting_playbook_def_stage: Vec<MeetingPlaybookDefStage>,
+}
+impl<'de> serde::Deserialize<'de> for MeetingPlaybookDefinition {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for MeetingPlaybookDefinition {
+    const NAME: &'static str = "MeetingPlaybookDefinition";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "clonedFrom",
+        "compatibleObject",
+        "description",
+        "isActive",
+        "label",
+        "meetingPlaybookDefPermSet",
+        "meetingPlaybookDefStage",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_full_name = None;
+        let mut slot_cloned_from = None;
+        let mut slot_compatible_object = None;
+        let mut slot_description = None;
+        let mut slot_is_active = None;
+        let mut slot_label = None;
+        let mut slot_meeting_playbook_def_perm_set = Default::default();
+        let mut slot_meeting_playbook_def_stage = Default::default();
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(&mut slot_cloned_from, "clonedFrom", &mut map)?,
+                Some(2) => read_single(&mut slot_compatible_object, "compatibleObject", &mut map)?,
+                Some(3) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(4) => read_single(&mut slot_is_active, "isActive", &mut map)?,
+                Some(5) => read_single(&mut slot_label, "label", &mut map)?,
+                Some(6) => append(&mut slot_meeting_playbook_def_perm_set, &mut map)?,
+                Some(7) => append(&mut slot_meeting_playbook_def_stage, &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            cloned_from: slot_cloned_from.unwrap_or_default(),
+            compatible_object: slot_compatible_object.unwrap_or_default(),
+            description: slot_description.unwrap_or_default(),
+            is_active: slot_is_active.unwrap_or_default(),
+            label: slot_label.unwrap_or_default(),
+            meeting_playbook_def_perm_set: slot_meeting_playbook_def_perm_set,
+            meeting_playbook_def_stage: slot_meeting_playbook_def_stage,
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl MeetingPlaybookDefinition {
@@ -1255,7 +1348,7 @@ pub struct MtgPlbkDefStgCapability {
     #[serde(
         rename = "isAllowMultipleUse",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_allow_multiple_use: Option<bool>,
@@ -1268,7 +1361,7 @@ pub struct MtgPlbkDefStgCapability {
     #[serde(
         rename = "promptGeneratedTextType",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub prompt_generated_text_type: Option<MeetingPlaybookStageTextType>,

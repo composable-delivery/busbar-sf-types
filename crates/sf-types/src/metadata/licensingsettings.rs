@@ -8,14 +8,14 @@ pub struct LicensingSettings {
     #[serde(
         rename = "enableAutoCreateLicenseDefinition",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_auto_create_license_definition: Option<bool>,
     #[serde(
         rename = "enableOnDemandProvisioning",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_on_demand_provisioning: Option<bool>,

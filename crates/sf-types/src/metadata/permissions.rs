@@ -280,7 +280,7 @@ impl crate::descriptor::Described for CategoryGroupVisibility {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &CATEGORY_GROUP_VISIBILITY_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct LicenseDefinition {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -313,6 +313,98 @@ pub struct LicenseDefinition {
     pub trial_license_duration: i32,
     #[serde(rename = "trialLicenseQuantity", default)]
     pub trial_license_quantity: i32,
+}
+impl<'de> serde::Deserialize<'de> for LicenseDefinition {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for LicenseDefinition {
+    const NAME: &'static str = "LicenseDefinition";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "aggregationGroup",
+        "description",
+        "isPublished",
+        "label",
+        "licensedCustomPermissions",
+        "licensingAuthority",
+        "licensingAuthorityProvider",
+        "minPlatformVersion",
+        "origin",
+        "revision",
+        "trialLicenseDuration",
+        "trialLicenseQuantity",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_full_name = None;
+        let mut slot_aggregation_group = None;
+        let mut slot_description = None;
+        let mut slot_is_published = None;
+        let mut slot_label = None;
+        let mut slot_licensed_custom_permissions = Default::default();
+        let mut slot_licensing_authority = None;
+        let mut slot_licensing_authority_provider = None;
+        let mut slot_min_platform_version = None;
+        let mut slot_origin = None;
+        let mut slot_revision = None;
+        let mut slot_trial_license_duration = None;
+        let mut slot_trial_license_quantity = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(&mut slot_aggregation_group, "aggregationGroup", &mut map)?,
+                Some(2) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(3) => read_single(&mut slot_is_published, "isPublished", &mut map)?,
+                Some(4) => read_single(&mut slot_label, "label", &mut map)?,
+                Some(5) => append(&mut slot_licensed_custom_permissions, &mut map)?,
+                Some(6) => read_single(
+                    &mut slot_licensing_authority,
+                    "licensingAuthority",
+                    &mut map,
+                )?,
+                Some(7) => read_single(
+                    &mut slot_licensing_authority_provider,
+                    "licensingAuthorityProvider",
+                    &mut map,
+                )?,
+                Some(8) => read_single(
+                    &mut slot_min_platform_version,
+                    "minPlatformVersion",
+                    &mut map,
+                )?,
+                Some(9) => read_single(&mut slot_origin, "origin", &mut map)?,
+                Some(10) => read_single(&mut slot_revision, "revision", &mut map)?,
+                Some(11) => read_single(
+                    &mut slot_trial_license_duration,
+                    "trialLicenseDuration",
+                    &mut map,
+                )?,
+                Some(12) => read_single(
+                    &mut slot_trial_license_quantity,
+                    "trialLicenseQuantity",
+                    &mut map,
+                )?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            aggregation_group: slot_aggregation_group.unwrap_or_default(),
+            description: slot_description.unwrap_or_default(),
+            is_published: slot_is_published.unwrap_or_default(),
+            label: slot_label.unwrap_or_default(),
+            licensed_custom_permissions: slot_licensed_custom_permissions,
+            licensing_authority: slot_licensing_authority.unwrap_or_default(),
+            licensing_authority_provider: slot_licensing_authority_provider.unwrap_or_default(),
+            min_platform_version: slot_min_platform_version.unwrap_or_default(),
+            origin: slot_origin.unwrap_or_default(),
+            revision: slot_revision.unwrap_or_default(),
+            trial_license_duration: slot_trial_license_duration.unwrap_or_default(),
+            trial_license_quantity: slot_trial_license_quantity.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl LicenseDefinition {
@@ -652,7 +744,7 @@ pub struct LoginFlow {
     #[serde(
         rename = "useLightningRuntime",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub use_lightning_runtime: Option<bool>,
@@ -887,7 +979,7 @@ impl crate::descriptor::Described for LoginFlowType {
 /// The Metadata API type `MutingPermissionSet`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-mutingpermissionset.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct MutingPermissionSet {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -931,7 +1023,6 @@ pub struct MutingPermissionSet {
     #[serde(
         rename = "hasActivationRequired",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub has_activation_required: Option<bool>,
@@ -951,6 +1042,126 @@ pub struct MutingPermissionSet {
     pub tab_settings: Vec<PermissionSetTabSetting>,
     #[serde(rename = "userPermissions", default)]
     pub user_permissions: Vec<PermissionSetUserPermission>,
+}
+impl<'de> serde::Deserialize<'de> for MutingPermissionSet {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for MutingPermissionSet {
+    const NAME: &'static str = "MutingPermissionSet";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "agentAccesses",
+        "applicationVisibilities",
+        "classAccesses",
+        "customMetadataTypeAccesses",
+        "customPermissions",
+        "customSettingAccesses",
+        "description",
+        "emailRoutingAddressAccesses",
+        "enrichments",
+        "externalCredentialPrincipalAccesses",
+        "externalDataSourceAccesses",
+        "fieldPermissions",
+        "flowAccesses",
+        "genComputingSummaryDefAccesses",
+        "hasActivationRequired",
+        "label",
+        "license",
+        "objectPermissions",
+        "pageAccesses",
+        "recordTypeVisibilities",
+        "servicePresenceStatusAccesses",
+        "tabSettings",
+        "userPermissions",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        let mut slot_full_name = None;
+        let mut slot_agent_accesses = Default::default();
+        let mut slot_application_visibilities = Default::default();
+        let mut slot_class_accesses = Default::default();
+        let mut slot_custom_metadata_type_accesses = Default::default();
+        let mut slot_custom_permissions = Default::default();
+        let mut slot_custom_setting_accesses = Default::default();
+        let mut slot_description = None;
+        let mut slot_email_routing_address_accesses = Default::default();
+        let mut slot_enrichments = None;
+        let mut slot_external_credential_principal_accesses = Default::default();
+        let mut slot_external_data_source_accesses = Default::default();
+        let mut slot_field_permissions = Default::default();
+        let mut slot_flow_accesses = Default::default();
+        let mut slot_gen_computing_summary_def_accesses = Default::default();
+        let mut slot_has_activation_required = None;
+        let mut slot_label = None;
+        let mut slot_license = None;
+        let mut slot_object_permissions = Default::default();
+        let mut slot_page_accesses = Default::default();
+        let mut slot_record_type_visibilities = Default::default();
+        let mut slot_service_presence_status_accesses = Default::default();
+        let mut slot_tab_settings = Default::default();
+        let mut slot_user_permissions = Default::default();
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => append(&mut slot_agent_accesses, &mut map)?,
+                Some(2) => append(&mut slot_application_visibilities, &mut map)?,
+                Some(3) => append(&mut slot_class_accesses, &mut map)?,
+                Some(4) => append(&mut slot_custom_metadata_type_accesses, &mut map)?,
+                Some(5) => append(&mut slot_custom_permissions, &mut map)?,
+                Some(6) => append(&mut slot_custom_setting_accesses, &mut map)?,
+                Some(7) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(8) => append(&mut slot_email_routing_address_accesses, &mut map)?,
+                Some(9) => read_single(&mut slot_enrichments, "enrichments", &mut map)?,
+                Some(10) => append(&mut slot_external_credential_principal_accesses, &mut map)?,
+                Some(11) => append(&mut slot_external_data_source_accesses, &mut map)?,
+                Some(12) => append(&mut slot_field_permissions, &mut map)?,
+                Some(13) => append(&mut slot_flow_accesses, &mut map)?,
+                Some(14) => append(&mut slot_gen_computing_summary_def_accesses, &mut map)?,
+                Some(15) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_has_activation_required,
+                    "hasActivationRequired",
+                    &mut map,
+                )?,
+                Some(16) => read_single(&mut slot_label, "label", &mut map)?,
+                Some(17) => read_single(&mut slot_license, "license", &mut map)?,
+                Some(18) => append(&mut slot_object_permissions, &mut map)?,
+                Some(19) => append(&mut slot_page_accesses, &mut map)?,
+                Some(20) => append(&mut slot_record_type_visibilities, &mut map)?,
+                Some(21) => append(&mut slot_service_presence_status_accesses, &mut map)?,
+                Some(22) => append(&mut slot_tab_settings, &mut map)?,
+                Some(23) => append(&mut slot_user_permissions, &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            agent_accesses: slot_agent_accesses,
+            application_visibilities: slot_application_visibilities,
+            class_accesses: slot_class_accesses,
+            custom_metadata_type_accesses: slot_custom_metadata_type_accesses,
+            custom_permissions: slot_custom_permissions,
+            custom_setting_accesses: slot_custom_setting_accesses,
+            description: slot_description.unwrap_or_default(),
+            email_routing_address_accesses: slot_email_routing_address_accesses,
+            enrichments: slot_enrichments.unwrap_or_default(),
+            external_credential_principal_accesses: slot_external_credential_principal_accesses,
+            external_data_source_accesses: slot_external_data_source_accesses,
+            field_permissions: slot_field_permissions,
+            flow_accesses: slot_flow_accesses,
+            gen_computing_summary_def_accesses: slot_gen_computing_summary_def_accesses,
+            has_activation_required: slot_has_activation_required.unwrap_or_default(),
+            label: slot_label.unwrap_or_default(),
+            license: slot_license.unwrap_or_default(),
+            object_permissions: slot_object_permissions,
+            page_accesses: slot_page_accesses,
+            record_type_visibilities: slot_record_type_visibilities,
+            service_presence_status_accesses: slot_service_presence_status_accesses,
+            tab_settings: slot_tab_settings,
+            user_permissions: slot_user_permissions,
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl MutingPermissionSet {
@@ -1489,7 +1700,7 @@ impl crate::component::MetadataType for MutingPermissionSet {
 /// Represents a set of permissions that can be assigned to users.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-permissionset.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct PermissionSet {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -1534,7 +1745,6 @@ pub struct PermissionSet {
     #[serde(
         rename = "hasActivationRequired",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub has_activation_required: Option<bool>,
@@ -1557,6 +1767,126 @@ pub struct PermissionSet {
     /// List of user permissions enabled in this set.
     #[serde(rename = "userPermissions", default)]
     pub user_permissions: Vec<PermissionSetUserPermission>,
+}
+impl<'de> serde::Deserialize<'de> for PermissionSet {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for PermissionSet {
+    const NAME: &'static str = "PermissionSet";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "agentAccesses",
+        "applicationVisibilities",
+        "classAccesses",
+        "customMetadataTypeAccesses",
+        "customPermissions",
+        "customSettingAccesses",
+        "description",
+        "emailRoutingAddressAccesses",
+        "enrichments",
+        "externalCredentialPrincipalAccesses",
+        "externalDataSourceAccesses",
+        "fieldPermissions",
+        "flowAccesses",
+        "genComputingSummaryDefAccesses",
+        "hasActivationRequired",
+        "label",
+        "license",
+        "objectPermissions",
+        "pageAccesses",
+        "recordTypeVisibilities",
+        "servicePresenceStatusAccesses",
+        "tabSettings",
+        "userPermissions",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        let mut slot_full_name = None;
+        let mut slot_agent_accesses = Default::default();
+        let mut slot_application_visibilities = Default::default();
+        let mut slot_class_accesses = Default::default();
+        let mut slot_custom_metadata_type_accesses = Default::default();
+        let mut slot_custom_permissions = Default::default();
+        let mut slot_custom_setting_accesses = Default::default();
+        let mut slot_description = None;
+        let mut slot_email_routing_address_accesses = Default::default();
+        let mut slot_enrichments = None;
+        let mut slot_external_credential_principal_accesses = Default::default();
+        let mut slot_external_data_source_accesses = Default::default();
+        let mut slot_field_permissions = Default::default();
+        let mut slot_flow_accesses = Default::default();
+        let mut slot_gen_computing_summary_def_accesses = Default::default();
+        let mut slot_has_activation_required = None;
+        let mut slot_label = None;
+        let mut slot_license = None;
+        let mut slot_object_permissions = Default::default();
+        let mut slot_page_accesses = Default::default();
+        let mut slot_record_type_visibilities = Default::default();
+        let mut slot_service_presence_status_accesses = Default::default();
+        let mut slot_tab_settings = Default::default();
+        let mut slot_user_permissions = Default::default();
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => append(&mut slot_agent_accesses, &mut map)?,
+                Some(2) => append(&mut slot_application_visibilities, &mut map)?,
+                Some(3) => append(&mut slot_class_accesses, &mut map)?,
+                Some(4) => append(&mut slot_custom_metadata_type_accesses, &mut map)?,
+                Some(5) => append(&mut slot_custom_permissions, &mut map)?,
+                Some(6) => append(&mut slot_custom_setting_accesses, &mut map)?,
+                Some(7) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(8) => append(&mut slot_email_routing_address_accesses, &mut map)?,
+                Some(9) => read_single(&mut slot_enrichments, "enrichments", &mut map)?,
+                Some(10) => append(&mut slot_external_credential_principal_accesses, &mut map)?,
+                Some(11) => append(&mut slot_external_data_source_accesses, &mut map)?,
+                Some(12) => append(&mut slot_field_permissions, &mut map)?,
+                Some(13) => append(&mut slot_flow_accesses, &mut map)?,
+                Some(14) => append(&mut slot_gen_computing_summary_def_accesses, &mut map)?,
+                Some(15) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_has_activation_required,
+                    "hasActivationRequired",
+                    &mut map,
+                )?,
+                Some(16) => read_single(&mut slot_label, "label", &mut map)?,
+                Some(17) => read_single(&mut slot_license, "license", &mut map)?,
+                Some(18) => append(&mut slot_object_permissions, &mut map)?,
+                Some(19) => append(&mut slot_page_accesses, &mut map)?,
+                Some(20) => append(&mut slot_record_type_visibilities, &mut map)?,
+                Some(21) => append(&mut slot_service_presence_status_accesses, &mut map)?,
+                Some(22) => append(&mut slot_tab_settings, &mut map)?,
+                Some(23) => append(&mut slot_user_permissions, &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            agent_accesses: slot_agent_accesses,
+            application_visibilities: slot_application_visibilities,
+            class_accesses: slot_class_accesses,
+            custom_metadata_type_accesses: slot_custom_metadata_type_accesses,
+            custom_permissions: slot_custom_permissions,
+            custom_setting_accesses: slot_custom_setting_accesses,
+            description: slot_description.unwrap_or_default(),
+            email_routing_address_accesses: slot_email_routing_address_accesses,
+            enrichments: slot_enrichments.unwrap_or_default(),
+            external_credential_principal_accesses: slot_external_credential_principal_accesses,
+            external_data_source_accesses: slot_external_data_source_accesses,
+            field_permissions: slot_field_permissions,
+            flow_accesses: slot_flow_accesses,
+            gen_computing_summary_def_accesses: slot_gen_computing_summary_def_accesses,
+            has_activation_required: slot_has_activation_required.unwrap_or_default(),
+            label: slot_label.unwrap_or_default(),
+            license: slot_license.unwrap_or_default(),
+            object_permissions: slot_object_permissions,
+            page_accesses: slot_page_accesses,
+            record_type_visibilities: slot_record_type_visibilities,
+            service_presence_status_accesses: slot_service_presence_status_accesses,
+            tab_settings: slot_tab_settings,
+            user_permissions: slot_user_permissions,
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl PermissionSet {
@@ -2814,7 +3144,7 @@ pub struct PermissionSetFieldPermissions {
     #[serde(
         rename = "readable",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub readable: Option<bool>,
@@ -3044,7 +3374,7 @@ impl crate::descriptor::Described for PermissionSetGenComputingSummaryDefAccess 
 /// The Metadata API type `PermissionSetGroup`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-permissionsetgroup.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct PermissionSetGroup {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -3064,7 +3394,6 @@ pub struct PermissionSetGroup {
     #[serde(
         rename = "hasActivationRequired",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub has_activation_required: Option<bool>,
@@ -3076,6 +3405,62 @@ pub struct PermissionSetGroup {
     pub permission_sets: Vec<String>,
     #[serde(rename = "status", default, skip_serializing_if = "Option::is_none")]
     pub status: Option<String>,
+}
+impl<'de> serde::Deserialize<'de> for PermissionSetGroup {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for PermissionSetGroup {
+    const NAME: &'static str = "PermissionSetGroup";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "description",
+        "enrichments",
+        "hasActivationRequired",
+        "label",
+        "mutingPermissionSets",
+        "permissionSets",
+        "status",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        let mut slot_full_name = None;
+        let mut slot_description = None;
+        let mut slot_enrichments = None;
+        let mut slot_has_activation_required = None;
+        let mut slot_label = None;
+        let mut slot_muting_permission_sets = Default::default();
+        let mut slot_permission_sets = Default::default();
+        let mut slot_status = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(2) => read_single(&mut slot_enrichments, "enrichments", &mut map)?,
+                Some(3) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_has_activation_required,
+                    "hasActivationRequired",
+                    &mut map,
+                )?,
+                Some(4) => read_single(&mut slot_label, "label", &mut map)?,
+                Some(5) => append(&mut slot_muting_permission_sets, &mut map)?,
+                Some(6) => append(&mut slot_permission_sets, &mut map)?,
+                Some(7) => read_single(&mut slot_status, "status", &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            description: slot_description.unwrap_or_default(),
+            enrichments: slot_enrichments.unwrap_or_default(),
+            has_activation_required: slot_has_activation_required.unwrap_or_default(),
+            label: slot_label.unwrap_or_default(),
+            muting_permission_sets: slot_muting_permission_sets,
+            permission_sets: slot_permission_sets,
+            status: slot_status.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl PermissionSetGroup {
@@ -3267,7 +3652,7 @@ impl crate::component::MetadataType for PermissionSetGroup {
 /// The Metadata API type `PermissionSetLicenseDefinition`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-permissionsetlicensedefinition.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct PermissionSetLicenseDefinition {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -3290,6 +3675,71 @@ pub struct PermissionSetLicenseDefinition {
         skip_serializing_if = "Option::is_none"
     )]
     pub user_license_restrictions: Option<String>,
+}
+impl<'de> serde::Deserialize<'de> for PermissionSetLicenseDefinition {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for PermissionSetLicenseDefinition {
+    const NAME: &'static str = "PermissionSetLicenseDefinition";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "componentAccess",
+        "customObjects",
+        "customPermissions",
+        "defaultTrialLengthInDays",
+        "defaultTrialLicenseCount",
+        "label",
+        "userLicenseRestrictions",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, required, Keys};
+        let mut slot_full_name = None;
+        let mut slot_component_access = None;
+        let mut slot_custom_objects = Default::default();
+        let mut slot_custom_permissions = Default::default();
+        let mut slot_default_trial_length_in_days = None;
+        let mut slot_default_trial_license_count = None;
+        let mut slot_label = None;
+        let mut slot_user_license_restrictions = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(&mut slot_component_access, "componentAccess", &mut map)?,
+                Some(2) => append(&mut slot_custom_objects, &mut map)?,
+                Some(3) => append(&mut slot_custom_permissions, &mut map)?,
+                Some(4) => read_single(
+                    &mut slot_default_trial_length_in_days,
+                    "defaultTrialLengthInDays",
+                    &mut map,
+                )?,
+                Some(5) => read_single(
+                    &mut slot_default_trial_license_count,
+                    "defaultTrialLicenseCount",
+                    &mut map,
+                )?,
+                Some(6) => read_single(&mut slot_label, "label", &mut map)?,
+                Some(7) => read_single(
+                    &mut slot_user_license_restrictions,
+                    "userLicenseRestrictions",
+                    &mut map,
+                )?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        let slot_component_access = required(slot_component_access, "componentAccess", &map)?;
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            component_access: slot_component_access,
+            custom_objects: slot_custom_objects,
+            custom_permissions: slot_custom_permissions,
+            default_trial_length_in_days: slot_default_trial_length_in_days.unwrap_or_default(),
+            default_trial_license_count: slot_default_trial_license_count.unwrap_or_default(),
+            label: slot_label.unwrap_or_default(),
+            user_license_restrictions: slot_user_license_restrictions.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl PermissionSetLicenseDefinition {
@@ -3487,28 +3937,28 @@ pub struct PermissionSetLicenseDefinitionCustomObject {
     #[serde(
         rename = "allowCreate",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub allow_create: Option<bool>,
     #[serde(
         rename = "allowDelete",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub allow_delete: Option<bool>,
     #[serde(
         rename = "allowRead",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub allow_read: Option<bool>,
     #[serde(
         rename = "allowUpdate",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub allow_update: Option<bool>,
@@ -3687,7 +4137,7 @@ pub struct PermissionSetObjectPermissions {
     #[serde(
         rename = "viewAllFields",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub view_all_fields: Option<bool>,
@@ -4218,7 +4668,7 @@ impl crate::descriptor::Described for PermissionSetUserPermission {
 /// The Metadata API type `Profile`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-profile.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct Profile {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -4231,12 +4681,7 @@ pub struct Profile {
     pub category_group_visibilities: Vec<ProfileCategoryGroupVisibility>,
     #[serde(rename = "classAccesses", default)]
     pub class_accesses: Vec<ProfileApexClassAccess>,
-    #[serde(
-        rename = "custom",
-        default,
-        deserialize_with = "crate::empty_element::none_if_empty",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "custom", default, skip_serializing_if = "Option::is_none")]
     pub custom: Option<bool>,
     #[serde(rename = "customMetadataTypeAccesses", default)]
     pub custom_metadata_type_accesses: Vec<ProfileCustomMetadataTypeAccess>,
@@ -4290,6 +4735,134 @@ pub struct Profile {
     pub user_license: Option<String>,
     #[serde(rename = "userPermissions", default)]
     pub user_permissions: Vec<ProfileUserPermission>,
+}
+impl<'de> serde::Deserialize<'de> for Profile {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for Profile {
+    const NAME: &'static str = "Profile";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "agentAccesses",
+        "applicationVisibilities",
+        "categoryGroupVisibilities",
+        "classAccesses",
+        "custom",
+        "customMetadataTypeAccesses",
+        "customPermissions",
+        "customSettingAccesses",
+        "description",
+        "externalDataSourceAccesses",
+        "fieldPermissions",
+        "flowAccesses",
+        "genComputingSummaryDefAccesses",
+        "layoutAssignments",
+        "loginFlows",
+        "loginHours",
+        "loginIpRanges",
+        "objectPermissions",
+        "pageAccesses",
+        "profileActionOverrides",
+        "recordTypeVisibilities",
+        "servicePresenceStatusAccesses",
+        "tabVisibilities",
+        "userLicense",
+        "userPermissions",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        let mut slot_full_name = None;
+        let mut slot_agent_accesses = Default::default();
+        let mut slot_application_visibilities = Default::default();
+        let mut slot_category_group_visibilities = Default::default();
+        let mut slot_class_accesses = Default::default();
+        let mut slot_custom = None;
+        let mut slot_custom_metadata_type_accesses = Default::default();
+        let mut slot_custom_permissions = Default::default();
+        let mut slot_custom_setting_accesses = Default::default();
+        let mut slot_description = None;
+        let mut slot_external_data_source_accesses = Default::default();
+        let mut slot_field_permissions = Default::default();
+        let mut slot_flow_accesses = Default::default();
+        let mut slot_gen_computing_summary_def_accesses = Default::default();
+        let mut slot_layout_assignments = Default::default();
+        let mut slot_login_flows = Default::default();
+        let mut slot_login_hours = None;
+        let mut slot_login_ip_ranges = Default::default();
+        let mut slot_object_permissions = Default::default();
+        let mut slot_page_accesses = Default::default();
+        let mut slot_profile_action_overrides = Default::default();
+        let mut slot_record_type_visibilities = Default::default();
+        let mut slot_service_presence_status_accesses = Default::default();
+        let mut slot_tab_visibilities = Default::default();
+        let mut slot_user_license = None;
+        let mut slot_user_permissions = Default::default();
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => append(&mut slot_agent_accesses, &mut map)?,
+                Some(2) => append(&mut slot_application_visibilities, &mut map)?,
+                Some(3) => append(&mut slot_category_group_visibilities, &mut map)?,
+                Some(4) => append(&mut slot_class_accesses, &mut map)?,
+                Some(5) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_custom,
+                    "custom",
+                    &mut map,
+                )?,
+                Some(6) => append(&mut slot_custom_metadata_type_accesses, &mut map)?,
+                Some(7) => append(&mut slot_custom_permissions, &mut map)?,
+                Some(8) => append(&mut slot_custom_setting_accesses, &mut map)?,
+                Some(9) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(10) => append(&mut slot_external_data_source_accesses, &mut map)?,
+                Some(11) => append(&mut slot_field_permissions, &mut map)?,
+                Some(12) => append(&mut slot_flow_accesses, &mut map)?,
+                Some(13) => append(&mut slot_gen_computing_summary_def_accesses, &mut map)?,
+                Some(14) => append(&mut slot_layout_assignments, &mut map)?,
+                Some(15) => append(&mut slot_login_flows, &mut map)?,
+                Some(16) => read_single(&mut slot_login_hours, "loginHours", &mut map)?,
+                Some(17) => append(&mut slot_login_ip_ranges, &mut map)?,
+                Some(18) => append(&mut slot_object_permissions, &mut map)?,
+                Some(19) => append(&mut slot_page_accesses, &mut map)?,
+                Some(20) => append(&mut slot_profile_action_overrides, &mut map)?,
+                Some(21) => append(&mut slot_record_type_visibilities, &mut map)?,
+                Some(22) => append(&mut slot_service_presence_status_accesses, &mut map)?,
+                Some(23) => append(&mut slot_tab_visibilities, &mut map)?,
+                Some(24) => read_single(&mut slot_user_license, "userLicense", &mut map)?,
+                Some(25) => append(&mut slot_user_permissions, &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            agent_accesses: slot_agent_accesses,
+            application_visibilities: slot_application_visibilities,
+            category_group_visibilities: slot_category_group_visibilities,
+            class_accesses: slot_class_accesses,
+            custom: slot_custom.unwrap_or_default(),
+            custom_metadata_type_accesses: slot_custom_metadata_type_accesses,
+            custom_permissions: slot_custom_permissions,
+            custom_setting_accesses: slot_custom_setting_accesses,
+            description: slot_description.unwrap_or_default(),
+            external_data_source_accesses: slot_external_data_source_accesses,
+            field_permissions: slot_field_permissions,
+            flow_accesses: slot_flow_accesses,
+            gen_computing_summary_def_accesses: slot_gen_computing_summary_def_accesses,
+            layout_assignments: slot_layout_assignments,
+            login_flows: slot_login_flows,
+            login_hours: slot_login_hours.unwrap_or_default(),
+            login_ip_ranges: slot_login_ip_ranges,
+            object_permissions: slot_object_permissions,
+            page_accesses: slot_page_accesses,
+            profile_action_overrides: slot_profile_action_overrides,
+            record_type_visibilities: slot_record_type_visibilities,
+            service_presence_status_accesses: slot_service_presence_status_accesses,
+            tab_visibilities: slot_tab_visibilities,
+            user_license: slot_user_license.unwrap_or_default(),
+            user_permissions: slot_user_permissions,
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl Profile {
@@ -5213,7 +5786,7 @@ impl crate::descriptor::Described for ProfileApplicationVisibility {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &PROFILE_APPLICATION_VISIBILITY_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ProfileCategoryGroupVisibility {
     #[serde(rename = "dataCategories", default)]
@@ -5222,6 +5795,37 @@ pub struct ProfileCategoryGroupVisibility {
     pub data_category_group: String,
     #[serde(rename = "visibility")]
     pub visibility: CategoryGroupVisibility,
+}
+impl<'de> serde::Deserialize<'de> for ProfileCategoryGroupVisibility {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for ProfileCategoryGroupVisibility {
+    const NAME: &'static str = "ProfileCategoryGroupVisibility";
+    const FIELDS: &'static [&'static str] = &["dataCategories", "dataCategoryGroup", "visibility"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, required, Keys};
+        let mut slot_data_categories = Default::default();
+        let mut slot_data_category_group = None;
+        let mut slot_visibility = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => append(&mut slot_data_categories, &mut map)?,
+                Some(1) => {
+                    read_single(&mut slot_data_category_group, "dataCategoryGroup", &mut map)?
+                }
+                Some(2) => read_single(&mut slot_visibility, "visibility", &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        let slot_visibility = required(slot_visibility, "visibility", &map)?;
+        Ok(Self {
+            data_categories: slot_data_categories,
+            data_category_group: slot_data_category_group.unwrap_or_default(),
+            visibility: slot_visibility,
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl ProfileCategoryGroupVisibility {
@@ -5602,14 +6206,14 @@ pub struct ProfileFieldLevelSecurity {
     #[serde(
         rename = "readable",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub readable: Option<bool>,
     #[serde(
         rename = "hidden",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub hidden: Option<bool>,
@@ -6376,14 +6980,14 @@ pub struct ProfilePasswordPolicy {
     #[serde(
         rename = "forgotPasswordRedirect",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub forgot_password_redirect: Option<bool>,
     #[serde(
         rename = "isDisabled",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_disabled: Option<bool>,
@@ -6396,14 +7000,14 @@ pub struct ProfilePasswordPolicy {
     #[serde(
         rename = "minimumPasswordLifetime",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub minimum_password_lifetime: Option<bool>,
     #[serde(
         rename = "obscure",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub obscure: Option<bool>,
@@ -6690,7 +7294,7 @@ pub struct ProfileRecordTypeVisibility {
     #[serde(
         rename = "personAccountDefault",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub person_account_default: Option<bool>,
@@ -6887,7 +7491,7 @@ pub struct ProfileSessionSetting {
     #[serde(
         rename = "requiredSessionLevel",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub required_session_level: Option<crate::common::SessionSecurityLevel>,
@@ -7578,7 +8182,7 @@ pub struct Role {
     #[serde(
         rename = "mayForecastManagerShare",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub may_forecast_manager_share: Option<bool>,
@@ -7947,7 +8551,7 @@ pub(crate) static SHARING_BASE_RULE_DESCRIPTOR: crate::descriptor::TypeDescripto
 impl crate::descriptor::Described for SharingBaseRule {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &SHARING_BASE_RULE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct SharingCriteriaRule {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -7980,6 +8584,66 @@ pub struct SharingCriteriaRule {
     pub criteria_items: Vec<crate::common::FilterItem>,
     #[serde(rename = "includeRecordsOwnedByAll", default)]
     pub include_records_owned_by_all: bool,
+}
+impl<'de> serde::Deserialize<'de> for SharingCriteriaRule {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for SharingCriteriaRule {
+    const NAME: &'static str = "SharingCriteriaRule";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "accessLevel",
+        "accountSettings",
+        "description",
+        "label",
+        "sharedTo",
+        "booleanFilter",
+        "criteriaItems",
+        "includeRecordsOwnedByAll",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_full_name = None;
+        let mut slot_access_level = None;
+        let mut slot_account_settings = None;
+        let mut slot_description = None;
+        let mut slot_label = None;
+        let mut slot_shared_to = None;
+        let mut slot_boolean_filter = None;
+        let mut slot_criteria_items = Default::default();
+        let mut slot_include_records_owned_by_all = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(&mut slot_access_level, "accessLevel", &mut map)?,
+                Some(2) => read_single(&mut slot_account_settings, "accountSettings", &mut map)?,
+                Some(3) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(4) => read_single(&mut slot_label, "label", &mut map)?,
+                Some(5) => read_single(&mut slot_shared_to, "sharedTo", &mut map)?,
+                Some(6) => read_single(&mut slot_boolean_filter, "booleanFilter", &mut map)?,
+                Some(7) => append(&mut slot_criteria_items, &mut map)?,
+                Some(8) => read_single(
+                    &mut slot_include_records_owned_by_all,
+                    "includeRecordsOwnedByAll",
+                    &mut map,
+                )?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            access_level: slot_access_level.unwrap_or_default(),
+            account_settings: slot_account_settings.unwrap_or_default(),
+            description: slot_description.unwrap_or_default(),
+            label: slot_label.unwrap_or_default(),
+            shared_to: slot_shared_to.unwrap_or_default(),
+            boolean_filter: slot_boolean_filter.unwrap_or_default(),
+            criteria_items: slot_criteria_items,
+            include_records_owned_by_all: slot_include_records_owned_by_all.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl SharingCriteriaRule {
@@ -8186,7 +8850,7 @@ impl crate::component::MetadataType for SharingCriteriaRule {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct SharingGuestRule {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -8219,6 +8883,66 @@ pub struct SharingGuestRule {
     pub criteria_items: Vec<crate::common::FilterItem>,
     #[serde(rename = "includeHVUOwnedRecords", default)]
     pub include_hvu_owned_records: bool,
+}
+impl<'de> serde::Deserialize<'de> for SharingGuestRule {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for SharingGuestRule {
+    const NAME: &'static str = "SharingGuestRule";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "accessLevel",
+        "accountSettings",
+        "description",
+        "label",
+        "sharedTo",
+        "booleanFilter",
+        "criteriaItems",
+        "includeHVUOwnedRecords",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_full_name = None;
+        let mut slot_access_level = None;
+        let mut slot_account_settings = None;
+        let mut slot_description = None;
+        let mut slot_label = None;
+        let mut slot_shared_to = None;
+        let mut slot_boolean_filter = None;
+        let mut slot_criteria_items = Default::default();
+        let mut slot_include_hvu_owned_records = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(&mut slot_access_level, "accessLevel", &mut map)?,
+                Some(2) => read_single(&mut slot_account_settings, "accountSettings", &mut map)?,
+                Some(3) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(4) => read_single(&mut slot_label, "label", &mut map)?,
+                Some(5) => read_single(&mut slot_shared_to, "sharedTo", &mut map)?,
+                Some(6) => read_single(&mut slot_boolean_filter, "booleanFilter", &mut map)?,
+                Some(7) => append(&mut slot_criteria_items, &mut map)?,
+                Some(8) => read_single(
+                    &mut slot_include_hvu_owned_records,
+                    "includeHVUOwnedRecords",
+                    &mut map,
+                )?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            access_level: slot_access_level.unwrap_or_default(),
+            account_settings: slot_account_settings.unwrap_or_default(),
+            description: slot_description.unwrap_or_default(),
+            label: slot_label.unwrap_or_default(),
+            shared_to: slot_shared_to.unwrap_or_default(),
+            boolean_filter: slot_boolean_filter.unwrap_or_default(),
+            criteria_items: slot_criteria_items,
+            include_hvu_owned_records: slot_include_hvu_owned_records.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl SharingGuestRule {
@@ -8619,7 +9343,7 @@ impl crate::component::MetadataType for SharingOwnerRule {
 /// The Metadata API type `SharingRules`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-sharingrules.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct SharingRules {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -8632,6 +9356,46 @@ pub struct SharingRules {
     pub sharing_owner_rules: Vec<SharingOwnerRule>,
     #[serde(rename = "sharingTerritoryRules", default)]
     pub sharing_territory_rules: Vec<SharingTerritoryRule>,
+}
+impl<'de> serde::Deserialize<'de> for SharingRules {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for SharingRules {
+    const NAME: &'static str = "SharingRules";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "sharingCriteriaRules",
+        "sharingGuestRules",
+        "sharingOwnerRules",
+        "sharingTerritoryRules",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_full_name = None;
+        let mut slot_sharing_criteria_rules = Default::default();
+        let mut slot_sharing_guest_rules = Default::default();
+        let mut slot_sharing_owner_rules = Default::default();
+        let mut slot_sharing_territory_rules = Default::default();
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => append(&mut slot_sharing_criteria_rules, &mut map)?,
+                Some(2) => append(&mut slot_sharing_guest_rules, &mut map)?,
+                Some(3) => append(&mut slot_sharing_owner_rules, &mut map)?,
+                Some(4) => append(&mut slot_sharing_territory_rules, &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            sharing_criteria_rules: slot_sharing_criteria_rules,
+            sharing_guest_rules: slot_sharing_guest_rules,
+            sharing_owner_rules: slot_sharing_owner_rules,
+            sharing_territory_rules: slot_sharing_territory_rules,
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl SharingRules {
@@ -8775,7 +9539,7 @@ impl crate::component::MetadataType for SharingRules {
 /// The Metadata API type `SharingSet`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-sharingset.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct SharingSet {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -8798,6 +9562,50 @@ pub struct SharingSet {
     pub name: String,
     #[serde(rename = "profiles", default)]
     pub profiles: Vec<String>,
+}
+impl<'de> serde::Deserialize<'de> for SharingSet {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for SharingSet {
+    const NAME: &'static str = "SharingSet";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "accessMappings",
+        "description",
+        "enrichments",
+        "name",
+        "profiles",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_full_name = None;
+        let mut slot_access_mappings = Default::default();
+        let mut slot_description = None;
+        let mut slot_enrichments = None;
+        let mut slot_name = None;
+        let mut slot_profiles = Default::default();
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => append(&mut slot_access_mappings, &mut map)?,
+                Some(2) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(3) => read_single(&mut slot_enrichments, "enrichments", &mut map)?,
+                Some(4) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(5) => append(&mut slot_profiles, &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            access_mappings: slot_access_mappings,
+            description: slot_description.unwrap_or_default(),
+            enrichments: slot_enrichments.unwrap_or_default(),
+            name: slot_name.unwrap_or_default(),
+            profiles: slot_profiles,
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl SharingSet {

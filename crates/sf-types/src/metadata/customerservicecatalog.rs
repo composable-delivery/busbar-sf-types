@@ -253,14 +253,14 @@ pub struct SvcCatalogCategory {
     #[serde(
         rename = "isActive",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_active: Option<bool>,
     #[serde(
         rename = "isProtected",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_protected: Option<bool>,
@@ -275,7 +275,7 @@ pub struct SvcCatalogCategory {
     #[serde(
         rename = "sortOrder",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub sort_order: Option<i32>,
@@ -554,7 +554,7 @@ impl crate::descriptor::Described for SvcCatalogFilterCondition {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &SVC_CATALOG_FILTER_CONDITION_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct SvcCatalogFilterCriteria {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -569,15 +569,59 @@ pub struct SvcCatalogFilterCriteria {
         skip_serializing_if = "Option::is_none"
     )]
     pub description: Option<String>,
-    #[serde(
-        rename = "isActive",
-        default,
-        deserialize_with = "crate::empty_element::none_if_empty",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "isActive", default, skip_serializing_if = "Option::is_none")]
     pub is_active: Option<bool>,
     #[serde(rename = "mainLabel", default)]
     pub main_label: String,
+}
+impl<'de> serde::Deserialize<'de> for SvcCatalogFilterCriteria {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for SvcCatalogFilterCriteria {
+    const NAME: &'static str = "SvcCatalogFilterCriteria";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "conditions",
+        "criteriaRelation",
+        "description",
+        "isActive",
+        "mainLabel",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, required, Keys};
+        let mut slot_full_name = None;
+        let mut slot_conditions = Default::default();
+        let mut slot_criteria_relation = None;
+        let mut slot_description = None;
+        let mut slot_is_active = None;
+        let mut slot_main_label = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => append(&mut slot_conditions, &mut map)?,
+                Some(2) => read_single(&mut slot_criteria_relation, "criteriaRelation", &mut map)?,
+                Some(3) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(4) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_active,
+                    "isActive",
+                    &mut map,
+                )?,
+                Some(5) => read_single(&mut slot_main_label, "mainLabel", &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        let slot_criteria_relation = required(slot_criteria_relation, "criteriaRelation", &map)?;
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            conditions: slot_conditions,
+            criteria_relation: slot_criteria_relation,
+            description: slot_description.unwrap_or_default(),
+            is_active: slot_is_active.unwrap_or_default(),
+            main_label: slot_main_label.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl SvcCatalogFilterCriteria {
@@ -734,7 +778,7 @@ pub struct SvcCatalogFulfillFlowItem {
     #[serde(
         rename = "displayType",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub display_type: Option<PropertyDisplayType>,
@@ -753,14 +797,14 @@ pub struct SvcCatalogFulfillFlowItem {
     #[serde(
         rename = "isAdditionalQuestionsInputVariable",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_additional_questions_input_variable: Option<bool>,
     #[serde(
         rename = "isRequired",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_required: Option<bool>,
@@ -981,7 +1025,7 @@ impl crate::descriptor::Described for SvcCatalogFulfillFlowItem {
 /// The Metadata API type `SvcCatalogFulfillmentFlow`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-svccatalogfulfillmentflow.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct SvcCatalogFulfillmentFlow {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -995,7 +1039,6 @@ pub struct SvcCatalogFulfillmentFlow {
     #[serde(
         rename = "isProtected",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_protected: Option<bool>,
@@ -1003,6 +1046,58 @@ pub struct SvcCatalogFulfillmentFlow {
     pub items: Vec<SvcCatalogFulfillFlowItem>,
     #[serde(rename = "masterLabel", default)]
     pub master_label: String,
+}
+impl<'de> serde::Deserialize<'de> for SvcCatalogFulfillmentFlow {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for SvcCatalogFulfillmentFlow {
+    const NAME: &'static str = "SvcCatalogFulfillmentFlow";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "description",
+        "flow",
+        "icon",
+        "isProtected",
+        "items",
+        "masterLabel",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        let mut slot_full_name = None;
+        let mut slot_description = None;
+        let mut slot_flow = None;
+        let mut slot_icon = None;
+        let mut slot_is_protected = None;
+        let mut slot_items = Default::default();
+        let mut slot_master_label = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(2) => read_single(&mut slot_flow, "flow", &mut map)?,
+                Some(3) => read_single(&mut slot_icon, "icon", &mut map)?,
+                Some(4) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_protected,
+                    "isProtected",
+                    &mut map,
+                )?,
+                Some(5) => append(&mut slot_items, &mut map)?,
+                Some(6) => read_single(&mut slot_master_label, "masterLabel", &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            description: slot_description.unwrap_or_default(),
+            flow: slot_flow.unwrap_or_default(),
+            icon: slot_icon.unwrap_or_default(),
+            is_protected: slot_is_protected.unwrap_or_default(),
+            items: slot_items,
+            master_label: slot_master_label.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl SvcCatalogFulfillmentFlow {

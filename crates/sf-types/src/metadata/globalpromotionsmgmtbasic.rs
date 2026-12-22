@@ -8,42 +8,42 @@ pub struct IndustriesUnifiedPromotionsSettings {
     #[serde(
         rename = "enableGlblPrmtConstraintModel",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_glbl_prmt_constraint_model: Option<bool>,
     #[serde(
         rename = "enableGlobalPromotionsEvaluation",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_global_promotions_evaluation: Option<bool>,
     #[serde(
         rename = "enableGlobalPromotionsForRevenueCloud",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_global_promotions_for_revenue_cloud: Option<bool>,
     #[serde(
         rename = "enableGlobalPromotionsProductCatalogManagement",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_global_promotions_product_catalog_management: Option<bool>,
     #[serde(
         rename = "enablePersonalizedPromotionsRuleConfig",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_personalized_promotions_rule_config: Option<bool>,
     #[serde(
         rename = "enableUnifiedPromotions",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_unified_promotions: Option<bool>,

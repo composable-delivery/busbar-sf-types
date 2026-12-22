@@ -31,8 +31,10 @@
 //!   several candidate structures;
 //! - `deserialize_with` or `with` naming a function that is not in `AUDITED_FUNCTIONS`, whose
 //!   own reads are not visible here;
+//! - a field that an `impl FromMap` reads through a type that is not in `AUDITED_READERS`;
 //! - an `impl Deserialize` written by hand, unless its `deserialize` is one call to a function
-//!   of `AUDITED_FUNCTIONS`, which then reads the type in place of its fields and variants;
+//!   of `AUDITED_FUNCTIONS`, which then reads the type in place of its fields and variants, or
+//!   one call to `STRUCT_READER`, which reads the type as a struct of its fields;
 //! - a field of a type that this crate does not define and `AUDITED_EXTERNAL_TYPES` does not
 //!   name.
 //!
@@ -53,11 +55,27 @@ use syn::{Attribute, Expr, ExprLit, Fields, Item, Lit, Meta, Token, Type, UseTre
 /// consist of one call to. Each reads a scalar, a unit enum or a string, or reads one structure
 /// at the element it is given, and so counts that element once. `declared_enum::deserialize`
 /// asks the deserializer for a string only, as the last test shows.
-const AUDITED_FUNCTIONS: &[&str] = &[
-    "crate::declared_enum::deserialize",
-    "crate::empty_element::none_if_empty",
-    "crate::enum_list::from_text",
-    "crate::xsi_value_reader::some",
+const AUDITED_FUNCTIONS: &[&str] = &["crate::declared_enum::deserialize"];
+
+/// The function that `deserialize_with` names to read a field through a type, as
+/// `crate::struct_reader::deserialize_as::<Reader, _, _>`. It reads what `Reader` reads, so
+/// `Reader` is one of [`AUDITED_READERS`].
+const READER_FUNCTION: &str = "crate::struct_reader::deserialize_as";
+
+/// The function that a generated `impl Deserialize` is one call to. It asks the deserializer for
+/// a struct and reads the entries of the map it gives through the `impl FromMap` of the type, so
+/// the type is read as a struct whose fields are its own fields, as serde's derived
+/// implementation reads it: the walk follows the fields of the definition.
+const STRUCT_READER: &str = "crate::struct_reader::deserialize";
+
+/// The types a field of a generated struct may be read through, in `read_single_as::<Reader, _, _>`
+/// or `append_as::<Reader, _, _>` in the `impl FromMap` of the struct, in place of the type's own
+/// `Deserialize`. Each reads a scalar, a unit enum or a string from the element it is given, or a
+/// list of them from adjacent elements of one name, and so counts no element but that one.
+const AUDITED_READERS: &[&str] = &[
+    "crate::empty_element::NoneIfEmpty",
+    "crate::enum_list::EnumText",
+    "crate::xsi_value_reader::SomeXsiValue",
 ];
 
 /// The types that a field may have without this crate defining them. Each is a wrapper that
@@ -88,6 +106,7 @@ enum Target {
 }
 
 /// A path as written, with the module it is written in.
+#[derive(Clone)]
 struct Written {
     module: ModulePath,
     segments: Vec<String>,
@@ -107,23 +126,26 @@ struct Sources {
     /// The types whose hand-written `impl Deserialize` is one call to a function of
     /// [`AUDITED_FUNCTIONS`], which reads the type in place of its fields and variants.
     read_by_audited_function: Vec<Written>,
+    /// Every type a field is read through in an `impl FromMap`, with the type that has the
+    /// field.
+    readers: Vec<(Written, String)>,
 }
 
-/// Whether the `deserialize` function of `implementation` is one call to a function of
-/// [`AUDITED_FUNCTIONS`], with the deserializer as its only argument.
-fn calls_one_audited_function(implementation: &syn::ItemImpl) -> bool {
-    implementation.items.iter().any(|item| {
+/// The path of the function that the `deserialize` function of `implementation` is one call to,
+/// with the deserializer as its only argument.
+fn one_call_of(implementation: &syn::ItemImpl) -> Option<String> {
+    implementation.items.iter().find_map(|item| {
         let syn::ImplItem::Fn(function) = item else {
-            return false;
+            return None;
         };
         if function.sig.ident != "deserialize" {
-            return false;
+            return None;
         }
         let [syn::Stmt::Expr(Expr::Call(call), None)] = function.block.stmts.as_slice() else {
-            return false;
+            return None;
         };
         let Expr::Path(callee) = &*call.func else {
-            return false;
+            return None;
         };
         let path: Vec<String> = callee
             .path
@@ -131,8 +153,37 @@ fn calls_one_audited_function(implementation: &syn::ItemImpl) -> bool {
             .iter()
             .map(|s| s.ident.to_string())
             .collect();
-        call.args.len() == 1 && AUDITED_FUNCTIONS.contains(&path.join("::").as_str())
+        (call.args.len() == 1).then(|| path.join("::"))
     })
+}
+
+/// The types named as the first type argument of every call of `read_single_as` or `append_as`
+/// in an `impl`.
+#[derive(Default)]
+struct ReadersIn(Vec<String>);
+
+impl<'ast> Visit<'ast> for ReadersIn {
+    fn visit_expr_call(&mut self, call: &'ast syn::ExprCall) {
+        if let Expr::Path(callee) = &*call.func {
+            if let Some(last) = callee.path.segments.last() {
+                if last.ident == "read_single_as" || last.ident == "append_as" {
+                    let reader = match &last.arguments {
+                        syn::PathArguments::AngleBracketed(arguments) => {
+                            arguments.args.iter().find_map(|argument| match argument {
+                                syn::GenericArgument::Type(ty) => {
+                                    segments_of(ty).map(|s| s.join("::"))
+                                }
+                                _ => None,
+                            })
+                        }
+                        _ => None,
+                    };
+                    self.0.push(reader.unwrap_or_default());
+                }
+            }
+        }
+        syn::visit::visit_expr_call(self, call);
+    }
 }
 
 /// The key of the item `name` of `module`.
@@ -261,12 +312,19 @@ impl Sources {
                     };
                     match trait_path.segments.last().map(|s| s.ident.to_string()) {
                         Some(t) if t == "MetadataType" => self.components.push(written),
-                        Some(t) if t == "Deserialize" => {
-                            if calls_one_audited_function(implementation) {
+                        Some(t) if t == "Deserialize" => match one_call_of(implementation) {
+                            // Read as a struct: the fields of the definition are followed.
+                            Some(path) if path == STRUCT_READER => {}
+                            Some(path) if AUDITED_FUNCTIONS.contains(&path.as_str()) => {
                                 self.read_by_audited_function.push(written);
-                            } else {
-                                self.hand_written.push(written);
                             }
+                            _ => self.hand_written.push(written),
+                        },
+                        Some(t) if t == "FromMap" => {
+                            let mut readers = ReadersIn::default();
+                            readers.visit_item_impl(implementation);
+                            self.readers
+                                .extend(readers.0.into_iter().map(|path| (written.clone(), path)));
                         }
                         _ => {}
                     }
@@ -451,6 +509,31 @@ fn string_value(meta: &Meta) -> Option<String> {
     }
 }
 
+/// Whether `function` is [`READER_FUNCTION`] with one of [`AUDITED_READERS`] as its first type
+/// argument.
+fn reads_through_audited(function: &str) -> bool {
+    let Ok(path) = syn::parse_str::<syn::ExprPath>(function) else {
+        return false;
+    };
+    let named: Vec<String> = path
+        .path
+        .segments
+        .iter()
+        .map(|segment| segment.ident.to_string())
+        .collect();
+    let Some(syn::PathArguments::AngleBracketed(arguments)) =
+        path.path.segments.last().map(|last| &last.arguments)
+    else {
+        return false;
+    };
+    let reader = arguments.args.iter().find_map(|argument| match argument {
+        syn::GenericArgument::Type(ty) => segments_of(ty).map(|segments| segments.join("::")),
+        _ => None,
+    });
+    named.join("::") == READER_FUNCTION
+        && reader.is_some_and(|reader| AUDITED_READERS.contains(&reader.as_str()))
+}
+
 /// What one `#[serde(...)]` option reaches: a shape to report, or a type to read as well.
 fn judge_option(meta: &Meta, reported: &mut Vec<String>, followed: &mut Vec<Type>) {
     let name = meta
@@ -467,7 +550,8 @@ fn judge_option(meta: &Meta, reported: &mut Vec<String>, followed: &mut Vec<Type
         }
         "with" | "deserialize_with" => {
             let function = string_value(meta).unwrap_or_default();
-            if !AUDITED_FUNCTIONS.contains(&function.as_str()) {
+            if !AUDITED_FUNCTIONS.contains(&function.as_str()) && !reads_through_audited(&function)
+            {
                 reported.push(format!("{name} = \"{function}\", which is not audited"));
             }
         }
@@ -567,6 +651,12 @@ fn violations(sources: &Sources) -> (Vec<String>, BTreeSet<String>) {
     };
     let hand_written = defined(&sources.hand_written);
     let read_by_audited_function = defined(&sources.read_by_audited_function);
+    let mut readers_of: BTreeMap<String, Vec<&str>> = BTreeMap::new();
+    for (written, reader) in &sources.readers {
+        if let Target::Defined(key) = sources.resolve(&written.module, &written.segments) {
+            readers_of.entry(key).or_default().push(reader);
+        }
+    }
     let mut queue: VecDeque<(Target, String)> = sources
         .components
         .iter()
@@ -597,6 +687,13 @@ fn violations(sources: &Sources) -> (Vec<String>, BTreeSet<String>) {
             found.push(format!(
                 "`{name}` has an `impl Deserialize` written by hand"
             ));
+        }
+        for reader in readers_of.get(&key).into_iter().flatten() {
+            if !AUDITED_READERS.contains(reader) {
+                found.push(format!(
+                    "`{name}` reads a field through `{reader}`, which is not audited"
+                ));
+            }
         }
         if read_by_audited_function.contains(&key) && !hand_written.contains(&key) {
             // The audited function reads the type; its fields and variants are not read.
@@ -673,7 +770,7 @@ fn a_struct_of_structs_and_unit_enums_is_accepted() {
             many: Vec<Inner>,
             kind: Kind,
             text: String,
-            #[serde(rename = "@attr", deserialize_with = "crate::empty_element::none_if_empty")]
+            #[serde(rename = "@attr", deserialize_with = "crate::declared_enum::deserialize")]
             count: Option<u32>,
         }
         #[derive(Deserialize)]
@@ -761,6 +858,25 @@ fn a_function_that_is_not_audited_is_reported() {
     }
 }
 
+/// A field read through `deserialize_as` is accepted only for an audited reader.
+#[test]
+fn a_reader_named_in_deserialize_with_is_audited() {
+    let found = |reader: &str| {
+        reported(&format!(
+            "impl MetadataType for Outer {{}}
+             struct Outer {{
+                 #[serde(deserialize_with = \"crate::struct_reader::deserialize_as::<{reader}, _, _>\")]
+                 x: Option<u32>,
+             }}"
+        ))
+    };
+    assert_eq!(found("crate::empty_element::NoneIfEmpty"), [""; 0]);
+    assert_eq!(
+        found("crate::elsewhere::Reader"),
+        ["`Outer` (inline.rs): deserialize_with = \"crate::struct_reader::deserialize_as::<crate::elsewhere::Reader, _, _>\", which is not audited"]
+    );
+}
+
 #[test]
 fn an_implementation_written_by_hand_is_reported() {
     let found = reported(
@@ -806,6 +922,76 @@ fn an_implementation_that_calls_one_audited_function_is_accepted_and_no_other() 
     ] {
         assert_eq!(reported(&implementation(body)), expected, "{body}");
     }
+}
+
+/// An `impl Deserialize` that is one call to `STRUCT_READER` reads the type as a struct, so the
+/// fields of its definition are followed, as they are for a derived implementation.
+#[test]
+fn an_implementation_that_calls_the_struct_reader_reads_the_fields_of_the_struct() {
+    let implementation = |body: &str, kind: &str| {
+        format!(
+            "impl MetadataType for Outer {{}}
+             struct Outer {{ kind: Kind }}
+             {kind}
+             impl<'de> Deserialize<'de> for Outer {{
+                 fn deserialize<D: Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {{
+                     {body}
+                 }}
+             }}"
+        )
+    };
+    let reads_struct = "crate::struct_reader::deserialize(deserializer)";
+    assert_eq!(
+        reported(&implementation(reads_struct, "enum Kind { A, B }")),
+        Vec::<String>::new()
+    );
+    assert_eq!(
+        reported(&implementation(reads_struct, "enum Kind { A, B(String) }")),
+        ["`Kind` (inline.rs): the variant `B` holds a value"]
+    );
+    assert_eq!(
+        reported(&implementation(
+            "crate::elsewhere::read(deserializer)",
+            "enum Kind { A, B }"
+        )),
+        ["`Outer` has an `impl Deserialize` written by hand"]
+    );
+}
+
+/// The types an `impl FromMap` reads a field through are audited.
+#[test]
+fn a_reader_that_is_not_audited_is_reported() {
+    let source = |single_reader: &str, list_reader: &str| {
+        format!(
+            "impl MetadataType for Outer {{}}
+             struct Outer {{ count: Option<u32>, items: Vec<String> }}
+             impl<'de> FromMap<'de> for Outer {{
+                 fn from_map<A: MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {{
+                     read_single_as::<{single_reader}, _, _>(&mut slot_count, \"count\", &mut map)?;
+                     read_single_as(&mut slot_other, \"other\", &mut map)?;
+                     append_as::<{list_reader}, _, _>(&mut slot_items, &mut map)?;
+                 }}
+             }}"
+        )
+    };
+    assert_eq!(
+        reported(&source(
+            "crate::empty_element::NoneIfEmpty",
+            "crate::enum_list::EnumText"
+        )),
+        ["`Outer` reads a field through ``, which is not audited"]
+    );
+    assert_eq!(
+        reported(&source(
+            "crate::elsewhere::Reader",
+            "crate::elsewhere::ListReader"
+        )),
+        [
+            "`Outer` reads a field through ``, which is not audited",
+            "`Outer` reads a field through `crate::elsewhere::ListReader`, which is not audited",
+            "`Outer` reads a field through `crate::elsewhere::Reader`, which is not audited",
+        ]
+    );
 }
 
 #[test]

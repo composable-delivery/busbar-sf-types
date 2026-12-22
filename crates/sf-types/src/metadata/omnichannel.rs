@@ -69,11 +69,33 @@ impl crate::descriptor::Described for PresenceConfigAssignments {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &PRESENCE_CONFIG_ASSIGNMENTS_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct PresenceConfigProfileAssignments {
     #[serde(rename = "profile", default)]
     pub profile: Vec<String>,
+}
+impl<'de> serde::Deserialize<'de> for PresenceConfigProfileAssignments {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for PresenceConfigProfileAssignments {
+    const NAME: &'static str = "PresenceConfigProfileAssignments";
+    const FIELDS: &'static [&'static str] = &["profile"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, Keys};
+        let mut slot_profile = Default::default();
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => append(&mut slot_profile, &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            profile: slot_profile,
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl PresenceConfigProfileAssignments {
@@ -115,11 +137,31 @@ impl crate::descriptor::Described for PresenceConfigProfileAssignments {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &PRESENCE_CONFIG_PROFILE_ASSIGNMENTS_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct PresenceConfigUserAssignments {
     #[serde(rename = "user", default)]
     pub user: Vec<String>,
+}
+impl<'de> serde::Deserialize<'de> for PresenceConfigUserAssignments {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for PresenceConfigUserAssignments {
+    const NAME: &'static str = "PresenceConfigUserAssignments";
+    const FIELDS: &'static [&'static str] = &["user"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, Keys};
+        let mut slot_user = Default::default();
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => append(&mut slot_user, &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self { user: slot_user })
+    }
 }
 #[cfg(feature = "builders")]
 impl PresenceConfigUserAssignments {
@@ -247,7 +289,7 @@ impl crate::component::MetadataType for PresenceDeclineReason {
 /// The Metadata API type `PresenceUserConfig`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-presenceuserconfig.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct PresenceUserConfig {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -255,14 +297,12 @@ pub struct PresenceUserConfig {
     #[serde(
         rename = "acwExtensionDuration",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub acw_extension_duration: Option<i32>,
     #[serde(
         rename = "afterConvoWorkMaxTime",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub after_convo_work_max_time: Option<i32>,
@@ -279,56 +319,48 @@ pub struct PresenceUserConfig {
     #[serde(
         rename = "enableAutoAccept",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_auto_accept: Option<bool>,
     #[serde(
         rename = "enableDecline",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_decline: Option<bool>,
     #[serde(
         rename = "enableDeclineReason",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_decline_reason: Option<bool>,
     #[serde(
         rename = "enableDisconnectSound",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_disconnect_sound: Option<bool>,
     #[serde(
         rename = "enableRequestSound",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_request_sound: Option<bool>,
     #[serde(
         rename = "hasAcwExtensionEnabled",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub has_acw_extension_enabled: Option<bool>,
     #[serde(
         rename = "hasAfterConvoWorkTimer",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub has_after_convo_work_timer: Option<bool>,
     #[serde(
         rename = "interruptibleCapacity",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub interruptible_capacity: Option<i32>,
@@ -358,6 +390,151 @@ pub struct PresenceUserConfig {
         skip_serializing_if = "Option::is_none"
     )]
     pub user_display_name: Option<String>,
+}
+impl<'de> serde::Deserialize<'de> for PresenceUserConfig {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for PresenceUserConfig {
+    const NAME: &'static str = "PresenceUserConfig";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "acwExtensionDuration",
+        "afterConvoWorkMaxTime",
+        "assignments",
+        "capacity",
+        "declineReasons",
+        "enableAutoAccept",
+        "enableDecline",
+        "enableDeclineReason",
+        "enableDisconnectSound",
+        "enableRequestSound",
+        "hasAcwExtensionEnabled",
+        "hasAfterConvoWorkTimer",
+        "interruptibleCapacity",
+        "label",
+        "maxExtensions",
+        "presenceStatusOnDecline",
+        "presenceStatusOnPushTimeout",
+        "userDisplayName",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        let mut slot_full_name = None;
+        let mut slot_acw_extension_duration = None;
+        let mut slot_after_convo_work_max_time = None;
+        let mut slot_assignments = None;
+        let mut slot_capacity = None;
+        let mut slot_decline_reasons = Default::default();
+        let mut slot_enable_auto_accept = None;
+        let mut slot_enable_decline = None;
+        let mut slot_enable_decline_reason = None;
+        let mut slot_enable_disconnect_sound = None;
+        let mut slot_enable_request_sound = None;
+        let mut slot_has_acw_extension_enabled = None;
+        let mut slot_has_after_convo_work_timer = None;
+        let mut slot_interruptible_capacity = None;
+        let mut slot_label = None;
+        let mut slot_max_extensions = None;
+        let mut slot_presence_status_on_decline = None;
+        let mut slot_presence_status_on_push_timeout = None;
+        let mut slot_user_display_name = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_acw_extension_duration,
+                    "acwExtensionDuration",
+                    &mut map,
+                )?,
+                Some(2) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_after_convo_work_max_time,
+                    "afterConvoWorkMaxTime",
+                    &mut map,
+                )?,
+                Some(3) => read_single(&mut slot_assignments, "assignments", &mut map)?,
+                Some(4) => read_single(&mut slot_capacity, "capacity", &mut map)?,
+                Some(5) => append(&mut slot_decline_reasons, &mut map)?,
+                Some(6) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_enable_auto_accept,
+                    "enableAutoAccept",
+                    &mut map,
+                )?,
+                Some(7) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_enable_decline,
+                    "enableDecline",
+                    &mut map,
+                )?,
+                Some(8) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_enable_decline_reason,
+                    "enableDeclineReason",
+                    &mut map,
+                )?,
+                Some(9) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_enable_disconnect_sound,
+                    "enableDisconnectSound",
+                    &mut map,
+                )?,
+                Some(10) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_enable_request_sound,
+                    "enableRequestSound",
+                    &mut map,
+                )?,
+                Some(11) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_has_acw_extension_enabled,
+                    "hasAcwExtensionEnabled",
+                    &mut map,
+                )?,
+                Some(12) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_has_after_convo_work_timer,
+                    "hasAfterConvoWorkTimer",
+                    &mut map,
+                )?,
+                Some(13) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_interruptible_capacity,
+                    "interruptibleCapacity",
+                    &mut map,
+                )?,
+                Some(14) => read_single(&mut slot_label, "label", &mut map)?,
+                Some(15) => read_single(&mut slot_max_extensions, "maxExtensions", &mut map)?,
+                Some(16) => read_single(
+                    &mut slot_presence_status_on_decline,
+                    "presenceStatusOnDecline",
+                    &mut map,
+                )?,
+                Some(17) => read_single(
+                    &mut slot_presence_status_on_push_timeout,
+                    "presenceStatusOnPushTimeout",
+                    &mut map,
+                )?,
+                Some(18) => read_single(&mut slot_user_display_name, "userDisplayName", &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            acw_extension_duration: slot_acw_extension_duration.unwrap_or_default(),
+            after_convo_work_max_time: slot_after_convo_work_max_time.unwrap_or_default(),
+            assignments: slot_assignments.unwrap_or_default(),
+            capacity: slot_capacity.unwrap_or_default(),
+            decline_reasons: slot_decline_reasons,
+            enable_auto_accept: slot_enable_auto_accept.unwrap_or_default(),
+            enable_decline: slot_enable_decline.unwrap_or_default(),
+            enable_decline_reason: slot_enable_decline_reason.unwrap_or_default(),
+            enable_disconnect_sound: slot_enable_disconnect_sound.unwrap_or_default(),
+            enable_request_sound: slot_enable_request_sound.unwrap_or_default(),
+            has_acw_extension_enabled: slot_has_acw_extension_enabled.unwrap_or_default(),
+            has_after_convo_work_timer: slot_has_after_convo_work_timer.unwrap_or_default(),
+            interruptible_capacity: slot_interruptible_capacity.unwrap_or_default(),
+            label: slot_label.unwrap_or_default(),
+            max_extensions: slot_max_extensions.unwrap_or_default(),
+            presence_status_on_decline: slot_presence_status_on_decline.unwrap_or_default(),
+            presence_status_on_push_timeout: slot_presence_status_on_push_timeout
+                .unwrap_or_default(),
+            user_display_name: slot_user_display_name.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl PresenceUserConfig {
@@ -956,11 +1133,33 @@ pub(crate) static SKILL_ASSIGNMENTS_DESCRIPTOR: crate::descriptor::TypeDescripto
 impl crate::descriptor::Described for SkillAssignments {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &SKILL_ASSIGNMENTS_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct SkillProfileAssignments {
     #[serde(rename = "profile", default)]
     pub profile: Vec<String>,
+}
+impl<'de> serde::Deserialize<'de> for SkillProfileAssignments {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for SkillProfileAssignments {
+    const NAME: &'static str = "SkillProfileAssignments";
+    const FIELDS: &'static [&'static str] = &["profile"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, Keys};
+        let mut slot_profile = Default::default();
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => append(&mut slot_profile, &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            profile: slot_profile,
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl SkillProfileAssignments {
@@ -1081,11 +1280,31 @@ impl crate::component::MetadataType for SkillType {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct SkillUserAssignments {
     #[serde(rename = "user", default)]
     pub user: Vec<String>,
+}
+impl<'de> serde::Deserialize<'de> for SkillUserAssignments {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for SkillUserAssignments {
+    const NAME: &'static str = "SkillUserAssignments";
+    const FIELDS: &'static [&'static str] = &["user"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, Keys};
+        let mut slot_user = Default::default();
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => append(&mut slot_user, &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self { user: slot_user })
+    }
 }
 #[cfg(feature = "builders")]
 impl SkillUserAssignments {

@@ -11,7 +11,7 @@ pub struct FeatureParameterBoolean {
     #[serde(
         rename = "dataflowDirection",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub dataflow_direction: Option<FeatureParameterDataflowDirection>,
@@ -24,7 +24,7 @@ pub struct FeatureParameterBoolean {
     #[serde(
         rename = "value",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub value: Option<bool>,
@@ -209,7 +209,7 @@ pub struct FeatureParameterDate {
     #[serde(
         rename = "dataflowDirection",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub dataflow_direction: Option<FeatureParameterDataflowDirection>,
@@ -339,7 +339,7 @@ pub struct FeatureParameterInteger {
     #[serde(
         rename = "dataflowDirection",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub dataflow_direction: Option<FeatureParameterDataflowDirection>,
@@ -352,7 +352,7 @@ pub struct FeatureParameterInteger {
     #[serde(
         rename = "value",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub value: Option<i32>,

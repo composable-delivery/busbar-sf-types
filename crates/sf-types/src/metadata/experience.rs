@@ -3,7 +3,7 @@
 /// The Metadata API type `BrandingSet`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-brandingset.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct BrandingSet {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -20,6 +20,46 @@ pub struct BrandingSet {
     pub master_label: String,
     #[serde(rename = "type", default, skip_serializing_if = "Option::is_none")]
     pub r#type: Option<String>,
+}
+impl<'de> serde::Deserialize<'de> for BrandingSet {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for BrandingSet {
+    const NAME: &'static str = "BrandingSet";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "brandingSetProperty",
+        "description",
+        "masterLabel",
+        "type",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_full_name = None;
+        let mut slot_branding_set_property = Default::default();
+        let mut slot_description = None;
+        let mut slot_master_label = None;
+        let mut slot_type = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => append(&mut slot_branding_set_property, &mut map)?,
+                Some(2) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(3) => read_single(&mut slot_master_label, "masterLabel", &mut map)?,
+                Some(4) => read_single(&mut slot_type, "type", &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            branding_set_property: slot_branding_set_property,
+            description: slot_description.unwrap_or_default(),
+            master_label: slot_master_label.unwrap_or_default(),
+            r#type: slot_type.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl BrandingSet {
@@ -303,7 +343,7 @@ pub struct Community {
     #[serde(
         rename = "active",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub active: Option<bool>,
@@ -352,14 +392,14 @@ pub struct Community {
     #[serde(
         rename = "enableChatterAnswers",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_chatter_answers: Option<bool>,
     #[serde(
         rename = "enablePrivateQuestions",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_private_questions: Option<bool>,
@@ -380,7 +420,7 @@ pub struct Community {
     #[serde(
         rename = "showInPortal",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub show_in_portal: Option<bool>,
@@ -702,7 +742,7 @@ impl crate::component::MetadataType for Community {
 /// The Metadata API type `CustomSite`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-customsite.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct CustomSite {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -714,7 +754,6 @@ pub struct CustomSite {
     #[serde(
         rename = "allowStandardAnswersPages",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub allow_standard_answers_pages: Option<bool>,
@@ -749,7 +788,6 @@ pub struct CustomSite {
     #[serde(
         rename = "cachePublicVisualforcePagesInProxyServers",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub cache_public_visualforce_pages_in_proxy_servers: Option<bool>,
@@ -792,7 +830,6 @@ pub struct CustomSite {
     #[serde(
         rename = "clickjackProtectionLevel",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub clickjack_protection_level: Option<SiteClickjackProtectionLevel>,
@@ -809,7 +846,6 @@ pub struct CustomSite {
     #[serde(
         rename = "enableAuraRequests",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_aura_requests: Option<bool>,
@@ -870,7 +906,6 @@ pub struct CustomSite {
     #[serde(
         rename = "redirectToCustomDomain",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub redirect_to_custom_domain: Option<bool>,
@@ -925,10 +960,336 @@ pub struct CustomSite {
     #[serde(
         rename = "allowGuestPaymentsApi",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub allow_guest_payments_api: Option<bool>,
+}
+impl<'de> serde::Deserialize<'de> for CustomSite {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for CustomSite {
+    const NAME: &'static str = "CustomSite";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "active",
+        "allowHomePage",
+        "allowStandardAnswersPages",
+        "allowStandardIdeasPages",
+        "allowStandardLookups",
+        "allowStandardPortalPages",
+        "allowStandardSearch",
+        "analyticsTrackingCode",
+        "authorizationRequiredPage",
+        "bandwidthExceededPage",
+        "browserXssProtection",
+        "cachePublicVisualforcePagesInProxyServers",
+        "changePasswordPage",
+        "chatterAnswersForgotPasswordConfirmPage",
+        "chatterAnswersForgotPasswordPage",
+        "chatterAnswersHelpPage",
+        "chatterAnswersLoginPage",
+        "chatterAnswersRegistrationPage",
+        "clickjackProtectionLevel",
+        "contentSniffingProtection",
+        "customWebAddresses",
+        "description",
+        "enableAuraRequests",
+        "favoriteIcon",
+        "fileNotFoundPage",
+        "forgotPasswordPage",
+        "genericErrorPage",
+        "guestProfile",
+        "inMaintenancePage",
+        "inactiveIndexPage",
+        "indexPage",
+        "masterLabel",
+        "myProfilePage",
+        "portal",
+        "redirectToCustomDomain",
+        "referrerPolicyOriginWhenCrossOrigin",
+        "robotsTxtPage",
+        "selfRegPage",
+        "serverIsDown",
+        "siteAdmin",
+        "siteGuestRecordDefaultOwner",
+        "siteIframeWhiteListUrls",
+        "siteRedirectMappings",
+        "siteTemplate",
+        "siteType",
+        "subdomain",
+        "urlPathPrefix",
+        "allowGuestPaymentsApi",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, required, Keys};
+        let mut slot_full_name = None;
+        let mut slot_active = None;
+        let mut slot_allow_home_page = None;
+        let mut slot_allow_standard_answers_pages = None;
+        let mut slot_allow_standard_ideas_pages = None;
+        let mut slot_allow_standard_lookups = None;
+        let mut slot_allow_standard_portal_pages = None;
+        let mut slot_allow_standard_search = None;
+        let mut slot_analytics_tracking_code = None;
+        let mut slot_authorization_required_page = None;
+        let mut slot_bandwidth_exceeded_page = None;
+        let mut slot_browser_xss_protection = None;
+        let mut slot_cache_public_visualforce_pages_in_proxy_servers = None;
+        let mut slot_change_password_page = None;
+        let mut slot_chatter_answers_forgot_password_confirm_page = None;
+        let mut slot_chatter_answers_forgot_password_page = None;
+        let mut slot_chatter_answers_help_page = None;
+        let mut slot_chatter_answers_login_page = None;
+        let mut slot_chatter_answers_registration_page = None;
+        let mut slot_clickjack_protection_level = None;
+        let mut slot_content_sniffing_protection = None;
+        let mut slot_custom_web_addresses = Default::default();
+        let mut slot_description = None;
+        let mut slot_enable_aura_requests = None;
+        let mut slot_favorite_icon = None;
+        let mut slot_file_not_found_page = None;
+        let mut slot_forgot_password_page = None;
+        let mut slot_generic_error_page = None;
+        let mut slot_guest_profile = None;
+        let mut slot_in_maintenance_page = None;
+        let mut slot_inactive_index_page = None;
+        let mut slot_index_page = None;
+        let mut slot_master_label = None;
+        let mut slot_my_profile_page = None;
+        let mut slot_portal = None;
+        let mut slot_redirect_to_custom_domain = None;
+        let mut slot_referrer_policy_origin_when_cross_origin = None;
+        let mut slot_robots_txt_page = None;
+        let mut slot_self_reg_page = None;
+        let mut slot_server_is_down = None;
+        let mut slot_site_admin = None;
+        let mut slot_site_guest_record_default_owner = None;
+        let mut slot_site_iframe_white_list_urls = Default::default();
+        let mut slot_site_redirect_mappings = Default::default();
+        let mut slot_site_template = None;
+        let mut slot_site_type = None;
+        let mut slot_subdomain = None;
+        let mut slot_url_path_prefix = None;
+        let mut slot_allow_guest_payments_api = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(&mut slot_active, "active", &mut map)?,
+                Some(2) => read_single(&mut slot_allow_home_page, "allowHomePage", &mut map)?,
+                Some(3) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_allow_standard_answers_pages,
+                    "allowStandardAnswersPages",
+                    &mut map,
+                )?,
+                Some(4) => read_single(
+                    &mut slot_allow_standard_ideas_pages,
+                    "allowStandardIdeasPages",
+                    &mut map,
+                )?,
+                Some(5) => read_single(
+                    &mut slot_allow_standard_lookups,
+                    "allowStandardLookups",
+                    &mut map,
+                )?,
+                Some(6) => read_single(
+                    &mut slot_allow_standard_portal_pages,
+                    "allowStandardPortalPages",
+                    &mut map,
+                )?,
+                Some(7) => read_single(
+                    &mut slot_allow_standard_search,
+                    "allowStandardSearch",
+                    &mut map,
+                )?,
+                Some(8) => read_single(
+                    &mut slot_analytics_tracking_code,
+                    "analyticsTrackingCode",
+                    &mut map,
+                )?,
+                Some(9) => read_single(
+                    &mut slot_authorization_required_page,
+                    "authorizationRequiredPage",
+                    &mut map,
+                )?,
+                Some(10) => read_single(
+                    &mut slot_bandwidth_exceeded_page,
+                    "bandwidthExceededPage",
+                    &mut map,
+                )?,
+                Some(11) => read_single(
+                    &mut slot_browser_xss_protection,
+                    "browserXssProtection",
+                    &mut map,
+                )?,
+                Some(12) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_cache_public_visualforce_pages_in_proxy_servers,
+                    "cachePublicVisualforcePagesInProxyServers",
+                    &mut map,
+                )?,
+                Some(13) => read_single(
+                    &mut slot_change_password_page,
+                    "changePasswordPage",
+                    &mut map,
+                )?,
+                Some(14) => read_single(
+                    &mut slot_chatter_answers_forgot_password_confirm_page,
+                    "chatterAnswersForgotPasswordConfirmPage",
+                    &mut map,
+                )?,
+                Some(15) => read_single(
+                    &mut slot_chatter_answers_forgot_password_page,
+                    "chatterAnswersForgotPasswordPage",
+                    &mut map,
+                )?,
+                Some(16) => read_single(
+                    &mut slot_chatter_answers_help_page,
+                    "chatterAnswersHelpPage",
+                    &mut map,
+                )?,
+                Some(17) => read_single(
+                    &mut slot_chatter_answers_login_page,
+                    "chatterAnswersLoginPage",
+                    &mut map,
+                )?,
+                Some(18) => read_single(
+                    &mut slot_chatter_answers_registration_page,
+                    "chatterAnswersRegistrationPage",
+                    &mut map,
+                )?,
+                Some(19) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_clickjack_protection_level,
+                    "clickjackProtectionLevel",
+                    &mut map,
+                )?,
+                Some(20) => read_single(
+                    &mut slot_content_sniffing_protection,
+                    "contentSniffingProtection",
+                    &mut map,
+                )?,
+                Some(21) => append(&mut slot_custom_web_addresses, &mut map)?,
+                Some(22) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(23) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_enable_aura_requests,
+                    "enableAuraRequests",
+                    &mut map,
+                )?,
+                Some(24) => read_single(&mut slot_favorite_icon, "favoriteIcon", &mut map)?,
+                Some(25) => {
+                    read_single(&mut slot_file_not_found_page, "fileNotFoundPage", &mut map)?
+                }
+                Some(26) => read_single(
+                    &mut slot_forgot_password_page,
+                    "forgotPasswordPage",
+                    &mut map,
+                )?,
+                Some(27) => {
+                    read_single(&mut slot_generic_error_page, "genericErrorPage", &mut map)?
+                }
+                Some(28) => read_single(&mut slot_guest_profile, "guestProfile", &mut map)?,
+                Some(29) => {
+                    read_single(&mut slot_in_maintenance_page, "inMaintenancePage", &mut map)?
+                }
+                Some(30) => {
+                    read_single(&mut slot_inactive_index_page, "inactiveIndexPage", &mut map)?
+                }
+                Some(31) => read_single(&mut slot_index_page, "indexPage", &mut map)?,
+                Some(32) => read_single(&mut slot_master_label, "masterLabel", &mut map)?,
+                Some(33) => read_single(&mut slot_my_profile_page, "myProfilePage", &mut map)?,
+                Some(34) => read_single(&mut slot_portal, "portal", &mut map)?,
+                Some(35) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_redirect_to_custom_domain,
+                    "redirectToCustomDomain",
+                    &mut map,
+                )?,
+                Some(36) => read_single(
+                    &mut slot_referrer_policy_origin_when_cross_origin,
+                    "referrerPolicyOriginWhenCrossOrigin",
+                    &mut map,
+                )?,
+                Some(37) => read_single(&mut slot_robots_txt_page, "robotsTxtPage", &mut map)?,
+                Some(38) => read_single(&mut slot_self_reg_page, "selfRegPage", &mut map)?,
+                Some(39) => read_single(&mut slot_server_is_down, "serverIsDown", &mut map)?,
+                Some(40) => read_single(&mut slot_site_admin, "siteAdmin", &mut map)?,
+                Some(41) => read_single(
+                    &mut slot_site_guest_record_default_owner,
+                    "siteGuestRecordDefaultOwner",
+                    &mut map,
+                )?,
+                Some(42) => append(&mut slot_site_iframe_white_list_urls, &mut map)?,
+                Some(43) => append(&mut slot_site_redirect_mappings, &mut map)?,
+                Some(44) => read_single(&mut slot_site_template, "siteTemplate", &mut map)?,
+                Some(45) => read_single(&mut slot_site_type, "siteType", &mut map)?,
+                Some(46) => read_single(&mut slot_subdomain, "subdomain", &mut map)?,
+                Some(47) => read_single(&mut slot_url_path_prefix, "urlPathPrefix", &mut map)?,
+                Some(48) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_allow_guest_payments_api,
+                    "allowGuestPaymentsApi",
+                    &mut map,
+                )?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        let slot_site_type = required(slot_site_type, "siteType", &map)?;
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            active: slot_active.unwrap_or_default(),
+            allow_home_page: slot_allow_home_page.unwrap_or_default(),
+            allow_standard_answers_pages: slot_allow_standard_answers_pages.unwrap_or_default(),
+            allow_standard_ideas_pages: slot_allow_standard_ideas_pages.unwrap_or_default(),
+            allow_standard_lookups: slot_allow_standard_lookups.unwrap_or_default(),
+            allow_standard_portal_pages: slot_allow_standard_portal_pages.unwrap_or_default(),
+            allow_standard_search: slot_allow_standard_search.unwrap_or_default(),
+            analytics_tracking_code: slot_analytics_tracking_code.unwrap_or_default(),
+            authorization_required_page: slot_authorization_required_page.unwrap_or_default(),
+            bandwidth_exceeded_page: slot_bandwidth_exceeded_page.unwrap_or_default(),
+            browser_xss_protection: slot_browser_xss_protection.unwrap_or_default(),
+            cache_public_visualforce_pages_in_proxy_servers:
+                slot_cache_public_visualforce_pages_in_proxy_servers.unwrap_or_default(),
+            change_password_page: slot_change_password_page.unwrap_or_default(),
+            chatter_answers_forgot_password_confirm_page:
+                slot_chatter_answers_forgot_password_confirm_page.unwrap_or_default(),
+            chatter_answers_forgot_password_page: slot_chatter_answers_forgot_password_page
+                .unwrap_or_default(),
+            chatter_answers_help_page: slot_chatter_answers_help_page.unwrap_or_default(),
+            chatter_answers_login_page: slot_chatter_answers_login_page.unwrap_or_default(),
+            chatter_answers_registration_page: slot_chatter_answers_registration_page
+                .unwrap_or_default(),
+            clickjack_protection_level: slot_clickjack_protection_level.unwrap_or_default(),
+            content_sniffing_protection: slot_content_sniffing_protection.unwrap_or_default(),
+            custom_web_addresses: slot_custom_web_addresses,
+            description: slot_description.unwrap_or_default(),
+            enable_aura_requests: slot_enable_aura_requests.unwrap_or_default(),
+            favorite_icon: slot_favorite_icon.unwrap_or_default(),
+            file_not_found_page: slot_file_not_found_page.unwrap_or_default(),
+            forgot_password_page: slot_forgot_password_page.unwrap_or_default(),
+            generic_error_page: slot_generic_error_page.unwrap_or_default(),
+            guest_profile: slot_guest_profile.unwrap_or_default(),
+            in_maintenance_page: slot_in_maintenance_page.unwrap_or_default(),
+            inactive_index_page: slot_inactive_index_page.unwrap_or_default(),
+            index_page: slot_index_page.unwrap_or_default(),
+            master_label: slot_master_label.unwrap_or_default(),
+            my_profile_page: slot_my_profile_page.unwrap_or_default(),
+            portal: slot_portal.unwrap_or_default(),
+            redirect_to_custom_domain: slot_redirect_to_custom_domain.unwrap_or_default(),
+            referrer_policy_origin_when_cross_origin: slot_referrer_policy_origin_when_cross_origin
+                .unwrap_or_default(),
+            robots_txt_page: slot_robots_txt_page.unwrap_or_default(),
+            self_reg_page: slot_self_reg_page.unwrap_or_default(),
+            server_is_down: slot_server_is_down.unwrap_or_default(),
+            site_admin: slot_site_admin.unwrap_or_default(),
+            site_guest_record_default_owner: slot_site_guest_record_default_owner
+                .unwrap_or_default(),
+            site_iframe_white_list_urls: slot_site_iframe_white_list_urls,
+            site_redirect_mappings: slot_site_redirect_mappings,
+            site_template: slot_site_template.unwrap_or_default(),
+            site_type: slot_site_type,
+            subdomain: slot_subdomain.unwrap_or_default(),
+            url_path_prefix: slot_url_path_prefix.unwrap_or_default(),
+            allow_guest_payments_api: slot_allow_guest_payments_api.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl CustomSite {
@@ -2115,7 +2476,7 @@ impl crate::descriptor::Described for ExperienceContainerType {
 /// The Metadata API type `ExperiencePropertyTypeBundle`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-experiencepropertytypebundle.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ExperiencePropertyTypeBundle {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -2130,6 +2491,38 @@ pub struct ExperiencePropertyTypeBundle {
     pub master_label: String,
     #[serde(rename = "resources", default)]
     pub resources: Vec<ExperiencePropertyTypeBundleResource>,
+}
+impl<'de> serde::Deserialize<'de> for ExperiencePropertyTypeBundle {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for ExperiencePropertyTypeBundle {
+    const NAME: &'static str = "ExperiencePropertyTypeBundle";
+    const FIELDS: &'static [&'static str] =
+        &["fullName", "description", "masterLabel", "resources"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_full_name = None;
+        let mut slot_description = None;
+        let mut slot_master_label = None;
+        let mut slot_resources = Default::default();
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(2) => read_single(&mut slot_master_label, "masterLabel", &mut map)?,
+                Some(3) => append(&mut slot_resources, &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            description: slot_description.unwrap_or_default(),
+            master_label: slot_master_label.unwrap_or_default(),
+            resources: slot_resources,
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl ExperiencePropertyTypeBundle {
@@ -2915,13 +3308,39 @@ impl crate::component::WithContent for NetworkBranding {
         self.content.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ReputationLevels {
     #[serde(rename = "chatterAnswersReputationLevels", default)]
     pub chatter_answers_reputation_levels: Vec<ChatterAnswersReputationLevel>,
     #[serde(rename = "ideaReputationLevels", default)]
     pub idea_reputation_levels: Vec<IdeaReputationLevel>,
+}
+impl<'de> serde::Deserialize<'de> for ReputationLevels {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for ReputationLevels {
+    const NAME: &'static str = "ReputationLevels";
+    const FIELDS: &'static [&'static str] =
+        &["chatterAnswersReputationLevels", "ideaReputationLevels"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, Keys};
+        let mut slot_chatter_answers_reputation_levels = Default::default();
+        let mut slot_idea_reputation_levels = Default::default();
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => append(&mut slot_chatter_answers_reputation_levels, &mut map)?,
+                Some(1) => append(&mut slot_idea_reputation_levels, &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            chatter_answers_reputation_levels: slot_chatter_answers_reputation_levels,
+            idea_reputation_levels: slot_idea_reputation_levels,
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl ReputationLevels {
@@ -3302,14 +3721,14 @@ pub struct SiteRedirectMapping {
     #[serde(
         rename = "isActive",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_active: Option<bool>,
     #[serde(
         rename = "isDynamic",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_dynamic: Option<bool>,

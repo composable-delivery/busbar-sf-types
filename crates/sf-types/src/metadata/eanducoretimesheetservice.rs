@@ -8,7 +8,7 @@ pub struct LaborCostOptimCrewMgmtSettings {
     #[serde(
         rename = "enableCrewManagement",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_crew_management: Option<bool>,
@@ -94,56 +94,56 @@ pub struct LaborCostOptimizationSettings {
     #[serde(
         rename = "autoCreateIdleTimeEntry",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub auto_create_idle_time_entry: Option<bool>,
     #[serde(
         rename = "canShowBasedOnPageLayout",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub can_show_based_on_page_layout: Option<bool>,
     #[serde(
         rename = "canShowVehicle",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub can_show_vehicle: Option<bool>,
     #[serde(
         rename = "canShowVehicleDefinition",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub can_show_vehicle_definition: Option<bool>,
     #[serde(
         rename = "enableTimeSheetsAndLaborCostOptimization",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_time_sheets_and_labor_cost_optimization: Option<bool>,
     #[serde(
         rename = "endTimeOffset",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub end_time_offset: Option<i32>,
     #[serde(
         rename = "startTimeOffset",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub start_time_offset: Option<i32>,
     #[serde(
         rename = "timeGapOffset",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub time_gap_offset: Option<i32>,

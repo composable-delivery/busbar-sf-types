@@ -18,6 +18,7 @@ mod constructors;
 mod declared;
 mod declared_records;
 mod descriptor;
+mod deserialize;
 mod documents;
 mod emit;
 mod features;

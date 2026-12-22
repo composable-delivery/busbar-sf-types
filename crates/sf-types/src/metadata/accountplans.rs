@@ -99,7 +99,7 @@ impl crate::descriptor::Described for AccountPlanObjMeasCalcCond {
 /// The Metadata API type `AccountPlanObjMeasCalcDef`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-accountplanobjmeascalcdef.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct AccountPlanObjMeasCalcDef {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -128,6 +128,62 @@ pub struct AccountPlanObjMeasCalcDef {
     pub target_field: Option<String>,
     #[serde(rename = "targetObject", default)]
     pub target_object: String,
+}
+impl<'de> serde::Deserialize<'de> for AccountPlanObjMeasCalcDef {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for AccountPlanObjMeasCalcDef {
+    const NAME: &'static str = "AccountPlanObjMeasCalcDef";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "conditions",
+        "description",
+        "developerName",
+        "masterLabel",
+        "rollupType",
+        "status",
+        "targetField",
+        "targetObject",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_full_name = None;
+        let mut slot_conditions = Default::default();
+        let mut slot_description = None;
+        let mut slot_developer_name = None;
+        let mut slot_master_label = None;
+        let mut slot_rollup_type = None;
+        let mut slot_status = None;
+        let mut slot_target_field = None;
+        let mut slot_target_object = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => append(&mut slot_conditions, &mut map)?,
+                Some(2) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(3) => read_single(&mut slot_developer_name, "developerName", &mut map)?,
+                Some(4) => read_single(&mut slot_master_label, "masterLabel", &mut map)?,
+                Some(5) => read_single(&mut slot_rollup_type, "rollupType", &mut map)?,
+                Some(6) => read_single(&mut slot_status, "status", &mut map)?,
+                Some(7) => read_single(&mut slot_target_field, "targetField", &mut map)?,
+                Some(8) => read_single(&mut slot_target_object, "targetObject", &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            conditions: slot_conditions,
+            description: slot_description.unwrap_or_default(),
+            developer_name: slot_developer_name.unwrap_or_default(),
+            master_label: slot_master_label.unwrap_or_default(),
+            rollup_type: slot_rollup_type.unwrap_or_default(),
+            status: slot_status.unwrap_or_default(),
+            target_field: slot_target_field.unwrap_or_default(),
+            target_object: slot_target_object.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl AccountPlanObjMeasCalcDef {
@@ -347,7 +403,7 @@ pub struct AccountPlanSettings {
     #[serde(
         rename = "enableAccountPlan",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_account_plan: Option<bool>,

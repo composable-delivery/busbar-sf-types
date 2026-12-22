@@ -561,7 +561,7 @@ pub(crate) static INPUT_VALUE_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor
 impl crate::descriptor::Described for InputValueType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &INPUT_VALUE_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct PriceRule {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -598,6 +598,72 @@ pub struct PriceRule {
     pub sequence: i32,
     #[serde(rename = "status")]
     pub status: RuleStatus,
+}
+impl<'de> serde::Deserialize<'de> for PriceRule {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for PriceRule {
+    const NAME: &'static str = "PriceRule";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "conditionLogic",
+        "description",
+        "effectiveDate",
+        "expirationDate",
+        "masterLabel",
+        "priceRuleActions",
+        "priceRuleConditions",
+        "priceRuleExecutionStages",
+        "sequence",
+        "status",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, required, Keys};
+        let mut slot_full_name = None;
+        let mut slot_condition_logic = None;
+        let mut slot_description = None;
+        let mut slot_effective_date = None;
+        let mut slot_expiration_date = None;
+        let mut slot_master_label = None;
+        let mut slot_price_rule_actions = Default::default();
+        let mut slot_price_rule_conditions = Default::default();
+        let mut slot_price_rule_execution_stages = Default::default();
+        let mut slot_sequence = None;
+        let mut slot_status = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(&mut slot_condition_logic, "conditionLogic", &mut map)?,
+                Some(2) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(3) => read_single(&mut slot_effective_date, "effectiveDate", &mut map)?,
+                Some(4) => read_single(&mut slot_expiration_date, "expirationDate", &mut map)?,
+                Some(5) => read_single(&mut slot_master_label, "masterLabel", &mut map)?,
+                Some(6) => append(&mut slot_price_rule_actions, &mut map)?,
+                Some(7) => append(&mut slot_price_rule_conditions, &mut map)?,
+                Some(8) => append(&mut slot_price_rule_execution_stages, &mut map)?,
+                Some(9) => read_single(&mut slot_sequence, "sequence", &mut map)?,
+                Some(10) => read_single(&mut slot_status, "status", &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        let slot_condition_logic = required(slot_condition_logic, "conditionLogic", &map)?;
+        let slot_status = required(slot_status, "status", &map)?;
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            condition_logic: slot_condition_logic,
+            description: slot_description.unwrap_or_default(),
+            effective_date: slot_effective_date.unwrap_or_default(),
+            expiration_date: slot_expiration_date.unwrap_or_default(),
+            master_label: slot_master_label.unwrap_or_default(),
+            price_rule_actions: slot_price_rule_actions,
+            price_rule_conditions: slot_price_rule_conditions,
+            price_rule_execution_stages: slot_price_rule_execution_stages,
+            sequence: slot_sequence.unwrap_or_default(),
+            status: slot_status,
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl PriceRule {
@@ -851,7 +917,7 @@ impl crate::component::MetadataType for PriceRule {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct PriceRuleAction {
     #[serde(
@@ -872,6 +938,49 @@ pub struct PriceRuleAction {
     pub target_object: Option<String>,
     #[serde(rename = "type")]
     pub r#type: TypeOfAction,
+}
+impl<'de> serde::Deserialize<'de> for PriceRuleAction {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for PriceRuleAction {
+    const NAME: &'static str = "PriceRuleAction";
+    const FIELDS: &'static [&'static str] = &[
+        "conditionVariable",
+        "priceRuleActionItems",
+        "sequence",
+        "targetObject",
+        "type",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, required, Keys};
+        let mut slot_condition_variable = None;
+        let mut slot_price_rule_action_items = Default::default();
+        let mut slot_sequence = None;
+        let mut slot_target_object = None;
+        let mut slot_type = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => {
+                    read_single(&mut slot_condition_variable, "conditionVariable", &mut map)?
+                }
+                Some(1) => append(&mut slot_price_rule_action_items, &mut map)?,
+                Some(2) => read_single(&mut slot_sequence, "sequence", &mut map)?,
+                Some(3) => read_single(&mut slot_target_object, "targetObject", &mut map)?,
+                Some(4) => read_single(&mut slot_type, "type", &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        let slot_type = required(slot_type, "type", &map)?;
+        Ok(Self {
+            condition_variable: slot_condition_variable.unwrap_or_default(),
+            price_rule_action_items: slot_price_rule_action_items,
+            sequence: slot_sequence.unwrap_or_default(),
+            target_object: slot_target_object.unwrap_or_default(),
+            r#type: slot_type,
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl PriceRuleAction {
@@ -1106,7 +1215,7 @@ impl crate::descriptor::Described for PriceRuleActionItem {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &PRICE_RULE_ACTION_ITEM_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct PriceRuleCondition {
     #[serde(
@@ -1118,14 +1227,12 @@ pub struct PriceRuleCondition {
     #[serde(
         rename = "accumulateResultCondInputType",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub accumulate_result_cond_input_type: Option<AccumulateResultCondInputType>,
     #[serde(
         rename = "accumulateResultOperator",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub accumulate_result_operator: Option<AccumulateResultOperator>,
@@ -1138,7 +1245,6 @@ pub struct PriceRuleCondition {
     #[serde(
         rename = "aggregationType",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub aggregation_type: Option<ConditionAggregationFunction>,
@@ -1158,6 +1264,95 @@ pub struct PriceRuleCondition {
     pub sequence: i32,
     #[serde(rename = "targetObject", default)]
     pub target_object: String,
+}
+impl<'de> serde::Deserialize<'de> for PriceRuleCondition {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for PriceRuleCondition {
+    const NAME: &'static str = "PriceRuleCondition";
+    const FIELDS: &'static [&'static str] = &[
+        "accumulateResultCondInput",
+        "accumulateResultCondInputType",
+        "accumulateResultOperator",
+        "aggregatedConditionVariable",
+        "aggregationType",
+        "conditionVariable",
+        "matchType",
+        "priceRuleConditionFilters",
+        "scope",
+        "sequence",
+        "targetObject",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, required, Keys};
+        let mut slot_accumulate_result_cond_input = None;
+        let mut slot_accumulate_result_cond_input_type = None;
+        let mut slot_accumulate_result_operator = None;
+        let mut slot_aggregated_condition_variable = None;
+        let mut slot_aggregation_type = None;
+        let mut slot_condition_variable = None;
+        let mut slot_match_type = None;
+        let mut slot_price_rule_condition_filters = Default::default();
+        let mut slot_scope = None;
+        let mut slot_sequence = None;
+        let mut slot_target_object = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(
+                    &mut slot_accumulate_result_cond_input,
+                    "accumulateResultCondInput",
+                    &mut map,
+                )?,
+                Some(1) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_accumulate_result_cond_input_type,
+                    "accumulateResultCondInputType",
+                    &mut map,
+                )?,
+                Some(2) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_accumulate_result_operator,
+                    "accumulateResultOperator",
+                    &mut map,
+                )?,
+                Some(3) => read_single(
+                    &mut slot_aggregated_condition_variable,
+                    "aggregatedConditionVariable",
+                    &mut map,
+                )?,
+                Some(4) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_aggregation_type,
+                    "aggregationType",
+                    &mut map,
+                )?,
+                Some(5) => {
+                    read_single(&mut slot_condition_variable, "conditionVariable", &mut map)?
+                }
+                Some(6) => read_single(&mut slot_match_type, "matchType", &mut map)?,
+                Some(7) => append(&mut slot_price_rule_condition_filters, &mut map)?,
+                Some(8) => read_single(&mut slot_scope, "scope", &mut map)?,
+                Some(9) => read_single(&mut slot_sequence, "sequence", &mut map)?,
+                Some(10) => read_single(&mut slot_target_object, "targetObject", &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        let slot_match_type = required(slot_match_type, "matchType", &map)?;
+        let slot_scope = required(slot_scope, "scope", &map)?;
+        Ok(Self {
+            accumulate_result_cond_input: slot_accumulate_result_cond_input.unwrap_or_default(),
+            accumulate_result_cond_input_type: slot_accumulate_result_cond_input_type
+                .unwrap_or_default(),
+            accumulate_result_operator: slot_accumulate_result_operator.unwrap_or_default(),
+            aggregated_condition_variable: slot_aggregated_condition_variable.unwrap_or_default(),
+            aggregation_type: slot_aggregation_type.unwrap_or_default(),
+            condition_variable: slot_condition_variable.unwrap_or_default(),
+            match_type: slot_match_type,
+            price_rule_condition_filters: slot_price_rule_condition_filters,
+            scope: slot_scope,
+            sequence: slot_sequence.unwrap_or_default(),
+            target_object: slot_target_object.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl PriceRuleCondition {
@@ -1417,7 +1612,7 @@ pub struct PriceRuleConditionFilter {
     #[serde(
         rename = "fieldValueType",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub field_value_type: Option<ConditionFilterInputValueType>,

@@ -36,14 +36,14 @@ pub struct EmpSvcInvocableActionDef {
     #[serde(
         rename = "requestMethod",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub request_method: Option<EmployeeUseCaseMethod>,
     #[serde(
         rename = "status",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub status: Option<EmployeeUseCaseStatus>,
@@ -535,13 +535,38 @@ impl crate::descriptor::Described for InvocableActionExtTargetType {
 /// The Metadata API type `InvocableActionExtension`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-invocableactionextension.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct InvocableActionExtension {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
     #[serde(rename = "targets", default)]
     pub targets: Vec<InvocableActionExtensionTarget>,
+}
+impl<'de> serde::Deserialize<'de> for InvocableActionExtension {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for InvocableActionExtension {
+    const NAME: &'static str = "InvocableActionExtension";
+    const FIELDS: &'static [&'static str] = &["fullName", "targets"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_full_name = None;
+        let mut slot_targets = Default::default();
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => append(&mut slot_targets, &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            targets: slot_targets,
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl InvocableActionExtension {
@@ -615,7 +640,7 @@ impl crate::component::MetadataType for InvocableActionExtension {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct InvocableActionExtensionTarget {
     #[serde(rename = "attributes", default)]
@@ -624,6 +649,35 @@ pub struct InvocableActionExtensionTarget {
     pub target_name: String,
     #[serde(rename = "targetType")]
     pub target_type: InvocableActionExtTargetType,
+}
+impl<'de> serde::Deserialize<'de> for InvocableActionExtensionTarget {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for InvocableActionExtensionTarget {
+    const NAME: &'static str = "InvocableActionExtensionTarget";
+    const FIELDS: &'static [&'static str] = &["attributes", "targetName", "targetType"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, required, Keys};
+        let mut slot_attributes = Default::default();
+        let mut slot_target_name = None;
+        let mut slot_target_type = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => append(&mut slot_attributes, &mut map)?,
+                Some(1) => read_single(&mut slot_target_name, "targetName", &mut map)?,
+                Some(2) => read_single(&mut slot_target_type, "targetType", &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        let slot_target_type = required(slot_target_type, "targetType", &map)?;
+        Ok(Self {
+            attributes: slot_attributes,
+            target_name: slot_target_name.unwrap_or_default(),
+            target_type: slot_target_type,
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl InvocableActionExtensionTarget {

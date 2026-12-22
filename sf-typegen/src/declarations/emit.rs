@@ -2,6 +2,7 @@
 //! with `prettyplease`.
 
 use super::constructors;
+use super::deserialize::{self, FieldRead, Occurrence};
 use super::documents::{string_field, Document};
 use super::features::Features;
 use super::features::{API_VERSIONS, COMMON, SCRATCH_ORG_REQUIREMENTS};
@@ -72,6 +73,7 @@ pub const HAND_WRITTEN_MODULES: &[&str] = &[
     "record_id",
     "registry",
     "sobjects",
+    "struct_reader",
     "text",
     "traits",
     "values",
@@ -93,6 +95,13 @@ const GATED_HAND_WRITTEN_MODULES: &[(&str, &str)] = &[
 /// module is unused in a build that has none.
 pub const CRATE_PRIVATE_HAND_WRITTEN_MODULES: &[&str] =
     &["empty_element", "enum_list", "xsi_value_reader"];
+
+/// The hand-written module the generated `Deserialize` implementations read through. The
+/// generated `lib.rs` declares it `pub` and hidden from the documentation: it is public because
+/// each generated struct names it, and it is no part of the API of the crate. It is not private
+/// because a private module's items that a build leaves unused, for lack of a type that reads
+/// that way, would be reported as dead code in that build.
+const HIDDEN_HAND_WRITTEN_MODULE: &str = "struct_reader";
 
 /// The hand-written module that holds `XsiValue`, which the generated `lib.rs` gates on the
 /// Cargo features of the types that hold an `XsiValue` field.
@@ -221,6 +230,19 @@ fn decimal_schema(field: &Field) -> Option<TokenStream> {
     let pattern = (field.multiplicity == Multiplicity::One)
         .then(|| quote! { , regex(pattern = #DECIMAL_PATTERN) });
     Some(quote! { #[cfg_attr(feature = "schemars", schemars(with = #text #pattern))] })
+}
+
+/// The function a derived struct names in `#[serde(deserialize_with = "...")]` to read a field
+/// through `reader`, the path of an implementation of `struct_reader::ReadAs`.
+fn deserialize_with(reader: &str) -> String {
+    format!("crate::struct_reader::deserialize_as::<{reader}, _, _>")
+}
+
+/// Whether any field in `fields` is a list or map, requiring a custom `FromMap` implementation.
+fn has_appended_field(fields: &[Field]) -> bool {
+    fields
+        .iter()
+        .any(|f| matches!(f.multiplicity, Multiplicity::List | Multiplicity::Map))
 }
 
 /// Whether `field` is one `XsiValue`, which the XML reader would read as `None` for an element
@@ -724,10 +746,13 @@ impl<'m> Emitter<'m> {
         {
             return None;
         }
-        Some("crate::enum_list::from_text")
+        Some("crate::enum_list::EnumText")
     }
 
-    /// The path of the function `field` is read through with `deserialize_with`, if any.
+    /// The path of the type that reads `field` in place of the field's own `Deserialize`, if
+    /// any: an implementation of `struct_reader::ReadAs` for the field's type. A generated
+    /// `FromMap` implementation names it, and a derived struct reads through it with
+    /// [`deserialize_with`].
     fn field_reader(&self, field: &Field) -> Option<&'static str> {
         if let Some(reader) = self.enum_list_reader(field) {
             return Some(reader);
@@ -736,12 +761,21 @@ impl<'m> Emitter<'m> {
             return None;
         }
         if holds_one_xsi_value(field) {
-            Some("crate::xsi_value_reader::some")
+            Some("crate::xsi_value_reader::SomeXsiValue")
         } else if self.empty_is_absent(field) {
-            Some("crate::empty_element::none_if_empty")
+            Some("crate::empty_element::NoneIfEmpty")
         } else {
             None
         }
+    }
+
+    /// Whether a document without the element of `field` reads as the `Default` of the field's
+    /// type: an optional field, a field read through a reader, or a required field that
+    /// [`Emitter::absent_reads_as_default`] says does.
+    fn has_default(&self, field: &Field) -> bool {
+        field.presence == Presence::Optional
+            || self.field_reader(field).is_some()
+            || self.absent_reads_as_default(field)
     }
 
     /// Whether a document without the element of a required `field` reads as the `Default` of
@@ -796,23 +830,42 @@ impl<'m> Emitter<'m> {
                 declared_enum(&name, &t.rust_name, variants, doc.as_ref(), description)
             }
             Body::Struct(fields) => {
+                let custom_deserialize = has_appended_field(fields);
                 let fields = fields.iter().map(|f| {
                     let field = ident(&f.rust_name);
                     let ty = self.field_type(f, &t.module);
                     let overlay_name = &f.wire_name;
                     let wire = &f.serde_name();
-                    let serde = match (f.presence, self.field_reader(f)) {
-                        (Presence::Optional, Some(reader)) => {
-                            quote! { #[serde(rename = #wire, default, deserialize_with = #reader, skip_serializing_if = "Option::is_none")] }
+                    let serde = if custom_deserialize {
+                        // `Deserialize` is written by `deserialize::impls`; `default` stays for
+                        // `schemars`, which leaves a field that has one out of `required`.
+                        match (f.presence, self.has_default(f)) {
+                            (Presence::Optional, _) => {
+                                quote! { #[serde(rename = #wire, default, skip_serializing_if = "Option::is_none")] }
+                            }
+                            (Presence::Required, true) => {
+                                quote! { #[serde(rename = #wire, default)] }
+                            }
+                            (Presence::Required, false) => quote! { #[serde(rename = #wire)] },
                         }
-                        (Presence::Required, Some(reader)) => {
-                            quote! { #[serde(rename = #wire, default, deserialize_with = #reader)] }
+                    } else {
+                        match (f.presence, self.field_reader(f)) {
+                            (Presence::Optional, Some(reader)) => {
+                                let function = deserialize_with(reader);
+                                quote! { #[serde(rename = #wire, default, deserialize_with = #function, skip_serializing_if = "Option::is_none")] }
+                            }
+                            (Presence::Required, Some(reader)) => {
+                                let function = deserialize_with(reader);
+                                quote! { #[serde(rename = #wire, default, deserialize_with = #function)] }
+                            }
+                            (Presence::Optional, None) => {
+                                quote! { #[serde(rename = #wire, default, skip_serializing_if = "Option::is_none")] }
+                            }
+                            (Presence::Required, None) if self.absent_reads_as_default(f) => {
+                                quote! { #[serde(rename = #wire, default)] }
+                            }
+                            (Presence::Required, None) => quote! { #[serde(rename = #wire)] },
                         }
-                        (Presence::Optional, None) => {
-                            quote! { #[serde(rename = #wire, default, skip_serializing_if = "Option::is_none")] }
-                        }
-                        (Presence::Required, None) if self.absent_reads_as_default(f) => quote! { #[serde(rename = #wire, default)] },
-                        (Presence::Required, None) => quote! { #[serde(rename = #wire)] },
                     };
                     let field_doc = overlay.and_then(|o| o.fields.get(overlay_name)).map(|text| {
                         let text = format!(" {text}");
@@ -822,6 +875,8 @@ impl<'m> Emitter<'m> {
                     quote! { #field_doc #serde #schema pub #field: #ty }
                 });
                 let default = t.default.then(|| quote! { , Default });
+                let deserialize_derive =
+                    (!custom_deserialize).then(|| quote! { , serde::Deserialize });
                 let attributes: Vec<&str> = self
                     .model
                     .fields(id)
@@ -843,7 +898,7 @@ impl<'m> Emitter<'m> {
                 quote! {
                     #doc
                     #attribute_doc
-                    #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize #default)]
+                    #[derive(Debug, Clone, PartialEq, serde::Serialize #deserialize_derive #default)]
                     #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
                     pub struct #name { #(#fields,)* }
                 }
@@ -860,9 +915,37 @@ impl<'m> Emitter<'m> {
             }
             _ => TokenStream::new(),
         };
+        let deserialize = match &t.body {
+            Body::Struct(fields)
+                if !self.declared.contains_key(&id) && has_appended_field(fields) =>
+            {
+                deserialize::impls(&name, &self.field_reads(fields))
+            }
+            _ => TokenStream::new(),
+        };
         let descriptor = self.descriptor(id);
         let impls = self.impls(id);
-        quote! { #definition #constructors #descriptor #impls }
+        quote! { #definition #deserialize #constructors #descriptor #impls }
+    }
+
+    /// What [`deserialize::impls`] needs to know of each of `fields`.
+    fn field_reads(&self, fields: &[Field]) -> Vec<FieldRead> {
+        fields
+            .iter()
+            .map(|f| FieldRead {
+                field: ident(&f.rust_name),
+                key: f.serde_name(),
+                occurrence: match f.multiplicity {
+                    Multiplicity::One => Occurrence::Once {
+                        default: self.has_default(f),
+                    },
+                    Multiplicity::List | Multiplicity::Map => Occurrence::Appended,
+                },
+                reader: self
+                    .field_reader(f)
+                    .map(|path| path.parse().expect("a reader path is Rust tokens")),
+            })
+            .collect()
     }
 
     fn descriptor(&self, id: TypeId) -> TokenStream {
@@ -1266,6 +1349,9 @@ fn lib_rs(
                 }
                 None => quote! { pub(crate) mod #module; },
             };
+        }
+        if *name == HIDDEN_HAND_WRITTEN_MODULE {
+            return quote! { #[doc(hidden)] pub mod #module; };
         }
         match GATED_HAND_WRITTEN_MODULES
             .iter()

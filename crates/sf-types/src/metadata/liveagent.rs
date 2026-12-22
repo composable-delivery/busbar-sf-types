@@ -69,11 +69,33 @@ impl crate::descriptor::Described for AgentConfigAssignments {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &AGENT_CONFIG_ASSIGNMENTS_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct AgentConfigButtons {
     #[serde(rename = "button", default)]
     pub button: Vec<String>,
+}
+impl<'de> serde::Deserialize<'de> for AgentConfigButtons {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for AgentConfigButtons {
+    const NAME: &'static str = "AgentConfigButtons";
+    const FIELDS: &'static [&'static str] = &["button"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, Keys};
+        let mut slot_button = Default::default();
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => append(&mut slot_button, &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            button: slot_button,
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl AgentConfigButtons {
@@ -114,11 +136,33 @@ pub(crate) static AGENT_CONFIG_BUTTONS_DESCRIPTOR: crate::descriptor::TypeDescri
 impl crate::descriptor::Described for AgentConfigButtons {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &AGENT_CONFIG_BUTTONS_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct AgentConfigProfileAssignments {
     #[serde(rename = "profile", default)]
     pub profile: Vec<String>,
+}
+impl<'de> serde::Deserialize<'de> for AgentConfigProfileAssignments {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for AgentConfigProfileAssignments {
+    const NAME: &'static str = "AgentConfigProfileAssignments";
+    const FIELDS: &'static [&'static str] = &["profile"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, Keys};
+        let mut slot_profile = Default::default();
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => append(&mut slot_profile, &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            profile: slot_profile,
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl AgentConfigProfileAssignments {
@@ -160,11 +204,31 @@ impl crate::descriptor::Described for AgentConfigProfileAssignments {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &AGENT_CONFIG_PROFILE_ASSIGNMENTS_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct AgentConfigSkills {
     #[serde(rename = "skill", default)]
     pub skill: Vec<String>,
+}
+impl<'de> serde::Deserialize<'de> for AgentConfigSkills {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for AgentConfigSkills {
+    const NAME: &'static str = "AgentConfigSkills";
+    const FIELDS: &'static [&'static str] = &["skill"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, Keys};
+        let mut slot_skill = Default::default();
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => append(&mut slot_skill, &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self { skill: slot_skill })
+    }
 }
 #[cfg(feature = "builders")]
 impl AgentConfigSkills {
@@ -205,11 +269,31 @@ pub(crate) static AGENT_CONFIG_SKILLS_DESCRIPTOR: crate::descriptor::TypeDescrip
 impl crate::descriptor::Described for AgentConfigSkills {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &AGENT_CONFIG_SKILLS_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct AgentConfigUserAssignments {
     #[serde(rename = "user", default)]
     pub user: Vec<String>,
+}
+impl<'de> serde::Deserialize<'de> for AgentConfigUserAssignments {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for AgentConfigUserAssignments {
+    const NAME: &'static str = "AgentConfigUserAssignments";
+    const FIELDS: &'static [&'static str] = &["user"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, Keys};
+        let mut slot_user = Default::default();
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => append(&mut slot_user, &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self { user: slot_user })
+    }
 }
 #[cfg(feature = "builders")]
 impl AgentConfigUserAssignments {
@@ -319,7 +403,7 @@ impl crate::descriptor::Described for EmbeddedServiceFontSize {
 /// The Metadata API type `EmbeddedServiceLiveAgent`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-embeddedserviceliveagent.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct EmbeddedServiceLiveAgent {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -337,14 +421,12 @@ pub struct EmbeddedServiceLiveAgent {
     #[serde(
         rename = "isOfflineCaseEnabled",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_offline_case_enabled: Option<bool>,
     #[serde(
         rename = "isQueuePositionEnabled",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_queue_position_enabled: Option<bool>,
@@ -400,6 +482,146 @@ pub struct EmbeddedServiceLiveAgent {
         skip_serializing_if = "Option::is_none"
     )]
     pub waiting_state_background_img: Option<String>,
+}
+impl<'de> serde::Deserialize<'de> for EmbeddedServiceLiveAgent {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for EmbeddedServiceLiveAgent {
+    const NAME: &'static str = "EmbeddedServiceLiveAgent";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "avatarImg",
+        "embeddedServiceConfig",
+        "embeddedServiceQuickActions",
+        "enabled",
+        "fontSize",
+        "isOfflineCaseEnabled",
+        "isQueuePositionEnabled",
+        "liveAgentChatUrl",
+        "liveAgentContentUrl",
+        "liveChatButton",
+        "liveChatDeployment",
+        "masterLabel",
+        "offlineCaseBackgroundImg",
+        "prechatBackgroundImg",
+        "prechatEnabled",
+        "prechatJson",
+        "scenario",
+        "smallCompanyLogoImg",
+        "waitingStateBackgroundImg",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, required, Keys};
+        let mut slot_full_name = None;
+        let mut slot_avatar_img = None;
+        let mut slot_embedded_service_config = None;
+        let mut slot_embedded_service_quick_actions = Default::default();
+        let mut slot_enabled = None;
+        let mut slot_font_size = None;
+        let mut slot_is_offline_case_enabled = None;
+        let mut slot_is_queue_position_enabled = None;
+        let mut slot_live_agent_chat_url = None;
+        let mut slot_live_agent_content_url = None;
+        let mut slot_live_chat_button = None;
+        let mut slot_live_chat_deployment = None;
+        let mut slot_master_label = None;
+        let mut slot_offline_case_background_img = None;
+        let mut slot_prechat_background_img = None;
+        let mut slot_prechat_enabled = None;
+        let mut slot_prechat_json = None;
+        let mut slot_scenario = None;
+        let mut slot_small_company_logo_img = None;
+        let mut slot_waiting_state_background_img = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(&mut slot_avatar_img, "avatarImg", &mut map)?,
+                Some(2) => read_single(
+                    &mut slot_embedded_service_config,
+                    "embeddedServiceConfig",
+                    &mut map,
+                )?,
+                Some(3) => append(&mut slot_embedded_service_quick_actions, &mut map)?,
+                Some(4) => read_single(&mut slot_enabled, "enabled", &mut map)?,
+                Some(5) => read_single(&mut slot_font_size, "fontSize", &mut map)?,
+                Some(6) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_offline_case_enabled,
+                    "isOfflineCaseEnabled",
+                    &mut map,
+                )?,
+                Some(7) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_queue_position_enabled,
+                    "isQueuePositionEnabled",
+                    &mut map,
+                )?,
+                Some(8) => {
+                    read_single(&mut slot_live_agent_chat_url, "liveAgentChatUrl", &mut map)?
+                }
+                Some(9) => read_single(
+                    &mut slot_live_agent_content_url,
+                    "liveAgentContentUrl",
+                    &mut map,
+                )?,
+                Some(10) => read_single(&mut slot_live_chat_button, "liveChatButton", &mut map)?,
+                Some(11) => read_single(
+                    &mut slot_live_chat_deployment,
+                    "liveChatDeployment",
+                    &mut map,
+                )?,
+                Some(12) => read_single(&mut slot_master_label, "masterLabel", &mut map)?,
+                Some(13) => read_single(
+                    &mut slot_offline_case_background_img,
+                    "offlineCaseBackgroundImg",
+                    &mut map,
+                )?,
+                Some(14) => read_single(
+                    &mut slot_prechat_background_img,
+                    "prechatBackgroundImg",
+                    &mut map,
+                )?,
+                Some(15) => read_single(&mut slot_prechat_enabled, "prechatEnabled", &mut map)?,
+                Some(16) => read_single(&mut slot_prechat_json, "prechatJson", &mut map)?,
+                Some(17) => read_single(&mut slot_scenario, "scenario", &mut map)?,
+                Some(18) => read_single(
+                    &mut slot_small_company_logo_img,
+                    "smallCompanyLogoImg",
+                    &mut map,
+                )?,
+                Some(19) => read_single(
+                    &mut slot_waiting_state_background_img,
+                    "waitingStateBackgroundImg",
+                    &mut map,
+                )?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        let slot_font_size = required(slot_font_size, "fontSize", &map)?;
+        let slot_scenario = required(slot_scenario, "scenario", &map)?;
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            avatar_img: slot_avatar_img.unwrap_or_default(),
+            embedded_service_config: slot_embedded_service_config.unwrap_or_default(),
+            embedded_service_quick_actions: slot_embedded_service_quick_actions,
+            enabled: slot_enabled.unwrap_or_default(),
+            font_size: slot_font_size,
+            is_offline_case_enabled: slot_is_offline_case_enabled.unwrap_or_default(),
+            is_queue_position_enabled: slot_is_queue_position_enabled.unwrap_or_default(),
+            live_agent_chat_url: slot_live_agent_chat_url.unwrap_or_default(),
+            live_agent_content_url: slot_live_agent_content_url.unwrap_or_default(),
+            live_chat_button: slot_live_chat_button.unwrap_or_default(),
+            live_chat_deployment: slot_live_chat_deployment.unwrap_or_default(),
+            master_label: slot_master_label.unwrap_or_default(),
+            offline_case_background_img: slot_offline_case_background_img.unwrap_or_default(),
+            prechat_background_img: slot_prechat_background_img.unwrap_or_default(),
+            prechat_enabled: slot_prechat_enabled.unwrap_or_default(),
+            prechat_json: slot_prechat_json.unwrap_or_default(),
+            scenario: slot_scenario,
+            small_company_logo_img: slot_small_company_logo_img.unwrap_or_default(),
+            waiting_state_background_img: slot_waiting_state_background_img.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl EmbeddedServiceLiveAgent {
@@ -838,7 +1060,7 @@ pub struct EmbeddedServiceQuickAction {
     #[serde(
         rename = "quickActionType",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub quick_action_type: Option<EmbeddedServiceQuickActionType>,
@@ -1105,14 +1327,14 @@ pub struct LiveChatAgentConfig {
     #[serde(
         rename = "capacity",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub capacity: Option<i32>,
     #[serde(
         rename = "criticalWaitTime",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub critical_wait_time: Option<i32>,
@@ -1125,119 +1347,119 @@ pub struct LiveChatAgentConfig {
     #[serde(
         rename = "disableTransferConferenceGreeting",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub disable_transfer_conference_greeting: Option<bool>,
     #[serde(
         rename = "enableAgentFileTransfer",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_agent_file_transfer: Option<bool>,
     #[serde(
         rename = "enableAgentSneakPeek",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_agent_sneak_peek: Option<bool>,
     #[serde(
         rename = "enableAssistanceFlag",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_assistance_flag: Option<bool>,
     #[serde(
         rename = "enableAutoAwayOnDecline",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_auto_away_on_decline: Option<bool>,
     #[serde(
         rename = "enableAutoAwayOnPushTimeout",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_auto_away_on_push_timeout: Option<bool>,
     #[serde(
         rename = "enableChatConferencing",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_chat_conferencing: Option<bool>,
     #[serde(
         rename = "enableChatMonitoring",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_chat_monitoring: Option<bool>,
     #[serde(
         rename = "enableChatTransferToAgent",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_chat_transfer_to_agent: Option<bool>,
     #[serde(
         rename = "enableChatTransferToButton",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_chat_transfer_to_button: Option<bool>,
     #[serde(
         rename = "enableChatTransferToSkill",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_chat_transfer_to_skill: Option<bool>,
     #[serde(
         rename = "enableLogoutSound",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_logout_sound: Option<bool>,
     #[serde(
         rename = "enableNotifications",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_notifications: Option<bool>,
     #[serde(
         rename = "enableRequestSound",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_request_sound: Option<bool>,
     #[serde(
         rename = "enableSneakPeek",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_sneak_peek: Option<bool>,
     #[serde(
         rename = "enableVisitorBlocking",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_visitor_blocking: Option<bool>,
     #[serde(
         rename = "enableWhisperMessage",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_whisper_message: Option<bool>,
@@ -1246,7 +1468,7 @@ pub struct LiveChatAgentConfig {
     #[serde(
         rename = "supervisorDefaultAgentStatusFilter",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub supervisor_default_agent_status_filter: Option<SupervisorAgentStatusFilter>,
@@ -1891,7 +2113,7 @@ pub struct LiveChatButton {
     #[serde(
         rename = "animation",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub animation: Option<LiveChatButtonPresentation>,
@@ -1904,14 +2126,14 @@ pub struct LiveChatButton {
     #[serde(
         rename = "chasitorIdleTimeout",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub chasitor_idle_timeout: Option<i32>,
     #[serde(
         rename = "chasitorIdleTimeoutWarning",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub chasitor_idle_timeout_warning: Option<i32>,
@@ -1932,14 +2154,14 @@ pub struct LiveChatButton {
     #[serde(
         rename = "enableQueue",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_queue: Option<bool>,
     #[serde(
         rename = "inviteEndPosition",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub invite_end_position: Option<LiveChatButtonInviteEndPosition>,
@@ -1952,14 +2174,14 @@ pub struct LiveChatButton {
     #[serde(
         rename = "inviteStartPosition",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub invite_start_position: Option<LiveChatButtonInviteStartPosition>,
     #[serde(
         rename = "isActive",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_active: Option<bool>,
@@ -1968,7 +2190,7 @@ pub struct LiveChatButton {
     #[serde(
         rename = "numberOfReroutingAttempts",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub number_of_rerouting_attempts: Option<i32>,
@@ -1987,7 +2209,7 @@ pub struct LiveChatButton {
     #[serde(
         rename = "optionsCustomRoutingIsEnabled",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub options_custom_routing_is_enabled: Option<bool>,
@@ -1996,49 +2218,49 @@ pub struct LiveChatButton {
     #[serde(
         rename = "optionsHasInviteAfterAccept",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub options_has_invite_after_accept: Option<bool>,
     #[serde(
         rename = "optionsHasInviteAfterReject",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub options_has_invite_after_reject: Option<bool>,
     #[serde(
         rename = "optionsHasRerouteDeclinedRequest",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub options_has_reroute_declined_request: Option<bool>,
     #[serde(
         rename = "optionsIsAutoAccept",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub options_is_auto_accept: Option<bool>,
     #[serde(
         rename = "optionsIsInviteAutoRemove",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub options_is_invite_auto_remove: Option<bool>,
     #[serde(
         rename = "overallQueueLength",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub overall_queue_length: Option<i32>,
     #[serde(
         rename = "perAgentQueueLength",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub per_agent_queue_length: Option<i32>,
@@ -2069,7 +2291,7 @@ pub struct LiveChatButton {
     #[serde(
         rename = "pushTimeOut",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub push_time_out: Option<i32>,
@@ -2082,7 +2304,7 @@ pub struct LiveChatButton {
     #[serde(
         rename = "timeToRemoveInvite",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub time_to_remove_invite: Option<i32>,
@@ -2091,7 +2313,7 @@ pub struct LiveChatButton {
     #[serde(
         rename = "windowLanguage",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub window_language: Option<crate::common::Language>,
@@ -2814,11 +3036,33 @@ impl crate::component::MetadataType for LiveChatButton {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct LiveChatButtonDeployments {
     #[serde(rename = "deployment", default)]
     pub deployment: Vec<String>,
+}
+impl<'de> serde::Deserialize<'de> for LiveChatButtonDeployments {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for LiveChatButtonDeployments {
+    const NAME: &'static str = "LiveChatButtonDeployments";
+    const FIELDS: &'static [&'static str] = &["deployment"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, Keys};
+        let mut slot_deployment = Default::default();
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => append(&mut slot_deployment, &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            deployment: slot_deployment,
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl LiveChatButtonDeployments {
@@ -3215,11 +3459,31 @@ impl crate::descriptor::Described for LiveChatButtonRoutingType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &LIVE_CHAT_BUTTON_ROUTING_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct LiveChatButtonSkills {
     #[serde(rename = "skill", default)]
     pub skill: Vec<String>,
+}
+impl<'de> serde::Deserialize<'de> for LiveChatButtonSkills {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for LiveChatButtonSkills {
+    const NAME: &'static str = "LiveChatButtonSkills";
+    const FIELDS: &'static [&'static str] = &["skill"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, Keys};
+        let mut slot_skill = Default::default();
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => append(&mut slot_skill, &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self { skill: slot_skill })
+    }
 }
 #[cfg(feature = "builders")]
 impl LiveChatButtonSkills {
@@ -3340,21 +3604,21 @@ pub struct LiveChatDeployment {
     #[serde(
         rename = "connectionTimeoutDuration",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub connection_timeout_duration: Option<i32>,
     #[serde(
         rename = "connectionWarningDuration",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub connection_warning_duration: Option<i32>,
     #[serde(
         rename = "displayQueuePosition",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub display_queue_position: Option<bool>,
@@ -3367,14 +3631,14 @@ pub struct LiveChatDeployment {
     #[serde(
         rename = "enablePrechatApi",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_prechat_api: Option<bool>,
     #[serde(
         rename = "enableTranscriptSave",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_transcript_save: Option<bool>,
@@ -3641,11 +3905,33 @@ impl crate::component::MetadataType for LiveChatDeployment {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct LiveChatDeploymentDomainWhitelist {
     #[serde(rename = "domain", default)]
     pub domain: Vec<String>,
+}
+impl<'de> serde::Deserialize<'de> for LiveChatDeploymentDomainWhitelist {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for LiveChatDeploymentDomainWhitelist {
+    const NAME: &'static str = "LiveChatDeploymentDomainWhitelist";
+    const FIELDS: &'static [&'static str] = &["domain"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, Keys};
+        let mut slot_domain = Default::default();
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => append(&mut slot_domain, &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            domain: slot_domain,
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl LiveChatDeploymentDomainWhitelist {
@@ -3687,11 +3973,31 @@ impl crate::descriptor::Described for LiveChatDeploymentDomainWhitelist {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &LIVE_CHAT_DEPLOYMENT_DOMAIN_WHITELIST_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct SupervisorAgentConfigSkills {
     #[serde(rename = "skill", default)]
     pub skill: Vec<String>,
+}
+impl<'de> serde::Deserialize<'de> for SupervisorAgentConfigSkills {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for SupervisorAgentConfigSkills {
+    const NAME: &'static str = "SupervisorAgentConfigSkills";
+    const FIELDS: &'static [&'static str] = &["skill"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, Keys};
+        let mut slot_skill = Default::default();
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => append(&mut slot_skill, &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self { skill: slot_skill })
+    }
 }
 #[cfg(feature = "builders")]
 impl SupervisorAgentConfigSkills {

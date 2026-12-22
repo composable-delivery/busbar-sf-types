@@ -461,7 +461,7 @@ pub struct IPAddressRange {
     #[serde(
         rename = "isProtected",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_protected: Option<bool>,
@@ -860,7 +860,7 @@ impl crate::descriptor::Described for InboundNetworkConnProperty {
 /// The Metadata API type `InboundNetworkConnection`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-inboundnetworkconnection.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct InboundNetworkConnection {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -877,6 +877,56 @@ pub struct InboundNetworkConnection {
     pub label: String,
     #[serde(rename = "status")]
     pub status: ExternalConnectionStatus,
+}
+impl<'de> serde::Deserialize<'de> for InboundNetworkConnection {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for InboundNetworkConnection {
+    const NAME: &'static str = "InboundNetworkConnection";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "connectionType",
+        "description",
+        "inboundNetworkConnProperties",
+        "isActive",
+        "label",
+        "status",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, required, Keys};
+        let mut slot_full_name = None;
+        let mut slot_connection_type = None;
+        let mut slot_description = None;
+        let mut slot_inbound_network_conn_properties = Default::default();
+        let mut slot_is_active = None;
+        let mut slot_label = None;
+        let mut slot_status = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(&mut slot_connection_type, "connectionType", &mut map)?,
+                Some(2) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(3) => append(&mut slot_inbound_network_conn_properties, &mut map)?,
+                Some(4) => read_single(&mut slot_is_active, "isActive", &mut map)?,
+                Some(5) => read_single(&mut slot_label, "label", &mut map)?,
+                Some(6) => read_single(&mut slot_status, "status", &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        let slot_connection_type = required(slot_connection_type, "connectionType", &map)?;
+        let slot_status = required(slot_status, "status", &map)?;
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            connection_type: slot_connection_type,
+            description: slot_description.unwrap_or_default(),
+            inbound_network_conn_properties: slot_inbound_network_conn_properties,
+            is_active: slot_is_active.unwrap_or_default(),
+            label: slot_label.unwrap_or_default(),
+            status: slot_status,
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl InboundNetworkConnection {
@@ -1275,7 +1325,7 @@ impl crate::descriptor::Described for OutboundNetworkConnProperty {
 /// The Metadata API type `OutboundNetworkConnection`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-outboundnetworkconnection.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct OutboundNetworkConnection {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -1296,6 +1346,56 @@ pub struct OutboundNetworkConnection {
     pub outbound_network_conn_properties: Vec<OutboundNetworkConnProperty>,
     #[serde(rename = "status")]
     pub status: ExternalConnectionStatus,
+}
+impl<'de> serde::Deserialize<'de> for OutboundNetworkConnection {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for OutboundNetworkConnection {
+    const NAME: &'static str = "OutboundNetworkConnection";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "connectionType",
+        "description",
+        "isActive",
+        "label",
+        "outboundNetworkConnProperties",
+        "status",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, required, Keys};
+        let mut slot_full_name = None;
+        let mut slot_connection_type = None;
+        let mut slot_description = None;
+        let mut slot_is_active = None;
+        let mut slot_label = None;
+        let mut slot_outbound_network_conn_properties = Default::default();
+        let mut slot_status = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(&mut slot_connection_type, "connectionType", &mut map)?,
+                Some(2) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(3) => read_single(&mut slot_is_active, "isActive", &mut map)?,
+                Some(4) => read_single(&mut slot_label, "label", &mut map)?,
+                Some(5) => append(&mut slot_outbound_network_conn_properties, &mut map)?,
+                Some(6) => read_single(&mut slot_status, "status", &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        let slot_connection_type = required(slot_connection_type, "connectionType", &map)?;
+        let slot_status = required(slot_status, "status", &map)?;
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            connection_type: slot_connection_type,
+            description: slot_description.unwrap_or_default(),
+            is_active: slot_is_active.unwrap_or_default(),
+            label: slot_label.unwrap_or_default(),
+            outbound_network_conn_properties: slot_outbound_network_conn_properties,
+            status: slot_status,
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl OutboundNetworkConnection {

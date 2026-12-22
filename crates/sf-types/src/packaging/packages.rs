@@ -276,7 +276,7 @@ pub struct InstalledPackage {
     #[serde(
         rename = "activateRSS",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub activate_rss: Option<bool>,
@@ -416,7 +416,7 @@ impl crate::component::MetadataType for InstalledPackage {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct InstalledPackageBundleVersion {
     #[serde(rename = "Id", default)]
@@ -441,6 +441,72 @@ pub struct InstalledPackageBundleVersion {
     pub last_upgraded_date: String,
     #[serde(rename = "Components", default)]
     pub components: Vec<InstalledPackageBundleVersionComponent>,
+}
+impl<'de> serde::Deserialize<'de> for InstalledPackageBundleVersion {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for InstalledPackageBundleVersion {
+    const NAME: &'static str = "InstalledPackageBundleVersion";
+    const FIELDS: &'static [&'static str] = &[
+        "Id",
+        "BundleName",
+        "BundleId",
+        "BundleVersionId",
+        "BundleVersionName",
+        "MajorVersion",
+        "MinorVersion",
+        "Description",
+        "InstalledDate",
+        "LastUpgradedDate",
+        "Components",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_id = None;
+        let mut slot_bundle_name = None;
+        let mut slot_bundle_id = None;
+        let mut slot_bundle_version_id = None;
+        let mut slot_bundle_version_name = None;
+        let mut slot_major_version = None;
+        let mut slot_minor_version = None;
+        let mut slot_description = None;
+        let mut slot_installed_date = None;
+        let mut slot_last_upgraded_date = None;
+        let mut slot_components = Default::default();
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_id, "Id", &mut map)?,
+                Some(1) => read_single(&mut slot_bundle_name, "BundleName", &mut map)?,
+                Some(2) => read_single(&mut slot_bundle_id, "BundleId", &mut map)?,
+                Some(3) => read_single(&mut slot_bundle_version_id, "BundleVersionId", &mut map)?,
+                Some(4) => {
+                    read_single(&mut slot_bundle_version_name, "BundleVersionName", &mut map)?
+                }
+                Some(5) => read_single(&mut slot_major_version, "MajorVersion", &mut map)?,
+                Some(6) => read_single(&mut slot_minor_version, "MinorVersion", &mut map)?,
+                Some(7) => read_single(&mut slot_description, "Description", &mut map)?,
+                Some(8) => read_single(&mut slot_installed_date, "InstalledDate", &mut map)?,
+                Some(9) => read_single(&mut slot_last_upgraded_date, "LastUpgradedDate", &mut map)?,
+                Some(10) => append(&mut slot_components, &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            id: slot_id.unwrap_or_default(),
+            bundle_name: slot_bundle_name.unwrap_or_default(),
+            bundle_id: slot_bundle_id.unwrap_or_default(),
+            bundle_version_id: slot_bundle_version_id.unwrap_or_default(),
+            bundle_version_name: slot_bundle_version_name.unwrap_or_default(),
+            major_version: slot_major_version.unwrap_or_default(),
+            minor_version: slot_minor_version.unwrap_or_default(),
+            description: slot_description.unwrap_or_default(),
+            installed_date: slot_installed_date.unwrap_or_default(),
+            last_upgraded_date: slot_last_upgraded_date.unwrap_or_default(),
+            components: slot_components,
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl InstalledPackageBundleVersion {
@@ -1605,7 +1671,7 @@ impl crate::traits::JsonSerializable for InstalledSubscriberPackageVersion {}
 /// The Metadata API type `Package`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-package.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct Package {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -1613,7 +1679,6 @@ pub struct Package {
     #[serde(
         rename = "apiAccessLevel",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub api_access_level: Option<APIAccessLevel>,
@@ -1659,6 +1724,74 @@ pub struct Package {
     pub uninstall_class: Option<String>,
     #[serde(rename = "version", default)]
     pub version: String,
+}
+impl<'de> serde::Deserialize<'de> for Package {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for Package {
+    const NAME: &'static str = "Package";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "apiAccessLevel",
+        "description",
+        "namespacePrefix",
+        "objectPermissions",
+        "packageType",
+        "postInstallClass",
+        "setupWeblink",
+        "types",
+        "uninstallClass",
+        "version",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        let mut slot_full_name = None;
+        let mut slot_api_access_level = None;
+        let mut slot_description = None;
+        let mut slot_namespace_prefix = None;
+        let mut slot_object_permissions = Default::default();
+        let mut slot_package_type = None;
+        let mut slot_post_install_class = None;
+        let mut slot_setup_weblink = None;
+        let mut slot_types = Default::default();
+        let mut slot_uninstall_class = None;
+        let mut slot_version = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_api_access_level,
+                    "apiAccessLevel",
+                    &mut map,
+                )?,
+                Some(2) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(3) => read_single(&mut slot_namespace_prefix, "namespacePrefix", &mut map)?,
+                Some(4) => append(&mut slot_object_permissions, &mut map)?,
+                Some(5) => read_single(&mut slot_package_type, "packageType", &mut map)?,
+                Some(6) => read_single(&mut slot_post_install_class, "postInstallClass", &mut map)?,
+                Some(7) => read_single(&mut slot_setup_weblink, "setupWeblink", &mut map)?,
+                Some(8) => append(&mut slot_types, &mut map)?,
+                Some(9) => read_single(&mut slot_uninstall_class, "uninstallClass", &mut map)?,
+                Some(10) => read_single(&mut slot_version, "version", &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            api_access_level: slot_api_access_level.unwrap_or_default(),
+            description: slot_description.unwrap_or_default(),
+            namespace_prefix: slot_namespace_prefix.unwrap_or_default(),
+            object_permissions: slot_object_permissions,
+            package_type: slot_package_type.unwrap_or_default(),
+            post_install_class: slot_post_install_class.unwrap_or_default(),
+            setup_weblink: slot_setup_weblink.unwrap_or_default(),
+            types: slot_types,
+            uninstall_class: slot_uninstall_class.unwrap_or_default(),
+            version: slot_version.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl Package {
@@ -2099,7 +2232,7 @@ pub struct Package2 {
     #[serde(
         rename = "AppAnalyticsEnabled",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub app_analytics_enabled: Option<bool>,
@@ -2482,7 +2615,7 @@ pub struct Package2Version {
     #[serde(
         rename = "ValidatedAsync",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub validated_async: Option<bool>,
@@ -2533,7 +2666,7 @@ pub struct Package2Version {
     #[serde(
         rename = "EndToEndBuildDurationInSeconds",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub end_to_end_build_duration_in_seconds: Option<f64>,
@@ -2550,7 +2683,7 @@ pub struct Package2Version {
     #[serde(
         rename = "HasVpi",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub has_vpi: Option<bool>,
@@ -3917,13 +4050,38 @@ impl crate::traits::ToolingType for Package2VersionCreateRequestError {
     const TOOLING_TYPE_NAME: &'static str = "Package2VersionCreateRequestError";
 }
 impl crate::traits::JsonSerializable for Package2VersionCreateRequestError {}
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct PackageAncestryNodeData {
     #[serde(rename = "data", default)]
     pub data: serde_json::Value,
     #[serde(rename = "children", default)]
     pub children: Vec<PackageAncestryNodeData>,
+}
+impl<'de> serde::Deserialize<'de> for PackageAncestryNodeData {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for PackageAncestryNodeData {
+    const NAME: &'static str = "PackageAncestryNodeData";
+    const FIELDS: &'static [&'static str] = &["data", "children"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_data = None;
+        let mut slot_children = Default::default();
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_data, "data", &mut map)?,
+                Some(1) => append(&mut slot_children, &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            data: slot_data.unwrap_or_default(),
+            children: slot_children,
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl PackageAncestryNodeData {
@@ -4086,7 +4244,7 @@ impl crate::traits::ToolingType for PackageAncestryOptions {
     const TOOLING_TYPE_NAME: &'static str = "PackageAncestryOptions";
 }
 impl crate::traits::JsonSerializable for PackageAncestryOptions {}
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct PackageBundleVersionCreateRequestResult {
     #[serde(rename = "PackageBundleId", default)]
@@ -4119,6 +4277,86 @@ pub struct PackageBundleVersionCreateRequestResult {
         skip_serializing_if = "Option::is_none"
     )]
     pub validation_error: Option<String>,
+}
+impl<'de> serde::Deserialize<'de> for PackageBundleVersionCreateRequestResult {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for PackageBundleVersionCreateRequestResult {
+    const NAME: &'static str = "PackageBundleVersionCreateRequestResult";
+    const FIELDS: &'static [&'static str] = &[
+        "PackageBundleId",
+        "VersionName",
+        "MajorVersion",
+        "MinorVersion",
+        "BundleVersionComponents",
+        "Ancestor",
+        "Id",
+        "PackageBundleVersionId",
+        "RequestStatus",
+        "CreatedDate",
+        "CreatedById",
+        "Error",
+        "ValidationError",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_package_bundle_id = None;
+        let mut slot_version_name = None;
+        let mut slot_major_version = None;
+        let mut slot_minor_version = None;
+        let mut slot_bundle_version_components = None;
+        let mut slot_ancestor = None;
+        let mut slot_id = None;
+        let mut slot_package_bundle_version_id = None;
+        let mut slot_request_status = None;
+        let mut slot_created_date = None;
+        let mut slot_created_by_id = None;
+        let mut slot_error = Default::default();
+        let mut slot_validation_error = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_package_bundle_id, "PackageBundleId", &mut map)?,
+                Some(1) => read_single(&mut slot_version_name, "VersionName", &mut map)?,
+                Some(2) => read_single(&mut slot_major_version, "MajorVersion", &mut map)?,
+                Some(3) => read_single(&mut slot_minor_version, "MinorVersion", &mut map)?,
+                Some(4) => read_single(
+                    &mut slot_bundle_version_components,
+                    "BundleVersionComponents",
+                    &mut map,
+                )?,
+                Some(5) => read_single(&mut slot_ancestor, "Ancestor", &mut map)?,
+                Some(6) => read_single(&mut slot_id, "Id", &mut map)?,
+                Some(7) => read_single(
+                    &mut slot_package_bundle_version_id,
+                    "PackageBundleVersionId",
+                    &mut map,
+                )?,
+                Some(8) => read_single(&mut slot_request_status, "RequestStatus", &mut map)?,
+                Some(9) => read_single(&mut slot_created_date, "CreatedDate", &mut map)?,
+                Some(10) => read_single(&mut slot_created_by_id, "CreatedById", &mut map)?,
+                Some(11) => append(&mut slot_error, &mut map)?,
+                Some(12) => read_single(&mut slot_validation_error, "ValidationError", &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            package_bundle_id: slot_package_bundle_id.unwrap_or_default(),
+            version_name: slot_version_name.unwrap_or_default(),
+            major_version: slot_major_version.unwrap_or_default(),
+            minor_version: slot_minor_version.unwrap_or_default(),
+            bundle_version_components: slot_bundle_version_components.unwrap_or_default(),
+            ancestor: slot_ancestor.unwrap_or_default(),
+            id: slot_id.unwrap_or_default(),
+            package_bundle_version_id: slot_package_bundle_version_id.unwrap_or_default(),
+            request_status: slot_request_status.unwrap_or_default(),
+            created_date: slot_created_date.unwrap_or_default(),
+            created_by_id: slot_created_by_id.unwrap_or_default(),
+            error: slot_error,
+            validation_error: slot_validation_error.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl PackageBundleVersionCreateRequestResult {
@@ -4617,14 +4855,14 @@ pub struct PackageInstallCreateRequest {
     #[serde(
         rename = "NameConflictResolution",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub name_conflict_resolution: Option<PackageInstallCreateRequestNameConflictResolution>,
     #[serde(
         rename = "SecurityType",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub security_type: Option<PackageInstallCreateRequestSecurityType>,
@@ -4639,21 +4877,21 @@ pub struct PackageInstallCreateRequest {
     #[serde(
         rename = "EnableRss",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_rss: Option<bool>,
     #[serde(
         rename = "UpgradeType",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub upgrade_type: Option<PackageInstallCreateRequestUpgradeType>,
     #[serde(
         rename = "ApexCompileType",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub apex_compile_type: Option<PackageInstallCreateRequestApexCompileType>,
@@ -6295,21 +6533,21 @@ pub struct PackagePushRequestListQueryOptions {
     #[serde(
         rename = "scheduledLastDays",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub scheduled_last_days: Option<f64>,
     #[serde(
         rename = "status",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub status: Option<PackagePushRequestListQueryOptionsStatus>,
     #[serde(
         rename = "isMigration",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_migration: Option<bool>,
@@ -7037,7 +7275,7 @@ pub struct PackagePushRequestReportResult {
     #[serde(
         rename = "DurationSeconds",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub duration_seconds: Option<f64>,
@@ -7682,13 +7920,38 @@ pub(crate) static PACKAGE_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
 impl crate::descriptor::Described for PackageType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &PACKAGE_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct PackageTypeMembers {
     #[serde(rename = "members", default)]
     pub members: Vec<String>,
     #[serde(rename = "name", default)]
     pub name: String,
+}
+impl<'de> serde::Deserialize<'de> for PackageTypeMembers {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for PackageTypeMembers {
+    const NAME: &'static str = "PackageTypeMembers";
+    const FIELDS: &'static [&'static str] = &["members", "name"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_members = Default::default();
+        let mut slot_name = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => append(&mut slot_members, &mut map)?,
+                Some(1) => read_single(&mut slot_name, "name", &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            members: slot_members,
+            name: slot_name.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl PackageTypeMembers {
@@ -7779,7 +8042,7 @@ pub struct PackageUpdateOptions {
     #[serde(
         rename = "AppAnalyticsEnabled",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub app_analytics_enabled: Option<bool>,
@@ -8447,7 +8710,7 @@ pub struct PackageVersionCreateEventData {
     #[serde(
         rename = "packageUpdated",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub package_updated: Option<bool>,
@@ -8622,21 +8885,21 @@ pub struct PackageVersionCreateReportProgress {
     #[serde(
         rename = "HasMetadataRemoved",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub has_metadata_removed: Option<bool>,
     #[serde(
         rename = "HasPassedCodeCoverageCheck",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub has_passed_code_coverage_check: Option<bool>,
     #[serde(
         rename = "CodeCoverage",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub code_coverage: Option<f64>,
@@ -8657,14 +8920,14 @@ pub struct PackageVersionCreateReportProgress {
     #[serde(
         rename = "TotalNumberOfMetadataFiles",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub total_number_of_metadata_files: Option<f64>,
     #[serde(
         rename = "TotalSizeOfMetadataFiles",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub total_size_of_metadata_files: Option<f64>,
@@ -9026,21 +9289,21 @@ pub struct PackageVersionCreateRequest {
     #[serde(
         rename = "AsyncValidation",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub async_validation: Option<bool>,
     #[serde(
         rename = "IsDevUsePkgZipRequested",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_dev_use_pkg_zip_requested: Option<bool>,
     #[serde(
         rename = "CalcTransitiveDependencies",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub calc_transitive_dependencies: Option<bool>,
@@ -9379,7 +9642,7 @@ pub struct PackageVersionCreateRequestOptions {
     #[serde(
         rename = "codecoverage",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub codecoverage: Option<bool>,
@@ -9388,7 +9651,7 @@ pub struct PackageVersionCreateRequestOptions {
     #[serde(
         rename = "skipancestorcheck",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub skipancestorcheck: Option<bool>,
@@ -9527,14 +9790,14 @@ pub struct PackageVersionCreateRequestQueryOptions {
     #[serde(
         rename = "createdlastdays",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub createdlastdays: Option<f64>,
     #[serde(
         rename = "status",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub status: Option<PackageVersionCreateRequestQueryOptionsStatus>,
@@ -9543,7 +9806,7 @@ pub struct PackageVersionCreateRequestQueryOptions {
     #[serde(
         rename = "showConversionsOnly",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub show_conversions_only: Option<bool>,
@@ -9746,21 +10009,21 @@ pub struct PackageVersionCreateRequestResult {
     #[serde(
         rename = "HasMetadataRemoved",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub has_metadata_removed: Option<bool>,
     #[serde(
         rename = "HasPassedCodeCoverageCheck",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub has_passed_code_coverage_check: Option<bool>,
     #[serde(
         rename = "CodeCoverage",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub code_coverage: Option<f64>,
@@ -9781,14 +10044,14 @@ pub struct PackageVersionCreateRequestResult {
     #[serde(
         rename = "TotalNumberOfMetadataFiles",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub total_number_of_metadata_files: Option<f64>,
     #[serde(
         rename = "TotalSizeOfMetadataFiles",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub total_size_of_metadata_files: Option<f64>,
@@ -10113,14 +10376,14 @@ pub struct PackageVersionDependencyOptions {
     #[serde(
         rename = "verbose",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub verbose: Option<bool>,
     #[serde(
         rename = "edgeDirection",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub edge_direction: Option<PackageVersionDependencyOptionsEdgeDirection>,
@@ -10311,7 +10574,7 @@ impl crate::descriptor::Described for PackageVersionDependencyOptionsEdgeDirecti
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &PACKAGE_VERSION_DEPENDENCY_OPTIONS_EDGE_DIRECTION_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct PackageVersionListOptions {
     #[serde(rename = "orderBy", default, skip_serializing_if = "Option::is_none")]
@@ -10319,49 +10582,115 @@ pub struct PackageVersionListOptions {
     #[serde(
         rename = "modifiedLastDays",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub modified_last_days: Option<f64>,
     #[serde(
         rename = "createdLastDays",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub created_last_days: Option<f64>,
     #[serde(rename = "packages", default, skip_serializing_if = "Option::is_none")]
     pub packages: Option<Vec<String>>,
-    #[serde(
-        rename = "verbose",
-        default,
-        deserialize_with = "crate::empty_element::none_if_empty",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "verbose", default, skip_serializing_if = "Option::is_none")]
     pub verbose: Option<bool>,
-    #[serde(
-        rename = "concise",
-        default,
-        deserialize_with = "crate::empty_element::none_if_empty",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "concise", default, skip_serializing_if = "Option::is_none")]
     pub concise: Option<bool>,
     #[serde(
         rename = "isReleased",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_released: Option<bool>,
     #[serde(
         rename = "showConversionsOnly",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub show_conversions_only: Option<bool>,
     #[serde(rename = "branch", default, skip_serializing_if = "Option::is_none")]
     pub branch: Option<String>,
+}
+impl<'de> serde::Deserialize<'de> for PackageVersionListOptions {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for PackageVersionListOptions {
+    const NAME: &'static str = "PackageVersionListOptions";
+    const FIELDS: &'static [&'static str] = &[
+        "orderBy",
+        "modifiedLastDays",
+        "createdLastDays",
+        "packages",
+        "verbose",
+        "concise",
+        "isReleased",
+        "showConversionsOnly",
+        "branch",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        let mut slot_order_by = None;
+        let mut slot_modified_last_days = None;
+        let mut slot_created_last_days = None;
+        let mut slot_packages = Default::default();
+        let mut slot_verbose = None;
+        let mut slot_concise = None;
+        let mut slot_is_released = None;
+        let mut slot_show_conversions_only = None;
+        let mut slot_branch = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_order_by, "orderBy", &mut map)?,
+                Some(1) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_modified_last_days,
+                    "modifiedLastDays",
+                    &mut map,
+                )?,
+                Some(2) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_created_last_days,
+                    "createdLastDays",
+                    &mut map,
+                )?,
+                Some(3) => append(&mut slot_packages, &mut map)?,
+                Some(4) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_verbose,
+                    "verbose",
+                    &mut map,
+                )?,
+                Some(5) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_concise,
+                    "concise",
+                    &mut map,
+                )?,
+                Some(6) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_released,
+                    "isReleased",
+                    &mut map,
+                )?,
+                Some(7) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_show_conversions_only,
+                    "showConversionsOnly",
+                    &mut map,
+                )?,
+                Some(8) => read_single(&mut slot_branch, "branch", &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            order_by: slot_order_by.unwrap_or_default(),
+            modified_last_days: slot_modified_last_days.unwrap_or_default(),
+            created_last_days: slot_created_last_days.unwrap_or_default(),
+            packages: slot_packages,
+            verbose: slot_verbose.unwrap_or_default(),
+            concise: slot_concise.unwrap_or_default(),
+            is_released: slot_is_released.unwrap_or_default(),
+            show_conversions_only: slot_show_conversions_only.unwrap_or_default(),
+            branch: slot_branch.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl PackageVersionListOptions {
@@ -10591,7 +10920,7 @@ pub struct PackageVersionListResult {
     #[serde(
         rename = "ValidatedAsync",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub validated_async: Option<bool>,
@@ -10606,7 +10935,7 @@ pub struct PackageVersionListResult {
     #[serde(
         rename = "HasPassedCodeCoverageCheck",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub has_passed_code_coverage_check: Option<bool>,
@@ -10625,14 +10954,14 @@ pub struct PackageVersionListResult {
     #[serde(
         rename = "BuildDurationInSeconds",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub build_duration_in_seconds: Option<f64>,
     #[serde(
         rename = "HasMetadataRemoved",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub has_metadata_removed: Option<bool>,
@@ -10641,7 +10970,7 @@ pub struct PackageVersionListResult {
     #[serde(
         rename = "HasVpi",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub has_vpi: Option<bool>,
@@ -11221,7 +11550,7 @@ pub struct PackageVersionListResultPackage2 {
     #[serde(
         rename = "IsOrgDependent",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_org_dependent: Option<bool>,
@@ -12154,11 +12483,33 @@ impl crate::traits::ToolingType for SubscriberPackageCspTrustedSite {
     const TOOLING_TYPE_NAME: &'static str = "SubscriberPackageCspTrustedSite";
 }
 impl crate::traits::JsonSerializable for SubscriberPackageCspTrustedSite {}
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct SubscriberPackageCspTrustedSites {
     #[serde(rename = "settings", default)]
     pub settings: Vec<SubscriberPackageCspTrustedSite>,
+}
+impl<'de> serde::Deserialize<'de> for SubscriberPackageCspTrustedSites {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for SubscriberPackageCspTrustedSites {
+    const NAME: &'static str = "SubscriberPackageCspTrustedSites";
+    const FIELDS: &'static [&'static str] = &["settings"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, Keys};
+        let mut slot_settings = Default::default();
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => append(&mut slot_settings, &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            settings: slot_settings,
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl SubscriberPackageCspTrustedSites {
@@ -12209,11 +12560,31 @@ impl crate::traits::ToolingType for SubscriberPackageCspTrustedSites {
     const TOOLING_TYPE_NAME: &'static str = "SubscriberPackageCspTrustedSites";
 }
 impl crate::traits::JsonSerializable for SubscriberPackageCspTrustedSites {}
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct SubscriberPackageDependencies {
     #[serde(rename = "ids", default)]
     pub ids: Vec<SubscriberPackageDependenciesIds>,
+}
+impl<'de> serde::Deserialize<'de> for SubscriberPackageDependencies {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for SubscriberPackageDependencies {
+    const NAME: &'static str = "SubscriberPackageDependencies";
+    const FIELDS: &'static [&'static str] = &["ids"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, Keys};
+        let mut slot_ids = Default::default();
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => append(&mut slot_ids, &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self { ids: slot_ids })
+    }
 }
 #[cfg(feature = "builders")]
 impl SubscriberPackageDependencies {
@@ -12517,11 +12888,33 @@ impl crate::traits::ToolingType for SubscriberPackageInstallError {
     const TOOLING_TYPE_NAME: &'static str = "SubscriberPackageInstallError";
 }
 impl crate::traits::JsonSerializable for SubscriberPackageInstallError {}
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct SubscriberPackageInstallErrors {
     #[serde(rename = "errors", default)]
     pub errors: Vec<SubscriberPackageInstallError>,
+}
+impl<'de> serde::Deserialize<'de> for SubscriberPackageInstallErrors {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for SubscriberPackageInstallErrors {
+    const NAME: &'static str = "SubscriberPackageInstallErrors";
+    const FIELDS: &'static [&'static str] = &["errors"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, Keys};
+        let mut slot_errors = Default::default();
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => append(&mut slot_errors, &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            errors: slot_errors,
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl SubscriberPackageInstallErrors {
@@ -12648,11 +13041,33 @@ impl crate::traits::ToolingType for SubscriberPackageProfileMapping {
     const TOOLING_TYPE_NAME: &'static str = "SubscriberPackageProfileMapping";
 }
 impl crate::traits::JsonSerializable for SubscriberPackageProfileMapping {}
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct SubscriberPackageProfileMappings {
     #[serde(rename = "profileMappings", default)]
     pub profile_mappings: Vec<SubscriberPackageProfileMapping>,
+}
+impl<'de> serde::Deserialize<'de> for SubscriberPackageProfileMappings {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for SubscriberPackageProfileMappings {
+    const NAME: &'static str = "SubscriberPackageProfileMappings";
+    const FIELDS: &'static [&'static str] = &["profileMappings"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, Keys};
+        let mut slot_profile_mappings = Default::default();
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => append(&mut slot_profile_mappings, &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            profile_mappings: slot_profile_mappings,
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl SubscriberPackageProfileMappings {
@@ -12703,13 +13118,38 @@ impl crate::traits::ToolingType for SubscriberPackageProfileMappings {
     const TOOLING_TYPE_NAME: &'static str = "SubscriberPackageProfileMappings";
 }
 impl crate::traits::JsonSerializable for SubscriberPackageProfileMappings {}
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct SubscriberPackageProfiles {
     #[serde(rename = "destinationProfiles", default)]
     pub destination_profiles: Vec<SubscriberPackageDestinationProfile>,
     #[serde(rename = "sourceProfiles", default)]
     pub source_profiles: Vec<SubscriberPackageSourceProfile>,
+}
+impl<'de> serde::Deserialize<'de> for SubscriberPackageProfiles {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for SubscriberPackageProfiles {
+    const NAME: &'static str = "SubscriberPackageProfiles";
+    const FIELDS: &'static [&'static str] = &["destinationProfiles", "sourceProfiles"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, Keys};
+        let mut slot_destination_profiles = Default::default();
+        let mut slot_source_profiles = Default::default();
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => append(&mut slot_destination_profiles, &mut map)?,
+                Some(1) => append(&mut slot_source_profiles, &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            destination_profiles: slot_destination_profiles,
+            source_profiles: slot_source_profiles,
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl SubscriberPackageProfiles {
@@ -12854,11 +13294,33 @@ impl crate::traits::ToolingType for SubscriberPackageRemoteSiteSetting {
     const TOOLING_TYPE_NAME: &'static str = "SubscriberPackageRemoteSiteSetting";
 }
 impl crate::traits::JsonSerializable for SubscriberPackageRemoteSiteSetting {}
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct SubscriberPackageRemoteSiteSettings {
     #[serde(rename = "settings", default)]
     pub settings: Vec<SubscriberPackageRemoteSiteSetting>,
+}
+impl<'de> serde::Deserialize<'de> for SubscriberPackageRemoteSiteSettings {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for SubscriberPackageRemoteSiteSettings {
+    const NAME: &'static str = "SubscriberPackageRemoteSiteSettings";
+    const FIELDS: &'static [&'static str] = &["settings"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, Keys};
+        let mut slot_settings = Default::default();
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => append(&mut slot_settings, &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            settings: slot_settings,
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl SubscriberPackageRemoteSiteSettings {

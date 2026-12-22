@@ -1303,7 +1303,7 @@ impl crate::descriptor::Described for PkgBundleVerUninstallReq {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &PKG_BUNDLE_VER_UNINSTALL_REQ_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct PkgBundleVerUninstallReqResult {
     #[serde(rename = "PackageBundleVersionId", default)]
@@ -1330,6 +1330,67 @@ pub struct PkgBundleVerUninstallReqResult {
     pub created_by_id: String,
     #[serde(rename = "Error", default, skip_serializing_if = "Option::is_none")]
     pub error: Option<Vec<String>>,
+}
+impl<'de> serde::Deserialize<'de> for PkgBundleVerUninstallReqResult {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for PkgBundleVerUninstallReqResult {
+    const NAME: &'static str = "PkgBundleVerUninstallReqResult";
+    const FIELDS: &'static [&'static str] = &[
+        "PackageBundleVersionId",
+        "InstalledPkgBundleVersionId",
+        "ValidationError",
+        "Id",
+        "UninstallStatus",
+        "CreatedDate",
+        "CreatedById",
+        "Error",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_package_bundle_version_id = None;
+        let mut slot_installed_pkg_bundle_version_id = None;
+        let mut slot_validation_error = None;
+        let mut slot_id = None;
+        let mut slot_uninstall_status = None;
+        let mut slot_created_date = None;
+        let mut slot_created_by_id = None;
+        let mut slot_error = Default::default();
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(
+                    &mut slot_package_bundle_version_id,
+                    "PackageBundleVersionId",
+                    &mut map,
+                )?,
+                Some(1) => read_single(
+                    &mut slot_installed_pkg_bundle_version_id,
+                    "InstalledPkgBundleVersionId",
+                    &mut map,
+                )?,
+                Some(2) => read_single(&mut slot_validation_error, "ValidationError", &mut map)?,
+                Some(3) => read_single(&mut slot_id, "Id", &mut map)?,
+                Some(4) => read_single(&mut slot_uninstall_status, "UninstallStatus", &mut map)?,
+                Some(5) => read_single(&mut slot_created_date, "CreatedDate", &mut map)?,
+                Some(6) => read_single(&mut slot_created_by_id, "CreatedById", &mut map)?,
+                Some(7) => append(&mut slot_error, &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            package_bundle_version_id: slot_package_bundle_version_id.unwrap_or_default(),
+            installed_pkg_bundle_version_id: slot_installed_pkg_bundle_version_id
+                .unwrap_or_default(),
+            validation_error: slot_validation_error.unwrap_or_default(),
+            id: slot_id.unwrap_or_default(),
+            uninstall_status: slot_uninstall_status.unwrap_or_default(),
+            created_date: slot_created_date.unwrap_or_default(),
+            created_by_id: slot_created_by_id.unwrap_or_default(),
+            error: slot_error,
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl PkgBundleVerUninstallReqResult {
@@ -1584,7 +1645,7 @@ impl crate::descriptor::Described for PkgBundleVersionInstallReq {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &PKG_BUNDLE_VERSION_INSTALL_REQ_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct PkgBundleVersionInstallReqResult {
     #[serde(rename = "PackageBundleVersionId", default)]
@@ -1603,6 +1664,66 @@ pub struct PkgBundleVersionInstallReqResult {
     pub created_by_id: String,
     #[serde(rename = "Error", default, skip_serializing_if = "Option::is_none")]
     pub error: Option<Vec<String>>,
+}
+impl<'de> serde::Deserialize<'de> for PkgBundleVersionInstallReqResult {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for PkgBundleVersionInstallReqResult {
+    const NAME: &'static str = "PkgBundleVersionInstallReqResult";
+    const FIELDS: &'static [&'static str] = &[
+        "PackageBundleVersionId",
+        "DevelopmentOrganization",
+        "Id",
+        "InstallStatus",
+        "ValidationError",
+        "CreatedDate",
+        "CreatedById",
+        "Error",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_package_bundle_version_id = None;
+        let mut slot_development_organization = None;
+        let mut slot_id = None;
+        let mut slot_install_status = None;
+        let mut slot_validation_error = None;
+        let mut slot_created_date = None;
+        let mut slot_created_by_id = None;
+        let mut slot_error = Default::default();
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(
+                    &mut slot_package_bundle_version_id,
+                    "PackageBundleVersionId",
+                    &mut map,
+                )?,
+                Some(1) => read_single(
+                    &mut slot_development_organization,
+                    "DevelopmentOrganization",
+                    &mut map,
+                )?,
+                Some(2) => read_single(&mut slot_id, "Id", &mut map)?,
+                Some(3) => read_single(&mut slot_install_status, "InstallStatus", &mut map)?,
+                Some(4) => read_single(&mut slot_validation_error, "ValidationError", &mut map)?,
+                Some(5) => read_single(&mut slot_created_date, "CreatedDate", &mut map)?,
+                Some(6) => read_single(&mut slot_created_by_id, "CreatedById", &mut map)?,
+                Some(7) => append(&mut slot_error, &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            package_bundle_version_id: slot_package_bundle_version_id.unwrap_or_default(),
+            development_organization: slot_development_organization.unwrap_or_default(),
+            id: slot_id.unwrap_or_default(),
+            install_status: slot_install_status.unwrap_or_default(),
+            validation_error: slot_validation_error.unwrap_or_default(),
+            created_date: slot_created_date.unwrap_or_default(),
+            created_by_id: slot_created_by_id.unwrap_or_default(),
+            error: slot_error,
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl PkgBundleVersionInstallReqResult {

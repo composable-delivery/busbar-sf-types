@@ -124,7 +124,7 @@ impl crate::component::WithContent for Orchestration {
         self.content.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct OrchestrationContext {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -159,6 +159,70 @@ pub struct OrchestrationContext {
         skip_serializing_if = "Option::is_none"
     )]
     pub salesforce_object_primary_key: Option<String>,
+}
+impl<'de> serde::Deserialize<'de> for OrchestrationContext {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for OrchestrationContext {
+    const NAME: &'static str = "OrchestrationContext";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "datasets",
+        "description",
+        "events",
+        "imageFile",
+        "imageScale",
+        "masterLabel",
+        "runtimeType",
+        "salesforceObject",
+        "salesforceObjectPrimaryKey",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_full_name = None;
+        let mut slot_datasets = Default::default();
+        let mut slot_description = None;
+        let mut slot_events = Default::default();
+        let mut slot_image_file = None;
+        let mut slot_image_scale = None;
+        let mut slot_master_label = None;
+        let mut slot_runtime_type = None;
+        let mut slot_salesforce_object = None;
+        let mut slot_salesforce_object_primary_key = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => append(&mut slot_datasets, &mut map)?,
+                Some(2) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(3) => append(&mut slot_events, &mut map)?,
+                Some(4) => read_single(&mut slot_image_file, "imageFile", &mut map)?,
+                Some(5) => read_single(&mut slot_image_scale, "imageScale", &mut map)?,
+                Some(6) => read_single(&mut slot_master_label, "masterLabel", &mut map)?,
+                Some(7) => read_single(&mut slot_runtime_type, "runtimeType", &mut map)?,
+                Some(8) => read_single(&mut slot_salesforce_object, "salesforceObject", &mut map)?,
+                Some(9) => read_single(
+                    &mut slot_salesforce_object_primary_key,
+                    "salesforceObjectPrimaryKey",
+                    &mut map,
+                )?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            datasets: slot_datasets,
+            description: slot_description.unwrap_or_default(),
+            events: slot_events,
+            image_file: slot_image_file.unwrap_or_default(),
+            image_scale: slot_image_scale.unwrap_or_default(),
+            master_label: slot_master_label.unwrap_or_default(),
+            runtime_type: slot_runtime_type.unwrap_or_default(),
+            salesforce_object: slot_salesforce_object.unwrap_or_default(),
+            salesforce_object_primary_key: slot_salesforce_object_primary_key.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl OrchestrationContext {

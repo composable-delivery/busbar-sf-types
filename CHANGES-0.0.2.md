@@ -157,7 +157,7 @@ What to change: a `match` on `XmlError` needs a wildcard arm, and code that read
 |---|---|---|
 | Root element | not checked: a document of any root was read as the type | its local name must be `XML_ROOT_ELEMENT`, and only whitespace, comments and processing instructions may follow it |
 | Size | not bounded | scanned under `document::Limits::DEFAULT`: 32 MiB, 128 open elements, names of 255 bytes, 64 attributes on an element, 4 000 000 nodes |
-| Items of one list with other elements between them | quick-xml was built without `overlapped-lists`, which reads only adjacent items as one list | read as one list; at most `traits::SEPARATED_LIST_MAX_EVENTS` events are held between two items |
+| Items of one list with other elements between them | a list whose items were not adjacent was refused as a repeated field | read as one list, in document order, in one pass: the generated `Deserialize` implementations append the items of each run, quick-xml is built without `overlapped-lists`, and no events are held, so the elements between two items are not limited. A field that is not a list and comes up twice is still refused |
 | Namespace declarations of a written document | the default namespace | the default namespace and, for a type that holds an `XsiValue`, `xmlns:xsi` and `xmlns:xsd` when used |
 
 A refusal is an `XmlError::Deserialize`. To read under other bounds, parse with `Document::parse_within` and read with `Document::read`.
@@ -244,7 +244,7 @@ A `sobjects::Picklist` holds a listed value of its enum or the text an org retur
 |---|---|---|
 | `schema_registry::all_schema_types()` | the names `schema_for_type` accepts | removed; `descriptor::catalog().types()` lists the enabled types |
 | `schema_registry::schema_for_type` | by type name | by Rust name, or `module::Name` for a name two modules share |
-| Struct derives | `Debug, Clone, Serialize, Deserialize, Default` | the same and `PartialEq`, except the eleven structs without `Default` named under [required fields](#breaking-required-and-optional-fields) |
+| Struct derives | `Debug, Clone, Serialize, Deserialize, Default` | the same and `PartialEq`, except the eleven structs without `Default` named under [required fields](#breaking-required-and-optional-fields); structs with list or map fields use a generated `Deserialize` implementation (reading from a map and not from a sequence), while structs without list or map fields derive `Deserialize` |
 | docs.rs | built with every feature | built with every feature but `schemars`, whose derives take the build past the memory docs.rs allows |
 
 ## New: `document`, a metadata document as written

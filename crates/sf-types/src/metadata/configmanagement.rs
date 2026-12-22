@@ -386,28 +386,28 @@ pub struct CnfgItemAttrDef {
     #[serde(
         rename = "isHidden",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_hidden: Option<bool>,
     #[serde(
         rename = "isMain",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_main: Option<bool>,
     #[serde(
         rename = "isRequired",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_required: Option<bool>,
     #[serde(
         rename = "isUsedForCorrelation",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_used_for_correlation: Option<bool>,
@@ -422,14 +422,14 @@ pub struct CnfgItemAttrDef {
     #[serde(
         rename = "isFilterable",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_filterable: Option<bool>,
     #[serde(
         rename = "matchingType",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub matching_type: Option<CnfgItemAttrDefMatchingType>,
@@ -1290,7 +1290,7 @@ pub struct CnfgItemSourceDefinition {
     #[serde(
         rename = "isIcpltCnfgItmAllowed",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_icplt_cnfg_itm_allowed: Option<bool>,
@@ -1495,35 +1495,35 @@ pub struct CnfgItemTypeAttrRelDef {
     #[serde(
         rename = "isActive",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_active: Option<bool>,
     #[serde(
         rename = "isHidden",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_hidden: Option<bool>,
     #[serde(
         rename = "isMain",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_main: Option<bool>,
     #[serde(
         rename = "isPrimary",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_primary: Option<bool>,
     #[serde(
         rename = "isReadOnly",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_read_only: Option<bool>,
@@ -1532,7 +1532,7 @@ pub struct CnfgItemTypeAttrRelDef {
     #[serde(
         rename = "isUsedInRelMap",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_used_in_rel_map: Option<bool>,
@@ -1795,21 +1795,21 @@ pub struct CnfgItemTypeDef {
     #[serde(
         rename = "isAssetTracking",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_asset_tracking: Option<bool>,
     #[serde(
         rename = "isComponent",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_component: Option<bool>,
     #[serde(
         rename = "isUsedForTransientCnfgItm",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_used_for_transient_cnfg_itm: Option<bool>,
@@ -1818,7 +1818,7 @@ pub struct CnfgItemTypeDef {
     #[serde(
         rename = "status",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub status: Option<CnfgUsageStatus>,
@@ -2038,7 +2038,7 @@ pub struct CnfgItemTypeIdentFieldMap {
     #[serde(
         rename = "attributePurpose",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub attribute_purpose: Option<IdentificationRuleAttributePurpose>,
@@ -2205,7 +2205,7 @@ pub struct CnfgItemTypeIdentRule {
     #[serde(
         rename = "priority",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub priority: Option<i32>,
@@ -2759,7 +2759,7 @@ pub struct CnfgItmTypAttrSrcRcnRule {
     #[serde(
         rename = "decayThresholdDays",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub decay_threshold_days: Option<i32>,
@@ -2951,7 +2951,7 @@ pub struct CnfgItmTypCmplCond {
     #[serde(
         rename = "operator",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub operator: Option<CnfgComplianceCondOperator>,
@@ -3669,7 +3669,7 @@ pub struct CnfgItmTypSrcRcnRule {
     #[serde(
         rename = "decayDays",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub decay_days: Option<i32>,
@@ -4987,7 +4987,7 @@ pub struct CnfgMgmtRelationTypeDef {
     #[serde(
         rename = "usageStatus",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub usage_status: Option<CnfgUsageStatus>,
@@ -5183,7 +5183,7 @@ pub struct CnfgMgmtSvcMapLyot {
     #[serde(
         rename = "includesExternalCnfgItms",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub includes_external_cnfg_itms: Option<bool>,

@@ -6,7 +6,7 @@ use crate::generated::{generate, Generated};
 const HOLDER: &str = "CustomObjectHolder";
 
 fn with(generated: &Generated, field: &str) -> Option<String> {
-    generated.deserialize_with(HOLDER, field)
+    generated.reader(HOLDER, field)
 }
 
 #[test]
@@ -14,7 +14,7 @@ fn a_list_of_an_enum_reads_its_items_from_text() {
     let generated = generate("cross_file_references");
     assert_eq!(
         with(&generated, "list_kind").as_deref(),
-        Some("crate::enum_list::from_text")
+        Some("crate::enum_list::EnumText")
     );
 }
 
@@ -23,7 +23,7 @@ fn an_optional_list_of_an_enum_reads_its_items_from_text() {
     let generated = generate("cross_file_references");
     assert_eq!(
         with(&generated, "optional_list_kind").as_deref(),
-        Some("crate::enum_list::from_text")
+        Some("crate::enum_list::EnumText")
     );
 }
 
@@ -59,6 +59,29 @@ fn an_optional_enum_keeps_the_empty_element_reader() {
     let generated = generate("cross_file_references");
     assert_eq!(
         with(&generated, "optional_kind").as_deref(),
-        Some("crate::empty_element::none_if_empty")
+        Some("crate::empty_element::NoneIfEmpty")
     );
+}
+
+/// Only structs with a list or map field emit `FromMap`; others derive `serde::Deserialize`.
+#[test]
+fn only_structs_with_list_or_map_fields_implement_from_map() {
+    let generated = generate("cross_file_references");
+    let derives_deserialize = |name: &str| {
+        let (_, item) = generated.struct_named(name);
+        let text = item
+            .attrs
+            .iter()
+            .filter(|attr| attr.path().is_ident("derive"))
+            .filter_map(|attr| attr.meta.require_list().ok())
+            .map(|list| list.tokens.to_string())
+            .collect::<Vec<_>>()
+            .join(" ");
+        text.contains("Deserialize")
+    };
+
+    assert!(generated.has_from_map(HOLDER));
+    assert!(!derives_deserialize(HOLDER));
+    assert!(!generated.has_from_map("FlowThing"));
+    assert!(derives_deserialize("FlowThing"));
 }

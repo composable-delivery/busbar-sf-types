@@ -147,13 +147,19 @@ fn an_empty_element_of_an_optional_kind_that_refuses_the_empty_text_reads_as_abs
             .unwrap_or_else(|error| panic!("generating failed: {error}"));
         written_rust(output.path())
     };
-    let reader = "deserialize_with = \"crate::empty_element::none_if_empty\"";
+    // The call through the reader in `from_map`, with whitespace and trailing commas from
+    // `prettyplease` line wrapping normalized away.
+    let reader = "read_single_as::<crate::empty_element::NoneIfEmpty,_,_>(&mutslot_full_name,\"fullName\",&mutmap)";
     let field = |written: &str, type_name: &str| {
-        let (before, _) = written
-            .split_once(&format!("pub full_name: Option<crate::text::{type_name}>"))
-            .unwrap_or_else(|| panic!("fullName is not written as {type_name}"));
-        let (_, attribute) = before.rsplit_once("#[serde(").expect("the field has serde");
-        attribute.contains(reader)
+        assert!(
+            written.contains(&format!("pub full_name: Option<crate::text::{type_name}>")),
+            "fullName is not written as {type_name}"
+        );
+        let compact: String = written.split_whitespace().collect();
+        compact
+            .replace(",>", ">")
+            .replace(",)", ")")
+            .contains(reader)
     };
     assert!(field(&written("object_name"), "ObjectName"));
     assert!(field(&written("field_path"), "FieldPath"));

@@ -404,7 +404,7 @@ impl crate::component::MetadataType for FulfillmentStepType {
 /// The Metadata API type `PathAssistant`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-pathassistant.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct PathAssistant {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -421,6 +421,54 @@ pub struct PathAssistant {
     pub path_assistant_steps: Vec<PathAssistantStep>,
     #[serde(rename = "recordTypeName", default)]
     pub record_type_name: String,
+}
+impl<'de> serde::Deserialize<'de> for PathAssistant {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for PathAssistant {
+    const NAME: &'static str = "PathAssistant";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "active",
+        "entityName",
+        "fieldName",
+        "masterLabel",
+        "pathAssistantSteps",
+        "recordTypeName",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_full_name = None;
+        let mut slot_active = None;
+        let mut slot_entity_name = None;
+        let mut slot_field_name = None;
+        let mut slot_master_label = None;
+        let mut slot_path_assistant_steps = Default::default();
+        let mut slot_record_type_name = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(&mut slot_active, "active", &mut map)?,
+                Some(2) => read_single(&mut slot_entity_name, "entityName", &mut map)?,
+                Some(3) => read_single(&mut slot_field_name, "fieldName", &mut map)?,
+                Some(4) => read_single(&mut slot_master_label, "masterLabel", &mut map)?,
+                Some(5) => append(&mut slot_path_assistant_steps, &mut map)?,
+                Some(6) => read_single(&mut slot_record_type_name, "recordTypeName", &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            active: slot_active.unwrap_or_default(),
+            entity_name: slot_entity_name.unwrap_or_default(),
+            field_name: slot_field_name.unwrap_or_default(),
+            master_label: slot_master_label.unwrap_or_default(),
+            path_assistant_steps: slot_path_assistant_steps,
+            record_type_name: slot_record_type_name.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl PathAssistant {
@@ -591,7 +639,7 @@ impl crate::component::MetadataType for PathAssistant {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct PathAssistantStep {
     #[serde(rename = "fieldNames", default)]
@@ -600,6 +648,36 @@ pub struct PathAssistantStep {
     pub info: Option<String>,
     #[serde(rename = "picklistValueName", default)]
     pub picklist_value_name: String,
+}
+impl<'de> serde::Deserialize<'de> for PathAssistantStep {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for PathAssistantStep {
+    const NAME: &'static str = "PathAssistantStep";
+    const FIELDS: &'static [&'static str] = &["fieldNames", "info", "picklistValueName"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_field_names = Default::default();
+        let mut slot_info = None;
+        let mut slot_picklist_value_name = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => append(&mut slot_field_names, &mut map)?,
+                Some(1) => read_single(&mut slot_info, "info", &mut map)?,
+                Some(2) => {
+                    read_single(&mut slot_picklist_value_name, "picklistValueName", &mut map)?
+                }
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            field_names: slot_field_names,
+            info: slot_info.unwrap_or_default(),
+            picklist_value_name: slot_picklist_value_name.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl PathAssistantStep {

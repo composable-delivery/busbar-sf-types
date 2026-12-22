@@ -289,17 +289,12 @@ impl crate::descriptor::Described for DMItemFilterOperator {
 /// The Metadata API type `DataMapperDefinition`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-datamapperdefinition.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct DataMapperDefinition {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
-    #[serde(
-        rename = "batchSize",
-        default,
-        deserialize_with = "crate::empty_element::none_if_empty",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "batchSize", default, skip_serializing_if = "Option::is_none")]
     #[cfg_attr(
         feature = "schemars",
         schemars(
@@ -366,87 +361,67 @@ pub struct DataMapperDefinition {
         skip_serializing_if = "Option::is_none"
     )]
     pub input_parsing_class_name: Option<String>,
-    #[serde(
-        rename = "inputType",
-        default,
-        deserialize_with = "crate::empty_element::none_if_empty",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "inputType", default, skip_serializing_if = "Option::is_none")]
     pub input_type: Option<DataMapperInputType>,
-    #[serde(
-        rename = "isActive",
-        default,
-        deserialize_with = "crate::empty_element::none_if_empty",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "isActive", default, skip_serializing_if = "Option::is_none")]
     pub is_active: Option<bool>,
     #[serde(
         rename = "isAssignmentRulesUsed",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_assignment_rules_used: Option<bool>,
     #[serde(
         rename = "isDeletedOnSuccess",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_deleted_on_success: Option<bool>,
     #[serde(
         rename = "isErrorIgnored",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_error_ignored: Option<bool>,
     #[serde(
         rename = "isFldLevelSecurityEnabled",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_fld_level_security_enabled: Option<bool>,
     #[serde(
         rename = "isManagedUsingStdDesigner",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_managed_using_std_designer: Option<bool>,
     #[serde(
         rename = "isNullInpIncludedInOput",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_null_inp_included_in_oput: Option<bool>,
     #[serde(
         rename = "isProcessSuperBulk",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_process_super_bulk: Option<bool>,
     #[serde(
         rename = "isRollbackOnError",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_rollback_on_error: Option<bool>,
     #[serde(
         rename = "isSourceObjectDefault",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_source_object_default: Option<bool>,
     #[serde(
         rename = "isXmlDeclarationRemoved",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_xml_declaration_removed: Option<bool>,
@@ -461,7 +436,6 @@ pub struct DataMapperDefinition {
     #[serde(
         rename = "outputType",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub output_type: Option<DataMapperOutputType>,
@@ -516,7 +490,6 @@ pub struct DataMapperDefinition {
     #[serde(
         rename = "responseCacheTtlMinutes",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     #[cfg_attr(
@@ -536,7 +509,6 @@ pub struct DataMapperDefinition {
     #[serde(
         rename = "synchronousProcessThreshold",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     #[cfg_attr(
@@ -567,6 +539,317 @@ pub struct DataMapperDefinition {
         skip_serializing_if = "Option::is_none"
     )]
     pub xml_output_tags_order: Option<String>,
+}
+impl<'de> serde::Deserialize<'de> for DataMapperDefinition {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for DataMapperDefinition {
+    const NAME: &'static str = "DataMapperDefinition";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "batchSize",
+        "cleanResponseCacheType",
+        "dataMapperDefinitionItem",
+        "description",
+        "expectedInputJson",
+        "expectedInputOtherData",
+        "expectedInputXml",
+        "expectedOutputJson",
+        "expectedOutputOtherData",
+        "expectedOutputXml",
+        "globalKey",
+        "inputParsingClassName",
+        "inputType",
+        "isActive",
+        "isAssignmentRulesUsed",
+        "isDeletedOnSuccess",
+        "isErrorIgnored",
+        "isFldLevelSecurityEnabled",
+        "isManagedUsingStdDesigner",
+        "isNullInpIncludedInOput",
+        "isProcessSuperBulk",
+        "isRollbackOnError",
+        "isSourceObjectDefault",
+        "isXmlDeclarationRemoved",
+        "masterLabel",
+        "outputParsingClassName",
+        "outputType",
+        "overrideKey",
+        "preprocessorClassName",
+        "previewJsonData",
+        "previewOtherData",
+        "previewSourceObjectData",
+        "previewXmlData",
+        "references",
+        "requiredPermission",
+        "responseCacheTtlMinutes",
+        "sourceObject",
+        "synchronousProcessThreshold",
+        "targetOutputDocIdentifier",
+        "targetOutputFileName",
+        "type",
+        "xmlOutputTagsOrder",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, required, Keys};
+        let mut slot_full_name = None;
+        let mut slot_batch_size = None;
+        let mut slot_clean_response_cache_type = None;
+        let mut slot_data_mapper_definition_item = Default::default();
+        let mut slot_description = None;
+        let mut slot_expected_input_json = None;
+        let mut slot_expected_input_other_data = None;
+        let mut slot_expected_input_xml = None;
+        let mut slot_expected_output_json = None;
+        let mut slot_expected_output_other_data = None;
+        let mut slot_expected_output_xml = None;
+        let mut slot_global_key = None;
+        let mut slot_input_parsing_class_name = None;
+        let mut slot_input_type = None;
+        let mut slot_is_active = None;
+        let mut slot_is_assignment_rules_used = None;
+        let mut slot_is_deleted_on_success = None;
+        let mut slot_is_error_ignored = None;
+        let mut slot_is_fld_level_security_enabled = None;
+        let mut slot_is_managed_using_std_designer = None;
+        let mut slot_is_null_inp_included_in_oput = None;
+        let mut slot_is_process_super_bulk = None;
+        let mut slot_is_rollback_on_error = None;
+        let mut slot_is_source_object_default = None;
+        let mut slot_is_xml_declaration_removed = None;
+        let mut slot_master_label = None;
+        let mut slot_output_parsing_class_name = None;
+        let mut slot_output_type = None;
+        let mut slot_override_key = None;
+        let mut slot_preprocessor_class_name = None;
+        let mut slot_preview_json_data = None;
+        let mut slot_preview_other_data = None;
+        let mut slot_preview_source_object_data = None;
+        let mut slot_preview_xml_data = None;
+        let mut slot_references = None;
+        let mut slot_required_permission = None;
+        let mut slot_response_cache_ttl_minutes = None;
+        let mut slot_source_object = None;
+        let mut slot_synchronous_process_threshold = None;
+        let mut slot_target_output_doc_identifier = None;
+        let mut slot_target_output_file_name = None;
+        let mut slot_type = None;
+        let mut slot_xml_output_tags_order = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_batch_size,
+                    "batchSize",
+                    &mut map,
+                )?,
+                Some(2) => read_single(
+                    &mut slot_clean_response_cache_type,
+                    "cleanResponseCacheType",
+                    &mut map,
+                )?,
+                Some(3) => append(&mut slot_data_mapper_definition_item, &mut map)?,
+                Some(4) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(5) => {
+                    read_single(&mut slot_expected_input_json, "expectedInputJson", &mut map)?
+                }
+                Some(6) => read_single(
+                    &mut slot_expected_input_other_data,
+                    "expectedInputOtherData",
+                    &mut map,
+                )?,
+                Some(7) => read_single(&mut slot_expected_input_xml, "expectedInputXml", &mut map)?,
+                Some(8) => read_single(
+                    &mut slot_expected_output_json,
+                    "expectedOutputJson",
+                    &mut map,
+                )?,
+                Some(9) => read_single(
+                    &mut slot_expected_output_other_data,
+                    "expectedOutputOtherData",
+                    &mut map,
+                )?,
+                Some(10) => {
+                    read_single(&mut slot_expected_output_xml, "expectedOutputXml", &mut map)?
+                }
+                Some(11) => read_single(&mut slot_global_key, "globalKey", &mut map)?,
+                Some(12) => read_single(
+                    &mut slot_input_parsing_class_name,
+                    "inputParsingClassName",
+                    &mut map,
+                )?,
+                Some(13) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_input_type,
+                    "inputType",
+                    &mut map,
+                )?,
+                Some(14) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_active,
+                    "isActive",
+                    &mut map,
+                )?,
+                Some(15) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_assignment_rules_used,
+                    "isAssignmentRulesUsed",
+                    &mut map,
+                )?,
+                Some(16) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_deleted_on_success,
+                    "isDeletedOnSuccess",
+                    &mut map,
+                )?,
+                Some(17) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_error_ignored,
+                    "isErrorIgnored",
+                    &mut map,
+                )?,
+                Some(18) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_fld_level_security_enabled,
+                    "isFldLevelSecurityEnabled",
+                    &mut map,
+                )?,
+                Some(19) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_managed_using_std_designer,
+                    "isManagedUsingStdDesigner",
+                    &mut map,
+                )?,
+                Some(20) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_null_inp_included_in_oput,
+                    "isNullInpIncludedInOput",
+                    &mut map,
+                )?,
+                Some(21) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_process_super_bulk,
+                    "isProcessSuperBulk",
+                    &mut map,
+                )?,
+                Some(22) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_rollback_on_error,
+                    "isRollbackOnError",
+                    &mut map,
+                )?,
+                Some(23) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_source_object_default,
+                    "isSourceObjectDefault",
+                    &mut map,
+                )?,
+                Some(24) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_xml_declaration_removed,
+                    "isXmlDeclarationRemoved",
+                    &mut map,
+                )?,
+                Some(25) => read_single(&mut slot_master_label, "masterLabel", &mut map)?,
+                Some(26) => read_single(
+                    &mut slot_output_parsing_class_name,
+                    "outputParsingClassName",
+                    &mut map,
+                )?,
+                Some(27) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_output_type,
+                    "outputType",
+                    &mut map,
+                )?,
+                Some(28) => read_single(&mut slot_override_key, "overrideKey", &mut map)?,
+                Some(29) => read_single(
+                    &mut slot_preprocessor_class_name,
+                    "preprocessorClassName",
+                    &mut map,
+                )?,
+                Some(30) => read_single(&mut slot_preview_json_data, "previewJsonData", &mut map)?,
+                Some(31) => {
+                    read_single(&mut slot_preview_other_data, "previewOtherData", &mut map)?
+                }
+                Some(32) => read_single(
+                    &mut slot_preview_source_object_data,
+                    "previewSourceObjectData",
+                    &mut map,
+                )?,
+                Some(33) => read_single(&mut slot_preview_xml_data, "previewXmlData", &mut map)?,
+                Some(34) => read_single(&mut slot_references, "references", &mut map)?,
+                Some(35) => read_single(
+                    &mut slot_required_permission,
+                    "requiredPermission",
+                    &mut map,
+                )?,
+                Some(36) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_response_cache_ttl_minutes,
+                    "responseCacheTtlMinutes",
+                    &mut map,
+                )?,
+                Some(37) => read_single(&mut slot_source_object, "sourceObject", &mut map)?,
+                Some(38) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_synchronous_process_threshold,
+                    "synchronousProcessThreshold",
+                    &mut map,
+                )?,
+                Some(39) => read_single(
+                    &mut slot_target_output_doc_identifier,
+                    "targetOutputDocIdentifier",
+                    &mut map,
+                )?,
+                Some(40) => read_single(
+                    &mut slot_target_output_file_name,
+                    "targetOutputFileName",
+                    &mut map,
+                )?,
+                Some(41) => read_single(&mut slot_type, "type", &mut map)?,
+                Some(42) => read_single(
+                    &mut slot_xml_output_tags_order,
+                    "xmlOutputTagsOrder",
+                    &mut map,
+                )?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        let slot_type = required(slot_type, "type", &map)?;
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            batch_size: slot_batch_size.unwrap_or_default(),
+            clean_response_cache_type: slot_clean_response_cache_type.unwrap_or_default(),
+            data_mapper_definition_item: slot_data_mapper_definition_item,
+            description: slot_description.unwrap_or_default(),
+            expected_input_json: slot_expected_input_json.unwrap_or_default(),
+            expected_input_other_data: slot_expected_input_other_data.unwrap_or_default(),
+            expected_input_xml: slot_expected_input_xml.unwrap_or_default(),
+            expected_output_json: slot_expected_output_json.unwrap_or_default(),
+            expected_output_other_data: slot_expected_output_other_data.unwrap_or_default(),
+            expected_output_xml: slot_expected_output_xml.unwrap_or_default(),
+            global_key: slot_global_key.unwrap_or_default(),
+            input_parsing_class_name: slot_input_parsing_class_name.unwrap_or_default(),
+            input_type: slot_input_type.unwrap_or_default(),
+            is_active: slot_is_active.unwrap_or_default(),
+            is_assignment_rules_used: slot_is_assignment_rules_used.unwrap_or_default(),
+            is_deleted_on_success: slot_is_deleted_on_success.unwrap_or_default(),
+            is_error_ignored: slot_is_error_ignored.unwrap_or_default(),
+            is_fld_level_security_enabled: slot_is_fld_level_security_enabled.unwrap_or_default(),
+            is_managed_using_std_designer: slot_is_managed_using_std_designer.unwrap_or_default(),
+            is_null_inp_included_in_oput: slot_is_null_inp_included_in_oput.unwrap_or_default(),
+            is_process_super_bulk: slot_is_process_super_bulk.unwrap_or_default(),
+            is_rollback_on_error: slot_is_rollback_on_error.unwrap_or_default(),
+            is_source_object_default: slot_is_source_object_default.unwrap_or_default(),
+            is_xml_declaration_removed: slot_is_xml_declaration_removed.unwrap_or_default(),
+            master_label: slot_master_label.unwrap_or_default(),
+            output_parsing_class_name: slot_output_parsing_class_name.unwrap_or_default(),
+            output_type: slot_output_type.unwrap_or_default(),
+            override_key: slot_override_key.unwrap_or_default(),
+            preprocessor_class_name: slot_preprocessor_class_name.unwrap_or_default(),
+            preview_json_data: slot_preview_json_data.unwrap_or_default(),
+            preview_other_data: slot_preview_other_data.unwrap_or_default(),
+            preview_source_object_data: slot_preview_source_object_data.unwrap_or_default(),
+            preview_xml_data: slot_preview_xml_data.unwrap_or_default(),
+            references: slot_references.unwrap_or_default(),
+            required_permission: slot_required_permission.unwrap_or_default(),
+            response_cache_ttl_minutes: slot_response_cache_ttl_minutes.unwrap_or_default(),
+            source_object: slot_source_object.unwrap_or_default(),
+            synchronous_process_threshold: slot_synchronous_process_threshold.unwrap_or_default(),
+            target_output_doc_identifier: slot_target_output_doc_identifier.unwrap_or_default(),
+            target_output_file_name: slot_target_output_file_name.unwrap_or_default(),
+            r#type: slot_type,
+            xml_output_tags_order: slot_xml_output_tags_order.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl DataMapperDefinition {
@@ -1441,14 +1724,14 @@ pub struct DataMapperDefinitionItem {
     #[serde(
         rename = "filterDataType",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub filter_data_type: Option<DMItemFilterDataType>,
     #[serde(
         rename = "filterGroup",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     #[cfg_attr(
@@ -1462,7 +1745,7 @@ pub struct DataMapperDefinitionItem {
     #[serde(
         rename = "filterOperator",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub filter_operator: Option<DMItemFilterOperator>,
@@ -1493,7 +1776,7 @@ pub struct DataMapperDefinitionItem {
     #[serde(
         rename = "formulaSequence",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     #[cfg_attr(
@@ -1521,7 +1804,7 @@ pub struct DataMapperDefinitionItem {
     #[serde(
         rename = "inputObjectQuerySequence",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     #[cfg_attr(
@@ -1535,21 +1818,21 @@ pub struct DataMapperDefinitionItem {
     #[serde(
         rename = "isDisabled",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_disabled: Option<bool>,
     #[serde(
         rename = "isRequiredForUpsert",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_required_for_upsert: Option<bool>,
     #[serde(
         rename = "isUpsertKey",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_upsert_key: Option<bool>,
@@ -1562,7 +1845,7 @@ pub struct DataMapperDefinitionItem {
     #[serde(
         rename = "linkedObjectSequence",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     #[cfg_attr(
@@ -1594,7 +1877,7 @@ pub struct DataMapperDefinitionItem {
     #[serde(
         rename = "outputCreationSequence",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     #[cfg_attr(
@@ -2423,21 +2706,21 @@ pub struct FlexcardDefinition {
     #[serde(
         rename = "isActive",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_active: Option<bool>,
     #[serde(
         rename = "isManagedUsingStdDesigner",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_managed_using_std_designer: Option<bool>,
     #[serde(
         rename = "isTrackingEnabled",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_tracking_enabled: Option<bool>,
@@ -2843,13 +3126,12 @@ impl crate::component::MetadataType for FlexcardDefinition {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct FlexcardPropertySetConfig {
     #[serde(
         rename = "accessibilityToggle",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub accessibility_toggle: Option<bool>,
@@ -2865,12 +3147,7 @@ pub struct FlexcardPropertySetConfig {
         skip_serializing_if = "Option::is_none"
     )]
     pub dynamic_properties: Option<String>,
-    #[serde(
-        rename = "enableLwc",
-        default,
-        deserialize_with = "crate::empty_element::none_if_empty",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "enableLwc", default, skip_serializing_if = "Option::is_none")]
     pub enable_lwc: Option<bool>,
     #[serde(
         rename = "integrationProcedureRootConfig",
@@ -2878,12 +3155,7 @@ pub struct FlexcardPropertySetConfig {
         skip_serializing_if = "Option::is_none"
     )]
     pub integration_procedure_root_config: Option<IntegrationProcedurePropertySetConfig>,
-    #[serde(
-        rename = "isFlex",
-        default,
-        deserialize_with = "crate::empty_element::none_if_empty",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "isFlex", default, skip_serializing_if = "Option::is_none")]
     pub is_flex: Option<bool>,
     #[serde(
         rename = "omniScriptRootConfig",
@@ -2905,6 +3177,97 @@ pub struct FlexcardPropertySetConfig {
     pub title: Option<String>,
     #[serde(rename = "xmlObject", default, skip_serializing_if = "Option::is_none")]
     pub xml_object: Option<String>,
+}
+impl<'de> serde::Deserialize<'de> for FlexcardPropertySetConfig {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for FlexcardPropertySetConfig {
+    const NAME: &'static str = "FlexcardPropertySetConfig";
+    const FIELDS: &'static [&'static str] = &[
+        "accessibilityToggle",
+        "dataSource",
+        "dynamicProperties",
+        "enableLwc",
+        "integrationProcedureRootConfig",
+        "isFlex",
+        "omniScriptRootConfig",
+        "selectableMode",
+        "states",
+        "theme",
+        "title",
+        "xmlObject",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        let mut slot_accessibility_toggle = None;
+        let mut slot_data_source = None;
+        let mut slot_dynamic_properties = None;
+        let mut slot_enable_lwc = None;
+        let mut slot_integration_procedure_root_config = None;
+        let mut slot_is_flex = None;
+        let mut slot_omni_script_root_config = None;
+        let mut slot_selectable_mode = None;
+        let mut slot_states = Default::default();
+        let mut slot_theme = None;
+        let mut slot_title = None;
+        let mut slot_xml_object = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_accessibility_toggle,
+                    "accessibilityToggle",
+                    &mut map,
+                )?,
+                Some(1) => read_single(&mut slot_data_source, "dataSource", &mut map)?,
+                Some(2) => {
+                    read_single(&mut slot_dynamic_properties, "dynamicProperties", &mut map)?
+                }
+                Some(3) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_enable_lwc,
+                    "enableLwc",
+                    &mut map,
+                )?,
+                Some(4) => read_single(
+                    &mut slot_integration_procedure_root_config,
+                    "integrationProcedureRootConfig",
+                    &mut map,
+                )?,
+                Some(5) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_flex,
+                    "isFlex",
+                    &mut map,
+                )?,
+                Some(6) => read_single(
+                    &mut slot_omni_script_root_config,
+                    "omniScriptRootConfig",
+                    &mut map,
+                )?,
+                Some(7) => read_single(&mut slot_selectable_mode, "selectableMode", &mut map)?,
+                Some(8) => append(&mut slot_states, &mut map)?,
+                Some(9) => read_single(&mut slot_theme, "theme", &mut map)?,
+                Some(10) => read_single(&mut slot_title, "title", &mut map)?,
+                Some(11) => read_single(&mut slot_xml_object, "xmlObject", &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            accessibility_toggle: slot_accessibility_toggle.unwrap_or_default(),
+            data_source: slot_data_source.unwrap_or_default(),
+            dynamic_properties: slot_dynamic_properties.unwrap_or_default(),
+            enable_lwc: slot_enable_lwc.unwrap_or_default(),
+            integration_procedure_root_config: slot_integration_procedure_root_config
+                .unwrap_or_default(),
+            is_flex: slot_is_flex.unwrap_or_default(),
+            omni_script_root_config: slot_omni_script_root_config.unwrap_or_default(),
+            selectable_mode: slot_selectable_mode.unwrap_or_default(),
+            states: slot_states,
+            theme: slot_theme.unwrap_or_default(),
+            title: slot_title.unwrap_or_default(),
+            xml_object: slot_xml_object.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl FlexcardPropertySetConfig {
@@ -3154,7 +3517,7 @@ pub struct FlexcardStatePropertySetConfig {
     #[serde(
         rename = "blankCardState",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub blank_card_state: Option<bool>,
@@ -3195,7 +3558,7 @@ pub struct FlexcardStatePropertySetConfig {
     #[serde(
         rename = "isSmartAction",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_smart_action: Option<bool>,
@@ -3560,14 +3923,14 @@ pub struct IntegrationProcdDefElmnt {
     #[serde(
         rename = "isActive",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_active: Option<bool>,
     #[serde(
         rename = "level",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     #[cfg_attr(
@@ -3599,7 +3962,7 @@ pub struct IntegrationProcdDefElmnt {
     #[serde(
         rename = "sequenceNumber",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     #[cfg_attr(
@@ -3839,7 +4202,7 @@ impl crate::descriptor::Described for IntegrationProcdDefElmnt {
 /// The Metadata API type `IntegrationProcdDefinition`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-integrationprocddefinition.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct IntegrationProcdDefinition {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -3880,31 +4243,23 @@ pub struct IntegrationProcdDefinition {
     pub integration_procedure_output: Option<String>,
     #[serde(rename = "integrationProcedureType", default)]
     pub integration_procedure_type: String,
-    #[serde(
-        rename = "isActive",
-        default,
-        deserialize_with = "crate::empty_element::none_if_empty",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "isActive", default, skip_serializing_if = "Option::is_none")]
     pub is_active: Option<bool>,
     #[serde(
         rename = "isIntegProcdSignatureAvl",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_integ_procd_signature_avl: Option<bool>,
     #[serde(
         rename = "isManagedUsingStdDesigner",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_managed_using_std_designer: Option<bool>,
     #[serde(
         rename = "isMetadataCacheDisabled",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_metadata_cache_disabled: Option<bool>,
@@ -3944,6 +4299,156 @@ pub struct IntegrationProcdDefinition {
         skip_serializing_if = "Option::is_none"
     )]
     pub property_set_config_raw: Option<String>,
+}
+impl<'de> serde::Deserialize<'de> for IntegrationProcdDefinition {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for IntegrationProcdDefinition {
+    const NAME: &'static str = "IntegrationProcdDefinition";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "cleanResponseCacheType",
+        "description",
+        "integProcdName",
+        "integrationProcdDefElmnt",
+        "integrationProcedureDefKey",
+        "integrationProcedureInput",
+        "integrationProcedureOutput",
+        "integrationProcedureType",
+        "isActive",
+        "isIntegProcdSignatureAvl",
+        "isManagedUsingStdDesigner",
+        "isMetadataCacheDisabled",
+        "masterLabel",
+        "overrideKey",
+        "propertySetConfig",
+        "references",
+        "requiredPermission",
+        "subType",
+        "type",
+        "propertySetConfigRaw",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        let mut slot_full_name = None;
+        let mut slot_clean_response_cache_type = None;
+        let mut slot_description = None;
+        let mut slot_integ_procd_name = None;
+        let mut slot_integration_procd_def_elmnt = Default::default();
+        let mut slot_integration_procedure_def_key = None;
+        let mut slot_integration_procedure_input = None;
+        let mut slot_integration_procedure_output = None;
+        let mut slot_integration_procedure_type = None;
+        let mut slot_is_active = None;
+        let mut slot_is_integ_procd_signature_avl = None;
+        let mut slot_is_managed_using_std_designer = None;
+        let mut slot_is_metadata_cache_disabled = None;
+        let mut slot_master_label = None;
+        let mut slot_override_key = None;
+        let mut slot_property_set_config = None;
+        let mut slot_references = None;
+        let mut slot_required_permission = None;
+        let mut slot_sub_type = None;
+        let mut slot_type = None;
+        let mut slot_property_set_config_raw = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(
+                    &mut slot_clean_response_cache_type,
+                    "cleanResponseCacheType",
+                    &mut map,
+                )?,
+                Some(2) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(3) => read_single(&mut slot_integ_procd_name, "integProcdName", &mut map)?,
+                Some(4) => append(&mut slot_integration_procd_def_elmnt, &mut map)?,
+                Some(5) => read_single(
+                    &mut slot_integration_procedure_def_key,
+                    "integrationProcedureDefKey",
+                    &mut map,
+                )?,
+                Some(6) => read_single(
+                    &mut slot_integration_procedure_input,
+                    "integrationProcedureInput",
+                    &mut map,
+                )?,
+                Some(7) => read_single(
+                    &mut slot_integration_procedure_output,
+                    "integrationProcedureOutput",
+                    &mut map,
+                )?,
+                Some(8) => read_single(
+                    &mut slot_integration_procedure_type,
+                    "integrationProcedureType",
+                    &mut map,
+                )?,
+                Some(9) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_active,
+                    "isActive",
+                    &mut map,
+                )?,
+                Some(10) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_integ_procd_signature_avl,
+                    "isIntegProcdSignatureAvl",
+                    &mut map,
+                )?,
+                Some(11) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_managed_using_std_designer,
+                    "isManagedUsingStdDesigner",
+                    &mut map,
+                )?,
+                Some(12) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_metadata_cache_disabled,
+                    "isMetadataCacheDisabled",
+                    &mut map,
+                )?,
+                Some(13) => read_single(&mut slot_master_label, "masterLabel", &mut map)?,
+                Some(14) => read_single(&mut slot_override_key, "overrideKey", &mut map)?,
+                Some(15) => {
+                    read_single(&mut slot_property_set_config, "propertySetConfig", &mut map)?
+                }
+                Some(16) => read_single(&mut slot_references, "references", &mut map)?,
+                Some(17) => read_single(
+                    &mut slot_required_permission,
+                    "requiredPermission",
+                    &mut map,
+                )?,
+                Some(18) => read_single(&mut slot_sub_type, "subType", &mut map)?,
+                Some(19) => read_single(&mut slot_type, "type", &mut map)?,
+                Some(20) => read_single(
+                    &mut slot_property_set_config_raw,
+                    "propertySetConfigRaw",
+                    &mut map,
+                )?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            clean_response_cache_type: slot_clean_response_cache_type.unwrap_or_default(),
+            description: slot_description.unwrap_or_default(),
+            integ_procd_name: slot_integ_procd_name.unwrap_or_default(),
+            integration_procd_def_elmnt: slot_integration_procd_def_elmnt,
+            integration_procedure_def_key: slot_integration_procedure_def_key.unwrap_or_default(),
+            integration_procedure_input: slot_integration_procedure_input.unwrap_or_default(),
+            integration_procedure_output: slot_integration_procedure_output.unwrap_or_default(),
+            integration_procedure_type: slot_integration_procedure_type.unwrap_or_default(),
+            is_active: slot_is_active.unwrap_or_default(),
+            is_integ_procd_signature_avl: slot_is_integ_procd_signature_avl.unwrap_or_default(),
+            is_managed_using_std_designer: slot_is_managed_using_std_designer.unwrap_or_default(),
+            is_metadata_cache_disabled: slot_is_metadata_cache_disabled.unwrap_or_default(),
+            master_label: slot_master_label.unwrap_or_default(),
+            override_key: slot_override_key.unwrap_or_default(),
+            property_set_config: slot_property_set_config.unwrap_or_default(),
+            references: slot_references.unwrap_or_default(),
+            required_permission: slot_required_permission.unwrap_or_default(),
+            sub_type: slot_sub_type.unwrap_or_default(),
+            r#type: slot_type.unwrap_or_default(),
+            property_set_config_raw: slot_property_set_config_raw.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl IntegrationProcdDefinition {
@@ -4459,7 +4964,7 @@ pub struct IntegrationProcedureElementPropertySetConfig {
     #[serde(
         rename = "chainOnStep",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub chain_on_step: Option<bool>,
@@ -4490,14 +4995,14 @@ pub struct IntegrationProcedureElementPropertySetConfig {
     #[serde(
         rename = "disOnTplt",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub dis_on_tplt: Option<bool>,
     #[serde(
         rename = "disableChainable",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub disable_chainable: Option<bool>,
@@ -4534,14 +5039,14 @@ pub struct IntegrationProcedureElementPropertySetConfig {
     #[serde(
         rename = "failOnBlockError",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub fail_on_block_error: Option<bool>,
     #[serde(
         rename = "failOnStepError",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub fail_on_step_error: Option<bool>,
@@ -4564,7 +5069,7 @@ pub struct IntegrationProcedureElementPropertySetConfig {
     #[serde(
         rename = "ignoreCache",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub ignore_cache: Option<bool>,
@@ -4599,14 +5104,14 @@ pub struct IntegrationProcedureElementPropertySetConfig {
     #[serde(
         rename = "isActive",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_active: Option<bool>,
     #[serde(
         rename = "isIfElseBlock",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_if_else_block: Option<bool>,
@@ -4719,21 +5224,21 @@ pub struct IntegrationProcedureElementPropertySetConfig {
     #[serde(
         rename = "returnFullDataJSON",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub return_full_data_json: Option<bool>,
     #[serde(
         rename = "returnOnlyAdditionalOutput",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub return_only_additional_output: Option<bool>,
     #[serde(
         rename = "returnOnlyFailureResponse",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub return_only_failure_response: Option<bool>,
@@ -4752,7 +5257,7 @@ pub struct IntegrationProcedureElementPropertySetConfig {
     #[serde(
         rename = "sendOnlyAdditionalInput",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub send_only_additional_input: Option<bool>,
@@ -4769,14 +5274,14 @@ pub struct IntegrationProcedureElementPropertySetConfig {
     #[serde(
         rename = "useFormulas",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub use_formulas: Option<bool>,
     #[serde(
         rename = "useTemplate",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub use_template: Option<bool>,
@@ -5920,63 +6425,63 @@ pub struct IntegrationProcedurePropertySetConfig {
     #[serde(
         rename = "autoSaveOnStepNext",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub auto_save_on_step_next: Option<bool>,
     #[serde(
         rename = "chainableActualTimeLimit",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub chainable_actual_time_limit: Option<i32>,
     #[serde(
         rename = "chainableCpuLimit",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub chainable_cpu_limit: Option<i32>,
     #[serde(
         rename = "chainableDMLRowsLimit",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub chainable_dml_rows_limit: Option<i32>,
     #[serde(
         rename = "chainableDMLStatementsLimit",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub chainable_dml_statements_limit: Option<i32>,
     #[serde(
         rename = "chainableHeapSizeLimit",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub chainable_heap_size_limit: Option<i32>,
     #[serde(
         rename = "chainableQueriesLimit",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub chainable_queries_limit: Option<i32>,
     #[serde(
         rename = "chainableQueryRowsLimit",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub chainable_query_rows_limit: Option<i32>,
     #[serde(
         rename = "chainableSoslQueriesLimit",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub chainable_sosl_queries_limit: Option<i32>,
@@ -5995,7 +6500,7 @@ pub struct IntegrationProcedurePropertySetConfig {
     #[serde(
         rename = "disableDefinitionCache",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub disable_definition_cache: Option<bool>,
@@ -6008,7 +6513,7 @@ pub struct IntegrationProcedurePropertySetConfig {
     #[serde(
         rename = "includeAllActionsInResponse",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub include_all_actions_in_response: Option<bool>,
@@ -6069,28 +6574,28 @@ pub struct IntegrationProcedurePropertySetConfig {
     #[serde(
         rename = "persistentComponent",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub persistent_component: Option<bool>,
     #[serde(
         rename = "queueableChainableCpuLimit",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub queueable_chainable_cpu_limit: Option<i32>,
     #[serde(
         rename = "queueableChainableHeapSizeLimit",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub queueable_chainable_heap_size_limit: Option<i32>,
     #[serde(
         rename = "queueableChainableQueriesLimit",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub queueable_chainable_queries_limit: Option<i32>,
@@ -6109,7 +6614,7 @@ pub struct IntegrationProcedurePropertySetConfig {
     #[serde(
         rename = "rollbackOnError",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub rollback_on_error: Option<bool>,
@@ -6128,7 +6633,7 @@ pub struct IntegrationProcedurePropertySetConfig {
     #[serde(
         rename = "ttlMinutes",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub ttl_minutes: Option<i32>,

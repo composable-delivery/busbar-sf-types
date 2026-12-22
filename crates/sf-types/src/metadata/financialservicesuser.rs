@@ -6,84 +6,84 @@ pub struct OmniScriptElementPropertySetConfig {
     #[serde(
         rename = "BStandalone",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub b_standalone: Option<bool>,
     #[serde(
         rename = "accessibleInFutureSteps",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub accessible_in_future_steps: Option<bool>,
     #[serde(
         rename = "allOrNone",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub all_or_none: Option<bool>,
     #[serde(
         rename = "allowClear",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub allow_clear: Option<bool>,
     #[serde(
         rename = "allowDelete",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub allow_delete: Option<bool>,
     #[serde(
         rename = "allowEdit",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub allow_edit: Option<bool>,
     #[serde(
         rename = "allowNegative",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub allow_negative: Option<bool>,
     #[serde(
         rename = "allowNew",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub allow_new: Option<bool>,
     #[serde(
         rename = "allowSaveChanges",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub allow_save_changes: Option<bool>,
     #[serde(
         rename = "allowSaveForLater",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub allow_save_for_later: Option<bool>,
     #[serde(
         rename = "applyIfError",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub apply_if_error: Option<bool>,
     #[serde(
         rename = "ariaLevel",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub aria_level: Option<i32>,
@@ -108,7 +108,7 @@ pub struct OmniScriptElementPropertySetConfig {
     #[serde(
         rename = "autoSaveChanges",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub auto_save_changes: Option<bool>,
@@ -135,7 +135,7 @@ pub struct OmniScriptElementPropertySetConfig {
     #[serde(
         rename = "callFrequency",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub call_frequency: Option<i32>,
@@ -166,14 +166,14 @@ pub struct OmniScriptElementPropertySetConfig {
     #[serde(
         rename = "clearValue",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub clear_value: Option<bool>,
     #[serde(
         rename = "collapse",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub collapse: Option<bool>,
@@ -204,14 +204,14 @@ pub struct OmniScriptElementPropertySetConfig {
     #[serde(
         rename = "confirm",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub confirm: Option<bool>,
     #[serde(
         rename = "confirmationOnDelete",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub confirmation_on_delete: Option<bool>,
@@ -230,7 +230,7 @@ pub struct OmniScriptElementPropertySetConfig {
     #[serde(
         rename = "controlWidth",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub control_width: Option<i32>,
@@ -249,7 +249,7 @@ pub struct OmniScriptElementPropertySetConfig {
     #[serde(
         rename = "dataJSON",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub data_json: Option<bool>,
@@ -296,7 +296,7 @@ pub struct OmniScriptElementPropertySetConfig {
     #[serde(
         rename = "debounceValue",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub debounce_value: Option<i32>,
@@ -333,35 +333,35 @@ pub struct OmniScriptElementPropertySetConfig {
     #[serde(
         rename = "disOnTplt",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub dis_on_tplt: Option<bool>,
     #[serde(
         rename = "disableDataFilter",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub disable_data_filter: Option<bool>,
     #[serde(
         rename = "displayCurrencyCode",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub display_currency_code: Option<bool>,
     #[serde(
         rename = "displayHeight",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub display_height: Option<i32>,
     #[serde(
         rename = "displayWidth",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub display_width: Option<i32>,
@@ -396,7 +396,7 @@ pub struct OmniScriptElementPropertySetConfig {
     #[serde(
         rename = "editMode",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub edit_mode: Option<bool>,
@@ -441,35 +441,35 @@ pub struct OmniScriptElementPropertySetConfig {
     #[serde(
         rename = "enableActionMessage",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_action_message: Option<bool>,
     #[serde(
         rename = "enableCaption",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_caption: Option<bool>,
     #[serde(
         rename = "enableDefaultAbort",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_default_abort: Option<bool>,
     #[serde(
         rename = "enableGoogleMapsAutocomplete",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_google_maps_autocomplete: Option<bool>,
     #[serde(
         rename = "enableLookup",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_lookup: Option<bool>,
@@ -548,14 +548,14 @@ pub struct OmniScriptElementPropertySetConfig {
     #[serde(
         rename = "headingLevel",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub heading_level: Option<i32>,
     #[serde(
         rename = "help",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub help: Option<bool>,
@@ -564,42 +564,42 @@ pub struct OmniScriptElementPropertySetConfig {
     #[serde(
         rename = "hide",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub hide: Option<bool>,
     #[serde(
         rename = "hideEditButton",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub hide_edit_button: Option<bool>,
     #[serde(
         rename = "hideGroupSep",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub hide_group_sep: Option<bool>,
     #[serde(
         rename = "hideLabel",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub hide_label: Option<bool>,
     #[serde(
         rename = "hideMap",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub hide_map: Option<bool>,
     #[serde(
         rename = "horizontalMode",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub horizontal_mode: Option<bool>,
@@ -626,14 +626,14 @@ pub struct OmniScriptElementPropertySetConfig {
     #[serde(
         rename = "ignoreCache",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub ignore_cache: Option<bool>,
     #[serde(
         rename = "imageCountInRow",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub image_count_in_row: Option<i32>,
@@ -646,7 +646,7 @@ pub struct OmniScriptElementPropertySetConfig {
     #[serde(
         rename = "inputWidth",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub input_width: Option<i32>,
@@ -717,14 +717,14 @@ pub struct OmniScriptElementPropertySetConfig {
     #[serde(
         rename = "maxDisplay",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub max_display: Option<i32>,
     #[serde(
         rename = "maxLength",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub max_length: Option<i32>,
@@ -741,7 +741,7 @@ pub struct OmniScriptElementPropertySetConfig {
     #[serde(
         rename = "minLength",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub min_length: Option<i32>,
@@ -764,7 +764,7 @@ pub struct OmniScriptElementPropertySetConfig {
     #[serde(
         rename = "multiple",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub multiple: Option<bool>,
@@ -787,7 +787,7 @@ pub struct OmniScriptElementPropertySetConfig {
     #[serde(
         rename = "nextWidth",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub next_width: Option<i32>,
@@ -806,7 +806,7 @@ pub struct OmniScriptElementPropertySetConfig {
     #[serde(
         rename = "optionHeight",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub option_height: Option<i32>,
@@ -819,7 +819,7 @@ pub struct OmniScriptElementPropertySetConfig {
     #[serde(
         rename = "optionWidth",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub option_width: Option<i32>,
@@ -834,7 +834,7 @@ pub struct OmniScriptElementPropertySetConfig {
     #[serde(
         rename = "padding",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub padding: Option<i32>,
@@ -873,7 +873,7 @@ pub struct OmniScriptElementPropertySetConfig {
     #[serde(
         rename = "previousWidth",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub previous_width: Option<i32>,
@@ -886,7 +886,7 @@ pub struct OmniScriptElementPropertySetConfig {
     #[serde(
         rename = "pubsub",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub pubsub: Option<bool>,
@@ -899,28 +899,28 @@ pub struct OmniScriptElementPropertySetConfig {
     #[serde(
         rename = "radioLabelsWidth",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub radio_labels_width: Option<i32>,
     #[serde(
         rename = "rangeHigh",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub range_high: Option<i32>,
     #[serde(
         rename = "rangeLow",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub range_low: Option<i32>,
     #[serde(
         rename = "readOnly",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub read_only: Option<bool>,
@@ -939,7 +939,7 @@ pub struct OmniScriptElementPropertySetConfig {
     #[serde(
         rename = "redirectNextWidth",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub redirect_next_width: Option<i32>,
@@ -958,7 +958,7 @@ pub struct OmniScriptElementPropertySetConfig {
     #[serde(
         rename = "redirectPreviousWidth",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub redirect_previous_width: Option<i32>,
@@ -995,42 +995,42 @@ pub struct OmniScriptElementPropertySetConfig {
     #[serde(
         rename = "remoteTimeout",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub remote_timeout: Option<i32>,
     #[serde(
         rename = "repeat",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub repeat: Option<bool>,
     #[serde(
         rename = "repeatClone",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub repeat_clone: Option<bool>,
     #[serde(
         rename = "repeatLimit",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub repeat_limit: Option<i32>,
     #[serde(
         rename = "replace",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub replace: Option<bool>,
     #[serde(
         rename = "required",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub required: Option<bool>,
@@ -1063,14 +1063,14 @@ pub struct OmniScriptElementPropertySetConfig {
     #[serde(
         rename = "restoreDefaultValuesOnCancel",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub restore_default_values_on_cancel: Option<bool>,
     #[serde(
         rename = "sanitize",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub sanitize: Option<bool>,
@@ -1123,7 +1123,7 @@ pub struct OmniScriptElementPropertySetConfig {
     #[serde(
         rename = "showInputWidth",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub show_input_width: Option<bool>,
@@ -1136,7 +1136,7 @@ pub struct OmniScriptElementPropertySetConfig {
     #[serde(
         rename = "showPopup",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub show_popup: Option<bool>,
@@ -1155,7 +1155,7 @@ pub struct OmniScriptElementPropertySetConfig {
     #[serde(
         rename = "ssm",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub ssm: Option<bool>,
@@ -1168,7 +1168,7 @@ pub struct OmniScriptElementPropertySetConfig {
     #[serde(
         rename = "step",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub step: Option<i32>,
@@ -1223,7 +1223,7 @@ pub struct OmniScriptElementPropertySetConfig {
     #[serde(
         rename = "timeInterval",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub time_interval: Option<i32>,
@@ -1242,28 +1242,28 @@ pub struct OmniScriptElementPropertySetConfig {
     #[serde(
         rename = "uploadContDoc",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub upload_cont_doc: Option<bool>,
     #[serde(
         rename = "useContinuation",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub use_continuation: Option<bool>,
     #[serde(
         rename = "useDataJson",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub use_data_json: Option<bool>,
     #[serde(
         rename = "useTemplate",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub use_template: Option<bool>,
@@ -1290,7 +1290,7 @@ pub struct OmniScriptElementPropertySetConfig {
     #[serde(
         rename = "wpm",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub wpm: Option<bool>,
@@ -4831,7 +4831,7 @@ impl crate::descriptor::Described for OmniScriptElementPropertySetConfig {
 /// The Metadata API type `OmniscriptDefinition`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-omniscriptdefinition.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct OmniscriptDefinition {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -4848,24 +4848,17 @@ pub struct OmniscriptDefinition {
         skip_serializing_if = "Option::is_none"
     )]
     pub designer_customization_type: Option<String>,
-    #[serde(
-        rename = "isActive",
-        default,
-        deserialize_with = "crate::empty_element::none_if_empty",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "isActive", default, skip_serializing_if = "Option::is_none")]
     pub is_active: Option<bool>,
     #[serde(
         rename = "isManagedUsingStdDesigner",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_managed_using_std_designer: Option<bool>,
     #[serde(
         rename = "isOmniscriptReusable",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_omniscript_reusable: Option<bool>,
@@ -4907,12 +4900,7 @@ pub struct OmniscriptDefinition {
     pub sub_type: Option<String>,
     #[serde(rename = "type", default, skip_serializing_if = "Option::is_none")]
     pub r#type: Option<String>,
-    #[serde(
-        rename = "usageType",
-        default,
-        deserialize_with = "crate::empty_element::none_if_empty",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "usageType", default, skip_serializing_if = "Option::is_none")]
     pub usage_type: Option<OmniscriptUsageType>,
     #[serde(
         rename = "propertySetConfigRaw",
@@ -4920,6 +4908,124 @@ pub struct OmniscriptDefinition {
         skip_serializing_if = "Option::is_none"
     )]
     pub property_set_config_raw: Option<String>,
+}
+impl<'de> serde::Deserialize<'de> for OmniscriptDefinition {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for OmniscriptDefinition {
+    const NAME: &'static str = "OmniscriptDefinition";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "description",
+        "designerCustomizationType",
+        "isActive",
+        "isManagedUsingStdDesigner",
+        "isOmniscriptReusable",
+        "masterLabel",
+        "omniscriptDefinitionElement",
+        "omniscriptLanguage",
+        "omniscriptName",
+        "overrideKey",
+        "propertySetConfig",
+        "references",
+        "subType",
+        "type",
+        "usageType",
+        "propertySetConfigRaw",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        let mut slot_full_name = None;
+        let mut slot_description = None;
+        let mut slot_designer_customization_type = None;
+        let mut slot_is_active = None;
+        let mut slot_is_managed_using_std_designer = None;
+        let mut slot_is_omniscript_reusable = None;
+        let mut slot_master_label = None;
+        let mut slot_omniscript_definition_element = Default::default();
+        let mut slot_omniscript_language = None;
+        let mut slot_omniscript_name = None;
+        let mut slot_override_key = None;
+        let mut slot_property_set_config = None;
+        let mut slot_references = None;
+        let mut slot_sub_type = None;
+        let mut slot_type = None;
+        let mut slot_usage_type = None;
+        let mut slot_property_set_config_raw = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(2) => read_single(
+                    &mut slot_designer_customization_type,
+                    "designerCustomizationType",
+                    &mut map,
+                )?,
+                Some(3) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_active,
+                    "isActive",
+                    &mut map,
+                )?,
+                Some(4) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_managed_using_std_designer,
+                    "isManagedUsingStdDesigner",
+                    &mut map,
+                )?,
+                Some(5) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_omniscript_reusable,
+                    "isOmniscriptReusable",
+                    &mut map,
+                )?,
+                Some(6) => read_single(&mut slot_master_label, "masterLabel", &mut map)?,
+                Some(7) => append(&mut slot_omniscript_definition_element, &mut map)?,
+                Some(8) => read_single(
+                    &mut slot_omniscript_language,
+                    "omniscriptLanguage",
+                    &mut map,
+                )?,
+                Some(9) => read_single(&mut slot_omniscript_name, "omniscriptName", &mut map)?,
+                Some(10) => read_single(&mut slot_override_key, "overrideKey", &mut map)?,
+                Some(11) => {
+                    read_single(&mut slot_property_set_config, "propertySetConfig", &mut map)?
+                }
+                Some(12) => read_single(&mut slot_references, "references", &mut map)?,
+                Some(13) => read_single(&mut slot_sub_type, "subType", &mut map)?,
+                Some(14) => read_single(&mut slot_type, "type", &mut map)?,
+                Some(15) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_usage_type,
+                    "usageType",
+                    &mut map,
+                )?,
+                Some(16) => read_single(
+                    &mut slot_property_set_config_raw,
+                    "propertySetConfigRaw",
+                    &mut map,
+                )?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            description: slot_description.unwrap_or_default(),
+            designer_customization_type: slot_designer_customization_type.unwrap_or_default(),
+            is_active: slot_is_active.unwrap_or_default(),
+            is_managed_using_std_designer: slot_is_managed_using_std_designer.unwrap_or_default(),
+            is_omniscript_reusable: slot_is_omniscript_reusable.unwrap_or_default(),
+            master_label: slot_master_label.unwrap_or_default(),
+            omniscript_definition_element: slot_omniscript_definition_element,
+            omniscript_language: slot_omniscript_language.unwrap_or_default(),
+            omniscript_name: slot_omniscript_name.unwrap_or_default(),
+            override_key: slot_override_key.unwrap_or_default(),
+            property_set_config: slot_property_set_config.unwrap_or_default(),
+            references: slot_references.unwrap_or_default(),
+            sub_type: slot_sub_type.unwrap_or_default(),
+            r#type: slot_type.unwrap_or_default(),
+            usage_type: slot_usage_type.unwrap_or_default(),
+            property_set_config_raw: slot_property_set_config_raw.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl OmniscriptDefinition {
@@ -5303,21 +5409,21 @@ pub struct OmniscriptDefinitionElement {
     #[serde(
         rename = "isActive",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_active: Option<bool>,
     #[serde(
         rename = "isOmniscriptReusable",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_omniscript_reusable: Option<bool>,
     #[serde(
         rename = "level",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     #[cfg_attr(
@@ -5339,7 +5445,7 @@ pub struct OmniscriptDefinitionElement {
     #[serde(
         rename = "parentElementType",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub parent_element_type: Option<OmniscriptElementType>,
@@ -5352,7 +5458,7 @@ pub struct OmniscriptDefinitionElement {
     #[serde(
         rename = "sequenceNumber",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     #[cfg_attr(

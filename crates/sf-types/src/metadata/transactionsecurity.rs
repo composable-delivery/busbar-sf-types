@@ -76,7 +76,7 @@ pub(crate) static MONITORED_EVENTS_DESCRIPTOR: crate::descriptor::TypeDescriptor
 impl crate::descriptor::Described for MonitoredEvents {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &MONITORED_EVENTS_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct TransactionSecurityAction {
     #[serde(rename = "block", default)]
@@ -89,13 +89,60 @@ pub struct TransactionSecurityAction {
     pub notifications: Vec<TransactionSecurityNotification>,
     #[serde(rename = "twoFactorAuthentication", default)]
     pub two_factor_authentication: bool,
-    #[serde(
-        rename = "useStepUp",
-        default,
-        deserialize_with = "crate::empty_element::none_if_empty",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "useStepUp", default, skip_serializing_if = "Option::is_none")]
     pub use_step_up: Option<bool>,
+}
+impl<'de> serde::Deserialize<'de> for TransactionSecurityAction {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for TransactionSecurityAction {
+    const NAME: &'static str = "TransactionSecurityAction";
+    const FIELDS: &'static [&'static str] = &[
+        "block",
+        "endSession",
+        "freezeUser",
+        "notifications",
+        "twoFactorAuthentication",
+        "useStepUp",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        let mut slot_block = None;
+        let mut slot_end_session = None;
+        let mut slot_freeze_user = None;
+        let mut slot_notifications = Default::default();
+        let mut slot_two_factor_authentication = None;
+        let mut slot_use_step_up = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_block, "block", &mut map)?,
+                Some(1) => read_single(&mut slot_end_session, "endSession", &mut map)?,
+                Some(2) => read_single(&mut slot_freeze_user, "freezeUser", &mut map)?,
+                Some(3) => append(&mut slot_notifications, &mut map)?,
+                Some(4) => read_single(
+                    &mut slot_two_factor_authentication,
+                    "twoFactorAuthentication",
+                    &mut map,
+                )?,
+                Some(5) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_use_step_up,
+                    "useStepUp",
+                    &mut map,
+                )?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            block: slot_block.unwrap_or_default(),
+            end_session: slot_end_session.unwrap_or_default(),
+            freeze_user: slot_freeze_user.unwrap_or_default(),
+            notifications: slot_notifications,
+            two_factor_authentication: slot_two_factor_authentication.unwrap_or_default(),
+            use_step_up: slot_use_step_up.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl TransactionSecurityAction {
@@ -484,14 +531,14 @@ pub struct TransactionSecurityPolicy {
     #[serde(
         rename = "eventName",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub event_name: Option<TransactionSecurityEventName>,
     #[serde(
         rename = "eventType",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub event_type: Option<MonitoredEvents>,
@@ -518,7 +565,7 @@ pub struct TransactionSecurityPolicy {
     #[serde(
         rename = "type",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub r#type: Option<TxnSecurityPolicyType>,

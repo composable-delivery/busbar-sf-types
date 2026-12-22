@@ -71,13 +71,38 @@ pub(crate) static EVENT_LOG_OBJECT_DESCRIPTOR: crate::descriptor::TypeDescriptor
 impl crate::descriptor::Described for EventLogObject {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &EVENT_LOG_OBJECT_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct EventLogObjectSettings {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
     #[serde(rename = "eventLogObjects", default)]
     pub event_log_objects: Vec<EventLogObject>,
+}
+impl<'de> serde::Deserialize<'de> for EventLogObjectSettings {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for EventLogObjectSettings {
+    const NAME: &'static str = "EventLogObjectSettings";
+    const FIELDS: &'static [&'static str] = &["fullName", "eventLogObjects"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_full_name = None;
+        let mut slot_event_log_objects = Default::default();
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => append(&mut slot_event_log_objects, &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            event_log_objects: slot_event_log_objects,
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl EventLogObjectSettings {

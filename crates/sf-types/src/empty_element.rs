@@ -2,11 +2,12 @@
 //!
 //! Salesforce writes an empty element, such as `<gender></gender>`, for some absent optional
 //! values. The XML deserializer offers that element to the value's type, which refuses it.
-//! [`none_if_empty`] is the `deserialize_with` function of those fields: an element that is
+//! [`NoneIfEmpty`] is the way the generated types read those fields: an element that is
 //! empty or only whitespace is `None`, and any other content is read exactly as it is without
-//! the function.
+//! it.
 
-use serde::de::{Deserialize, Deserializer, IntoDeserializer, Visitor};
+use crate::struct_reader::ReadAs;
+use serde::de::{Deserialize, DeserializeOwned, Deserializer, IntoDeserializer, Visitor};
 use serde::forward_to_deserialize_any;
 use std::cell::Cell;
 use std::fmt;
@@ -18,14 +19,14 @@ use std::marker::PhantomData;
 /// A value the format marks as absent, such as JSON `null`, is `None`. An element with content
 /// that is not a valid `T` is an error. `T` is a generated enum (a
 /// [`DeclaredEnum`](crate::declared_enum::DeclaredEnum), for which text that is not blank
-/// and not a declared value is such content), a number, a [`Decimal`](crate::Decimal) or a boolean; the generated
-/// types name this function in `#[serde(deserialize_with = "...")]` on their optional fields of
-/// those types.
+/// and not a declared value is such content), a number, a [`Decimal`](crate::Decimal) or a
+/// boolean; the generated types read their optional fields of those types through
+/// [`NoneIfEmpty`].
 ///
 /// # Errors
 ///
 /// Returns the deserializer's error when the element holds content that is not a valid `T`.
-pub fn none_if_empty<'de, D, T>(deserializer: D) -> Result<Option<T>, D::Error>
+fn none_if_empty<'de, D, T>(deserializer: D) -> Result<Option<T>, D::Error>
 where
     D: Deserializer<'de>,
     T: Deserialize<'de>,
@@ -33,6 +34,17 @@ where
     deserializer.deserialize_option(OptionProbe {
         marker: PhantomData,
     })
+}
+
+/// The way an optional enum, number, decimal or boolean is read: `Some(value)` from an element
+/// with a value, and `None` from one that is empty or holds only whitespace.
+#[derive(Debug, Clone, Copy)]
+pub(crate) struct NoneIfEmpty;
+
+impl<T: DeserializeOwned> ReadAs<Option<T>> for NoneIfEmpty {
+    fn read_as<'de, D: Deserializer<'de>>(deserializer: D) -> Result<Option<T>, D::Error> {
+        none_if_empty(deserializer)
+    }
 }
 
 /// Reads an optional `T`: an absent value (JSON `null`, or an XML element the deserializer

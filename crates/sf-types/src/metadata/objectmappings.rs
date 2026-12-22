@@ -6,14 +6,14 @@ pub struct FieldSourceTargetMap {
     #[serde(
         rename = "creationType",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub creation_type: Option<crate::common::DefinitionCreationType>,
     #[serde(
         rename = "filterApplied",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub filter_applied: Option<bool>,
@@ -32,7 +32,7 @@ pub struct FieldSourceTargetMap {
     #[serde(
         rename = "isSourceFormula",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_source_formula: Option<bool>,
@@ -451,7 +451,7 @@ impl crate::component::MetadataType for ObjectFieldValueMapping {
 /// The Metadata API type `ObjectSourceTargetMap`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-objectsourcetargetmap.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ObjectSourceTargetMap {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -459,7 +459,6 @@ pub struct ObjectSourceTargetMap {
     #[serde(
         rename = "creationType",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub creation_type: Option<crate::common::DefinitionCreationType>,
@@ -470,7 +469,6 @@ pub struct ObjectSourceTargetMap {
     #[serde(
         rename = "sequenceNbr",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub sequence_nbr: Option<i32>,
@@ -478,6 +476,62 @@ pub struct ObjectSourceTargetMap {
     pub source_object_name: String,
     #[serde(rename = "targetObjectName", default)]
     pub target_object_name: String,
+}
+impl<'de> serde::Deserialize<'de> for ObjectSourceTargetMap {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for ObjectSourceTargetMap {
+    const NAME: &'static str = "ObjectSourceTargetMap";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "creationType",
+        "fieldSourceTargetMaps",
+        "masterLabel",
+        "sequenceNbr",
+        "sourceObjectName",
+        "targetObjectName",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        let mut slot_full_name = None;
+        let mut slot_creation_type = None;
+        let mut slot_field_source_target_maps = Default::default();
+        let mut slot_master_label = None;
+        let mut slot_sequence_nbr = None;
+        let mut slot_source_object_name = None;
+        let mut slot_target_object_name = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_creation_type,
+                    "creationType",
+                    &mut map,
+                )?,
+                Some(2) => append(&mut slot_field_source_target_maps, &mut map)?,
+                Some(3) => read_single(&mut slot_master_label, "masterLabel", &mut map)?,
+                Some(4) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_sequence_nbr,
+                    "sequenceNbr",
+                    &mut map,
+                )?,
+                Some(5) => read_single(&mut slot_source_object_name, "sourceObjectName", &mut map)?,
+                Some(6) => read_single(&mut slot_target_object_name, "targetObjectName", &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            creation_type: slot_creation_type.unwrap_or_default(),
+            field_source_target_maps: slot_field_source_target_maps,
+            master_label: slot_master_label.unwrap_or_default(),
+            sequence_nbr: slot_sequence_nbr.unwrap_or_default(),
+            source_object_name: slot_source_object_name.unwrap_or_default(),
+            target_object_name: slot_target_object_name.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl ObjectSourceTargetMap {

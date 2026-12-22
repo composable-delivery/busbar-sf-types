@@ -33,7 +33,7 @@ pub struct ForecastingFilter {
     #[serde(
         rename = "isProtected",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_protected: Option<bool>,
@@ -255,7 +255,7 @@ pub struct ForecastingFilterCondition {
     #[serde(
         rename = "isProtected",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_protected: Option<bool>,
@@ -491,7 +491,7 @@ impl crate::component::MetadataType for ForecastingFilterCondition {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ForecastingGroup {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -506,6 +506,50 @@ pub struct ForecastingGroup {
     pub master_label: String,
     #[serde(rename = "sourceObject", default)]
     pub source_object: String,
+}
+impl<'de> serde::Deserialize<'de> for ForecastingGroup {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for ForecastingGroup {
+    const NAME: &'static str = "ForecastingGroup";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "developerName",
+        "forecastingGroupItems",
+        "groupField",
+        "masterLabel",
+        "sourceObject",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_full_name = None;
+        let mut slot_developer_name = None;
+        let mut slot_forecasting_group_items = Default::default();
+        let mut slot_group_field = None;
+        let mut slot_master_label = None;
+        let mut slot_source_object = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(&mut slot_developer_name, "developerName", &mut map)?,
+                Some(2) => append(&mut slot_forecasting_group_items, &mut map)?,
+                Some(3) => read_single(&mut slot_group_field, "groupField", &mut map)?,
+                Some(4) => read_single(&mut slot_master_label, "masterLabel", &mut map)?,
+                Some(5) => read_single(&mut slot_source_object, "sourceObject", &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            developer_name: slot_developer_name.unwrap_or_default(),
+            forecasting_group_items: slot_forecasting_group_items,
+            group_field: slot_group_field.unwrap_or_default(),
+            master_label: slot_master_label.unwrap_or_default(),
+            source_object: slot_source_object.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl ForecastingGroup {
@@ -769,7 +813,7 @@ pub struct ForecastingSourceDefinition {
     #[serde(
         rename = "isProtected",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_protected: Option<bool>,
@@ -1076,7 +1120,7 @@ pub struct ForecastingType {
     #[serde(
         rename = "hasCustomGroup",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub has_custom_group: Option<bool>,
@@ -1423,7 +1467,7 @@ pub struct ForecastingTypeSource {
     #[serde(
         rename = "isProtected",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_protected: Option<bool>,
@@ -1658,7 +1702,7 @@ pub struct WinProbabilityScoringSetup {
     #[serde(
         rename = "status",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub status: Option<WinProbabilityScoringStatus>,

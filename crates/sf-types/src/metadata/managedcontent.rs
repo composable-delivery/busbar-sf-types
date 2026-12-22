@@ -229,14 +229,14 @@ pub struct ManagedContentNodeType {
     #[serde(
         rename = "isLocalizable",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_localizable: Option<bool>,
     #[serde(
         rename = "isRequired",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_required: Option<bool>,
@@ -414,7 +414,7 @@ impl crate::descriptor::Described for ManagedContentNodeType {
 /// The Metadata API type `ManagedContentType`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-managedcontenttype.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ManagedContentType {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -430,7 +430,6 @@ pub struct ManagedContentType {
     #[serde(
         rename = "isMetadataContent",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_metadata_content: Option<bool>,
@@ -438,6 +437,54 @@ pub struct ManagedContentType {
     pub managed_content_node_types: Vec<ManagedContentNodeType>,
     #[serde(rename = "masterLabel", default)]
     pub master_label: String,
+}
+impl<'de> serde::Deserialize<'de> for ManagedContentType {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for ManagedContentType {
+    const NAME: &'static str = "ManagedContentType";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "description",
+        "developerName",
+        "isMetadataContent",
+        "managedContentNodeTypes",
+        "masterLabel",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        let mut slot_full_name = None;
+        let mut slot_description = None;
+        let mut slot_developer_name = None;
+        let mut slot_is_metadata_content = None;
+        let mut slot_managed_content_node_types = Default::default();
+        let mut slot_master_label = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(2) => read_single(&mut slot_developer_name, "developerName", &mut map)?,
+                Some(3) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_metadata_content,
+                    "isMetadataContent",
+                    &mut map,
+                )?,
+                Some(4) => append(&mut slot_managed_content_node_types, &mut map)?,
+                Some(5) => read_single(&mut slot_master_label, "masterLabel", &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            description: slot_description.unwrap_or_default(),
+            developer_name: slot_developer_name.unwrap_or_default(),
+            is_metadata_content: slot_is_metadata_content.unwrap_or_default(),
+            managed_content_node_types: slot_managed_content_node_types,
+            master_label: slot_master_label.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl ManagedContentType {
@@ -597,14 +644,14 @@ pub struct ManagedEventSubscription {
     #[serde(
         rename = "defaultReplay",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub default_replay: Option<EventSubscriptionReplayPreset>,
     #[serde(
         rename = "errorRecoveryReplay",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub error_recovery_replay: Option<EventSubscriptionReplayPreset>,
@@ -613,7 +660,7 @@ pub struct ManagedEventSubscription {
     #[serde(
         rename = "state",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub state: Option<EventSubscriptionAdminState>,

@@ -71,7 +71,7 @@ pub(crate) static ATTACHMENT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
 impl crate::descriptor::Described for Attachment {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &ATTACHMENT_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct EmailFolder {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -79,7 +79,6 @@ pub struct EmailFolder {
     #[serde(
         rename = "accessType",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub access_type: Option<crate::common::FolderAccessTypes>,
@@ -90,12 +89,63 @@ pub struct EmailFolder {
     #[serde(
         rename = "publicFolderAccess",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub public_folder_access: Option<crate::common::PublicFolderAccess>,
     #[serde(rename = "sharedTo", default, skip_serializing_if = "Option::is_none")]
     pub shared_to: Option<crate::common::SharedTo>,
+}
+impl<'de> serde::Deserialize<'de> for EmailFolder {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for EmailFolder {
+    const NAME: &'static str = "EmailFolder";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "accessType",
+        "folderShares",
+        "name",
+        "publicFolderAccess",
+        "sharedTo",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        let mut slot_full_name = None;
+        let mut slot_access_type = None;
+        let mut slot_folder_shares = Default::default();
+        let mut slot_name = None;
+        let mut slot_public_folder_access = None;
+        let mut slot_shared_to = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_access_type,
+                    "accessType",
+                    &mut map,
+                )?,
+                Some(2) => append(&mut slot_folder_shares, &mut map)?,
+                Some(3) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(4) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_public_folder_access,
+                    "publicFolderAccess",
+                    &mut map,
+                )?,
+                Some(5) => read_single(&mut slot_shared_to, "sharedTo", &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            access_type: slot_access_type.unwrap_or_default(),
+            folder_shares: slot_folder_shares,
+            name: slot_name.unwrap_or_default(),
+            public_folder_access: slot_public_folder_access.unwrap_or_default(),
+            shared_to: slot_shared_to.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl EmailFolder {
@@ -260,7 +310,7 @@ pub struct EmailServicesAddress {
     #[serde(
         rename = "isActive",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_active: Option<bool>,
@@ -534,7 +584,7 @@ impl crate::descriptor::Described for EmailServicesErrorAction {
 /// The Metadata API type `EmailServicesFunction`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-emailservicesfunction.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct EmailServicesFunction {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -565,43 +615,173 @@ pub struct EmailServicesFunction {
     pub function_inactive_action: EmailServicesErrorAction,
     #[serde(rename = "functionName", default)]
     pub function_name: String,
-    #[serde(
-        rename = "isActive",
-        default,
-        deserialize_with = "crate::empty_element::none_if_empty",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "isActive", default, skip_serializing_if = "Option::is_none")]
     pub is_active: Option<bool>,
     #[serde(
         rename = "isAuthenticationRequired",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_authentication_required: Option<bool>,
     #[serde(
         rename = "isErrorRoutingEnabled",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_error_routing_enabled: Option<bool>,
     #[serde(
         rename = "isTextAttachmentsAsBinary",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_text_attachments_as_binary: Option<bool>,
     #[serde(
         rename = "isTlsRequired",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_tls_required: Option<bool>,
     #[serde(rename = "overLimitAction")]
     pub over_limit_action: EmailServicesErrorAction,
+}
+impl<'de> serde::Deserialize<'de> for EmailServicesFunction {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for EmailServicesFunction {
+    const NAME: &'static str = "EmailServicesFunction";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "apexClass",
+        "attachmentOption",
+        "authenticationFailureAction",
+        "authorizationFailureAction",
+        "authorizedSenders",
+        "emailServicesAddresses",
+        "errorRoutingAddress",
+        "functionInactiveAction",
+        "functionName",
+        "isActive",
+        "isAuthenticationRequired",
+        "isErrorRoutingEnabled",
+        "isTextAttachmentsAsBinary",
+        "isTlsRequired",
+        "overLimitAction",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, required, Keys};
+        let mut slot_full_name = None;
+        let mut slot_apex_class = None;
+        let mut slot_attachment_option = None;
+        let mut slot_authentication_failure_action = None;
+        let mut slot_authorization_failure_action = None;
+        let mut slot_authorized_senders = None;
+        let mut slot_email_services_addresses = Default::default();
+        let mut slot_error_routing_address = None;
+        let mut slot_function_inactive_action = None;
+        let mut slot_function_name = None;
+        let mut slot_is_active = None;
+        let mut slot_is_authentication_required = None;
+        let mut slot_is_error_routing_enabled = None;
+        let mut slot_is_text_attachments_as_binary = None;
+        let mut slot_is_tls_required = None;
+        let mut slot_over_limit_action = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(&mut slot_apex_class, "apexClass", &mut map)?,
+                Some(2) => read_single(&mut slot_attachment_option, "attachmentOption", &mut map)?,
+                Some(3) => read_single(
+                    &mut slot_authentication_failure_action,
+                    "authenticationFailureAction",
+                    &mut map,
+                )?,
+                Some(4) => read_single(
+                    &mut slot_authorization_failure_action,
+                    "authorizationFailureAction",
+                    &mut map,
+                )?,
+                Some(5) => {
+                    read_single(&mut slot_authorized_senders, "authorizedSenders", &mut map)?
+                }
+                Some(6) => append(&mut slot_email_services_addresses, &mut map)?,
+                Some(7) => read_single(
+                    &mut slot_error_routing_address,
+                    "errorRoutingAddress",
+                    &mut map,
+                )?,
+                Some(8) => read_single(
+                    &mut slot_function_inactive_action,
+                    "functionInactiveAction",
+                    &mut map,
+                )?,
+                Some(9) => read_single(&mut slot_function_name, "functionName", &mut map)?,
+                Some(10) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_active,
+                    "isActive",
+                    &mut map,
+                )?,
+                Some(11) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_authentication_required,
+                    "isAuthenticationRequired",
+                    &mut map,
+                )?,
+                Some(12) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_error_routing_enabled,
+                    "isErrorRoutingEnabled",
+                    &mut map,
+                )?,
+                Some(13) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_text_attachments_as_binary,
+                    "isTextAttachmentsAsBinary",
+                    &mut map,
+                )?,
+                Some(14) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_tls_required,
+                    "isTlsRequired",
+                    &mut map,
+                )?,
+                Some(15) => read_single(&mut slot_over_limit_action, "overLimitAction", &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        let slot_attachment_option = required(slot_attachment_option, "attachmentOption", &map)?;
+        let slot_authentication_failure_action = required(
+            slot_authentication_failure_action,
+            "authenticationFailureAction",
+            &map,
+        )?;
+        let slot_authorization_failure_action = required(
+            slot_authorization_failure_action,
+            "authorizationFailureAction",
+            &map,
+        )?;
+        let slot_function_inactive_action = required(
+            slot_function_inactive_action,
+            "functionInactiveAction",
+            &map,
+        )?;
+        let slot_over_limit_action = required(slot_over_limit_action, "overLimitAction", &map)?;
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            apex_class: slot_apex_class.unwrap_or_default(),
+            attachment_option: slot_attachment_option,
+            authentication_failure_action: slot_authentication_failure_action,
+            authorization_failure_action: slot_authorization_failure_action,
+            authorized_senders: slot_authorized_senders.unwrap_or_default(),
+            email_services_addresses: slot_email_services_addresses,
+            error_routing_address: slot_error_routing_address.unwrap_or_default(),
+            function_inactive_action: slot_function_inactive_action,
+            function_name: slot_function_name.unwrap_or_default(),
+            is_active: slot_is_active.unwrap_or_default(),
+            is_authentication_required: slot_is_authentication_required.unwrap_or_default(),
+            is_error_routing_enabled: slot_is_error_routing_enabled.unwrap_or_default(),
+            is_text_attachments_as_binary: slot_is_text_attachments_as_binary.unwrap_or_default(),
+            is_tls_required: slot_is_tls_required.unwrap_or_default(),
+            over_limit_action: slot_over_limit_action,
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl EmailServicesFunction {
@@ -954,7 +1134,7 @@ impl crate::component::MetadataType for EmailServicesFunction {
 /// The Metadata API type `EmailTemplate`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-emailtemplate.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct EmailTemplate {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -964,7 +1144,6 @@ pub struct EmailTemplate {
     #[serde(
         rename = "apiVersion",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     #[cfg_attr(
@@ -1019,13 +1198,113 @@ pub struct EmailTemplate {
     pub text_only: Option<String>,
     #[serde(rename = "type")]
     pub r#type: EmailTemplateType,
-    #[serde(
-        rename = "uiType",
-        default,
-        deserialize_with = "crate::empty_element::none_if_empty",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "uiType", default, skip_serializing_if = "Option::is_none")]
     pub ui_type: Option<EmailTemplateUiType>,
+}
+impl<'de> serde::Deserialize<'de> for EmailTemplate {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for EmailTemplate {
+    const NAME: &'static str = "EmailTemplate";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "content",
+        "apiVersion",
+        "attachedDocuments",
+        "attachments",
+        "available",
+        "description",
+        "encodingKey",
+        "letterhead",
+        "name",
+        "packageVersions",
+        "pageDevName",
+        "relatedEntityType",
+        "style",
+        "subject",
+        "textOnly",
+        "type",
+        "uiType",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, required, Keys};
+        let mut slot_full_name = None;
+        let mut slot_content = None;
+        let mut slot_api_version = None;
+        let mut slot_attached_documents = Default::default();
+        let mut slot_attachments = Default::default();
+        let mut slot_available = None;
+        let mut slot_description = None;
+        let mut slot_encoding_key = None;
+        let mut slot_letterhead = None;
+        let mut slot_name = None;
+        let mut slot_package_versions = Default::default();
+        let mut slot_page_dev_name = None;
+        let mut slot_related_entity_type = None;
+        let mut slot_style = None;
+        let mut slot_subject = None;
+        let mut slot_text_only = None;
+        let mut slot_type = None;
+        let mut slot_ui_type = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(&mut slot_content, "content", &mut map)?,
+                Some(2) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_api_version,
+                    "apiVersion",
+                    &mut map,
+                )?,
+                Some(3) => append(&mut slot_attached_documents, &mut map)?,
+                Some(4) => append(&mut slot_attachments, &mut map)?,
+                Some(5) => read_single(&mut slot_available, "available", &mut map)?,
+                Some(6) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(7) => read_single(&mut slot_encoding_key, "encodingKey", &mut map)?,
+                Some(8) => read_single(&mut slot_letterhead, "letterhead", &mut map)?,
+                Some(9) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(10) => append(&mut slot_package_versions, &mut map)?,
+                Some(11) => read_single(&mut slot_page_dev_name, "pageDevName", &mut map)?,
+                Some(12) => {
+                    read_single(&mut slot_related_entity_type, "relatedEntityType", &mut map)?
+                }
+                Some(13) => read_single(&mut slot_style, "style", &mut map)?,
+                Some(14) => read_single(&mut slot_subject, "subject", &mut map)?,
+                Some(15) => read_single(&mut slot_text_only, "textOnly", &mut map)?,
+                Some(16) => read_single(&mut slot_type, "type", &mut map)?,
+                Some(17) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_ui_type,
+                    "uiType",
+                    &mut map,
+                )?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        let slot_encoding_key = required(slot_encoding_key, "encodingKey", &map)?;
+        let slot_style = required(slot_style, "style", &map)?;
+        let slot_type = required(slot_type, "type", &map)?;
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            content: slot_content.unwrap_or_default(),
+            api_version: slot_api_version.unwrap_or_default(),
+            attached_documents: slot_attached_documents,
+            attachments: slot_attachments,
+            available: slot_available.unwrap_or_default(),
+            description: slot_description.unwrap_or_default(),
+            encoding_key: slot_encoding_key,
+            letterhead: slot_letterhead.unwrap_or_default(),
+            name: slot_name.unwrap_or_default(),
+            package_versions: slot_package_versions,
+            page_dev_name: slot_page_dev_name.unwrap_or_default(),
+            related_entity_type: slot_related_entity_type.unwrap_or_default(),
+            style: slot_style,
+            subject: slot_subject.unwrap_or_default(),
+            text_only: slot_text_only.unwrap_or_default(),
+            r#type: slot_type,
+            ui_type: slot_ui_type.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl EmailTemplate {
@@ -1403,7 +1682,7 @@ impl crate::component::WithContent for EmailTemplate {
         self.content.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct EmailTemplateFolder {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -1411,7 +1690,6 @@ pub struct EmailTemplateFolder {
     #[serde(
         rename = "accessType",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub access_type: Option<crate::common::FolderAccessTypes>,
@@ -1422,12 +1700,63 @@ pub struct EmailTemplateFolder {
     #[serde(
         rename = "publicFolderAccess",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub public_folder_access: Option<crate::common::PublicFolderAccess>,
     #[serde(rename = "sharedTo", default, skip_serializing_if = "Option::is_none")]
     pub shared_to: Option<crate::common::SharedTo>,
+}
+impl<'de> serde::Deserialize<'de> for EmailTemplateFolder {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for EmailTemplateFolder {
+    const NAME: &'static str = "EmailTemplateFolder";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "accessType",
+        "folderShares",
+        "name",
+        "publicFolderAccess",
+        "sharedTo",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        let mut slot_full_name = None;
+        let mut slot_access_type = None;
+        let mut slot_folder_shares = Default::default();
+        let mut slot_name = None;
+        let mut slot_public_folder_access = None;
+        let mut slot_shared_to = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_access_type,
+                    "accessType",
+                    &mut map,
+                )?,
+                Some(2) => append(&mut slot_folder_shares, &mut map)?,
+                Some(3) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(4) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_public_folder_access,
+                    "publicFolderAccess",
+                    &mut map,
+                )?,
+                Some(5) => read_single(&mut slot_shared_to, "sharedTo", &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            access_type: slot_access_type.unwrap_or_default(),
+            folder_shares: slot_folder_shares,
+            name: slot_name.unwrap_or_default(),
+            public_folder_access: slot_public_folder_access.unwrap_or_default(),
+            shared_to: slot_shared_to.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl EmailTemplateFolder {
@@ -2054,7 +2383,7 @@ pub struct LetterheadHeaderFooter {
     #[serde(
         rename = "horizontalAlignment",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub horizontal_alignment: Option<LetterheadHorizontalAlignment>,
@@ -2063,7 +2392,7 @@ pub struct LetterheadHeaderFooter {
     #[serde(
         rename = "verticalAlignment",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub vertical_alignment: Option<LetterheadVerticalAlignment>,

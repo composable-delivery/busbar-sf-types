@@ -1140,7 +1140,7 @@ pub struct ExplainabilityMsgTemplate {
     #[serde(
         rename = "isDefault",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_default: Option<bool>,
@@ -1554,7 +1554,7 @@ impl crate::descriptor::Described for ExpressionSetStepType {
 /// The Metadata API type `IdentityVerificationProcDef`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-identityverificationprocdef.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct IdentityVerificationProcDef {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -1566,6 +1566,43 @@ pub struct IdentityVerificationProcDef {
     pub master_label: String,
     #[serde(rename = "searchLayoutType")]
     pub search_layout_type: IdentityVerificationSearchLayoutType,
+}
+impl<'de> serde::Deserialize<'de> for IdentityVerificationProcDef {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for IdentityVerificationProcDef {
+    const NAME: &'static str = "IdentityVerificationProcDef";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "identityVerificationProcDtls",
+        "masterLabel",
+        "searchLayoutType",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, required, Keys};
+        let mut slot_full_name = None;
+        let mut slot_identity_verification_proc_dtls = Default::default();
+        let mut slot_master_label = None;
+        let mut slot_search_layout_type = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => append(&mut slot_identity_verification_proc_dtls, &mut map)?,
+                Some(2) => read_single(&mut slot_master_label, "masterLabel", &mut map)?,
+                Some(3) => read_single(&mut slot_search_layout_type, "searchLayoutType", &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        let slot_search_layout_type = required(slot_search_layout_type, "searchLayoutType", &map)?;
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            identity_verification_proc_dtls: slot_identity_verification_proc_dtls,
+            master_label: slot_master_label.unwrap_or_default(),
+            search_layout_type: slot_search_layout_type,
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl IdentityVerificationProcDef {
@@ -1774,7 +1811,7 @@ pub struct IntegrationProviderAttr {
     #[serde(
         rename = "doubleValue",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     #[cfg_attr(
@@ -1788,7 +1825,7 @@ pub struct IntegrationProviderAttr {
     #[serde(
         rename = "integerValue",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub integer_value: Option<i32>,
@@ -1797,7 +1834,7 @@ pub struct IntegrationProviderAttr {
     #[serde(
         rename = "percentageValue",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     #[cfg_attr(
@@ -1819,7 +1856,7 @@ pub struct IntegrationProviderAttr {
     #[serde(
         rename = "trueOrFalseValue",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub true_or_false_value: Option<bool>,
@@ -2073,17 +2110,12 @@ impl crate::descriptor::Described for IntegrationProviderAttr {
 /// The Metadata API type `IntegrationProviderDef`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-integrationproviderdef.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct IntegrationProviderDef {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
-    #[serde(
-        rename = "active",
-        default,
-        deserialize_with = "crate::empty_element::none_if_empty",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "active", default, skip_serializing_if = "Option::is_none")]
     pub active: Option<bool>,
     #[serde(rename = "apexClass", default, skip_serializing_if = "Option::is_none")]
     pub apex_class: Option<String>,
@@ -2165,6 +2197,142 @@ pub struct IntegrationProviderDef {
     pub provider_label: String,
     #[serde(rename = "type")]
     pub r#type: DefinitionType,
+}
+impl<'de> serde::Deserialize<'de> for IntegrationProviderDef {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for IntegrationProviderDef {
+    const NAME: &'static str = "IntegrationProviderDef";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "active",
+        "apexClass",
+        "description",
+        "developerName",
+        "externalServiceOperationName",
+        "externalServiceRegistration",
+        "fileBasedApexClass",
+        "fileBasedExternalService",
+        "fileBasedInputDataProcessor",
+        "fileBasedOmniUiCard",
+        "fileBasedOutputDataProcessor",
+        "inputDataProcessor",
+        "integrationProviderAttributes",
+        "javaClassName",
+        "outputDataProcessor",
+        "providerLabel",
+        "type",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, required, Keys};
+        let mut slot_full_name = None;
+        let mut slot_active = None;
+        let mut slot_apex_class = None;
+        let mut slot_description = None;
+        let mut slot_developer_name = None;
+        let mut slot_external_service_operation_name = None;
+        let mut slot_external_service_registration = None;
+        let mut slot_file_based_apex_class = None;
+        let mut slot_file_based_external_service = None;
+        let mut slot_file_based_input_data_processor = None;
+        let mut slot_file_based_omni_ui_card = None;
+        let mut slot_file_based_output_data_processor = None;
+        let mut slot_input_data_processor = None;
+        let mut slot_integration_provider_attributes = Default::default();
+        let mut slot_java_class_name = None;
+        let mut slot_output_data_processor = None;
+        let mut slot_provider_label = None;
+        let mut slot_type = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_active,
+                    "active",
+                    &mut map,
+                )?,
+                Some(2) => read_single(&mut slot_apex_class, "apexClass", &mut map)?,
+                Some(3) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(4) => read_single(&mut slot_developer_name, "developerName", &mut map)?,
+                Some(5) => read_single(
+                    &mut slot_external_service_operation_name,
+                    "externalServiceOperationName",
+                    &mut map,
+                )?,
+                Some(6) => read_single(
+                    &mut slot_external_service_registration,
+                    "externalServiceRegistration",
+                    &mut map,
+                )?,
+                Some(7) => read_single(
+                    &mut slot_file_based_apex_class,
+                    "fileBasedApexClass",
+                    &mut map,
+                )?,
+                Some(8) => read_single(
+                    &mut slot_file_based_external_service,
+                    "fileBasedExternalService",
+                    &mut map,
+                )?,
+                Some(9) => read_single(
+                    &mut slot_file_based_input_data_processor,
+                    "fileBasedInputDataProcessor",
+                    &mut map,
+                )?,
+                Some(10) => read_single(
+                    &mut slot_file_based_omni_ui_card,
+                    "fileBasedOmniUiCard",
+                    &mut map,
+                )?,
+                Some(11) => read_single(
+                    &mut slot_file_based_output_data_processor,
+                    "fileBasedOutputDataProcessor",
+                    &mut map,
+                )?,
+                Some(12) => read_single(
+                    &mut slot_input_data_processor,
+                    "inputDataProcessor",
+                    &mut map,
+                )?,
+                Some(13) => append(&mut slot_integration_provider_attributes, &mut map)?,
+                Some(14) => read_single(&mut slot_java_class_name, "javaClassName", &mut map)?,
+                Some(15) => read_single(
+                    &mut slot_output_data_processor,
+                    "outputDataProcessor",
+                    &mut map,
+                )?,
+                Some(16) => read_single(&mut slot_provider_label, "providerLabel", &mut map)?,
+                Some(17) => read_single(&mut slot_type, "type", &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        let slot_type = required(slot_type, "type", &map)?;
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            active: slot_active.unwrap_or_default(),
+            apex_class: slot_apex_class.unwrap_or_default(),
+            description: slot_description.unwrap_or_default(),
+            developer_name: slot_developer_name.unwrap_or_default(),
+            external_service_operation_name: slot_external_service_operation_name
+                .unwrap_or_default(),
+            external_service_registration: slot_external_service_registration.unwrap_or_default(),
+            file_based_apex_class: slot_file_based_apex_class.unwrap_or_default(),
+            file_based_external_service: slot_file_based_external_service.unwrap_or_default(),
+            file_based_input_data_processor: slot_file_based_input_data_processor
+                .unwrap_or_default(),
+            file_based_omni_ui_card: slot_file_based_omni_ui_card.unwrap_or_default(),
+            file_based_output_data_processor: slot_file_based_output_data_processor
+                .unwrap_or_default(),
+            input_data_processor: slot_input_data_processor.unwrap_or_default(),
+            integration_provider_attributes: slot_integration_provider_attributes,
+            java_class_name: slot_java_class_name.unwrap_or_default(),
+            output_data_processor: slot_output_data_processor.unwrap_or_default(),
+            provider_label: slot_provider_label.unwrap_or_default(),
+            r#type: slot_type,
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl IntegrationProviderDef {
@@ -2556,7 +2724,7 @@ impl crate::component::MetadataType for IntegrationProviderDef {
 /// The Metadata API type `ServiceProcess`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-serviceprocess.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ServiceProcess {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -2596,12 +2764,72 @@ pub struct ServiceProcess {
     #[serde(
         rename = "shouldHideEmptyAttributes",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub should_hide_empty_attributes: Option<bool>,
     #[serde(rename = "usageType")]
     pub usage_type: SvcCatalogItemUsageType,
+}
+impl<'de> serde::Deserialize<'de> for ServiceProcess {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for ServiceProcess {
+    const NAME: &'static str = "ServiceProcess";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "description",
+        "processLabel",
+        "serviceProcessAttributes",
+        "serviceProcessDependencies",
+        "serviceProcessItemGroups",
+        "shortDescription",
+        "shouldHideEmptyAttributes",
+        "usageType",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, required, Keys};
+        let mut slot_full_name = None;
+        let mut slot_description = None;
+        let mut slot_process_label = None;
+        let mut slot_service_process_attributes = Default::default();
+        let mut slot_service_process_dependencies = Default::default();
+        let mut slot_service_process_item_groups = Default::default();
+        let mut slot_short_description = None;
+        let mut slot_should_hide_empty_attributes = None;
+        let mut slot_usage_type = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(2) => read_single(&mut slot_process_label, "processLabel", &mut map)?,
+                Some(3) => append(&mut slot_service_process_attributes, &mut map)?,
+                Some(4) => append(&mut slot_service_process_dependencies, &mut map)?,
+                Some(5) => append(&mut slot_service_process_item_groups, &mut map)?,
+                Some(6) => read_single(&mut slot_short_description, "shortDescription", &mut map)?,
+                Some(7) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_should_hide_empty_attributes,
+                    "shouldHideEmptyAttributes",
+                    &mut map,
+                )?,
+                Some(8) => read_single(&mut slot_usage_type, "usageType", &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        let slot_usage_type = required(slot_usage_type, "usageType", &map)?;
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            description: slot_description.unwrap_or_default(),
+            process_label: slot_process_label.unwrap_or_default(),
+            service_process_attributes: slot_service_process_attributes,
+            service_process_dependencies: slot_service_process_dependencies,
+            service_process_item_groups: slot_service_process_item_groups,
+            short_description: slot_short_description.unwrap_or_default(),
+            should_hide_empty_attributes: slot_should_hide_empty_attributes.unwrap_or_default(),
+            usage_type: slot_usage_type,
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl ServiceProcess {
@@ -2821,7 +3049,7 @@ pub struct ServiceProcessAttribute {
     #[serde(
         rename = "attributeType",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub attribute_type: Option<SvcCtlgItemAttrAttributeType>,
@@ -2834,7 +3062,7 @@ pub struct ServiceProcessAttribute {
     #[serde(
         rename = "dataType",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub data_type: Option<SvcCatalogItemAttrDataType>,
@@ -2863,14 +3091,14 @@ pub struct ServiceProcessAttribute {
     #[serde(
         rename = "isAttrValueDerivAtRuntime",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_attr_value_deriv_at_runtime: Option<bool>,
     #[serde(
         rename = "isRequired",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_required: Option<bool>,
@@ -2891,7 +3119,7 @@ pub struct ServiceProcessAttribute {
     #[serde(
         rename = "sortOrder",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub sort_order: Option<i32>,
@@ -3192,7 +3420,7 @@ pub struct ServiceProcessDependency {
     #[serde(
         rename = "processStepName",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub process_step_name: Option<SvcCtlgItemDpndProcType>,
@@ -3389,28 +3617,28 @@ pub struct ServiceProcessSettings {
     #[serde(
         rename = "enableBankingServiceAgent",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_banking_service_agent: Option<bool>,
     #[serde(
         rename = "enableBankingServiceAgentExternal",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_banking_service_agent_external: Option<bool>,
     #[serde(
         rename = "enableExposeSvcPrcArtifactsPref",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_expose_svc_prc_artifacts_pref: Option<bool>,
     #[serde(
         rename = "enableStandardServiceProcess",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_standard_service_process: Option<bool>,

@@ -178,7 +178,7 @@ pub struct InsBillingConfig {
     #[serde(
         rename = "recordSourceType",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub record_source_type: Option<RecordSourceType>,
@@ -483,7 +483,7 @@ impl crate::descriptor::Described for OnboardingDataObjGrpUsageType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &ONBOARDING_DATA_OBJ_GRP_USAGE_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct OnboardingDataObjGrpVer {
     #[serde(
@@ -495,7 +495,6 @@ pub struct OnboardingDataObjGrpVer {
     #[serde(
         rename = "computationType",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub computation_type: Option<OnboardingDataObjGrpCompType>,
@@ -513,6 +512,53 @@ pub struct OnboardingDataObjGrpVer {
     pub onbrd_data_obj_grp_doc_catg_map: Option<Vec<OnbrdDataObjGrpDocCatgMap>>,
     #[serde(rename = "status")]
     pub status: OnboardingDataObjVerGrpStatus,
+}
+impl<'de> serde::Deserialize<'de> for OnboardingDataObjGrpVer {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for OnboardingDataObjGrpVer {
+    const NAME: &'static str = "OnboardingDataObjGrpVer";
+    const FIELDS: &'static [&'static str] = &[
+        "computationSource",
+        "computationType",
+        "objectDetail",
+        "onbrdDataObjGrpDocCatgMap",
+        "status",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, required, Keys};
+        let mut slot_computation_source = None;
+        let mut slot_computation_type = None;
+        let mut slot_object_detail = Default::default();
+        let mut slot_onbrd_data_obj_grp_doc_catg_map = Default::default();
+        let mut slot_status = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => {
+                    read_single(&mut slot_computation_source, "computationSource", &mut map)?
+                }
+                Some(1) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_computation_type,
+                    "computationType",
+                    &mut map,
+                )?,
+                Some(2) => append(&mut slot_object_detail, &mut map)?,
+                Some(3) => append(&mut slot_onbrd_data_obj_grp_doc_catg_map, &mut map)?,
+                Some(4) => read_single(&mut slot_status, "status", &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        let slot_status = required(slot_status, "status", &map)?;
+        Ok(Self {
+            computation_source: slot_computation_source.unwrap_or_default(),
+            computation_type: slot_computation_type.unwrap_or_default(),
+            object_detail: slot_object_detail,
+            onbrd_data_obj_grp_doc_catg_map: slot_onbrd_data_obj_grp_doc_catg_map,
+            status: slot_status,
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl OnboardingDataObjGrpVer {
@@ -705,7 +751,7 @@ impl crate::descriptor::Described for OnboardingDataObjVerGrpStatus {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &ONBOARDING_DATA_OBJ_VER_GRP_STATUS_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct OnboardingDataObject {
     #[serde(rename = "businessContext")]
@@ -733,7 +779,6 @@ pub struct OnboardingDataObject {
     #[serde(
         rename = "relatedObjectRole",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub related_object_role: Option<RelatedOnboardingDataObjRole>,
@@ -749,6 +794,78 @@ pub struct OnboardingDataObject {
         skip_serializing_if = "Option::is_none"
     )]
     pub target_object_relationship_field: Option<String>,
+}
+impl<'de> serde::Deserialize<'de> for OnboardingDataObject {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for OnboardingDataObject {
+    const NAME: &'static str = "OnboardingDataObject";
+    const FIELDS: &'static [&'static str] = &[
+        "businessContext",
+        "fieldDetail",
+        "name",
+        "partyProfileDataObjectValidityDefinition",
+        "pathToRoot",
+        "relatedObjectRole",
+        "relatedOnboardingDataObjRecord",
+        "targetObjectRelationshipField",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, required, Keys};
+        let mut slot_business_context = None;
+        let mut slot_field_detail = Default::default();
+        let mut slot_name = None;
+        let mut slot_party_profile_data_object_validity_definition = None;
+        let mut slot_path_to_root = None;
+        let mut slot_related_object_role = None;
+        let mut slot_related_onboarding_data_obj_record = None;
+        let mut slot_target_object_relationship_field = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_business_context, "businessContext", &mut map)?,
+                Some(1) => append(&mut slot_field_detail, &mut map)?,
+                Some(2) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(3) => read_single(
+                    &mut slot_party_profile_data_object_validity_definition,
+                    "partyProfileDataObjectValidityDefinition",
+                    &mut map,
+                )?,
+                Some(4) => read_single(&mut slot_path_to_root, "pathToRoot", &mut map)?,
+                Some(5) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_related_object_role,
+                    "relatedObjectRole",
+                    &mut map,
+                )?,
+                Some(6) => read_single(
+                    &mut slot_related_onboarding_data_obj_record,
+                    "relatedOnboardingDataObjRecord",
+                    &mut map,
+                )?,
+                Some(7) => read_single(
+                    &mut slot_target_object_relationship_field,
+                    "targetObjectRelationshipField",
+                    &mut map,
+                )?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        let slot_business_context = required(slot_business_context, "businessContext", &map)?;
+        Ok(Self {
+            business_context: slot_business_context,
+            field_detail: slot_field_detail,
+            name: slot_name.unwrap_or_default(),
+            party_profile_data_object_validity_definition:
+                slot_party_profile_data_object_validity_definition.unwrap_or_default(),
+            path_to_root: slot_path_to_root.unwrap_or_default(),
+            related_object_role: slot_related_object_role.unwrap_or_default(),
+            related_onboarding_data_obj_record: slot_related_onboarding_data_obj_record
+                .unwrap_or_default(),
+            target_object_relationship_field: slot_target_object_relationship_field
+                .unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl OnboardingDataObject {
@@ -989,7 +1106,7 @@ impl crate::descriptor::Described for OnboardingDataObjectField {
 /// The Metadata API type `OnboardingDataObjectGroup`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-onboardingdataobjectgroup.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct OnboardingDataObjectGroup {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -1010,6 +1127,47 @@ pub struct OnboardingDataObjectGroup {
         skip_serializing_if = "Option::is_none"
     )]
     pub version_detail: Option<Vec<OnboardingDataObjGrpVer>>,
+}
+impl<'de> serde::Deserialize<'de> for OnboardingDataObjectGroup {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for OnboardingDataObjectGroup {
+    const NAME: &'static str = "OnboardingDataObjectGroup";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "description",
+        "masterLabel",
+        "usageType",
+        "versionDetail",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, required, Keys};
+        let mut slot_full_name = None;
+        let mut slot_description = None;
+        let mut slot_master_label = None;
+        let mut slot_usage_type = None;
+        let mut slot_version_detail = Default::default();
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(2) => read_single(&mut slot_master_label, "masterLabel", &mut map)?,
+                Some(3) => read_single(&mut slot_usage_type, "usageType", &mut map)?,
+                Some(4) => append(&mut slot_version_detail, &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        let slot_usage_type = required(slot_usage_type, "usageType", &map)?;
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            description: slot_description.unwrap_or_default(),
+            master_label: slot_master_label.unwrap_or_default(),
+            usage_type: slot_usage_type,
+            version_detail: slot_version_detail,
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl OnboardingDataObjectGroup {
@@ -1233,7 +1391,7 @@ pub struct RecAlrtDataSrcExpSetDef {
     #[serde(
         rename = "isProtected",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_protected: Option<bool>,
@@ -1418,7 +1576,7 @@ impl crate::component::MetadataType for RecAlrtDataSrcExpSetDef {
 /// The Metadata API type `RecordAggregationDefinition`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-recordaggregationdefinition.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct RecordAggregationDefinition {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -1457,6 +1615,82 @@ pub struct RecordAggregationDefinition {
     pub record_aggregation_object: Option<Vec<RecordAggregationObject>>,
     #[serde(rename = "status")]
     pub status: RecordAggregationDefinitionStatus,
+}
+impl<'de> serde::Deserialize<'de> for RecordAggregationDefinition {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for RecordAggregationDefinition {
+    const NAME: &'static str = "RecordAggregationDefinition";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "aggregateFromObject",
+        "aggregateToObject",
+        "aggregationType",
+        "batchProcessingDefinition",
+        "description",
+        "displayName",
+        "onDemandProcDefinition",
+        "recordAggregationObject",
+        "status",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, required, Keys};
+        let mut slot_full_name = None;
+        let mut slot_aggregate_from_object = None;
+        let mut slot_aggregate_to_object = None;
+        let mut slot_aggregation_type = None;
+        let mut slot_batch_processing_definition = None;
+        let mut slot_description = None;
+        let mut slot_display_name = None;
+        let mut slot_on_demand_proc_definition = None;
+        let mut slot_record_aggregation_object = Default::default();
+        let mut slot_status = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(
+                    &mut slot_aggregate_from_object,
+                    "aggregateFromObject",
+                    &mut map,
+                )?,
+                Some(2) => {
+                    read_single(&mut slot_aggregate_to_object, "aggregateToObject", &mut map)?
+                }
+                Some(3) => read_single(&mut slot_aggregation_type, "aggregationType", &mut map)?,
+                Some(4) => read_single(
+                    &mut slot_batch_processing_definition,
+                    "batchProcessingDefinition",
+                    &mut map,
+                )?,
+                Some(5) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(6) => read_single(&mut slot_display_name, "displayName", &mut map)?,
+                Some(7) => read_single(
+                    &mut slot_on_demand_proc_definition,
+                    "onDemandProcDefinition",
+                    &mut map,
+                )?,
+                Some(8) => append(&mut slot_record_aggregation_object, &mut map)?,
+                Some(9) => read_single(&mut slot_status, "status", &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        let slot_aggregation_type = required(slot_aggregation_type, "aggregationType", &map)?;
+        let slot_status = required(slot_status, "status", &map)?;
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            aggregate_from_object: slot_aggregate_from_object.unwrap_or_default(),
+            aggregate_to_object: slot_aggregate_to_object.unwrap_or_default(),
+            aggregation_type: slot_aggregation_type,
+            batch_processing_definition: slot_batch_processing_definition.unwrap_or_default(),
+            description: slot_description.unwrap_or_default(),
+            display_name: slot_display_name.unwrap_or_default(),
+            on_demand_proc_definition: slot_on_demand_proc_definition.unwrap_or_default(),
+            record_aggregation_object: slot_record_aggregation_object,
+            status: slot_status,
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl RecordAggregationDefinition {
@@ -2029,7 +2263,7 @@ impl crate::descriptor::Described for RecordAggregationJoinConditionType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &RECORD_AGGREGATION_JOIN_CONDITION_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct RecordAggregationObject {
     #[serde(rename = "associatedObject", default)]
@@ -2060,6 +2294,55 @@ pub struct RecordAggregationObject {
         skip_serializing_if = "Option::is_none"
     )]
     pub record_aggregation_object_filter: Option<serde_json::Value>,
+}
+impl<'de> serde::Deserialize<'de> for RecordAggregationObject {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for RecordAggregationObject {
+    const NAME: &'static str = "RecordAggregationObject";
+    const FIELDS: &'static [&'static str] = &[
+        "associatedObject",
+        "developerName",
+        "filterLogic",
+        "masterLabel",
+        "recordAggregationJoinCondition",
+        "recordAggregationObjectFilter",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_associated_object = None;
+        let mut slot_developer_name = None;
+        let mut slot_filter_logic = None;
+        let mut slot_master_label = None;
+        let mut slot_record_aggregation_join_condition = Default::default();
+        let mut slot_record_aggregation_object_filter = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_associated_object, "associatedObject", &mut map)?,
+                Some(1) => read_single(&mut slot_developer_name, "developerName", &mut map)?,
+                Some(2) => read_single(&mut slot_filter_logic, "filterLogic", &mut map)?,
+                Some(3) => read_single(&mut slot_master_label, "masterLabel", &mut map)?,
+                Some(4) => append(&mut slot_record_aggregation_join_condition, &mut map)?,
+                Some(5) => read_single(
+                    &mut slot_record_aggregation_object_filter,
+                    "recordAggregationObjectFilter",
+                    &mut map,
+                )?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            associated_object: slot_associated_object.unwrap_or_default(),
+            developer_name: slot_developer_name.unwrap_or_default(),
+            filter_logic: slot_filter_logic.unwrap_or_default(),
+            master_label: slot_master_label.unwrap_or_default(),
+            record_aggregation_join_condition: slot_record_aggregation_join_condition,
+            record_aggregation_object_filter: slot_record_aggregation_object_filter
+                .unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl RecordAggregationObject {
@@ -2340,14 +2623,14 @@ pub struct RecordAlertDataSource {
     #[serde(
         rename = "isActive",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_active: Option<bool>,
     #[serde(
         rename = "isProtected",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_protected: Option<bool>,
@@ -2577,7 +2860,7 @@ pub struct RecordAlertTemplate {
     #[serde(
         rename = "isProtected",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_protected: Option<bool>,
@@ -2930,7 +3213,7 @@ impl crate::descriptor::Described for RetrievalSummaryDefField {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &RETRIEVAL_SUMMARY_DEF_FIELD_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct RetrievalSummaryDefObject {
     #[serde(rename = "recordAggregationDefinition", default)]
@@ -2943,6 +3226,42 @@ pub struct RetrievalSummaryDefObject {
     pub retrieval_summary_def_fields: Option<Vec<RetrievalSummaryDefField>>,
     #[serde(rename = "sequenceNumber", default)]
     pub sequence_number: i32,
+}
+impl<'de> serde::Deserialize<'de> for RetrievalSummaryDefObject {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for RetrievalSummaryDefObject {
+    const NAME: &'static str = "RetrievalSummaryDefObject";
+    const FIELDS: &'static [&'static str] = &[
+        "recordAggregationDefinition",
+        "retrievalSummaryDefFields",
+        "sequenceNumber",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_record_aggregation_definition = None;
+        let mut slot_retrieval_summary_def_fields = Default::default();
+        let mut slot_sequence_number = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(
+                    &mut slot_record_aggregation_definition,
+                    "recordAggregationDefinition",
+                    &mut map,
+                )?,
+                Some(1) => append(&mut slot_retrieval_summary_def_fields, &mut map)?,
+                Some(2) => read_single(&mut slot_sequence_number, "sequenceNumber", &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            record_aggregation_definition: slot_record_aggregation_definition.unwrap_or_default(),
+            retrieval_summary_def_fields: slot_retrieval_summary_def_fields,
+            sequence_number: slot_sequence_number.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl RetrievalSummaryDefObject {
@@ -3035,7 +3354,7 @@ impl crate::descriptor::Described for RetrievalSummaryDefObject {
 /// The Metadata API type `RetrievalSummaryDefinition`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-retrievalsummarydefinition.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct RetrievalSummaryDefinition {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -3056,6 +3375,46 @@ pub struct RetrievalSummaryDefinition {
     pub retrieval_summary_def_objects: Option<Vec<RetrievalSummaryDefObject>>,
     #[serde(rename = "rootObject", default)]
     pub root_object: String,
+}
+impl<'de> serde::Deserialize<'de> for RetrievalSummaryDefinition {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for RetrievalSummaryDefinition {
+    const NAME: &'static str = "RetrievalSummaryDefinition";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "masterLabel",
+        "retrievalSummaryDefFields",
+        "retrievalSummaryDefObjects",
+        "rootObject",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_full_name = None;
+        let mut slot_master_label = None;
+        let mut slot_retrieval_summary_def_fields = Default::default();
+        let mut slot_retrieval_summary_def_objects = Default::default();
+        let mut slot_root_object = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(&mut slot_master_label, "masterLabel", &mut map)?,
+                Some(2) => append(&mut slot_retrieval_summary_def_fields, &mut map)?,
+                Some(3) => append(&mut slot_retrieval_summary_def_objects, &mut map)?,
+                Some(4) => read_single(&mut slot_root_object, "rootObject", &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            master_label: slot_master_label.unwrap_or_default(),
+            retrieval_summary_def_fields: slot_retrieval_summary_def_fields,
+            retrieval_summary_def_objects: slot_retrieval_summary_def_objects,
+            root_object: slot_root_object.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl RetrievalSummaryDefinition {

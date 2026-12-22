@@ -79,7 +79,7 @@ impl crate::descriptor::Described for AuthProvParamFwdAllowlist {
 /// The Metadata API type `AuthProvider`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-authprovider.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct AuthProvider {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -107,7 +107,6 @@ pub struct AuthProvider {
     #[serde(
         rename = "controlPlane",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub control_plane: Option<MuleSoftControlPlane>,
@@ -160,14 +159,12 @@ pub struct AuthProvider {
     #[serde(
         rename = "includeOrgIdInIdentifier",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub include_org_id_in_identifier: Option<bool>,
     #[serde(
         rename = "isPkceEnabled",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_pkce_enabled: Option<bool>,
@@ -206,28 +203,24 @@ pub struct AuthProvider {
     #[serde(
         rename = "requireMfa",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub require_mfa: Option<bool>,
     #[serde(
         rename = "sendAccessTokenInHeader",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub send_access_token_in_header: Option<bool>,
     #[serde(
         rename = "sendClientCredentialsInHeader",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub send_client_credentials_in_header: Option<bool>,
     #[serde(
         rename = "sendSecretInApis",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub send_secret_in_apis: Option<bool>,
@@ -245,6 +238,208 @@ pub struct AuthProvider {
         skip_serializing_if = "Option::is_none"
     )]
     pub user_info_url: Option<String>,
+}
+impl<'de> serde::Deserialize<'de> for AuthProvider {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for AuthProvider {
+    const NAME: &'static str = "AuthProvider";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "appleTeam",
+        "authorizeUrl",
+        "consumerKey",
+        "consumerSecret",
+        "controlPlane",
+        "customMetadataTypeRecord",
+        "defaultScopes",
+        "ecKey",
+        "errorUrl",
+        "executionUser",
+        "flow",
+        "flowDefaultAccount",
+        "flowDefaultProfile",
+        "friendlyName",
+        "iconUrl",
+        "idTokenIssuer",
+        "includeOrgIdInIdentifier",
+        "isPkceEnabled",
+        "linkKickoffUrl",
+        "logoutUrl",
+        "oauthKickoffUrl",
+        "paramForwardAllowlist",
+        "plugin",
+        "portal",
+        "providerType",
+        "registrationHandler",
+        "requireMfa",
+        "sendAccessTokenInHeader",
+        "sendClientCredentialsInHeader",
+        "sendSecretInApis",
+        "ssoKickoffUrl",
+        "tokenUrl",
+        "userInfoUrl",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, required, Keys};
+        let mut slot_full_name = None;
+        let mut slot_apple_team = None;
+        let mut slot_authorize_url = None;
+        let mut slot_consumer_key = None;
+        let mut slot_consumer_secret = None;
+        let mut slot_control_plane = None;
+        let mut slot_custom_metadata_type_record = None;
+        let mut slot_default_scopes = None;
+        let mut slot_ec_key = None;
+        let mut slot_error_url = None;
+        let mut slot_execution_user = None;
+        let mut slot_flow = None;
+        let mut slot_flow_default_account = None;
+        let mut slot_flow_default_profile = None;
+        let mut slot_friendly_name = None;
+        let mut slot_icon_url = None;
+        let mut slot_id_token_issuer = None;
+        let mut slot_include_org_id_in_identifier = None;
+        let mut slot_is_pkce_enabled = None;
+        let mut slot_link_kickoff_url = None;
+        let mut slot_logout_url = None;
+        let mut slot_oauth_kickoff_url = None;
+        let mut slot_param_forward_allowlist = Default::default();
+        let mut slot_plugin = None;
+        let mut slot_portal = None;
+        let mut slot_provider_type = None;
+        let mut slot_registration_handler = None;
+        let mut slot_require_mfa = None;
+        let mut slot_send_access_token_in_header = None;
+        let mut slot_send_client_credentials_in_header = None;
+        let mut slot_send_secret_in_apis = None;
+        let mut slot_sso_kickoff_url = None;
+        let mut slot_token_url = None;
+        let mut slot_user_info_url = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(&mut slot_apple_team, "appleTeam", &mut map)?,
+                Some(2) => read_single(&mut slot_authorize_url, "authorizeUrl", &mut map)?,
+                Some(3) => read_single(&mut slot_consumer_key, "consumerKey", &mut map)?,
+                Some(4) => read_single(&mut slot_consumer_secret, "consumerSecret", &mut map)?,
+                Some(5) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_control_plane,
+                    "controlPlane",
+                    &mut map,
+                )?,
+                Some(6) => read_single(
+                    &mut slot_custom_metadata_type_record,
+                    "customMetadataTypeRecord",
+                    &mut map,
+                )?,
+                Some(7) => read_single(&mut slot_default_scopes, "defaultScopes", &mut map)?,
+                Some(8) => read_single(&mut slot_ec_key, "ecKey", &mut map)?,
+                Some(9) => read_single(&mut slot_error_url, "errorUrl", &mut map)?,
+                Some(10) => read_single(&mut slot_execution_user, "executionUser", &mut map)?,
+                Some(11) => read_single(&mut slot_flow, "flow", &mut map)?,
+                Some(12) => read_single(
+                    &mut slot_flow_default_account,
+                    "flowDefaultAccount",
+                    &mut map,
+                )?,
+                Some(13) => read_single(
+                    &mut slot_flow_default_profile,
+                    "flowDefaultProfile",
+                    &mut map,
+                )?,
+                Some(14) => read_single(&mut slot_friendly_name, "friendlyName", &mut map)?,
+                Some(15) => read_single(&mut slot_icon_url, "iconUrl", &mut map)?,
+                Some(16) => read_single(&mut slot_id_token_issuer, "idTokenIssuer", &mut map)?,
+                Some(17) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_include_org_id_in_identifier,
+                    "includeOrgIdInIdentifier",
+                    &mut map,
+                )?,
+                Some(18) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_pkce_enabled,
+                    "isPkceEnabled",
+                    &mut map,
+                )?,
+                Some(19) => read_single(&mut slot_link_kickoff_url, "linkKickoffUrl", &mut map)?,
+                Some(20) => read_single(&mut slot_logout_url, "logoutUrl", &mut map)?,
+                Some(21) => read_single(&mut slot_oauth_kickoff_url, "oauthKickoffUrl", &mut map)?,
+                Some(22) => append(&mut slot_param_forward_allowlist, &mut map)?,
+                Some(23) => read_single(&mut slot_plugin, "plugin", &mut map)?,
+                Some(24) => read_single(&mut slot_portal, "portal", &mut map)?,
+                Some(25) => read_single(&mut slot_provider_type, "providerType", &mut map)?,
+                Some(26) => read_single(
+                    &mut slot_registration_handler,
+                    "registrationHandler",
+                    &mut map,
+                )?,
+                Some(27) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_require_mfa,
+                    "requireMfa",
+                    &mut map,
+                )?,
+                Some(28) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_send_access_token_in_header,
+                    "sendAccessTokenInHeader",
+                    &mut map,
+                )?,
+                Some(29) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_send_client_credentials_in_header,
+                    "sendClientCredentialsInHeader",
+                    &mut map,
+                )?,
+                Some(30) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_send_secret_in_apis,
+                    "sendSecretInApis",
+                    &mut map,
+                )?,
+                Some(31) => read_single(&mut slot_sso_kickoff_url, "ssoKickoffUrl", &mut map)?,
+                Some(32) => read_single(&mut slot_token_url, "tokenUrl", &mut map)?,
+                Some(33) => read_single(&mut slot_user_info_url, "userInfoUrl", &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        let slot_provider_type = required(slot_provider_type, "providerType", &map)?;
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            apple_team: slot_apple_team.unwrap_or_default(),
+            authorize_url: slot_authorize_url.unwrap_or_default(),
+            consumer_key: slot_consumer_key.unwrap_or_default(),
+            consumer_secret: slot_consumer_secret.unwrap_or_default(),
+            control_plane: slot_control_plane.unwrap_or_default(),
+            custom_metadata_type_record: slot_custom_metadata_type_record.unwrap_or_default(),
+            default_scopes: slot_default_scopes.unwrap_or_default(),
+            ec_key: slot_ec_key.unwrap_or_default(),
+            error_url: slot_error_url.unwrap_or_default(),
+            execution_user: slot_execution_user.unwrap_or_default(),
+            flow: slot_flow.unwrap_or_default(),
+            flow_default_account: slot_flow_default_account.unwrap_or_default(),
+            flow_default_profile: slot_flow_default_profile.unwrap_or_default(),
+            friendly_name: slot_friendly_name.unwrap_or_default(),
+            icon_url: slot_icon_url.unwrap_or_default(),
+            id_token_issuer: slot_id_token_issuer.unwrap_or_default(),
+            include_org_id_in_identifier: slot_include_org_id_in_identifier.unwrap_or_default(),
+            is_pkce_enabled: slot_is_pkce_enabled.unwrap_or_default(),
+            link_kickoff_url: slot_link_kickoff_url.unwrap_or_default(),
+            logout_url: slot_logout_url.unwrap_or_default(),
+            oauth_kickoff_url: slot_oauth_kickoff_url.unwrap_or_default(),
+            param_forward_allowlist: slot_param_forward_allowlist,
+            plugin: slot_plugin.unwrap_or_default(),
+            portal: slot_portal.unwrap_or_default(),
+            provider_type: slot_provider_type,
+            registration_handler: slot_registration_handler.unwrap_or_default(),
+            require_mfa: slot_require_mfa.unwrap_or_default(),
+            send_access_token_in_header: slot_send_access_token_in_header.unwrap_or_default(),
+            send_client_credentials_in_header: slot_send_client_credentials_in_header
+                .unwrap_or_default(),
+            send_secret_in_apis: slot_send_secret_in_apis.unwrap_or_default(),
+            sso_kickoff_url: slot_sso_kickoff_url.unwrap_or_default(),
+            token_url: slot_token_url.unwrap_or_default(),
+            user_info_url: slot_user_info_url.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl AuthProvider {
@@ -1055,7 +1250,7 @@ pub struct Certificate {
     #[serde(
         rename = "encryptedWithPlatformEncryption",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub encrypted_with_platform_encryption: Option<bool>,
@@ -1068,7 +1263,7 @@ pub struct Certificate {
     #[serde(
         rename = "keySize",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub key_size: Option<i32>,
@@ -1077,7 +1272,7 @@ pub struct Certificate {
     #[serde(
         rename = "privateKeyExportable",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub private_key_exportable: Option<bool>,
@@ -1392,7 +1587,7 @@ impl crate::descriptor::Described for IdentityVerificationDataSourceType {
 /// The Metadata API type `IdentityVerificationProcDtl`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-identityverificationprocdtl.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct IdentityVerificationProcDtl {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -1411,17 +1606,11 @@ pub struct IdentityVerificationProcDtl {
     pub display_record_field_name: Option<String>,
     #[serde(rename = "identityVerificationProcFlds", default)]
     pub identity_verification_proc_flds: Vec<IdentityVerificationProcFld>,
-    #[serde(
-        rename = "isActive",
-        default,
-        deserialize_with = "crate::empty_element::none_if_empty",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "isActive", default, skip_serializing_if = "Option::is_none")]
     pub is_active: Option<bool>,
     #[serde(
         rename = "isRetryAllowedAfterLimit",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_retry_allowed_after_limit: Option<bool>,
@@ -1442,14 +1631,12 @@ pub struct IdentityVerificationProcDtl {
     #[serde(
         rename = "optionalVerifiersMinVerfCount",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub optional_verifiers_min_verf_count: Option<i32>,
     #[serde(
         rename = "retryLimit",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub retry_limit: Option<i32>,
@@ -1475,6 +1662,137 @@ pub struct IdentityVerificationProcDtl {
     pub search_sequence_number: i32,
     #[serde(rename = "searchType")]
     pub search_type: IdentityVerificationSearchType,
+}
+impl<'de> serde::Deserialize<'de> for IdentityVerificationProcDtl {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for IdentityVerificationProcDtl {
+    const NAME: &'static str = "IdentityVerificationProcDtl";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "apexClass",
+        "dataSourceType",
+        "developerName",
+        "displayRecordFieldName",
+        "identityVerificationProcFlds",
+        "isActive",
+        "isRetryAllowedAfterLimit",
+        "linkedIdVerfProcessDet",
+        "masterLabel",
+        "objectName",
+        "optionalVerifiersMinVerfCount",
+        "retryLimit",
+        "searchFilter",
+        "searchRecordUniqueIdField",
+        "searchResultSortBy",
+        "searchSequenceNumber",
+        "searchType",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, required, Keys};
+        let mut slot_full_name = None;
+        let mut slot_apex_class = None;
+        let mut slot_data_source_type = None;
+        let mut slot_developer_name = None;
+        let mut slot_display_record_field_name = None;
+        let mut slot_identity_verification_proc_flds = Default::default();
+        let mut slot_is_active = None;
+        let mut slot_is_retry_allowed_after_limit = None;
+        let mut slot_linked_id_verf_process_det = None;
+        let mut slot_master_label = None;
+        let mut slot_object_name = None;
+        let mut slot_optional_verifiers_min_verf_count = None;
+        let mut slot_retry_limit = None;
+        let mut slot_search_filter = None;
+        let mut slot_search_record_unique_id_field = None;
+        let mut slot_search_result_sort_by = None;
+        let mut slot_search_sequence_number = None;
+        let mut slot_search_type = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(&mut slot_apex_class, "apexClass", &mut map)?,
+                Some(2) => read_single(&mut slot_data_source_type, "dataSourceType", &mut map)?,
+                Some(3) => read_single(&mut slot_developer_name, "developerName", &mut map)?,
+                Some(4) => read_single(
+                    &mut slot_display_record_field_name,
+                    "displayRecordFieldName",
+                    &mut map,
+                )?,
+                Some(5) => append(&mut slot_identity_verification_proc_flds, &mut map)?,
+                Some(6) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_active,
+                    "isActive",
+                    &mut map,
+                )?,
+                Some(7) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_retry_allowed_after_limit,
+                    "isRetryAllowedAfterLimit",
+                    &mut map,
+                )?,
+                Some(8) => read_single(
+                    &mut slot_linked_id_verf_process_det,
+                    "linkedIdVerfProcessDet",
+                    &mut map,
+                )?,
+                Some(9) => read_single(&mut slot_master_label, "masterLabel", &mut map)?,
+                Some(10) => read_single(&mut slot_object_name, "objectName", &mut map)?,
+                Some(11) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_optional_verifiers_min_verf_count,
+                    "optionalVerifiersMinVerfCount",
+                    &mut map,
+                )?,
+                Some(12) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_retry_limit,
+                    "retryLimit",
+                    &mut map,
+                )?,
+                Some(13) => read_single(&mut slot_search_filter, "searchFilter", &mut map)?,
+                Some(14) => read_single(
+                    &mut slot_search_record_unique_id_field,
+                    "searchRecordUniqueIdField",
+                    &mut map,
+                )?,
+                Some(15) => read_single(
+                    &mut slot_search_result_sort_by,
+                    "searchResultSortBy",
+                    &mut map,
+                )?,
+                Some(16) => read_single(
+                    &mut slot_search_sequence_number,
+                    "searchSequenceNumber",
+                    &mut map,
+                )?,
+                Some(17) => read_single(&mut slot_search_type, "searchType", &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        let slot_data_source_type = required(slot_data_source_type, "dataSourceType", &map)?;
+        let slot_search_type = required(slot_search_type, "searchType", &map)?;
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            apex_class: slot_apex_class.unwrap_or_default(),
+            data_source_type: slot_data_source_type,
+            developer_name: slot_developer_name.unwrap_or_default(),
+            display_record_field_name: slot_display_record_field_name.unwrap_or_default(),
+            identity_verification_proc_flds: slot_identity_verification_proc_flds,
+            is_active: slot_is_active.unwrap_or_default(),
+            is_retry_allowed_after_limit: slot_is_retry_allowed_after_limit.unwrap_or_default(),
+            linked_id_verf_process_det: slot_linked_id_verf_process_det.unwrap_or_default(),
+            master_label: slot_master_label.unwrap_or_default(),
+            object_name: slot_object_name.unwrap_or_default(),
+            optional_verifiers_min_verf_count: slot_optional_verifiers_min_verf_count
+                .unwrap_or_default(),
+            retry_limit: slot_retry_limit.unwrap_or_default(),
+            search_filter: slot_search_filter.unwrap_or_default(),
+            search_record_unique_id_field: slot_search_record_unique_id_field.unwrap_or_default(),
+            search_result_sort_by: slot_search_result_sort_by.unwrap_or_default(),
+            search_sequence_number: slot_search_sequence_number.unwrap_or_default(),
+            search_type: slot_search_type,
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl IdentityVerificationProcDtl {
@@ -1876,7 +2194,7 @@ pub struct IdentityVerificationProcFld {
     #[serde(
         rename = "fieldDataType",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub field_data_type: Option<IdentityVerificationProcFldFieldDataType>,
@@ -1893,14 +2211,14 @@ pub struct IdentityVerificationProcFld {
     #[serde(
         rename = "isActive",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_active: Option<bool>,
     #[serde(
         rename = "isManualInput",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_manual_input: Option<bool>,
@@ -2704,7 +3022,7 @@ impl crate::component::MetadataType for MyDomainDiscoverableLogin {
 /// The Metadata API type `OauthCustomScope`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-oauthcustomscope.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct OauthCustomScope {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -2718,19 +3036,69 @@ pub struct OauthCustomScope {
     #[serde(
         rename = "isProtected",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_protected: Option<bool>,
-    #[serde(
-        rename = "isPublic",
-        default,
-        deserialize_with = "crate::empty_element::none_if_empty",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "isPublic", default, skip_serializing_if = "Option::is_none")]
     pub is_public: Option<bool>,
     #[serde(rename = "masterLabel", default)]
     pub master_label: String,
+}
+impl<'de> serde::Deserialize<'de> for OauthCustomScope {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for OauthCustomScope {
+    const NAME: &'static str = "OauthCustomScope";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "assignedTo",
+        "description",
+        "developerName",
+        "isProtected",
+        "isPublic",
+        "masterLabel",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        let mut slot_full_name = None;
+        let mut slot_assigned_to = Default::default();
+        let mut slot_description = None;
+        let mut slot_developer_name = None;
+        let mut slot_is_protected = None;
+        let mut slot_is_public = None;
+        let mut slot_master_label = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => append(&mut slot_assigned_to, &mut map)?,
+                Some(2) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(3) => read_single(&mut slot_developer_name, "developerName", &mut map)?,
+                Some(4) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_protected,
+                    "isProtected",
+                    &mut map,
+                )?,
+                Some(5) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_public,
+                    "isPublic",
+                    &mut map,
+                )?,
+                Some(6) => read_single(&mut slot_master_label, "masterLabel", &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            assigned_to: slot_assigned_to,
+            description: slot_description.unwrap_or_default(),
+            developer_name: slot_developer_name.unwrap_or_default(),
+            is_protected: slot_is_protected.unwrap_or_default(),
+            is_public: slot_is_public.unwrap_or_default(),
+            master_label: slot_master_label.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl OauthCustomScope {
@@ -3071,7 +3439,7 @@ impl crate::descriptor::Described for OauthTokenExchHandlerApp {
 /// The Metadata API type `OauthTokenExchangeHandler`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-oauthtokenexchangehandler.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct OauthTokenExchangeHandler {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -3095,7 +3463,6 @@ pub struct OauthTokenExchangeHandler {
     #[serde(
         rename = "isProtected",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_protected: Option<bool>,
@@ -3109,6 +3476,114 @@ pub struct OauthTokenExchangeHandler {
     pub master_label: String,
     #[serde(rename = "tokenHandlerApex", default)]
     pub token_handler_apex: String,
+}
+impl<'de> serde::Deserialize<'de> for OauthTokenExchangeHandler {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for OauthTokenExchangeHandler {
+    const NAME: &'static str = "OauthTokenExchangeHandler";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "description",
+        "developerName",
+        "enablements",
+        "isAccessTokenSupported",
+        "isContactCreationAllowed",
+        "isEnabled",
+        "isIdTokenSupported",
+        "isJwtSupported",
+        "isProtected",
+        "isRefreshTokenSupported",
+        "isSaml2Supported",
+        "isUserCreationAllowed",
+        "masterLabel",
+        "tokenHandlerApex",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        let mut slot_full_name = None;
+        let mut slot_description = None;
+        let mut slot_developer_name = None;
+        let mut slot_enablements = Default::default();
+        let mut slot_is_access_token_supported = None;
+        let mut slot_is_contact_creation_allowed = None;
+        let mut slot_is_enabled = None;
+        let mut slot_is_id_token_supported = None;
+        let mut slot_is_jwt_supported = None;
+        let mut slot_is_protected = None;
+        let mut slot_is_refresh_token_supported = None;
+        let mut slot_is_saml_2_supported = None;
+        let mut slot_is_user_creation_allowed = None;
+        let mut slot_master_label = None;
+        let mut slot_token_handler_apex = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(2) => read_single(&mut slot_developer_name, "developerName", &mut map)?,
+                Some(3) => append(&mut slot_enablements, &mut map)?,
+                Some(4) => read_single(
+                    &mut slot_is_access_token_supported,
+                    "isAccessTokenSupported",
+                    &mut map,
+                )?,
+                Some(5) => read_single(
+                    &mut slot_is_contact_creation_allowed,
+                    "isContactCreationAllowed",
+                    &mut map,
+                )?,
+                Some(6) => read_single(&mut slot_is_enabled, "isEnabled", &mut map)?,
+                Some(7) => read_single(
+                    &mut slot_is_id_token_supported,
+                    "isIdTokenSupported",
+                    &mut map,
+                )?,
+                Some(8) => read_single(&mut slot_is_jwt_supported, "isJwtSupported", &mut map)?,
+                Some(9) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_protected,
+                    "isProtected",
+                    &mut map,
+                )?,
+                Some(10) => read_single(
+                    &mut slot_is_refresh_token_supported,
+                    "isRefreshTokenSupported",
+                    &mut map,
+                )?,
+                Some(11) => {
+                    read_single(&mut slot_is_saml_2_supported, "isSaml2Supported", &mut map)?
+                }
+                Some(12) => read_single(
+                    &mut slot_is_user_creation_allowed,
+                    "isUserCreationAllowed",
+                    &mut map,
+                )?,
+                Some(13) => read_single(&mut slot_master_label, "masterLabel", &mut map)?,
+                Some(14) => {
+                    read_single(&mut slot_token_handler_apex, "tokenHandlerApex", &mut map)?
+                }
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            description: slot_description.unwrap_or_default(),
+            developer_name: slot_developer_name.unwrap_or_default(),
+            enablements: slot_enablements,
+            is_access_token_supported: slot_is_access_token_supported.unwrap_or_default(),
+            is_contact_creation_allowed: slot_is_contact_creation_allowed.unwrap_or_default(),
+            is_enabled: slot_is_enabled.unwrap_or_default(),
+            is_id_token_supported: slot_is_id_token_supported.unwrap_or_default(),
+            is_jwt_supported: slot_is_jwt_supported.unwrap_or_default(),
+            is_protected: slot_is_protected.unwrap_or_default(),
+            is_refresh_token_supported: slot_is_refresh_token_supported.unwrap_or_default(),
+            is_saml_2_supported: slot_is_saml_2_supported.unwrap_or_default(),
+            is_user_creation_allowed: slot_is_user_creation_allowed.unwrap_or_default(),
+            master_label: slot_master_label.unwrap_or_default(),
+            token_handler_apex: slot_token_handler_apex.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl OauthTokenExchangeHandler {
@@ -3666,7 +4141,7 @@ pub struct SamlSsoConfig {
     #[serde(
         rename = "redirectBinding",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub redirect_binding: Option<bool>,
@@ -3701,7 +4176,7 @@ pub struct SamlSsoConfig {
     #[serde(
         rename = "singleLogoutBinding",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub single_logout_binding: Option<SamlSpSLOBinding>,
@@ -3714,21 +4189,21 @@ pub struct SamlSsoConfig {
     #[serde(
         rename = "useConfigRequestMethod",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub use_config_request_method: Option<bool>,
     #[serde(
         rename = "useSameDigestAlgoForSigning",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub use_same_digest_algo_for_signing: Option<bool>,
     #[serde(
         rename = "userProvisioning",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub user_provisioning: Option<bool>,

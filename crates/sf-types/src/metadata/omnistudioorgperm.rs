@@ -456,17 +456,12 @@ impl crate::descriptor::Described for OmniAssessmentTaskMetadata {
 /// The Metadata API type `OmniDataTransform`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-omnidatatransform.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct OmniDataTransform {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
-    #[serde(
-        rename = "active",
-        default,
-        deserialize_with = "crate::empty_element::none_if_empty",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "active", default, skip_serializing_if = "Option::is_none")]
     pub active: Option<bool>,
     #[serde(
         rename = "aiGeneratedDescription",
@@ -477,14 +472,12 @@ pub struct OmniDataTransform {
     #[serde(
         rename = "assignmentRulesUsed",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub assignment_rules_used: Option<bool>,
     #[serde(
         rename = "deletedOnSuccess",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub deleted_on_success: Option<bool>,
@@ -503,7 +496,6 @@ pub struct OmniDataTransform {
     #[serde(
         rename = "errorIgnored",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub error_ignored: Option<bool>,
@@ -546,7 +538,6 @@ pub struct OmniDataTransform {
     #[serde(
         rename = "fieldLevelSecurityEnabled",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub field_level_security_enabled: Option<bool>,
@@ -556,17 +547,11 @@ pub struct OmniDataTransform {
         skip_serializing_if = "Option::is_none"
     )]
     pub input_parsing_class: Option<String>,
-    #[serde(
-        rename = "inputType",
-        default,
-        deserialize_with = "crate::empty_element::none_if_empty",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "inputType", default, skip_serializing_if = "Option::is_none")]
     pub input_type: Option<OmniDataTransformInputType>,
     #[serde(
         rename = "isManagedUsingStdDesigner",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_managed_using_std_designer: Option<bool>,
@@ -577,7 +562,6 @@ pub struct OmniDataTransform {
     #[serde(
         rename = "nullInputsIncludedInOutput",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub null_inputs_included_in_output: Option<bool>,
@@ -634,7 +618,6 @@ pub struct OmniDataTransform {
     #[serde(
         rename = "processSuperBulk",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub process_super_bulk: Option<bool>,
@@ -647,7 +630,6 @@ pub struct OmniDataTransform {
     #[serde(
         rename = "responseCacheTtlMinutes",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     #[cfg_attr(
@@ -667,7 +649,6 @@ pub struct OmniDataTransform {
     #[serde(
         rename = "rollbackOnError",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub rollback_on_error: Option<bool>,
@@ -680,14 +661,12 @@ pub struct OmniDataTransform {
     #[serde(
         rename = "sourceObjectDefault",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub source_object_default: Option<bool>,
     #[serde(
         rename = "synchronousProcessThreshold",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     #[cfg_attr(
@@ -721,7 +700,6 @@ pub struct OmniDataTransform {
     #[serde(
         rename = "versionNumber",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     #[cfg_attr(
@@ -735,7 +713,6 @@ pub struct OmniDataTransform {
     #[serde(
         rename = "xmlDeclarationRemoved",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub xml_declaration_removed: Option<bool>,
@@ -745,6 +722,323 @@ pub struct OmniDataTransform {
         skip_serializing_if = "Option::is_none"
     )]
     pub xml_output_tags_order: Option<String>,
+}
+impl<'de> serde::Deserialize<'de> for OmniDataTransform {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for OmniDataTransform {
+    const NAME: &'static str = "OmniDataTransform";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "active",
+        "aiGeneratedDescription",
+        "assignmentRulesUsed",
+        "deletedOnSuccess",
+        "description",
+        "embeddingPayload",
+        "errorIgnored",
+        "expectedInputJson",
+        "expectedInputOtherData",
+        "expectedInputXml",
+        "expectedOutputJson",
+        "expectedOutputOtherData",
+        "expectedOutputXml",
+        "fieldLevelSecurityEnabled",
+        "inputParsingClass",
+        "inputType",
+        "isManagedUsingStdDesigner",
+        "name",
+        "namespace",
+        "nullInputsIncludedInOutput",
+        "omniDataTransformItem",
+        "outputParsingClass",
+        "outputType",
+        "overrideKey",
+        "preprocessorClassName",
+        "previewJsonData",
+        "previewOtherData",
+        "previewSourceObjectData",
+        "previewXmlData",
+        "processSuperBulk",
+        "requiredPermission",
+        "responseCacheTtlMinutes",
+        "responseCacheType",
+        "rollbackOnError",
+        "sourceObject",
+        "sourceObjectDefault",
+        "synchronousProcessThreshold",
+        "targetOutputDocumentIdentifier",
+        "targetOutputFileName",
+        "type",
+        "uniqueName",
+        "versionNumber",
+        "xmlDeclarationRemoved",
+        "xmlOutputTagsOrder",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        let mut slot_full_name = None;
+        let mut slot_active = None;
+        let mut slot_ai_generated_description = None;
+        let mut slot_assignment_rules_used = None;
+        let mut slot_deleted_on_success = None;
+        let mut slot_description = None;
+        let mut slot_embedding_payload = None;
+        let mut slot_error_ignored = None;
+        let mut slot_expected_input_json = None;
+        let mut slot_expected_input_other_data = None;
+        let mut slot_expected_input_xml = None;
+        let mut slot_expected_output_json = None;
+        let mut slot_expected_output_other_data = None;
+        let mut slot_expected_output_xml = None;
+        let mut slot_field_level_security_enabled = None;
+        let mut slot_input_parsing_class = None;
+        let mut slot_input_type = None;
+        let mut slot_is_managed_using_std_designer = None;
+        let mut slot_name = None;
+        let mut slot_namespace = None;
+        let mut slot_null_inputs_included_in_output = None;
+        let mut slot_omni_data_transform_item = Default::default();
+        let mut slot_output_parsing_class = None;
+        let mut slot_output_type = None;
+        let mut slot_override_key = None;
+        let mut slot_preprocessor_class_name = None;
+        let mut slot_preview_json_data = None;
+        let mut slot_preview_other_data = None;
+        let mut slot_preview_source_object_data = None;
+        let mut slot_preview_xml_data = None;
+        let mut slot_process_super_bulk = None;
+        let mut slot_required_permission = None;
+        let mut slot_response_cache_ttl_minutes = None;
+        let mut slot_response_cache_type = None;
+        let mut slot_rollback_on_error = None;
+        let mut slot_source_object = None;
+        let mut slot_source_object_default = None;
+        let mut slot_synchronous_process_threshold = None;
+        let mut slot_target_output_document_identifier = None;
+        let mut slot_target_output_file_name = None;
+        let mut slot_type = None;
+        let mut slot_unique_name = None;
+        let mut slot_version_number = None;
+        let mut slot_xml_declaration_removed = None;
+        let mut slot_xml_output_tags_order = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_active,
+                    "active",
+                    &mut map,
+                )?,
+                Some(2) => read_single(
+                    &mut slot_ai_generated_description,
+                    "aiGeneratedDescription",
+                    &mut map,
+                )?,
+                Some(3) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_assignment_rules_used,
+                    "assignmentRulesUsed",
+                    &mut map,
+                )?,
+                Some(4) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_deleted_on_success,
+                    "deletedOnSuccess",
+                    &mut map,
+                )?,
+                Some(5) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(6) => read_single(&mut slot_embedding_payload, "embeddingPayload", &mut map)?,
+                Some(7) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_error_ignored,
+                    "errorIgnored",
+                    &mut map,
+                )?,
+                Some(8) => {
+                    read_single(&mut slot_expected_input_json, "expectedInputJson", &mut map)?
+                }
+                Some(9) => read_single(
+                    &mut slot_expected_input_other_data,
+                    "expectedInputOtherData",
+                    &mut map,
+                )?,
+                Some(10) => {
+                    read_single(&mut slot_expected_input_xml, "expectedInputXml", &mut map)?
+                }
+                Some(11) => read_single(
+                    &mut slot_expected_output_json,
+                    "expectedOutputJson",
+                    &mut map,
+                )?,
+                Some(12) => read_single(
+                    &mut slot_expected_output_other_data,
+                    "expectedOutputOtherData",
+                    &mut map,
+                )?,
+                Some(13) => {
+                    read_single(&mut slot_expected_output_xml, "expectedOutputXml", &mut map)?
+                }
+                Some(14) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_field_level_security_enabled,
+                    "fieldLevelSecurityEnabled",
+                    &mut map,
+                )?,
+                Some(15) => {
+                    read_single(&mut slot_input_parsing_class, "inputParsingClass", &mut map)?
+                }
+                Some(16) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_input_type,
+                    "inputType",
+                    &mut map,
+                )?,
+                Some(17) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_managed_using_std_designer,
+                    "isManagedUsingStdDesigner",
+                    &mut map,
+                )?,
+                Some(18) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(19) => read_single(&mut slot_namespace, "namespace", &mut map)?,
+                Some(20) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_null_inputs_included_in_output,
+                    "nullInputsIncludedInOutput",
+                    &mut map,
+                )?,
+                Some(21) => append(&mut slot_omni_data_transform_item, &mut map)?,
+                Some(22) => read_single(
+                    &mut slot_output_parsing_class,
+                    "outputParsingClass",
+                    &mut map,
+                )?,
+                Some(23) => read_single(&mut slot_output_type, "outputType", &mut map)?,
+                Some(24) => read_single(&mut slot_override_key, "overrideKey", &mut map)?,
+                Some(25) => read_single(
+                    &mut slot_preprocessor_class_name,
+                    "preprocessorClassName",
+                    &mut map,
+                )?,
+                Some(26) => read_single(&mut slot_preview_json_data, "previewJsonData", &mut map)?,
+                Some(27) => {
+                    read_single(&mut slot_preview_other_data, "previewOtherData", &mut map)?
+                }
+                Some(28) => read_single(
+                    &mut slot_preview_source_object_data,
+                    "previewSourceObjectData",
+                    &mut map,
+                )?,
+                Some(29) => read_single(&mut slot_preview_xml_data, "previewXmlData", &mut map)?,
+                Some(30) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_process_super_bulk,
+                    "processSuperBulk",
+                    &mut map,
+                )?,
+                Some(31) => read_single(
+                    &mut slot_required_permission,
+                    "requiredPermission",
+                    &mut map,
+                )?,
+                Some(32) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_response_cache_ttl_minutes,
+                    "responseCacheTtlMinutes",
+                    &mut map,
+                )?,
+                Some(33) => {
+                    read_single(&mut slot_response_cache_type, "responseCacheType", &mut map)?
+                }
+                Some(34) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_rollback_on_error,
+                    "rollbackOnError",
+                    &mut map,
+                )?,
+                Some(35) => read_single(&mut slot_source_object, "sourceObject", &mut map)?,
+                Some(36) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_source_object_default,
+                    "sourceObjectDefault",
+                    &mut map,
+                )?,
+                Some(37) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_synchronous_process_threshold,
+                    "synchronousProcessThreshold",
+                    &mut map,
+                )?,
+                Some(38) => read_single(
+                    &mut slot_target_output_document_identifier,
+                    "targetOutputDocumentIdentifier",
+                    &mut map,
+                )?,
+                Some(39) => read_single(
+                    &mut slot_target_output_file_name,
+                    "targetOutputFileName",
+                    &mut map,
+                )?,
+                Some(40) => read_single(&mut slot_type, "type", &mut map)?,
+                Some(41) => read_single(&mut slot_unique_name, "uniqueName", &mut map)?,
+                Some(42) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_version_number,
+                    "versionNumber",
+                    &mut map,
+                )?,
+                Some(43) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_xml_declaration_removed,
+                    "xmlDeclarationRemoved",
+                    &mut map,
+                )?,
+                Some(44) => read_single(
+                    &mut slot_xml_output_tags_order,
+                    "xmlOutputTagsOrder",
+                    &mut map,
+                )?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            active: slot_active.unwrap_or_default(),
+            ai_generated_description: slot_ai_generated_description.unwrap_or_default(),
+            assignment_rules_used: slot_assignment_rules_used.unwrap_or_default(),
+            deleted_on_success: slot_deleted_on_success.unwrap_or_default(),
+            description: slot_description.unwrap_or_default(),
+            embedding_payload: slot_embedding_payload.unwrap_or_default(),
+            error_ignored: slot_error_ignored.unwrap_or_default(),
+            expected_input_json: slot_expected_input_json.unwrap_or_default(),
+            expected_input_other_data: slot_expected_input_other_data.unwrap_or_default(),
+            expected_input_xml: slot_expected_input_xml.unwrap_or_default(),
+            expected_output_json: slot_expected_output_json.unwrap_or_default(),
+            expected_output_other_data: slot_expected_output_other_data.unwrap_or_default(),
+            expected_output_xml: slot_expected_output_xml.unwrap_or_default(),
+            field_level_security_enabled: slot_field_level_security_enabled.unwrap_or_default(),
+            input_parsing_class: slot_input_parsing_class.unwrap_or_default(),
+            input_type: slot_input_type.unwrap_or_default(),
+            is_managed_using_std_designer: slot_is_managed_using_std_designer.unwrap_or_default(),
+            name: slot_name.unwrap_or_default(),
+            namespace: slot_namespace.unwrap_or_default(),
+            null_inputs_included_in_output: slot_null_inputs_included_in_output.unwrap_or_default(),
+            omni_data_transform_item: slot_omni_data_transform_item,
+            output_parsing_class: slot_output_parsing_class.unwrap_or_default(),
+            output_type: slot_output_type.unwrap_or_default(),
+            override_key: slot_override_key.unwrap_or_default(),
+            preprocessor_class_name: slot_preprocessor_class_name.unwrap_or_default(),
+            preview_json_data: slot_preview_json_data.unwrap_or_default(),
+            preview_other_data: slot_preview_other_data.unwrap_or_default(),
+            preview_source_object_data: slot_preview_source_object_data.unwrap_or_default(),
+            preview_xml_data: slot_preview_xml_data.unwrap_or_default(),
+            process_super_bulk: slot_process_super_bulk.unwrap_or_default(),
+            required_permission: slot_required_permission.unwrap_or_default(),
+            response_cache_ttl_minutes: slot_response_cache_ttl_minutes.unwrap_or_default(),
+            response_cache_type: slot_response_cache_type.unwrap_or_default(),
+            rollback_on_error: slot_rollback_on_error.unwrap_or_default(),
+            source_object: slot_source_object.unwrap_or_default(),
+            source_object_default: slot_source_object_default.unwrap_or_default(),
+            synchronous_process_threshold: slot_synchronous_process_threshold.unwrap_or_default(),
+            target_output_document_identifier: slot_target_output_document_identifier
+                .unwrap_or_default(),
+            target_output_file_name: slot_target_output_file_name.unwrap_or_default(),
+            r#type: slot_type.unwrap_or_default(),
+            unique_name: slot_unique_name.unwrap_or_default(),
+            version_number: slot_version_number.unwrap_or_default(),
+            xml_declaration_removed: slot_xml_declaration_removed.unwrap_or_default(),
+            xml_output_tags_order: slot_xml_output_tags_order.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl OmniDataTransform {
@@ -1709,21 +2003,21 @@ pub struct OmniDataTransformItem {
     #[serde(
         rename = "disabled",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub disabled: Option<bool>,
     #[serde(
         rename = "filterDataType",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub filter_data_type: Option<ODTItemFilterDataType>,
     #[serde(
         rename = "filterGroup",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     #[cfg_attr(
@@ -1767,7 +2061,7 @@ pub struct OmniDataTransformItem {
     #[serde(
         rename = "formulaSequence",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     #[cfg_attr(
@@ -1795,7 +2089,7 @@ pub struct OmniDataTransformItem {
     #[serde(
         rename = "inputObjectQuerySequence",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     #[cfg_attr(
@@ -1815,7 +2109,7 @@ pub struct OmniDataTransformItem {
     #[serde(
         rename = "linkedObjectSequence",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     #[cfg_attr(
@@ -1909,7 +2203,7 @@ pub struct OmniDataTransformItem {
     #[serde(
         rename = "outputCreationSequence",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     #[cfg_attr(
@@ -1941,7 +2235,7 @@ pub struct OmniDataTransformItem {
     #[serde(
         rename = "requiredForUpsert",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub required_for_upsert: Option<bool>,
@@ -1954,7 +2248,7 @@ pub struct OmniDataTransformItem {
     #[serde(
         rename = "upsertKey",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub upsert_key: Option<bool>,
@@ -2674,7 +2968,7 @@ impl crate::descriptor::Described for OmniDataTransformItem {
 /// The Metadata API type `OmniIntegrationProcedure`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-omniintegrationprocedure.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct OmniIntegrationProcedure {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -2733,59 +3027,47 @@ pub struct OmniIntegrationProcedure {
         skip_serializing_if = "Option::is_none"
     )]
     pub integration_procedure_output: Option<String>,
-    #[serde(
-        rename = "isActive",
-        default,
-        deserialize_with = "crate::empty_element::none_if_empty",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "isActive", default, skip_serializing_if = "Option::is_none")]
     pub is_active: Option<bool>,
     #[serde(
         rename = "isIntegProcdSignatureAvl",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_integ_procd_signature_avl: Option<bool>,
     #[serde(
         rename = "isIntegrationProcedure",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_integration_procedure: Option<bool>,
     #[serde(
         rename = "isManagedUsingStdDesigner",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_managed_using_std_designer: Option<bool>,
     #[serde(
         rename = "isMetadataCacheDisabled",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_metadata_cache_disabled: Option<bool>,
     #[serde(
         rename = "isOmniScriptEmbeddable",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_omni_script_embeddable: Option<bool>,
     #[serde(
         rename = "isTestProcedure",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_test_procedure: Option<bool>,
     #[serde(
         rename = "isWebCompEnabled",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_web_comp_enabled: Option<bool>,
@@ -2856,6 +3138,227 @@ pub struct OmniIntegrationProcedure {
         skip_serializing_if = "Option::is_none"
     )]
     pub web_component_key: Option<String>,
+}
+impl<'de> serde::Deserialize<'de> for OmniIntegrationProcedure {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for OmniIntegrationProcedure {
+    const NAME: &'static str = "OmniIntegrationProcedure";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "aiGeneratedDescription",
+        "customHtmlTemplates",
+        "customJavaScript",
+        "description",
+        "designerCustomizationType",
+        "elementTypeComponentMapping",
+        "embeddingPayload",
+        "integrationProcedureInput",
+        "integrationProcedureOutput",
+        "isActive",
+        "isIntegProcdSignatureAvl",
+        "isIntegrationProcedure",
+        "isManagedUsingStdDesigner",
+        "isMetadataCacheDisabled",
+        "isOmniScriptEmbeddable",
+        "isTestProcedure",
+        "isWebCompEnabled",
+        "language",
+        "lastPreviewPage",
+        "name",
+        "nameSpace",
+        "omniProcessElements",
+        "omniProcessKey",
+        "omniProcessType",
+        "overrideKey",
+        "propertySetConfig",
+        "requiredPermission",
+        "responseCacheType",
+        "subType",
+        "type",
+        "uniqueName",
+        "versionNumber",
+        "webComponentKey",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, required, Keys};
+        let mut slot_full_name = None;
+        let mut slot_ai_generated_description = None;
+        let mut slot_custom_html_templates = None;
+        let mut slot_custom_java_script = None;
+        let mut slot_description = None;
+        let mut slot_designer_customization_type = None;
+        let mut slot_element_type_component_mapping = None;
+        let mut slot_embedding_payload = None;
+        let mut slot_integration_procedure_input = None;
+        let mut slot_integration_procedure_output = None;
+        let mut slot_is_active = None;
+        let mut slot_is_integ_procd_signature_avl = None;
+        let mut slot_is_integration_procedure = None;
+        let mut slot_is_managed_using_std_designer = None;
+        let mut slot_is_metadata_cache_disabled = None;
+        let mut slot_is_omni_script_embeddable = None;
+        let mut slot_is_test_procedure = None;
+        let mut slot_is_web_comp_enabled = None;
+        let mut slot_language = None;
+        let mut slot_last_preview_page = None;
+        let mut slot_name = None;
+        let mut slot_name_space = None;
+        let mut slot_omni_process_elements = Default::default();
+        let mut slot_omni_process_key = None;
+        let mut slot_omni_process_type = None;
+        let mut slot_override_key = None;
+        let mut slot_property_set_config = None;
+        let mut slot_required_permission = None;
+        let mut slot_response_cache_type = None;
+        let mut slot_sub_type = None;
+        let mut slot_type = None;
+        let mut slot_unique_name = None;
+        let mut slot_version_number = None;
+        let mut slot_web_component_key = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(
+                    &mut slot_ai_generated_description,
+                    "aiGeneratedDescription",
+                    &mut map,
+                )?,
+                Some(2) => read_single(
+                    &mut slot_custom_html_templates,
+                    "customHtmlTemplates",
+                    &mut map,
+                )?,
+                Some(3) => read_single(&mut slot_custom_java_script, "customJavaScript", &mut map)?,
+                Some(4) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(5) => read_single(
+                    &mut slot_designer_customization_type,
+                    "designerCustomizationType",
+                    &mut map,
+                )?,
+                Some(6) => read_single(
+                    &mut slot_element_type_component_mapping,
+                    "elementTypeComponentMapping",
+                    &mut map,
+                )?,
+                Some(7) => read_single(&mut slot_embedding_payload, "embeddingPayload", &mut map)?,
+                Some(8) => read_single(
+                    &mut slot_integration_procedure_input,
+                    "integrationProcedureInput",
+                    &mut map,
+                )?,
+                Some(9) => read_single(
+                    &mut slot_integration_procedure_output,
+                    "integrationProcedureOutput",
+                    &mut map,
+                )?,
+                Some(10) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_active,
+                    "isActive",
+                    &mut map,
+                )?,
+                Some(11) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_integ_procd_signature_avl,
+                    "isIntegProcdSignatureAvl",
+                    &mut map,
+                )?,
+                Some(12) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_integration_procedure,
+                    "isIntegrationProcedure",
+                    &mut map,
+                )?,
+                Some(13) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_managed_using_std_designer,
+                    "isManagedUsingStdDesigner",
+                    &mut map,
+                )?,
+                Some(14) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_metadata_cache_disabled,
+                    "isMetadataCacheDisabled",
+                    &mut map,
+                )?,
+                Some(15) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_omni_script_embeddable,
+                    "isOmniScriptEmbeddable",
+                    &mut map,
+                )?,
+                Some(16) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_test_procedure,
+                    "isTestProcedure",
+                    &mut map,
+                )?,
+                Some(17) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_web_comp_enabled,
+                    "isWebCompEnabled",
+                    &mut map,
+                )?,
+                Some(18) => read_single(&mut slot_language, "language", &mut map)?,
+                Some(19) => read_single(&mut slot_last_preview_page, "lastPreviewPage", &mut map)?,
+                Some(20) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(21) => read_single(&mut slot_name_space, "nameSpace", &mut map)?,
+                Some(22) => append(&mut slot_omni_process_elements, &mut map)?,
+                Some(23) => read_single(&mut slot_omni_process_key, "omniProcessKey", &mut map)?,
+                Some(24) => read_single(&mut slot_omni_process_type, "omniProcessType", &mut map)?,
+                Some(25) => read_single(&mut slot_override_key, "overrideKey", &mut map)?,
+                Some(26) => {
+                    read_single(&mut slot_property_set_config, "propertySetConfig", &mut map)?
+                }
+                Some(27) => read_single(
+                    &mut slot_required_permission,
+                    "requiredPermission",
+                    &mut map,
+                )?,
+                Some(28) => {
+                    read_single(&mut slot_response_cache_type, "responseCacheType", &mut map)?
+                }
+                Some(29) => read_single(&mut slot_sub_type, "subType", &mut map)?,
+                Some(30) => read_single(&mut slot_type, "type", &mut map)?,
+                Some(31) => read_single(&mut slot_unique_name, "uniqueName", &mut map)?,
+                Some(32) => read_single(&mut slot_version_number, "versionNumber", &mut map)?,
+                Some(33) => read_single(&mut slot_web_component_key, "webComponentKey", &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        let slot_omni_process_type = required(slot_omni_process_type, "omniProcessType", &map)?;
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            ai_generated_description: slot_ai_generated_description.unwrap_or_default(),
+            custom_html_templates: slot_custom_html_templates.unwrap_or_default(),
+            custom_java_script: slot_custom_java_script.unwrap_or_default(),
+            description: slot_description.unwrap_or_default(),
+            designer_customization_type: slot_designer_customization_type.unwrap_or_default(),
+            element_type_component_mapping: slot_element_type_component_mapping.unwrap_or_default(),
+            embedding_payload: slot_embedding_payload.unwrap_or_default(),
+            integration_procedure_input: slot_integration_procedure_input.unwrap_or_default(),
+            integration_procedure_output: slot_integration_procedure_output.unwrap_or_default(),
+            is_active: slot_is_active.unwrap_or_default(),
+            is_integ_procd_signature_avl: slot_is_integ_procd_signature_avl.unwrap_or_default(),
+            is_integration_procedure: slot_is_integration_procedure.unwrap_or_default(),
+            is_managed_using_std_designer: slot_is_managed_using_std_designer.unwrap_or_default(),
+            is_metadata_cache_disabled: slot_is_metadata_cache_disabled.unwrap_or_default(),
+            is_omni_script_embeddable: slot_is_omni_script_embeddable.unwrap_or_default(),
+            is_test_procedure: slot_is_test_procedure.unwrap_or_default(),
+            is_web_comp_enabled: slot_is_web_comp_enabled.unwrap_or_default(),
+            language: slot_language.unwrap_or_default(),
+            last_preview_page: slot_last_preview_page.unwrap_or_default(),
+            name: slot_name.unwrap_or_default(),
+            name_space: slot_name_space.unwrap_or_default(),
+            omni_process_elements: slot_omni_process_elements,
+            omni_process_key: slot_omni_process_key.unwrap_or_default(),
+            omni_process_type: slot_omni_process_type,
+            override_key: slot_override_key.unwrap_or_default(),
+            property_set_config: slot_property_set_config.unwrap_or_default(),
+            required_permission: slot_required_permission.unwrap_or_default(),
+            response_cache_type: slot_response_cache_type.unwrap_or_default(),
+            sub_type: slot_sub_type.unwrap_or_default(),
+            r#type: slot_type.unwrap_or_default(),
+            unique_name: slot_unique_name.unwrap_or_default(),
+            version_number: slot_version_number.unwrap_or_default(),
+            web_component_key: slot_web_component_key.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl OmniIntegrationProcedure {
@@ -3534,7 +4037,7 @@ impl crate::component::MetadataType for OmniIntegrationProcedure {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct OmniProcessElement {
     #[serde(rename = "childElements", default)]
@@ -3563,26 +4066,15 @@ pub struct OmniProcessElement {
         skip_serializing_if = "Option::is_none"
     )]
     pub embedded_omni_script_key: Option<String>,
-    #[serde(
-        rename = "isActive",
-        default,
-        deserialize_with = "crate::empty_element::none_if_empty",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "isActive", default, skip_serializing_if = "Option::is_none")]
     pub is_active: Option<bool>,
     #[serde(
         rename = "isOmniScriptEmbeddable",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_omni_script_embeddable: Option<bool>,
-    #[serde(
-        rename = "level",
-        default,
-        deserialize_with = "crate::empty_element::none_if_empty",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "level", default, skip_serializing_if = "Option::is_none")]
     #[cfg_attr(
         feature = "schemars",
         schemars(
@@ -3596,7 +4088,6 @@ pub struct OmniProcessElement {
     #[serde(
         rename = "omniProcessVersionNumber",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     #[cfg_attr(
@@ -3628,7 +4119,6 @@ pub struct OmniProcessElement {
     #[serde(
         rename = "sequenceNumber",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     #[cfg_attr(
@@ -3647,6 +4137,128 @@ pub struct OmniProcessElement {
         skip_serializing_if = "Option::is_none"
     )]
     pub unique_index: Option<String>,
+}
+impl<'de> serde::Deserialize<'de> for OmniProcessElement {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for OmniProcessElement {
+    const NAME: &'static str = "OmniProcessElement";
+    const FIELDS: &'static [&'static str] = &[
+        "childElements",
+        "description",
+        "designerCustomizationType",
+        "discoveryFrameworkUsageType",
+        "embeddedOmniScriptKey",
+        "isActive",
+        "isOmniScriptEmbeddable",
+        "level",
+        "name",
+        "omniProcessVersionNumber",
+        "parentElementName",
+        "parentElementType",
+        "propertySetConfig",
+        "sequenceNumber",
+        "type",
+        "uniqueIndex",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        let mut slot_child_elements = Default::default();
+        let mut slot_description = None;
+        let mut slot_designer_customization_type = None;
+        let mut slot_discovery_framework_usage_type = None;
+        let mut slot_embedded_omni_script_key = None;
+        let mut slot_is_active = None;
+        let mut slot_is_omni_script_embeddable = None;
+        let mut slot_level = None;
+        let mut slot_name = None;
+        let mut slot_omni_process_version_number = None;
+        let mut slot_parent_element_name = None;
+        let mut slot_parent_element_type = None;
+        let mut slot_property_set_config = None;
+        let mut slot_sequence_number = None;
+        let mut slot_type = None;
+        let mut slot_unique_index = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => append(&mut slot_child_elements, &mut map)?,
+                Some(1) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(2) => read_single(
+                    &mut slot_designer_customization_type,
+                    "designerCustomizationType",
+                    &mut map,
+                )?,
+                Some(3) => read_single(
+                    &mut slot_discovery_framework_usage_type,
+                    "discoveryFrameworkUsageType",
+                    &mut map,
+                )?,
+                Some(4) => read_single(
+                    &mut slot_embedded_omni_script_key,
+                    "embeddedOmniScriptKey",
+                    &mut map,
+                )?,
+                Some(5) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_active,
+                    "isActive",
+                    &mut map,
+                )?,
+                Some(6) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_omni_script_embeddable,
+                    "isOmniScriptEmbeddable",
+                    &mut map,
+                )?,
+                Some(7) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_level,
+                    "level",
+                    &mut map,
+                )?,
+                Some(8) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(9) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_omni_process_version_number,
+                    "omniProcessVersionNumber",
+                    &mut map,
+                )?,
+                Some(10) => {
+                    read_single(&mut slot_parent_element_name, "parentElementName", &mut map)?
+                }
+                Some(11) => {
+                    read_single(&mut slot_parent_element_type, "parentElementType", &mut map)?
+                }
+                Some(12) => {
+                    read_single(&mut slot_property_set_config, "propertySetConfig", &mut map)?
+                }
+                Some(13) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_sequence_number,
+                    "sequenceNumber",
+                    &mut map,
+                )?,
+                Some(14) => read_single(&mut slot_type, "type", &mut map)?,
+                Some(15) => read_single(&mut slot_unique_index, "uniqueIndex", &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        Ok(Self {
+            child_elements: slot_child_elements,
+            description: slot_description.unwrap_or_default(),
+            designer_customization_type: slot_designer_customization_type.unwrap_or_default(),
+            discovery_framework_usage_type: slot_discovery_framework_usage_type.unwrap_or_default(),
+            embedded_omni_script_key: slot_embedded_omni_script_key.unwrap_or_default(),
+            is_active: slot_is_active.unwrap_or_default(),
+            is_omni_script_embeddable: slot_is_omni_script_embeddable.unwrap_or_default(),
+            level: slot_level.unwrap_or_default(),
+            name: slot_name.unwrap_or_default(),
+            omni_process_version_number: slot_omni_process_version_number.unwrap_or_default(),
+            parent_element_name: slot_parent_element_name.unwrap_or_default(),
+            parent_element_type: slot_parent_element_type.unwrap_or_default(),
+            property_set_config: slot_property_set_config.unwrap_or_default(),
+            sequence_number: slot_sequence_number.unwrap_or_default(),
+            r#type: slot_type.unwrap_or_default(),
+            unique_index: slot_unique_index.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl OmniProcessElement {
@@ -4039,7 +4651,7 @@ impl crate::descriptor::Described for OmniProcessType {
 /// The Metadata API type `OmniScript`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-omniscript.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct OmniScript {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -4094,52 +4706,41 @@ pub struct OmniScript {
         skip_serializing_if = "Option::is_none"
     )]
     pub embedding_payload: Option<String>,
-    #[serde(
-        rename = "isActive",
-        default,
-        deserialize_with = "crate::empty_element::none_if_empty",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "isActive", default, skip_serializing_if = "Option::is_none")]
     pub is_active: Option<bool>,
     #[serde(
         rename = "isIntegrationProcedure",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_integration_procedure: Option<bool>,
     #[serde(
         rename = "isManagedUsingStdDesigner",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_managed_using_std_designer: Option<bool>,
     #[serde(
         rename = "isMetadataCacheDisabled",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_metadata_cache_disabled: Option<bool>,
     #[serde(
         rename = "isOmniScriptEmbeddable",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_omni_script_embeddable: Option<bool>,
     #[serde(
         rename = "isTestProcedure",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_test_procedure: Option<bool>,
     #[serde(
         rename = "isWebCompEnabled",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_web_comp_enabled: Option<bool>,
@@ -4212,6 +4813,219 @@ pub struct OmniScript {
         skip_serializing_if = "Option::is_none"
     )]
     pub web_component_key: Option<String>,
+}
+impl<'de> serde::Deserialize<'de> for OmniScript {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for OmniScript {
+    const NAME: &'static str = "OmniScript";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "aiGeneratedDescription",
+        "assessmentDefinitionMetadata",
+        "customHtmlTemplates",
+        "customJavaScript",
+        "description",
+        "designerCustomizationType",
+        "discoveryFrameworkUsageType",
+        "elementTypeComponentMapping",
+        "embeddingPayload",
+        "isActive",
+        "isIntegrationProcedure",
+        "isManagedUsingStdDesigner",
+        "isMetadataCacheDisabled",
+        "isOmniScriptEmbeddable",
+        "isTestProcedure",
+        "isWebCompEnabled",
+        "language",
+        "lastPreviewPage",
+        "name",
+        "nameSpace",
+        "omniAssessmentTasks",
+        "omniProcessElements",
+        "omniProcessKey",
+        "omniProcessType",
+        "overrideKey",
+        "propertySetConfig",
+        "requiredPermission",
+        "responseCacheType",
+        "subType",
+        "type",
+        "uniqueName",
+        "versionNumber",
+        "webComponentKey",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, required, Keys};
+        let mut slot_full_name = None;
+        let mut slot_ai_generated_description = None;
+        let mut slot_assessment_definition_metadata = Default::default();
+        let mut slot_custom_html_templates = None;
+        let mut slot_custom_java_script = None;
+        let mut slot_description = None;
+        let mut slot_designer_customization_type = None;
+        let mut slot_discovery_framework_usage_type = None;
+        let mut slot_element_type_component_mapping = None;
+        let mut slot_embedding_payload = None;
+        let mut slot_is_active = None;
+        let mut slot_is_integration_procedure = None;
+        let mut slot_is_managed_using_std_designer = None;
+        let mut slot_is_metadata_cache_disabled = None;
+        let mut slot_is_omni_script_embeddable = None;
+        let mut slot_is_test_procedure = None;
+        let mut slot_is_web_comp_enabled = None;
+        let mut slot_language = None;
+        let mut slot_last_preview_page = None;
+        let mut slot_name = None;
+        let mut slot_name_space = None;
+        let mut slot_omni_assessment_tasks = Default::default();
+        let mut slot_omni_process_elements = Default::default();
+        let mut slot_omni_process_key = None;
+        let mut slot_omni_process_type = None;
+        let mut slot_override_key = None;
+        let mut slot_property_set_config = None;
+        let mut slot_required_permission = None;
+        let mut slot_response_cache_type = None;
+        let mut slot_sub_type = None;
+        let mut slot_type = None;
+        let mut slot_unique_name = None;
+        let mut slot_version_number = None;
+        let mut slot_web_component_key = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(
+                    &mut slot_ai_generated_description,
+                    "aiGeneratedDescription",
+                    &mut map,
+                )?,
+                Some(2) => append(&mut slot_assessment_definition_metadata, &mut map)?,
+                Some(3) => read_single(
+                    &mut slot_custom_html_templates,
+                    "customHtmlTemplates",
+                    &mut map,
+                )?,
+                Some(4) => read_single(&mut slot_custom_java_script, "customJavaScript", &mut map)?,
+                Some(5) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(6) => read_single(
+                    &mut slot_designer_customization_type,
+                    "designerCustomizationType",
+                    &mut map,
+                )?,
+                Some(7) => read_single(
+                    &mut slot_discovery_framework_usage_type,
+                    "discoveryFrameworkUsageType",
+                    &mut map,
+                )?,
+                Some(8) => read_single(
+                    &mut slot_element_type_component_mapping,
+                    "elementTypeComponentMapping",
+                    &mut map,
+                )?,
+                Some(9) => read_single(&mut slot_embedding_payload, "embeddingPayload", &mut map)?,
+                Some(10) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_active,
+                    "isActive",
+                    &mut map,
+                )?,
+                Some(11) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_integration_procedure,
+                    "isIntegrationProcedure",
+                    &mut map,
+                )?,
+                Some(12) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_managed_using_std_designer,
+                    "isManagedUsingStdDesigner",
+                    &mut map,
+                )?,
+                Some(13) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_metadata_cache_disabled,
+                    "isMetadataCacheDisabled",
+                    &mut map,
+                )?,
+                Some(14) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_omni_script_embeddable,
+                    "isOmniScriptEmbeddable",
+                    &mut map,
+                )?,
+                Some(15) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_test_procedure,
+                    "isTestProcedure",
+                    &mut map,
+                )?,
+                Some(16) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_web_comp_enabled,
+                    "isWebCompEnabled",
+                    &mut map,
+                )?,
+                Some(17) => read_single(&mut slot_language, "language", &mut map)?,
+                Some(18) => read_single(&mut slot_last_preview_page, "lastPreviewPage", &mut map)?,
+                Some(19) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(20) => read_single(&mut slot_name_space, "nameSpace", &mut map)?,
+                Some(21) => append(&mut slot_omni_assessment_tasks, &mut map)?,
+                Some(22) => append(&mut slot_omni_process_elements, &mut map)?,
+                Some(23) => read_single(&mut slot_omni_process_key, "omniProcessKey", &mut map)?,
+                Some(24) => read_single(&mut slot_omni_process_type, "omniProcessType", &mut map)?,
+                Some(25) => read_single(&mut slot_override_key, "overrideKey", &mut map)?,
+                Some(26) => {
+                    read_single(&mut slot_property_set_config, "propertySetConfig", &mut map)?
+                }
+                Some(27) => read_single(
+                    &mut slot_required_permission,
+                    "requiredPermission",
+                    &mut map,
+                )?,
+                Some(28) => {
+                    read_single(&mut slot_response_cache_type, "responseCacheType", &mut map)?
+                }
+                Some(29) => read_single(&mut slot_sub_type, "subType", &mut map)?,
+                Some(30) => read_single(&mut slot_type, "type", &mut map)?,
+                Some(31) => read_single(&mut slot_unique_name, "uniqueName", &mut map)?,
+                Some(32) => read_single(&mut slot_version_number, "versionNumber", &mut map)?,
+                Some(33) => read_single(&mut slot_web_component_key, "webComponentKey", &mut map)?,
+                _ => ignore(&mut map)?,
+            }
+        }
+        let slot_omni_process_type = required(slot_omni_process_type, "omniProcessType", &map)?;
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            ai_generated_description: slot_ai_generated_description.unwrap_or_default(),
+            assessment_definition_metadata: slot_assessment_definition_metadata,
+            custom_html_templates: slot_custom_html_templates.unwrap_or_default(),
+            custom_java_script: slot_custom_java_script.unwrap_or_default(),
+            description: slot_description.unwrap_or_default(),
+            designer_customization_type: slot_designer_customization_type.unwrap_or_default(),
+            discovery_framework_usage_type: slot_discovery_framework_usage_type.unwrap_or_default(),
+            element_type_component_mapping: slot_element_type_component_mapping.unwrap_or_default(),
+            embedding_payload: slot_embedding_payload.unwrap_or_default(),
+            is_active: slot_is_active.unwrap_or_default(),
+            is_integration_procedure: slot_is_integration_procedure.unwrap_or_default(),
+            is_managed_using_std_designer: slot_is_managed_using_std_designer.unwrap_or_default(),
+            is_metadata_cache_disabled: slot_is_metadata_cache_disabled.unwrap_or_default(),
+            is_omni_script_embeddable: slot_is_omni_script_embeddable.unwrap_or_default(),
+            is_test_procedure: slot_is_test_procedure.unwrap_or_default(),
+            is_web_comp_enabled: slot_is_web_comp_enabled.unwrap_or_default(),
+            language: slot_language.unwrap_or_default(),
+            last_preview_page: slot_last_preview_page.unwrap_or_default(),
+            name: slot_name.unwrap_or_default(),
+            name_space: slot_name_space.unwrap_or_default(),
+            omni_assessment_tasks: slot_omni_assessment_tasks,
+            omni_process_elements: slot_omni_process_elements,
+            omni_process_key: slot_omni_process_key.unwrap_or_default(),
+            omni_process_type: slot_omni_process_type,
+            override_key: slot_override_key.unwrap_or_default(),
+            property_set_config: slot_property_set_config.unwrap_or_default(),
+            required_permission: slot_required_permission.unwrap_or_default(),
+            response_cache_type: slot_response_cache_type.unwrap_or_default(),
+            sub_type: slot_sub_type.unwrap_or_default(),
+            r#type: slot_type.unwrap_or_default(),
+            unique_name: slot_unique_name.unwrap_or_default(),
+            version_number: slot_version_number.unwrap_or_default(),
+            web_component_key: slot_web_component_key.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl OmniScript {
@@ -4934,7 +5748,7 @@ pub struct OmniUiCard {
     #[serde(
         rename = "isManagedUsingStdDesigner",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_managed_using_std_designer: Option<bool>,
