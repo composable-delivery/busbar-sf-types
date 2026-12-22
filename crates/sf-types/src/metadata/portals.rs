@@ -3,7 +3,7 @@
 /// The Metadata API type `Portal`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-portal.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct Portal {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -31,6 +31,7 @@ pub struct Portal {
     #[serde(
         rename = "enableSelfCloseCase",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_self_close_case: Option<bool>,
@@ -55,6 +56,7 @@ pub struct Portal {
     #[serde(
         rename = "isSelfRegistrationActivated",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_self_registration_activated: Option<bool>,
@@ -111,6 +113,7 @@ pub struct Portal {
     #[serde(
         rename = "selfRegUserDefaultRole",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub self_reg_user_default_role: Option<PortalRoles>,
@@ -123,6 +126,7 @@ pub struct Portal {
     #[serde(
         rename = "showActionConfirmation",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub show_action_confirmation: Option<bool>,
@@ -134,156 +138,6 @@ pub struct Portal {
     pub stylesheet_document: Option<String>,
     #[serde(rename = "type")]
     pub r#type: PortalType,
-}
-impl<'de> serde::Deserialize<'de> for Portal {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for Portal {
-    const NAME: &'static str = "Portal";
-    const FIELDS: &'static [&'static str] = &[
-        "fullName",
-        "active",
-        "admin",
-        "defaultLanguage",
-        "description",
-        "emailSenderAddress",
-        "emailSenderName",
-        "enableSelfCloseCase",
-        "footerDocument",
-        "forgotPassTemplate",
-        "headerDocument",
-        "isSelfRegistrationActivated",
-        "loginHeaderDocument",
-        "logoDocument",
-        "logoutUrl",
-        "newCommentTemplate",
-        "newPassTemplate",
-        "newUserTemplate",
-        "ownerNotifyTemplate",
-        "selfRegNewUserUrl",
-        "selfRegUserDefaultProfile",
-        "selfRegUserDefaultRole",
-        "selfRegUserTemplate",
-        "showActionConfirmation",
-        "stylesheetDocument",
-        "type",
-    ];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
-        let mut slot_active = crate::struct_reader::Single::new("active");
-        let mut slot_admin = crate::struct_reader::Single::new("admin");
-        let mut slot_default_language = crate::struct_reader::Single::new("defaultLanguage");
-        let mut slot_description = crate::struct_reader::Single::new("description");
-        let mut slot_email_sender_address = crate::struct_reader::Single::new("emailSenderAddress");
-        let mut slot_email_sender_name = crate::struct_reader::Single::new("emailSenderName");
-        let mut slot_enable_self_close_case =
-            crate::struct_reader::Single::new("enableSelfCloseCase");
-        let mut slot_footer_document = crate::struct_reader::Single::new("footerDocument");
-        let mut slot_forgot_pass_template = crate::struct_reader::Single::new("forgotPassTemplate");
-        let mut slot_header_document = crate::struct_reader::Single::new("headerDocument");
-        let mut slot_is_self_registration_activated =
-            crate::struct_reader::Single::new("isSelfRegistrationActivated");
-        let mut slot_login_header_document =
-            crate::struct_reader::Single::new("loginHeaderDocument");
-        let mut slot_logo_document = crate::struct_reader::Single::new("logoDocument");
-        let mut slot_logout_url = crate::struct_reader::Single::new("logoutUrl");
-        let mut slot_new_comment_template = crate::struct_reader::Single::new("newCommentTemplate");
-        let mut slot_new_pass_template = crate::struct_reader::Single::new("newPassTemplate");
-        let mut slot_new_user_template = crate::struct_reader::Single::new("newUserTemplate");
-        let mut slot_owner_notify_template =
-            crate::struct_reader::Single::new("ownerNotifyTemplate");
-        let mut slot_self_reg_new_user_url = crate::struct_reader::Single::new("selfRegNewUserUrl");
-        let mut slot_self_reg_user_default_profile =
-            crate::struct_reader::Single::new("selfRegUserDefaultProfile");
-        let mut slot_self_reg_user_default_role =
-            crate::struct_reader::Single::new("selfRegUserDefaultRole");
-        let mut slot_self_reg_user_template =
-            crate::struct_reader::Single::new("selfRegUserTemplate");
-        let mut slot_show_action_confirmation =
-            crate::struct_reader::Single::new("showActionConfirmation");
-        let mut slot_stylesheet_document = crate::struct_reader::Single::new("stylesheetDocument");
-        let mut slot_type = crate::struct_reader::Single::new("type");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
-                Key::Declared("active") => slot_active.read(&mut map)?,
-                Key::Declared("admin") => slot_admin.read(&mut map)?,
-                Key::Declared("defaultLanguage") => slot_default_language.read(&mut map)?,
-                Key::Declared("description") => slot_description.read(&mut map)?,
-                Key::Declared("emailSenderAddress") => slot_email_sender_address.read(&mut map)?,
-                Key::Declared("emailSenderName") => slot_email_sender_name.read(&mut map)?,
-                Key::Declared("enableSelfCloseCase") => {
-                    slot_enable_self_close_case
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("footerDocument") => slot_footer_document.read(&mut map)?,
-                Key::Declared("forgotPassTemplate") => slot_forgot_pass_template.read(&mut map)?,
-                Key::Declared("headerDocument") => slot_header_document.read(&mut map)?,
-                Key::Declared("isSelfRegistrationActivated") => slot_is_self_registration_activated
-                    .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?,
-                Key::Declared("loginHeaderDocument") => {
-                    slot_login_header_document.read(&mut map)?
-                }
-                Key::Declared("logoDocument") => slot_logo_document.read(&mut map)?,
-                Key::Declared("logoutUrl") => slot_logout_url.read(&mut map)?,
-                Key::Declared("newCommentTemplate") => slot_new_comment_template.read(&mut map)?,
-                Key::Declared("newPassTemplate") => slot_new_pass_template.read(&mut map)?,
-                Key::Declared("newUserTemplate") => slot_new_user_template.read(&mut map)?,
-                Key::Declared("ownerNotifyTemplate") => {
-                    slot_owner_notify_template.read(&mut map)?
-                }
-                Key::Declared("selfRegNewUserUrl") => slot_self_reg_new_user_url.read(&mut map)?,
-                Key::Declared("selfRegUserDefaultProfile") => {
-                    slot_self_reg_user_default_profile.read(&mut map)?
-                }
-                Key::Declared("selfRegUserDefaultRole") => {
-                    slot_self_reg_user_default_role
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("selfRegUserTemplate") => {
-                    slot_self_reg_user_template.read(&mut map)?
-                }
-                Key::Declared("showActionConfirmation") => {
-                    slot_show_action_confirmation
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("stylesheetDocument") => slot_stylesheet_document.read(&mut map)?,
-                Key::Declared("type") => slot_type.read(&mut map)?,
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            full_name: slot_full_name.or_default(),
-            active: slot_active.or_default(),
-            admin: slot_admin.or_default(),
-            default_language: slot_default_language.or_default(),
-            description: slot_description.or_default(),
-            email_sender_address: slot_email_sender_address.or_default(),
-            email_sender_name: slot_email_sender_name.or_default(),
-            enable_self_close_case: slot_enable_self_close_case.or_default(),
-            footer_document: slot_footer_document.or_default(),
-            forgot_pass_template: slot_forgot_pass_template.or_default(),
-            header_document: slot_header_document.or_default(),
-            is_self_registration_activated: slot_is_self_registration_activated.or_default(),
-            login_header_document: slot_login_header_document.or_default(),
-            logo_document: slot_logo_document.or_default(),
-            logout_url: slot_logout_url.or_default(),
-            new_comment_template: slot_new_comment_template.or_default(),
-            new_pass_template: slot_new_pass_template.or_default(),
-            new_user_template: slot_new_user_template.or_default(),
-            owner_notify_template: slot_owner_notify_template.or_default(),
-            self_reg_new_user_url: slot_self_reg_new_user_url.or_default(),
-            self_reg_user_default_profile: slot_self_reg_user_default_profile.or_default(),
-            self_reg_user_default_role: slot_self_reg_user_default_role.or_default(),
-            self_reg_user_template: slot_self_reg_user_template.or_default(),
-            show_action_confirmation: slot_show_action_confirmation.or_default(),
-            stylesheet_document: slot_stylesheet_document.or_default(),
-            r#type: slot_type.required(&map)?,
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl Portal {

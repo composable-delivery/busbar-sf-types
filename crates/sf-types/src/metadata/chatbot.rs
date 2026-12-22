@@ -103,91 +103,95 @@ impl<'de> crate::struct_reader::FromMap<'de> for Bot {
         "type",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
-        let mut slot_agent_dsl_enabled = crate::struct_reader::Single::new("agentDSLEnabled");
-        let mut slot_agent_template = crate::struct_reader::Single::new("agentTemplate");
-        let mut slot_agent_type = crate::struct_reader::Single::new("agentType");
-        let mut slot_bot_ml_domain = crate::struct_reader::Single::new("botMlDomain");
-        let mut slot_bot_source = crate::struct_reader::Single::new("botSource");
-        let mut slot_bot_user = crate::struct_reader::Single::new("botUser");
-        let mut slot_bot_versions = crate::struct_reader::List::new();
-        let mut slot_context_variables = crate::struct_reader::List::new();
-        let mut slot_conversation_channel_providers = crate::struct_reader::List::new();
-        let mut slot_default_outbound_flow =
-            crate::struct_reader::Single::new("defaultOutboundFlow");
-        let mut slot_description = crate::struct_reader::Single::new("description");
-        let mut slot_label = crate::struct_reader::Single::new("label");
-        let mut slot_log_private_conversation_data =
-            crate::struct_reader::Single::new("logPrivateConversationData");
-        let mut slot_page_context_variables = crate::struct_reader::List::new();
-        let mut slot_rich_content_enabled = crate::struct_reader::Single::new("richContentEnabled");
-        let mut slot_session_timeout = crate::struct_reader::Single::new("sessionTimeout");
-        let mut slot_type = crate::struct_reader::Single::new("type");
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        let mut slot_full_name = None;
+        let mut slot_agent_dsl_enabled = None;
+        let mut slot_agent_template = None;
+        let mut slot_agent_type = None;
+        let mut slot_bot_ml_domain = None;
+        let mut slot_bot_source = None;
+        let mut slot_bot_user = None;
+        let mut slot_bot_versions = Default::default();
+        let mut slot_context_variables = Default::default();
+        let mut slot_conversation_channel_providers = Default::default();
+        let mut slot_default_outbound_flow = None;
+        let mut slot_description = None;
+        let mut slot_label = None;
+        let mut slot_log_private_conversation_data = None;
+        let mut slot_page_context_variables = Default::default();
+        let mut slot_rich_content_enabled = None;
+        let mut slot_session_timeout = None;
+        let mut slot_type = None;
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
-                Key::Declared("agentDSLEnabled") => {
-                    slot_agent_dsl_enabled
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("agentTemplate") => slot_agent_template.read(&mut map)?,
-                Key::Declared("agentType") => slot_agent_type.read(&mut map)?,
-                Key::Declared("botMlDomain") => slot_bot_ml_domain.read(&mut map)?,
-                Key::Declared("botSource") => {
-                    slot_bot_source.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("botUser") => slot_bot_user.read(&mut map)?,
-                Key::Declared("botVersions") => slot_bot_versions.read(&mut map)?,
-                Key::Declared("contextVariables") => slot_context_variables.read(&mut map)?,
-                Key::Declared("conversationChannelProviders") => {
-                    slot_conversation_channel_providers.read(&mut map)?
-                }
-                Key::Declared("defaultOutboundFlow") => {
-                    slot_default_outbound_flow.read(&mut map)?
-                }
-                Key::Declared("description") => slot_description.read(&mut map)?,
-                Key::Declared("label") => slot_label.read(&mut map)?,
-                Key::Declared("logPrivateConversationData") => {
-                    slot_log_private_conversation_data
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("pageContextVariables") => {
-                    slot_page_context_variables.read(&mut map)?
-                }
-                Key::Declared("richContentEnabled") => {
-                    slot_rich_content_enabled
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("sessionTimeout") => {
-                    slot_session_timeout
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("type") => {
-                    slot_type.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_agent_dsl_enabled,
+                    "agentDSLEnabled",
+                    &mut map,
+                )?,
+                Some(2) => read_single(&mut slot_agent_template, "agentTemplate", &mut map)?,
+                Some(3) => read_single(&mut slot_agent_type, "agentType", &mut map)?,
+                Some(4) => read_single(&mut slot_bot_ml_domain, "botMlDomain", &mut map)?,
+                Some(5) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_bot_source,
+                    "botSource",
+                    &mut map,
+                )?,
+                Some(6) => read_single(&mut slot_bot_user, "botUser", &mut map)?,
+                Some(7) => append(&mut slot_bot_versions, &mut map)?,
+                Some(8) => append(&mut slot_context_variables, &mut map)?,
+                Some(9) => append(&mut slot_conversation_channel_providers, &mut map)?,
+                Some(10) => read_single(
+                    &mut slot_default_outbound_flow,
+                    "defaultOutboundFlow",
+                    &mut map,
+                )?,
+                Some(11) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(12) => read_single(&mut slot_label, "label", &mut map)?,
+                Some(13) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_log_private_conversation_data,
+                    "logPrivateConversationData",
+                    &mut map,
+                )?,
+                Some(14) => append(&mut slot_page_context_variables, &mut map)?,
+                Some(15) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_rich_content_enabled,
+                    "richContentEnabled",
+                    &mut map,
+                )?,
+                Some(16) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_session_timeout,
+                    "sessionTimeout",
+                    &mut map,
+                )?,
+                Some(17) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_type,
+                    "type",
+                    &mut map,
+                )?,
                 _ => ignore(&mut map)?,
             }
         }
         Ok(Self {
-            full_name: slot_full_name.or_default(),
-            agent_dsl_enabled: slot_agent_dsl_enabled.or_default(),
-            agent_template: slot_agent_template.or_default(),
-            agent_type: slot_agent_type.or_default(),
-            bot_ml_domain: slot_bot_ml_domain.or_default(),
-            bot_source: slot_bot_source.or_default(),
-            bot_user: slot_bot_user.or_default(),
-            bot_versions: slot_bot_versions.finish(),
-            context_variables: slot_context_variables.finish(),
-            conversation_channel_providers: slot_conversation_channel_providers.finish(),
-            default_outbound_flow: slot_default_outbound_flow.or_default(),
-            description: slot_description.or_default(),
-            label: slot_label.or_default(),
-            log_private_conversation_data: slot_log_private_conversation_data.or_default(),
-            page_context_variables: slot_page_context_variables.finish(),
-            rich_content_enabled: slot_rich_content_enabled.or_default(),
-            session_timeout: slot_session_timeout.or_default(),
-            r#type: slot_type.or_default(),
+            full_name: slot_full_name.unwrap_or_default(),
+            agent_dsl_enabled: slot_agent_dsl_enabled.unwrap_or_default(),
+            agent_template: slot_agent_template.unwrap_or_default(),
+            agent_type: slot_agent_type.unwrap_or_default(),
+            bot_ml_domain: slot_bot_ml_domain.unwrap_or_default(),
+            bot_source: slot_bot_source.unwrap_or_default(),
+            bot_user: slot_bot_user.unwrap_or_default(),
+            bot_versions: slot_bot_versions,
+            context_variables: slot_context_variables,
+            conversation_channel_providers: slot_conversation_channel_providers,
+            default_outbound_flow: slot_default_outbound_flow.unwrap_or_default(),
+            description: slot_description.unwrap_or_default(),
+            label: slot_label.unwrap_or_default(),
+            log_private_conversation_data: slot_log_private_conversation_data.unwrap_or_default(),
+            page_context_variables: slot_page_context_variables,
+            rich_content_enabled: slot_rich_content_enabled.unwrap_or_default(),
+            session_timeout: slot_session_timeout.unwrap_or_default(),
+            r#type: slot_type.unwrap_or_default(),
         })
     }
 }
@@ -587,34 +591,35 @@ impl<'de> crate::struct_reader::FromMap<'de> for BotBlock {
         "richContentEnabled",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
-        let mut slot_bot_block_versions = crate::struct_reader::List::new();
-        let mut slot_description = crate::struct_reader::Single::new("description");
-        let mut slot_icon = crate::struct_reader::Single::new("icon");
-        let mut slot_master_label = crate::struct_reader::Single::new("masterLabel");
-        let mut slot_rich_content_enabled = crate::struct_reader::Single::new("richContentEnabled");
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        let mut slot_full_name = None;
+        let mut slot_bot_block_versions = Default::default();
+        let mut slot_description = None;
+        let mut slot_icon = None;
+        let mut slot_master_label = None;
+        let mut slot_rich_content_enabled = None;
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
-                Key::Declared("botBlockVersions") => slot_bot_block_versions.read(&mut map)?,
-                Key::Declared("description") => slot_description.read(&mut map)?,
-                Key::Declared("icon") => slot_icon.read(&mut map)?,
-                Key::Declared("masterLabel") => slot_master_label.read(&mut map)?,
-                Key::Declared("richContentEnabled") => {
-                    slot_rich_content_enabled
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => append(&mut slot_bot_block_versions, &mut map)?,
+                Some(2) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(3) => read_single(&mut slot_icon, "icon", &mut map)?,
+                Some(4) => read_single(&mut slot_master_label, "masterLabel", &mut map)?,
+                Some(5) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_rich_content_enabled,
+                    "richContentEnabled",
+                    &mut map,
+                )?,
                 _ => ignore(&mut map)?,
             }
         }
         Ok(Self {
-            full_name: slot_full_name.or_default(),
-            bot_block_versions: slot_bot_block_versions.finish(),
-            description: slot_description.or_default(),
-            icon: slot_icon.or_default(),
-            master_label: slot_master_label.or_default(),
-            rich_content_enabled: slot_rich_content_enabled.or_default(),
+            full_name: slot_full_name.unwrap_or_default(),
+            bot_block_versions: slot_bot_block_versions,
+            description: slot_description.unwrap_or_default(),
+            icon: slot_icon.unwrap_or_default(),
+            master_label: slot_master_label.unwrap_or_default(),
+            rich_content_enabled: slot_rich_content_enabled.unwrap_or_default(),
         })
     }
 }
@@ -813,45 +818,45 @@ impl<'de> crate::struct_reader::FromMap<'de> for BotBlockVersion {
         "status",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
-        let mut slot_bot_dialogs = crate::struct_reader::List::new();
-        let mut slot_conversation_goals = crate::struct_reader::List::new();
-        let mut slot_conversation_languages =
-            crate::struct_reader::Single::new("conversationLanguages");
-        let mut slot_conversation_variables = crate::struct_reader::List::new();
-        let mut slot_description = crate::struct_reader::Single::new("description");
-        let mut slot_ml_domain = crate::struct_reader::Single::new("mlDomain");
-        let mut slot_permission_set = crate::struct_reader::Single::new("permissionSet");
-        let mut slot_status = crate::struct_reader::Single::new("status");
+        use crate::struct_reader::{append, ignore, read_single, required, Keys};
+        let mut slot_full_name = None;
+        let mut slot_bot_dialogs = Default::default();
+        let mut slot_conversation_goals = Default::default();
+        let mut slot_conversation_languages = None;
+        let mut slot_conversation_variables = Default::default();
+        let mut slot_description = None;
+        let mut slot_ml_domain = None;
+        let mut slot_permission_set = None;
+        let mut slot_status = None;
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
-                Key::Declared("botDialogs") => slot_bot_dialogs.read(&mut map)?,
-                Key::Declared("conversationGoals") => slot_conversation_goals.read(&mut map)?,
-                Key::Declared("conversationLanguages") => {
-                    slot_conversation_languages.read(&mut map)?
-                }
-                Key::Declared("conversationVariables") => {
-                    slot_conversation_variables.read(&mut map)?
-                }
-                Key::Declared("description") => slot_description.read(&mut map)?,
-                Key::Declared("mlDomain") => slot_ml_domain.read(&mut map)?,
-                Key::Declared("permissionSet") => slot_permission_set.read(&mut map)?,
-                Key::Declared("status") => slot_status.read(&mut map)?,
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => append(&mut slot_bot_dialogs, &mut map)?,
+                Some(2) => append(&mut slot_conversation_goals, &mut map)?,
+                Some(3) => read_single(
+                    &mut slot_conversation_languages,
+                    "conversationLanguages",
+                    &mut map,
+                )?,
+                Some(4) => append(&mut slot_conversation_variables, &mut map)?,
+                Some(5) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(6) => read_single(&mut slot_ml_domain, "mlDomain", &mut map)?,
+                Some(7) => read_single(&mut slot_permission_set, "permissionSet", &mut map)?,
+                Some(8) => read_single(&mut slot_status, "status", &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
+        let slot_status = required(slot_status, "status", &map)?;
         Ok(Self {
-            full_name: slot_full_name.or_default(),
-            bot_dialogs: slot_bot_dialogs.finish(),
-            conversation_goals: slot_conversation_goals.finish(),
-            conversation_languages: slot_conversation_languages.or_default(),
-            conversation_variables: slot_conversation_variables.finish(),
-            description: slot_description.or_default(),
-            ml_domain: slot_ml_domain.or_default(),
-            permission_set: slot_permission_set.or_default(),
-            status: slot_status.required(&map)?,
+            full_name: slot_full_name.unwrap_or_default(),
+            bot_dialogs: slot_bot_dialogs,
+            conversation_goals: slot_conversation_goals,
+            conversation_languages: slot_conversation_languages.unwrap_or_default(),
+            conversation_variables: slot_conversation_variables,
+            description: slot_description.unwrap_or_default(),
+            ml_domain: slot_ml_domain.unwrap_or_default(),
+            permission_set: slot_permission_set.unwrap_or_default(),
+            status: slot_status,
         })
     }
 }
@@ -1068,7 +1073,7 @@ impl crate::component::MetadataType for BotBlockVersion {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct BotDialogGroup {
     #[serde(
@@ -1081,34 +1086,6 @@ pub struct BotDialogGroup {
     pub developer_name: String,
     #[serde(rename = "label", default)]
     pub label: String,
-}
-impl<'de> serde::Deserialize<'de> for BotDialogGroup {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for BotDialogGroup {
-    const NAME: &'static str = "BotDialogGroup";
-    const FIELDS: &'static [&'static str] = &["description", "developerName", "label"];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_description = crate::struct_reader::Single::new("description");
-        let mut slot_developer_name = crate::struct_reader::Single::new("developerName");
-        let mut slot_label = crate::struct_reader::Single::new("label");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("description") => slot_description.read(&mut map)?,
-                Key::Declared("developerName") => slot_developer_name.read(&mut map)?,
-                Key::Declared("label") => slot_label.read(&mut map)?,
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            description: slot_description.or_default(),
-            developer_name: slot_developer_name.or_default(),
-            label: slot_label.or_default(),
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl BotDialogGroup {
@@ -1346,79 +1323,79 @@ impl<'de> crate::struct_reader::FromMap<'de> for BotTemplate {
         "type",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
-        let mut slot_agent_type = crate::struct_reader::Single::new("agentType");
-        let mut slot_bot_dialog_groups = crate::struct_reader::List::new();
-        let mut slot_bot_dialogs = crate::struct_reader::List::new();
-        let mut slot_context_variables = crate::struct_reader::List::new();
-        let mut slot_conversation_goals = crate::struct_reader::List::new();
-        let mut slot_conversation_languages =
-            crate::struct_reader::Single::new("conversationLanguages");
-        let mut slot_conversation_system_dialogs = crate::struct_reader::List::new();
-        let mut slot_conversation_variables = crate::struct_reader::List::new();
-        let mut slot_description = crate::struct_reader::Single::new("description");
-        let mut slot_entry_dialog = crate::struct_reader::Single::new("entryDialog");
-        let mut slot_icon = crate::struct_reader::Single::new("icon");
-        let mut slot_main_menu_dialog = crate::struct_reader::Single::new("mainMenuDialog");
-        let mut slot_master_label = crate::struct_reader::Single::new("masterLabel");
-        let mut slot_ml_domain = crate::struct_reader::Single::new("mlDomain");
-        let mut slot_permission_set = crate::struct_reader::Single::new("permissionSet");
-        let mut slot_rich_content_enabled = crate::struct_reader::Single::new("richContentEnabled");
-        let mut slot_type = crate::struct_reader::Single::new("type");
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        let mut slot_full_name = None;
+        let mut slot_agent_type = None;
+        let mut slot_bot_dialog_groups = Default::default();
+        let mut slot_bot_dialogs = Default::default();
+        let mut slot_context_variables = Default::default();
+        let mut slot_conversation_goals = Default::default();
+        let mut slot_conversation_languages = None;
+        let mut slot_conversation_system_dialogs = Default::default();
+        let mut slot_conversation_variables = Default::default();
+        let mut slot_description = None;
+        let mut slot_entry_dialog = None;
+        let mut slot_icon = None;
+        let mut slot_main_menu_dialog = None;
+        let mut slot_master_label = None;
+        let mut slot_ml_domain = None;
+        let mut slot_permission_set = None;
+        let mut slot_rich_content_enabled = None;
+        let mut slot_type = None;
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
-                Key::Declared("agentType") => slot_agent_type.read(&mut map)?,
-                Key::Declared("botDialogGroups") => slot_bot_dialog_groups.read(&mut map)?,
-                Key::Declared("botDialogs") => slot_bot_dialogs.read(&mut map)?,
-                Key::Declared("contextVariables") => slot_context_variables.read(&mut map)?,
-                Key::Declared("conversationGoals") => slot_conversation_goals.read(&mut map)?,
-                Key::Declared("conversationLanguages") => {
-                    slot_conversation_languages.read(&mut map)?
-                }
-                Key::Declared("conversationSystemDialogs") => {
-                    slot_conversation_system_dialogs.read(&mut map)?
-                }
-                Key::Declared("conversationVariables") => {
-                    slot_conversation_variables.read(&mut map)?
-                }
-                Key::Declared("description") => slot_description.read(&mut map)?,
-                Key::Declared("entryDialog") => slot_entry_dialog.read(&mut map)?,
-                Key::Declared("icon") => slot_icon.read(&mut map)?,
-                Key::Declared("mainMenuDialog") => slot_main_menu_dialog.read(&mut map)?,
-                Key::Declared("masterLabel") => slot_master_label.read(&mut map)?,
-                Key::Declared("mlDomain") => slot_ml_domain.read(&mut map)?,
-                Key::Declared("permissionSet") => slot_permission_set.read(&mut map)?,
-                Key::Declared("richContentEnabled") => {
-                    slot_rich_content_enabled
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("type") => {
-                    slot_type.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(&mut slot_agent_type, "agentType", &mut map)?,
+                Some(2) => append(&mut slot_bot_dialog_groups, &mut map)?,
+                Some(3) => append(&mut slot_bot_dialogs, &mut map)?,
+                Some(4) => append(&mut slot_context_variables, &mut map)?,
+                Some(5) => append(&mut slot_conversation_goals, &mut map)?,
+                Some(6) => read_single(
+                    &mut slot_conversation_languages,
+                    "conversationLanguages",
+                    &mut map,
+                )?,
+                Some(7) => append(&mut slot_conversation_system_dialogs, &mut map)?,
+                Some(8) => append(&mut slot_conversation_variables, &mut map)?,
+                Some(9) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(10) => read_single(&mut slot_entry_dialog, "entryDialog", &mut map)?,
+                Some(11) => read_single(&mut slot_icon, "icon", &mut map)?,
+                Some(12) => read_single(&mut slot_main_menu_dialog, "mainMenuDialog", &mut map)?,
+                Some(13) => read_single(&mut slot_master_label, "masterLabel", &mut map)?,
+                Some(14) => read_single(&mut slot_ml_domain, "mlDomain", &mut map)?,
+                Some(15) => read_single(&mut slot_permission_set, "permissionSet", &mut map)?,
+                Some(16) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_rich_content_enabled,
+                    "richContentEnabled",
+                    &mut map,
+                )?,
+                Some(17) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_type,
+                    "type",
+                    &mut map,
+                )?,
                 _ => ignore(&mut map)?,
             }
         }
         Ok(Self {
-            full_name: slot_full_name.or_default(),
-            agent_type: slot_agent_type.or_default(),
-            bot_dialog_groups: slot_bot_dialog_groups.finish(),
-            bot_dialogs: slot_bot_dialogs.finish(),
-            context_variables: slot_context_variables.finish(),
-            conversation_goals: slot_conversation_goals.finish(),
-            conversation_languages: slot_conversation_languages.or_default(),
-            conversation_system_dialogs: slot_conversation_system_dialogs.finish(),
-            conversation_variables: slot_conversation_variables.finish(),
-            description: slot_description.or_default(),
-            entry_dialog: slot_entry_dialog.or_default(),
-            icon: slot_icon.or_default(),
-            main_menu_dialog: slot_main_menu_dialog.or_default(),
-            master_label: slot_master_label.or_default(),
-            ml_domain: slot_ml_domain.or_default(),
-            permission_set: slot_permission_set.or_default(),
-            rich_content_enabled: slot_rich_content_enabled.or_default(),
-            r#type: slot_type.or_default(),
+            full_name: slot_full_name.unwrap_or_default(),
+            agent_type: slot_agent_type.unwrap_or_default(),
+            bot_dialog_groups: slot_bot_dialog_groups,
+            bot_dialogs: slot_bot_dialogs,
+            context_variables: slot_context_variables,
+            conversation_goals: slot_conversation_goals,
+            conversation_languages: slot_conversation_languages.unwrap_or_default(),
+            conversation_system_dialogs: slot_conversation_system_dialogs,
+            conversation_variables: slot_conversation_variables,
+            description: slot_description.unwrap_or_default(),
+            entry_dialog: slot_entry_dialog.unwrap_or_default(),
+            icon: slot_icon.unwrap_or_default(),
+            main_menu_dialog: slot_main_menu_dialog.unwrap_or_default(),
+            master_label: slot_master_label.unwrap_or_default(),
+            ml_domain: slot_ml_domain.unwrap_or_default(),
+            permission_set: slot_permission_set.unwrap_or_default(),
+            rich_content_enabled: slot_rich_content_enabled.unwrap_or_default(),
+            r#type: slot_type.unwrap_or_default(),
         })
     }
 }
@@ -1999,182 +1976,187 @@ impl<'de> crate::struct_reader::FromMap<'de> for BotVersion {
         "welcomeRecommendations",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
-        let mut slot_article_answers_gpt_enabled =
-            crate::struct_reader::Single::new("articleAnswersGPTEnabled");
-        let mut slot_bot_dialog_groups = crate::struct_reader::List::new();
-        let mut slot_bot_dialogs = crate::struct_reader::List::new();
-        let mut slot_citations_enabled = crate::struct_reader::Single::new("citationsEnabled");
-        let mut slot_company = crate::struct_reader::Single::new("company");
-        let mut slot_conversation_definition_planners = crate::struct_reader::List::new();
-        let mut slot_conversation_goals = crate::struct_reader::List::new();
-        let mut slot_conversation_system_dialogs = crate::struct_reader::List::new();
-        let mut slot_conversation_variables = crate::struct_reader::List::new();
-        let mut slot_copilot_primary_language =
-            crate::struct_reader::Single::new("copilotPrimaryLanguage");
-        let mut slot_copilot_secondary_languages =
-            crate::struct_reader::Single::new("copilotSecondaryLanguages");
-        let mut slot_default_std_obj_for_contact_id_fltr_enabled =
-            crate::struct_reader::Single::new("defaultStdObjForContactIdFltrEnabled");
-        let mut slot_entry_dialog = crate::struct_reader::Single::new("entryDialog");
-        let mut slot_initial_intent_detection_enabled =
-            crate::struct_reader::Single::new("initialIntentDetectionEnabled");
-        let mut slot_intent_disambiguation_enabled =
-            crate::struct_reader::Single::new("intentDisambiguationEnabled");
-        let mut slot_intent_threshold = crate::struct_reader::Single::new("intentThreshold");
-        let mut slot_intent_v_3_enabled = crate::struct_reader::Single::new("intentV3Enabled");
-        let mut slot_is_script_compatible_agent =
-            crate::struct_reader::Single::new("isScriptCompatibleAgent");
-        let mut slot_knowledge_action_enabled =
-            crate::struct_reader::Single::new("knowledgeActionEnabled");
-        let mut slot_knowledge_fallback_enabled =
-            crate::struct_reader::Single::new("knowledgeFallbackEnabled");
-        let mut slot_main_menu_dialog = crate::struct_reader::Single::new("mainMenuDialog");
-        let mut slot_nlp_providers = crate::struct_reader::List::new();
-        let mut slot_response_delay_milliseconds =
-            crate::struct_reader::Single::new("responseDelayMilliseconds");
-        let mut slot_role = crate::struct_reader::Single::new("role");
-        let mut slot_small_talk_enabled = crate::struct_reader::Single::new("smallTalkEnabled");
-        let mut slot_static_prompts_enabled =
-            crate::struct_reader::Single::new("staticPromptsEnabled");
-        let mut slot_stop_rec_prompts = crate::struct_reader::Single::new("stopRecPrompts");
-        let mut slot_stop_welcome_prompts = crate::struct_reader::Single::new("stopWelcomePrompts");
-        let mut slot_surfaces_enabled = crate::struct_reader::Single::new("surfacesEnabled");
-        let mut slot_tone_type = crate::struct_reader::Single::new("toneType");
-        let mut slot_welcome_recommendations = crate::struct_reader::List::new();
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        let mut slot_full_name = None;
+        let mut slot_article_answers_gpt_enabled = None;
+        let mut slot_bot_dialog_groups = Default::default();
+        let mut slot_bot_dialogs = Default::default();
+        let mut slot_citations_enabled = None;
+        let mut slot_company = None;
+        let mut slot_conversation_definition_planners = Default::default();
+        let mut slot_conversation_goals = Default::default();
+        let mut slot_conversation_system_dialogs = Default::default();
+        let mut slot_conversation_variables = Default::default();
+        let mut slot_copilot_primary_language = None;
+        let mut slot_copilot_secondary_languages = None;
+        let mut slot_default_std_obj_for_contact_id_fltr_enabled = None;
+        let mut slot_entry_dialog = None;
+        let mut slot_initial_intent_detection_enabled = None;
+        let mut slot_intent_disambiguation_enabled = None;
+        let mut slot_intent_threshold = None;
+        let mut slot_intent_v_3_enabled = None;
+        let mut slot_is_script_compatible_agent = None;
+        let mut slot_knowledge_action_enabled = None;
+        let mut slot_knowledge_fallback_enabled = None;
+        let mut slot_main_menu_dialog = None;
+        let mut slot_nlp_providers = Default::default();
+        let mut slot_response_delay_milliseconds = None;
+        let mut slot_role = None;
+        let mut slot_small_talk_enabled = None;
+        let mut slot_static_prompts_enabled = None;
+        let mut slot_stop_rec_prompts = None;
+        let mut slot_stop_welcome_prompts = None;
+        let mut slot_surfaces_enabled = None;
+        let mut slot_tone_type = None;
+        let mut slot_welcome_recommendations = Default::default();
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
-                Key::Declared("articleAnswersGPTEnabled") => {
-                    slot_article_answers_gpt_enabled
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("botDialogGroups") => slot_bot_dialog_groups.read(&mut map)?,
-                Key::Declared("botDialogs") => slot_bot_dialogs.read(&mut map)?,
-                Key::Declared("citationsEnabled") => {
-                    slot_citations_enabled
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("company") => slot_company.read(&mut map)?,
-                Key::Declared("conversationDefinitionPlanners") => {
-                    slot_conversation_definition_planners.read(&mut map)?
-                }
-                Key::Declared("conversationGoals") => slot_conversation_goals.read(&mut map)?,
-                Key::Declared("conversationSystemDialogs") => {
-                    slot_conversation_system_dialogs.read(&mut map)?
-                }
-                Key::Declared("conversationVariables") => {
-                    slot_conversation_variables.read(&mut map)?
-                }
-                Key::Declared("copilotPrimaryLanguage") => {
-                    slot_copilot_primary_language
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("copilotSecondaryLanguages") => {
-                    slot_copilot_secondary_languages.read(&mut map)?
-                }
-                Key::Declared("defaultStdObjForContactIdFltrEnabled") => {
-                    slot_default_std_obj_for_contact_id_fltr_enabled
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("entryDialog") => slot_entry_dialog.read(&mut map)?,
-                Key::Declared("initialIntentDetectionEnabled") => {
-                    slot_initial_intent_detection_enabled
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("intentDisambiguationEnabled") => slot_intent_disambiguation_enabled
-                    .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?,
-                Key::Declared("intentThreshold") => {
-                    slot_intent_threshold
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("intentV3Enabled") => {
-                    slot_intent_v_3_enabled
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("isScriptCompatibleAgent") => {
-                    slot_is_script_compatible_agent
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("knowledgeActionEnabled") => {
-                    slot_knowledge_action_enabled
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("knowledgeFallbackEnabled") => {
-                    slot_knowledge_fallback_enabled
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("mainMenuDialog") => slot_main_menu_dialog.read(&mut map)?,
-                Key::Declared("nlpProviders") => slot_nlp_providers.read(&mut map)?,
-                Key::Declared("responseDelayMilliseconds") => {
-                    slot_response_delay_milliseconds
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("role") => slot_role.read(&mut map)?,
-                Key::Declared("smallTalkEnabled") => {
-                    slot_small_talk_enabled
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("staticPromptsEnabled") => {
-                    slot_static_prompts_enabled
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("stopRecPrompts") => {
-                    slot_stop_rec_prompts
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("stopWelcomePrompts") => {
-                    slot_stop_welcome_prompts
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("surfacesEnabled") => {
-                    slot_surfaces_enabled
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("toneType") => {
-                    slot_tone_type.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("welcomeRecommendations") => {
-                    slot_welcome_recommendations.read(&mut map)?
-                }
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_article_answers_gpt_enabled,
+                    "articleAnswersGPTEnabled",
+                    &mut map,
+                )?,
+                Some(2) => append(&mut slot_bot_dialog_groups, &mut map)?,
+                Some(3) => append(&mut slot_bot_dialogs, &mut map)?,
+                Some(4) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_citations_enabled,
+                    "citationsEnabled",
+                    &mut map,
+                )?,
+                Some(5) => read_single(&mut slot_company, "company", &mut map)?,
+                Some(6) => append(&mut slot_conversation_definition_planners, &mut map)?,
+                Some(7) => append(&mut slot_conversation_goals, &mut map)?,
+                Some(8) => append(&mut slot_conversation_system_dialogs, &mut map)?,
+                Some(9) => append(&mut slot_conversation_variables, &mut map)?,
+                Some(10) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_copilot_primary_language,
+                    "copilotPrimaryLanguage",
+                    &mut map,
+                )?,
+                Some(11) => read_single(
+                    &mut slot_copilot_secondary_languages,
+                    "copilotSecondaryLanguages",
+                    &mut map,
+                )?,
+                Some(12) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_default_std_obj_for_contact_id_fltr_enabled,
+                    "defaultStdObjForContactIdFltrEnabled",
+                    &mut map,
+                )?,
+                Some(13) => read_single(&mut slot_entry_dialog, "entryDialog", &mut map)?,
+                Some(14) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_initial_intent_detection_enabled,
+                    "initialIntentDetectionEnabled",
+                    &mut map,
+                )?,
+                Some(15) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_intent_disambiguation_enabled,
+                    "intentDisambiguationEnabled",
+                    &mut map,
+                )?,
+                Some(16) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_intent_threshold,
+                    "intentThreshold",
+                    &mut map,
+                )?,
+                Some(17) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_intent_v_3_enabled,
+                    "intentV3Enabled",
+                    &mut map,
+                )?,
+                Some(18) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_script_compatible_agent,
+                    "isScriptCompatibleAgent",
+                    &mut map,
+                )?,
+                Some(19) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_knowledge_action_enabled,
+                    "knowledgeActionEnabled",
+                    &mut map,
+                )?,
+                Some(20) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_knowledge_fallback_enabled,
+                    "knowledgeFallbackEnabled",
+                    &mut map,
+                )?,
+                Some(21) => read_single(&mut slot_main_menu_dialog, "mainMenuDialog", &mut map)?,
+                Some(22) => append(&mut slot_nlp_providers, &mut map)?,
+                Some(23) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_response_delay_milliseconds,
+                    "responseDelayMilliseconds",
+                    &mut map,
+                )?,
+                Some(24) => read_single(&mut slot_role, "role", &mut map)?,
+                Some(25) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_small_talk_enabled,
+                    "smallTalkEnabled",
+                    &mut map,
+                )?,
+                Some(26) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_static_prompts_enabled,
+                    "staticPromptsEnabled",
+                    &mut map,
+                )?,
+                Some(27) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_stop_rec_prompts,
+                    "stopRecPrompts",
+                    &mut map,
+                )?,
+                Some(28) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_stop_welcome_prompts,
+                    "stopWelcomePrompts",
+                    &mut map,
+                )?,
+                Some(29) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_surfaces_enabled,
+                    "surfacesEnabled",
+                    &mut map,
+                )?,
+                Some(30) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_tone_type,
+                    "toneType",
+                    &mut map,
+                )?,
+                Some(31) => append(&mut slot_welcome_recommendations, &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
         Ok(Self {
-            full_name: slot_full_name.or_default(),
-            article_answers_gpt_enabled: slot_article_answers_gpt_enabled.or_default(),
-            bot_dialog_groups: slot_bot_dialog_groups.finish(),
-            bot_dialogs: slot_bot_dialogs.finish(),
-            citations_enabled: slot_citations_enabled.or_default(),
-            company: slot_company.or_default(),
-            conversation_definition_planners: slot_conversation_definition_planners.finish(),
-            conversation_goals: slot_conversation_goals.finish(),
-            conversation_system_dialogs: slot_conversation_system_dialogs.finish(),
-            conversation_variables: slot_conversation_variables.finish(),
-            copilot_primary_language: slot_copilot_primary_language.or_default(),
-            copilot_secondary_languages: slot_copilot_secondary_languages.or_default(),
+            full_name: slot_full_name.unwrap_or_default(),
+            article_answers_gpt_enabled: slot_article_answers_gpt_enabled.unwrap_or_default(),
+            bot_dialog_groups: slot_bot_dialog_groups,
+            bot_dialogs: slot_bot_dialogs,
+            citations_enabled: slot_citations_enabled.unwrap_or_default(),
+            company: slot_company.unwrap_or_default(),
+            conversation_definition_planners: slot_conversation_definition_planners,
+            conversation_goals: slot_conversation_goals,
+            conversation_system_dialogs: slot_conversation_system_dialogs,
+            conversation_variables: slot_conversation_variables,
+            copilot_primary_language: slot_copilot_primary_language.unwrap_or_default(),
+            copilot_secondary_languages: slot_copilot_secondary_languages.unwrap_or_default(),
             default_std_obj_for_contact_id_fltr_enabled:
-                slot_default_std_obj_for_contact_id_fltr_enabled.or_default(),
-            entry_dialog: slot_entry_dialog.or_default(),
-            initial_intent_detection_enabled: slot_initial_intent_detection_enabled.or_default(),
-            intent_disambiguation_enabled: slot_intent_disambiguation_enabled.or_default(),
-            intent_threshold: slot_intent_threshold.or_default(),
-            intent_v_3_enabled: slot_intent_v_3_enabled.or_default(),
-            is_script_compatible_agent: slot_is_script_compatible_agent.or_default(),
-            knowledge_action_enabled: slot_knowledge_action_enabled.or_default(),
-            knowledge_fallback_enabled: slot_knowledge_fallback_enabled.or_default(),
-            main_menu_dialog: slot_main_menu_dialog.or_default(),
-            nlp_providers: slot_nlp_providers.finish(),
-            response_delay_milliseconds: slot_response_delay_milliseconds.or_default(),
-            role: slot_role.or_default(),
-            small_talk_enabled: slot_small_talk_enabled.or_default(),
-            static_prompts_enabled: slot_static_prompts_enabled.or_default(),
-            stop_rec_prompts: slot_stop_rec_prompts.or_default(),
-            stop_welcome_prompts: slot_stop_welcome_prompts.or_default(),
-            surfaces_enabled: slot_surfaces_enabled.or_default(),
-            tone_type: slot_tone_type.or_default(),
-            welcome_recommendations: slot_welcome_recommendations.finish(),
+                slot_default_std_obj_for_contact_id_fltr_enabled.unwrap_or_default(),
+            entry_dialog: slot_entry_dialog.unwrap_or_default(),
+            initial_intent_detection_enabled: slot_initial_intent_detection_enabled
+                .unwrap_or_default(),
+            intent_disambiguation_enabled: slot_intent_disambiguation_enabled.unwrap_or_default(),
+            intent_threshold: slot_intent_threshold.unwrap_or_default(),
+            intent_v_3_enabled: slot_intent_v_3_enabled.unwrap_or_default(),
+            is_script_compatible_agent: slot_is_script_compatible_agent.unwrap_or_default(),
+            knowledge_action_enabled: slot_knowledge_action_enabled.unwrap_or_default(),
+            knowledge_fallback_enabled: slot_knowledge_fallback_enabled.unwrap_or_default(),
+            main_menu_dialog: slot_main_menu_dialog.unwrap_or_default(),
+            nlp_providers: slot_nlp_providers,
+            response_delay_milliseconds: slot_response_delay_milliseconds.unwrap_or_default(),
+            role: slot_role.unwrap_or_default(),
+            small_talk_enabled: slot_small_talk_enabled.unwrap_or_default(),
+            static_prompts_enabled: slot_static_prompts_enabled.unwrap_or_default(),
+            stop_rec_prompts: slot_stop_rec_prompts.unwrap_or_default(),
+            stop_welcome_prompts: slot_stop_welcome_prompts.unwrap_or_default(),
+            surfaces_enabled: slot_surfaces_enabled.unwrap_or_default(),
+            tone_type: slot_tone_type.unwrap_or_default(),
+            welcome_recommendations: slot_welcome_recommendations,
         })
     }
 }
@@ -2889,44 +2871,18 @@ impl crate::descriptor::Described for ConvDefBlockVersionStatus {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &CONV_DEF_BLOCK_VERSION_STATUS_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ConversationDefinitionChannelProvider {
     #[serde(
         rename = "agentRequired",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub agent_required: Option<bool>,
     #[serde(rename = "chatButtonName", default)]
     pub chat_button_name: String,
-}
-impl<'de> serde::Deserialize<'de> for ConversationDefinitionChannelProvider {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for ConversationDefinitionChannelProvider {
-    const NAME: &'static str = "ConversationDefinitionChannelProvider";
-    const FIELDS: &'static [&'static str] = &["agentRequired", "chatButtonName"];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_agent_required = crate::struct_reader::Single::new("agentRequired");
-        let mut slot_chat_button_name = crate::struct_reader::Single::new("chatButtonName");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("agentRequired") => {
-                    slot_agent_required.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("chatButtonName") => slot_chat_button_name.read(&mut map)?,
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            agent_required: slot_agent_required.or_default(),
-            chat_button_name: slot_chat_button_name.or_default(),
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl ConversationDefinitionChannelProvider {
@@ -2988,38 +2944,13 @@ impl crate::descriptor::Described for ConversationDefinitionChannelProvider {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &CONVERSATION_DEFINITION_CHANNEL_PROVIDER_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ConversationDefinitionGoal {
     #[serde(rename = "developerName", default)]
     pub developer_name: String,
     #[serde(rename = "label", default)]
     pub label: String,
-}
-impl<'de> serde::Deserialize<'de> for ConversationDefinitionGoal {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for ConversationDefinitionGoal {
-    const NAME: &'static str = "ConversationDefinitionGoal";
-    const FIELDS: &'static [&'static str] = &["developerName", "label"];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_developer_name = crate::struct_reader::Single::new("developerName");
-        let mut slot_label = crate::struct_reader::Single::new("label");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("developerName") => slot_developer_name.read(&mut map)?,
-                Key::Declared("label") => slot_label.read(&mut map)?,
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            developer_name: slot_developer_name.or_default(),
-            label: slot_label.or_default(),
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl ConversationDefinitionGoal {
@@ -3085,10 +3016,15 @@ impl crate::descriptor::Described for ConversationDefinitionGoal {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &CONVERSATION_DEFINITION_GOAL_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ConversationDefinitionNlpProvider {
-    #[serde(rename = "language", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "language",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub language: Option<crate::common::Language>,
     #[serde(
         rename = "nlpProviderName",
@@ -3098,36 +3034,6 @@ pub struct ConversationDefinitionNlpProvider {
     pub nlp_provider_name: Option<String>,
     #[serde(rename = "nlpProviderType")]
     pub nlp_provider_type: ConversationDefinitionNlpProviderType,
-}
-impl<'de> serde::Deserialize<'de> for ConversationDefinitionNlpProvider {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for ConversationDefinitionNlpProvider {
-    const NAME: &'static str = "ConversationDefinitionNlpProvider";
-    const FIELDS: &'static [&'static str] = &["language", "nlpProviderName", "nlpProviderType"];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_language = crate::struct_reader::Single::new("language");
-        let mut slot_nlp_provider_name = crate::struct_reader::Single::new("nlpProviderName");
-        let mut slot_nlp_provider_type = crate::struct_reader::Single::new("nlpProviderType");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("language") => {
-                    slot_language.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("nlpProviderName") => slot_nlp_provider_name.read(&mut map)?,
-                Key::Declared("nlpProviderType") => slot_nlp_provider_type.read(&mut map)?,
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            language: slot_language.or_default(),
-            nlp_provider_name: slot_nlp_provider_name.or_default(),
-            nlp_provider_type: slot_nlp_provider_type.required(&map)?,
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl ConversationDefinitionNlpProvider {
@@ -3275,33 +3181,11 @@ impl crate::descriptor::Described for ConversationDefinitionNlpProviderType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &CONVERSATION_DEFINITION_NLP_PROVIDER_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ConversationDefinitionPlanner {
     #[serde(rename = "genAiPlannerName", default)]
     pub gen_ai_planner_name: String,
-}
-impl<'de> serde::Deserialize<'de> for ConversationDefinitionPlanner {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for ConversationDefinitionPlanner {
-    const NAME: &'static str = "ConversationDefinitionPlanner";
-    const FIELDS: &'static [&'static str] = &["genAiPlannerName"];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_gen_ai_planner_name = crate::struct_reader::Single::new("genAiPlannerName");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("genAiPlannerName") => slot_gen_ai_planner_name.read(&mut map)?,
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            gen_ai_planner_name: slot_gen_ai_planner_name.or_default(),
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl ConversationDefinitionPlanner {
@@ -3345,38 +3229,13 @@ impl crate::descriptor::Described for ConversationDefinitionPlanner {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &CONVERSATION_DEFINITION_PLANNER_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ConversationSystemDialog {
     #[serde(rename = "dialog", default)]
     pub dialog: String,
     #[serde(rename = "type")]
     pub r#type: ConversationSystemDialogType,
-}
-impl<'de> serde::Deserialize<'de> for ConversationSystemDialog {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for ConversationSystemDialog {
-    const NAME: &'static str = "ConversationSystemDialog";
-    const FIELDS: &'static [&'static str] = &["dialog", "type"];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_dialog = crate::struct_reader::Single::new("dialog");
-        let mut slot_type = crate::struct_reader::Single::new("type");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("dialog") => slot_dialog.read(&mut map)?,
-                Key::Declared("type") => slot_type.read(&mut map)?,
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            dialog: slot_dialog.or_default(),
-            r#type: slot_type.required(&map)?,
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl ConversationSystemDialog {
@@ -3524,7 +3383,7 @@ impl crate::descriptor::Described for ConversationSystemDialogType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &CONVERSATION_SYSTEM_DIALOG_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct EinsteinDealInsightsSettings {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -3532,39 +3391,10 @@ pub struct EinsteinDealInsightsSettings {
     #[serde(
         rename = "enableUnlikelyToCloseThisMonth",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_unlikely_to_close_this_month: Option<bool>,
-}
-impl<'de> serde::Deserialize<'de> for EinsteinDealInsightsSettings {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for EinsteinDealInsightsSettings {
-    const NAME: &'static str = "EinsteinDealInsightsSettings";
-    const FIELDS: &'static [&'static str] = &["fullName", "enableUnlikelyToCloseThisMonth"];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
-        let mut slot_enable_unlikely_to_close_this_month =
-            crate::struct_reader::Single::new("enableUnlikelyToCloseThisMonth");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
-                Key::Declared("enableUnlikelyToCloseThisMonth") => {
-                    slot_enable_unlikely_to_close_this_month
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            full_name: slot_full_name.or_default(),
-            enable_unlikely_to_close_this_month: slot_enable_unlikely_to_close_this_month
-                .or_default(),
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl EinsteinDealInsightsSettings {
@@ -3664,25 +3494,25 @@ impl<'de> crate::struct_reader::FromMap<'de> for LocalMlDomain {
     const NAME: &'static str = "LocalMlDomain";
     const FIELDS: &'static [&'static str] = &["label", "mlIntents", "mlSlotClasses", "name"];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_label = crate::struct_reader::Single::new("label");
-        let mut slot_ml_intents = crate::struct_reader::List::new();
-        let mut slot_ml_slot_classes = crate::struct_reader::List::new();
-        let mut slot_name = crate::struct_reader::Single::new("name");
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_label = None;
+        let mut slot_ml_intents = Default::default();
+        let mut slot_ml_slot_classes = Default::default();
+        let mut slot_name = None;
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("label") => slot_label.read(&mut map)?,
-                Key::Declared("mlIntents") => slot_ml_intents.read(&mut map)?,
-                Key::Declared("mlSlotClasses") => slot_ml_slot_classes.read(&mut map)?,
-                Key::Declared("name") => slot_name.read(&mut map)?,
+                Some(0) => read_single(&mut slot_label, "label", &mut map)?,
+                Some(1) => append(&mut slot_ml_intents, &mut map)?,
+                Some(2) => append(&mut slot_ml_slot_classes, &mut map)?,
+                Some(3) => read_single(&mut slot_name, "name", &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
         Ok(Self {
-            label: slot_label.or_default(),
-            ml_intents: slot_ml_intents.finish(),
-            ml_slot_classes: slot_ml_slot_classes.finish(),
-            name: slot_name.or_default(),
+            label: slot_label.unwrap_or_default(),
+            ml_intents: slot_ml_intents,
+            ml_slot_classes: slot_ml_slot_classes,
+            name: slot_name.unwrap_or_default(),
         })
     }
 }
@@ -3824,28 +3654,28 @@ impl<'de> crate::struct_reader::FromMap<'de> for MlDomain {
         "mlSlotClasses",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
-        let mut slot_description = crate::struct_reader::Single::new("description");
-        let mut slot_label = crate::struct_reader::Single::new("label");
-        let mut slot_ml_intents = crate::struct_reader::List::new();
-        let mut slot_ml_slot_classes = crate::struct_reader::List::new();
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_full_name = None;
+        let mut slot_description = None;
+        let mut slot_label = None;
+        let mut slot_ml_intents = Default::default();
+        let mut slot_ml_slot_classes = Default::default();
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
-                Key::Declared("description") => slot_description.read(&mut map)?,
-                Key::Declared("label") => slot_label.read(&mut map)?,
-                Key::Declared("mlIntents") => slot_ml_intents.read(&mut map)?,
-                Key::Declared("mlSlotClasses") => slot_ml_slot_classes.read(&mut map)?,
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(2) => read_single(&mut slot_label, "label", &mut map)?,
+                Some(3) => append(&mut slot_ml_intents, &mut map)?,
+                Some(4) => append(&mut slot_ml_slot_classes, &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
         Ok(Self {
-            full_name: slot_full_name.or_default(),
-            description: slot_description.or_default(),
-            label: slot_label.or_default(),
-            ml_intents: slot_ml_intents.finish(),
-            ml_slot_classes: slot_ml_slot_classes.finish(),
+            full_name: slot_full_name.unwrap_or_default(),
+            description: slot_description.unwrap_or_default(),
+            label: slot_label.unwrap_or_default(),
+            ml_intents: slot_ml_intents,
+            ml_slot_classes: slot_ml_slot_classes,
         })
     }
 }
@@ -4010,28 +3840,28 @@ impl<'de> crate::struct_reader::FromMap<'de> for MlIntent {
         "relatedMlIntents",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_description = crate::struct_reader::Single::new("description");
-        let mut slot_developer_name = crate::struct_reader::Single::new("developerName");
-        let mut slot_label = crate::struct_reader::Single::new("label");
-        let mut slot_ml_intent_utterances = crate::struct_reader::List::new();
-        let mut slot_related_ml_intents = crate::struct_reader::List::new();
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_description = None;
+        let mut slot_developer_name = None;
+        let mut slot_label = None;
+        let mut slot_ml_intent_utterances = Default::default();
+        let mut slot_related_ml_intents = Default::default();
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("description") => slot_description.read(&mut map)?,
-                Key::Declared("developerName") => slot_developer_name.read(&mut map)?,
-                Key::Declared("label") => slot_label.read(&mut map)?,
-                Key::Declared("mlIntentUtterances") => slot_ml_intent_utterances.read(&mut map)?,
-                Key::Declared("relatedMlIntents") => slot_related_ml_intents.read(&mut map)?,
+                Some(0) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(1) => read_single(&mut slot_developer_name, "developerName", &mut map)?,
+                Some(2) => read_single(&mut slot_label, "label", &mut map)?,
+                Some(3) => append(&mut slot_ml_intent_utterances, &mut map)?,
+                Some(4) => append(&mut slot_related_ml_intents, &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
         Ok(Self {
-            description: slot_description.or_default(),
-            developer_name: slot_developer_name.or_default(),
-            label: slot_label.or_default(),
-            ml_intent_utterances: slot_ml_intent_utterances.finish(),
-            related_ml_intents: slot_related_ml_intents.finish(),
+            description: slot_description.unwrap_or_default(),
+            developer_name: slot_developer_name.unwrap_or_default(),
+            label: slot_label.unwrap_or_default(),
+            ml_intent_utterances: slot_ml_intent_utterances,
+            related_ml_intents: slot_related_ml_intents,
         })
     }
 }
@@ -4158,40 +3988,18 @@ pub(crate) static ML_INTENT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
 impl crate::descriptor::Described for MlIntent {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &ML_INTENT_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct MlIntentUtterance {
-    #[serde(rename = "language", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "language",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub language: Option<crate::common::Language>,
     #[serde(rename = "utterance", default)]
     pub utterance: String,
-}
-impl<'de> serde::Deserialize<'de> for MlIntentUtterance {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for MlIntentUtterance {
-    const NAME: &'static str = "MlIntentUtterance";
-    const FIELDS: &'static [&'static str] = &["language", "utterance"];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_language = crate::struct_reader::Single::new("language");
-        let mut slot_utterance = crate::struct_reader::Single::new("utterance");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("language") => {
-                    slot_language.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("utterance") => slot_utterance.read(&mut map)?,
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            language: slot_language.or_default(),
-            utterance: slot_utterance.or_default(),
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl MlIntentUtterance {
@@ -4256,33 +4064,11 @@ pub(crate) static ML_INTENT_UTTERANCE_DESCRIPTOR: crate::descriptor::TypeDescrip
 impl crate::descriptor::Described for MlIntentUtterance {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &ML_INTENT_UTTERANCE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct MlRelatedIntent {
     #[serde(rename = "relatedMlIntent", default)]
     pub related_ml_intent: String,
-}
-impl<'de> serde::Deserialize<'de> for MlRelatedIntent {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for MlRelatedIntent {
-    const NAME: &'static str = "MlRelatedIntent";
-    const FIELDS: &'static [&'static str] = &["relatedMlIntent"];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_related_ml_intent = crate::struct_reader::Single::new("relatedMlIntent");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("relatedMlIntent") => slot_related_ml_intent.read(&mut map)?,
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            related_ml_intent: slot_related_ml_intent.or_default(),
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl MlRelatedIntent {
@@ -4372,37 +4158,39 @@ impl<'de> crate::struct_reader::FromMap<'de> for MlSlotClass {
         "mlSlotClassValues",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_data_type = crate::struct_reader::Single::new("dataType");
-        let mut slot_description = crate::struct_reader::Single::new("description");
-        let mut slot_developer_name = crate::struct_reader::Single::new("developerName");
-        let mut slot_extraction_regex = crate::struct_reader::Single::new("extractionRegex");
-        let mut slot_extraction_type = crate::struct_reader::Single::new("extractionType");
-        let mut slot_label = crate::struct_reader::Single::new("label");
-        let mut slot_ml_slot_class_values = crate::struct_reader::List::new();
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, required, Keys};
+        let mut slot_data_type = None;
+        let mut slot_description = None;
+        let mut slot_developer_name = None;
+        let mut slot_extraction_regex = None;
+        let mut slot_extraction_type = None;
+        let mut slot_label = None;
+        let mut slot_ml_slot_class_values = Default::default();
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("dataType") => slot_data_type.read(&mut map)?,
-                Key::Declared("description") => slot_description.read(&mut map)?,
-                Key::Declared("developerName") => slot_developer_name.read(&mut map)?,
-                Key::Declared("extractionRegex") => slot_extraction_regex.read(&mut map)?,
-                Key::Declared("extractionType") => {
-                    slot_extraction_type
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("label") => slot_label.read(&mut map)?,
-                Key::Declared("mlSlotClassValues") => slot_ml_slot_class_values.read(&mut map)?,
+                Some(0) => read_single(&mut slot_data_type, "dataType", &mut map)?,
+                Some(1) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(2) => read_single(&mut slot_developer_name, "developerName", &mut map)?,
+                Some(3) => read_single(&mut slot_extraction_regex, "extractionRegex", &mut map)?,
+                Some(4) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_extraction_type,
+                    "extractionType",
+                    &mut map,
+                )?,
+                Some(5) => read_single(&mut slot_label, "label", &mut map)?,
+                Some(6) => append(&mut slot_ml_slot_class_values, &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
+        let slot_data_type = required(slot_data_type, "dataType", &map)?;
         Ok(Self {
-            data_type: slot_data_type.required(&map)?,
-            description: slot_description.or_default(),
-            developer_name: slot_developer_name.or_default(),
-            extraction_regex: slot_extraction_regex.or_default(),
-            extraction_type: slot_extraction_type.or_default(),
-            label: slot_label.or_default(),
-            ml_slot_class_values: slot_ml_slot_class_values.finish(),
+            data_type: slot_data_type,
+            description: slot_description.unwrap_or_default(),
+            developer_name: slot_developer_name.unwrap_or_default(),
+            extraction_regex: slot_extraction_regex.unwrap_or_default(),
+            extraction_type: slot_extraction_type.unwrap_or_default(),
+            label: slot_label.unwrap_or_default(),
+            ml_slot_class_values: slot_ml_slot_class_values,
         })
     }
 }
@@ -4727,22 +4515,22 @@ impl<'de> crate::struct_reader::FromMap<'de> for MlSlotClassValue {
     const NAME: &'static str = "MlSlotClassValue";
     const FIELDS: &'static [&'static str] = &["synonymGroup", "synonymGroups", "value"];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_synonym_group = crate::struct_reader::Single::new("synonymGroup");
-        let mut slot_synonym_groups = crate::struct_reader::List::new();
-        let mut slot_value = crate::struct_reader::Single::new("value");
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_synonym_group = None;
+        let mut slot_synonym_groups = Default::default();
+        let mut slot_value = None;
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("synonymGroup") => slot_synonym_group.read(&mut map)?,
-                Key::Declared("synonymGroups") => slot_synonym_groups.read(&mut map)?,
-                Key::Declared("value") => slot_value.read(&mut map)?,
+                Some(0) => read_single(&mut slot_synonym_group, "synonymGroup", &mut map)?,
+                Some(1) => append(&mut slot_synonym_groups, &mut map)?,
+                Some(2) => read_single(&mut slot_value, "value", &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
         Ok(Self {
-            synonym_group: slot_synonym_group.or_default(),
-            synonym_groups: slot_synonym_groups.finish(),
-            value: slot_value.or_default(),
+            synonym_group: slot_synonym_group.unwrap_or_default(),
+            synonym_groups: slot_synonym_groups,
+            value: slot_value.unwrap_or_default(),
         })
     }
 }
@@ -4830,7 +4618,7 @@ pub(crate) static ML_SLOT_CLASS_VALUE_DESCRIPTOR: crate::descriptor::TypeDescrip
 impl crate::descriptor::Described for MlSlotClassValue {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &ML_SLOT_CLASS_VALUE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct PageContextVariable {
     #[serde(
@@ -4851,46 +4639,6 @@ pub struct PageContextVariable {
     pub developer_name: String,
     #[serde(rename = "label", default)]
     pub label: String,
-}
-impl<'de> serde::Deserialize<'de> for PageContextVariable {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for PageContextVariable {
-    const NAME: &'static str = "PageContextVariable";
-    const FIELDS: &'static [&'static str] = &[
-        "SObjectType",
-        "dataType",
-        "description",
-        "developerName",
-        "label",
-    ];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_s_object_type = crate::struct_reader::Single::new("SObjectType");
-        let mut slot_data_type = crate::struct_reader::Single::new("dataType");
-        let mut slot_description = crate::struct_reader::Single::new("description");
-        let mut slot_developer_name = crate::struct_reader::Single::new("developerName");
-        let mut slot_label = crate::struct_reader::Single::new("label");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("SObjectType") => slot_s_object_type.read(&mut map)?,
-                Key::Declared("dataType") => slot_data_type.read(&mut map)?,
-                Key::Declared("description") => slot_description.read(&mut map)?,
-                Key::Declared("developerName") => slot_developer_name.read(&mut map)?,
-                Key::Declared("label") => slot_label.read(&mut map)?,
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            s_object_type: slot_s_object_type.or_default(),
-            data_type: slot_data_type.required(&map)?,
-            description: slot_description.or_default(),
-            developer_name: slot_developer_name.or_default(),
-            label: slot_label.or_default(),
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl PageContextVariable {
@@ -5014,7 +4762,7 @@ impl crate::descriptor::Described for PageContextVariable {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &PAGE_CONTEXT_VARIABLE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct WelcomeRecommendation {
     #[serde(
@@ -5023,28 +4771,6 @@ pub struct WelcomeRecommendation {
         skip_serializing_if = "Option::is_none"
     )]
     pub static_utterance: Option<String>,
-}
-impl<'de> serde::Deserialize<'de> for WelcomeRecommendation {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for WelcomeRecommendation {
-    const NAME: &'static str = "WelcomeRecommendation";
-    const FIELDS: &'static [&'static str] = &["staticUtterance"];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_static_utterance = crate::struct_reader::Single::new("staticUtterance");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("staticUtterance") => slot_static_utterance.read(&mut map)?,
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            static_utterance: slot_static_utterance.or_default(),
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl WelcomeRecommendation {

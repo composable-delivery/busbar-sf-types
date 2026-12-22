@@ -48,49 +48,60 @@ impl<'de> crate::struct_reader::FromMap<'de> for HomePageComponent {
         "width",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
-        let mut slot_body = crate::struct_reader::Single::new("body");
-        let mut slot_height = crate::struct_reader::Single::new("height");
-        let mut slot_links = crate::struct_reader::List::new();
-        let mut slot_page = crate::struct_reader::Single::new("page");
-        let mut slot_page_component_type = crate::struct_reader::Single::new("pageComponentType");
-        let mut slot_show_label = crate::struct_reader::Single::new("showLabel");
-        let mut slot_show_scrollbars = crate::struct_reader::Single::new("showScrollbars");
-        let mut slot_width = crate::struct_reader::Single::new("width");
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, required, Keys};
+        let mut slot_full_name = None;
+        let mut slot_body = None;
+        let mut slot_height = None;
+        let mut slot_links = Default::default();
+        let mut slot_page = None;
+        let mut slot_page_component_type = None;
+        let mut slot_show_label = None;
+        let mut slot_show_scrollbars = None;
+        let mut slot_width = None;
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
-                Key::Declared("body") => slot_body.read(&mut map)?,
-                Key::Declared("height") => {
-                    slot_height.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(&mut slot_body, "body", &mut map)?,
+                Some(2) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_height,
+                    "height",
+                    &mut map,
+                )?,
+                Some(3) => append(&mut slot_links, &mut map)?,
+                Some(4) => read_single(&mut slot_page, "page", &mut map)?,
+                Some(5) => {
+                    read_single(&mut slot_page_component_type, "pageComponentType", &mut map)?
                 }
-                Key::Declared("links") => slot_links.read(&mut map)?,
-                Key::Declared("page") => slot_page.read(&mut map)?,
-                Key::Declared("pageComponentType") => slot_page_component_type.read(&mut map)?,
-                Key::Declared("showLabel") => {
-                    slot_show_label.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("showScrollbars") => {
-                    slot_show_scrollbars
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("width") => {
-                    slot_width.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
+                Some(6) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_show_label,
+                    "showLabel",
+                    &mut map,
+                )?,
+                Some(7) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_show_scrollbars,
+                    "showScrollbars",
+                    &mut map,
+                )?,
+                Some(8) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_width,
+                    "width",
+                    &mut map,
+                )?,
                 _ => ignore(&mut map)?,
             }
         }
+        let slot_page_component_type =
+            required(slot_page_component_type, "pageComponentType", &map)?;
         Ok(Self {
-            full_name: slot_full_name.or_default(),
-            body: slot_body.or_default(),
-            height: slot_height.or_default(),
-            links: slot_links.finish(),
-            page: slot_page.or_default(),
-            page_component_type: slot_page_component_type.required(&map)?,
-            show_label: slot_show_label.or_default(),
-            show_scrollbars: slot_show_scrollbars.or_default(),
-            width: slot_width.or_default(),
+            full_name: slot_full_name.unwrap_or_default(),
+            body: slot_body.unwrap_or_default(),
+            height: slot_height.unwrap_or_default(),
+            links: slot_links,
+            page: slot_page.unwrap_or_default(),
+            page_component_type: slot_page_component_type,
+            show_label: slot_show_label.unwrap_or_default(),
+            show_scrollbars: slot_show_scrollbars.unwrap_or_default(),
+            width: slot_width.unwrap_or_default(),
         })
     }
 }
@@ -311,22 +322,22 @@ impl<'de> crate::struct_reader::FromMap<'de> for HomePageLayout {
     const NAME: &'static str = "HomePageLayout";
     const FIELDS: &'static [&'static str] = &["fullName", "narrowComponents", "wideComponents"];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
-        let mut slot_narrow_components = crate::struct_reader::List::new();
-        let mut slot_wide_components = crate::struct_reader::List::new();
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_full_name = None;
+        let mut slot_narrow_components = Default::default();
+        let mut slot_wide_components = Default::default();
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
-                Key::Declared("narrowComponents") => slot_narrow_components.read(&mut map)?,
-                Key::Declared("wideComponents") => slot_wide_components.read(&mut map)?,
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => append(&mut slot_narrow_components, &mut map)?,
+                Some(2) => append(&mut slot_wide_components, &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
         Ok(Self {
-            full_name: slot_full_name.or_default(),
-            narrow_components: slot_narrow_components.finish(),
-            wide_components: slot_wide_components.finish(),
+            full_name: slot_full_name.unwrap_or_default(),
+            narrow_components: slot_narrow_components,
+            wide_components: slot_wide_components,
         })
     }
 }

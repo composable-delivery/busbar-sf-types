@@ -206,7 +206,7 @@ impl crate::descriptor::Described for GlblConsentMgmtConsentType {
 /// The Metadata API type `GlobalConsentDefinition`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-globalconsentdefinition.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct GlobalConsentDefinition {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -217,7 +217,12 @@ pub struct GlobalConsentDefinition {
         skip_serializing_if = "Option::is_none"
     )]
     pub description: Option<String>,
-    #[serde(rename = "isActive", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "isActive",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub is_active: Option<bool>,
     #[serde(
         rename = "keyAttributes",
@@ -227,48 +232,6 @@ pub struct GlobalConsentDefinition {
     pub key_attributes: Option<String>,
     #[serde(rename = "label", default)]
     pub label: String,
-}
-impl<'de> serde::Deserialize<'de> for GlobalConsentDefinition {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for GlobalConsentDefinition {
-    const NAME: &'static str = "GlobalConsentDefinition";
-    const FIELDS: &'static [&'static str] = &[
-        "fullName",
-        "description",
-        "isActive",
-        "keyAttributes",
-        "label",
-    ];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
-        let mut slot_description = crate::struct_reader::Single::new("description");
-        let mut slot_is_active = crate::struct_reader::Single::new("isActive");
-        let mut slot_key_attributes = crate::struct_reader::Single::new("keyAttributes");
-        let mut slot_label = crate::struct_reader::Single::new("label");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
-                Key::Declared("description") => slot_description.read(&mut map)?,
-                Key::Declared("isActive") => {
-                    slot_is_active.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("keyAttributes") => slot_key_attributes.read(&mut map)?,
-                Key::Declared("label") => slot_label.read(&mut map)?,
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            full_name: slot_full_name.or_default(),
-            description: slot_description.or_default(),
-            is_active: slot_is_active.or_default(),
-            key_attributes: slot_key_attributes.or_default(),
-            label: slot_label.or_default(),
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl GlobalConsentDefinition {
@@ -399,7 +362,7 @@ impl crate::component::MetadataType for GlobalConsentDefinition {
 /// The Metadata API type `GlobalConsentExtendedAttribute`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-globalconsentextendedattribute.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct GlobalConsentExtendedAttribute {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -407,10 +370,16 @@ pub struct GlobalConsentExtendedAttribute {
     #[serde(
         rename = "attributeType",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub attribute_type: Option<ExtendedAttributeType>,
-    #[serde(rename = "fieldType", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "fieldType",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub field_type: Option<ExtendedFieldType>,
     #[serde(rename = "label", default)]
     pub label: String,
@@ -420,50 +389,6 @@ pub struct GlobalConsentExtendedAttribute {
         skip_serializing_if = "Option::is_none"
     )]
     pub picklist_values: Option<String>,
-}
-impl<'de> serde::Deserialize<'de> for GlobalConsentExtendedAttribute {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for GlobalConsentExtendedAttribute {
-    const NAME: &'static str = "GlobalConsentExtendedAttribute";
-    const FIELDS: &'static [&'static str] = &[
-        "fullName",
-        "attributeType",
-        "fieldType",
-        "label",
-        "picklistValues",
-    ];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
-        let mut slot_attribute_type = crate::struct_reader::Single::new("attributeType");
-        let mut slot_field_type = crate::struct_reader::Single::new("fieldType");
-        let mut slot_label = crate::struct_reader::Single::new("label");
-        let mut slot_picklist_values = crate::struct_reader::Single::new("picklistValues");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
-                Key::Declared("attributeType") => {
-                    slot_attribute_type.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("fieldType") => {
-                    slot_field_type.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("label") => slot_label.read(&mut map)?,
-                Key::Declared("picklistValues") => slot_picklist_values.read(&mut map)?,
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            full_name: slot_full_name.or_default(),
-            attribute_type: slot_attribute_type.or_default(),
-            field_type: slot_field_type.or_default(),
-            label: slot_label.or_default(),
-            picklist_values: slot_picklist_values.or_default(),
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl GlobalConsentExtendedAttribute {
@@ -594,7 +519,7 @@ impl crate::component::MetadataType for GlobalConsentExtendedAttribute {
 /// The Metadata API type `GlobalConsentManagementLayout`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-globalconsentmanagementlayout.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct GlobalConsentManagementLayout {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -611,41 +536,6 @@ pub struct GlobalConsentManagementLayout {
     pub label: String,
     #[serde(rename = "layout", default, skip_serializing_if = "Option::is_none")]
     pub layout: Option<String>,
-}
-impl<'de> serde::Deserialize<'de> for GlobalConsentManagementLayout {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for GlobalConsentManagementLayout {
-    const NAME: &'static str = "GlobalConsentManagementLayout";
-    const FIELDS: &'static [&'static str] =
-        &["fullName", "consentType", "description", "label", "layout"];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
-        let mut slot_consent_type = crate::struct_reader::Single::new("consentType");
-        let mut slot_description = crate::struct_reader::Single::new("description");
-        let mut slot_label = crate::struct_reader::Single::new("label");
-        let mut slot_layout = crate::struct_reader::Single::new("layout");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
-                Key::Declared("consentType") => slot_consent_type.read(&mut map)?,
-                Key::Declared("description") => slot_description.read(&mut map)?,
-                Key::Declared("label") => slot_label.read(&mut map)?,
-                Key::Declared("layout") => slot_layout.read(&mut map)?,
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            full_name: slot_full_name.or_default(),
-            consent_type: slot_consent_type.required(&map)?,
-            description: slot_description.or_default(),
-            label: slot_label.or_default(),
-            layout: slot_layout.or_default(),
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl GlobalConsentManagementLayout {
@@ -773,7 +663,7 @@ impl crate::component::MetadataType for GlobalConsentManagementLayout {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct GlobalConsentPurpose {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -781,48 +671,19 @@ pub struct GlobalConsentPurpose {
     #[serde(
         rename = "consentType",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub consent_type: Option<GlblConsentMgmtConsentType>,
-    #[serde(rename = "isActive", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "isActive",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub is_active: Option<bool>,
     #[serde(rename = "label", default)]
     pub label: String,
-}
-impl<'de> serde::Deserialize<'de> for GlobalConsentPurpose {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for GlobalConsentPurpose {
-    const NAME: &'static str = "GlobalConsentPurpose";
-    const FIELDS: &'static [&'static str] = &["fullName", "consentType", "isActive", "label"];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
-        let mut slot_consent_type = crate::struct_reader::Single::new("consentType");
-        let mut slot_is_active = crate::struct_reader::Single::new("isActive");
-        let mut slot_label = crate::struct_reader::Single::new("label");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
-                Key::Declared("consentType") => {
-                    slot_consent_type.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("isActive") => {
-                    slot_is_active.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("label") => slot_label.read(&mut map)?,
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            full_name: slot_full_name.or_default(),
-            consent_type: slot_consent_type.or_default(),
-            is_active: slot_is_active.or_default(),
-            label: slot_label.or_default(),
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl GlobalConsentPurpose {
@@ -932,45 +793,20 @@ impl crate::component::MetadataType for GlobalConsentPurpose {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct GlobalConsentStatus {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
-    #[serde(rename = "isActive", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "isActive",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub is_active: Option<bool>,
     #[serde(rename = "label", default)]
     pub label: String,
-}
-impl<'de> serde::Deserialize<'de> for GlobalConsentStatus {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for GlobalConsentStatus {
-    const NAME: &'static str = "GlobalConsentStatus";
-    const FIELDS: &'static [&'static str] = &["fullName", "isActive", "label"];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
-        let mut slot_is_active = crate::struct_reader::Single::new("isActive");
-        let mut slot_label = crate::struct_reader::Single::new("label");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
-                Key::Declared("isActive") => {
-                    slot_is_active.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("label") => slot_label.read(&mut map)?,
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            full_name: slot_full_name.or_default(),
-            is_active: slot_is_active.or_default(),
-            label: slot_label.or_default(),
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl GlobalConsentStatus {

@@ -147,21 +147,19 @@ fn an_empty_element_of_an_optional_kind_that_refuses_the_empty_text_reads_as_abs
             .unwrap_or_else(|error| panic!("generating failed: {error}"));
         written_rust(output.path())
     };
-    // The arm of the key `fullName` in `from_map`, with the spaces and line breaks the printer
-    // chose left out, is the call through the reader, with or without braces around it.
-    let reader = "slot_full_name.read_as::<crate::empty_element::NoneIfEmpty,_>(&mutmap)";
+    // The call through the reader in `from_map`, with whitespace and trailing commas from
+    // `prettyplease` line wrapping normalized away.
+    let reader = "read_single_as::<crate::empty_element::NoneIfEmpty,_,_>(&mutslot_full_name,\"fullName\",&mutmap)";
     let field = |written: &str, type_name: &str| {
         assert!(
             written.contains(&format!("pub full_name: Option<crate::text::{type_name}>")),
             "fullName is not written as {type_name}"
         );
         let compact: String = written.split_whitespace().collect();
-        let arm = "Key::Declared(\"fullName\")=>";
-        compact.match_indices(arm).any(|(at, _)| {
-            compact[at + arm.len()..]
-                .trim_start_matches('{')
-                .starts_with(reader)
-        })
+        compact
+            .replace(",>", ">")
+            .replace(",)", ")")
+            .contains(reader)
     };
     assert!(field(&written("object_name"), "ObjectName"));
     assert!(field(&written("field_path"), "FieldPath"));

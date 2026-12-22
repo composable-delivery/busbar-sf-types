@@ -3,7 +3,7 @@
 /// The Metadata API type `ChatterAnswersSettings`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-chatteranswerssettings.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ChatterAnswersSettings {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -11,30 +11,35 @@ pub struct ChatterAnswersSettings {
     #[serde(
         rename = "emailFollowersOnBestAnswer",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub email_followers_on_best_answer: Option<bool>,
     #[serde(
         rename = "emailFollowersOnReply",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub email_followers_on_reply: Option<bool>,
     #[serde(
         rename = "emailOwnerOnPrivateReply",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub email_owner_on_private_reply: Option<bool>,
     #[serde(
         rename = "emailOwnerOnReply",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub email_owner_on_reply: Option<bool>,
     #[serde(
         rename = "enableAnswerViaEmail",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_answer_via_email: Option<bool>,
@@ -43,24 +48,28 @@ pub struct ChatterAnswersSettings {
     #[serde(
         rename = "enableFacebookSSO",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_facebook_sso: Option<bool>,
     #[serde(
         rename = "enableInlinePublisher",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_inline_publisher: Option<bool>,
     #[serde(
         rename = "enableReputation",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_reputation: Option<bool>,
     #[serde(
         rename = "enableRichTextEditor",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_rich_text_editor: Option<bool>,
@@ -73,121 +82,10 @@ pub struct ChatterAnswersSettings {
     #[serde(
         rename = "showInPortals",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub show_in_portals: Option<bool>,
-}
-impl<'de> serde::Deserialize<'de> for ChatterAnswersSettings {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for ChatterAnswersSettings {
-    const NAME: &'static str = "ChatterAnswersSettings";
-    const FIELDS: &'static [&'static str] = &[
-        "fullName",
-        "emailFollowersOnBestAnswer",
-        "emailFollowersOnReply",
-        "emailOwnerOnPrivateReply",
-        "emailOwnerOnReply",
-        "enableAnswerViaEmail",
-        "enableChatterAnswers",
-        "enableFacebookSSO",
-        "enableInlinePublisher",
-        "enableReputation",
-        "enableRichTextEditor",
-        "facebookAuthProvider",
-        "showInPortals",
-    ];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
-        let mut slot_email_followers_on_best_answer =
-            crate::struct_reader::Single::new("emailFollowersOnBestAnswer");
-        let mut slot_email_followers_on_reply =
-            crate::struct_reader::Single::new("emailFollowersOnReply");
-        let mut slot_email_owner_on_private_reply =
-            crate::struct_reader::Single::new("emailOwnerOnPrivateReply");
-        let mut slot_email_owner_on_reply = crate::struct_reader::Single::new("emailOwnerOnReply");
-        let mut slot_enable_answer_via_email =
-            crate::struct_reader::Single::new("enableAnswerViaEmail");
-        let mut slot_enable_chatter_answers =
-            crate::struct_reader::Single::new("enableChatterAnswers");
-        let mut slot_enable_facebook_sso = crate::struct_reader::Single::new("enableFacebookSSO");
-        let mut slot_enable_inline_publisher =
-            crate::struct_reader::Single::new("enableInlinePublisher");
-        let mut slot_enable_reputation = crate::struct_reader::Single::new("enableReputation");
-        let mut slot_enable_rich_text_editor =
-            crate::struct_reader::Single::new("enableRichTextEditor");
-        let mut slot_facebook_auth_provider =
-            crate::struct_reader::Single::new("facebookAuthProvider");
-        let mut slot_show_in_portals = crate::struct_reader::Single::new("showInPortals");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
-                Key::Declared("emailFollowersOnBestAnswer") => slot_email_followers_on_best_answer
-                    .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?,
-                Key::Declared("emailFollowersOnReply") => {
-                    slot_email_followers_on_reply
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("emailOwnerOnPrivateReply") => {
-                    slot_email_owner_on_private_reply
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("emailOwnerOnReply") => {
-                    slot_email_owner_on_reply
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("enableAnswerViaEmail") => {
-                    slot_enable_answer_via_email
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("enableChatterAnswers") => {
-                    slot_enable_chatter_answers.read(&mut map)?
-                }
-                Key::Declared("enableFacebookSSO") => {
-                    slot_enable_facebook_sso
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("enableInlinePublisher") => {
-                    slot_enable_inline_publisher
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("enableReputation") => {
-                    slot_enable_reputation
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("enableRichTextEditor") => {
-                    slot_enable_rich_text_editor
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("facebookAuthProvider") => {
-                    slot_facebook_auth_provider.read(&mut map)?
-                }
-                Key::Declared("showInPortals") => {
-                    slot_show_in_portals
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            full_name: slot_full_name.or_default(),
-            email_followers_on_best_answer: slot_email_followers_on_best_answer.or_default(),
-            email_followers_on_reply: slot_email_followers_on_reply.or_default(),
-            email_owner_on_private_reply: slot_email_owner_on_private_reply.or_default(),
-            email_owner_on_reply: slot_email_owner_on_reply.or_default(),
-            enable_answer_via_email: slot_enable_answer_via_email.or_default(),
-            enable_chatter_answers: slot_enable_chatter_answers.or_default(),
-            enable_facebook_sso: slot_enable_facebook_sso.or_default(),
-            enable_inline_publisher: slot_enable_inline_publisher.or_default(),
-            enable_reputation: slot_enable_reputation.or_default(),
-            enable_rich_text_editor: slot_enable_rich_text_editor.or_default(),
-            facebook_auth_provider: slot_facebook_auth_provider.or_default(),
-            show_in_portals: slot_show_in_portals.or_default(),
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl ChatterAnswersSettings {

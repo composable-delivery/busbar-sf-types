@@ -33,30 +33,28 @@ impl<'de> crate::struct_reader::FromMap<'de> for BusinessProcessDefinition {
         "sequenceNumber",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_business_process_feedbacks = crate::struct_reader::List::new();
-        let mut slot_description = crate::struct_reader::Single::new("description");
-        let mut slot_developer_name = crate::struct_reader::Single::new("developerName");
-        let mut slot_master_label = crate::struct_reader::Single::new("masterLabel");
-        let mut slot_sequence_number = crate::struct_reader::Single::new("sequenceNumber");
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_business_process_feedbacks = Default::default();
+        let mut slot_description = None;
+        let mut slot_developer_name = None;
+        let mut slot_master_label = None;
+        let mut slot_sequence_number = None;
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("businessProcessFeedbacks") => {
-                    slot_business_process_feedbacks.read(&mut map)?
-                }
-                Key::Declared("description") => slot_description.read(&mut map)?,
-                Key::Declared("developerName") => slot_developer_name.read(&mut map)?,
-                Key::Declared("masterLabel") => slot_master_label.read(&mut map)?,
-                Key::Declared("sequenceNumber") => slot_sequence_number.read(&mut map)?,
+                Some(0) => append(&mut slot_business_process_feedbacks, &mut map)?,
+                Some(1) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(2) => read_single(&mut slot_developer_name, "developerName", &mut map)?,
+                Some(3) => read_single(&mut slot_master_label, "masterLabel", &mut map)?,
+                Some(4) => read_single(&mut slot_sequence_number, "sequenceNumber", &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
         Ok(Self {
-            business_process_feedbacks: slot_business_process_feedbacks.finish(),
-            description: slot_description.or_default(),
-            developer_name: slot_developer_name.or_default(),
-            master_label: slot_master_label.or_default(),
-            sequence_number: slot_sequence_number.or_default(),
+            business_process_feedbacks: slot_business_process_feedbacks,
+            description: slot_description.unwrap_or_default(),
+            developer_name: slot_developer_name.unwrap_or_default(),
+            master_label: slot_master_label.unwrap_or_default(),
+            sequence_number: slot_sequence_number.unwrap_or_default(),
         })
     }
 }
@@ -184,7 +182,7 @@ impl crate::descriptor::Described for BusinessProcessDefinition {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &BUSINESS_PROCESS_DEFINITION_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct BusinessProcessFeedback {
     #[serde(rename = "actionName", default)]
@@ -193,34 +191,6 @@ pub struct BusinessProcessFeedback {
     pub action_param: String,
     #[serde(rename = "actionType")]
     pub action_type: ExpFeedbackCollType,
-}
-impl<'de> serde::Deserialize<'de> for BusinessProcessFeedback {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for BusinessProcessFeedback {
-    const NAME: &'static str = "BusinessProcessFeedback";
-    const FIELDS: &'static [&'static str] = &["actionName", "actionParam", "actionType"];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_action_name = crate::struct_reader::Single::new("actionName");
-        let mut slot_action_param = crate::struct_reader::Single::new("actionParam");
-        let mut slot_action_type = crate::struct_reader::Single::new("actionType");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("actionName") => slot_action_name.read(&mut map)?,
-                Key::Declared("actionParam") => slot_action_param.read(&mut map)?,
-                Key::Declared("actionType") => slot_action_type.read(&mut map)?,
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            action_name: slot_action_name.or_default(),
-            action_param: slot_action_param.or_default(),
-            action_type: slot_action_type.required(&map)?,
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl BusinessProcessFeedback {
@@ -344,33 +314,37 @@ impl<'de> crate::struct_reader::FromMap<'de> for BusinessProcessGroup {
         "masterLabel",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
-        let mut slot_business_process_definitions = crate::struct_reader::List::new();
-        let mut slot_customer_satisfaction_metric =
-            crate::struct_reader::Single::new("customerSatisfactionMetric");
-        let mut slot_description = crate::struct_reader::Single::new("description");
-        let mut slot_master_label = crate::struct_reader::Single::new("masterLabel");
+        use crate::struct_reader::{append, ignore, read_single, required, Keys};
+        let mut slot_full_name = None;
+        let mut slot_business_process_definitions = Default::default();
+        let mut slot_customer_satisfaction_metric = None;
+        let mut slot_description = None;
+        let mut slot_master_label = None;
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
-                Key::Declared("businessProcessDefinitions") => {
-                    slot_business_process_definitions.read(&mut map)?
-                }
-                Key::Declared("customerSatisfactionMetric") => {
-                    slot_customer_satisfaction_metric.read(&mut map)?
-                }
-                Key::Declared("description") => slot_description.read(&mut map)?,
-                Key::Declared("masterLabel") => slot_master_label.read(&mut map)?,
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => append(&mut slot_business_process_definitions, &mut map)?,
+                Some(2) => read_single(
+                    &mut slot_customer_satisfaction_metric,
+                    "customerSatisfactionMetric",
+                    &mut map,
+                )?,
+                Some(3) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(4) => read_single(&mut slot_master_label, "masterLabel", &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
+        let slot_customer_satisfaction_metric = required(
+            slot_customer_satisfaction_metric,
+            "customerSatisfactionMetric",
+            &map,
+        )?;
         Ok(Self {
-            full_name: slot_full_name.or_default(),
-            business_process_definitions: slot_business_process_definitions.finish(),
-            customer_satisfaction_metric: slot_customer_satisfaction_metric.required(&map)?,
-            description: slot_description.or_default(),
-            master_label: slot_master_label.or_default(),
+            full_name: slot_full_name.unwrap_or_default(),
+            business_process_definitions: slot_business_process_definitions,
+            customer_satisfaction_metric: slot_customer_satisfaction_metric,
+            description: slot_description.unwrap_or_default(),
+            master_label: slot_master_label.unwrap_or_default(),
         })
     }
 }

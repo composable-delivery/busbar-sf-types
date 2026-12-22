@@ -34,27 +34,25 @@ impl<'de> crate::struct_reader::FromMap<'de> for ContextAttrHydrationDetail {
         "queryAttribute",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_context_attr_hydration_details = crate::struct_reader::List::new();
-        let mut slot_inherited_from = crate::struct_reader::Single::new("inheritedFrom");
-        let mut slot_object_name = crate::struct_reader::Single::new("objectName");
-        let mut slot_query_attribute = crate::struct_reader::Single::new("queryAttribute");
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_context_attr_hydration_details = Default::default();
+        let mut slot_inherited_from = None;
+        let mut slot_object_name = None;
+        let mut slot_query_attribute = None;
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("contextAttrHydrationDetails") => {
-                    slot_context_attr_hydration_details.read(&mut map)?
-                }
-                Key::Declared("inheritedFrom") => slot_inherited_from.read(&mut map)?,
-                Key::Declared("objectName") => slot_object_name.read(&mut map)?,
-                Key::Declared("queryAttribute") => slot_query_attribute.read(&mut map)?,
+                Some(0) => append(&mut slot_context_attr_hydration_details, &mut map)?,
+                Some(1) => read_single(&mut slot_inherited_from, "inheritedFrom", &mut map)?,
+                Some(2) => read_single(&mut slot_object_name, "objectName", &mut map)?,
+                Some(3) => read_single(&mut slot_query_attribute, "queryAttribute", &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
         Ok(Self {
-            context_attr_hydration_details: slot_context_attr_hydration_details.finish(),
-            inherited_from: slot_inherited_from.or_default(),
-            object_name: slot_object_name.or_default(),
-            query_attribute: slot_query_attribute.or_default(),
+            context_attr_hydration_details: slot_context_attr_hydration_details,
+            inherited_from: slot_inherited_from.unwrap_or_default(),
+            object_name: slot_object_name.unwrap_or_default(),
+            query_attribute: slot_query_attribute.unwrap_or_default(),
         })
     }
 }
@@ -240,66 +238,74 @@ impl<'de> crate::struct_reader::FromMap<'de> for ContextAttribute {
         "value",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_context_tags = crate::struct_reader::List::new();
-        let mut slot_custom_mapping_allowed =
-            crate::struct_reader::Single::new("customMappingAllowed");
-        let mut slot_data_type = crate::struct_reader::Single::new("dataType");
-        let mut slot_description = crate::struct_reader::Single::new("description");
-        let mut slot_display_name = crate::struct_reader::Single::new("displayName");
-        let mut slot_domain_set = crate::struct_reader::Single::new("domainSet");
-        let mut slot_field_type = crate::struct_reader::Single::new("fieldType");
-        let mut slot_inherited_from = crate::struct_reader::Single::new("inheritedFrom");
-        let mut slot_key = crate::struct_reader::Single::new("key");
-        let mut slot_localization_disabled =
-            crate::struct_reader::Single::new("localizationDisabled");
-        let mut slot_title = crate::struct_reader::Single::new("title");
-        let mut slot_transient = crate::struct_reader::Single::new("transient");
-        let mut slot_value = crate::struct_reader::Single::new("value");
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, required, Keys};
+        let mut slot_context_tags = Default::default();
+        let mut slot_custom_mapping_allowed = None;
+        let mut slot_data_type = None;
+        let mut slot_description = None;
+        let mut slot_display_name = None;
+        let mut slot_domain_set = None;
+        let mut slot_field_type = None;
+        let mut slot_inherited_from = None;
+        let mut slot_key = None;
+        let mut slot_localization_disabled = None;
+        let mut slot_title = None;
+        let mut slot_transient = None;
+        let mut slot_value = None;
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("contextTags") => slot_context_tags.read(&mut map)?,
-                Key::Declared("customMappingAllowed") => {
-                    slot_custom_mapping_allowed
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("dataType") => slot_data_type.read(&mut map)?,
-                Key::Declared("description") => slot_description.read(&mut map)?,
-                Key::Declared("displayName") => slot_display_name.read(&mut map)?,
-                Key::Declared("domainSet") => slot_domain_set.read(&mut map)?,
-                Key::Declared("fieldType") => slot_field_type.read(&mut map)?,
-                Key::Declared("inheritedFrom") => slot_inherited_from.read(&mut map)?,
-                Key::Declared("key") => {
-                    slot_key.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("localizationDisabled") => {
-                    slot_localization_disabled
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("title") => slot_title.read(&mut map)?,
-                Key::Declared("transient") => {
-                    slot_transient.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("value") => {
-                    slot_value.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
+                Some(0) => append(&mut slot_context_tags, &mut map)?,
+                Some(1) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_custom_mapping_allowed,
+                    "customMappingAllowed",
+                    &mut map,
+                )?,
+                Some(2) => read_single(&mut slot_data_type, "dataType", &mut map)?,
+                Some(3) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(4) => read_single(&mut slot_display_name, "displayName", &mut map)?,
+                Some(5) => read_single(&mut slot_domain_set, "domainSet", &mut map)?,
+                Some(6) => read_single(&mut slot_field_type, "fieldType", &mut map)?,
+                Some(7) => read_single(&mut slot_inherited_from, "inheritedFrom", &mut map)?,
+                Some(8) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_key,
+                    "key",
+                    &mut map,
+                )?,
+                Some(9) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_localization_disabled,
+                    "localizationDisabled",
+                    &mut map,
+                )?,
+                Some(10) => read_single(&mut slot_title, "title", &mut map)?,
+                Some(11) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_transient,
+                    "transient",
+                    &mut map,
+                )?,
+                Some(12) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_value,
+                    "value",
+                    &mut map,
+                )?,
                 _ => ignore(&mut map)?,
             }
         }
+        let slot_data_type = required(slot_data_type, "dataType", &map)?;
+        let slot_field_type = required(slot_field_type, "fieldType", &map)?;
         Ok(Self {
-            context_tags: slot_context_tags.finish(),
-            custom_mapping_allowed: slot_custom_mapping_allowed.or_default(),
-            data_type: slot_data_type.required(&map)?,
-            description: slot_description.or_default(),
-            display_name: slot_display_name.or_default(),
-            domain_set: slot_domain_set.or_default(),
-            field_type: slot_field_type.required(&map)?,
-            inherited_from: slot_inherited_from.or_default(),
-            key: slot_key.or_default(),
-            localization_disabled: slot_localization_disabled.or_default(),
-            title: slot_title.or_default(),
-            transient: slot_transient.or_default(),
-            value: slot_value.or_default(),
+            context_tags: slot_context_tags,
+            custom_mapping_allowed: slot_custom_mapping_allowed.unwrap_or_default(),
+            data_type: slot_data_type,
+            description: slot_description.unwrap_or_default(),
+            display_name: slot_display_name.unwrap_or_default(),
+            domain_set: slot_domain_set.unwrap_or_default(),
+            field_type: slot_field_type,
+            inherited_from: slot_inherited_from.unwrap_or_default(),
+            key: slot_key.unwrap_or_default(),
+            localization_disabled: slot_localization_disabled.unwrap_or_default(),
+            title: slot_title.unwrap_or_default(),
+            transient: slot_transient.unwrap_or_default(),
+            value: slot_value.unwrap_or_default(),
         })
     }
 }
@@ -785,35 +791,32 @@ impl<'de> crate::struct_reader::FromMap<'de> for ContextAttributeMapping {
         "inheritedFrom",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_context_attr_hydration_details = crate::struct_reader::List::new();
-        let mut slot_context_attribute = crate::struct_reader::Single::new("contextAttribute");
-        let mut slot_context_input_attribute_name =
-            crate::struct_reader::Single::new("contextInputAttributeName");
-        let mut slot_ctx_attr_hydration_ctxs = crate::struct_reader::List::new();
-        let mut slot_inherited_from = crate::struct_reader::Single::new("inheritedFrom");
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_context_attr_hydration_details = Default::default();
+        let mut slot_context_attribute = None;
+        let mut slot_context_input_attribute_name = None;
+        let mut slot_ctx_attr_hydration_ctxs = Default::default();
+        let mut slot_inherited_from = None;
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("contextAttrHydrationDetails") => {
-                    slot_context_attr_hydration_details.read(&mut map)?
-                }
-                Key::Declared("contextAttribute") => slot_context_attribute.read(&mut map)?,
-                Key::Declared("contextInputAttributeName") => {
-                    slot_context_input_attribute_name.read(&mut map)?
-                }
-                Key::Declared("ctxAttrHydrationCtxs") => {
-                    slot_ctx_attr_hydration_ctxs.read(&mut map)?
-                }
-                Key::Declared("inheritedFrom") => slot_inherited_from.read(&mut map)?,
+                Some(0) => append(&mut slot_context_attr_hydration_details, &mut map)?,
+                Some(1) => read_single(&mut slot_context_attribute, "contextAttribute", &mut map)?,
+                Some(2) => read_single(
+                    &mut slot_context_input_attribute_name,
+                    "contextInputAttributeName",
+                    &mut map,
+                )?,
+                Some(3) => append(&mut slot_ctx_attr_hydration_ctxs, &mut map)?,
+                Some(4) => read_single(&mut slot_inherited_from, "inheritedFrom", &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
         Ok(Self {
-            context_attr_hydration_details: slot_context_attr_hydration_details.finish(),
-            context_attribute: slot_context_attribute.or_default(),
-            context_input_attribute_name: slot_context_input_attribute_name.or_default(),
-            ctx_attr_hydration_ctxs: slot_ctx_attr_hydration_ctxs.finish(),
-            inherited_from: slot_inherited_from.or_default(),
+            context_attr_hydration_details: slot_context_attr_hydration_details,
+            context_attribute: slot_context_attribute.unwrap_or_default(),
+            context_input_attribute_name: slot_context_input_attribute_name.unwrap_or_default(),
+            ctx_attr_hydration_ctxs: slot_ctx_attr_hydration_ctxs,
+            inherited_from: slot_inherited_from.unwrap_or_default(),
         })
     }
 }
@@ -1065,83 +1068,85 @@ impl<'de> crate::struct_reader::FromMap<'de> for ContextDefinition {
         "title",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
-        let mut slot_can_be_reference_definition =
-            crate::struct_reader::Single::new("canBeReferenceDefinition");
-        let mut slot_cloned_from = crate::struct_reader::Single::new("clonedFrom");
-        let mut slot_context_definition_references = crate::struct_reader::List::new();
-        let mut slot_context_definition_versions = crate::struct_reader::List::new();
-        let mut slot_context_ttl = crate::struct_reader::Single::new("contextTtl");
-        let mut slot_description = crate::struct_reader::Single::new("description");
-        let mut slot_display_name = crate::struct_reader::Single::new("displayName");
-        let mut slot_has_system_tags = crate::struct_reader::Single::new("hasSystemTags");
-        let mut slot_inherited_from = crate::struct_reader::Single::new("inheritedFrom");
-        let mut slot_inherited_from_version =
-            crate::struct_reader::Single::new("inheritedFromVersion");
-        let mut slot_is_protected = crate::struct_reader::Single::new("isProtected");
-        let mut slot_is_transformation_enabled =
-            crate::struct_reader::Single::new("isTransformationEnabled");
-        let mut slot_master_label = crate::struct_reader::Single::new("masterLabel");
-        let mut slot_release_version = crate::struct_reader::Single::new("releaseVersion");
-        let mut slot_title = crate::struct_reader::Single::new("title");
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        let mut slot_full_name = None;
+        let mut slot_can_be_reference_definition = None;
+        let mut slot_cloned_from = None;
+        let mut slot_context_definition_references = Default::default();
+        let mut slot_context_definition_versions = Default::default();
+        let mut slot_context_ttl = None;
+        let mut slot_description = None;
+        let mut slot_display_name = None;
+        let mut slot_has_system_tags = None;
+        let mut slot_inherited_from = None;
+        let mut slot_inherited_from_version = None;
+        let mut slot_is_protected = None;
+        let mut slot_is_transformation_enabled = None;
+        let mut slot_master_label = None;
+        let mut slot_release_version = None;
+        let mut slot_title = None;
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
-                Key::Declared("canBeReferenceDefinition") => {
-                    slot_can_be_reference_definition
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("clonedFrom") => slot_cloned_from.read(&mut map)?,
-                Key::Declared("contextDefinitionReferences") => {
-                    slot_context_definition_references.read(&mut map)?
-                }
-                Key::Declared("contextDefinitionVersions") => {
-                    slot_context_definition_versions.read(&mut map)?
-                }
-                Key::Declared("contextTtl") => {
-                    slot_context_ttl.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("description") => slot_description.read(&mut map)?,
-                Key::Declared("displayName") => slot_display_name.read(&mut map)?,
-                Key::Declared("hasSystemTags") => {
-                    slot_has_system_tags
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("inheritedFrom") => slot_inherited_from.read(&mut map)?,
-                Key::Declared("inheritedFromVersion") => {
-                    slot_inherited_from_version.read(&mut map)?
-                }
-                Key::Declared("isProtected") => {
-                    slot_is_protected.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("isTransformationEnabled") => {
-                    slot_is_transformation_enabled
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("masterLabel") => slot_master_label.read(&mut map)?,
-                Key::Declared("releaseVersion") => slot_release_version.read(&mut map)?,
-                Key::Declared("title") => slot_title.read(&mut map)?,
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_can_be_reference_definition,
+                    "canBeReferenceDefinition",
+                    &mut map,
+                )?,
+                Some(2) => read_single(&mut slot_cloned_from, "clonedFrom", &mut map)?,
+                Some(3) => append(&mut slot_context_definition_references, &mut map)?,
+                Some(4) => append(&mut slot_context_definition_versions, &mut map)?,
+                Some(5) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_context_ttl,
+                    "contextTtl",
+                    &mut map,
+                )?,
+                Some(6) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(7) => read_single(&mut slot_display_name, "displayName", &mut map)?,
+                Some(8) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_has_system_tags,
+                    "hasSystemTags",
+                    &mut map,
+                )?,
+                Some(9) => read_single(&mut slot_inherited_from, "inheritedFrom", &mut map)?,
+                Some(10) => read_single(
+                    &mut slot_inherited_from_version,
+                    "inheritedFromVersion",
+                    &mut map,
+                )?,
+                Some(11) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_protected,
+                    "isProtected",
+                    &mut map,
+                )?,
+                Some(12) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_transformation_enabled,
+                    "isTransformationEnabled",
+                    &mut map,
+                )?,
+                Some(13) => read_single(&mut slot_master_label, "masterLabel", &mut map)?,
+                Some(14) => read_single(&mut slot_release_version, "releaseVersion", &mut map)?,
+                Some(15) => read_single(&mut slot_title, "title", &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
         Ok(Self {
-            full_name: slot_full_name.or_default(),
-            can_be_reference_definition: slot_can_be_reference_definition.or_default(),
-            cloned_from: slot_cloned_from.or_default(),
-            context_definition_references: slot_context_definition_references.finish(),
-            context_definition_versions: slot_context_definition_versions.finish(),
-            context_ttl: slot_context_ttl.or_default(),
-            description: slot_description.or_default(),
-            display_name: slot_display_name.or_default(),
-            has_system_tags: slot_has_system_tags.or_default(),
-            inherited_from: slot_inherited_from.or_default(),
-            inherited_from_version: slot_inherited_from_version.or_default(),
-            is_protected: slot_is_protected.or_default(),
-            is_transformation_enabled: slot_is_transformation_enabled.or_default(),
-            master_label: slot_master_label.or_default(),
-            release_version: slot_release_version.or_default(),
-            title: slot_title.or_default(),
+            full_name: slot_full_name.unwrap_or_default(),
+            can_be_reference_definition: slot_can_be_reference_definition.unwrap_or_default(),
+            cloned_from: slot_cloned_from.unwrap_or_default(),
+            context_definition_references: slot_context_definition_references,
+            context_definition_versions: slot_context_definition_versions,
+            context_ttl: slot_context_ttl.unwrap_or_default(),
+            description: slot_description.unwrap_or_default(),
+            display_name: slot_display_name.unwrap_or_default(),
+            has_system_tags: slot_has_system_tags.unwrap_or_default(),
+            inherited_from: slot_inherited_from.unwrap_or_default(),
+            inherited_from_version: slot_inherited_from_version.unwrap_or_default(),
+            is_protected: slot_is_protected.unwrap_or_default(),
+            is_transformation_enabled: slot_is_transformation_enabled.unwrap_or_default(),
+            master_label: slot_master_label.unwrap_or_default(),
+            release_version: slot_release_version.unwrap_or_default(),
+            title: slot_title.unwrap_or_default(),
         })
     }
 }
@@ -1479,7 +1484,7 @@ impl crate::component::MetadataType for ContextDefinition {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ContextDefinitionFilter {
     #[serde(
@@ -1504,46 +1509,6 @@ pub struct ContextDefinitionFilter {
         skip_serializing_if = "Option::is_none"
     )]
     pub inherited_from: Option<String>,
-}
-impl<'de> serde::Deserialize<'de> for ContextDefinitionFilter {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for ContextDefinitionFilter {
-    const NAME: &'static str = "ContextDefinitionFilter";
-    const FIELDS: &'static [&'static str] = &[
-        "description",
-        "filterApiName",
-        "filterName",
-        "filtersPerNode",
-        "inheritedFrom",
-    ];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_description = crate::struct_reader::Single::new("description");
-        let mut slot_filter_api_name = crate::struct_reader::Single::new("filterApiName");
-        let mut slot_filter_name = crate::struct_reader::Single::new("filterName");
-        let mut slot_filters_per_node = crate::struct_reader::Single::new("filtersPerNode");
-        let mut slot_inherited_from = crate::struct_reader::Single::new("inheritedFrom");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("description") => slot_description.read(&mut map)?,
-                Key::Declared("filterApiName") => slot_filter_api_name.read(&mut map)?,
-                Key::Declared("filterName") => slot_filter_name.read(&mut map)?,
-                Key::Declared("filtersPerNode") => slot_filters_per_node.read(&mut map)?,
-                Key::Declared("inheritedFrom") => slot_inherited_from.read(&mut map)?,
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            description: slot_description.or_default(),
-            filter_api_name: slot_filter_api_name.or_default(),
-            filter_name: slot_filter_name.or_default(),
-            filters_per_node: slot_filters_per_node.or_default(),
-            inherited_from: slot_inherited_from.or_default(),
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl ContextDefinitionFilter {
@@ -1663,7 +1628,7 @@ impl crate::descriptor::Described for ContextDefinitionFilter {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &CONTEXT_DEFINITION_FILTER_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ContextDefinitionReference {
     #[serde(
@@ -1674,34 +1639,6 @@ pub struct ContextDefinitionReference {
     pub inherited_from: Option<String>,
     #[serde(rename = "referenceContextDefinition", default)]
     pub reference_context_definition: String,
-}
-impl<'de> serde::Deserialize<'de> for ContextDefinitionReference {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for ContextDefinitionReference {
-    const NAME: &'static str = "ContextDefinitionReference";
-    const FIELDS: &'static [&'static str] = &["inheritedFrom", "referenceContextDefinition"];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_inherited_from = crate::struct_reader::Single::new("inheritedFrom");
-        let mut slot_reference_context_definition =
-            crate::struct_reader::Single::new("referenceContextDefinition");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("inheritedFrom") => slot_inherited_from.read(&mut map)?,
-                Key::Declared("referenceContextDefinition") => {
-                    slot_reference_context_definition.read(&mut map)?
-                }
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            inherited_from: slot_inherited_from.or_default(),
-            reference_context_definition: slot_reference_context_definition.or_default(),
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl ContextDefinitionReference {
@@ -1770,7 +1707,7 @@ impl crate::descriptor::Described for ContextDefinitionReference {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &CONTEXT_DEFINITION_REFERENCE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ContextDefinitionTfrm {
     #[serde(
@@ -1783,37 +1720,6 @@ pub struct ContextDefinitionTfrm {
     pub source_transformation: String,
     #[serde(rename = "type")]
     pub r#type: ContextTfrmSourceType,
-}
-impl<'de> serde::Deserialize<'de> for ContextDefinitionTfrm {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for ContextDefinitionTfrm {
-    const NAME: &'static str = "ContextDefinitionTfrm";
-    const FIELDS: &'static [&'static str] = &["inheritedFrom", "sourceTransformation", "type"];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_inherited_from = crate::struct_reader::Single::new("inheritedFrom");
-        let mut slot_source_transformation =
-            crate::struct_reader::Single::new("sourceTransformation");
-        let mut slot_type = crate::struct_reader::Single::new("type");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("inheritedFrom") => slot_inherited_from.read(&mut map)?,
-                Key::Declared("sourceTransformation") => {
-                    slot_source_transformation.read(&mut map)?
-                }
-                Key::Declared("type") => slot_type.read(&mut map)?,
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            inherited_from: slot_inherited_from.or_default(),
-            source_transformation: slot_source_transformation.or_default(),
-            r#type: slot_type.required(&map)?,
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl ContextDefinitionTfrm {
@@ -1965,55 +1871,56 @@ impl<'de> crate::struct_reader::FromMap<'de> for ContextDefinitionVersion {
         "versionNumber",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_context_definition_filters = crate::struct_reader::List::new();
-        let mut slot_context_definition_tfrms = crate::struct_reader::List::new();
-        let mut slot_context_mappings = crate::struct_reader::List::new();
-        let mut slot_context_nodes = crate::struct_reader::List::new();
-        let mut slot_end_date = crate::struct_reader::Single::new("endDate");
-        let mut slot_external_service_registration_id =
-            crate::struct_reader::Single::new("externalServiceRegistrationId");
-        let mut slot_inherited_apex_version =
-            crate::struct_reader::Single::new("inheritedApexVersion");
-        let mut slot_is_active = crate::struct_reader::Single::new("isActive");
-        let mut slot_start_date = crate::struct_reader::Single::new("startDate");
-        let mut slot_version_number = crate::struct_reader::Single::new("versionNumber");
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        let mut slot_context_definition_filters = Default::default();
+        let mut slot_context_definition_tfrms = Default::default();
+        let mut slot_context_mappings = Default::default();
+        let mut slot_context_nodes = Default::default();
+        let mut slot_end_date = None;
+        let mut slot_external_service_registration_id = None;
+        let mut slot_inherited_apex_version = None;
+        let mut slot_is_active = None;
+        let mut slot_start_date = None;
+        let mut slot_version_number = None;
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("contextDefinitionFilters") => {
-                    slot_context_definition_filters.read(&mut map)?
-                }
-                Key::Declared("contextDefinitionTfrms") => {
-                    slot_context_definition_tfrms.read(&mut map)?
-                }
-                Key::Declared("contextMappings") => slot_context_mappings.read(&mut map)?,
-                Key::Declared("contextNodes") => slot_context_nodes.read(&mut map)?,
-                Key::Declared("endDate") => slot_end_date.read(&mut map)?,
-                Key::Declared("externalServiceRegistrationId") => {
-                    slot_external_service_registration_id.read(&mut map)?
-                }
-                Key::Declared("inheritedApexVersion") => {
-                    slot_inherited_apex_version.read(&mut map)?
-                }
-                Key::Declared("isActive") => {
-                    slot_is_active.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("startDate") => slot_start_date.read(&mut map)?,
-                Key::Declared("versionNumber") => slot_version_number.read(&mut map)?,
+                Some(0) => append(&mut slot_context_definition_filters, &mut map)?,
+                Some(1) => append(&mut slot_context_definition_tfrms, &mut map)?,
+                Some(2) => append(&mut slot_context_mappings, &mut map)?,
+                Some(3) => append(&mut slot_context_nodes, &mut map)?,
+                Some(4) => read_single(&mut slot_end_date, "endDate", &mut map)?,
+                Some(5) => read_single(
+                    &mut slot_external_service_registration_id,
+                    "externalServiceRegistrationId",
+                    &mut map,
+                )?,
+                Some(6) => read_single(
+                    &mut slot_inherited_apex_version,
+                    "inheritedApexVersion",
+                    &mut map,
+                )?,
+                Some(7) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_active,
+                    "isActive",
+                    &mut map,
+                )?,
+                Some(8) => read_single(&mut slot_start_date, "startDate", &mut map)?,
+                Some(9) => read_single(&mut slot_version_number, "versionNumber", &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
         Ok(Self {
-            context_definition_filters: slot_context_definition_filters.finish(),
-            context_definition_tfrms: slot_context_definition_tfrms.finish(),
-            context_mappings: slot_context_mappings.finish(),
-            context_nodes: slot_context_nodes.finish(),
-            end_date: slot_end_date.or_default(),
-            external_service_registration_id: slot_external_service_registration_id.or_default(),
-            inherited_apex_version: slot_inherited_apex_version.or_default(),
-            is_active: slot_is_active.or_default(),
-            start_date: slot_start_date.or_default(),
-            version_number: slot_version_number.or_default(),
+            context_definition_filters: slot_context_definition_filters,
+            context_definition_tfrms: slot_context_definition_tfrms,
+            context_mappings: slot_context_mappings,
+            context_nodes: slot_context_nodes,
+            end_date: slot_end_date.unwrap_or_default(),
+            external_service_registration_id: slot_external_service_registration_id
+                .unwrap_or_default(),
+            inherited_apex_version: slot_inherited_apex_version.unwrap_or_default(),
+            is_active: slot_is_active.unwrap_or_default(),
+            start_date: slot_start_date.unwrap_or_default(),
+            version_number: slot_version_number.unwrap_or_default(),
         })
     }
 }
@@ -2297,37 +2204,35 @@ impl<'de> crate::struct_reader::FromMap<'de> for ContextMapping {
         "title",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_context_mapping_intents = crate::struct_reader::List::new();
-        let mut slot_context_node_mappings = crate::struct_reader::List::new();
-        let mut slot_default = crate::struct_reader::Single::new("default");
-        let mut slot_description = crate::struct_reader::Single::new("description");
-        let mut slot_inherited_from = crate::struct_reader::Single::new("inheritedFrom");
-        let mut slot_title = crate::struct_reader::Single::new("title");
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        let mut slot_context_mapping_intents = Default::default();
+        let mut slot_context_node_mappings = Default::default();
+        let mut slot_default = None;
+        let mut slot_description = None;
+        let mut slot_inherited_from = None;
+        let mut slot_title = None;
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("contextMappingIntents") => {
-                    slot_context_mapping_intents.read(&mut map)?
-                }
-                Key::Declared("contextNodeMappings") => {
-                    slot_context_node_mappings.read(&mut map)?
-                }
-                Key::Declared("default") => {
-                    slot_default.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("description") => slot_description.read(&mut map)?,
-                Key::Declared("inheritedFrom") => slot_inherited_from.read(&mut map)?,
-                Key::Declared("title") => slot_title.read(&mut map)?,
+                Some(0) => append(&mut slot_context_mapping_intents, &mut map)?,
+                Some(1) => append(&mut slot_context_node_mappings, &mut map)?,
+                Some(2) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_default,
+                    "default",
+                    &mut map,
+                )?,
+                Some(3) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(4) => read_single(&mut slot_inherited_from, "inheritedFrom", &mut map)?,
+                Some(5) => read_single(&mut slot_title, "title", &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
         Ok(Self {
-            context_mapping_intents: slot_context_mapping_intents.finish(),
-            context_node_mappings: slot_context_node_mappings.finish(),
-            default: slot_default.or_default(),
-            description: slot_description.or_default(),
-            inherited_from: slot_inherited_from.or_default(),
-            title: slot_title.or_default(),
+            context_mapping_intents: slot_context_mapping_intents,
+            context_node_mappings: slot_context_node_mappings,
+            default: slot_default.unwrap_or_default(),
+            description: slot_description.unwrap_or_default(),
+            inherited_from: slot_inherited_from.unwrap_or_default(),
+            title: slot_title.unwrap_or_default(),
         })
     }
 }
@@ -2476,7 +2381,7 @@ pub(crate) static CONTEXT_MAPPING_DESCRIPTOR: crate::descriptor::TypeDescriptor 
 impl crate::descriptor::Described for ContextMapping {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &CONTEXT_MAPPING_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ContextMappingConfig {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -2497,54 +2402,13 @@ pub struct ContextMappingConfig {
     pub context_mapping: Option<String>,
     #[serde(rename = "masterLabel", default)]
     pub master_label: String,
-    #[serde(rename = "usageType", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "usageType",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub usage_type: Option<ContextMappingConfigUsageType>,
-}
-impl<'de> serde::Deserialize<'de> for ContextMappingConfig {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for ContextMappingConfig {
-    const NAME: &'static str = "ContextMappingConfig";
-    const FIELDS: &'static [&'static str] = &[
-        "fullName",
-        "active",
-        "contextDefinition",
-        "contextMapping",
-        "masterLabel",
-        "usageType",
-    ];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
-        let mut slot_active = crate::struct_reader::Single::new("active");
-        let mut slot_context_definition = crate::struct_reader::Single::new("contextDefinition");
-        let mut slot_context_mapping = crate::struct_reader::Single::new("contextMapping");
-        let mut slot_master_label = crate::struct_reader::Single::new("masterLabel");
-        let mut slot_usage_type = crate::struct_reader::Single::new("usageType");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
-                Key::Declared("active") => slot_active.read(&mut map)?,
-                Key::Declared("contextDefinition") => slot_context_definition.read(&mut map)?,
-                Key::Declared("contextMapping") => slot_context_mapping.read(&mut map)?,
-                Key::Declared("masterLabel") => slot_master_label.read(&mut map)?,
-                Key::Declared("usageType") => {
-                    slot_usage_type.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            full_name: slot_full_name.or_default(),
-            active: slot_active.or_default(),
-            context_definition: slot_context_definition.or_default(),
-            context_mapping: slot_context_mapping.or_default(),
-            master_label: slot_master_label.or_default(),
-            usage_type: slot_usage_type.or_default(),
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl ContextMappingConfig {
@@ -2764,33 +2628,11 @@ impl crate::descriptor::Described for ContextMappingConfigUsageType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &CONTEXT_MAPPING_CONFIG_USAGE_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ContextMappingIntent {
     #[serde(rename = "mappingIntent")]
     pub mapping_intent: ContextMappingIntentType,
-}
-impl<'de> serde::Deserialize<'de> for ContextMappingIntent {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for ContextMappingIntent {
-    const NAME: &'static str = "ContextMappingIntent";
-    const FIELDS: &'static [&'static str] = &["mappingIntent"];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_mapping_intent = crate::struct_reader::Single::new("mappingIntent");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("mappingIntent") => slot_mapping_intent.read(&mut map)?,
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            mapping_intent: slot_mapping_intent.required(&map)?,
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl ContextMappingIntent {
@@ -2976,48 +2818,48 @@ impl<'de> crate::struct_reader::FromMap<'de> for ContextNode {
         "transposable",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_canonical_node = crate::struct_reader::Single::new("canonicalNode");
-        let mut slot_context_attributes = crate::struct_reader::List::new();
-        let mut slot_context_node_attr_dictionaries = crate::struct_reader::List::new();
-        let mut slot_context_tags = crate::struct_reader::List::new();
-        let mut slot_custom_mapping_allowed =
-            crate::struct_reader::Single::new("customMappingAllowed");
-        let mut slot_display_name = crate::struct_reader::Single::new("displayName");
-        let mut slot_inherited_from = crate::struct_reader::Single::new("inheritedFrom");
-        let mut slot_title = crate::struct_reader::Single::new("title");
-        let mut slot_transposable = crate::struct_reader::Single::new("transposable");
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        let mut slot_canonical_node = None;
+        let mut slot_context_attributes = Default::default();
+        let mut slot_context_node_attr_dictionaries = Default::default();
+        let mut slot_context_tags = Default::default();
+        let mut slot_custom_mapping_allowed = None;
+        let mut slot_display_name = None;
+        let mut slot_inherited_from = None;
+        let mut slot_title = None;
+        let mut slot_transposable = None;
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("canonicalNode") => slot_canonical_node.read(&mut map)?,
-                Key::Declared("contextAttributes") => slot_context_attributes.read(&mut map)?,
-                Key::Declared("contextNodeAttrDictionaries") => {
-                    slot_context_node_attr_dictionaries.read(&mut map)?
-                }
-                Key::Declared("contextTags") => slot_context_tags.read(&mut map)?,
-                Key::Declared("customMappingAllowed") => {
-                    slot_custom_mapping_allowed
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("displayName") => slot_display_name.read(&mut map)?,
-                Key::Declared("inheritedFrom") => slot_inherited_from.read(&mut map)?,
-                Key::Declared("title") => slot_title.read(&mut map)?,
-                Key::Declared("transposable") => {
-                    slot_transposable.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
+                Some(0) => read_single(&mut slot_canonical_node, "canonicalNode", &mut map)?,
+                Some(1) => append(&mut slot_context_attributes, &mut map)?,
+                Some(2) => append(&mut slot_context_node_attr_dictionaries, &mut map)?,
+                Some(3) => append(&mut slot_context_tags, &mut map)?,
+                Some(4) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_custom_mapping_allowed,
+                    "customMappingAllowed",
+                    &mut map,
+                )?,
+                Some(5) => read_single(&mut slot_display_name, "displayName", &mut map)?,
+                Some(6) => read_single(&mut slot_inherited_from, "inheritedFrom", &mut map)?,
+                Some(7) => read_single(&mut slot_title, "title", &mut map)?,
+                Some(8) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_transposable,
+                    "transposable",
+                    &mut map,
+                )?,
                 _ => ignore(&mut map)?,
             }
         }
         Ok(Self {
-            canonical_node: slot_canonical_node.or_default(),
-            context_attributes: slot_context_attributes.finish(),
-            context_node_attr_dictionaries: slot_context_node_attr_dictionaries.finish(),
-            context_tags: slot_context_tags.finish(),
-            custom_mapping_allowed: slot_custom_mapping_allowed.or_default(),
-            display_name: slot_display_name.or_default(),
-            inherited_from: slot_inherited_from.or_default(),
-            title: slot_title.or_default(),
-            transposable: slot_transposable.or_default(),
+            canonical_node: slot_canonical_node.unwrap_or_default(),
+            context_attributes: slot_context_attributes,
+            context_node_attr_dictionaries: slot_context_node_attr_dictionaries,
+            context_tags: slot_context_tags,
+            custom_mapping_allowed: slot_custom_mapping_allowed.unwrap_or_default(),
+            display_name: slot_display_name.unwrap_or_default(),
+            inherited_from: slot_inherited_from.unwrap_or_default(),
+            title: slot_title.unwrap_or_default(),
+            transposable: slot_transposable.unwrap_or_default(),
         })
     }
 }
@@ -3222,44 +3064,13 @@ pub(crate) static CONTEXT_NODE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
 impl crate::descriptor::Described for ContextNode {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &CONTEXT_NODE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ContextNodeAttrDictionary {
     #[serde(rename = "contextAttrDictIdentifier", default)]
     pub context_attr_dict_identifier: String,
     #[serde(rename = "contextNodeTagPrefix", default)]
     pub context_node_tag_prefix: String,
-}
-impl<'de> serde::Deserialize<'de> for ContextNodeAttrDictionary {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for ContextNodeAttrDictionary {
-    const NAME: &'static str = "ContextNodeAttrDictionary";
-    const FIELDS: &'static [&'static str] = &["contextAttrDictIdentifier", "contextNodeTagPrefix"];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_context_attr_dict_identifier =
-            crate::struct_reader::Single::new("contextAttrDictIdentifier");
-        let mut slot_context_node_tag_prefix =
-            crate::struct_reader::Single::new("contextNodeTagPrefix");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("contextAttrDictIdentifier") => {
-                    slot_context_attr_dict_identifier.read(&mut map)?
-                }
-                Key::Declared("contextNodeTagPrefix") => {
-                    slot_context_node_tag_prefix.read(&mut map)?
-                }
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            context_attr_dict_identifier: slot_context_attr_dict_identifier.or_default(),
-            context_node_tag_prefix: slot_context_node_tag_prefix.or_default(),
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl ContextNodeAttrDictionary {
@@ -3393,41 +3204,38 @@ impl<'de> crate::struct_reader::FromMap<'de> for ContextNodeMapping {
         "object",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_context_attribute_mappings = crate::struct_reader::List::new();
-        let mut slot_context_node = crate::struct_reader::Single::new("contextNode");
-        let mut slot_context_node_attr_dictionaries = crate::struct_reader::List::new();
-        let mut slot_description = crate::struct_reader::Single::new("description");
-        let mut slot_inherited_from = crate::struct_reader::Single::new("inheritedFrom");
-        let mut slot_mapped_context_definition =
-            crate::struct_reader::Single::new("mappedContextDefinition");
-        let mut slot_object = crate::struct_reader::Single::new("object");
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_context_attribute_mappings = Default::default();
+        let mut slot_context_node = None;
+        let mut slot_context_node_attr_dictionaries = Default::default();
+        let mut slot_description = None;
+        let mut slot_inherited_from = None;
+        let mut slot_mapped_context_definition = None;
+        let mut slot_object = None;
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("contextAttributeMappings") => {
-                    slot_context_attribute_mappings.read(&mut map)?
-                }
-                Key::Declared("contextNode") => slot_context_node.read(&mut map)?,
-                Key::Declared("contextNodeAttrDictionaries") => {
-                    slot_context_node_attr_dictionaries.read(&mut map)?
-                }
-                Key::Declared("description") => slot_description.read(&mut map)?,
-                Key::Declared("inheritedFrom") => slot_inherited_from.read(&mut map)?,
-                Key::Declared("mappedContextDefinition") => {
-                    slot_mapped_context_definition.read(&mut map)?
-                }
-                Key::Declared("object") => slot_object.read(&mut map)?,
+                Some(0) => append(&mut slot_context_attribute_mappings, &mut map)?,
+                Some(1) => read_single(&mut slot_context_node, "contextNode", &mut map)?,
+                Some(2) => append(&mut slot_context_node_attr_dictionaries, &mut map)?,
+                Some(3) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(4) => read_single(&mut slot_inherited_from, "inheritedFrom", &mut map)?,
+                Some(5) => read_single(
+                    &mut slot_mapped_context_definition,
+                    "mappedContextDefinition",
+                    &mut map,
+                )?,
+                Some(6) => read_single(&mut slot_object, "object", &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
         Ok(Self {
-            context_attribute_mappings: slot_context_attribute_mappings.finish(),
-            context_node: slot_context_node.or_default(),
-            context_node_attr_dictionaries: slot_context_node_attr_dictionaries.finish(),
-            description: slot_description.or_default(),
-            inherited_from: slot_inherited_from.or_default(),
-            mapped_context_definition: slot_mapped_context_definition.or_default(),
-            object: slot_object.or_default(),
+            context_attribute_mappings: slot_context_attribute_mappings,
+            context_node: slot_context_node.unwrap_or_default(),
+            context_node_attr_dictionaries: slot_context_node_attr_dictionaries,
+            description: slot_description.unwrap_or_default(),
+            inherited_from: slot_inherited_from.unwrap_or_default(),
+            mapped_context_definition: slot_mapped_context_definition.unwrap_or_default(),
+            object: slot_object.unwrap_or_default(),
         })
     }
 }
@@ -3589,7 +3397,7 @@ pub(crate) static CONTEXT_NODE_MAPPING_DESCRIPTOR: crate::descriptor::TypeDescri
 impl crate::descriptor::Described for ContextNodeMapping {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &CONTEXT_NODE_MAPPING_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ContextTag {
     #[serde(
@@ -3600,31 +3408,6 @@ pub struct ContextTag {
     pub inherited_from: Option<String>,
     #[serde(rename = "title", default)]
     pub title: String,
-}
-impl<'de> serde::Deserialize<'de> for ContextTag {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for ContextTag {
-    const NAME: &'static str = "ContextTag";
-    const FIELDS: &'static [&'static str] = &["inheritedFrom", "title"];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_inherited_from = crate::struct_reader::Single::new("inheritedFrom");
-        let mut slot_title = crate::struct_reader::Single::new("title");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("inheritedFrom") => slot_inherited_from.read(&mut map)?,
-                Key::Declared("title") => slot_title.read(&mut map)?,
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            inherited_from: slot_inherited_from.or_default(),
-            title: slot_title.or_default(),
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl ContextTag {
@@ -3748,7 +3531,7 @@ impl crate::descriptor::Described for ContextTfrmSourceType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &CONTEXT_TFRM_SOURCE_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct CtxAttrHydrationCtx {
     #[serde(rename = "contextQueryAttribute", default)]
@@ -3759,34 +3542,6 @@ pub struct CtxAttrHydrationCtx {
         skip_serializing_if = "Option::is_none"
     )]
     pub inherited_from: Option<String>,
-}
-impl<'de> serde::Deserialize<'de> for CtxAttrHydrationCtx {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for CtxAttrHydrationCtx {
-    const NAME: &'static str = "CtxAttrHydrationCtx";
-    const FIELDS: &'static [&'static str] = &["contextQueryAttribute", "inheritedFrom"];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_context_query_attribute =
-            crate::struct_reader::Single::new("contextQueryAttribute");
-        let mut slot_inherited_from = crate::struct_reader::Single::new("inheritedFrom");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("contextQueryAttribute") => {
-                    slot_context_query_attribute.read(&mut map)?
-                }
-                Key::Declared("inheritedFrom") => slot_inherited_from.read(&mut map)?,
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            context_query_attribute: slot_context_query_attribute.or_default(),
-            inherited_from: slot_inherited_from.or_default(),
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl CtxAttrHydrationCtx {
@@ -3855,7 +3610,7 @@ impl crate::descriptor::Described for CtxAttrHydrationCtx {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &CTX_ATTR_HYDRATION_CTX_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct InsPolicyLifecycleConfig {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -3888,66 +3643,6 @@ pub struct InsPolicyLifecycleConfig {
         skip_serializing_if = "Option::is_none"
     )]
     pub standard_context_mapping: Option<String>,
-}
-impl<'de> serde::Deserialize<'de> for InsPolicyLifecycleConfig {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for InsPolicyLifecycleConfig {
-    const NAME: &'static str = "InsPolicyLifecycleConfig";
-    const FIELDS: &'static [&'static str] = &[
-        "fullName",
-        "customContextDefinition",
-        "customContextMapping",
-        "displayFields",
-        "policyProcessType",
-        "standardContextDefinition",
-        "standardContextMapping",
-    ];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
-        let mut slot_custom_context_definition =
-            crate::struct_reader::Single::new("customContextDefinition");
-        let mut slot_custom_context_mapping =
-            crate::struct_reader::Single::new("customContextMapping");
-        let mut slot_display_fields = crate::struct_reader::Single::new("displayFields");
-        let mut slot_policy_process_type = crate::struct_reader::Single::new("policyProcessType");
-        let mut slot_standard_context_definition =
-            crate::struct_reader::Single::new("standardContextDefinition");
-        let mut slot_standard_context_mapping =
-            crate::struct_reader::Single::new("standardContextMapping");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
-                Key::Declared("customContextDefinition") => {
-                    slot_custom_context_definition.read(&mut map)?
-                }
-                Key::Declared("customContextMapping") => {
-                    slot_custom_context_mapping.read(&mut map)?
-                }
-                Key::Declared("displayFields") => slot_display_fields.read(&mut map)?,
-                Key::Declared("policyProcessType") => slot_policy_process_type.read(&mut map)?,
-                Key::Declared("standardContextDefinition") => {
-                    slot_standard_context_definition.read(&mut map)?
-                }
-                Key::Declared("standardContextMapping") => {
-                    slot_standard_context_mapping.read(&mut map)?
-                }
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            full_name: slot_full_name.or_default(),
-            custom_context_definition: slot_custom_context_definition.or_default(),
-            custom_context_mapping: slot_custom_context_mapping.or_default(),
-            display_fields: slot_display_fields.or_default(),
-            policy_process_type: slot_policy_process_type.required(&map)?,
-            standard_context_definition: slot_standard_context_definition.or_default(),
-            standard_context_mapping: slot_standard_context_mapping.or_default(),
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl InsPolicyLifecycleConfig {

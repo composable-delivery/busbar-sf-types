@@ -228,30 +228,28 @@ impl<'de> crate::struct_reader::FromMap<'de> for ProductAttributeSet {
         "productAttributeSetItems",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
-        let mut slot_description = crate::struct_reader::Single::new("description");
-        let mut slot_developer_name = crate::struct_reader::Single::new("developerName");
-        let mut slot_master_label = crate::struct_reader::Single::new("masterLabel");
-        let mut slot_product_attribute_set_items = crate::struct_reader::List::new();
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_full_name = None;
+        let mut slot_description = None;
+        let mut slot_developer_name = None;
+        let mut slot_master_label = None;
+        let mut slot_product_attribute_set_items = Default::default();
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
-                Key::Declared("description") => slot_description.read(&mut map)?,
-                Key::Declared("developerName") => slot_developer_name.read(&mut map)?,
-                Key::Declared("masterLabel") => slot_master_label.read(&mut map)?,
-                Key::Declared("productAttributeSetItems") => {
-                    slot_product_attribute_set_items.read(&mut map)?
-                }
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(2) => read_single(&mut slot_developer_name, "developerName", &mut map)?,
+                Some(3) => read_single(&mut slot_master_label, "masterLabel", &mut map)?,
+                Some(4) => append(&mut slot_product_attribute_set_items, &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
         Ok(Self {
-            full_name: slot_full_name.or_default(),
-            description: slot_description.or_default(),
-            developer_name: slot_developer_name.or_default(),
-            master_label: slot_master_label.or_default(),
-            product_attribute_set_items: slot_product_attribute_set_items.finish(),
+            full_name: slot_full_name.unwrap_or_default(),
+            description: slot_description.unwrap_or_default(),
+            developer_name: slot_developer_name.unwrap_or_default(),
+            master_label: slot_master_label.unwrap_or_default(),
+            product_attribute_set_items: slot_product_attribute_set_items,
         })
     }
 }
@@ -385,7 +383,7 @@ impl crate::component::MetadataType for ProductAttributeSet {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ProductAttributeSetItem {
     #[serde(rename = "field", default)]
@@ -393,41 +391,12 @@ pub struct ProductAttributeSetItem {
     #[serde(
         rename = "isGroupedBy",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_grouped_by: Option<bool>,
     #[serde(rename = "sequence", default)]
     pub sequence: i32,
-}
-impl<'de> serde::Deserialize<'de> for ProductAttributeSetItem {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for ProductAttributeSetItem {
-    const NAME: &'static str = "ProductAttributeSetItem";
-    const FIELDS: &'static [&'static str] = &["field", "isGroupedBy", "sequence"];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_field = crate::struct_reader::Single::new("field");
-        let mut slot_is_grouped_by = crate::struct_reader::Single::new("isGroupedBy");
-        let mut slot_sequence = crate::struct_reader::Single::new("sequence");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("field") => slot_field.read(&mut map)?,
-                Key::Declared("isGroupedBy") => {
-                    slot_is_grouped_by.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("sequence") => slot_sequence.read(&mut map)?,
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            field: slot_field.or_default(),
-            is_grouped_by: slot_is_grouped_by.or_default(),
-            sequence: slot_sequence.or_default(),
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl ProductAttributeSetItem {
@@ -512,7 +481,7 @@ impl crate::descriptor::Described for ProductAttributeSetItem {
 /// The Metadata API type `RegisteredExternalService`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-registeredexternalservice.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct RegisteredExternalService {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -534,6 +503,7 @@ pub struct RegisteredExternalService {
     #[serde(
         rename = "extensionPointName",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub extension_point_name: Option<ExtensionPointName>,
@@ -546,94 +516,19 @@ pub struct RegisteredExternalService {
     #[serde(
         rename = "isApplication",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_application: Option<bool>,
     #[serde(
         rename = "isProtected",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_protected: Option<bool>,
     #[serde(rename = "masterLabel", default)]
     pub master_label: String,
-}
-impl<'de> serde::Deserialize<'de> for RegisteredExternalService {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for RegisteredExternalService {
-    const NAME: &'static str = "RegisteredExternalService";
-    const FIELDS: &'static [&'static str] = &[
-        "fullName",
-        "configUrl",
-        "description",
-        "documentationUrl",
-        "extensionPointName",
-        "externalServiceProvider",
-        "externalServiceProviderType",
-        "iconUri",
-        "isApplication",
-        "isProtected",
-        "masterLabel",
-    ];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
-        let mut slot_config_url = crate::struct_reader::Single::new("configUrl");
-        let mut slot_description = crate::struct_reader::Single::new("description");
-        let mut slot_documentation_url = crate::struct_reader::Single::new("documentationUrl");
-        let mut slot_extension_point_name = crate::struct_reader::Single::new("extensionPointName");
-        let mut slot_external_service_provider =
-            crate::struct_reader::Single::new("externalServiceProvider");
-        let mut slot_external_service_provider_type =
-            crate::struct_reader::Single::new("externalServiceProviderType");
-        let mut slot_icon_uri = crate::struct_reader::Single::new("iconUri");
-        let mut slot_is_application = crate::struct_reader::Single::new("isApplication");
-        let mut slot_is_protected = crate::struct_reader::Single::new("isProtected");
-        let mut slot_master_label = crate::struct_reader::Single::new("masterLabel");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
-                Key::Declared("configUrl") => slot_config_url.read(&mut map)?,
-                Key::Declared("description") => slot_description.read(&mut map)?,
-                Key::Declared("documentationUrl") => slot_documentation_url.read(&mut map)?,
-                Key::Declared("extensionPointName") => {
-                    slot_extension_point_name
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("externalServiceProvider") => {
-                    slot_external_service_provider.read(&mut map)?
-                }
-                Key::Declared("externalServiceProviderType") => {
-                    slot_external_service_provider_type.read(&mut map)?
-                }
-                Key::Declared("iconUri") => slot_icon_uri.read(&mut map)?,
-                Key::Declared("isApplication") => {
-                    slot_is_application.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("isProtected") => {
-                    slot_is_protected.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("masterLabel") => slot_master_label.read(&mut map)?,
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            full_name: slot_full_name.or_default(),
-            config_url: slot_config_url.or_default(),
-            description: slot_description.or_default(),
-            documentation_url: slot_documentation_url.or_default(),
-            extension_point_name: slot_extension_point_name.or_default(),
-            external_service_provider: slot_external_service_provider.or_default(),
-            external_service_provider_type: slot_external_service_provider_type.required(&map)?,
-            icon_uri: slot_icon_uri.or_default(),
-            is_application: slot_is_application.or_default(),
-            is_protected: slot_is_protected.or_default(),
-            master_label: slot_master_label.or_default(),
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl RegisteredExternalService {

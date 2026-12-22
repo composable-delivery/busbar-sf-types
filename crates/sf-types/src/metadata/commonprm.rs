@@ -3,7 +3,7 @@
 /// The Metadata API type `AccountRelationshipShareRule`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-accountrelationshipsharerule.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct AccountRelationshipShareRule {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -30,64 +30,6 @@ pub struct AccountRelationshipShareRule {
     pub static_formula_criteria: Option<String>,
     #[serde(rename = "type", default)]
     pub r#type: String,
-}
-impl<'de> serde::Deserialize<'de> for AccountRelationshipShareRule {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for AccountRelationshipShareRule {
-    const NAME: &'static str = "AccountRelationshipShareRule";
-    const FIELDS: &'static [&'static str] = &[
-        "fullName",
-        "accessLevel",
-        "accountToCriteriaField",
-        "description",
-        "entityType",
-        "masterLabel",
-        "staticFormulaCriteria",
-        "type",
-    ];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
-        let mut slot_access_level = crate::struct_reader::Single::new("accessLevel");
-        let mut slot_account_to_criteria_field =
-            crate::struct_reader::Single::new("accountToCriteriaField");
-        let mut slot_description = crate::struct_reader::Single::new("description");
-        let mut slot_entity_type = crate::struct_reader::Single::new("entityType");
-        let mut slot_master_label = crate::struct_reader::Single::new("masterLabel");
-        let mut slot_static_formula_criteria =
-            crate::struct_reader::Single::new("staticFormulaCriteria");
-        let mut slot_type = crate::struct_reader::Single::new("type");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
-                Key::Declared("accessLevel") => slot_access_level.read(&mut map)?,
-                Key::Declared("accountToCriteriaField") => {
-                    slot_account_to_criteria_field.read(&mut map)?
-                }
-                Key::Declared("description") => slot_description.read(&mut map)?,
-                Key::Declared("entityType") => slot_entity_type.read(&mut map)?,
-                Key::Declared("masterLabel") => slot_master_label.read(&mut map)?,
-                Key::Declared("staticFormulaCriteria") => {
-                    slot_static_formula_criteria.read(&mut map)?
-                }
-                Key::Declared("type") => slot_type.read(&mut map)?,
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            full_name: slot_full_name.or_default(),
-            access_level: slot_access_level.or_default(),
-            account_to_criteria_field: slot_account_to_criteria_field.or_default(),
-            description: slot_description.or_default(),
-            entity_type: slot_entity_type.or_default(),
-            master_label: slot_master_label.or_default(),
-            static_formula_criteria: slot_static_formula_criteria.or_default(),
-            r#type: slot_type.or_default(),
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl AccountRelationshipShareRule {
@@ -284,7 +226,7 @@ impl crate::component::MetadataType for AccountRelationshipShareRule {
 /// The Metadata API type `PersonAccountOwnerPowerUser`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-personaccountownerpoweruser.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct PersonAccountOwnerPowerUser {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -297,46 +239,6 @@ pub struct PersonAccountOwnerPowerUser {
     pub portal_type: String,
     #[serde(rename = "user", default)]
     pub user: String,
-}
-impl<'de> serde::Deserialize<'de> for PersonAccountOwnerPowerUser {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for PersonAccountOwnerPowerUser {
-    const NAME: &'static str = "PersonAccountOwnerPowerUser";
-    const FIELDS: &'static [&'static str] = &[
-        "fullName",
-        "developerName",
-        "masterLabel",
-        "portalType",
-        "user",
-    ];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
-        let mut slot_developer_name = crate::struct_reader::Single::new("developerName");
-        let mut slot_master_label = crate::struct_reader::Single::new("masterLabel");
-        let mut slot_portal_type = crate::struct_reader::Single::new("portalType");
-        let mut slot_user = crate::struct_reader::Single::new("user");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
-                Key::Declared("developerName") => slot_developer_name.read(&mut map)?,
-                Key::Declared("masterLabel") => slot_master_label.read(&mut map)?,
-                Key::Declared("portalType") => slot_portal_type.read(&mut map)?,
-                Key::Declared("user") => slot_user.read(&mut map)?,
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            full_name: slot_full_name.or_default(),
-            developer_name: slot_developer_name.or_default(),
-            master_label: slot_master_label.or_default(),
-            portal_type: slot_portal_type.or_default(),
-            user: slot_user.or_default(),
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl PersonAccountOwnerPowerUser {
@@ -472,7 +374,7 @@ impl crate::component::MetadataType for PersonAccountOwnerPowerUser {
 /// The Metadata API type `PortalDelegablePermissionSet`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-portaldelegablepermissionset.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct PortalDelegablePermissionSet {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -480,6 +382,7 @@ pub struct PortalDelegablePermissionSet {
     #[serde(
         rename = "isProtected",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_protected: Option<bool>,
@@ -489,48 +392,6 @@ pub struct PortalDelegablePermissionSet {
     pub permission_set: String,
     #[serde(rename = "profile", default)]
     pub profile: String,
-}
-impl<'de> serde::Deserialize<'de> for PortalDelegablePermissionSet {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for PortalDelegablePermissionSet {
-    const NAME: &'static str = "PortalDelegablePermissionSet";
-    const FIELDS: &'static [&'static str] = &[
-        "fullName",
-        "isProtected",
-        "masterLabel",
-        "permissionSet",
-        "profile",
-    ];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
-        let mut slot_is_protected = crate::struct_reader::Single::new("isProtected");
-        let mut slot_master_label = crate::struct_reader::Single::new("masterLabel");
-        let mut slot_permission_set = crate::struct_reader::Single::new("permissionSet");
-        let mut slot_profile = crate::struct_reader::Single::new("profile");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
-                Key::Declared("isProtected") => {
-                    slot_is_protected.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("masterLabel") => slot_master_label.read(&mut map)?,
-                Key::Declared("permissionSet") => slot_permission_set.read(&mut map)?,
-                Key::Declared("profile") => slot_profile.read(&mut map)?,
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            full_name: slot_full_name.or_default(),
-            is_protected: slot_is_protected.or_default(),
-            master_label: slot_master_label.or_default(),
-            permission_set: slot_permission_set.or_default(),
-            profile: slot_profile.or_default(),
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl PortalDelegablePermissionSet {

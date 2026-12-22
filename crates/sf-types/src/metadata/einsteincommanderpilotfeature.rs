@@ -42,37 +42,37 @@ impl<'de> crate::struct_reader::FromMap<'de> for CommandAction {
         "target",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
-        let mut slot_action_type = crate::struct_reader::Single::new("actionType");
-        let mut slot_description = crate::struct_reader::Single::new("description");
-        let mut slot_intents = crate::struct_reader::List::new();
-        let mut slot_label = crate::struct_reader::Single::new("label");
-        let mut slot_parameters = crate::struct_reader::List::new();
-        let mut slot_response_templates = crate::struct_reader::List::new();
-        let mut slot_target = crate::struct_reader::Single::new("target");
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_full_name = None;
+        let mut slot_action_type = None;
+        let mut slot_description = None;
+        let mut slot_intents = Default::default();
+        let mut slot_label = None;
+        let mut slot_parameters = Default::default();
+        let mut slot_response_templates = Default::default();
+        let mut slot_target = None;
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
-                Key::Declared("actionType") => slot_action_type.read(&mut map)?,
-                Key::Declared("description") => slot_description.read(&mut map)?,
-                Key::Declared("intents") => slot_intents.read(&mut map)?,
-                Key::Declared("label") => slot_label.read(&mut map)?,
-                Key::Declared("parameters") => slot_parameters.read(&mut map)?,
-                Key::Declared("responseTemplates") => slot_response_templates.read(&mut map)?,
-                Key::Declared("target") => slot_target.read(&mut map)?,
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(&mut slot_action_type, "actionType", &mut map)?,
+                Some(2) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(3) => append(&mut slot_intents, &mut map)?,
+                Some(4) => read_single(&mut slot_label, "label", &mut map)?,
+                Some(5) => append(&mut slot_parameters, &mut map)?,
+                Some(6) => append(&mut slot_response_templates, &mut map)?,
+                Some(7) => read_single(&mut slot_target, "target", &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
         Ok(Self {
-            full_name: slot_full_name.or_default(),
-            action_type: slot_action_type.or_default(),
-            description: slot_description.or_default(),
-            intents: slot_intents.finish(),
-            label: slot_label.or_default(),
-            parameters: slot_parameters.finish(),
-            response_templates: slot_response_templates.finish(),
-            target: slot_target.or_default(),
+            full_name: slot_full_name.unwrap_or_default(),
+            action_type: slot_action_type.unwrap_or_default(),
+            description: slot_description.unwrap_or_default(),
+            intents: slot_intents,
+            label: slot_label.unwrap_or_default(),
+            parameters: slot_parameters,
+            response_templates: slot_response_templates,
+            target: slot_target.unwrap_or_default(),
         })
     }
 }
@@ -278,19 +278,19 @@ impl<'de> crate::struct_reader::FromMap<'de> for CommandActionIntent {
     const NAME: &'static str = "CommandActionIntent";
     const FIELDS: &'static [&'static str] = &["phrase", "responseTemplates"];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_phrase = crate::struct_reader::Single::new("phrase");
-        let mut slot_response_templates = crate::struct_reader::List::new();
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_phrase = None;
+        let mut slot_response_templates = Default::default();
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("phrase") => slot_phrase.read(&mut map)?,
-                Key::Declared("responseTemplates") => slot_response_templates.read(&mut map)?,
+                Some(0) => read_single(&mut slot_phrase, "phrase", &mut map)?,
+                Some(1) => append(&mut slot_response_templates, &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
         Ok(Self {
-            phrase: slot_phrase.or_default(),
-            response_templates: slot_response_templates.finish(),
+            phrase: slot_phrase.unwrap_or_default(),
+            response_templates: slot_response_templates,
         })
     }
 }
@@ -361,7 +361,7 @@ impl crate::descriptor::Described for CommandActionIntent {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &COMMAND_ACTION_INTENT_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct CommandActionParam {
     #[serde(
@@ -378,47 +378,15 @@ pub struct CommandActionParam {
     pub description: Option<String>,
     #[serde(rename = "name", default)]
     pub name: String,
-    #[serde(rename = "required", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "required",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub required: Option<bool>,
     #[serde(rename = "type", default)]
     pub r#type: String,
-}
-impl<'de> serde::Deserialize<'de> for CommandActionParam {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for CommandActionParam {
-    const NAME: &'static str = "CommandActionParam";
-    const FIELDS: &'static [&'static str] =
-        &["defaultValue", "description", "name", "required", "type"];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_default_value = crate::struct_reader::Single::new("defaultValue");
-        let mut slot_description = crate::struct_reader::Single::new("description");
-        let mut slot_name = crate::struct_reader::Single::new("name");
-        let mut slot_required = crate::struct_reader::Single::new("required");
-        let mut slot_type = crate::struct_reader::Single::new("type");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("defaultValue") => slot_default_value.read(&mut map)?,
-                Key::Declared("description") => slot_description.read(&mut map)?,
-                Key::Declared("name") => slot_name.read(&mut map)?,
-                Key::Declared("required") => {
-                    slot_required.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("type") => slot_type.read(&mut map)?,
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            default_value: slot_default_value.or_default(),
-            description: slot_description.or_default(),
-            name: slot_name.or_default(),
-            required: slot_required.or_default(),
-            r#type: slot_type.or_default(),
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl CommandActionParam {
@@ -537,33 +505,11 @@ pub(crate) static COMMAND_ACTION_PARAM_DESCRIPTOR: crate::descriptor::TypeDescri
 impl crate::descriptor::Described for CommandActionParam {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &COMMAND_ACTION_PARAM_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct CommandActionResponse {
     #[serde(rename = "template", default)]
     pub template: String,
-}
-impl<'de> serde::Deserialize<'de> for CommandActionResponse {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for CommandActionResponse {
-    const NAME: &'static str = "CommandActionResponse";
-    const FIELDS: &'static [&'static str] = &["template"];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_template = crate::struct_reader::Single::new("template");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("template") => slot_template.read(&mut map)?,
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            template: slot_template.or_default(),
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl CommandActionResponse {

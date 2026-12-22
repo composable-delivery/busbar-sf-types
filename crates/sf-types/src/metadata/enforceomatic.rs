@@ -247,100 +247,125 @@ impl<'de> crate::struct_reader::FromMap<'de> for PolicyRuleDefinition {
         "whenPolicyRuleDefinitionClauseConjunction",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
-        let mut slot_action = crate::struct_reader::List::new();
-        let mut slot_action_scope = crate::struct_reader::Single::new("actionScope");
-        let mut slot_category = crate::struct_reader::Single::new("category");
-        let mut slot_effect = crate::struct_reader::Single::new("effect");
-        let mut slot_label = crate::struct_reader::Single::new("label");
-        let mut slot_policy_rule_definition_set_name =
-            crate::struct_reader::Single::new("policyRuleDefinitionSetName");
-        let mut slot_policy_rule_principal_domains =
-            crate::struct_reader::Single::new("policyRulePrincipalDomains");
-        let mut slot_policy_rule_resource_domains =
-            crate::struct_reader::Single::new("policyRuleResourceDomains");
-        let mut slot_principal_authentication_level =
-            crate::struct_reader::Single::new("principalAuthenticationLevel");
-        let mut slot_principal_domain = crate::struct_reader::List::new();
-        let mut slot_principal_scope_type = crate::struct_reader::Single::new("principalScopeType");
-        let mut slot_resource_expression = crate::struct_reader::Single::new("resourceExpression");
-        let mut slot_resource_scope_type = crate::struct_reader::Single::new("resourceScopeType");
-        let mut slot_resource_transform = crate::struct_reader::Single::new("resourceTransform");
-        let mut slot_rule_consumer = crate::struct_reader::Single::new("ruleConsumer");
-        let mut slot_transform_precedence =
-            crate::struct_reader::Single::new("transformPrecedence");
-        let mut slot_unless_policy_rule_definition_clause_conjunction =
-            crate::struct_reader::Single::new("unlessPolicyRuleDefinitionClauseConjunction");
-        let mut slot_when_policy_rule_definition_clause_conjunction =
-            crate::struct_reader::Single::new("whenPolicyRuleDefinitionClauseConjunction");
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, required, Keys};
+        let mut slot_full_name = None;
+        let mut slot_action = Default::default();
+        let mut slot_action_scope = None;
+        let mut slot_category = None;
+        let mut slot_effect = None;
+        let mut slot_label = None;
+        let mut slot_policy_rule_definition_set_name = None;
+        let mut slot_policy_rule_principal_domains = None;
+        let mut slot_policy_rule_resource_domains = None;
+        let mut slot_principal_authentication_level = None;
+        let mut slot_principal_domain = Default::default();
+        let mut slot_principal_scope_type = None;
+        let mut slot_resource_expression = None;
+        let mut slot_resource_scope_type = None;
+        let mut slot_resource_transform = None;
+        let mut slot_rule_consumer = None;
+        let mut slot_transform_precedence = None;
+        let mut slot_unless_policy_rule_definition_clause_conjunction = None;
+        let mut slot_when_policy_rule_definition_clause_conjunction = None;
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
-                Key::Declared("action") => slot_action.read(&mut map)?,
-                Key::Declared("actionScope") => slot_action_scope.read(&mut map)?,
-                Key::Declared("category") => slot_category.read(&mut map)?,
-                Key::Declared("effect") => slot_effect.read(&mut map)?,
-                Key::Declared("label") => slot_label.read(&mut map)?,
-                Key::Declared("policyRuleDefinitionSetName") => {
-                    slot_policy_rule_definition_set_name.read(&mut map)?
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => append(&mut slot_action, &mut map)?,
+                Some(2) => read_single(&mut slot_action_scope, "actionScope", &mut map)?,
+                Some(3) => read_single(&mut slot_category, "category", &mut map)?,
+                Some(4) => read_single(&mut slot_effect, "effect", &mut map)?,
+                Some(5) => read_single(&mut slot_label, "label", &mut map)?,
+                Some(6) => read_single(
+                    &mut slot_policy_rule_definition_set_name,
+                    "policyRuleDefinitionSetName",
+                    &mut map,
+                )?,
+                Some(7) => read_single(
+                    &mut slot_policy_rule_principal_domains,
+                    "policyRulePrincipalDomains",
+                    &mut map,
+                )?,
+                Some(8) => read_single(
+                    &mut slot_policy_rule_resource_domains,
+                    "policyRuleResourceDomains",
+                    &mut map,
+                )?,
+                Some(9) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_principal_authentication_level,
+                    "principalAuthenticationLevel",
+                    &mut map,
+                )?,
+                Some(10) => append(&mut slot_principal_domain, &mut map)?,
+                Some(11) => read_single(
+                    &mut slot_principal_scope_type,
+                    "principalScopeType",
+                    &mut map,
+                )?,
+                Some(12) => read_single(
+                    &mut slot_resource_expression,
+                    "resourceExpression",
+                    &mut map,
+                )?,
+                Some(13) => {
+                    read_single(&mut slot_resource_scope_type, "resourceScopeType", &mut map)?
                 }
-                Key::Declared("policyRulePrincipalDomains") => {
-                    slot_policy_rule_principal_domains.read(&mut map)?
-                }
-                Key::Declared("policyRuleResourceDomains") => {
-                    slot_policy_rule_resource_domains.read(&mut map)?
-                }
-                Key::Declared("principalAuthenticationLevel") => {
-                    slot_principal_authentication_level
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("principalDomain") => slot_principal_domain.read(&mut map)?,
-                Key::Declared("principalScopeType") => slot_principal_scope_type.read(&mut map)?,
-                Key::Declared("resourceExpression") => slot_resource_expression.read(&mut map)?,
-                Key::Declared("resourceScopeType") => slot_resource_scope_type.read(&mut map)?,
-                Key::Declared("resourceTransform") => {
-                    slot_resource_transform
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("ruleConsumer") => {
-                    slot_rule_consumer.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("transformPrecedence") => {
-                    slot_transform_precedence
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("unlessPolicyRuleDefinitionClauseConjunction") => {
-                    slot_unless_policy_rule_definition_clause_conjunction.read(&mut map)?
-                }
-                Key::Declared("whenPolicyRuleDefinitionClauseConjunction") => {
-                    slot_when_policy_rule_definition_clause_conjunction.read(&mut map)?
-                }
+                Some(14) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_resource_transform,
+                    "resourceTransform",
+                    &mut map,
+                )?,
+                Some(15) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_rule_consumer,
+                    "ruleConsumer",
+                    &mut map,
+                )?,
+                Some(16) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_transform_precedence,
+                    "transformPrecedence",
+                    &mut map,
+                )?,
+                Some(17) => read_single(
+                    &mut slot_unless_policy_rule_definition_clause_conjunction,
+                    "unlessPolicyRuleDefinitionClauseConjunction",
+                    &mut map,
+                )?,
+                Some(18) => read_single(
+                    &mut slot_when_policy_rule_definition_clause_conjunction,
+                    "whenPolicyRuleDefinitionClauseConjunction",
+                    &mut map,
+                )?,
                 _ => ignore(&mut map)?,
             }
         }
+        let slot_category = required(slot_category, "category", &map)?;
+        let slot_effect = required(slot_effect, "effect", &map)?;
+        let slot_principal_scope_type =
+            required(slot_principal_scope_type, "principalScopeType", &map)?;
+        let slot_resource_scope_type =
+            required(slot_resource_scope_type, "resourceScopeType", &map)?;
         Ok(Self {
-            full_name: slot_full_name.or_default(),
-            action: slot_action.finish(),
-            action_scope: slot_action_scope.or_default(),
-            category: slot_category.required(&map)?,
-            effect: slot_effect.required(&map)?,
-            label: slot_label.or_default(),
-            policy_rule_definition_set_name: slot_policy_rule_definition_set_name.or_default(),
-            policy_rule_principal_domains: slot_policy_rule_principal_domains.or_default(),
-            policy_rule_resource_domains: slot_policy_rule_resource_domains.or_default(),
-            principal_authentication_level: slot_principal_authentication_level.or_default(),
-            principal_domain: slot_principal_domain.finish(),
-            principal_scope_type: slot_principal_scope_type.required(&map)?,
-            resource_expression: slot_resource_expression.or_default(),
-            resource_scope_type: slot_resource_scope_type.required(&map)?,
-            resource_transform: slot_resource_transform.or_default(),
-            rule_consumer: slot_rule_consumer.or_default(),
-            transform_precedence: slot_transform_precedence.or_default(),
+            full_name: slot_full_name.unwrap_or_default(),
+            action: slot_action,
+            action_scope: slot_action_scope.unwrap_or_default(),
+            category: slot_category,
+            effect: slot_effect,
+            label: slot_label.unwrap_or_default(),
+            policy_rule_definition_set_name: slot_policy_rule_definition_set_name
+                .unwrap_or_default(),
+            policy_rule_principal_domains: slot_policy_rule_principal_domains.unwrap_or_default(),
+            policy_rule_resource_domains: slot_policy_rule_resource_domains.unwrap_or_default(),
+            principal_authentication_level: slot_principal_authentication_level.unwrap_or_default(),
+            principal_domain: slot_principal_domain,
+            principal_scope_type: slot_principal_scope_type,
+            resource_expression: slot_resource_expression.unwrap_or_default(),
+            resource_scope_type: slot_resource_scope_type,
+            resource_transform: slot_resource_transform.unwrap_or_default(),
+            rule_consumer: slot_rule_consumer.unwrap_or_default(),
+            transform_precedence: slot_transform_precedence.unwrap_or_default(),
             unless_policy_rule_definition_clause_conjunction:
-                slot_unless_policy_rule_definition_clause_conjunction.or_default(),
+                slot_unless_policy_rule_definition_clause_conjunction.unwrap_or_default(),
             when_policy_rule_definition_clause_conjunction:
-                slot_when_policy_rule_definition_clause_conjunction.or_default(),
+                slot_when_policy_rule_definition_clause_conjunction.unwrap_or_default(),
         })
     }
 }
@@ -714,7 +739,7 @@ impl crate::component::MetadataType for PolicyRuleDefinition {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct PolicyRuleDefinitionSet {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -722,12 +747,14 @@ pub struct PolicyRuleDefinitionSet {
     #[serde(
         rename = "builderCompatible",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub builder_compatible: Option<bool>,
     #[serde(
         rename = "builderValidated",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub builder_validated: Option<bool>,
@@ -742,61 +769,10 @@ pub struct PolicyRuleDefinitionSet {
     #[serde(
         rename = "replicated",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub replicated: Option<bool>,
-}
-impl<'de> serde::Deserialize<'de> for PolicyRuleDefinitionSet {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for PolicyRuleDefinitionSet {
-    const NAME: &'static str = "PolicyRuleDefinitionSet";
-    const FIELDS: &'static [&'static str] = &[
-        "fullName",
-        "builderCompatible",
-        "builderValidated",
-        "description",
-        "label",
-        "replicated",
-    ];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
-        let mut slot_builder_compatible = crate::struct_reader::Single::new("builderCompatible");
-        let mut slot_builder_validated = crate::struct_reader::Single::new("builderValidated");
-        let mut slot_description = crate::struct_reader::Single::new("description");
-        let mut slot_label = crate::struct_reader::Single::new("label");
-        let mut slot_replicated = crate::struct_reader::Single::new("replicated");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
-                Key::Declared("builderCompatible") => {
-                    slot_builder_compatible
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("builderValidated") => {
-                    slot_builder_validated
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("description") => slot_description.read(&mut map)?,
-                Key::Declared("label") => slot_label.read(&mut map)?,
-                Key::Declared("replicated") => {
-                    slot_replicated.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            full_name: slot_full_name.or_default(),
-            builder_compatible: slot_builder_compatible.or_default(),
-            builder_validated: slot_builder_validated.or_default(),
-            description: slot_description.or_default(),
-            label: slot_label.or_default(),
-            replicated: slot_replicated.or_default(),
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl PolicyRuleDefinitionSet {

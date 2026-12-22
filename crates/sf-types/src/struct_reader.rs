@@ -1,25 +1,28 @@
-//! The reading of a generated struct from the entries of a map.
+//! The reading of a generated struct that holds a list or map field from the entries of a map.
 //!
-//! The generator writes `impl Deserialize` for each struct of the crate, as a [`FromMap`]
-//! implementation that [`deserialize`] drives. Each field is held in a slot while the entries
-//! are read: a [`Single`] for a field that one element or attribute gives, a [`List`] for a
-//! field that is a list. A key is read as many times as it comes up:
+//! For each struct with a list or map field, the generator writes `impl Deserialize` as a
+//! [`FromMap`] implementation that [`deserialize`] drives. Each field is held in a local slot
+//! while the entries are read: an `Option<F>` for a field that one element or attribute gives,
+//! and an [`Appendable`] collection for a list or map field. [`Keys`] maps each wire name to
+//! its field index so `from_map` dispatches with an integer match:
 //!
-//! - a [`Single`] refused the second time, as serde's derived implementation refuses it, with
-//!   the error of [`duplicate_field`](serde::de::Error::duplicate_field);
-//! - a [`List`] appends the items of each occurrence to those it holds, so the items of one
-//!   list may be separated by other elements and the document is read in one pass, without
-//!   holding the events between them. The XML deserializer reads the adjacent elements of one
-//!   name as the value of one key, and the key comes up again for a later run of them. A
-//!   JSON object has the key once, with an array.
+//! - [`read_single`] / [`read_single_as`] refuse a second occurrence of a single field with
+//!   [`duplicate_field`](serde::de::Error::duplicate_field);
+//! - [`append`] / [`append_as`] append the items of each occurrence to those already held, so
+//!   the items of one list may be separated by other elements and the document is read in one
+//!   pass without holding the events between them. The XML deserializer reads adjacent elements
+//!   of one name as the value of one key, and the key comes up again for a later run of them.
+//!   A JSON object has the key once, with an array.
 //!
-//! A key that no field declares is read and dropped. A field that no entry gave is its
-//! `Default` when it has one, and is otherwise refused with the error of
-//! [`missing_field`](serde::de::Error::missing_field).
+//! A key that no field declares is read and dropped with [`ignore`]. A required single field
+//! that no entry gave is refused with [`missing_field`](serde::de::Error::missing_field) via
+//! [`required`]; an optional or defaulted field takes its `Default`.
 //!
 //! The implementation reads a struct from a map, which every self-describing format gives, and
 //! not from a sequence, which serde's derived implementation also accepts. No format writes
 //! these structs as a sequence.
+//!
+//! Structs without any list or map field derive `serde::Deserialize` directly.
 //!
 //! The module is public because the generated code names it, and is hidden from the
 //! documentation: it is no part of the API of the crate.
@@ -76,41 +79,28 @@ impl<'de, T: FromMap<'de>> Visitor<'de> for StructVisitor<T> {
     }
 }
 
-/// A key of a map, as the struct that reads it sees it.
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub enum Key {
-    /// A key that is the name of a field.
-    Declared(&'static str),
-    /// Any other key.
-    Undeclared,
-}
-
-/// The seed that reads a key and finds it among the names of the fields.
+/// The seed that reads a key and returns its index in the slice of field names, or `None` for
+/// an undeclared key.
 #[derive(Debug, Clone, Copy)]
 pub struct Keys(pub &'static [&'static str]);
 
 impl<'de> DeserializeSeed<'de> for Keys {
-    type Value = Key;
+    type Value = Option<usize>;
 
-    fn deserialize<D: Deserializer<'de>>(self, deserializer: D) -> Result<Key, D::Error> {
+    fn deserialize<D: Deserializer<'de>>(self, deserializer: D) -> Result<Self::Value, D::Error> {
         deserializer.deserialize_identifier(self)
     }
 }
 
 impl<'de> Visitor<'de> for Keys {
-    type Value = Key;
+    type Value = Option<usize>;
 
     fn expecting(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
         formatter.write_str("a field name")
     }
 
-    fn visit_str<E: Error>(self, name: &str) -> Result<Key, E> {
-        Ok(self
-            .0
-            .iter()
-            .copied()
-            .find(|field| *field == name)
-            .map_or(Key::Undeclared, Key::Declared))
+    fn visit_str<E: Error>(self, name: &str) -> Result<Self::Value, E> {
+        Ok(self.0.iter().position(|field| *field == name))
     }
 }
 
@@ -121,18 +111,6 @@ impl<'de> Visitor<'de> for Keys {
 /// Returns the error of the map.
 pub fn ignore<'de, A: MapAccess<'de>>(map: &mut A) -> Result<(), A::Error> {
     map.next_value::<IgnoredAny>().map(drop)
-}
-
-/// Reads and drops every entry of `map`, for a struct with no field.
-///
-/// # Errors
-///
-/// Returns the error of the map.
-pub fn ignore_entries<'de, A: MapAccess<'de>>(mut map: A) -> Result<(), A::Error> {
-    while map.next_key::<IgnoredAny>()?.is_some() {
-        ignore(&mut map)?;
-    }
-    Ok(())
 }
 
 /// A way to read a value of type `F` that is not `F`'s own [`Deserialize`], in place of
@@ -157,76 +135,64 @@ impl<'de, F, R: ReadAs<F>> DeserializeSeed<'de> for As<F, R> {
     }
 }
 
-/// The slot of a field that one entry gives.
-#[derive(Debug)]
-pub struct Single<F> {
+/// Reads the value of a single-occurrence field into `slot`, refusing a second occurrence.
+///
+/// # Errors
+///
+/// Returns the error for a duplicate field if `slot` already holds a value, or the error of
+/// the map.
+pub fn read_single<'de, F, A>(
+    slot: &mut Option<F>,
     name: &'static str,
-    value: Option<F>,
+    map: &mut A,
+) -> Result<(), A::Error>
+where
+    A: MapAccess<'de>,
+    F: Deserialize<'de>,
+{
+    if slot.is_some() {
+        return Err(A::Error::duplicate_field(name));
+    }
+    *slot = Some(map.next_value()?);
+    Ok(())
 }
 
-impl<F> Single<F> {
-    /// An empty slot for the field with the serde name `name`.
-    #[must_use]
-    pub const fn new(name: &'static str) -> Self {
-        Self { name, value: None }
+/// Reads the value of a single-occurrence field into `slot` the way `R` does, refusing a
+/// second occurrence.
+///
+/// # Errors
+///
+/// Returns the error for a duplicate field if `slot` already holds a value, or the error of
+/// the map.
+pub fn read_single_as<'de, R, F, A>(
+    slot: &mut Option<F>,
+    name: &'static str,
+    map: &mut A,
+) -> Result<(), A::Error>
+where
+    A: MapAccess<'de>,
+    R: ReadAs<F>,
+{
+    if slot.is_some() {
+        return Err(A::Error::duplicate_field(name));
     }
+    *slot = Some(map.next_value_seed(As::<F, R>(PhantomData))?);
+    Ok(())
+}
 
-    /// Reads the value of the next entry into the slot.
-    ///
-    /// # Errors
-    ///
-    /// Returns the error for a field that comes up twice, or the error of the map.
-    pub fn read<'de, A>(&mut self, map: &mut A) -> Result<(), A::Error>
-    where
-        A: MapAccess<'de>,
-        F: Deserialize<'de>,
-    {
-        self.unseen::<A::Error>()?;
-        self.value = Some(map.next_value()?);
-        Ok(())
-    }
-
-    /// Reads the value of the next entry into the slot the way `R` does.
-    ///
-    /// # Errors
-    ///
-    /// Returns the error for a field that comes up twice, or the error of the map.
-    pub fn read_as<'de, R, A>(&mut self, map: &mut A) -> Result<(), A::Error>
-    where
-        A: MapAccess<'de>,
-        R: ReadAs<F>,
-    {
-        self.unseen::<A::Error>()?;
-        self.value = Some(map.next_value_seed(As::<F, R>(PhantomData))?);
-        Ok(())
-    }
-
-    fn unseen<E: Error>(&self) -> Result<(), E> {
-        match self.value {
-            Some(_) => Err(E::duplicate_field(self.name)),
-            None => Ok(()),
-        }
-    }
-
-    /// The value of the field, which the entries had to give.
-    ///
-    /// The map is taken only to name the error type.
-    ///
-    /// # Errors
-    ///
-    /// Returns the error for a missing field when no entry gave the field.
-    pub fn required<'de, A: MapAccess<'de>>(self, _map: &A) -> Result<F, A::Error> {
-        let name = self.name;
-        self.value.ok_or_else(|| A::Error::missing_field(name))
-    }
-
-    /// The value of the field, or its `Default` when no entry gave it.
-    pub fn or_default(self) -> F
-    where
-        F: Default,
-    {
-        self.value.unwrap_or_default()
-    }
+/// Unwraps the value of a required field, or returns a missing-field error.
+///
+/// The map is taken only to name the error type.
+///
+/// # Errors
+///
+/// Returns the error for a missing field when `slot` is `None`.
+pub fn required<'de, F, A: MapAccess<'de>>(
+    slot: Option<F>,
+    name: &'static str,
+    _map: &A,
+) -> Result<F, A::Error> {
+    slot.ok_or_else(|| A::Error::missing_field(name))
 }
 
 /// A field type that holds the items of a list, and takes the items of a later occurrence of
@@ -257,55 +223,32 @@ impl<C: Appendable> Appendable for Option<C> {
     }
 }
 
-/// The slot of a field that is a list: the items of every entry of its key, in the order the
-/// entries come.
-#[derive(Debug)]
-pub struct List<F>(F);
-
-impl<F: Appendable> List<F> {
-    /// An empty slot.
-    #[must_use]
-    pub fn new() -> Self {
-        Self(F::default())
-    }
-
-    /// Reads the value of the next entry and appends its items.
-    ///
-    /// # Errors
-    ///
-    /// Returns the error of the map.
-    pub fn read<'de, A>(&mut self, map: &mut A) -> Result<(), A::Error>
-    where
-        A: MapAccess<'de>,
-        F: Deserialize<'de>,
-    {
-        self.0.append(map.next_value()?);
-        Ok(())
-    }
-
-    /// Reads the value of the next entry the way `R` does and appends its items.
-    ///
-    /// # Errors
-    ///
-    /// Returns the error of the map.
-    pub fn read_as<'de, R, A>(&mut self, map: &mut A) -> Result<(), A::Error>
-    where
-        A: MapAccess<'de>,
-        R: ReadAs<F>,
-    {
-        self.0.append(map.next_value_seed(As::<F, R>(PhantomData))?);
-        Ok(())
-    }
-
-    /// The items held, which are none when no entry came.
-    #[must_use]
-    pub fn finish(self) -> F {
-        self.0
-    }
+/// Reads the next entry of a list or map field and appends its items to `slot`.
+///
+/// # Errors
+///
+/// Returns the error of the map.
+pub fn append<'de, F, A>(slot: &mut F, map: &mut A) -> Result<(), A::Error>
+where
+    A: MapAccess<'de>,
+    F: Appendable + Deserialize<'de>,
+{
+    slot.append(map.next_value()?);
+    Ok(())
 }
 
-impl<F: Appendable> Default for List<F> {
-    fn default() -> Self {
-        Self::new()
-    }
+/// Reads the next entry of a list or map field the way `R` does and appends its items to
+/// `slot`.
+///
+/// # Errors
+///
+/// Returns the error of the map.
+pub fn append_as<'de, R, F, A>(slot: &mut F, map: &mut A) -> Result<(), A::Error>
+where
+    A: MapAccess<'de>,
+    F: Appendable,
+    R: ReadAs<F>,
+{
+    slot.append(map.next_value_seed(As::<F, R>(PhantomData))?);
+    Ok(())
 }

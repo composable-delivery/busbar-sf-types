@@ -90,84 +90,101 @@ impl<'de> crate::struct_reader::FromMap<'de> for PicklistValue {
         "won",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
-        let mut slot_color = crate::struct_reader::Single::new("color");
-        let mut slot_default = crate::struct_reader::Single::new("default");
-        let mut slot_description = crate::struct_reader::Single::new("description");
-        let mut slot_is_active = crate::struct_reader::Single::new("isActive");
-        let mut slot_allow_email = crate::struct_reader::Single::new("allowEmail");
-        let mut slot_closed = crate::struct_reader::Single::new("closed");
-        let mut slot_controlling_field_values = crate::struct_reader::List::new();
-        let mut slot_converted = crate::struct_reader::Single::new("converted");
-        let mut slot_css_exposed = crate::struct_reader::Single::new("cssExposed");
-        let mut slot_forecast_category = crate::struct_reader::Single::new("forecastCategory");
-        let mut slot_high_priority = crate::struct_reader::Single::new("highPriority");
-        let mut slot_probability = crate::struct_reader::Single::new("probability");
-        let mut slot_reverse_role = crate::struct_reader::Single::new("reverseRole");
-        let mut slot_reviewed = crate::struct_reader::Single::new("reviewed");
-        let mut slot_won = crate::struct_reader::Single::new("won");
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        let mut slot_full_name = None;
+        let mut slot_color = None;
+        let mut slot_default = None;
+        let mut slot_description = None;
+        let mut slot_is_active = None;
+        let mut slot_allow_email = None;
+        let mut slot_closed = None;
+        let mut slot_controlling_field_values = Default::default();
+        let mut slot_converted = None;
+        let mut slot_css_exposed = None;
+        let mut slot_forecast_category = None;
+        let mut slot_high_priority = None;
+        let mut slot_probability = None;
+        let mut slot_reverse_role = None;
+        let mut slot_reviewed = None;
+        let mut slot_won = None;
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
-                Key::Declared("color") => slot_color.read(&mut map)?,
-                Key::Declared("default") => slot_default.read(&mut map)?,
-                Key::Declared("description") => slot_description.read(&mut map)?,
-                Key::Declared("isActive") => {
-                    slot_is_active.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("allowEmail") => {
-                    slot_allow_email.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("closed") => {
-                    slot_closed.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("controllingFieldValues") => {
-                    slot_controlling_field_values.read(&mut map)?
-                }
-                Key::Declared("converted") => {
-                    slot_converted.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("cssExposed") => {
-                    slot_css_exposed.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("forecastCategory") => {
-                    slot_forecast_category
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("highPriority") => {
-                    slot_high_priority.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("probability") => {
-                    slot_probability.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("reverseRole") => slot_reverse_role.read(&mut map)?,
-                Key::Declared("reviewed") => {
-                    slot_reviewed.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("won") => {
-                    slot_won.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(&mut slot_color, "color", &mut map)?,
+                Some(2) => read_single(&mut slot_default, "default", &mut map)?,
+                Some(3) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(4) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_active,
+                    "isActive",
+                    &mut map,
+                )?,
+                Some(5) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_allow_email,
+                    "allowEmail",
+                    &mut map,
+                )?,
+                Some(6) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_closed,
+                    "closed",
+                    &mut map,
+                )?,
+                Some(7) => append(&mut slot_controlling_field_values, &mut map)?,
+                Some(8) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_converted,
+                    "converted",
+                    &mut map,
+                )?,
+                Some(9) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_css_exposed,
+                    "cssExposed",
+                    &mut map,
+                )?,
+                Some(10) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_forecast_category,
+                    "forecastCategory",
+                    &mut map,
+                )?,
+                Some(11) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_high_priority,
+                    "highPriority",
+                    &mut map,
+                )?,
+                Some(12) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_probability,
+                    "probability",
+                    &mut map,
+                )?,
+                Some(13) => read_single(&mut slot_reverse_role, "reverseRole", &mut map)?,
+                Some(14) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_reviewed,
+                    "reviewed",
+                    &mut map,
+                )?,
+                Some(15) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_won,
+                    "won",
+                    &mut map,
+                )?,
                 _ => ignore(&mut map)?,
             }
         }
         Ok(Self {
-            full_name: slot_full_name.or_default(),
-            color: slot_color.or_default(),
-            default: slot_default.or_default(),
-            description: slot_description.or_default(),
-            is_active: slot_is_active.or_default(),
-            allow_email: slot_allow_email.or_default(),
-            closed: slot_closed.or_default(),
-            controlling_field_values: slot_controlling_field_values.finish(),
-            converted: slot_converted.or_default(),
-            css_exposed: slot_css_exposed.or_default(),
-            forecast_category: slot_forecast_category.or_default(),
-            high_priority: slot_high_priority.or_default(),
-            probability: slot_probability.or_default(),
-            reverse_role: slot_reverse_role.or_default(),
-            reviewed: slot_reviewed.or_default(),
-            won: slot_won.or_default(),
+            full_name: slot_full_name.unwrap_or_default(),
+            color: slot_color.unwrap_or_default(),
+            default: slot_default.unwrap_or_default(),
+            description: slot_description.unwrap_or_default(),
+            is_active: slot_is_active.unwrap_or_default(),
+            allow_email: slot_allow_email.unwrap_or_default(),
+            closed: slot_closed.unwrap_or_default(),
+            controlling_field_values: slot_controlling_field_values,
+            converted: slot_converted.unwrap_or_default(),
+            css_exposed: slot_css_exposed.unwrap_or_default(),
+            forecast_category: slot_forecast_category.unwrap_or_default(),
+            high_priority: slot_high_priority.unwrap_or_default(),
+            probability: slot_probability.unwrap_or_default(),
+            reverse_role: slot_reverse_role.unwrap_or_default(),
+            reviewed: slot_reviewed.unwrap_or_default(),
+            won: slot_won.unwrap_or_default(),
         })
     }
 }
@@ -499,19 +516,19 @@ impl<'de> crate::struct_reader::FromMap<'de> for RecordTypePicklistValue {
     const NAME: &'static str = "RecordTypePicklistValue";
     const FIELDS: &'static [&'static str] = &["picklist", "values"];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_picklist = crate::struct_reader::Single::new("picklist");
-        let mut slot_values = crate::struct_reader::List::new();
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_picklist = None;
+        let mut slot_values = Default::default();
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("picklist") => slot_picklist.read(&mut map)?,
-                Key::Declared("values") => slot_values.read(&mut map)?,
+                Some(0) => read_single(&mut slot_picklist, "picklist", &mut map)?,
+                Some(1) => append(&mut slot_values, &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
         Ok(Self {
-            picklist: slot_picklist.or_default(),
-            values: slot_values.finish(),
+            picklist: slot_picklist.unwrap_or_default(),
+            values: slot_values,
         })
     }
 }

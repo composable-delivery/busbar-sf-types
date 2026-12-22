@@ -177,7 +177,7 @@ impl crate::descriptor::Described for DataMaskLocale {
 /// The Metadata API type `DataMaskPolicy`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-datamaskpolicy.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct DataMaskPolicy {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -191,6 +191,7 @@ pub struct DataMaskPolicy {
     #[serde(
         rename = "defaultRecordsPerObject",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub default_records_per_object: Option<i32>,
@@ -203,12 +204,14 @@ pub struct DataMaskPolicy {
     #[serde(
         rename = "isProtected",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_protected: Option<bool>,
     #[serde(
         rename = "isSnapshotCopy",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_snapshot_copy: Option<bool>,
@@ -220,7 +223,12 @@ pub struct DataMaskPolicy {
         skip_serializing_if = "Option::is_none"
     )]
     pub last_run_date: Option<crate::temporal_value::TemporalValue>,
-    #[serde(rename = "locale", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "locale",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub locale: Option<DataMaskLocale>,
     #[serde(
         rename = "policySnapshot",
@@ -233,12 +241,14 @@ pub struct DataMaskPolicy {
     #[serde(
         rename = "runFrequency",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub run_frequency: Option<DataMaskRunFrequency>,
     #[serde(
         rename = "runOnRefresh",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub run_on_refresh: Option<bool>,
@@ -248,97 +258,6 @@ pub struct DataMaskPolicy {
         skip_serializing_if = "Option::is_none"
     )]
     pub scheduled_start: Option<crate::temporal_value::TemporalValue>,
-}
-impl<'de> serde::Deserialize<'de> for DataMaskPolicy {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for DataMaskPolicy {
-    const NAME: &'static str = "DataMaskPolicy";
-    const FIELDS: &'static [&'static str] = &[
-        "fullName",
-        "activeRevision",
-        "defaultRecordsPerObject",
-        "description",
-        "isProtected",
-        "isSnapshotCopy",
-        "label",
-        "lastRunDate",
-        "locale",
-        "policySnapshot",
-        "policyType",
-        "runFrequency",
-        "runOnRefresh",
-        "scheduledStart",
-    ];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
-        let mut slot_active_revision = crate::struct_reader::Single::new("activeRevision");
-        let mut slot_default_records_per_object =
-            crate::struct_reader::Single::new("defaultRecordsPerObject");
-        let mut slot_description = crate::struct_reader::Single::new("description");
-        let mut slot_is_protected = crate::struct_reader::Single::new("isProtected");
-        let mut slot_is_snapshot_copy = crate::struct_reader::Single::new("isSnapshotCopy");
-        let mut slot_label = crate::struct_reader::Single::new("label");
-        let mut slot_last_run_date = crate::struct_reader::Single::new("lastRunDate");
-        let mut slot_locale = crate::struct_reader::Single::new("locale");
-        let mut slot_policy_snapshot = crate::struct_reader::Single::new("policySnapshot");
-        let mut slot_policy_type = crate::struct_reader::Single::new("policyType");
-        let mut slot_run_frequency = crate::struct_reader::Single::new("runFrequency");
-        let mut slot_run_on_refresh = crate::struct_reader::Single::new("runOnRefresh");
-        let mut slot_scheduled_start = crate::struct_reader::Single::new("scheduledStart");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
-                Key::Declared("activeRevision") => slot_active_revision.read(&mut map)?,
-                Key::Declared("defaultRecordsPerObject") => {
-                    slot_default_records_per_object
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("description") => slot_description.read(&mut map)?,
-                Key::Declared("isProtected") => {
-                    slot_is_protected.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("isSnapshotCopy") => {
-                    slot_is_snapshot_copy
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("label") => slot_label.read(&mut map)?,
-                Key::Declared("lastRunDate") => slot_last_run_date.read(&mut map)?,
-                Key::Declared("locale") => {
-                    slot_locale.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("policySnapshot") => slot_policy_snapshot.read(&mut map)?,
-                Key::Declared("policyType") => slot_policy_type.read(&mut map)?,
-                Key::Declared("runFrequency") => {
-                    slot_run_frequency.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("runOnRefresh") => {
-                    slot_run_on_refresh.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("scheduledStart") => slot_scheduled_start.read(&mut map)?,
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            full_name: slot_full_name.or_default(),
-            active_revision: slot_active_revision.or_default(),
-            default_records_per_object: slot_default_records_per_object.or_default(),
-            description: slot_description.or_default(),
-            is_protected: slot_is_protected.or_default(),
-            is_snapshot_copy: slot_is_snapshot_copy.or_default(),
-            label: slot_label.or_default(),
-            last_run_date: slot_last_run_date.or_default(),
-            locale: slot_locale.or_default(),
-            policy_snapshot: slot_policy_snapshot.or_default(),
-            policy_type: slot_policy_type.required(&map)?,
-            run_frequency: slot_run_frequency.or_default(),
-            run_on_refresh: slot_run_on_refresh.or_default(),
-            scheduled_start: slot_scheduled_start.or_default(),
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl DataMaskPolicy {

@@ -79,16 +79,16 @@ impl<'de> crate::struct_reader::FromMap<'de> for PublicGroups {
     const NAME: &'static str = "PublicGroups";
     const FIELDS: &'static [&'static str] = &["publicGroup"];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_public_group = crate::struct_reader::List::new();
+        use crate::struct_reader::{append, ignore, Keys};
+        let mut slot_public_group = Default::default();
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("publicGroup") => slot_public_group.read(&mut map)?,
+                Some(0) => append(&mut slot_public_group, &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
         Ok(Self {
-            public_group: slot_public_group.finish(),
+            public_group: slot_public_group,
         })
     }
 }
@@ -199,47 +199,52 @@ impl<'de> crate::struct_reader::FromMap<'de> for Queue {
         "queueSobject",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
-        let mut slot_description = crate::struct_reader::Single::new("description");
-        let mut slot_does_include_bosses = crate::struct_reader::Single::new("doesIncludeBosses");
-        let mut slot_does_send_email_to_members =
-            crate::struct_reader::Single::new("doesSendEmailToMembers");
-        let mut slot_email = crate::struct_reader::Single::new("email");
-        let mut slot_name = crate::struct_reader::Single::new("name");
-        let mut slot_queue_members = crate::struct_reader::Single::new("queueMembers");
-        let mut slot_queue_routing_config = crate::struct_reader::Single::new("queueRoutingConfig");
-        let mut slot_queue_sobject = crate::struct_reader::List::new();
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        let mut slot_full_name = None;
+        let mut slot_description = None;
+        let mut slot_does_include_bosses = None;
+        let mut slot_does_send_email_to_members = None;
+        let mut slot_email = None;
+        let mut slot_name = None;
+        let mut slot_queue_members = None;
+        let mut slot_queue_routing_config = None;
+        let mut slot_queue_sobject = Default::default();
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
-                Key::Declared("description") => slot_description.read(&mut map)?,
-                Key::Declared("doesIncludeBosses") => {
-                    slot_does_include_bosses
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("doesSendEmailToMembers") => {
-                    slot_does_send_email_to_members
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("email") => slot_email.read(&mut map)?,
-                Key::Declared("name") => slot_name.read(&mut map)?,
-                Key::Declared("queueMembers") => slot_queue_members.read(&mut map)?,
-                Key::Declared("queueRoutingConfig") => slot_queue_routing_config.read(&mut map)?,
-                Key::Declared("queueSobject") => slot_queue_sobject.read(&mut map)?,
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(2) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_does_include_bosses,
+                    "doesIncludeBosses",
+                    &mut map,
+                )?,
+                Some(3) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_does_send_email_to_members,
+                    "doesSendEmailToMembers",
+                    &mut map,
+                )?,
+                Some(4) => read_single(&mut slot_email, "email", &mut map)?,
+                Some(5) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(6) => read_single(&mut slot_queue_members, "queueMembers", &mut map)?,
+                Some(7) => read_single(
+                    &mut slot_queue_routing_config,
+                    "queueRoutingConfig",
+                    &mut map,
+                )?,
+                Some(8) => append(&mut slot_queue_sobject, &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
         Ok(Self {
-            full_name: slot_full_name.or_default(),
-            description: slot_description.or_default(),
-            does_include_bosses: slot_does_include_bosses.or_default(),
-            does_send_email_to_members: slot_does_send_email_to_members.or_default(),
-            email: slot_email.or_default(),
-            name: slot_name.or_default(),
-            queue_members: slot_queue_members.or_default(),
-            queue_routing_config: slot_queue_routing_config.or_default(),
-            queue_sobject: slot_queue_sobject.finish(),
+            full_name: slot_full_name.unwrap_or_default(),
+            description: slot_description.unwrap_or_default(),
+            does_include_bosses: slot_does_include_bosses.unwrap_or_default(),
+            does_send_email_to_members: slot_does_send_email_to_members.unwrap_or_default(),
+            email: slot_email.unwrap_or_default(),
+            name: slot_name.unwrap_or_default(),
+            queue_members: slot_queue_members.unwrap_or_default(),
+            queue_routing_config: slot_queue_routing_config.unwrap_or_default(),
+            queue_sobject: slot_queue_sobject,
         })
     }
 }
@@ -443,7 +448,7 @@ impl crate::component::MetadataType for Queue {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct QueueMembers {
     #[serde(
@@ -468,52 +473,6 @@ pub struct QueueMembers {
     pub roles: Option<Roles>,
     #[serde(rename = "users", default, skip_serializing_if = "Option::is_none")]
     pub users: Option<Users>,
-}
-impl<'de> serde::Deserialize<'de> for QueueMembers {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for QueueMembers {
-    const NAME: &'static str = "QueueMembers";
-    const FIELDS: &'static [&'static str] = &[
-        "publicGroups",
-        "roleAndSubordinates",
-        "roleAndSubordinatesInternal",
-        "roles",
-        "users",
-    ];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_public_groups = crate::struct_reader::Single::new("publicGroups");
-        let mut slot_role_and_subordinates =
-            crate::struct_reader::Single::new("roleAndSubordinates");
-        let mut slot_role_and_subordinates_internal =
-            crate::struct_reader::Single::new("roleAndSubordinatesInternal");
-        let mut slot_roles = crate::struct_reader::Single::new("roles");
-        let mut slot_users = crate::struct_reader::Single::new("users");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("publicGroups") => slot_public_groups.read(&mut map)?,
-                Key::Declared("roleAndSubordinates") => {
-                    slot_role_and_subordinates.read(&mut map)?
-                }
-                Key::Declared("roleAndSubordinatesInternal") => {
-                    slot_role_and_subordinates_internal.read(&mut map)?
-                }
-                Key::Declared("roles") => slot_roles.read(&mut map)?,
-                Key::Declared("users") => slot_users.read(&mut map)?,
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            public_groups: slot_public_groups.or_default(),
-            role_and_subordinates: slot_role_and_subordinates.or_default(),
-            role_and_subordinates_internal: slot_role_and_subordinates_internal.or_default(),
-            roles: slot_roles.or_default(),
-            users: slot_users.or_default(),
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl QueueMembers {
@@ -762,87 +721,99 @@ impl<'de> crate::struct_reader::FromMap<'de> for QueueRoutingConfig {
         "userOverflowAssignee",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
-        let mut slot_capacity_percentage = crate::struct_reader::Single::new("capacityPercentage");
-        let mut slot_capacity_type = crate::struct_reader::Single::new("capacityType");
-        let mut slot_capacity_weight = crate::struct_reader::Single::new("capacityWeight");
-        let mut slot_drop_additional_skills_timeout =
-            crate::struct_reader::Single::new("dropAdditionalSkillsTimeout");
-        let mut slot_is_attribute_based = crate::struct_reader::Single::new("isAttributeBased");
-        let mut slot_label = crate::struct_reader::Single::new("label");
-        let mut slot_paused_capacity_percentage =
-            crate::struct_reader::Single::new("pausedCapacityPercentage");
-        let mut slot_paused_capacity_weight =
-            crate::struct_reader::Single::new("pausedCapacityWeight");
-        let mut slot_push_timeout = crate::struct_reader::Single::new("pushTimeout");
-        let mut slot_queue_overflow_assignee =
-            crate::struct_reader::Single::new("queueOverflowAssignee");
-        let mut slot_routing_model = crate::struct_reader::Single::new("routingModel");
-        let mut slot_routing_priority = crate::struct_reader::Single::new("routingPriority");
-        let mut slot_skills = crate::struct_reader::List::new();
-        let mut slot_user_overflow_assignee =
-            crate::struct_reader::Single::new("userOverflowAssignee");
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, required, Keys};
+        let mut slot_full_name = None;
+        let mut slot_capacity_percentage = None;
+        let mut slot_capacity_type = None;
+        let mut slot_capacity_weight = None;
+        let mut slot_drop_additional_skills_timeout = None;
+        let mut slot_is_attribute_based = None;
+        let mut slot_label = None;
+        let mut slot_paused_capacity_percentage = None;
+        let mut slot_paused_capacity_weight = None;
+        let mut slot_push_timeout = None;
+        let mut slot_queue_overflow_assignee = None;
+        let mut slot_routing_model = None;
+        let mut slot_routing_priority = None;
+        let mut slot_skills = Default::default();
+        let mut slot_user_overflow_assignee = None;
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
-                Key::Declared("capacityPercentage") => {
-                    slot_capacity_percentage
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("capacityType") => {
-                    slot_capacity_type.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("capacityWeight") => {
-                    slot_capacity_weight
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("dropAdditionalSkillsTimeout") => slot_drop_additional_skills_timeout
-                    .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?,
-                Key::Declared("isAttributeBased") => {
-                    slot_is_attribute_based
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("label") => slot_label.read(&mut map)?,
-                Key::Declared("pausedCapacityPercentage") => {
-                    slot_paused_capacity_percentage
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("pausedCapacityWeight") => {
-                    slot_paused_capacity_weight
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("pushTimeout") => {
-                    slot_push_timeout.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("queueOverflowAssignee") => {
-                    slot_queue_overflow_assignee.read(&mut map)?
-                }
-                Key::Declared("routingModel") => slot_routing_model.read(&mut map)?,
-                Key::Declared("routingPriority") => slot_routing_priority.read(&mut map)?,
-                Key::Declared("skills") => slot_skills.read(&mut map)?,
-                Key::Declared("userOverflowAssignee") => {
-                    slot_user_overflow_assignee.read(&mut map)?
-                }
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_capacity_percentage,
+                    "capacityPercentage",
+                    &mut map,
+                )?,
+                Some(2) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_capacity_type,
+                    "capacityType",
+                    &mut map,
+                )?,
+                Some(3) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_capacity_weight,
+                    "capacityWeight",
+                    &mut map,
+                )?,
+                Some(4) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_drop_additional_skills_timeout,
+                    "dropAdditionalSkillsTimeout",
+                    &mut map,
+                )?,
+                Some(5) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_attribute_based,
+                    "isAttributeBased",
+                    &mut map,
+                )?,
+                Some(6) => read_single(&mut slot_label, "label", &mut map)?,
+                Some(7) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_paused_capacity_percentage,
+                    "pausedCapacityPercentage",
+                    &mut map,
+                )?,
+                Some(8) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_paused_capacity_weight,
+                    "pausedCapacityWeight",
+                    &mut map,
+                )?,
+                Some(9) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_push_timeout,
+                    "pushTimeout",
+                    &mut map,
+                )?,
+                Some(10) => read_single(
+                    &mut slot_queue_overflow_assignee,
+                    "queueOverflowAssignee",
+                    &mut map,
+                )?,
+                Some(11) => read_single(&mut slot_routing_model, "routingModel", &mut map)?,
+                Some(12) => read_single(&mut slot_routing_priority, "routingPriority", &mut map)?,
+                Some(13) => append(&mut slot_skills, &mut map)?,
+                Some(14) => read_single(
+                    &mut slot_user_overflow_assignee,
+                    "userOverflowAssignee",
+                    &mut map,
+                )?,
                 _ => ignore(&mut map)?,
             }
         }
+        let slot_routing_model = required(slot_routing_model, "routingModel", &map)?;
         Ok(Self {
-            full_name: slot_full_name.or_default(),
-            capacity_percentage: slot_capacity_percentage.or_default(),
-            capacity_type: slot_capacity_type.or_default(),
-            capacity_weight: slot_capacity_weight.or_default(),
-            drop_additional_skills_timeout: slot_drop_additional_skills_timeout.or_default(),
-            is_attribute_based: slot_is_attribute_based.or_default(),
-            label: slot_label.or_default(),
-            paused_capacity_percentage: slot_paused_capacity_percentage.or_default(),
-            paused_capacity_weight: slot_paused_capacity_weight.or_default(),
-            push_timeout: slot_push_timeout.or_default(),
-            queue_overflow_assignee: slot_queue_overflow_assignee.or_default(),
-            routing_model: slot_routing_model.required(&map)?,
-            routing_priority: slot_routing_priority.or_default(),
-            skills: slot_skills.finish(),
-            user_overflow_assignee: slot_user_overflow_assignee.or_default(),
+            full_name: slot_full_name.unwrap_or_default(),
+            capacity_percentage: slot_capacity_percentage.unwrap_or_default(),
+            capacity_type: slot_capacity_type.unwrap_or_default(),
+            capacity_weight: slot_capacity_weight.unwrap_or_default(),
+            drop_additional_skills_timeout: slot_drop_additional_skills_timeout.unwrap_or_default(),
+            is_attribute_based: slot_is_attribute_based.unwrap_or_default(),
+            label: slot_label.unwrap_or_default(),
+            paused_capacity_percentage: slot_paused_capacity_percentage.unwrap_or_default(),
+            paused_capacity_weight: slot_paused_capacity_weight.unwrap_or_default(),
+            push_timeout: slot_push_timeout.unwrap_or_default(),
+            queue_overflow_assignee: slot_queue_overflow_assignee.unwrap_or_default(),
+            routing_model: slot_routing_model,
+            routing_priority: slot_routing_priority.unwrap_or_default(),
+            skills: slot_skills,
+            user_overflow_assignee: slot_user_overflow_assignee.unwrap_or_default(),
         })
     }
 }
@@ -1164,33 +1135,11 @@ impl crate::component::MetadataType for QueueRoutingConfig {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct QueueRoutingConfigSkill {
     #[serde(rename = "skill", default, skip_serializing_if = "Option::is_none")]
     pub skill: Option<String>,
-}
-impl<'de> serde::Deserialize<'de> for QueueRoutingConfigSkill {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for QueueRoutingConfigSkill {
-    const NAME: &'static str = "QueueRoutingConfigSkill";
-    const FIELDS: &'static [&'static str] = &["skill"];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_skill = crate::struct_reader::Single::new("skill");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("skill") => slot_skill.read(&mut map)?,
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            skill: slot_skill.or_default(),
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl QueueRoutingConfigSkill {
@@ -1232,33 +1181,11 @@ impl crate::descriptor::Described for QueueRoutingConfigSkill {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &QUEUE_ROUTING_CONFIG_SKILL_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct QueueSobject {
     #[serde(rename = "sobjectType", default)]
     pub sobject_type: String,
-}
-impl<'de> serde::Deserialize<'de> for QueueSobject {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for QueueSobject {
-    const NAME: &'static str = "QueueSobject";
-    const FIELDS: &'static [&'static str] = &["sobjectType"];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_sobject_type = crate::struct_reader::Single::new("sobjectType");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("sobjectType") => slot_sobject_type.read(&mut map)?,
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            sobject_type: slot_sobject_type.or_default(),
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl QueueSobject {
@@ -1316,16 +1243,16 @@ impl<'de> crate::struct_reader::FromMap<'de> for RoleAndSubordinates {
     const NAME: &'static str = "RoleAndSubordinates";
     const FIELDS: &'static [&'static str] = &["roleAndSubordinate"];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_role_and_subordinate = crate::struct_reader::List::new();
+        use crate::struct_reader::{append, ignore, Keys};
+        let mut slot_role_and_subordinate = Default::default();
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("roleAndSubordinate") => slot_role_and_subordinate.read(&mut map)?,
+                Some(0) => append(&mut slot_role_and_subordinate, &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
         Ok(Self {
-            role_and_subordinate: slot_role_and_subordinate.finish(),
+            role_and_subordinate: slot_role_and_subordinate,
         })
     }
 }
@@ -1388,18 +1315,16 @@ impl<'de> crate::struct_reader::FromMap<'de> for RoleAndSubordinatesInternal {
     const NAME: &'static str = "RoleAndSubordinatesInternal";
     const FIELDS: &'static [&'static str] = &["roleAndSubordinateInternal"];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_role_and_subordinate_internal = crate::struct_reader::List::new();
+        use crate::struct_reader::{append, ignore, Keys};
+        let mut slot_role_and_subordinate_internal = Default::default();
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("roleAndSubordinateInternal") => {
-                    slot_role_and_subordinate_internal.read(&mut map)?
-                }
+                Some(0) => append(&mut slot_role_and_subordinate_internal, &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
         Ok(Self {
-            role_and_subordinate_internal: slot_role_and_subordinate_internal.finish(),
+            role_and_subordinate_internal: slot_role_and_subordinate_internal,
         })
     }
 }
@@ -1462,17 +1387,15 @@ impl<'de> crate::struct_reader::FromMap<'de> for Roles {
     const NAME: &'static str = "Roles";
     const FIELDS: &'static [&'static str] = &["role"];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_role = crate::struct_reader::List::new();
+        use crate::struct_reader::{append, ignore, Keys};
+        let mut slot_role = Default::default();
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("role") => slot_role.read(&mut map)?,
+                Some(0) => append(&mut slot_role, &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
-        Ok(Self {
-            role: slot_role.finish(),
-        })
+        Ok(Self { role: slot_role })
     }
 }
 #[cfg(feature = "builders")]
@@ -1594,17 +1517,15 @@ impl<'de> crate::struct_reader::FromMap<'de> for Users {
     const NAME: &'static str = "Users";
     const FIELDS: &'static [&'static str] = &["user"];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_user = crate::struct_reader::List::new();
+        use crate::struct_reader::{append, ignore, Keys};
+        let mut slot_user = Default::default();
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("user") => slot_user.read(&mut map)?,
+                Some(0) => append(&mut slot_user, &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
-        Ok(Self {
-            user: slot_user.finish(),
-        })
+        Ok(Self { user: slot_user })
     }
 }
 #[cfg(feature = "builders")]

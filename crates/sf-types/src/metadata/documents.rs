@@ -3,18 +3,24 @@
 /// The Metadata API type `ContentAsset`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-contentasset.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ContentAsset {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
     #[serde(rename = "content", default, skip_serializing_if = "Option::is_none")]
     pub content: Option<String>,
-    #[serde(rename = "format", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "format",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub format: Option<ContentAssetFormat>,
     #[serde(
         rename = "isVisibleByExternalUsers",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_visible_by_external_users: Option<bool>,
@@ -36,68 +42,6 @@ pub struct ContentAsset {
     pub relationships: Option<ContentAssetRelationships>,
     #[serde(rename = "versions", default)]
     pub versions: ContentAssetVersions,
-}
-impl<'de> serde::Deserialize<'de> for ContentAsset {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for ContentAsset {
-    const NAME: &'static str = "ContentAsset";
-    const FIELDS: &'static [&'static str] = &[
-        "fullName",
-        "content",
-        "format",
-        "isVisibleByExternalUsers",
-        "language",
-        "masterLabel",
-        "originNetwork",
-        "relationships",
-        "versions",
-    ];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
-        let mut slot_content = crate::struct_reader::Single::new("content");
-        let mut slot_format = crate::struct_reader::Single::new("format");
-        let mut slot_is_visible_by_external_users =
-            crate::struct_reader::Single::new("isVisibleByExternalUsers");
-        let mut slot_language = crate::struct_reader::Single::new("language");
-        let mut slot_master_label = crate::struct_reader::Single::new("masterLabel");
-        let mut slot_origin_network = crate::struct_reader::Single::new("originNetwork");
-        let mut slot_relationships = crate::struct_reader::Single::new("relationships");
-        let mut slot_versions = crate::struct_reader::Single::new("versions");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
-                Key::Declared("content") => slot_content.read(&mut map)?,
-                Key::Declared("format") => {
-                    slot_format.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("isVisibleByExternalUsers") => {
-                    slot_is_visible_by_external_users
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("language") => slot_language.read(&mut map)?,
-                Key::Declared("masterLabel") => slot_master_label.read(&mut map)?,
-                Key::Declared("originNetwork") => slot_origin_network.read(&mut map)?,
-                Key::Declared("relationships") => slot_relationships.read(&mut map)?,
-                Key::Declared("versions") => slot_versions.read(&mut map)?,
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            full_name: slot_full_name.or_default(),
-            content: slot_content.or_default(),
-            format: slot_format.or_default(),
-            is_visible_by_external_users: slot_is_visible_by_external_users.or_default(),
-            language: slot_language.or_default(),
-            master_label: slot_master_label.or_default(),
-            origin_network: slot_origin_network.or_default(),
-            relationships: slot_relationships.or_default(),
-            versions: slot_versions.or_default(),
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl ContentAsset {
@@ -430,7 +374,7 @@ pub(crate) static CONTENT_ASSET_FORMAT_DESCRIPTOR: crate::descriptor::TypeDescri
 impl crate::descriptor::Described for ContentAssetFormat {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &CONTENT_ASSET_FORMAT_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ContentAssetLink {
     #[serde(rename = "access")]
@@ -438,43 +382,12 @@ pub struct ContentAssetLink {
     #[serde(
         rename = "isManagingWorkspace",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_managing_workspace: Option<bool>,
     #[serde(rename = "name", default, skip_serializing_if = "Option::is_none")]
     pub name: Option<String>,
-}
-impl<'de> serde::Deserialize<'de> for ContentAssetLink {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for ContentAssetLink {
-    const NAME: &'static str = "ContentAssetLink";
-    const FIELDS: &'static [&'static str] = &["access", "isManagingWorkspace", "name"];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_access = crate::struct_reader::Single::new("access");
-        let mut slot_is_managing_workspace =
-            crate::struct_reader::Single::new("isManagingWorkspace");
-        let mut slot_name = crate::struct_reader::Single::new("name");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("access") => slot_access.read(&mut map)?,
-                Key::Declared("isManagingWorkspace") => {
-                    slot_is_managing_workspace
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("name") => slot_name.read(&mut map)?,
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            access: slot_access.required(&map)?,
-            is_managing_workspace: slot_is_managing_workspace.or_default(),
-            name: slot_name.or_default(),
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl ContentAssetLink {
@@ -590,28 +503,28 @@ impl<'de> crate::struct_reader::FromMap<'de> for ContentAssetRelationships {
         "workspace",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_email_template = crate::struct_reader::List::new();
-        let mut slot_insights_application = crate::struct_reader::List::new();
-        let mut slot_network = crate::struct_reader::List::new();
-        let mut slot_organization = crate::struct_reader::Single::new("organization");
-        let mut slot_workspace = crate::struct_reader::List::new();
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_email_template = Default::default();
+        let mut slot_insights_application = Default::default();
+        let mut slot_network = Default::default();
+        let mut slot_organization = None;
+        let mut slot_workspace = Default::default();
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("emailTemplate") => slot_email_template.read(&mut map)?,
-                Key::Declared("insightsApplication") => slot_insights_application.read(&mut map)?,
-                Key::Declared("network") => slot_network.read(&mut map)?,
-                Key::Declared("organization") => slot_organization.read(&mut map)?,
-                Key::Declared("workspace") => slot_workspace.read(&mut map)?,
+                Some(0) => append(&mut slot_email_template, &mut map)?,
+                Some(1) => append(&mut slot_insights_application, &mut map)?,
+                Some(2) => append(&mut slot_network, &mut map)?,
+                Some(3) => read_single(&mut slot_organization, "organization", &mut map)?,
+                Some(4) => append(&mut slot_workspace, &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
         Ok(Self {
-            email_template: slot_email_template.finish(),
-            insights_application: slot_insights_application.finish(),
-            network: slot_network.finish(),
-            organization: slot_organization.or_default(),
-            workspace: slot_workspace.finish(),
+            email_template: slot_email_template,
+            insights_application: slot_insights_application,
+            network: slot_network,
+            organization: slot_organization.unwrap_or_default(),
+            workspace: slot_workspace,
         })
     }
 }
@@ -733,7 +646,7 @@ impl crate::descriptor::Described for ContentAssetRelationships {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &CONTENT_ASSET_RELATIONSHIPS_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ContentAssetVersion {
     #[serde(rename = "number", default)]
@@ -742,34 +655,6 @@ pub struct ContentAssetVersion {
     pub path_on_client: String,
     #[serde(rename = "zipEntry", default, skip_serializing_if = "Option::is_none")]
     pub zip_entry: Option<String>,
-}
-impl<'de> serde::Deserialize<'de> for ContentAssetVersion {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for ContentAssetVersion {
-    const NAME: &'static str = "ContentAssetVersion";
-    const FIELDS: &'static [&'static str] = &["number", "pathOnClient", "zipEntry"];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_number = crate::struct_reader::Single::new("number");
-        let mut slot_path_on_client = crate::struct_reader::Single::new("pathOnClient");
-        let mut slot_zip_entry = crate::struct_reader::Single::new("zipEntry");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("number") => slot_number.read(&mut map)?,
-                Key::Declared("pathOnClient") => slot_path_on_client.read(&mut map)?,
-                Key::Declared("zipEntry") => slot_zip_entry.read(&mut map)?,
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            number: slot_number.or_default(),
-            path_on_client: slot_path_on_client.or_default(),
-            zip_entry: slot_zip_entry.or_default(),
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl ContentAssetVersion {
@@ -868,16 +753,16 @@ impl<'de> crate::struct_reader::FromMap<'de> for ContentAssetVersions {
     const NAME: &'static str = "ContentAssetVersions";
     const FIELDS: &'static [&'static str] = &["version"];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_version = crate::struct_reader::List::new();
+        use crate::struct_reader::{append, ignore, Keys};
+        let mut slot_version = Default::default();
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("version") => slot_version.read(&mut map)?,
+                Some(0) => append(&mut slot_version, &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
         Ok(Self {
-            version: slot_version.finish(),
+            version: slot_version,
         })
     }
 }
@@ -952,25 +837,25 @@ impl<'de> crate::struct_reader::FromMap<'de> for ContentTypeBundle {
     const FIELDS: &'static [&'static str] =
         &["fullName", "description", "masterLabel", "resources"];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
-        let mut slot_description = crate::struct_reader::Single::new("description");
-        let mut slot_master_label = crate::struct_reader::Single::new("masterLabel");
-        let mut slot_resources = crate::struct_reader::List::new();
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_full_name = None;
+        let mut slot_description = None;
+        let mut slot_master_label = None;
+        let mut slot_resources = Default::default();
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
-                Key::Declared("description") => slot_description.read(&mut map)?,
-                Key::Declared("masterLabel") => slot_master_label.read(&mut map)?,
-                Key::Declared("resources") => slot_resources.read(&mut map)?,
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(2) => read_single(&mut slot_master_label, "masterLabel", &mut map)?,
+                Some(3) => append(&mut slot_resources, &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
         Ok(Self {
-            full_name: slot_full_name.or_default(),
-            description: slot_description.or_default(),
-            master_label: slot_master_label.or_default(),
-            resources: slot_resources.finish(),
+            full_name: slot_full_name.unwrap_or_default(),
+            description: slot_description.unwrap_or_default(),
+            master_label: slot_master_label.unwrap_or_default(),
+            resources: slot_resources,
         })
     }
 }
@@ -1084,7 +969,7 @@ impl crate::component::MetadataType for ContentTypeBundle {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ContentTypeBundleResource {
     #[serde(rename = "fileName", default)]
@@ -1095,37 +980,6 @@ pub struct ContentTypeBundleResource {
     pub file_type: String,
     #[serde(rename = "source", default)]
     pub source: String,
-}
-impl<'de> serde::Deserialize<'de> for ContentTypeBundleResource {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for ContentTypeBundleResource {
-    const NAME: &'static str = "ContentTypeBundleResource";
-    const FIELDS: &'static [&'static str] = &["fileName", "filePath", "fileType", "source"];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_file_name = crate::struct_reader::Single::new("fileName");
-        let mut slot_file_path = crate::struct_reader::Single::new("filePath");
-        let mut slot_file_type = crate::struct_reader::Single::new("fileType");
-        let mut slot_source = crate::struct_reader::Single::new("source");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("fileName") => slot_file_name.read(&mut map)?,
-                Key::Declared("filePath") => slot_file_path.read(&mut map)?,
-                Key::Declared("fileType") => slot_file_type.read(&mut map)?,
-                Key::Declared("source") => slot_source.read(&mut map)?,
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            file_name: slot_file_name.or_default(),
-            file_path: slot_file_path.or_default(),
-            file_type: slot_file_type.or_default(),
-            source: slot_source.or_default(),
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl ContentTypeBundleResource {
@@ -1235,7 +1089,7 @@ impl crate::descriptor::Described for ContentTypeBundleResource {
 /// The Metadata API type `ContentWorkspace`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-contentworkspace.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ContentWorkspace {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -1248,34 +1102,6 @@ pub struct ContentWorkspace {
     pub description: Option<String>,
     #[serde(rename = "name", default)]
     pub name: String,
-}
-impl<'de> serde::Deserialize<'de> for ContentWorkspace {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for ContentWorkspace {
-    const NAME: &'static str = "ContentWorkspace";
-    const FIELDS: &'static [&'static str] = &["fullName", "description", "name"];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
-        let mut slot_description = crate::struct_reader::Single::new("description");
-        let mut slot_name = crate::struct_reader::Single::new("name");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
-                Key::Declared("description") => slot_description.read(&mut map)?,
-                Key::Declared("name") => slot_name.read(&mut map)?,
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            full_name: slot_full_name.or_default(),
-            description: slot_description.or_default(),
-            name: slot_name.or_default(),
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl ContentWorkspace {
@@ -1369,7 +1195,7 @@ impl crate::component::MetadataType for ContentWorkspace {
 /// The Metadata API type `ContentWorkspacePermission`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-contentworkspacepermission.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ContentWorkspacePermission {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -1377,42 +1203,49 @@ pub struct ContentWorkspacePermission {
     #[serde(
         rename = "addComment",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub add_comment: Option<bool>,
     #[serde(
         rename = "addContent",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub add_content: Option<bool>,
     #[serde(
         rename = "addContentOBO",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub add_content_obo: Option<bool>,
     #[serde(
         rename = "archiveContent",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub archive_content: Option<bool>,
     #[serde(
         rename = "chatterSharing",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub chatter_sharing: Option<bool>,
     #[serde(
         rename = "deleteContent",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub delete_content: Option<bool>,
     #[serde(
         rename = "deliverContent",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub deliver_content: Option<bool>,
@@ -1425,162 +1258,52 @@ pub struct ContentWorkspacePermission {
     #[serde(
         rename = "featureContent",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub feature_content: Option<bool>,
     #[serde(
         rename = "manageWorkspace",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub manage_workspace: Option<bool>,
     #[serde(
         rename = "modifyComments",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub modify_comments: Option<bool>,
     #[serde(
         rename = "organizeFileAndFolder",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub organize_file_and_folder: Option<bool>,
     #[serde(
         rename = "tagContent",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub tag_content: Option<bool>,
-    #[serde(rename = "type", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "type",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub r#type: Option<WsPermType>,
     #[serde(
         rename = "viewComments",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub view_comments: Option<bool>,
-}
-impl<'de> serde::Deserialize<'de> for ContentWorkspacePermission {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for ContentWorkspacePermission {
-    const NAME: &'static str = "ContentWorkspacePermission";
-    const FIELDS: &'static [&'static str] = &[
-        "fullName",
-        "addComment",
-        "addContent",
-        "addContentOBO",
-        "archiveContent",
-        "chatterSharing",
-        "deleteContent",
-        "deliverContent",
-        "description",
-        "featureContent",
-        "manageWorkspace",
-        "modifyComments",
-        "organizeFileAndFolder",
-        "tagContent",
-        "type",
-        "viewComments",
-    ];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
-        let mut slot_add_comment = crate::struct_reader::Single::new("addComment");
-        let mut slot_add_content = crate::struct_reader::Single::new("addContent");
-        let mut slot_add_content_obo = crate::struct_reader::Single::new("addContentOBO");
-        let mut slot_archive_content = crate::struct_reader::Single::new("archiveContent");
-        let mut slot_chatter_sharing = crate::struct_reader::Single::new("chatterSharing");
-        let mut slot_delete_content = crate::struct_reader::Single::new("deleteContent");
-        let mut slot_deliver_content = crate::struct_reader::Single::new("deliverContent");
-        let mut slot_description = crate::struct_reader::Single::new("description");
-        let mut slot_feature_content = crate::struct_reader::Single::new("featureContent");
-        let mut slot_manage_workspace = crate::struct_reader::Single::new("manageWorkspace");
-        let mut slot_modify_comments = crate::struct_reader::Single::new("modifyComments");
-        let mut slot_organize_file_and_folder =
-            crate::struct_reader::Single::new("organizeFileAndFolder");
-        let mut slot_tag_content = crate::struct_reader::Single::new("tagContent");
-        let mut slot_type = crate::struct_reader::Single::new("type");
-        let mut slot_view_comments = crate::struct_reader::Single::new("viewComments");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
-                Key::Declared("addComment") => {
-                    slot_add_comment.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("addContent") => {
-                    slot_add_content.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("addContentOBO") => {
-                    slot_add_content_obo
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("archiveContent") => {
-                    slot_archive_content
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("chatterSharing") => {
-                    slot_chatter_sharing
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("deleteContent") => {
-                    slot_delete_content.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("deliverContent") => {
-                    slot_deliver_content
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("description") => slot_description.read(&mut map)?,
-                Key::Declared("featureContent") => {
-                    slot_feature_content
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("manageWorkspace") => {
-                    slot_manage_workspace
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("modifyComments") => {
-                    slot_modify_comments
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("organizeFileAndFolder") => {
-                    slot_organize_file_and_folder
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("tagContent") => {
-                    slot_tag_content.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("type") => {
-                    slot_type.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("viewComments") => {
-                    slot_view_comments.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            full_name: slot_full_name.or_default(),
-            add_comment: slot_add_comment.or_default(),
-            add_content: slot_add_content.or_default(),
-            add_content_obo: slot_add_content_obo.or_default(),
-            archive_content: slot_archive_content.or_default(),
-            chatter_sharing: slot_chatter_sharing.or_default(),
-            delete_content: slot_delete_content.or_default(),
-            deliver_content: slot_deliver_content.or_default(),
-            description: slot_description.or_default(),
-            feature_content: slot_feature_content.or_default(),
-            manage_workspace: slot_manage_workspace.or_default(),
-            modify_comments: slot_modify_comments.or_default(),
-            organize_file_and_folder: slot_organize_file_and_folder.or_default(),
-            tag_content: slot_tag_content.or_default(),
-            r#type: slot_type.or_default(),
-            view_comments: slot_view_comments.or_default(),
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl ContentWorkspacePermission {
@@ -1929,37 +1652,36 @@ impl<'de> crate::struct_reader::FromMap<'de> for DocProcDefinition {
         "type",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
-        let mut slot_description = crate::struct_reader::Single::new("description");
-        let mut slot_doc_proc_definition_ver = crate::struct_reader::List::new();
-        let mut slot_label = crate::struct_reader::Single::new("label");
-        let mut slot_last_used_version_number =
-            crate::struct_reader::Single::new("lastUsedVersionNumber");
-        let mut slot_type = crate::struct_reader::Single::new("type");
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, required, Keys};
+        let mut slot_full_name = None;
+        let mut slot_description = None;
+        let mut slot_doc_proc_definition_ver = Default::default();
+        let mut slot_label = None;
+        let mut slot_last_used_version_number = None;
+        let mut slot_type = None;
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
-                Key::Declared("description") => slot_description.read(&mut map)?,
-                Key::Declared("docProcDefinitionVer") => {
-                    slot_doc_proc_definition_ver.read(&mut map)?
-                }
-                Key::Declared("label") => slot_label.read(&mut map)?,
-                Key::Declared("lastUsedVersionNumber") => {
-                    slot_last_used_version_number
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("type") => slot_type.read(&mut map)?,
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(2) => append(&mut slot_doc_proc_definition_ver, &mut map)?,
+                Some(3) => read_single(&mut slot_label, "label", &mut map)?,
+                Some(4) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_last_used_version_number,
+                    "lastUsedVersionNumber",
+                    &mut map,
+                )?,
+                Some(5) => read_single(&mut slot_type, "type", &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
+        let slot_type = required(slot_type, "type", &map)?;
         Ok(Self {
-            full_name: slot_full_name.or_default(),
-            description: slot_description.or_default(),
-            doc_proc_definition_ver: slot_doc_proc_definition_ver.finish(),
-            label: slot_label.or_default(),
-            last_used_version_number: slot_last_used_version_number.or_default(),
-            r#type: slot_type.required(&map)?,
+            full_name: slot_full_name.unwrap_or_default(),
+            description: slot_description.unwrap_or_default(),
+            doc_proc_definition_ver: slot_doc_proc_definition_ver,
+            label: slot_label.unwrap_or_default(),
+            last_used_version_number: slot_last_used_version_number.unwrap_or_default(),
+            r#type: slot_type,
         })
     }
 }
@@ -2169,7 +1891,7 @@ impl crate::descriptor::Described for DocProcDefinitionType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &DOC_PROC_DEFINITION_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct DocProcDefinitionVer {
     #[serde(
@@ -2196,53 +1918,6 @@ pub struct DocProcDefinitionVer {
     pub status: DocProcDefinitionVerStatus,
     #[serde(rename = "versionNumber", default)]
     pub version_number: i32,
-}
-impl<'de> serde::Deserialize<'de> for DocProcDefinitionVer {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for DocProcDefinitionVer {
-    const NAME: &'static str = "DocProcDefinitionVer";
-    const FIELDS: &'static [&'static str] = &[
-        "externalServiceRegistration",
-        "metadata",
-        "mlModelName",
-        "schemaDefinition",
-        "status",
-        "versionNumber",
-    ];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_external_service_registration =
-            crate::struct_reader::Single::new("externalServiceRegistration");
-        let mut slot_metadata = crate::struct_reader::Single::new("metadata");
-        let mut slot_ml_model_name = crate::struct_reader::Single::new("mlModelName");
-        let mut slot_schema_definition = crate::struct_reader::Single::new("schemaDefinition");
-        let mut slot_status = crate::struct_reader::Single::new("status");
-        let mut slot_version_number = crate::struct_reader::Single::new("versionNumber");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("externalServiceRegistration") => {
-                    slot_external_service_registration.read(&mut map)?
-                }
-                Key::Declared("metadata") => slot_metadata.read(&mut map)?,
-                Key::Declared("mlModelName") => slot_ml_model_name.read(&mut map)?,
-                Key::Declared("schemaDefinition") => slot_schema_definition.read(&mut map)?,
-                Key::Declared("status") => slot_status.read(&mut map)?,
-                Key::Declared("versionNumber") => slot_version_number.read(&mut map)?,
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            external_service_registration: slot_external_service_registration.or_default(),
-            metadata: slot_metadata.or_default(),
-            ml_model_name: slot_ml_model_name.or_default(),
-            schema_definition: slot_schema_definition.or_default(),
-            status: slot_status.required(&map)?,
-            version_number: slot_version_number.or_default(),
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl DocProcDefinitionVer {
@@ -2450,7 +2125,7 @@ impl crate::descriptor::Described for DocProcDefinitionVerStatus {
 /// The Metadata API type `Document`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-document.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct Document {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -2471,54 +2146,6 @@ pub struct Document {
     pub name: Option<String>,
     #[serde(rename = "public", default)]
     pub public: bool,
-}
-impl<'de> serde::Deserialize<'de> for Document {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for Document {
-    const NAME: &'static str = "Document";
-    const FIELDS: &'static [&'static str] = &[
-        "fullName",
-        "content",
-        "description",
-        "internalUseOnly",
-        "keywords",
-        "name",
-        "public",
-    ];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
-        let mut slot_content = crate::struct_reader::Single::new("content");
-        let mut slot_description = crate::struct_reader::Single::new("description");
-        let mut slot_internal_use_only = crate::struct_reader::Single::new("internalUseOnly");
-        let mut slot_keywords = crate::struct_reader::Single::new("keywords");
-        let mut slot_name = crate::struct_reader::Single::new("name");
-        let mut slot_public = crate::struct_reader::Single::new("public");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
-                Key::Declared("content") => slot_content.read(&mut map)?,
-                Key::Declared("description") => slot_description.read(&mut map)?,
-                Key::Declared("internalUseOnly") => slot_internal_use_only.read(&mut map)?,
-                Key::Declared("keywords") => slot_keywords.read(&mut map)?,
-                Key::Declared("name") => slot_name.read(&mut map)?,
-                Key::Declared("public") => slot_public.read(&mut map)?,
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            full_name: slot_full_name.or_default(),
-            content: slot_content.or_default(),
-            description: slot_description.or_default(),
-            internal_use_only: slot_internal_use_only.or_default(),
-            keywords: slot_keywords.or_default(),
-            name: slot_name.or_default(),
-            public: slot_public.or_default(),
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl Document {
@@ -2718,36 +2345,39 @@ impl<'de> crate::struct_reader::FromMap<'de> for DocumentFolder {
         "sharedTo",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
-        let mut slot_access_type = crate::struct_reader::Single::new("accessType");
-        let mut slot_folder_shares = crate::struct_reader::List::new();
-        let mut slot_name = crate::struct_reader::Single::new("name");
-        let mut slot_public_folder_access = crate::struct_reader::Single::new("publicFolderAccess");
-        let mut slot_shared_to = crate::struct_reader::Single::new("sharedTo");
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        let mut slot_full_name = None;
+        let mut slot_access_type = None;
+        let mut slot_folder_shares = Default::default();
+        let mut slot_name = None;
+        let mut slot_public_folder_access = None;
+        let mut slot_shared_to = None;
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
-                Key::Declared("accessType") => {
-                    slot_access_type.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("folderShares") => slot_folder_shares.read(&mut map)?,
-                Key::Declared("name") => slot_name.read(&mut map)?,
-                Key::Declared("publicFolderAccess") => {
-                    slot_public_folder_access
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("sharedTo") => slot_shared_to.read(&mut map)?,
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_access_type,
+                    "accessType",
+                    &mut map,
+                )?,
+                Some(2) => append(&mut slot_folder_shares, &mut map)?,
+                Some(3) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(4) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_public_folder_access,
+                    "publicFolderAccess",
+                    &mut map,
+                )?,
+                Some(5) => read_single(&mut slot_shared_to, "sharedTo", &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
         Ok(Self {
-            full_name: slot_full_name.or_default(),
-            access_type: slot_access_type.or_default(),
-            folder_shares: slot_folder_shares.finish(),
-            name: slot_name.or_default(),
-            public_folder_access: slot_public_folder_access.or_default(),
-            shared_to: slot_shared_to.or_default(),
+            full_name: slot_full_name.unwrap_or_default(),
+            access_type: slot_access_type.unwrap_or_default(),
+            folder_shares: slot_folder_shares,
+            name: slot_name.unwrap_or_default(),
+            public_folder_access: slot_public_folder_access.unwrap_or_default(),
+            shared_to: slot_shared_to.unwrap_or_default(),
         })
     }
 }

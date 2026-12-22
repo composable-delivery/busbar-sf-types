@@ -40,30 +40,32 @@ impl<'de> crate::struct_reader::FromMap<'de> for CustomFeedFilter {
         "label",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
-        let mut slot_criteria = crate::struct_reader::List::new();
-        let mut slot_description = crate::struct_reader::Single::new("description");
-        let mut slot_is_protected = crate::struct_reader::Single::new("isProtected");
-        let mut slot_label = crate::struct_reader::Single::new("label");
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        let mut slot_full_name = None;
+        let mut slot_criteria = Default::default();
+        let mut slot_description = None;
+        let mut slot_is_protected = None;
+        let mut slot_label = None;
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
-                Key::Declared("criteria") => slot_criteria.read(&mut map)?,
-                Key::Declared("description") => slot_description.read(&mut map)?,
-                Key::Declared("isProtected") => {
-                    slot_is_protected.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("label") => slot_label.read(&mut map)?,
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => append(&mut slot_criteria, &mut map)?,
+                Some(2) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(3) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_protected,
+                    "isProtected",
+                    &mut map,
+                )?,
+                Some(4) => read_single(&mut slot_label, "label", &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
         Ok(Self {
-            full_name: slot_full_name.or_default(),
-            criteria: slot_criteria.finish(),
-            description: slot_description.or_default(),
-            is_protected: slot_is_protected.or_default(),
-            label: slot_label.or_default(),
+            full_name: slot_full_name.unwrap_or_default(),
+            criteria: slot_criteria,
+            description: slot_description.unwrap_or_default(),
+            is_protected: slot_is_protected.unwrap_or_default(),
+            label: slot_label.unwrap_or_default(),
         })
     }
 }
@@ -195,7 +197,7 @@ impl crate::component::MetadataType for CustomFeedFilter {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct FeedFilterCriterion {
     #[serde(rename = "feedItemType")]
@@ -203,6 +205,7 @@ pub struct FeedFilterCriterion {
     #[serde(
         rename = "feedItemVisibility",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub feed_item_visibility: Option<FeedItemVisibility>,
@@ -212,39 +215,6 @@ pub struct FeedFilterCriterion {
         skip_serializing_if = "Option::is_none"
     )]
     pub related_s_object_type: Option<String>,
-}
-impl<'de> serde::Deserialize<'de> for FeedFilterCriterion {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for FeedFilterCriterion {
-    const NAME: &'static str = "FeedFilterCriterion";
-    const FIELDS: &'static [&'static str] =
-        &["feedItemType", "feedItemVisibility", "relatedSObjectType"];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_feed_item_type = crate::struct_reader::Single::new("feedItemType");
-        let mut slot_feed_item_visibility = crate::struct_reader::Single::new("feedItemVisibility");
-        let mut slot_related_s_object_type =
-            crate::struct_reader::Single::new("relatedSObjectType");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("feedItemType") => slot_feed_item_type.read(&mut map)?,
-                Key::Declared("feedItemVisibility") => {
-                    slot_feed_item_visibility
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("relatedSObjectType") => slot_related_s_object_type.read(&mut map)?,
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            feed_item_type: slot_feed_item_type.required(&map)?,
-            feed_item_visibility: slot_feed_item_visibility.or_default(),
-            related_s_object_type: slot_related_s_object_type.or_default(),
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl FeedFilterCriterion {
@@ -420,30 +390,32 @@ impl<'de> crate::struct_reader::FromMap<'de> for PostTemplate {
     const FIELDS: &'static [&'static str] =
         &["fullName", "default", "description", "fields", "label"];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
-        let mut slot_default = crate::struct_reader::Single::new("default");
-        let mut slot_description = crate::struct_reader::Single::new("description");
-        let mut slot_fields = crate::struct_reader::List::new();
-        let mut slot_label = crate::struct_reader::Single::new("label");
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        let mut slot_full_name = None;
+        let mut slot_default = None;
+        let mut slot_description = None;
+        let mut slot_fields = Default::default();
+        let mut slot_label = None;
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
-                Key::Declared("default") => {
-                    slot_default.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("description") => slot_description.read(&mut map)?,
-                Key::Declared("fields") => slot_fields.read(&mut map)?,
-                Key::Declared("label") => slot_label.read(&mut map)?,
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_default,
+                    "default",
+                    &mut map,
+                )?,
+                Some(2) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(3) => append(&mut slot_fields, &mut map)?,
+                Some(4) => read_single(&mut slot_label, "label", &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
         Ok(Self {
-            full_name: slot_full_name.or_default(),
-            default: slot_default.or_default(),
-            description: slot_description.or_default(),
-            fields: slot_fields.finish(),
-            label: slot_label.or_default(),
+            full_name: slot_full_name.unwrap_or_default(),
+            default: slot_default.unwrap_or_default(),
+            description: slot_description.unwrap_or_default(),
+            fields: slot_fields,
+            label: slot_label.unwrap_or_default(),
         })
     }
 }

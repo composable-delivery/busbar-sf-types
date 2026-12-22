@@ -187,7 +187,7 @@ impl crate::descriptor::Described for UploadStatus {
 /// The Metadata API type `VoceEngmtMediaLblObjAsgnt`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-voceengmtmedialblobjasgnt.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct VoceEngmtMediaLblObjAsgnt {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -218,67 +218,6 @@ pub struct VoceEngmtMediaLblObjAsgnt {
     pub reference_workflow_type: ReferenceWorkflowType,
     #[serde(rename = "voiceEngagementMediaUsage", default)]
     pub voice_engagement_media_usage: String,
-}
-impl<'de> serde::Deserialize<'de> for VoceEngmtMediaLblObjAsgnt {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for VoceEngmtMediaLblObjAsgnt {
-    const NAME: &'static str = "VoceEngmtMediaLblObjAsgnt";
-    const FIELDS: &'static [&'static str] = &[
-        "fullName",
-        "id",
-        "masterLabel",
-        "referenceObject",
-        "referencePageUrl",
-        "referenceWorkflowName",
-        "referenceWorkflowType",
-        "voiceEngagementMediaUsage",
-    ];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
-        let mut slot_id = crate::struct_reader::Single::new("id");
-        let mut slot_master_label = crate::struct_reader::Single::new("masterLabel");
-        let mut slot_reference_object = crate::struct_reader::Single::new("referenceObject");
-        let mut slot_reference_page_url = crate::struct_reader::Single::new("referencePageUrl");
-        let mut slot_reference_workflow_name =
-            crate::struct_reader::Single::new("referenceWorkflowName");
-        let mut slot_reference_workflow_type =
-            crate::struct_reader::Single::new("referenceWorkflowType");
-        let mut slot_voice_engagement_media_usage =
-            crate::struct_reader::Single::new("voiceEngagementMediaUsage");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
-                Key::Declared("id") => slot_id.read(&mut map)?,
-                Key::Declared("masterLabel") => slot_master_label.read(&mut map)?,
-                Key::Declared("referenceObject") => slot_reference_object.read(&mut map)?,
-                Key::Declared("referencePageUrl") => slot_reference_page_url.read(&mut map)?,
-                Key::Declared("referenceWorkflowName") => {
-                    slot_reference_workflow_name.read(&mut map)?
-                }
-                Key::Declared("referenceWorkflowType") => {
-                    slot_reference_workflow_type.read(&mut map)?
-                }
-                Key::Declared("voiceEngagementMediaUsage") => {
-                    slot_voice_engagement_media_usage.read(&mut map)?
-                }
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            full_name: slot_full_name.or_default(),
-            id: slot_id.or_default(),
-            master_label: slot_master_label.or_default(),
-            reference_object: slot_reference_object.or_default(),
-            reference_page_url: slot_reference_page_url.or_default(),
-            reference_workflow_name: slot_reference_workflow_name.or_default(),
-            reference_workflow_type: slot_reference_workflow_type.required(&map)?,
-            voice_engagement_media_usage: slot_voice_engagement_media_usage.or_default(),
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl VoceEngmtMediaLblObjAsgnt {
@@ -473,7 +412,7 @@ impl crate::component::MetadataType for VoceEngmtMediaLblObjAsgnt {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct VoiceEngagementMediaFile {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -490,7 +429,12 @@ pub struct VoiceEngagementMediaFile {
     pub file_url: Option<String>,
     #[serde(rename = "id", default, skip_serializing_if = "Option::is_none")]
     pub id: Option<String>,
-    #[serde(rename = "isCustom", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "isCustom",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub is_custom: Option<bool>,
     #[serde(
         rename = "masterLabel",
@@ -503,69 +447,10 @@ pub struct VoiceEngagementMediaFile {
     #[serde(
         rename = "uploadStatus",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub upload_status: Option<UploadStatus>,
-}
-impl<'de> serde::Deserialize<'de> for VoiceEngagementMediaFile {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for VoiceEngagementMediaFile {
-    const NAME: &'static str = "VoiceEngagementMediaFile";
-    const FIELDS: &'static [&'static str] = &[
-        "fullName",
-        "contentAssetId",
-        "fileName",
-        "fileUrl",
-        "id",
-        "isCustom",
-        "masterLabel",
-        "message",
-        "uploadStatus",
-    ];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
-        let mut slot_content_asset_id = crate::struct_reader::Single::new("contentAssetId");
-        let mut slot_file_name = crate::struct_reader::Single::new("fileName");
-        let mut slot_file_url = crate::struct_reader::Single::new("fileUrl");
-        let mut slot_id = crate::struct_reader::Single::new("id");
-        let mut slot_is_custom = crate::struct_reader::Single::new("isCustom");
-        let mut slot_master_label = crate::struct_reader::Single::new("masterLabel");
-        let mut slot_message = crate::struct_reader::Single::new("message");
-        let mut slot_upload_status = crate::struct_reader::Single::new("uploadStatus");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
-                Key::Declared("contentAssetId") => slot_content_asset_id.read(&mut map)?,
-                Key::Declared("fileName") => slot_file_name.read(&mut map)?,
-                Key::Declared("fileUrl") => slot_file_url.read(&mut map)?,
-                Key::Declared("id") => slot_id.read(&mut map)?,
-                Key::Declared("isCustom") => {
-                    slot_is_custom.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("masterLabel") => slot_master_label.read(&mut map)?,
-                Key::Declared("message") => slot_message.read(&mut map)?,
-                Key::Declared("uploadStatus") => {
-                    slot_upload_status.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            full_name: slot_full_name.or_default(),
-            content_asset_id: slot_content_asset_id.or_default(),
-            file_name: slot_file_name.or_default(),
-            file_url: slot_file_url.or_default(),
-            id: slot_id.or_default(),
-            is_custom: slot_is_custom.or_default(),
-            master_label: slot_master_label.or_default(),
-            message: slot_message.or_default(),
-            upload_status: slot_upload_status.or_default(),
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl VoiceEngagementMediaFile {
@@ -755,7 +640,7 @@ impl crate::component::MetadataType for VoiceEngagementMediaFile {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct VoiceEngagementMediaUsage {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -770,37 +655,6 @@ pub struct VoiceEngagementMediaUsage {
     pub master_label: Option<String>,
     #[serde(rename = "mediaName", default, skip_serializing_if = "Option::is_none")]
     pub media_name: Option<String>,
-}
-impl<'de> serde::Deserialize<'de> for VoiceEngagementMediaUsage {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for VoiceEngagementMediaUsage {
-    const NAME: &'static str = "VoiceEngagementMediaUsage";
-    const FIELDS: &'static [&'static str] = &["fullName", "id", "masterLabel", "mediaName"];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
-        let mut slot_id = crate::struct_reader::Single::new("id");
-        let mut slot_master_label = crate::struct_reader::Single::new("masterLabel");
-        let mut slot_media_name = crate::struct_reader::Single::new("mediaName");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
-                Key::Declared("id") => slot_id.read(&mut map)?,
-                Key::Declared("masterLabel") => slot_master_label.read(&mut map)?,
-                Key::Declared("mediaName") => slot_media_name.read(&mut map)?,
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            full_name: slot_full_name.or_default(),
-            id: slot_id.or_default(),
-            master_label: slot_master_label.or_default(),
-            media_name: slot_media_name.or_default(),
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl VoiceEngagementMediaUsage {
@@ -905,7 +759,7 @@ impl crate::component::MetadataType for VoiceEngagementMediaUsage {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct VoiceEngmtMediaFileAsgnt {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -913,14 +767,25 @@ pub struct VoiceEngmtMediaFileAsgnt {
     #[serde(
         rename = "assignmentType",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub assignment_type: Option<AssignmentType>,
     #[serde(rename = "id", default, skip_serializing_if = "Option::is_none")]
     pub id: Option<String>,
-    #[serde(rename = "isActive", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "isActive",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub is_active: Option<bool>,
-    #[serde(rename = "isDefault", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "isDefault",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub is_default: Option<bool>,
     #[serde(
         rename = "masterLabel",
@@ -940,71 +805,6 @@ pub struct VoiceEngmtMediaFileAsgnt {
         skip_serializing_if = "Option::is_none"
     )]
     pub voice_engagement_media_usage: Option<String>,
-}
-impl<'de> serde::Deserialize<'de> for VoiceEngmtMediaFileAsgnt {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for VoiceEngmtMediaFileAsgnt {
-    const NAME: &'static str = "VoiceEngmtMediaFileAsgnt";
-    const FIELDS: &'static [&'static str] = &[
-        "fullName",
-        "assignmentType",
-        "id",
-        "isActive",
-        "isDefault",
-        "masterLabel",
-        "voiceEngagementMediaFile",
-        "voiceEngagementMediaUsage",
-    ];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
-        let mut slot_assignment_type = crate::struct_reader::Single::new("assignmentType");
-        let mut slot_id = crate::struct_reader::Single::new("id");
-        let mut slot_is_active = crate::struct_reader::Single::new("isActive");
-        let mut slot_is_default = crate::struct_reader::Single::new("isDefault");
-        let mut slot_master_label = crate::struct_reader::Single::new("masterLabel");
-        let mut slot_voice_engagement_media_file =
-            crate::struct_reader::Single::new("voiceEngagementMediaFile");
-        let mut slot_voice_engagement_media_usage =
-            crate::struct_reader::Single::new("voiceEngagementMediaUsage");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
-                Key::Declared("assignmentType") => {
-                    slot_assignment_type
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("id") => slot_id.read(&mut map)?,
-                Key::Declared("isActive") => {
-                    slot_is_active.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("isDefault") => {
-                    slot_is_default.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("masterLabel") => slot_master_label.read(&mut map)?,
-                Key::Declared("voiceEngagementMediaFile") => {
-                    slot_voice_engagement_media_file.read(&mut map)?
-                }
-                Key::Declared("voiceEngagementMediaUsage") => {
-                    slot_voice_engagement_media_usage.read(&mut map)?
-                }
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            full_name: slot_full_name.or_default(),
-            assignment_type: slot_assignment_type.or_default(),
-            id: slot_id.or_default(),
-            is_active: slot_is_active.or_default(),
-            is_default: slot_is_default.or_default(),
-            master_label: slot_master_label.or_default(),
-            voice_engagement_media_file: slot_voice_engagement_media_file.or_default(),
-            voice_engagement_media_usage: slot_voice_engagement_media_usage.or_default(),
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl VoiceEngmtMediaFileAsgnt {
@@ -1186,7 +986,7 @@ impl crate::component::MetadataType for VoiceEngmtMediaFileAsgnt {
 /// The Metadata API type `VoiceWorkflowDefinition`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-voiceworkflowdefinition.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct VoiceWorkflowDefinition {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -1199,34 +999,6 @@ pub struct VoiceWorkflowDefinition {
     pub description: Option<String>,
     #[serde(rename = "label", default)]
     pub label: String,
-}
-impl<'de> serde::Deserialize<'de> for VoiceWorkflowDefinition {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for VoiceWorkflowDefinition {
-    const NAME: &'static str = "VoiceWorkflowDefinition";
-    const FIELDS: &'static [&'static str] = &["fullName", "description", "label"];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
-        let mut slot_description = crate::struct_reader::Single::new("description");
-        let mut slot_label = crate::struct_reader::Single::new("label");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
-                Key::Declared("description") => slot_description.read(&mut map)?,
-                Key::Declared("label") => slot_label.read(&mut map)?,
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            full_name: slot_full_name.or_default(),
-            description: slot_description.or_default(),
-            label: slot_label.or_default(),
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl VoiceWorkflowDefinition {
@@ -1321,7 +1093,7 @@ impl crate::component::MetadataType for VoiceWorkflowDefinition {
 /// The Metadata API type `VoiceWorkflowVersion`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-voiceworkflowversion.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct VoiceWorkflowVersion {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -1346,65 +1118,6 @@ pub struct VoiceWorkflowVersion {
     pub status: String,
     #[serde(rename = "versionNumber", default)]
     pub version_number: i32,
-}
-impl<'de> serde::Deserialize<'de> for VoiceWorkflowVersion {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for VoiceWorkflowVersion {
-    const NAME: &'static str = "VoiceWorkflowVersion";
-    const FIELDS: &'static [&'static str] = &[
-        "fullName",
-        "description",
-        "masterLabel",
-        "metadataJson",
-        "metadataSchemaVersion",
-        "processType",
-        "runInMode",
-        "status",
-        "versionNumber",
-    ];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
-        let mut slot_description = crate::struct_reader::Single::new("description");
-        let mut slot_master_label = crate::struct_reader::Single::new("masterLabel");
-        let mut slot_metadata_json = crate::struct_reader::Single::new("metadataJson");
-        let mut slot_metadata_schema_version =
-            crate::struct_reader::Single::new("metadataSchemaVersion");
-        let mut slot_process_type = crate::struct_reader::Single::new("processType");
-        let mut slot_run_in_mode = crate::struct_reader::Single::new("runInMode");
-        let mut slot_status = crate::struct_reader::Single::new("status");
-        let mut slot_version_number = crate::struct_reader::Single::new("versionNumber");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
-                Key::Declared("description") => slot_description.read(&mut map)?,
-                Key::Declared("masterLabel") => slot_master_label.read(&mut map)?,
-                Key::Declared("metadataJson") => slot_metadata_json.read(&mut map)?,
-                Key::Declared("metadataSchemaVersion") => {
-                    slot_metadata_schema_version.read(&mut map)?
-                }
-                Key::Declared("processType") => slot_process_type.read(&mut map)?,
-                Key::Declared("runInMode") => slot_run_in_mode.read(&mut map)?,
-                Key::Declared("status") => slot_status.read(&mut map)?,
-                Key::Declared("versionNumber") => slot_version_number.read(&mut map)?,
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            full_name: slot_full_name.or_default(),
-            description: slot_description.or_default(),
-            master_label: slot_master_label.or_default(),
-            metadata_json: slot_metadata_json.or_default(),
-            metadata_schema_version: slot_metadata_schema_version.or_default(),
-            process_type: slot_process_type.or_default(),
-            run_in_mode: slot_run_in_mode.or_default(),
-            status: slot_status.or_default(),
-            version_number: slot_version_number.or_default(),
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl VoiceWorkflowVersion {

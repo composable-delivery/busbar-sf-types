@@ -360,7 +360,7 @@ impl crate::descriptor::Described for CnfgComplianceRuleStatus {
 /// The Metadata API type `CnfgItemAttrDef`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-cnfgitemattrdef.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct CnfgItemAttrDef {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -383,19 +383,31 @@ pub struct CnfgItemAttrDef {
     pub display_name: String,
     #[serde(rename = "isActive", default)]
     pub is_active: bool,
-    #[serde(rename = "isHidden", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "isHidden",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub is_hidden: Option<bool>,
-    #[serde(rename = "isMain", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "isMain",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub is_main: Option<bool>,
     #[serde(
         rename = "isRequired",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_required: Option<bool>,
     #[serde(
         rename = "isUsedForCorrelation",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_used_for_correlation: Option<bool>,
@@ -410,111 +422,17 @@ pub struct CnfgItemAttrDef {
     #[serde(
         rename = "isFilterable",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_filterable: Option<bool>,
     #[serde(
         rename = "matchingType",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub matching_type: Option<CnfgItemAttrDefMatchingType>,
-}
-impl<'de> serde::Deserialize<'de> for CnfgItemAttrDef {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for CnfgItemAttrDef {
-    const NAME: &'static str = "CnfgItemAttrDef";
-    const FIELDS: &'static [&'static str] = &[
-        "fullName",
-        "cnfgItemAttrPicklistDef",
-        "cnfgItemTypeColumnName",
-        "dataType",
-        "displayName",
-        "isActive",
-        "isHidden",
-        "isMain",
-        "isRequired",
-        "isUsedForCorrelation",
-        "label",
-        "referenceObject",
-        "isFilterable",
-        "matchingType",
-    ];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
-        let mut slot_cnfg_item_attr_picklist_def =
-            crate::struct_reader::Single::new("cnfgItemAttrPicklistDef");
-        let mut slot_cnfg_item_type_column_name =
-            crate::struct_reader::Single::new("cnfgItemTypeColumnName");
-        let mut slot_data_type = crate::struct_reader::Single::new("dataType");
-        let mut slot_display_name = crate::struct_reader::Single::new("displayName");
-        let mut slot_is_active = crate::struct_reader::Single::new("isActive");
-        let mut slot_is_hidden = crate::struct_reader::Single::new("isHidden");
-        let mut slot_is_main = crate::struct_reader::Single::new("isMain");
-        let mut slot_is_required = crate::struct_reader::Single::new("isRequired");
-        let mut slot_is_used_for_correlation =
-            crate::struct_reader::Single::new("isUsedForCorrelation");
-        let mut slot_label = crate::struct_reader::Single::new("label");
-        let mut slot_reference_object = crate::struct_reader::Single::new("referenceObject");
-        let mut slot_is_filterable = crate::struct_reader::Single::new("isFilterable");
-        let mut slot_matching_type = crate::struct_reader::Single::new("matchingType");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
-                Key::Declared("cnfgItemAttrPicklistDef") => {
-                    slot_cnfg_item_attr_picklist_def.read(&mut map)?
-                }
-                Key::Declared("cnfgItemTypeColumnName") => {
-                    slot_cnfg_item_type_column_name.read(&mut map)?
-                }
-                Key::Declared("dataType") => slot_data_type.read(&mut map)?,
-                Key::Declared("displayName") => slot_display_name.read(&mut map)?,
-                Key::Declared("isActive") => slot_is_active.read(&mut map)?,
-                Key::Declared("isHidden") => {
-                    slot_is_hidden.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("isMain") => {
-                    slot_is_main.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("isRequired") => {
-                    slot_is_required.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("isUsedForCorrelation") => {
-                    slot_is_used_for_correlation
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("label") => slot_label.read(&mut map)?,
-                Key::Declared("referenceObject") => slot_reference_object.read(&mut map)?,
-                Key::Declared("isFilterable") => {
-                    slot_is_filterable.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("matchingType") => {
-                    slot_matching_type.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            full_name: slot_full_name.or_default(),
-            cnfg_item_attr_picklist_def: slot_cnfg_item_attr_picklist_def.or_default(),
-            cnfg_item_type_column_name: slot_cnfg_item_type_column_name.or_default(),
-            data_type: slot_data_type.required(&map)?,
-            display_name: slot_display_name.or_default(),
-            is_active: slot_is_active.or_default(),
-            is_hidden: slot_is_hidden.or_default(),
-            is_main: slot_is_main.or_default(),
-            is_required: slot_is_required.or_default(),
-            is_used_for_correlation: slot_is_used_for_correlation.or_default(),
-            label: slot_label.or_default(),
-            reference_object: slot_reference_object.or_default(),
-            is_filterable: slot_is_filterable.or_default(),
-            matching_type: slot_matching_type.or_default(),
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl CnfgItemAttrDef {
@@ -876,7 +794,7 @@ impl crate::descriptor::Described for CnfgItemAttrDefMatchingType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &CNFG_ITEM_ATTR_DEF_MATCHING_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct CnfgItemAttrPcklstValDef {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -887,45 +805,6 @@ pub struct CnfgItemAttrPcklstValDef {
     pub label: String,
     #[serde(rename = "picklistValueName", default)]
     pub picklist_value_name: String,
-}
-impl<'de> serde::Deserialize<'de> for CnfgItemAttrPcklstValDef {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for CnfgItemAttrPcklstValDef {
-    const NAME: &'static str = "CnfgItemAttrPcklstValDef";
-    const FIELDS: &'static [&'static str] = &[
-        "fullName",
-        "cnfgItemAttrPicklistDef",
-        "label",
-        "picklistValueName",
-    ];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
-        let mut slot_cnfg_item_attr_picklist_def =
-            crate::struct_reader::Single::new("cnfgItemAttrPicklistDef");
-        let mut slot_label = crate::struct_reader::Single::new("label");
-        let mut slot_picklist_value_name = crate::struct_reader::Single::new("picklistValueName");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
-                Key::Declared("cnfgItemAttrPicklistDef") => {
-                    slot_cnfg_item_attr_picklist_def.read(&mut map)?
-                }
-                Key::Declared("label") => slot_label.read(&mut map)?,
-                Key::Declared("picklistValueName") => slot_picklist_value_name.read(&mut map)?,
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            full_name: slot_full_name.or_default(),
-            cnfg_item_attr_picklist_def: slot_cnfg_item_attr_picklist_def.or_default(),
-            label: slot_label.or_default(),
-            picklist_value_name: slot_picklist_value_name.or_default(),
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl CnfgItemAttrPcklstValDef {
@@ -1042,7 +921,7 @@ impl crate::component::MetadataType for CnfgItemAttrPcklstValDef {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct CnfgItemAttrPicklistDef {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -1051,34 +930,6 @@ pub struct CnfgItemAttrPicklistDef {
     pub display_name: String,
     #[serde(rename = "label", default)]
     pub label: String,
-}
-impl<'de> serde::Deserialize<'de> for CnfgItemAttrPicklistDef {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for CnfgItemAttrPicklistDef {
-    const NAME: &'static str = "CnfgItemAttrPicklistDef";
-    const FIELDS: &'static [&'static str] = &["fullName", "displayName", "label"];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
-        let mut slot_display_name = crate::struct_reader::Single::new("displayName");
-        let mut slot_label = crate::struct_reader::Single::new("label");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
-                Key::Declared("displayName") => slot_display_name.read(&mut map)?,
-                Key::Declared("label") => slot_label.read(&mut map)?,
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            full_name: slot_full_name.or_default(),
-            display_name: slot_display_name.or_default(),
-            label: slot_label.or_default(),
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl CnfgItemAttrPicklistDef {
@@ -1170,7 +1021,7 @@ impl crate::component::MetadataType for CnfgItemAttrPicklistDef {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct CnfgItemAttrSetAttr {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -1181,48 +1032,6 @@ pub struct CnfgItemAttrSetAttr {
     pub configuration_item_attribute: String,
     #[serde(rename = "label", default)]
     pub label: String,
-}
-impl<'de> serde::Deserialize<'de> for CnfgItemAttrSetAttr {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for CnfgItemAttrSetAttr {
-    const NAME: &'static str = "CnfgItemAttrSetAttr";
-    const FIELDS: &'static [&'static str] = &[
-        "fullName",
-        "cnfgItemAttrDisplayGroup",
-        "configurationItemAttribute",
-        "label",
-    ];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
-        let mut slot_cnfg_item_attr_display_group =
-            crate::struct_reader::Single::new("cnfgItemAttrDisplayGroup");
-        let mut slot_configuration_item_attribute =
-            crate::struct_reader::Single::new("configurationItemAttribute");
-        let mut slot_label = crate::struct_reader::Single::new("label");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
-                Key::Declared("cnfgItemAttrDisplayGroup") => {
-                    slot_cnfg_item_attr_display_group.read(&mut map)?
-                }
-                Key::Declared("configurationItemAttribute") => {
-                    slot_configuration_item_attribute.read(&mut map)?
-                }
-                Key::Declared("label") => slot_label.read(&mut map)?,
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            full_name: slot_full_name.or_default(),
-            cnfg_item_attr_display_group: slot_cnfg_item_attr_display_group.or_default(),
-            configuration_item_attribute: slot_configuration_item_attribute.or_default(),
-            label: slot_label.or_default(),
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl CnfgItemAttrSetAttr {
@@ -1342,7 +1151,7 @@ impl crate::component::MetadataType for CnfgItemAttrSetAttr {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct CnfgItemAttrSetDef {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -1353,37 +1162,6 @@ pub struct CnfgItemAttrSetDef {
     pub is_active: bool,
     #[serde(rename = "label", default)]
     pub label: String,
-}
-impl<'de> serde::Deserialize<'de> for CnfgItemAttrSetDef {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for CnfgItemAttrSetDef {
-    const NAME: &'static str = "CnfgItemAttrSetDef";
-    const FIELDS: &'static [&'static str] = &["fullName", "displayName", "isActive", "label"];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
-        let mut slot_display_name = crate::struct_reader::Single::new("displayName");
-        let mut slot_is_active = crate::struct_reader::Single::new("isActive");
-        let mut slot_label = crate::struct_reader::Single::new("label");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
-                Key::Declared("displayName") => slot_display_name.read(&mut map)?,
-                Key::Declared("isActive") => slot_is_active.read(&mut map)?,
-                Key::Declared("label") => slot_label.read(&mut map)?,
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            full_name: slot_full_name.or_default(),
-            display_name: slot_display_name.or_default(),
-            is_active: slot_is_active.or_default(),
-            label: slot_label.or_default(),
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl CnfgItemAttrSetDef {
@@ -1496,7 +1274,7 @@ impl crate::component::MetadataType for CnfgItemAttrSetDef {
 /// The Metadata API type `CnfgItemSourceDefinition`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-cnfgitemsourcedefinition.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct CnfgItemSourceDefinition {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -1512,6 +1290,7 @@ pub struct CnfgItemSourceDefinition {
     #[serde(
         rename = "isIcpltCnfgItmAllowed",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_icplt_cnfg_itm_allowed: Option<bool>,
@@ -1519,62 +1298,6 @@ pub struct CnfgItemSourceDefinition {
     pub label: String,
     #[serde(rename = "sourceName", default)]
     pub source_name: String,
-}
-impl<'de> serde::Deserialize<'de> for CnfgItemSourceDefinition {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for CnfgItemSourceDefinition {
-    const NAME: &'static str = "CnfgItemSourceDefinition";
-    const FIELDS: &'static [&'static str] = &[
-        "fullName",
-        "description",
-        "isActive",
-        "isCustom",
-        "isEnabled",
-        "isIcpltCnfgItmAllowed",
-        "label",
-        "sourceName",
-    ];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
-        let mut slot_description = crate::struct_reader::Single::new("description");
-        let mut slot_is_active = crate::struct_reader::Single::new("isActive");
-        let mut slot_is_custom = crate::struct_reader::Single::new("isCustom");
-        let mut slot_is_enabled = crate::struct_reader::Single::new("isEnabled");
-        let mut slot_is_icplt_cnfg_itm_allowed =
-            crate::struct_reader::Single::new("isIcpltCnfgItmAllowed");
-        let mut slot_label = crate::struct_reader::Single::new("label");
-        let mut slot_source_name = crate::struct_reader::Single::new("sourceName");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
-                Key::Declared("description") => slot_description.read(&mut map)?,
-                Key::Declared("isActive") => slot_is_active.read(&mut map)?,
-                Key::Declared("isCustom") => slot_is_custom.read(&mut map)?,
-                Key::Declared("isEnabled") => slot_is_enabled.read(&mut map)?,
-                Key::Declared("isIcpltCnfgItmAllowed") => {
-                    slot_is_icplt_cnfg_itm_allowed
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("label") => slot_label.read(&mut map)?,
-                Key::Declared("sourceName") => slot_source_name.read(&mut map)?,
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            full_name: slot_full_name.or_default(),
-            description: slot_description.or_default(),
-            is_active: slot_is_active.or_default(),
-            is_custom: slot_is_custom.or_default(),
-            is_enabled: slot_is_enabled.or_default(),
-            is_icplt_cnfg_itm_allowed: slot_is_icplt_cnfg_itm_allowed.or_default(),
-            label: slot_label.or_default(),
-            source_name: slot_source_name.or_default(),
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl CnfgItemSourceDefinition {
@@ -1760,7 +1483,7 @@ impl crate::component::MetadataType for CnfgItemSourceDefinition {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct CnfgItemTypeAttrRelDef {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -1769,17 +1492,38 @@ pub struct CnfgItemTypeAttrRelDef {
     pub cnfg_item_attr_def: String,
     #[serde(rename = "cnfgItemTypeDef", default)]
     pub cnfg_item_type_def: String,
-    #[serde(rename = "isActive", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "isActive",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub is_active: Option<bool>,
-    #[serde(rename = "isHidden", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "isHidden",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub is_hidden: Option<bool>,
-    #[serde(rename = "isMain", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "isMain",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub is_main: Option<bool>,
-    #[serde(rename = "isPrimary", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "isPrimary",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub is_primary: Option<bool>,
     #[serde(
         rename = "isReadOnly",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_read_only: Option<bool>,
@@ -1788,88 +1532,12 @@ pub struct CnfgItemTypeAttrRelDef {
     #[serde(
         rename = "isUsedInRelMap",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_used_in_rel_map: Option<bool>,
     #[serde(rename = "label", default)]
     pub label: String,
-}
-impl<'de> serde::Deserialize<'de> for CnfgItemTypeAttrRelDef {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for CnfgItemTypeAttrRelDef {
-    const NAME: &'static str = "CnfgItemTypeAttrRelDef";
-    const FIELDS: &'static [&'static str] = &[
-        "fullName",
-        "cnfgItemAttrDef",
-        "cnfgItemTypeDef",
-        "isActive",
-        "isHidden",
-        "isMain",
-        "isPrimary",
-        "isReadOnly",
-        "isRequired",
-        "isUsedInRelMap",
-        "label",
-    ];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
-        let mut slot_cnfg_item_attr_def = crate::struct_reader::Single::new("cnfgItemAttrDef");
-        let mut slot_cnfg_item_type_def = crate::struct_reader::Single::new("cnfgItemTypeDef");
-        let mut slot_is_active = crate::struct_reader::Single::new("isActive");
-        let mut slot_is_hidden = crate::struct_reader::Single::new("isHidden");
-        let mut slot_is_main = crate::struct_reader::Single::new("isMain");
-        let mut slot_is_primary = crate::struct_reader::Single::new("isPrimary");
-        let mut slot_is_read_only = crate::struct_reader::Single::new("isReadOnly");
-        let mut slot_is_required = crate::struct_reader::Single::new("isRequired");
-        let mut slot_is_used_in_rel_map = crate::struct_reader::Single::new("isUsedInRelMap");
-        let mut slot_label = crate::struct_reader::Single::new("label");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
-                Key::Declared("cnfgItemAttrDef") => slot_cnfg_item_attr_def.read(&mut map)?,
-                Key::Declared("cnfgItemTypeDef") => slot_cnfg_item_type_def.read(&mut map)?,
-                Key::Declared("isActive") => {
-                    slot_is_active.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("isHidden") => {
-                    slot_is_hidden.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("isMain") => {
-                    slot_is_main.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("isPrimary") => {
-                    slot_is_primary.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("isReadOnly") => {
-                    slot_is_read_only.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("isRequired") => slot_is_required.read(&mut map)?,
-                Key::Declared("isUsedInRelMap") => {
-                    slot_is_used_in_rel_map
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("label") => slot_label.read(&mut map)?,
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            full_name: slot_full_name.or_default(),
-            cnfg_item_attr_def: slot_cnfg_item_attr_def.or_default(),
-            cnfg_item_type_def: slot_cnfg_item_type_def.or_default(),
-            is_active: slot_is_active.or_default(),
-            is_hidden: slot_is_hidden.or_default(),
-            is_main: slot_is_main.or_default(),
-            is_primary: slot_is_primary.or_default(),
-            is_read_only: slot_is_read_only.or_default(),
-            is_required: slot_is_required.or_default(),
-            is_used_in_rel_map: slot_is_used_in_rel_map.or_default(),
-            label: slot_label.or_default(),
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl CnfgItemTypeAttrRelDef {
@@ -2109,7 +1777,7 @@ impl crate::component::MetadataType for CnfgItemTypeAttrRelDef {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct CnfgItemTypeDef {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -2127,92 +1795,33 @@ pub struct CnfgItemTypeDef {
     #[serde(
         rename = "isAssetTracking",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_asset_tracking: Option<bool>,
     #[serde(
         rename = "isComponent",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_component: Option<bool>,
     #[serde(
         rename = "isUsedForTransientCnfgItm",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_used_for_transient_cnfg_itm: Option<bool>,
     #[serde(rename = "label", default)]
     pub label: String,
-    #[serde(rename = "status", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "status",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub status: Option<CnfgUsageStatus>,
-}
-impl<'de> serde::Deserialize<'de> for CnfgItemTypeDef {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for CnfgItemTypeDef {
-    const NAME: &'static str = "CnfgItemTypeDef";
-    const FIELDS: &'static [&'static str] = &[
-        "fullName",
-        "contentAsset",
-        "description",
-        "displayName",
-        "isAssetTracking",
-        "isComponent",
-        "isUsedForTransientCnfgItm",
-        "label",
-        "status",
-    ];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
-        let mut slot_content_asset = crate::struct_reader::Single::new("contentAsset");
-        let mut slot_description = crate::struct_reader::Single::new("description");
-        let mut slot_display_name = crate::struct_reader::Single::new("displayName");
-        let mut slot_is_asset_tracking = crate::struct_reader::Single::new("isAssetTracking");
-        let mut slot_is_component = crate::struct_reader::Single::new("isComponent");
-        let mut slot_is_used_for_transient_cnfg_itm =
-            crate::struct_reader::Single::new("isUsedForTransientCnfgItm");
-        let mut slot_label = crate::struct_reader::Single::new("label");
-        let mut slot_status = crate::struct_reader::Single::new("status");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
-                Key::Declared("contentAsset") => slot_content_asset.read(&mut map)?,
-                Key::Declared("description") => slot_description.read(&mut map)?,
-                Key::Declared("displayName") => slot_display_name.read(&mut map)?,
-                Key::Declared("isAssetTracking") => {
-                    slot_is_asset_tracking
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("isComponent") => {
-                    slot_is_component.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("isUsedForTransientCnfgItm") => {
-                    slot_is_used_for_transient_cnfg_itm
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("label") => slot_label.read(&mut map)?,
-                Key::Declared("status") => {
-                    slot_status.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            full_name: slot_full_name.or_default(),
-            content_asset: slot_content_asset.or_default(),
-            description: slot_description.or_default(),
-            display_name: slot_display_name.or_default(),
-            is_asset_tracking: slot_is_asset_tracking.or_default(),
-            is_component: slot_is_component.or_default(),
-            is_used_for_transient_cnfg_itm: slot_is_used_for_transient_cnfg_itm.or_default(),
-            label: slot_label.or_default(),
-            status: slot_status.or_default(),
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl CnfgItemTypeDef {
@@ -2421,7 +2030,7 @@ impl crate::component::MetadataType for CnfgItemTypeDef {
 /// The Metadata API type `CnfgItemTypeIdentFieldMap`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-cnfgitemtypeidentfieldmap.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct CnfgItemTypeIdentFieldMap {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -2429,6 +2038,7 @@ pub struct CnfgItemTypeIdentFieldMap {
     #[serde(
         rename = "attributePurpose",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub attribute_purpose: Option<IdentificationRuleAttributePurpose>,
@@ -2442,55 +2052,6 @@ pub struct CnfgItemTypeIdentFieldMap {
     pub cnfg_item_type_ident_rule: String,
     #[serde(rename = "label", default)]
     pub label: String,
-}
-impl<'de> serde::Deserialize<'de> for CnfgItemTypeIdentFieldMap {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for CnfgItemTypeIdentFieldMap {
-    const NAME: &'static str = "CnfgItemTypeIdentFieldMap";
-    const FIELDS: &'static [&'static str] = &[
-        "fullName",
-        "attributePurpose",
-        "cnfgItemTypeAttrRelDef",
-        "cnfgItemTypeIdentRule",
-        "label",
-    ];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
-        let mut slot_attribute_purpose = crate::struct_reader::Single::new("attributePurpose");
-        let mut slot_cnfg_item_type_attr_rel_def =
-            crate::struct_reader::Single::new("cnfgItemTypeAttrRelDef");
-        let mut slot_cnfg_item_type_ident_rule =
-            crate::struct_reader::Single::new("cnfgItemTypeIdentRule");
-        let mut slot_label = crate::struct_reader::Single::new("label");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
-                Key::Declared("attributePurpose") => {
-                    slot_attribute_purpose
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("cnfgItemTypeAttrRelDef") => {
-                    slot_cnfg_item_type_attr_rel_def.read(&mut map)?
-                }
-                Key::Declared("cnfgItemTypeIdentRule") => {
-                    slot_cnfg_item_type_ident_rule.read(&mut map)?
-                }
-                Key::Declared("label") => slot_label.read(&mut map)?,
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            full_name: slot_full_name.or_default(),
-            attribute_purpose: slot_attribute_purpose.or_default(),
-            cnfg_item_type_attr_rel_def: slot_cnfg_item_type_attr_rel_def.or_default(),
-            cnfg_item_type_ident_rule: slot_cnfg_item_type_ident_rule.or_default(),
-            label: slot_label.or_default(),
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl CnfgItemTypeIdentFieldMap {
@@ -2630,7 +2191,7 @@ impl crate::component::MetadataType for CnfgItemTypeIdentFieldMap {
 /// The Metadata API type `CnfgItemTypeIdentRule`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-cnfgitemtypeidentrule.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct CnfgItemTypeIdentRule {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -2641,50 +2202,13 @@ pub struct CnfgItemTypeIdentRule {
     pub display_name: String,
     #[serde(rename = "label", default)]
     pub label: String,
-    #[serde(rename = "priority", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "priority",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub priority: Option<i32>,
-}
-impl<'de> serde::Deserialize<'de> for CnfgItemTypeIdentRule {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for CnfgItemTypeIdentRule {
-    const NAME: &'static str = "CnfgItemTypeIdentRule";
-    const FIELDS: &'static [&'static str] = &[
-        "fullName",
-        "cnfgItemTypeDef",
-        "displayName",
-        "label",
-        "priority",
-    ];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
-        let mut slot_cnfg_item_type_def = crate::struct_reader::Single::new("cnfgItemTypeDef");
-        let mut slot_display_name = crate::struct_reader::Single::new("displayName");
-        let mut slot_label = crate::struct_reader::Single::new("label");
-        let mut slot_priority = crate::struct_reader::Single::new("priority");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
-                Key::Declared("cnfgItemTypeDef") => slot_cnfg_item_type_def.read(&mut map)?,
-                Key::Declared("displayName") => slot_display_name.read(&mut map)?,
-                Key::Declared("label") => slot_label.read(&mut map)?,
-                Key::Declared("priority") => {
-                    slot_priority.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            full_name: slot_full_name.or_default(),
-            cnfg_item_type_def: slot_cnfg_item_type_def.or_default(),
-            display_name: slot_display_name.or_default(),
-            label: slot_label.or_default(),
-            priority: slot_priority.or_default(),
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl CnfgItemTypeIdentRule {
@@ -2814,7 +2338,7 @@ impl crate::component::MetadataType for CnfgItemTypeIdentRule {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct CnfgItemTypeRelationDef {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -2831,55 +2355,6 @@ pub struct CnfgItemTypeRelationDef {
     pub source_configuration_item_type: String,
     #[serde(rename = "targetConfigurationItemType", default)]
     pub target_configuration_item_type: String,
-}
-impl<'de> serde::Deserialize<'de> for CnfgItemTypeRelationDef {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for CnfgItemTypeRelationDef {
-    const NAME: &'static str = "CnfgItemTypeRelationDef";
-    const FIELDS: &'static [&'static str] = &[
-        "fullName",
-        "cnfgMgmtRelationTypeDef",
-        "label",
-        "sourceConfigurationItemType",
-        "targetConfigurationItemType",
-    ];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
-        let mut slot_cnfg_mgmt_relation_type_def =
-            crate::struct_reader::Single::new("cnfgMgmtRelationTypeDef");
-        let mut slot_label = crate::struct_reader::Single::new("label");
-        let mut slot_source_configuration_item_type =
-            crate::struct_reader::Single::new("sourceConfigurationItemType");
-        let mut slot_target_configuration_item_type =
-            crate::struct_reader::Single::new("targetConfigurationItemType");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
-                Key::Declared("cnfgMgmtRelationTypeDef") => {
-                    slot_cnfg_mgmt_relation_type_def.read(&mut map)?
-                }
-                Key::Declared("label") => slot_label.read(&mut map)?,
-                Key::Declared("sourceConfigurationItemType") => {
-                    slot_source_configuration_item_type.read(&mut map)?
-                }
-                Key::Declared("targetConfigurationItemType") => {
-                    slot_target_configuration_item_type.read(&mut map)?
-                }
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            full_name: slot_full_name.or_default(),
-            cnfg_mgmt_relation_type_def: slot_cnfg_mgmt_relation_type_def.or_default(),
-            label: slot_label.or_default(),
-            source_configuration_item_type: slot_source_configuration_item_type.or_default(),
-            target_configuration_item_type: slot_target_configuration_item_type.or_default(),
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl CnfgItemTypeRelationDef {
@@ -3023,7 +2498,7 @@ impl crate::component::MetadataType for CnfgItemTypeRelationDef {
 /// The Metadata API type `CnfgItmAstSyncRule`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-cnfgitmastsyncrule.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct CnfgItmAstSyncRule {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -3038,37 +2513,6 @@ pub struct CnfgItmAstSyncRule {
     pub is_active: bool,
     #[serde(rename = "label", default)]
     pub label: String,
-}
-impl<'de> serde::Deserialize<'de> for CnfgItmAstSyncRule {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for CnfgItmAstSyncRule {
-    const NAME: &'static str = "CnfgItmAstSyncRule";
-    const FIELDS: &'static [&'static str] = &["fullName", "cnfgItmTypeDef", "isActive", "label"];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
-        let mut slot_cnfg_itm_type_def = crate::struct_reader::Single::new("cnfgItmTypeDef");
-        let mut slot_is_active = crate::struct_reader::Single::new("isActive");
-        let mut slot_label = crate::struct_reader::Single::new("label");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
-                Key::Declared("cnfgItmTypeDef") => slot_cnfg_itm_type_def.read(&mut map)?,
-                Key::Declared("isActive") => slot_is_active.read(&mut map)?,
-                Key::Declared("label") => slot_label.read(&mut map)?,
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            full_name: slot_full_name.or_default(),
-            cnfg_itm_type_def: slot_cnfg_itm_type_def.or_default(),
-            is_active: slot_is_active.or_default(),
-            label: slot_label.or_default(),
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl CnfgItmAstSyncRule {
@@ -3303,7 +2747,7 @@ impl crate::descriptor::Described for CnfgItmSyncObjectType {
 /// The Metadata API type `CnfgItmTypAttrSrcRcnRule`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-cnfgitmtypattrsrcrcnrule.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct CnfgItmTypAttrSrcRcnRule {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -3315,6 +2759,7 @@ pub struct CnfgItmTypAttrSrcRcnRule {
     #[serde(
         rename = "decayThresholdDays",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub decay_threshold_days: Option<i32>,
@@ -3322,56 +2767,6 @@ pub struct CnfgItmTypAttrSrcRcnRule {
     pub label: String,
     #[serde(rename = "priority", default)]
     pub priority: i32,
-}
-impl<'de> serde::Deserialize<'de> for CnfgItmTypAttrSrcRcnRule {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for CnfgItmTypAttrSrcRcnRule {
-    const NAME: &'static str = "CnfgItmTypAttrSrcRcnRule";
-    const FIELDS: &'static [&'static str] = &[
-        "fullName",
-        "cnfgItemSourceDef",
-        "cnfgItemTypeAttrRelDef",
-        "decayThresholdDays",
-        "label",
-        "priority",
-    ];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
-        let mut slot_cnfg_item_source_def = crate::struct_reader::Single::new("cnfgItemSourceDef");
-        let mut slot_cnfg_item_type_attr_rel_def =
-            crate::struct_reader::Single::new("cnfgItemTypeAttrRelDef");
-        let mut slot_decay_threshold_days = crate::struct_reader::Single::new("decayThresholdDays");
-        let mut slot_label = crate::struct_reader::Single::new("label");
-        let mut slot_priority = crate::struct_reader::Single::new("priority");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
-                Key::Declared("cnfgItemSourceDef") => slot_cnfg_item_source_def.read(&mut map)?,
-                Key::Declared("cnfgItemTypeAttrRelDef") => {
-                    slot_cnfg_item_type_attr_rel_def.read(&mut map)?
-                }
-                Key::Declared("decayThresholdDays") => {
-                    slot_decay_threshold_days
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("label") => slot_label.read(&mut map)?,
-                Key::Declared("priority") => slot_priority.read(&mut map)?,
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            full_name: slot_full_name.or_default(),
-            cnfg_item_source_def: slot_cnfg_item_source_def.or_default(),
-            cnfg_item_type_attr_rel_def: slot_cnfg_item_type_attr_rel_def.or_default(),
-            decay_threshold_days: slot_decay_threshold_days.or_default(),
-            label: slot_label.or_default(),
-            priority: slot_priority.or_default(),
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl CnfgItmTypAttrSrcRcnRule {
@@ -3524,7 +2919,7 @@ impl crate::component::MetadataType for CnfgItmTypAttrSrcRcnRule {
 /// The Metadata API type `CnfgItmTypCmplCond`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-cnfgitmtypcmplcond.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct CnfgItmTypCmplCond {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -3553,7 +2948,12 @@ pub struct CnfgItmTypCmplCond {
     pub condition_type: CnfgComplianceCondType,
     #[serde(rename = "label", default)]
     pub label: String,
-    #[serde(rename = "operator", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "operator",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub operator: Option<CnfgComplianceCondOperator>,
     #[serde(
         rename = "parentCondition",
@@ -3571,88 +2971,6 @@ pub struct CnfgItmTypCmplCond {
     pub sequence_number: i32,
     #[serde(rename = "value", default, skip_serializing_if = "Option::is_none")]
     pub value: Option<String>,
-}
-impl<'de> serde::Deserialize<'de> for CnfgItmTypCmplCond {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for CnfgItmTypCmplCond {
-    const NAME: &'static str = "CnfgItmTypCmplCond";
-    const FIELDS: &'static [&'static str] = &[
-        "fullName",
-        "cnfgItemAttrDef",
-        "cnfgItmTypCmplCrit",
-        "cnfgMgmtRelationTypeDef",
-        "componentCnfgItemTypeDef",
-        "conditionType",
-        "label",
-        "operator",
-        "parentCondition",
-        "relatedCnfgItemTypeDef",
-        "sequenceNumber",
-        "value",
-    ];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
-        let mut slot_cnfg_item_attr_def = crate::struct_reader::Single::new("cnfgItemAttrDef");
-        let mut slot_cnfg_itm_typ_cmpl_crit =
-            crate::struct_reader::Single::new("cnfgItmTypCmplCrit");
-        let mut slot_cnfg_mgmt_relation_type_def =
-            crate::struct_reader::Single::new("cnfgMgmtRelationTypeDef");
-        let mut slot_component_cnfg_item_type_def =
-            crate::struct_reader::Single::new("componentCnfgItemTypeDef");
-        let mut slot_condition_type = crate::struct_reader::Single::new("conditionType");
-        let mut slot_label = crate::struct_reader::Single::new("label");
-        let mut slot_operator = crate::struct_reader::Single::new("operator");
-        let mut slot_parent_condition = crate::struct_reader::Single::new("parentCondition");
-        let mut slot_related_cnfg_item_type_def =
-            crate::struct_reader::Single::new("relatedCnfgItemTypeDef");
-        let mut slot_sequence_number = crate::struct_reader::Single::new("sequenceNumber");
-        let mut slot_value = crate::struct_reader::Single::new("value");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
-                Key::Declared("cnfgItemAttrDef") => slot_cnfg_item_attr_def.read(&mut map)?,
-                Key::Declared("cnfgItmTypCmplCrit") => {
-                    slot_cnfg_itm_typ_cmpl_crit.read(&mut map)?
-                }
-                Key::Declared("cnfgMgmtRelationTypeDef") => {
-                    slot_cnfg_mgmt_relation_type_def.read(&mut map)?
-                }
-                Key::Declared("componentCnfgItemTypeDef") => {
-                    slot_component_cnfg_item_type_def.read(&mut map)?
-                }
-                Key::Declared("conditionType") => slot_condition_type.read(&mut map)?,
-                Key::Declared("label") => slot_label.read(&mut map)?,
-                Key::Declared("operator") => {
-                    slot_operator.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("parentCondition") => slot_parent_condition.read(&mut map)?,
-                Key::Declared("relatedCnfgItemTypeDef") => {
-                    slot_related_cnfg_item_type_def.read(&mut map)?
-                }
-                Key::Declared("sequenceNumber") => slot_sequence_number.read(&mut map)?,
-                Key::Declared("value") => slot_value.read(&mut map)?,
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            full_name: slot_full_name.or_default(),
-            cnfg_item_attr_def: slot_cnfg_item_attr_def.or_default(),
-            cnfg_itm_typ_cmpl_crit: slot_cnfg_itm_typ_cmpl_crit.or_default(),
-            cnfg_mgmt_relation_type_def: slot_cnfg_mgmt_relation_type_def.or_default(),
-            component_cnfg_item_type_def: slot_component_cnfg_item_type_def.or_default(),
-            condition_type: slot_condition_type.required(&map)?,
-            label: slot_label.or_default(),
-            operator: slot_operator.or_default(),
-            parent_condition: slot_parent_condition.or_default(),
-            related_cnfg_item_type_def: slot_related_cnfg_item_type_def.or_default(),
-            sequence_number: slot_sequence_number.or_default(),
-            value: slot_value.or_default(),
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl CnfgItmTypCmplCond {
@@ -3924,7 +3242,7 @@ impl crate::component::MetadataType for CnfgItmTypCmplCond {
 /// The Metadata API type `CnfgItmTypCmplCrit`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-cnfgitmtypcmplcrit.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct CnfgItmTypCmplCrit {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -3969,73 +3287,6 @@ pub struct CnfgItmTypCmplCrit {
     pub label: String,
     #[serde(rename = "status")]
     pub status: CnfgComplianceRuleStatus,
-}
-impl<'de> serde::Deserialize<'de> for CnfgItmTypCmplCrit {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for CnfgItmTypCmplCrit {
-    const NAME: &'static str = "CnfgItmTypCmplCrit";
-    const FIELDS: &'static [&'static str] = &[
-        "fullName",
-        "criteriaType",
-        "customLogic",
-        "dataActionName",
-        "description",
-        "displayName",
-        "generatedQuery",
-        "insightsApiName",
-        "isApplicableToAllCiType",
-        "label",
-        "status",
-    ];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
-        let mut slot_criteria_type = crate::struct_reader::Single::new("criteriaType");
-        let mut slot_custom_logic = crate::struct_reader::Single::new("customLogic");
-        let mut slot_data_action_name = crate::struct_reader::Single::new("dataActionName");
-        let mut slot_description = crate::struct_reader::Single::new("description");
-        let mut slot_display_name = crate::struct_reader::Single::new("displayName");
-        let mut slot_generated_query = crate::struct_reader::Single::new("generatedQuery");
-        let mut slot_insights_api_name = crate::struct_reader::Single::new("insightsApiName");
-        let mut slot_is_applicable_to_all_ci_type =
-            crate::struct_reader::Single::new("isApplicableToAllCiType");
-        let mut slot_label = crate::struct_reader::Single::new("label");
-        let mut slot_status = crate::struct_reader::Single::new("status");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
-                Key::Declared("criteriaType") => slot_criteria_type.read(&mut map)?,
-                Key::Declared("customLogic") => slot_custom_logic.read(&mut map)?,
-                Key::Declared("dataActionName") => slot_data_action_name.read(&mut map)?,
-                Key::Declared("description") => slot_description.read(&mut map)?,
-                Key::Declared("displayName") => slot_display_name.read(&mut map)?,
-                Key::Declared("generatedQuery") => slot_generated_query.read(&mut map)?,
-                Key::Declared("insightsApiName") => slot_insights_api_name.read(&mut map)?,
-                Key::Declared("isApplicableToAllCiType") => {
-                    slot_is_applicable_to_all_ci_type.read(&mut map)?
-                }
-                Key::Declared("label") => slot_label.read(&mut map)?,
-                Key::Declared("status") => slot_status.read(&mut map)?,
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            full_name: slot_full_name.or_default(),
-            criteria_type: slot_criteria_type.required(&map)?,
-            custom_logic: slot_custom_logic.or_default(),
-            data_action_name: slot_data_action_name.or_default(),
-            description: slot_description.or_default(),
-            display_name: slot_display_name.or_default(),
-            generated_query: slot_generated_query.or_default(),
-            insights_api_name: slot_insights_api_name.or_default(),
-            is_applicable_to_all_ci_type: slot_is_applicable_to_all_ci_type.or_default(),
-            label: slot_label.or_default(),
-            status: slot_status.required(&map)?,
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl CnfgItmTypCmplCrit {
@@ -4279,7 +3530,7 @@ impl crate::component::MetadataType for CnfgItmTypCmplCrit {
 /// The Metadata API type `CnfgItmTypDefCmplCrit`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-cnfgitmtypdefcmplcrit.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct CnfgItmTypDefCmplCrit {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -4294,41 +3545,6 @@ pub struct CnfgItmTypDefCmplCrit {
     pub cnfg_itm_typ_cmpl_crit: String,
     #[serde(rename = "label", default)]
     pub label: String,
-}
-impl<'de> serde::Deserialize<'de> for CnfgItmTypDefCmplCrit {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for CnfgItmTypDefCmplCrit {
-    const NAME: &'static str = "CnfgItmTypDefCmplCrit";
-    const FIELDS: &'static [&'static str] =
-        &["fullName", "cnfgItemTypeDef", "cnfgItmTypCmplCrit", "label"];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
-        let mut slot_cnfg_item_type_def = crate::struct_reader::Single::new("cnfgItemTypeDef");
-        let mut slot_cnfg_itm_typ_cmpl_crit =
-            crate::struct_reader::Single::new("cnfgItmTypCmplCrit");
-        let mut slot_label = crate::struct_reader::Single::new("label");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
-                Key::Declared("cnfgItemTypeDef") => slot_cnfg_item_type_def.read(&mut map)?,
-                Key::Declared("cnfgItmTypCmplCrit") => {
-                    slot_cnfg_itm_typ_cmpl_crit.read(&mut map)?
-                }
-                Key::Declared("label") => slot_label.read(&mut map)?,
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            full_name: slot_full_name.or_default(),
-            cnfg_item_type_def: slot_cnfg_item_type_def.or_default(),
-            cnfg_itm_typ_cmpl_crit: slot_cnfg_itm_typ_cmpl_crit.or_default(),
-            label: slot_label.or_default(),
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl CnfgItmTypDefCmplCrit {
@@ -4441,7 +3657,7 @@ impl crate::component::MetadataType for CnfgItmTypDefCmplCrit {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct CnfgItmTypSrcRcnRule {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -4450,7 +3666,12 @@ pub struct CnfgItmTypSrcRcnRule {
     pub cnfg_item_source_definition: String,
     #[serde(rename = "cnfgItemTypeDef", default)]
     pub cnfg_item_type_def: String,
-    #[serde(rename = "decayDays", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "decayDays",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub decay_days: Option<i32>,
     #[serde(rename = "label", default)]
     pub label: String,
@@ -4462,60 +3683,6 @@ pub struct CnfgItmTypSrcRcnRule {
     pub parent_cnfg_item_type: Option<String>,
     #[serde(rename = "priority", default)]
     pub priority: i32,
-}
-impl<'de> serde::Deserialize<'de> for CnfgItmTypSrcRcnRule {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for CnfgItmTypSrcRcnRule {
-    const NAME: &'static str = "CnfgItmTypSrcRcnRule";
-    const FIELDS: &'static [&'static str] = &[
-        "fullName",
-        "cnfgItemSourceDefinition",
-        "cnfgItemTypeDef",
-        "decayDays",
-        "label",
-        "parentCnfgItemType",
-        "priority",
-    ];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
-        let mut slot_cnfg_item_source_definition =
-            crate::struct_reader::Single::new("cnfgItemSourceDefinition");
-        let mut slot_cnfg_item_type_def = crate::struct_reader::Single::new("cnfgItemTypeDef");
-        let mut slot_decay_days = crate::struct_reader::Single::new("decayDays");
-        let mut slot_label = crate::struct_reader::Single::new("label");
-        let mut slot_parent_cnfg_item_type =
-            crate::struct_reader::Single::new("parentCnfgItemType");
-        let mut slot_priority = crate::struct_reader::Single::new("priority");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
-                Key::Declared("cnfgItemSourceDefinition") => {
-                    slot_cnfg_item_source_definition.read(&mut map)?
-                }
-                Key::Declared("cnfgItemTypeDef") => slot_cnfg_item_type_def.read(&mut map)?,
-                Key::Declared("decayDays") => {
-                    slot_decay_days.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("label") => slot_label.read(&mut map)?,
-                Key::Declared("parentCnfgItemType") => slot_parent_cnfg_item_type.read(&mut map)?,
-                Key::Declared("priority") => slot_priority.read(&mut map)?,
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            full_name: slot_full_name.or_default(),
-            cnfg_item_source_definition: slot_cnfg_item_source_definition.or_default(),
-            cnfg_item_type_def: slot_cnfg_item_type_def.or_default(),
-            decay_days: slot_decay_days.or_default(),
-            label: slot_label.or_default(),
-            parent_cnfg_item_type: slot_parent_cnfg_item_type.or_default(),
-            priority: slot_priority.or_default(),
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl CnfgItmTypSrcRcnRule {
@@ -4686,7 +3853,7 @@ impl crate::component::MetadataType for CnfgItmTypSrcRcnRule {
 /// The Metadata API type `CnfgMgmtAssetStsQual`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-cnfgmgmtassetstsqual.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct CnfgMgmtAssetStsQual {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -4699,46 +3866,6 @@ pub struct CnfgMgmtAssetStsQual {
     pub qualifier_type: QualifierType,
     #[serde(rename = "qualifierValue")]
     pub qualifier_value: QualifierValue,
-}
-impl<'de> serde::Deserialize<'de> for CnfgMgmtAssetStsQual {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for CnfgMgmtAssetStsQual {
-    const NAME: &'static str = "CnfgMgmtAssetStsQual";
-    const FIELDS: &'static [&'static str] = &[
-        "fullName",
-        "assetStatusValue",
-        "label",
-        "qualifierType",
-        "qualifierValue",
-    ];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
-        let mut slot_asset_status_value = crate::struct_reader::Single::new("assetStatusValue");
-        let mut slot_label = crate::struct_reader::Single::new("label");
-        let mut slot_qualifier_type = crate::struct_reader::Single::new("qualifierType");
-        let mut slot_qualifier_value = crate::struct_reader::Single::new("qualifierValue");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
-                Key::Declared("assetStatusValue") => slot_asset_status_value.read(&mut map)?,
-                Key::Declared("label") => slot_label.read(&mut map)?,
-                Key::Declared("qualifierType") => slot_qualifier_type.read(&mut map)?,
-                Key::Declared("qualifierValue") => slot_qualifier_value.read(&mut map)?,
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            full_name: slot_full_name.or_default(),
-            asset_status_value: slot_asset_status_value.or_default(),
-            label: slot_label.or_default(),
-            qualifier_type: slot_qualifier_type.required(&map)?,
-            qualifier_value: slot_qualifier_value.required(&map)?,
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl CnfgMgmtAssetStsQual {
@@ -4871,7 +3998,7 @@ impl crate::component::MetadataType for CnfgMgmtAssetStsQual {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct CnfgMgmtDataBndl {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -4894,53 +4021,6 @@ pub struct CnfgMgmtDataBndl {
     pub label: String,
     #[serde(rename = "nonBaseType")]
     pub non_base_type: CnfgMgmtDataBndlNonBaseType,
-}
-impl<'de> serde::Deserialize<'de> for CnfgMgmtDataBndl {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for CnfgMgmtDataBndl {
-    const NAME: &'static str = "CnfgMgmtDataBndl";
-    const FIELDS: &'static [&'static str] = &[
-        "fullName",
-        "baseBundleDependency",
-        "bundleType",
-        "bundleVersion",
-        "label",
-        "nonBaseType",
-    ];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
-        let mut slot_base_bundle_dependency =
-            crate::struct_reader::Single::new("baseBundleDependency");
-        let mut slot_bundle_type = crate::struct_reader::Single::new("bundleType");
-        let mut slot_bundle_version = crate::struct_reader::Single::new("bundleVersion");
-        let mut slot_label = crate::struct_reader::Single::new("label");
-        let mut slot_non_base_type = crate::struct_reader::Single::new("nonBaseType");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
-                Key::Declared("baseBundleDependency") => {
-                    slot_base_bundle_dependency.read(&mut map)?
-                }
-                Key::Declared("bundleType") => slot_bundle_type.read(&mut map)?,
-                Key::Declared("bundleVersion") => slot_bundle_version.read(&mut map)?,
-                Key::Declared("label") => slot_label.read(&mut map)?,
-                Key::Declared("nonBaseType") => slot_non_base_type.read(&mut map)?,
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            full_name: slot_full_name.or_default(),
-            base_bundle_dependency: slot_base_bundle_dependency.or_default(),
-            bundle_type: slot_bundle_type.required(&map)?,
-            bundle_version: slot_bundle_version.or_default(),
-            label: slot_label.or_default(),
-            non_base_type: slot_non_base_type.required(&map)?,
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl CnfgMgmtDataBndl {
@@ -5247,7 +4327,7 @@ impl crate::descriptor::Described for CnfgMgmtDataBndlType {
 /// The Metadata API type `CnfgMgmtItemFieldMap`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-cnfgmgmtitemfieldmap.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct CnfgMgmtItemFieldMap {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -5264,54 +4344,6 @@ pub struct CnfgMgmtItemFieldMap {
     pub sequence_number: i32,
     #[serde(rename = "sourceOfTruth")]
     pub source_of_truth: CnfgItmObjSourceOfTruthType,
-}
-impl<'de> serde::Deserialize<'de> for CnfgMgmtItemFieldMap {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for CnfgMgmtItemFieldMap {
-    const NAME: &'static str = "CnfgMgmtItemFieldMap";
-    const FIELDS: &'static [&'static str] = &[
-        "fullName",
-        "configItemField",
-        "label",
-        "objectField",
-        "objectName",
-        "sequenceNumber",
-        "sourceOfTruth",
-    ];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
-        let mut slot_config_item_field = crate::struct_reader::Single::new("configItemField");
-        let mut slot_label = crate::struct_reader::Single::new("label");
-        let mut slot_object_field = crate::struct_reader::Single::new("objectField");
-        let mut slot_object_name = crate::struct_reader::Single::new("objectName");
-        let mut slot_sequence_number = crate::struct_reader::Single::new("sequenceNumber");
-        let mut slot_source_of_truth = crate::struct_reader::Single::new("sourceOfTruth");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
-                Key::Declared("configItemField") => slot_config_item_field.read(&mut map)?,
-                Key::Declared("label") => slot_label.read(&mut map)?,
-                Key::Declared("objectField") => slot_object_field.read(&mut map)?,
-                Key::Declared("objectName") => slot_object_name.read(&mut map)?,
-                Key::Declared("sequenceNumber") => slot_sequence_number.read(&mut map)?,
-                Key::Declared("sourceOfTruth") => slot_source_of_truth.read(&mut map)?,
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            full_name: slot_full_name.or_default(),
-            config_item_field: slot_config_item_field.or_default(),
-            label: slot_label.or_default(),
-            object_field: slot_object_field.or_default(),
-            object_name: slot_object_name.required(&map)?,
-            sequence_number: slot_sequence_number.or_default(),
-            source_of_truth: slot_source_of_truth.required(&map)?,
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl CnfgMgmtItemFieldMap {
@@ -5483,7 +4515,7 @@ impl crate::component::MetadataType for CnfgMgmtItemFieldMap {
 /// The Metadata API type `CnfgMgmtItemValueMap`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-cnfgmgmtitemvaluemap.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct CnfgMgmtItemValueMap {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -5498,56 +4530,6 @@ pub struct CnfgMgmtItemValueMap {
     pub object_field_value: String,
     #[serde(rename = "sequenceNumber", default)]
     pub sequence_number: i32,
-}
-impl<'de> serde::Deserialize<'de> for CnfgMgmtItemValueMap {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for CnfgMgmtItemValueMap {
-    const NAME: &'static str = "CnfgMgmtItemValueMap";
-    const FIELDS: &'static [&'static str] = &[
-        "fullName",
-        "cnfgMgmtItemFieldMap",
-        "configItemFieldValue",
-        "label",
-        "objectFieldValue",
-        "sequenceNumber",
-    ];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
-        let mut slot_cnfg_mgmt_item_field_map =
-            crate::struct_reader::Single::new("cnfgMgmtItemFieldMap");
-        let mut slot_config_item_field_value =
-            crate::struct_reader::Single::new("configItemFieldValue");
-        let mut slot_label = crate::struct_reader::Single::new("label");
-        let mut slot_object_field_value = crate::struct_reader::Single::new("objectFieldValue");
-        let mut slot_sequence_number = crate::struct_reader::Single::new("sequenceNumber");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
-                Key::Declared("cnfgMgmtItemFieldMap") => {
-                    slot_cnfg_mgmt_item_field_map.read(&mut map)?
-                }
-                Key::Declared("configItemFieldValue") => {
-                    slot_config_item_field_value.read(&mut map)?
-                }
-                Key::Declared("label") => slot_label.read(&mut map)?,
-                Key::Declared("objectFieldValue") => slot_object_field_value.read(&mut map)?,
-                Key::Declared("sequenceNumber") => slot_sequence_number.read(&mut map)?,
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            full_name: slot_full_name.or_default(),
-            cnfg_mgmt_item_field_map: slot_cnfg_mgmt_item_field_map.or_default(),
-            config_item_field_value: slot_config_item_field_value.or_default(),
-            label: slot_label.or_default(),
-            object_field_value: slot_object_field_value.or_default(),
-            sequence_number: slot_sequence_number.or_default(),
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl CnfgMgmtItemValueMap {
@@ -5706,7 +4688,7 @@ impl crate::component::MetadataType for CnfgMgmtItemValueMap {
 /// The Metadata API type `CnfgMgmtRcnRuleSugg`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-cnfgmgmtrcnrulesugg.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct CnfgMgmtRcnRuleSugg {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -5737,88 +4719,6 @@ pub struct CnfgMgmtRcnRuleSugg {
     pub cnfg_mgmt_rcn_rule_sugg_type: String,
     #[serde(rename = "label", default)]
     pub label: String,
-}
-impl<'de> serde::Deserialize<'de> for CnfgMgmtRcnRuleSugg {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for CnfgMgmtRcnRuleSugg {
-    const NAME: &'static str = "CnfgMgmtRcnRuleSugg";
-    const FIELDS: &'static [&'static str] = &[
-        "fullName",
-        "cnfgItemCompCiType",
-        "cnfgItemTypeAttrRelDef",
-        "cnfgItemTypeDef",
-        "cnfgMgmtRcnRuleSuggGenAt",
-        "cnfgMgmtRcnRuleSuggPriorities",
-        "cnfgMgmtRcnRuleSuggReasoning",
-        "cnfgMgmtRcnRuleSuggStatus",
-        "cnfgMgmtRcnRuleSuggType",
-        "label",
-    ];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
-        let mut slot_cnfg_item_comp_ci_type =
-            crate::struct_reader::Single::new("cnfgItemCompCiType");
-        let mut slot_cnfg_item_type_attr_rel_def =
-            crate::struct_reader::Single::new("cnfgItemTypeAttrRelDef");
-        let mut slot_cnfg_item_type_def = crate::struct_reader::Single::new("cnfgItemTypeDef");
-        let mut slot_cnfg_mgmt_rcn_rule_sugg_gen_at =
-            crate::struct_reader::Single::new("cnfgMgmtRcnRuleSuggGenAt");
-        let mut slot_cnfg_mgmt_rcn_rule_sugg_priorities =
-            crate::struct_reader::Single::new("cnfgMgmtRcnRuleSuggPriorities");
-        let mut slot_cnfg_mgmt_rcn_rule_sugg_reasoning =
-            crate::struct_reader::Single::new("cnfgMgmtRcnRuleSuggReasoning");
-        let mut slot_cnfg_mgmt_rcn_rule_sugg_status =
-            crate::struct_reader::Single::new("cnfgMgmtRcnRuleSuggStatus");
-        let mut slot_cnfg_mgmt_rcn_rule_sugg_type =
-            crate::struct_reader::Single::new("cnfgMgmtRcnRuleSuggType");
-        let mut slot_label = crate::struct_reader::Single::new("label");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
-                Key::Declared("cnfgItemCompCiType") => {
-                    slot_cnfg_item_comp_ci_type.read(&mut map)?
-                }
-                Key::Declared("cnfgItemTypeAttrRelDef") => {
-                    slot_cnfg_item_type_attr_rel_def.read(&mut map)?
-                }
-                Key::Declared("cnfgItemTypeDef") => slot_cnfg_item_type_def.read(&mut map)?,
-                Key::Declared("cnfgMgmtRcnRuleSuggGenAt") => {
-                    slot_cnfg_mgmt_rcn_rule_sugg_gen_at.read(&mut map)?
-                }
-                Key::Declared("cnfgMgmtRcnRuleSuggPriorities") => {
-                    slot_cnfg_mgmt_rcn_rule_sugg_priorities.read(&mut map)?
-                }
-                Key::Declared("cnfgMgmtRcnRuleSuggReasoning") => {
-                    slot_cnfg_mgmt_rcn_rule_sugg_reasoning.read(&mut map)?
-                }
-                Key::Declared("cnfgMgmtRcnRuleSuggStatus") => {
-                    slot_cnfg_mgmt_rcn_rule_sugg_status.read(&mut map)?
-                }
-                Key::Declared("cnfgMgmtRcnRuleSuggType") => {
-                    slot_cnfg_mgmt_rcn_rule_sugg_type.read(&mut map)?
-                }
-                Key::Declared("label") => slot_label.read(&mut map)?,
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            full_name: slot_full_name.or_default(),
-            cnfg_item_comp_ci_type: slot_cnfg_item_comp_ci_type.or_default(),
-            cnfg_item_type_attr_rel_def: slot_cnfg_item_type_attr_rel_def.or_default(),
-            cnfg_item_type_def: slot_cnfg_item_type_def.or_default(),
-            cnfg_mgmt_rcn_rule_sugg_gen_at: slot_cnfg_mgmt_rcn_rule_sugg_gen_at.required(&map)?,
-            cnfg_mgmt_rcn_rule_sugg_priorities: slot_cnfg_mgmt_rcn_rule_sugg_priorities
-                .or_default(),
-            cnfg_mgmt_rcn_rule_sugg_reasoning: slot_cnfg_mgmt_rcn_rule_sugg_reasoning.or_default(),
-            cnfg_mgmt_rcn_rule_sugg_status: slot_cnfg_mgmt_rcn_rule_sugg_status.or_default(),
-            cnfg_mgmt_rcn_rule_sugg_type: slot_cnfg_mgmt_rcn_rule_sugg_type.or_default(),
-            label: slot_label.or_default(),
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl CnfgMgmtRcnRuleSugg {
@@ -6065,7 +4965,7 @@ impl crate::component::MetadataType for CnfgMgmtRcnRuleSugg {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct CnfgMgmtRelationTypeDef {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -6087,68 +4987,10 @@ pub struct CnfgMgmtRelationTypeDef {
     #[serde(
         rename = "usageStatus",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub usage_status: Option<CnfgUsageStatus>,
-}
-impl<'de> serde::Deserialize<'de> for CnfgMgmtRelationTypeDef {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for CnfgMgmtRelationTypeDef {
-    const NAME: &'static str = "CnfgMgmtRelationTypeDef";
-    const FIELDS: &'static [&'static str] = &[
-        "fullName",
-        "colorCode",
-        "directRelationshipName",
-        "inverseRelationshipName",
-        "label",
-        "lineStrokeSpecification",
-        "usageStatus",
-    ];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
-        let mut slot_color_code = crate::struct_reader::Single::new("colorCode");
-        let mut slot_direct_relationship_name =
-            crate::struct_reader::Single::new("directRelationshipName");
-        let mut slot_inverse_relationship_name =
-            crate::struct_reader::Single::new("inverseRelationshipName");
-        let mut slot_label = crate::struct_reader::Single::new("label");
-        let mut slot_line_stroke_specification =
-            crate::struct_reader::Single::new("lineStrokeSpecification");
-        let mut slot_usage_status = crate::struct_reader::Single::new("usageStatus");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
-                Key::Declared("colorCode") => slot_color_code.read(&mut map)?,
-                Key::Declared("directRelationshipName") => {
-                    slot_direct_relationship_name.read(&mut map)?
-                }
-                Key::Declared("inverseRelationshipName") => {
-                    slot_inverse_relationship_name.read(&mut map)?
-                }
-                Key::Declared("label") => slot_label.read(&mut map)?,
-                Key::Declared("lineStrokeSpecification") => {
-                    slot_line_stroke_specification.read(&mut map)?
-                }
-                Key::Declared("usageStatus") => {
-                    slot_usage_status.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            full_name: slot_full_name.or_default(),
-            color_code: slot_color_code.or_default(),
-            direct_relationship_name: slot_direct_relationship_name.or_default(),
-            inverse_relationship_name: slot_inverse_relationship_name.or_default(),
-            label: slot_label.or_default(),
-            line_stroke_specification: slot_line_stroke_specification.or_default(),
-            usage_status: slot_usage_status.or_default(),
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl CnfgMgmtRelationTypeDef {
@@ -6325,7 +5167,7 @@ impl crate::component::MetadataType for CnfgMgmtRelationTypeDef {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct CnfgMgmtSvcMapLyot {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -6341,6 +5183,7 @@ pub struct CnfgMgmtSvcMapLyot {
     #[serde(
         rename = "includesExternalCnfgItms",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub includes_external_cnfg_itms: Option<bool>,
@@ -6356,65 +5199,6 @@ pub struct CnfgMgmtSvcMapLyot {
     pub is_predefined_svc_map_lyot: bool,
     #[serde(rename = "label", default)]
     pub label: String,
-}
-impl<'de> serde::Deserialize<'de> for CnfgMgmtSvcMapLyot {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for CnfgMgmtSvcMapLyot {
-    const NAME: &'static str = "CnfgMgmtSvcMapLyot";
-    const FIELDS: &'static [&'static str] = &[
-        "fullName",
-        "cnfgMgmtDataBndl",
-        "displayName",
-        "includesExternalCnfgItms",
-        "internalName",
-        "isActive",
-        "isPredefinedSvcMapLyot",
-        "label",
-    ];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
-        let mut slot_cnfg_mgmt_data_bndl = crate::struct_reader::Single::new("cnfgMgmtDataBndl");
-        let mut slot_display_name = crate::struct_reader::Single::new("displayName");
-        let mut slot_includes_external_cnfg_itms =
-            crate::struct_reader::Single::new("includesExternalCnfgItms");
-        let mut slot_internal_name = crate::struct_reader::Single::new("internalName");
-        let mut slot_is_active = crate::struct_reader::Single::new("isActive");
-        let mut slot_is_predefined_svc_map_lyot =
-            crate::struct_reader::Single::new("isPredefinedSvcMapLyot");
-        let mut slot_label = crate::struct_reader::Single::new("label");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
-                Key::Declared("cnfgMgmtDataBndl") => slot_cnfg_mgmt_data_bndl.read(&mut map)?,
-                Key::Declared("displayName") => slot_display_name.read(&mut map)?,
-                Key::Declared("includesExternalCnfgItms") => {
-                    slot_includes_external_cnfg_itms
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("internalName") => slot_internal_name.read(&mut map)?,
-                Key::Declared("isActive") => slot_is_active.read(&mut map)?,
-                Key::Declared("isPredefinedSvcMapLyot") => {
-                    slot_is_predefined_svc_map_lyot.read(&mut map)?
-                }
-                Key::Declared("label") => slot_label.read(&mut map)?,
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            full_name: slot_full_name.or_default(),
-            cnfg_mgmt_data_bndl: slot_cnfg_mgmt_data_bndl.or_default(),
-            display_name: slot_display_name.or_default(),
-            includes_external_cnfg_itms: slot_includes_external_cnfg_itms.or_default(),
-            internal_name: slot_internal_name.or_default(),
-            is_active: slot_is_active.or_default(),
-            is_predefined_svc_map_lyot: slot_is_predefined_svc_map_lyot.or_default(),
-            label: slot_label.or_default(),
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl CnfgMgmtSvcMapLyot {

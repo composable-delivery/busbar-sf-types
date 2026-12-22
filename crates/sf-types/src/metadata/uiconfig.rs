@@ -56,58 +56,64 @@ impl<'de> crate::struct_reader::FromMap<'de> for DynUiCardElmntActionDef {
         "targetReferenceName",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_action_name = crate::struct_reader::Single::new("actionName");
-        let mut slot_action_type = crate::struct_reader::Single::new("actionType");
-        let mut slot_condition_configuration =
-            crate::struct_reader::Single::new("conditionConfiguration");
-        let mut slot_dyn_ui_card_elmnt_actn_dtasrc = crate::struct_reader::List::new();
-        let mut slot_icon_name = crate::struct_reader::Single::new("iconName");
-        let mut slot_label = crate::struct_reader::Single::new("label");
-        let mut slot_open_in = crate::struct_reader::Single::new("openIn");
-        let mut slot_order = crate::struct_reader::Single::new("order");
-        let mut slot_property_configuration =
-            crate::struct_reader::Single::new("propertyConfiguration");
-        let mut slot_target_reference_name =
-            crate::struct_reader::Single::new("targetReferenceName");
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, required, Keys};
+        let mut slot_action_name = None;
+        let mut slot_action_type = None;
+        let mut slot_condition_configuration = None;
+        let mut slot_dyn_ui_card_elmnt_actn_dtasrc = Default::default();
+        let mut slot_icon_name = None;
+        let mut slot_label = None;
+        let mut slot_open_in = None;
+        let mut slot_order = None;
+        let mut slot_property_configuration = None;
+        let mut slot_target_reference_name = None;
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("actionName") => slot_action_name.read(&mut map)?,
-                Key::Declared("actionType") => slot_action_type.read(&mut map)?,
-                Key::Declared("conditionConfiguration") => {
-                    slot_condition_configuration.read(&mut map)?
-                }
-                Key::Declared("dynUiCardElmntActnDtasrc") => {
-                    slot_dyn_ui_card_elmnt_actn_dtasrc.read(&mut map)?
-                }
-                Key::Declared("iconName") => slot_icon_name.read(&mut map)?,
-                Key::Declared("label") => slot_label.read(&mut map)?,
-                Key::Declared("openIn") => {
-                    slot_open_in.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("order") => {
-                    slot_order.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("propertyConfiguration") => {
-                    slot_property_configuration.read(&mut map)?
-                }
-                Key::Declared("targetReferenceName") => {
-                    slot_target_reference_name.read(&mut map)?
-                }
+                Some(0) => read_single(&mut slot_action_name, "actionName", &mut map)?,
+                Some(1) => read_single(&mut slot_action_type, "actionType", &mut map)?,
+                Some(2) => read_single(
+                    &mut slot_condition_configuration,
+                    "conditionConfiguration",
+                    &mut map,
+                )?,
+                Some(3) => append(&mut slot_dyn_ui_card_elmnt_actn_dtasrc, &mut map)?,
+                Some(4) => read_single(&mut slot_icon_name, "iconName", &mut map)?,
+                Some(5) => read_single(&mut slot_label, "label", &mut map)?,
+                Some(6) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_open_in,
+                    "openIn",
+                    &mut map,
+                )?,
+                Some(7) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_order,
+                    "order",
+                    &mut map,
+                )?,
+                Some(8) => read_single(
+                    &mut slot_property_configuration,
+                    "propertyConfiguration",
+                    &mut map,
+                )?,
+                Some(9) => read_single(
+                    &mut slot_target_reference_name,
+                    "targetReferenceName",
+                    &mut map,
+                )?,
                 _ => ignore(&mut map)?,
             }
         }
+        let slot_action_type = required(slot_action_type, "actionType", &map)?;
         Ok(Self {
-            action_name: slot_action_name.or_default(),
-            action_type: slot_action_type.required(&map)?,
-            condition_configuration: slot_condition_configuration.or_default(),
-            dyn_ui_card_elmnt_actn_dtasrc: slot_dyn_ui_card_elmnt_actn_dtasrc.finish(),
-            icon_name: slot_icon_name.or_default(),
-            label: slot_label.or_default(),
-            open_in: slot_open_in.or_default(),
-            order: slot_order.or_default(),
-            property_configuration: slot_property_configuration.or_default(),
-            target_reference_name: slot_target_reference_name.or_default(),
+            action_name: slot_action_name.unwrap_or_default(),
+            action_type: slot_action_type,
+            condition_configuration: slot_condition_configuration.unwrap_or_default(),
+            dyn_ui_card_elmnt_actn_dtasrc: slot_dyn_ui_card_elmnt_actn_dtasrc,
+            icon_name: slot_icon_name.unwrap_or_default(),
+            label: slot_label.unwrap_or_default(),
+            open_in: slot_open_in.unwrap_or_default(),
+            order: slot_order.unwrap_or_default(),
+            property_configuration: slot_property_configuration.unwrap_or_default(),
+            target_reference_name: slot_target_reference_name.unwrap_or_default(),
         })
     }
 }
@@ -331,7 +337,7 @@ impl crate::descriptor::Described for DynUiCardElmntActionDef {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &DYN_UI_CARD_ELMNT_ACTION_DEF_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct DynUiCardElmntActnDtasrc {
     #[serde(rename = "datasourceName", default)]
@@ -344,37 +350,6 @@ pub struct DynUiCardElmntActnDtasrc {
     pub property_configuration: Option<String>,
     #[serde(rename = "type")]
     pub r#type: DynamicUiCardDatasourceType,
-}
-impl<'de> serde::Deserialize<'de> for DynUiCardElmntActnDtasrc {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for DynUiCardElmntActnDtasrc {
-    const NAME: &'static str = "DynUiCardElmntActnDtasrc";
-    const FIELDS: &'static [&'static str] = &["datasourceName", "propertyConfiguration", "type"];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_datasource_name = crate::struct_reader::Single::new("datasourceName");
-        let mut slot_property_configuration =
-            crate::struct_reader::Single::new("propertyConfiguration");
-        let mut slot_type = crate::struct_reader::Single::new("type");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("datasourceName") => slot_datasource_name.read(&mut map)?,
-                Key::Declared("propertyConfiguration") => {
-                    slot_property_configuration.read(&mut map)?
-                }
-                Key::Declared("type") => slot_type.read(&mut map)?,
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            datasource_name: slot_datasource_name.or_default(),
-            property_configuration: slot_property_configuration.or_default(),
-            r#type: slot_type.required(&map)?,
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl DynUiCardElmntActnDtasrc {
@@ -517,58 +492,64 @@ impl<'de> crate::struct_reader::FromMap<'de> for DynUiCardEventActionDef {
         "targetReferenceName",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_action_name = crate::struct_reader::Single::new("actionName");
-        let mut slot_action_type = crate::struct_reader::Single::new("actionType");
-        let mut slot_dyn_ui_card_evnt_action_dtasrc = crate::struct_reader::List::new();
-        let mut slot_filter_cond_configuration =
-            crate::struct_reader::Single::new("filterCondConfiguration");
-        let mut slot_icon_name = crate::struct_reader::Single::new("iconName");
-        let mut slot_label = crate::struct_reader::Single::new("label");
-        let mut slot_open_in = crate::struct_reader::Single::new("openIn");
-        let mut slot_order = crate::struct_reader::Single::new("order");
-        let mut slot_property_configuration =
-            crate::struct_reader::Single::new("propertyConfiguration");
-        let mut slot_target_reference_name =
-            crate::struct_reader::Single::new("targetReferenceName");
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, required, Keys};
+        let mut slot_action_name = None;
+        let mut slot_action_type = None;
+        let mut slot_dyn_ui_card_evnt_action_dtasrc = Default::default();
+        let mut slot_filter_cond_configuration = None;
+        let mut slot_icon_name = None;
+        let mut slot_label = None;
+        let mut slot_open_in = None;
+        let mut slot_order = None;
+        let mut slot_property_configuration = None;
+        let mut slot_target_reference_name = None;
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("actionName") => slot_action_name.read(&mut map)?,
-                Key::Declared("actionType") => slot_action_type.read(&mut map)?,
-                Key::Declared("dynUiCardEvntActionDtasrc") => {
-                    slot_dyn_ui_card_evnt_action_dtasrc.read(&mut map)?
-                }
-                Key::Declared("filterCondConfiguration") => {
-                    slot_filter_cond_configuration.read(&mut map)?
-                }
-                Key::Declared("iconName") => slot_icon_name.read(&mut map)?,
-                Key::Declared("label") => slot_label.read(&mut map)?,
-                Key::Declared("openIn") => {
-                    slot_open_in.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("order") => {
-                    slot_order.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("propertyConfiguration") => {
-                    slot_property_configuration.read(&mut map)?
-                }
-                Key::Declared("targetReferenceName") => {
-                    slot_target_reference_name.read(&mut map)?
-                }
+                Some(0) => read_single(&mut slot_action_name, "actionName", &mut map)?,
+                Some(1) => read_single(&mut slot_action_type, "actionType", &mut map)?,
+                Some(2) => append(&mut slot_dyn_ui_card_evnt_action_dtasrc, &mut map)?,
+                Some(3) => read_single(
+                    &mut slot_filter_cond_configuration,
+                    "filterCondConfiguration",
+                    &mut map,
+                )?,
+                Some(4) => read_single(&mut slot_icon_name, "iconName", &mut map)?,
+                Some(5) => read_single(&mut slot_label, "label", &mut map)?,
+                Some(6) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_open_in,
+                    "openIn",
+                    &mut map,
+                )?,
+                Some(7) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_order,
+                    "order",
+                    &mut map,
+                )?,
+                Some(8) => read_single(
+                    &mut slot_property_configuration,
+                    "propertyConfiguration",
+                    &mut map,
+                )?,
+                Some(9) => read_single(
+                    &mut slot_target_reference_name,
+                    "targetReferenceName",
+                    &mut map,
+                )?,
                 _ => ignore(&mut map)?,
             }
         }
+        let slot_action_type = required(slot_action_type, "actionType", &map)?;
         Ok(Self {
-            action_name: slot_action_name.or_default(),
-            action_type: slot_action_type.required(&map)?,
-            dyn_ui_card_evnt_action_dtasrc: slot_dyn_ui_card_evnt_action_dtasrc.finish(),
-            filter_cond_configuration: slot_filter_cond_configuration.or_default(),
-            icon_name: slot_icon_name.or_default(),
-            label: slot_label.or_default(),
-            open_in: slot_open_in.or_default(),
-            order: slot_order.or_default(),
-            property_configuration: slot_property_configuration.or_default(),
-            target_reference_name: slot_target_reference_name.or_default(),
+            action_name: slot_action_name.unwrap_or_default(),
+            action_type: slot_action_type,
+            dyn_ui_card_evnt_action_dtasrc: slot_dyn_ui_card_evnt_action_dtasrc,
+            filter_cond_configuration: slot_filter_cond_configuration.unwrap_or_default(),
+            icon_name: slot_icon_name.unwrap_or_default(),
+            label: slot_label.unwrap_or_default(),
+            open_in: slot_open_in.unwrap_or_default(),
+            order: slot_order.unwrap_or_default(),
+            property_configuration: slot_property_configuration.unwrap_or_default(),
+            target_reference_name: slot_target_reference_name.unwrap_or_default(),
         })
     }
 }
@@ -788,7 +769,7 @@ impl crate::descriptor::Described for DynUiCardEventActionDef {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &DYN_UI_CARD_EVENT_ACTION_DEF_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct DynUiCardEvntActionDtasrc {
     #[serde(rename = "dataSourceName", default)]
@@ -801,37 +782,6 @@ pub struct DynUiCardEvntActionDtasrc {
     pub property_configuration: Option<String>,
     #[serde(rename = "type")]
     pub r#type: DynamicUiCardDatasourceType,
-}
-impl<'de> serde::Deserialize<'de> for DynUiCardEvntActionDtasrc {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for DynUiCardEvntActionDtasrc {
-    const NAME: &'static str = "DynUiCardEvntActionDtasrc";
-    const FIELDS: &'static [&'static str] = &["dataSourceName", "propertyConfiguration", "type"];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_data_source_name = crate::struct_reader::Single::new("dataSourceName");
-        let mut slot_property_configuration =
-            crate::struct_reader::Single::new("propertyConfiguration");
-        let mut slot_type = crate::struct_reader::Single::new("type");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("dataSourceName") => slot_data_source_name.read(&mut map)?,
-                Key::Declared("propertyConfiguration") => {
-                    slot_property_configuration.read(&mut map)?
-                }
-                Key::Declared("type") => slot_type.read(&mut map)?,
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            data_source_name: slot_data_source_name.or_default(),
-            property_configuration: slot_property_configuration.or_default(),
-            r#type: slot_type.required(&map)?,
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl DynUiCardEvntActionDtasrc {
@@ -1220,7 +1170,7 @@ impl crate::descriptor::Described for DynamicUiCardBaseElementType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &DYNAMIC_UI_CARD_BASE_ELEMENT_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct DynamicUiCardDataSource {
     #[serde(rename = "dataSourceName", default)]
@@ -1239,45 +1189,6 @@ pub struct DynamicUiCardDataSource {
     pub sample_response: Option<String>,
     #[serde(rename = "type")]
     pub r#type: DynamicUiCardDatasourceType,
-}
-impl<'de> serde::Deserialize<'de> for DynamicUiCardDataSource {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for DynamicUiCardDataSource {
-    const NAME: &'static str = "DynamicUiCardDataSource";
-    const FIELDS: &'static [&'static str] = &[
-        "dataSourceName",
-        "propertyConfiguration",
-        "sampleResponse",
-        "type",
-    ];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_data_source_name = crate::struct_reader::Single::new("dataSourceName");
-        let mut slot_property_configuration =
-            crate::struct_reader::Single::new("propertyConfiguration");
-        let mut slot_sample_response = crate::struct_reader::Single::new("sampleResponse");
-        let mut slot_type = crate::struct_reader::Single::new("type");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("dataSourceName") => slot_data_source_name.read(&mut map)?,
-                Key::Declared("propertyConfiguration") => {
-                    slot_property_configuration.read(&mut map)?
-                }
-                Key::Declared("sampleResponse") => slot_sample_response.read(&mut map)?,
-                Key::Declared("type") => slot_type.read(&mut map)?,
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            data_source_name: slot_data_source_name.or_default(),
-            property_configuration: slot_property_configuration.or_default(),
-            sample_response: slot_sample_response.or_default(),
-            r#type: slot_type.required(&map)?,
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl DynamicUiCardDataSource {
@@ -1488,36 +1399,36 @@ impl<'de> crate::struct_reader::FromMap<'de> for DynamicUiCardDefinition {
         "masterLabel",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
-        let mut slot_active_version_number =
-            crate::struct_reader::Single::new("activeVersionNumber");
-        let mut slot_dynamic_ui_card_version = crate::struct_reader::List::new();
-        let mut slot_is_protected = crate::struct_reader::Single::new("isProtected");
-        let mut slot_master_label = crate::struct_reader::Single::new("masterLabel");
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        let mut slot_full_name = None;
+        let mut slot_active_version_number = None;
+        let mut slot_dynamic_ui_card_version = Default::default();
+        let mut slot_is_protected = None;
+        let mut slot_master_label = None;
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
-                Key::Declared("activeVersionNumber") => {
-                    slot_active_version_number
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("dynamicUiCardVersion") => {
-                    slot_dynamic_ui_card_version.read(&mut map)?
-                }
-                Key::Declared("isProtected") => {
-                    slot_is_protected.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("masterLabel") => slot_master_label.read(&mut map)?,
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_active_version_number,
+                    "activeVersionNumber",
+                    &mut map,
+                )?,
+                Some(2) => append(&mut slot_dynamic_ui_card_version, &mut map)?,
+                Some(3) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_protected,
+                    "isProtected",
+                    &mut map,
+                )?,
+                Some(4) => read_single(&mut slot_master_label, "masterLabel", &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
         Ok(Self {
-            full_name: slot_full_name.or_default(),
-            active_version_number: slot_active_version_number.or_default(),
-            dynamic_ui_card_version: slot_dynamic_ui_card_version.finish(),
-            is_protected: slot_is_protected.or_default(),
-            master_label: slot_master_label.or_default(),
+            full_name: slot_full_name.unwrap_or_default(),
+            active_version_number: slot_active_version_number.unwrap_or_default(),
+            dynamic_ui_card_version: slot_dynamic_ui_card_version,
+            is_protected: slot_is_protected.unwrap_or_default(),
+            master_label: slot_master_label.unwrap_or_default(),
         })
     }
 }
@@ -1713,54 +1624,62 @@ impl<'de> crate::struct_reader::FromMap<'de> for DynamicUiCardElementDef {
         "styleConfiguration",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_base_element_type = crate::struct_reader::Single::new("baseElementType");
-        let mut slot_condition_configuration =
-            crate::struct_reader::Single::new("conditionConfiguration");
-        let mut slot_dyn_ui_card_elmnt_action_def = crate::struct_reader::List::new();
-        let mut slot_element_name = crate::struct_reader::Single::new("elementName");
-        let mut slot_parent_element_name = crate::struct_reader::Single::new("parentElementName");
-        let mut slot_property_configuration =
-            crate::struct_reader::Single::new("propertyConfiguration");
-        let mut slot_reference_record_name =
-            crate::struct_reader::Single::new("referenceRecordName");
-        let mut slot_sequence_number = crate::struct_reader::Single::new("sequenceNumber");
-        let mut slot_style_configuration = crate::struct_reader::Single::new("styleConfiguration");
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        let mut slot_base_element_type = None;
+        let mut slot_condition_configuration = None;
+        let mut slot_dyn_ui_card_elmnt_action_def = Default::default();
+        let mut slot_element_name = None;
+        let mut slot_parent_element_name = None;
+        let mut slot_property_configuration = None;
+        let mut slot_reference_record_name = None;
+        let mut slot_sequence_number = None;
+        let mut slot_style_configuration = None;
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("baseElementType") => {
-                    slot_base_element_type
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
+                Some(0) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_base_element_type,
+                    "baseElementType",
+                    &mut map,
+                )?,
+                Some(1) => read_single(
+                    &mut slot_condition_configuration,
+                    "conditionConfiguration",
+                    &mut map,
+                )?,
+                Some(2) => append(&mut slot_dyn_ui_card_elmnt_action_def, &mut map)?,
+                Some(3) => read_single(&mut slot_element_name, "elementName", &mut map)?,
+                Some(4) => {
+                    read_single(&mut slot_parent_element_name, "parentElementName", &mut map)?
                 }
-                Key::Declared("conditionConfiguration") => {
-                    slot_condition_configuration.read(&mut map)?
-                }
-                Key::Declared("dynUiCardElmntActionDef") => {
-                    slot_dyn_ui_card_elmnt_action_def.read(&mut map)?
-                }
-                Key::Declared("elementName") => slot_element_name.read(&mut map)?,
-                Key::Declared("parentElementName") => slot_parent_element_name.read(&mut map)?,
-                Key::Declared("propertyConfiguration") => {
-                    slot_property_configuration.read(&mut map)?
-                }
-                Key::Declared("referenceRecordName") => {
-                    slot_reference_record_name.read(&mut map)?
-                }
-                Key::Declared("sequenceNumber") => slot_sequence_number.read(&mut map)?,
-                Key::Declared("styleConfiguration") => slot_style_configuration.read(&mut map)?,
+                Some(5) => read_single(
+                    &mut slot_property_configuration,
+                    "propertyConfiguration",
+                    &mut map,
+                )?,
+                Some(6) => read_single(
+                    &mut slot_reference_record_name,
+                    "referenceRecordName",
+                    &mut map,
+                )?,
+                Some(7) => read_single(&mut slot_sequence_number, "sequenceNumber", &mut map)?,
+                Some(8) => read_single(
+                    &mut slot_style_configuration,
+                    "styleConfiguration",
+                    &mut map,
+                )?,
                 _ => ignore(&mut map)?,
             }
         }
         Ok(Self {
-            base_element_type: slot_base_element_type.or_default(),
-            condition_configuration: slot_condition_configuration.or_default(),
-            dyn_ui_card_elmnt_action_def: slot_dyn_ui_card_elmnt_action_def.finish(),
-            element_name: slot_element_name.or_default(),
-            parent_element_name: slot_parent_element_name.or_default(),
-            property_configuration: slot_property_configuration.or_default(),
-            reference_record_name: slot_reference_record_name.or_default(),
-            sequence_number: slot_sequence_number.or_default(),
-            style_configuration: slot_style_configuration.or_default(),
+            base_element_type: slot_base_element_type.unwrap_or_default(),
+            condition_configuration: slot_condition_configuration.unwrap_or_default(),
+            dyn_ui_card_elmnt_action_def: slot_dyn_ui_card_elmnt_action_def,
+            element_name: slot_element_name.unwrap_or_default(),
+            parent_element_name: slot_parent_element_name.unwrap_or_default(),
+            property_configuration: slot_property_configuration.unwrap_or_default(),
+            reference_record_name: slot_reference_record_name.unwrap_or_default(),
+            sequence_number: slot_sequence_number.unwrap_or_default(),
+            style_configuration: slot_style_configuration.unwrap_or_default(),
         })
     }
 }
@@ -2016,41 +1935,43 @@ impl<'de> crate::struct_reader::FromMap<'de> for DynamicUiCardEventDef {
         "type",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_channel_name = crate::struct_reader::Single::new("channelName");
-        let mut slot_display_name = crate::struct_reader::Single::new("displayName");
-        let mut slot_dyn_ui_card_event_action_def = crate::struct_reader::List::new();
-        let mut slot_event_name = crate::struct_reader::Single::new("eventName");
-        let mut slot_is_spinner_shown = crate::struct_reader::Single::new("isSpinnerShown");
-        let mut slot_record_index = crate::struct_reader::Single::new("recordIndex");
-        let mut slot_type = crate::struct_reader::Single::new("type");
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, required, Keys};
+        let mut slot_channel_name = None;
+        let mut slot_display_name = None;
+        let mut slot_dyn_ui_card_event_action_def = Default::default();
+        let mut slot_event_name = None;
+        let mut slot_is_spinner_shown = None;
+        let mut slot_record_index = None;
+        let mut slot_type = None;
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("channelName") => slot_channel_name.read(&mut map)?,
-                Key::Declared("displayName") => slot_display_name.read(&mut map)?,
-                Key::Declared("dynUiCardEventActionDef") => {
-                    slot_dyn_ui_card_event_action_def.read(&mut map)?
-                }
-                Key::Declared("eventName") => slot_event_name.read(&mut map)?,
-                Key::Declared("isSpinnerShown") => {
-                    slot_is_spinner_shown
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("recordIndex") => {
-                    slot_record_index.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("type") => slot_type.read(&mut map)?,
+                Some(0) => read_single(&mut slot_channel_name, "channelName", &mut map)?,
+                Some(1) => read_single(&mut slot_display_name, "displayName", &mut map)?,
+                Some(2) => append(&mut slot_dyn_ui_card_event_action_def, &mut map)?,
+                Some(3) => read_single(&mut slot_event_name, "eventName", &mut map)?,
+                Some(4) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_spinner_shown,
+                    "isSpinnerShown",
+                    &mut map,
+                )?,
+                Some(5) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_record_index,
+                    "recordIndex",
+                    &mut map,
+                )?,
+                Some(6) => read_single(&mut slot_type, "type", &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
+        let slot_type = required(slot_type, "type", &map)?;
         Ok(Self {
-            channel_name: slot_channel_name.or_default(),
-            display_name: slot_display_name.or_default(),
-            dyn_ui_card_event_action_def: slot_dyn_ui_card_event_action_def.finish(),
-            event_name: slot_event_name.or_default(),
-            is_spinner_shown: slot_is_spinner_shown.or_default(),
-            record_index: slot_record_index.or_default(),
-            r#type: slot_type.required(&map)?,
+            channel_name: slot_channel_name.unwrap_or_default(),
+            display_name: slot_display_name.unwrap_or_default(),
+            dyn_ui_card_event_action_def: slot_dyn_ui_card_event_action_def,
+            event_name: slot_event_name.unwrap_or_default(),
+            is_spinner_shown: slot_is_spinner_shown.unwrap_or_default(),
+            record_index: slot_record_index.unwrap_or_default(),
+            r#type: slot_type,
         })
     }
 }
@@ -2344,33 +2265,11 @@ impl crate::descriptor::Described for DynamicUiCardSelectableMode {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &DYNAMIC_UI_CARD_SELECTABLE_MODE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct DynamicUiCardTarget {
     #[serde(rename = "type")]
     pub r#type: DynamicUiCardTargetType,
-}
-impl<'de> serde::Deserialize<'de> for DynamicUiCardTarget {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for DynamicUiCardTarget {
-    const NAME: &'static str = "DynamicUiCardTarget";
-    const FIELDS: &'static [&'static str] = &["type"];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_type = crate::struct_reader::Single::new("type");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("type") => slot_type.read(&mut map)?,
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            r#type: slot_type.required(&map)?,
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl DynamicUiCardTarget {
@@ -2553,7 +2452,7 @@ pub(crate) static DYNAMIC_UI_CARD_TYPE_DESCRIPTOR: crate::descriptor::TypeDescri
 impl crate::descriptor::Described for DynamicUiCardType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &DYNAMIC_UI_CARD_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct DynamicUiCardVariable {
     #[serde(
@@ -2577,6 +2476,7 @@ pub struct DynamicUiCardVariable {
     #[serde(
         rename = "displayOrder",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub display_order: Option<i32>,
@@ -2590,9 +2490,19 @@ pub struct DynamicUiCardVariable {
         skip_serializing_if = "Option::is_none"
     )]
     pub list_values: Option<String>,
-    #[serde(rename = "maxValue", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "maxValue",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub max_value: Option<i32>,
-    #[serde(rename = "minValue", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "minValue",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub min_value: Option<i32>,
     #[serde(
         rename = "objectList",
@@ -2609,6 +2519,7 @@ pub struct DynamicUiCardVariable {
     #[serde(
         rename = "targetType",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub target_type: Option<DynamicUiCardTargetType>,
@@ -2616,93 +2527,6 @@ pub struct DynamicUiCardVariable {
     pub r#type: String,
     #[serde(rename = "variableName", default)]
     pub variable_name: String,
-}
-impl<'de> serde::Deserialize<'de> for DynamicUiCardVariable {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for DynamicUiCardVariable {
-    const NAME: &'static str = "DynamicUiCardVariable";
-    const FIELDS: &'static [&'static str] = &[
-        "controllingAttribute",
-        "defaultValue",
-        "description",
-        "displayOrder",
-        "isRequired",
-        "label",
-        "listValues",
-        "maxValue",
-        "minValue",
-        "objectList",
-        "placeHolderText",
-        "targetType",
-        "type",
-        "variableName",
-    ];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_controlling_attribute =
-            crate::struct_reader::Single::new("controllingAttribute");
-        let mut slot_default_value = crate::struct_reader::Single::new("defaultValue");
-        let mut slot_description = crate::struct_reader::Single::new("description");
-        let mut slot_display_order = crate::struct_reader::Single::new("displayOrder");
-        let mut slot_is_required = crate::struct_reader::Single::new("isRequired");
-        let mut slot_label = crate::struct_reader::Single::new("label");
-        let mut slot_list_values = crate::struct_reader::Single::new("listValues");
-        let mut slot_max_value = crate::struct_reader::Single::new("maxValue");
-        let mut slot_min_value = crate::struct_reader::Single::new("minValue");
-        let mut slot_object_list = crate::struct_reader::Single::new("objectList");
-        let mut slot_place_holder_text = crate::struct_reader::Single::new("placeHolderText");
-        let mut slot_target_type = crate::struct_reader::Single::new("targetType");
-        let mut slot_type = crate::struct_reader::Single::new("type");
-        let mut slot_variable_name = crate::struct_reader::Single::new("variableName");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("controllingAttribute") => {
-                    slot_controlling_attribute.read(&mut map)?
-                }
-                Key::Declared("defaultValue") => slot_default_value.read(&mut map)?,
-                Key::Declared("description") => slot_description.read(&mut map)?,
-                Key::Declared("displayOrder") => {
-                    slot_display_order.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("isRequired") => slot_is_required.read(&mut map)?,
-                Key::Declared("label") => slot_label.read(&mut map)?,
-                Key::Declared("listValues") => slot_list_values.read(&mut map)?,
-                Key::Declared("maxValue") => {
-                    slot_max_value.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("minValue") => {
-                    slot_min_value.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("objectList") => slot_object_list.read(&mut map)?,
-                Key::Declared("placeHolderText") => slot_place_holder_text.read(&mut map)?,
-                Key::Declared("targetType") => {
-                    slot_target_type.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("type") => slot_type.read(&mut map)?,
-                Key::Declared("variableName") => slot_variable_name.read(&mut map)?,
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            controlling_attribute: slot_controlling_attribute.or_default(),
-            default_value: slot_default_value.or_default(),
-            description: slot_description.or_default(),
-            display_order: slot_display_order.or_default(),
-            is_required: slot_is_required.or_default(),
-            label: slot_label.or_default(),
-            list_values: slot_list_values.or_default(),
-            max_value: slot_max_value.or_default(),
-            min_value: slot_min_value.or_default(),
-            object_list: slot_object_list.or_default(),
-            place_holder_text: slot_place_holder_text.or_default(),
-            target_type: slot_target_type.or_default(),
-            r#type: slot_type.or_default(),
-            variable_name: slot_variable_name.or_default(),
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl DynamicUiCardVariable {
@@ -3095,107 +2919,105 @@ impl<'de> crate::struct_reader::FromMap<'de> for DynamicUiCardVersion {
         "versionNumber",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_author_name = crate::struct_reader::Single::new("authorName");
-        let mut slot_card_name = crate::struct_reader::Single::new("cardName");
-        let mut slot_custom_style_sheet = crate::struct_reader::Single::new("customStyleSheet");
-        let mut slot_description = crate::struct_reader::Single::new("description");
-        let mut slot_dynamic_ui_card_data_source = crate::struct_reader::List::new();
-        let mut slot_dynamic_ui_card_element_def = crate::struct_reader::List::new();
-        let mut slot_dynamic_ui_card_event_def = crate::struct_reader::List::new();
-        let mut slot_dynamic_ui_card_target = crate::struct_reader::List::new();
-        let mut slot_dynamic_ui_card_variable = crate::struct_reader::List::new();
-        let mut slot_is_active = crate::struct_reader::Single::new("isActive");
-        let mut slot_is_child = crate::struct_reader::Single::new("isChild");
-        let mut slot_is_template = crate::struct_reader::Single::new("isTemplate");
-        let mut slot_listen_to_width_resize =
-            crate::struct_reader::Single::new("listenToWidthResize");
-        let mut slot_multi_language_support =
-            crate::struct_reader::Single::new("multiLanguageSupport");
-        let mut slot_property_configuration =
-            crate::struct_reader::Single::new("propertyConfiguration");
-        let mut slot_selectable_mode = crate::struct_reader::Single::new("selectableMode");
-        let mut slot_summary = crate::struct_reader::Single::new("summary");
-        let mut slot_theme = crate::struct_reader::Single::new("theme");
-        let mut slot_type = crate::struct_reader::Single::new("type");
-        let mut slot_user_custom_permission =
-            crate::struct_reader::Single::new("userCustomPermission");
-        let mut slot_version_number = crate::struct_reader::Single::new("versionNumber");
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, required, Keys};
+        let mut slot_author_name = None;
+        let mut slot_card_name = None;
+        let mut slot_custom_style_sheet = None;
+        let mut slot_description = None;
+        let mut slot_dynamic_ui_card_data_source = Default::default();
+        let mut slot_dynamic_ui_card_element_def = Default::default();
+        let mut slot_dynamic_ui_card_event_def = Default::default();
+        let mut slot_dynamic_ui_card_target = Default::default();
+        let mut slot_dynamic_ui_card_variable = Default::default();
+        let mut slot_is_active = None;
+        let mut slot_is_child = None;
+        let mut slot_is_template = None;
+        let mut slot_listen_to_width_resize = None;
+        let mut slot_multi_language_support = None;
+        let mut slot_property_configuration = None;
+        let mut slot_selectable_mode = None;
+        let mut slot_summary = None;
+        let mut slot_theme = None;
+        let mut slot_type = None;
+        let mut slot_user_custom_permission = None;
+        let mut slot_version_number = None;
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("authorName") => slot_author_name.read(&mut map)?,
-                Key::Declared("cardName") => slot_card_name.read(&mut map)?,
-                Key::Declared("customStyleSheet") => slot_custom_style_sheet.read(&mut map)?,
-                Key::Declared("description") => slot_description.read(&mut map)?,
-                Key::Declared("dynamicUiCardDataSource") => {
-                    slot_dynamic_ui_card_data_source.read(&mut map)?
-                }
-                Key::Declared("dynamicUiCardElementDef") => {
-                    slot_dynamic_ui_card_element_def.read(&mut map)?
-                }
-                Key::Declared("dynamicUiCardEventDef") => {
-                    slot_dynamic_ui_card_event_def.read(&mut map)?
-                }
-                Key::Declared("dynamicUiCardTarget") => {
-                    slot_dynamic_ui_card_target.read(&mut map)?
-                }
-                Key::Declared("dynamicUiCardVariable") => {
-                    slot_dynamic_ui_card_variable.read(&mut map)?
-                }
-                Key::Declared("isActive") => slot_is_active.read(&mut map)?,
-                Key::Declared("isChild") => {
-                    slot_is_child.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("isTemplate") => {
-                    slot_is_template.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("listenToWidthResize") => {
-                    slot_listen_to_width_resize
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("multiLanguageSupport") => {
-                    slot_multi_language_support
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("propertyConfiguration") => {
-                    slot_property_configuration.read(&mut map)?
-                }
-                Key::Declared("selectableMode") => {
-                    slot_selectable_mode
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("summary") => slot_summary.read(&mut map)?,
-                Key::Declared("theme") => slot_theme.read(&mut map)?,
-                Key::Declared("type") => slot_type.read(&mut map)?,
-                Key::Declared("userCustomPermission") => {
-                    slot_user_custom_permission.read(&mut map)?
-                }
-                Key::Declared("versionNumber") => slot_version_number.read(&mut map)?,
+                Some(0) => read_single(&mut slot_author_name, "authorName", &mut map)?,
+                Some(1) => read_single(&mut slot_card_name, "cardName", &mut map)?,
+                Some(2) => read_single(&mut slot_custom_style_sheet, "customStyleSheet", &mut map)?,
+                Some(3) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(4) => append(&mut slot_dynamic_ui_card_data_source, &mut map)?,
+                Some(5) => append(&mut slot_dynamic_ui_card_element_def, &mut map)?,
+                Some(6) => append(&mut slot_dynamic_ui_card_event_def, &mut map)?,
+                Some(7) => append(&mut slot_dynamic_ui_card_target, &mut map)?,
+                Some(8) => append(&mut slot_dynamic_ui_card_variable, &mut map)?,
+                Some(9) => read_single(&mut slot_is_active, "isActive", &mut map)?,
+                Some(10) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_child,
+                    "isChild",
+                    &mut map,
+                )?,
+                Some(11) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_template,
+                    "isTemplate",
+                    &mut map,
+                )?,
+                Some(12) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_listen_to_width_resize,
+                    "listenToWidthResize",
+                    &mut map,
+                )?,
+                Some(13) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_multi_language_support,
+                    "multiLanguageSupport",
+                    &mut map,
+                )?,
+                Some(14) => read_single(
+                    &mut slot_property_configuration,
+                    "propertyConfiguration",
+                    &mut map,
+                )?,
+                Some(15) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_selectable_mode,
+                    "selectableMode",
+                    &mut map,
+                )?,
+                Some(16) => read_single(&mut slot_summary, "summary", &mut map)?,
+                Some(17) => read_single(&mut slot_theme, "theme", &mut map)?,
+                Some(18) => read_single(&mut slot_type, "type", &mut map)?,
+                Some(19) => read_single(
+                    &mut slot_user_custom_permission,
+                    "userCustomPermission",
+                    &mut map,
+                )?,
+                Some(20) => read_single(&mut slot_version_number, "versionNumber", &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
+        let slot_type = required(slot_type, "type", &map)?;
         Ok(Self {
-            author_name: slot_author_name.or_default(),
-            card_name: slot_card_name.or_default(),
-            custom_style_sheet: slot_custom_style_sheet.or_default(),
-            description: slot_description.or_default(),
-            dynamic_ui_card_data_source: slot_dynamic_ui_card_data_source.finish(),
-            dynamic_ui_card_element_def: slot_dynamic_ui_card_element_def.finish(),
-            dynamic_ui_card_event_def: slot_dynamic_ui_card_event_def.finish(),
-            dynamic_ui_card_target: slot_dynamic_ui_card_target.finish(),
-            dynamic_ui_card_variable: slot_dynamic_ui_card_variable.finish(),
-            is_active: slot_is_active.or_default(),
-            is_child: slot_is_child.or_default(),
-            is_template: slot_is_template.or_default(),
-            listen_to_width_resize: slot_listen_to_width_resize.or_default(),
-            multi_language_support: slot_multi_language_support.or_default(),
-            property_configuration: slot_property_configuration.or_default(),
-            selectable_mode: slot_selectable_mode.or_default(),
-            summary: slot_summary.or_default(),
-            theme: slot_theme.or_default(),
-            r#type: slot_type.required(&map)?,
-            user_custom_permission: slot_user_custom_permission.or_default(),
-            version_number: slot_version_number.or_default(),
+            author_name: slot_author_name.unwrap_or_default(),
+            card_name: slot_card_name.unwrap_or_default(),
+            custom_style_sheet: slot_custom_style_sheet.unwrap_or_default(),
+            description: slot_description.unwrap_or_default(),
+            dynamic_ui_card_data_source: slot_dynamic_ui_card_data_source,
+            dynamic_ui_card_element_def: slot_dynamic_ui_card_element_def,
+            dynamic_ui_card_event_def: slot_dynamic_ui_card_event_def,
+            dynamic_ui_card_target: slot_dynamic_ui_card_target,
+            dynamic_ui_card_variable: slot_dynamic_ui_card_variable,
+            is_active: slot_is_active.unwrap_or_default(),
+            is_child: slot_is_child.unwrap_or_default(),
+            is_template: slot_is_template.unwrap_or_default(),
+            listen_to_width_resize: slot_listen_to_width_resize.unwrap_or_default(),
+            multi_language_support: slot_multi_language_support.unwrap_or_default(),
+            property_configuration: slot_property_configuration.unwrap_or_default(),
+            selectable_mode: slot_selectable_mode.unwrap_or_default(),
+            summary: slot_summary.unwrap_or_default(),
+            theme: slot_theme.unwrap_or_default(),
+            r#type: slot_type,
+            user_custom_permission: slot_user_custom_permission.unwrap_or_default(),
+            version_number: slot_version_number.unwrap_or_default(),
         })
     }
 }
@@ -3693,7 +3515,7 @@ impl crate::descriptor::Described for FormatType {
 /// The Metadata API type `UIBundle`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-uibundle.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct UIBundle {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -3709,6 +3531,7 @@ pub struct UIBundle {
     #[serde(
         rename = "isProtected",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_protected: Option<bool>,
@@ -3718,56 +3541,6 @@ pub struct UIBundle {
     pub target: Option<String>,
     #[serde(rename = "version", default)]
     pub version: String,
-}
-impl<'de> serde::Deserialize<'de> for UIBundle {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for UIBundle {
-    const NAME: &'static str = "UIBundle";
-    const FIELDS: &'static [&'static str] = &[
-        "fullName",
-        "description",
-        "isActive",
-        "isProtected",
-        "masterLabel",
-        "target",
-        "version",
-    ];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
-        let mut slot_description = crate::struct_reader::Single::new("description");
-        let mut slot_is_active = crate::struct_reader::Single::new("isActive");
-        let mut slot_is_protected = crate::struct_reader::Single::new("isProtected");
-        let mut slot_master_label = crate::struct_reader::Single::new("masterLabel");
-        let mut slot_target = crate::struct_reader::Single::new("target");
-        let mut slot_version = crate::struct_reader::Single::new("version");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
-                Key::Declared("description") => slot_description.read(&mut map)?,
-                Key::Declared("isActive") => slot_is_active.read(&mut map)?,
-                Key::Declared("isProtected") => {
-                    slot_is_protected.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("masterLabel") => slot_master_label.read(&mut map)?,
-                Key::Declared("target") => slot_target.read(&mut map)?,
-                Key::Declared("version") => slot_version.read(&mut map)?,
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            full_name: slot_full_name.or_default(),
-            description: slot_description.or_default(),
-            is_active: slot_is_active.or_default(),
-            is_protected: slot_is_protected.or_default(),
-            master_label: slot_master_label.or_default(),
-            target: slot_target.or_default(),
-            version: slot_version.or_default(),
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl UIBundle {
@@ -3930,7 +3703,7 @@ impl crate::component::MetadataType for UIBundle {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct UiFormatSpecification {
     #[serde(rename = "formatProperties", default)]
@@ -3945,38 +3718,6 @@ pub struct UiFormatSpecification {
         skip_serializing_if = "Option::is_none"
     )]
     pub visibility_rule: Option<crate::common::UiFormulaRule>,
-}
-impl<'de> serde::Deserialize<'de> for UiFormatSpecification {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for UiFormatSpecification {
-    const NAME: &'static str = "UiFormatSpecification";
-    const FIELDS: &'static [&'static str] =
-        &["formatProperties", "formatType", "order", "visibilityRule"];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_format_properties = crate::struct_reader::Single::new("formatProperties");
-        let mut slot_format_type = crate::struct_reader::Single::new("formatType");
-        let mut slot_order = crate::struct_reader::Single::new("order");
-        let mut slot_visibility_rule = crate::struct_reader::Single::new("visibilityRule");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("formatProperties") => slot_format_properties.read(&mut map)?,
-                Key::Declared("formatType") => slot_format_type.read(&mut map)?,
-                Key::Declared("order") => slot_order.read(&mut map)?,
-                Key::Declared("visibilityRule") => slot_visibility_rule.read(&mut map)?,
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            format_properties: slot_format_properties.or_default(),
-            format_type: slot_format_type.required(&map)?,
-            order: slot_order.or_default(),
-            visibility_rule: slot_visibility_rule.or_default(),
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl UiFormatSpecification {
@@ -4111,33 +3852,32 @@ impl<'de> crate::struct_reader::FromMap<'de> for UiFormatSpecificationSet {
         "uiFormatSpecifications",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
-        let mut slot_field = crate::struct_reader::Single::new("field");
-        let mut slot_format_type = crate::struct_reader::Single::new("formatType");
-        let mut slot_master_label = crate::struct_reader::Single::new("masterLabel");
-        let mut slot_sobject_type = crate::struct_reader::Single::new("sobjectType");
-        let mut slot_ui_format_specifications = crate::struct_reader::List::new();
+        use crate::struct_reader::{append, ignore, read_single, required, Keys};
+        let mut slot_full_name = None;
+        let mut slot_field = None;
+        let mut slot_format_type = None;
+        let mut slot_master_label = None;
+        let mut slot_sobject_type = None;
+        let mut slot_ui_format_specifications = Default::default();
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
-                Key::Declared("field") => slot_field.read(&mut map)?,
-                Key::Declared("formatType") => slot_format_type.read(&mut map)?,
-                Key::Declared("masterLabel") => slot_master_label.read(&mut map)?,
-                Key::Declared("sobjectType") => slot_sobject_type.read(&mut map)?,
-                Key::Declared("uiFormatSpecifications") => {
-                    slot_ui_format_specifications.read(&mut map)?
-                }
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(&mut slot_field, "field", &mut map)?,
+                Some(2) => read_single(&mut slot_format_type, "formatType", &mut map)?,
+                Some(3) => read_single(&mut slot_master_label, "masterLabel", &mut map)?,
+                Some(4) => read_single(&mut slot_sobject_type, "sobjectType", &mut map)?,
+                Some(5) => append(&mut slot_ui_format_specifications, &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
+        let slot_format_type = required(slot_format_type, "formatType", &map)?;
         Ok(Self {
-            full_name: slot_full_name.or_default(),
-            field: slot_field.or_default(),
-            format_type: slot_format_type.required(&map)?,
-            master_label: slot_master_label.or_default(),
-            sobject_type: slot_sobject_type.or_default(),
-            ui_format_specifications: slot_ui_format_specifications.finish(),
+            full_name: slot_full_name.unwrap_or_default(),
+            field: slot_field.unwrap_or_default(),
+            format_type: slot_format_type,
+            master_label: slot_master_label.unwrap_or_default(),
+            sobject_type: slot_sobject_type.unwrap_or_default(),
+            ui_format_specifications: slot_ui_format_specifications,
         })
     }
 }

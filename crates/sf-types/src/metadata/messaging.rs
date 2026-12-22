@@ -187,7 +187,7 @@ impl crate::descriptor::Described for ChannelMode {
 /// The Metadata API type `ChatterExtension`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-chatterextension.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ChatterExtension {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -211,6 +211,7 @@ pub struct ChatterExtension {
     #[serde(
         rename = "isProtected",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_protected: Option<bool>,
@@ -220,75 +221,6 @@ pub struct ChatterExtension {
     pub render_component: String,
     #[serde(rename = "type")]
     pub r#type: ChatterExtensionType,
-}
-impl<'de> serde::Deserialize<'de> for ChatterExtension {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for ChatterExtension {
-    const NAME: &'static str = "ChatterExtension";
-    const FIELDS: &'static [&'static str] = &[
-        "fullName",
-        "compositionComponent",
-        "description",
-        "extensionName",
-        "headerText",
-        "hoverText",
-        "icon",
-        "isProtected",
-        "masterLabel",
-        "renderComponent",
-        "type",
-    ];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
-        let mut slot_composition_component =
-            crate::struct_reader::Single::new("compositionComponent");
-        let mut slot_description = crate::struct_reader::Single::new("description");
-        let mut slot_extension_name = crate::struct_reader::Single::new("extensionName");
-        let mut slot_header_text = crate::struct_reader::Single::new("headerText");
-        let mut slot_hover_text = crate::struct_reader::Single::new("hoverText");
-        let mut slot_icon = crate::struct_reader::Single::new("icon");
-        let mut slot_is_protected = crate::struct_reader::Single::new("isProtected");
-        let mut slot_master_label = crate::struct_reader::Single::new("masterLabel");
-        let mut slot_render_component = crate::struct_reader::Single::new("renderComponent");
-        let mut slot_type = crate::struct_reader::Single::new("type");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
-                Key::Declared("compositionComponent") => {
-                    slot_composition_component.read(&mut map)?
-                }
-                Key::Declared("description") => slot_description.read(&mut map)?,
-                Key::Declared("extensionName") => slot_extension_name.read(&mut map)?,
-                Key::Declared("headerText") => slot_header_text.read(&mut map)?,
-                Key::Declared("hoverText") => slot_hover_text.read(&mut map)?,
-                Key::Declared("icon") => slot_icon.read(&mut map)?,
-                Key::Declared("isProtected") => {
-                    slot_is_protected.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("masterLabel") => slot_master_label.read(&mut map)?,
-                Key::Declared("renderComponent") => slot_render_component.read(&mut map)?,
-                Key::Declared("type") => slot_type.read(&mut map)?,
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            full_name: slot_full_name.or_default(),
-            composition_component: slot_composition_component.or_default(),
-            description: slot_description.or_default(),
-            extension_name: slot_extension_name.or_default(),
-            header_text: slot_header_text.or_default(),
-            hover_text: slot_hover_text.or_default(),
-            icon: slot_icon.or_default(),
-            is_protected: slot_is_protected.or_default(),
-            master_label: slot_master_label.or_default(),
-            render_component: slot_render_component.or_default(),
-            r#type: slot_type.required(&map)?,
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl ChatterExtension {
@@ -878,55 +810,59 @@ impl<'de> crate::struct_reader::FromMap<'de> for ConvIntelligenceSignalRule {
         "subrule",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
-        let mut slot_action_type = crate::struct_reader::Single::new("actionType");
-        let mut slot_action_value = crate::struct_reader::Single::new("actionValue");
-        let mut slot_active = crate::struct_reader::Single::new("active");
-        let mut slot_channel_address_identifier =
-            crate::struct_reader::Single::new("channelAddressIdentifier");
-        let mut slot_channel_type = crate::struct_reader::Single::new("channelType");
-        let mut slot_criteria = crate::struct_reader::Single::new("criteria");
-        let mut slot_developer_name = crate::struct_reader::Single::new("developerName");
-        let mut slot_participant_role = crate::struct_reader::Single::new("participantRole");
-        let mut slot_rule_name = crate::struct_reader::Single::new("ruleName");
-        let mut slot_service = crate::struct_reader::Single::new("service");
-        let mut slot_subrule = crate::struct_reader::List::new();
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, required, Keys};
+        let mut slot_full_name = None;
+        let mut slot_action_type = None;
+        let mut slot_action_value = None;
+        let mut slot_active = None;
+        let mut slot_channel_address_identifier = None;
+        let mut slot_channel_type = None;
+        let mut slot_criteria = None;
+        let mut slot_developer_name = None;
+        let mut slot_participant_role = None;
+        let mut slot_rule_name = None;
+        let mut slot_service = None;
+        let mut slot_subrule = Default::default();
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
-                Key::Declared("actionType") => slot_action_type.read(&mut map)?,
-                Key::Declared("actionValue") => slot_action_value.read(&mut map)?,
-                Key::Declared("active") => slot_active.read(&mut map)?,
-                Key::Declared("channelAddressIdentifier") => {
-                    slot_channel_address_identifier.read(&mut map)?
-                }
-                Key::Declared("channelType") => slot_channel_type.read(&mut map)?,
-                Key::Declared("criteria") => slot_criteria.read(&mut map)?,
-                Key::Declared("developerName") => slot_developer_name.read(&mut map)?,
-                Key::Declared("participantRole") => {
-                    slot_participant_role
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("ruleName") => slot_rule_name.read(&mut map)?,
-                Key::Declared("service") => slot_service.read(&mut map)?,
-                Key::Declared("subrule") => slot_subrule.read(&mut map)?,
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(&mut slot_action_type, "actionType", &mut map)?,
+                Some(2) => read_single(&mut slot_action_value, "actionValue", &mut map)?,
+                Some(3) => read_single(&mut slot_active, "active", &mut map)?,
+                Some(4) => read_single(
+                    &mut slot_channel_address_identifier,
+                    "channelAddressIdentifier",
+                    &mut map,
+                )?,
+                Some(5) => read_single(&mut slot_channel_type, "channelType", &mut map)?,
+                Some(6) => read_single(&mut slot_criteria, "criteria", &mut map)?,
+                Some(7) => read_single(&mut slot_developer_name, "developerName", &mut map)?,
+                Some(8) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_participant_role,
+                    "participantRole",
+                    &mut map,
+                )?,
+                Some(9) => read_single(&mut slot_rule_name, "ruleName", &mut map)?,
+                Some(10) => read_single(&mut slot_service, "service", &mut map)?,
+                Some(11) => append(&mut slot_subrule, &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
+        let slot_action_type = required(slot_action_type, "actionType", &map)?;
+        let slot_service = required(slot_service, "service", &map)?;
         Ok(Self {
-            full_name: slot_full_name.or_default(),
-            action_type: slot_action_type.required(&map)?,
-            action_value: slot_action_value.or_default(),
-            active: slot_active.or_default(),
-            channel_address_identifier: slot_channel_address_identifier.or_default(),
-            channel_type: slot_channel_type.or_default(),
-            criteria: slot_criteria.or_default(),
-            developer_name: slot_developer_name.or_default(),
-            participant_role: slot_participant_role.or_default(),
-            rule_name: slot_rule_name.or_default(),
-            service: slot_service.required(&map)?,
-            subrule: slot_subrule.finish(),
+            full_name: slot_full_name.unwrap_or_default(),
+            action_type: slot_action_type,
+            action_value: slot_action_value.unwrap_or_default(),
+            active: slot_active.unwrap_or_default(),
+            channel_address_identifier: slot_channel_address_identifier.unwrap_or_default(),
+            channel_type: slot_channel_type.unwrap_or_default(),
+            criteria: slot_criteria.unwrap_or_default(),
+            developer_name: slot_developer_name.unwrap_or_default(),
+            participant_role: slot_participant_role.unwrap_or_default(),
+            rule_name: slot_rule_name.unwrap_or_default(),
+            service: slot_service,
+            subrule: slot_subrule,
         })
     }
 }
@@ -1196,7 +1132,7 @@ impl crate::component::MetadataType for ConvIntelligenceSignalRule {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ConvIntelligenceSignalSubRule {
     #[serde(rename = "operandValue", default)]
@@ -1207,37 +1143,6 @@ pub struct ConvIntelligenceSignalSubRule {
     pub order: i32,
     #[serde(rename = "type")]
     pub r#type: ConvIntelligenceType,
-}
-impl<'de> serde::Deserialize<'de> for ConvIntelligenceSignalSubRule {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for ConvIntelligenceSignalSubRule {
-    const NAME: &'static str = "ConvIntelligenceSignalSubRule";
-    const FIELDS: &'static [&'static str] = &["operandValue", "operator", "order", "type"];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_operand_value = crate::struct_reader::Single::new("operandValue");
-        let mut slot_operator = crate::struct_reader::Single::new("operator");
-        let mut slot_order = crate::struct_reader::Single::new("order");
-        let mut slot_type = crate::struct_reader::Single::new("type");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("operandValue") => slot_operand_value.read(&mut map)?,
-                Key::Declared("operator") => slot_operator.read(&mut map)?,
-                Key::Declared("order") => slot_order.read(&mut map)?,
-                Key::Declared("type") => slot_type.read(&mut map)?,
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            operand_value: slot_operand_value.or_default(),
-            operator: slot_operator.required(&map)?,
-            order: slot_order.or_default(),
-            r#type: slot_type.required(&map)?,
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl ConvIntelligenceSignalSubRule {
@@ -1594,14 +1499,19 @@ impl crate::descriptor::Described for ConvMsgExternalRejectionReason {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &CONV_MSG_EXTERNAL_REJECTION_REASON_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ConvMsgExternalTemplateVersion {
     #[serde(rename = "accountIdentifier", default)]
     pub account_identifier: String,
     #[serde(rename = "accountName", default)]
     pub account_name: String,
-    #[serde(rename = "errorCode", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "errorCode",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub error_code: Option<ConvMsgExternalErrorCode>,
     #[serde(
         rename = "errorMessage",
@@ -1632,6 +1542,7 @@ pub struct ConvMsgExternalTemplateVersion {
     #[serde(
         rename = "rejectionReason",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub rejection_reason: Option<ConvMsgExternalRejectionReason>,
@@ -1641,90 +1552,13 @@ pub struct ConvMsgExternalTemplateVersion {
     pub template_name: String,
     #[serde(rename = "templateVersionIdentifier", default)]
     pub template_version_identifier: String,
-    #[serde(rename = "type", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "type",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub r#type: Option<ConvMsgExternalTemplateVersionType>,
-}
-impl<'de> serde::Deserialize<'de> for ConvMsgExternalTemplateVersion {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for ConvMsgExternalTemplateVersion {
-    const NAME: &'static str = "ConvMsgExternalTemplateVersion";
-    const FIELDS: &'static [&'static str] = &[
-        "accountIdentifier",
-        "accountName",
-        "errorCode",
-        "errorMessage",
-        "externalConfigJson",
-        "headerAssetHandle",
-        "language",
-        "layoutJson",
-        "rejectionReason",
-        "status",
-        "templateName",
-        "templateVersionIdentifier",
-        "type",
-    ];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_account_identifier = crate::struct_reader::Single::new("accountIdentifier");
-        let mut slot_account_name = crate::struct_reader::Single::new("accountName");
-        let mut slot_error_code = crate::struct_reader::Single::new("errorCode");
-        let mut slot_error_message = crate::struct_reader::Single::new("errorMessage");
-        let mut slot_external_config_json = crate::struct_reader::Single::new("externalConfigJson");
-        let mut slot_header_asset_handle = crate::struct_reader::Single::new("headerAssetHandle");
-        let mut slot_language = crate::struct_reader::Single::new("language");
-        let mut slot_layout_json = crate::struct_reader::Single::new("layoutJson");
-        let mut slot_rejection_reason = crate::struct_reader::Single::new("rejectionReason");
-        let mut slot_status = crate::struct_reader::Single::new("status");
-        let mut slot_template_name = crate::struct_reader::Single::new("templateName");
-        let mut slot_template_version_identifier =
-            crate::struct_reader::Single::new("templateVersionIdentifier");
-        let mut slot_type = crate::struct_reader::Single::new("type");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("accountIdentifier") => slot_account_identifier.read(&mut map)?,
-                Key::Declared("accountName") => slot_account_name.read(&mut map)?,
-                Key::Declared("errorCode") => {
-                    slot_error_code.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("errorMessage") => slot_error_message.read(&mut map)?,
-                Key::Declared("externalConfigJson") => slot_external_config_json.read(&mut map)?,
-                Key::Declared("headerAssetHandle") => slot_header_asset_handle.read(&mut map)?,
-                Key::Declared("language") => slot_language.read(&mut map)?,
-                Key::Declared("layoutJson") => slot_layout_json.read(&mut map)?,
-                Key::Declared("rejectionReason") => {
-                    slot_rejection_reason
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("status") => slot_status.read(&mut map)?,
-                Key::Declared("templateName") => slot_template_name.read(&mut map)?,
-                Key::Declared("templateVersionIdentifier") => {
-                    slot_template_version_identifier.read(&mut map)?
-                }
-                Key::Declared("type") => {
-                    slot_type.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            account_identifier: slot_account_identifier.or_default(),
-            account_name: slot_account_name.or_default(),
-            error_code: slot_error_code.or_default(),
-            error_message: slot_error_message.or_default(),
-            external_config_json: slot_external_config_json.or_default(),
-            header_asset_handle: slot_header_asset_handle.or_default(),
-            language: slot_language.or_default(),
-            layout_json: slot_layout_json.or_default(),
-            rejection_reason: slot_rejection_reason.or_default(),
-            status: slot_status.required(&map)?,
-            template_name: slot_template_name.or_default(),
-            template_version_identifier: slot_template_version_identifier.or_default(),
-            r#type: slot_type.or_default(),
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl ConvMsgExternalTemplateVersion {
@@ -2332,33 +2166,36 @@ impl<'de> crate::struct_reader::FromMap<'de> for ConversationMessageConstant {
         "valueType",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_composite_values = crate::struct_reader::List::new();
-        let mut slot_constant_type = crate::struct_reader::Single::new("constantType");
-        let mut slot_label = crate::struct_reader::Single::new("label");
-        let mut slot_name = crate::struct_reader::Single::new("name");
-        let mut slot_primitive_values = crate::struct_reader::List::new();
-        let mut slot_value_type = crate::struct_reader::Single::new("valueType");
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, required, Keys};
+        let mut slot_composite_values = Default::default();
+        let mut slot_constant_type = None;
+        let mut slot_label = None;
+        let mut slot_name = None;
+        let mut slot_primitive_values = Default::default();
+        let mut slot_value_type = None;
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("compositeValues") => slot_composite_values.read(&mut map)?,
-                Key::Declared("constantType") => slot_constant_type.read(&mut map)?,
-                Key::Declared("label") => slot_label.read(&mut map)?,
-                Key::Declared("name") => slot_name.read(&mut map)?,
-                Key::Declared("primitiveValues") => slot_primitive_values.read(&mut map)?,
-                Key::Declared("valueType") => {
-                    slot_value_type.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
+                Some(0) => append(&mut slot_composite_values, &mut map)?,
+                Some(1) => read_single(&mut slot_constant_type, "constantType", &mut map)?,
+                Some(2) => read_single(&mut slot_label, "label", &mut map)?,
+                Some(3) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(4) => append(&mut slot_primitive_values, &mut map)?,
+                Some(5) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_value_type,
+                    "valueType",
+                    &mut map,
+                )?,
                 _ => ignore(&mut map)?,
             }
         }
+        let slot_constant_type = required(slot_constant_type, "constantType", &map)?;
         Ok(Self {
-            composite_values: slot_composite_values.finish(),
-            constant_type: slot_constant_type.required(&map)?,
-            label: slot_label.or_default(),
-            name: slot_name.or_default(),
-            primitive_values: slot_primitive_values.finish(),
-            value_type: slot_value_type.or_default(),
+            composite_values: slot_composite_values,
+            constant_type: slot_constant_type,
+            label: slot_label.unwrap_or_default(),
+            name: slot_name.unwrap_or_default(),
+            primitive_values: slot_primitive_values,
+            value_type: slot_value_type.unwrap_or_default(),
         })
     }
 }
@@ -2521,19 +2358,19 @@ impl<'de> crate::struct_reader::FromMap<'de> for ConversationMessageConstantComp
     const NAME: &'static str = "ConversationMessageConstantCompositeValue";
     const FIELDS: &'static [&'static str] = &["constantItems", "identifier"];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_constant_items = crate::struct_reader::List::new();
-        let mut slot_identifier = crate::struct_reader::Single::new("identifier");
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_constant_items = Default::default();
+        let mut slot_identifier = None;
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("constantItems") => slot_constant_items.read(&mut map)?,
-                Key::Declared("identifier") => slot_identifier.read(&mut map)?,
+                Some(0) => append(&mut slot_constant_items, &mut map)?,
+                Some(1) => read_single(&mut slot_identifier, "identifier", &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
         Ok(Self {
-            constant_items: slot_constant_items.finish(),
-            identifier: slot_identifier.or_default(),
+            constant_items: slot_constant_items,
+            identifier: slot_identifier.unwrap_or_default(),
         })
     }
 }
@@ -2602,7 +2439,7 @@ impl crate::descriptor::Described for ConversationMessageConstantCompositeValue 
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &CONVERSATION_MESSAGE_CONSTANT_COMPOSITE_VALUE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ConversationMessageConstantPrimitiveValue {
     #[serde(
@@ -2617,37 +2454,6 @@ pub struct ConversationMessageConstantPrimitiveValue {
     pub r#type: ConversationMessageConstantValueType,
     #[serde(rename = "urlValue", default, skip_serializing_if = "Option::is_none")]
     pub url_value: Option<String>,
-}
-impl<'de> serde::Deserialize<'de> for ConversationMessageConstantPrimitiveValue {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for ConversationMessageConstantPrimitiveValue {
-    const NAME: &'static str = "ConversationMessageConstantPrimitiveValue";
-    const FIELDS: &'static [&'static str] = &["contentAssetName", "textValue", "type", "urlValue"];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_content_asset_name = crate::struct_reader::Single::new("contentAssetName");
-        let mut slot_text_value = crate::struct_reader::Single::new("textValue");
-        let mut slot_type = crate::struct_reader::Single::new("type");
-        let mut slot_url_value = crate::struct_reader::Single::new("urlValue");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("contentAssetName") => slot_content_asset_name.read(&mut map)?,
-                Key::Declared("textValue") => slot_text_value.read(&mut map)?,
-                Key::Declared("type") => slot_type.read(&mut map)?,
-                Key::Declared("urlValue") => slot_url_value.read(&mut map)?,
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            content_asset_name: slot_content_asset_name.or_default(),
-            text_value: slot_text_value.or_default(),
-            r#type: slot_type.required(&map)?,
-            url_value: slot_url_value.or_default(),
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl ConversationMessageConstantPrimitiveValue {
@@ -3032,49 +2838,51 @@ impl<'de> crate::struct_reader::FromMap<'de> for ConversationMessageDefinition {
         "type",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
-        let mut slot_constants = crate::struct_reader::List::new();
-        let mut slot_content_category = crate::struct_reader::Single::new("contentCategory");
-        let mut slot_description = crate::struct_reader::Single::new("description");
-        let mut slot_label = crate::struct_reader::Single::new("label");
-        let mut slot_language = crate::struct_reader::Single::new("language");
-        let mut slot_message_handlers = crate::struct_reader::List::new();
-        let mut slot_message_layouts = crate::struct_reader::List::new();
-        let mut slot_options_parameter = crate::struct_reader::Single::new("optionsParameter");
-        let mut slot_parameters = crate::struct_reader::List::new();
-        let mut slot_type = crate::struct_reader::Single::new("type");
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, required, Keys};
+        let mut slot_full_name = None;
+        let mut slot_constants = Default::default();
+        let mut slot_content_category = None;
+        let mut slot_description = None;
+        let mut slot_label = None;
+        let mut slot_language = None;
+        let mut slot_message_handlers = Default::default();
+        let mut slot_message_layouts = Default::default();
+        let mut slot_options_parameter = None;
+        let mut slot_parameters = Default::default();
+        let mut slot_type = None;
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
-                Key::Declared("constants") => slot_constants.read(&mut map)?,
-                Key::Declared("contentCategory") => {
-                    slot_content_category
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("description") => slot_description.read(&mut map)?,
-                Key::Declared("label") => slot_label.read(&mut map)?,
-                Key::Declared("language") => slot_language.read(&mut map)?,
-                Key::Declared("messageHandlers") => slot_message_handlers.read(&mut map)?,
-                Key::Declared("messageLayouts") => slot_message_layouts.read(&mut map)?,
-                Key::Declared("optionsParameter") => slot_options_parameter.read(&mut map)?,
-                Key::Declared("parameters") => slot_parameters.read(&mut map)?,
-                Key::Declared("type") => slot_type.read(&mut map)?,
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => append(&mut slot_constants, &mut map)?,
+                Some(2) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_content_category,
+                    "contentCategory",
+                    &mut map,
+                )?,
+                Some(3) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(4) => read_single(&mut slot_label, "label", &mut map)?,
+                Some(5) => read_single(&mut slot_language, "language", &mut map)?,
+                Some(6) => append(&mut slot_message_handlers, &mut map)?,
+                Some(7) => append(&mut slot_message_layouts, &mut map)?,
+                Some(8) => read_single(&mut slot_options_parameter, "optionsParameter", &mut map)?,
+                Some(9) => append(&mut slot_parameters, &mut map)?,
+                Some(10) => read_single(&mut slot_type, "type", &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
+        let slot_type = required(slot_type, "type", &map)?;
         Ok(Self {
-            full_name: slot_full_name.or_default(),
-            constants: slot_constants.finish(),
-            content_category: slot_content_category.or_default(),
-            description: slot_description.or_default(),
-            label: slot_label.or_default(),
-            language: slot_language.or_default(),
-            message_handlers: slot_message_handlers.finish(),
-            message_layouts: slot_message_layouts.finish(),
-            options_parameter: slot_options_parameter.or_default(),
-            parameters: slot_parameters.finish(),
-            r#type: slot_type.required(&map)?,
+            full_name: slot_full_name.unwrap_or_default(),
+            constants: slot_constants,
+            content_category: slot_content_category.unwrap_or_default(),
+            description: slot_description.unwrap_or_default(),
+            label: slot_label.unwrap_or_default(),
+            language: slot_language.unwrap_or_default(),
+            message_handlers: slot_message_handlers,
+            message_layouts: slot_message_layouts,
+            options_parameter: slot_options_parameter.unwrap_or_default(),
+            parameters: slot_parameters,
+            r#type: slot_type,
         })
     }
 }
@@ -3570,7 +3378,7 @@ impl crate::descriptor::Described for ConversationMessageFormatType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &CONVERSATION_MESSAGE_FORMAT_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ConversationMessageHandler {
     #[serde(rename = "activeRequestDurationMinutes", default)]
@@ -3579,38 +3387,6 @@ pub struct ConversationMessageHandler {
     pub handler_name: String,
     #[serde(rename = "handlerType")]
     pub handler_type: ConversationMessageHandlerType,
-}
-impl<'de> serde::Deserialize<'de> for ConversationMessageHandler {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for ConversationMessageHandler {
-    const NAME: &'static str = "ConversationMessageHandler";
-    const FIELDS: &'static [&'static str] =
-        &["activeRequestDurationMinutes", "handlerName", "handlerType"];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_active_request_duration_minutes =
-            crate::struct_reader::Single::new("activeRequestDurationMinutes");
-        let mut slot_handler_name = crate::struct_reader::Single::new("handlerName");
-        let mut slot_handler_type = crate::struct_reader::Single::new("handlerType");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("activeRequestDurationMinutes") => {
-                    slot_active_request_duration_minutes.read(&mut map)?
-                }
-                Key::Declared("handlerName") => slot_handler_name.read(&mut map)?,
-                Key::Declared("handlerType") => slot_handler_type.read(&mut map)?,
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            active_request_duration_minutes: slot_active_request_duration_minutes.or_default(),
-            handler_name: slot_handler_name.or_default(),
-            handler_type: slot_handler_type.required(&map)?,
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl ConversationMessageHandler {
@@ -3818,30 +3594,34 @@ impl<'de> crate::struct_reader::FromMap<'de> for ConversationMessageLayout {
         "messageType",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_external_templates = crate::struct_reader::List::new();
-        let mut slot_format_type = crate::struct_reader::Single::new("formatType");
-        let mut slot_layout_items = crate::struct_reader::List::new();
-        let mut slot_layout_variant = crate::struct_reader::Single::new("layoutVariant");
-        let mut slot_message_type = crate::struct_reader::Single::new("messageType");
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, required, Keys};
+        let mut slot_external_templates = Default::default();
+        let mut slot_format_type = None;
+        let mut slot_layout_items = Default::default();
+        let mut slot_layout_variant = None;
+        let mut slot_message_type = None;
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("externalTemplates") => slot_external_templates.read(&mut map)?,
-                Key::Declared("formatType") => slot_format_type.read(&mut map)?,
-                Key::Declared("layoutItems") => slot_layout_items.read(&mut map)?,
-                Key::Declared("layoutVariant") => {
-                    slot_layout_variant.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("messageType") => slot_message_type.read(&mut map)?,
+                Some(0) => append(&mut slot_external_templates, &mut map)?,
+                Some(1) => read_single(&mut slot_format_type, "formatType", &mut map)?,
+                Some(2) => append(&mut slot_layout_items, &mut map)?,
+                Some(3) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_layout_variant,
+                    "layoutVariant",
+                    &mut map,
+                )?,
+                Some(4) => read_single(&mut slot_message_type, "messageType", &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
+        let slot_format_type = required(slot_format_type, "formatType", &map)?;
+        let slot_message_type = required(slot_message_type, "messageType", &map)?;
         Ok(Self {
-            external_templates: slot_external_templates.finish(),
-            format_type: slot_format_type.required(&map)?,
-            layout_items: slot_layout_items.finish(),
-            layout_variant: slot_layout_variant.or_default(),
-            message_type: slot_message_type.required(&map)?,
+            external_templates: slot_external_templates,
+            format_type: slot_format_type,
+            layout_items: slot_layout_items,
+            layout_variant: slot_layout_variant.unwrap_or_default(),
+            message_type: slot_message_type,
         })
     }
 }
@@ -3996,25 +3776,28 @@ impl<'de> crate::struct_reader::FromMap<'de> for ConversationMessageLayoutCompos
     const FIELDS: &'static [&'static str] =
         &["compositeTypeName", "layoutItems", "valueSourceReference"];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_composite_type_name = crate::struct_reader::Single::new("compositeTypeName");
-        let mut slot_layout_items = crate::struct_reader::List::new();
-        let mut slot_value_source_reference =
-            crate::struct_reader::Single::new("valueSourceReference");
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_composite_type_name = None;
+        let mut slot_layout_items = Default::default();
+        let mut slot_value_source_reference = None;
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("compositeTypeName") => slot_composite_type_name.read(&mut map)?,
-                Key::Declared("layoutItems") => slot_layout_items.read(&mut map)?,
-                Key::Declared("valueSourceReference") => {
-                    slot_value_source_reference.read(&mut map)?
+                Some(0) => {
+                    read_single(&mut slot_composite_type_name, "compositeTypeName", &mut map)?
                 }
+                Some(1) => append(&mut slot_layout_items, &mut map)?,
+                Some(2) => read_single(
+                    &mut slot_value_source_reference,
+                    "valueSourceReference",
+                    &mut map,
+                )?,
                 _ => ignore(&mut map)?,
             }
         }
         Ok(Self {
-            composite_type_name: slot_composite_type_name.or_default(),
-            layout_items: slot_layout_items.finish(),
-            value_source_reference: slot_value_source_reference.or_default(),
+            composite_type_name: slot_composite_type_name.unwrap_or_default(),
+            layout_items: slot_layout_items,
+            value_source_reference: slot_value_source_reference.unwrap_or_default(),
         })
     }
 }
@@ -4128,25 +3911,26 @@ impl<'de> crate::struct_reader::FromMap<'de> for ConversationMessageLayoutItem {
         "primitiveValues",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_collection_type = crate::struct_reader::Single::new("collectionType");
-        let mut slot_composite_values = crate::struct_reader::List::new();
-        let mut slot_name = crate::struct_reader::Single::new("name");
-        let mut slot_primitive_values = crate::struct_reader::List::new();
+        use crate::struct_reader::{append, ignore, read_single, required, Keys};
+        let mut slot_collection_type = None;
+        let mut slot_composite_values = Default::default();
+        let mut slot_name = None;
+        let mut slot_primitive_values = Default::default();
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("collectionType") => slot_collection_type.read(&mut map)?,
-                Key::Declared("compositeValues") => slot_composite_values.read(&mut map)?,
-                Key::Declared("name") => slot_name.read(&mut map)?,
-                Key::Declared("primitiveValues") => slot_primitive_values.read(&mut map)?,
+                Some(0) => read_single(&mut slot_collection_type, "collectionType", &mut map)?,
+                Some(1) => append(&mut slot_composite_values, &mut map)?,
+                Some(2) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(3) => append(&mut slot_primitive_values, &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
+        let slot_collection_type = required(slot_collection_type, "collectionType", &map)?;
         Ok(Self {
-            collection_type: slot_collection_type.required(&map)?,
-            composite_values: slot_composite_values.finish(),
-            name: slot_name.or_default(),
-            primitive_values: slot_primitive_values.finish(),
+            collection_type: slot_collection_type,
+            composite_values: slot_composite_values,
+            name: slot_name.unwrap_or_default(),
+            primitive_values: slot_primitive_values,
         })
     }
 }
@@ -4327,43 +4111,45 @@ impl<'de> crate::struct_reader::FromMap<'de> for ConversationMessageLayoutPrimit
         "valueSourceReference",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_content_asset_name = crate::struct_reader::Single::new("contentAssetName");
-        let mut slot_field_name = crate::struct_reader::Single::new("fieldName");
-        let mut slot_formula_template = crate::struct_reader::Single::new("formulaTemplate");
-        let mut slot_literal_value = crate::struct_reader::Single::new("literalValue");
-        let mut slot_long_literal_value = crate::struct_reader::Single::new("longLiteralValue");
-        let mut slot_merge_fields = crate::struct_reader::List::new();
-        let mut slot_type = crate::struct_reader::Single::new("type");
-        let mut slot_value_formula = crate::struct_reader::Single::new("valueFormula");
-        let mut slot_value_source_reference =
-            crate::struct_reader::Single::new("valueSourceReference");
+        use crate::struct_reader::{append, ignore, read_single, required, Keys};
+        let mut slot_content_asset_name = None;
+        let mut slot_field_name = None;
+        let mut slot_formula_template = None;
+        let mut slot_literal_value = None;
+        let mut slot_long_literal_value = None;
+        let mut slot_merge_fields = Default::default();
+        let mut slot_type = None;
+        let mut slot_value_formula = None;
+        let mut slot_value_source_reference = None;
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("contentAssetName") => slot_content_asset_name.read(&mut map)?,
-                Key::Declared("fieldName") => slot_field_name.read(&mut map)?,
-                Key::Declared("formulaTemplate") => slot_formula_template.read(&mut map)?,
-                Key::Declared("literalValue") => slot_literal_value.read(&mut map)?,
-                Key::Declared("longLiteralValue") => slot_long_literal_value.read(&mut map)?,
-                Key::Declared("mergeFields") => slot_merge_fields.read(&mut map)?,
-                Key::Declared("type") => slot_type.read(&mut map)?,
-                Key::Declared("valueFormula") => slot_value_formula.read(&mut map)?,
-                Key::Declared("valueSourceReference") => {
-                    slot_value_source_reference.read(&mut map)?
-                }
+                Some(0) => read_single(&mut slot_content_asset_name, "contentAssetName", &mut map)?,
+                Some(1) => read_single(&mut slot_field_name, "fieldName", &mut map)?,
+                Some(2) => read_single(&mut slot_formula_template, "formulaTemplate", &mut map)?,
+                Some(3) => read_single(&mut slot_literal_value, "literalValue", &mut map)?,
+                Some(4) => read_single(&mut slot_long_literal_value, "longLiteralValue", &mut map)?,
+                Some(5) => append(&mut slot_merge_fields, &mut map)?,
+                Some(6) => read_single(&mut slot_type, "type", &mut map)?,
+                Some(7) => read_single(&mut slot_value_formula, "valueFormula", &mut map)?,
+                Some(8) => read_single(
+                    &mut slot_value_source_reference,
+                    "valueSourceReference",
+                    &mut map,
+                )?,
                 _ => ignore(&mut map)?,
             }
         }
+        let slot_type = required(slot_type, "type", &map)?;
         Ok(Self {
-            content_asset_name: slot_content_asset_name.or_default(),
-            field_name: slot_field_name.or_default(),
-            formula_template: slot_formula_template.or_default(),
-            literal_value: slot_literal_value.or_default(),
-            long_literal_value: slot_long_literal_value.or_default(),
-            merge_fields: slot_merge_fields.finish(),
-            r#type: slot_type.required(&map)?,
-            value_formula: slot_value_formula.or_default(),
-            value_source_reference: slot_value_source_reference.or_default(),
+            content_asset_name: slot_content_asset_name.unwrap_or_default(),
+            field_name: slot_field_name.unwrap_or_default(),
+            formula_template: slot_formula_template.unwrap_or_default(),
+            literal_value: slot_literal_value.unwrap_or_default(),
+            long_literal_value: slot_long_literal_value.unwrap_or_default(),
+            merge_fields: slot_merge_fields,
+            r#type: slot_type,
+            value_formula: slot_value_formula.unwrap_or_default(),
+            value_source_reference: slot_value_source_reference.unwrap_or_default(),
         })
     }
 }
@@ -4729,7 +4515,7 @@ impl crate::descriptor::Described for ConversationMessageLayoutVariant {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &CONVERSATION_MESSAGE_LAYOUT_VARIANT_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ConversationMessageMergeField {
     #[serde(rename = "formulaTemplate", default)]
@@ -4740,45 +4526,6 @@ pub struct ConversationMessageMergeField {
     pub name: String,
     #[serde(rename = "valueSourceReference", default)]
     pub value_source_reference: String,
-}
-impl<'de> serde::Deserialize<'de> for ConversationMessageMergeField {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for ConversationMessageMergeField {
-    const NAME: &'static str = "ConversationMessageMergeField";
-    const FIELDS: &'static [&'static str] = &[
-        "formulaTemplate",
-        "mergeFieldType",
-        "name",
-        "valueSourceReference",
-    ];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_formula_template = crate::struct_reader::Single::new("formulaTemplate");
-        let mut slot_merge_field_type = crate::struct_reader::Single::new("mergeFieldType");
-        let mut slot_name = crate::struct_reader::Single::new("name");
-        let mut slot_value_source_reference =
-            crate::struct_reader::Single::new("valueSourceReference");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("formulaTemplate") => slot_formula_template.read(&mut map)?,
-                Key::Declared("mergeFieldType") => slot_merge_field_type.read(&mut map)?,
-                Key::Declared("name") => slot_name.read(&mut map)?,
-                Key::Declared("valueSourceReference") => {
-                    slot_value_source_reference.read(&mut map)?
-                }
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            formula_template: slot_formula_template.or_default(),
-            merge_field_type: slot_merge_field_type.required(&map)?,
-            name: slot_name.or_default(),
-            value_source_reference: slot_value_source_reference.or_default(),
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl ConversationMessageMergeField {
@@ -4951,7 +4698,7 @@ impl crate::descriptor::Described for ConversationMessageMergeFieldType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &CONVERSATION_MESSAGE_MERGE_FIELD_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ConversationMessageOptionsParameter {
     #[serde(
@@ -4968,47 +4715,6 @@ pub struct ConversationMessageOptionsParameter {
         skip_serializing_if = "Option::is_none"
     )]
     pub primitive_type_details: Option<ConversationMessageParameterPrimitiveDetails>,
-}
-impl<'de> serde::Deserialize<'de> for ConversationMessageOptionsParameter {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for ConversationMessageOptionsParameter {
-    const NAME: &'static str = "ConversationMessageOptionsParameter";
-    const FIELDS: &'static [&'static str] = &[
-        "compositeTypeDetails",
-        "optionsParameterType",
-        "primitiveTypeDetails",
-    ];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_composite_type_details =
-            crate::struct_reader::Single::new("compositeTypeDetails");
-        let mut slot_options_parameter_type =
-            crate::struct_reader::Single::new("optionsParameterType");
-        let mut slot_primitive_type_details =
-            crate::struct_reader::Single::new("primitiveTypeDetails");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("compositeTypeDetails") => {
-                    slot_composite_type_details.read(&mut map)?
-                }
-                Key::Declared("optionsParameterType") => {
-                    slot_options_parameter_type.read(&mut map)?
-                }
-                Key::Declared("primitiveTypeDetails") => {
-                    slot_primitive_type_details.read(&mut map)?
-                }
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            composite_type_details: slot_composite_type_details.or_default(),
-            options_parameter_type: slot_options_parameter_type.required(&map)?,
-            primitive_type_details: slot_primitive_type_details.or_default(),
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl ConversationMessageOptionsParameter {
@@ -5175,7 +4881,7 @@ impl crate::descriptor::Described for ConversationMessageOptionsParameterType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &CONVERSATION_MESSAGE_OPTIONS_PARAMETER_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ConversationMessageParameter {
     #[serde(
@@ -5192,44 +4898,6 @@ pub struct ConversationMessageParameter {
         skip_serializing_if = "Option::is_none"
     )]
     pub primitive_type_details: Option<ConversationMessageParameterPrimitiveDetails>,
-}
-impl<'de> serde::Deserialize<'de> for ConversationMessageParameter {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for ConversationMessageParameter {
-    const NAME: &'static str = "ConversationMessageParameter";
-    const FIELDS: &'static [&'static str] = &[
-        "compositeTypeDetails",
-        "parameterType",
-        "primitiveTypeDetails",
-    ];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_composite_type_details =
-            crate::struct_reader::Single::new("compositeTypeDetails");
-        let mut slot_parameter_type = crate::struct_reader::Single::new("parameterType");
-        let mut slot_primitive_type_details =
-            crate::struct_reader::Single::new("primitiveTypeDetails");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("compositeTypeDetails") => {
-                    slot_composite_type_details.read(&mut map)?
-                }
-                Key::Declared("parameterType") => slot_parameter_type.read(&mut map)?,
-                Key::Declared("primitiveTypeDetails") => {
-                    slot_primitive_type_details.read(&mut map)?
-                }
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            composite_type_details: slot_composite_type_details.or_default(),
-            parameter_type: slot_parameter_type.required(&map)?,
-            primitive_type_details: slot_primitive_type_details.or_default(),
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl ConversationMessageParameter {
@@ -5362,44 +5030,46 @@ impl<'de> crate::struct_reader::FromMap<'de> for ConversationMessageParameterCom
         "primitiveChildItems",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_composite_child_items = crate::struct_reader::List::new();
-        let mut slot_is_list = crate::struct_reader::Single::new("isList");
-        let mut slot_is_required = crate::struct_reader::Single::new("isRequired");
-        let mut slot_label = crate::struct_reader::Single::new("label");
-        let mut slot_max_list_items = crate::struct_reader::Single::new("maxListItems");
-        let mut slot_name = crate::struct_reader::Single::new("name");
-        let mut slot_primitive_child_items = crate::struct_reader::List::new();
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        let mut slot_composite_child_items = Default::default();
+        let mut slot_is_list = None;
+        let mut slot_is_required = None;
+        let mut slot_label = None;
+        let mut slot_max_list_items = None;
+        let mut slot_name = None;
+        let mut slot_primitive_child_items = Default::default();
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("compositeChildItems") => {
-                    slot_composite_child_items.read(&mut map)?
-                }
-                Key::Declared("isList") => {
-                    slot_is_list.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("isRequired") => {
-                    slot_is_required.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("label") => slot_label.read(&mut map)?,
-                Key::Declared("maxListItems") => {
-                    slot_max_list_items.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("name") => slot_name.read(&mut map)?,
-                Key::Declared("primitiveChildItems") => {
-                    slot_primitive_child_items.read(&mut map)?
-                }
+                Some(0) => append(&mut slot_composite_child_items, &mut map)?,
+                Some(1) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_list,
+                    "isList",
+                    &mut map,
+                )?,
+                Some(2) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_required,
+                    "isRequired",
+                    &mut map,
+                )?,
+                Some(3) => read_single(&mut slot_label, "label", &mut map)?,
+                Some(4) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_max_list_items,
+                    "maxListItems",
+                    &mut map,
+                )?,
+                Some(5) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(6) => append(&mut slot_primitive_child_items, &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
         Ok(Self {
-            composite_child_items: slot_composite_child_items.finish(),
-            is_list: slot_is_list.or_default(),
-            is_required: slot_is_required.or_default(),
-            label: slot_label.or_default(),
-            max_list_items: slot_max_list_items.or_default(),
-            name: slot_name.or_default(),
-            primitive_child_items: slot_primitive_child_items.finish(),
+            composite_child_items: slot_composite_child_items,
+            is_list: slot_is_list.unwrap_or_default(),
+            is_required: slot_is_required.unwrap_or_default(),
+            label: slot_label.unwrap_or_default(),
+            max_list_items: slot_max_list_items.unwrap_or_default(),
+            name: slot_name.unwrap_or_default(),
+            primitive_child_items: slot_primitive_child_items,
         })
     }
 }
@@ -5545,14 +5215,20 @@ impl crate::descriptor::Described for ConversationMessageParameterCompositeDetai
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &CONVERSATION_MESSAGE_PARAMETER_COMPOSITE_DETAILS_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ConversationMessageParameterPrimitiveDetails {
-    #[serde(rename = "isList", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "isList",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub is_list: Option<bool>,
     #[serde(
         rename = "isRequired",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_required: Option<bool>,
@@ -5561,6 +5237,7 @@ pub struct ConversationMessageParameterPrimitiveDetails {
     #[serde(
         rename = "maxListItems",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub max_list_items: Option<i32>,
@@ -5572,64 +5249,13 @@ pub struct ConversationMessageParameterPrimitiveDetails {
         skip_serializing_if = "Option::is_none"
     )]
     pub sobject_type: Option<String>,
-    #[serde(rename = "valueType", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "valueType",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub value_type: Option<ConversationMessageValueType>,
-}
-impl<'de> serde::Deserialize<'de> for ConversationMessageParameterPrimitiveDetails {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for ConversationMessageParameterPrimitiveDetails {
-    const NAME: &'static str = "ConversationMessageParameterPrimitiveDetails";
-    const FIELDS: &'static [&'static str] = &[
-        "isList",
-        "isRequired",
-        "label",
-        "maxListItems",
-        "name",
-        "sobjectType",
-        "valueType",
-    ];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_is_list = crate::struct_reader::Single::new("isList");
-        let mut slot_is_required = crate::struct_reader::Single::new("isRequired");
-        let mut slot_label = crate::struct_reader::Single::new("label");
-        let mut slot_max_list_items = crate::struct_reader::Single::new("maxListItems");
-        let mut slot_name = crate::struct_reader::Single::new("name");
-        let mut slot_sobject_type = crate::struct_reader::Single::new("sobjectType");
-        let mut slot_value_type = crate::struct_reader::Single::new("valueType");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("isList") => {
-                    slot_is_list.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("isRequired") => {
-                    slot_is_required.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("label") => slot_label.read(&mut map)?,
-                Key::Declared("maxListItems") => {
-                    slot_max_list_items.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("name") => slot_name.read(&mut map)?,
-                Key::Declared("sobjectType") => slot_sobject_type.read(&mut map)?,
-                Key::Declared("valueType") => {
-                    slot_value_type.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            is_list: slot_is_list.or_default(),
-            is_required: slot_is_required.or_default(),
-            label: slot_label.or_default(),
-            max_list_items: slot_max_list_items.or_default(),
-            name: slot_name.or_default(),
-            sobject_type: slot_sobject_type.or_default(),
-            value_type: slot_value_type.or_default(),
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl ConversationMessageParameterPrimitiveDetails {
@@ -6005,7 +5631,7 @@ impl crate::descriptor::Described for ConversationMessageValueType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &CONVERSATION_MESSAGE_VALUE_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ConvertPackageOptions {
     #[serde(
@@ -6047,70 +5673,10 @@ pub struct ConvertPackageOptions {
     #[serde(
         rename = "codecoverage",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub codecoverage: Option<bool>,
-}
-impl<'de> serde::Deserialize<'de> for ConvertPackageOptions {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for ConvertPackageOptions {
-    const NAME: &'static str = "ConvertPackageOptions";
-    const FIELDS: &'static [&'static str] = &[
-        "installationKey",
-        "definitionfile",
-        "installationKeyBypass",
-        "wait",
-        "buildInstance",
-        "frequency",
-        "seedMetadata",
-        "patchversion",
-        "codecoverage",
-    ];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_installation_key = crate::struct_reader::Single::new("installationKey");
-        let mut slot_definitionfile = crate::struct_reader::Single::new("definitionfile");
-        let mut slot_installation_key_bypass =
-            crate::struct_reader::Single::new("installationKeyBypass");
-        let mut slot_wait = crate::struct_reader::Single::new("wait");
-        let mut slot_build_instance = crate::struct_reader::Single::new("buildInstance");
-        let mut slot_frequency = crate::struct_reader::Single::new("frequency");
-        let mut slot_seed_metadata = crate::struct_reader::Single::new("seedMetadata");
-        let mut slot_patchversion = crate::struct_reader::Single::new("patchversion");
-        let mut slot_codecoverage = crate::struct_reader::Single::new("codecoverage");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("installationKey") => slot_installation_key.read(&mut map)?,
-                Key::Declared("definitionfile") => slot_definitionfile.read(&mut map)?,
-                Key::Declared("installationKeyBypass") => {
-                    slot_installation_key_bypass.read(&mut map)?
-                }
-                Key::Declared("wait") => slot_wait.read(&mut map)?,
-                Key::Declared("buildInstance") => slot_build_instance.read(&mut map)?,
-                Key::Declared("frequency") => slot_frequency.read(&mut map)?,
-                Key::Declared("seedMetadata") => slot_seed_metadata.read(&mut map)?,
-                Key::Declared("patchversion") => slot_patchversion.read(&mut map)?,
-                Key::Declared("codecoverage") => {
-                    slot_codecoverage.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            installation_key: slot_installation_key.or_default(),
-            definitionfile: slot_definitionfile.or_default(),
-            installation_key_bypass: slot_installation_key_bypass.or_default(),
-            wait: slot_wait.or_default(),
-            build_instance: slot_build_instance.or_default(),
-            frequency: slot_frequency.or_default(),
-            seed_metadata: slot_seed_metadata.or_default(),
-            patchversion: slot_patchversion.or_default(),
-            codecoverage: slot_codecoverage.or_default(),
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl ConvertPackageOptions {
@@ -6437,119 +6003,125 @@ impl<'de> crate::struct_reader::FromMap<'de> for EmbeddedMessagingChannel {
         "verifiedUserJwtExpirationTime",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_allowed_file_types = crate::struct_reader::Single::new("allowedFileTypes");
-        let mut slot_anonymous_user_jwt_expiration_time =
-            crate::struct_reader::Single::new("anonymousUserJwtExpirationTime");
-        let mut slot_auth_mode = crate::struct_reader::Single::new("authMode");
-        let mut slot_chat_abandonment_timeout =
-            crate::struct_reader::Single::new("chatAbandonmentTimeout");
-        let mut slot_connected_app = crate::struct_reader::Single::new("connectedApp");
-        let mut slot_is_abandoned_chats_enabled =
-            crate::struct_reader::Single::new("isAbandonedChatsEnabled");
-        let mut slot_is_agent_avl_check_enabled =
-            crate::struct_reader::Single::new("isAgentAvlCheckEnabled");
-        let mut slot_is_attachment_upload_enabled =
-            crate::struct_reader::Single::new("isAttachmentUploadEnabled");
-        let mut slot_is_estimated_wait_time_enabled =
-            crate::struct_reader::Single::new("isEstimatedWaitTimeEnabled");
-        let mut slot_is_fallback_message_enabled =
-            crate::struct_reader::Single::new("isFallbackMessageEnabled");
-        let mut slot_is_file_attachment_ext_unrestricted =
-            crate::struct_reader::Single::new("isFileAttachmentExtUnrestricted");
-        let mut slot_is_file_transfer_rep_initiated =
-            crate::struct_reader::Single::new("isFileTransferRepInitiated");
-        let mut slot_is_save_transcript_enabled =
-            crate::struct_reader::Single::new("isSaveTranscriptEnabled");
-        let mut slot_max_file_size = crate::struct_reader::Single::new("maxFileSize");
-        let mut slot_messaging_authorizations = crate::struct_reader::List::new();
-        let mut slot_offline_form_flow = crate::struct_reader::Single::new("offlineFormFlow");
-        let mut slot_queue_limit_type = crate::struct_reader::Single::new("queueLimitType");
-        let mut slot_queue_threshold = crate::struct_reader::Single::new("queueThreshold");
-        let mut slot_verified_user_jwt_expiration_time =
-            crate::struct_reader::Single::new("verifiedUserJwtExpirationTime");
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        let mut slot_allowed_file_types = None;
+        let mut slot_anonymous_user_jwt_expiration_time = None;
+        let mut slot_auth_mode = None;
+        let mut slot_chat_abandonment_timeout = None;
+        let mut slot_connected_app = None;
+        let mut slot_is_abandoned_chats_enabled = None;
+        let mut slot_is_agent_avl_check_enabled = None;
+        let mut slot_is_attachment_upload_enabled = None;
+        let mut slot_is_estimated_wait_time_enabled = None;
+        let mut slot_is_fallback_message_enabled = None;
+        let mut slot_is_file_attachment_ext_unrestricted = None;
+        let mut slot_is_file_transfer_rep_initiated = None;
+        let mut slot_is_save_transcript_enabled = None;
+        let mut slot_max_file_size = None;
+        let mut slot_messaging_authorizations = Default::default();
+        let mut slot_offline_form_flow = None;
+        let mut slot_queue_limit_type = None;
+        let mut slot_queue_threshold = None;
+        let mut slot_verified_user_jwt_expiration_time = None;
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("allowedFileTypes") => slot_allowed_file_types.read(&mut map)?,
-                Key::Declared("anonymousUserJwtExpirationTime") => {
-                    slot_anonymous_user_jwt_expiration_time
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("authMode") => slot_auth_mode.read(&mut map)?,
-                Key::Declared("chatAbandonmentTimeout") => {
-                    slot_chat_abandonment_timeout
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("connectedApp") => slot_connected_app.read(&mut map)?,
-                Key::Declared("isAbandonedChatsEnabled") => {
-                    slot_is_abandoned_chats_enabled
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("isAgentAvlCheckEnabled") => {
-                    slot_is_agent_avl_check_enabled
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("isAttachmentUploadEnabled") => {
-                    slot_is_attachment_upload_enabled
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("isEstimatedWaitTimeEnabled") => slot_is_estimated_wait_time_enabled
-                    .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?,
-                Key::Declared("isFallbackMessageEnabled") => {
-                    slot_is_fallback_message_enabled
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("isFileAttachmentExtUnrestricted") => {
-                    slot_is_file_attachment_ext_unrestricted
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("isFileTransferRepInitiated") => slot_is_file_transfer_rep_initiated
-                    .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?,
-                Key::Declared("isSaveTranscriptEnabled") => {
-                    slot_is_save_transcript_enabled
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("maxFileSize") => {
-                    slot_max_file_size.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("messagingAuthorizations") => {
-                    slot_messaging_authorizations.read(&mut map)?
-                }
-                Key::Declared("offlineFormFlow") => slot_offline_form_flow.read(&mut map)?,
-                Key::Declared("queueLimitType") => slot_queue_limit_type.read(&mut map)?,
-                Key::Declared("queueThreshold") => {
-                    slot_queue_threshold
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("verifiedUserJwtExpirationTime") => {
-                    slot_verified_user_jwt_expiration_time
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
+                Some(0) => read_single(&mut slot_allowed_file_types, "allowedFileTypes", &mut map)?,
+                Some(1) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_anonymous_user_jwt_expiration_time,
+                    "anonymousUserJwtExpirationTime",
+                    &mut map,
+                )?,
+                Some(2) => read_single(&mut slot_auth_mode, "authMode", &mut map)?,
+                Some(3) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_chat_abandonment_timeout,
+                    "chatAbandonmentTimeout",
+                    &mut map,
+                )?,
+                Some(4) => read_single(&mut slot_connected_app, "connectedApp", &mut map)?,
+                Some(5) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_abandoned_chats_enabled,
+                    "isAbandonedChatsEnabled",
+                    &mut map,
+                )?,
+                Some(6) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_agent_avl_check_enabled,
+                    "isAgentAvlCheckEnabled",
+                    &mut map,
+                )?,
+                Some(7) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_attachment_upload_enabled,
+                    "isAttachmentUploadEnabled",
+                    &mut map,
+                )?,
+                Some(8) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_estimated_wait_time_enabled,
+                    "isEstimatedWaitTimeEnabled",
+                    &mut map,
+                )?,
+                Some(9) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_fallback_message_enabled,
+                    "isFallbackMessageEnabled",
+                    &mut map,
+                )?,
+                Some(10) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_file_attachment_ext_unrestricted,
+                    "isFileAttachmentExtUnrestricted",
+                    &mut map,
+                )?,
+                Some(11) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_file_transfer_rep_initiated,
+                    "isFileTransferRepInitiated",
+                    &mut map,
+                )?,
+                Some(12) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_save_transcript_enabled,
+                    "isSaveTranscriptEnabled",
+                    &mut map,
+                )?,
+                Some(13) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_max_file_size,
+                    "maxFileSize",
+                    &mut map,
+                )?,
+                Some(14) => append(&mut slot_messaging_authorizations, &mut map)?,
+                Some(15) => read_single(&mut slot_offline_form_flow, "offlineFormFlow", &mut map)?,
+                Some(16) => read_single(&mut slot_queue_limit_type, "queueLimitType", &mut map)?,
+                Some(17) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_queue_threshold,
+                    "queueThreshold",
+                    &mut map,
+                )?,
+                Some(18) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_verified_user_jwt_expiration_time,
+                    "verifiedUserJwtExpirationTime",
+                    &mut map,
+                )?,
                 _ => ignore(&mut map)?,
             }
         }
         Ok(Self {
-            allowed_file_types: slot_allowed_file_types.or_default(),
+            allowed_file_types: slot_allowed_file_types.unwrap_or_default(),
             anonymous_user_jwt_expiration_time: slot_anonymous_user_jwt_expiration_time
-                .or_default(),
-            auth_mode: slot_auth_mode.or_default(),
-            chat_abandonment_timeout: slot_chat_abandonment_timeout.or_default(),
-            connected_app: slot_connected_app.or_default(),
-            is_abandoned_chats_enabled: slot_is_abandoned_chats_enabled.or_default(),
-            is_agent_avl_check_enabled: slot_is_agent_avl_check_enabled.or_default(),
-            is_attachment_upload_enabled: slot_is_attachment_upload_enabled.or_default(),
-            is_estimated_wait_time_enabled: slot_is_estimated_wait_time_enabled.or_default(),
-            is_fallback_message_enabled: slot_is_fallback_message_enabled.or_default(),
+                .unwrap_or_default(),
+            auth_mode: slot_auth_mode.unwrap_or_default(),
+            chat_abandonment_timeout: slot_chat_abandonment_timeout.unwrap_or_default(),
+            connected_app: slot_connected_app.unwrap_or_default(),
+            is_abandoned_chats_enabled: slot_is_abandoned_chats_enabled.unwrap_or_default(),
+            is_agent_avl_check_enabled: slot_is_agent_avl_check_enabled.unwrap_or_default(),
+            is_attachment_upload_enabled: slot_is_attachment_upload_enabled.unwrap_or_default(),
+            is_estimated_wait_time_enabled: slot_is_estimated_wait_time_enabled.unwrap_or_default(),
+            is_fallback_message_enabled: slot_is_fallback_message_enabled.unwrap_or_default(),
             is_file_attachment_ext_unrestricted: slot_is_file_attachment_ext_unrestricted
-                .or_default(),
-            is_file_transfer_rep_initiated: slot_is_file_transfer_rep_initiated.or_default(),
-            is_save_transcript_enabled: slot_is_save_transcript_enabled.or_default(),
-            max_file_size: slot_max_file_size.or_default(),
-            messaging_authorizations: slot_messaging_authorizations.finish(),
-            offline_form_flow: slot_offline_form_flow.or_default(),
-            queue_limit_type: slot_queue_limit_type.or_default(),
-            queue_threshold: slot_queue_threshold.or_default(),
-            verified_user_jwt_expiration_time: slot_verified_user_jwt_expiration_time.or_default(),
+                .unwrap_or_default(),
+            is_file_transfer_rep_initiated: slot_is_file_transfer_rep_initiated.unwrap_or_default(),
+            is_save_transcript_enabled: slot_is_save_transcript_enabled.unwrap_or_default(),
+            max_file_size: slot_max_file_size.unwrap_or_default(),
+            messaging_authorizations: slot_messaging_authorizations,
+            offline_form_flow: slot_offline_form_flow.unwrap_or_default(),
+            queue_limit_type: slot_queue_limit_type.unwrap_or_default(),
+            queue_threshold: slot_queue_threshold.unwrap_or_default(),
+            verified_user_jwt_expiration_time: slot_verified_user_jwt_expiration_time
+                .unwrap_or_default(),
         })
     }
 }
@@ -7087,81 +6659,92 @@ impl<'de> crate::struct_reader::FromMap<'de> for ExtConvParticipantIntegDef {
         "status",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
-        let mut slot_account_key = crate::struct_reader::Single::new("accountKey");
-        let mut slot_bot_provider = crate::struct_reader::Single::new("botProvider");
-        let mut slot_channel_mode = crate::struct_reader::Single::new("channelMode");
-        let mut slot_client_identifier = crate::struct_reader::Single::new("clientIdentifier");
-        let mut slot_connected_app_oauth_link =
-            crate::struct_reader::Single::new("connectedAppOauthLink");
-        let mut slot_conversation_vendor_info =
-            crate::struct_reader::Single::new("conversationVendorInfo");
-        let mut slot_custom_event_payload_field =
-            crate::struct_reader::Single::new("customEventPayloadField");
-        let mut slot_custom_event_type_field =
-            crate::struct_reader::Single::new("customEventTypeField");
-        let mut slot_custom_platform_event =
-            crate::struct_reader::Single::new("customPlatformEvent");
-        let mut slot_developer_name = crate::struct_reader::Single::new("developerName");
-        let mut slot_external_conversation_bot_defs = crate::struct_reader::List::new();
-        let mut slot_master_label = crate::struct_reader::Single::new("masterLabel");
-        let mut slot_project_identifier = crate::struct_reader::Single::new("projectIdentifier");
-        let mut slot_status = crate::struct_reader::Single::new("status");
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        let mut slot_full_name = None;
+        let mut slot_account_key = None;
+        let mut slot_bot_provider = None;
+        let mut slot_channel_mode = None;
+        let mut slot_client_identifier = None;
+        let mut slot_connected_app_oauth_link = None;
+        let mut slot_conversation_vendor_info = None;
+        let mut slot_custom_event_payload_field = None;
+        let mut slot_custom_event_type_field = None;
+        let mut slot_custom_platform_event = None;
+        let mut slot_developer_name = None;
+        let mut slot_external_conversation_bot_defs = Default::default();
+        let mut slot_master_label = None;
+        let mut slot_project_identifier = None;
+        let mut slot_status = None;
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
-                Key::Declared("accountKey") => slot_account_key.read(&mut map)?,
-                Key::Declared("botProvider") => {
-                    slot_bot_provider.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(&mut slot_account_key, "accountKey", &mut map)?,
+                Some(2) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_bot_provider,
+                    "botProvider",
+                    &mut map,
+                )?,
+                Some(3) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_channel_mode,
+                    "channelMode",
+                    &mut map,
+                )?,
+                Some(4) => read_single(&mut slot_client_identifier, "clientIdentifier", &mut map)?,
+                Some(5) => read_single(
+                    &mut slot_connected_app_oauth_link,
+                    "connectedAppOauthLink",
+                    &mut map,
+                )?,
+                Some(6) => read_single(
+                    &mut slot_conversation_vendor_info,
+                    "conversationVendorInfo",
+                    &mut map,
+                )?,
+                Some(7) => read_single(
+                    &mut slot_custom_event_payload_field,
+                    "customEventPayloadField",
+                    &mut map,
+                )?,
+                Some(8) => read_single(
+                    &mut slot_custom_event_type_field,
+                    "customEventTypeField",
+                    &mut map,
+                )?,
+                Some(9) => read_single(
+                    &mut slot_custom_platform_event,
+                    "customPlatformEvent",
+                    &mut map,
+                )?,
+                Some(10) => read_single(&mut slot_developer_name, "developerName", &mut map)?,
+                Some(11) => append(&mut slot_external_conversation_bot_defs, &mut map)?,
+                Some(12) => read_single(&mut slot_master_label, "masterLabel", &mut map)?,
+                Some(13) => {
+                    read_single(&mut slot_project_identifier, "projectIdentifier", &mut map)?
                 }
-                Key::Declared("channelMode") => {
-                    slot_channel_mode.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("clientIdentifier") => slot_client_identifier.read(&mut map)?,
-                Key::Declared("connectedAppOauthLink") => {
-                    slot_connected_app_oauth_link.read(&mut map)?
-                }
-                Key::Declared("conversationVendorInfo") => {
-                    slot_conversation_vendor_info.read(&mut map)?
-                }
-                Key::Declared("customEventPayloadField") => {
-                    slot_custom_event_payload_field.read(&mut map)?
-                }
-                Key::Declared("customEventTypeField") => {
-                    slot_custom_event_type_field.read(&mut map)?
-                }
-                Key::Declared("customPlatformEvent") => {
-                    slot_custom_platform_event.read(&mut map)?
-                }
-                Key::Declared("developerName") => slot_developer_name.read(&mut map)?,
-                Key::Declared("externalConversationBotDefs") => {
-                    slot_external_conversation_bot_defs.read(&mut map)?
-                }
-                Key::Declared("masterLabel") => slot_master_label.read(&mut map)?,
-                Key::Declared("projectIdentifier") => slot_project_identifier.read(&mut map)?,
-                Key::Declared("status") => {
-                    slot_status.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
+                Some(14) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_status,
+                    "status",
+                    &mut map,
+                )?,
                 _ => ignore(&mut map)?,
             }
         }
         Ok(Self {
-            full_name: slot_full_name.or_default(),
-            account_key: slot_account_key.or_default(),
-            bot_provider: slot_bot_provider.or_default(),
-            channel_mode: slot_channel_mode.or_default(),
-            client_identifier: slot_client_identifier.or_default(),
-            connected_app_oauth_link: slot_connected_app_oauth_link.or_default(),
-            conversation_vendor_info: slot_conversation_vendor_info.or_default(),
-            custom_event_payload_field: slot_custom_event_payload_field.or_default(),
-            custom_event_type_field: slot_custom_event_type_field.or_default(),
-            custom_platform_event: slot_custom_platform_event.or_default(),
-            developer_name: slot_developer_name.or_default(),
-            external_conversation_bot_defs: slot_external_conversation_bot_defs.finish(),
-            master_label: slot_master_label.or_default(),
-            project_identifier: slot_project_identifier.or_default(),
-            status: slot_status.or_default(),
+            full_name: slot_full_name.unwrap_or_default(),
+            account_key: slot_account_key.unwrap_or_default(),
+            bot_provider: slot_bot_provider.unwrap_or_default(),
+            channel_mode: slot_channel_mode.unwrap_or_default(),
+            client_identifier: slot_client_identifier.unwrap_or_default(),
+            connected_app_oauth_link: slot_connected_app_oauth_link.unwrap_or_default(),
+            conversation_vendor_info: slot_conversation_vendor_info.unwrap_or_default(),
+            custom_event_payload_field: slot_custom_event_payload_field.unwrap_or_default(),
+            custom_event_type_field: slot_custom_event_type_field.unwrap_or_default(),
+            custom_platform_event: slot_custom_platform_event.unwrap_or_default(),
+            developer_name: slot_developer_name.unwrap_or_default(),
+            external_conversation_bot_defs: slot_external_conversation_bot_defs,
+            master_label: slot_master_label.unwrap_or_default(),
+            project_identifier: slot_project_identifier.unwrap_or_default(),
+            status: slot_status.unwrap_or_default(),
         })
     }
 }
@@ -7616,7 +7199,7 @@ pub(crate) static EXTERNAL_BOT_TYPE_DESCRIPTOR: crate::descriptor::TypeDescripto
 impl crate::descriptor::Described for ExternalBotType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &EXTERNAL_BOT_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ExternalConversationBotDef {
     #[serde(
@@ -7629,54 +7212,20 @@ pub struct ExternalConversationBotDef {
     pub display_name: String,
     #[serde(rename = "externalId", default)]
     pub external_id: String,
-    #[serde(rename = "isActive", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "isActive",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub is_active: Option<bool>,
-    #[serde(rename = "type", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "type",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub r#type: Option<ExternalBotType>,
-}
-impl<'de> serde::Deserialize<'de> for ExternalConversationBotDef {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for ExternalConversationBotDef {
-    const NAME: &'static str = "ExternalConversationBotDef";
-    const FIELDS: &'static [&'static str] = &[
-        "additionalInfo",
-        "displayName",
-        "externalId",
-        "isActive",
-        "type",
-    ];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_additional_info = crate::struct_reader::Single::new("additionalInfo");
-        let mut slot_display_name = crate::struct_reader::Single::new("displayName");
-        let mut slot_external_id = crate::struct_reader::Single::new("externalId");
-        let mut slot_is_active = crate::struct_reader::Single::new("isActive");
-        let mut slot_type = crate::struct_reader::Single::new("type");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("additionalInfo") => slot_additional_info.read(&mut map)?,
-                Key::Declared("displayName") => slot_display_name.read(&mut map)?,
-                Key::Declared("externalId") => slot_external_id.read(&mut map)?,
-                Key::Declared("isActive") => {
-                    slot_is_active.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("type") => {
-                    slot_type.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            additional_info: slot_additional_info.or_default(),
-            display_name: slot_display_name.or_default(),
-            external_id: slot_external_id.or_default(),
-            is_active: slot_is_active.or_default(),
-            r#type: slot_type.or_default(),
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl ExternalConversationBotDef {
@@ -7796,7 +7345,7 @@ impl crate::descriptor::Described for ExternalConversationBotDef {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &EXTERNAL_CONVERSATION_BOT_DEF_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct MessagingAuthorization {
     #[serde(rename = "authIdentifier", default)]
@@ -7809,7 +7358,12 @@ pub struct MessagingAuthorization {
     pub auth_provider_name: Option<String>,
     #[serde(rename = "authorizationType")]
     pub authorization_type: MessagingAuthorizationType,
-    #[serde(rename = "enabled", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "enabled",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub enabled: Option<bool>,
     #[serde(
         rename = "publicKeyCertificateSetName",
@@ -7817,51 +7371,6 @@ pub struct MessagingAuthorization {
         skip_serializing_if = "Option::is_none"
     )]
     pub public_key_certificate_set_name: Option<String>,
-}
-impl<'de> serde::Deserialize<'de> for MessagingAuthorization {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for MessagingAuthorization {
-    const NAME: &'static str = "MessagingAuthorization";
-    const FIELDS: &'static [&'static str] = &[
-        "authIdentifier",
-        "authProviderName",
-        "authorizationType",
-        "enabled",
-        "publicKeyCertificateSetName",
-    ];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_auth_identifier = crate::struct_reader::Single::new("authIdentifier");
-        let mut slot_auth_provider_name = crate::struct_reader::Single::new("authProviderName");
-        let mut slot_authorization_type = crate::struct_reader::Single::new("authorizationType");
-        let mut slot_enabled = crate::struct_reader::Single::new("enabled");
-        let mut slot_public_key_certificate_set_name =
-            crate::struct_reader::Single::new("publicKeyCertificateSetName");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("authIdentifier") => slot_auth_identifier.read(&mut map)?,
-                Key::Declared("authProviderName") => slot_auth_provider_name.read(&mut map)?,
-                Key::Declared("authorizationType") => slot_authorization_type.read(&mut map)?,
-                Key::Declared("enabled") => {
-                    slot_enabled.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("publicKeyCertificateSetName") => {
-                    slot_public_key_certificate_set_name.read(&mut map)?
-                }
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            auth_identifier: slot_auth_identifier.or_default(),
-            auth_provider_name: slot_auth_provider_name.or_default(),
-            authorization_type: slot_authorization_type.required(&map)?,
-            enabled: slot_enabled.or_default(),
-            public_key_certificate_set_name: slot_public_key_certificate_set_name.or_default(),
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl MessagingAuthorization {
@@ -8053,7 +7562,7 @@ impl crate::descriptor::Described for MessagingAuthorizationType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &MESSAGING_AUTHORIZATION_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct MessagingAutoResponse {
     #[serde(rename = "autoResponseContentType")]
@@ -8071,65 +7580,12 @@ pub struct MessagingAutoResponse {
     #[serde(
         rename = "responseTimeoutInMins",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub response_timeout_in_mins: Option<i32>,
     #[serde(rename = "type")]
     pub r#type: MessagingAutoResponseType,
-}
-impl<'de> serde::Deserialize<'de> for MessagingAutoResponse {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for MessagingAutoResponse {
-    const NAME: &'static str = "MessagingAutoResponse";
-    const FIELDS: &'static [&'static str] = &[
-        "autoResponseContentType",
-        "language",
-        "messageDefinitionName",
-        "response",
-        "responseTimeoutInMins",
-        "type",
-    ];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_auto_response_content_type =
-            crate::struct_reader::Single::new("autoResponseContentType");
-        let mut slot_language = crate::struct_reader::Single::new("language");
-        let mut slot_message_definition_name =
-            crate::struct_reader::Single::new("messageDefinitionName");
-        let mut slot_response = crate::struct_reader::Single::new("response");
-        let mut slot_response_timeout_in_mins =
-            crate::struct_reader::Single::new("responseTimeoutInMins");
-        let mut slot_type = crate::struct_reader::Single::new("type");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("autoResponseContentType") => {
-                    slot_auto_response_content_type.read(&mut map)?
-                }
-                Key::Declared("language") => slot_language.read(&mut map)?,
-                Key::Declared("messageDefinitionName") => {
-                    slot_message_definition_name.read(&mut map)?
-                }
-                Key::Declared("response") => slot_response.read(&mut map)?,
-                Key::Declared("responseTimeoutInMins") => {
-                    slot_response_timeout_in_mins
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("type") => slot_type.read(&mut map)?,
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            auto_response_content_type: slot_auto_response_content_type.required(&map)?,
-            language: slot_language.or_default(),
-            message_definition_name: slot_message_definition_name.or_default(),
-            response: slot_response.or_default(),
-            response_timeout_in_mins: slot_response_timeout_in_mins.or_default(),
-            r#type: slot_type.required(&map)?,
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl MessagingAutoResponse {
@@ -8575,150 +8031,180 @@ impl<'de> crate::struct_reader::FromMap<'de> for MessagingChannel {
         "standardParameters",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
-        let mut slot_automated_responses = crate::struct_reader::List::new();
-        let mut slot_channel_usages = crate::struct_reader::List::new();
-        let mut slot_country_code = crate::struct_reader::Single::new("countryCode");
-        let mut slot_custom_parameters = crate::struct_reader::List::new();
-        let mut slot_description = crate::struct_reader::Single::new("description");
-        let mut slot_embedded_config = crate::struct_reader::Single::new("embeddedConfig");
-        let mut slot_end_inactive_session_time_out =
-            crate::struct_reader::Single::new("endInactiveSessionTimeOut");
-        let mut slot_end_user_idle_action = crate::struct_reader::Single::new("endUserIdleAction");
-        let mut slot_end_user_idle_time_out =
-            crate::struct_reader::Single::new("endUserIdleTimeOut");
-        let mut slot_external_account_id = crate::struct_reader::Single::new("externalAccountId");
-        let mut slot_is_agent_message_reset_inactivity_enabled =
-            crate::struct_reader::Single::new("isAgentMessageResetInactivityEnabled");
-        let mut slot_is_end_user_data_captured =
-            crate::struct_reader::Single::new("isEndUserDataCaptured");
-        let mut slot_is_estimated_wait_time_enabled =
-            crate::struct_reader::Single::new("isEstimatedWaitTimeEnabled");
-        let mut slot_is_feedback_enabled = crate::struct_reader::Single::new("isFeedbackEnabled");
-        let mut slot_is_queue_position_enabled =
-            crate::struct_reader::Single::new("isQueuePositionEnabled");
-        let mut slot_is_synchronous_chat_enabled =
-            crate::struct_reader::Single::new("isSynchronousChatEnabled");
-        let mut slot_is_voice_mode_enabled =
-            crate::struct_reader::Single::new("isVoiceModeEnabled");
-        let mut slot_is_voice_recording_enabled =
-            crate::struct_reader::Single::new("isVoiceRecordingEnabled");
-        let mut slot_master_label = crate::struct_reader::Single::new("masterLabel");
-        let mut slot_messaging_channel_type =
-            crate::struct_reader::Single::new("messagingChannelType");
-        let mut slot_messaging_keywords = crate::struct_reader::List::new();
-        let mut slot_platform_key = crate::struct_reader::Single::new("platformKey");
-        let mut slot_queue_routing_config = crate::struct_reader::Single::new("queueRoutingConfig");
-        let mut slot_session_handler_asa = crate::struct_reader::Single::new("sessionHandlerAsa");
-        let mut slot_session_handler_flow = crate::struct_reader::Single::new("sessionHandlerFlow");
-        let mut slot_session_handler_queue =
-            crate::struct_reader::Single::new("sessionHandlerQueue");
-        let mut slot_session_handler_type = crate::struct_reader::Single::new("sessionHandlerType");
-        let mut slot_session_handler_user = crate::struct_reader::Single::new("sessionHandlerUser");
-        let mut slot_standard_parameters = crate::struct_reader::List::new();
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, required, Keys};
+        let mut slot_full_name = None;
+        let mut slot_automated_responses = Default::default();
+        let mut slot_channel_usages = Default::default();
+        let mut slot_country_code = None;
+        let mut slot_custom_parameters = Default::default();
+        let mut slot_description = None;
+        let mut slot_embedded_config = None;
+        let mut slot_end_inactive_session_time_out = None;
+        let mut slot_end_user_idle_action = None;
+        let mut slot_end_user_idle_time_out = None;
+        let mut slot_external_account_id = None;
+        let mut slot_is_agent_message_reset_inactivity_enabled = None;
+        let mut slot_is_end_user_data_captured = None;
+        let mut slot_is_estimated_wait_time_enabled = None;
+        let mut slot_is_feedback_enabled = None;
+        let mut slot_is_queue_position_enabled = None;
+        let mut slot_is_synchronous_chat_enabled = None;
+        let mut slot_is_voice_mode_enabled = None;
+        let mut slot_is_voice_recording_enabled = None;
+        let mut slot_master_label = None;
+        let mut slot_messaging_channel_type = None;
+        let mut slot_messaging_keywords = Default::default();
+        let mut slot_platform_key = None;
+        let mut slot_queue_routing_config = None;
+        let mut slot_session_handler_asa = None;
+        let mut slot_session_handler_flow = None;
+        let mut slot_session_handler_queue = None;
+        let mut slot_session_handler_type = None;
+        let mut slot_session_handler_user = None;
+        let mut slot_standard_parameters = Default::default();
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
-                Key::Declared("automatedResponses") => slot_automated_responses.read(&mut map)?,
-                Key::Declared("channelUsages") => slot_channel_usages.read(&mut map)?,
-                Key::Declared("countryCode") => slot_country_code.read(&mut map)?,
-                Key::Declared("customParameters") => slot_custom_parameters.read(&mut map)?,
-                Key::Declared("description") => slot_description.read(&mut map)?,
-                Key::Declared("embeddedConfig") => slot_embedded_config.read(&mut map)?,
-                Key::Declared("endInactiveSessionTimeOut") => {
-                    slot_end_inactive_session_time_out
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => append(&mut slot_automated_responses, &mut map)?,
+                Some(2) => append(&mut slot_channel_usages, &mut map)?,
+                Some(3) => read_single(&mut slot_country_code, "countryCode", &mut map)?,
+                Some(4) => append(&mut slot_custom_parameters, &mut map)?,
+                Some(5) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(6) => read_single(&mut slot_embedded_config, "embeddedConfig", &mut map)?,
+                Some(7) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_end_inactive_session_time_out,
+                    "endInactiveSessionTimeOut",
+                    &mut map,
+                )?,
+                Some(8) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_end_user_idle_action,
+                    "endUserIdleAction",
+                    &mut map,
+                )?,
+                Some(9) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_end_user_idle_time_out,
+                    "endUserIdleTimeOut",
+                    &mut map,
+                )?,
+                Some(10) => {
+                    read_single(&mut slot_external_account_id, "externalAccountId", &mut map)?
                 }
-                Key::Declared("endUserIdleAction") => {
-                    slot_end_user_idle_action
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
+                Some(11) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_agent_message_reset_inactivity_enabled,
+                    "isAgentMessageResetInactivityEnabled",
+                    &mut map,
+                )?,
+                Some(12) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_end_user_data_captured,
+                    "isEndUserDataCaptured",
+                    &mut map,
+                )?,
+                Some(13) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_estimated_wait_time_enabled,
+                    "isEstimatedWaitTimeEnabled",
+                    &mut map,
+                )?,
+                Some(14) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_feedback_enabled,
+                    "isFeedbackEnabled",
+                    &mut map,
+                )?,
+                Some(15) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_queue_position_enabled,
+                    "isQueuePositionEnabled",
+                    &mut map,
+                )?,
+                Some(16) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_synchronous_chat_enabled,
+                    "isSynchronousChatEnabled",
+                    &mut map,
+                )?,
+                Some(17) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_voice_mode_enabled,
+                    "isVoiceModeEnabled",
+                    &mut map,
+                )?,
+                Some(18) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_voice_recording_enabled,
+                    "isVoiceRecordingEnabled",
+                    &mut map,
+                )?,
+                Some(19) => read_single(&mut slot_master_label, "masterLabel", &mut map)?,
+                Some(20) => read_single(
+                    &mut slot_messaging_channel_type,
+                    "messagingChannelType",
+                    &mut map,
+                )?,
+                Some(21) => append(&mut slot_messaging_keywords, &mut map)?,
+                Some(22) => read_single(&mut slot_platform_key, "platformKey", &mut map)?,
+                Some(23) => read_single(
+                    &mut slot_queue_routing_config,
+                    "queueRoutingConfig",
+                    &mut map,
+                )?,
+                Some(24) => {
+                    read_single(&mut slot_session_handler_asa, "sessionHandlerAsa", &mut map)?
                 }
-                Key::Declared("endUserIdleTimeOut") => {
-                    slot_end_user_idle_time_out
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("externalAccountId") => slot_external_account_id.read(&mut map)?,
-                Key::Declared("isAgentMessageResetInactivityEnabled") => {
-                    slot_is_agent_message_reset_inactivity_enabled
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("isEndUserDataCaptured") => {
-                    slot_is_end_user_data_captured
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("isEstimatedWaitTimeEnabled") => slot_is_estimated_wait_time_enabled
-                    .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?,
-                Key::Declared("isFeedbackEnabled") => {
-                    slot_is_feedback_enabled
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("isQueuePositionEnabled") => {
-                    slot_is_queue_position_enabled
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("isSynchronousChatEnabled") => {
-                    slot_is_synchronous_chat_enabled
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("isVoiceModeEnabled") => {
-                    slot_is_voice_mode_enabled
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("isVoiceRecordingEnabled") => {
-                    slot_is_voice_recording_enabled
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("masterLabel") => slot_master_label.read(&mut map)?,
-                Key::Declared("messagingChannelType") => {
-                    slot_messaging_channel_type.read(&mut map)?
-                }
-                Key::Declared("messagingKeywords") => slot_messaging_keywords.read(&mut map)?,
-                Key::Declared("platformKey") => slot_platform_key.read(&mut map)?,
-                Key::Declared("queueRoutingConfig") => slot_queue_routing_config.read(&mut map)?,
-                Key::Declared("sessionHandlerAsa") => slot_session_handler_asa.read(&mut map)?,
-                Key::Declared("sessionHandlerFlow") => slot_session_handler_flow.read(&mut map)?,
-                Key::Declared("sessionHandlerQueue") => {
-                    slot_session_handler_queue.read(&mut map)?
-                }
-                Key::Declared("sessionHandlerType") => slot_session_handler_type.read(&mut map)?,
-                Key::Declared("sessionHandlerUser") => slot_session_handler_user.read(&mut map)?,
-                Key::Declared("standardParameters") => slot_standard_parameters.read(&mut map)?,
+                Some(25) => read_single(
+                    &mut slot_session_handler_flow,
+                    "sessionHandlerFlow",
+                    &mut map,
+                )?,
+                Some(26) => read_single(
+                    &mut slot_session_handler_queue,
+                    "sessionHandlerQueue",
+                    &mut map,
+                )?,
+                Some(27) => read_single(
+                    &mut slot_session_handler_type,
+                    "sessionHandlerType",
+                    &mut map,
+                )?,
+                Some(28) => read_single(
+                    &mut slot_session_handler_user,
+                    "sessionHandlerUser",
+                    &mut map,
+                )?,
+                Some(29) => append(&mut slot_standard_parameters, &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
+        let slot_messaging_channel_type =
+            required(slot_messaging_channel_type, "messagingChannelType", &map)?;
+        let slot_session_handler_type =
+            required(slot_session_handler_type, "sessionHandlerType", &map)?;
         Ok(Self {
-            full_name: slot_full_name.or_default(),
-            automated_responses: slot_automated_responses.finish(),
-            channel_usages: slot_channel_usages.finish(),
-            country_code: slot_country_code.or_default(),
-            custom_parameters: slot_custom_parameters.finish(),
-            description: slot_description.or_default(),
-            embedded_config: slot_embedded_config.or_default(),
-            end_inactive_session_time_out: slot_end_inactive_session_time_out.or_default(),
-            end_user_idle_action: slot_end_user_idle_action.or_default(),
-            end_user_idle_time_out: slot_end_user_idle_time_out.or_default(),
-            external_account_id: slot_external_account_id.or_default(),
+            full_name: slot_full_name.unwrap_or_default(),
+            automated_responses: slot_automated_responses,
+            channel_usages: slot_channel_usages,
+            country_code: slot_country_code.unwrap_or_default(),
+            custom_parameters: slot_custom_parameters,
+            description: slot_description.unwrap_or_default(),
+            embedded_config: slot_embedded_config.unwrap_or_default(),
+            end_inactive_session_time_out: slot_end_inactive_session_time_out.unwrap_or_default(),
+            end_user_idle_action: slot_end_user_idle_action.unwrap_or_default(),
+            end_user_idle_time_out: slot_end_user_idle_time_out.unwrap_or_default(),
+            external_account_id: slot_external_account_id.unwrap_or_default(),
             is_agent_message_reset_inactivity_enabled:
-                slot_is_agent_message_reset_inactivity_enabled.or_default(),
-            is_end_user_data_captured: slot_is_end_user_data_captured.or_default(),
-            is_estimated_wait_time_enabled: slot_is_estimated_wait_time_enabled.or_default(),
-            is_feedback_enabled: slot_is_feedback_enabled.or_default(),
-            is_queue_position_enabled: slot_is_queue_position_enabled.or_default(),
-            is_synchronous_chat_enabled: slot_is_synchronous_chat_enabled.or_default(),
-            is_voice_mode_enabled: slot_is_voice_mode_enabled.or_default(),
-            is_voice_recording_enabled: slot_is_voice_recording_enabled.or_default(),
-            master_label: slot_master_label.or_default(),
-            messaging_channel_type: slot_messaging_channel_type.required(&map)?,
-            messaging_keywords: slot_messaging_keywords.finish(),
-            platform_key: slot_platform_key.or_default(),
-            queue_routing_config: slot_queue_routing_config.or_default(),
-            session_handler_asa: slot_session_handler_asa.or_default(),
-            session_handler_flow: slot_session_handler_flow.or_default(),
-            session_handler_queue: slot_session_handler_queue.or_default(),
-            session_handler_type: slot_session_handler_type.required(&map)?,
-            session_handler_user: slot_session_handler_user.or_default(),
-            standard_parameters: slot_standard_parameters.finish(),
+                slot_is_agent_message_reset_inactivity_enabled.unwrap_or_default(),
+            is_end_user_data_captured: slot_is_end_user_data_captured.unwrap_or_default(),
+            is_estimated_wait_time_enabled: slot_is_estimated_wait_time_enabled.unwrap_or_default(),
+            is_feedback_enabled: slot_is_feedback_enabled.unwrap_or_default(),
+            is_queue_position_enabled: slot_is_queue_position_enabled.unwrap_or_default(),
+            is_synchronous_chat_enabled: slot_is_synchronous_chat_enabled.unwrap_or_default(),
+            is_voice_mode_enabled: slot_is_voice_mode_enabled.unwrap_or_default(),
+            is_voice_recording_enabled: slot_is_voice_recording_enabled.unwrap_or_default(),
+            master_label: slot_master_label.unwrap_or_default(),
+            messaging_channel_type: slot_messaging_channel_type,
+            messaging_keywords: slot_messaging_keywords,
+            platform_key: slot_platform_key.unwrap_or_default(),
+            queue_routing_config: slot_queue_routing_config.unwrap_or_default(),
+            session_handler_asa: slot_session_handler_asa.unwrap_or_default(),
+            session_handler_flow: slot_session_handler_flow.unwrap_or_default(),
+            session_handler_queue: slot_session_handler_queue.unwrap_or_default(),
+            session_handler_type: slot_session_handler_type,
+            session_handler_user: slot_session_handler_user.unwrap_or_default(),
+            standard_parameters: slot_standard_parameters,
         })
     }
 }
@@ -9328,36 +8814,11 @@ impl crate::component::MetadataType for MessagingChannel {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct MessagingChannelActionParameterMapping {
     #[serde(rename = "actionParameterName", default)]
     pub action_parameter_name: String,
-}
-impl<'de> serde::Deserialize<'de> for MessagingChannelActionParameterMapping {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for MessagingChannelActionParameterMapping {
-    const NAME: &'static str = "MessagingChannelActionParameterMapping";
-    const FIELDS: &'static [&'static str] = &["actionParameterName"];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_action_parameter_name =
-            crate::struct_reader::Single::new("actionParameterName");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("actionParameterName") => {
-                    slot_action_parameter_name.read(&mut map)?
-                }
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            action_parameter_name: slot_action_parameter_name.or_default(),
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl MessagingChannelActionParameterMapping {
@@ -9499,38 +8960,43 @@ impl<'de> crate::struct_reader::FromMap<'de> for MessagingChannelCustomParameter
         "parameterDataType",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_action_parameter_mappings = crate::struct_reader::List::new();
-        let mut slot_external_parameter_name =
-            crate::struct_reader::Single::new("externalParameterName");
-        let mut slot_master_label = crate::struct_reader::Single::new("masterLabel");
-        let mut slot_max_length = crate::struct_reader::Single::new("maxLength");
-        let mut slot_name = crate::struct_reader::Single::new("name");
-        let mut slot_parameter_data_type = crate::struct_reader::Single::new("parameterDataType");
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, required, Keys};
+        let mut slot_action_parameter_mappings = Default::default();
+        let mut slot_external_parameter_name = None;
+        let mut slot_master_label = None;
+        let mut slot_max_length = None;
+        let mut slot_name = None;
+        let mut slot_parameter_data_type = None;
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("actionParameterMappings") => {
-                    slot_action_parameter_mappings.read(&mut map)?
+                Some(0) => append(&mut slot_action_parameter_mappings, &mut map)?,
+                Some(1) => read_single(
+                    &mut slot_external_parameter_name,
+                    "externalParameterName",
+                    &mut map,
+                )?,
+                Some(2) => read_single(&mut slot_master_label, "masterLabel", &mut map)?,
+                Some(3) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_max_length,
+                    "maxLength",
+                    &mut map,
+                )?,
+                Some(4) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(5) => {
+                    read_single(&mut slot_parameter_data_type, "parameterDataType", &mut map)?
                 }
-                Key::Declared("externalParameterName") => {
-                    slot_external_parameter_name.read(&mut map)?
-                }
-                Key::Declared("masterLabel") => slot_master_label.read(&mut map)?,
-                Key::Declared("maxLength") => {
-                    slot_max_length.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("name") => slot_name.read(&mut map)?,
-                Key::Declared("parameterDataType") => slot_parameter_data_type.read(&mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
+        let slot_parameter_data_type =
+            required(slot_parameter_data_type, "parameterDataType", &map)?;
         Ok(Self {
-            action_parameter_mappings: slot_action_parameter_mappings.finish(),
-            external_parameter_name: slot_external_parameter_name.or_default(),
-            master_label: slot_master_label.or_default(),
-            max_length: slot_max_length.or_default(),
-            name: slot_name.or_default(),
-            parameter_data_type: slot_parameter_data_type.required(&map)?,
+            action_parameter_mappings: slot_action_parameter_mappings,
+            external_parameter_name: slot_external_parameter_name.unwrap_or_default(),
+            master_label: slot_master_label.unwrap_or_default(),
+            max_length: slot_max_length.unwrap_or_default(),
+            name: slot_name.unwrap_or_default(),
+            parameter_data_type: slot_parameter_data_type,
         })
     }
 }
@@ -9700,21 +9166,20 @@ impl<'de> crate::struct_reader::FromMap<'de> for MessagingChannelStandardParamet
     const NAME: &'static str = "MessagingChannelStandardParameter";
     const FIELDS: &'static [&'static str] = &["actionParameterMappings", "parameterType"];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_action_parameter_mappings = crate::struct_reader::List::new();
-        let mut slot_parameter_type = crate::struct_reader::Single::new("parameterType");
+        use crate::struct_reader::{append, ignore, read_single, required, Keys};
+        let mut slot_action_parameter_mappings = Default::default();
+        let mut slot_parameter_type = None;
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("actionParameterMappings") => {
-                    slot_action_parameter_mappings.read(&mut map)?
-                }
-                Key::Declared("parameterType") => slot_parameter_type.read(&mut map)?,
+                Some(0) => append(&mut slot_action_parameter_mappings, &mut map)?,
+                Some(1) => read_single(&mut slot_parameter_type, "parameterType", &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
+        let slot_parameter_type = required(slot_parameter_type, "parameterType", &map)?;
         Ok(Self {
-            action_parameter_mappings: slot_action_parameter_mappings.finish(),
-            parameter_type: slot_parameter_type.required(&map)?,
+            action_parameter_mappings: slot_action_parameter_mappings,
+            parameter_type: slot_parameter_type,
         })
     }
 }
@@ -9979,45 +9444,18 @@ impl crate::descriptor::Described for MessagingChannelType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &MESSAGING_CHANNEL_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct MessagingChannelUsage {
     #[serde(
         rename = "channelConsentType",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub channel_consent_type: Option<MessagingChannelConsentType>,
     #[serde(rename = "deploymentType")]
     pub deployment_type: MessagingChannelUsageDeploymentType,
-}
-impl<'de> serde::Deserialize<'de> for MessagingChannelUsage {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for MessagingChannelUsage {
-    const NAME: &'static str = "MessagingChannelUsage";
-    const FIELDS: &'static [&'static str] = &["channelConsentType", "deploymentType"];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_channel_consent_type = crate::struct_reader::Single::new("channelConsentType");
-        let mut slot_deployment_type = crate::struct_reader::Single::new("deploymentType");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("channelConsentType") => {
-                    slot_channel_consent_type
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("deploymentType") => slot_deployment_type.read(&mut map)?,
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            channel_consent_type: slot_channel_consent_type.or_default(),
-            deployment_type: slot_deployment_type.required(&map)?,
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl MessagingChannelUsage {
@@ -10182,22 +9620,23 @@ impl<'de> crate::struct_reader::FromMap<'de> for MessagingKeyword {
     const NAME: &'static str = "MessagingKeyword";
     const FIELDS: &'static [&'static str] = &["keyword", "keywordType", "language"];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_keyword = crate::struct_reader::List::new();
-        let mut slot_keyword_type = crate::struct_reader::Single::new("keywordType");
-        let mut slot_language = crate::struct_reader::Single::new("language");
+        use crate::struct_reader::{append, ignore, read_single, required, Keys};
+        let mut slot_keyword = Default::default();
+        let mut slot_keyword_type = None;
+        let mut slot_language = None;
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("keyword") => slot_keyword.read(&mut map)?,
-                Key::Declared("keywordType") => slot_keyword_type.read(&mut map)?,
-                Key::Declared("language") => slot_language.read(&mut map)?,
+                Some(0) => append(&mut slot_keyword, &mut map)?,
+                Some(1) => read_single(&mut slot_keyword_type, "keywordType", &mut map)?,
+                Some(2) => read_single(&mut slot_language, "language", &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
+        let slot_keyword_type = required(slot_keyword_type, "keywordType", &map)?;
         Ok(Self {
-            keyword: slot_keyword.finish(),
-            keyword_type: slot_keyword_type.required(&map)?,
-            language: slot_language.or_default(),
+            keyword: slot_keyword,
+            keyword_type: slot_keyword_type,
+            language: slot_language.unwrap_or_default(),
         })
     }
 }
@@ -10353,7 +9792,7 @@ impl crate::descriptor::Described for MessagingKeywordType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &MESSAGING_KEYWORD_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct MessagingMobileAppChannel {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -10392,86 +9831,6 @@ pub struct MessagingMobileAppChannel {
         skip_serializing_if = "Option::is_none"
     )]
     pub messaging_channel: Option<String>,
-}
-impl<'de> serde::Deserialize<'de> for MessagingMobileAppChannel {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for MessagingMobileAppChannel {
-    const NAME: &'static str = "MessagingMobileAppChannel";
-    const FIELDS: &'static [&'static str] = &[
-        "fullName",
-        "accessToken",
-        "applicationIdentifier",
-        "applicationName",
-        "applicationProperties",
-        "developerName",
-        "inAppMessageDisplayProperties",
-        "isNewsflashActive",
-        "isPushSecretsProvisioned",
-        "isSoftDeleted",
-        "masterLabel",
-        "messagingChannel",
-    ];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
-        let mut slot_access_token = crate::struct_reader::Single::new("accessToken");
-        let mut slot_application_identifier =
-            crate::struct_reader::Single::new("applicationIdentifier");
-        let mut slot_application_name = crate::struct_reader::Single::new("applicationName");
-        let mut slot_application_properties =
-            crate::struct_reader::Single::new("applicationProperties");
-        let mut slot_developer_name = crate::struct_reader::Single::new("developerName");
-        let mut slot_in_app_message_display_properties =
-            crate::struct_reader::Single::new("inAppMessageDisplayProperties");
-        let mut slot_is_newsflash_active = crate::struct_reader::Single::new("isNewsflashActive");
-        let mut slot_is_push_secrets_provisioned =
-            crate::struct_reader::Single::new("isPushSecretsProvisioned");
-        let mut slot_is_soft_deleted = crate::struct_reader::Single::new("isSoftDeleted");
-        let mut slot_master_label = crate::struct_reader::Single::new("masterLabel");
-        let mut slot_messaging_channel = crate::struct_reader::Single::new("messagingChannel");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
-                Key::Declared("accessToken") => slot_access_token.read(&mut map)?,
-                Key::Declared("applicationIdentifier") => {
-                    slot_application_identifier.read(&mut map)?
-                }
-                Key::Declared("applicationName") => slot_application_name.read(&mut map)?,
-                Key::Declared("applicationProperties") => {
-                    slot_application_properties.read(&mut map)?
-                }
-                Key::Declared("developerName") => slot_developer_name.read(&mut map)?,
-                Key::Declared("inAppMessageDisplayProperties") => {
-                    slot_in_app_message_display_properties.read(&mut map)?
-                }
-                Key::Declared("isNewsflashActive") => slot_is_newsflash_active.read(&mut map)?,
-                Key::Declared("isPushSecretsProvisioned") => {
-                    slot_is_push_secrets_provisioned.read(&mut map)?
-                }
-                Key::Declared("isSoftDeleted") => slot_is_soft_deleted.read(&mut map)?,
-                Key::Declared("masterLabel") => slot_master_label.read(&mut map)?,
-                Key::Declared("messagingChannel") => slot_messaging_channel.read(&mut map)?,
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            full_name: slot_full_name.or_default(),
-            access_token: slot_access_token.or_default(),
-            application_identifier: slot_application_identifier.or_default(),
-            application_name: slot_application_name.or_default(),
-            application_properties: slot_application_properties.or_default(),
-            developer_name: slot_developer_name.or_default(),
-            in_app_message_display_properties: slot_in_app_message_display_properties.or_default(),
-            is_newsflash_active: slot_is_newsflash_active.or_default(),
-            is_push_secrets_provisioned: slot_is_push_secrets_provisioned.or_default(),
-            is_soft_deleted: slot_is_soft_deleted.or_default(),
-            master_label: slot_master_label.or_default(),
-            messaging_channel: slot_messaging_channel.or_default(),
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl MessagingMobileAppChannel {
@@ -10740,7 +10099,7 @@ impl crate::component::MetadataType for MessagingMobileAppChannel {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct MessagingMobileAppChannelButton {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -10757,50 +10116,6 @@ pub struct MessagingMobileAppChannelButton {
         skip_serializing_if = "Option::is_none"
     )]
     pub messaging_mobile_app_channel_button_set: Option<String>,
-}
-impl<'de> serde::Deserialize<'de> for MessagingMobileAppChannelButton {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for MessagingMobileAppChannelButton {
-    const NAME: &'static str = "MessagingMobileAppChannelButton";
-    const FIELDS: &'static [&'static str] = &[
-        "fullName",
-        "buttonLabel",
-        "device",
-        "label",
-        "messagingMobileAppChannelButtonSet",
-    ];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
-        let mut slot_button_label = crate::struct_reader::Single::new("buttonLabel");
-        let mut slot_device = crate::struct_reader::Single::new("device");
-        let mut slot_label = crate::struct_reader::Single::new("label");
-        let mut slot_messaging_mobile_app_channel_button_set =
-            crate::struct_reader::Single::new("messagingMobileAppChannelButtonSet");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
-                Key::Declared("buttonLabel") => slot_button_label.read(&mut map)?,
-                Key::Declared("device") => slot_device.read(&mut map)?,
-                Key::Declared("label") => slot_label.read(&mut map)?,
-                Key::Declared("messagingMobileAppChannelButtonSet") => {
-                    slot_messaging_mobile_app_channel_button_set.read(&mut map)?
-                }
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            full_name: slot_full_name.or_default(),
-            button_label: slot_button_label.or_default(),
-            device: slot_device.or_default(),
-            label: slot_label.or_default(),
-            messaging_mobile_app_channel_button_set: slot_messaging_mobile_app_channel_button_set
-                .or_default(),
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl MessagingMobileAppChannelButton {
@@ -10926,7 +10241,7 @@ impl crate::component::MetadataType for MessagingMobileAppChannelButton {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct MessagingMobileAppChannelButtonSet {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -10949,53 +10264,6 @@ pub struct MessagingMobileAppChannelButtonSet {
     pub messaging_mobile_app_channel: Option<String>,
     #[serde(rename = "type", default)]
     pub r#type: String,
-}
-impl<'de> serde::Deserialize<'de> for MessagingMobileAppChannelButtonSet {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for MessagingMobileAppChannelButtonSet {
-    const NAME: &'static str = "MessagingMobileAppChannelButtonSet";
-    const FIELDS: &'static [&'static str] = &[
-        "fullName",
-        "buttonSetLabel",
-        "description",
-        "label",
-        "messagingMobileAppChannel",
-        "type",
-    ];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
-        let mut slot_button_set_label = crate::struct_reader::Single::new("buttonSetLabel");
-        let mut slot_description = crate::struct_reader::Single::new("description");
-        let mut slot_label = crate::struct_reader::Single::new("label");
-        let mut slot_messaging_mobile_app_channel =
-            crate::struct_reader::Single::new("messagingMobileAppChannel");
-        let mut slot_type = crate::struct_reader::Single::new("type");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
-                Key::Declared("buttonSetLabel") => slot_button_set_label.read(&mut map)?,
-                Key::Declared("description") => slot_description.read(&mut map)?,
-                Key::Declared("label") => slot_label.read(&mut map)?,
-                Key::Declared("messagingMobileAppChannel") => {
-                    slot_messaging_mobile_app_channel.read(&mut map)?
-                }
-                Key::Declared("type") => slot_type.read(&mut map)?,
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            full_name: slot_full_name.or_default(),
-            button_set_label: slot_button_set_label.or_default(),
-            description: slot_description.or_default(),
-            label: slot_label.or_default(),
-            messaging_mobile_app_channel: slot_messaging_mobile_app_channel.or_default(),
-            r#type: slot_type.or_default(),
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl MessagingMobileAppChannelButtonSet {

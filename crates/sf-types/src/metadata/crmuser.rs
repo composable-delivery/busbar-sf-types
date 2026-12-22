@@ -3,7 +3,7 @@
 /// The Metadata API type `HighVelocitySalesSettings`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-highvelocitysalessettings.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct HighVelocitySalesSettings {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -11,337 +11,157 @@ pub struct HighVelocitySalesSettings {
     #[serde(
         rename = "enableACAutoSendEmail",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_ac_auto_send_email: Option<bool>,
     #[serde(
         rename = "enableACChangeTargetAssignee",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_ac_change_target_assignee: Option<bool>,
     #[serde(
         rename = "enableACSkipWeekends",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_ac_skip_weekends: Option<bool>,
     #[serde(
         rename = "enableAssistiveCdncAgent",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_assistive_cdnc_agent: Option<bool>,
     #[serde(
         rename = "enableAutoBdrEmailPref",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_auto_bdr_email_pref: Option<bool>,
     #[serde(
         rename = "enableAutoBdrVoicePref",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_auto_bdr_voice_pref: Option<bool>,
     #[serde(
         rename = "enableBusinessHours",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_business_hours: Option<bool>,
     #[serde(
         rename = "enableCadenceVariantTestingPref",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_cadence_variant_testing_pref: Option<bool>,
     #[serde(
         rename = "enableChgTgtAssigneeUsrPermPref",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_chg_tgt_assignee_usr_perm_pref: Option<bool>,
     #[serde(
         rename = "enableDispositionCategory",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_disposition_category: Option<bool>,
     #[serde(
         rename = "enableEinsteinSdrEmailPref",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_einstein_sdr_email_pref: Option<bool>,
     #[serde(
         rename = "enableEngagementWaveAnalyticsPref",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_engagement_wave_analytics_pref: Option<bool>,
     #[serde(
         rename = "enableHighVelocitySales",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_high_velocity_sales: Option<bool>,
     #[serde(
         rename = "enableHighVelocitySalesSetup",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_high_velocity_sales_setup: Option<bool>,
     #[serde(
         rename = "enableInvoiceAttributionPref",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_invoice_attribution_pref: Option<bool>,
     #[serde(
         rename = "enableLogACallForCTIPref",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_log_a_call_for_cti_pref: Option<bool>,
     #[serde(
         rename = "enableLogTasksForLinkedInPref",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_log_tasks_for_linked_in_pref: Option<bool>,
     #[serde(
         rename = "enableMultipleCadencesPref",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_multiple_cadences_pref: Option<bool>,
     #[serde(
         rename = "enableOpportunityAttributionPermPref",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_opportunity_attribution_perm_pref: Option<bool>,
     #[serde(
         rename = "enableProspectingCenterPref",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_prospecting_center_pref: Option<bool>,
     #[serde(
         rename = "enableQuickCadenceAutoSendEmail",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_quick_cadence_auto_send_email: Option<bool>,
     #[serde(
         rename = "enableTaskLoggingPref",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_task_logging_pref: Option<bool>,
-}
-impl<'de> serde::Deserialize<'de> for HighVelocitySalesSettings {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for HighVelocitySalesSettings {
-    const NAME: &'static str = "HighVelocitySalesSettings";
-    const FIELDS: &'static [&'static str] = &[
-        "fullName",
-        "enableACAutoSendEmail",
-        "enableACChangeTargetAssignee",
-        "enableACSkipWeekends",
-        "enableAssistiveCdncAgent",
-        "enableAutoBdrEmailPref",
-        "enableAutoBdrVoicePref",
-        "enableBusinessHours",
-        "enableCadenceVariantTestingPref",
-        "enableChgTgtAssigneeUsrPermPref",
-        "enableDispositionCategory",
-        "enableEinsteinSdrEmailPref",
-        "enableEngagementWaveAnalyticsPref",
-        "enableHighVelocitySales",
-        "enableHighVelocitySalesSetup",
-        "enableInvoiceAttributionPref",
-        "enableLogACallForCTIPref",
-        "enableLogTasksForLinkedInPref",
-        "enableMultipleCadencesPref",
-        "enableOpportunityAttributionPermPref",
-        "enableProspectingCenterPref",
-        "enableQuickCadenceAutoSendEmail",
-        "enableTaskLoggingPref",
-    ];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
-        let mut slot_enable_ac_auto_send_email =
-            crate::struct_reader::Single::new("enableACAutoSendEmail");
-        let mut slot_enable_ac_change_target_assignee =
-            crate::struct_reader::Single::new("enableACChangeTargetAssignee");
-        let mut slot_enable_ac_skip_weekends =
-            crate::struct_reader::Single::new("enableACSkipWeekends");
-        let mut slot_enable_assistive_cdnc_agent =
-            crate::struct_reader::Single::new("enableAssistiveCdncAgent");
-        let mut slot_enable_auto_bdr_email_pref =
-            crate::struct_reader::Single::new("enableAutoBdrEmailPref");
-        let mut slot_enable_auto_bdr_voice_pref =
-            crate::struct_reader::Single::new("enableAutoBdrVoicePref");
-        let mut slot_enable_business_hours =
-            crate::struct_reader::Single::new("enableBusinessHours");
-        let mut slot_enable_cadence_variant_testing_pref =
-            crate::struct_reader::Single::new("enableCadenceVariantTestingPref");
-        let mut slot_enable_chg_tgt_assignee_usr_perm_pref =
-            crate::struct_reader::Single::new("enableChgTgtAssigneeUsrPermPref");
-        let mut slot_enable_disposition_category =
-            crate::struct_reader::Single::new("enableDispositionCategory");
-        let mut slot_enable_einstein_sdr_email_pref =
-            crate::struct_reader::Single::new("enableEinsteinSdrEmailPref");
-        let mut slot_enable_engagement_wave_analytics_pref =
-            crate::struct_reader::Single::new("enableEngagementWaveAnalyticsPref");
-        let mut slot_enable_high_velocity_sales =
-            crate::struct_reader::Single::new("enableHighVelocitySales");
-        let mut slot_enable_high_velocity_sales_setup =
-            crate::struct_reader::Single::new("enableHighVelocitySalesSetup");
-        let mut slot_enable_invoice_attribution_pref =
-            crate::struct_reader::Single::new("enableInvoiceAttributionPref");
-        let mut slot_enable_log_a_call_for_cti_pref =
-            crate::struct_reader::Single::new("enableLogACallForCTIPref");
-        let mut slot_enable_log_tasks_for_linked_in_pref =
-            crate::struct_reader::Single::new("enableLogTasksForLinkedInPref");
-        let mut slot_enable_multiple_cadences_pref =
-            crate::struct_reader::Single::new("enableMultipleCadencesPref");
-        let mut slot_enable_opportunity_attribution_perm_pref =
-            crate::struct_reader::Single::new("enableOpportunityAttributionPermPref");
-        let mut slot_enable_prospecting_center_pref =
-            crate::struct_reader::Single::new("enableProspectingCenterPref");
-        let mut slot_enable_quick_cadence_auto_send_email =
-            crate::struct_reader::Single::new("enableQuickCadenceAutoSendEmail");
-        let mut slot_enable_task_logging_pref =
-            crate::struct_reader::Single::new("enableTaskLoggingPref");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
-                Key::Declared("enableACAutoSendEmail") => {
-                    slot_enable_ac_auto_send_email
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("enableACChangeTargetAssignee") => {
-                    slot_enable_ac_change_target_assignee
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("enableACSkipWeekends") => {
-                    slot_enable_ac_skip_weekends
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("enableAssistiveCdncAgent") => {
-                    slot_enable_assistive_cdnc_agent
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("enableAutoBdrEmailPref") => {
-                    slot_enable_auto_bdr_email_pref
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("enableAutoBdrVoicePref") => {
-                    slot_enable_auto_bdr_voice_pref
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("enableBusinessHours") => {
-                    slot_enable_business_hours
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("enableCadenceVariantTestingPref") => {
-                    slot_enable_cadence_variant_testing_pref
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("enableChgTgtAssigneeUsrPermPref") => {
-                    slot_enable_chg_tgt_assignee_usr_perm_pref
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("enableDispositionCategory") => {
-                    slot_enable_disposition_category
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("enableEinsteinSdrEmailPref") => slot_enable_einstein_sdr_email_pref
-                    .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?,
-                Key::Declared("enableEngagementWaveAnalyticsPref") => {
-                    slot_enable_engagement_wave_analytics_pref
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("enableHighVelocitySales") => {
-                    slot_enable_high_velocity_sales
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("enableHighVelocitySalesSetup") => {
-                    slot_enable_high_velocity_sales_setup
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("enableInvoiceAttributionPref") => {
-                    slot_enable_invoice_attribution_pref
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("enableLogACallForCTIPref") => {
-                    slot_enable_log_a_call_for_cti_pref
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("enableLogTasksForLinkedInPref") => {
-                    slot_enable_log_tasks_for_linked_in_pref
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("enableMultipleCadencesPref") => {
-                    slot_enable_multiple_cadences_pref
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("enableOpportunityAttributionPermPref") => {
-                    slot_enable_opportunity_attribution_perm_pref
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("enableProspectingCenterPref") => slot_enable_prospecting_center_pref
-                    .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?,
-                Key::Declared("enableQuickCadenceAutoSendEmail") => {
-                    slot_enable_quick_cadence_auto_send_email
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("enableTaskLoggingPref") => {
-                    slot_enable_task_logging_pref
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            full_name: slot_full_name.or_default(),
-            enable_ac_auto_send_email: slot_enable_ac_auto_send_email.or_default(),
-            enable_ac_change_target_assignee: slot_enable_ac_change_target_assignee.or_default(),
-            enable_ac_skip_weekends: slot_enable_ac_skip_weekends.or_default(),
-            enable_assistive_cdnc_agent: slot_enable_assistive_cdnc_agent.or_default(),
-            enable_auto_bdr_email_pref: slot_enable_auto_bdr_email_pref.or_default(),
-            enable_auto_bdr_voice_pref: slot_enable_auto_bdr_voice_pref.or_default(),
-            enable_business_hours: slot_enable_business_hours.or_default(),
-            enable_cadence_variant_testing_pref: slot_enable_cadence_variant_testing_pref
-                .or_default(),
-            enable_chg_tgt_assignee_usr_perm_pref: slot_enable_chg_tgt_assignee_usr_perm_pref
-                .or_default(),
-            enable_disposition_category: slot_enable_disposition_category.or_default(),
-            enable_einstein_sdr_email_pref: slot_enable_einstein_sdr_email_pref.or_default(),
-            enable_engagement_wave_analytics_pref: slot_enable_engagement_wave_analytics_pref
-                .or_default(),
-            enable_high_velocity_sales: slot_enable_high_velocity_sales.or_default(),
-            enable_high_velocity_sales_setup: slot_enable_high_velocity_sales_setup.or_default(),
-            enable_invoice_attribution_pref: slot_enable_invoice_attribution_pref.or_default(),
-            enable_log_a_call_for_cti_pref: slot_enable_log_a_call_for_cti_pref.or_default(),
-            enable_log_tasks_for_linked_in_pref: slot_enable_log_tasks_for_linked_in_pref
-                .or_default(),
-            enable_multiple_cadences_pref: slot_enable_multiple_cadences_pref.or_default(),
-            enable_opportunity_attribution_perm_pref: slot_enable_opportunity_attribution_perm_pref
-                .or_default(),
-            enable_prospecting_center_pref: slot_enable_prospecting_center_pref.or_default(),
-            enable_quick_cadence_auto_send_email: slot_enable_quick_cadence_auto_send_email
-                .or_default(),
-            enable_task_logging_pref: slot_enable_task_logging_pref.or_default(),
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl HighVelocitySalesSettings {
@@ -817,7 +637,7 @@ impl crate::traits::SettingsType for HighVelocitySalesSettings {
 /// The Metadata API type `SalesWorkQueueSettings`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-salesworkqueuesettings.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct SalesWorkQueueSettings {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -828,38 +648,6 @@ pub struct SalesWorkQueueSettings {
     pub target_entity: String,
     #[serde(rename = "targetField", default)]
     pub target_field: String,
-}
-impl<'de> serde::Deserialize<'de> for SalesWorkQueueSettings {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for SalesWorkQueueSettings {
-    const NAME: &'static str = "SalesWorkQueueSettings";
-    const FIELDS: &'static [&'static str] =
-        &["fullName", "featureName", "targetEntity", "targetField"];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
-        let mut slot_feature_name = crate::struct_reader::Single::new("featureName");
-        let mut slot_target_entity = crate::struct_reader::Single::new("targetEntity");
-        let mut slot_target_field = crate::struct_reader::Single::new("targetField");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
-                Key::Declared("featureName") => slot_feature_name.read(&mut map)?,
-                Key::Declared("targetEntity") => slot_target_entity.read(&mut map)?,
-                Key::Declared("targetField") => slot_target_field.read(&mut map)?,
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            full_name: slot_full_name.or_default(),
-            feature_name: slot_feature_name.or_default(),
-            target_entity: slot_target_entity.or_default(),
-            target_field: slot_target_field.or_default(),
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl SalesWorkQueueSettings {

@@ -3,7 +3,7 @@
 /// The Metadata API type `ComputeApp`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-computeapp.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ComputeApp {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -16,34 +16,6 @@ pub struct ComputeApp {
     pub description: Option<String>,
     #[serde(rename = "masterLabel", default)]
     pub master_label: String,
-}
-impl<'de> serde::Deserialize<'de> for ComputeApp {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for ComputeApp {
-    const NAME: &'static str = "ComputeApp";
-    const FIELDS: &'static [&'static str] = &["fullName", "description", "masterLabel"];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
-        let mut slot_description = crate::struct_reader::Single::new("description");
-        let mut slot_master_label = crate::struct_reader::Single::new("masterLabel");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
-                Key::Declared("description") => slot_description.read(&mut map)?,
-                Key::Declared("masterLabel") => slot_master_label.read(&mut map)?,
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            full_name: slot_full_name.or_default(),
-            description: slot_description.or_default(),
-            master_label: slot_master_label.or_default(),
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl ComputeApp {
@@ -134,7 +106,7 @@ impl crate::component::MetadataType for ComputeApp {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct PlatformComputeApp {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -147,34 +119,6 @@ pub struct PlatformComputeApp {
     pub description: Option<String>,
     #[serde(rename = "masterLabel", default)]
     pub master_label: String,
-}
-impl<'de> serde::Deserialize<'de> for PlatformComputeApp {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for PlatformComputeApp {
-    const NAME: &'static str = "PlatformComputeApp";
-    const FIELDS: &'static [&'static str] = &["fullName", "description", "masterLabel"];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
-        let mut slot_description = crate::struct_reader::Single::new("description");
-        let mut slot_master_label = crate::struct_reader::Single::new("masterLabel");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
-                Key::Declared("description") => slot_description.read(&mut map)?,
-                Key::Declared("masterLabel") => slot_master_label.read(&mut map)?,
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            full_name: slot_full_name.or_default(),
-            description: slot_description.or_default(),
-            master_label: slot_master_label.or_default(),
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl PlatformComputeApp {

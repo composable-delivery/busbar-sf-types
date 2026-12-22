@@ -249,217 +249,231 @@ impl<'de> crate::struct_reader::FromMap<'de> for Flow {
         "waits",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
-        let mut slot_access_type = crate::struct_reader::Single::new("accessType");
-        let mut slot_action_calls = crate::struct_reader::List::new();
-        let mut slot_apex_plugin_calls = crate::struct_reader::List::new();
-        let mut slot_api_version = crate::struct_reader::Single::new("apiVersion");
-        let mut slot_are_metrics_logged_to_data_cloud =
-            crate::struct_reader::Single::new("areMetricsLoggedToDataCloud");
-        let mut slot_assignments = crate::struct_reader::List::new();
-        let mut slot_choices = crate::struct_reader::List::new();
-        let mut slot_collection_filter_criteria = crate::struct_reader::List::new();
-        let mut slot_collection_processors = crate::struct_reader::List::new();
-        let mut slot_constants = crate::struct_reader::List::new();
-        let mut slot_custom_errors = crate::struct_reader::List::new();
-        let mut slot_custom_properties = crate::struct_reader::List::new();
-        let mut slot_data_lookups = crate::struct_reader::List::new();
-        let mut slot_data_space = crate::struct_reader::Single::new("dataSpace");
-        let mut slot_decisions = crate::struct_reader::List::new();
-        let mut slot_description = crate::struct_reader::Single::new("description");
-        let mut slot_dynamic_choice_sets = crate::struct_reader::List::new();
-        let mut slot_ends = crate::struct_reader::List::new();
-        let mut slot_environments = crate::struct_reader::List::new();
-        let mut slot_exit_rules = crate::struct_reader::List::new();
-        let mut slot_experiments = crate::struct_reader::List::new();
-        let mut slot_formulas = crate::struct_reader::List::new();
-        let mut slot_groups = crate::struct_reader::List::new();
-        let mut slot_interview_label = crate::struct_reader::Single::new("interviewLabel");
-        let mut slot_is_additional_permission_required_to_run =
-            crate::struct_reader::Single::new("isAdditionalPermissionRequiredToRun");
-        let mut slot_is_overridable = crate::struct_reader::Single::new("isOverridable");
-        let mut slot_is_template = crate::struct_reader::Single::new("isTemplate");
-        let mut slot_label = crate::struct_reader::Single::new("label");
-        let mut slot_loops = crate::struct_reader::List::new();
-        let mut slot_migrated_from_workflow_rule_name =
-            crate::struct_reader::Single::new("migratedFromWorkflowRuleName");
-        let mut slot_orchestrated_stages = crate::struct_reader::List::new();
-        let mut slot_overridden_flow = crate::struct_reader::Single::new("overriddenFlow");
-        let mut slot_process_metadata_values = crate::struct_reader::List::new();
-        let mut slot_process_type = crate::struct_reader::Single::new("processType");
-        let mut slot_record_creates = crate::struct_reader::List::new();
-        let mut slot_record_deletes = crate::struct_reader::List::new();
-        let mut slot_record_lookups = crate::struct_reader::List::new();
-        let mut slot_record_rollbacks = crate::struct_reader::List::new();
-        let mut slot_record_updates = crate::struct_reader::List::new();
-        let mut slot_run_in_mode = crate::struct_reader::Single::new("runInMode");
-        let mut slot_screens = crate::struct_reader::List::new();
-        let mut slot_source_template = crate::struct_reader::Single::new("sourceTemplate");
-        let mut slot_stages = crate::struct_reader::List::new();
-        let mut slot_start = crate::struct_reader::Single::new("start");
-        let mut slot_start_element_reference =
-            crate::struct_reader::Single::new("startElementReference");
-        let mut slot_status = crate::struct_reader::Single::new("status");
-        let mut slot_steps = crate::struct_reader::List::new();
-        let mut slot_subflows = crate::struct_reader::List::new();
-        let mut slot_text_templates = crate::struct_reader::List::new();
-        let mut slot_time_zone_sid_key = crate::struct_reader::Single::new("timeZoneSidKey");
-        let mut slot_transforms = crate::struct_reader::List::new();
-        let mut slot_trigger_order = crate::struct_reader::Single::new("triggerOrder");
-        let mut slot_variables = crate::struct_reader::List::new();
-        let mut slot_waits = crate::struct_reader::List::new();
+        use crate::struct_reader::{append, append_as, ignore, read_single, read_single_as, Keys};
+        let mut slot_full_name = None;
+        let mut slot_access_type = None;
+        let mut slot_action_calls = Default::default();
+        let mut slot_apex_plugin_calls = Default::default();
+        let mut slot_api_version = None;
+        let mut slot_are_metrics_logged_to_data_cloud = None;
+        let mut slot_assignments = Default::default();
+        let mut slot_choices = Default::default();
+        let mut slot_collection_filter_criteria = Default::default();
+        let mut slot_collection_processors = Default::default();
+        let mut slot_constants = Default::default();
+        let mut slot_custom_errors = Default::default();
+        let mut slot_custom_properties = Default::default();
+        let mut slot_data_lookups = Default::default();
+        let mut slot_data_space = None;
+        let mut slot_decisions = Default::default();
+        let mut slot_description = None;
+        let mut slot_dynamic_choice_sets = Default::default();
+        let mut slot_ends = Default::default();
+        let mut slot_environments = Default::default();
+        let mut slot_exit_rules = Default::default();
+        let mut slot_experiments = Default::default();
+        let mut slot_formulas = Default::default();
+        let mut slot_groups = Default::default();
+        let mut slot_interview_label = None;
+        let mut slot_is_additional_permission_required_to_run = None;
+        let mut slot_is_overridable = None;
+        let mut slot_is_template = None;
+        let mut slot_label = None;
+        let mut slot_loops = Default::default();
+        let mut slot_migrated_from_workflow_rule_name = None;
+        let mut slot_orchestrated_stages = Default::default();
+        let mut slot_overridden_flow = None;
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_process_type = None;
+        let mut slot_record_creates = Default::default();
+        let mut slot_record_deletes = Default::default();
+        let mut slot_record_lookups = Default::default();
+        let mut slot_record_rollbacks = Default::default();
+        let mut slot_record_updates = Default::default();
+        let mut slot_run_in_mode = None;
+        let mut slot_screens = Default::default();
+        let mut slot_source_template = None;
+        let mut slot_stages = Default::default();
+        let mut slot_start = None;
+        let mut slot_start_element_reference = None;
+        let mut slot_status = None;
+        let mut slot_steps = Default::default();
+        let mut slot_subflows = Default::default();
+        let mut slot_text_templates = Default::default();
+        let mut slot_time_zone_sid_key = None;
+        let mut slot_transforms = Default::default();
+        let mut slot_trigger_order = None;
+        let mut slot_variables = Default::default();
+        let mut slot_waits = Default::default();
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
-                Key::Declared("accessType") => {
-                    slot_access_type.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_access_type,
+                    "accessType",
+                    &mut map,
+                )?,
+                Some(2) => append(&mut slot_action_calls, &mut map)?,
+                Some(3) => append(&mut slot_apex_plugin_calls, &mut map)?,
+                Some(4) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_api_version,
+                    "apiVersion",
+                    &mut map,
+                )?,
+                Some(5) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_are_metrics_logged_to_data_cloud,
+                    "areMetricsLoggedToDataCloud",
+                    &mut map,
+                )?,
+                Some(6) => append(&mut slot_assignments, &mut map)?,
+                Some(7) => append(&mut slot_choices, &mut map)?,
+                Some(8) => append(&mut slot_collection_filter_criteria, &mut map)?,
+                Some(9) => append(&mut slot_collection_processors, &mut map)?,
+                Some(10) => append(&mut slot_constants, &mut map)?,
+                Some(11) => append(&mut slot_custom_errors, &mut map)?,
+                Some(12) => append(&mut slot_custom_properties, &mut map)?,
+                Some(13) => append(&mut slot_data_lookups, &mut map)?,
+                Some(14) => read_single(&mut slot_data_space, "dataSpace", &mut map)?,
+                Some(15) => append(&mut slot_decisions, &mut map)?,
+                Some(16) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(17) => append(&mut slot_dynamic_choice_sets, &mut map)?,
+                Some(18) => append(&mut slot_ends, &mut map)?,
+                Some(19) => {
+                    append_as::<crate::enum_list::EnumText, _, _>(&mut slot_environments, &mut map)?
                 }
-                Key::Declared("actionCalls") => slot_action_calls.read(&mut map)?,
-                Key::Declared("apexPluginCalls") => slot_apex_plugin_calls.read(&mut map)?,
-                Key::Declared("apiVersion") => {
-                    slot_api_version.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("areMetricsLoggedToDataCloud") => {
-                    slot_are_metrics_logged_to_data_cloud
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("assignments") => slot_assignments.read(&mut map)?,
-                Key::Declared("choices") => slot_choices.read(&mut map)?,
-                Key::Declared("collectionFilterCriteria") => {
-                    slot_collection_filter_criteria.read(&mut map)?
-                }
-                Key::Declared("collectionProcessors") => {
-                    slot_collection_processors.read(&mut map)?
-                }
-                Key::Declared("constants") => slot_constants.read(&mut map)?,
-                Key::Declared("customErrors") => slot_custom_errors.read(&mut map)?,
-                Key::Declared("customProperties") => slot_custom_properties.read(&mut map)?,
-                Key::Declared("dataLookups") => slot_data_lookups.read(&mut map)?,
-                Key::Declared("dataSpace") => slot_data_space.read(&mut map)?,
-                Key::Declared("decisions") => slot_decisions.read(&mut map)?,
-                Key::Declared("description") => slot_description.read(&mut map)?,
-                Key::Declared("dynamicChoiceSets") => slot_dynamic_choice_sets.read(&mut map)?,
-                Key::Declared("ends") => slot_ends.read(&mut map)?,
-                Key::Declared("environments") => {
-                    slot_environments.read_as::<crate::enum_list::EnumText, _>(&mut map)?
-                }
-                Key::Declared("exitRules") => slot_exit_rules.read(&mut map)?,
-                Key::Declared("experiments") => slot_experiments.read(&mut map)?,
-                Key::Declared("formulas") => slot_formulas.read(&mut map)?,
-                Key::Declared("groups") => slot_groups.read(&mut map)?,
-                Key::Declared("interviewLabel") => slot_interview_label.read(&mut map)?,
-                Key::Declared("isAdditionalPermissionRequiredToRun") => {
-                    slot_is_additional_permission_required_to_run
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("isOverridable") => {
-                    slot_is_overridable.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("isTemplate") => {
-                    slot_is_template.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("label") => slot_label.read(&mut map)?,
-                Key::Declared("loops") => slot_loops.read(&mut map)?,
-                Key::Declared("migratedFromWorkflowRuleName") => {
-                    slot_migrated_from_workflow_rule_name.read(&mut map)?
-                }
-                Key::Declared("orchestratedStages") => slot_orchestrated_stages.read(&mut map)?,
-                Key::Declared("overriddenFlow") => slot_overridden_flow.read(&mut map)?,
-                Key::Declared("processMetadataValues") => {
-                    slot_process_metadata_values.read(&mut map)?
-                }
-                Key::Declared("processType") => {
-                    slot_process_type.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("recordCreates") => slot_record_creates.read(&mut map)?,
-                Key::Declared("recordDeletes") => slot_record_deletes.read(&mut map)?,
-                Key::Declared("recordLookups") => slot_record_lookups.read(&mut map)?,
-                Key::Declared("recordRollbacks") => slot_record_rollbacks.read(&mut map)?,
-                Key::Declared("recordUpdates") => slot_record_updates.read(&mut map)?,
-                Key::Declared("runInMode") => {
-                    slot_run_in_mode.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("screens") => slot_screens.read(&mut map)?,
-                Key::Declared("sourceTemplate") => slot_source_template.read(&mut map)?,
-                Key::Declared("stages") => slot_stages.read(&mut map)?,
-                Key::Declared("start") => slot_start.read(&mut map)?,
-                Key::Declared("startElementReference") => {
-                    slot_start_element_reference.read(&mut map)?
-                }
-                Key::Declared("status") => {
-                    slot_status.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("steps") => slot_steps.read(&mut map)?,
-                Key::Declared("subflows") => slot_subflows.read(&mut map)?,
-                Key::Declared("textTemplates") => slot_text_templates.read(&mut map)?,
-                Key::Declared("timeZoneSidKey") => slot_time_zone_sid_key.read(&mut map)?,
-                Key::Declared("transforms") => slot_transforms.read(&mut map)?,
-                Key::Declared("triggerOrder") => {
-                    slot_trigger_order.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("variables") => slot_variables.read(&mut map)?,
-                Key::Declared("waits") => slot_waits.read(&mut map)?,
+                Some(20) => append(&mut slot_exit_rules, &mut map)?,
+                Some(21) => append(&mut slot_experiments, &mut map)?,
+                Some(22) => append(&mut slot_formulas, &mut map)?,
+                Some(23) => append(&mut slot_groups, &mut map)?,
+                Some(24) => read_single(&mut slot_interview_label, "interviewLabel", &mut map)?,
+                Some(25) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_additional_permission_required_to_run,
+                    "isAdditionalPermissionRequiredToRun",
+                    &mut map,
+                )?,
+                Some(26) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_overridable,
+                    "isOverridable",
+                    &mut map,
+                )?,
+                Some(27) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_template,
+                    "isTemplate",
+                    &mut map,
+                )?,
+                Some(28) => read_single(&mut slot_label, "label", &mut map)?,
+                Some(29) => append(&mut slot_loops, &mut map)?,
+                Some(30) => read_single(
+                    &mut slot_migrated_from_workflow_rule_name,
+                    "migratedFromWorkflowRuleName",
+                    &mut map,
+                )?,
+                Some(31) => append(&mut slot_orchestrated_stages, &mut map)?,
+                Some(32) => read_single(&mut slot_overridden_flow, "overriddenFlow", &mut map)?,
+                Some(33) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(34) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_process_type,
+                    "processType",
+                    &mut map,
+                )?,
+                Some(35) => append(&mut slot_record_creates, &mut map)?,
+                Some(36) => append(&mut slot_record_deletes, &mut map)?,
+                Some(37) => append(&mut slot_record_lookups, &mut map)?,
+                Some(38) => append(&mut slot_record_rollbacks, &mut map)?,
+                Some(39) => append(&mut slot_record_updates, &mut map)?,
+                Some(40) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_run_in_mode,
+                    "runInMode",
+                    &mut map,
+                )?,
+                Some(41) => append(&mut slot_screens, &mut map)?,
+                Some(42) => read_single(&mut slot_source_template, "sourceTemplate", &mut map)?,
+                Some(43) => append(&mut slot_stages, &mut map)?,
+                Some(44) => read_single(&mut slot_start, "start", &mut map)?,
+                Some(45) => read_single(
+                    &mut slot_start_element_reference,
+                    "startElementReference",
+                    &mut map,
+                )?,
+                Some(46) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_status,
+                    "status",
+                    &mut map,
+                )?,
+                Some(47) => append(&mut slot_steps, &mut map)?,
+                Some(48) => append(&mut slot_subflows, &mut map)?,
+                Some(49) => append(&mut slot_text_templates, &mut map)?,
+                Some(50) => read_single(&mut slot_time_zone_sid_key, "timeZoneSidKey", &mut map)?,
+                Some(51) => append(&mut slot_transforms, &mut map)?,
+                Some(52) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_trigger_order,
+                    "triggerOrder",
+                    &mut map,
+                )?,
+                Some(53) => append(&mut slot_variables, &mut map)?,
+                Some(54) => append(&mut slot_waits, &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
         Ok(Self {
-            full_name: slot_full_name.or_default(),
-            access_type: slot_access_type.or_default(),
-            action_calls: slot_action_calls.finish(),
-            apex_plugin_calls: slot_apex_plugin_calls.finish(),
-            api_version: slot_api_version.or_default(),
-            are_metrics_logged_to_data_cloud: slot_are_metrics_logged_to_data_cloud.or_default(),
-            assignments: slot_assignments.finish(),
-            choices: slot_choices.finish(),
-            collection_filter_criteria: slot_collection_filter_criteria.finish(),
-            collection_processors: slot_collection_processors.finish(),
-            constants: slot_constants.finish(),
-            custom_errors: slot_custom_errors.finish(),
-            custom_properties: slot_custom_properties.finish(),
-            data_lookups: slot_data_lookups.finish(),
-            data_space: slot_data_space.or_default(),
-            decisions: slot_decisions.finish(),
-            description: slot_description.or_default(),
-            dynamic_choice_sets: slot_dynamic_choice_sets.finish(),
-            ends: slot_ends.finish(),
-            environments: slot_environments.finish(),
-            exit_rules: slot_exit_rules.finish(),
-            experiments: slot_experiments.finish(),
-            formulas: slot_formulas.finish(),
-            groups: slot_groups.finish(),
-            interview_label: slot_interview_label.or_default(),
+            full_name: slot_full_name.unwrap_or_default(),
+            access_type: slot_access_type.unwrap_or_default(),
+            action_calls: slot_action_calls,
+            apex_plugin_calls: slot_apex_plugin_calls,
+            api_version: slot_api_version.unwrap_or_default(),
+            are_metrics_logged_to_data_cloud: slot_are_metrics_logged_to_data_cloud
+                .unwrap_or_default(),
+            assignments: slot_assignments,
+            choices: slot_choices,
+            collection_filter_criteria: slot_collection_filter_criteria,
+            collection_processors: slot_collection_processors,
+            constants: slot_constants,
+            custom_errors: slot_custom_errors,
+            custom_properties: slot_custom_properties,
+            data_lookups: slot_data_lookups,
+            data_space: slot_data_space.unwrap_or_default(),
+            decisions: slot_decisions,
+            description: slot_description.unwrap_or_default(),
+            dynamic_choice_sets: slot_dynamic_choice_sets,
+            ends: slot_ends,
+            environments: slot_environments,
+            exit_rules: slot_exit_rules,
+            experiments: slot_experiments,
+            formulas: slot_formulas,
+            groups: slot_groups,
+            interview_label: slot_interview_label.unwrap_or_default(),
             is_additional_permission_required_to_run: slot_is_additional_permission_required_to_run
-                .or_default(),
-            is_overridable: slot_is_overridable.or_default(),
-            is_template: slot_is_template.or_default(),
-            label: slot_label.or_default(),
-            loops: slot_loops.finish(),
-            migrated_from_workflow_rule_name: slot_migrated_from_workflow_rule_name.or_default(),
-            orchestrated_stages: slot_orchestrated_stages.finish(),
-            overridden_flow: slot_overridden_flow.or_default(),
-            process_metadata_values: slot_process_metadata_values.finish(),
-            process_type: slot_process_type.or_default(),
-            record_creates: slot_record_creates.finish(),
-            record_deletes: slot_record_deletes.finish(),
-            record_lookups: slot_record_lookups.finish(),
-            record_rollbacks: slot_record_rollbacks.finish(),
-            record_updates: slot_record_updates.finish(),
-            run_in_mode: slot_run_in_mode.or_default(),
-            screens: slot_screens.finish(),
-            source_template: slot_source_template.or_default(),
-            stages: slot_stages.finish(),
-            start: slot_start.or_default(),
-            start_element_reference: slot_start_element_reference.or_default(),
-            status: slot_status.or_default(),
-            steps: slot_steps.finish(),
-            subflows: slot_subflows.finish(),
-            text_templates: slot_text_templates.finish(),
-            time_zone_sid_key: slot_time_zone_sid_key.or_default(),
-            transforms: slot_transforms.finish(),
-            trigger_order: slot_trigger_order.or_default(),
-            variables: slot_variables.finish(),
-            waits: slot_waits.finish(),
+                .unwrap_or_default(),
+            is_overridable: slot_is_overridable.unwrap_or_default(),
+            is_template: slot_is_template.unwrap_or_default(),
+            label: slot_label.unwrap_or_default(),
+            loops: slot_loops,
+            migrated_from_workflow_rule_name: slot_migrated_from_workflow_rule_name
+                .unwrap_or_default(),
+            orchestrated_stages: slot_orchestrated_stages,
+            overridden_flow: slot_overridden_flow.unwrap_or_default(),
+            process_metadata_values: slot_process_metadata_values,
+            process_type: slot_process_type.unwrap_or_default(),
+            record_creates: slot_record_creates,
+            record_deletes: slot_record_deletes,
+            record_lookups: slot_record_lookups,
+            record_rollbacks: slot_record_rollbacks,
+            record_updates: slot_record_updates,
+            run_in_mode: slot_run_in_mode.unwrap_or_default(),
+            screens: slot_screens,
+            source_template: slot_source_template.unwrap_or_default(),
+            stages: slot_stages,
+            start: slot_start.unwrap_or_default(),
+            start_element_reference: slot_start_element_reference.unwrap_or_default(),
+            status: slot_status.unwrap_or_default(),
+            steps: slot_steps,
+            subflows: slot_subflows,
+            text_templates: slot_text_templates,
+            time_zone_sid_key: slot_time_zone_sid_key.unwrap_or_default(),
+            transforms: slot_transforms,
+            trigger_order: slot_trigger_order.unwrap_or_default(),
+            variables: slot_variables,
+            waits: slot_waits,
         })
     }
 }
@@ -1759,114 +1773,120 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowActionCall {
         "versionString",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_process_metadata_values = crate::struct_reader::List::new();
-        let mut slot_description = crate::struct_reader::Single::new("description");
-        let mut slot_name = crate::struct_reader::Single::new("name");
-        let mut slot_element_subtype = crate::struct_reader::Single::new("elementSubtype");
-        let mut slot_group = crate::struct_reader::Single::new("group");
-        let mut slot_label = crate::struct_reader::Single::new("label");
-        let mut slot_location_x = crate::struct_reader::Single::new("locationX");
-        let mut slot_location_y = crate::struct_reader::Single::new("locationY");
-        let mut slot_action_call_paths = crate::struct_reader::List::new();
-        let mut slot_action_name = crate::struct_reader::Single::new("actionName");
-        let mut slot_action_type = crate::struct_reader::Single::new("actionType");
-        let mut slot_connector = crate::struct_reader::Single::new("connector");
-        let mut slot_data_type_mappings = crate::struct_reader::List::new();
-        let mut slot_fault_connector = crate::struct_reader::Single::new("faultConnector");
-        let mut slot_flow_transaction_model =
-            crate::struct_reader::Single::new("flowTransactionModel");
-        let mut slot_input_parameters = crate::struct_reader::List::new();
-        let mut slot_is_wait_until_completed =
-            crate::struct_reader::Single::new("isWaitUntilCompleted");
-        let mut slot_name_segment = crate::struct_reader::Single::new("nameSegment");
-        let mut slot_offset = crate::struct_reader::Single::new("offset");
-        let mut slot_offset_unit = crate::struct_reader::Single::new("offsetUnit");
-        let mut slot_output_parameters = crate::struct_reader::List::new();
-        let mut slot_store_output_automatically =
-            crate::struct_reader::Single::new("storeOutputAutomatically");
-        let mut slot_timeout_connector = crate::struct_reader::Single::new("timeoutConnector");
-        let mut slot_timeout_path_usage = crate::struct_reader::Single::new("timeoutPathUsage");
-        let mut slot_version_string = crate::struct_reader::Single::new("versionString");
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_description = None;
+        let mut slot_name = None;
+        let mut slot_element_subtype = None;
+        let mut slot_group = None;
+        let mut slot_label = None;
+        let mut slot_location_x = None;
+        let mut slot_location_y = None;
+        let mut slot_action_call_paths = Default::default();
+        let mut slot_action_name = None;
+        let mut slot_action_type = None;
+        let mut slot_connector = None;
+        let mut slot_data_type_mappings = Default::default();
+        let mut slot_fault_connector = None;
+        let mut slot_flow_transaction_model = None;
+        let mut slot_input_parameters = Default::default();
+        let mut slot_is_wait_until_completed = None;
+        let mut slot_name_segment = None;
+        let mut slot_offset = None;
+        let mut slot_offset_unit = None;
+        let mut slot_output_parameters = Default::default();
+        let mut slot_store_output_automatically = None;
+        let mut slot_timeout_connector = None;
+        let mut slot_timeout_path_usage = None;
+        let mut slot_version_string = None;
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("processMetadataValues") => {
-                    slot_process_metadata_values.read(&mut map)?
-                }
-                Key::Declared("description") => slot_description.read(&mut map)?,
-                Key::Declared("name") => slot_name.read(&mut map)?,
-                Key::Declared("elementSubtype") => {
-                    slot_element_subtype
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("group") => slot_group.read(&mut map)?,
-                Key::Declared("label") => slot_label.read(&mut map)?,
-                Key::Declared("locationX") => slot_location_x.read(&mut map)?,
-                Key::Declared("locationY") => slot_location_y.read(&mut map)?,
-                Key::Declared("actionCallPaths") => slot_action_call_paths.read(&mut map)?,
-                Key::Declared("actionName") => slot_action_name.read(&mut map)?,
-                Key::Declared("actionType") => {
-                    slot_action_type.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("connector") => slot_connector.read(&mut map)?,
-                Key::Declared("dataTypeMappings") => slot_data_type_mappings.read(&mut map)?,
-                Key::Declared("faultConnector") => slot_fault_connector.read(&mut map)?,
-                Key::Declared("flowTransactionModel") => {
-                    slot_flow_transaction_model
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("inputParameters") => slot_input_parameters.read(&mut map)?,
-                Key::Declared("isWaitUntilCompleted") => {
-                    slot_is_wait_until_completed
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("nameSegment") => slot_name_segment.read(&mut map)?,
-                Key::Declared("offset") => {
-                    slot_offset.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("offsetUnit") => {
-                    slot_offset_unit.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("outputParameters") => slot_output_parameters.read(&mut map)?,
-                Key::Declared("storeOutputAutomatically") => {
-                    slot_store_output_automatically
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("timeoutConnector") => slot_timeout_connector.read(&mut map)?,
-                Key::Declared("timeoutPathUsage") => {
-                    slot_timeout_path_usage
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("versionString") => slot_version_string.read(&mut map)?,
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(2) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(3) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_element_subtype,
+                    "elementSubtype",
+                    &mut map,
+                )?,
+                Some(4) => read_single(&mut slot_group, "group", &mut map)?,
+                Some(5) => read_single(&mut slot_label, "label", &mut map)?,
+                Some(6) => read_single(&mut slot_location_x, "locationX", &mut map)?,
+                Some(7) => read_single(&mut slot_location_y, "locationY", &mut map)?,
+                Some(8) => append(&mut slot_action_call_paths, &mut map)?,
+                Some(9) => read_single(&mut slot_action_name, "actionName", &mut map)?,
+                Some(10) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_action_type,
+                    "actionType",
+                    &mut map,
+                )?,
+                Some(11) => read_single(&mut slot_connector, "connector", &mut map)?,
+                Some(12) => append(&mut slot_data_type_mappings, &mut map)?,
+                Some(13) => read_single(&mut slot_fault_connector, "faultConnector", &mut map)?,
+                Some(14) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_flow_transaction_model,
+                    "flowTransactionModel",
+                    &mut map,
+                )?,
+                Some(15) => append(&mut slot_input_parameters, &mut map)?,
+                Some(16) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_wait_until_completed,
+                    "isWaitUntilCompleted",
+                    &mut map,
+                )?,
+                Some(17) => read_single(&mut slot_name_segment, "nameSegment", &mut map)?,
+                Some(18) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_offset,
+                    "offset",
+                    &mut map,
+                )?,
+                Some(19) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_offset_unit,
+                    "offsetUnit",
+                    &mut map,
+                )?,
+                Some(20) => append(&mut slot_output_parameters, &mut map)?,
+                Some(21) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_store_output_automatically,
+                    "storeOutputAutomatically",
+                    &mut map,
+                )?,
+                Some(22) => read_single(&mut slot_timeout_connector, "timeoutConnector", &mut map)?,
+                Some(23) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_timeout_path_usage,
+                    "timeoutPathUsage",
+                    &mut map,
+                )?,
+                Some(24) => read_single(&mut slot_version_string, "versionString", &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
         Ok(Self {
-            process_metadata_values: slot_process_metadata_values.finish(),
-            description: slot_description.or_default(),
-            name: slot_name.or_default(),
-            element_subtype: slot_element_subtype.or_default(),
-            group: slot_group.or_default(),
-            label: slot_label.or_default(),
-            location_x: slot_location_x.or_default(),
-            location_y: slot_location_y.or_default(),
-            action_call_paths: slot_action_call_paths.finish(),
-            action_name: slot_action_name.or_default(),
-            action_type: slot_action_type.or_default(),
-            connector: slot_connector.or_default(),
-            data_type_mappings: slot_data_type_mappings.finish(),
-            fault_connector: slot_fault_connector.or_default(),
-            flow_transaction_model: slot_flow_transaction_model.or_default(),
-            input_parameters: slot_input_parameters.finish(),
-            is_wait_until_completed: slot_is_wait_until_completed.or_default(),
-            name_segment: slot_name_segment.or_default(),
-            offset: slot_offset.or_default(),
-            offset_unit: slot_offset_unit.or_default(),
-            output_parameters: slot_output_parameters.finish(),
-            store_output_automatically: slot_store_output_automatically.or_default(),
-            timeout_connector: slot_timeout_connector.or_default(),
-            timeout_path_usage: slot_timeout_path_usage.or_default(),
-            version_string: slot_version_string.or_default(),
+            process_metadata_values: slot_process_metadata_values,
+            description: slot_description.unwrap_or_default(),
+            name: slot_name.unwrap_or_default(),
+            element_subtype: slot_element_subtype.unwrap_or_default(),
+            group: slot_group.unwrap_or_default(),
+            label: slot_label.unwrap_or_default(),
+            location_x: slot_location_x.unwrap_or_default(),
+            location_y: slot_location_y.unwrap_or_default(),
+            action_call_paths: slot_action_call_paths,
+            action_name: slot_action_name.unwrap_or_default(),
+            action_type: slot_action_type.unwrap_or_default(),
+            connector: slot_connector.unwrap_or_default(),
+            data_type_mappings: slot_data_type_mappings,
+            fault_connector: slot_fault_connector.unwrap_or_default(),
+            flow_transaction_model: slot_flow_transaction_model.unwrap_or_default(),
+            input_parameters: slot_input_parameters,
+            is_wait_until_completed: slot_is_wait_until_completed.unwrap_or_default(),
+            name_segment: slot_name_segment.unwrap_or_default(),
+            offset: slot_offset.unwrap_or_default(),
+            offset_unit: slot_offset_unit.unwrap_or_default(),
+            output_parameters: slot_output_parameters,
+            store_output_automatically: slot_store_output_automatically.unwrap_or_default(),
+            timeout_connector: slot_timeout_connector.unwrap_or_default(),
+            timeout_path_usage: slot_timeout_path_usage.unwrap_or_default(),
+            version_string: slot_version_string.unwrap_or_default(),
         })
     }
 }
@@ -2381,24 +2401,22 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowActionCallInputParameter {
     const NAME: &'static str = "FlowActionCallInputParameter";
     const FIELDS: &'static [&'static str] = &["processMetadataValues", "name", "value"];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_process_metadata_values = crate::struct_reader::List::new();
-        let mut slot_name = crate::struct_reader::Single::new("name");
-        let mut slot_value = crate::struct_reader::Single::new("value");
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_name = None;
+        let mut slot_value = None;
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("processMetadataValues") => {
-                    slot_process_metadata_values.read(&mut map)?
-                }
-                Key::Declared("name") => slot_name.read(&mut map)?,
-                Key::Declared("value") => slot_value.read(&mut map)?,
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(2) => read_single(&mut slot_value, "value", &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
         Ok(Self {
-            process_metadata_values: slot_process_metadata_values.finish(),
-            name: slot_name.or_default(),
-            value: slot_value.or_default(),
+            process_metadata_values: slot_process_metadata_values,
+            name: slot_name.unwrap_or_default(),
+            value: slot_value.unwrap_or_default(),
         })
     }
 }
@@ -2508,24 +2526,24 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowActionCallOutputParameter {
     const NAME: &'static str = "FlowActionCallOutputParameter";
     const FIELDS: &'static [&'static str] = &["processMetadataValues", "assignToReference", "name"];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_process_metadata_values = crate::struct_reader::List::new();
-        let mut slot_assign_to_reference = crate::struct_reader::Single::new("assignToReference");
-        let mut slot_name = crate::struct_reader::Single::new("name");
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_assign_to_reference = None;
+        let mut slot_name = None;
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("processMetadataValues") => {
-                    slot_process_metadata_values.read(&mut map)?
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => {
+                    read_single(&mut slot_assign_to_reference, "assignToReference", &mut map)?
                 }
-                Key::Declared("assignToReference") => slot_assign_to_reference.read(&mut map)?,
-                Key::Declared("name") => slot_name.read(&mut map)?,
+                Some(2) => read_single(&mut slot_name, "name", &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
         Ok(Self {
-            process_metadata_values: slot_process_metadata_values.finish(),
-            assign_to_reference: slot_assign_to_reference.or_default(),
-            name: slot_name.or_default(),
+            process_metadata_values: slot_process_metadata_values,
+            assign_to_reference: slot_assign_to_reference.unwrap_or_default(),
+            name: slot_name.unwrap_or_default(),
         })
     }
 }
@@ -2635,24 +2653,22 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowActionCallPath {
     const NAME: &'static str = "FlowActionCallPath";
     const FIELDS: &'static [&'static str] = &["processMetadataValues", "connector", "pathName"];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_process_metadata_values = crate::struct_reader::List::new();
-        let mut slot_connector = crate::struct_reader::Single::new("connector");
-        let mut slot_path_name = crate::struct_reader::Single::new("pathName");
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_connector = None;
+        let mut slot_path_name = None;
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("processMetadataValues") => {
-                    slot_process_metadata_values.read(&mut map)?
-                }
-                Key::Declared("connector") => slot_connector.read(&mut map)?,
-                Key::Declared("pathName") => slot_path_name.read(&mut map)?,
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => read_single(&mut slot_connector, "connector", &mut map)?,
+                Some(2) => read_single(&mut slot_path_name, "pathName", &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
         Ok(Self {
-            process_metadata_values: slot_process_metadata_values.finish(),
-            connector: slot_connector.or_default(),
-            path_name: slot_path_name.or_default(),
+            process_metadata_values: slot_process_metadata_values,
+            connector: slot_connector.unwrap_or_default(),
+            path_name: slot_path_name.unwrap_or_default(),
         })
     }
 }
@@ -2871,57 +2887,56 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowApexPluginCall {
         "outputParameters",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_process_metadata_values = crate::struct_reader::List::new();
-        let mut slot_description = crate::struct_reader::Single::new("description");
-        let mut slot_name = crate::struct_reader::Single::new("name");
-        let mut slot_element_subtype = crate::struct_reader::Single::new("elementSubtype");
-        let mut slot_group = crate::struct_reader::Single::new("group");
-        let mut slot_label = crate::struct_reader::Single::new("label");
-        let mut slot_location_x = crate::struct_reader::Single::new("locationX");
-        let mut slot_location_y = crate::struct_reader::Single::new("locationY");
-        let mut slot_apex_class = crate::struct_reader::Single::new("apexClass");
-        let mut slot_connector = crate::struct_reader::Single::new("connector");
-        let mut slot_fault_connector = crate::struct_reader::Single::new("faultConnector");
-        let mut slot_input_parameters = crate::struct_reader::List::new();
-        let mut slot_output_parameters = crate::struct_reader::List::new();
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_description = None;
+        let mut slot_name = None;
+        let mut slot_element_subtype = None;
+        let mut slot_group = None;
+        let mut slot_label = None;
+        let mut slot_location_x = None;
+        let mut slot_location_y = None;
+        let mut slot_apex_class = None;
+        let mut slot_connector = None;
+        let mut slot_fault_connector = None;
+        let mut slot_input_parameters = Default::default();
+        let mut slot_output_parameters = Default::default();
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("processMetadataValues") => {
-                    slot_process_metadata_values.read(&mut map)?
-                }
-                Key::Declared("description") => slot_description.read(&mut map)?,
-                Key::Declared("name") => slot_name.read(&mut map)?,
-                Key::Declared("elementSubtype") => {
-                    slot_element_subtype
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("group") => slot_group.read(&mut map)?,
-                Key::Declared("label") => slot_label.read(&mut map)?,
-                Key::Declared("locationX") => slot_location_x.read(&mut map)?,
-                Key::Declared("locationY") => slot_location_y.read(&mut map)?,
-                Key::Declared("apexClass") => slot_apex_class.read(&mut map)?,
-                Key::Declared("connector") => slot_connector.read(&mut map)?,
-                Key::Declared("faultConnector") => slot_fault_connector.read(&mut map)?,
-                Key::Declared("inputParameters") => slot_input_parameters.read(&mut map)?,
-                Key::Declared("outputParameters") => slot_output_parameters.read(&mut map)?,
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(2) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(3) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_element_subtype,
+                    "elementSubtype",
+                    &mut map,
+                )?,
+                Some(4) => read_single(&mut slot_group, "group", &mut map)?,
+                Some(5) => read_single(&mut slot_label, "label", &mut map)?,
+                Some(6) => read_single(&mut slot_location_x, "locationX", &mut map)?,
+                Some(7) => read_single(&mut slot_location_y, "locationY", &mut map)?,
+                Some(8) => read_single(&mut slot_apex_class, "apexClass", &mut map)?,
+                Some(9) => read_single(&mut slot_connector, "connector", &mut map)?,
+                Some(10) => read_single(&mut slot_fault_connector, "faultConnector", &mut map)?,
+                Some(11) => append(&mut slot_input_parameters, &mut map)?,
+                Some(12) => append(&mut slot_output_parameters, &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
         Ok(Self {
-            process_metadata_values: slot_process_metadata_values.finish(),
-            description: slot_description.or_default(),
-            name: slot_name.or_default(),
-            element_subtype: slot_element_subtype.or_default(),
-            group: slot_group.or_default(),
-            label: slot_label.or_default(),
-            location_x: slot_location_x.or_default(),
-            location_y: slot_location_y.or_default(),
-            apex_class: slot_apex_class.or_default(),
-            connector: slot_connector.or_default(),
-            fault_connector: slot_fault_connector.or_default(),
-            input_parameters: slot_input_parameters.finish(),
-            output_parameters: slot_output_parameters.finish(),
+            process_metadata_values: slot_process_metadata_values,
+            description: slot_description.unwrap_or_default(),
+            name: slot_name.unwrap_or_default(),
+            element_subtype: slot_element_subtype.unwrap_or_default(),
+            group: slot_group.unwrap_or_default(),
+            label: slot_label.unwrap_or_default(),
+            location_x: slot_location_x.unwrap_or_default(),
+            location_y: slot_location_y.unwrap_or_default(),
+            apex_class: slot_apex_class.unwrap_or_default(),
+            connector: slot_connector.unwrap_or_default(),
+            fault_connector: slot_fault_connector.unwrap_or_default(),
+            input_parameters: slot_input_parameters,
+            output_parameters: slot_output_parameters,
         })
     }
 }
@@ -3211,24 +3226,22 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowApexPluginCallInputParamete
     const NAME: &'static str = "FlowApexPluginCallInputParameter";
     const FIELDS: &'static [&'static str] = &["processMetadataValues", "name", "value"];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_process_metadata_values = crate::struct_reader::List::new();
-        let mut slot_name = crate::struct_reader::Single::new("name");
-        let mut slot_value = crate::struct_reader::Single::new("value");
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_name = None;
+        let mut slot_value = None;
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("processMetadataValues") => {
-                    slot_process_metadata_values.read(&mut map)?
-                }
-                Key::Declared("name") => slot_name.read(&mut map)?,
-                Key::Declared("value") => slot_value.read(&mut map)?,
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(2) => read_single(&mut slot_value, "value", &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
         Ok(Self {
-            process_metadata_values: slot_process_metadata_values.finish(),
-            name: slot_name.or_default(),
-            value: slot_value.or_default(),
+            process_metadata_values: slot_process_metadata_values,
+            name: slot_name.unwrap_or_default(),
+            value: slot_value.unwrap_or_default(),
         })
     }
 }
@@ -3336,24 +3349,24 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowApexPluginCallOutputParamet
     const NAME: &'static str = "FlowApexPluginCallOutputParameter";
     const FIELDS: &'static [&'static str] = &["processMetadataValues", "assignToReference", "name"];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_process_metadata_values = crate::struct_reader::List::new();
-        let mut slot_assign_to_reference = crate::struct_reader::Single::new("assignToReference");
-        let mut slot_name = crate::struct_reader::Single::new("name");
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_assign_to_reference = None;
+        let mut slot_name = None;
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("processMetadataValues") => {
-                    slot_process_metadata_values.read(&mut map)?
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => {
+                    read_single(&mut slot_assign_to_reference, "assignToReference", &mut map)?
                 }
-                Key::Declared("assignToReference") => slot_assign_to_reference.read(&mut map)?,
-                Key::Declared("name") => slot_name.read(&mut map)?,
+                Some(2) => read_single(&mut slot_name, "name", &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
         Ok(Self {
-            process_metadata_values: slot_process_metadata_values.finish(),
-            assign_to_reference: slot_assign_to_reference.or_default(),
-            name: slot_name.or_default(),
+            process_metadata_values: slot_process_metadata_values,
+            assign_to_reference: slot_assign_to_reference.unwrap_or_default(),
+            name: slot_name.unwrap_or_default(),
         })
     }
 }
@@ -3492,48 +3505,47 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowAssignment {
         "connector",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_process_metadata_values = crate::struct_reader::List::new();
-        let mut slot_description = crate::struct_reader::Single::new("description");
-        let mut slot_name = crate::struct_reader::Single::new("name");
-        let mut slot_element_subtype = crate::struct_reader::Single::new("elementSubtype");
-        let mut slot_group = crate::struct_reader::Single::new("group");
-        let mut slot_label = crate::struct_reader::Single::new("label");
-        let mut slot_location_x = crate::struct_reader::Single::new("locationX");
-        let mut slot_location_y = crate::struct_reader::Single::new("locationY");
-        let mut slot_assignment_items = crate::struct_reader::List::new();
-        let mut slot_connector = crate::struct_reader::Single::new("connector");
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_description = None;
+        let mut slot_name = None;
+        let mut slot_element_subtype = None;
+        let mut slot_group = None;
+        let mut slot_label = None;
+        let mut slot_location_x = None;
+        let mut slot_location_y = None;
+        let mut slot_assignment_items = Default::default();
+        let mut slot_connector = None;
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("processMetadataValues") => {
-                    slot_process_metadata_values.read(&mut map)?
-                }
-                Key::Declared("description") => slot_description.read(&mut map)?,
-                Key::Declared("name") => slot_name.read(&mut map)?,
-                Key::Declared("elementSubtype") => {
-                    slot_element_subtype
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("group") => slot_group.read(&mut map)?,
-                Key::Declared("label") => slot_label.read(&mut map)?,
-                Key::Declared("locationX") => slot_location_x.read(&mut map)?,
-                Key::Declared("locationY") => slot_location_y.read(&mut map)?,
-                Key::Declared("assignmentItems") => slot_assignment_items.read(&mut map)?,
-                Key::Declared("connector") => slot_connector.read(&mut map)?,
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(2) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(3) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_element_subtype,
+                    "elementSubtype",
+                    &mut map,
+                )?,
+                Some(4) => read_single(&mut slot_group, "group", &mut map)?,
+                Some(5) => read_single(&mut slot_label, "label", &mut map)?,
+                Some(6) => read_single(&mut slot_location_x, "locationX", &mut map)?,
+                Some(7) => read_single(&mut slot_location_y, "locationY", &mut map)?,
+                Some(8) => append(&mut slot_assignment_items, &mut map)?,
+                Some(9) => read_single(&mut slot_connector, "connector", &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
         Ok(Self {
-            process_metadata_values: slot_process_metadata_values.finish(),
-            description: slot_description.or_default(),
-            name: slot_name.or_default(),
-            element_subtype: slot_element_subtype.or_default(),
-            group: slot_group.or_default(),
-            label: slot_label.or_default(),
-            location_x: slot_location_x.or_default(),
-            location_y: slot_location_y.or_default(),
-            assignment_items: slot_assignment_items.finish(),
-            connector: slot_connector.or_default(),
+            process_metadata_values: slot_process_metadata_values,
+            description: slot_description.unwrap_or_default(),
+            name: slot_name.unwrap_or_default(),
+            element_subtype: slot_element_subtype.unwrap_or_default(),
+            group: slot_group.unwrap_or_default(),
+            label: slot_label.unwrap_or_default(),
+            location_x: slot_location_x.unwrap_or_default(),
+            location_y: slot_location_y.unwrap_or_default(),
+            assignment_items: slot_assignment_items,
+            connector: slot_connector.unwrap_or_default(),
         })
     }
 }
@@ -3776,29 +3788,31 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowAssignmentItem {
         "value",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_process_metadata_values = crate::struct_reader::List::new();
-        let mut slot_assign_to_reference = crate::struct_reader::Single::new("assignToReference");
-        let mut slot_operator = crate::struct_reader::Single::new("operator");
-        let mut slot_value = crate::struct_reader::Single::new("value");
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_assign_to_reference = None;
+        let mut slot_operator = None;
+        let mut slot_value = None;
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("processMetadataValues") => {
-                    slot_process_metadata_values.read(&mut map)?
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => {
+                    read_single(&mut slot_assign_to_reference, "assignToReference", &mut map)?
                 }
-                Key::Declared("assignToReference") => slot_assign_to_reference.read(&mut map)?,
-                Key::Declared("operator") => {
-                    slot_operator.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("value") => slot_value.read(&mut map)?,
+                Some(2) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_operator,
+                    "operator",
+                    &mut map,
+                )?,
+                Some(3) => read_single(&mut slot_value, "value", &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
         Ok(Self {
-            process_metadata_values: slot_process_metadata_values.finish(),
-            assign_to_reference: slot_assign_to_reference.or_default(),
-            operator: slot_operator.or_default(),
-            value: slot_value.or_default(),
+            process_metadata_values: slot_process_metadata_values,
+            assign_to_reference: slot_assign_to_reference.unwrap_or_default(),
+            operator: slot_operator.unwrap_or_default(),
+            value: slot_value.unwrap_or_default(),
         })
     }
 }
@@ -4029,24 +4043,23 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowAttribute {
     const NAME: &'static str = "FlowAttribute";
     const FIELDS: &'static [&'static str] = &["processMetadataValues", "type", "value"];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_process_metadata_values = crate::struct_reader::List::new();
-        let mut slot_type = crate::struct_reader::Single::new("type");
-        let mut slot_value = crate::struct_reader::Single::new("value");
+        use crate::struct_reader::{append, ignore, read_single, required, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_type = None;
+        let mut slot_value = None;
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("processMetadataValues") => {
-                    slot_process_metadata_values.read(&mut map)?
-                }
-                Key::Declared("type") => slot_type.read(&mut map)?,
-                Key::Declared("value") => slot_value.read(&mut map)?,
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => read_single(&mut slot_type, "type", &mut map)?,
+                Some(2) => read_single(&mut slot_value, "value", &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
+        let slot_type = required(slot_type, "type", &map)?;
         Ok(Self {
-            process_metadata_values: slot_process_metadata_values.finish(),
-            r#type: slot_type.required(&map)?,
-            value: slot_value.or_default(),
+            process_metadata_values: slot_process_metadata_values,
+            r#type: slot_type,
+            value: slot_value.unwrap_or_default(),
         })
     }
 }
@@ -4212,18 +4225,16 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowBaseElement {
     const NAME: &'static str = "FlowBaseElement";
     const FIELDS: &'static [&'static str] = &["processMetadataValues"];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_process_metadata_values = crate::struct_reader::List::new();
+        use crate::struct_reader::{append, ignore, Keys};
+        let mut slot_process_metadata_values = Default::default();
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("processMetadataValues") => {
-                    slot_process_metadata_values.read(&mut map)?
-                }
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
         Ok(Self {
-            process_metadata_values: slot_process_metadata_values.finish(),
+            process_metadata_values: slot_process_metadata_values,
         })
     }
 }
@@ -4304,30 +4315,28 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowCapability {
         "inputs",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_process_metadata_values = crate::struct_reader::List::new();
-        let mut slot_description = crate::struct_reader::Single::new("description");
-        let mut slot_name = crate::struct_reader::Single::new("name");
-        let mut slot_capability_name = crate::struct_reader::Single::new("capabilityName");
-        let mut slot_inputs = crate::struct_reader::List::new();
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_description = None;
+        let mut slot_name = None;
+        let mut slot_capability_name = None;
+        let mut slot_inputs = Default::default();
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("processMetadataValues") => {
-                    slot_process_metadata_values.read(&mut map)?
-                }
-                Key::Declared("description") => slot_description.read(&mut map)?,
-                Key::Declared("name") => slot_name.read(&mut map)?,
-                Key::Declared("capabilityName") => slot_capability_name.read(&mut map)?,
-                Key::Declared("inputs") => slot_inputs.read(&mut map)?,
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(2) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(3) => read_single(&mut slot_capability_name, "capabilityName", &mut map)?,
+                Some(4) => append(&mut slot_inputs, &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
         Ok(Self {
-            process_metadata_values: slot_process_metadata_values.finish(),
-            description: slot_description.or_default(),
-            name: slot_name.or_default(),
-            capability_name: slot_capability_name.or_default(),
-            inputs: slot_inputs.finish(),
+            process_metadata_values: slot_process_metadata_values,
+            description: slot_description.unwrap_or_default(),
+            name: slot_name.unwrap_or_default(),
+            capability_name: slot_capability_name.unwrap_or_default(),
+            inputs: slot_inputs,
         })
     }
 }
@@ -4487,36 +4496,35 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowCapabilityInput {
         "isCollection",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_process_metadata_values = crate::struct_reader::List::new();
-        let mut slot_description = crate::struct_reader::Single::new("description");
-        let mut slot_name = crate::struct_reader::Single::new("name");
-        let mut slot_capability_input_name =
-            crate::struct_reader::Single::new("capabilityInputName");
-        let mut slot_data_type = crate::struct_reader::Single::new("dataType");
-        let mut slot_is_collection = crate::struct_reader::Single::new("isCollection");
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_description = None;
+        let mut slot_name = None;
+        let mut slot_capability_input_name = None;
+        let mut slot_data_type = None;
+        let mut slot_is_collection = None;
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("processMetadataValues") => {
-                    slot_process_metadata_values.read(&mut map)?
-                }
-                Key::Declared("description") => slot_description.read(&mut map)?,
-                Key::Declared("name") => slot_name.read(&mut map)?,
-                Key::Declared("capabilityInputName") => {
-                    slot_capability_input_name.read(&mut map)?
-                }
-                Key::Declared("dataType") => slot_data_type.read(&mut map)?,
-                Key::Declared("isCollection") => slot_is_collection.read(&mut map)?,
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(2) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(3) => read_single(
+                    &mut slot_capability_input_name,
+                    "capabilityInputName",
+                    &mut map,
+                )?,
+                Some(4) => read_single(&mut slot_data_type, "dataType", &mut map)?,
+                Some(5) => read_single(&mut slot_is_collection, "isCollection", &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
         Ok(Self {
-            process_metadata_values: slot_process_metadata_values.finish(),
-            description: slot_description.or_default(),
-            name: slot_name.or_default(),
-            capability_input_name: slot_capability_input_name.or_default(),
-            data_type: slot_data_type.or_default(),
-            is_collection: slot_is_collection.or_default(),
+            process_metadata_values: slot_process_metadata_values,
+            description: slot_description.unwrap_or_default(),
+            name: slot_name.unwrap_or_default(),
+            capability_input_name: slot_capability_input_name.unwrap_or_default(),
+            data_type: slot_data_type.unwrap_or_default(),
+            is_collection: slot_is_collection.unwrap_or_default(),
         })
     }
 }
@@ -4692,25 +4700,25 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowCategory {
         "masterLabel",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
-        let mut slot_description = crate::struct_reader::Single::new("description");
-        let mut slot_flow_category_items = crate::struct_reader::List::new();
-        let mut slot_master_label = crate::struct_reader::Single::new("masterLabel");
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_full_name = None;
+        let mut slot_description = None;
+        let mut slot_flow_category_items = Default::default();
+        let mut slot_master_label = None;
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
-                Key::Declared("description") => slot_description.read(&mut map)?,
-                Key::Declared("flowCategoryItems") => slot_flow_category_items.read(&mut map)?,
-                Key::Declared("masterLabel") => slot_master_label.read(&mut map)?,
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(2) => append(&mut slot_flow_category_items, &mut map)?,
+                Some(3) => read_single(&mut slot_master_label, "masterLabel", &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
         Ok(Self {
-            full_name: slot_full_name.or_default(),
-            description: slot_description.or_default(),
-            flow_category_items: slot_flow_category_items.finish(),
-            master_label: slot_master_label.or_default(),
+            full_name: slot_full_name.unwrap_or_default(),
+            description: slot_description.unwrap_or_default(),
+            flow_category_items: slot_flow_category_items,
+            master_label: slot_master_label.unwrap_or_default(),
         })
     }
 }
@@ -4824,33 +4832,11 @@ impl crate::component::MetadataType for FlowCategory {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct FlowCategoryItems {
     #[serde(rename = "flow", default)]
     pub flow: String,
-}
-impl<'de> serde::Deserialize<'de> for FlowCategoryItems {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for FlowCategoryItems {
-    const NAME: &'static str = "FlowCategoryItems";
-    const FIELDS: &'static [&'static str] = &["flow"];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_flow = crate::struct_reader::Single::new("flow");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("flow") => slot_flow.read(&mut map)?,
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            flow: slot_flow.or_default(),
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl FlowCategoryItems {
@@ -4937,39 +4923,38 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowChoice {
         "value",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_process_metadata_values = crate::struct_reader::List::new();
-        let mut slot_description = crate::struct_reader::Single::new("description");
-        let mut slot_name = crate::struct_reader::Single::new("name");
-        let mut slot_choice_icon = crate::struct_reader::Single::new("choiceIcon");
-        let mut slot_choice_text = crate::struct_reader::Single::new("choiceText");
-        let mut slot_data_type = crate::struct_reader::Single::new("dataType");
-        let mut slot_user_input = crate::struct_reader::Single::new("userInput");
-        let mut slot_value = crate::struct_reader::Single::new("value");
+        use crate::struct_reader::{append, ignore, read_single, required, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_description = None;
+        let mut slot_name = None;
+        let mut slot_choice_icon = None;
+        let mut slot_choice_text = None;
+        let mut slot_data_type = None;
+        let mut slot_user_input = None;
+        let mut slot_value = None;
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("processMetadataValues") => {
-                    slot_process_metadata_values.read(&mut map)?
-                }
-                Key::Declared("description") => slot_description.read(&mut map)?,
-                Key::Declared("name") => slot_name.read(&mut map)?,
-                Key::Declared("choiceIcon") => slot_choice_icon.read(&mut map)?,
-                Key::Declared("choiceText") => slot_choice_text.read(&mut map)?,
-                Key::Declared("dataType") => slot_data_type.read(&mut map)?,
-                Key::Declared("userInput") => slot_user_input.read(&mut map)?,
-                Key::Declared("value") => slot_value.read(&mut map)?,
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(2) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(3) => read_single(&mut slot_choice_icon, "choiceIcon", &mut map)?,
+                Some(4) => read_single(&mut slot_choice_text, "choiceText", &mut map)?,
+                Some(5) => read_single(&mut slot_data_type, "dataType", &mut map)?,
+                Some(6) => read_single(&mut slot_user_input, "userInput", &mut map)?,
+                Some(7) => read_single(&mut slot_value, "value", &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
+        let slot_data_type = required(slot_data_type, "dataType", &map)?;
         Ok(Self {
-            process_metadata_values: slot_process_metadata_values.finish(),
-            description: slot_description.or_default(),
-            name: slot_name.or_default(),
-            choice_icon: slot_choice_icon.or_default(),
-            choice_text: slot_choice_text.or_default(),
-            data_type: slot_data_type.required(&map)?,
-            user_input: slot_user_input.or_default(),
-            value: slot_value.or_default(),
+            process_metadata_values: slot_process_metadata_values,
+            description: slot_description.unwrap_or_default(),
+            name: slot_name.unwrap_or_default(),
+            choice_icon: slot_choice_icon.unwrap_or_default(),
+            choice_text: slot_choice_text.unwrap_or_default(),
+            data_type: slot_data_type,
+            user_input: slot_user_input.unwrap_or_default(),
+            value: slot_value.unwrap_or_default(),
         })
     }
 }
@@ -5185,29 +5170,29 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowChoiceUserInput {
         "validationRule",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_process_metadata_values = crate::struct_reader::List::new();
-        let mut slot_is_required = crate::struct_reader::Single::new("isRequired");
-        let mut slot_prompt_text = crate::struct_reader::Single::new("promptText");
-        let mut slot_validation_rule = crate::struct_reader::Single::new("validationRule");
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_is_required = None;
+        let mut slot_prompt_text = None;
+        let mut slot_validation_rule = None;
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("processMetadataValues") => {
-                    slot_process_metadata_values.read(&mut map)?
-                }
-                Key::Declared("isRequired") => {
-                    slot_is_required.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("promptText") => slot_prompt_text.read(&mut map)?,
-                Key::Declared("validationRule") => slot_validation_rule.read(&mut map)?,
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_required,
+                    "isRequired",
+                    &mut map,
+                )?,
+                Some(2) => read_single(&mut slot_prompt_text, "promptText", &mut map)?,
+                Some(3) => read_single(&mut slot_validation_rule, "validationRule", &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
         Ok(Self {
-            process_metadata_values: slot_process_metadata_values.finish(),
-            is_required: slot_is_required.or_default(),
-            prompt_text: slot_prompt_text.or_default(),
-            validation_rule: slot_validation_rule.or_default(),
+            process_metadata_values: slot_process_metadata_values,
+            is_required: slot_is_required.unwrap_or_default(),
+            prompt_text: slot_prompt_text.unwrap_or_default(),
+            validation_rule: slot_validation_rule.unwrap_or_default(),
         })
     }
 }
@@ -5359,38 +5344,43 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowCollectionFilterCondition {
         "rightValue",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_process_metadata_values = crate::struct_reader::List::new();
-        let mut slot_left_value_reference = crate::struct_reader::Single::new("leftValueReference");
-        let mut slot_object_field_name = crate::struct_reader::Single::new("objectFieldName");
-        let mut slot_object_reference_path =
-            crate::struct_reader::Single::new("objectReferencePath");
-        let mut slot_operator = crate::struct_reader::Single::new("operator");
-        let mut slot_right_value = crate::struct_reader::Single::new("rightValue");
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_left_value_reference = None;
+        let mut slot_object_field_name = None;
+        let mut slot_object_reference_path = None;
+        let mut slot_operator = None;
+        let mut slot_right_value = None;
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("processMetadataValues") => {
-                    slot_process_metadata_values.read(&mut map)?
-                }
-                Key::Declared("leftValueReference") => slot_left_value_reference.read(&mut map)?,
-                Key::Declared("objectFieldName") => slot_object_field_name.read(&mut map)?,
-                Key::Declared("objectReferencePath") => {
-                    slot_object_reference_path.read(&mut map)?
-                }
-                Key::Declared("operator") => {
-                    slot_operator.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("rightValue") => slot_right_value.read(&mut map)?,
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => read_single(
+                    &mut slot_left_value_reference,
+                    "leftValueReference",
+                    &mut map,
+                )?,
+                Some(2) => read_single(&mut slot_object_field_name, "objectFieldName", &mut map)?,
+                Some(3) => read_single(
+                    &mut slot_object_reference_path,
+                    "objectReferencePath",
+                    &mut map,
+                )?,
+                Some(4) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_operator,
+                    "operator",
+                    &mut map,
+                )?,
+                Some(5) => read_single(&mut slot_right_value, "rightValue", &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
         Ok(Self {
-            process_metadata_values: slot_process_metadata_values.finish(),
-            left_value_reference: slot_left_value_reference.or_default(),
-            object_field_name: slot_object_field_name.or_default(),
-            object_reference_path: slot_object_reference_path.or_default(),
-            operator: slot_operator.or_default(),
-            right_value: slot_right_value.or_default(),
+            process_metadata_values: slot_process_metadata_values,
+            left_value_reference: slot_left_value_reference.unwrap_or_default(),
+            object_field_name: slot_object_field_name.unwrap_or_default(),
+            object_reference_path: slot_object_reference_path.unwrap_or_default(),
+            operator: slot_operator.unwrap_or_default(),
+            right_value: slot_right_value.unwrap_or_default(),
         })
     }
 }
@@ -5598,63 +5588,65 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowCollectionFilterCriteria {
         "subType",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_process_metadata_values = crate::struct_reader::List::new();
-        let mut slot_description = crate::struct_reader::Single::new("description");
-        let mut slot_name = crate::struct_reader::Single::new("name");
-        let mut slot_complex_condition_logic =
-            crate::struct_reader::Single::new("complexConditionLogic");
-        let mut slot_data_type = crate::struct_reader::Single::new("dataType");
-        let mut slot_filter_condition = crate::struct_reader::Single::new("filterCondition");
-        let mut slot_filter_options = crate::struct_reader::List::new();
-        let mut slot_format_type = crate::struct_reader::Single::new("formatType");
-        let mut slot_is_grouped_conditions =
-            crate::struct_reader::Single::new("isGroupedConditions");
-        let mut slot_object_reference_path =
-            crate::struct_reader::Single::new("objectReferencePath");
-        let mut slot_sort_options = crate::struct_reader::List::new();
-        let mut slot_sub_type = crate::struct_reader::Single::new("subType");
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_description = None;
+        let mut slot_name = None;
+        let mut slot_complex_condition_logic = None;
+        let mut slot_data_type = None;
+        let mut slot_filter_condition = None;
+        let mut slot_filter_options = Default::default();
+        let mut slot_format_type = None;
+        let mut slot_is_grouped_conditions = None;
+        let mut slot_object_reference_path = None;
+        let mut slot_sort_options = Default::default();
+        let mut slot_sub_type = None;
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("processMetadataValues") => {
-                    slot_process_metadata_values.read(&mut map)?
-                }
-                Key::Declared("description") => slot_description.read(&mut map)?,
-                Key::Declared("name") => slot_name.read(&mut map)?,
-                Key::Declared("complexConditionLogic") => {
-                    slot_complex_condition_logic.read(&mut map)?
-                }
-                Key::Declared("dataType") => {
-                    slot_data_type.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("filterCondition") => slot_filter_condition.read(&mut map)?,
-                Key::Declared("filterOptions") => slot_filter_options.read(&mut map)?,
-                Key::Declared("formatType") => slot_format_type.read(&mut map)?,
-                Key::Declared("isGroupedConditions") => {
-                    slot_is_grouped_conditions
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("objectReferencePath") => {
-                    slot_object_reference_path.read(&mut map)?
-                }
-                Key::Declared("sortOptions") => slot_sort_options.read(&mut map)?,
-                Key::Declared("subType") => slot_sub_type.read(&mut map)?,
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(2) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(3) => read_single(
+                    &mut slot_complex_condition_logic,
+                    "complexConditionLogic",
+                    &mut map,
+                )?,
+                Some(4) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_data_type,
+                    "dataType",
+                    &mut map,
+                )?,
+                Some(5) => read_single(&mut slot_filter_condition, "filterCondition", &mut map)?,
+                Some(6) => append(&mut slot_filter_options, &mut map)?,
+                Some(7) => read_single(&mut slot_format_type, "formatType", &mut map)?,
+                Some(8) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_grouped_conditions,
+                    "isGroupedConditions",
+                    &mut map,
+                )?,
+                Some(9) => read_single(
+                    &mut slot_object_reference_path,
+                    "objectReferencePath",
+                    &mut map,
+                )?,
+                Some(10) => append(&mut slot_sort_options, &mut map)?,
+                Some(11) => read_single(&mut slot_sub_type, "subType", &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
         Ok(Self {
-            process_metadata_values: slot_process_metadata_values.finish(),
-            description: slot_description.or_default(),
-            name: slot_name.or_default(),
-            complex_condition_logic: slot_complex_condition_logic.or_default(),
-            data_type: slot_data_type.or_default(),
-            filter_condition: slot_filter_condition.or_default(),
-            filter_options: slot_filter_options.finish(),
-            format_type: slot_format_type.or_default(),
-            is_grouped_conditions: slot_is_grouped_conditions.or_default(),
-            object_reference_path: slot_object_reference_path.or_default(),
-            sort_options: slot_sort_options.finish(),
-            sub_type: slot_sub_type.or_default(),
+            process_metadata_values: slot_process_metadata_values,
+            description: slot_description.unwrap_or_default(),
+            name: slot_name.unwrap_or_default(),
+            complex_condition_logic: slot_complex_condition_logic.unwrap_or_default(),
+            data_type: slot_data_type.unwrap_or_default(),
+            filter_condition: slot_filter_condition.unwrap_or_default(),
+            filter_options: slot_filter_options,
+            format_type: slot_format_type.unwrap_or_default(),
+            is_grouped_conditions: slot_is_grouped_conditions.unwrap_or_default(),
+            object_reference_path: slot_object_reference_path.unwrap_or_default(),
+            sort_options: slot_sort_options,
+            sub_type: slot_sub_type.unwrap_or_default(),
         })
     }
 }
@@ -5951,37 +5943,40 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowCollectionFilterSortOption 
         "sortOrder",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_process_metadata_values = crate::struct_reader::List::new();
-        let mut slot_nulls_first = crate::struct_reader::Single::new("nullsFirst");
-        let mut slot_object_reference_path =
-            crate::struct_reader::Single::new("objectReferencePath");
-        let mut slot_sort_field = crate::struct_reader::Single::new("sortField");
-        let mut slot_sort_order = crate::struct_reader::Single::new("sortOrder");
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_nulls_first = None;
+        let mut slot_object_reference_path = None;
+        let mut slot_sort_field = None;
+        let mut slot_sort_order = None;
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("processMetadataValues") => {
-                    slot_process_metadata_values.read(&mut map)?
-                }
-                Key::Declared("nullsFirst") => {
-                    slot_nulls_first.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("objectReferencePath") => {
-                    slot_object_reference_path.read(&mut map)?
-                }
-                Key::Declared("sortField") => slot_sort_field.read(&mut map)?,
-                Key::Declared("sortOrder") => {
-                    slot_sort_order.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_nulls_first,
+                    "nullsFirst",
+                    &mut map,
+                )?,
+                Some(2) => read_single(
+                    &mut slot_object_reference_path,
+                    "objectReferencePath",
+                    &mut map,
+                )?,
+                Some(3) => read_single(&mut slot_sort_field, "sortField", &mut map)?,
+                Some(4) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_sort_order,
+                    "sortOrder",
+                    &mut map,
+                )?,
                 _ => ignore(&mut map)?,
             }
         }
         Ok(Self {
-            process_metadata_values: slot_process_metadata_values.finish(),
-            nulls_first: slot_nulls_first.or_default(),
-            object_reference_path: slot_object_reference_path.or_default(),
-            sort_field: slot_sort_field.or_default(),
-            sort_order: slot_sort_order.or_default(),
+            process_metadata_values: slot_process_metadata_values,
+            nulls_first: slot_nulls_first.unwrap_or_default(),
+            object_reference_path: slot_object_reference_path.unwrap_or_default(),
+            sort_field: slot_sort_field.unwrap_or_default(),
+            sort_order: slot_sort_order.unwrap_or_default(),
         })
     }
 }
@@ -6128,30 +6123,30 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowCollectionMapItem {
         "value",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_process_metadata_values = crate::struct_reader::List::new();
-        let mut slot_assign_to_field_reference =
-            crate::struct_reader::Single::new("assignToFieldReference");
-        let mut slot_operator = crate::struct_reader::Single::new("operator");
-        let mut slot_value = crate::struct_reader::Single::new("value");
+        use crate::struct_reader::{append, ignore, read_single, required, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_assign_to_field_reference = None;
+        let mut slot_operator = None;
+        let mut slot_value = None;
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("processMetadataValues") => {
-                    slot_process_metadata_values.read(&mut map)?
-                }
-                Key::Declared("assignToFieldReference") => {
-                    slot_assign_to_field_reference.read(&mut map)?
-                }
-                Key::Declared("operator") => slot_operator.read(&mut map)?,
-                Key::Declared("value") => slot_value.read(&mut map)?,
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => read_single(
+                    &mut slot_assign_to_field_reference,
+                    "assignToFieldReference",
+                    &mut map,
+                )?,
+                Some(2) => read_single(&mut slot_operator, "operator", &mut map)?,
+                Some(3) => read_single(&mut slot_value, "value", &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
+        let slot_operator = required(slot_operator, "operator", &map)?;
         Ok(Self {
-            process_metadata_values: slot_process_metadata_values.finish(),
-            assign_to_field_reference: slot_assign_to_field_reference.or_default(),
-            operator: slot_operator.required(&map)?,
-            value: slot_value.or_default(),
+            process_metadata_values: slot_process_metadata_values,
+            assign_to_field_reference: slot_assign_to_field_reference.unwrap_or_default(),
+            operator: slot_operator,
+            value: slot_value.unwrap_or_default(),
         })
     }
 }
@@ -6358,84 +6353,99 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowCollectionProcessor {
         "sortOptions",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_process_metadata_values = crate::struct_reader::List::new();
-        let mut slot_description = crate::struct_reader::Single::new("description");
-        let mut slot_name = crate::struct_reader::Single::new("name");
-        let mut slot_element_subtype = crate::struct_reader::Single::new("elementSubtype");
-        let mut slot_group = crate::struct_reader::Single::new("group");
-        let mut slot_label = crate::struct_reader::Single::new("label");
-        let mut slot_location_x = crate::struct_reader::Single::new("locationX");
-        let mut slot_location_y = crate::struct_reader::Single::new("locationY");
-        let mut slot_assign_next_value_to_reference =
-            crate::struct_reader::Single::new("assignNextValueToReference");
-        let mut slot_collection_processor_type =
-            crate::struct_reader::Single::new("collectionProcessorType");
-        let mut slot_collection_reference =
-            crate::struct_reader::Single::new("collectionReference");
-        let mut slot_condition_logic = crate::struct_reader::Single::new("conditionLogic");
-        let mut slot_conditions = crate::struct_reader::List::new();
-        let mut slot_connector = crate::struct_reader::Single::new("connector");
-        let mut slot_formula = crate::struct_reader::Single::new("formula");
-        let mut slot_limit = crate::struct_reader::Single::new("limit");
-        let mut slot_map_items = crate::struct_reader::List::new();
-        let mut slot_output_s_object_type = crate::struct_reader::Single::new("outputSObjectType");
-        let mut slot_sort_options = crate::struct_reader::List::new();
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, required, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_description = None;
+        let mut slot_name = None;
+        let mut slot_element_subtype = None;
+        let mut slot_group = None;
+        let mut slot_label = None;
+        let mut slot_location_x = None;
+        let mut slot_location_y = None;
+        let mut slot_assign_next_value_to_reference = None;
+        let mut slot_collection_processor_type = None;
+        let mut slot_collection_reference = None;
+        let mut slot_condition_logic = None;
+        let mut slot_conditions = Default::default();
+        let mut slot_connector = None;
+        let mut slot_formula = None;
+        let mut slot_limit = None;
+        let mut slot_map_items = Default::default();
+        let mut slot_output_s_object_type = None;
+        let mut slot_sort_options = Default::default();
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("processMetadataValues") => {
-                    slot_process_metadata_values.read(&mut map)?
-                }
-                Key::Declared("description") => slot_description.read(&mut map)?,
-                Key::Declared("name") => slot_name.read(&mut map)?,
-                Key::Declared("elementSubtype") => {
-                    slot_element_subtype
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("group") => slot_group.read(&mut map)?,
-                Key::Declared("label") => slot_label.read(&mut map)?,
-                Key::Declared("locationX") => slot_location_x.read(&mut map)?,
-                Key::Declared("locationY") => slot_location_y.read(&mut map)?,
-                Key::Declared("assignNextValueToReference") => {
-                    slot_assign_next_value_to_reference.read(&mut map)?
-                }
-                Key::Declared("collectionProcessorType") => {
-                    slot_collection_processor_type.read(&mut map)?
-                }
-                Key::Declared("collectionReference") => slot_collection_reference.read(&mut map)?,
-                Key::Declared("conditionLogic") => slot_condition_logic.read(&mut map)?,
-                Key::Declared("conditions") => slot_conditions.read(&mut map)?,
-                Key::Declared("connector") => slot_connector.read(&mut map)?,
-                Key::Declared("formula") => slot_formula.read(&mut map)?,
-                Key::Declared("limit") => {
-                    slot_limit.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("mapItems") => slot_map_items.read(&mut map)?,
-                Key::Declared("outputSObjectType") => slot_output_s_object_type.read(&mut map)?,
-                Key::Declared("sortOptions") => slot_sort_options.read(&mut map)?,
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(2) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(3) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_element_subtype,
+                    "elementSubtype",
+                    &mut map,
+                )?,
+                Some(4) => read_single(&mut slot_group, "group", &mut map)?,
+                Some(5) => read_single(&mut slot_label, "label", &mut map)?,
+                Some(6) => read_single(&mut slot_location_x, "locationX", &mut map)?,
+                Some(7) => read_single(&mut slot_location_y, "locationY", &mut map)?,
+                Some(8) => read_single(
+                    &mut slot_assign_next_value_to_reference,
+                    "assignNextValueToReference",
+                    &mut map,
+                )?,
+                Some(9) => read_single(
+                    &mut slot_collection_processor_type,
+                    "collectionProcessorType",
+                    &mut map,
+                )?,
+                Some(10) => read_single(
+                    &mut slot_collection_reference,
+                    "collectionReference",
+                    &mut map,
+                )?,
+                Some(11) => read_single(&mut slot_condition_logic, "conditionLogic", &mut map)?,
+                Some(12) => append(&mut slot_conditions, &mut map)?,
+                Some(13) => read_single(&mut slot_connector, "connector", &mut map)?,
+                Some(14) => read_single(&mut slot_formula, "formula", &mut map)?,
+                Some(15) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_limit,
+                    "limit",
+                    &mut map,
+                )?,
+                Some(16) => append(&mut slot_map_items, &mut map)?,
+                Some(17) => read_single(
+                    &mut slot_output_s_object_type,
+                    "outputSObjectType",
+                    &mut map,
+                )?,
+                Some(18) => append(&mut slot_sort_options, &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
+        let slot_collection_processor_type = required(
+            slot_collection_processor_type,
+            "collectionProcessorType",
+            &map,
+        )?;
         Ok(Self {
-            process_metadata_values: slot_process_metadata_values.finish(),
-            description: slot_description.or_default(),
-            name: slot_name.or_default(),
-            element_subtype: slot_element_subtype.or_default(),
-            group: slot_group.or_default(),
-            label: slot_label.or_default(),
-            location_x: slot_location_x.or_default(),
-            location_y: slot_location_y.or_default(),
-            assign_next_value_to_reference: slot_assign_next_value_to_reference.or_default(),
-            collection_processor_type: slot_collection_processor_type.required(&map)?,
-            collection_reference: slot_collection_reference.or_default(),
-            condition_logic: slot_condition_logic.or_default(),
-            conditions: slot_conditions.finish(),
-            connector: slot_connector.or_default(),
-            formula: slot_formula.or_default(),
-            limit: slot_limit.or_default(),
-            map_items: slot_map_items.finish(),
-            output_s_object_type: slot_output_s_object_type.or_default(),
-            sort_options: slot_sort_options.finish(),
+            process_metadata_values: slot_process_metadata_values,
+            description: slot_description.unwrap_or_default(),
+            name: slot_name.unwrap_or_default(),
+            element_subtype: slot_element_subtype.unwrap_or_default(),
+            group: slot_group.unwrap_or_default(),
+            label: slot_label.unwrap_or_default(),
+            location_x: slot_location_x.unwrap_or_default(),
+            location_y: slot_location_y.unwrap_or_default(),
+            assign_next_value_to_reference: slot_assign_next_value_to_reference.unwrap_or_default(),
+            collection_processor_type: slot_collection_processor_type,
+            collection_reference: slot_collection_reference.unwrap_or_default(),
+            condition_logic: slot_condition_logic.unwrap_or_default(),
+            conditions: slot_conditions,
+            connector: slot_connector.unwrap_or_default(),
+            formula: slot_formula.unwrap_or_default(),
+            limit: slot_limit.unwrap_or_default(),
+            map_items: slot_map_items,
+            output_s_object_type: slot_output_s_object_type.unwrap_or_default(),
+            sort_options: slot_sort_options,
         })
     }
 }
@@ -6921,31 +6931,31 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowCollectionSortOption {
         "sortOrder",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_process_metadata_values = crate::struct_reader::List::new();
-        let mut slot_does_put_empty_string_and_null_first =
-            crate::struct_reader::Single::new("doesPutEmptyStringAndNullFirst");
-        let mut slot_sort_field = crate::struct_reader::Single::new("sortField");
-        let mut slot_sort_order = crate::struct_reader::Single::new("sortOrder");
+        use crate::struct_reader::{append, ignore, read_single, required, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_does_put_empty_string_and_null_first = None;
+        let mut slot_sort_field = None;
+        let mut slot_sort_order = None;
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("processMetadataValues") => {
-                    slot_process_metadata_values.read(&mut map)?
-                }
-                Key::Declared("doesPutEmptyStringAndNullFirst") => {
-                    slot_does_put_empty_string_and_null_first.read(&mut map)?
-                }
-                Key::Declared("sortField") => slot_sort_field.read(&mut map)?,
-                Key::Declared("sortOrder") => slot_sort_order.read(&mut map)?,
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => read_single(
+                    &mut slot_does_put_empty_string_and_null_first,
+                    "doesPutEmptyStringAndNullFirst",
+                    &mut map,
+                )?,
+                Some(2) => read_single(&mut slot_sort_field, "sortField", &mut map)?,
+                Some(3) => read_single(&mut slot_sort_order, "sortOrder", &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
+        let slot_sort_order = required(slot_sort_order, "sortOrder", &map)?;
         Ok(Self {
-            process_metadata_values: slot_process_metadata_values.finish(),
+            process_metadata_values: slot_process_metadata_values,
             does_put_empty_string_and_null_first: slot_does_put_empty_string_and_null_first
-                .or_default(),
-            sort_field: slot_sort_field.or_default(),
-            sort_order: slot_sort_order.required(&map)?,
+                .unwrap_or_default(),
+            sort_field: slot_sort_field.unwrap_or_default(),
+            sort_order: slot_sort_order,
         })
     }
 }
@@ -7428,43 +7438,49 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowCondition {
         "rightValue",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_process_metadata_values = crate::struct_reader::List::new();
-        let mut slot_aggregation_field = crate::struct_reader::Single::new("aggregationField");
-        let mut slot_aggregation_operator =
-            crate::struct_reader::Single::new("aggregationOperator");
-        let mut slot_condition_logic = crate::struct_reader::Single::new("conditionLogic");
-        let mut slot_condition_type = crate::struct_reader::Single::new("conditionType");
-        let mut slot_conditions = crate::struct_reader::List::new();
-        let mut slot_left_value_reference = crate::struct_reader::Single::new("leftValueReference");
-        let mut slot_operator = crate::struct_reader::Single::new("operator");
-        let mut slot_right_value = crate::struct_reader::Single::new("rightValue");
+        use crate::struct_reader::{append, ignore, read_single, required, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_aggregation_field = None;
+        let mut slot_aggregation_operator = None;
+        let mut slot_condition_logic = None;
+        let mut slot_condition_type = None;
+        let mut slot_conditions = Default::default();
+        let mut slot_left_value_reference = None;
+        let mut slot_operator = None;
+        let mut slot_right_value = None;
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("processMetadataValues") => {
-                    slot_process_metadata_values.read(&mut map)?
-                }
-                Key::Declared("aggregationField") => slot_aggregation_field.read(&mut map)?,
-                Key::Declared("aggregationOperator") => slot_aggregation_operator.read(&mut map)?,
-                Key::Declared("conditionLogic") => slot_condition_logic.read(&mut map)?,
-                Key::Declared("conditionType") => slot_condition_type.read(&mut map)?,
-                Key::Declared("conditions") => slot_conditions.read(&mut map)?,
-                Key::Declared("leftValueReference") => slot_left_value_reference.read(&mut map)?,
-                Key::Declared("operator") => slot_operator.read(&mut map)?,
-                Key::Declared("rightValue") => slot_right_value.read(&mut map)?,
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => read_single(&mut slot_aggregation_field, "aggregationField", &mut map)?,
+                Some(2) => read_single(
+                    &mut slot_aggregation_operator,
+                    "aggregationOperator",
+                    &mut map,
+                )?,
+                Some(3) => read_single(&mut slot_condition_logic, "conditionLogic", &mut map)?,
+                Some(4) => read_single(&mut slot_condition_type, "conditionType", &mut map)?,
+                Some(5) => append(&mut slot_conditions, &mut map)?,
+                Some(6) => read_single(
+                    &mut slot_left_value_reference,
+                    "leftValueReference",
+                    &mut map,
+                )?,
+                Some(7) => read_single(&mut slot_operator, "operator", &mut map)?,
+                Some(8) => read_single(&mut slot_right_value, "rightValue", &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
+        let slot_operator = required(slot_operator, "operator", &map)?;
         Ok(Self {
-            process_metadata_values: slot_process_metadata_values.finish(),
-            aggregation_field: slot_aggregation_field.or_default(),
-            aggregation_operator: slot_aggregation_operator.or_default(),
-            condition_logic: slot_condition_logic.or_default(),
-            condition_type: slot_condition_type.or_default(),
-            conditions: slot_conditions.finish(),
-            left_value_reference: slot_left_value_reference.or_default(),
-            operator: slot_operator.required(&map)?,
-            right_value: slot_right_value.or_default(),
+            process_metadata_values: slot_process_metadata_values,
+            aggregation_field: slot_aggregation_field.unwrap_or_default(),
+            aggregation_operator: slot_aggregation_operator.unwrap_or_default(),
+            condition_logic: slot_condition_logic.unwrap_or_default(),
+            condition_type: slot_condition_type.unwrap_or_default(),
+            conditions: slot_conditions,
+            left_value_reference: slot_left_value_reference.unwrap_or_default(),
+            operator: slot_operator,
+            right_value: slot_right_value.unwrap_or_default(),
         })
     }
 }
@@ -7681,26 +7697,26 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowConnector {
     const NAME: &'static str = "FlowConnector";
     const FIELDS: &'static [&'static str] = &["processMetadataValues", "isGoTo", "targetReference"];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_process_metadata_values = crate::struct_reader::List::new();
-        let mut slot_is_go_to = crate::struct_reader::Single::new("isGoTo");
-        let mut slot_target_reference = crate::struct_reader::Single::new("targetReference");
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_is_go_to = None;
+        let mut slot_target_reference = None;
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("processMetadataValues") => {
-                    slot_process_metadata_values.read(&mut map)?
-                }
-                Key::Declared("isGoTo") => {
-                    slot_is_go_to.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("targetReference") => slot_target_reference.read(&mut map)?,
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_go_to,
+                    "isGoTo",
+                    &mut map,
+                )?,
+                Some(2) => read_single(&mut slot_target_reference, "targetReference", &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
         Ok(Self {
-            process_metadata_values: slot_process_metadata_values.finish(),
-            is_go_to: slot_is_go_to.or_default(),
-            target_reference: slot_target_reference.or_default(),
+            process_metadata_values: slot_process_metadata_values,
+            is_go_to: slot_is_go_to.unwrap_or_default(),
+            target_reference: slot_target_reference.unwrap_or_default(),
         })
     }
 }
@@ -7823,30 +7839,29 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowConstant {
         "value",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_process_metadata_values = crate::struct_reader::List::new();
-        let mut slot_description = crate::struct_reader::Single::new("description");
-        let mut slot_name = crate::struct_reader::Single::new("name");
-        let mut slot_data_type = crate::struct_reader::Single::new("dataType");
-        let mut slot_value = crate::struct_reader::Single::new("value");
+        use crate::struct_reader::{append, ignore, read_single, required, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_description = None;
+        let mut slot_name = None;
+        let mut slot_data_type = None;
+        let mut slot_value = None;
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("processMetadataValues") => {
-                    slot_process_metadata_values.read(&mut map)?
-                }
-                Key::Declared("description") => slot_description.read(&mut map)?,
-                Key::Declared("name") => slot_name.read(&mut map)?,
-                Key::Declared("dataType") => slot_data_type.read(&mut map)?,
-                Key::Declared("value") => slot_value.read(&mut map)?,
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(2) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(3) => read_single(&mut slot_data_type, "dataType", &mut map)?,
+                Some(4) => read_single(&mut slot_value, "value", &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
+        let slot_data_type = required(slot_data_type, "dataType", &map)?;
         Ok(Self {
-            process_metadata_values: slot_process_metadata_values.finish(),
-            description: slot_description.or_default(),
-            name: slot_name.or_default(),
-            data_type: slot_data_type.required(&map)?,
-            value: slot_value.or_default(),
+            process_metadata_values: slot_process_metadata_values,
+            description: slot_description.unwrap_or_default(),
+            name: slot_name.unwrap_or_default(),
+            data_type: slot_data_type,
+            value: slot_value.unwrap_or_default(),
         })
     }
 }
@@ -8022,50 +8037,47 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowCustomError {
         "customErrorMessages",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_process_metadata_values = crate::struct_reader::List::new();
-        let mut slot_description = crate::struct_reader::Single::new("description");
-        let mut slot_name = crate::struct_reader::Single::new("name");
-        let mut slot_element_subtype = crate::struct_reader::Single::new("elementSubtype");
-        let mut slot_group = crate::struct_reader::Single::new("group");
-        let mut slot_label = crate::struct_reader::Single::new("label");
-        let mut slot_location_x = crate::struct_reader::Single::new("locationX");
-        let mut slot_location_y = crate::struct_reader::Single::new("locationY");
-        let mut slot_connector = crate::struct_reader::Single::new("connector");
-        let mut slot_custom_error_messages = crate::struct_reader::List::new();
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_description = None;
+        let mut slot_name = None;
+        let mut slot_element_subtype = None;
+        let mut slot_group = None;
+        let mut slot_label = None;
+        let mut slot_location_x = None;
+        let mut slot_location_y = None;
+        let mut slot_connector = None;
+        let mut slot_custom_error_messages = Default::default();
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("processMetadataValues") => {
-                    slot_process_metadata_values.read(&mut map)?
-                }
-                Key::Declared("description") => slot_description.read(&mut map)?,
-                Key::Declared("name") => slot_name.read(&mut map)?,
-                Key::Declared("elementSubtype") => {
-                    slot_element_subtype
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("group") => slot_group.read(&mut map)?,
-                Key::Declared("label") => slot_label.read(&mut map)?,
-                Key::Declared("locationX") => slot_location_x.read(&mut map)?,
-                Key::Declared("locationY") => slot_location_y.read(&mut map)?,
-                Key::Declared("connector") => slot_connector.read(&mut map)?,
-                Key::Declared("customErrorMessages") => {
-                    slot_custom_error_messages.read(&mut map)?
-                }
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(2) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(3) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_element_subtype,
+                    "elementSubtype",
+                    &mut map,
+                )?,
+                Some(4) => read_single(&mut slot_group, "group", &mut map)?,
+                Some(5) => read_single(&mut slot_label, "label", &mut map)?,
+                Some(6) => read_single(&mut slot_location_x, "locationX", &mut map)?,
+                Some(7) => read_single(&mut slot_location_y, "locationY", &mut map)?,
+                Some(8) => read_single(&mut slot_connector, "connector", &mut map)?,
+                Some(9) => append(&mut slot_custom_error_messages, &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
         Ok(Self {
-            process_metadata_values: slot_process_metadata_values.finish(),
-            description: slot_description.or_default(),
-            name: slot_name.or_default(),
-            element_subtype: slot_element_subtype.or_default(),
-            group: slot_group.or_default(),
-            label: slot_label.or_default(),
-            location_x: slot_location_x.or_default(),
-            location_y: slot_location_y.or_default(),
-            connector: slot_connector.or_default(),
-            custom_error_messages: slot_custom_error_messages.finish(),
+            process_metadata_values: slot_process_metadata_values,
+            description: slot_description.unwrap_or_default(),
+            name: slot_name.unwrap_or_default(),
+            element_subtype: slot_element_subtype.unwrap_or_default(),
+            group: slot_group.unwrap_or_default(),
+            label: slot_label.unwrap_or_default(),
+            location_x: slot_location_x.unwrap_or_default(),
+            location_y: slot_location_y.unwrap_or_default(),
+            connector: slot_connector.unwrap_or_default(),
+            custom_error_messages: slot_custom_error_messages,
         })
     }
 }
@@ -8308,27 +8320,25 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowCustomErrorMessage {
         "isFieldError",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_process_metadata_values = crate::struct_reader::List::new();
-        let mut slot_error_message = crate::struct_reader::Single::new("errorMessage");
-        let mut slot_field_selection = crate::struct_reader::Single::new("fieldSelection");
-        let mut slot_is_field_error = crate::struct_reader::Single::new("isFieldError");
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_error_message = None;
+        let mut slot_field_selection = None;
+        let mut slot_is_field_error = None;
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("processMetadataValues") => {
-                    slot_process_metadata_values.read(&mut map)?
-                }
-                Key::Declared("errorMessage") => slot_error_message.read(&mut map)?,
-                Key::Declared("fieldSelection") => slot_field_selection.read(&mut map)?,
-                Key::Declared("isFieldError") => slot_is_field_error.read(&mut map)?,
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => read_single(&mut slot_error_message, "errorMessage", &mut map)?,
+                Some(2) => read_single(&mut slot_field_selection, "fieldSelection", &mut map)?,
+                Some(3) => read_single(&mut slot_is_field_error, "isFieldError", &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
         Ok(Self {
-            process_metadata_values: slot_process_metadata_values.finish(),
-            error_message: slot_error_message.or_default(),
-            field_selection: slot_field_selection.or_default(),
-            is_field_error: slot_is_field_error.or_default(),
+            process_metadata_values: slot_process_metadata_values,
+            error_message: slot_error_message.unwrap_or_default(),
+            field_selection: slot_field_selection.unwrap_or_default(),
+            is_field_error: slot_is_field_error.unwrap_or_default(),
         })
     }
 }
@@ -8437,38 +8447,13 @@ impl crate::descriptor::Described for FlowCustomErrorMessage {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &FLOW_CUSTOM_ERROR_MESSAGE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct FlowCustomProperty {
     #[serde(rename = "name", default)]
     pub name: String,
     #[serde(rename = "value", default, skip_serializing_if = "Option::is_none")]
     pub value: Option<FlowElementReferenceOrValue>,
-}
-impl<'de> serde::Deserialize<'de> for FlowCustomProperty {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for FlowCustomProperty {
-    const NAME: &'static str = "FlowCustomProperty";
-    const FIELDS: &'static [&'static str] = &["name", "value"];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_name = crate::struct_reader::Single::new("name");
-        let mut slot_value = crate::struct_reader::Single::new("value");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("name") => slot_name.read(&mut map)?,
-                Key::Declared("value") => slot_value.read(&mut map)?,
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            name: slot_name.or_default(),
-            value: slot_value.or_default(),
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl FlowCustomProperty {
@@ -8588,36 +8573,34 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowDataLookup {
         "sourceType",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_process_metadata_values = crate::struct_reader::List::new();
-        let mut slot_description = crate::struct_reader::Single::new("description");
-        let mut slot_name = crate::struct_reader::Single::new("name");
-        let mut slot_lookup_field = crate::struct_reader::Single::new("lookupField");
-        let mut slot_lookup_reference = crate::struct_reader::Single::new("lookupReference");
-        let mut slot_source_api_name = crate::struct_reader::Single::new("sourceApiName");
-        let mut slot_source_type = crate::struct_reader::Single::new("sourceType");
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_description = None;
+        let mut slot_name = None;
+        let mut slot_lookup_field = None;
+        let mut slot_lookup_reference = None;
+        let mut slot_source_api_name = None;
+        let mut slot_source_type = None;
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("processMetadataValues") => {
-                    slot_process_metadata_values.read(&mut map)?
-                }
-                Key::Declared("description") => slot_description.read(&mut map)?,
-                Key::Declared("name") => slot_name.read(&mut map)?,
-                Key::Declared("lookupField") => slot_lookup_field.read(&mut map)?,
-                Key::Declared("lookupReference") => slot_lookup_reference.read(&mut map)?,
-                Key::Declared("sourceApiName") => slot_source_api_name.read(&mut map)?,
-                Key::Declared("sourceType") => slot_source_type.read(&mut map)?,
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(2) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(3) => read_single(&mut slot_lookup_field, "lookupField", &mut map)?,
+                Some(4) => read_single(&mut slot_lookup_reference, "lookupReference", &mut map)?,
+                Some(5) => read_single(&mut slot_source_api_name, "sourceApiName", &mut map)?,
+                Some(6) => read_single(&mut slot_source_type, "sourceType", &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
         Ok(Self {
-            process_metadata_values: slot_process_metadata_values.finish(),
-            description: slot_description.or_default(),
-            name: slot_name.or_default(),
-            lookup_field: slot_lookup_field.or_default(),
-            lookup_reference: slot_lookup_reference.or_default(),
-            source_api_name: slot_source_api_name.or_default(),
-            source_type: slot_source_type.or_default(),
+            process_metadata_values: slot_process_metadata_values,
+            description: slot_description.unwrap_or_default(),
+            name: slot_name.unwrap_or_default(),
+            lookup_field: slot_lookup_field.unwrap_or_default(),
+            lookup_reference: slot_lookup_reference.unwrap_or_default(),
+            source_api_name: slot_source_api_name.unwrap_or_default(),
+            source_type: slot_source_type.unwrap_or_default(),
         })
     }
 }
@@ -8819,43 +8802,45 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowDataTypeMapping {
         "valueMappingTransformType",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_process_metadata_values = crate::struct_reader::List::new();
-        let mut slot_apex_class = crate::struct_reader::Single::new("apexClass");
-        let mut slot_schema_uri = crate::struct_reader::Single::new("schemaUri");
-        let mut slot_type_name = crate::struct_reader::Single::new("typeName");
-        let mut slot_type_value = crate::struct_reader::Single::new("typeValue");
-        let mut slot_value_mapping_key = crate::struct_reader::Single::new("valueMappingKey");
-        let mut slot_value_mapping_target = crate::struct_reader::Single::new("valueMappingTarget");
-        let mut slot_value_mapping_transform_type =
-            crate::struct_reader::Single::new("valueMappingTransformType");
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_apex_class = None;
+        let mut slot_schema_uri = None;
+        let mut slot_type_name = None;
+        let mut slot_type_value = None;
+        let mut slot_value_mapping_key = None;
+        let mut slot_value_mapping_target = None;
+        let mut slot_value_mapping_transform_type = None;
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("processMetadataValues") => {
-                    slot_process_metadata_values.read(&mut map)?
-                }
-                Key::Declared("apexClass") => slot_apex_class.read(&mut map)?,
-                Key::Declared("schemaUri") => slot_schema_uri.read(&mut map)?,
-                Key::Declared("typeName") => slot_type_name.read(&mut map)?,
-                Key::Declared("typeValue") => slot_type_value.read(&mut map)?,
-                Key::Declared("valueMappingKey") => slot_value_mapping_key.read(&mut map)?,
-                Key::Declared("valueMappingTarget") => slot_value_mapping_target.read(&mut map)?,
-                Key::Declared("valueMappingTransformType") => {
-                    slot_value_mapping_transform_type
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => read_single(&mut slot_apex_class, "apexClass", &mut map)?,
+                Some(2) => read_single(&mut slot_schema_uri, "schemaUri", &mut map)?,
+                Some(3) => read_single(&mut slot_type_name, "typeName", &mut map)?,
+                Some(4) => read_single(&mut slot_type_value, "typeValue", &mut map)?,
+                Some(5) => read_single(&mut slot_value_mapping_key, "valueMappingKey", &mut map)?,
+                Some(6) => read_single(
+                    &mut slot_value_mapping_target,
+                    "valueMappingTarget",
+                    &mut map,
+                )?,
+                Some(7) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_value_mapping_transform_type,
+                    "valueMappingTransformType",
+                    &mut map,
+                )?,
                 _ => ignore(&mut map)?,
             }
         }
         Ok(Self {
-            process_metadata_values: slot_process_metadata_values.finish(),
-            apex_class: slot_apex_class.or_default(),
-            schema_uri: slot_schema_uri.or_default(),
-            type_name: slot_type_name.or_default(),
-            type_value: slot_type_value.or_default(),
-            value_mapping_key: slot_value_mapping_key.or_default(),
-            value_mapping_target: slot_value_mapping_target.or_default(),
-            value_mapping_transform_type: slot_value_mapping_transform_type.or_default(),
+            process_metadata_values: slot_process_metadata_values,
+            apex_class: slot_apex_class.unwrap_or_default(),
+            schema_uri: slot_schema_uri.unwrap_or_default(),
+            type_name: slot_type_name.unwrap_or_default(),
+            type_value: slot_type_value.unwrap_or_default(),
+            value_mapping_key: slot_value_mapping_key.unwrap_or_default(),
+            value_mapping_target: slot_value_mapping_target.unwrap_or_default(),
+            value_mapping_transform_type: slot_value_mapping_transform_type.unwrap_or_default(),
         })
     }
 }
@@ -9096,57 +9081,57 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowDecision {
         "rules",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_process_metadata_values = crate::struct_reader::List::new();
-        let mut slot_description = crate::struct_reader::Single::new("description");
-        let mut slot_name = crate::struct_reader::Single::new("name");
-        let mut slot_element_subtype = crate::struct_reader::Single::new("elementSubtype");
-        let mut slot_group = crate::struct_reader::Single::new("group");
-        let mut slot_label = crate::struct_reader::Single::new("label");
-        let mut slot_location_x = crate::struct_reader::Single::new("locationX");
-        let mut slot_location_y = crate::struct_reader::Single::new("locationY");
-        let mut slot_attributes = crate::struct_reader::List::new();
-        let mut slot_default_connector = crate::struct_reader::Single::new("defaultConnector");
-        let mut slot_default_connector_label =
-            crate::struct_reader::Single::new("defaultConnectorLabel");
-        let mut slot_rules = crate::struct_reader::List::new();
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_description = None;
+        let mut slot_name = None;
+        let mut slot_element_subtype = None;
+        let mut slot_group = None;
+        let mut slot_label = None;
+        let mut slot_location_x = None;
+        let mut slot_location_y = None;
+        let mut slot_attributes = Default::default();
+        let mut slot_default_connector = None;
+        let mut slot_default_connector_label = None;
+        let mut slot_rules = Default::default();
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("processMetadataValues") => {
-                    slot_process_metadata_values.read(&mut map)?
-                }
-                Key::Declared("description") => slot_description.read(&mut map)?,
-                Key::Declared("name") => slot_name.read(&mut map)?,
-                Key::Declared("elementSubtype") => {
-                    slot_element_subtype
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("group") => slot_group.read(&mut map)?,
-                Key::Declared("label") => slot_label.read(&mut map)?,
-                Key::Declared("locationX") => slot_location_x.read(&mut map)?,
-                Key::Declared("locationY") => slot_location_y.read(&mut map)?,
-                Key::Declared("attributes") => slot_attributes.read(&mut map)?,
-                Key::Declared("defaultConnector") => slot_default_connector.read(&mut map)?,
-                Key::Declared("defaultConnectorLabel") => {
-                    slot_default_connector_label.read(&mut map)?
-                }
-                Key::Declared("rules") => slot_rules.read(&mut map)?,
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(2) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(3) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_element_subtype,
+                    "elementSubtype",
+                    &mut map,
+                )?,
+                Some(4) => read_single(&mut slot_group, "group", &mut map)?,
+                Some(5) => read_single(&mut slot_label, "label", &mut map)?,
+                Some(6) => read_single(&mut slot_location_x, "locationX", &mut map)?,
+                Some(7) => read_single(&mut slot_location_y, "locationY", &mut map)?,
+                Some(8) => append(&mut slot_attributes, &mut map)?,
+                Some(9) => read_single(&mut slot_default_connector, "defaultConnector", &mut map)?,
+                Some(10) => read_single(
+                    &mut slot_default_connector_label,
+                    "defaultConnectorLabel",
+                    &mut map,
+                )?,
+                Some(11) => append(&mut slot_rules, &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
         Ok(Self {
-            process_metadata_values: slot_process_metadata_values.finish(),
-            description: slot_description.or_default(),
-            name: slot_name.or_default(),
-            element_subtype: slot_element_subtype.or_default(),
-            group: slot_group.or_default(),
-            label: slot_label.or_default(),
-            location_x: slot_location_x.or_default(),
-            location_y: slot_location_y.or_default(),
-            attributes: slot_attributes.finish(),
-            default_connector: slot_default_connector.or_default(),
-            default_connector_label: slot_default_connector_label.or_default(),
-            rules: slot_rules.finish(),
+            process_metadata_values: slot_process_metadata_values,
+            description: slot_description.unwrap_or_default(),
+            name: slot_name.unwrap_or_default(),
+            element_subtype: slot_element_subtype.unwrap_or_default(),
+            group: slot_group.unwrap_or_default(),
+            label: slot_label.unwrap_or_default(),
+            location_x: slot_location_x.unwrap_or_default(),
+            location_y: slot_location_y.unwrap_or_default(),
+            attributes: slot_attributes,
+            default_connector: slot_default_connector.unwrap_or_default(),
+            default_connector_label: slot_default_connector_label.unwrap_or_default(),
+            rules: slot_rules,
         })
     }
 }
@@ -9398,7 +9383,7 @@ impl crate::descriptor::Described for FlowDecision {
 /// The Metadata API type `FlowDefinition`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-flowdefinition.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct FlowDefinition {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -9406,6 +9391,7 @@ pub struct FlowDefinition {
     #[serde(
         rename = "activeVersionNumber",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub active_version_number: Option<i32>,
@@ -9427,50 +9413,6 @@ pub struct FlowDefinition {
         skip_serializing_if = "Option::is_none"
     )]
     pub master_label: Option<String>,
-}
-impl<'de> serde::Deserialize<'de> for FlowDefinition {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for FlowDefinition {
-    const NAME: &'static str = "FlowDefinition";
-    const FIELDS: &'static [&'static str] = &[
-        "fullName",
-        "activeVersionNumber",
-        "description",
-        "enrichments",
-        "masterLabel",
-    ];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
-        let mut slot_active_version_number =
-            crate::struct_reader::Single::new("activeVersionNumber");
-        let mut slot_description = crate::struct_reader::Single::new("description");
-        let mut slot_enrichments = crate::struct_reader::Single::new("enrichments");
-        let mut slot_master_label = crate::struct_reader::Single::new("masterLabel");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
-                Key::Declared("activeVersionNumber") => {
-                    slot_active_version_number
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("description") => slot_description.read(&mut map)?,
-                Key::Declared("enrichments") => slot_enrichments.read(&mut map)?,
-                Key::Declared("masterLabel") => slot_master_label.read(&mut map)?,
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            full_name: slot_full_name.or_default(),
-            active_version_number: slot_active_version_number.or_default(),
-            description: slot_description.or_default(),
-            enrichments: slot_enrichments.or_default(),
-            master_label: slot_master_label.or_default(),
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl FlowDefinition {
@@ -9675,68 +9617,74 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowDynamicChoiceSet {
         "valueField",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_process_metadata_values = crate::struct_reader::List::new();
-        let mut slot_description = crate::struct_reader::Single::new("description");
-        let mut slot_name = crate::struct_reader::Single::new("name");
-        let mut slot_collection_reference =
-            crate::struct_reader::Single::new("collectionReference");
-        let mut slot_data_type = crate::struct_reader::Single::new("dataType");
-        let mut slot_display_field = crate::struct_reader::Single::new("displayField");
-        let mut slot_filter_logic = crate::struct_reader::Single::new("filterLogic");
-        let mut slot_filters = crate::struct_reader::List::new();
-        let mut slot_limit = crate::struct_reader::Single::new("limit");
-        let mut slot_object = crate::struct_reader::Single::new("object");
-        let mut slot_output_assignments = crate::struct_reader::List::new();
-        let mut slot_picklist_field = crate::struct_reader::Single::new("picklistField");
-        let mut slot_picklist_object = crate::struct_reader::Single::new("picklistObject");
-        let mut slot_sort_field = crate::struct_reader::Single::new("sortField");
-        let mut slot_sort_order = crate::struct_reader::Single::new("sortOrder");
-        let mut slot_value_field = crate::struct_reader::Single::new("valueField");
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, required, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_description = None;
+        let mut slot_name = None;
+        let mut slot_collection_reference = None;
+        let mut slot_data_type = None;
+        let mut slot_display_field = None;
+        let mut slot_filter_logic = None;
+        let mut slot_filters = Default::default();
+        let mut slot_limit = None;
+        let mut slot_object = None;
+        let mut slot_output_assignments = Default::default();
+        let mut slot_picklist_field = None;
+        let mut slot_picklist_object = None;
+        let mut slot_sort_field = None;
+        let mut slot_sort_order = None;
+        let mut slot_value_field = None;
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("processMetadataValues") => {
-                    slot_process_metadata_values.read(&mut map)?
-                }
-                Key::Declared("description") => slot_description.read(&mut map)?,
-                Key::Declared("name") => slot_name.read(&mut map)?,
-                Key::Declared("collectionReference") => slot_collection_reference.read(&mut map)?,
-                Key::Declared("dataType") => slot_data_type.read(&mut map)?,
-                Key::Declared("displayField") => slot_display_field.read(&mut map)?,
-                Key::Declared("filterLogic") => slot_filter_logic.read(&mut map)?,
-                Key::Declared("filters") => slot_filters.read(&mut map)?,
-                Key::Declared("limit") => {
-                    slot_limit.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("object") => slot_object.read(&mut map)?,
-                Key::Declared("outputAssignments") => slot_output_assignments.read(&mut map)?,
-                Key::Declared("picklistField") => slot_picklist_field.read(&mut map)?,
-                Key::Declared("picklistObject") => slot_picklist_object.read(&mut map)?,
-                Key::Declared("sortField") => slot_sort_field.read(&mut map)?,
-                Key::Declared("sortOrder") => {
-                    slot_sort_order.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("valueField") => slot_value_field.read(&mut map)?,
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(2) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(3) => read_single(
+                    &mut slot_collection_reference,
+                    "collectionReference",
+                    &mut map,
+                )?,
+                Some(4) => read_single(&mut slot_data_type, "dataType", &mut map)?,
+                Some(5) => read_single(&mut slot_display_field, "displayField", &mut map)?,
+                Some(6) => read_single(&mut slot_filter_logic, "filterLogic", &mut map)?,
+                Some(7) => append(&mut slot_filters, &mut map)?,
+                Some(8) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_limit,
+                    "limit",
+                    &mut map,
+                )?,
+                Some(9) => read_single(&mut slot_object, "object", &mut map)?,
+                Some(10) => append(&mut slot_output_assignments, &mut map)?,
+                Some(11) => read_single(&mut slot_picklist_field, "picklistField", &mut map)?,
+                Some(12) => read_single(&mut slot_picklist_object, "picklistObject", &mut map)?,
+                Some(13) => read_single(&mut slot_sort_field, "sortField", &mut map)?,
+                Some(14) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_sort_order,
+                    "sortOrder",
+                    &mut map,
+                )?,
+                Some(15) => read_single(&mut slot_value_field, "valueField", &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
+        let slot_data_type = required(slot_data_type, "dataType", &map)?;
         Ok(Self {
-            process_metadata_values: slot_process_metadata_values.finish(),
-            description: slot_description.or_default(),
-            name: slot_name.or_default(),
-            collection_reference: slot_collection_reference.or_default(),
-            data_type: slot_data_type.required(&map)?,
-            display_field: slot_display_field.or_default(),
-            filter_logic: slot_filter_logic.or_default(),
-            filters: slot_filters.finish(),
-            limit: slot_limit.or_default(),
-            object: slot_object.or_default(),
-            output_assignments: slot_output_assignments.finish(),
-            picklist_field: slot_picklist_field.or_default(),
-            picklist_object: slot_picklist_object.or_default(),
-            sort_field: slot_sort_field.or_default(),
-            sort_order: slot_sort_order.or_default(),
-            value_field: slot_value_field.or_default(),
+            process_metadata_values: slot_process_metadata_values,
+            description: slot_description.unwrap_or_default(),
+            name: slot_name.unwrap_or_default(),
+            collection_reference: slot_collection_reference.unwrap_or_default(),
+            data_type: slot_data_type,
+            display_field: slot_display_field.unwrap_or_default(),
+            filter_logic: slot_filter_logic.unwrap_or_default(),
+            filters: slot_filters,
+            limit: slot_limit.unwrap_or_default(),
+            object: slot_object.unwrap_or_default(),
+            output_assignments: slot_output_assignments,
+            picklist_field: slot_picklist_field.unwrap_or_default(),
+            picklist_object: slot_picklist_object.unwrap_or_default(),
+            sort_field: slot_sort_field.unwrap_or_default(),
+            sort_order: slot_sort_order.unwrap_or_default(),
+            value_field: slot_value_field.unwrap_or_default(),
         })
     }
 }
@@ -10087,24 +10035,22 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowElement {
     const NAME: &'static str = "FlowElement";
     const FIELDS: &'static [&'static str] = &["processMetadataValues", "description", "name"];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_process_metadata_values = crate::struct_reader::List::new();
-        let mut slot_description = crate::struct_reader::Single::new("description");
-        let mut slot_name = crate::struct_reader::Single::new("name");
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_description = None;
+        let mut slot_name = None;
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("processMetadataValues") => {
-                    slot_process_metadata_values.read(&mut map)?
-                }
-                Key::Declared("description") => slot_description.read(&mut map)?,
-                Key::Declared("name") => slot_name.read(&mut map)?,
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(2) => read_single(&mut slot_name, "name", &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
         Ok(Self {
-            process_metadata_values: slot_process_metadata_values.finish(),
-            description: slot_description.or_default(),
-            name: slot_name.or_default(),
+            process_metadata_values: slot_process_metadata_values,
+            description: slot_description.unwrap_or_default(),
+            name: slot_name.unwrap_or_default(),
         })
     }
 }
@@ -10338,97 +10284,110 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowElementReferenceOrValue {
         "valueMapName",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_apex_value = crate::struct_reader::Single::new("apexValue");
-        let mut slot_boolean_value = crate::struct_reader::Single::new("booleanValue");
-        let mut slot_collection_elements = crate::struct_reader::List::new();
-        let mut slot_complex_value = crate::struct_reader::Single::new("complexValue");
-        let mut slot_complex_value_type = crate::struct_reader::Single::new("complexValueType");
-        let mut slot_date_time_value = crate::struct_reader::Single::new("dateTimeValue");
-        let mut slot_date_value = crate::struct_reader::Single::new("dateValue");
-        let mut slot_element_reference = crate::struct_reader::Single::new("elementReference");
-        let mut slot_formula_data_type = crate::struct_reader::Single::new("formulaDataType");
-        let mut slot_formula_expression = crate::struct_reader::Single::new("formulaExpression");
-        let mut slot_input_configurator_mode =
-            crate::struct_reader::Single::new("inputConfiguratorMode");
-        let mut slot_is_reverse_value_mapping =
-            crate::struct_reader::Single::new("isReverseValueMapping");
-        let mut slot_number_value = crate::struct_reader::Single::new("numberValue");
-        let mut slot_setup_reference = crate::struct_reader::Single::new("setupReference");
-        let mut slot_setup_reference_type = crate::struct_reader::Single::new("setupReferenceType");
-        let mut slot_sobject_value = crate::struct_reader::Single::new("sobjectValue");
-        let mut slot_string_value = crate::struct_reader::Single::new("stringValue");
-        let mut slot_time_value = crate::struct_reader::Single::new("timeValue");
-        let mut slot_transform = crate::struct_reader::Single::new("transform");
-        let mut slot_transform_value_reference =
-            crate::struct_reader::Single::new("transformValueReference");
-        let mut slot_value_map_name = crate::struct_reader::Single::new("valueMapName");
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        let mut slot_apex_value = None;
+        let mut slot_boolean_value = None;
+        let mut slot_collection_elements = Default::default();
+        let mut slot_complex_value = None;
+        let mut slot_complex_value_type = None;
+        let mut slot_date_time_value = None;
+        let mut slot_date_value = None;
+        let mut slot_element_reference = None;
+        let mut slot_formula_data_type = None;
+        let mut slot_formula_expression = None;
+        let mut slot_input_configurator_mode = None;
+        let mut slot_is_reverse_value_mapping = None;
+        let mut slot_number_value = None;
+        let mut slot_setup_reference = None;
+        let mut slot_setup_reference_type = None;
+        let mut slot_sobject_value = None;
+        let mut slot_string_value = None;
+        let mut slot_time_value = None;
+        let mut slot_transform = None;
+        let mut slot_transform_value_reference = None;
+        let mut slot_value_map_name = None;
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("apexValue") => slot_apex_value.read(&mut map)?,
-                Key::Declared("booleanValue") => {
-                    slot_boolean_value.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
+                Some(0) => read_single(&mut slot_apex_value, "apexValue", &mut map)?,
+                Some(1) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_boolean_value,
+                    "booleanValue",
+                    &mut map,
+                )?,
+                Some(2) => append(&mut slot_collection_elements, &mut map)?,
+                Some(3) => read_single(&mut slot_complex_value, "complexValue", &mut map)?,
+                Some(4) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_complex_value_type,
+                    "complexValueType",
+                    &mut map,
+                )?,
+                Some(5) => read_single(&mut slot_date_time_value, "dateTimeValue", &mut map)?,
+                Some(6) => read_single(&mut slot_date_value, "dateValue", &mut map)?,
+                Some(7) => read_single(&mut slot_element_reference, "elementReference", &mut map)?,
+                Some(8) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_formula_data_type,
+                    "formulaDataType",
+                    &mut map,
+                )?,
+                Some(9) => {
+                    read_single(&mut slot_formula_expression, "formulaExpression", &mut map)?
                 }
-                Key::Declared("collectionElements") => slot_collection_elements.read(&mut map)?,
-                Key::Declared("complexValue") => slot_complex_value.read(&mut map)?,
-                Key::Declared("complexValueType") => {
-                    slot_complex_value_type
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("dateTimeValue") => slot_date_time_value.read(&mut map)?,
-                Key::Declared("dateValue") => slot_date_value.read(&mut map)?,
-                Key::Declared("elementReference") => slot_element_reference.read(&mut map)?,
-                Key::Declared("formulaDataType") => {
-                    slot_formula_data_type
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("formulaExpression") => slot_formula_expression.read(&mut map)?,
-                Key::Declared("inputConfiguratorMode") => {
-                    slot_input_configurator_mode
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("isReverseValueMapping") => {
-                    slot_is_reverse_value_mapping
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("numberValue") => {
-                    slot_number_value.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("setupReference") => slot_setup_reference.read(&mut map)?,
-                Key::Declared("setupReferenceType") => slot_setup_reference_type.read(&mut map)?,
-                Key::Declared("sobjectValue") => slot_sobject_value.read(&mut map)?,
-                Key::Declared("stringValue") => slot_string_value.read(&mut map)?,
-                Key::Declared("timeValue") => slot_time_value.read(&mut map)?,
-                Key::Declared("transform") => slot_transform.read(&mut map)?,
-                Key::Declared("transformValueReference") => {
-                    slot_transform_value_reference.read(&mut map)?
-                }
-                Key::Declared("valueMapName") => slot_value_map_name.read(&mut map)?,
+                Some(10) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_input_configurator_mode,
+                    "inputConfiguratorMode",
+                    &mut map,
+                )?,
+                Some(11) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_reverse_value_mapping,
+                    "isReverseValueMapping",
+                    &mut map,
+                )?,
+                Some(12) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_number_value,
+                    "numberValue",
+                    &mut map,
+                )?,
+                Some(13) => read_single(&mut slot_setup_reference, "setupReference", &mut map)?,
+                Some(14) => read_single(
+                    &mut slot_setup_reference_type,
+                    "setupReferenceType",
+                    &mut map,
+                )?,
+                Some(15) => read_single(&mut slot_sobject_value, "sobjectValue", &mut map)?,
+                Some(16) => read_single(&mut slot_string_value, "stringValue", &mut map)?,
+                Some(17) => read_single(&mut slot_time_value, "timeValue", &mut map)?,
+                Some(18) => read_single(&mut slot_transform, "transform", &mut map)?,
+                Some(19) => read_single(
+                    &mut slot_transform_value_reference,
+                    "transformValueReference",
+                    &mut map,
+                )?,
+                Some(20) => read_single(&mut slot_value_map_name, "valueMapName", &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
         Ok(Self {
-            apex_value: slot_apex_value.or_default(),
-            boolean_value: slot_boolean_value.or_default(),
-            collection_elements: slot_collection_elements.finish(),
-            complex_value: slot_complex_value.or_default(),
-            complex_value_type: slot_complex_value_type.or_default(),
-            date_time_value: slot_date_time_value.or_default(),
-            date_value: slot_date_value.or_default(),
-            element_reference: slot_element_reference.or_default(),
-            formula_data_type: slot_formula_data_type.or_default(),
-            formula_expression: slot_formula_expression.or_default(),
-            input_configurator_mode: slot_input_configurator_mode.or_default(),
-            is_reverse_value_mapping: slot_is_reverse_value_mapping.or_default(),
-            number_value: slot_number_value.or_default(),
-            setup_reference: slot_setup_reference.or_default(),
-            setup_reference_type: slot_setup_reference_type.or_default(),
-            sobject_value: slot_sobject_value.or_default(),
-            string_value: slot_string_value.or_default(),
-            time_value: slot_time_value.or_default(),
-            transform: slot_transform.or_default(),
-            transform_value_reference: slot_transform_value_reference.or_default(),
-            value_map_name: slot_value_map_name.or_default(),
+            apex_value: slot_apex_value.unwrap_or_default(),
+            boolean_value: slot_boolean_value.unwrap_or_default(),
+            collection_elements: slot_collection_elements,
+            complex_value: slot_complex_value.unwrap_or_default(),
+            complex_value_type: slot_complex_value_type.unwrap_or_default(),
+            date_time_value: slot_date_time_value.unwrap_or_default(),
+            date_value: slot_date_value.unwrap_or_default(),
+            element_reference: slot_element_reference.unwrap_or_default(),
+            formula_data_type: slot_formula_data_type.unwrap_or_default(),
+            formula_expression: slot_formula_expression.unwrap_or_default(),
+            input_configurator_mode: slot_input_configurator_mode.unwrap_or_default(),
+            is_reverse_value_mapping: slot_is_reverse_value_mapping.unwrap_or_default(),
+            number_value: slot_number_value.unwrap_or_default(),
+            setup_reference: slot_setup_reference.unwrap_or_default(),
+            setup_reference_type: slot_setup_reference_type.unwrap_or_default(),
+            sobject_value: slot_sobject_value.unwrap_or_default(),
+            string_value: slot_string_value.unwrap_or_default(),
+            time_value: slot_time_value.unwrap_or_default(),
+            transform: slot_transform.unwrap_or_default(),
+            transform_value_reference: slot_transform_value_reference.unwrap_or_default(),
+            value_map_name: slot_value_map_name.unwrap_or_default(),
         })
     }
 }
@@ -11043,42 +11002,41 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowEnd {
         "locationY",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_process_metadata_values = crate::struct_reader::List::new();
-        let mut slot_description = crate::struct_reader::Single::new("description");
-        let mut slot_name = crate::struct_reader::Single::new("name");
-        let mut slot_element_subtype = crate::struct_reader::Single::new("elementSubtype");
-        let mut slot_group = crate::struct_reader::Single::new("group");
-        let mut slot_label = crate::struct_reader::Single::new("label");
-        let mut slot_location_x = crate::struct_reader::Single::new("locationX");
-        let mut slot_location_y = crate::struct_reader::Single::new("locationY");
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_description = None;
+        let mut slot_name = None;
+        let mut slot_element_subtype = None;
+        let mut slot_group = None;
+        let mut slot_label = None;
+        let mut slot_location_x = None;
+        let mut slot_location_y = None;
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("processMetadataValues") => {
-                    slot_process_metadata_values.read(&mut map)?
-                }
-                Key::Declared("description") => slot_description.read(&mut map)?,
-                Key::Declared("name") => slot_name.read(&mut map)?,
-                Key::Declared("elementSubtype") => {
-                    slot_element_subtype
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("group") => slot_group.read(&mut map)?,
-                Key::Declared("label") => slot_label.read(&mut map)?,
-                Key::Declared("locationX") => slot_location_x.read(&mut map)?,
-                Key::Declared("locationY") => slot_location_y.read(&mut map)?,
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(2) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(3) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_element_subtype,
+                    "elementSubtype",
+                    &mut map,
+                )?,
+                Some(4) => read_single(&mut slot_group, "group", &mut map)?,
+                Some(5) => read_single(&mut slot_label, "label", &mut map)?,
+                Some(6) => read_single(&mut slot_location_x, "locationX", &mut map)?,
+                Some(7) => read_single(&mut slot_location_y, "locationY", &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
         Ok(Self {
-            process_metadata_values: slot_process_metadata_values.finish(),
-            description: slot_description.or_default(),
-            name: slot_name.or_default(),
-            element_subtype: slot_element_subtype.or_default(),
-            group: slot_group.or_default(),
-            label: slot_label.or_default(),
-            location_x: slot_location_x.or_default(),
-            location_y: slot_location_y.or_default(),
+            process_metadata_values: slot_process_metadata_values,
+            description: slot_description.unwrap_or_default(),
+            name: slot_name.unwrap_or_default(),
+            element_subtype: slot_element_subtype.unwrap_or_default(),
+            group: slot_group.unwrap_or_default(),
+            label: slot_label.unwrap_or_default(),
+            location_x: slot_location_x.unwrap_or_default(),
+            location_y: slot_location_y.unwrap_or_default(),
         })
     }
 }
@@ -11399,24 +11357,22 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowExitEventInputParameter {
     const NAME: &'static str = "FlowExitEventInputParameter";
     const FIELDS: &'static [&'static str] = &["processMetadataValues", "name", "value"];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_process_metadata_values = crate::struct_reader::List::new();
-        let mut slot_name = crate::struct_reader::Single::new("name");
-        let mut slot_value = crate::struct_reader::Single::new("value");
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_name = None;
+        let mut slot_value = None;
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("processMetadataValues") => {
-                    slot_process_metadata_values.read(&mut map)?
-                }
-                Key::Declared("name") => slot_name.read(&mut map)?,
-                Key::Declared("value") => slot_value.read(&mut map)?,
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(2) => read_single(&mut slot_value, "value", &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
         Ok(Self {
-            process_metadata_values: slot_process_metadata_values.finish(),
-            name: slot_name.or_default(),
-            value: slot_value.or_default(),
+            process_metadata_values: slot_process_metadata_values,
+            name: slot_name.unwrap_or_default(),
+            value: slot_value.unwrap_or_default(),
         })
     }
 }
@@ -11522,24 +11478,24 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowExitEventOutputParameter {
     const NAME: &'static str = "FlowExitEventOutputParameter";
     const FIELDS: &'static [&'static str] = &["processMetadataValues", "assignToReference", "name"];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_process_metadata_values = crate::struct_reader::List::new();
-        let mut slot_assign_to_reference = crate::struct_reader::Single::new("assignToReference");
-        let mut slot_name = crate::struct_reader::Single::new("name");
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_assign_to_reference = None;
+        let mut slot_name = None;
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("processMetadataValues") => {
-                    slot_process_metadata_values.read(&mut map)?
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => {
+                    read_single(&mut slot_assign_to_reference, "assignToReference", &mut map)?
                 }
-                Key::Declared("assignToReference") => slot_assign_to_reference.read(&mut map)?,
-                Key::Declared("name") => slot_name.read(&mut map)?,
+                Some(2) => read_single(&mut slot_name, "name", &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
         Ok(Self {
-            process_metadata_values: slot_process_metadata_values.finish(),
-            assign_to_reference: slot_assign_to_reference.or_default(),
-            name: slot_name.or_default(),
+            process_metadata_values: slot_process_metadata_values,
+            assign_to_reference: slot_assign_to_reference.unwrap_or_default(),
+            name: slot_name.unwrap_or_default(),
         })
     }
 }
@@ -11693,55 +11649,54 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowExitRule {
         "ruleOrder",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_process_metadata_values = crate::struct_reader::List::new();
-        let mut slot_description = crate::struct_reader::Single::new("description");
-        let mut slot_name = crate::struct_reader::Single::new("name");
-        let mut slot_automation_event_name =
-            crate::struct_reader::Single::new("automationEventName");
-        let mut slot_automation_event_type =
-            crate::struct_reader::Single::new("automationEventType");
-        let mut slot_conditions = crate::struct_reader::List::new();
-        let mut slot_input_parameters = crate::struct_reader::List::new();
-        let mut slot_label = crate::struct_reader::Single::new("label");
-        let mut slot_logical_operator = crate::struct_reader::Single::new("logicalOperator");
-        let mut slot_output_parameters = crate::struct_reader::List::new();
-        let mut slot_rule_order = crate::struct_reader::Single::new("ruleOrder");
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_description = None;
+        let mut slot_name = None;
+        let mut slot_automation_event_name = None;
+        let mut slot_automation_event_type = None;
+        let mut slot_conditions = Default::default();
+        let mut slot_input_parameters = Default::default();
+        let mut slot_label = None;
+        let mut slot_logical_operator = None;
+        let mut slot_output_parameters = Default::default();
+        let mut slot_rule_order = None;
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("processMetadataValues") => {
-                    slot_process_metadata_values.read(&mut map)?
-                }
-                Key::Declared("description") => slot_description.read(&mut map)?,
-                Key::Declared("name") => slot_name.read(&mut map)?,
-                Key::Declared("automationEventName") => {
-                    slot_automation_event_name.read(&mut map)?
-                }
-                Key::Declared("automationEventType") => {
-                    slot_automation_event_type
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("conditions") => slot_conditions.read(&mut map)?,
-                Key::Declared("inputParameters") => slot_input_parameters.read(&mut map)?,
-                Key::Declared("label") => slot_label.read(&mut map)?,
-                Key::Declared("logicalOperator") => slot_logical_operator.read(&mut map)?,
-                Key::Declared("outputParameters") => slot_output_parameters.read(&mut map)?,
-                Key::Declared("ruleOrder") => slot_rule_order.read(&mut map)?,
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(2) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(3) => read_single(
+                    &mut slot_automation_event_name,
+                    "automationEventName",
+                    &mut map,
+                )?,
+                Some(4) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_automation_event_type,
+                    "automationEventType",
+                    &mut map,
+                )?,
+                Some(5) => append(&mut slot_conditions, &mut map)?,
+                Some(6) => append(&mut slot_input_parameters, &mut map)?,
+                Some(7) => read_single(&mut slot_label, "label", &mut map)?,
+                Some(8) => read_single(&mut slot_logical_operator, "logicalOperator", &mut map)?,
+                Some(9) => append(&mut slot_output_parameters, &mut map)?,
+                Some(10) => read_single(&mut slot_rule_order, "ruleOrder", &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
         Ok(Self {
-            process_metadata_values: slot_process_metadata_values.finish(),
-            description: slot_description.or_default(),
-            name: slot_name.or_default(),
-            automation_event_name: slot_automation_event_name.or_default(),
-            automation_event_type: slot_automation_event_type.or_default(),
-            conditions: slot_conditions.finish(),
-            input_parameters: slot_input_parameters.finish(),
-            label: slot_label.or_default(),
-            logical_operator: slot_logical_operator.or_default(),
-            output_parameters: slot_output_parameters.finish(),
-            rule_order: slot_rule_order.or_default(),
+            process_metadata_values: slot_process_metadata_values,
+            description: slot_description.unwrap_or_default(),
+            name: slot_name.unwrap_or_default(),
+            automation_event_name: slot_automation_event_name.unwrap_or_default(),
+            automation_event_type: slot_automation_event_type.unwrap_or_default(),
+            conditions: slot_conditions,
+            input_parameters: slot_input_parameters,
+            label: slot_label.unwrap_or_default(),
+            logical_operator: slot_logical_operator.unwrap_or_default(),
+            output_parameters: slot_output_parameters,
+            rule_order: slot_rule_order.unwrap_or_default(),
         })
     }
 }
@@ -11997,21 +11952,19 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowExpEngmtSignal {
     const NAME: &'static str = "FlowExpEngmtSignal";
     const FIELDS: &'static [&'static str] = &["processMetadataValues", "engagementSignal"];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_process_metadata_values = crate::struct_reader::List::new();
-        let mut slot_engagement_signal = crate::struct_reader::Single::new("engagementSignal");
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_engagement_signal = None;
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("processMetadataValues") => {
-                    slot_process_metadata_values.read(&mut map)?
-                }
-                Key::Declared("engagementSignal") => slot_engagement_signal.read(&mut map)?,
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => read_single(&mut slot_engagement_signal, "engagementSignal", &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
         Ok(Self {
-            process_metadata_values: slot_process_metadata_values.finish(),
-            engagement_signal: slot_engagement_signal.or_default(),
+            process_metadata_values: slot_process_metadata_values,
+            engagement_signal: slot_engagement_signal.unwrap_or_default(),
         })
     }
 }
@@ -12177,82 +12130,88 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowExperiment {
         "type",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_process_metadata_values = crate::struct_reader::List::new();
-        let mut slot_description = crate::struct_reader::Single::new("description");
-        let mut slot_name = crate::struct_reader::Single::new("name");
-        let mut slot_element_subtype = crate::struct_reader::Single::new("elementSubtype");
-        let mut slot_group = crate::struct_reader::Single::new("group");
-        let mut slot_label = crate::struct_reader::Single::new("label");
-        let mut slot_location_x = crate::struct_reader::Single::new("locationX");
-        let mut slot_location_y = crate::struct_reader::Single::new("locationY");
-        let mut slot_duration = crate::struct_reader::Single::new("duration");
-        let mut slot_duration_unit = crate::struct_reader::Single::new("durationUnit");
-        let mut slot_engagement_signals = crate::struct_reader::List::new();
-        let mut slot_fallback_mode = crate::struct_reader::Single::new("fallbackMode");
-        let mut slot_paths = crate::struct_reader::List::new();
-        let mut slot_personalization_end_date =
-            crate::struct_reader::Single::new("personalizationEndDate");
-        let mut slot_primary_metric = crate::struct_reader::Single::new("primaryMetric");
-        let mut slot_test_group_percentage =
-            crate::struct_reader::Single::new("testGroupPercentage");
-        let mut slot_type = crate::struct_reader::Single::new("type");
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_description = None;
+        let mut slot_name = None;
+        let mut slot_element_subtype = None;
+        let mut slot_group = None;
+        let mut slot_label = None;
+        let mut slot_location_x = None;
+        let mut slot_location_y = None;
+        let mut slot_duration = None;
+        let mut slot_duration_unit = None;
+        let mut slot_engagement_signals = Default::default();
+        let mut slot_fallback_mode = None;
+        let mut slot_paths = Default::default();
+        let mut slot_personalization_end_date = None;
+        let mut slot_primary_metric = None;
+        let mut slot_test_group_percentage = None;
+        let mut slot_type = None;
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("processMetadataValues") => {
-                    slot_process_metadata_values.read(&mut map)?
-                }
-                Key::Declared("description") => slot_description.read(&mut map)?,
-                Key::Declared("name") => slot_name.read(&mut map)?,
-                Key::Declared("elementSubtype") => {
-                    slot_element_subtype
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("group") => slot_group.read(&mut map)?,
-                Key::Declared("label") => slot_label.read(&mut map)?,
-                Key::Declared("locationX") => slot_location_x.read(&mut map)?,
-                Key::Declared("locationY") => slot_location_y.read(&mut map)?,
-                Key::Declared("duration") => {
-                    slot_duration.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("durationUnit") => {
-                    slot_duration_unit.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("engagementSignals") => slot_engagement_signals.read(&mut map)?,
-                Key::Declared("fallbackMode") => {
-                    slot_fallback_mode.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("paths") => slot_paths.read(&mut map)?,
-                Key::Declared("personalizationEndDate") => {
-                    slot_personalization_end_date.read(&mut map)?
-                }
-                Key::Declared("primaryMetric") => slot_primary_metric.read(&mut map)?,
-                Key::Declared("testGroupPercentage") => {
-                    slot_test_group_percentage
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("type") => slot_type.read(&mut map)?,
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(2) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(3) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_element_subtype,
+                    "elementSubtype",
+                    &mut map,
+                )?,
+                Some(4) => read_single(&mut slot_group, "group", &mut map)?,
+                Some(5) => read_single(&mut slot_label, "label", &mut map)?,
+                Some(6) => read_single(&mut slot_location_x, "locationX", &mut map)?,
+                Some(7) => read_single(&mut slot_location_y, "locationY", &mut map)?,
+                Some(8) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_duration,
+                    "duration",
+                    &mut map,
+                )?,
+                Some(9) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_duration_unit,
+                    "durationUnit",
+                    &mut map,
+                )?,
+                Some(10) => append(&mut slot_engagement_signals, &mut map)?,
+                Some(11) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_fallback_mode,
+                    "fallbackMode",
+                    &mut map,
+                )?,
+                Some(12) => append(&mut slot_paths, &mut map)?,
+                Some(13) => read_single(
+                    &mut slot_personalization_end_date,
+                    "personalizationEndDate",
+                    &mut map,
+                )?,
+                Some(14) => read_single(&mut slot_primary_metric, "primaryMetric", &mut map)?,
+                Some(15) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_test_group_percentage,
+                    "testGroupPercentage",
+                    &mut map,
+                )?,
+                Some(16) => read_single(&mut slot_type, "type", &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
         Ok(Self {
-            process_metadata_values: slot_process_metadata_values.finish(),
-            description: slot_description.or_default(),
-            name: slot_name.or_default(),
-            element_subtype: slot_element_subtype.or_default(),
-            group: slot_group.or_default(),
-            label: slot_label.or_default(),
-            location_x: slot_location_x.or_default(),
-            location_y: slot_location_y.or_default(),
-            duration: slot_duration.or_default(),
-            duration_unit: slot_duration_unit.or_default(),
-            engagement_signals: slot_engagement_signals.finish(),
-            fallback_mode: slot_fallback_mode.or_default(),
-            paths: slot_paths.finish(),
-            personalization_end_date: slot_personalization_end_date.or_default(),
-            primary_metric: slot_primary_metric.or_default(),
-            test_group_percentage: slot_test_group_percentage.or_default(),
-            r#type: slot_type.or_default(),
+            process_metadata_values: slot_process_metadata_values,
+            description: slot_description.unwrap_or_default(),
+            name: slot_name.unwrap_or_default(),
+            element_subtype: slot_element_subtype.unwrap_or_default(),
+            group: slot_group.unwrap_or_default(),
+            label: slot_label.unwrap_or_default(),
+            location_x: slot_location_x.unwrap_or_default(),
+            location_y: slot_location_y.unwrap_or_default(),
+            duration: slot_duration.unwrap_or_default(),
+            duration_unit: slot_duration_unit.unwrap_or_default(),
+            engagement_signals: slot_engagement_signals,
+            fallback_mode: slot_fallback_mode.unwrap_or_default(),
+            paths: slot_paths,
+            personalization_end_date: slot_personalization_end_date.unwrap_or_default(),
+            primary_metric: slot_primary_metric.unwrap_or_default(),
+            test_group_percentage: slot_test_group_percentage.unwrap_or_default(),
+            r#type: slot_type.unwrap_or_default(),
         })
     }
 }
@@ -12689,33 +12648,31 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowExperimentPath {
         "percentage",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_process_metadata_values = crate::struct_reader::List::new();
-        let mut slot_description = crate::struct_reader::Single::new("description");
-        let mut slot_name = crate::struct_reader::Single::new("name");
-        let mut slot_connector = crate::struct_reader::Single::new("connector");
-        let mut slot_label = crate::struct_reader::Single::new("label");
-        let mut slot_percentage = crate::struct_reader::Single::new("percentage");
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_description = None;
+        let mut slot_name = None;
+        let mut slot_connector = None;
+        let mut slot_label = None;
+        let mut slot_percentage = None;
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("processMetadataValues") => {
-                    slot_process_metadata_values.read(&mut map)?
-                }
-                Key::Declared("description") => slot_description.read(&mut map)?,
-                Key::Declared("name") => slot_name.read(&mut map)?,
-                Key::Declared("connector") => slot_connector.read(&mut map)?,
-                Key::Declared("label") => slot_label.read(&mut map)?,
-                Key::Declared("percentage") => slot_percentage.read(&mut map)?,
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(2) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(3) => read_single(&mut slot_connector, "connector", &mut map)?,
+                Some(4) => read_single(&mut slot_label, "label", &mut map)?,
+                Some(5) => read_single(&mut slot_percentage, "percentage", &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
         Ok(Self {
-            process_metadata_values: slot_process_metadata_values.finish(),
-            description: slot_description.or_default(),
-            name: slot_name.or_default(),
-            connector: slot_connector.or_default(),
-            label: slot_label.or_default(),
-            percentage: slot_percentage.or_default(),
+            process_metadata_values: slot_process_metadata_values,
+            description: slot_description.unwrap_or_default(),
+            name: slot_name.unwrap_or_default(),
+            connector: slot_connector.unwrap_or_default(),
+            label: slot_label.unwrap_or_default(),
+            percentage: slot_percentage.unwrap_or_default(),
         })
     }
 }
@@ -12891,37 +12848,39 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowFormula {
         "scale",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_process_metadata_values = crate::struct_reader::List::new();
-        let mut slot_description = crate::struct_reader::Single::new("description");
-        let mut slot_name = crate::struct_reader::Single::new("name");
-        let mut slot_data_type = crate::struct_reader::Single::new("dataType");
-        let mut slot_expression = crate::struct_reader::Single::new("expression");
-        let mut slot_scale = crate::struct_reader::Single::new("scale");
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_description = None;
+        let mut slot_name = None;
+        let mut slot_data_type = None;
+        let mut slot_expression = None;
+        let mut slot_scale = None;
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("processMetadataValues") => {
-                    slot_process_metadata_values.read(&mut map)?
-                }
-                Key::Declared("description") => slot_description.read(&mut map)?,
-                Key::Declared("name") => slot_name.read(&mut map)?,
-                Key::Declared("dataType") => {
-                    slot_data_type.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("expression") => slot_expression.read(&mut map)?,
-                Key::Declared("scale") => {
-                    slot_scale.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(2) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(3) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_data_type,
+                    "dataType",
+                    &mut map,
+                )?,
+                Some(4) => read_single(&mut slot_expression, "expression", &mut map)?,
+                Some(5) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_scale,
+                    "scale",
+                    &mut map,
+                )?,
                 _ => ignore(&mut map)?,
             }
         }
         Ok(Self {
-            process_metadata_values: slot_process_metadata_values.finish(),
-            description: slot_description.or_default(),
-            name: slot_name.or_default(),
-            data_type: slot_data_type.or_default(),
-            expression: slot_expression.or_default(),
-            scale: slot_scale.or_default(),
+            process_metadata_values: slot_process_metadata_values,
+            description: slot_description.unwrap_or_default(),
+            name: slot_name.unwrap_or_default(),
+            data_type: slot_data_type.unwrap_or_default(),
+            expression: slot_expression.unwrap_or_default(),
+            scale: slot_scale.unwrap_or_default(),
         })
     }
 }
@@ -13061,33 +13020,11 @@ pub(crate) static FLOW_FORMULA_DESCRIPTOR: crate::descriptor::TypeDescriptor =
 impl crate::descriptor::Described for FlowFormula {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_FORMULA_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct FlowIcon {
     #[serde(rename = "iconName", default, skip_serializing_if = "Option::is_none")]
     pub icon_name: Option<String>,
-}
-impl<'de> serde::Deserialize<'de> for FlowIcon {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for FlowIcon {
-    const NAME: &'static str = "FlowIcon";
-    const FIELDS: &'static [&'static str] = &["iconName"];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_icon_name = crate::struct_reader::Single::new("iconName");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("iconName") => slot_icon_name.read(&mut map)?,
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            icon_name: slot_icon_name.or_default(),
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl FlowIcon {
@@ -13171,40 +13108,42 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowInlineTransform {
         "transformValues",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_process_metadata_values = crate::struct_reader::List::new();
-        let mut slot_apex_class = crate::struct_reader::Single::new("apexClass");
-        let mut slot_data_type = crate::struct_reader::Single::new("dataType");
-        let mut slot_is_collection = crate::struct_reader::Single::new("isCollection");
-        let mut slot_object_type = crate::struct_reader::Single::new("objectType");
-        let mut slot_schema_uri = crate::struct_reader::Single::new("schemaUri");
-        let mut slot_transform_values = crate::struct_reader::List::new();
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_apex_class = None;
+        let mut slot_data_type = None;
+        let mut slot_is_collection = None;
+        let mut slot_object_type = None;
+        let mut slot_schema_uri = None;
+        let mut slot_transform_values = Default::default();
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("processMetadataValues") => {
-                    slot_process_metadata_values.read(&mut map)?
-                }
-                Key::Declared("apexClass") => slot_apex_class.read(&mut map)?,
-                Key::Declared("dataType") => {
-                    slot_data_type.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("isCollection") => {
-                    slot_is_collection.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("objectType") => slot_object_type.read(&mut map)?,
-                Key::Declared("schemaUri") => slot_schema_uri.read(&mut map)?,
-                Key::Declared("transformValues") => slot_transform_values.read(&mut map)?,
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => read_single(&mut slot_apex_class, "apexClass", &mut map)?,
+                Some(2) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_data_type,
+                    "dataType",
+                    &mut map,
+                )?,
+                Some(3) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_collection,
+                    "isCollection",
+                    &mut map,
+                )?,
+                Some(4) => read_single(&mut slot_object_type, "objectType", &mut map)?,
+                Some(5) => read_single(&mut slot_schema_uri, "schemaUri", &mut map)?,
+                Some(6) => append(&mut slot_transform_values, &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
         Ok(Self {
-            process_metadata_values: slot_process_metadata_values.finish(),
-            apex_class: slot_apex_class.or_default(),
-            data_type: slot_data_type.or_default(),
-            is_collection: slot_is_collection.or_default(),
-            object_type: slot_object_type.or_default(),
-            schema_uri: slot_schema_uri.or_default(),
-            transform_values: slot_transform_values.finish(),
+            process_metadata_values: slot_process_metadata_values,
+            apex_class: slot_apex_class.unwrap_or_default(),
+            data_type: slot_data_type.unwrap_or_default(),
+            is_collection: slot_is_collection.unwrap_or_default(),
+            object_type: slot_object_type.unwrap_or_default(),
+            schema_uri: slot_schema_uri.unwrap_or_default(),
+            transform_values: slot_transform_values,
         })
     }
 }
@@ -13454,24 +13393,22 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowInputFieldAssignment {
     const NAME: &'static str = "FlowInputFieldAssignment";
     const FIELDS: &'static [&'static str] = &["processMetadataValues", "field", "value"];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_process_metadata_values = crate::struct_reader::List::new();
-        let mut slot_field = crate::struct_reader::Single::new("field");
-        let mut slot_value = crate::struct_reader::Single::new("value");
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_field = None;
+        let mut slot_value = None;
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("processMetadataValues") => {
-                    slot_process_metadata_values.read(&mut map)?
-                }
-                Key::Declared("field") => slot_field.read(&mut map)?,
-                Key::Declared("value") => slot_value.read(&mut map)?,
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => read_single(&mut slot_field, "field", &mut map)?,
+                Some(2) => read_single(&mut slot_value, "value", &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
         Ok(Self {
-            process_metadata_values: slot_process_metadata_values.finish(),
-            field: slot_field.or_default(),
-            value: slot_value.or_default(),
+            process_metadata_values: slot_process_metadata_values,
+            field: slot_field.unwrap_or_default(),
+            value: slot_value.unwrap_or_default(),
         })
     }
 }
@@ -13558,38 +13495,13 @@ impl crate::descriptor::Described for FlowInputFieldAssignment {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &FLOW_INPUT_FIELD_ASSIGNMENT_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct FlowInputValidationRule {
     #[serde(rename = "errorMessage", default)]
     pub error_message: String,
     #[serde(rename = "formulaExpression", default)]
     pub formula_expression: String,
-}
-impl<'de> serde::Deserialize<'de> for FlowInputValidationRule {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for FlowInputValidationRule {
-    const NAME: &'static str = "FlowInputValidationRule";
-    const FIELDS: &'static [&'static str] = &["errorMessage", "formulaExpression"];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_error_message = crate::struct_reader::Single::new("errorMessage");
-        let mut slot_formula_expression = crate::struct_reader::Single::new("formulaExpression");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("errorMessage") => slot_error_message.read(&mut map)?,
-                Key::Declared("formulaExpression") => slot_formula_expression.read(&mut map)?,
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            error_message: slot_error_message.or_default(),
-            formula_expression: slot_formula_expression.or_default(),
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl FlowInputValidationRule {
@@ -13736,67 +13648,76 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowLoop {
         "noMoreValuesConnector",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_process_metadata_values = crate::struct_reader::List::new();
-        let mut slot_description = crate::struct_reader::Single::new("description");
-        let mut slot_name = crate::struct_reader::Single::new("name");
-        let mut slot_element_subtype = crate::struct_reader::Single::new("elementSubtype");
-        let mut slot_group = crate::struct_reader::Single::new("group");
-        let mut slot_label = crate::struct_reader::Single::new("label");
-        let mut slot_location_x = crate::struct_reader::Single::new("locationX");
-        let mut slot_location_y = crate::struct_reader::Single::new("locationY");
-        let mut slot_assign_next_value_to_reference =
-            crate::struct_reader::Single::new("assignNextValueToReference");
-        let mut slot_collection_reference =
-            crate::struct_reader::Single::new("collectionReference");
-        let mut slot_iteration_order = crate::struct_reader::Single::new("iterationOrder");
-        let mut slot_next_value_connector = crate::struct_reader::Single::new("nextValueConnector");
-        let mut slot_no_more_values_connector =
-            crate::struct_reader::Single::new("noMoreValuesConnector");
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_description = None;
+        let mut slot_name = None;
+        let mut slot_element_subtype = None;
+        let mut slot_group = None;
+        let mut slot_label = None;
+        let mut slot_location_x = None;
+        let mut slot_location_y = None;
+        let mut slot_assign_next_value_to_reference = None;
+        let mut slot_collection_reference = None;
+        let mut slot_iteration_order = None;
+        let mut slot_next_value_connector = None;
+        let mut slot_no_more_values_connector = None;
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("processMetadataValues") => {
-                    slot_process_metadata_values.read(&mut map)?
-                }
-                Key::Declared("description") => slot_description.read(&mut map)?,
-                Key::Declared("name") => slot_name.read(&mut map)?,
-                Key::Declared("elementSubtype") => {
-                    slot_element_subtype
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("group") => slot_group.read(&mut map)?,
-                Key::Declared("label") => slot_label.read(&mut map)?,
-                Key::Declared("locationX") => slot_location_x.read(&mut map)?,
-                Key::Declared("locationY") => slot_location_y.read(&mut map)?,
-                Key::Declared("assignNextValueToReference") => {
-                    slot_assign_next_value_to_reference.read(&mut map)?
-                }
-                Key::Declared("collectionReference") => slot_collection_reference.read(&mut map)?,
-                Key::Declared("iterationOrder") => {
-                    slot_iteration_order
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("nextValueConnector") => slot_next_value_connector.read(&mut map)?,
-                Key::Declared("noMoreValuesConnector") => {
-                    slot_no_more_values_connector.read(&mut map)?
-                }
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(2) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(3) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_element_subtype,
+                    "elementSubtype",
+                    &mut map,
+                )?,
+                Some(4) => read_single(&mut slot_group, "group", &mut map)?,
+                Some(5) => read_single(&mut slot_label, "label", &mut map)?,
+                Some(6) => read_single(&mut slot_location_x, "locationX", &mut map)?,
+                Some(7) => read_single(&mut slot_location_y, "locationY", &mut map)?,
+                Some(8) => read_single(
+                    &mut slot_assign_next_value_to_reference,
+                    "assignNextValueToReference",
+                    &mut map,
+                )?,
+                Some(9) => read_single(
+                    &mut slot_collection_reference,
+                    "collectionReference",
+                    &mut map,
+                )?,
+                Some(10) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_iteration_order,
+                    "iterationOrder",
+                    &mut map,
+                )?,
+                Some(11) => read_single(
+                    &mut slot_next_value_connector,
+                    "nextValueConnector",
+                    &mut map,
+                )?,
+                Some(12) => read_single(
+                    &mut slot_no_more_values_connector,
+                    "noMoreValuesConnector",
+                    &mut map,
+                )?,
                 _ => ignore(&mut map)?,
             }
         }
         Ok(Self {
-            process_metadata_values: slot_process_metadata_values.finish(),
-            description: slot_description.or_default(),
-            name: slot_name.or_default(),
-            element_subtype: slot_element_subtype.or_default(),
-            group: slot_group.or_default(),
-            label: slot_label.or_default(),
-            location_x: slot_location_x.or_default(),
-            location_y: slot_location_y.or_default(),
-            assign_next_value_to_reference: slot_assign_next_value_to_reference.or_default(),
-            collection_reference: slot_collection_reference.or_default(),
-            iteration_order: slot_iteration_order.or_default(),
-            next_value_connector: slot_next_value_connector.or_default(),
-            no_more_values_connector: slot_no_more_values_connector.or_default(),
+            process_metadata_values: slot_process_metadata_values,
+            description: slot_description.unwrap_or_default(),
+            name: slot_name.unwrap_or_default(),
+            element_subtype: slot_element_subtype.unwrap_or_default(),
+            group: slot_group.unwrap_or_default(),
+            label: slot_label.unwrap_or_default(),
+            location_x: slot_location_x.unwrap_or_default(),
+            location_y: slot_location_y.unwrap_or_default(),
+            assign_next_value_to_reference: slot_assign_next_value_to_reference.unwrap_or_default(),
+            collection_reference: slot_collection_reference.unwrap_or_default(),
+            iteration_order: slot_iteration_order.unwrap_or_default(),
+            next_value_connector: slot_next_value_connector.unwrap_or_default(),
+            no_more_values_connector: slot_no_more_values_connector.unwrap_or_default(),
         })
     }
 }
@@ -14066,38 +13987,13 @@ pub(crate) static FLOW_LOOP_DESCRIPTOR: crate::descriptor::TypeDescriptor =
 impl crate::descriptor::Described for FlowLoop {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_LOOP_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct FlowMetadataValue {
     #[serde(rename = "name", default)]
     pub name: String,
     #[serde(rename = "value", default, skip_serializing_if = "Option::is_none")]
     pub value: Option<FlowElementReferenceOrValue>,
-}
-impl<'de> serde::Deserialize<'de> for FlowMetadataValue {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for FlowMetadataValue {
-    const NAME: &'static str = "FlowMetadataValue";
-    const FIELDS: &'static [&'static str] = &["name", "value"];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_name = crate::struct_reader::Single::new("name");
-        let mut slot_value = crate::struct_reader::Single::new("value");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("name") => slot_name.read(&mut map)?,
-                Key::Declared("value") => slot_value.read(&mut map)?,
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            name: slot_name.or_default(),
-            value: slot_value.or_default(),
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl FlowMetadataValue {
@@ -14208,42 +14104,41 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowNode {
         "locationY",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_process_metadata_values = crate::struct_reader::List::new();
-        let mut slot_description = crate::struct_reader::Single::new("description");
-        let mut slot_name = crate::struct_reader::Single::new("name");
-        let mut slot_element_subtype = crate::struct_reader::Single::new("elementSubtype");
-        let mut slot_group = crate::struct_reader::Single::new("group");
-        let mut slot_label = crate::struct_reader::Single::new("label");
-        let mut slot_location_x = crate::struct_reader::Single::new("locationX");
-        let mut slot_location_y = crate::struct_reader::Single::new("locationY");
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_description = None;
+        let mut slot_name = None;
+        let mut slot_element_subtype = None;
+        let mut slot_group = None;
+        let mut slot_label = None;
+        let mut slot_location_x = None;
+        let mut slot_location_y = None;
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("processMetadataValues") => {
-                    slot_process_metadata_values.read(&mut map)?
-                }
-                Key::Declared("description") => slot_description.read(&mut map)?,
-                Key::Declared("name") => slot_name.read(&mut map)?,
-                Key::Declared("elementSubtype") => {
-                    slot_element_subtype
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("group") => slot_group.read(&mut map)?,
-                Key::Declared("label") => slot_label.read(&mut map)?,
-                Key::Declared("locationX") => slot_location_x.read(&mut map)?,
-                Key::Declared("locationY") => slot_location_y.read(&mut map)?,
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(2) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(3) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_element_subtype,
+                    "elementSubtype",
+                    &mut map,
+                )?,
+                Some(4) => read_single(&mut slot_group, "group", &mut map)?,
+                Some(5) => read_single(&mut slot_label, "label", &mut map)?,
+                Some(6) => read_single(&mut slot_location_x, "locationX", &mut map)?,
+                Some(7) => read_single(&mut slot_location_y, "locationY", &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
         Ok(Self {
-            process_metadata_values: slot_process_metadata_values.finish(),
-            description: slot_description.or_default(),
-            name: slot_name.or_default(),
-            element_subtype: slot_element_subtype.or_default(),
-            group: slot_group.or_default(),
-            label: slot_label.or_default(),
-            location_x: slot_location_x.or_default(),
-            location_y: slot_location_y.or_default(),
+            process_metadata_values: slot_process_metadata_values,
+            description: slot_description.unwrap_or_default(),
+            name: slot_name.unwrap_or_default(),
+            element_subtype: slot_element_subtype.unwrap_or_default(),
+            group: slot_group.unwrap_or_default(),
+            label: slot_label.unwrap_or_default(),
+            location_x: slot_location_x.unwrap_or_default(),
+            location_y: slot_location_y.unwrap_or_default(),
         })
     }
 }
@@ -14487,57 +14382,58 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowNodeGroup {
         "sourceReference",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_process_metadata_values = crate::struct_reader::List::new();
-        let mut slot_description = crate::struct_reader::Single::new("description");
-        let mut slot_name = crate::struct_reader::Single::new("name");
-        let mut slot_element_subtype = crate::struct_reader::Single::new("elementSubtype");
-        let mut slot_group = crate::struct_reader::Single::new("group");
-        let mut slot_label = crate::struct_reader::Single::new("label");
-        let mut slot_location_x = crate::struct_reader::Single::new("locationX");
-        let mut slot_location_y = crate::struct_reader::Single::new("locationY");
-        let mut slot_fault_connector = crate::struct_reader::Single::new("faultConnector");
-        let mut slot_group_type = crate::struct_reader::Single::new("groupType");
-        let mut slot_source_branch_api_name =
-            crate::struct_reader::Single::new("sourceBranchApiName");
-        let mut slot_source_reference = crate::struct_reader::Single::new("sourceReference");
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, required, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_description = None;
+        let mut slot_name = None;
+        let mut slot_element_subtype = None;
+        let mut slot_group = None;
+        let mut slot_label = None;
+        let mut slot_location_x = None;
+        let mut slot_location_y = None;
+        let mut slot_fault_connector = None;
+        let mut slot_group_type = None;
+        let mut slot_source_branch_api_name = None;
+        let mut slot_source_reference = None;
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("processMetadataValues") => {
-                    slot_process_metadata_values.read(&mut map)?
-                }
-                Key::Declared("description") => slot_description.read(&mut map)?,
-                Key::Declared("name") => slot_name.read(&mut map)?,
-                Key::Declared("elementSubtype") => {
-                    slot_element_subtype
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("group") => slot_group.read(&mut map)?,
-                Key::Declared("label") => slot_label.read(&mut map)?,
-                Key::Declared("locationX") => slot_location_x.read(&mut map)?,
-                Key::Declared("locationY") => slot_location_y.read(&mut map)?,
-                Key::Declared("faultConnector") => slot_fault_connector.read(&mut map)?,
-                Key::Declared("groupType") => slot_group_type.read(&mut map)?,
-                Key::Declared("sourceBranchApiName") => {
-                    slot_source_branch_api_name.read(&mut map)?
-                }
-                Key::Declared("sourceReference") => slot_source_reference.read(&mut map)?,
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(2) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(3) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_element_subtype,
+                    "elementSubtype",
+                    &mut map,
+                )?,
+                Some(4) => read_single(&mut slot_group, "group", &mut map)?,
+                Some(5) => read_single(&mut slot_label, "label", &mut map)?,
+                Some(6) => read_single(&mut slot_location_x, "locationX", &mut map)?,
+                Some(7) => read_single(&mut slot_location_y, "locationY", &mut map)?,
+                Some(8) => read_single(&mut slot_fault_connector, "faultConnector", &mut map)?,
+                Some(9) => read_single(&mut slot_group_type, "groupType", &mut map)?,
+                Some(10) => read_single(
+                    &mut slot_source_branch_api_name,
+                    "sourceBranchApiName",
+                    &mut map,
+                )?,
+                Some(11) => read_single(&mut slot_source_reference, "sourceReference", &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
+        let slot_group_type = required(slot_group_type, "groupType", &map)?;
         Ok(Self {
-            process_metadata_values: slot_process_metadata_values.finish(),
-            description: slot_description.or_default(),
-            name: slot_name.or_default(),
-            element_subtype: slot_element_subtype.or_default(),
-            group: slot_group.or_default(),
-            label: slot_label.or_default(),
-            location_x: slot_location_x.or_default(),
-            location_y: slot_location_y.or_default(),
-            fault_connector: slot_fault_connector.or_default(),
-            group_type: slot_group_type.required(&map)?,
-            source_branch_api_name: slot_source_branch_api_name.or_default(),
-            source_reference: slot_source_reference.or_default(),
+            process_metadata_values: slot_process_metadata_values,
+            description: slot_description.unwrap_or_default(),
+            name: slot_name.unwrap_or_default(),
+            element_subtype: slot_element_subtype.unwrap_or_default(),
+            group: slot_group.unwrap_or_default(),
+            label: slot_label.unwrap_or_default(),
+            location_x: slot_location_x.unwrap_or_default(),
+            location_y: slot_location_y.unwrap_or_default(),
+            fault_connector: slot_fault_connector.unwrap_or_default(),
+            group_type: slot_group_type,
+            source_branch_api_name: slot_source_branch_api_name.unwrap_or_default(),
+            source_reference: slot_source_reference.unwrap_or_default(),
         })
     }
 }
@@ -14877,30 +14773,28 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowObjectTrigger {
         "object",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_process_metadata_values = crate::struct_reader::List::new();
-        let mut slot_conditions = crate::struct_reader::List::new();
-        let mut slot_filter_logic = crate::struct_reader::Single::new("filterLogic");
-        let mut slot_label = crate::struct_reader::Single::new("label");
-        let mut slot_object = crate::struct_reader::Single::new("object");
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_conditions = Default::default();
+        let mut slot_filter_logic = None;
+        let mut slot_label = None;
+        let mut slot_object = None;
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("processMetadataValues") => {
-                    slot_process_metadata_values.read(&mut map)?
-                }
-                Key::Declared("conditions") => slot_conditions.read(&mut map)?,
-                Key::Declared("filterLogic") => slot_filter_logic.read(&mut map)?,
-                Key::Declared("label") => slot_label.read(&mut map)?,
-                Key::Declared("object") => slot_object.read(&mut map)?,
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => append(&mut slot_conditions, &mut map)?,
+                Some(2) => read_single(&mut slot_filter_logic, "filterLogic", &mut map)?,
+                Some(3) => read_single(&mut slot_label, "label", &mut map)?,
+                Some(4) => read_single(&mut slot_object, "object", &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
         Ok(Self {
-            process_metadata_values: slot_process_metadata_values.finish(),
-            conditions: slot_conditions.finish(),
-            filter_logic: slot_filter_logic.or_default(),
-            label: slot_label.or_default(),
-            object: slot_object.or_default(),
+            process_metadata_values: slot_process_metadata_values,
+            conditions: slot_conditions,
+            filter_logic: slot_filter_logic.unwrap_or_default(),
+            label: slot_label.unwrap_or_default(),
+            object: slot_object.unwrap_or_default(),
         })
     }
 }
@@ -15109,76 +15003,76 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowOrchestratedStage {
         "stageSteps",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_process_metadata_values = crate::struct_reader::List::new();
-        let mut slot_description = crate::struct_reader::Single::new("description");
-        let mut slot_name = crate::struct_reader::Single::new("name");
-        let mut slot_element_subtype = crate::struct_reader::Single::new("elementSubtype");
-        let mut slot_group = crate::struct_reader::Single::new("group");
-        let mut slot_label = crate::struct_reader::Single::new("label");
-        let mut slot_location_x = crate::struct_reader::Single::new("locationX");
-        let mut slot_location_y = crate::struct_reader::Single::new("locationY");
-        let mut slot_connector = crate::struct_reader::Single::new("connector");
-        let mut slot_exit_action_input_parameters = crate::struct_reader::List::new();
-        let mut slot_exit_action_name = crate::struct_reader::Single::new("exitActionName");
-        let mut slot_exit_action_output_parameters = crate::struct_reader::List::new();
-        let mut slot_exit_action_type = crate::struct_reader::Single::new("exitActionType");
-        let mut slot_exit_condition_logic = crate::struct_reader::Single::new("exitConditionLogic");
-        let mut slot_exit_conditions = crate::struct_reader::List::new();
-        let mut slot_fault_connector = crate::struct_reader::Single::new("faultConnector");
-        let mut slot_stage_steps = crate::struct_reader::List::new();
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_description = None;
+        let mut slot_name = None;
+        let mut slot_element_subtype = None;
+        let mut slot_group = None;
+        let mut slot_label = None;
+        let mut slot_location_x = None;
+        let mut slot_location_y = None;
+        let mut slot_connector = None;
+        let mut slot_exit_action_input_parameters = Default::default();
+        let mut slot_exit_action_name = None;
+        let mut slot_exit_action_output_parameters = Default::default();
+        let mut slot_exit_action_type = None;
+        let mut slot_exit_condition_logic = None;
+        let mut slot_exit_conditions = Default::default();
+        let mut slot_fault_connector = None;
+        let mut slot_stage_steps = Default::default();
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("processMetadataValues") => {
-                    slot_process_metadata_values.read(&mut map)?
-                }
-                Key::Declared("description") => slot_description.read(&mut map)?,
-                Key::Declared("name") => slot_name.read(&mut map)?,
-                Key::Declared("elementSubtype") => {
-                    slot_element_subtype
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("group") => slot_group.read(&mut map)?,
-                Key::Declared("label") => slot_label.read(&mut map)?,
-                Key::Declared("locationX") => slot_location_x.read(&mut map)?,
-                Key::Declared("locationY") => slot_location_y.read(&mut map)?,
-                Key::Declared("connector") => slot_connector.read(&mut map)?,
-                Key::Declared("exitActionInputParameters") => {
-                    slot_exit_action_input_parameters.read(&mut map)?
-                }
-                Key::Declared("exitActionName") => slot_exit_action_name.read(&mut map)?,
-                Key::Declared("exitActionOutputParameters") => {
-                    slot_exit_action_output_parameters.read(&mut map)?
-                }
-                Key::Declared("exitActionType") => {
-                    slot_exit_action_type
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("exitConditionLogic") => slot_exit_condition_logic.read(&mut map)?,
-                Key::Declared("exitConditions") => slot_exit_conditions.read(&mut map)?,
-                Key::Declared("faultConnector") => slot_fault_connector.read(&mut map)?,
-                Key::Declared("stageSteps") => slot_stage_steps.read(&mut map)?,
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(2) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(3) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_element_subtype,
+                    "elementSubtype",
+                    &mut map,
+                )?,
+                Some(4) => read_single(&mut slot_group, "group", &mut map)?,
+                Some(5) => read_single(&mut slot_label, "label", &mut map)?,
+                Some(6) => read_single(&mut slot_location_x, "locationX", &mut map)?,
+                Some(7) => read_single(&mut slot_location_y, "locationY", &mut map)?,
+                Some(8) => read_single(&mut slot_connector, "connector", &mut map)?,
+                Some(9) => append(&mut slot_exit_action_input_parameters, &mut map)?,
+                Some(10) => read_single(&mut slot_exit_action_name, "exitActionName", &mut map)?,
+                Some(11) => append(&mut slot_exit_action_output_parameters, &mut map)?,
+                Some(12) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_exit_action_type,
+                    "exitActionType",
+                    &mut map,
+                )?,
+                Some(13) => read_single(
+                    &mut slot_exit_condition_logic,
+                    "exitConditionLogic",
+                    &mut map,
+                )?,
+                Some(14) => append(&mut slot_exit_conditions, &mut map)?,
+                Some(15) => read_single(&mut slot_fault_connector, "faultConnector", &mut map)?,
+                Some(16) => append(&mut slot_stage_steps, &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
         Ok(Self {
-            process_metadata_values: slot_process_metadata_values.finish(),
-            description: slot_description.or_default(),
-            name: slot_name.or_default(),
-            element_subtype: slot_element_subtype.or_default(),
-            group: slot_group.or_default(),
-            label: slot_label.or_default(),
-            location_x: slot_location_x.or_default(),
-            location_y: slot_location_y.or_default(),
-            connector: slot_connector.or_default(),
-            exit_action_input_parameters: slot_exit_action_input_parameters.finish(),
-            exit_action_name: slot_exit_action_name.or_default(),
-            exit_action_output_parameters: slot_exit_action_output_parameters.finish(),
-            exit_action_type: slot_exit_action_type.or_default(),
-            exit_condition_logic: slot_exit_condition_logic.or_default(),
-            exit_conditions: slot_exit_conditions.finish(),
-            fault_connector: slot_fault_connector.or_default(),
-            stage_steps: slot_stage_steps.finish(),
+            process_metadata_values: slot_process_metadata_values,
+            description: slot_description.unwrap_or_default(),
+            name: slot_name.unwrap_or_default(),
+            element_subtype: slot_element_subtype.unwrap_or_default(),
+            group: slot_group.unwrap_or_default(),
+            label: slot_label.unwrap_or_default(),
+            location_x: slot_location_x.unwrap_or_default(),
+            location_y: slot_location_y.unwrap_or_default(),
+            connector: slot_connector.unwrap_or_default(),
+            exit_action_input_parameters: slot_exit_action_input_parameters,
+            exit_action_name: slot_exit_action_name.unwrap_or_default(),
+            exit_action_output_parameters: slot_exit_action_output_parameters,
+            exit_action_type: slot_exit_action_type.unwrap_or_default(),
+            exit_condition_logic: slot_exit_condition_logic.unwrap_or_default(),
+            exit_conditions: slot_exit_conditions,
+            fault_connector: slot_fault_connector.unwrap_or_default(),
+            stage_steps: slot_stage_steps,
         })
     }
 }
@@ -15552,24 +15446,24 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowOutputFieldAssignment {
     const FIELDS: &'static [&'static str] =
         &["processMetadataValues", "assignToReference", "field"];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_process_metadata_values = crate::struct_reader::List::new();
-        let mut slot_assign_to_reference = crate::struct_reader::Single::new("assignToReference");
-        let mut slot_field = crate::struct_reader::Single::new("field");
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_assign_to_reference = None;
+        let mut slot_field = None;
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("processMetadataValues") => {
-                    slot_process_metadata_values.read(&mut map)?
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => {
+                    read_single(&mut slot_assign_to_reference, "assignToReference", &mut map)?
                 }
-                Key::Declared("assignToReference") => slot_assign_to_reference.read(&mut map)?,
-                Key::Declared("field") => slot_field.read(&mut map)?,
+                Some(2) => read_single(&mut slot_field, "field", &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
         Ok(Self {
-            process_metadata_values: slot_process_metadata_values.finish(),
-            assign_to_reference: slot_assign_to_reference.or_default(),
-            field: slot_field.or_default(),
+            process_metadata_values: slot_process_metadata_values,
+            assign_to_reference: slot_assign_to_reference.unwrap_or_default(),
+            field: slot_field.unwrap_or_default(),
         })
     }
 }
@@ -15802,120 +15696,131 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowRecordCreate {
         "upsertStandardIdField",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_process_metadata_values = crate::struct_reader::List::new();
-        let mut slot_description = crate::struct_reader::Single::new("description");
-        let mut slot_name = crate::struct_reader::Single::new("name");
-        let mut slot_element_subtype = crate::struct_reader::Single::new("elementSubtype");
-        let mut slot_group = crate::struct_reader::Single::new("group");
-        let mut slot_label = crate::struct_reader::Single::new("label");
-        let mut slot_location_x = crate::struct_reader::Single::new("locationX");
-        let mut slot_location_y = crate::struct_reader::Single::new("locationY");
-        let mut slot_assign_record_id_to_reference =
-            crate::struct_reader::Single::new("assignRecordIdToReference");
-        let mut slot_connector = crate::struct_reader::Single::new("connector");
-        let mut slot_does_upsert = crate::struct_reader::Single::new("doesUpsert");
-        let mut slot_does_upsert_all_or_none =
-            crate::struct_reader::Single::new("doesUpsertAllOrNone");
-        let mut slot_fault_connector = crate::struct_reader::Single::new("faultConnector");
-        let mut slot_filter_logic = crate::struct_reader::Single::new("filterLogic");
-        let mut slot_filters = crate::struct_reader::List::new();
-        let mut slot_input_assignments = crate::struct_reader::List::new();
-        let mut slot_input_reference = crate::struct_reader::Single::new("inputReference");
-        let mut slot_object = crate::struct_reader::Single::new("object");
-        let mut slot_operation_mult_matching_records =
-            crate::struct_reader::Single::new("operationMultMatchingRecords");
-        let mut slot_operation_one_matching_record =
-            crate::struct_reader::Single::new("operationOneMatchingRecord");
-        let mut slot_operation_zero_matching_records =
-            crate::struct_reader::Single::new("operationZeroMatchingRecords");
-        let mut slot_store_output_automatically =
-            crate::struct_reader::Single::new("storeOutputAutomatically");
-        let mut slot_upsert_external_id_field =
-            crate::struct_reader::Single::new("upsertExternalIdField");
-        let mut slot_upsert_standard_id_field =
-            crate::struct_reader::Single::new("upsertStandardIdField");
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_description = None;
+        let mut slot_name = None;
+        let mut slot_element_subtype = None;
+        let mut slot_group = None;
+        let mut slot_label = None;
+        let mut slot_location_x = None;
+        let mut slot_location_y = None;
+        let mut slot_assign_record_id_to_reference = None;
+        let mut slot_connector = None;
+        let mut slot_does_upsert = None;
+        let mut slot_does_upsert_all_or_none = None;
+        let mut slot_fault_connector = None;
+        let mut slot_filter_logic = None;
+        let mut slot_filters = Default::default();
+        let mut slot_input_assignments = Default::default();
+        let mut slot_input_reference = None;
+        let mut slot_object = None;
+        let mut slot_operation_mult_matching_records = None;
+        let mut slot_operation_one_matching_record = None;
+        let mut slot_operation_zero_matching_records = None;
+        let mut slot_store_output_automatically = None;
+        let mut slot_upsert_external_id_field = None;
+        let mut slot_upsert_standard_id_field = None;
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("processMetadataValues") => {
-                    slot_process_metadata_values.read(&mut map)?
-                }
-                Key::Declared("description") => slot_description.read(&mut map)?,
-                Key::Declared("name") => slot_name.read(&mut map)?,
-                Key::Declared("elementSubtype") => {
-                    slot_element_subtype
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("group") => slot_group.read(&mut map)?,
-                Key::Declared("label") => slot_label.read(&mut map)?,
-                Key::Declared("locationX") => slot_location_x.read(&mut map)?,
-                Key::Declared("locationY") => slot_location_y.read(&mut map)?,
-                Key::Declared("assignRecordIdToReference") => {
-                    slot_assign_record_id_to_reference.read(&mut map)?
-                }
-                Key::Declared("connector") => slot_connector.read(&mut map)?,
-                Key::Declared("doesUpsert") => {
-                    slot_does_upsert.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("doesUpsertAllOrNone") => {
-                    slot_does_upsert_all_or_none
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("faultConnector") => slot_fault_connector.read(&mut map)?,
-                Key::Declared("filterLogic") => slot_filter_logic.read(&mut map)?,
-                Key::Declared("filters") => slot_filters.read(&mut map)?,
-                Key::Declared("inputAssignments") => slot_input_assignments.read(&mut map)?,
-                Key::Declared("inputReference") => slot_input_reference.read(&mut map)?,
-                Key::Declared("object") => {
-                    slot_object.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("operationMultMatchingRecords") => {
-                    slot_operation_mult_matching_records.read(&mut map)?
-                }
-                Key::Declared("operationOneMatchingRecord") => {
-                    slot_operation_one_matching_record.read(&mut map)?
-                }
-                Key::Declared("operationZeroMatchingRecords") => {
-                    slot_operation_zero_matching_records.read(&mut map)?
-                }
-                Key::Declared("storeOutputAutomatically") => {
-                    slot_store_output_automatically
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("upsertExternalIdField") => {
-                    slot_upsert_external_id_field.read(&mut map)?
-                }
-                Key::Declared("upsertStandardIdField") => {
-                    slot_upsert_standard_id_field.read(&mut map)?
-                }
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(2) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(3) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_element_subtype,
+                    "elementSubtype",
+                    &mut map,
+                )?,
+                Some(4) => read_single(&mut slot_group, "group", &mut map)?,
+                Some(5) => read_single(&mut slot_label, "label", &mut map)?,
+                Some(6) => read_single(&mut slot_location_x, "locationX", &mut map)?,
+                Some(7) => read_single(&mut slot_location_y, "locationY", &mut map)?,
+                Some(8) => read_single(
+                    &mut slot_assign_record_id_to_reference,
+                    "assignRecordIdToReference",
+                    &mut map,
+                )?,
+                Some(9) => read_single(&mut slot_connector, "connector", &mut map)?,
+                Some(10) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_does_upsert,
+                    "doesUpsert",
+                    &mut map,
+                )?,
+                Some(11) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_does_upsert_all_or_none,
+                    "doesUpsertAllOrNone",
+                    &mut map,
+                )?,
+                Some(12) => read_single(&mut slot_fault_connector, "faultConnector", &mut map)?,
+                Some(13) => read_single(&mut slot_filter_logic, "filterLogic", &mut map)?,
+                Some(14) => append(&mut slot_filters, &mut map)?,
+                Some(15) => append(&mut slot_input_assignments, &mut map)?,
+                Some(16) => read_single(&mut slot_input_reference, "inputReference", &mut map)?,
+                Some(17) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_object,
+                    "object",
+                    &mut map,
+                )?,
+                Some(18) => read_single(
+                    &mut slot_operation_mult_matching_records,
+                    "operationMultMatchingRecords",
+                    &mut map,
+                )?,
+                Some(19) => read_single(
+                    &mut slot_operation_one_matching_record,
+                    "operationOneMatchingRecord",
+                    &mut map,
+                )?,
+                Some(20) => read_single(
+                    &mut slot_operation_zero_matching_records,
+                    "operationZeroMatchingRecords",
+                    &mut map,
+                )?,
+                Some(21) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_store_output_automatically,
+                    "storeOutputAutomatically",
+                    &mut map,
+                )?,
+                Some(22) => read_single(
+                    &mut slot_upsert_external_id_field,
+                    "upsertExternalIdField",
+                    &mut map,
+                )?,
+                Some(23) => read_single(
+                    &mut slot_upsert_standard_id_field,
+                    "upsertStandardIdField",
+                    &mut map,
+                )?,
                 _ => ignore(&mut map)?,
             }
         }
         Ok(Self {
-            process_metadata_values: slot_process_metadata_values.finish(),
-            description: slot_description.or_default(),
-            name: slot_name.or_default(),
-            element_subtype: slot_element_subtype.or_default(),
-            group: slot_group.or_default(),
-            label: slot_label.or_default(),
-            location_x: slot_location_x.or_default(),
-            location_y: slot_location_y.or_default(),
-            assign_record_id_to_reference: slot_assign_record_id_to_reference.or_default(),
-            connector: slot_connector.or_default(),
-            does_upsert: slot_does_upsert.or_default(),
-            does_upsert_all_or_none: slot_does_upsert_all_or_none.or_default(),
-            fault_connector: slot_fault_connector.or_default(),
-            filter_logic: slot_filter_logic.or_default(),
-            filters: slot_filters.finish(),
-            input_assignments: slot_input_assignments.finish(),
-            input_reference: slot_input_reference.or_default(),
-            object: slot_object.or_default(),
-            operation_mult_matching_records: slot_operation_mult_matching_records.or_default(),
-            operation_one_matching_record: slot_operation_one_matching_record.or_default(),
-            operation_zero_matching_records: slot_operation_zero_matching_records.or_default(),
-            store_output_automatically: slot_store_output_automatically.or_default(),
-            upsert_external_id_field: slot_upsert_external_id_field.or_default(),
-            upsert_standard_id_field: slot_upsert_standard_id_field.or_default(),
+            process_metadata_values: slot_process_metadata_values,
+            description: slot_description.unwrap_or_default(),
+            name: slot_name.unwrap_or_default(),
+            element_subtype: slot_element_subtype.unwrap_or_default(),
+            group: slot_group.unwrap_or_default(),
+            label: slot_label.unwrap_or_default(),
+            location_x: slot_location_x.unwrap_or_default(),
+            location_y: slot_location_y.unwrap_or_default(),
+            assign_record_id_to_reference: slot_assign_record_id_to_reference.unwrap_or_default(),
+            connector: slot_connector.unwrap_or_default(),
+            does_upsert: slot_does_upsert.unwrap_or_default(),
+            does_upsert_all_or_none: slot_does_upsert_all_or_none.unwrap_or_default(),
+            fault_connector: slot_fault_connector.unwrap_or_default(),
+            filter_logic: slot_filter_logic.unwrap_or_default(),
+            filters: slot_filters,
+            input_assignments: slot_input_assignments,
+            input_reference: slot_input_reference.unwrap_or_default(),
+            object: slot_object.unwrap_or_default(),
+            operation_mult_matching_records: slot_operation_mult_matching_records
+                .unwrap_or_default(),
+            operation_one_matching_record: slot_operation_one_matching_record.unwrap_or_default(),
+            operation_zero_matching_records: slot_operation_zero_matching_records
+                .unwrap_or_default(),
+            store_output_automatically: slot_store_output_automatically.unwrap_or_default(),
+            upsert_external_id_field: slot_upsert_external_id_field.unwrap_or_default(),
+            upsert_standard_id_field: slot_upsert_standard_id_field.unwrap_or_default(),
         })
     }
 }
@@ -16474,62 +16379,63 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowRecordDelete {
         "object",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_process_metadata_values = crate::struct_reader::List::new();
-        let mut slot_description = crate::struct_reader::Single::new("description");
-        let mut slot_name = crate::struct_reader::Single::new("name");
-        let mut slot_element_subtype = crate::struct_reader::Single::new("elementSubtype");
-        let mut slot_group = crate::struct_reader::Single::new("group");
-        let mut slot_label = crate::struct_reader::Single::new("label");
-        let mut slot_location_x = crate::struct_reader::Single::new("locationX");
-        let mut slot_location_y = crate::struct_reader::Single::new("locationY");
-        let mut slot_connector = crate::struct_reader::Single::new("connector");
-        let mut slot_fault_connector = crate::struct_reader::Single::new("faultConnector");
-        let mut slot_filter_logic = crate::struct_reader::Single::new("filterLogic");
-        let mut slot_filters = crate::struct_reader::List::new();
-        let mut slot_input_reference = crate::struct_reader::Single::new("inputReference");
-        let mut slot_object = crate::struct_reader::Single::new("object");
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_description = None;
+        let mut slot_name = None;
+        let mut slot_element_subtype = None;
+        let mut slot_group = None;
+        let mut slot_label = None;
+        let mut slot_location_x = None;
+        let mut slot_location_y = None;
+        let mut slot_connector = None;
+        let mut slot_fault_connector = None;
+        let mut slot_filter_logic = None;
+        let mut slot_filters = Default::default();
+        let mut slot_input_reference = None;
+        let mut slot_object = None;
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("processMetadataValues") => {
-                    slot_process_metadata_values.read(&mut map)?
-                }
-                Key::Declared("description") => slot_description.read(&mut map)?,
-                Key::Declared("name") => slot_name.read(&mut map)?,
-                Key::Declared("elementSubtype") => {
-                    slot_element_subtype
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("group") => slot_group.read(&mut map)?,
-                Key::Declared("label") => slot_label.read(&mut map)?,
-                Key::Declared("locationX") => slot_location_x.read(&mut map)?,
-                Key::Declared("locationY") => slot_location_y.read(&mut map)?,
-                Key::Declared("connector") => slot_connector.read(&mut map)?,
-                Key::Declared("faultConnector") => slot_fault_connector.read(&mut map)?,
-                Key::Declared("filterLogic") => slot_filter_logic.read(&mut map)?,
-                Key::Declared("filters") => slot_filters.read(&mut map)?,
-                Key::Declared("inputReference") => slot_input_reference.read(&mut map)?,
-                Key::Declared("object") => {
-                    slot_object.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(2) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(3) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_element_subtype,
+                    "elementSubtype",
+                    &mut map,
+                )?,
+                Some(4) => read_single(&mut slot_group, "group", &mut map)?,
+                Some(5) => read_single(&mut slot_label, "label", &mut map)?,
+                Some(6) => read_single(&mut slot_location_x, "locationX", &mut map)?,
+                Some(7) => read_single(&mut slot_location_y, "locationY", &mut map)?,
+                Some(8) => read_single(&mut slot_connector, "connector", &mut map)?,
+                Some(9) => read_single(&mut slot_fault_connector, "faultConnector", &mut map)?,
+                Some(10) => read_single(&mut slot_filter_logic, "filterLogic", &mut map)?,
+                Some(11) => append(&mut slot_filters, &mut map)?,
+                Some(12) => read_single(&mut slot_input_reference, "inputReference", &mut map)?,
+                Some(13) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_object,
+                    "object",
+                    &mut map,
+                )?,
                 _ => ignore(&mut map)?,
             }
         }
         Ok(Self {
-            process_metadata_values: slot_process_metadata_values.finish(),
-            description: slot_description.or_default(),
-            name: slot_name.or_default(),
-            element_subtype: slot_element_subtype.or_default(),
-            group: slot_group.or_default(),
-            label: slot_label.or_default(),
-            location_x: slot_location_x.or_default(),
-            location_y: slot_location_y.or_default(),
-            connector: slot_connector.or_default(),
-            fault_connector: slot_fault_connector.or_default(),
-            filter_logic: slot_filter_logic.or_default(),
-            filters: slot_filters.finish(),
-            input_reference: slot_input_reference.or_default(),
-            object: slot_object.or_default(),
+            process_metadata_values: slot_process_metadata_values,
+            description: slot_description.unwrap_or_default(),
+            name: slot_name.unwrap_or_default(),
+            element_subtype: slot_element_subtype.unwrap_or_default(),
+            group: slot_group.unwrap_or_default(),
+            label: slot_label.unwrap_or_default(),
+            location_x: slot_location_x.unwrap_or_default(),
+            location_y: slot_location_y.unwrap_or_default(),
+            connector: slot_connector.unwrap_or_default(),
+            fault_connector: slot_fault_connector.unwrap_or_default(),
+            filter_logic: slot_filter_logic.unwrap_or_default(),
+            filters: slot_filters,
+            input_reference: slot_input_reference.unwrap_or_default(),
+            object: slot_object.unwrap_or_default(),
         })
     }
 }
@@ -16833,29 +16739,29 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowRecordFilter {
     const FIELDS: &'static [&'static str] =
         &["processMetadataValues", "field", "operator", "value"];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_process_metadata_values = crate::struct_reader::List::new();
-        let mut slot_field = crate::struct_reader::Single::new("field");
-        let mut slot_operator = crate::struct_reader::Single::new("operator");
-        let mut slot_value = crate::struct_reader::Single::new("value");
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_field = None;
+        let mut slot_operator = None;
+        let mut slot_value = None;
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("processMetadataValues") => {
-                    slot_process_metadata_values.read(&mut map)?
-                }
-                Key::Declared("field") => slot_field.read(&mut map)?,
-                Key::Declared("operator") => {
-                    slot_operator.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("value") => slot_value.read(&mut map)?,
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => read_single(&mut slot_field, "field", &mut map)?,
+                Some(2) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_operator,
+                    "operator",
+                    &mut map,
+                )?,
+                Some(3) => read_single(&mut slot_value, "value", &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
         Ok(Self {
-            process_metadata_values: slot_process_metadata_values.finish(),
-            field: slot_field.or_default(),
-            operator: slot_operator.or_default(),
-            value: slot_value.or_default(),
+            process_metadata_values: slot_process_metadata_values,
+            field: slot_field.unwrap_or_default(),
+            operator: slot_operator.unwrap_or_default(),
+            value: slot_value.unwrap_or_default(),
         })
     }
 }
@@ -17186,104 +17092,107 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowRecordLookup {
         "storeOutputAutomatically",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_process_metadata_values = crate::struct_reader::List::new();
-        let mut slot_description = crate::struct_reader::Single::new("description");
-        let mut slot_name = crate::struct_reader::Single::new("name");
-        let mut slot_element_subtype = crate::struct_reader::Single::new("elementSubtype");
-        let mut slot_group = crate::struct_reader::Single::new("group");
-        let mut slot_label = crate::struct_reader::Single::new("label");
-        let mut slot_location_x = crate::struct_reader::Single::new("locationX");
-        let mut slot_location_y = crate::struct_reader::Single::new("locationY");
-        let mut slot_assign_null_values_if_no_records_found =
-            crate::struct_reader::Single::new("assignNullValuesIfNoRecordsFound");
-        let mut slot_connector = crate::struct_reader::Single::new("connector");
-        let mut slot_fault_connector = crate::struct_reader::Single::new("faultConnector");
-        let mut slot_filter_logic = crate::struct_reader::Single::new("filterLogic");
-        let mut slot_filters = crate::struct_reader::List::new();
-        let mut slot_get_first_record_only =
-            crate::struct_reader::Single::new("getFirstRecordOnly");
-        let mut slot_limit = crate::struct_reader::Single::new("limit");
-        let mut slot_object = crate::struct_reader::Single::new("object");
-        let mut slot_output_assignments = crate::struct_reader::List::new();
-        let mut slot_output_reference = crate::struct_reader::Single::new("outputReference");
-        let mut slot_queried_fields = crate::struct_reader::List::new();
-        let mut slot_related_records = crate::struct_reader::List::new();
-        let mut slot_sort_field = crate::struct_reader::Single::new("sortField");
-        let mut slot_sort_order = crate::struct_reader::Single::new("sortOrder");
-        let mut slot_store_output_automatically =
-            crate::struct_reader::Single::new("storeOutputAutomatically");
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_description = None;
+        let mut slot_name = None;
+        let mut slot_element_subtype = None;
+        let mut slot_group = None;
+        let mut slot_label = None;
+        let mut slot_location_x = None;
+        let mut slot_location_y = None;
+        let mut slot_assign_null_values_if_no_records_found = None;
+        let mut slot_connector = None;
+        let mut slot_fault_connector = None;
+        let mut slot_filter_logic = None;
+        let mut slot_filters = Default::default();
+        let mut slot_get_first_record_only = None;
+        let mut slot_limit = None;
+        let mut slot_object = None;
+        let mut slot_output_assignments = Default::default();
+        let mut slot_output_reference = None;
+        let mut slot_queried_fields = Default::default();
+        let mut slot_related_records = Default::default();
+        let mut slot_sort_field = None;
+        let mut slot_sort_order = None;
+        let mut slot_store_output_automatically = None;
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("processMetadataValues") => {
-                    slot_process_metadata_values.read(&mut map)?
-                }
-                Key::Declared("description") => slot_description.read(&mut map)?,
-                Key::Declared("name") => slot_name.read(&mut map)?,
-                Key::Declared("elementSubtype") => {
-                    slot_element_subtype
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("group") => slot_group.read(&mut map)?,
-                Key::Declared("label") => slot_label.read(&mut map)?,
-                Key::Declared("locationX") => slot_location_x.read(&mut map)?,
-                Key::Declared("locationY") => slot_location_y.read(&mut map)?,
-                Key::Declared("assignNullValuesIfNoRecordsFound") => {
-                    slot_assign_null_values_if_no_records_found
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("connector") => slot_connector.read(&mut map)?,
-                Key::Declared("faultConnector") => slot_fault_connector.read(&mut map)?,
-                Key::Declared("filterLogic") => slot_filter_logic.read(&mut map)?,
-                Key::Declared("filters") => slot_filters.read(&mut map)?,
-                Key::Declared("getFirstRecordOnly") => {
-                    slot_get_first_record_only
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("limit") => slot_limit.read(&mut map)?,
-                Key::Declared("object") => {
-                    slot_object.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("outputAssignments") => slot_output_assignments.read(&mut map)?,
-                Key::Declared("outputReference") => slot_output_reference.read(&mut map)?,
-                Key::Declared("queriedFields") => slot_queried_fields.read(&mut map)?,
-                Key::Declared("relatedRecords") => slot_related_records.read(&mut map)?,
-                Key::Declared("sortField") => slot_sort_field.read(&mut map)?,
-                Key::Declared("sortOrder") => {
-                    slot_sort_order.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("storeOutputAutomatically") => {
-                    slot_store_output_automatically
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(2) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(3) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_element_subtype,
+                    "elementSubtype",
+                    &mut map,
+                )?,
+                Some(4) => read_single(&mut slot_group, "group", &mut map)?,
+                Some(5) => read_single(&mut slot_label, "label", &mut map)?,
+                Some(6) => read_single(&mut slot_location_x, "locationX", &mut map)?,
+                Some(7) => read_single(&mut slot_location_y, "locationY", &mut map)?,
+                Some(8) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_assign_null_values_if_no_records_found,
+                    "assignNullValuesIfNoRecordsFound",
+                    &mut map,
+                )?,
+                Some(9) => read_single(&mut slot_connector, "connector", &mut map)?,
+                Some(10) => read_single(&mut slot_fault_connector, "faultConnector", &mut map)?,
+                Some(11) => read_single(&mut slot_filter_logic, "filterLogic", &mut map)?,
+                Some(12) => append(&mut slot_filters, &mut map)?,
+                Some(13) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_get_first_record_only,
+                    "getFirstRecordOnly",
+                    &mut map,
+                )?,
+                Some(14) => read_single(&mut slot_limit, "limit", &mut map)?,
+                Some(15) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_object,
+                    "object",
+                    &mut map,
+                )?,
+                Some(16) => append(&mut slot_output_assignments, &mut map)?,
+                Some(17) => read_single(&mut slot_output_reference, "outputReference", &mut map)?,
+                Some(18) => append(&mut slot_queried_fields, &mut map)?,
+                Some(19) => append(&mut slot_related_records, &mut map)?,
+                Some(20) => read_single(&mut slot_sort_field, "sortField", &mut map)?,
+                Some(21) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_sort_order,
+                    "sortOrder",
+                    &mut map,
+                )?,
+                Some(22) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_store_output_automatically,
+                    "storeOutputAutomatically",
+                    &mut map,
+                )?,
                 _ => ignore(&mut map)?,
             }
         }
         Ok(Self {
-            process_metadata_values: slot_process_metadata_values.finish(),
-            description: slot_description.or_default(),
-            name: slot_name.or_default(),
-            element_subtype: slot_element_subtype.or_default(),
-            group: slot_group.or_default(),
-            label: slot_label.or_default(),
-            location_x: slot_location_x.or_default(),
-            location_y: slot_location_y.or_default(),
+            process_metadata_values: slot_process_metadata_values,
+            description: slot_description.unwrap_or_default(),
+            name: slot_name.unwrap_or_default(),
+            element_subtype: slot_element_subtype.unwrap_or_default(),
+            group: slot_group.unwrap_or_default(),
+            label: slot_label.unwrap_or_default(),
+            location_x: slot_location_x.unwrap_or_default(),
+            location_y: slot_location_y.unwrap_or_default(),
             assign_null_values_if_no_records_found: slot_assign_null_values_if_no_records_found
-                .or_default(),
-            connector: slot_connector.or_default(),
-            fault_connector: slot_fault_connector.or_default(),
-            filter_logic: slot_filter_logic.or_default(),
-            filters: slot_filters.finish(),
-            get_first_record_only: slot_get_first_record_only.or_default(),
-            limit: slot_limit.or_default(),
-            object: slot_object.or_default(),
-            output_assignments: slot_output_assignments.finish(),
-            output_reference: slot_output_reference.or_default(),
-            queried_fields: slot_queried_fields.finish(),
-            related_records: slot_related_records.finish(),
-            sort_field: slot_sort_field.or_default(),
-            sort_order: slot_sort_order.or_default(),
-            store_output_automatically: slot_store_output_automatically.or_default(),
+                .unwrap_or_default(),
+            connector: slot_connector.unwrap_or_default(),
+            fault_connector: slot_fault_connector.unwrap_or_default(),
+            filter_logic: slot_filter_logic.unwrap_or_default(),
+            filters: slot_filters,
+            get_first_record_only: slot_get_first_record_only.unwrap_or_default(),
+            limit: slot_limit.unwrap_or_default(),
+            object: slot_object.unwrap_or_default(),
+            output_assignments: slot_output_assignments,
+            output_reference: slot_output_reference.unwrap_or_default(),
+            queried_fields: slot_queried_fields,
+            related_records: slot_related_records,
+            sort_field: slot_sort_field.unwrap_or_default(),
+            sort_order: slot_sort_order.unwrap_or_default(),
+            store_output_automatically: slot_store_output_automatically.unwrap_or_default(),
         })
     }
 }
@@ -17791,45 +17700,44 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowRecordRollback {
         "connector",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_process_metadata_values = crate::struct_reader::List::new();
-        let mut slot_description = crate::struct_reader::Single::new("description");
-        let mut slot_name = crate::struct_reader::Single::new("name");
-        let mut slot_element_subtype = crate::struct_reader::Single::new("elementSubtype");
-        let mut slot_group = crate::struct_reader::Single::new("group");
-        let mut slot_label = crate::struct_reader::Single::new("label");
-        let mut slot_location_x = crate::struct_reader::Single::new("locationX");
-        let mut slot_location_y = crate::struct_reader::Single::new("locationY");
-        let mut slot_connector = crate::struct_reader::Single::new("connector");
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_description = None;
+        let mut slot_name = None;
+        let mut slot_element_subtype = None;
+        let mut slot_group = None;
+        let mut slot_label = None;
+        let mut slot_location_x = None;
+        let mut slot_location_y = None;
+        let mut slot_connector = None;
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("processMetadataValues") => {
-                    slot_process_metadata_values.read(&mut map)?
-                }
-                Key::Declared("description") => slot_description.read(&mut map)?,
-                Key::Declared("name") => slot_name.read(&mut map)?,
-                Key::Declared("elementSubtype") => {
-                    slot_element_subtype
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("group") => slot_group.read(&mut map)?,
-                Key::Declared("label") => slot_label.read(&mut map)?,
-                Key::Declared("locationX") => slot_location_x.read(&mut map)?,
-                Key::Declared("locationY") => slot_location_y.read(&mut map)?,
-                Key::Declared("connector") => slot_connector.read(&mut map)?,
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(2) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(3) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_element_subtype,
+                    "elementSubtype",
+                    &mut map,
+                )?,
+                Some(4) => read_single(&mut slot_group, "group", &mut map)?,
+                Some(5) => read_single(&mut slot_label, "label", &mut map)?,
+                Some(6) => read_single(&mut slot_location_x, "locationX", &mut map)?,
+                Some(7) => read_single(&mut slot_location_y, "locationY", &mut map)?,
+                Some(8) => read_single(&mut slot_connector, "connector", &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
         Ok(Self {
-            process_metadata_values: slot_process_metadata_values.finish(),
-            description: slot_description.or_default(),
-            name: slot_name.or_default(),
-            element_subtype: slot_element_subtype.or_default(),
-            group: slot_group.or_default(),
-            label: slot_label.or_default(),
-            location_x: slot_location_x.or_default(),
-            location_y: slot_location_y.or_default(),
-            connector: slot_connector.or_default(),
+            process_metadata_values: slot_process_metadata_values,
+            description: slot_description.unwrap_or_default(),
+            name: slot_name.unwrap_or_default(),
+            element_subtype: slot_element_subtype.unwrap_or_default(),
+            group: slot_group.unwrap_or_default(),
+            label: slot_label.unwrap_or_default(),
+            location_x: slot_location_x.unwrap_or_default(),
+            location_y: slot_location_y.unwrap_or_default(),
+            connector: slot_connector.unwrap_or_default(),
         })
     }
 }
@@ -18100,65 +18008,66 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowRecordUpdate {
         "object",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_process_metadata_values = crate::struct_reader::List::new();
-        let mut slot_description = crate::struct_reader::Single::new("description");
-        let mut slot_name = crate::struct_reader::Single::new("name");
-        let mut slot_element_subtype = crate::struct_reader::Single::new("elementSubtype");
-        let mut slot_group = crate::struct_reader::Single::new("group");
-        let mut slot_label = crate::struct_reader::Single::new("label");
-        let mut slot_location_x = crate::struct_reader::Single::new("locationX");
-        let mut slot_location_y = crate::struct_reader::Single::new("locationY");
-        let mut slot_connector = crate::struct_reader::Single::new("connector");
-        let mut slot_fault_connector = crate::struct_reader::Single::new("faultConnector");
-        let mut slot_filter_logic = crate::struct_reader::Single::new("filterLogic");
-        let mut slot_filters = crate::struct_reader::List::new();
-        let mut slot_input_assignments = crate::struct_reader::List::new();
-        let mut slot_input_reference = crate::struct_reader::Single::new("inputReference");
-        let mut slot_object = crate::struct_reader::Single::new("object");
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_description = None;
+        let mut slot_name = None;
+        let mut slot_element_subtype = None;
+        let mut slot_group = None;
+        let mut slot_label = None;
+        let mut slot_location_x = None;
+        let mut slot_location_y = None;
+        let mut slot_connector = None;
+        let mut slot_fault_connector = None;
+        let mut slot_filter_logic = None;
+        let mut slot_filters = Default::default();
+        let mut slot_input_assignments = Default::default();
+        let mut slot_input_reference = None;
+        let mut slot_object = None;
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("processMetadataValues") => {
-                    slot_process_metadata_values.read(&mut map)?
-                }
-                Key::Declared("description") => slot_description.read(&mut map)?,
-                Key::Declared("name") => slot_name.read(&mut map)?,
-                Key::Declared("elementSubtype") => {
-                    slot_element_subtype
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("group") => slot_group.read(&mut map)?,
-                Key::Declared("label") => slot_label.read(&mut map)?,
-                Key::Declared("locationX") => slot_location_x.read(&mut map)?,
-                Key::Declared("locationY") => slot_location_y.read(&mut map)?,
-                Key::Declared("connector") => slot_connector.read(&mut map)?,
-                Key::Declared("faultConnector") => slot_fault_connector.read(&mut map)?,
-                Key::Declared("filterLogic") => slot_filter_logic.read(&mut map)?,
-                Key::Declared("filters") => slot_filters.read(&mut map)?,
-                Key::Declared("inputAssignments") => slot_input_assignments.read(&mut map)?,
-                Key::Declared("inputReference") => slot_input_reference.read(&mut map)?,
-                Key::Declared("object") => {
-                    slot_object.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(2) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(3) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_element_subtype,
+                    "elementSubtype",
+                    &mut map,
+                )?,
+                Some(4) => read_single(&mut slot_group, "group", &mut map)?,
+                Some(5) => read_single(&mut slot_label, "label", &mut map)?,
+                Some(6) => read_single(&mut slot_location_x, "locationX", &mut map)?,
+                Some(7) => read_single(&mut slot_location_y, "locationY", &mut map)?,
+                Some(8) => read_single(&mut slot_connector, "connector", &mut map)?,
+                Some(9) => read_single(&mut slot_fault_connector, "faultConnector", &mut map)?,
+                Some(10) => read_single(&mut slot_filter_logic, "filterLogic", &mut map)?,
+                Some(11) => append(&mut slot_filters, &mut map)?,
+                Some(12) => append(&mut slot_input_assignments, &mut map)?,
+                Some(13) => read_single(&mut slot_input_reference, "inputReference", &mut map)?,
+                Some(14) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_object,
+                    "object",
+                    &mut map,
+                )?,
                 _ => ignore(&mut map)?,
             }
         }
         Ok(Self {
-            process_metadata_values: slot_process_metadata_values.finish(),
-            description: slot_description.or_default(),
-            name: slot_name.or_default(),
-            element_subtype: slot_element_subtype.or_default(),
-            group: slot_group.or_default(),
-            label: slot_label.or_default(),
-            location_x: slot_location_x.or_default(),
-            location_y: slot_location_y.or_default(),
-            connector: slot_connector.or_default(),
-            fault_connector: slot_fault_connector.or_default(),
-            filter_logic: slot_filter_logic.or_default(),
-            filters: slot_filters.finish(),
-            input_assignments: slot_input_assignments.finish(),
-            input_reference: slot_input_reference.or_default(),
-            object: slot_object.or_default(),
+            process_metadata_values: slot_process_metadata_values,
+            description: slot_description.unwrap_or_default(),
+            name: slot_name.unwrap_or_default(),
+            element_subtype: slot_element_subtype.unwrap_or_default(),
+            group: slot_group.unwrap_or_default(),
+            label: slot_label.unwrap_or_default(),
+            location_x: slot_location_x.unwrap_or_default(),
+            location_y: slot_location_y.unwrap_or_default(),
+            connector: slot_connector.unwrap_or_default(),
+            fault_connector: slot_fault_connector.unwrap_or_default(),
+            filter_logic: slot_filter_logic.unwrap_or_default(),
+            filters: slot_filters,
+            input_assignments: slot_input_assignments,
+            input_reference: slot_input_reference.unwrap_or_default(),
+            object: slot_object.unwrap_or_default(),
         })
     }
 }
@@ -18655,54 +18564,56 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowRelatedRecordLookup {
         "sortOrder",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_process_metadata_values = crate::struct_reader::List::new();
-        let mut slot_filter_logic = crate::struct_reader::Single::new("filterLogic");
-        let mut slot_filters = crate::struct_reader::List::new();
-        let mut slot_get_first_record_only =
-            crate::struct_reader::Single::new("getFirstRecordOnly");
-        let mut slot_limit = crate::struct_reader::Single::new("limit");
-        let mut slot_queried_fields = crate::struct_reader::List::new();
-        let mut slot_related_object = crate::struct_reader::Single::new("relatedObject");
-        let mut slot_related_records = crate::struct_reader::List::new();
-        let mut slot_relationship_field = crate::struct_reader::Single::new("relationshipField");
-        let mut slot_sort_field = crate::struct_reader::Single::new("sortField");
-        let mut slot_sort_order = crate::struct_reader::Single::new("sortOrder");
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_filter_logic = None;
+        let mut slot_filters = Default::default();
+        let mut slot_get_first_record_only = None;
+        let mut slot_limit = None;
+        let mut slot_queried_fields = Default::default();
+        let mut slot_related_object = None;
+        let mut slot_related_records = Default::default();
+        let mut slot_relationship_field = None;
+        let mut slot_sort_field = None;
+        let mut slot_sort_order = None;
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("processMetadataValues") => {
-                    slot_process_metadata_values.read(&mut map)?
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => read_single(&mut slot_filter_logic, "filterLogic", &mut map)?,
+                Some(2) => append(&mut slot_filters, &mut map)?,
+                Some(3) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_get_first_record_only,
+                    "getFirstRecordOnly",
+                    &mut map,
+                )?,
+                Some(4) => read_single(&mut slot_limit, "limit", &mut map)?,
+                Some(5) => append(&mut slot_queried_fields, &mut map)?,
+                Some(6) => read_single(&mut slot_related_object, "relatedObject", &mut map)?,
+                Some(7) => append(&mut slot_related_records, &mut map)?,
+                Some(8) => {
+                    read_single(&mut slot_relationship_field, "relationshipField", &mut map)?
                 }
-                Key::Declared("filterLogic") => slot_filter_logic.read(&mut map)?,
-                Key::Declared("filters") => slot_filters.read(&mut map)?,
-                Key::Declared("getFirstRecordOnly") => {
-                    slot_get_first_record_only
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("limit") => slot_limit.read(&mut map)?,
-                Key::Declared("queriedFields") => slot_queried_fields.read(&mut map)?,
-                Key::Declared("relatedObject") => slot_related_object.read(&mut map)?,
-                Key::Declared("relatedRecords") => slot_related_records.read(&mut map)?,
-                Key::Declared("relationshipField") => slot_relationship_field.read(&mut map)?,
-                Key::Declared("sortField") => slot_sort_field.read(&mut map)?,
-                Key::Declared("sortOrder") => {
-                    slot_sort_order.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
+                Some(9) => read_single(&mut slot_sort_field, "sortField", &mut map)?,
+                Some(10) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_sort_order,
+                    "sortOrder",
+                    &mut map,
+                )?,
                 _ => ignore(&mut map)?,
             }
         }
         Ok(Self {
-            process_metadata_values: slot_process_metadata_values.finish(),
-            filter_logic: slot_filter_logic.or_default(),
-            filters: slot_filters.finish(),
-            get_first_record_only: slot_get_first_record_only.or_default(),
-            limit: slot_limit.or_default(),
-            queried_fields: slot_queried_fields.finish(),
-            related_object: slot_related_object.or_default(),
-            related_records: slot_related_records.finish(),
-            relationship_field: slot_relationship_field.or_default(),
-            sort_field: slot_sort_field.or_default(),
-            sort_order: slot_sort_order.or_default(),
+            process_metadata_values: slot_process_metadata_values,
+            filter_logic: slot_filter_logic.unwrap_or_default(),
+            filters: slot_filters,
+            get_first_record_only: slot_get_first_record_only.unwrap_or_default(),
+            limit: slot_limit.unwrap_or_default(),
+            queried_fields: slot_queried_fields,
+            related_object: slot_related_object.unwrap_or_default(),
+            related_records: slot_related_records,
+            relationship_field: slot_relationship_field.unwrap_or_default(),
+            sort_field: slot_sort_field.unwrap_or_default(),
+            sort_order: slot_sort_order.unwrap_or_default(),
         })
     }
 }
@@ -18991,54 +18902,52 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowRule {
         "label",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_process_metadata_values = crate::struct_reader::List::new();
-        let mut slot_description = crate::struct_reader::Single::new("description");
-        let mut slot_name = crate::struct_reader::Single::new("name");
-        let mut slot_attributes = crate::struct_reader::List::new();
-        let mut slot_condition_logic = crate::struct_reader::Single::new("conditionLogic");
-        let mut slot_conditions = crate::struct_reader::List::new();
-        let mut slot_connector = crate::struct_reader::Single::new("connector");
-        let mut slot_does_require_record_changed_to_meet_criteria =
-            crate::struct_reader::Single::new("doesRequireRecordChangedToMeetCriteria");
-        let mut slot_is_grouped_conditions =
-            crate::struct_reader::Single::new("isGroupedConditions");
-        let mut slot_label = crate::struct_reader::Single::new("label");
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_description = None;
+        let mut slot_name = None;
+        let mut slot_attributes = Default::default();
+        let mut slot_condition_logic = None;
+        let mut slot_conditions = Default::default();
+        let mut slot_connector = None;
+        let mut slot_does_require_record_changed_to_meet_criteria = None;
+        let mut slot_is_grouped_conditions = None;
+        let mut slot_label = None;
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("processMetadataValues") => {
-                    slot_process_metadata_values.read(&mut map)?
-                }
-                Key::Declared("description") => slot_description.read(&mut map)?,
-                Key::Declared("name") => slot_name.read(&mut map)?,
-                Key::Declared("attributes") => slot_attributes.read(&mut map)?,
-                Key::Declared("conditionLogic") => slot_condition_logic.read(&mut map)?,
-                Key::Declared("conditions") => slot_conditions.read(&mut map)?,
-                Key::Declared("connector") => slot_connector.read(&mut map)?,
-                Key::Declared("doesRequireRecordChangedToMeetCriteria") => {
-                    slot_does_require_record_changed_to_meet_criteria
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("isGroupedConditions") => {
-                    slot_is_grouped_conditions
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("label") => slot_label.read(&mut map)?,
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(2) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(3) => append(&mut slot_attributes, &mut map)?,
+                Some(4) => read_single(&mut slot_condition_logic, "conditionLogic", &mut map)?,
+                Some(5) => append(&mut slot_conditions, &mut map)?,
+                Some(6) => read_single(&mut slot_connector, "connector", &mut map)?,
+                Some(7) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_does_require_record_changed_to_meet_criteria,
+                    "doesRequireRecordChangedToMeetCriteria",
+                    &mut map,
+                )?,
+                Some(8) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_grouped_conditions,
+                    "isGroupedConditions",
+                    &mut map,
+                )?,
+                Some(9) => read_single(&mut slot_label, "label", &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
         Ok(Self {
-            process_metadata_values: slot_process_metadata_values.finish(),
-            description: slot_description.or_default(),
-            name: slot_name.or_default(),
-            attributes: slot_attributes.finish(),
-            condition_logic: slot_condition_logic.or_default(),
-            conditions: slot_conditions.finish(),
-            connector: slot_connector.or_default(),
+            process_metadata_values: slot_process_metadata_values,
+            description: slot_description.unwrap_or_default(),
+            name: slot_name.unwrap_or_default(),
+            attributes: slot_attributes,
+            condition_logic: slot_condition_logic.unwrap_or_default(),
+            conditions: slot_conditions,
+            connector: slot_connector.unwrap_or_default(),
             does_require_record_changed_to_meet_criteria:
-                slot_does_require_record_changed_to_meet_criteria.or_default(),
-            is_grouped_conditions: slot_is_grouped_conditions.or_default(),
-            label: slot_label.or_default(),
+                slot_does_require_record_changed_to_meet_criteria.unwrap_or_default(),
+            is_grouped_conditions: slot_is_grouped_conditions.unwrap_or_default(),
+            label: slot_label.unwrap_or_default(),
         })
     }
 }
@@ -19389,12 +19298,13 @@ pub(crate) static FLOW_RUN_IN_MODE_DESCRIPTOR: crate::descriptor::TypeDescriptor
 impl crate::descriptor::Described for FlowRunInMode {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_RUN_IN_MODE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct FlowSchedule {
     #[serde(
         rename = "dayOfMonthToRun",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub day_of_month_to_run: Option<i32>,
@@ -19408,11 +19318,17 @@ pub struct FlowSchedule {
     pub end_date: Option<crate::temporal_value::TemporalValue>,
     #[serde(rename = "endTime", default, skip_serializing_if = "Option::is_none")]
     pub end_time: Option<crate::temporal_value::TemporalValue>,
-    #[serde(rename = "frequency", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "frequency",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub frequency: Option<FlowStartFrequency>,
     #[serde(
         rename = "frequencyNumber",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub frequency_number: Option<i32>,
@@ -19420,66 +19336,6 @@ pub struct FlowSchedule {
     pub start_date: Option<crate::temporal_value::TemporalValue>,
     #[serde(rename = "startTime", default, skip_serializing_if = "Option::is_none")]
     pub start_time: Option<crate::temporal_value::TemporalValue>,
-}
-impl<'de> serde::Deserialize<'de> for FlowSchedule {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for FlowSchedule {
-    const NAME: &'static str = "FlowSchedule";
-    const FIELDS: &'static [&'static str] = &[
-        "dayOfMonthToRun",
-        "daysOfWeekToRun",
-        "endDate",
-        "endTime",
-        "frequency",
-        "frequencyNumber",
-        "startDate",
-        "startTime",
-    ];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_day_of_month_to_run = crate::struct_reader::Single::new("dayOfMonthToRun");
-        let mut slot_days_of_week_to_run = crate::struct_reader::Single::new("daysOfWeekToRun");
-        let mut slot_end_date = crate::struct_reader::Single::new("endDate");
-        let mut slot_end_time = crate::struct_reader::Single::new("endTime");
-        let mut slot_frequency = crate::struct_reader::Single::new("frequency");
-        let mut slot_frequency_number = crate::struct_reader::Single::new("frequencyNumber");
-        let mut slot_start_date = crate::struct_reader::Single::new("startDate");
-        let mut slot_start_time = crate::struct_reader::Single::new("startTime");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("dayOfMonthToRun") => {
-                    slot_day_of_month_to_run
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("daysOfWeekToRun") => slot_days_of_week_to_run.read(&mut map)?,
-                Key::Declared("endDate") => slot_end_date.read(&mut map)?,
-                Key::Declared("endTime") => slot_end_time.read(&mut map)?,
-                Key::Declared("frequency") => {
-                    slot_frequency.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("frequencyNumber") => {
-                    slot_frequency_number
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("startDate") => slot_start_date.read(&mut map)?,
-                Key::Declared("startTime") => slot_start_time.read(&mut map)?,
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            day_of_month_to_run: slot_day_of_month_to_run.or_default(),
-            days_of_week_to_run: slot_days_of_week_to_run.or_default(),
-            end_date: slot_end_date.or_default(),
-            end_time: slot_end_time.or_default(),
-            frequency: slot_frequency.or_default(),
-            frequency_number: slot_frequency_number.or_default(),
-            start_date: slot_start_date.or_default(),
-            start_time: slot_start_time.or_default(),
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl FlowSchedule {
@@ -19710,58 +19566,66 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowScheduledPath {
         "timeSource",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_process_metadata_values = crate::struct_reader::List::new();
-        let mut slot_description = crate::struct_reader::Single::new("description");
-        let mut slot_name = crate::struct_reader::Single::new("name");
-        let mut slot_connector = crate::struct_reader::Single::new("connector");
-        let mut slot_label = crate::struct_reader::Single::new("label");
-        let mut slot_max_batch_size = crate::struct_reader::Single::new("maxBatchSize");
-        let mut slot_offset_number = crate::struct_reader::Single::new("offsetNumber");
-        let mut slot_offset_unit = crate::struct_reader::Single::new("offsetUnit");
-        let mut slot_path_type = crate::struct_reader::Single::new("pathType");
-        let mut slot_record_field = crate::struct_reader::Single::new("recordField");
-        let mut slot_time_source = crate::struct_reader::Single::new("timeSource");
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_description = None;
+        let mut slot_name = None;
+        let mut slot_connector = None;
+        let mut slot_label = None;
+        let mut slot_max_batch_size = None;
+        let mut slot_offset_number = None;
+        let mut slot_offset_unit = None;
+        let mut slot_path_type = None;
+        let mut slot_record_field = None;
+        let mut slot_time_source = None;
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("processMetadataValues") => {
-                    slot_process_metadata_values.read(&mut map)?
-                }
-                Key::Declared("description") => slot_description.read(&mut map)?,
-                Key::Declared("name") => slot_name.read(&mut map)?,
-                Key::Declared("connector") => slot_connector.read(&mut map)?,
-                Key::Declared("label") => slot_label.read(&mut map)?,
-                Key::Declared("maxBatchSize") => {
-                    slot_max_batch_size.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("offsetNumber") => {
-                    slot_offset_number.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("offsetUnit") => {
-                    slot_offset_unit.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("pathType") => {
-                    slot_path_type.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("recordField") => slot_record_field.read(&mut map)?,
-                Key::Declared("timeSource") => {
-                    slot_time_source.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(2) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(3) => read_single(&mut slot_connector, "connector", &mut map)?,
+                Some(4) => read_single(&mut slot_label, "label", &mut map)?,
+                Some(5) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_max_batch_size,
+                    "maxBatchSize",
+                    &mut map,
+                )?,
+                Some(6) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_offset_number,
+                    "offsetNumber",
+                    &mut map,
+                )?,
+                Some(7) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_offset_unit,
+                    "offsetUnit",
+                    &mut map,
+                )?,
+                Some(8) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_path_type,
+                    "pathType",
+                    &mut map,
+                )?,
+                Some(9) => read_single(&mut slot_record_field, "recordField", &mut map)?,
+                Some(10) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_time_source,
+                    "timeSource",
+                    &mut map,
+                )?,
                 _ => ignore(&mut map)?,
             }
         }
         Ok(Self {
-            process_metadata_values: slot_process_metadata_values.finish(),
-            description: slot_description.or_default(),
-            name: slot_name.or_default(),
-            connector: slot_connector.or_default(),
-            label: slot_label.or_default(),
-            max_batch_size: slot_max_batch_size.or_default(),
-            offset_number: slot_offset_number.or_default(),
-            offset_unit: slot_offset_unit.or_default(),
-            path_type: slot_path_type.or_default(),
-            record_field: slot_record_field.or_default(),
-            time_source: slot_time_source.or_default(),
+            process_metadata_values: slot_process_metadata_values,
+            description: slot_description.unwrap_or_default(),
+            name: slot_name.unwrap_or_default(),
+            connector: slot_connector.unwrap_or_default(),
+            label: slot_label.unwrap_or_default(),
+            max_batch_size: slot_max_batch_size.unwrap_or_default(),
+            offset_number: slot_offset_number.unwrap_or_default(),
+            offset_unit: slot_offset_unit.unwrap_or_default(),
+            path_type: slot_path_type.unwrap_or_default(),
+            record_field: slot_record_field.unwrap_or_default(),
+            time_source: slot_time_source.unwrap_or_default(),
         })
     }
 }
@@ -20321,116 +20185,128 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowScreen {
         "triggers",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_process_metadata_values = crate::struct_reader::List::new();
-        let mut slot_description = crate::struct_reader::Single::new("description");
-        let mut slot_name = crate::struct_reader::Single::new("name");
-        let mut slot_element_subtype = crate::struct_reader::Single::new("elementSubtype");
-        let mut slot_group = crate::struct_reader::Single::new("group");
-        let mut slot_label = crate::struct_reader::Single::new("label");
-        let mut slot_location_x = crate::struct_reader::Single::new("locationX");
-        let mut slot_location_y = crate::struct_reader::Single::new("locationY");
-        let mut slot_actions = crate::struct_reader::List::new();
-        let mut slot_allow_back = crate::struct_reader::Single::new("allowBack");
-        let mut slot_allow_finish = crate::struct_reader::Single::new("allowFinish");
-        let mut slot_allow_pause = crate::struct_reader::Single::new("allowPause");
-        let mut slot_back_button_label = crate::struct_reader::Single::new("backButtonLabel");
-        let mut slot_connector = crate::struct_reader::Single::new("connector");
-        let mut slot_fields = crate::struct_reader::List::new();
-        let mut slot_help_text = crate::struct_reader::Single::new("helpText");
-        let mut slot_is_async_loading_screen =
-            crate::struct_reader::Single::new("isAsyncLoadingScreen");
-        let mut slot_loading_message = crate::struct_reader::Single::new("loadingMessage");
-        let mut slot_next_or_finish_button_label =
-            crate::struct_reader::Single::new("nextOrFinishButtonLabel");
-        let mut slot_pause_button_label = crate::struct_reader::Single::new("pauseButtonLabel");
-        let mut slot_paused_text = crate::struct_reader::Single::new("pausedText");
-        let mut slot_rules = crate::struct_reader::List::new();
-        let mut slot_show_footer = crate::struct_reader::Single::new("showFooter");
-        let mut slot_show_header = crate::struct_reader::Single::new("showHeader");
-        let mut slot_stage_reference = crate::struct_reader::Single::new("stageReference");
-        let mut slot_style_settings = crate::struct_reader::List::new();
-        let mut slot_triggers = crate::struct_reader::List::new();
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_description = None;
+        let mut slot_name = None;
+        let mut slot_element_subtype = None;
+        let mut slot_group = None;
+        let mut slot_label = None;
+        let mut slot_location_x = None;
+        let mut slot_location_y = None;
+        let mut slot_actions = Default::default();
+        let mut slot_allow_back = None;
+        let mut slot_allow_finish = None;
+        let mut slot_allow_pause = None;
+        let mut slot_back_button_label = None;
+        let mut slot_connector = None;
+        let mut slot_fields = Default::default();
+        let mut slot_help_text = None;
+        let mut slot_is_async_loading_screen = None;
+        let mut slot_loading_message = None;
+        let mut slot_next_or_finish_button_label = None;
+        let mut slot_pause_button_label = None;
+        let mut slot_paused_text = None;
+        let mut slot_rules = Default::default();
+        let mut slot_show_footer = None;
+        let mut slot_show_header = None;
+        let mut slot_stage_reference = None;
+        let mut slot_style_settings = Default::default();
+        let mut slot_triggers = Default::default();
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("processMetadataValues") => {
-                    slot_process_metadata_values.read(&mut map)?
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(2) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(3) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_element_subtype,
+                    "elementSubtype",
+                    &mut map,
+                )?,
+                Some(4) => read_single(&mut slot_group, "group", &mut map)?,
+                Some(5) => read_single(&mut slot_label, "label", &mut map)?,
+                Some(6) => read_single(&mut slot_location_x, "locationX", &mut map)?,
+                Some(7) => read_single(&mut slot_location_y, "locationY", &mut map)?,
+                Some(8) => append(&mut slot_actions, &mut map)?,
+                Some(9) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_allow_back,
+                    "allowBack",
+                    &mut map,
+                )?,
+                Some(10) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_allow_finish,
+                    "allowFinish",
+                    &mut map,
+                )?,
+                Some(11) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_allow_pause,
+                    "allowPause",
+                    &mut map,
+                )?,
+                Some(12) => read_single(&mut slot_back_button_label, "backButtonLabel", &mut map)?,
+                Some(13) => read_single(&mut slot_connector, "connector", &mut map)?,
+                Some(14) => append(&mut slot_fields, &mut map)?,
+                Some(15) => read_single(&mut slot_help_text, "helpText", &mut map)?,
+                Some(16) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_async_loading_screen,
+                    "isAsyncLoadingScreen",
+                    &mut map,
+                )?,
+                Some(17) => read_single(&mut slot_loading_message, "loadingMessage", &mut map)?,
+                Some(18) => read_single(
+                    &mut slot_next_or_finish_button_label,
+                    "nextOrFinishButtonLabel",
+                    &mut map,
+                )?,
+                Some(19) => {
+                    read_single(&mut slot_pause_button_label, "pauseButtonLabel", &mut map)?
                 }
-                Key::Declared("description") => slot_description.read(&mut map)?,
-                Key::Declared("name") => slot_name.read(&mut map)?,
-                Key::Declared("elementSubtype") => {
-                    slot_element_subtype
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("group") => slot_group.read(&mut map)?,
-                Key::Declared("label") => slot_label.read(&mut map)?,
-                Key::Declared("locationX") => slot_location_x.read(&mut map)?,
-                Key::Declared("locationY") => slot_location_y.read(&mut map)?,
-                Key::Declared("actions") => slot_actions.read(&mut map)?,
-                Key::Declared("allowBack") => {
-                    slot_allow_back.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("allowFinish") => {
-                    slot_allow_finish.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("allowPause") => {
-                    slot_allow_pause.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("backButtonLabel") => slot_back_button_label.read(&mut map)?,
-                Key::Declared("connector") => slot_connector.read(&mut map)?,
-                Key::Declared("fields") => slot_fields.read(&mut map)?,
-                Key::Declared("helpText") => slot_help_text.read(&mut map)?,
-                Key::Declared("isAsyncLoadingScreen") => {
-                    slot_is_async_loading_screen
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("loadingMessage") => slot_loading_message.read(&mut map)?,
-                Key::Declared("nextOrFinishButtonLabel") => {
-                    slot_next_or_finish_button_label.read(&mut map)?
-                }
-                Key::Declared("pauseButtonLabel") => slot_pause_button_label.read(&mut map)?,
-                Key::Declared("pausedText") => slot_paused_text.read(&mut map)?,
-                Key::Declared("rules") => slot_rules.read(&mut map)?,
-                Key::Declared("showFooter") => {
-                    slot_show_footer.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("showHeader") => {
-                    slot_show_header.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("stageReference") => slot_stage_reference.read(&mut map)?,
-                Key::Declared("styleSettings") => slot_style_settings.read(&mut map)?,
-                Key::Declared("triggers") => slot_triggers.read(&mut map)?,
+                Some(20) => read_single(&mut slot_paused_text, "pausedText", &mut map)?,
+                Some(21) => append(&mut slot_rules, &mut map)?,
+                Some(22) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_show_footer,
+                    "showFooter",
+                    &mut map,
+                )?,
+                Some(23) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_show_header,
+                    "showHeader",
+                    &mut map,
+                )?,
+                Some(24) => read_single(&mut slot_stage_reference, "stageReference", &mut map)?,
+                Some(25) => append(&mut slot_style_settings, &mut map)?,
+                Some(26) => append(&mut slot_triggers, &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
         Ok(Self {
-            process_metadata_values: slot_process_metadata_values.finish(),
-            description: slot_description.or_default(),
-            name: slot_name.or_default(),
-            element_subtype: slot_element_subtype.or_default(),
-            group: slot_group.or_default(),
-            label: slot_label.or_default(),
-            location_x: slot_location_x.or_default(),
-            location_y: slot_location_y.or_default(),
-            actions: slot_actions.finish(),
-            allow_back: slot_allow_back.or_default(),
-            allow_finish: slot_allow_finish.or_default(),
-            allow_pause: slot_allow_pause.or_default(),
-            back_button_label: slot_back_button_label.or_default(),
-            connector: slot_connector.or_default(),
-            fields: slot_fields.finish(),
-            help_text: slot_help_text.or_default(),
-            is_async_loading_screen: slot_is_async_loading_screen.or_default(),
-            loading_message: slot_loading_message.or_default(),
-            next_or_finish_button_label: slot_next_or_finish_button_label.or_default(),
-            pause_button_label: slot_pause_button_label.or_default(),
-            paused_text: slot_paused_text.or_default(),
-            rules: slot_rules.finish(),
-            show_footer: slot_show_footer.or_default(),
-            show_header: slot_show_header.or_default(),
-            stage_reference: slot_stage_reference.or_default(),
-            style_settings: slot_style_settings.finish(),
-            triggers: slot_triggers.finish(),
+            process_metadata_values: slot_process_metadata_values,
+            description: slot_description.unwrap_or_default(),
+            name: slot_name.unwrap_or_default(),
+            element_subtype: slot_element_subtype.unwrap_or_default(),
+            group: slot_group.unwrap_or_default(),
+            label: slot_label.unwrap_or_default(),
+            location_x: slot_location_x.unwrap_or_default(),
+            location_y: slot_location_y.unwrap_or_default(),
+            actions: slot_actions,
+            allow_back: slot_allow_back.unwrap_or_default(),
+            allow_finish: slot_allow_finish.unwrap_or_default(),
+            allow_pause: slot_allow_pause.unwrap_or_default(),
+            back_button_label: slot_back_button_label.unwrap_or_default(),
+            connector: slot_connector.unwrap_or_default(),
+            fields: slot_fields,
+            help_text: slot_help_text.unwrap_or_default(),
+            is_async_loading_screen: slot_is_async_loading_screen.unwrap_or_default(),
+            loading_message: slot_loading_message.unwrap_or_default(),
+            next_or_finish_button_label: slot_next_or_finish_button_label.unwrap_or_default(),
+            pause_button_label: slot_pause_button_label.unwrap_or_default(),
+            paused_text: slot_paused_text.unwrap_or_default(),
+            rules: slot_rules,
+            show_footer: slot_show_footer.unwrap_or_default(),
+            show_header: slot_show_header.unwrap_or_default(),
+            stage_reference: slot_stage_reference.unwrap_or_default(),
+            style_settings: slot_style_settings,
+            triggers: slot_triggers,
         })
     }
 }
@@ -21013,44 +20889,44 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowScreenAction {
         "versionString",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_process_metadata_values = crate::struct_reader::List::new();
-        let mut slot_description = crate::struct_reader::Single::new("description");
-        let mut slot_name = crate::struct_reader::Single::new("name");
-        let mut slot_action_name = crate::struct_reader::Single::new("actionName");
-        let mut slot_action_type = crate::struct_reader::Single::new("actionType");
-        let mut slot_input_parameters = crate::struct_reader::List::new();
-        let mut slot_label = crate::struct_reader::Single::new("label");
-        let mut slot_name_segment = crate::struct_reader::Single::new("nameSegment");
-        let mut slot_version_string = crate::struct_reader::Single::new("versionString");
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_description = None;
+        let mut slot_name = None;
+        let mut slot_action_name = None;
+        let mut slot_action_type = None;
+        let mut slot_input_parameters = Default::default();
+        let mut slot_label = None;
+        let mut slot_name_segment = None;
+        let mut slot_version_string = None;
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("processMetadataValues") => {
-                    slot_process_metadata_values.read(&mut map)?
-                }
-                Key::Declared("description") => slot_description.read(&mut map)?,
-                Key::Declared("name") => slot_name.read(&mut map)?,
-                Key::Declared("actionName") => slot_action_name.read(&mut map)?,
-                Key::Declared("actionType") => {
-                    slot_action_type.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("inputParameters") => slot_input_parameters.read(&mut map)?,
-                Key::Declared("label") => slot_label.read(&mut map)?,
-                Key::Declared("nameSegment") => slot_name_segment.read(&mut map)?,
-                Key::Declared("versionString") => slot_version_string.read(&mut map)?,
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(2) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(3) => read_single(&mut slot_action_name, "actionName", &mut map)?,
+                Some(4) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_action_type,
+                    "actionType",
+                    &mut map,
+                )?,
+                Some(5) => append(&mut slot_input_parameters, &mut map)?,
+                Some(6) => read_single(&mut slot_label, "label", &mut map)?,
+                Some(7) => read_single(&mut slot_name_segment, "nameSegment", &mut map)?,
+                Some(8) => read_single(&mut slot_version_string, "versionString", &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
         Ok(Self {
-            process_metadata_values: slot_process_metadata_values.finish(),
-            description: slot_description.or_default(),
-            name: slot_name.or_default(),
-            action_name: slot_action_name.or_default(),
-            action_type: slot_action_type.or_default(),
-            input_parameters: slot_input_parameters.finish(),
-            label: slot_label.or_default(),
-            name_segment: slot_name_segment.or_default(),
-            version_string: slot_version_string.or_default(),
+            process_metadata_values: slot_process_metadata_values,
+            description: slot_description.unwrap_or_default(),
+            name: slot_name.unwrap_or_default(),
+            action_name: slot_action_name.unwrap_or_default(),
+            action_type: slot_action_type.unwrap_or_default(),
+            input_parameters: slot_input_parameters,
+            label: slot_label.unwrap_or_default(),
+            name_segment: slot_name_segment.unwrap_or_default(),
+            version_string: slot_version_string.unwrap_or_default(),
         })
     }
 }
@@ -21268,24 +21144,22 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowScreenActionInputParameter 
     const NAME: &'static str = "FlowScreenActionInputParameter";
     const FIELDS: &'static [&'static str] = &["processMetadataValues", "name", "value"];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_process_metadata_values = crate::struct_reader::List::new();
-        let mut slot_name = crate::struct_reader::Single::new("name");
-        let mut slot_value = crate::struct_reader::Single::new("value");
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_name = None;
+        let mut slot_value = None;
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("processMetadataValues") => {
-                    slot_process_metadata_values.read(&mut map)?
-                }
-                Key::Declared("name") => slot_name.read(&mut map)?,
-                Key::Declared("value") => slot_value.read(&mut map)?,
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(2) => read_single(&mut slot_value, "value", &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
         Ok(Self {
-            process_metadata_values: slot_process_metadata_values.finish(),
-            name: slot_name.or_default(),
-            value: slot_value.or_default(),
+            process_metadata_values: slot_process_metadata_values,
+            name: slot_name.unwrap_or_default(),
+            value: slot_value.unwrap_or_default(),
         })
     }
 }
@@ -21544,137 +21418,150 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowScreenField {
         "visibilityRule",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_process_metadata_values = crate::struct_reader::List::new();
-        let mut slot_description = crate::struct_reader::Single::new("description");
-        let mut slot_name = crate::struct_reader::Single::new("name");
-        let mut slot_attributes = crate::struct_reader::List::new();
-        let mut slot_choice_references = crate::struct_reader::List::new();
-        let mut slot_data_type = crate::struct_reader::Single::new("dataType");
-        let mut slot_data_type_mappings = crate::struct_reader::List::new();
-        let mut slot_default_selected_choice_reference =
-            crate::struct_reader::Single::new("defaultSelectedChoiceReference");
-        let mut slot_default_value = crate::struct_reader::Single::new("defaultValue");
-        let mut slot_extension_name = crate::struct_reader::Single::new("extensionName");
-        let mut slot_field_text = crate::struct_reader::Single::new("fieldText");
-        let mut slot_field_type = crate::struct_reader::Single::new("fieldType");
-        let mut slot_fields = crate::struct_reader::List::new();
-        let mut slot_help_text = crate::struct_reader::Single::new("helpText");
-        let mut slot_input_parameters = crate::struct_reader::List::new();
-        let mut slot_inputs_on_next_nav_to_assoc_scrn =
-            crate::struct_reader::Single::new("inputsOnNextNavToAssocScrn");
-        let mut slot_is_disabled = crate::struct_reader::Single::new("isDisabled");
-        let mut slot_is_read_only = crate::struct_reader::Single::new("isReadOnly");
-        let mut slot_is_required = crate::struct_reader::Single::new("isRequired");
-        let mut slot_is_visible = crate::struct_reader::Single::new("isVisible");
-        let mut slot_object_field_reference =
-            crate::struct_reader::Single::new("objectFieldReference");
-        let mut slot_output_parameters = crate::struct_reader::List::new();
-        let mut slot_region_container_type =
-            crate::struct_reader::Single::new("regionContainerType");
-        let mut slot_scale = crate::struct_reader::Single::new("scale");
-        let mut slot_source_template_api_name =
-            crate::struct_reader::Single::new("sourceTemplateApiName");
-        let mut slot_source_template_provider_type =
-            crate::struct_reader::Single::new("sourceTemplateProviderType");
-        let mut slot_store_output_automatically =
-            crate::struct_reader::Single::new("storeOutputAutomatically");
-        let mut slot_style_properties = crate::struct_reader::Single::new("styleProperties");
-        let mut slot_validation_rule = crate::struct_reader::Single::new("validationRule");
-        let mut slot_visibility_rule = crate::struct_reader::Single::new("visibilityRule");
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, required, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_description = None;
+        let mut slot_name = None;
+        let mut slot_attributes = Default::default();
+        let mut slot_choice_references = Default::default();
+        let mut slot_data_type = None;
+        let mut slot_data_type_mappings = Default::default();
+        let mut slot_default_selected_choice_reference = None;
+        let mut slot_default_value = None;
+        let mut slot_extension_name = None;
+        let mut slot_field_text = None;
+        let mut slot_field_type = None;
+        let mut slot_fields = Default::default();
+        let mut slot_help_text = None;
+        let mut slot_input_parameters = Default::default();
+        let mut slot_inputs_on_next_nav_to_assoc_scrn = None;
+        let mut slot_is_disabled = None;
+        let mut slot_is_read_only = None;
+        let mut slot_is_required = None;
+        let mut slot_is_visible = None;
+        let mut slot_object_field_reference = None;
+        let mut slot_output_parameters = Default::default();
+        let mut slot_region_container_type = None;
+        let mut slot_scale = None;
+        let mut slot_source_template_api_name = None;
+        let mut slot_source_template_provider_type = None;
+        let mut slot_store_output_automatically = None;
+        let mut slot_style_properties = None;
+        let mut slot_validation_rule = None;
+        let mut slot_visibility_rule = None;
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("processMetadataValues") => {
-                    slot_process_metadata_values.read(&mut map)?
-                }
-                Key::Declared("description") => slot_description.read(&mut map)?,
-                Key::Declared("name") => slot_name.read(&mut map)?,
-                Key::Declared("attributes") => slot_attributes.read(&mut map)?,
-                Key::Declared("choiceReferences") => slot_choice_references.read(&mut map)?,
-                Key::Declared("dataType") => {
-                    slot_data_type.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("dataTypeMappings") => slot_data_type_mappings.read(&mut map)?,
-                Key::Declared("defaultSelectedChoiceReference") => {
-                    slot_default_selected_choice_reference.read(&mut map)?
-                }
-                Key::Declared("defaultValue") => slot_default_value.read(&mut map)?,
-                Key::Declared("extensionName") => slot_extension_name.read(&mut map)?,
-                Key::Declared("fieldText") => slot_field_text.read(&mut map)?,
-                Key::Declared("fieldType") => slot_field_type.read(&mut map)?,
-                Key::Declared("fields") => slot_fields.read(&mut map)?,
-                Key::Declared("helpText") => slot_help_text.read(&mut map)?,
-                Key::Declared("inputParameters") => slot_input_parameters.read(&mut map)?,
-                Key::Declared("inputsOnNextNavToAssocScrn") => {
-                    slot_inputs_on_next_nav_to_assoc_scrn
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("isDisabled") => slot_is_disabled.read(&mut map)?,
-                Key::Declared("isReadOnly") => slot_is_read_only.read(&mut map)?,
-                Key::Declared("isRequired") => {
-                    slot_is_required.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("isVisible") => {
-                    slot_is_visible.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("objectFieldReference") => {
-                    slot_object_field_reference.read(&mut map)?
-                }
-                Key::Declared("outputParameters") => slot_output_parameters.read(&mut map)?,
-                Key::Declared("regionContainerType") => {
-                    slot_region_container_type
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("scale") => {
-                    slot_scale.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("sourceTemplateApiName") => {
-                    slot_source_template_api_name.read(&mut map)?
-                }
-                Key::Declared("sourceTemplateProviderType") => {
-                    slot_source_template_provider_type.read(&mut map)?
-                }
-                Key::Declared("storeOutputAutomatically") => {
-                    slot_store_output_automatically
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("styleProperties") => slot_style_properties.read(&mut map)?,
-                Key::Declared("validationRule") => slot_validation_rule.read(&mut map)?,
-                Key::Declared("visibilityRule") => slot_visibility_rule.read(&mut map)?,
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(2) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(3) => append(&mut slot_attributes, &mut map)?,
+                Some(4) => append(&mut slot_choice_references, &mut map)?,
+                Some(5) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_data_type,
+                    "dataType",
+                    &mut map,
+                )?,
+                Some(6) => append(&mut slot_data_type_mappings, &mut map)?,
+                Some(7) => read_single(
+                    &mut slot_default_selected_choice_reference,
+                    "defaultSelectedChoiceReference",
+                    &mut map,
+                )?,
+                Some(8) => read_single(&mut slot_default_value, "defaultValue", &mut map)?,
+                Some(9) => read_single(&mut slot_extension_name, "extensionName", &mut map)?,
+                Some(10) => read_single(&mut slot_field_text, "fieldText", &mut map)?,
+                Some(11) => read_single(&mut slot_field_type, "fieldType", &mut map)?,
+                Some(12) => append(&mut slot_fields, &mut map)?,
+                Some(13) => read_single(&mut slot_help_text, "helpText", &mut map)?,
+                Some(14) => append(&mut slot_input_parameters, &mut map)?,
+                Some(15) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_inputs_on_next_nav_to_assoc_scrn,
+                    "inputsOnNextNavToAssocScrn",
+                    &mut map,
+                )?,
+                Some(16) => read_single(&mut slot_is_disabled, "isDisabled", &mut map)?,
+                Some(17) => read_single(&mut slot_is_read_only, "isReadOnly", &mut map)?,
+                Some(18) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_required,
+                    "isRequired",
+                    &mut map,
+                )?,
+                Some(19) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_visible,
+                    "isVisible",
+                    &mut map,
+                )?,
+                Some(20) => read_single(
+                    &mut slot_object_field_reference,
+                    "objectFieldReference",
+                    &mut map,
+                )?,
+                Some(21) => append(&mut slot_output_parameters, &mut map)?,
+                Some(22) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_region_container_type,
+                    "regionContainerType",
+                    &mut map,
+                )?,
+                Some(23) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_scale,
+                    "scale",
+                    &mut map,
+                )?,
+                Some(24) => read_single(
+                    &mut slot_source_template_api_name,
+                    "sourceTemplateApiName",
+                    &mut map,
+                )?,
+                Some(25) => read_single(
+                    &mut slot_source_template_provider_type,
+                    "sourceTemplateProviderType",
+                    &mut map,
+                )?,
+                Some(26) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_store_output_automatically,
+                    "storeOutputAutomatically",
+                    &mut map,
+                )?,
+                Some(27) => read_single(&mut slot_style_properties, "styleProperties", &mut map)?,
+                Some(28) => read_single(&mut slot_validation_rule, "validationRule", &mut map)?,
+                Some(29) => read_single(&mut slot_visibility_rule, "visibilityRule", &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
+        let slot_field_type = required(slot_field_type, "fieldType", &map)?;
         Ok(Self {
-            process_metadata_values: slot_process_metadata_values.finish(),
-            description: slot_description.or_default(),
-            name: slot_name.or_default(),
-            attributes: slot_attributes.finish(),
-            choice_references: slot_choice_references.finish(),
-            data_type: slot_data_type.or_default(),
-            data_type_mappings: slot_data_type_mappings.finish(),
-            default_selected_choice_reference: slot_default_selected_choice_reference.or_default(),
-            default_value: slot_default_value.or_default(),
-            extension_name: slot_extension_name.or_default(),
-            field_text: slot_field_text.or_default(),
-            field_type: slot_field_type.required(&map)?,
-            fields: slot_fields.finish(),
-            help_text: slot_help_text.or_default(),
-            input_parameters: slot_input_parameters.finish(),
-            inputs_on_next_nav_to_assoc_scrn: slot_inputs_on_next_nav_to_assoc_scrn.or_default(),
-            is_disabled: slot_is_disabled.or_default(),
-            is_read_only: slot_is_read_only.or_default(),
-            is_required: slot_is_required.or_default(),
-            is_visible: slot_is_visible.or_default(),
-            object_field_reference: slot_object_field_reference.or_default(),
-            output_parameters: slot_output_parameters.finish(),
-            region_container_type: slot_region_container_type.or_default(),
-            scale: slot_scale.or_default(),
-            source_template_api_name: slot_source_template_api_name.or_default(),
-            source_template_provider_type: slot_source_template_provider_type.or_default(),
-            store_output_automatically: slot_store_output_automatically.or_default(),
-            style_properties: slot_style_properties.or_default(),
-            validation_rule: slot_validation_rule.or_default(),
-            visibility_rule: slot_visibility_rule.or_default(),
+            process_metadata_values: slot_process_metadata_values,
+            description: slot_description.unwrap_or_default(),
+            name: slot_name.unwrap_or_default(),
+            attributes: slot_attributes,
+            choice_references: slot_choice_references,
+            data_type: slot_data_type.unwrap_or_default(),
+            data_type_mappings: slot_data_type_mappings,
+            default_selected_choice_reference: slot_default_selected_choice_reference
+                .unwrap_or_default(),
+            default_value: slot_default_value.unwrap_or_default(),
+            extension_name: slot_extension_name.unwrap_or_default(),
+            field_text: slot_field_text.unwrap_or_default(),
+            field_type: slot_field_type,
+            fields: slot_fields,
+            help_text: slot_help_text.unwrap_or_default(),
+            input_parameters: slot_input_parameters,
+            inputs_on_next_nav_to_assoc_scrn: slot_inputs_on_next_nav_to_assoc_scrn
+                .unwrap_or_default(),
+            is_disabled: slot_is_disabled.unwrap_or_default(),
+            is_read_only: slot_is_read_only.unwrap_or_default(),
+            is_required: slot_is_required.unwrap_or_default(),
+            is_visible: slot_is_visible.unwrap_or_default(),
+            object_field_reference: slot_object_field_reference.unwrap_or_default(),
+            output_parameters: slot_output_parameters,
+            region_container_type: slot_region_container_type.unwrap_or_default(),
+            scale: slot_scale.unwrap_or_default(),
+            source_template_api_name: slot_source_template_api_name.unwrap_or_default(),
+            source_template_provider_type: slot_source_template_provider_type.unwrap_or_default(),
+            store_output_automatically: slot_store_output_automatically.unwrap_or_default(),
+            style_properties: slot_style_properties.unwrap_or_default(),
+            validation_rule: slot_validation_rule.unwrap_or_default(),
+            visibility_rule: slot_visibility_rule.unwrap_or_default(),
         })
     }
 }
@@ -22299,24 +22186,22 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowScreenFieldInputParameter {
     const NAME: &'static str = "FlowScreenFieldInputParameter";
     const FIELDS: &'static [&'static str] = &["processMetadataValues", "name", "value"];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_process_metadata_values = crate::struct_reader::List::new();
-        let mut slot_name = crate::struct_reader::Single::new("name");
-        let mut slot_value = crate::struct_reader::Single::new("value");
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_name = None;
+        let mut slot_value = None;
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("processMetadataValues") => {
-                    slot_process_metadata_values.read(&mut map)?
-                }
-                Key::Declared("name") => slot_name.read(&mut map)?,
-                Key::Declared("value") => slot_value.read(&mut map)?,
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(2) => read_single(&mut slot_value, "value", &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
         Ok(Self {
-            process_metadata_values: slot_process_metadata_values.finish(),
-            name: slot_name.or_default(),
-            value: slot_value.or_default(),
+            process_metadata_values: slot_process_metadata_values,
+            name: slot_name.unwrap_or_default(),
+            value: slot_value.unwrap_or_default(),
         })
     }
 }
@@ -22489,24 +22374,24 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowScreenFieldOutputParameter 
     const NAME: &'static str = "FlowScreenFieldOutputParameter";
     const FIELDS: &'static [&'static str] = &["processMetadataValues", "assignToReference", "name"];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_process_metadata_values = crate::struct_reader::List::new();
-        let mut slot_assign_to_reference = crate::struct_reader::Single::new("assignToReference");
-        let mut slot_name = crate::struct_reader::Single::new("name");
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_assign_to_reference = None;
+        let mut slot_name = None;
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("processMetadataValues") => {
-                    slot_process_metadata_values.read(&mut map)?
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => {
+                    read_single(&mut slot_assign_to_reference, "assignToReference", &mut map)?
                 }
-                Key::Declared("assignToReference") => slot_assign_to_reference.read(&mut map)?,
-                Key::Declared("name") => slot_name.read(&mut map)?,
+                Some(2) => read_single(&mut slot_name, "name", &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
         Ok(Self {
-            process_metadata_values: slot_process_metadata_values.finish(),
-            assign_to_reference: slot_assign_to_reference.or_default(),
-            name: slot_name.or_default(),
+            process_metadata_values: slot_process_metadata_values,
+            assign_to_reference: slot_assign_to_reference.unwrap_or_default(),
+            name: slot_name.unwrap_or_default(),
         })
     }
 }
@@ -22620,22 +22505,24 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowScreenFieldStyleProperties 
     const NAME: &'static str = "FlowScreenFieldStyleProperties";
     const FIELDS: &'static [&'static str] = &["styleSettings", "verticalAlignment", "width"];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_style_settings = crate::struct_reader::List::new();
-        let mut slot_vertical_alignment = crate::struct_reader::Single::new("verticalAlignment");
-        let mut slot_width = crate::struct_reader::Single::new("width");
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_style_settings = Default::default();
+        let mut slot_vertical_alignment = None;
+        let mut slot_width = None;
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("styleSettings") => slot_style_settings.read(&mut map)?,
-                Key::Declared("verticalAlignment") => slot_vertical_alignment.read(&mut map)?,
-                Key::Declared("width") => slot_width.read(&mut map)?,
+                Some(0) => append(&mut slot_style_settings, &mut map)?,
+                Some(1) => {
+                    read_single(&mut slot_vertical_alignment, "verticalAlignment", &mut map)?
+                }
+                Some(2) => read_single(&mut slot_width, "width", &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
         Ok(Self {
-            style_settings: slot_style_settings.finish(),
-            vertical_alignment: slot_vertical_alignment.or_default(),
-            width: slot_width.or_default(),
+            style_settings: slot_style_settings,
+            vertical_alignment: slot_vertical_alignment.unwrap_or_default(),
+            width: slot_width.unwrap_or_default(),
         })
     }
 }
@@ -22894,30 +22781,28 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowScreenRule {
         "ruleActions",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_process_metadata_values = crate::struct_reader::List::new();
-        let mut slot_condition_logic = crate::struct_reader::Single::new("conditionLogic");
-        let mut slot_conditions = crate::struct_reader::List::new();
-        let mut slot_label = crate::struct_reader::Single::new("label");
-        let mut slot_rule_actions = crate::struct_reader::List::new();
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_condition_logic = None;
+        let mut slot_conditions = Default::default();
+        let mut slot_label = None;
+        let mut slot_rule_actions = Default::default();
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("processMetadataValues") => {
-                    slot_process_metadata_values.read(&mut map)?
-                }
-                Key::Declared("conditionLogic") => slot_condition_logic.read(&mut map)?,
-                Key::Declared("conditions") => slot_conditions.read(&mut map)?,
-                Key::Declared("label") => slot_label.read(&mut map)?,
-                Key::Declared("ruleActions") => slot_rule_actions.read(&mut map)?,
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => read_single(&mut slot_condition_logic, "conditionLogic", &mut map)?,
+                Some(2) => append(&mut slot_conditions, &mut map)?,
+                Some(3) => read_single(&mut slot_label, "label", &mut map)?,
+                Some(4) => append(&mut slot_rule_actions, &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
         Ok(Self {
-            process_metadata_values: slot_process_metadata_values.finish(),
-            condition_logic: slot_condition_logic.or_default(),
-            conditions: slot_conditions.finish(),
-            label: slot_label.or_default(),
-            rule_actions: slot_rule_actions.finish(),
+            process_metadata_values: slot_process_metadata_values,
+            condition_logic: slot_condition_logic.unwrap_or_default(),
+            conditions: slot_conditions,
+            label: slot_label.unwrap_or_default(),
+            rule_actions: slot_rule_actions,
         })
     }
 }
@@ -23072,27 +22957,25 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowScreenRuleAction {
         "value",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_process_metadata_values = crate::struct_reader::List::new();
-        let mut slot_attribute = crate::struct_reader::Single::new("attribute");
-        let mut slot_field_reference = crate::struct_reader::Single::new("fieldReference");
-        let mut slot_value = crate::struct_reader::Single::new("value");
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_attribute = None;
+        let mut slot_field_reference = None;
+        let mut slot_value = None;
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("processMetadataValues") => {
-                    slot_process_metadata_values.read(&mut map)?
-                }
-                Key::Declared("attribute") => slot_attribute.read(&mut map)?,
-                Key::Declared("fieldReference") => slot_field_reference.read(&mut map)?,
-                Key::Declared("value") => slot_value.read(&mut map)?,
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => read_single(&mut slot_attribute, "attribute", &mut map)?,
+                Some(2) => read_single(&mut slot_field_reference, "fieldReference", &mut map)?,
+                Some(3) => read_single(&mut slot_value, "value", &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
         Ok(Self {
-            process_metadata_values: slot_process_metadata_values.finish(),
-            attribute: slot_attribute.or_default(),
-            field_reference: slot_field_reference.or_default(),
-            value: slot_value.or_default(),
+            process_metadata_values: slot_process_metadata_values,
+            attribute: slot_attribute.unwrap_or_default(),
+            field_reference: slot_field_reference.unwrap_or_default(),
+            value: slot_value.unwrap_or_default(),
         })
     }
 }
@@ -23227,27 +23110,25 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowScreenStyleSetting {
         "scope",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_process_metadata_values = crate::struct_reader::List::new();
-        let mut slot_property_name = crate::struct_reader::Single::new("propertyName");
-        let mut slot_property_value = crate::struct_reader::Single::new("propertyValue");
-        let mut slot_scope = crate::struct_reader::Single::new("scope");
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_property_name = None;
+        let mut slot_property_value = None;
+        let mut slot_scope = None;
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("processMetadataValues") => {
-                    slot_process_metadata_values.read(&mut map)?
-                }
-                Key::Declared("propertyName") => slot_property_name.read(&mut map)?,
-                Key::Declared("propertyValue") => slot_property_value.read(&mut map)?,
-                Key::Declared("scope") => slot_scope.read(&mut map)?,
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => read_single(&mut slot_property_name, "propertyName", &mut map)?,
+                Some(2) => read_single(&mut slot_property_value, "propertyValue", &mut map)?,
+                Some(3) => read_single(&mut slot_scope, "scope", &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
         Ok(Self {
-            process_metadata_values: slot_process_metadata_values.finish(),
-            property_name: slot_property_name.or_default(),
-            property_value: slot_property_value.or_default(),
-            scope: slot_scope.or_default(),
+            process_metadata_values: slot_process_metadata_values,
+            property_name: slot_property_name.unwrap_or_default(),
+            property_value: slot_property_value.unwrap_or_default(),
+            scope: slot_scope.unwrap_or_default(),
         })
     }
 }
@@ -23385,27 +23266,25 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowScreenTrigger {
         "handlers",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_process_metadata_values = crate::struct_reader::List::new();
-        let mut slot_event_name = crate::struct_reader::Single::new("eventName");
-        let mut slot_event_source = crate::struct_reader::Single::new("eventSource");
-        let mut slot_handlers = crate::struct_reader::List::new();
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_event_name = None;
+        let mut slot_event_source = None;
+        let mut slot_handlers = Default::default();
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("processMetadataValues") => {
-                    slot_process_metadata_values.read(&mut map)?
-                }
-                Key::Declared("eventName") => slot_event_name.read(&mut map)?,
-                Key::Declared("eventSource") => slot_event_source.read(&mut map)?,
-                Key::Declared("handlers") => slot_handlers.read(&mut map)?,
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => read_single(&mut slot_event_name, "eventName", &mut map)?,
+                Some(2) => read_single(&mut slot_event_source, "eventSource", &mut map)?,
+                Some(3) => append(&mut slot_handlers, &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
         Ok(Self {
-            process_metadata_values: slot_process_metadata_values.finish(),
-            event_name: slot_event_name.or_default(),
-            event_source: slot_event_source.or_default(),
-            handlers: slot_handlers.finish(),
+            process_metadata_values: slot_process_metadata_values,
+            event_name: slot_event_name.unwrap_or_default(),
+            event_source: slot_event_source.unwrap_or_default(),
+            handlers: slot_handlers,
         })
     }
 }
@@ -23553,30 +23432,28 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowScreenTriggerHandler {
         "screenActionName",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_process_metadata_values = crate::struct_reader::List::new();
-        let mut slot_condition_logic = crate::struct_reader::Single::new("conditionLogic");
-        let mut slot_conditions = crate::struct_reader::List::new();
-        let mut slot_init_behavior = crate::struct_reader::Single::new("initBehavior");
-        let mut slot_screen_action_name = crate::struct_reader::Single::new("screenActionName");
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_condition_logic = None;
+        let mut slot_conditions = Default::default();
+        let mut slot_init_behavior = None;
+        let mut slot_screen_action_name = None;
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("processMetadataValues") => {
-                    slot_process_metadata_values.read(&mut map)?
-                }
-                Key::Declared("conditionLogic") => slot_condition_logic.read(&mut map)?,
-                Key::Declared("conditions") => slot_conditions.read(&mut map)?,
-                Key::Declared("initBehavior") => slot_init_behavior.read(&mut map)?,
-                Key::Declared("screenActionName") => slot_screen_action_name.read(&mut map)?,
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => read_single(&mut slot_condition_logic, "conditionLogic", &mut map)?,
+                Some(2) => append(&mut slot_conditions, &mut map)?,
+                Some(3) => read_single(&mut slot_init_behavior, "initBehavior", &mut map)?,
+                Some(4) => read_single(&mut slot_screen_action_name, "screenActionName", &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
         Ok(Self {
-            process_metadata_values: slot_process_metadata_values.finish(),
-            condition_logic: slot_condition_logic.or_default(),
-            conditions: slot_conditions.finish(),
-            init_behavior: slot_init_behavior.or_default(),
-            screen_action_name: slot_screen_action_name.or_default(),
+            process_metadata_values: slot_process_metadata_values,
+            condition_logic: slot_condition_logic.unwrap_or_default(),
+            conditions: slot_conditions,
+            init_behavior: slot_init_behavior.unwrap_or_default(),
+            screen_action_name: slot_screen_action_name.unwrap_or_default(),
         })
     }
 }
@@ -23768,61 +23645,60 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowSendToFlow {
         "storeOutputAutomatically",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_process_metadata_values = crate::struct_reader::List::new();
-        let mut slot_description = crate::struct_reader::Single::new("description");
-        let mut slot_name = crate::struct_reader::Single::new("name");
-        let mut slot_element_subtype = crate::struct_reader::Single::new("elementSubtype");
-        let mut slot_group = crate::struct_reader::Single::new("group");
-        let mut slot_label = crate::struct_reader::Single::new("label");
-        let mut slot_location_x = crate::struct_reader::Single::new("locationX");
-        let mut slot_location_y = crate::struct_reader::Single::new("locationY");
-        let mut slot_connector = crate::struct_reader::Single::new("connector");
-        let mut slot_flow_name = crate::struct_reader::Single::new("flowName");
-        let mut slot_input_assignments = crate::struct_reader::List::new();
-        let mut slot_output_assignments = crate::struct_reader::List::new();
-        let mut slot_store_output_automatically =
-            crate::struct_reader::Single::new("storeOutputAutomatically");
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_description = None;
+        let mut slot_name = None;
+        let mut slot_element_subtype = None;
+        let mut slot_group = None;
+        let mut slot_label = None;
+        let mut slot_location_x = None;
+        let mut slot_location_y = None;
+        let mut slot_connector = None;
+        let mut slot_flow_name = None;
+        let mut slot_input_assignments = Default::default();
+        let mut slot_output_assignments = Default::default();
+        let mut slot_store_output_automatically = None;
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("processMetadataValues") => {
-                    slot_process_metadata_values.read(&mut map)?
-                }
-                Key::Declared("description") => slot_description.read(&mut map)?,
-                Key::Declared("name") => slot_name.read(&mut map)?,
-                Key::Declared("elementSubtype") => {
-                    slot_element_subtype
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("group") => slot_group.read(&mut map)?,
-                Key::Declared("label") => slot_label.read(&mut map)?,
-                Key::Declared("locationX") => slot_location_x.read(&mut map)?,
-                Key::Declared("locationY") => slot_location_y.read(&mut map)?,
-                Key::Declared("connector") => slot_connector.read(&mut map)?,
-                Key::Declared("flowName") => slot_flow_name.read(&mut map)?,
-                Key::Declared("inputAssignments") => slot_input_assignments.read(&mut map)?,
-                Key::Declared("outputAssignments") => slot_output_assignments.read(&mut map)?,
-                Key::Declared("storeOutputAutomatically") => {
-                    slot_store_output_automatically
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(2) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(3) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_element_subtype,
+                    "elementSubtype",
+                    &mut map,
+                )?,
+                Some(4) => read_single(&mut slot_group, "group", &mut map)?,
+                Some(5) => read_single(&mut slot_label, "label", &mut map)?,
+                Some(6) => read_single(&mut slot_location_x, "locationX", &mut map)?,
+                Some(7) => read_single(&mut slot_location_y, "locationY", &mut map)?,
+                Some(8) => read_single(&mut slot_connector, "connector", &mut map)?,
+                Some(9) => read_single(&mut slot_flow_name, "flowName", &mut map)?,
+                Some(10) => append(&mut slot_input_assignments, &mut map)?,
+                Some(11) => append(&mut slot_output_assignments, &mut map)?,
+                Some(12) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_store_output_automatically,
+                    "storeOutputAutomatically",
+                    &mut map,
+                )?,
                 _ => ignore(&mut map)?,
             }
         }
         Ok(Self {
-            process_metadata_values: slot_process_metadata_values.finish(),
-            description: slot_description.or_default(),
-            name: slot_name.or_default(),
-            element_subtype: slot_element_subtype.or_default(),
-            group: slot_group.or_default(),
-            label: slot_label.or_default(),
-            location_x: slot_location_x.or_default(),
-            location_y: slot_location_y.or_default(),
-            connector: slot_connector.or_default(),
-            flow_name: slot_flow_name.or_default(),
-            input_assignments: slot_input_assignments.finish(),
-            output_assignments: slot_output_assignments.finish(),
-            store_output_automatically: slot_store_output_automatically.or_default(),
+            process_metadata_values: slot_process_metadata_values,
+            description: slot_description.unwrap_or_default(),
+            name: slot_name.unwrap_or_default(),
+            element_subtype: slot_element_subtype.unwrap_or_default(),
+            group: slot_group.unwrap_or_default(),
+            label: slot_label.unwrap_or_default(),
+            location_x: slot_location_x.unwrap_or_default(),
+            location_y: slot_location_y.unwrap_or_default(),
+            connector: slot_connector.unwrap_or_default(),
+            flow_name: slot_flow_name.unwrap_or_default(),
+            input_assignments: slot_input_assignments,
+            output_assignments: slot_output_assignments,
+            store_output_automatically: slot_store_output_automatically.unwrap_or_default(),
         })
     }
 }
@@ -24128,33 +24004,31 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowStage {
         "stageOrder",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_process_metadata_values = crate::struct_reader::List::new();
-        let mut slot_description = crate::struct_reader::Single::new("description");
-        let mut slot_name = crate::struct_reader::Single::new("name");
-        let mut slot_is_active = crate::struct_reader::Single::new("isActive");
-        let mut slot_label = crate::struct_reader::Single::new("label");
-        let mut slot_stage_order = crate::struct_reader::Single::new("stageOrder");
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_description = None;
+        let mut slot_name = None;
+        let mut slot_is_active = None;
+        let mut slot_label = None;
+        let mut slot_stage_order = None;
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("processMetadataValues") => {
-                    slot_process_metadata_values.read(&mut map)?
-                }
-                Key::Declared("description") => slot_description.read(&mut map)?,
-                Key::Declared("name") => slot_name.read(&mut map)?,
-                Key::Declared("isActive") => slot_is_active.read(&mut map)?,
-                Key::Declared("label") => slot_label.read(&mut map)?,
-                Key::Declared("stageOrder") => slot_stage_order.read(&mut map)?,
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(2) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(3) => read_single(&mut slot_is_active, "isActive", &mut map)?,
+                Some(4) => read_single(&mut slot_label, "label", &mut map)?,
+                Some(5) => read_single(&mut slot_stage_order, "stageOrder", &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
         Ok(Self {
-            process_metadata_values: slot_process_metadata_values.finish(),
-            description: slot_description.or_default(),
-            name: slot_name.or_default(),
-            is_active: slot_is_active.or_default(),
-            label: slot_label.or_default(),
-            stage_order: slot_stage_order.or_default(),
+            process_metadata_values: slot_process_metadata_values,
+            description: slot_description.unwrap_or_default(),
+            name: slot_name.unwrap_or_default(),
+            is_active: slot_is_active.unwrap_or_default(),
+            label: slot_label.unwrap_or_default(),
+            stage_order: slot_stage_order.unwrap_or_default(),
         })
     }
 }
@@ -24474,168 +24348,171 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowStageStep {
         "stepSubtype",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_process_metadata_values = crate::struct_reader::List::new();
-        let mut slot_description = crate::struct_reader::Single::new("description");
-        let mut slot_name = crate::struct_reader::Single::new("name");
-        let mut slot_action_name = crate::struct_reader::Single::new("actionName");
-        let mut slot_action_type = crate::struct_reader::Single::new("actionType");
-        let mut slot_assignees = crate::struct_reader::List::new();
-        let mut slot_auto_approval_action_input_parameters = crate::struct_reader::List::new();
-        let mut slot_auto_approval_action_name =
-            crate::struct_reader::Single::new("autoApprovalActionName");
-        let mut slot_auto_approval_action_output_parameters = crate::struct_reader::List::new();
-        let mut slot_auto_approval_action_type =
-            crate::struct_reader::Single::new("autoApprovalActionType");
-        let mut slot_can_assignee_edit = crate::struct_reader::Single::new("canAssigneeEdit");
-        let mut slot_debug_simulate_step = crate::struct_reader::Single::new("debugSimulateStep");
-        let mut slot_entry_action_input_parameters = crate::struct_reader::List::new();
-        let mut slot_entry_action_name = crate::struct_reader::Single::new("entryActionName");
-        let mut slot_entry_action_output_parameters = crate::struct_reader::List::new();
-        let mut slot_entry_action_type = crate::struct_reader::Single::new("entryActionType");
-        let mut slot_entry_condition_logic =
-            crate::struct_reader::Single::new("entryConditionLogic");
-        let mut slot_entry_conditions = crate::struct_reader::List::new();
-        let mut slot_exit_action_input_parameters = crate::struct_reader::List::new();
-        let mut slot_exit_action_name = crate::struct_reader::Single::new("exitActionName");
-        let mut slot_exit_action_output_parameters = crate::struct_reader::List::new();
-        let mut slot_exit_action_type = crate::struct_reader::Single::new("exitActionType");
-        let mut slot_exit_condition_logic = crate::struct_reader::Single::new("exitConditionLogic");
-        let mut slot_exit_conditions = crate::struct_reader::List::new();
-        let mut slot_input_parameters = crate::struct_reader::List::new();
-        let mut slot_label = crate::struct_reader::Single::new("label");
-        let mut slot_output_config_params = crate::struct_reader::List::new();
-        let mut slot_output_parameters = crate::struct_reader::List::new();
-        let mut slot_requires_async_processing =
-            crate::struct_reader::Single::new("requiresAsyncProcessing");
-        let mut slot_requires_multi_member_approval =
-            crate::struct_reader::Single::new("requiresMultiMemberApproval");
-        let mut slot_run_as_user = crate::struct_reader::Single::new("runAsUser");
-        let mut slot_should_lock = crate::struct_reader::Single::new("shouldLock");
-        let mut slot_slds_icon = crate::struct_reader::Single::new("sldsIcon");
-        let mut slot_step_subtype = crate::struct_reader::Single::new("stepSubtype");
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_description = None;
+        let mut slot_name = None;
+        let mut slot_action_name = None;
+        let mut slot_action_type = None;
+        let mut slot_assignees = Default::default();
+        let mut slot_auto_approval_action_input_parameters = Default::default();
+        let mut slot_auto_approval_action_name = None;
+        let mut slot_auto_approval_action_output_parameters = Default::default();
+        let mut slot_auto_approval_action_type = None;
+        let mut slot_can_assignee_edit = None;
+        let mut slot_debug_simulate_step = None;
+        let mut slot_entry_action_input_parameters = Default::default();
+        let mut slot_entry_action_name = None;
+        let mut slot_entry_action_output_parameters = Default::default();
+        let mut slot_entry_action_type = None;
+        let mut slot_entry_condition_logic = None;
+        let mut slot_entry_conditions = Default::default();
+        let mut slot_exit_action_input_parameters = Default::default();
+        let mut slot_exit_action_name = None;
+        let mut slot_exit_action_output_parameters = Default::default();
+        let mut slot_exit_action_type = None;
+        let mut slot_exit_condition_logic = None;
+        let mut slot_exit_conditions = Default::default();
+        let mut slot_input_parameters = Default::default();
+        let mut slot_label = None;
+        let mut slot_output_config_params = Default::default();
+        let mut slot_output_parameters = Default::default();
+        let mut slot_requires_async_processing = None;
+        let mut slot_requires_multi_member_approval = None;
+        let mut slot_run_as_user = None;
+        let mut slot_should_lock = None;
+        let mut slot_slds_icon = None;
+        let mut slot_step_subtype = None;
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("processMetadataValues") => {
-                    slot_process_metadata_values.read(&mut map)?
-                }
-                Key::Declared("description") => slot_description.read(&mut map)?,
-                Key::Declared("name") => slot_name.read(&mut map)?,
-                Key::Declared("actionName") => slot_action_name.read(&mut map)?,
-                Key::Declared("actionType") => {
-                    slot_action_type.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("assignees") => slot_assignees.read(&mut map)?,
-                Key::Declared("autoApprovalActionInputParameters") => {
-                    slot_auto_approval_action_input_parameters.read(&mut map)?
-                }
-                Key::Declared("autoApprovalActionName") => {
-                    slot_auto_approval_action_name.read(&mut map)?
-                }
-                Key::Declared("autoApprovalActionOutputParameters") => {
-                    slot_auto_approval_action_output_parameters.read(&mut map)?
-                }
-                Key::Declared("autoApprovalActionType") => {
-                    slot_auto_approval_action_type
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("canAssigneeEdit") => {
-                    slot_can_assignee_edit
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("debugSimulateStep") => {
-                    slot_debug_simulate_step
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("entryActionInputParameters") => {
-                    slot_entry_action_input_parameters.read(&mut map)?
-                }
-                Key::Declared("entryActionName") => slot_entry_action_name.read(&mut map)?,
-                Key::Declared("entryActionOutputParameters") => {
-                    slot_entry_action_output_parameters.read(&mut map)?
-                }
-                Key::Declared("entryActionType") => {
-                    slot_entry_action_type
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("entryConditionLogic") => {
-                    slot_entry_condition_logic.read(&mut map)?
-                }
-                Key::Declared("entryConditions") => slot_entry_conditions.read(&mut map)?,
-                Key::Declared("exitActionInputParameters") => {
-                    slot_exit_action_input_parameters.read(&mut map)?
-                }
-                Key::Declared("exitActionName") => slot_exit_action_name.read(&mut map)?,
-                Key::Declared("exitActionOutputParameters") => {
-                    slot_exit_action_output_parameters.read(&mut map)?
-                }
-                Key::Declared("exitActionType") => {
-                    slot_exit_action_type
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("exitConditionLogic") => slot_exit_condition_logic.read(&mut map)?,
-                Key::Declared("exitConditions") => slot_exit_conditions.read(&mut map)?,
-                Key::Declared("inputParameters") => slot_input_parameters.read(&mut map)?,
-                Key::Declared("label") => slot_label.read(&mut map)?,
-                Key::Declared("outputConfigParams") => slot_output_config_params.read(&mut map)?,
-                Key::Declared("outputParameters") => slot_output_parameters.read(&mut map)?,
-                Key::Declared("requiresAsyncProcessing") => {
-                    slot_requires_async_processing
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("requiresMultiMemberApproval") => {
-                    slot_requires_multi_member_approval.read(&mut map)?
-                }
-                Key::Declared("runAsUser") => {
-                    slot_run_as_user.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("shouldLock") => {
-                    slot_should_lock.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("sldsIcon") => slot_slds_icon.read(&mut map)?,
-                Key::Declared("stepSubtype") => {
-                    slot_step_subtype.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(2) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(3) => read_single(&mut slot_action_name, "actionName", &mut map)?,
+                Some(4) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_action_type,
+                    "actionType",
+                    &mut map,
+                )?,
+                Some(5) => append(&mut slot_assignees, &mut map)?,
+                Some(6) => append(&mut slot_auto_approval_action_input_parameters, &mut map)?,
+                Some(7) => read_single(
+                    &mut slot_auto_approval_action_name,
+                    "autoApprovalActionName",
+                    &mut map,
+                )?,
+                Some(8) => append(&mut slot_auto_approval_action_output_parameters, &mut map)?,
+                Some(9) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_auto_approval_action_type,
+                    "autoApprovalActionType",
+                    &mut map,
+                )?,
+                Some(10) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_can_assignee_edit,
+                    "canAssigneeEdit",
+                    &mut map,
+                )?,
+                Some(11) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_debug_simulate_step,
+                    "debugSimulateStep",
+                    &mut map,
+                )?,
+                Some(12) => append(&mut slot_entry_action_input_parameters, &mut map)?,
+                Some(13) => read_single(&mut slot_entry_action_name, "entryActionName", &mut map)?,
+                Some(14) => append(&mut slot_entry_action_output_parameters, &mut map)?,
+                Some(15) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_entry_action_type,
+                    "entryActionType",
+                    &mut map,
+                )?,
+                Some(16) => read_single(
+                    &mut slot_entry_condition_logic,
+                    "entryConditionLogic",
+                    &mut map,
+                )?,
+                Some(17) => append(&mut slot_entry_conditions, &mut map)?,
+                Some(18) => append(&mut slot_exit_action_input_parameters, &mut map)?,
+                Some(19) => read_single(&mut slot_exit_action_name, "exitActionName", &mut map)?,
+                Some(20) => append(&mut slot_exit_action_output_parameters, &mut map)?,
+                Some(21) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_exit_action_type,
+                    "exitActionType",
+                    &mut map,
+                )?,
+                Some(22) => read_single(
+                    &mut slot_exit_condition_logic,
+                    "exitConditionLogic",
+                    &mut map,
+                )?,
+                Some(23) => append(&mut slot_exit_conditions, &mut map)?,
+                Some(24) => append(&mut slot_input_parameters, &mut map)?,
+                Some(25) => read_single(&mut slot_label, "label", &mut map)?,
+                Some(26) => append(&mut slot_output_config_params, &mut map)?,
+                Some(27) => append(&mut slot_output_parameters, &mut map)?,
+                Some(28) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_requires_async_processing,
+                    "requiresAsyncProcessing",
+                    &mut map,
+                )?,
+                Some(29) => read_single(
+                    &mut slot_requires_multi_member_approval,
+                    "requiresMultiMemberApproval",
+                    &mut map,
+                )?,
+                Some(30) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_run_as_user,
+                    "runAsUser",
+                    &mut map,
+                )?,
+                Some(31) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_should_lock,
+                    "shouldLock",
+                    &mut map,
+                )?,
+                Some(32) => read_single(&mut slot_slds_icon, "sldsIcon", &mut map)?,
+                Some(33) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_step_subtype,
+                    "stepSubtype",
+                    &mut map,
+                )?,
                 _ => ignore(&mut map)?,
             }
         }
         Ok(Self {
-            process_metadata_values: slot_process_metadata_values.finish(),
-            description: slot_description.or_default(),
-            name: slot_name.or_default(),
-            action_name: slot_action_name.or_default(),
-            action_type: slot_action_type.or_default(),
-            assignees: slot_assignees.finish(),
-            auto_approval_action_input_parameters: slot_auto_approval_action_input_parameters
-                .finish(),
-            auto_approval_action_name: slot_auto_approval_action_name.or_default(),
-            auto_approval_action_output_parameters: slot_auto_approval_action_output_parameters
-                .finish(),
-            auto_approval_action_type: slot_auto_approval_action_type.or_default(),
-            can_assignee_edit: slot_can_assignee_edit.or_default(),
-            debug_simulate_step: slot_debug_simulate_step.or_default(),
-            entry_action_input_parameters: slot_entry_action_input_parameters.finish(),
-            entry_action_name: slot_entry_action_name.or_default(),
-            entry_action_output_parameters: slot_entry_action_output_parameters.finish(),
-            entry_action_type: slot_entry_action_type.or_default(),
-            entry_condition_logic: slot_entry_condition_logic.or_default(),
-            entry_conditions: slot_entry_conditions.finish(),
-            exit_action_input_parameters: slot_exit_action_input_parameters.finish(),
-            exit_action_name: slot_exit_action_name.or_default(),
-            exit_action_output_parameters: slot_exit_action_output_parameters.finish(),
-            exit_action_type: slot_exit_action_type.or_default(),
-            exit_condition_logic: slot_exit_condition_logic.or_default(),
-            exit_conditions: slot_exit_conditions.finish(),
-            input_parameters: slot_input_parameters.finish(),
-            label: slot_label.or_default(),
-            output_config_params: slot_output_config_params.finish(),
-            output_parameters: slot_output_parameters.finish(),
-            requires_async_processing: slot_requires_async_processing.or_default(),
-            requires_multi_member_approval: slot_requires_multi_member_approval.or_default(),
-            run_as_user: slot_run_as_user.or_default(),
-            should_lock: slot_should_lock.or_default(),
-            slds_icon: slot_slds_icon.or_default(),
-            step_subtype: slot_step_subtype.or_default(),
+            process_metadata_values: slot_process_metadata_values,
+            description: slot_description.unwrap_or_default(),
+            name: slot_name.unwrap_or_default(),
+            action_name: slot_action_name.unwrap_or_default(),
+            action_type: slot_action_type.unwrap_or_default(),
+            assignees: slot_assignees,
+            auto_approval_action_input_parameters: slot_auto_approval_action_input_parameters,
+            auto_approval_action_name: slot_auto_approval_action_name.unwrap_or_default(),
+            auto_approval_action_output_parameters: slot_auto_approval_action_output_parameters,
+            auto_approval_action_type: slot_auto_approval_action_type.unwrap_or_default(),
+            can_assignee_edit: slot_can_assignee_edit.unwrap_or_default(),
+            debug_simulate_step: slot_debug_simulate_step.unwrap_or_default(),
+            entry_action_input_parameters: slot_entry_action_input_parameters,
+            entry_action_name: slot_entry_action_name.unwrap_or_default(),
+            entry_action_output_parameters: slot_entry_action_output_parameters,
+            entry_action_type: slot_entry_action_type.unwrap_or_default(),
+            entry_condition_logic: slot_entry_condition_logic.unwrap_or_default(),
+            entry_conditions: slot_entry_conditions,
+            exit_action_input_parameters: slot_exit_action_input_parameters,
+            exit_action_name: slot_exit_action_name.unwrap_or_default(),
+            exit_action_output_parameters: slot_exit_action_output_parameters,
+            exit_action_type: slot_exit_action_type.unwrap_or_default(),
+            exit_condition_logic: slot_exit_condition_logic.unwrap_or_default(),
+            exit_conditions: slot_exit_conditions,
+            input_parameters: slot_input_parameters,
+            label: slot_label.unwrap_or_default(),
+            output_config_params: slot_output_config_params,
+            output_parameters: slot_output_parameters,
+            requires_async_processing: slot_requires_async_processing.unwrap_or_default(),
+            requires_multi_member_approval: slot_requires_multi_member_approval.unwrap_or_default(),
+            run_as_user: slot_run_as_user.unwrap_or_default(),
+            should_lock: slot_should_lock.unwrap_or_default(),
+            slds_icon: slot_slds_icon.unwrap_or_default(),
+            step_subtype: slot_step_subtype.unwrap_or_default(),
         })
     }
 }
@@ -25363,24 +25240,23 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowStageStepAssignee {
     const NAME: &'static str = "FlowStageStepAssignee";
     const FIELDS: &'static [&'static str] = &["processMetadataValues", "assignee", "assigneeType"];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_process_metadata_values = crate::struct_reader::List::new();
-        let mut slot_assignee = crate::struct_reader::Single::new("assignee");
-        let mut slot_assignee_type = crate::struct_reader::Single::new("assigneeType");
+        use crate::struct_reader::{append, ignore, read_single, required, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_assignee = None;
+        let mut slot_assignee_type = None;
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("processMetadataValues") => {
-                    slot_process_metadata_values.read(&mut map)?
-                }
-                Key::Declared("assignee") => slot_assignee.read(&mut map)?,
-                Key::Declared("assigneeType") => slot_assignee_type.read(&mut map)?,
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => read_single(&mut slot_assignee, "assignee", &mut map)?,
+                Some(2) => read_single(&mut slot_assignee_type, "assigneeType", &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
+        let slot_assignee_type = required(slot_assignee_type, "assigneeType", &map)?;
         Ok(Self {
-            process_metadata_values: slot_process_metadata_values.finish(),
-            assignee: slot_assignee.or_default(),
-            assignee_type: slot_assignee_type.required(&map)?,
+            process_metadata_values: slot_process_metadata_values,
+            assignee: slot_assignee.unwrap_or_default(),
+            assignee_type: slot_assignee_type,
         })
     }
 }
@@ -25562,24 +25438,22 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowStageStepAutoApprovalAction
     const NAME: &'static str = "FlowStageStepAutoApprovalActionInputParameter";
     const FIELDS: &'static [&'static str] = &["processMetadataValues", "name", "value"];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_process_metadata_values = crate::struct_reader::List::new();
-        let mut slot_name = crate::struct_reader::Single::new("name");
-        let mut slot_value = crate::struct_reader::Single::new("value");
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_name = None;
+        let mut slot_value = None;
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("processMetadataValues") => {
-                    slot_process_metadata_values.read(&mut map)?
-                }
-                Key::Declared("name") => slot_name.read(&mut map)?,
-                Key::Declared("value") => slot_value.read(&mut map)?,
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(2) => read_single(&mut slot_value, "value", &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
         Ok(Self {
-            process_metadata_values: slot_process_metadata_values.finish(),
-            name: slot_name.or_default(),
-            value: slot_value.or_default(),
+            process_metadata_values: slot_process_metadata_values,
+            name: slot_name.unwrap_or_default(),
+            value: slot_value.unwrap_or_default(),
         })
     }
 }
@@ -25687,24 +25561,24 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowStageStepAutoApprovalAction
     const NAME: &'static str = "FlowStageStepAutoApprovalActionOutputParameter";
     const FIELDS: &'static [&'static str] = &["processMetadataValues", "assignToReference", "name"];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_process_metadata_values = crate::struct_reader::List::new();
-        let mut slot_assign_to_reference = crate::struct_reader::Single::new("assignToReference");
-        let mut slot_name = crate::struct_reader::Single::new("name");
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_assign_to_reference = None;
+        let mut slot_name = None;
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("processMetadataValues") => {
-                    slot_process_metadata_values.read(&mut map)?
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => {
+                    read_single(&mut slot_assign_to_reference, "assignToReference", &mut map)?
                 }
-                Key::Declared("assignToReference") => slot_assign_to_reference.read(&mut map)?,
-                Key::Declared("name") => slot_name.read(&mut map)?,
+                Some(2) => read_single(&mut slot_name, "name", &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
         Ok(Self {
-            process_metadata_values: slot_process_metadata_values.finish(),
-            assign_to_reference: slot_assign_to_reference.or_default(),
-            name: slot_name.or_default(),
+            process_metadata_values: slot_process_metadata_values,
+            assign_to_reference: slot_assign_to_reference.unwrap_or_default(),
+            name: slot_name.unwrap_or_default(),
         })
     }
 }
@@ -25810,24 +25684,22 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowStageStepEntryActionInputPa
     const NAME: &'static str = "FlowStageStepEntryActionInputParameter";
     const FIELDS: &'static [&'static str] = &["processMetadataValues", "name", "value"];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_process_metadata_values = crate::struct_reader::List::new();
-        let mut slot_name = crate::struct_reader::Single::new("name");
-        let mut slot_value = crate::struct_reader::Single::new("value");
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_name = None;
+        let mut slot_value = None;
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("processMetadataValues") => {
-                    slot_process_metadata_values.read(&mut map)?
-                }
-                Key::Declared("name") => slot_name.read(&mut map)?,
-                Key::Declared("value") => slot_value.read(&mut map)?,
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(2) => read_single(&mut slot_value, "value", &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
         Ok(Self {
-            process_metadata_values: slot_process_metadata_values.finish(),
-            name: slot_name.or_default(),
-            value: slot_value.or_default(),
+            process_metadata_values: slot_process_metadata_values,
+            name: slot_name.unwrap_or_default(),
+            value: slot_value.unwrap_or_default(),
         })
     }
 }
@@ -25935,24 +25807,24 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowStageStepEntryActionOutputP
     const NAME: &'static str = "FlowStageStepEntryActionOutputParameter";
     const FIELDS: &'static [&'static str] = &["processMetadataValues", "assignToReference", "name"];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_process_metadata_values = crate::struct_reader::List::new();
-        let mut slot_assign_to_reference = crate::struct_reader::Single::new("assignToReference");
-        let mut slot_name = crate::struct_reader::Single::new("name");
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_assign_to_reference = None;
+        let mut slot_name = None;
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("processMetadataValues") => {
-                    slot_process_metadata_values.read(&mut map)?
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => {
+                    read_single(&mut slot_assign_to_reference, "assignToReference", &mut map)?
                 }
-                Key::Declared("assignToReference") => slot_assign_to_reference.read(&mut map)?,
-                Key::Declared("name") => slot_name.read(&mut map)?,
+                Some(2) => read_single(&mut slot_name, "name", &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
         Ok(Self {
-            process_metadata_values: slot_process_metadata_values.finish(),
-            assign_to_reference: slot_assign_to_reference.or_default(),
-            name: slot_name.or_default(),
+            process_metadata_values: slot_process_metadata_values,
+            assign_to_reference: slot_assign_to_reference.unwrap_or_default(),
+            name: slot_name.unwrap_or_default(),
         })
     }
 }
@@ -26058,24 +25930,22 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowStageStepExitActionInputPar
     const NAME: &'static str = "FlowStageStepExitActionInputParameter";
     const FIELDS: &'static [&'static str] = &["processMetadataValues", "name", "value"];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_process_metadata_values = crate::struct_reader::List::new();
-        let mut slot_name = crate::struct_reader::Single::new("name");
-        let mut slot_value = crate::struct_reader::Single::new("value");
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_name = None;
+        let mut slot_value = None;
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("processMetadataValues") => {
-                    slot_process_metadata_values.read(&mut map)?
-                }
-                Key::Declared("name") => slot_name.read(&mut map)?,
-                Key::Declared("value") => slot_value.read(&mut map)?,
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(2) => read_single(&mut slot_value, "value", &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
         Ok(Self {
-            process_metadata_values: slot_process_metadata_values.finish(),
-            name: slot_name.or_default(),
-            value: slot_value.or_default(),
+            process_metadata_values: slot_process_metadata_values,
+            name: slot_name.unwrap_or_default(),
+            value: slot_value.unwrap_or_default(),
         })
     }
 }
@@ -26183,24 +26053,24 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowStageStepExitActionOutputPa
     const NAME: &'static str = "FlowStageStepExitActionOutputParameter";
     const FIELDS: &'static [&'static str] = &["processMetadataValues", "assignToReference", "name"];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_process_metadata_values = crate::struct_reader::List::new();
-        let mut slot_assign_to_reference = crate::struct_reader::Single::new("assignToReference");
-        let mut slot_name = crate::struct_reader::Single::new("name");
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_assign_to_reference = None;
+        let mut slot_name = None;
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("processMetadataValues") => {
-                    slot_process_metadata_values.read(&mut map)?
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => {
+                    read_single(&mut slot_assign_to_reference, "assignToReference", &mut map)?
                 }
-                Key::Declared("assignToReference") => slot_assign_to_reference.read(&mut map)?,
-                Key::Declared("name") => slot_name.read(&mut map)?,
+                Some(2) => read_single(&mut slot_name, "name", &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
         Ok(Self {
-            process_metadata_values: slot_process_metadata_values.finish(),
-            assign_to_reference: slot_assign_to_reference.or_default(),
-            name: slot_name.or_default(),
+            process_metadata_values: slot_process_metadata_values,
+            assign_to_reference: slot_assign_to_reference.unwrap_or_default(),
+            name: slot_name.unwrap_or_default(),
         })
     }
 }
@@ -26306,24 +26176,22 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowStageStepInputParameter {
     const NAME: &'static str = "FlowStageStepInputParameter";
     const FIELDS: &'static [&'static str] = &["processMetadataValues", "name", "value"];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_process_metadata_values = crate::struct_reader::List::new();
-        let mut slot_name = crate::struct_reader::Single::new("name");
-        let mut slot_value = crate::struct_reader::Single::new("value");
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_name = None;
+        let mut slot_value = None;
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("processMetadataValues") => {
-                    slot_process_metadata_values.read(&mut map)?
-                }
-                Key::Declared("name") => slot_name.read(&mut map)?,
-                Key::Declared("value") => slot_value.read(&mut map)?,
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(2) => read_single(&mut slot_value, "value", &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
         Ok(Self {
-            process_metadata_values: slot_process_metadata_values.finish(),
-            name: slot_name.or_default(),
-            value: slot_value.or_default(),
+            process_metadata_values: slot_process_metadata_values,
+            name: slot_name.unwrap_or_default(),
+            value: slot_value.unwrap_or_default(),
         })
     }
 }
@@ -26433,24 +26301,22 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowStageStepOutputConfigParam 
     const NAME: &'static str = "FlowStageStepOutputConfigParam";
     const FIELDS: &'static [&'static str] = &["processMetadataValues", "name", "value"];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_process_metadata_values = crate::struct_reader::List::new();
-        let mut slot_name = crate::struct_reader::Single::new("name");
-        let mut slot_value = crate::struct_reader::Single::new("value");
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_name = None;
+        let mut slot_value = None;
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("processMetadataValues") => {
-                    slot_process_metadata_values.read(&mut map)?
-                }
-                Key::Declared("name") => slot_name.read(&mut map)?,
-                Key::Declared("value") => slot_value.read(&mut map)?,
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(2) => read_single(&mut slot_value, "value", &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
         Ok(Self {
-            process_metadata_values: slot_process_metadata_values.finish(),
-            name: slot_name.or_default(),
-            value: slot_value.or_default(),
+            process_metadata_values: slot_process_metadata_values,
+            name: slot_name.unwrap_or_default(),
+            value: slot_value.unwrap_or_default(),
         })
     }
 }
@@ -26558,24 +26424,24 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowStageStepOutputParameter {
     const NAME: &'static str = "FlowStageStepOutputParameter";
     const FIELDS: &'static [&'static str] = &["processMetadataValues", "assignToReference", "name"];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_process_metadata_values = crate::struct_reader::List::new();
-        let mut slot_assign_to_reference = crate::struct_reader::Single::new("assignToReference");
-        let mut slot_name = crate::struct_reader::Single::new("name");
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_assign_to_reference = None;
+        let mut slot_name = None;
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("processMetadataValues") => {
-                    slot_process_metadata_values.read(&mut map)?
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => {
+                    read_single(&mut slot_assign_to_reference, "assignToReference", &mut map)?
                 }
-                Key::Declared("assignToReference") => slot_assign_to_reference.read(&mut map)?,
-                Key::Declared("name") => slot_name.read(&mut map)?,
+                Some(2) => read_single(&mut slot_name, "name", &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
         Ok(Self {
-            process_metadata_values: slot_process_metadata_values.finish(),
-            assign_to_reference: slot_assign_to_reference.or_default(),
-            name: slot_name.or_default(),
+            process_metadata_values: slot_process_metadata_values,
+            assign_to_reference: slot_assign_to_reference.unwrap_or_default(),
+            name: slot_name.unwrap_or_default(),
         })
     }
 }
@@ -26959,237 +26825,269 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowStart {
         "versionString",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_process_metadata_values = crate::struct_reader::List::new();
-        let mut slot_description = crate::struct_reader::Single::new("description");
-        let mut slot_name = crate::struct_reader::Single::new("name");
-        let mut slot_element_subtype = crate::struct_reader::Single::new("elementSubtype");
-        let mut slot_group = crate::struct_reader::Single::new("group");
-        let mut slot_label = crate::struct_reader::Single::new("label");
-        let mut slot_location_x = crate::struct_reader::Single::new("locationX");
-        let mut slot_location_y = crate::struct_reader::Single::new("locationY");
-        let mut slot_activation = crate::struct_reader::Single::new("activation");
-        let mut slot_activation_def = crate::struct_reader::Single::new("activationDef");
-        let mut slot_activation_template = crate::struct_reader::Single::new("activationTemplate");
-        let mut slot_capability_types = crate::struct_reader::List::new();
-        let mut slot_condition_logic = crate::struct_reader::Single::new("conditionLogic");
-        let mut slot_conditions = crate::struct_reader::List::new();
-        let mut slot_connector = crate::struct_reader::Single::new("connector");
-        let mut slot_contact_point_dedupe_window_days =
-            crate::struct_reader::Single::new("contactPointDedupeWindowDays");
-        let mut slot_data_graph = crate::struct_reader::Single::new("dataGraph");
-        let mut slot_data_type_mappings = crate::struct_reader::List::new();
-        let mut slot_does_require_record_changed_to_meet_criteria =
-            crate::struct_reader::Single::new("doesRequireRecordChangedToMeetCriteria");
-        let mut slot_entry_type = crate::struct_reader::Single::new("entryType");
-        let mut slot_event_name = crate::struct_reader::Single::new("eventName");
-        let mut slot_event_type = crate::struct_reader::Single::new("eventType");
-        let mut slot_fan_out_action = crate::struct_reader::Single::new("fanOutAction");
-        let mut slot_filter_formula = crate::struct_reader::Single::new("filterFormula");
-        let mut slot_filter_logic = crate::struct_reader::Single::new("filterLogic");
-        let mut slot_filters = crate::struct_reader::List::new();
-        let mut slot_flow_run_as_user = crate::struct_reader::Single::new("flowRunAsUser");
-        let mut slot_form = crate::struct_reader::Single::new("form");
-        let mut slot_individual_object_related_field =
-            crate::struct_reader::Single::new("individualObjectRelatedField");
-        let mut slot_inputs = crate::struct_reader::List::new();
-        let mut slot_is_async = crate::struct_reader::Single::new("isAsync");
-        let mut slot_is_contact_point_dedupe_enabled =
-            crate::struct_reader::Single::new("isContactPointDedupeEnabled");
-        let mut slot_list_action = crate::struct_reader::Single::new("listAction");
-        let mut slot_max_batch_size = crate::struct_reader::Single::new("maxBatchSize");
-        let mut slot_object = crate::struct_reader::Single::new("object");
-        let mut slot_object_container = crate::struct_reader::Single::new("objectContainer");
-        let mut slot_platform_data_type = crate::struct_reader::Single::new("platformDataType");
-        let mut slot_prioritized_contact_points_list =
-            crate::struct_reader::Single::new("prioritizedContactPointsList");
-        let mut slot_publish_segment = crate::struct_reader::Single::new("publishSegment");
-        let mut slot_record_trigger_type = crate::struct_reader::Single::new("recordTriggerType");
-        let mut slot_reentry_mode = crate::struct_reader::Single::new("reentryMode");
-        let mut slot_related_record_object =
-            crate::struct_reader::Single::new("relatedRecordObject");
-        let mut slot_related_record_primary_field =
-            crate::struct_reader::Single::new("relatedRecordPrimaryField");
-        let mut slot_related_record_reference_field =
-            crate::struct_reader::Single::new("relatedRecordReferenceField");
-        let mut slot_schedule = crate::struct_reader::Single::new("schedule");
-        let mut slot_scheduled_paths = crate::struct_reader::List::new();
-        let mut slot_segment = crate::struct_reader::Single::new("segment");
-        let mut slot_send_msg_to_one_contact_pt_per_indv =
-            crate::struct_reader::Single::new("sendMsgToOneContactPtPerIndv");
-        let mut slot_trigger_type = crate::struct_reader::Single::new("triggerType");
-        let mut slot_triggering_data_graph =
-            crate::struct_reader::Single::new("triggeringDataGraph");
-        let mut slot_triggering_data_model_object_path =
-            crate::struct_reader::Single::new("triggeringDataModelObjectPath");
-        let mut slot_triggers = crate::struct_reader::List::new();
-        let mut slot_version_string = crate::struct_reader::Single::new("versionString");
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_description = None;
+        let mut slot_name = None;
+        let mut slot_element_subtype = None;
+        let mut slot_group = None;
+        let mut slot_label = None;
+        let mut slot_location_x = None;
+        let mut slot_location_y = None;
+        let mut slot_activation = None;
+        let mut slot_activation_def = None;
+        let mut slot_activation_template = None;
+        let mut slot_capability_types = Default::default();
+        let mut slot_condition_logic = None;
+        let mut slot_conditions = Default::default();
+        let mut slot_connector = None;
+        let mut slot_contact_point_dedupe_window_days = None;
+        let mut slot_data_graph = None;
+        let mut slot_data_type_mappings = Default::default();
+        let mut slot_does_require_record_changed_to_meet_criteria = None;
+        let mut slot_entry_type = None;
+        let mut slot_event_name = None;
+        let mut slot_event_type = None;
+        let mut slot_fan_out_action = None;
+        let mut slot_filter_formula = None;
+        let mut slot_filter_logic = None;
+        let mut slot_filters = Default::default();
+        let mut slot_flow_run_as_user = None;
+        let mut slot_form = None;
+        let mut slot_individual_object_related_field = None;
+        let mut slot_inputs = Default::default();
+        let mut slot_is_async = None;
+        let mut slot_is_contact_point_dedupe_enabled = None;
+        let mut slot_list_action = None;
+        let mut slot_max_batch_size = None;
+        let mut slot_object = None;
+        let mut slot_object_container = None;
+        let mut slot_platform_data_type = None;
+        let mut slot_prioritized_contact_points_list = None;
+        let mut slot_publish_segment = None;
+        let mut slot_record_trigger_type = None;
+        let mut slot_reentry_mode = None;
+        let mut slot_related_record_object = None;
+        let mut slot_related_record_primary_field = None;
+        let mut slot_related_record_reference_field = None;
+        let mut slot_schedule = None;
+        let mut slot_scheduled_paths = Default::default();
+        let mut slot_segment = None;
+        let mut slot_send_msg_to_one_contact_pt_per_indv = None;
+        let mut slot_trigger_type = None;
+        let mut slot_triggering_data_graph = None;
+        let mut slot_triggering_data_model_object_path = None;
+        let mut slot_triggers = Default::default();
+        let mut slot_version_string = None;
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("processMetadataValues") => {
-                    slot_process_metadata_values.read(&mut map)?
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(2) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(3) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_element_subtype,
+                    "elementSubtype",
+                    &mut map,
+                )?,
+                Some(4) => read_single(&mut slot_group, "group", &mut map)?,
+                Some(5) => read_single(&mut slot_label, "label", &mut map)?,
+                Some(6) => read_single(&mut slot_location_x, "locationX", &mut map)?,
+                Some(7) => read_single(&mut slot_location_y, "locationY", &mut map)?,
+                Some(8) => read_single(&mut slot_activation, "activation", &mut map)?,
+                Some(9) => read_single(&mut slot_activation_def, "activationDef", &mut map)?,
+                Some(10) => read_single(
+                    &mut slot_activation_template,
+                    "activationTemplate",
+                    &mut map,
+                )?,
+                Some(11) => append(&mut slot_capability_types, &mut map)?,
+                Some(12) => read_single(&mut slot_condition_logic, "conditionLogic", &mut map)?,
+                Some(13) => append(&mut slot_conditions, &mut map)?,
+                Some(14) => read_single(&mut slot_connector, "connector", &mut map)?,
+                Some(15) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_contact_point_dedupe_window_days,
+                    "contactPointDedupeWindowDays",
+                    &mut map,
+                )?,
+                Some(16) => read_single(&mut slot_data_graph, "dataGraph", &mut map)?,
+                Some(17) => append(&mut slot_data_type_mappings, &mut map)?,
+                Some(18) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_does_require_record_changed_to_meet_criteria,
+                    "doesRequireRecordChangedToMeetCriteria",
+                    &mut map,
+                )?,
+                Some(19) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_entry_type,
+                    "entryType",
+                    &mut map,
+                )?,
+                Some(20) => read_single(&mut slot_event_name, "eventName", &mut map)?,
+                Some(21) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_event_type,
+                    "eventType",
+                    &mut map,
+                )?,
+                Some(22) => read_single(&mut slot_fan_out_action, "fanOutAction", &mut map)?,
+                Some(23) => read_single(&mut slot_filter_formula, "filterFormula", &mut map)?,
+                Some(24) => read_single(&mut slot_filter_logic, "filterLogic", &mut map)?,
+                Some(25) => append(&mut slot_filters, &mut map)?,
+                Some(26) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_flow_run_as_user,
+                    "flowRunAsUser",
+                    &mut map,
+                )?,
+                Some(27) => read_single(&mut slot_form, "form", &mut map)?,
+                Some(28) => read_single(
+                    &mut slot_individual_object_related_field,
+                    "individualObjectRelatedField",
+                    &mut map,
+                )?,
+                Some(29) => append(&mut slot_inputs, &mut map)?,
+                Some(30) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_async,
+                    "isAsync",
+                    &mut map,
+                )?,
+                Some(31) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_contact_point_dedupe_enabled,
+                    "isContactPointDedupeEnabled",
+                    &mut map,
+                )?,
+                Some(32) => read_single(&mut slot_list_action, "listAction", &mut map)?,
+                Some(33) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_max_batch_size,
+                    "maxBatchSize",
+                    &mut map,
+                )?,
+                Some(34) => read_single(&mut slot_object, "object", &mut map)?,
+                Some(35) => read_single(&mut slot_object_container, "objectContainer", &mut map)?,
+                Some(36) => {
+                    read_single(&mut slot_platform_data_type, "platformDataType", &mut map)?
                 }
-                Key::Declared("description") => slot_description.read(&mut map)?,
-                Key::Declared("name") => slot_name.read(&mut map)?,
-                Key::Declared("elementSubtype") => {
-                    slot_element_subtype
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("group") => slot_group.read(&mut map)?,
-                Key::Declared("label") => slot_label.read(&mut map)?,
-                Key::Declared("locationX") => slot_location_x.read(&mut map)?,
-                Key::Declared("locationY") => slot_location_y.read(&mut map)?,
-                Key::Declared("activation") => slot_activation.read(&mut map)?,
-                Key::Declared("activationDef") => slot_activation_def.read(&mut map)?,
-                Key::Declared("activationTemplate") => slot_activation_template.read(&mut map)?,
-                Key::Declared("capabilityTypes") => slot_capability_types.read(&mut map)?,
-                Key::Declared("conditionLogic") => slot_condition_logic.read(&mut map)?,
-                Key::Declared("conditions") => slot_conditions.read(&mut map)?,
-                Key::Declared("connector") => slot_connector.read(&mut map)?,
-                Key::Declared("contactPointDedupeWindowDays") => {
-                    slot_contact_point_dedupe_window_days
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("dataGraph") => slot_data_graph.read(&mut map)?,
-                Key::Declared("dataTypeMappings") => slot_data_type_mappings.read(&mut map)?,
-                Key::Declared("doesRequireRecordChangedToMeetCriteria") => {
-                    slot_does_require_record_changed_to_meet_criteria
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("entryType") => {
-                    slot_entry_type.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("eventName") => slot_event_name.read(&mut map)?,
-                Key::Declared("eventType") => {
-                    slot_event_type.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("fanOutAction") => slot_fan_out_action.read(&mut map)?,
-                Key::Declared("filterFormula") => slot_filter_formula.read(&mut map)?,
-                Key::Declared("filterLogic") => slot_filter_logic.read(&mut map)?,
-                Key::Declared("filters") => slot_filters.read(&mut map)?,
-                Key::Declared("flowRunAsUser") => {
-                    slot_flow_run_as_user
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("form") => slot_form.read(&mut map)?,
-                Key::Declared("individualObjectRelatedField") => {
-                    slot_individual_object_related_field.read(&mut map)?
-                }
-                Key::Declared("inputs") => slot_inputs.read(&mut map)?,
-                Key::Declared("isAsync") => {
-                    slot_is_async.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("isContactPointDedupeEnabled") => {
-                    slot_is_contact_point_dedupe_enabled
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("listAction") => slot_list_action.read(&mut map)?,
-                Key::Declared("maxBatchSize") => {
-                    slot_max_batch_size.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("object") => slot_object.read(&mut map)?,
-                Key::Declared("objectContainer") => slot_object_container.read(&mut map)?,
-                Key::Declared("platformDataType") => slot_platform_data_type.read(&mut map)?,
-                Key::Declared("prioritizedContactPointsList") => {
-                    slot_prioritized_contact_points_list.read(&mut map)?
-                }
-                Key::Declared("publishSegment") => {
-                    slot_publish_segment
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("recordTriggerType") => {
-                    slot_record_trigger_type
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("reentryMode") => {
-                    slot_reentry_mode.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("relatedRecordObject") => {
-                    slot_related_record_object.read(&mut map)?
-                }
-                Key::Declared("relatedRecordPrimaryField") => {
-                    slot_related_record_primary_field.read(&mut map)?
-                }
-                Key::Declared("relatedRecordReferenceField") => {
-                    slot_related_record_reference_field.read(&mut map)?
-                }
-                Key::Declared("schedule") => slot_schedule.read(&mut map)?,
-                Key::Declared("scheduledPaths") => slot_scheduled_paths.read(&mut map)?,
-                Key::Declared("segment") => slot_segment.read(&mut map)?,
-                Key::Declared("sendMsgToOneContactPtPerIndv") => {
-                    slot_send_msg_to_one_contact_pt_per_indv
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("triggerType") => {
-                    slot_trigger_type.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("triggeringDataGraph") => {
-                    slot_triggering_data_graph.read(&mut map)?
-                }
-                Key::Declared("triggeringDataModelObjectPath") => {
-                    slot_triggering_data_model_object_path.read(&mut map)?
-                }
-                Key::Declared("triggers") => slot_triggers.read(&mut map)?,
-                Key::Declared("versionString") => slot_version_string.read(&mut map)?,
+                Some(37) => read_single(
+                    &mut slot_prioritized_contact_points_list,
+                    "prioritizedContactPointsList",
+                    &mut map,
+                )?,
+                Some(38) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_publish_segment,
+                    "publishSegment",
+                    &mut map,
+                )?,
+                Some(39) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_record_trigger_type,
+                    "recordTriggerType",
+                    &mut map,
+                )?,
+                Some(40) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_reentry_mode,
+                    "reentryMode",
+                    &mut map,
+                )?,
+                Some(41) => read_single(
+                    &mut slot_related_record_object,
+                    "relatedRecordObject",
+                    &mut map,
+                )?,
+                Some(42) => read_single(
+                    &mut slot_related_record_primary_field,
+                    "relatedRecordPrimaryField",
+                    &mut map,
+                )?,
+                Some(43) => read_single(
+                    &mut slot_related_record_reference_field,
+                    "relatedRecordReferenceField",
+                    &mut map,
+                )?,
+                Some(44) => read_single(&mut slot_schedule, "schedule", &mut map)?,
+                Some(45) => append(&mut slot_scheduled_paths, &mut map)?,
+                Some(46) => read_single(&mut slot_segment, "segment", &mut map)?,
+                Some(47) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_send_msg_to_one_contact_pt_per_indv,
+                    "sendMsgToOneContactPtPerIndv",
+                    &mut map,
+                )?,
+                Some(48) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_trigger_type,
+                    "triggerType",
+                    &mut map,
+                )?,
+                Some(49) => read_single(
+                    &mut slot_triggering_data_graph,
+                    "triggeringDataGraph",
+                    &mut map,
+                )?,
+                Some(50) => read_single(
+                    &mut slot_triggering_data_model_object_path,
+                    "triggeringDataModelObjectPath",
+                    &mut map,
+                )?,
+                Some(51) => append(&mut slot_triggers, &mut map)?,
+                Some(52) => read_single(&mut slot_version_string, "versionString", &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
         Ok(Self {
-            process_metadata_values: slot_process_metadata_values.finish(),
-            description: slot_description.or_default(),
-            name: slot_name.or_default(),
-            element_subtype: slot_element_subtype.or_default(),
-            group: slot_group.or_default(),
-            label: slot_label.or_default(),
-            location_x: slot_location_x.or_default(),
-            location_y: slot_location_y.or_default(),
-            activation: slot_activation.or_default(),
-            activation_def: slot_activation_def.or_default(),
-            activation_template: slot_activation_template.or_default(),
-            capability_types: slot_capability_types.finish(),
-            condition_logic: slot_condition_logic.or_default(),
-            conditions: slot_conditions.finish(),
-            connector: slot_connector.or_default(),
-            contact_point_dedupe_window_days: slot_contact_point_dedupe_window_days.or_default(),
-            data_graph: slot_data_graph.or_default(),
-            data_type_mappings: slot_data_type_mappings.finish(),
+            process_metadata_values: slot_process_metadata_values,
+            description: slot_description.unwrap_or_default(),
+            name: slot_name.unwrap_or_default(),
+            element_subtype: slot_element_subtype.unwrap_or_default(),
+            group: slot_group.unwrap_or_default(),
+            label: slot_label.unwrap_or_default(),
+            location_x: slot_location_x.unwrap_or_default(),
+            location_y: slot_location_y.unwrap_or_default(),
+            activation: slot_activation.unwrap_or_default(),
+            activation_def: slot_activation_def.unwrap_or_default(),
+            activation_template: slot_activation_template.unwrap_or_default(),
+            capability_types: slot_capability_types,
+            condition_logic: slot_condition_logic.unwrap_or_default(),
+            conditions: slot_conditions,
+            connector: slot_connector.unwrap_or_default(),
+            contact_point_dedupe_window_days: slot_contact_point_dedupe_window_days
+                .unwrap_or_default(),
+            data_graph: slot_data_graph.unwrap_or_default(),
+            data_type_mappings: slot_data_type_mappings,
             does_require_record_changed_to_meet_criteria:
-                slot_does_require_record_changed_to_meet_criteria.or_default(),
-            entry_type: slot_entry_type.or_default(),
-            event_name: slot_event_name.or_default(),
-            event_type: slot_event_type.or_default(),
-            fan_out_action: slot_fan_out_action.or_default(),
-            filter_formula: slot_filter_formula.or_default(),
-            filter_logic: slot_filter_logic.or_default(),
-            filters: slot_filters.finish(),
-            flow_run_as_user: slot_flow_run_as_user.or_default(),
-            form: slot_form.or_default(),
-            individual_object_related_field: slot_individual_object_related_field.or_default(),
-            inputs: slot_inputs.finish(),
-            is_async: slot_is_async.or_default(),
-            is_contact_point_dedupe_enabled: slot_is_contact_point_dedupe_enabled.or_default(),
-            list_action: slot_list_action.or_default(),
-            max_batch_size: slot_max_batch_size.or_default(),
-            object: slot_object.or_default(),
-            object_container: slot_object_container.or_default(),
-            platform_data_type: slot_platform_data_type.or_default(),
-            prioritized_contact_points_list: slot_prioritized_contact_points_list.or_default(),
-            publish_segment: slot_publish_segment.or_default(),
-            record_trigger_type: slot_record_trigger_type.or_default(),
-            reentry_mode: slot_reentry_mode.or_default(),
-            related_record_object: slot_related_record_object.or_default(),
-            related_record_primary_field: slot_related_record_primary_field.or_default(),
-            related_record_reference_field: slot_related_record_reference_field.or_default(),
-            schedule: slot_schedule.or_default(),
-            scheduled_paths: slot_scheduled_paths.finish(),
-            segment: slot_segment.or_default(),
+                slot_does_require_record_changed_to_meet_criteria.unwrap_or_default(),
+            entry_type: slot_entry_type.unwrap_or_default(),
+            event_name: slot_event_name.unwrap_or_default(),
+            event_type: slot_event_type.unwrap_or_default(),
+            fan_out_action: slot_fan_out_action.unwrap_or_default(),
+            filter_formula: slot_filter_formula.unwrap_or_default(),
+            filter_logic: slot_filter_logic.unwrap_or_default(),
+            filters: slot_filters,
+            flow_run_as_user: slot_flow_run_as_user.unwrap_or_default(),
+            form: slot_form.unwrap_or_default(),
+            individual_object_related_field: slot_individual_object_related_field
+                .unwrap_or_default(),
+            inputs: slot_inputs,
+            is_async: slot_is_async.unwrap_or_default(),
+            is_contact_point_dedupe_enabled: slot_is_contact_point_dedupe_enabled
+                .unwrap_or_default(),
+            list_action: slot_list_action.unwrap_or_default(),
+            max_batch_size: slot_max_batch_size.unwrap_or_default(),
+            object: slot_object.unwrap_or_default(),
+            object_container: slot_object_container.unwrap_or_default(),
+            platform_data_type: slot_platform_data_type.unwrap_or_default(),
+            prioritized_contact_points_list: slot_prioritized_contact_points_list
+                .unwrap_or_default(),
+            publish_segment: slot_publish_segment.unwrap_or_default(),
+            record_trigger_type: slot_record_trigger_type.unwrap_or_default(),
+            reentry_mode: slot_reentry_mode.unwrap_or_default(),
+            related_record_object: slot_related_record_object.unwrap_or_default(),
+            related_record_primary_field: slot_related_record_primary_field.unwrap_or_default(),
+            related_record_reference_field: slot_related_record_reference_field.unwrap_or_default(),
+            schedule: slot_schedule.unwrap_or_default(),
+            scheduled_paths: slot_scheduled_paths,
+            segment: slot_segment.unwrap_or_default(),
             send_msg_to_one_contact_pt_per_indv: slot_send_msg_to_one_contact_pt_per_indv
-                .or_default(),
-            trigger_type: slot_trigger_type.or_default(),
-            triggering_data_graph: slot_triggering_data_graph.or_default(),
-            triggering_data_model_object_path: slot_triggering_data_model_object_path.or_default(),
-            triggers: slot_triggers.finish(),
-            version_string: slot_version_string.or_default(),
+                .unwrap_or_default(),
+            trigger_type: slot_trigger_type.unwrap_or_default(),
+            triggering_data_graph: slot_triggering_data_graph.unwrap_or_default(),
+            triggering_data_model_object_path: slot_triggering_data_model_object_path
+                .unwrap_or_default(),
+            triggers: slot_triggers,
+            version_string: slot_version_string.unwrap_or_default(),
         })
     }
 }
@@ -28316,24 +28214,22 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowStartInputParameter {
     const NAME: &'static str = "FlowStartInputParameter";
     const FIELDS: &'static [&'static str] = &["processMetadataValues", "name", "value"];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_process_metadata_values = crate::struct_reader::List::new();
-        let mut slot_name = crate::struct_reader::Single::new("name");
-        let mut slot_value = crate::struct_reader::Single::new("value");
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_name = None;
+        let mut slot_value = None;
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("processMetadataValues") => {
-                    slot_process_metadata_values.read(&mut map)?
-                }
-                Key::Declared("name") => slot_name.read(&mut map)?,
-                Key::Declared("value") => slot_value.read(&mut map)?,
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(2) => read_single(&mut slot_value, "value", &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
         Ok(Self {
-            process_metadata_values: slot_process_metadata_values.finish(),
-            name: slot_name.or_default(),
-            value: slot_value.or_default(),
+            process_metadata_values: slot_process_metadata_values,
+            name: slot_name.unwrap_or_default(),
+            value: slot_value.unwrap_or_default(),
         })
     }
 }
@@ -28473,45 +28369,44 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowStep {
         "connectors",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_process_metadata_values = crate::struct_reader::List::new();
-        let mut slot_description = crate::struct_reader::Single::new("description");
-        let mut slot_name = crate::struct_reader::Single::new("name");
-        let mut slot_element_subtype = crate::struct_reader::Single::new("elementSubtype");
-        let mut slot_group = crate::struct_reader::Single::new("group");
-        let mut slot_label = crate::struct_reader::Single::new("label");
-        let mut slot_location_x = crate::struct_reader::Single::new("locationX");
-        let mut slot_location_y = crate::struct_reader::Single::new("locationY");
-        let mut slot_connectors = crate::struct_reader::List::new();
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_description = None;
+        let mut slot_name = None;
+        let mut slot_element_subtype = None;
+        let mut slot_group = None;
+        let mut slot_label = None;
+        let mut slot_location_x = None;
+        let mut slot_location_y = None;
+        let mut slot_connectors = Default::default();
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("processMetadataValues") => {
-                    slot_process_metadata_values.read(&mut map)?
-                }
-                Key::Declared("description") => slot_description.read(&mut map)?,
-                Key::Declared("name") => slot_name.read(&mut map)?,
-                Key::Declared("elementSubtype") => {
-                    slot_element_subtype
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("group") => slot_group.read(&mut map)?,
-                Key::Declared("label") => slot_label.read(&mut map)?,
-                Key::Declared("locationX") => slot_location_x.read(&mut map)?,
-                Key::Declared("locationY") => slot_location_y.read(&mut map)?,
-                Key::Declared("connectors") => slot_connectors.read(&mut map)?,
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(2) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(3) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_element_subtype,
+                    "elementSubtype",
+                    &mut map,
+                )?,
+                Some(4) => read_single(&mut slot_group, "group", &mut map)?,
+                Some(5) => read_single(&mut slot_label, "label", &mut map)?,
+                Some(6) => read_single(&mut slot_location_x, "locationX", &mut map)?,
+                Some(7) => read_single(&mut slot_location_y, "locationY", &mut map)?,
+                Some(8) => append(&mut slot_connectors, &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
         Ok(Self {
-            process_metadata_values: slot_process_metadata_values.finish(),
-            description: slot_description.or_default(),
-            name: slot_name.or_default(),
-            element_subtype: slot_element_subtype.or_default(),
-            group: slot_group.or_default(),
-            label: slot_label.or_default(),
-            location_x: slot_location_x.or_default(),
-            location_y: slot_location_y.or_default(),
-            connectors: slot_connectors.finish(),
+            process_metadata_values: slot_process_metadata_values,
+            description: slot_description.unwrap_or_default(),
+            name: slot_name.unwrap_or_default(),
+            element_subtype: slot_element_subtype.unwrap_or_default(),
+            group: slot_group.unwrap_or_default(),
+            label: slot_label.unwrap_or_default(),
+            location_x: slot_location_x.unwrap_or_default(),
+            location_y: slot_location_y.unwrap_or_default(),
+            connectors: slot_connectors,
         })
     }
 }
@@ -28768,61 +28663,60 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowSubflow {
         "storeOutputAutomatically",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_process_metadata_values = crate::struct_reader::List::new();
-        let mut slot_description = crate::struct_reader::Single::new("description");
-        let mut slot_name = crate::struct_reader::Single::new("name");
-        let mut slot_element_subtype = crate::struct_reader::Single::new("elementSubtype");
-        let mut slot_group = crate::struct_reader::Single::new("group");
-        let mut slot_label = crate::struct_reader::Single::new("label");
-        let mut slot_location_x = crate::struct_reader::Single::new("locationX");
-        let mut slot_location_y = crate::struct_reader::Single::new("locationY");
-        let mut slot_connector = crate::struct_reader::Single::new("connector");
-        let mut slot_flow_name = crate::struct_reader::Single::new("flowName");
-        let mut slot_input_assignments = crate::struct_reader::List::new();
-        let mut slot_output_assignments = crate::struct_reader::List::new();
-        let mut slot_store_output_automatically =
-            crate::struct_reader::Single::new("storeOutputAutomatically");
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_description = None;
+        let mut slot_name = None;
+        let mut slot_element_subtype = None;
+        let mut slot_group = None;
+        let mut slot_label = None;
+        let mut slot_location_x = None;
+        let mut slot_location_y = None;
+        let mut slot_connector = None;
+        let mut slot_flow_name = None;
+        let mut slot_input_assignments = Default::default();
+        let mut slot_output_assignments = Default::default();
+        let mut slot_store_output_automatically = None;
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("processMetadataValues") => {
-                    slot_process_metadata_values.read(&mut map)?
-                }
-                Key::Declared("description") => slot_description.read(&mut map)?,
-                Key::Declared("name") => slot_name.read(&mut map)?,
-                Key::Declared("elementSubtype") => {
-                    slot_element_subtype
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("group") => slot_group.read(&mut map)?,
-                Key::Declared("label") => slot_label.read(&mut map)?,
-                Key::Declared("locationX") => slot_location_x.read(&mut map)?,
-                Key::Declared("locationY") => slot_location_y.read(&mut map)?,
-                Key::Declared("connector") => slot_connector.read(&mut map)?,
-                Key::Declared("flowName") => slot_flow_name.read(&mut map)?,
-                Key::Declared("inputAssignments") => slot_input_assignments.read(&mut map)?,
-                Key::Declared("outputAssignments") => slot_output_assignments.read(&mut map)?,
-                Key::Declared("storeOutputAutomatically") => {
-                    slot_store_output_automatically
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(2) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(3) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_element_subtype,
+                    "elementSubtype",
+                    &mut map,
+                )?,
+                Some(4) => read_single(&mut slot_group, "group", &mut map)?,
+                Some(5) => read_single(&mut slot_label, "label", &mut map)?,
+                Some(6) => read_single(&mut slot_location_x, "locationX", &mut map)?,
+                Some(7) => read_single(&mut slot_location_y, "locationY", &mut map)?,
+                Some(8) => read_single(&mut slot_connector, "connector", &mut map)?,
+                Some(9) => read_single(&mut slot_flow_name, "flowName", &mut map)?,
+                Some(10) => append(&mut slot_input_assignments, &mut map)?,
+                Some(11) => append(&mut slot_output_assignments, &mut map)?,
+                Some(12) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_store_output_automatically,
+                    "storeOutputAutomatically",
+                    &mut map,
+                )?,
                 _ => ignore(&mut map)?,
             }
         }
         Ok(Self {
-            process_metadata_values: slot_process_metadata_values.finish(),
-            description: slot_description.or_default(),
-            name: slot_name.or_default(),
-            element_subtype: slot_element_subtype.or_default(),
-            group: slot_group.or_default(),
-            label: slot_label.or_default(),
-            location_x: slot_location_x.or_default(),
-            location_y: slot_location_y.or_default(),
-            connector: slot_connector.or_default(),
-            flow_name: slot_flow_name.or_default(),
-            input_assignments: slot_input_assignments.finish(),
-            output_assignments: slot_output_assignments.finish(),
-            store_output_automatically: slot_store_output_automatically.or_default(),
+            process_metadata_values: slot_process_metadata_values,
+            description: slot_description.unwrap_or_default(),
+            name: slot_name.unwrap_or_default(),
+            element_subtype: slot_element_subtype.unwrap_or_default(),
+            group: slot_group.unwrap_or_default(),
+            label: slot_label.unwrap_or_default(),
+            location_x: slot_location_x.unwrap_or_default(),
+            location_y: slot_location_y.unwrap_or_default(),
+            connector: slot_connector.unwrap_or_default(),
+            flow_name: slot_flow_name.unwrap_or_default(),
+            input_assignments: slot_input_assignments,
+            output_assignments: slot_output_assignments,
+            store_output_automatically: slot_store_output_automatically.unwrap_or_default(),
         })
     }
 }
@@ -29111,24 +29005,22 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowSubflowInputAssignment {
     const NAME: &'static str = "FlowSubflowInputAssignment";
     const FIELDS: &'static [&'static str] = &["processMetadataValues", "name", "value"];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_process_metadata_values = crate::struct_reader::List::new();
-        let mut slot_name = crate::struct_reader::Single::new("name");
-        let mut slot_value = crate::struct_reader::Single::new("value");
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_name = None;
+        let mut slot_value = None;
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("processMetadataValues") => {
-                    slot_process_metadata_values.read(&mut map)?
-                }
-                Key::Declared("name") => slot_name.read(&mut map)?,
-                Key::Declared("value") => slot_value.read(&mut map)?,
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(2) => read_single(&mut slot_value, "value", &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
         Ok(Self {
-            process_metadata_values: slot_process_metadata_values.finish(),
-            name: slot_name.or_default(),
-            value: slot_value.or_default(),
+            process_metadata_values: slot_process_metadata_values,
+            name: slot_name.unwrap_or_default(),
+            value: slot_value.unwrap_or_default(),
         })
     }
 }
@@ -29242,24 +29134,24 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowSubflowOutputAssignment {
     const NAME: &'static str = "FlowSubflowOutputAssignment";
     const FIELDS: &'static [&'static str] = &["processMetadataValues", "assignToReference", "name"];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_process_metadata_values = crate::struct_reader::List::new();
-        let mut slot_assign_to_reference = crate::struct_reader::Single::new("assignToReference");
-        let mut slot_name = crate::struct_reader::Single::new("name");
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_assign_to_reference = None;
+        let mut slot_name = None;
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("processMetadataValues") => {
-                    slot_process_metadata_values.read(&mut map)?
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => {
+                    read_single(&mut slot_assign_to_reference, "assignToReference", &mut map)?
                 }
-                Key::Declared("assignToReference") => slot_assign_to_reference.read(&mut map)?,
-                Key::Declared("name") => slot_name.read(&mut map)?,
+                Some(2) => read_single(&mut slot_name, "name", &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
         Ok(Self {
-            process_metadata_values: slot_process_metadata_values.finish(),
-            assign_to_reference: slot_assign_to_reference.or_default(),
-            name: slot_name.or_default(),
+            process_metadata_values: slot_process_metadata_values,
+            assign_to_reference: slot_assign_to_reference.unwrap_or_default(),
+            name: slot_name.unwrap_or_default(),
         })
     }
 }
@@ -29433,78 +29325,75 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowTest {
         "testType",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
-        let mut slot_description = crate::struct_reader::Single::new("description");
-        let mut slot_does_commit_changes = crate::struct_reader::Single::new("doesCommitChanges");
-        let mut slot_does_skip_start_conditions =
-            crate::struct_reader::Single::new("doesSkipStartConditions");
-        let mut slot_does_test_wait_element =
-            crate::struct_reader::Single::new("doesTestWaitElement");
-        let mut slot_flow_api_name = crate::struct_reader::Single::new("flowApiName");
-        let mut slot_flow_test_data_sources = crate::struct_reader::List::new();
-        let mut slot_flow_test_flow_versions = crate::struct_reader::List::new();
-        let mut slot_is_subflow_use_latest_flow_ver =
-            crate::struct_reader::Single::new("isSubflowUseLatestFlowVer");
-        let mut slot_isolated_object_external_keys = crate::struct_reader::List::new();
-        let mut slot_label = crate::struct_reader::Single::new("label");
-        let mut slot_run_test_as_user = crate::struct_reader::Single::new("runTestAsUser");
-        let mut slot_test_points = crate::struct_reader::List::new();
-        let mut slot_test_type = crate::struct_reader::Single::new("testType");
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        let mut slot_full_name = None;
+        let mut slot_description = None;
+        let mut slot_does_commit_changes = None;
+        let mut slot_does_skip_start_conditions = None;
+        let mut slot_does_test_wait_element = None;
+        let mut slot_flow_api_name = None;
+        let mut slot_flow_test_data_sources = Default::default();
+        let mut slot_flow_test_flow_versions = Default::default();
+        let mut slot_is_subflow_use_latest_flow_ver = None;
+        let mut slot_isolated_object_external_keys = Default::default();
+        let mut slot_label = None;
+        let mut slot_run_test_as_user = None;
+        let mut slot_test_points = Default::default();
+        let mut slot_test_type = None;
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
-                Key::Declared("description") => slot_description.read(&mut map)?,
-                Key::Declared("doesCommitChanges") => {
-                    slot_does_commit_changes
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("doesSkipStartConditions") => {
-                    slot_does_skip_start_conditions
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("doesTestWaitElement") => {
-                    slot_does_test_wait_element
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("flowApiName") => slot_flow_api_name.read(&mut map)?,
-                Key::Declared("flowTestDataSources") => {
-                    slot_flow_test_data_sources.read(&mut map)?
-                }
-                Key::Declared("flowTestFlowVersions") => {
-                    slot_flow_test_flow_versions.read(&mut map)?
-                }
-                Key::Declared("isSubflowUseLatestFlowVer") => {
-                    slot_is_subflow_use_latest_flow_ver
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("isolatedObjectExternalKeys") => {
-                    slot_isolated_object_external_keys.read(&mut map)?
-                }
-                Key::Declared("label") => slot_label.read(&mut map)?,
-                Key::Declared("runTestAsUser") => slot_run_test_as_user.read(&mut map)?,
-                Key::Declared("testPoints") => slot_test_points.read(&mut map)?,
-                Key::Declared("testType") => {
-                    slot_test_type.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(2) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_does_commit_changes,
+                    "doesCommitChanges",
+                    &mut map,
+                )?,
+                Some(3) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_does_skip_start_conditions,
+                    "doesSkipStartConditions",
+                    &mut map,
+                )?,
+                Some(4) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_does_test_wait_element,
+                    "doesTestWaitElement",
+                    &mut map,
+                )?,
+                Some(5) => read_single(&mut slot_flow_api_name, "flowApiName", &mut map)?,
+                Some(6) => append(&mut slot_flow_test_data_sources, &mut map)?,
+                Some(7) => append(&mut slot_flow_test_flow_versions, &mut map)?,
+                Some(8) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_subflow_use_latest_flow_ver,
+                    "isSubflowUseLatestFlowVer",
+                    &mut map,
+                )?,
+                Some(9) => append(&mut slot_isolated_object_external_keys, &mut map)?,
+                Some(10) => read_single(&mut slot_label, "label", &mut map)?,
+                Some(11) => read_single(&mut slot_run_test_as_user, "runTestAsUser", &mut map)?,
+                Some(12) => append(&mut slot_test_points, &mut map)?,
+                Some(13) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_test_type,
+                    "testType",
+                    &mut map,
+                )?,
                 _ => ignore(&mut map)?,
             }
         }
         Ok(Self {
-            full_name: slot_full_name.or_default(),
-            description: slot_description.or_default(),
-            does_commit_changes: slot_does_commit_changes.or_default(),
-            does_skip_start_conditions: slot_does_skip_start_conditions.or_default(),
-            does_test_wait_element: slot_does_test_wait_element.or_default(),
-            flow_api_name: slot_flow_api_name.or_default(),
-            flow_test_data_sources: slot_flow_test_data_sources.finish(),
-            flow_test_flow_versions: slot_flow_test_flow_versions.finish(),
-            is_subflow_use_latest_flow_ver: slot_is_subflow_use_latest_flow_ver.or_default(),
-            isolated_object_external_keys: slot_isolated_object_external_keys.finish(),
-            label: slot_label.or_default(),
-            run_test_as_user: slot_run_test_as_user.or_default(),
-            test_points: slot_test_points.finish(),
-            test_type: slot_test_type.or_default(),
+            full_name: slot_full_name.unwrap_or_default(),
+            description: slot_description.unwrap_or_default(),
+            does_commit_changes: slot_does_commit_changes.unwrap_or_default(),
+            does_skip_start_conditions: slot_does_skip_start_conditions.unwrap_or_default(),
+            does_test_wait_element: slot_does_test_wait_element.unwrap_or_default(),
+            flow_api_name: slot_flow_api_name.unwrap_or_default(),
+            flow_test_data_sources: slot_flow_test_data_sources,
+            flow_test_flow_versions: slot_flow_test_flow_versions,
+            is_subflow_use_latest_flow_ver: slot_is_subflow_use_latest_flow_ver.unwrap_or_default(),
+            isolated_object_external_keys: slot_isolated_object_external_keys,
+            label: slot_label.unwrap_or_default(),
+            run_test_as_user: slot_run_test_as_user.unwrap_or_default(),
+            test_points: slot_test_points,
+            test_type: slot_test_type.unwrap_or_default(),
         })
     }
 }
@@ -29832,19 +29721,19 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowTestAssertion {
     const NAME: &'static str = "FlowTestAssertion";
     const FIELDS: &'static [&'static str] = &["conditions", "errorMessage"];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_conditions = crate::struct_reader::List::new();
-        let mut slot_error_message = crate::struct_reader::Single::new("errorMessage");
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_conditions = Default::default();
+        let mut slot_error_message = None;
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("conditions") => slot_conditions.read(&mut map)?,
-                Key::Declared("errorMessage") => slot_error_message.read(&mut map)?,
+                Some(0) => append(&mut slot_conditions, &mut map)?,
+                Some(1) => read_single(&mut slot_error_message, "errorMessage", &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
         Ok(Self {
-            conditions: slot_conditions.finish(),
-            error_message: slot_error_message.or_default(),
+            conditions: slot_conditions,
+            error_message: slot_error_message.unwrap_or_default(),
         })
     }
 }
@@ -29911,7 +29800,7 @@ pub(crate) static FLOW_TEST_ASSERTION_DESCRIPTOR: crate::descriptor::TypeDescrip
 impl crate::descriptor::Described for FlowTestAssertion {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_TEST_ASSERTION_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct FlowTestCondition {
     #[serde(rename = "leftValueReference", default)]
@@ -29924,34 +29813,6 @@ pub struct FlowTestCondition {
         skip_serializing_if = "Option::is_none"
     )]
     pub right_value: Option<FlowTestReferenceOrValue>,
-}
-impl<'de> serde::Deserialize<'de> for FlowTestCondition {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for FlowTestCondition {
-    const NAME: &'static str = "FlowTestCondition";
-    const FIELDS: &'static [&'static str] = &["leftValueReference", "operator", "rightValue"];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_left_value_reference = crate::struct_reader::Single::new("leftValueReference");
-        let mut slot_operator = crate::struct_reader::Single::new("operator");
-        let mut slot_right_value = crate::struct_reader::Single::new("rightValue");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("leftValueReference") => slot_left_value_reference.read(&mut map)?,
-                Key::Declared("operator") => slot_operator.read(&mut map)?,
-                Key::Declared("rightValue") => slot_right_value.read(&mut map)?,
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            left_value_reference: slot_left_value_reference.or_default(),
-            operator: slot_operator.required(&map)?,
-            right_value: slot_right_value.or_default(),
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl FlowTestCondition {
@@ -30034,7 +29895,7 @@ pub(crate) static FLOW_TEST_CONDITION_DESCRIPTOR: crate::descriptor::TypeDescrip
 impl crate::descriptor::Described for FlowTestCondition {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_TEST_CONDITION_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct FlowTestDataSource {
     #[serde(rename = "apexClass", default, skip_serializing_if = "Option::is_none")]
@@ -30047,34 +29908,6 @@ pub struct FlowTestDataSource {
         skip_serializing_if = "Option::is_none"
     )]
     pub test_data_json: Option<String>,
-}
-impl<'de> serde::Deserialize<'de> for FlowTestDataSource {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for FlowTestDataSource {
-    const NAME: &'static str = "FlowTestDataSource";
-    const FIELDS: &'static [&'static str] = &["apexClass", "dataSourceType", "testDataJson"];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_apex_class = crate::struct_reader::Single::new("apexClass");
-        let mut slot_data_source_type = crate::struct_reader::Single::new("dataSourceType");
-        let mut slot_test_data_json = crate::struct_reader::Single::new("testDataJson");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("apexClass") => slot_apex_class.read(&mut map)?,
-                Key::Declared("dataSourceType") => slot_data_source_type.read(&mut map)?,
-                Key::Declared("testDataJson") => slot_test_data_json.read(&mut map)?,
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            apex_class: slot_apex_class.or_default(),
-            data_source_type: slot_data_source_type.required(&map)?,
-            test_data_json: slot_test_data_json.or_default(),
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl FlowTestDataSource {
@@ -30220,33 +30053,11 @@ impl crate::descriptor::Described for FlowTestDataSourceType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &FLOW_TEST_DATA_SOURCE_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct FlowTestExtKeyField {
     #[serde(rename = "fieldName", default)]
     pub field_name: String,
-}
-impl<'de> serde::Deserialize<'de> for FlowTestExtKeyField {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for FlowTestExtKeyField {
-    const NAME: &'static str = "FlowTestExtKeyField";
-    const FIELDS: &'static [&'static str] = &["fieldName"];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_field_name = crate::struct_reader::Single::new("fieldName");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("fieldName") => slot_field_name.read(&mut map)?,
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            field_name: slot_field_name.or_default(),
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl FlowTestExtKeyField {
@@ -30290,33 +30101,11 @@ impl crate::descriptor::Described for FlowTestExtKeyField {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &FLOW_TEST_EXT_KEY_FIELD_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct FlowTestFlowVersion {
     #[serde(rename = "flowVersionNumber", default)]
     pub flow_version_number: String,
-}
-impl<'de> serde::Deserialize<'de> for FlowTestFlowVersion {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for FlowTestFlowVersion {
-    const NAME: &'static str = "FlowTestFlowVersion";
-    const FIELDS: &'static [&'static str] = &["flowVersionNumber"];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_flow_version_number = crate::struct_reader::Single::new("flowVersionNumber");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("flowVersionNumber") => slot_flow_version_number.read(&mut map)?,
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            flow_version_number: slot_flow_version_number.or_default(),
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl FlowTestFlowVersion {
@@ -30377,19 +30166,19 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowTestIsolObjExtlKey {
     const NAME: &'static str = "FlowTestIsolObjExtlKey";
     const FIELDS: &'static [&'static str] = &["keyFields", "objectType"];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_key_fields = crate::struct_reader::List::new();
-        let mut slot_object_type = crate::struct_reader::Single::new("objectType");
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_key_fields = Default::default();
+        let mut slot_object_type = None;
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("keyFields") => slot_key_fields.read(&mut map)?,
-                Key::Declared("objectType") => slot_object_type.read(&mut map)?,
+                Some(0) => append(&mut slot_key_fields, &mut map)?,
+                Some(1) => read_single(&mut slot_object_type, "objectType", &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
         Ok(Self {
-            key_fields: slot_key_fields.finish(),
-            object_type: slot_object_type.or_default(),
+            key_fields: slot_key_fields,
+            object_type: slot_object_type.unwrap_or_default(),
         })
     }
 }
@@ -30460,7 +30249,7 @@ impl crate::descriptor::Described for FlowTestIsolObjExtlKey {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &FLOW_TEST_ISOL_OBJ_EXTL_KEY_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct FlowTestParameter {
     #[serde(rename = "leftValueReference", default)]
@@ -30469,34 +30258,6 @@ pub struct FlowTestParameter {
     pub r#type: FlowTestParameterType,
     #[serde(rename = "value", default)]
     pub value: FlowTestReferenceOrValue,
-}
-impl<'de> serde::Deserialize<'de> for FlowTestParameter {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for FlowTestParameter {
-    const NAME: &'static str = "FlowTestParameter";
-    const FIELDS: &'static [&'static str] = &["leftValueReference", "type", "value"];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_left_value_reference = crate::struct_reader::Single::new("leftValueReference");
-        let mut slot_type = crate::struct_reader::Single::new("type");
-        let mut slot_value = crate::struct_reader::Single::new("value");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("leftValueReference") => slot_left_value_reference.read(&mut map)?,
-                Key::Declared("type") => slot_type.read(&mut map)?,
-                Key::Declared("value") => slot_value.read(&mut map)?,
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            left_value_reference: slot_left_value_reference.or_default(),
-            r#type: slot_type.required(&map)?,
-            value: slot_value.or_default(),
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl FlowTestParameter {
@@ -30697,34 +30458,36 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowTestPoint {
         "pathAfterMockOutput",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_assertions = crate::struct_reader::List::new();
-        let mut slot_element_api_name = crate::struct_reader::Single::new("elementApiName");
-        let mut slot_is_use_mock_output = crate::struct_reader::Single::new("isUseMockOutput");
-        let mut slot_parameters = crate::struct_reader::List::new();
-        let mut slot_path_after_mock_output =
-            crate::struct_reader::Single::new("pathAfterMockOutput");
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        let mut slot_assertions = Default::default();
+        let mut slot_element_api_name = None;
+        let mut slot_is_use_mock_output = None;
+        let mut slot_parameters = Default::default();
+        let mut slot_path_after_mock_output = None;
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("assertions") => slot_assertions.read(&mut map)?,
-                Key::Declared("elementApiName") => slot_element_api_name.read(&mut map)?,
-                Key::Declared("isUseMockOutput") => {
-                    slot_is_use_mock_output
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("parameters") => slot_parameters.read(&mut map)?,
-                Key::Declared("pathAfterMockOutput") => {
-                    slot_path_after_mock_output.read(&mut map)?
-                }
+                Some(0) => append(&mut slot_assertions, &mut map)?,
+                Some(1) => read_single(&mut slot_element_api_name, "elementApiName", &mut map)?,
+                Some(2) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_use_mock_output,
+                    "isUseMockOutput",
+                    &mut map,
+                )?,
+                Some(3) => append(&mut slot_parameters, &mut map)?,
+                Some(4) => read_single(
+                    &mut slot_path_after_mock_output,
+                    "pathAfterMockOutput",
+                    &mut map,
+                )?,
                 _ => ignore(&mut map)?,
             }
         }
         Ok(Self {
-            assertions: slot_assertions.finish(),
-            element_api_name: slot_element_api_name.or_default(),
-            is_use_mock_output: slot_is_use_mock_output.or_default(),
-            parameters: slot_parameters.finish(),
-            path_after_mock_output: slot_path_after_mock_output.or_default(),
+            assertions: slot_assertions,
+            element_api_name: slot_element_api_name.unwrap_or_default(),
+            is_use_mock_output: slot_is_use_mock_output.unwrap_or_default(),
+            parameters: slot_parameters,
+            path_after_mock_output: slot_path_after_mock_output.unwrap_or_default(),
         })
     }
 }
@@ -30929,47 +30692,51 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowTestReferenceOrValue {
         "timeValue",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_boolean_value = crate::struct_reader::Single::new("booleanValue");
-        let mut slot_collection_elements = crate::struct_reader::List::new();
-        let mut slot_date_time_value = crate::struct_reader::Single::new("dateTimeValue");
-        let mut slot_date_value = crate::struct_reader::Single::new("dateValue");
-        let mut slot_element_reference = crate::struct_reader::Single::new("elementReference");
-        let mut slot_json_value = crate::struct_reader::Single::new("jsonValue");
-        let mut slot_number_value = crate::struct_reader::Single::new("numberValue");
-        let mut slot_sobject_value = crate::struct_reader::Single::new("sobjectValue");
-        let mut slot_string_value = crate::struct_reader::Single::new("stringValue");
-        let mut slot_time_value = crate::struct_reader::Single::new("timeValue");
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        let mut slot_boolean_value = None;
+        let mut slot_collection_elements = Default::default();
+        let mut slot_date_time_value = None;
+        let mut slot_date_value = None;
+        let mut slot_element_reference = None;
+        let mut slot_json_value = None;
+        let mut slot_number_value = None;
+        let mut slot_sobject_value = None;
+        let mut slot_string_value = None;
+        let mut slot_time_value = None;
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("booleanValue") => {
-                    slot_boolean_value.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("collectionElements") => slot_collection_elements.read(&mut map)?,
-                Key::Declared("dateTimeValue") => slot_date_time_value.read(&mut map)?,
-                Key::Declared("dateValue") => slot_date_value.read(&mut map)?,
-                Key::Declared("elementReference") => slot_element_reference.read(&mut map)?,
-                Key::Declared("jsonValue") => slot_json_value.read(&mut map)?,
-                Key::Declared("numberValue") => {
-                    slot_number_value.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("sobjectValue") => slot_sobject_value.read(&mut map)?,
-                Key::Declared("stringValue") => slot_string_value.read(&mut map)?,
-                Key::Declared("timeValue") => slot_time_value.read(&mut map)?,
+                Some(0) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_boolean_value,
+                    "booleanValue",
+                    &mut map,
+                )?,
+                Some(1) => append(&mut slot_collection_elements, &mut map)?,
+                Some(2) => read_single(&mut slot_date_time_value, "dateTimeValue", &mut map)?,
+                Some(3) => read_single(&mut slot_date_value, "dateValue", &mut map)?,
+                Some(4) => read_single(&mut slot_element_reference, "elementReference", &mut map)?,
+                Some(5) => read_single(&mut slot_json_value, "jsonValue", &mut map)?,
+                Some(6) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_number_value,
+                    "numberValue",
+                    &mut map,
+                )?,
+                Some(7) => read_single(&mut slot_sobject_value, "sobjectValue", &mut map)?,
+                Some(8) => read_single(&mut slot_string_value, "stringValue", &mut map)?,
+                Some(9) => read_single(&mut slot_time_value, "timeValue", &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
         Ok(Self {
-            boolean_value: slot_boolean_value.or_default(),
-            collection_elements: slot_collection_elements.finish(),
-            date_time_value: slot_date_time_value.or_default(),
-            date_value: slot_date_value.or_default(),
-            element_reference: slot_element_reference.or_default(),
-            json_value: slot_json_value.or_default(),
-            number_value: slot_number_value.or_default(),
-            sobject_value: slot_sobject_value.or_default(),
-            string_value: slot_string_value.or_default(),
-            time_value: slot_time_value.or_default(),
+            boolean_value: slot_boolean_value.unwrap_or_default(),
+            collection_elements: slot_collection_elements,
+            date_time_value: slot_date_time_value.unwrap_or_default(),
+            date_value: slot_date_value.unwrap_or_default(),
+            element_reference: slot_element_reference.unwrap_or_default(),
+            json_value: slot_json_value.unwrap_or_default(),
+            number_value: slot_number_value.unwrap_or_default(),
+            sobject_value: slot_sobject_value.unwrap_or_default(),
+            string_value: slot_string_value.unwrap_or_default(),
+            time_value: slot_time_value.unwrap_or_default(),
         })
     }
 }
@@ -31274,34 +31041,32 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowTextTemplate {
         "text",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_process_metadata_values = crate::struct_reader::List::new();
-        let mut slot_description = crate::struct_reader::Single::new("description");
-        let mut slot_name = crate::struct_reader::Single::new("name");
-        let mut slot_is_viewed_as_plain_text =
-            crate::struct_reader::Single::new("isViewedAsPlainText");
-        let mut slot_text = crate::struct_reader::Single::new("text");
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_description = None;
+        let mut slot_name = None;
+        let mut slot_is_viewed_as_plain_text = None;
+        let mut slot_text = None;
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("processMetadataValues") => {
-                    slot_process_metadata_values.read(&mut map)?
-                }
-                Key::Declared("description") => slot_description.read(&mut map)?,
-                Key::Declared("name") => slot_name.read(&mut map)?,
-                Key::Declared("isViewedAsPlainText") => {
-                    slot_is_viewed_as_plain_text
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("text") => slot_text.read(&mut map)?,
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(2) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(3) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_viewed_as_plain_text,
+                    "isViewedAsPlainText",
+                    &mut map,
+                )?,
+                Some(4) => read_single(&mut slot_text, "text", &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
         Ok(Self {
-            process_metadata_values: slot_process_metadata_values.finish(),
-            description: slot_description.or_default(),
-            name: slot_name.or_default(),
-            is_viewed_as_plain_text: slot_is_viewed_as_plain_text.or_default(),
-            text: slot_text.or_default(),
+            process_metadata_values: slot_process_metadata_values,
+            description: slot_description.unwrap_or_default(),
+            name: slot_name.unwrap_or_default(),
+            is_viewed_as_plain_text: slot_is_viewed_as_plain_text.unwrap_or_default(),
+            text: slot_text.unwrap_or_default(),
         })
     }
 }
@@ -31576,79 +31341,84 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowTransform {
         "transformValues",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_process_metadata_values = crate::struct_reader::List::new();
-        let mut slot_description = crate::struct_reader::Single::new("description");
-        let mut slot_name = crate::struct_reader::Single::new("name");
-        let mut slot_element_subtype = crate::struct_reader::Single::new("elementSubtype");
-        let mut slot_group = crate::struct_reader::Single::new("group");
-        let mut slot_label = crate::struct_reader::Single::new("label");
-        let mut slot_location_x = crate::struct_reader::Single::new("locationX");
-        let mut slot_location_y = crate::struct_reader::Single::new("locationY");
-        let mut slot_apex_class = crate::struct_reader::Single::new("apexClass");
-        let mut slot_connector = crate::struct_reader::Single::new("connector");
-        let mut slot_data_type = crate::struct_reader::Single::new("dataType");
-        let mut slot_is_collection = crate::struct_reader::Single::new("isCollection");
-        let mut slot_object_type = crate::struct_reader::Single::new("objectType");
-        let mut slot_scale = crate::struct_reader::Single::new("scale");
-        let mut slot_schema_uri = crate::struct_reader::Single::new("schemaUri");
-        let mut slot_store_output_automatically =
-            crate::struct_reader::Single::new("storeOutputAutomatically");
-        let mut slot_transform_values = crate::struct_reader::List::new();
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_description = None;
+        let mut slot_name = None;
+        let mut slot_element_subtype = None;
+        let mut slot_group = None;
+        let mut slot_label = None;
+        let mut slot_location_x = None;
+        let mut slot_location_y = None;
+        let mut slot_apex_class = None;
+        let mut slot_connector = None;
+        let mut slot_data_type = None;
+        let mut slot_is_collection = None;
+        let mut slot_object_type = None;
+        let mut slot_scale = None;
+        let mut slot_schema_uri = None;
+        let mut slot_store_output_automatically = None;
+        let mut slot_transform_values = Default::default();
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("processMetadataValues") => {
-                    slot_process_metadata_values.read(&mut map)?
-                }
-                Key::Declared("description") => slot_description.read(&mut map)?,
-                Key::Declared("name") => slot_name.read(&mut map)?,
-                Key::Declared("elementSubtype") => {
-                    slot_element_subtype
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("group") => slot_group.read(&mut map)?,
-                Key::Declared("label") => slot_label.read(&mut map)?,
-                Key::Declared("locationX") => slot_location_x.read(&mut map)?,
-                Key::Declared("locationY") => slot_location_y.read(&mut map)?,
-                Key::Declared("apexClass") => slot_apex_class.read(&mut map)?,
-                Key::Declared("connector") => slot_connector.read(&mut map)?,
-                Key::Declared("dataType") => {
-                    slot_data_type.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("isCollection") => {
-                    slot_is_collection.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("objectType") => slot_object_type.read(&mut map)?,
-                Key::Declared("scale") => {
-                    slot_scale.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("schemaUri") => slot_schema_uri.read(&mut map)?,
-                Key::Declared("storeOutputAutomatically") => {
-                    slot_store_output_automatically
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("transformValues") => slot_transform_values.read(&mut map)?,
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(2) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(3) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_element_subtype,
+                    "elementSubtype",
+                    &mut map,
+                )?,
+                Some(4) => read_single(&mut slot_group, "group", &mut map)?,
+                Some(5) => read_single(&mut slot_label, "label", &mut map)?,
+                Some(6) => read_single(&mut slot_location_x, "locationX", &mut map)?,
+                Some(7) => read_single(&mut slot_location_y, "locationY", &mut map)?,
+                Some(8) => read_single(&mut slot_apex_class, "apexClass", &mut map)?,
+                Some(9) => read_single(&mut slot_connector, "connector", &mut map)?,
+                Some(10) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_data_type,
+                    "dataType",
+                    &mut map,
+                )?,
+                Some(11) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_collection,
+                    "isCollection",
+                    &mut map,
+                )?,
+                Some(12) => read_single(&mut slot_object_type, "objectType", &mut map)?,
+                Some(13) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_scale,
+                    "scale",
+                    &mut map,
+                )?,
+                Some(14) => read_single(&mut slot_schema_uri, "schemaUri", &mut map)?,
+                Some(15) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_store_output_automatically,
+                    "storeOutputAutomatically",
+                    &mut map,
+                )?,
+                Some(16) => append(&mut slot_transform_values, &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
         Ok(Self {
-            process_metadata_values: slot_process_metadata_values.finish(),
-            description: slot_description.or_default(),
-            name: slot_name.or_default(),
-            element_subtype: slot_element_subtype.or_default(),
-            group: slot_group.or_default(),
-            label: slot_label.or_default(),
-            location_x: slot_location_x.or_default(),
-            location_y: slot_location_y.or_default(),
-            apex_class: slot_apex_class.or_default(),
-            connector: slot_connector.or_default(),
-            data_type: slot_data_type.or_default(),
-            is_collection: slot_is_collection.or_default(),
-            object_type: slot_object_type.or_default(),
-            scale: slot_scale.or_default(),
-            schema_uri: slot_schema_uri.or_default(),
-            store_output_automatically: slot_store_output_automatically.or_default(),
-            transform_values: slot_transform_values.finish(),
+            process_metadata_values: slot_process_metadata_values,
+            description: slot_description.unwrap_or_default(),
+            name: slot_name.unwrap_or_default(),
+            element_subtype: slot_element_subtype.unwrap_or_default(),
+            group: slot_group.unwrap_or_default(),
+            label: slot_label.unwrap_or_default(),
+            location_x: slot_location_x.unwrap_or_default(),
+            location_y: slot_location_y.unwrap_or_default(),
+            apex_class: slot_apex_class.unwrap_or_default(),
+            connector: slot_connector.unwrap_or_default(),
+            data_type: slot_data_type.unwrap_or_default(),
+            is_collection: slot_is_collection.unwrap_or_default(),
+            object_type: slot_object_type.unwrap_or_default(),
+            scale: slot_scale.unwrap_or_default(),
+            schema_uri: slot_schema_uri.unwrap_or_default(),
+            store_output_automatically: slot_store_output_automatically.unwrap_or_default(),
+            transform_values: slot_transform_values,
         })
     }
 }
@@ -32026,38 +31796,40 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowTransformValue {
         "transformValueName",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_process_metadata_values = crate::struct_reader::List::new();
-        let mut slot_transform_value_actions = crate::struct_reader::List::new();
-        let mut slot_transform_value_description =
-            crate::struct_reader::Single::new("transformValueDescription");
-        let mut slot_transform_value_label =
-            crate::struct_reader::Single::new("transformValueLabel");
-        let mut slot_transform_value_name = crate::struct_reader::Single::new("transformValueName");
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_transform_value_actions = Default::default();
+        let mut slot_transform_value_description = None;
+        let mut slot_transform_value_label = None;
+        let mut slot_transform_value_name = None;
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("processMetadataValues") => {
-                    slot_process_metadata_values.read(&mut map)?
-                }
-                Key::Declared("transformValueActions") => {
-                    slot_transform_value_actions.read(&mut map)?
-                }
-                Key::Declared("transformValueDescription") => {
-                    slot_transform_value_description.read(&mut map)?
-                }
-                Key::Declared("transformValueLabel") => {
-                    slot_transform_value_label.read(&mut map)?
-                }
-                Key::Declared("transformValueName") => slot_transform_value_name.read(&mut map)?,
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => append(&mut slot_transform_value_actions, &mut map)?,
+                Some(2) => read_single(
+                    &mut slot_transform_value_description,
+                    "transformValueDescription",
+                    &mut map,
+                )?,
+                Some(3) => read_single(
+                    &mut slot_transform_value_label,
+                    "transformValueLabel",
+                    &mut map,
+                )?,
+                Some(4) => read_single(
+                    &mut slot_transform_value_name,
+                    "transformValueName",
+                    &mut map,
+                )?,
                 _ => ignore(&mut map)?,
             }
         }
         Ok(Self {
-            process_metadata_values: slot_process_metadata_values.finish(),
-            transform_value_actions: slot_transform_value_actions.finish(),
-            transform_value_description: slot_transform_value_description.or_default(),
-            transform_value_label: slot_transform_value_label.or_default(),
-            transform_value_name: slot_transform_value_name.or_default(),
+            process_metadata_values: slot_process_metadata_values,
+            transform_value_actions: slot_transform_value_actions,
+            transform_value_description: slot_transform_value_description.unwrap_or_default(),
+            transform_value_label: slot_transform_value_label.unwrap_or_default(),
+            transform_value_name: slot_transform_value_name.unwrap_or_default(),
         })
     }
 }
@@ -32247,51 +32019,58 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowTransformValueAction {
         "value",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_process_metadata_values = crate::struct_reader::List::new();
-        let mut slot_action_name = crate::struct_reader::Single::new("actionName");
-        let mut slot_action_type = crate::struct_reader::Single::new("actionType");
-        let mut slot_action_version_string =
-            crate::struct_reader::Single::new("actionVersionString");
-        let mut slot_assign_to_reference = crate::struct_reader::Single::new("assignToReference");
-        let mut slot_input_parameters = crate::struct_reader::List::new();
-        let mut slot_name = crate::struct_reader::Single::new("name");
-        let mut slot_output_field_api_name =
-            crate::struct_reader::Single::new("outputFieldApiName");
-        let mut slot_transform_type = crate::struct_reader::Single::new("transformType");
-        let mut slot_value = crate::struct_reader::Single::new("value");
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, required, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_action_name = None;
+        let mut slot_action_type = None;
+        let mut slot_action_version_string = None;
+        let mut slot_assign_to_reference = None;
+        let mut slot_input_parameters = Default::default();
+        let mut slot_name = None;
+        let mut slot_output_field_api_name = None;
+        let mut slot_transform_type = None;
+        let mut slot_value = None;
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("processMetadataValues") => {
-                    slot_process_metadata_values.read(&mut map)?
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => read_single(&mut slot_action_name, "actionName", &mut map)?,
+                Some(2) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_action_type,
+                    "actionType",
+                    &mut map,
+                )?,
+                Some(3) => read_single(
+                    &mut slot_action_version_string,
+                    "actionVersionString",
+                    &mut map,
+                )?,
+                Some(4) => {
+                    read_single(&mut slot_assign_to_reference, "assignToReference", &mut map)?
                 }
-                Key::Declared("actionName") => slot_action_name.read(&mut map)?,
-                Key::Declared("actionType") => {
-                    slot_action_type.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("actionVersionString") => {
-                    slot_action_version_string.read(&mut map)?
-                }
-                Key::Declared("assignToReference") => slot_assign_to_reference.read(&mut map)?,
-                Key::Declared("inputParameters") => slot_input_parameters.read(&mut map)?,
-                Key::Declared("name") => slot_name.read(&mut map)?,
-                Key::Declared("outputFieldApiName") => slot_output_field_api_name.read(&mut map)?,
-                Key::Declared("transformType") => slot_transform_type.read(&mut map)?,
-                Key::Declared("value") => slot_value.read(&mut map)?,
+                Some(5) => append(&mut slot_input_parameters, &mut map)?,
+                Some(6) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(7) => read_single(
+                    &mut slot_output_field_api_name,
+                    "outputFieldApiName",
+                    &mut map,
+                )?,
+                Some(8) => read_single(&mut slot_transform_type, "transformType", &mut map)?,
+                Some(9) => read_single(&mut slot_value, "value", &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
+        let slot_transform_type = required(slot_transform_type, "transformType", &map)?;
         Ok(Self {
-            process_metadata_values: slot_process_metadata_values.finish(),
-            action_name: slot_action_name.or_default(),
-            action_type: slot_action_type.or_default(),
-            action_version_string: slot_action_version_string.or_default(),
-            assign_to_reference: slot_assign_to_reference.or_default(),
-            input_parameters: slot_input_parameters.finish(),
-            name: slot_name.or_default(),
-            output_field_api_name: slot_output_field_api_name.or_default(),
-            transform_type: slot_transform_type.required(&map)?,
-            value: slot_value.or_default(),
+            process_metadata_values: slot_process_metadata_values,
+            action_name: slot_action_name.unwrap_or_default(),
+            action_type: slot_action_type.unwrap_or_default(),
+            action_version_string: slot_action_version_string.unwrap_or_default(),
+            assign_to_reference: slot_assign_to_reference.unwrap_or_default(),
+            input_parameters: slot_input_parameters,
+            name: slot_name.unwrap_or_default(),
+            output_field_api_name: slot_output_field_api_name.unwrap_or_default(),
+            transform_type: slot_transform_type,
+            value: slot_value.unwrap_or_default(),
         })
     }
 }
@@ -32530,24 +32309,22 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowTransformValueActionInputPa
     const NAME: &'static str = "FlowTransformValueActionInputParameter";
     const FIELDS: &'static [&'static str] = &["processMetadataValues", "name", "value"];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_process_metadata_values = crate::struct_reader::List::new();
-        let mut slot_name = crate::struct_reader::Single::new("name");
-        let mut slot_value = crate::struct_reader::Single::new("value");
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_name = None;
+        let mut slot_value = None;
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("processMetadataValues") => {
-                    slot_process_metadata_values.read(&mut map)?
-                }
-                Key::Declared("name") => slot_name.read(&mut map)?,
-                Key::Declared("value") => slot_value.read(&mut map)?,
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(2) => read_single(&mut slot_value, "value", &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
         Ok(Self {
-            process_metadata_values: slot_process_metadata_values.finish(),
-            name: slot_name.or_default(),
-            value: slot_value.or_default(),
+            process_metadata_values: slot_process_metadata_values,
+            name: slot_name.unwrap_or_default(),
+            value: slot_value.unwrap_or_default(),
         })
     }
 }
@@ -32925,40 +32702,45 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowValueMap {
         "valueMapEntries",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
-        let mut slot_default_value = crate::struct_reader::Single::new("defaultValue");
-        let mut slot_default_value_strategy =
-            crate::struct_reader::Single::new("defaultValueStrategy");
-        let mut slot_description = crate::struct_reader::Single::new("description");
-        let mut slot_label = crate::struct_reader::Single::new("label");
-        let mut slot_source_type = crate::struct_reader::Single::new("sourceType");
-        let mut slot_target_type = crate::struct_reader::Single::new("targetType");
-        let mut slot_value_map_entries = crate::struct_reader::List::new();
+        use crate::struct_reader::{append, ignore, read_single, required, Keys};
+        let mut slot_full_name = None;
+        let mut slot_default_value = None;
+        let mut slot_default_value_strategy = None;
+        let mut slot_description = None;
+        let mut slot_label = None;
+        let mut slot_source_type = None;
+        let mut slot_target_type = None;
+        let mut slot_value_map_entries = Default::default();
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
-                Key::Declared("defaultValue") => slot_default_value.read(&mut map)?,
-                Key::Declared("defaultValueStrategy") => {
-                    slot_default_value_strategy.read(&mut map)?
-                }
-                Key::Declared("description") => slot_description.read(&mut map)?,
-                Key::Declared("label") => slot_label.read(&mut map)?,
-                Key::Declared("sourceType") => slot_source_type.read(&mut map)?,
-                Key::Declared("targetType") => slot_target_type.read(&mut map)?,
-                Key::Declared("valueMapEntries") => slot_value_map_entries.read(&mut map)?,
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(&mut slot_default_value, "defaultValue", &mut map)?,
+                Some(2) => read_single(
+                    &mut slot_default_value_strategy,
+                    "defaultValueStrategy",
+                    &mut map,
+                )?,
+                Some(3) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(4) => read_single(&mut slot_label, "label", &mut map)?,
+                Some(5) => read_single(&mut slot_source_type, "sourceType", &mut map)?,
+                Some(6) => read_single(&mut slot_target_type, "targetType", &mut map)?,
+                Some(7) => append(&mut slot_value_map_entries, &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
+        let slot_default_value_strategy =
+            required(slot_default_value_strategy, "defaultValueStrategy", &map)?;
+        let slot_source_type = required(slot_source_type, "sourceType", &map)?;
+        let slot_target_type = required(slot_target_type, "targetType", &map)?;
         Ok(Self {
-            full_name: slot_full_name.or_default(),
-            default_value: slot_default_value.or_default(),
-            default_value_strategy: slot_default_value_strategy.required(&map)?,
-            description: slot_description.or_default(),
-            label: slot_label.or_default(),
-            source_type: slot_source_type.required(&map)?,
-            target_type: slot_target_type.required(&map)?,
-            value_map_entries: slot_value_map_entries.finish(),
+            full_name: slot_full_name.unwrap_or_default(),
+            default_value: slot_default_value.unwrap_or_default(),
+            default_value_strategy: slot_default_value_strategy,
+            description: slot_description.unwrap_or_default(),
+            label: slot_label.unwrap_or_default(),
+            source_type: slot_source_type,
+            target_type: slot_target_type,
+            value_map_entries: slot_value_map_entries,
         })
     }
 }
@@ -33289,38 +33071,13 @@ impl crate::descriptor::Described for FlowValueMapDefaultStrategy {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &FLOW_VALUE_MAP_DEFAULT_STRATEGY_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct FlowValueMapEntry {
     #[serde(rename = "sourceValue", default)]
     pub source_value: String,
     #[serde(rename = "targetValue", default)]
     pub target_value: String,
-}
-impl<'de> serde::Deserialize<'de> for FlowValueMapEntry {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for FlowValueMapEntry {
-    const NAME: &'static str = "FlowValueMapEntry";
-    const FIELDS: &'static [&'static str] = &["sourceValue", "targetValue"];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_source_value = crate::struct_reader::Single::new("sourceValue");
-        let mut slot_target_value = crate::struct_reader::Single::new("targetValue");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("sourceValue") => slot_source_value.read(&mut map)?,
-                Key::Declared("targetValue") => slot_target_value.read(&mut map)?,
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            source_value: slot_source_value.or_default(),
-            target_value: slot_target_value.or_default(),
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl FlowValueMapEntry {
@@ -33503,56 +33260,63 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowVariable {
         "value",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_process_metadata_values = crate::struct_reader::List::new();
-        let mut slot_description = crate::struct_reader::Single::new("description");
-        let mut slot_name = crate::struct_reader::Single::new("name");
-        let mut slot_apex_class = crate::struct_reader::Single::new("apexClass");
-        let mut slot_data_type = crate::struct_reader::Single::new("dataType");
-        let mut slot_is_collection = crate::struct_reader::Single::new("isCollection");
-        let mut slot_is_input = crate::struct_reader::Single::new("isInput");
-        let mut slot_is_output = crate::struct_reader::Single::new("isOutput");
-        let mut slot_object_type = crate::struct_reader::Single::new("objectType");
-        let mut slot_scale = crate::struct_reader::Single::new("scale");
-        let mut slot_value = crate::struct_reader::Single::new("value");
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, required, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_description = None;
+        let mut slot_name = None;
+        let mut slot_apex_class = None;
+        let mut slot_data_type = None;
+        let mut slot_is_collection = None;
+        let mut slot_is_input = None;
+        let mut slot_is_output = None;
+        let mut slot_object_type = None;
+        let mut slot_scale = None;
+        let mut slot_value = None;
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("processMetadataValues") => {
-                    slot_process_metadata_values.read(&mut map)?
-                }
-                Key::Declared("description") => slot_description.read(&mut map)?,
-                Key::Declared("name") => slot_name.read(&mut map)?,
-                Key::Declared("apexClass") => slot_apex_class.read(&mut map)?,
-                Key::Declared("dataType") => slot_data_type.read(&mut map)?,
-                Key::Declared("isCollection") => {
-                    slot_is_collection.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("isInput") => {
-                    slot_is_input.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("isOutput") => {
-                    slot_is_output.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("objectType") => slot_object_type.read(&mut map)?,
-                Key::Declared("scale") => {
-                    slot_scale.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("value") => slot_value.read(&mut map)?,
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(2) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(3) => read_single(&mut slot_apex_class, "apexClass", &mut map)?,
+                Some(4) => read_single(&mut slot_data_type, "dataType", &mut map)?,
+                Some(5) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_collection,
+                    "isCollection",
+                    &mut map,
+                )?,
+                Some(6) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_input,
+                    "isInput",
+                    &mut map,
+                )?,
+                Some(7) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_output,
+                    "isOutput",
+                    &mut map,
+                )?,
+                Some(8) => read_single(&mut slot_object_type, "objectType", &mut map)?,
+                Some(9) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_scale,
+                    "scale",
+                    &mut map,
+                )?,
+                Some(10) => read_single(&mut slot_value, "value", &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
+        let slot_data_type = required(slot_data_type, "dataType", &map)?;
         Ok(Self {
-            process_metadata_values: slot_process_metadata_values.finish(),
-            description: slot_description.or_default(),
-            name: slot_name.or_default(),
-            apex_class: slot_apex_class.or_default(),
-            data_type: slot_data_type.required(&map)?,
-            is_collection: slot_is_collection.or_default(),
-            is_input: slot_is_input.or_default(),
-            is_output: slot_is_output.or_default(),
-            object_type: slot_object_type.or_default(),
-            scale: slot_scale.or_default(),
-            value: slot_value.or_default(),
+            process_metadata_values: slot_process_metadata_values,
+            description: slot_description.unwrap_or_default(),
+            name: slot_name.unwrap_or_default(),
+            apex_class: slot_apex_class.unwrap_or_default(),
+            data_type: slot_data_type,
+            is_collection: slot_is_collection.unwrap_or_default(),
+            is_input: slot_is_input.unwrap_or_default(),
+            is_output: slot_is_output.unwrap_or_default(),
+            object_type: slot_object_type.unwrap_or_default(),
+            scale: slot_scale.unwrap_or_default(),
+            value: slot_value.unwrap_or_default(),
         })
     }
 }
@@ -33877,24 +33641,22 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowVisibilityRule {
     const FIELDS: &'static [&'static str] =
         &["processMetadataValues", "conditionLogic", "conditions"];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_process_metadata_values = crate::struct_reader::List::new();
-        let mut slot_condition_logic = crate::struct_reader::Single::new("conditionLogic");
-        let mut slot_conditions = crate::struct_reader::List::new();
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_condition_logic = None;
+        let mut slot_conditions = Default::default();
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("processMetadataValues") => {
-                    slot_process_metadata_values.read(&mut map)?
-                }
-                Key::Declared("conditionLogic") => slot_condition_logic.read(&mut map)?,
-                Key::Declared("conditions") => slot_conditions.read(&mut map)?,
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => read_single(&mut slot_condition_logic, "conditionLogic", &mut map)?,
+                Some(2) => append(&mut slot_conditions, &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
         Ok(Self {
-            process_metadata_values: slot_process_metadata_values.finish(),
-            condition_logic: slot_condition_logic.or_default(),
-            conditions: slot_conditions.finish(),
+            process_metadata_values: slot_process_metadata_values,
+            condition_logic: slot_condition_logic.unwrap_or_default(),
+            conditions: slot_conditions,
         })
     }
 }
@@ -34053,60 +33815,60 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowWait {
         "waitEvents",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_process_metadata_values = crate::struct_reader::List::new();
-        let mut slot_description = crate::struct_reader::Single::new("description");
-        let mut slot_name = crate::struct_reader::Single::new("name");
-        let mut slot_element_subtype = crate::struct_reader::Single::new("elementSubtype");
-        let mut slot_group = crate::struct_reader::Single::new("group");
-        let mut slot_label = crate::struct_reader::Single::new("label");
-        let mut slot_location_x = crate::struct_reader::Single::new("locationX");
-        let mut slot_location_y = crate::struct_reader::Single::new("locationY");
-        let mut slot_default_connector = crate::struct_reader::Single::new("defaultConnector");
-        let mut slot_default_connector_label =
-            crate::struct_reader::Single::new("defaultConnectorLabel");
-        let mut slot_fault_connector = crate::struct_reader::Single::new("faultConnector");
-        let mut slot_time_zone_id = crate::struct_reader::Single::new("timeZoneId");
-        let mut slot_wait_events = crate::struct_reader::List::new();
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_description = None;
+        let mut slot_name = None;
+        let mut slot_element_subtype = None;
+        let mut slot_group = None;
+        let mut slot_label = None;
+        let mut slot_location_x = None;
+        let mut slot_location_y = None;
+        let mut slot_default_connector = None;
+        let mut slot_default_connector_label = None;
+        let mut slot_fault_connector = None;
+        let mut slot_time_zone_id = None;
+        let mut slot_wait_events = Default::default();
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("processMetadataValues") => {
-                    slot_process_metadata_values.read(&mut map)?
-                }
-                Key::Declared("description") => slot_description.read(&mut map)?,
-                Key::Declared("name") => slot_name.read(&mut map)?,
-                Key::Declared("elementSubtype") => {
-                    slot_element_subtype
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("group") => slot_group.read(&mut map)?,
-                Key::Declared("label") => slot_label.read(&mut map)?,
-                Key::Declared("locationX") => slot_location_x.read(&mut map)?,
-                Key::Declared("locationY") => slot_location_y.read(&mut map)?,
-                Key::Declared("defaultConnector") => slot_default_connector.read(&mut map)?,
-                Key::Declared("defaultConnectorLabel") => {
-                    slot_default_connector_label.read(&mut map)?
-                }
-                Key::Declared("faultConnector") => slot_fault_connector.read(&mut map)?,
-                Key::Declared("timeZoneId") => slot_time_zone_id.read(&mut map)?,
-                Key::Declared("waitEvents") => slot_wait_events.read(&mut map)?,
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(2) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(3) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_element_subtype,
+                    "elementSubtype",
+                    &mut map,
+                )?,
+                Some(4) => read_single(&mut slot_group, "group", &mut map)?,
+                Some(5) => read_single(&mut slot_label, "label", &mut map)?,
+                Some(6) => read_single(&mut slot_location_x, "locationX", &mut map)?,
+                Some(7) => read_single(&mut slot_location_y, "locationY", &mut map)?,
+                Some(8) => read_single(&mut slot_default_connector, "defaultConnector", &mut map)?,
+                Some(9) => read_single(
+                    &mut slot_default_connector_label,
+                    "defaultConnectorLabel",
+                    &mut map,
+                )?,
+                Some(10) => read_single(&mut slot_fault_connector, "faultConnector", &mut map)?,
+                Some(11) => read_single(&mut slot_time_zone_id, "timeZoneId", &mut map)?,
+                Some(12) => append(&mut slot_wait_events, &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
         Ok(Self {
-            process_metadata_values: slot_process_metadata_values.finish(),
-            description: slot_description.or_default(),
-            name: slot_name.or_default(),
-            element_subtype: slot_element_subtype.or_default(),
-            group: slot_group.or_default(),
-            label: slot_label.or_default(),
-            location_x: slot_location_x.or_default(),
-            location_y: slot_location_y.or_default(),
-            default_connector: slot_default_connector.or_default(),
-            default_connector_label: slot_default_connector_label.or_default(),
-            fault_connector: slot_fault_connector.or_default(),
-            time_zone_id: slot_time_zone_id.or_default(),
-            wait_events: slot_wait_events.finish(),
+            process_metadata_values: slot_process_metadata_values,
+            description: slot_description.unwrap_or_default(),
+            name: slot_name.unwrap_or_default(),
+            element_subtype: slot_element_subtype.unwrap_or_default(),
+            group: slot_group.unwrap_or_default(),
+            label: slot_label.unwrap_or_default(),
+            location_x: slot_location_x.unwrap_or_default(),
+            location_y: slot_location_y.unwrap_or_default(),
+            default_connector: slot_default_connector.unwrap_or_default(),
+            default_connector_label: slot_default_connector_label.unwrap_or_default(),
+            fault_connector: slot_fault_connector.unwrap_or_default(),
+            time_zone_id: slot_time_zone_id.unwrap_or_default(),
+            wait_events: slot_wait_events,
         })
     }
 }
@@ -34518,109 +34280,119 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowWaitEvent {
         "resumeTime",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_process_metadata_values = crate::struct_reader::List::new();
-        let mut slot_description = crate::struct_reader::Single::new("description");
-        let mut slot_name = crate::struct_reader::Single::new("name");
-        let mut slot_associated_element = crate::struct_reader::Single::new("associatedElement");
-        let mut slot_automation_event_name =
-            crate::struct_reader::Single::new("automationEventName");
-        let mut slot_automation_event_type =
-            crate::struct_reader::Single::new("automationEventType");
-        let mut slot_condition_logic = crate::struct_reader::Single::new("conditionLogic");
-        let mut slot_conditions = crate::struct_reader::List::new();
-        let mut slot_connector = crate::struct_reader::Single::new("connector");
-        let mut slot_event_type = crate::struct_reader::Single::new("eventType");
-        let mut slot_filter_logic = crate::struct_reader::Single::new("filterLogic");
-        let mut slot_filters = crate::struct_reader::List::new();
-        let mut slot_input_parameters = crate::struct_reader::List::new();
-        let mut slot_interaction_type = crate::struct_reader::Single::new("interactionType");
-        let mut slot_label = crate::struct_reader::Single::new("label");
-        let mut slot_max_batch_size = crate::struct_reader::Single::new("maxBatchSize");
-        let mut slot_object = crate::struct_reader::Single::new("object");
-        let mut slot_offset = crate::struct_reader::Single::new("offset");
-        let mut slot_offset_unit = crate::struct_reader::Single::new("offsetUnit");
-        let mut slot_output_parameters = crate::struct_reader::List::new();
-        let mut slot_record_trigger_type = crate::struct_reader::Single::new("recordTriggerType");
-        let mut slot_resume_date = crate::struct_reader::Single::new("resumeDate");
-        let mut slot_resume_date_reference =
-            crate::struct_reader::Single::new("resumeDateReference");
-        let mut slot_resume_time = crate::struct_reader::Single::new("resumeTime");
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_description = None;
+        let mut slot_name = None;
+        let mut slot_associated_element = None;
+        let mut slot_automation_event_name = None;
+        let mut slot_automation_event_type = None;
+        let mut slot_condition_logic = None;
+        let mut slot_conditions = Default::default();
+        let mut slot_connector = None;
+        let mut slot_event_type = None;
+        let mut slot_filter_logic = None;
+        let mut slot_filters = Default::default();
+        let mut slot_input_parameters = Default::default();
+        let mut slot_interaction_type = None;
+        let mut slot_label = None;
+        let mut slot_max_batch_size = None;
+        let mut slot_object = None;
+        let mut slot_offset = None;
+        let mut slot_offset_unit = None;
+        let mut slot_output_parameters = Default::default();
+        let mut slot_record_trigger_type = None;
+        let mut slot_resume_date = None;
+        let mut slot_resume_date_reference = None;
+        let mut slot_resume_time = None;
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("processMetadataValues") => {
-                    slot_process_metadata_values.read(&mut map)?
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(2) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(3) => {
+                    read_single(&mut slot_associated_element, "associatedElement", &mut map)?
                 }
-                Key::Declared("description") => slot_description.read(&mut map)?,
-                Key::Declared("name") => slot_name.read(&mut map)?,
-                Key::Declared("associatedElement") => slot_associated_element.read(&mut map)?,
-                Key::Declared("automationEventName") => {
-                    slot_automation_event_name.read(&mut map)?
-                }
-                Key::Declared("automationEventType") => {
-                    slot_automation_event_type
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("conditionLogic") => slot_condition_logic.read(&mut map)?,
-                Key::Declared("conditions") => slot_conditions.read(&mut map)?,
-                Key::Declared("connector") => slot_connector.read(&mut map)?,
-                Key::Declared("eventType") => slot_event_type.read(&mut map)?,
-                Key::Declared("filterLogic") => slot_filter_logic.read(&mut map)?,
-                Key::Declared("filters") => slot_filters.read(&mut map)?,
-                Key::Declared("inputParameters") => slot_input_parameters.read(&mut map)?,
-                Key::Declared("interactionType") => {
-                    slot_interaction_type
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("label") => slot_label.read(&mut map)?,
-                Key::Declared("maxBatchSize") => {
-                    slot_max_batch_size.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("object") => slot_object.read(&mut map)?,
-                Key::Declared("offset") => {
-                    slot_offset.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("offsetUnit") => {
-                    slot_offset_unit.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("outputParameters") => slot_output_parameters.read(&mut map)?,
-                Key::Declared("recordTriggerType") => {
-                    slot_record_trigger_type
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("resumeDate") => slot_resume_date.read(&mut map)?,
-                Key::Declared("resumeDateReference") => {
-                    slot_resume_date_reference.read(&mut map)?
-                }
-                Key::Declared("resumeTime") => slot_resume_time.read(&mut map)?,
+                Some(4) => read_single(
+                    &mut slot_automation_event_name,
+                    "automationEventName",
+                    &mut map,
+                )?,
+                Some(5) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_automation_event_type,
+                    "automationEventType",
+                    &mut map,
+                )?,
+                Some(6) => read_single(&mut slot_condition_logic, "conditionLogic", &mut map)?,
+                Some(7) => append(&mut slot_conditions, &mut map)?,
+                Some(8) => read_single(&mut slot_connector, "connector", &mut map)?,
+                Some(9) => read_single(&mut slot_event_type, "eventType", &mut map)?,
+                Some(10) => read_single(&mut slot_filter_logic, "filterLogic", &mut map)?,
+                Some(11) => append(&mut slot_filters, &mut map)?,
+                Some(12) => append(&mut slot_input_parameters, &mut map)?,
+                Some(13) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_interaction_type,
+                    "interactionType",
+                    &mut map,
+                )?,
+                Some(14) => read_single(&mut slot_label, "label", &mut map)?,
+                Some(15) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_max_batch_size,
+                    "maxBatchSize",
+                    &mut map,
+                )?,
+                Some(16) => read_single(&mut slot_object, "object", &mut map)?,
+                Some(17) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_offset,
+                    "offset",
+                    &mut map,
+                )?,
+                Some(18) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_offset_unit,
+                    "offsetUnit",
+                    &mut map,
+                )?,
+                Some(19) => append(&mut slot_output_parameters, &mut map)?,
+                Some(20) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_record_trigger_type,
+                    "recordTriggerType",
+                    &mut map,
+                )?,
+                Some(21) => read_single(&mut slot_resume_date, "resumeDate", &mut map)?,
+                Some(22) => read_single(
+                    &mut slot_resume_date_reference,
+                    "resumeDateReference",
+                    &mut map,
+                )?,
+                Some(23) => read_single(&mut slot_resume_time, "resumeTime", &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
         Ok(Self {
-            process_metadata_values: slot_process_metadata_values.finish(),
-            description: slot_description.or_default(),
-            name: slot_name.or_default(),
-            associated_element: slot_associated_element.or_default(),
-            automation_event_name: slot_automation_event_name.or_default(),
-            automation_event_type: slot_automation_event_type.or_default(),
-            condition_logic: slot_condition_logic.or_default(),
-            conditions: slot_conditions.finish(),
-            connector: slot_connector.or_default(),
-            event_type: slot_event_type.or_default(),
-            filter_logic: slot_filter_logic.or_default(),
-            filters: slot_filters.finish(),
-            input_parameters: slot_input_parameters.finish(),
-            interaction_type: slot_interaction_type.or_default(),
-            label: slot_label.or_default(),
-            max_batch_size: slot_max_batch_size.or_default(),
-            object: slot_object.or_default(),
-            offset: slot_offset.or_default(),
-            offset_unit: slot_offset_unit.or_default(),
-            output_parameters: slot_output_parameters.finish(),
-            record_trigger_type: slot_record_trigger_type.or_default(),
-            resume_date: slot_resume_date.or_default(),
-            resume_date_reference: slot_resume_date_reference.or_default(),
-            resume_time: slot_resume_time.or_default(),
+            process_metadata_values: slot_process_metadata_values,
+            description: slot_description.unwrap_or_default(),
+            name: slot_name.unwrap_or_default(),
+            associated_element: slot_associated_element.unwrap_or_default(),
+            automation_event_name: slot_automation_event_name.unwrap_or_default(),
+            automation_event_type: slot_automation_event_type.unwrap_or_default(),
+            condition_logic: slot_condition_logic.unwrap_or_default(),
+            conditions: slot_conditions,
+            connector: slot_connector.unwrap_or_default(),
+            event_type: slot_event_type.unwrap_or_default(),
+            filter_logic: slot_filter_logic.unwrap_or_default(),
+            filters: slot_filters,
+            input_parameters: slot_input_parameters,
+            interaction_type: slot_interaction_type.unwrap_or_default(),
+            label: slot_label.unwrap_or_default(),
+            max_batch_size: slot_max_batch_size.unwrap_or_default(),
+            object: slot_object.unwrap_or_default(),
+            offset: slot_offset.unwrap_or_default(),
+            offset_unit: slot_offset_unit.unwrap_or_default(),
+            output_parameters: slot_output_parameters,
+            record_trigger_type: slot_record_trigger_type.unwrap_or_default(),
+            resume_date: slot_resume_date.unwrap_or_default(),
+            resume_date_reference: slot_resume_date_reference.unwrap_or_default(),
+            resume_time: slot_resume_time.unwrap_or_default(),
         })
     }
 }
@@ -35110,24 +34882,22 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowWaitEventInputParameter {
     const NAME: &'static str = "FlowWaitEventInputParameter";
     const FIELDS: &'static [&'static str] = &["processMetadataValues", "name", "value"];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_process_metadata_values = crate::struct_reader::List::new();
-        let mut slot_name = crate::struct_reader::Single::new("name");
-        let mut slot_value = crate::struct_reader::Single::new("value");
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_name = None;
+        let mut slot_value = None;
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("processMetadataValues") => {
-                    slot_process_metadata_values.read(&mut map)?
-                }
-                Key::Declared("name") => slot_name.read(&mut map)?,
-                Key::Declared("value") => slot_value.read(&mut map)?,
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(2) => read_single(&mut slot_value, "value", &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
         Ok(Self {
-            process_metadata_values: slot_process_metadata_values.finish(),
-            name: slot_name.or_default(),
-            value: slot_value.or_default(),
+            process_metadata_values: slot_process_metadata_values,
+            name: slot_name.unwrap_or_default(),
+            value: slot_value.unwrap_or_default(),
         })
     }
 }
@@ -35233,24 +35003,24 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowWaitEventOutputParameter {
     const NAME: &'static str = "FlowWaitEventOutputParameter";
     const FIELDS: &'static [&'static str] = &["processMetadataValues", "assignToReference", "name"];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_process_metadata_values = crate::struct_reader::List::new();
-        let mut slot_assign_to_reference = crate::struct_reader::Single::new("assignToReference");
-        let mut slot_name = crate::struct_reader::Single::new("name");
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_process_metadata_values = Default::default();
+        let mut slot_assign_to_reference = None;
+        let mut slot_name = None;
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("processMetadataValues") => {
-                    slot_process_metadata_values.read(&mut map)?
+                Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
+                Some(1) => {
+                    read_single(&mut slot_assign_to_reference, "assignToReference", &mut map)?
                 }
-                Key::Declared("assignToReference") => slot_assign_to_reference.read(&mut map)?,
-                Key::Declared("name") => slot_name.read(&mut map)?,
+                Some(2) => read_single(&mut slot_name, "name", &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
         Ok(Self {
-            process_metadata_values: slot_process_metadata_values.finish(),
-            assign_to_reference: slot_assign_to_reference.or_default(),
-            name: slot_name.or_default(),
+            process_metadata_values: slot_process_metadata_values,
+            assign_to_reference: slot_assign_to_reference.unwrap_or_default(),
+            name: slot_name.unwrap_or_default(),
         })
     }
 }
@@ -35478,7 +35248,7 @@ impl crate::descriptor::Described for IterationOrder {
 /// The Metadata API type `ProcessFlowMigration`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-processflowmigration.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ProcessFlowMigration {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -35505,70 +35275,6 @@ pub struct ProcessFlowMigration {
     pub migrated_criteria_name: Option<String>,
     #[serde(rename = "processVersion", default)]
     pub process_version: String,
-}
-impl<'de> serde::Deserialize<'de> for ProcessFlowMigration {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for ProcessFlowMigration {
-    const NAME: &'static str = "ProcessFlowMigration";
-    const FIELDS: &'static [&'static str] = &[
-        "fullName",
-        "destinationFlowDefinition",
-        "destinationFlowVersion",
-        "developerName",
-        "masterLabel",
-        "migratedCriteriaLabel",
-        "migratedCriteriaName",
-        "processVersion",
-    ];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
-        let mut slot_destination_flow_definition =
-            crate::struct_reader::Single::new("destinationFlowDefinition");
-        let mut slot_destination_flow_version =
-            crate::struct_reader::Single::new("destinationFlowVersion");
-        let mut slot_developer_name = crate::struct_reader::Single::new("developerName");
-        let mut slot_master_label = crate::struct_reader::Single::new("masterLabel");
-        let mut slot_migrated_criteria_label =
-            crate::struct_reader::Single::new("migratedCriteriaLabel");
-        let mut slot_migrated_criteria_name =
-            crate::struct_reader::Single::new("migratedCriteriaName");
-        let mut slot_process_version = crate::struct_reader::Single::new("processVersion");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
-                Key::Declared("destinationFlowDefinition") => {
-                    slot_destination_flow_definition.read(&mut map)?
-                }
-                Key::Declared("destinationFlowVersion") => {
-                    slot_destination_flow_version.read(&mut map)?
-                }
-                Key::Declared("developerName") => slot_developer_name.read(&mut map)?,
-                Key::Declared("masterLabel") => slot_master_label.read(&mut map)?,
-                Key::Declared("migratedCriteriaLabel") => {
-                    slot_migrated_criteria_label.read(&mut map)?
-                }
-                Key::Declared("migratedCriteriaName") => {
-                    slot_migrated_criteria_name.read(&mut map)?
-                }
-                Key::Declared("processVersion") => slot_process_version.read(&mut map)?,
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            full_name: slot_full_name.or_default(),
-            destination_flow_definition: slot_destination_flow_definition.or_default(),
-            destination_flow_version: slot_destination_flow_version.or_default(),
-            developer_name: slot_developer_name.or_default(),
-            master_label: slot_master_label.or_default(),
-            migrated_criteria_label: slot_migrated_criteria_label.or_default(),
-            migrated_criteria_name: slot_migrated_criteria_name.or_default(),
-            process_version: slot_process_version.or_default(),
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl ProcessFlowMigration {

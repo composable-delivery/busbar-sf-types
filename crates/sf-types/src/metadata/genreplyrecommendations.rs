@@ -3,7 +3,7 @@
 /// The Metadata API type `AIReplyRecommendationsSettings`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-aireplyrecommendationssettings.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct AIReplyRecommendationsSettings {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -11,185 +11,80 @@ pub struct AIReplyRecommendationsSettings {
     #[serde(
         rename = "enableAIReplyRecommendations",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_ai_reply_recommendations: Option<bool>,
     #[serde(
         rename = "enableGenReplyRecommendations",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_gen_reply_recommendations: Option<bool>,
     #[serde(
         rename = "enableProactiveServiceReplies",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_proactive_service_replies: Option<bool>,
     #[serde(
         rename = "enableServiceEinsteinGPTGrounding",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_service_einstein_gpt_grounding: Option<bool>,
     #[serde(
         rename = "enableServiceRepliesAutoTranslate",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_service_replies_auto_translate: Option<bool>,
     #[serde(
         rename = "enableServiceRepliesCapabilityForSA",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_service_replies_capability_for_sa: Option<bool>,
     #[serde(
         rename = "enableServiceRepliesPause",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_service_replies_pause: Option<bool>,
     #[serde(
         rename = "enableServiceRepliesVoiceForSA",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_service_replies_voice_for_sa: Option<bool>,
     #[serde(
         rename = "hideSRPostButton",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub hide_sr_post_button: Option<bool>,
     #[serde(
         rename = "enableMultiIntentForSR",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_multi_intent_for_sr: Option<bool>,
     #[serde(
         rename = "enableServiceEinsteinGPTEmailGen",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_service_einstein_gpt_email_gen: Option<bool>,
-}
-impl<'de> serde::Deserialize<'de> for AIReplyRecommendationsSettings {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for AIReplyRecommendationsSettings {
-    const NAME: &'static str = "AIReplyRecommendationsSettings";
-    const FIELDS: &'static [&'static str] = &[
-        "fullName",
-        "enableAIReplyRecommendations",
-        "enableGenReplyRecommendations",
-        "enableProactiveServiceReplies",
-        "enableServiceEinsteinGPTGrounding",
-        "enableServiceRepliesAutoTranslate",
-        "enableServiceRepliesCapabilityForSA",
-        "enableServiceRepliesPause",
-        "enableServiceRepliesVoiceForSA",
-        "hideSRPostButton",
-        "enableMultiIntentForSR",
-        "enableServiceEinsteinGPTEmailGen",
-    ];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
-        let mut slot_enable_ai_reply_recommendations =
-            crate::struct_reader::Single::new("enableAIReplyRecommendations");
-        let mut slot_enable_gen_reply_recommendations =
-            crate::struct_reader::Single::new("enableGenReplyRecommendations");
-        let mut slot_enable_proactive_service_replies =
-            crate::struct_reader::Single::new("enableProactiveServiceReplies");
-        let mut slot_enable_service_einstein_gpt_grounding =
-            crate::struct_reader::Single::new("enableServiceEinsteinGPTGrounding");
-        let mut slot_enable_service_replies_auto_translate =
-            crate::struct_reader::Single::new("enableServiceRepliesAutoTranslate");
-        let mut slot_enable_service_replies_capability_for_sa =
-            crate::struct_reader::Single::new("enableServiceRepliesCapabilityForSA");
-        let mut slot_enable_service_replies_pause =
-            crate::struct_reader::Single::new("enableServiceRepliesPause");
-        let mut slot_enable_service_replies_voice_for_sa =
-            crate::struct_reader::Single::new("enableServiceRepliesVoiceForSA");
-        let mut slot_hide_sr_post_button = crate::struct_reader::Single::new("hideSRPostButton");
-        let mut slot_enable_multi_intent_for_sr =
-            crate::struct_reader::Single::new("enableMultiIntentForSR");
-        let mut slot_enable_service_einstein_gpt_email_gen =
-            crate::struct_reader::Single::new("enableServiceEinsteinGPTEmailGen");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
-                Key::Declared("enableAIReplyRecommendations") => {
-                    slot_enable_ai_reply_recommendations
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("enableGenReplyRecommendations") => {
-                    slot_enable_gen_reply_recommendations
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("enableProactiveServiceReplies") => {
-                    slot_enable_proactive_service_replies
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("enableServiceEinsteinGPTGrounding") => {
-                    slot_enable_service_einstein_gpt_grounding
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("enableServiceRepliesAutoTranslate") => {
-                    slot_enable_service_replies_auto_translate
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("enableServiceRepliesCapabilityForSA") => {
-                    slot_enable_service_replies_capability_for_sa
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("enableServiceRepliesPause") => {
-                    slot_enable_service_replies_pause
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("enableServiceRepliesVoiceForSA") => {
-                    slot_enable_service_replies_voice_for_sa
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("hideSRPostButton") => {
-                    slot_hide_sr_post_button
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("enableMultiIntentForSR") => {
-                    slot_enable_multi_intent_for_sr
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("enableServiceEinsteinGPTEmailGen") => {
-                    slot_enable_service_einstein_gpt_email_gen
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            full_name: slot_full_name.or_default(),
-            enable_ai_reply_recommendations: slot_enable_ai_reply_recommendations.or_default(),
-            enable_gen_reply_recommendations: slot_enable_gen_reply_recommendations.or_default(),
-            enable_proactive_service_replies: slot_enable_proactive_service_replies.or_default(),
-            enable_service_einstein_gpt_grounding: slot_enable_service_einstein_gpt_grounding
-                .or_default(),
-            enable_service_replies_auto_translate: slot_enable_service_replies_auto_translate
-                .or_default(),
-            enable_service_replies_capability_for_sa: slot_enable_service_replies_capability_for_sa
-                .or_default(),
-            enable_service_replies_pause: slot_enable_service_replies_pause.or_default(),
-            enable_service_replies_voice_for_sa: slot_enable_service_replies_voice_for_sa
-                .or_default(),
-            hide_sr_post_button: slot_hide_sr_post_button.or_default(),
-            enable_multi_intent_for_sr: slot_enable_multi_intent_for_sr.or_default(),
-            enable_service_einstein_gpt_email_gen: slot_enable_service_einstein_gpt_email_gen
-                .or_default(),
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl AIReplyRecommendationsSettings {

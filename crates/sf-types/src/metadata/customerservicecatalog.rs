@@ -243,18 +243,24 @@ impl crate::descriptor::Described for PropertyDisplayType {
 /// The Metadata API type `SvcCatalogCategory`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-svccatalogcategory.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct SvcCatalogCategory {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
     #[serde(rename = "image", default, skip_serializing_if = "Option::is_none")]
     pub image: Option<String>,
-    #[serde(rename = "isActive", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "isActive",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub is_active: Option<bool>,
     #[serde(
         rename = "isProtected",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_protected: Option<bool>,
@@ -266,62 +272,13 @@ pub struct SvcCatalogCategory {
         skip_serializing_if = "Option::is_none"
     )]
     pub parent_category: Option<String>,
-    #[serde(rename = "sortOrder", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "sortOrder",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub sort_order: Option<i32>,
-}
-impl<'de> serde::Deserialize<'de> for SvcCatalogCategory {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for SvcCatalogCategory {
-    const NAME: &'static str = "SvcCatalogCategory";
-    const FIELDS: &'static [&'static str] = &[
-        "fullName",
-        "image",
-        "isActive",
-        "isProtected",
-        "masterLabel",
-        "parentCategory",
-        "sortOrder",
-    ];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
-        let mut slot_image = crate::struct_reader::Single::new("image");
-        let mut slot_is_active = crate::struct_reader::Single::new("isActive");
-        let mut slot_is_protected = crate::struct_reader::Single::new("isProtected");
-        let mut slot_master_label = crate::struct_reader::Single::new("masterLabel");
-        let mut slot_parent_category = crate::struct_reader::Single::new("parentCategory");
-        let mut slot_sort_order = crate::struct_reader::Single::new("sortOrder");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
-                Key::Declared("image") => slot_image.read(&mut map)?,
-                Key::Declared("isActive") => {
-                    slot_is_active.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("isProtected") => {
-                    slot_is_protected.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("masterLabel") => slot_master_label.read(&mut map)?,
-                Key::Declared("parentCategory") => slot_parent_category.read(&mut map)?,
-                Key::Declared("sortOrder") => {
-                    slot_sort_order.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            full_name: slot_full_name.or_default(),
-            image: slot_image.or_default(),
-            is_active: slot_is_active.or_default(),
-            is_protected: slot_is_protected.or_default(),
-            master_label: slot_master_label.or_default(),
-            parent_category: slot_parent_category.or_default(),
-            sort_order: slot_sort_order.or_default(),
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl SvcCatalogCategory {
@@ -482,7 +439,7 @@ impl crate::component::MetadataType for SvcCatalogCategory {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct SvcCatalogFilterCondition {
     #[serde(rename = "index", default)]
@@ -493,37 +450,6 @@ pub struct SvcCatalogFilterCondition {
     pub source: String,
     #[serde(rename = "value", default)]
     pub value: String,
-}
-impl<'de> serde::Deserialize<'de> for SvcCatalogFilterCondition {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for SvcCatalogFilterCondition {
-    const NAME: &'static str = "SvcCatalogFilterCondition";
-    const FIELDS: &'static [&'static str] = &["index", "operator", "source", "value"];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_index = crate::struct_reader::Single::new("index");
-        let mut slot_operator = crate::struct_reader::Single::new("operator");
-        let mut slot_source = crate::struct_reader::Single::new("source");
-        let mut slot_value = crate::struct_reader::Single::new("value");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("index") => slot_index.read(&mut map)?,
-                Key::Declared("operator") => slot_operator.read(&mut map)?,
-                Key::Declared("source") => slot_source.read(&mut map)?,
-                Key::Declared("value") => slot_value.read(&mut map)?,
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            index: slot_index.or_default(),
-            operator: slot_operator.required(&map)?,
-            source: slot_source.or_default(),
-            value: slot_value.or_default(),
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl SvcCatalogFilterCondition {
@@ -664,33 +590,36 @@ impl<'de> crate::struct_reader::FromMap<'de> for SvcCatalogFilterCriteria {
         "mainLabel",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
-        let mut slot_conditions = crate::struct_reader::List::new();
-        let mut slot_criteria_relation = crate::struct_reader::Single::new("criteriaRelation");
-        let mut slot_description = crate::struct_reader::Single::new("description");
-        let mut slot_is_active = crate::struct_reader::Single::new("isActive");
-        let mut slot_main_label = crate::struct_reader::Single::new("mainLabel");
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, required, Keys};
+        let mut slot_full_name = None;
+        let mut slot_conditions = Default::default();
+        let mut slot_criteria_relation = None;
+        let mut slot_description = None;
+        let mut slot_is_active = None;
+        let mut slot_main_label = None;
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
-                Key::Declared("conditions") => slot_conditions.read(&mut map)?,
-                Key::Declared("criteriaRelation") => slot_criteria_relation.read(&mut map)?,
-                Key::Declared("description") => slot_description.read(&mut map)?,
-                Key::Declared("isActive") => {
-                    slot_is_active.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("mainLabel") => slot_main_label.read(&mut map)?,
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => append(&mut slot_conditions, &mut map)?,
+                Some(2) => read_single(&mut slot_criteria_relation, "criteriaRelation", &mut map)?,
+                Some(3) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(4) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_active,
+                    "isActive",
+                    &mut map,
+                )?,
+                Some(5) => read_single(&mut slot_main_label, "mainLabel", &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
+        let slot_criteria_relation = required(slot_criteria_relation, "criteriaRelation", &map)?;
         Ok(Self {
-            full_name: slot_full_name.or_default(),
-            conditions: slot_conditions.finish(),
-            criteria_relation: slot_criteria_relation.required(&map)?,
-            description: slot_description.or_default(),
-            is_active: slot_is_active.or_default(),
-            main_label: slot_main_label.or_default(),
+            full_name: slot_full_name.unwrap_or_default(),
+            conditions: slot_conditions,
+            criteria_relation: slot_criteria_relation,
+            description: slot_description.unwrap_or_default(),
+            is_active: slot_is_active.unwrap_or_default(),
+            main_label: slot_main_label.unwrap_or_default(),
         })
     }
 }
@@ -841,7 +770,7 @@ impl crate::component::MetadataType for SvcCatalogFilterCriteria {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct SvcCatalogFulfillFlowItem {
     #[serde(rename = "catalogInputVariable", default)]
@@ -849,6 +778,7 @@ pub struct SvcCatalogFulfillFlowItem {
     #[serde(
         rename = "displayType",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub display_type: Option<PropertyDisplayType>,
@@ -867,12 +797,14 @@ pub struct SvcCatalogFulfillFlowItem {
     #[serde(
         rename = "isAdditionalQuestionsInputVariable",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_additional_questions_input_variable: Option<bool>,
     #[serde(
         rename = "isRequired",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_required: Option<bool>,
@@ -890,77 +822,6 @@ pub struct SvcCatalogFulfillFlowItem {
         skip_serializing_if = "Option::is_none"
     )]
     pub object_lookup_domain: Option<String>,
-}
-impl<'de> serde::Deserialize<'de> for SvcCatalogFulfillFlowItem {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for SvcCatalogFulfillFlowItem {
-    const NAME: &'static str = "SvcCatalogFulfillFlowItem";
-    const FIELDS: &'static [&'static str] = &[
-        "catalogInputVariable",
-        "displayType",
-        "fieldDefinition",
-        "fieldLookupDomain",
-        "isAdditionalQuestionsInputVariable",
-        "isRequired",
-        "lookupDomainFieldType",
-        "masterLabel",
-        "objectLookupDomain",
-    ];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_catalog_input_variable =
-            crate::struct_reader::Single::new("catalogInputVariable");
-        let mut slot_display_type = crate::struct_reader::Single::new("displayType");
-        let mut slot_field_definition = crate::struct_reader::Single::new("fieldDefinition");
-        let mut slot_field_lookup_domain = crate::struct_reader::Single::new("fieldLookupDomain");
-        let mut slot_is_additional_questions_input_variable =
-            crate::struct_reader::Single::new("isAdditionalQuestionsInputVariable");
-        let mut slot_is_required = crate::struct_reader::Single::new("isRequired");
-        let mut slot_lookup_domain_field_type =
-            crate::struct_reader::Single::new("lookupDomainFieldType");
-        let mut slot_master_label = crate::struct_reader::Single::new("masterLabel");
-        let mut slot_object_lookup_domain = crate::struct_reader::Single::new("objectLookupDomain");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("catalogInputVariable") => {
-                    slot_catalog_input_variable.read(&mut map)?
-                }
-                Key::Declared("displayType") => {
-                    slot_display_type.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("fieldDefinition") => slot_field_definition.read(&mut map)?,
-                Key::Declared("fieldLookupDomain") => slot_field_lookup_domain.read(&mut map)?,
-                Key::Declared("isAdditionalQuestionsInputVariable") => {
-                    slot_is_additional_questions_input_variable
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("isRequired") => {
-                    slot_is_required.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("lookupDomainFieldType") => {
-                    slot_lookup_domain_field_type.read(&mut map)?
-                }
-                Key::Declared("masterLabel") => slot_master_label.read(&mut map)?,
-                Key::Declared("objectLookupDomain") => slot_object_lookup_domain.read(&mut map)?,
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            catalog_input_variable: slot_catalog_input_variable.or_default(),
-            display_type: slot_display_type.or_default(),
-            field_definition: slot_field_definition.or_default(),
-            field_lookup_domain: slot_field_lookup_domain.or_default(),
-            is_additional_questions_input_variable: slot_is_additional_questions_input_variable
-                .or_default(),
-            is_required: slot_is_required.or_default(),
-            lookup_domain_field_type: slot_lookup_domain_field_type.or_default(),
-            master_label: slot_master_label.or_default(),
-            object_lookup_domain: slot_object_lookup_domain.or_default(),
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl SvcCatalogFulfillFlowItem {
@@ -1203,36 +1064,38 @@ impl<'de> crate::struct_reader::FromMap<'de> for SvcCatalogFulfillmentFlow {
         "masterLabel",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
-        let mut slot_description = crate::struct_reader::Single::new("description");
-        let mut slot_flow = crate::struct_reader::Single::new("flow");
-        let mut slot_icon = crate::struct_reader::Single::new("icon");
-        let mut slot_is_protected = crate::struct_reader::Single::new("isProtected");
-        let mut slot_items = crate::struct_reader::List::new();
-        let mut slot_master_label = crate::struct_reader::Single::new("masterLabel");
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        let mut slot_full_name = None;
+        let mut slot_description = None;
+        let mut slot_flow = None;
+        let mut slot_icon = None;
+        let mut slot_is_protected = None;
+        let mut slot_items = Default::default();
+        let mut slot_master_label = None;
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
-                Key::Declared("description") => slot_description.read(&mut map)?,
-                Key::Declared("flow") => slot_flow.read(&mut map)?,
-                Key::Declared("icon") => slot_icon.read(&mut map)?,
-                Key::Declared("isProtected") => {
-                    slot_is_protected.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("items") => slot_items.read(&mut map)?,
-                Key::Declared("masterLabel") => slot_master_label.read(&mut map)?,
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(2) => read_single(&mut slot_flow, "flow", &mut map)?,
+                Some(3) => read_single(&mut slot_icon, "icon", &mut map)?,
+                Some(4) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_protected,
+                    "isProtected",
+                    &mut map,
+                )?,
+                Some(5) => append(&mut slot_items, &mut map)?,
+                Some(6) => read_single(&mut slot_master_label, "masterLabel", &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
         Ok(Self {
-            full_name: slot_full_name.or_default(),
-            description: slot_description.or_default(),
-            flow: slot_flow.or_default(),
-            icon: slot_icon.or_default(),
-            is_protected: slot_is_protected.or_default(),
-            items: slot_items.finish(),
-            master_label: slot_master_label.or_default(),
+            full_name: slot_full_name.unwrap_or_default(),
+            description: slot_description.unwrap_or_default(),
+            flow: slot_flow.unwrap_or_default(),
+            icon: slot_icon.unwrap_or_default(),
+            is_protected: slot_is_protected.unwrap_or_default(),
+            items: slot_items,
+            master_label: slot_master_label.unwrap_or_default(),
         })
     }
 }

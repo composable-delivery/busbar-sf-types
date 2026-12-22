@@ -3,7 +3,7 @@
 /// The Metadata API type `DgtAssetMgmtProvider`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-dgtassetmgmtprovider.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct DgtAssetMgmtProvider {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -14,37 +14,6 @@ pub struct DgtAssetMgmtProvider {
     pub label: String,
     #[serde(rename = "masterLabel", default)]
     pub master_label: String,
-}
-impl<'de> serde::Deserialize<'de> for DgtAssetMgmtProvider {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for DgtAssetMgmtProvider {
-    const NAME: &'static str = "DgtAssetMgmtProvider";
-    const FIELDS: &'static [&'static str] = &["fullName", "icon", "label", "masterLabel"];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
-        let mut slot_icon = crate::struct_reader::Single::new("icon");
-        let mut slot_label = crate::struct_reader::Single::new("label");
-        let mut slot_master_label = crate::struct_reader::Single::new("masterLabel");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
-                Key::Declared("icon") => slot_icon.read(&mut map)?,
-                Key::Declared("label") => slot_label.read(&mut map)?,
-                Key::Declared("masterLabel") => slot_master_label.read(&mut map)?,
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            full_name: slot_full_name.or_default(),
-            icon: slot_icon.or_default(),
-            label: slot_label.or_default(),
-            master_label: slot_master_label.or_default(),
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl DgtAssetMgmtProvider {
@@ -161,7 +130,7 @@ impl crate::component::MetadataType for DgtAssetMgmtProvider {
 /// The Metadata API type `DgtAssetMgmtPrvdLghtCpnt`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-dgtassetmgmtprvdlghtcpnt.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct DgtAssetMgmtPrvdLghtCpnt {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -178,52 +147,6 @@ pub struct DgtAssetMgmtPrvdLghtCpnt {
     pub master_label: String,
     #[serde(rename = "type")]
     pub r#type: DgtAssetMgmtPrvdLghtCpntType,
-}
-impl<'de> serde::Deserialize<'de> for DgtAssetMgmtPrvdLghtCpnt {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for DgtAssetMgmtPrvdLghtCpnt {
-    const NAME: &'static str = "DgtAssetMgmtPrvdLghtCpnt";
-    const FIELDS: &'static [&'static str] = &[
-        "fullName",
-        "dgtAssetMgmtProvider",
-        "lightningComponentBundle",
-        "masterLabel",
-        "type",
-    ];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
-        let mut slot_dgt_asset_mgmt_provider =
-            crate::struct_reader::Single::new("dgtAssetMgmtProvider");
-        let mut slot_lightning_component_bundle =
-            crate::struct_reader::Single::new("lightningComponentBundle");
-        let mut slot_master_label = crate::struct_reader::Single::new("masterLabel");
-        let mut slot_type = crate::struct_reader::Single::new("type");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
-                Key::Declared("dgtAssetMgmtProvider") => {
-                    slot_dgt_asset_mgmt_provider.read(&mut map)?
-                }
-                Key::Declared("lightningComponentBundle") => {
-                    slot_lightning_component_bundle.read(&mut map)?
-                }
-                Key::Declared("masterLabel") => slot_master_label.read(&mut map)?,
-                Key::Declared("type") => slot_type.read(&mut map)?,
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            full_name: slot_full_name.or_default(),
-            dgt_asset_mgmt_provider: slot_dgt_asset_mgmt_provider.or_default(),
-            lightning_component_bundle: slot_lightning_component_bundle.or_default(),
-            master_label: slot_master_label.or_default(),
-            r#type: slot_type.required(&map)?,
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl DgtAssetMgmtPrvdLghtCpnt {

@@ -39,34 +39,34 @@ impl<'de> crate::struct_reader::FromMap<'de> for WorkflowFlowAction {
         "protected",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
-        let mut slot_description = crate::struct_reader::Single::new("description");
-        let mut slot_flow = crate::struct_reader::Single::new("flow");
-        let mut slot_flow_inputs = crate::struct_reader::List::new();
-        let mut slot_label = crate::struct_reader::Single::new("label");
-        let mut slot_language = crate::struct_reader::Single::new("language");
-        let mut slot_protected = crate::struct_reader::Single::new("protected");
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_full_name = None;
+        let mut slot_description = None;
+        let mut slot_flow = None;
+        let mut slot_flow_inputs = Default::default();
+        let mut slot_label = None;
+        let mut slot_language = None;
+        let mut slot_protected = None;
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
-                Key::Declared("description") => slot_description.read(&mut map)?,
-                Key::Declared("flow") => slot_flow.read(&mut map)?,
-                Key::Declared("flowInputs") => slot_flow_inputs.read(&mut map)?,
-                Key::Declared("label") => slot_label.read(&mut map)?,
-                Key::Declared("language") => slot_language.read(&mut map)?,
-                Key::Declared("protected") => slot_protected.read(&mut map)?,
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(2) => read_single(&mut slot_flow, "flow", &mut map)?,
+                Some(3) => append(&mut slot_flow_inputs, &mut map)?,
+                Some(4) => read_single(&mut slot_label, "label", &mut map)?,
+                Some(5) => read_single(&mut slot_language, "language", &mut map)?,
+                Some(6) => read_single(&mut slot_protected, "protected", &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
         Ok(Self {
-            full_name: slot_full_name.or_default(),
-            description: slot_description.or_default(),
-            flow: slot_flow.or_default(),
-            flow_inputs: slot_flow_inputs.finish(),
-            label: slot_label.or_default(),
-            language: slot_language.or_default(),
-            protected: slot_protected.or_default(),
+            full_name: slot_full_name.unwrap_or_default(),
+            description: slot_description.unwrap_or_default(),
+            flow: slot_flow.unwrap_or_default(),
+            flow_inputs: slot_flow_inputs,
+            label: slot_label.unwrap_or_default(),
+            language: slot_language.unwrap_or_default(),
+            protected: slot_protected.unwrap_or_default(),
         })
     }
 }
@@ -234,38 +234,13 @@ impl crate::component::MetadataType for WorkflowFlowAction {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct WorkflowFlowActionParameter {
     #[serde(rename = "name", default)]
     pub name: String,
     #[serde(rename = "value", default, skip_serializing_if = "Option::is_none")]
     pub value: Option<String>,
-}
-impl<'de> serde::Deserialize<'de> for WorkflowFlowActionParameter {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for WorkflowFlowActionParameter {
-    const NAME: &'static str = "WorkflowFlowActionParameter";
-    const FIELDS: &'static [&'static str] = &["name", "value"];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_name = crate::struct_reader::Single::new("name");
-        let mut slot_value = crate::struct_reader::Single::new("value");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("name") => slot_name.read(&mut map)?,
-                Key::Declared("value") => slot_value.read(&mut map)?,
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            name: slot_name.or_default(),
-            value: slot_value.or_default(),
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl WorkflowFlowActionParameter {

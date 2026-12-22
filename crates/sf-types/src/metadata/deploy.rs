@@ -44,45 +44,51 @@ impl<'de> crate::struct_reader::FromMap<'de> for DeployOptions {
         "testLevel",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_allow_missing_files = crate::struct_reader::Single::new("allowMissingFiles");
-        let mut slot_auto_update_package = crate::struct_reader::Single::new("autoUpdatePackage");
-        let mut slot_check_only = crate::struct_reader::Single::new("checkOnly");
-        let mut slot_ignore_warnings = crate::struct_reader::Single::new("ignoreWarnings");
-        let mut slot_perform_retrieve = crate::struct_reader::Single::new("performRetrieve");
-        let mut slot_purge_on_delete = crate::struct_reader::Single::new("purgeOnDelete");
-        let mut slot_rollback_on_error = crate::struct_reader::Single::new("rollbackOnError");
-        let mut slot_run_tests = crate::struct_reader::List::new();
-        let mut slot_single_package = crate::struct_reader::Single::new("singlePackage");
-        let mut slot_test_level = crate::struct_reader::Single::new("testLevel");
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        let mut slot_allow_missing_files = None;
+        let mut slot_auto_update_package = None;
+        let mut slot_check_only = None;
+        let mut slot_ignore_warnings = None;
+        let mut slot_perform_retrieve = None;
+        let mut slot_purge_on_delete = None;
+        let mut slot_rollback_on_error = None;
+        let mut slot_run_tests = Default::default();
+        let mut slot_single_package = None;
+        let mut slot_test_level = None;
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("allowMissingFiles") => slot_allow_missing_files.read(&mut map)?,
-                Key::Declared("autoUpdatePackage") => slot_auto_update_package.read(&mut map)?,
-                Key::Declared("checkOnly") => slot_check_only.read(&mut map)?,
-                Key::Declared("ignoreWarnings") => slot_ignore_warnings.read(&mut map)?,
-                Key::Declared("performRetrieve") => slot_perform_retrieve.read(&mut map)?,
-                Key::Declared("purgeOnDelete") => slot_purge_on_delete.read(&mut map)?,
-                Key::Declared("rollbackOnError") => slot_rollback_on_error.read(&mut map)?,
-                Key::Declared("runTests") => slot_run_tests.read(&mut map)?,
-                Key::Declared("singlePackage") => slot_single_package.read(&mut map)?,
-                Key::Declared("testLevel") => {
-                    slot_test_level.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
+                Some(0) => {
+                    read_single(&mut slot_allow_missing_files, "allowMissingFiles", &mut map)?
                 }
+                Some(1) => {
+                    read_single(&mut slot_auto_update_package, "autoUpdatePackage", &mut map)?
+                }
+                Some(2) => read_single(&mut slot_check_only, "checkOnly", &mut map)?,
+                Some(3) => read_single(&mut slot_ignore_warnings, "ignoreWarnings", &mut map)?,
+                Some(4) => read_single(&mut slot_perform_retrieve, "performRetrieve", &mut map)?,
+                Some(5) => read_single(&mut slot_purge_on_delete, "purgeOnDelete", &mut map)?,
+                Some(6) => read_single(&mut slot_rollback_on_error, "rollbackOnError", &mut map)?,
+                Some(7) => append(&mut slot_run_tests, &mut map)?,
+                Some(8) => read_single(&mut slot_single_package, "singlePackage", &mut map)?,
+                Some(9) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_test_level,
+                    "testLevel",
+                    &mut map,
+                )?,
                 _ => ignore(&mut map)?,
             }
         }
         Ok(Self {
-            allow_missing_files: slot_allow_missing_files.or_default(),
-            auto_update_package: slot_auto_update_package.or_default(),
-            check_only: slot_check_only.or_default(),
-            ignore_warnings: slot_ignore_warnings.or_default(),
-            perform_retrieve: slot_perform_retrieve.or_default(),
-            purge_on_delete: slot_purge_on_delete.or_default(),
-            rollback_on_error: slot_rollback_on_error.or_default(),
-            run_tests: slot_run_tests.finish(),
-            single_package: slot_single_package.or_default(),
-            test_level: slot_test_level.or_default(),
+            allow_missing_files: slot_allow_missing_files.unwrap_or_default(),
+            auto_update_package: slot_auto_update_package.unwrap_or_default(),
+            check_only: slot_check_only.unwrap_or_default(),
+            ignore_warnings: slot_ignore_warnings.unwrap_or_default(),
+            perform_retrieve: slot_perform_retrieve.unwrap_or_default(),
+            purge_on_delete: slot_purge_on_delete.unwrap_or_default(),
+            rollback_on_error: slot_rollback_on_error.unwrap_or_default(),
+            run_tests: slot_run_tests,
+            single_package: slot_single_package.unwrap_or_default(),
+            test_level: slot_test_level.unwrap_or_default(),
         })
     }
 }

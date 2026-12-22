@@ -3,7 +3,7 @@
 /// The Metadata API type `InventorySettings`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-inventorysettings.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct InventorySettings {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -11,55 +11,17 @@ pub struct InventorySettings {
     #[serde(
         rename = "enableOCIB2CIntegration",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_ocib_2_c_integration: Option<bool>,
     #[serde(
         rename = "enableOmniChannelInventory",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_omni_channel_inventory: Option<bool>,
-}
-impl<'de> serde::Deserialize<'de> for InventorySettings {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for InventorySettings {
-    const NAME: &'static str = "InventorySettings";
-    const FIELDS: &'static [&'static str] = &[
-        "fullName",
-        "enableOCIB2CIntegration",
-        "enableOmniChannelInventory",
-    ];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
-        let mut slot_enable_ocib_2_c_integration =
-            crate::struct_reader::Single::new("enableOCIB2CIntegration");
-        let mut slot_enable_omni_channel_inventory =
-            crate::struct_reader::Single::new("enableOmniChannelInventory");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
-                Key::Declared("enableOCIB2CIntegration") => {
-                    slot_enable_ocib_2_c_integration
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("enableOmniChannelInventory") => {
-                    slot_enable_omni_channel_inventory
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            full_name: slot_full_name.or_default(),
-            enable_ocib_2_c_integration: slot_enable_ocib_2_c_integration.or_default(),
-            enable_omni_channel_inventory: slot_enable_omni_channel_inventory.or_default(),
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl InventorySettings {

@@ -86,76 +86,77 @@ impl<'de> crate::struct_reader::FromMap<'de> for ActionPlanTemplate {
         "uniqueName",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
-        let mut slot_action_plan_template_item = crate::struct_reader::List::new();
-        let mut slot_action_plan_template_item_dependencies = crate::struct_reader::List::new();
-        let mut slot_action_plan_type = crate::struct_reader::Single::new("actionPlanType");
-        let mut slot_category = crate::struct_reader::Single::new("category");
-        let mut slot_description = crate::struct_reader::Single::new("description");
-        let mut slot_estimated_completion_days =
-            crate::struct_reader::Single::new("estimatedCompletionDays");
-        let mut slot_file_based_template_path =
-            crate::struct_reader::Single::new("fileBasedTemplatePath");
-        let mut slot_is_ad_hoc_item_creation_enabled =
-            crate::struct_reader::Single::new("isAdHocItemCreationEnabled");
-        let mut slot_name = crate::struct_reader::Single::new("name");
-        let mut slot_source_type = crate::struct_reader::Single::new("sourceType");
-        let mut slot_status = crate::struct_reader::Single::new("status");
-        let mut slot_subcategory = crate::struct_reader::Single::new("subcategory");
-        let mut slot_target_entity_type = crate::struct_reader::Single::new("targetEntityType");
-        let mut slot_unique_name = crate::struct_reader::Single::new("uniqueName");
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        let mut slot_full_name = None;
+        let mut slot_action_plan_template_item = Default::default();
+        let mut slot_action_plan_template_item_dependencies = Default::default();
+        let mut slot_action_plan_type = None;
+        let mut slot_category = None;
+        let mut slot_description = None;
+        let mut slot_estimated_completion_days = None;
+        let mut slot_file_based_template_path = None;
+        let mut slot_is_ad_hoc_item_creation_enabled = None;
+        let mut slot_name = None;
+        let mut slot_source_type = None;
+        let mut slot_status = None;
+        let mut slot_subcategory = None;
+        let mut slot_target_entity_type = None;
+        let mut slot_unique_name = None;
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
-                Key::Declared("actionPlanTemplateItem") => {
-                    slot_action_plan_template_item.read(&mut map)?
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => append(&mut slot_action_plan_template_item, &mut map)?,
+                Some(2) => append(&mut slot_action_plan_template_item_dependencies, &mut map)?,
+                Some(3) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_action_plan_type,
+                    "actionPlanType",
+                    &mut map,
+                )?,
+                Some(4) => read_single(&mut slot_category, "category", &mut map)?,
+                Some(5) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(6) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_estimated_completion_days,
+                    "estimatedCompletionDays",
+                    &mut map,
+                )?,
+                Some(7) => read_single(
+                    &mut slot_file_based_template_path,
+                    "fileBasedTemplatePath",
+                    &mut map,
+                )?,
+                Some(8) => read_single(
+                    &mut slot_is_ad_hoc_item_creation_enabled,
+                    "isAdHocItemCreationEnabled",
+                    &mut map,
+                )?,
+                Some(9) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(10) => read_single(&mut slot_source_type, "sourceType", &mut map)?,
+                Some(11) => read_single(&mut slot_status, "status", &mut map)?,
+                Some(12) => read_single(&mut slot_subcategory, "subcategory", &mut map)?,
+                Some(13) => {
+                    read_single(&mut slot_target_entity_type, "targetEntityType", &mut map)?
                 }
-                Key::Declared("actionPlanTemplateItemDependencies") => {
-                    slot_action_plan_template_item_dependencies.read(&mut map)?
-                }
-                Key::Declared("actionPlanType") => {
-                    slot_action_plan_type
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("category") => slot_category.read(&mut map)?,
-                Key::Declared("description") => slot_description.read(&mut map)?,
-                Key::Declared("estimatedCompletionDays") => {
-                    slot_estimated_completion_days
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("fileBasedTemplatePath") => {
-                    slot_file_based_template_path.read(&mut map)?
-                }
-                Key::Declared("isAdHocItemCreationEnabled") => {
-                    slot_is_ad_hoc_item_creation_enabled.read(&mut map)?
-                }
-                Key::Declared("name") => slot_name.read(&mut map)?,
-                Key::Declared("sourceType") => slot_source_type.read(&mut map)?,
-                Key::Declared("status") => slot_status.read(&mut map)?,
-                Key::Declared("subcategory") => slot_subcategory.read(&mut map)?,
-                Key::Declared("targetEntityType") => slot_target_entity_type.read(&mut map)?,
-                Key::Declared("uniqueName") => slot_unique_name.read(&mut map)?,
+                Some(14) => read_single(&mut slot_unique_name, "uniqueName", &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
         Ok(Self {
-            full_name: slot_full_name.or_default(),
-            action_plan_template_item: slot_action_plan_template_item.finish(),
-            action_plan_template_item_dependencies: slot_action_plan_template_item_dependencies
-                .finish(),
-            action_plan_type: slot_action_plan_type.or_default(),
-            category: slot_category.or_default(),
-            description: slot_description.or_default(),
-            estimated_completion_days: slot_estimated_completion_days.or_default(),
-            file_based_template_path: slot_file_based_template_path.or_default(),
-            is_ad_hoc_item_creation_enabled: slot_is_ad_hoc_item_creation_enabled.or_default(),
-            name: slot_name.or_default(),
-            source_type: slot_source_type.or_default(),
-            status: slot_status.or_default(),
-            subcategory: slot_subcategory.or_default(),
-            target_entity_type: slot_target_entity_type.or_default(),
-            unique_name: slot_unique_name.or_default(),
+            full_name: slot_full_name.unwrap_or_default(),
+            action_plan_template_item: slot_action_plan_template_item,
+            action_plan_template_item_dependencies: slot_action_plan_template_item_dependencies,
+            action_plan_type: slot_action_plan_type.unwrap_or_default(),
+            category: slot_category.unwrap_or_default(),
+            description: slot_description.unwrap_or_default(),
+            estimated_completion_days: slot_estimated_completion_days.unwrap_or_default(),
+            file_based_template_path: slot_file_based_template_path.unwrap_or_default(),
+            is_ad_hoc_item_creation_enabled: slot_is_ad_hoc_item_creation_enabled
+                .unwrap_or_default(),
+            name: slot_name.unwrap_or_default(),
+            source_type: slot_source_type.unwrap_or_default(),
+            status: slot_status.unwrap_or_default(),
+            subcategory: slot_subcategory.unwrap_or_default(),
+            target_entity_type: slot_target_entity_type.unwrap_or_default(),
+            unique_name: slot_unique_name.unwrap_or_default(),
         })
     }
 }
@@ -522,37 +523,39 @@ impl<'de> crate::struct_reader::FromMap<'de> for ActionPlanTemplateItem {
         "uniqueName",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_action_plan_template_item_value = crate::struct_reader::List::new();
-        let mut slot_display_order = crate::struct_reader::Single::new("displayOrder");
-        let mut slot_is_required = crate::struct_reader::Single::new("isRequired");
-        let mut slot_item_entity_type = crate::struct_reader::Single::new("itemEntityType");
-        let mut slot_name = crate::struct_reader::Single::new("name");
-        let mut slot_unique_name = crate::struct_reader::Single::new("uniqueName");
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        let mut slot_action_plan_template_item_value = Default::default();
+        let mut slot_display_order = None;
+        let mut slot_is_required = None;
+        let mut slot_item_entity_type = None;
+        let mut slot_name = None;
+        let mut slot_unique_name = None;
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("actionPlanTemplateItemValue") => {
-                    slot_action_plan_template_item_value.read(&mut map)?
-                }
-                Key::Declared("displayOrder") => {
-                    slot_display_order.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("isRequired") => {
-                    slot_is_required.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("itemEntityType") => slot_item_entity_type.read(&mut map)?,
-                Key::Declared("name") => slot_name.read(&mut map)?,
-                Key::Declared("uniqueName") => slot_unique_name.read(&mut map)?,
+                Some(0) => append(&mut slot_action_plan_template_item_value, &mut map)?,
+                Some(1) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_display_order,
+                    "displayOrder",
+                    &mut map,
+                )?,
+                Some(2) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_required,
+                    "isRequired",
+                    &mut map,
+                )?,
+                Some(3) => read_single(&mut slot_item_entity_type, "itemEntityType", &mut map)?,
+                Some(4) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(5) => read_single(&mut slot_unique_name, "uniqueName", &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
         Ok(Self {
-            action_plan_template_item_value: slot_action_plan_template_item_value.finish(),
-            display_order: slot_display_order.or_default(),
-            is_required: slot_is_required.or_default(),
-            item_entity_type: slot_item_entity_type.or_default(),
-            name: slot_name.or_default(),
-            unique_name: slot_unique_name.or_default(),
+            action_plan_template_item_value: slot_action_plan_template_item_value,
+            display_order: slot_display_order.unwrap_or_default(),
+            is_required: slot_is_required.unwrap_or_default(),
+            item_entity_type: slot_item_entity_type.unwrap_or_default(),
+            name: slot_name.unwrap_or_default(),
+            unique_name: slot_unique_name.unwrap_or_default(),
         })
     }
 }
@@ -698,7 +701,7 @@ impl crate::descriptor::Described for ActionPlanTemplateItem {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &ACTION_PLAN_TEMPLATE_ITEM_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ActionPlanTemplateItemDependency {
     #[serde(rename = "creationType", default)]
@@ -709,45 +712,6 @@ pub struct ActionPlanTemplateItemDependency {
     pub previous_template_item: ActionPlanTemplateItem,
     #[serde(rename = "templateItem", default)]
     pub template_item: ActionPlanTemplateItem,
-}
-impl<'de> serde::Deserialize<'de> for ActionPlanTemplateItemDependency {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for ActionPlanTemplateItemDependency {
-    const NAME: &'static str = "ActionPlanTemplateItemDependency";
-    const FIELDS: &'static [&'static str] = &[
-        "creationType",
-        "name",
-        "previousTemplateItem",
-        "templateItem",
-    ];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_creation_type = crate::struct_reader::Single::new("creationType");
-        let mut slot_name = crate::struct_reader::Single::new("name");
-        let mut slot_previous_template_item =
-            crate::struct_reader::Single::new("previousTemplateItem");
-        let mut slot_template_item = crate::struct_reader::Single::new("templateItem");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("creationType") => slot_creation_type.read(&mut map)?,
-                Key::Declared("name") => slot_name.read(&mut map)?,
-                Key::Declared("previousTemplateItem") => {
-                    slot_previous_template_item.read(&mut map)?
-                }
-                Key::Declared("templateItem") => slot_template_item.read(&mut map)?,
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            creation_type: slot_creation_type.or_default(),
-            name: slot_name.or_default(),
-            previous_template_item: slot_previous_template_item.or_default(),
-            template_item: slot_template_item.or_default(),
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl ActionPlanTemplateItemDependency {
@@ -853,7 +817,7 @@ impl crate::descriptor::Described for ActionPlanTemplateItemDependency {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &ACTION_PLAN_TEMPLATE_ITEM_DEPENDENCY_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ActionPlanTemplateItemValue {
     #[serde(rename = "itemEntityType", default)]
@@ -872,38 +836,6 @@ pub struct ActionPlanTemplateItemValue {
         skip_serializing_if = "Option::is_none"
     )]
     pub value_literal: Option<String>,
-}
-impl<'de> serde::Deserialize<'de> for ActionPlanTemplateItemValue {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for ActionPlanTemplateItemValue {
-    const NAME: &'static str = "ActionPlanTemplateItemValue";
-    const FIELDS: &'static [&'static str] =
-        &["itemEntityType", "name", "valueFormula", "valueLiteral"];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_item_entity_type = crate::struct_reader::Single::new("itemEntityType");
-        let mut slot_name = crate::struct_reader::Single::new("name");
-        let mut slot_value_formula = crate::struct_reader::Single::new("valueFormula");
-        let mut slot_value_literal = crate::struct_reader::Single::new("valueLiteral");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("itemEntityType") => slot_item_entity_type.read(&mut map)?,
-                Key::Declared("name") => slot_name.read(&mut map)?,
-                Key::Declared("valueFormula") => slot_value_formula.read(&mut map)?,
-                Key::Declared("valueLiteral") => slot_value_literal.read(&mut map)?,
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            item_entity_type: slot_item_entity_type.or_default(),
-            name: slot_name.or_default(),
-            value_formula: slot_value_formula.or_default(),
-            value_literal: slot_value_literal.or_default(),
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl ActionPlanTemplateItemValue {
@@ -1181,51 +1113,57 @@ impl<'de> crate::struct_reader::FromMap<'de> for OmniExtTrackingDef {
         "trackingServiceProvider",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
-        let mut slot_description = crate::struct_reader::Single::new("description");
-        let mut slot_developer_name = crate::struct_reader::Single::new("developerName");
-        let mut slot_is_active = crate::struct_reader::Single::new("isActive");
-        let mut slot_master_label = crate::struct_reader::Single::new("masterLabel");
-        let mut slot_omni_ext_tracking_def_key =
-            crate::struct_reader::Single::new("omniExtTrackingDefKey");
-        let mut slot_omni_ext_tracking_event_defs = crate::struct_reader::List::new();
-        let mut slot_tracking_framework_information =
-            crate::struct_reader::Single::new("trackingFrameworkInformation");
-        let mut slot_tracking_service_provider =
-            crate::struct_reader::Single::new("trackingServiceProvider");
+        use crate::struct_reader::{append, ignore, read_single, required, Keys};
+        let mut slot_full_name = None;
+        let mut slot_description = None;
+        let mut slot_developer_name = None;
+        let mut slot_is_active = None;
+        let mut slot_master_label = None;
+        let mut slot_omni_ext_tracking_def_key = None;
+        let mut slot_omni_ext_tracking_event_defs = Default::default();
+        let mut slot_tracking_framework_information = None;
+        let mut slot_tracking_service_provider = None;
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
-                Key::Declared("description") => slot_description.read(&mut map)?,
-                Key::Declared("developerName") => slot_developer_name.read(&mut map)?,
-                Key::Declared("isActive") => slot_is_active.read(&mut map)?,
-                Key::Declared("masterLabel") => slot_master_label.read(&mut map)?,
-                Key::Declared("omniExtTrackingDefKey") => {
-                    slot_omni_ext_tracking_def_key.read(&mut map)?
-                }
-                Key::Declared("omniExtTrackingEventDefs") => {
-                    slot_omni_ext_tracking_event_defs.read(&mut map)?
-                }
-                Key::Declared("trackingFrameworkInformation") => {
-                    slot_tracking_framework_information.read(&mut map)?
-                }
-                Key::Declared("trackingServiceProvider") => {
-                    slot_tracking_service_provider.read(&mut map)?
-                }
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(2) => read_single(&mut slot_developer_name, "developerName", &mut map)?,
+                Some(3) => read_single(&mut slot_is_active, "isActive", &mut map)?,
+                Some(4) => read_single(&mut slot_master_label, "masterLabel", &mut map)?,
+                Some(5) => read_single(
+                    &mut slot_omni_ext_tracking_def_key,
+                    "omniExtTrackingDefKey",
+                    &mut map,
+                )?,
+                Some(6) => append(&mut slot_omni_ext_tracking_event_defs, &mut map)?,
+                Some(7) => read_single(
+                    &mut slot_tracking_framework_information,
+                    "trackingFrameworkInformation",
+                    &mut map,
+                )?,
+                Some(8) => read_single(
+                    &mut slot_tracking_service_provider,
+                    "trackingServiceProvider",
+                    &mut map,
+                )?,
                 _ => ignore(&mut map)?,
             }
         }
+        let slot_tracking_service_provider = required(
+            slot_tracking_service_provider,
+            "trackingServiceProvider",
+            &map,
+        )?;
         Ok(Self {
-            full_name: slot_full_name.or_default(),
-            description: slot_description.or_default(),
-            developer_name: slot_developer_name.or_default(),
-            is_active: slot_is_active.or_default(),
-            master_label: slot_master_label.or_default(),
-            omni_ext_tracking_def_key: slot_omni_ext_tracking_def_key.or_default(),
-            omni_ext_tracking_event_defs: slot_omni_ext_tracking_event_defs.finish(),
-            tracking_framework_information: slot_tracking_framework_information.or_default(),
-            tracking_service_provider: slot_tracking_service_provider.required(&map)?,
+            full_name: slot_full_name.unwrap_or_default(),
+            description: slot_description.unwrap_or_default(),
+            developer_name: slot_developer_name.unwrap_or_default(),
+            is_active: slot_is_active.unwrap_or_default(),
+            master_label: slot_master_label.unwrap_or_default(),
+            omni_ext_tracking_def_key: slot_omni_ext_tracking_def_key.unwrap_or_default(),
+            omni_ext_tracking_event_defs: slot_omni_ext_tracking_event_defs,
+            tracking_framework_information: slot_tracking_framework_information.unwrap_or_default(),
+            tracking_service_provider: slot_tracking_service_provider,
         })
     }
 }
@@ -1447,7 +1385,7 @@ impl crate::component::MetadataType for OmniExtTrackingDef {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct OmniInteractionAccessConfig {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -1486,109 +1424,6 @@ pub struct OmniInteractionAccessConfig {
         skip_serializing_if = "Option::is_none"
     )]
     pub setup_owner: Option<String>,
-}
-impl<'de> serde::Deserialize<'de> for OmniInteractionAccessConfig {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for OmniInteractionAccessConfig {
-    const NAME: &'static str = "OmniInteractionAccessConfig";
-    const FIELDS: &'static [&'static str] = &[
-        "fullName",
-        "configName",
-        "isAsyncCardCachingEnabled",
-        "isCardApexRemoteDisabled",
-        "isCardCacheDisabled",
-        "isCardDataTfrmDisabled",
-        "isCardIntegrationProcDisabled",
-        "isCardRestApiDisabled",
-        "isCardSoqlDisabled",
-        "isCardSoslDisabled",
-        "isCardStreamingApiDisabled",
-        "isDataTfrmEncrpFieldsDisabled",
-        "masterLabel",
-        "setupOwner",
-    ];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
-        let mut slot_config_name = crate::struct_reader::Single::new("configName");
-        let mut slot_is_async_card_caching_enabled =
-            crate::struct_reader::Single::new("isAsyncCardCachingEnabled");
-        let mut slot_is_card_apex_remote_disabled =
-            crate::struct_reader::Single::new("isCardApexRemoteDisabled");
-        let mut slot_is_card_cache_disabled =
-            crate::struct_reader::Single::new("isCardCacheDisabled");
-        let mut slot_is_card_data_tfrm_disabled =
-            crate::struct_reader::Single::new("isCardDataTfrmDisabled");
-        let mut slot_is_card_integration_proc_disabled =
-            crate::struct_reader::Single::new("isCardIntegrationProcDisabled");
-        let mut slot_is_card_rest_api_disabled =
-            crate::struct_reader::Single::new("isCardRestApiDisabled");
-        let mut slot_is_card_soql_disabled =
-            crate::struct_reader::Single::new("isCardSoqlDisabled");
-        let mut slot_is_card_sosl_disabled =
-            crate::struct_reader::Single::new("isCardSoslDisabled");
-        let mut slot_is_card_streaming_api_disabled =
-            crate::struct_reader::Single::new("isCardStreamingApiDisabled");
-        let mut slot_is_data_tfrm_encrp_fields_disabled =
-            crate::struct_reader::Single::new("isDataTfrmEncrpFieldsDisabled");
-        let mut slot_master_label = crate::struct_reader::Single::new("masterLabel");
-        let mut slot_setup_owner = crate::struct_reader::Single::new("setupOwner");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
-                Key::Declared("configName") => slot_config_name.read(&mut map)?,
-                Key::Declared("isAsyncCardCachingEnabled") => {
-                    slot_is_async_card_caching_enabled.read(&mut map)?
-                }
-                Key::Declared("isCardApexRemoteDisabled") => {
-                    slot_is_card_apex_remote_disabled.read(&mut map)?
-                }
-                Key::Declared("isCardCacheDisabled") => {
-                    slot_is_card_cache_disabled.read(&mut map)?
-                }
-                Key::Declared("isCardDataTfrmDisabled") => {
-                    slot_is_card_data_tfrm_disabled.read(&mut map)?
-                }
-                Key::Declared("isCardIntegrationProcDisabled") => {
-                    slot_is_card_integration_proc_disabled.read(&mut map)?
-                }
-                Key::Declared("isCardRestApiDisabled") => {
-                    slot_is_card_rest_api_disabled.read(&mut map)?
-                }
-                Key::Declared("isCardSoqlDisabled") => slot_is_card_soql_disabled.read(&mut map)?,
-                Key::Declared("isCardSoslDisabled") => slot_is_card_sosl_disabled.read(&mut map)?,
-                Key::Declared("isCardStreamingApiDisabled") => {
-                    slot_is_card_streaming_api_disabled.read(&mut map)?
-                }
-                Key::Declared("isDataTfrmEncrpFieldsDisabled") => {
-                    slot_is_data_tfrm_encrp_fields_disabled.read(&mut map)?
-                }
-                Key::Declared("masterLabel") => slot_master_label.read(&mut map)?,
-                Key::Declared("setupOwner") => slot_setup_owner.read(&mut map)?,
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            full_name: slot_full_name.or_default(),
-            config_name: slot_config_name.or_default(),
-            is_async_card_caching_enabled: slot_is_async_card_caching_enabled.or_default(),
-            is_card_apex_remote_disabled: slot_is_card_apex_remote_disabled.or_default(),
-            is_card_cache_disabled: slot_is_card_cache_disabled.or_default(),
-            is_card_data_tfrm_disabled: slot_is_card_data_tfrm_disabled.or_default(),
-            is_card_integration_proc_disabled: slot_is_card_integration_proc_disabled.or_default(),
-            is_card_rest_api_disabled: slot_is_card_rest_api_disabled.or_default(),
-            is_card_soql_disabled: slot_is_card_soql_disabled.or_default(),
-            is_card_sosl_disabled: slot_is_card_sosl_disabled.or_default(),
-            is_card_streaming_api_disabled: slot_is_card_streaming_api_disabled.or_default(),
-            is_data_tfrm_encrp_fields_disabled: slot_is_data_tfrm_encrp_fields_disabled
-                .or_default(),
-            master_label: slot_master_label.or_default(),
-            setup_owner: slot_setup_owner.or_default(),
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl OmniInteractionAccessConfig {
@@ -1890,7 +1725,7 @@ impl crate::component::MetadataType for OmniInteractionAccessConfig {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct OmniInteractionConfig {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -1899,34 +1734,6 @@ pub struct OmniInteractionConfig {
     pub master_label: String,
     #[serde(rename = "value", default)]
     pub value: String,
-}
-impl<'de> serde::Deserialize<'de> for OmniInteractionConfig {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for OmniInteractionConfig {
-    const NAME: &'static str = "OmniInteractionConfig";
-    const FIELDS: &'static [&'static str] = &["fullName", "masterLabel", "value"];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
-        let mut slot_master_label = crate::struct_reader::Single::new("masterLabel");
-        let mut slot_value = crate::struct_reader::Single::new("value");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
-                Key::Declared("masterLabel") => slot_master_label.read(&mut map)?,
-                Key::Declared("value") => slot_value.read(&mut map)?,
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            full_name: slot_full_name.or_default(),
-            master_label: slot_master_label.or_default(),
-            value: slot_value.or_default(),
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl OmniInteractionConfig {
@@ -2084,58 +1891,62 @@ impl<'de> crate::struct_reader::FromMap<'de> for OmniTrackingGroup {
         "startDate",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
-        let mut slot_description = crate::struct_reader::Single::new("description");
-        let mut slot_developer_name = crate::struct_reader::Single::new("developerName");
-        let mut slot_end_date = crate::struct_reader::Single::new("endDate");
-        let mut slot_group_type = crate::struct_reader::Single::new("groupType");
-        let mut slot_is_active = crate::struct_reader::Single::new("isActive");
-        let mut slot_master_label = crate::struct_reader::Single::new("masterLabel");
-        let mut slot_max_age_in_days = crate::struct_reader::Single::new("maxAgeInDays");
-        let mut slot_omni_ext_tracking_def =
-            crate::struct_reader::Single::new("omniExtTrackingDef");
-        let mut slot_omni_tracking_component_defs = crate::struct_reader::List::new();
-        let mut slot_omni_tracking_group_key =
-            crate::struct_reader::Single::new("omniTrackingGroupKey");
-        let mut slot_start_date = crate::struct_reader::Single::new("startDate");
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, required, Keys};
+        let mut slot_full_name = None;
+        let mut slot_description = None;
+        let mut slot_developer_name = None;
+        let mut slot_end_date = None;
+        let mut slot_group_type = None;
+        let mut slot_is_active = None;
+        let mut slot_master_label = None;
+        let mut slot_max_age_in_days = None;
+        let mut slot_omni_ext_tracking_def = None;
+        let mut slot_omni_tracking_component_defs = Default::default();
+        let mut slot_omni_tracking_group_key = None;
+        let mut slot_start_date = None;
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
-                Key::Declared("description") => slot_description.read(&mut map)?,
-                Key::Declared("developerName") => slot_developer_name.read(&mut map)?,
-                Key::Declared("endDate") => slot_end_date.read(&mut map)?,
-                Key::Declared("groupType") => slot_group_type.read(&mut map)?,
-                Key::Declared("isActive") => slot_is_active.read(&mut map)?,
-                Key::Declared("masterLabel") => slot_master_label.read(&mut map)?,
-                Key::Declared("maxAgeInDays") => {
-                    slot_max_age_in_days
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("omniExtTrackingDef") => slot_omni_ext_tracking_def.read(&mut map)?,
-                Key::Declared("omniTrackingComponentDefs") => {
-                    slot_omni_tracking_component_defs.read(&mut map)?
-                }
-                Key::Declared("omniTrackingGroupKey") => {
-                    slot_omni_tracking_group_key.read(&mut map)?
-                }
-                Key::Declared("startDate") => slot_start_date.read(&mut map)?,
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(2) => read_single(&mut slot_developer_name, "developerName", &mut map)?,
+                Some(3) => read_single(&mut slot_end_date, "endDate", &mut map)?,
+                Some(4) => read_single(&mut slot_group_type, "groupType", &mut map)?,
+                Some(5) => read_single(&mut slot_is_active, "isActive", &mut map)?,
+                Some(6) => read_single(&mut slot_master_label, "masterLabel", &mut map)?,
+                Some(7) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_max_age_in_days,
+                    "maxAgeInDays",
+                    &mut map,
+                )?,
+                Some(8) => read_single(
+                    &mut slot_omni_ext_tracking_def,
+                    "omniExtTrackingDef",
+                    &mut map,
+                )?,
+                Some(9) => append(&mut slot_omni_tracking_component_defs, &mut map)?,
+                Some(10) => read_single(
+                    &mut slot_omni_tracking_group_key,
+                    "omniTrackingGroupKey",
+                    &mut map,
+                )?,
+                Some(11) => read_single(&mut slot_start_date, "startDate", &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
+        let slot_group_type = required(slot_group_type, "groupType", &map)?;
         Ok(Self {
-            full_name: slot_full_name.or_default(),
-            description: slot_description.or_default(),
-            developer_name: slot_developer_name.or_default(),
-            end_date: slot_end_date.or_default(),
-            group_type: slot_group_type.required(&map)?,
-            is_active: slot_is_active.or_default(),
-            master_label: slot_master_label.or_default(),
-            max_age_in_days: slot_max_age_in_days.or_default(),
-            omni_ext_tracking_def: slot_omni_ext_tracking_def.or_default(),
-            omni_tracking_component_defs: slot_omni_tracking_component_defs.finish(),
-            omni_tracking_group_key: slot_omni_tracking_group_key.or_default(),
-            start_date: slot_start_date.or_default(),
+            full_name: slot_full_name.unwrap_or_default(),
+            description: slot_description.unwrap_or_default(),
+            developer_name: slot_developer_name.unwrap_or_default(),
+            end_date: slot_end_date.unwrap_or_default(),
+            group_type: slot_group_type,
+            is_active: slot_is_active.unwrap_or_default(),
+            master_label: slot_master_label.unwrap_or_default(),
+            max_age_in_days: slot_max_age_in_days.unwrap_or_default(),
+            omni_ext_tracking_def: slot_omni_ext_tracking_def.unwrap_or_default(),
+            omni_tracking_component_defs: slot_omni_tracking_component_defs,
+            omni_tracking_group_key: slot_omni_tracking_group_key.unwrap_or_default(),
+            start_date: slot_start_date.unwrap_or_default(),
         })
     }
 }

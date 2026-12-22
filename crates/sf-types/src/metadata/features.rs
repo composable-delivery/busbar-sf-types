@@ -3,7 +3,7 @@
 /// The Metadata API type `FeatureParameterBoolean`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/meta-featureparameterboolean.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct FeatureParameterBoolean {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -11,6 +11,7 @@ pub struct FeatureParameterBoolean {
     #[serde(
         rename = "dataflowDirection",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub dataflow_direction: Option<FeatureParameterDataflowDirection>,
@@ -20,45 +21,13 @@ pub struct FeatureParameterBoolean {
         skip_serializing_if = "Option::is_none"
     )]
     pub master_label: Option<String>,
-    #[serde(rename = "value", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "value",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub value: Option<bool>,
-}
-impl<'de> serde::Deserialize<'de> for FeatureParameterBoolean {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for FeatureParameterBoolean {
-    const NAME: &'static str = "FeatureParameterBoolean";
-    const FIELDS: &'static [&'static str] =
-        &["fullName", "dataflowDirection", "masterLabel", "value"];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
-        let mut slot_dataflow_direction = crate::struct_reader::Single::new("dataflowDirection");
-        let mut slot_master_label = crate::struct_reader::Single::new("masterLabel");
-        let mut slot_value = crate::struct_reader::Single::new("value");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
-                Key::Declared("dataflowDirection") => {
-                    slot_dataflow_direction
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("masterLabel") => slot_master_label.read(&mut map)?,
-                Key::Declared("value") => {
-                    slot_value.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            full_name: slot_full_name.or_default(),
-            dataflow_direction: slot_dataflow_direction.or_default(),
-            master_label: slot_master_label.or_default(),
-            value: slot_value.or_default(),
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl FeatureParameterBoolean {
@@ -232,7 +201,7 @@ impl crate::descriptor::Described for FeatureParameterDataflowDirection {
 /// The Metadata API type `FeatureParameterDate`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/meta-featureparameterdate.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct FeatureParameterDate {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -240,6 +209,7 @@ pub struct FeatureParameterDate {
     #[serde(
         rename = "dataflowDirection",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub dataflow_direction: Option<FeatureParameterDataflowDirection>,
@@ -251,41 +221,6 @@ pub struct FeatureParameterDate {
     pub master_label: Option<String>,
     #[serde(rename = "value", default, skip_serializing_if = "Option::is_none")]
     pub value: Option<String>,
-}
-impl<'de> serde::Deserialize<'de> for FeatureParameterDate {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for FeatureParameterDate {
-    const NAME: &'static str = "FeatureParameterDate";
-    const FIELDS: &'static [&'static str] =
-        &["fullName", "dataflowDirection", "masterLabel", "value"];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
-        let mut slot_dataflow_direction = crate::struct_reader::Single::new("dataflowDirection");
-        let mut slot_master_label = crate::struct_reader::Single::new("masterLabel");
-        let mut slot_value = crate::struct_reader::Single::new("value");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
-                Key::Declared("dataflowDirection") => {
-                    slot_dataflow_direction
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("masterLabel") => slot_master_label.read(&mut map)?,
-                Key::Declared("value") => slot_value.read(&mut map)?,
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            full_name: slot_full_name.or_default(),
-            dataflow_direction: slot_dataflow_direction.or_default(),
-            master_label: slot_master_label.or_default(),
-            value: slot_value.or_default(),
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl FeatureParameterDate {
@@ -396,7 +331,7 @@ impl crate::component::MetadataType for FeatureParameterDate {
 /// The Metadata API type `FeatureParameterInteger`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/meta-featureparameterinteger.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct FeatureParameterInteger {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -404,6 +339,7 @@ pub struct FeatureParameterInteger {
     #[serde(
         rename = "dataflowDirection",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub dataflow_direction: Option<FeatureParameterDataflowDirection>,
@@ -413,45 +349,13 @@ pub struct FeatureParameterInteger {
         skip_serializing_if = "Option::is_none"
     )]
     pub master_label: Option<String>,
-    #[serde(rename = "value", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "value",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub value: Option<i32>,
-}
-impl<'de> serde::Deserialize<'de> for FeatureParameterInteger {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for FeatureParameterInteger {
-    const NAME: &'static str = "FeatureParameterInteger";
-    const FIELDS: &'static [&'static str] =
-        &["fullName", "dataflowDirection", "masterLabel", "value"];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
-        let mut slot_dataflow_direction = crate::struct_reader::Single::new("dataflowDirection");
-        let mut slot_master_label = crate::struct_reader::Single::new("masterLabel");
-        let mut slot_value = crate::struct_reader::Single::new("value");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
-                Key::Declared("dataflowDirection") => {
-                    slot_dataflow_direction
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("masterLabel") => slot_master_label.read(&mut map)?,
-                Key::Declared("value") => {
-                    slot_value.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            full_name: slot_full_name.or_default(),
-            dataflow_direction: slot_dataflow_direction.or_default(),
-            master_label: slot_master_label.or_default(),
-            value: slot_value.or_default(),
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl FeatureParameterInteger {

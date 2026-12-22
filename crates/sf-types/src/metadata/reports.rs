@@ -447,51 +447,25 @@ pub(crate) static CHART_RANGE_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor
 impl crate::descriptor::Described for ChartRangeType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &CHART_RANGE_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ChartSummary {
-    #[serde(rename = "aggregate", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "aggregate",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub aggregate: Option<crate::common::ReportSummaryType>,
     #[serde(
         rename = "axisBinding",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub axis_binding: Option<ChartAxis>,
     #[serde(rename = "column", default)]
     pub column: String,
-}
-impl<'de> serde::Deserialize<'de> for ChartSummary {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for ChartSummary {
-    const NAME: &'static str = "ChartSummary";
-    const FIELDS: &'static [&'static str] = &["aggregate", "axisBinding", "column"];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_aggregate = crate::struct_reader::Single::new("aggregate");
-        let mut slot_axis_binding = crate::struct_reader::Single::new("axisBinding");
-        let mut slot_column = crate::struct_reader::Single::new("column");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("aggregate") => {
-                    slot_aggregate.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("axisBinding") => {
-                    slot_axis_binding.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("column") => slot_column.read(&mut map)?,
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            aggregate: slot_aggregate.or_default(),
-            axis_binding: slot_axis_binding.or_default(),
-            column: slot_column.or_default(),
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl ChartSummary {
@@ -1030,125 +1004,149 @@ impl<'de> crate::struct_reader::FromMap<'de> for Dashboard {
         "titleSize",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
-        let mut slot_background_end_color = crate::struct_reader::Single::new("backgroundEndColor");
-        let mut slot_background_fade_direction =
-            crate::struct_reader::Single::new("backgroundFadeDirection");
-        let mut slot_background_start_color =
-            crate::struct_reader::Single::new("backgroundStartColor");
-        let mut slot_chart_theme = crate::struct_reader::Single::new("chartTheme");
-        let mut slot_color_palette = crate::struct_reader::Single::new("colorPalette");
-        let mut slot_dashboard_chart_theme =
-            crate::struct_reader::Single::new("dashboardChartTheme");
-        let mut slot_dashboard_color_palette =
-            crate::struct_reader::Single::new("dashboardColorPalette");
-        let mut slot_dashboard_filters = crate::struct_reader::List::new();
-        let mut slot_dashboard_grid_layout =
-            crate::struct_reader::Single::new("dashboardGridLayout");
-        let mut slot_dashboard_result_refreshed_date =
-            crate::struct_reader::Single::new("dashboardResultRefreshedDate");
-        let mut slot_dashboard_result_running_user =
-            crate::struct_reader::Single::new("dashboardResultRunningUser");
-        let mut slot_dashboard_type = crate::struct_reader::Single::new("dashboardType");
-        let mut slot_description = crate::struct_reader::Single::new("description");
-        let mut slot_folder_name = crate::struct_reader::Single::new("folderName");
-        let mut slot_is_grid_layout = crate::struct_reader::Single::new("isGridLayout");
-        let mut slot_left_section = crate::struct_reader::Single::new("leftSection");
-        let mut slot_middle_section = crate::struct_reader::Single::new("middleSection");
-        let mut slot_num_subscriptions = crate::struct_reader::Single::new("numSubscriptions");
-        let mut slot_owner = crate::struct_reader::Single::new("owner");
-        let mut slot_right_section = crate::struct_reader::Single::new("rightSection");
-        let mut slot_running_user = crate::struct_reader::Single::new("runningUser");
-        let mut slot_text_color = crate::struct_reader::Single::new("textColor");
-        let mut slot_title = crate::struct_reader::Single::new("title");
-        let mut slot_title_color = crate::struct_reader::Single::new("titleColor");
-        let mut slot_title_size = crate::struct_reader::Single::new("titleSize");
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, required, Keys};
+        let mut slot_full_name = None;
+        let mut slot_background_end_color = None;
+        let mut slot_background_fade_direction = None;
+        let mut slot_background_start_color = None;
+        let mut slot_chart_theme = None;
+        let mut slot_color_palette = None;
+        let mut slot_dashboard_chart_theme = None;
+        let mut slot_dashboard_color_palette = None;
+        let mut slot_dashboard_filters = Default::default();
+        let mut slot_dashboard_grid_layout = None;
+        let mut slot_dashboard_result_refreshed_date = None;
+        let mut slot_dashboard_result_running_user = None;
+        let mut slot_dashboard_type = None;
+        let mut slot_description = None;
+        let mut slot_folder_name = None;
+        let mut slot_is_grid_layout = None;
+        let mut slot_left_section = None;
+        let mut slot_middle_section = None;
+        let mut slot_num_subscriptions = None;
+        let mut slot_owner = None;
+        let mut slot_right_section = None;
+        let mut slot_running_user = None;
+        let mut slot_text_color = None;
+        let mut slot_title = None;
+        let mut slot_title_color = None;
+        let mut slot_title_size = None;
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
-                Key::Declared("backgroundEndColor") => slot_background_end_color.read(&mut map)?,
-                Key::Declared("backgroundFadeDirection") => {
-                    slot_background_fade_direction.read(&mut map)?
-                }
-                Key::Declared("backgroundStartColor") => {
-                    slot_background_start_color.read(&mut map)?
-                }
-                Key::Declared("chartTheme") => {
-                    slot_chart_theme.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("colorPalette") => {
-                    slot_color_palette.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("dashboardChartTheme") => {
-                    slot_dashboard_chart_theme
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("dashboardColorPalette") => {
-                    slot_dashboard_color_palette
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("dashboardFilters") => slot_dashboard_filters.read(&mut map)?,
-                Key::Declared("dashboardGridLayout") => {
-                    slot_dashboard_grid_layout.read(&mut map)?
-                }
-                Key::Declared("dashboardResultRefreshedDate") => {
-                    slot_dashboard_result_refreshed_date.read(&mut map)?
-                }
-                Key::Declared("dashboardResultRunningUser") => {
-                    slot_dashboard_result_running_user.read(&mut map)?
-                }
-                Key::Declared("dashboardType") => {
-                    slot_dashboard_type.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("description") => slot_description.read(&mut map)?,
-                Key::Declared("folderName") => slot_folder_name.read(&mut map)?,
-                Key::Declared("isGridLayout") => {
-                    slot_is_grid_layout.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("leftSection") => slot_left_section.read(&mut map)?,
-                Key::Declared("middleSection") => slot_middle_section.read(&mut map)?,
-                Key::Declared("numSubscriptions") => {
-                    slot_num_subscriptions
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("owner") => slot_owner.read(&mut map)?,
-                Key::Declared("rightSection") => slot_right_section.read(&mut map)?,
-                Key::Declared("runningUser") => slot_running_user.read(&mut map)?,
-                Key::Declared("textColor") => slot_text_color.read(&mut map)?,
-                Key::Declared("title") => slot_title.read(&mut map)?,
-                Key::Declared("titleColor") => slot_title_color.read(&mut map)?,
-                Key::Declared("titleSize") => slot_title_size.read(&mut map)?,
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(
+                    &mut slot_background_end_color,
+                    "backgroundEndColor",
+                    &mut map,
+                )?,
+                Some(2) => read_single(
+                    &mut slot_background_fade_direction,
+                    "backgroundFadeDirection",
+                    &mut map,
+                )?,
+                Some(3) => read_single(
+                    &mut slot_background_start_color,
+                    "backgroundStartColor",
+                    &mut map,
+                )?,
+                Some(4) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_chart_theme,
+                    "chartTheme",
+                    &mut map,
+                )?,
+                Some(5) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_color_palette,
+                    "colorPalette",
+                    &mut map,
+                )?,
+                Some(6) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_dashboard_chart_theme,
+                    "dashboardChartTheme",
+                    &mut map,
+                )?,
+                Some(7) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_dashboard_color_palette,
+                    "dashboardColorPalette",
+                    &mut map,
+                )?,
+                Some(8) => append(&mut slot_dashboard_filters, &mut map)?,
+                Some(9) => read_single(
+                    &mut slot_dashboard_grid_layout,
+                    "dashboardGridLayout",
+                    &mut map,
+                )?,
+                Some(10) => read_single(
+                    &mut slot_dashboard_result_refreshed_date,
+                    "dashboardResultRefreshedDate",
+                    &mut map,
+                )?,
+                Some(11) => read_single(
+                    &mut slot_dashboard_result_running_user,
+                    "dashboardResultRunningUser",
+                    &mut map,
+                )?,
+                Some(12) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_dashboard_type,
+                    "dashboardType",
+                    &mut map,
+                )?,
+                Some(13) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(14) => read_single(&mut slot_folder_name, "folderName", &mut map)?,
+                Some(15) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_grid_layout,
+                    "isGridLayout",
+                    &mut map,
+                )?,
+                Some(16) => read_single(&mut slot_left_section, "leftSection", &mut map)?,
+                Some(17) => read_single(&mut slot_middle_section, "middleSection", &mut map)?,
+                Some(18) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_num_subscriptions,
+                    "numSubscriptions",
+                    &mut map,
+                )?,
+                Some(19) => read_single(&mut slot_owner, "owner", &mut map)?,
+                Some(20) => read_single(&mut slot_right_section, "rightSection", &mut map)?,
+                Some(21) => read_single(&mut slot_running_user, "runningUser", &mut map)?,
+                Some(22) => read_single(&mut slot_text_color, "textColor", &mut map)?,
+                Some(23) => read_single(&mut slot_title, "title", &mut map)?,
+                Some(24) => read_single(&mut slot_title_color, "titleColor", &mut map)?,
+                Some(25) => read_single(&mut slot_title_size, "titleSize", &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
+        let slot_background_fade_direction = required(
+            slot_background_fade_direction,
+            "backgroundFadeDirection",
+            &map,
+        )?;
         Ok(Self {
-            full_name: slot_full_name.or_default(),
-            background_end_color: slot_background_end_color.or_default(),
-            background_fade_direction: slot_background_fade_direction.required(&map)?,
-            background_start_color: slot_background_start_color.or_default(),
-            chart_theme: slot_chart_theme.or_default(),
-            color_palette: slot_color_palette.or_default(),
-            dashboard_chart_theme: slot_dashboard_chart_theme.or_default(),
-            dashboard_color_palette: slot_dashboard_color_palette.or_default(),
-            dashboard_filters: slot_dashboard_filters.finish(),
-            dashboard_grid_layout: slot_dashboard_grid_layout.or_default(),
-            dashboard_result_refreshed_date: slot_dashboard_result_refreshed_date.or_default(),
-            dashboard_result_running_user: slot_dashboard_result_running_user.or_default(),
-            dashboard_type: slot_dashboard_type.or_default(),
-            description: slot_description.or_default(),
-            folder_name: slot_folder_name.or_default(),
-            is_grid_layout: slot_is_grid_layout.or_default(),
-            left_section: slot_left_section.or_default(),
-            middle_section: slot_middle_section.or_default(),
-            num_subscriptions: slot_num_subscriptions.or_default(),
-            owner: slot_owner.or_default(),
-            right_section: slot_right_section.or_default(),
-            running_user: slot_running_user.or_default(),
-            text_color: slot_text_color.or_default(),
-            title: slot_title.or_default(),
-            title_color: slot_title_color.or_default(),
-            title_size: slot_title_size.or_default(),
+            full_name: slot_full_name.unwrap_or_default(),
+            background_end_color: slot_background_end_color.unwrap_or_default(),
+            background_fade_direction: slot_background_fade_direction,
+            background_start_color: slot_background_start_color.unwrap_or_default(),
+            chart_theme: slot_chart_theme.unwrap_or_default(),
+            color_palette: slot_color_palette.unwrap_or_default(),
+            dashboard_chart_theme: slot_dashboard_chart_theme.unwrap_or_default(),
+            dashboard_color_palette: slot_dashboard_color_palette.unwrap_or_default(),
+            dashboard_filters: slot_dashboard_filters,
+            dashboard_grid_layout: slot_dashboard_grid_layout.unwrap_or_default(),
+            dashboard_result_refreshed_date: slot_dashboard_result_refreshed_date
+                .unwrap_or_default(),
+            dashboard_result_running_user: slot_dashboard_result_running_user.unwrap_or_default(),
+            dashboard_type: slot_dashboard_type.unwrap_or_default(),
+            description: slot_description.unwrap_or_default(),
+            folder_name: slot_folder_name.unwrap_or_default(),
+            is_grid_layout: slot_is_grid_layout.unwrap_or_default(),
+            left_section: slot_left_section.unwrap_or_default(),
+            middle_section: slot_middle_section.unwrap_or_default(),
+            num_subscriptions: slot_num_subscriptions.unwrap_or_default(),
+            owner: slot_owner.unwrap_or_default(),
+            right_section: slot_right_section.unwrap_or_default(),
+            running_user: slot_running_user.unwrap_or_default(),
+            text_color: slot_text_color.unwrap_or_default(),
+            title: slot_title.unwrap_or_default(),
+            title_color: slot_title_color.unwrap_or_default(),
+            title_size: slot_title_size.unwrap_or_default(),
         })
     }
 }
@@ -2000,255 +1998,288 @@ impl<'de> crate::struct_reader::FromMap<'de> for DashboardComponent {
         "useReportChart",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_autoselect_columns_from_report =
-            crate::struct_reader::Single::new("autoselectColumnsFromReport");
-        let mut slot_chart_axis_range = crate::struct_reader::Single::new("chartAxisRange");
-        let mut slot_chart_axis_range_max = crate::struct_reader::Single::new("chartAxisRangeMax");
-        let mut slot_chart_axis_range_min = crate::struct_reader::Single::new("chartAxisRangeMin");
-        let mut slot_chart_summary = crate::struct_reader::List::new();
-        let mut slot_component_chart_theme =
-            crate::struct_reader::Single::new("componentChartTheme");
-        let mut slot_component_type = crate::struct_reader::Single::new("componentType");
-        let mut slot_dashboard_component_contents = crate::struct_reader::List::new();
-        let mut slot_dashboard_dynamic_values = crate::struct_reader::List::new();
-        let mut slot_dashboard_filter_columns = crate::struct_reader::List::new();
-        let mut slot_dashboard_table_column = crate::struct_reader::List::new();
-        let mut slot_decimal_precision = crate::struct_reader::Single::new("decimalPrecision");
-        let mut slot_display_units = crate::struct_reader::Single::new("displayUnits");
-        let mut slot_drill_down_url = crate::struct_reader::Single::new("drillDownUrl");
-        let mut slot_drill_enabled = crate::struct_reader::Single::new("drillEnabled");
-        let mut slot_drill_to_detail_enabled =
-            crate::struct_reader::Single::new("drillToDetailEnabled");
-        let mut slot_enable_hover = crate::struct_reader::Single::new("enableHover");
-        let mut slot_expand_others = crate::struct_reader::Single::new("expandOthers");
-        let mut slot_flex_component_properties =
-            crate::struct_reader::Single::new("flexComponentProperties");
-        let mut slot_footer = crate::struct_reader::Single::new("footer");
-        let mut slot_gauge_max = crate::struct_reader::Single::new("gaugeMax");
-        let mut slot_gauge_min = crate::struct_reader::Single::new("gaugeMin");
-        let mut slot_grouping_column = crate::struct_reader::List::new();
-        let mut slot_grouping_sort_properties =
-            crate::struct_reader::Single::new("groupingSortProperties");
-        let mut slot_header = crate::struct_reader::Single::new("header");
-        let mut slot_indicator_breakpoint_1 =
-            crate::struct_reader::Single::new("indicatorBreakpoint1");
-        let mut slot_indicator_breakpoint_2 =
-            crate::struct_reader::Single::new("indicatorBreakpoint2");
-        let mut slot_indicator_high_color = crate::struct_reader::Single::new("indicatorHighColor");
-        let mut slot_indicator_low_color = crate::struct_reader::Single::new("indicatorLowColor");
-        let mut slot_indicator_middle_color =
-            crate::struct_reader::Single::new("indicatorMiddleColor");
-        let mut slot_legend_position = crate::struct_reader::Single::new("legendPosition");
-        let mut slot_max_values_displayed = crate::struct_reader::Single::new("maxValuesDisplayed");
-        let mut slot_metric_label = crate::struct_reader::Single::new("metricLabel");
-        let mut slot_page = crate::struct_reader::Single::new("page");
-        let mut slot_page_height_in_pixels =
-            crate::struct_reader::Single::new("pageHeightInPixels");
-        let mut slot_report = crate::struct_reader::Single::new("report");
-        let mut slot_scontrol = crate::struct_reader::Single::new("scontrol");
-        let mut slot_scontrol_height_in_pixels =
-            crate::struct_reader::Single::new("scontrolHeightInPixels");
-        let mut slot_show_percentage = crate::struct_reader::Single::new("showPercentage");
-        let mut slot_show_pictures_on_charts =
-            crate::struct_reader::Single::new("showPicturesOnCharts");
-        let mut slot_show_pictures_on_tables =
-            crate::struct_reader::Single::new("showPicturesOnTables");
-        let mut slot_show_range = crate::struct_reader::Single::new("showRange");
-        let mut slot_show_total = crate::struct_reader::Single::new("showTotal");
-        let mut slot_show_values = crate::struct_reader::Single::new("showValues");
-        let mut slot_sort_by = crate::struct_reader::Single::new("sortBy");
-        let mut slot_sort_legend_values = crate::struct_reader::Single::new("sortLegendValues");
-        let mut slot_title = crate::struct_reader::Single::new("title");
-        let mut slot_use_report_chart = crate::struct_reader::Single::new("useReportChart");
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, required, Keys};
+        let mut slot_autoselect_columns_from_report = None;
+        let mut slot_chart_axis_range = None;
+        let mut slot_chart_axis_range_max = None;
+        let mut slot_chart_axis_range_min = None;
+        let mut slot_chart_summary = Default::default();
+        let mut slot_component_chart_theme = None;
+        let mut slot_component_type = None;
+        let mut slot_dashboard_component_contents = Default::default();
+        let mut slot_dashboard_dynamic_values = Default::default();
+        let mut slot_dashboard_filter_columns = Default::default();
+        let mut slot_dashboard_table_column = Default::default();
+        let mut slot_decimal_precision = None;
+        let mut slot_display_units = None;
+        let mut slot_drill_down_url = None;
+        let mut slot_drill_enabled = None;
+        let mut slot_drill_to_detail_enabled = None;
+        let mut slot_enable_hover = None;
+        let mut slot_expand_others = None;
+        let mut slot_flex_component_properties = None;
+        let mut slot_footer = None;
+        let mut slot_gauge_max = None;
+        let mut slot_gauge_min = None;
+        let mut slot_grouping_column = Default::default();
+        let mut slot_grouping_sort_properties = None;
+        let mut slot_header = None;
+        let mut slot_indicator_breakpoint_1 = None;
+        let mut slot_indicator_breakpoint_2 = None;
+        let mut slot_indicator_high_color = None;
+        let mut slot_indicator_low_color = None;
+        let mut slot_indicator_middle_color = None;
+        let mut slot_legend_position = None;
+        let mut slot_max_values_displayed = None;
+        let mut slot_metric_label = None;
+        let mut slot_page = None;
+        let mut slot_page_height_in_pixels = None;
+        let mut slot_report = None;
+        let mut slot_scontrol = None;
+        let mut slot_scontrol_height_in_pixels = None;
+        let mut slot_show_percentage = None;
+        let mut slot_show_pictures_on_charts = None;
+        let mut slot_show_pictures_on_tables = None;
+        let mut slot_show_range = None;
+        let mut slot_show_total = None;
+        let mut slot_show_values = None;
+        let mut slot_sort_by = None;
+        let mut slot_sort_legend_values = None;
+        let mut slot_title = None;
+        let mut slot_use_report_chart = None;
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("autoselectColumnsFromReport") => slot_autoselect_columns_from_report
-                    .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?,
-                Key::Declared("chartAxisRange") => {
-                    slot_chart_axis_range
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
+                Some(0) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_autoselect_columns_from_report,
+                    "autoselectColumnsFromReport",
+                    &mut map,
+                )?,
+                Some(1) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_chart_axis_range,
+                    "chartAxisRange",
+                    &mut map,
+                )?,
+                Some(2) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_chart_axis_range_max,
+                    "chartAxisRangeMax",
+                    &mut map,
+                )?,
+                Some(3) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_chart_axis_range_min,
+                    "chartAxisRangeMin",
+                    &mut map,
+                )?,
+                Some(4) => append(&mut slot_chart_summary, &mut map)?,
+                Some(5) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_component_chart_theme,
+                    "componentChartTheme",
+                    &mut map,
+                )?,
+                Some(6) => read_single(&mut slot_component_type, "componentType", &mut map)?,
+                Some(7) => append(&mut slot_dashboard_component_contents, &mut map)?,
+                Some(8) => append(&mut slot_dashboard_dynamic_values, &mut map)?,
+                Some(9) => append(&mut slot_dashboard_filter_columns, &mut map)?,
+                Some(10) => append(&mut slot_dashboard_table_column, &mut map)?,
+                Some(11) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_decimal_precision,
+                    "decimalPrecision",
+                    &mut map,
+                )?,
+                Some(12) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_display_units,
+                    "displayUnits",
+                    &mut map,
+                )?,
+                Some(13) => read_single(&mut slot_drill_down_url, "drillDownUrl", &mut map)?,
+                Some(14) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_drill_enabled,
+                    "drillEnabled",
+                    &mut map,
+                )?,
+                Some(15) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_drill_to_detail_enabled,
+                    "drillToDetailEnabled",
+                    &mut map,
+                )?,
+                Some(16) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_enable_hover,
+                    "enableHover",
+                    &mut map,
+                )?,
+                Some(17) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_expand_others,
+                    "expandOthers",
+                    &mut map,
+                )?,
+                Some(18) => read_single(
+                    &mut slot_flex_component_properties,
+                    "flexComponentProperties",
+                    &mut map,
+                )?,
+                Some(19) => read_single(&mut slot_footer, "footer", &mut map)?,
+                Some(20) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_gauge_max,
+                    "gaugeMax",
+                    &mut map,
+                )?,
+                Some(21) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_gauge_min,
+                    "gaugeMin",
+                    &mut map,
+                )?,
+                Some(22) => append(&mut slot_grouping_column, &mut map)?,
+                Some(23) => read_single(
+                    &mut slot_grouping_sort_properties,
+                    "groupingSortProperties",
+                    &mut map,
+                )?,
+                Some(24) => read_single(&mut slot_header, "header", &mut map)?,
+                Some(25) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_indicator_breakpoint_1,
+                    "indicatorBreakpoint1",
+                    &mut map,
+                )?,
+                Some(26) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_indicator_breakpoint_2,
+                    "indicatorBreakpoint2",
+                    &mut map,
+                )?,
+                Some(27) => read_single(
+                    &mut slot_indicator_high_color,
+                    "indicatorHighColor",
+                    &mut map,
+                )?,
+                Some(28) => {
+                    read_single(&mut slot_indicator_low_color, "indicatorLowColor", &mut map)?
                 }
-                Key::Declared("chartAxisRangeMax") => {
-                    slot_chart_axis_range_max
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("chartAxisRangeMin") => {
-                    slot_chart_axis_range_min
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("chartSummary") => slot_chart_summary.read(&mut map)?,
-                Key::Declared("componentChartTheme") => {
-                    slot_component_chart_theme
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("componentType") => slot_component_type.read(&mut map)?,
-                Key::Declared("dashboardComponentContents") => {
-                    slot_dashboard_component_contents.read(&mut map)?
-                }
-                Key::Declared("dashboardDynamicValues") => {
-                    slot_dashboard_dynamic_values.read(&mut map)?
-                }
-                Key::Declared("dashboardFilterColumns") => {
-                    slot_dashboard_filter_columns.read(&mut map)?
-                }
-                Key::Declared("dashboardTableColumn") => {
-                    slot_dashboard_table_column.read(&mut map)?
-                }
-                Key::Declared("decimalPrecision") => {
-                    slot_decimal_precision
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("displayUnits") => {
-                    slot_display_units.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("drillDownUrl") => slot_drill_down_url.read(&mut map)?,
-                Key::Declared("drillEnabled") => {
-                    slot_drill_enabled.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("drillToDetailEnabled") => {
-                    slot_drill_to_detail_enabled
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("enableHover") => {
-                    slot_enable_hover.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("expandOthers") => {
-                    slot_expand_others.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("flexComponentProperties") => {
-                    slot_flex_component_properties.read(&mut map)?
-                }
-                Key::Declared("footer") => slot_footer.read(&mut map)?,
-                Key::Declared("gaugeMax") => {
-                    slot_gauge_max.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("gaugeMin") => {
-                    slot_gauge_min.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("groupingColumn") => slot_grouping_column.read(&mut map)?,
-                Key::Declared("groupingSortProperties") => {
-                    slot_grouping_sort_properties.read(&mut map)?
-                }
-                Key::Declared("header") => slot_header.read(&mut map)?,
-                Key::Declared("indicatorBreakpoint1") => {
-                    slot_indicator_breakpoint_1
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("indicatorBreakpoint2") => {
-                    slot_indicator_breakpoint_2
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("indicatorHighColor") => slot_indicator_high_color.read(&mut map)?,
-                Key::Declared("indicatorLowColor") => slot_indicator_low_color.read(&mut map)?,
-                Key::Declared("indicatorMiddleColor") => {
-                    slot_indicator_middle_color.read(&mut map)?
-                }
-                Key::Declared("legendPosition") => {
-                    slot_legend_position
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("maxValuesDisplayed") => {
-                    slot_max_values_displayed
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("metricLabel") => slot_metric_label.read(&mut map)?,
-                Key::Declared("page") => slot_page.read(&mut map)?,
-                Key::Declared("pageHeightInPixels") => {
-                    slot_page_height_in_pixels
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("report") => slot_report.read(&mut map)?,
-                Key::Declared("scontrol") => slot_scontrol.read(&mut map)?,
-                Key::Declared("scontrolHeightInPixels") => {
-                    slot_scontrol_height_in_pixels
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("showPercentage") => {
-                    slot_show_percentage
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("showPicturesOnCharts") => {
-                    slot_show_pictures_on_charts
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("showPicturesOnTables") => {
-                    slot_show_pictures_on_tables
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("showRange") => {
-                    slot_show_range.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("showTotal") => {
-                    slot_show_total.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("showValues") => {
-                    slot_show_values.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("sortBy") => {
-                    slot_sort_by.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("sortLegendValues") => {
-                    slot_sort_legend_values
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("title") => slot_title.read(&mut map)?,
-                Key::Declared("useReportChart") => {
-                    slot_use_report_chart
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
+                Some(29) => read_single(
+                    &mut slot_indicator_middle_color,
+                    "indicatorMiddleColor",
+                    &mut map,
+                )?,
+                Some(30) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_legend_position,
+                    "legendPosition",
+                    &mut map,
+                )?,
+                Some(31) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_max_values_displayed,
+                    "maxValuesDisplayed",
+                    &mut map,
+                )?,
+                Some(32) => read_single(&mut slot_metric_label, "metricLabel", &mut map)?,
+                Some(33) => read_single(&mut slot_page, "page", &mut map)?,
+                Some(34) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_page_height_in_pixels,
+                    "pageHeightInPixels",
+                    &mut map,
+                )?,
+                Some(35) => read_single(&mut slot_report, "report", &mut map)?,
+                Some(36) => read_single(&mut slot_scontrol, "scontrol", &mut map)?,
+                Some(37) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_scontrol_height_in_pixels,
+                    "scontrolHeightInPixels",
+                    &mut map,
+                )?,
+                Some(38) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_show_percentage,
+                    "showPercentage",
+                    &mut map,
+                )?,
+                Some(39) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_show_pictures_on_charts,
+                    "showPicturesOnCharts",
+                    &mut map,
+                )?,
+                Some(40) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_show_pictures_on_tables,
+                    "showPicturesOnTables",
+                    &mut map,
+                )?,
+                Some(41) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_show_range,
+                    "showRange",
+                    &mut map,
+                )?,
+                Some(42) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_show_total,
+                    "showTotal",
+                    &mut map,
+                )?,
+                Some(43) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_show_values,
+                    "showValues",
+                    &mut map,
+                )?,
+                Some(44) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_sort_by,
+                    "sortBy",
+                    &mut map,
+                )?,
+                Some(45) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_sort_legend_values,
+                    "sortLegendValues",
+                    &mut map,
+                )?,
+                Some(46) => read_single(&mut slot_title, "title", &mut map)?,
+                Some(47) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_use_report_chart,
+                    "useReportChart",
+                    &mut map,
+                )?,
                 _ => ignore(&mut map)?,
             }
         }
+        let slot_component_type = required(slot_component_type, "componentType", &map)?;
         Ok(Self {
-            autoselect_columns_from_report: slot_autoselect_columns_from_report.or_default(),
-            chart_axis_range: slot_chart_axis_range.or_default(),
-            chart_axis_range_max: slot_chart_axis_range_max.or_default(),
-            chart_axis_range_min: slot_chart_axis_range_min.or_default(),
-            chart_summary: slot_chart_summary.finish(),
-            component_chart_theme: slot_component_chart_theme.or_default(),
-            component_type: slot_component_type.required(&map)?,
-            dashboard_component_contents: slot_dashboard_component_contents.finish(),
-            dashboard_dynamic_values: slot_dashboard_dynamic_values.finish(),
-            dashboard_filter_columns: slot_dashboard_filter_columns.finish(),
-            dashboard_table_column: slot_dashboard_table_column.finish(),
-            decimal_precision: slot_decimal_precision.or_default(),
-            display_units: slot_display_units.or_default(),
-            drill_down_url: slot_drill_down_url.or_default(),
-            drill_enabled: slot_drill_enabled.or_default(),
-            drill_to_detail_enabled: slot_drill_to_detail_enabled.or_default(),
-            enable_hover: slot_enable_hover.or_default(),
-            expand_others: slot_expand_others.or_default(),
-            flex_component_properties: slot_flex_component_properties.or_default(),
-            footer: slot_footer.or_default(),
-            gauge_max: slot_gauge_max.or_default(),
-            gauge_min: slot_gauge_min.or_default(),
-            grouping_column: slot_grouping_column.finish(),
-            grouping_sort_properties: slot_grouping_sort_properties.or_default(),
-            header: slot_header.or_default(),
-            indicator_breakpoint_1: slot_indicator_breakpoint_1.or_default(),
-            indicator_breakpoint_2: slot_indicator_breakpoint_2.or_default(),
-            indicator_high_color: slot_indicator_high_color.or_default(),
-            indicator_low_color: slot_indicator_low_color.or_default(),
-            indicator_middle_color: slot_indicator_middle_color.or_default(),
-            legend_position: slot_legend_position.or_default(),
-            max_values_displayed: slot_max_values_displayed.or_default(),
-            metric_label: slot_metric_label.or_default(),
-            page: slot_page.or_default(),
-            page_height_in_pixels: slot_page_height_in_pixels.or_default(),
-            report: slot_report.or_default(),
-            scontrol: slot_scontrol.or_default(),
-            scontrol_height_in_pixels: slot_scontrol_height_in_pixels.or_default(),
-            show_percentage: slot_show_percentage.or_default(),
-            show_pictures_on_charts: slot_show_pictures_on_charts.or_default(),
-            show_pictures_on_tables: slot_show_pictures_on_tables.or_default(),
-            show_range: slot_show_range.or_default(),
-            show_total: slot_show_total.or_default(),
-            show_values: slot_show_values.or_default(),
-            sort_by: slot_sort_by.or_default(),
-            sort_legend_values: slot_sort_legend_values.or_default(),
-            title: slot_title.or_default(),
-            use_report_chart: slot_use_report_chart.or_default(),
+            autoselect_columns_from_report: slot_autoselect_columns_from_report.unwrap_or_default(),
+            chart_axis_range: slot_chart_axis_range.unwrap_or_default(),
+            chart_axis_range_max: slot_chart_axis_range_max.unwrap_or_default(),
+            chart_axis_range_min: slot_chart_axis_range_min.unwrap_or_default(),
+            chart_summary: slot_chart_summary,
+            component_chart_theme: slot_component_chart_theme.unwrap_or_default(),
+            component_type: slot_component_type,
+            dashboard_component_contents: slot_dashboard_component_contents,
+            dashboard_dynamic_values: slot_dashboard_dynamic_values,
+            dashboard_filter_columns: slot_dashboard_filter_columns,
+            dashboard_table_column: slot_dashboard_table_column,
+            decimal_precision: slot_decimal_precision.unwrap_or_default(),
+            display_units: slot_display_units.unwrap_or_default(),
+            drill_down_url: slot_drill_down_url.unwrap_or_default(),
+            drill_enabled: slot_drill_enabled.unwrap_or_default(),
+            drill_to_detail_enabled: slot_drill_to_detail_enabled.unwrap_or_default(),
+            enable_hover: slot_enable_hover.unwrap_or_default(),
+            expand_others: slot_expand_others.unwrap_or_default(),
+            flex_component_properties: slot_flex_component_properties.unwrap_or_default(),
+            footer: slot_footer.unwrap_or_default(),
+            gauge_max: slot_gauge_max.unwrap_or_default(),
+            gauge_min: slot_gauge_min.unwrap_or_default(),
+            grouping_column: slot_grouping_column,
+            grouping_sort_properties: slot_grouping_sort_properties.unwrap_or_default(),
+            header: slot_header.unwrap_or_default(),
+            indicator_breakpoint_1: slot_indicator_breakpoint_1.unwrap_or_default(),
+            indicator_breakpoint_2: slot_indicator_breakpoint_2.unwrap_or_default(),
+            indicator_high_color: slot_indicator_high_color.unwrap_or_default(),
+            indicator_low_color: slot_indicator_low_color.unwrap_or_default(),
+            indicator_middle_color: slot_indicator_middle_color.unwrap_or_default(),
+            legend_position: slot_legend_position.unwrap_or_default(),
+            max_values_displayed: slot_max_values_displayed.unwrap_or_default(),
+            metric_label: slot_metric_label.unwrap_or_default(),
+            page: slot_page.unwrap_or_default(),
+            page_height_in_pixels: slot_page_height_in_pixels.unwrap_or_default(),
+            report: slot_report.unwrap_or_default(),
+            scontrol: slot_scontrol.unwrap_or_default(),
+            scontrol_height_in_pixels: slot_scontrol_height_in_pixels.unwrap_or_default(),
+            show_percentage: slot_show_percentage.unwrap_or_default(),
+            show_pictures_on_charts: slot_show_pictures_on_charts.unwrap_or_default(),
+            show_pictures_on_tables: slot_show_pictures_on_tables.unwrap_or_default(),
+            show_range: slot_show_range.unwrap_or_default(),
+            show_total: slot_show_total.unwrap_or_default(),
+            show_values: slot_show_values.unwrap_or_default(),
+            sort_by: slot_sort_by.unwrap_or_default(),
+            sort_legend_values: slot_sort_legend_values.unwrap_or_default(),
+            title: slot_title.unwrap_or_default(),
+            use_report_chart: slot_use_report_chart.unwrap_or_default(),
         })
     }
 }
@@ -3169,12 +3200,13 @@ pub(crate) static DASHBOARD_COMPONENT_DESCRIPTOR: crate::descriptor::TypeDescrip
 impl crate::descriptor::Described for DashboardComponent {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &DASHBOARD_COMPONENT_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct DashboardComponentColumn {
     #[serde(
         rename = "breakPoint1",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     #[cfg_attr(
@@ -3188,6 +3220,7 @@ pub struct DashboardComponentColumn {
     #[serde(
         rename = "breakPoint2",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     #[cfg_attr(
@@ -3201,24 +3234,28 @@ pub struct DashboardComponentColumn {
     #[serde(
         rename = "breakPointOrder",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub break_point_order: Option<i32>,
     #[serde(
         rename = "highRangeColor",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub high_range_color: Option<i32>,
     #[serde(
         rename = "lowRangeColor",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub low_range_color: Option<i32>,
     #[serde(
         rename = "midRangeColor",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub mid_range_color: Option<i32>,
@@ -3227,93 +3264,19 @@ pub struct DashboardComponentColumn {
     #[serde(
         rename = "showSubTotal",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub show_sub_total: Option<bool>,
-    #[serde(rename = "showTotal", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "showTotal",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub show_total: Option<bool>,
     #[serde(rename = "type", default)]
     pub r#type: String,
-}
-impl<'de> serde::Deserialize<'de> for DashboardComponentColumn {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for DashboardComponentColumn {
-    const NAME: &'static str = "DashboardComponentColumn";
-    const FIELDS: &'static [&'static str] = &[
-        "breakPoint1",
-        "breakPoint2",
-        "breakPointOrder",
-        "highRangeColor",
-        "lowRangeColor",
-        "midRangeColor",
-        "reportColumn",
-        "showSubTotal",
-        "showTotal",
-        "type",
-    ];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_break_point_1 = crate::struct_reader::Single::new("breakPoint1");
-        let mut slot_break_point_2 = crate::struct_reader::Single::new("breakPoint2");
-        let mut slot_break_point_order = crate::struct_reader::Single::new("breakPointOrder");
-        let mut slot_high_range_color = crate::struct_reader::Single::new("highRangeColor");
-        let mut slot_low_range_color = crate::struct_reader::Single::new("lowRangeColor");
-        let mut slot_mid_range_color = crate::struct_reader::Single::new("midRangeColor");
-        let mut slot_report_column = crate::struct_reader::Single::new("reportColumn");
-        let mut slot_show_sub_total = crate::struct_reader::Single::new("showSubTotal");
-        let mut slot_show_total = crate::struct_reader::Single::new("showTotal");
-        let mut slot_type = crate::struct_reader::Single::new("type");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("breakPoint1") => {
-                    slot_break_point_1.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("breakPoint2") => {
-                    slot_break_point_2.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("breakPointOrder") => {
-                    slot_break_point_order
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("highRangeColor") => {
-                    slot_high_range_color
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("lowRangeColor") => {
-                    slot_low_range_color
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("midRangeColor") => {
-                    slot_mid_range_color
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("reportColumn") => slot_report_column.read(&mut map)?,
-                Key::Declared("showSubTotal") => {
-                    slot_show_sub_total.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("showTotal") => {
-                    slot_show_total.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("type") => slot_type.read(&mut map)?,
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            break_point_1: slot_break_point_1.or_default(),
-            break_point_2: slot_break_point_2.or_default(),
-            break_point_order: slot_break_point_order.or_default(),
-            high_range_color: slot_high_range_color.or_default(),
-            low_range_color: slot_low_range_color.or_default(),
-            mid_range_color: slot_mid_range_color.or_default(),
-            report_column: slot_report_column.or_default(),
-            show_sub_total: slot_show_sub_total.or_default(),
-            show_total: slot_show_total.or_default(),
-            r#type: slot_type.or_default(),
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl DashboardComponentColumn {
@@ -3515,7 +3478,7 @@ impl crate::descriptor::Described for DashboardComponentColumn {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &DASHBOARD_COMPONENT_COLUMN_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct DashboardComponentContent {
     #[serde(
@@ -3556,64 +3519,6 @@ pub struct DashboardComponentContent {
         skip_serializing_if = "Option::is_none"
     )]
     pub vertical_alignment: Option<String>,
-}
-impl<'de> serde::Deserialize<'de> for DashboardComponentContent {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for DashboardComponentContent {
-    const NAME: &'static str = "DashboardComponentContent";
-    const FIELDS: &'static [&'static str] = &[
-        "additionalInfo",
-        "altText",
-        "componentParameters",
-        "fileName",
-        "fit",
-        "horizontalAlignment",
-        "richTextContent",
-        "tooltip",
-        "verticalAlignment",
-    ];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_additional_info = crate::struct_reader::Single::new("additionalInfo");
-        let mut slot_alt_text = crate::struct_reader::Single::new("altText");
-        let mut slot_component_parameters =
-            crate::struct_reader::Single::new("componentParameters");
-        let mut slot_file_name = crate::struct_reader::Single::new("fileName");
-        let mut slot_fit = crate::struct_reader::Single::new("fit");
-        let mut slot_horizontal_alignment =
-            crate::struct_reader::Single::new("horizontalAlignment");
-        let mut slot_rich_text_content = crate::struct_reader::Single::new("richTextContent");
-        let mut slot_tooltip = crate::struct_reader::Single::new("tooltip");
-        let mut slot_vertical_alignment = crate::struct_reader::Single::new("verticalAlignment");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("additionalInfo") => slot_additional_info.read(&mut map)?,
-                Key::Declared("altText") => slot_alt_text.read(&mut map)?,
-                Key::Declared("componentParameters") => slot_component_parameters.read(&mut map)?,
-                Key::Declared("fileName") => slot_file_name.read(&mut map)?,
-                Key::Declared("fit") => slot_fit.read(&mut map)?,
-                Key::Declared("horizontalAlignment") => slot_horizontal_alignment.read(&mut map)?,
-                Key::Declared("richTextContent") => slot_rich_text_content.read(&mut map)?,
-                Key::Declared("tooltip") => slot_tooltip.read(&mut map)?,
-                Key::Declared("verticalAlignment") => slot_vertical_alignment.read(&mut map)?,
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            additional_info: slot_additional_info.or_default(),
-            alt_text: slot_alt_text.or_default(),
-            component_parameters: slot_component_parameters.or_default(),
-            file_name: slot_file_name.or_default(),
-            fit: slot_fit.or_default(),
-            horizontal_alignment: slot_horizontal_alignment.or_default(),
-            rich_text_content: slot_rich_text_content.or_default(),
-            tooltip: slot_tooltip.or_default(),
-            vertical_alignment: slot_vertical_alignment.or_default(),
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl DashboardComponentContent {
@@ -3868,7 +3773,7 @@ impl crate::descriptor::Described for DashboardComponentFilter {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &DASHBOARD_COMPONENT_FILTER_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct DashboardComponentGroupingSort {
     #[serde(rename = "groupingLevel", default)]
@@ -3887,45 +3792,6 @@ pub struct DashboardComponentGroupingSort {
     pub sort_column: Option<String>,
     #[serde(rename = "sortOrder", default, skip_serializing_if = "Option::is_none")]
     pub sort_order: Option<String>,
-}
-impl<'de> serde::Deserialize<'de> for DashboardComponentGroupingSort {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for DashboardComponentGroupingSort {
-    const NAME: &'static str = "DashboardComponentGroupingSort";
-    const FIELDS: &'static [&'static str] = &[
-        "groupingLevel",
-        "inheritedReportGroupingSort",
-        "sortColumn",
-        "sortOrder",
-    ];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_grouping_level = crate::struct_reader::Single::new("groupingLevel");
-        let mut slot_inherited_report_grouping_sort =
-            crate::struct_reader::Single::new("inheritedReportGroupingSort");
-        let mut slot_sort_column = crate::struct_reader::Single::new("sortColumn");
-        let mut slot_sort_order = crate::struct_reader::Single::new("sortOrder");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("groupingLevel") => slot_grouping_level.read(&mut map)?,
-                Key::Declared("inheritedReportGroupingSort") => {
-                    slot_inherited_report_grouping_sort.read(&mut map)?
-                }
-                Key::Declared("sortColumn") => slot_sort_column.read(&mut map)?,
-                Key::Declared("sortOrder") => slot_sort_order.read(&mut map)?,
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            grouping_level: slot_grouping_level.or_default(),
-            inherited_report_grouping_sort: slot_inherited_report_grouping_sort.or_default(),
-            sort_column: slot_sort_column.or_default(),
-            sort_order: slot_sort_order.or_default(),
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl DashboardComponentGroupingSort {
@@ -4045,16 +3911,16 @@ impl<'de> crate::struct_reader::FromMap<'de> for DashboardComponentGroupingSortP
     const NAME: &'static str = "DashboardComponentGroupingSortProperties";
     const FIELDS: &'static [&'static str] = &["groupingSorts"];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_grouping_sorts = crate::struct_reader::List::new();
+        use crate::struct_reader::{append, ignore, Keys};
+        let mut slot_grouping_sorts = Default::default();
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("groupingSorts") => slot_grouping_sorts.read(&mut map)?,
+                Some(0) => append(&mut slot_grouping_sorts, &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
         Ok(Self {
-            grouping_sorts: slot_grouping_sorts.finish(),
+            grouping_sorts: slot_grouping_sorts,
         })
     }
 }
@@ -4120,19 +3986,20 @@ impl<'de> crate::struct_reader::FromMap<'de> for DashboardComponentSection {
     const NAME: &'static str = "DashboardComponentSection";
     const FIELDS: &'static [&'static str] = &["columnSize", "components"];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_column_size = crate::struct_reader::Single::new("columnSize");
-        let mut slot_components = crate::struct_reader::List::new();
+        use crate::struct_reader::{append, ignore, read_single, required, Keys};
+        let mut slot_column_size = None;
+        let mut slot_components = Default::default();
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("columnSize") => slot_column_size.read(&mut map)?,
-                Key::Declared("components") => slot_components.read(&mut map)?,
+                Some(0) => read_single(&mut slot_column_size, "columnSize", &mut map)?,
+                Some(1) => append(&mut slot_components, &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
+        let slot_column_size = required(slot_column_size, "columnSize", &map)?;
         Ok(Self {
-            column_size: slot_column_size.required(&map)?,
-            components: slot_components.finish(),
+            column_size: slot_column_size,
+            components: slot_components,
         })
     }
 }
@@ -4268,7 +4135,7 @@ impl crate::descriptor::Described for DashboardComponentSize {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &DASHBOARD_COMPONENT_SIZE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct DashboardComponentSortInfo {
     #[serde(
@@ -4279,31 +4146,6 @@ pub struct DashboardComponentSortInfo {
     pub sort_column: Option<String>,
     #[serde(rename = "sortOrder", default, skip_serializing_if = "Option::is_none")]
     pub sort_order: Option<String>,
-}
-impl<'de> serde::Deserialize<'de> for DashboardComponentSortInfo {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for DashboardComponentSortInfo {
-    const NAME: &'static str = "DashboardComponentSortInfo";
-    const FIELDS: &'static [&'static str] = &["sortColumn", "sortOrder"];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_sort_column = crate::struct_reader::Single::new("sortColumn");
-        let mut slot_sort_order = crate::struct_reader::Single::new("sortOrder");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("sortColumn") => slot_sort_column.read(&mut map)?,
-                Key::Declared("sortOrder") => slot_sort_order.read(&mut map)?,
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            sort_column: slot_sort_column.or_default(),
-            sort_order: slot_sort_order.or_default(),
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl DashboardComponentSortInfo {
@@ -4547,7 +4389,7 @@ impl crate::descriptor::Described for DashboardComponentType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &DASHBOARD_COMPONENT_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct DashboardDynamicValue {
     #[serde(
@@ -4561,40 +4403,10 @@ pub struct DashboardDynamicValue {
     #[serde(
         rename = "isDynamicUser",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_dynamic_user: Option<bool>,
-}
-impl<'de> serde::Deserialize<'de> for DashboardDynamicValue {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for DashboardDynamicValue {
-    const NAME: &'static str = "DashboardDynamicValue";
-    const FIELDS: &'static [&'static str] = &["additionalInfo", "fieldName", "isDynamicUser"];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_additional_info = crate::struct_reader::Single::new("additionalInfo");
-        let mut slot_field_name = crate::struct_reader::Single::new("fieldName");
-        let mut slot_is_dynamic_user = crate::struct_reader::Single::new("isDynamicUser");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("additionalInfo") => slot_additional_info.read(&mut map)?,
-                Key::Declared("fieldName") => slot_field_name.read(&mut map)?,
-                Key::Declared("isDynamicUser") => {
-                    slot_is_dynamic_user
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            additional_info: slot_additional_info.or_default(),
-            field_name: slot_field_name.or_default(),
-            is_dynamic_user: slot_is_dynamic_user.or_default(),
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl DashboardDynamicValue {
@@ -4695,21 +4507,19 @@ impl<'de> crate::struct_reader::FromMap<'de> for DashboardFilter {
     const NAME: &'static str = "DashboardFilter";
     const FIELDS: &'static [&'static str] = &["dashboardFilterOptions", "name"];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_dashboard_filter_options = crate::struct_reader::List::new();
-        let mut slot_name = crate::struct_reader::Single::new("name");
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_dashboard_filter_options = Default::default();
+        let mut slot_name = None;
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("dashboardFilterOptions") => {
-                    slot_dashboard_filter_options.read(&mut map)?
-                }
-                Key::Declared("name") => slot_name.read(&mut map)?,
+                Some(0) => append(&mut slot_dashboard_filter_options, &mut map)?,
+                Some(1) => read_single(&mut slot_name, "name", &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
         Ok(Self {
-            dashboard_filter_options: slot_dashboard_filter_options.finish(),
-            name: slot_name.or_default(),
+            dashboard_filter_options: slot_dashboard_filter_options,
+            name: slot_name.unwrap_or_default(),
         })
     }
 }
@@ -4780,33 +4590,11 @@ pub(crate) static DASHBOARD_FILTER_DESCRIPTOR: crate::descriptor::TypeDescriptor
 impl crate::descriptor::Described for DashboardFilter {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &DASHBOARD_FILTER_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct DashboardFilterColumn {
     #[serde(rename = "column", default)]
     pub column: String,
-}
-impl<'de> serde::Deserialize<'de> for DashboardFilterColumn {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for DashboardFilterColumn {
-    const NAME: &'static str = "DashboardFilterColumn";
-    const FIELDS: &'static [&'static str] = &["column"];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_column = crate::struct_reader::Single::new("column");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("column") => slot_column.read(&mut map)?,
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            column: slot_column.or_default(),
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl DashboardFilterColumn {
@@ -4972,19 +4760,20 @@ impl<'de> crate::struct_reader::FromMap<'de> for DashboardFilterOption {
     const NAME: &'static str = "DashboardFilterOption";
     const FIELDS: &'static [&'static str] = &["operator", "values"];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_operator = crate::struct_reader::Single::new("operator");
-        let mut slot_values = crate::struct_reader::List::new();
+        use crate::struct_reader::{append, ignore, read_single, required, Keys};
+        let mut slot_operator = None;
+        let mut slot_values = Default::default();
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("operator") => slot_operator.read(&mut map)?,
-                Key::Declared("values") => slot_values.read(&mut map)?,
+                Some(0) => read_single(&mut slot_operator, "operator", &mut map)?,
+                Some(1) => append(&mut slot_values, &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
+        let slot_operator = required(slot_operator, "operator", &map)?;
         Ok(Self {
-            operator: slot_operator.required(&map)?,
-            values: slot_values.finish(),
+            operator: slot_operator,
+            values: slot_values,
         })
     }
 }
@@ -5097,38 +4886,44 @@ impl<'de> crate::struct_reader::FromMap<'de> for DashboardFlexTableComponentProp
         "useReportTableSetting",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_decimal_precision = crate::struct_reader::Single::new("decimalPrecision");
-        let mut slot_flex_table_column = crate::struct_reader::List::new();
-        let mut slot_flex_table_sort_info = crate::struct_reader::Single::new("flexTableSortInfo");
-        let mut slot_hide_chatter_photos = crate::struct_reader::Single::new("hideChatterPhotos");
-        let mut slot_use_report_table_setting =
-            crate::struct_reader::Single::new("useReportTableSetting");
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        let mut slot_decimal_precision = None;
+        let mut slot_flex_table_column = Default::default();
+        let mut slot_flex_table_sort_info = None;
+        let mut slot_hide_chatter_photos = None;
+        let mut slot_use_report_table_setting = None;
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("decimalPrecision") => {
-                    slot_decimal_precision
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("flexTableColumn") => slot_flex_table_column.read(&mut map)?,
-                Key::Declared("flexTableSortInfo") => slot_flex_table_sort_info.read(&mut map)?,
-                Key::Declared("hideChatterPhotos") => {
-                    slot_hide_chatter_photos
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("useReportTableSetting") => {
-                    slot_use_report_table_setting
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
+                Some(0) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_decimal_precision,
+                    "decimalPrecision",
+                    &mut map,
+                )?,
+                Some(1) => append(&mut slot_flex_table_column, &mut map)?,
+                Some(2) => read_single(
+                    &mut slot_flex_table_sort_info,
+                    "flexTableSortInfo",
+                    &mut map,
+                )?,
+                Some(3) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_hide_chatter_photos,
+                    "hideChatterPhotos",
+                    &mut map,
+                )?,
+                Some(4) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_use_report_table_setting,
+                    "useReportTableSetting",
+                    &mut map,
+                )?,
                 _ => ignore(&mut map)?,
             }
         }
         Ok(Self {
-            decimal_precision: slot_decimal_precision.or_default(),
-            flex_table_column: slot_flex_table_column.finish(),
-            flex_table_sort_info: slot_flex_table_sort_info.or_default(),
-            hide_chatter_photos: slot_hide_chatter_photos.or_default(),
-            use_report_table_setting: slot_use_report_table_setting.or_default(),
+            decimal_precision: slot_decimal_precision.unwrap_or_default(),
+            flex_table_column: slot_flex_table_column,
+            flex_table_sort_info: slot_flex_table_sort_info.unwrap_or_default(),
+            hide_chatter_photos: slot_hide_chatter_photos.unwrap_or_default(),
+            use_report_table_setting: slot_use_report_table_setting.unwrap_or_default(),
         })
     }
 }
@@ -5284,36 +5079,39 @@ impl<'de> crate::struct_reader::FromMap<'de> for DashboardFolder {
         "sharedTo",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
-        let mut slot_access_type = crate::struct_reader::Single::new("accessType");
-        let mut slot_folder_shares = crate::struct_reader::List::new();
-        let mut slot_name = crate::struct_reader::Single::new("name");
-        let mut slot_public_folder_access = crate::struct_reader::Single::new("publicFolderAccess");
-        let mut slot_shared_to = crate::struct_reader::Single::new("sharedTo");
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        let mut slot_full_name = None;
+        let mut slot_access_type = None;
+        let mut slot_folder_shares = Default::default();
+        let mut slot_name = None;
+        let mut slot_public_folder_access = None;
+        let mut slot_shared_to = None;
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
-                Key::Declared("accessType") => {
-                    slot_access_type.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("folderShares") => slot_folder_shares.read(&mut map)?,
-                Key::Declared("name") => slot_name.read(&mut map)?,
-                Key::Declared("publicFolderAccess") => {
-                    slot_public_folder_access
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("sharedTo") => slot_shared_to.read(&mut map)?,
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_access_type,
+                    "accessType",
+                    &mut map,
+                )?,
+                Some(2) => append(&mut slot_folder_shares, &mut map)?,
+                Some(3) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(4) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_public_folder_access,
+                    "publicFolderAccess",
+                    &mut map,
+                )?,
+                Some(5) => read_single(&mut slot_shared_to, "sharedTo", &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
         Ok(Self {
-            full_name: slot_full_name.or_default(),
-            access_type: slot_access_type.or_default(),
-            folder_shares: slot_folder_shares.finish(),
-            name: slot_name.or_default(),
-            public_folder_access: slot_public_folder_access.or_default(),
-            shared_to: slot_shared_to.or_default(),
+            full_name: slot_full_name.unwrap_or_default(),
+            access_type: slot_access_type.unwrap_or_default(),
+            folder_shares: slot_folder_shares,
+            name: slot_name.unwrap_or_default(),
+            public_folder_access: slot_public_folder_access.unwrap_or_default(),
+            shared_to: slot_shared_to.unwrap_or_default(),
         })
     }
 }
@@ -5466,7 +5264,7 @@ impl crate::component::MetadataType for DashboardFolder {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct DashboardGridComponent {
     #[serde(rename = "colSpan", default)]
@@ -5479,46 +5277,6 @@ pub struct DashboardGridComponent {
     pub row_index: i32,
     #[serde(rename = "rowSpan", default)]
     pub row_span: i32,
-}
-impl<'de> serde::Deserialize<'de> for DashboardGridComponent {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for DashboardGridComponent {
-    const NAME: &'static str = "DashboardGridComponent";
-    const FIELDS: &'static [&'static str] = &[
-        "colSpan",
-        "columnIndex",
-        "dashboardComponent",
-        "rowIndex",
-        "rowSpan",
-    ];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_col_span = crate::struct_reader::Single::new("colSpan");
-        let mut slot_column_index = crate::struct_reader::Single::new("columnIndex");
-        let mut slot_dashboard_component = crate::struct_reader::Single::new("dashboardComponent");
-        let mut slot_row_index = crate::struct_reader::Single::new("rowIndex");
-        let mut slot_row_span = crate::struct_reader::Single::new("rowSpan");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("colSpan") => slot_col_span.read(&mut map)?,
-                Key::Declared("columnIndex") => slot_column_index.read(&mut map)?,
-                Key::Declared("dashboardComponent") => slot_dashboard_component.read(&mut map)?,
-                Key::Declared("rowIndex") => slot_row_index.read(&mut map)?,
-                Key::Declared("rowSpan") => slot_row_span.read(&mut map)?,
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            col_span: slot_col_span.or_default(),
-            column_index: slot_column_index.or_default(),
-            dashboard_component: slot_dashboard_component.or_default(),
-            row_index: slot_row_index.or_default(),
-            row_span: slot_row_span.or_default(),
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl DashboardGridComponent {
@@ -5656,24 +5414,22 @@ impl<'de> crate::struct_reader::FromMap<'de> for DashboardGridLayout {
     const FIELDS: &'static [&'static str] =
         &["dashboardGridComponents", "numberOfColumns", "rowHeight"];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_dashboard_grid_components = crate::struct_reader::List::new();
-        let mut slot_number_of_columns = crate::struct_reader::Single::new("numberOfColumns");
-        let mut slot_row_height = crate::struct_reader::Single::new("rowHeight");
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_dashboard_grid_components = Default::default();
+        let mut slot_number_of_columns = None;
+        let mut slot_row_height = None;
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("dashboardGridComponents") => {
-                    slot_dashboard_grid_components.read(&mut map)?
-                }
-                Key::Declared("numberOfColumns") => slot_number_of_columns.read(&mut map)?,
-                Key::Declared("rowHeight") => slot_row_height.read(&mut map)?,
+                Some(0) => append(&mut slot_dashboard_grid_components, &mut map)?,
+                Some(1) => read_single(&mut slot_number_of_columns, "numberOfColumns", &mut map)?,
+                Some(2) => read_single(&mut slot_row_height, "rowHeight", &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
         Ok(Self {
-            dashboard_grid_components: slot_dashboard_grid_components.finish(),
-            number_of_columns: slot_number_of_columns.or_default(),
-            row_height: slot_row_height.or_default(),
+            dashboard_grid_components: slot_dashboard_grid_components,
+            number_of_columns: slot_number_of_columns.unwrap_or_default(),
+            row_height: slot_row_height.unwrap_or_default(),
         })
     }
 }
@@ -5759,18 +5515,20 @@ impl crate::descriptor::Described for DashboardGridLayout {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &DASHBOARD_GRID_LAYOUT_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct DashboardTableColumn {
     #[serde(
         rename = "aggregateType",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub aggregate_type: Option<crate::common::ReportSummaryType>,
     #[serde(
         rename = "calculatePercent",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub calculate_percent: Option<bool>,
@@ -5779,80 +5537,31 @@ pub struct DashboardTableColumn {
     #[serde(
         rename = "decimalPlaces",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub decimal_places: Option<i32>,
     #[serde(
         rename = "showSubTotal",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub show_sub_total: Option<bool>,
-    #[serde(rename = "showTotal", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "showTotal",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub show_total: Option<bool>,
-    #[serde(rename = "sortBy", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "sortBy",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub sort_by: Option<DashboardComponentFilter>,
-}
-impl<'de> serde::Deserialize<'de> for DashboardTableColumn {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for DashboardTableColumn {
-    const NAME: &'static str = "DashboardTableColumn";
-    const FIELDS: &'static [&'static str] = &[
-        "aggregateType",
-        "calculatePercent",
-        "column",
-        "decimalPlaces",
-        "showSubTotal",
-        "showTotal",
-        "sortBy",
-    ];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_aggregate_type = crate::struct_reader::Single::new("aggregateType");
-        let mut slot_calculate_percent = crate::struct_reader::Single::new("calculatePercent");
-        let mut slot_column = crate::struct_reader::Single::new("column");
-        let mut slot_decimal_places = crate::struct_reader::Single::new("decimalPlaces");
-        let mut slot_show_sub_total = crate::struct_reader::Single::new("showSubTotal");
-        let mut slot_show_total = crate::struct_reader::Single::new("showTotal");
-        let mut slot_sort_by = crate::struct_reader::Single::new("sortBy");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("aggregateType") => {
-                    slot_aggregate_type.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("calculatePercent") => {
-                    slot_calculate_percent
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("column") => slot_column.read(&mut map)?,
-                Key::Declared("decimalPlaces") => {
-                    slot_decimal_places.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("showSubTotal") => {
-                    slot_show_sub_total.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("showTotal") => {
-                    slot_show_total.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("sortBy") => {
-                    slot_sort_by.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            aggregate_type: slot_aggregate_type.or_default(),
-            calculate_percent: slot_calculate_percent.or_default(),
-            column: slot_column.or_default(),
-            decimal_places: slot_decimal_places.or_default(),
-            show_sub_total: slot_show_sub_total.or_default(),
-            show_total: slot_show_total.or_default(),
-            sort_by: slot_sort_by.or_default(),
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl DashboardTableColumn {
@@ -6201,7 +5910,7 @@ impl crate::descriptor::Described for ObjectFilterOperator {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &OBJECT_FILTER_OPERATOR_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ObjectRelationship {
     #[serde(rename = "join", default, skip_serializing_if = "Option::is_none")]
@@ -6210,34 +5919,6 @@ pub struct ObjectRelationship {
     pub outer_join: bool,
     #[serde(rename = "relationship", default)]
     pub relationship: String,
-}
-impl<'de> serde::Deserialize<'de> for ObjectRelationship {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for ObjectRelationship {
-    const NAME: &'static str = "ObjectRelationship";
-    const FIELDS: &'static [&'static str] = &["join", "outerJoin", "relationship"];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_join = crate::struct_reader::Single::new("join");
-        let mut slot_outer_join = crate::struct_reader::Single::new("outerJoin");
-        let mut slot_relationship = crate::struct_reader::Single::new("relationship");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("join") => slot_join.read(&mut map)?,
-                Key::Declared("outerJoin") => slot_outer_join.read(&mut map)?,
-                Key::Declared("relationship") => slot_relationship.read(&mut map)?,
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            join: slot_join.or_default(),
-            outer_join: slot_outer_join.or_default(),
-            relationship: slot_relationship.or_default(),
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl ObjectRelationship {
@@ -6527,179 +6208,196 @@ impl<'de> crate::struct_reader::FromMap<'de> for Report {
         "userFilter",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
-        let mut slot_aggregate_filters = crate::struct_reader::List::new();
-        let mut slot_aggregates = crate::struct_reader::List::new();
-        let mut slot_block = crate::struct_reader::List::new();
-        let mut slot_block_info = crate::struct_reader::Single::new("blockInfo");
-        let mut slot_buckets = crate::struct_reader::List::new();
-        let mut slot_chart = crate::struct_reader::Single::new("chart");
-        let mut slot_color_ranges = crate::struct_reader::List::new();
-        let mut slot_columns = crate::struct_reader::List::new();
-        let mut slot_cross_filters = crate::struct_reader::List::new();
-        let mut slot_currency = crate::struct_reader::Single::new("currency");
-        let mut slot_custom_detail_formulas = crate::struct_reader::List::new();
-        let mut slot_data_category_filters = crate::struct_reader::List::new();
-        let mut slot_description = crate::struct_reader::Single::new("description");
-        let mut slot_division = crate::struct_reader::Single::new("division");
-        let mut slot_filter = crate::struct_reader::Single::new("filter");
-        let mut slot_folder_name = crate::struct_reader::Single::new("folderName");
-        let mut slot_format = crate::struct_reader::Single::new("format");
-        let mut slot_formatting_rules = crate::struct_reader::List::new();
-        let mut slot_groupings_across = crate::struct_reader::List::new();
-        let mut slot_groupings_down = crate::struct_reader::List::new();
-        let mut slot_hierarchy_scope_bindings = crate::struct_reader::List::new();
-        let mut slot_historical_selector = crate::struct_reader::Single::new("historicalSelector");
-        let mut slot_is_smart_total_disabled =
-            crate::struct_reader::Single::new("isSmartTotalDisabled");
-        let mut slot_name = crate::struct_reader::Single::new("name");
-        let mut slot_num_subscriptions = crate::struct_reader::Single::new("numSubscriptions");
-        let mut slot_params = crate::struct_reader::List::new();
-        let mut slot_report_type = crate::struct_reader::Single::new("reportType");
-        let mut slot_report_type_api_name = crate::struct_reader::Single::new("reportTypeApiName");
-        let mut slot_role_hierarchy_filter =
-            crate::struct_reader::Single::new("roleHierarchyFilter");
-        let mut slot_row_limit = crate::struct_reader::Single::new("rowLimit");
-        let mut slot_scope = crate::struct_reader::Single::new("scope");
-        let mut slot_show_common_rows_only =
-            crate::struct_reader::Single::new("showCommonRowsOnly");
-        let mut slot_show_current_date = crate::struct_reader::Single::new("showCurrentDate");
-        let mut slot_show_details = crate::struct_reader::Single::new("showDetails");
-        let mut slot_show_grand_total = crate::struct_reader::Single::new("showGrandTotal");
-        let mut slot_show_sub_totals = crate::struct_reader::Single::new("showSubTotals");
-        let mut slot_sort_column = crate::struct_reader::Single::new("sortColumn");
-        let mut slot_sort_order = crate::struct_reader::Single::new("sortOrder");
-        let mut slot_territory_hierarchy_filter =
-            crate::struct_reader::Single::new("territoryHierarchyFilter");
-        let mut slot_time_frame_filter = crate::struct_reader::Single::new("timeFrameFilter");
-        let mut slot_user_filter = crate::struct_reader::Single::new("userFilter");
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, required, Keys};
+        let mut slot_full_name = None;
+        let mut slot_aggregate_filters = Default::default();
+        let mut slot_aggregates = Default::default();
+        let mut slot_block = Default::default();
+        let mut slot_block_info = None;
+        let mut slot_buckets = Default::default();
+        let mut slot_chart = None;
+        let mut slot_color_ranges = Default::default();
+        let mut slot_columns = Default::default();
+        let mut slot_cross_filters = Default::default();
+        let mut slot_currency = None;
+        let mut slot_custom_detail_formulas = Default::default();
+        let mut slot_data_category_filters = Default::default();
+        let mut slot_description = None;
+        let mut slot_division = None;
+        let mut slot_filter = None;
+        let mut slot_folder_name = None;
+        let mut slot_format = None;
+        let mut slot_formatting_rules = Default::default();
+        let mut slot_groupings_across = Default::default();
+        let mut slot_groupings_down = Default::default();
+        let mut slot_hierarchy_scope_bindings = Default::default();
+        let mut slot_historical_selector = None;
+        let mut slot_is_smart_total_disabled = None;
+        let mut slot_name = None;
+        let mut slot_num_subscriptions = None;
+        let mut slot_params = Default::default();
+        let mut slot_report_type = None;
+        let mut slot_report_type_api_name = None;
+        let mut slot_role_hierarchy_filter = None;
+        let mut slot_row_limit = None;
+        let mut slot_scope = None;
+        let mut slot_show_common_rows_only = None;
+        let mut slot_show_current_date = None;
+        let mut slot_show_details = None;
+        let mut slot_show_grand_total = None;
+        let mut slot_show_sub_totals = None;
+        let mut slot_sort_column = None;
+        let mut slot_sort_order = None;
+        let mut slot_territory_hierarchy_filter = None;
+        let mut slot_time_frame_filter = None;
+        let mut slot_user_filter = None;
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
-                Key::Declared("aggregateFilters") => slot_aggregate_filters.read(&mut map)?,
-                Key::Declared("aggregates") => slot_aggregates.read(&mut map)?,
-                Key::Declared("block") => slot_block.read(&mut map)?,
-                Key::Declared("blockInfo") => slot_block_info.read(&mut map)?,
-                Key::Declared("buckets") => slot_buckets.read(&mut map)?,
-                Key::Declared("chart") => slot_chart.read(&mut map)?,
-                Key::Declared("colorRanges") => slot_color_ranges.read(&mut map)?,
-                Key::Declared("columns") => slot_columns.read(&mut map)?,
-                Key::Declared("crossFilters") => slot_cross_filters.read(&mut map)?,
-                Key::Declared("currency") => {
-                    slot_currency.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("customDetailFormulas") => {
-                    slot_custom_detail_formulas.read(&mut map)?
-                }
-                Key::Declared("dataCategoryFilters") => {
-                    slot_data_category_filters.read(&mut map)?
-                }
-                Key::Declared("description") => slot_description.read(&mut map)?,
-                Key::Declared("division") => slot_division.read(&mut map)?,
-                Key::Declared("filter") => slot_filter.read(&mut map)?,
-                Key::Declared("folderName") => slot_folder_name.read(&mut map)?,
-                Key::Declared("format") => slot_format.read(&mut map)?,
-                Key::Declared("formattingRules") => slot_formatting_rules.read(&mut map)?,
-                Key::Declared("groupingsAcross") => slot_groupings_across.read(&mut map)?,
-                Key::Declared("groupingsDown") => slot_groupings_down.read(&mut map)?,
-                Key::Declared("hierarchyScopeBindings") => {
-                    slot_hierarchy_scope_bindings.read(&mut map)?
-                }
-                Key::Declared("historicalSelector") => slot_historical_selector.read(&mut map)?,
-                Key::Declared("isSmartTotalDisabled") => {
-                    slot_is_smart_total_disabled
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("name") => slot_name.read(&mut map)?,
-                Key::Declared("numSubscriptions") => {
-                    slot_num_subscriptions
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("params") => slot_params.read(&mut map)?,
-                Key::Declared("reportType") => slot_report_type.read(&mut map)?,
-                Key::Declared("reportTypeApiName") => slot_report_type_api_name.read(&mut map)?,
-                Key::Declared("roleHierarchyFilter") => {
-                    slot_role_hierarchy_filter.read(&mut map)?
-                }
-                Key::Declared("rowLimit") => {
-                    slot_row_limit.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("scope") => slot_scope.read(&mut map)?,
-                Key::Declared("showCommonRowsOnly") => {
-                    slot_show_common_rows_only
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("showCurrentDate") => {
-                    slot_show_current_date
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("showDetails") => {
-                    slot_show_details.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("showGrandTotal") => {
-                    slot_show_grand_total
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("showSubTotals") => {
-                    slot_show_sub_totals
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("sortColumn") => slot_sort_column.read(&mut map)?,
-                Key::Declared("sortOrder") => {
-                    slot_sort_order.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("territoryHierarchyFilter") => {
-                    slot_territory_hierarchy_filter.read(&mut map)?
-                }
-                Key::Declared("timeFrameFilter") => slot_time_frame_filter.read(&mut map)?,
-                Key::Declared("userFilter") => slot_user_filter.read(&mut map)?,
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => append(&mut slot_aggregate_filters, &mut map)?,
+                Some(2) => append(&mut slot_aggregates, &mut map)?,
+                Some(3) => append(&mut slot_block, &mut map)?,
+                Some(4) => read_single(&mut slot_block_info, "blockInfo", &mut map)?,
+                Some(5) => append(&mut slot_buckets, &mut map)?,
+                Some(6) => read_single(&mut slot_chart, "chart", &mut map)?,
+                Some(7) => append(&mut slot_color_ranges, &mut map)?,
+                Some(8) => append(&mut slot_columns, &mut map)?,
+                Some(9) => append(&mut slot_cross_filters, &mut map)?,
+                Some(10) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_currency,
+                    "currency",
+                    &mut map,
+                )?,
+                Some(11) => append(&mut slot_custom_detail_formulas, &mut map)?,
+                Some(12) => append(&mut slot_data_category_filters, &mut map)?,
+                Some(13) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(14) => read_single(&mut slot_division, "division", &mut map)?,
+                Some(15) => read_single(&mut slot_filter, "filter", &mut map)?,
+                Some(16) => read_single(&mut slot_folder_name, "folderName", &mut map)?,
+                Some(17) => read_single(&mut slot_format, "format", &mut map)?,
+                Some(18) => append(&mut slot_formatting_rules, &mut map)?,
+                Some(19) => append(&mut slot_groupings_across, &mut map)?,
+                Some(20) => append(&mut slot_groupings_down, &mut map)?,
+                Some(21) => append(&mut slot_hierarchy_scope_bindings, &mut map)?,
+                Some(22) => read_single(
+                    &mut slot_historical_selector,
+                    "historicalSelector",
+                    &mut map,
+                )?,
+                Some(23) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_smart_total_disabled,
+                    "isSmartTotalDisabled",
+                    &mut map,
+                )?,
+                Some(24) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(25) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_num_subscriptions,
+                    "numSubscriptions",
+                    &mut map,
+                )?,
+                Some(26) => append(&mut slot_params, &mut map)?,
+                Some(27) => read_single(&mut slot_report_type, "reportType", &mut map)?,
+                Some(28) => read_single(
+                    &mut slot_report_type_api_name,
+                    "reportTypeApiName",
+                    &mut map,
+                )?,
+                Some(29) => read_single(
+                    &mut slot_role_hierarchy_filter,
+                    "roleHierarchyFilter",
+                    &mut map,
+                )?,
+                Some(30) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_row_limit,
+                    "rowLimit",
+                    &mut map,
+                )?,
+                Some(31) => read_single(&mut slot_scope, "scope", &mut map)?,
+                Some(32) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_show_common_rows_only,
+                    "showCommonRowsOnly",
+                    &mut map,
+                )?,
+                Some(33) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_show_current_date,
+                    "showCurrentDate",
+                    &mut map,
+                )?,
+                Some(34) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_show_details,
+                    "showDetails",
+                    &mut map,
+                )?,
+                Some(35) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_show_grand_total,
+                    "showGrandTotal",
+                    &mut map,
+                )?,
+                Some(36) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_show_sub_totals,
+                    "showSubTotals",
+                    &mut map,
+                )?,
+                Some(37) => read_single(&mut slot_sort_column, "sortColumn", &mut map)?,
+                Some(38) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_sort_order,
+                    "sortOrder",
+                    &mut map,
+                )?,
+                Some(39) => read_single(
+                    &mut slot_territory_hierarchy_filter,
+                    "territoryHierarchyFilter",
+                    &mut map,
+                )?,
+                Some(40) => read_single(&mut slot_time_frame_filter, "timeFrameFilter", &mut map)?,
+                Some(41) => read_single(&mut slot_user_filter, "userFilter", &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
+        let slot_format = required(slot_format, "format", &map)?;
         Ok(Self {
-            full_name: slot_full_name.or_default(),
-            aggregate_filters: slot_aggregate_filters.finish(),
-            aggregates: slot_aggregates.finish(),
-            block: slot_block.finish(),
-            block_info: slot_block_info.or_default(),
-            buckets: slot_buckets.finish(),
-            chart: slot_chart.or_default(),
-            color_ranges: slot_color_ranges.finish(),
-            columns: slot_columns.finish(),
-            cross_filters: slot_cross_filters.finish(),
-            currency: slot_currency.or_default(),
-            custom_detail_formulas: slot_custom_detail_formulas.finish(),
-            data_category_filters: slot_data_category_filters.finish(),
-            description: slot_description.or_default(),
-            division: slot_division.or_default(),
-            filter: slot_filter.or_default(),
-            folder_name: slot_folder_name.or_default(),
-            format: slot_format.required(&map)?,
-            formatting_rules: slot_formatting_rules.finish(),
-            groupings_across: slot_groupings_across.finish(),
-            groupings_down: slot_groupings_down.finish(),
-            hierarchy_scope_bindings: slot_hierarchy_scope_bindings.finish(),
-            historical_selector: slot_historical_selector.or_default(),
-            is_smart_total_disabled: slot_is_smart_total_disabled.or_default(),
-            name: slot_name.or_default(),
-            num_subscriptions: slot_num_subscriptions.or_default(),
-            params: slot_params.finish(),
-            report_type: slot_report_type.or_default(),
-            report_type_api_name: slot_report_type_api_name.or_default(),
-            role_hierarchy_filter: slot_role_hierarchy_filter.or_default(),
-            row_limit: slot_row_limit.or_default(),
-            scope: slot_scope.or_default(),
-            show_common_rows_only: slot_show_common_rows_only.or_default(),
-            show_current_date: slot_show_current_date.or_default(),
-            show_details: slot_show_details.or_default(),
-            show_grand_total: slot_show_grand_total.or_default(),
-            show_sub_totals: slot_show_sub_totals.or_default(),
-            sort_column: slot_sort_column.or_default(),
-            sort_order: slot_sort_order.or_default(),
-            territory_hierarchy_filter: slot_territory_hierarchy_filter.or_default(),
-            time_frame_filter: slot_time_frame_filter.or_default(),
-            user_filter: slot_user_filter.or_default(),
+            full_name: slot_full_name.unwrap_or_default(),
+            aggregate_filters: slot_aggregate_filters,
+            aggregates: slot_aggregates,
+            block: slot_block,
+            block_info: slot_block_info.unwrap_or_default(),
+            buckets: slot_buckets,
+            chart: slot_chart.unwrap_or_default(),
+            color_ranges: slot_color_ranges,
+            columns: slot_columns,
+            cross_filters: slot_cross_filters,
+            currency: slot_currency.unwrap_or_default(),
+            custom_detail_formulas: slot_custom_detail_formulas,
+            data_category_filters: slot_data_category_filters,
+            description: slot_description.unwrap_or_default(),
+            division: slot_division.unwrap_or_default(),
+            filter: slot_filter.unwrap_or_default(),
+            folder_name: slot_folder_name.unwrap_or_default(),
+            format: slot_format,
+            formatting_rules: slot_formatting_rules,
+            groupings_across: slot_groupings_across,
+            groupings_down: slot_groupings_down,
+            hierarchy_scope_bindings: slot_hierarchy_scope_bindings,
+            historical_selector: slot_historical_selector.unwrap_or_default(),
+            is_smart_total_disabled: slot_is_smart_total_disabled.unwrap_or_default(),
+            name: slot_name.unwrap_or_default(),
+            num_subscriptions: slot_num_subscriptions.unwrap_or_default(),
+            params: slot_params,
+            report_type: slot_report_type.unwrap_or_default(),
+            report_type_api_name: slot_report_type_api_name.unwrap_or_default(),
+            role_hierarchy_filter: slot_role_hierarchy_filter.unwrap_or_default(),
+            row_limit: slot_row_limit.unwrap_or_default(),
+            scope: slot_scope.unwrap_or_default(),
+            show_common_rows_only: slot_show_common_rows_only.unwrap_or_default(),
+            show_current_date: slot_show_current_date.unwrap_or_default(),
+            show_details: slot_show_details.unwrap_or_default(),
+            show_grand_total: slot_show_grand_total.unwrap_or_default(),
+            show_sub_totals: slot_show_sub_totals.unwrap_or_default(),
+            sort_column: slot_sort_column.unwrap_or_default(),
+            sort_order: slot_sort_order.unwrap_or_default(),
+            territory_hierarchy_filter: slot_territory_hierarchy_filter.unwrap_or_default(),
+            time_frame_filter: slot_time_frame_filter.unwrap_or_default(),
+            user_filter: slot_user_filter.unwrap_or_default(),
         })
     }
 }
@@ -7614,7 +7312,7 @@ pub(crate) static REPORT_AGGR_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor
 impl crate::descriptor::Described for ReportAggrType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &REPORT_AGGR_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ReportAggregate {
     #[serde(
@@ -7646,6 +7344,7 @@ pub struct ReportAggregate {
     #[serde(
         rename = "isCrossBlock",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_cross_block: Option<bool>,
@@ -7657,82 +7356,13 @@ pub struct ReportAggregate {
         skip_serializing_if = "Option::is_none"
     )]
     pub report_type: Option<String>,
-    #[serde(rename = "scale", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "scale",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub scale: Option<i32>,
-}
-impl<'de> serde::Deserialize<'de> for ReportAggregate {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for ReportAggregate {
-    const NAME: &'static str = "ReportAggregate";
-    const FIELDS: &'static [&'static str] = &[
-        "acrossGroupingContext",
-        "calculatedFormula",
-        "datatype",
-        "description",
-        "developerName",
-        "downGroupingContext",
-        "isActive",
-        "isCrossBlock",
-        "masterLabel",
-        "reportType",
-        "scale",
-    ];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_across_grouping_context =
-            crate::struct_reader::Single::new("acrossGroupingContext");
-        let mut slot_calculated_formula = crate::struct_reader::Single::new("calculatedFormula");
-        let mut slot_datatype = crate::struct_reader::Single::new("datatype");
-        let mut slot_description = crate::struct_reader::Single::new("description");
-        let mut slot_developer_name = crate::struct_reader::Single::new("developerName");
-        let mut slot_down_grouping_context =
-            crate::struct_reader::Single::new("downGroupingContext");
-        let mut slot_is_active = crate::struct_reader::Single::new("isActive");
-        let mut slot_is_cross_block = crate::struct_reader::Single::new("isCrossBlock");
-        let mut slot_master_label = crate::struct_reader::Single::new("masterLabel");
-        let mut slot_report_type = crate::struct_reader::Single::new("reportType");
-        let mut slot_scale = crate::struct_reader::Single::new("scale");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("acrossGroupingContext") => {
-                    slot_across_grouping_context.read(&mut map)?
-                }
-                Key::Declared("calculatedFormula") => slot_calculated_formula.read(&mut map)?,
-                Key::Declared("datatype") => slot_datatype.read(&mut map)?,
-                Key::Declared("description") => slot_description.read(&mut map)?,
-                Key::Declared("developerName") => slot_developer_name.read(&mut map)?,
-                Key::Declared("downGroupingContext") => {
-                    slot_down_grouping_context.read(&mut map)?
-                }
-                Key::Declared("isActive") => slot_is_active.read(&mut map)?,
-                Key::Declared("isCrossBlock") => {
-                    slot_is_cross_block.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("masterLabel") => slot_master_label.read(&mut map)?,
-                Key::Declared("reportType") => slot_report_type.read(&mut map)?,
-                Key::Declared("scale") => {
-                    slot_scale.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            across_grouping_context: slot_across_grouping_context.or_default(),
-            calculated_formula: slot_calculated_formula.or_default(),
-            datatype: slot_datatype.required(&map)?,
-            description: slot_description.or_default(),
-            developer_name: slot_developer_name.or_default(),
-            down_grouping_context: slot_down_grouping_context.or_default(),
-            is_active: slot_is_active.or_default(),
-            is_cross_block: slot_is_cross_block.or_default(),
-            master_label: slot_master_label.or_default(),
-            report_type: slot_report_type.or_default(),
-            scale: slot_scale.or_default(),
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl ReportAggregate {
@@ -8030,7 +7660,7 @@ impl crate::descriptor::Described for ReportAggregateDatatype {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &REPORT_AGGREGATE_DATATYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ReportAggregateFilter {
     #[serde(rename = "aggregate", default)]
@@ -8039,34 +7669,6 @@ pub struct ReportAggregateFilter {
     pub operator: String,
     #[serde(rename = "value", default)]
     pub value: String,
-}
-impl<'de> serde::Deserialize<'de> for ReportAggregateFilter {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for ReportAggregateFilter {
-    const NAME: &'static str = "ReportAggregateFilter";
-    const FIELDS: &'static [&'static str] = &["aggregate", "operator", "value"];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_aggregate = crate::struct_reader::Single::new("aggregate");
-        let mut slot_operator = crate::struct_reader::Single::new("operator");
-        let mut slot_value = crate::struct_reader::Single::new("value");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("aggregate") => slot_aggregate.read(&mut map)?,
-                Key::Declared("operator") => slot_operator.read(&mut map)?,
-                Key::Declared("value") => slot_value.read(&mut map)?,
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            aggregate: slot_aggregate.or_default(),
-            operator: slot_operator.or_default(),
-            value: slot_value.or_default(),
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl ReportAggregateFilter {
@@ -8154,33 +7756,11 @@ impl crate::descriptor::Described for ReportAggregateFilter {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &REPORT_AGGREGATE_FILTER_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ReportAggregateReference {
     #[serde(rename = "aggregate", default)]
     pub aggregate: String,
-}
-impl<'de> serde::Deserialize<'de> for ReportAggregateReference {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for ReportAggregateReference {
-    const NAME: &'static str = "ReportAggregateReference";
-    const FIELDS: &'static [&'static str] = &["aggregate"];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_aggregate = crate::struct_reader::Single::new("aggregate");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("aggregate") => slot_aggregate.read(&mut map)?,
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            aggregate: slot_aggregate.or_default(),
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl ReportAggregateReference {
@@ -8243,22 +7823,22 @@ impl<'de> crate::struct_reader::FromMap<'de> for ReportBlockInfo {
     const NAME: &'static str = "ReportBlockInfo";
     const FIELDS: &'static [&'static str] = &["aggregateReferences", "blockId", "joinTable"];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_aggregate_references = crate::struct_reader::List::new();
-        let mut slot_block_id = crate::struct_reader::Single::new("blockId");
-        let mut slot_join_table = crate::struct_reader::Single::new("joinTable");
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_aggregate_references = Default::default();
+        let mut slot_block_id = None;
+        let mut slot_join_table = None;
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("aggregateReferences") => slot_aggregate_references.read(&mut map)?,
-                Key::Declared("blockId") => slot_block_id.read(&mut map)?,
-                Key::Declared("joinTable") => slot_join_table.read(&mut map)?,
+                Some(0) => append(&mut slot_aggregate_references, &mut map)?,
+                Some(1) => read_single(&mut slot_block_id, "blockId", &mut map)?,
+                Some(2) => read_single(&mut slot_join_table, "joinTable", &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
         Ok(Self {
-            aggregate_references: slot_aggregate_references.finish(),
-            block_id: slot_block_id.or_default(),
-            join_table: slot_join_table.or_default(),
+            aggregate_references: slot_aggregate_references,
+            block_id: slot_block_id.unwrap_or_default(),
+            join_table: slot_join_table.unwrap_or_default(),
         })
     }
 }
@@ -8392,41 +7972,46 @@ impl<'de> crate::struct_reader::FromMap<'de> for ReportBucketField {
         "values",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_bucket_type = crate::struct_reader::Single::new("bucketType");
-        let mut slot_developer_name = crate::struct_reader::Single::new("developerName");
-        let mut slot_master_label = crate::struct_reader::Single::new("masterLabel");
-        let mut slot_null_treatment = crate::struct_reader::Single::new("nullTreatment");
-        let mut slot_other_bucket_label = crate::struct_reader::Single::new("otherBucketLabel");
-        let mut slot_source_column_name = crate::struct_reader::Single::new("sourceColumnName");
-        let mut slot_use_other = crate::struct_reader::Single::new("useOther");
-        let mut slot_values = crate::struct_reader::List::new();
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, required, Keys};
+        let mut slot_bucket_type = None;
+        let mut slot_developer_name = None;
+        let mut slot_master_label = None;
+        let mut slot_null_treatment = None;
+        let mut slot_other_bucket_label = None;
+        let mut slot_source_column_name = None;
+        let mut slot_use_other = None;
+        let mut slot_values = Default::default();
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("bucketType") => slot_bucket_type.read(&mut map)?,
-                Key::Declared("developerName") => slot_developer_name.read(&mut map)?,
-                Key::Declared("masterLabel") => slot_master_label.read(&mut map)?,
-                Key::Declared("nullTreatment") => {
-                    slot_null_treatment.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("otherBucketLabel") => slot_other_bucket_label.read(&mut map)?,
-                Key::Declared("sourceColumnName") => slot_source_column_name.read(&mut map)?,
-                Key::Declared("useOther") => {
-                    slot_use_other.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("values") => slot_values.read(&mut map)?,
+                Some(0) => read_single(&mut slot_bucket_type, "bucketType", &mut map)?,
+                Some(1) => read_single(&mut slot_developer_name, "developerName", &mut map)?,
+                Some(2) => read_single(&mut slot_master_label, "masterLabel", &mut map)?,
+                Some(3) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_null_treatment,
+                    "nullTreatment",
+                    &mut map,
+                )?,
+                Some(4) => read_single(&mut slot_other_bucket_label, "otherBucketLabel", &mut map)?,
+                Some(5) => read_single(&mut slot_source_column_name, "sourceColumnName", &mut map)?,
+                Some(6) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_use_other,
+                    "useOther",
+                    &mut map,
+                )?,
+                Some(7) => append(&mut slot_values, &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
+        let slot_bucket_type = required(slot_bucket_type, "bucketType", &map)?;
         Ok(Self {
-            bucket_type: slot_bucket_type.required(&map)?,
-            developer_name: slot_developer_name.or_default(),
-            master_label: slot_master_label.or_default(),
-            null_treatment: slot_null_treatment.or_default(),
-            other_bucket_label: slot_other_bucket_label.or_default(),
-            source_column_name: slot_source_column_name.or_default(),
-            use_other: slot_use_other.or_default(),
-            values: slot_values.finish(),
+            bucket_type: slot_bucket_type,
+            developer_name: slot_developer_name.unwrap_or_default(),
+            master_label: slot_master_label.unwrap_or_default(),
+            null_treatment: slot_null_treatment.unwrap_or_default(),
+            other_bucket_label: slot_other_bucket_label.unwrap_or_default(),
+            source_column_name: slot_source_column_name.unwrap_or_default(),
+            use_other: slot_use_other.unwrap_or_default(),
+            values: slot_values,
         })
     }
 }
@@ -8606,7 +8191,7 @@ pub(crate) static REPORT_BUCKET_FIELD_DESCRIPTOR: crate::descriptor::TypeDescrip
 impl crate::descriptor::Described for ReportBucketField {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &REPORT_BUCKET_FIELD_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ReportBucketFieldSourceValue {
     #[serde(rename = "from", default, skip_serializing_if = "Option::is_none")]
@@ -8619,34 +8204,6 @@ pub struct ReportBucketFieldSourceValue {
     pub source_value: Option<String>,
     #[serde(rename = "to", default, skip_serializing_if = "Option::is_none")]
     pub to: Option<String>,
-}
-impl<'de> serde::Deserialize<'de> for ReportBucketFieldSourceValue {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for ReportBucketFieldSourceValue {
-    const NAME: &'static str = "ReportBucketFieldSourceValue";
-    const FIELDS: &'static [&'static str] = &["from", "sourceValue", "to"];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_from = crate::struct_reader::Single::new("from");
-        let mut slot_source_value = crate::struct_reader::Single::new("sourceValue");
-        let mut slot_to = crate::struct_reader::Single::new("to");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("from") => slot_from.read(&mut map)?,
-                Key::Declared("sourceValue") => slot_source_value.read(&mut map)?,
-                Key::Declared("to") => slot_to.read(&mut map)?,
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            from: slot_from.or_default(),
-            source_value: slot_source_value.or_default(),
-            to: slot_to.or_default(),
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl ReportBucketFieldSourceValue {
@@ -8808,19 +8365,19 @@ impl<'de> crate::struct_reader::FromMap<'de> for ReportBucketFieldValue {
     const NAME: &'static str = "ReportBucketFieldValue";
     const FIELDS: &'static [&'static str] = &["sourceValues", "value"];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_source_values = crate::struct_reader::List::new();
-        let mut slot_value = crate::struct_reader::Single::new("value");
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_source_values = Default::default();
+        let mut slot_value = None;
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("sourceValues") => slot_source_values.read(&mut map)?,
-                Key::Declared("value") => slot_value.read(&mut map)?,
+                Some(0) => append(&mut slot_source_values, &mut map)?,
+                Some(1) => read_single(&mut slot_value, "value", &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
         Ok(Self {
-            source_values: slot_source_values.finish(),
-            value: slot_value.or_default(),
+            source_values: slot_source_values,
+            value: slot_value.unwrap_or_default(),
         })
     }
 }
@@ -9051,128 +8608,151 @@ impl<'de> crate::struct_reader::FromMap<'de> for ReportChart {
         "titleSize",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_background_color_1 = crate::struct_reader::Single::new("backgroundColor1");
-        let mut slot_background_color_2 = crate::struct_reader::Single::new("backgroundColor2");
-        let mut slot_background_fade_dir = crate::struct_reader::Single::new("backgroundFadeDir");
-        let mut slot_chart_summaries = crate::struct_reader::List::new();
-        let mut slot_chart_type = crate::struct_reader::Single::new("chartType");
-        let mut slot_enable_hover_labels = crate::struct_reader::Single::new("enableHoverLabels");
-        let mut slot_expand_others = crate::struct_reader::Single::new("expandOthers");
-        let mut slot_grouping_column = crate::struct_reader::Single::new("groupingColumn");
-        let mut slot_legend_position = crate::struct_reader::Single::new("legendPosition");
-        let mut slot_location = crate::struct_reader::Single::new("location");
-        let mut slot_secondary_grouping_column =
-            crate::struct_reader::Single::new("secondaryGroupingColumn");
-        let mut slot_show_axis_labels = crate::struct_reader::Single::new("showAxisLabels");
-        let mut slot_show_percentage = crate::struct_reader::Single::new("showPercentage");
-        let mut slot_show_total = crate::struct_reader::Single::new("showTotal");
-        let mut slot_show_values = crate::struct_reader::Single::new("showValues");
-        let mut slot_size = crate::struct_reader::Single::new("size");
-        let mut slot_summary_axis_manual_range_end =
-            crate::struct_reader::Single::new("summaryAxisManualRangeEnd");
-        let mut slot_summary_axis_manual_range_start =
-            crate::struct_reader::Single::new("summaryAxisManualRangeStart");
-        let mut slot_summary_axis_range = crate::struct_reader::Single::new("summaryAxisRange");
-        let mut slot_text_color = crate::struct_reader::Single::new("textColor");
-        let mut slot_text_size = crate::struct_reader::Single::new("textSize");
-        let mut slot_title = crate::struct_reader::Single::new("title");
-        let mut slot_title_color = crate::struct_reader::Single::new("titleColor");
-        let mut slot_title_size = crate::struct_reader::Single::new("titleSize");
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, required, Keys};
+        let mut slot_background_color_1 = None;
+        let mut slot_background_color_2 = None;
+        let mut slot_background_fade_dir = None;
+        let mut slot_chart_summaries = Default::default();
+        let mut slot_chart_type = None;
+        let mut slot_enable_hover_labels = None;
+        let mut slot_expand_others = None;
+        let mut slot_grouping_column = None;
+        let mut slot_legend_position = None;
+        let mut slot_location = None;
+        let mut slot_secondary_grouping_column = None;
+        let mut slot_show_axis_labels = None;
+        let mut slot_show_percentage = None;
+        let mut slot_show_total = None;
+        let mut slot_show_values = None;
+        let mut slot_size = None;
+        let mut slot_summary_axis_manual_range_end = None;
+        let mut slot_summary_axis_manual_range_start = None;
+        let mut slot_summary_axis_range = None;
+        let mut slot_text_color = None;
+        let mut slot_text_size = None;
+        let mut slot_title = None;
+        let mut slot_title_color = None;
+        let mut slot_title_size = None;
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("backgroundColor1") => slot_background_color_1.read(&mut map)?,
-                Key::Declared("backgroundColor2") => slot_background_color_2.read(&mut map)?,
-                Key::Declared("backgroundFadeDir") => {
-                    slot_background_fade_dir
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("chartSummaries") => slot_chart_summaries.read(&mut map)?,
-                Key::Declared("chartType") => slot_chart_type.read(&mut map)?,
-                Key::Declared("enableHoverLabels") => {
-                    slot_enable_hover_labels
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("expandOthers") => {
-                    slot_expand_others.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("groupingColumn") => slot_grouping_column.read(&mut map)?,
-                Key::Declared("legendPosition") => {
-                    slot_legend_position
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("location") => {
-                    slot_location.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("secondaryGroupingColumn") => {
-                    slot_secondary_grouping_column.read(&mut map)?
-                }
-                Key::Declared("showAxisLabels") => {
-                    slot_show_axis_labels
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("showPercentage") => {
-                    slot_show_percentage
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("showTotal") => {
-                    slot_show_total.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("showValues") => {
-                    slot_show_values.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("size") => {
-                    slot_size.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("summaryAxisManualRangeEnd") => {
-                    slot_summary_axis_manual_range_end
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("summaryAxisManualRangeStart") => {
-                    slot_summary_axis_manual_range_start
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("summaryAxisRange") => {
-                    slot_summary_axis_range
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("textColor") => slot_text_color.read(&mut map)?,
-                Key::Declared("textSize") => {
-                    slot_text_size.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("title") => slot_title.read(&mut map)?,
-                Key::Declared("titleColor") => slot_title_color.read(&mut map)?,
-                Key::Declared("titleSize") => {
-                    slot_title_size.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
+                Some(0) => read_single(&mut slot_background_color_1, "backgroundColor1", &mut map)?,
+                Some(1) => read_single(&mut slot_background_color_2, "backgroundColor2", &mut map)?,
+                Some(2) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_background_fade_dir,
+                    "backgroundFadeDir",
+                    &mut map,
+                )?,
+                Some(3) => append(&mut slot_chart_summaries, &mut map)?,
+                Some(4) => read_single(&mut slot_chart_type, "chartType", &mut map)?,
+                Some(5) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_enable_hover_labels,
+                    "enableHoverLabels",
+                    &mut map,
+                )?,
+                Some(6) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_expand_others,
+                    "expandOthers",
+                    &mut map,
+                )?,
+                Some(7) => read_single(&mut slot_grouping_column, "groupingColumn", &mut map)?,
+                Some(8) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_legend_position,
+                    "legendPosition",
+                    &mut map,
+                )?,
+                Some(9) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_location,
+                    "location",
+                    &mut map,
+                )?,
+                Some(10) => read_single(
+                    &mut slot_secondary_grouping_column,
+                    "secondaryGroupingColumn",
+                    &mut map,
+                )?,
+                Some(11) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_show_axis_labels,
+                    "showAxisLabels",
+                    &mut map,
+                )?,
+                Some(12) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_show_percentage,
+                    "showPercentage",
+                    &mut map,
+                )?,
+                Some(13) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_show_total,
+                    "showTotal",
+                    &mut map,
+                )?,
+                Some(14) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_show_values,
+                    "showValues",
+                    &mut map,
+                )?,
+                Some(15) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_size,
+                    "size",
+                    &mut map,
+                )?,
+                Some(16) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_summary_axis_manual_range_end,
+                    "summaryAxisManualRangeEnd",
+                    &mut map,
+                )?,
+                Some(17) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_summary_axis_manual_range_start,
+                    "summaryAxisManualRangeStart",
+                    &mut map,
+                )?,
+                Some(18) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_summary_axis_range,
+                    "summaryAxisRange",
+                    &mut map,
+                )?,
+                Some(19) => read_single(&mut slot_text_color, "textColor", &mut map)?,
+                Some(20) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_text_size,
+                    "textSize",
+                    &mut map,
+                )?,
+                Some(21) => read_single(&mut slot_title, "title", &mut map)?,
+                Some(22) => read_single(&mut slot_title_color, "titleColor", &mut map)?,
+                Some(23) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_title_size,
+                    "titleSize",
+                    &mut map,
+                )?,
                 _ => ignore(&mut map)?,
             }
         }
+        let slot_chart_type = required(slot_chart_type, "chartType", &map)?;
         Ok(Self {
-            background_color_1: slot_background_color_1.or_default(),
-            background_color_2: slot_background_color_2.or_default(),
-            background_fade_dir: slot_background_fade_dir.or_default(),
-            chart_summaries: slot_chart_summaries.finish(),
-            chart_type: slot_chart_type.required(&map)?,
-            enable_hover_labels: slot_enable_hover_labels.or_default(),
-            expand_others: slot_expand_others.or_default(),
-            grouping_column: slot_grouping_column.or_default(),
-            legend_position: slot_legend_position.or_default(),
-            location: slot_location.or_default(),
-            secondary_grouping_column: slot_secondary_grouping_column.or_default(),
-            show_axis_labels: slot_show_axis_labels.or_default(),
-            show_percentage: slot_show_percentage.or_default(),
-            show_total: slot_show_total.or_default(),
-            show_values: slot_show_values.or_default(),
-            size: slot_size.or_default(),
-            summary_axis_manual_range_end: slot_summary_axis_manual_range_end.or_default(),
-            summary_axis_manual_range_start: slot_summary_axis_manual_range_start.or_default(),
-            summary_axis_range: slot_summary_axis_range.or_default(),
-            text_color: slot_text_color.or_default(),
-            text_size: slot_text_size.or_default(),
-            title: slot_title.or_default(),
-            title_color: slot_title_color.or_default(),
-            title_size: slot_title_size.or_default(),
+            background_color_1: slot_background_color_1.unwrap_or_default(),
+            background_color_2: slot_background_color_2.unwrap_or_default(),
+            background_fade_dir: slot_background_fade_dir.unwrap_or_default(),
+            chart_summaries: slot_chart_summaries,
+            chart_type: slot_chart_type,
+            enable_hover_labels: slot_enable_hover_labels.unwrap_or_default(),
+            expand_others: slot_expand_others.unwrap_or_default(),
+            grouping_column: slot_grouping_column.unwrap_or_default(),
+            legend_position: slot_legend_position.unwrap_or_default(),
+            location: slot_location.unwrap_or_default(),
+            secondary_grouping_column: slot_secondary_grouping_column.unwrap_or_default(),
+            show_axis_labels: slot_show_axis_labels.unwrap_or_default(),
+            show_percentage: slot_show_percentage.unwrap_or_default(),
+            show_total: slot_show_total.unwrap_or_default(),
+            show_values: slot_show_values.unwrap_or_default(),
+            size: slot_size.unwrap_or_default(),
+            summary_axis_manual_range_end: slot_summary_axis_manual_range_end.unwrap_or_default(),
+            summary_axis_manual_range_start: slot_summary_axis_manual_range_start
+                .unwrap_or_default(),
+            summary_axis_range: slot_summary_axis_range.unwrap_or_default(),
+            text_color: slot_text_color.unwrap_or_default(),
+            text_size: slot_text_size.unwrap_or_default(),
+            title: slot_title.unwrap_or_default(),
+            title_color: slot_title_color.unwrap_or_default(),
+            title_size: slot_title_size.unwrap_or_default(),
         })
     }
 }
@@ -9716,16 +9296,22 @@ pub(crate) static REPORT_CHART_SIZE_DESCRIPTOR: crate::descriptor::TypeDescripto
 impl crate::descriptor::Described for ReportChartSize {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &REPORT_CHART_SIZE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ReportColorRange {
-    #[serde(rename = "aggregate", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "aggregate",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub aggregate: Option<crate::common::ReportSummaryType>,
     #[serde(rename = "columnName", default)]
     pub column_name: String,
     #[serde(
         rename = "highBreakpoint",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     #[cfg_attr(
@@ -9741,6 +9327,7 @@ pub struct ReportColorRange {
     #[serde(
         rename = "lowBreakpoint",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     #[cfg_attr(
@@ -9755,61 +9342,6 @@ pub struct ReportColorRange {
     pub low_color: String,
     #[serde(rename = "midColor", default)]
     pub mid_color: String,
-}
-impl<'de> serde::Deserialize<'de> for ReportColorRange {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for ReportColorRange {
-    const NAME: &'static str = "ReportColorRange";
-    const FIELDS: &'static [&'static str] = &[
-        "aggregate",
-        "columnName",
-        "highBreakpoint",
-        "highColor",
-        "lowBreakpoint",
-        "lowColor",
-        "midColor",
-    ];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_aggregate = crate::struct_reader::Single::new("aggregate");
-        let mut slot_column_name = crate::struct_reader::Single::new("columnName");
-        let mut slot_high_breakpoint = crate::struct_reader::Single::new("highBreakpoint");
-        let mut slot_high_color = crate::struct_reader::Single::new("highColor");
-        let mut slot_low_breakpoint = crate::struct_reader::Single::new("lowBreakpoint");
-        let mut slot_low_color = crate::struct_reader::Single::new("lowColor");
-        let mut slot_mid_color = crate::struct_reader::Single::new("midColor");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("aggregate") => {
-                    slot_aggregate.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("columnName") => slot_column_name.read(&mut map)?,
-                Key::Declared("highBreakpoint") => {
-                    slot_high_breakpoint
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("highColor") => slot_high_color.read(&mut map)?,
-                Key::Declared("lowBreakpoint") => {
-                    slot_low_breakpoint.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("lowColor") => slot_low_color.read(&mut map)?,
-                Key::Declared("midColor") => slot_mid_color.read(&mut map)?,
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            aggregate: slot_aggregate.or_default(),
-            column_name: slot_column_name.or_default(),
-            high_breakpoint: slot_high_breakpoint.or_default(),
-            high_color: slot_high_color.or_default(),
-            low_breakpoint: slot_low_breakpoint.or_default(),
-            low_color: slot_low_color.or_default(),
-            mid_color: slot_mid_color.or_default(),
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl ReportColorRange {
@@ -10010,37 +9542,43 @@ impl<'de> crate::struct_reader::FromMap<'de> for ReportColumn {
         "showChanges",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_aggregate_types = crate::struct_reader::List::new();
-        let mut slot_field = crate::struct_reader::Single::new("field");
-        let mut slot_is_extended_column = crate::struct_reader::Single::new("isExtendedColumn");
-        let mut slot_reverse_colors = crate::struct_reader::Single::new("reverseColors");
-        let mut slot_show_changes = crate::struct_reader::Single::new("showChanges");
+        use crate::struct_reader::{append_as, ignore, read_single, read_single_as, Keys};
+        let mut slot_aggregate_types = Default::default();
+        let mut slot_field = None;
+        let mut slot_is_extended_column = None;
+        let mut slot_reverse_colors = None;
+        let mut slot_show_changes = None;
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("aggregateTypes") => {
-                    slot_aggregate_types.read_as::<crate::enum_list::EnumText, _>(&mut map)?
-                }
-                Key::Declared("field") => slot_field.read(&mut map)?,
-                Key::Declared("isExtendedColumn") => {
-                    slot_is_extended_column
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("reverseColors") => {
-                    slot_reverse_colors.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("showChanges") => {
-                    slot_show_changes.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
+                Some(0) => append_as::<crate::enum_list::EnumText, _, _>(
+                    &mut slot_aggregate_types,
+                    &mut map,
+                )?,
+                Some(1) => read_single(&mut slot_field, "field", &mut map)?,
+                Some(2) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_extended_column,
+                    "isExtendedColumn",
+                    &mut map,
+                )?,
+                Some(3) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_reverse_colors,
+                    "reverseColors",
+                    &mut map,
+                )?,
+                Some(4) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_show_changes,
+                    "showChanges",
+                    &mut map,
+                )?,
                 _ => ignore(&mut map)?,
             }
         }
         Ok(Self {
-            aggregate_types: slot_aggregate_types.finish(),
-            field: slot_field.or_default(),
-            is_extended_column: slot_is_extended_column.or_default(),
-            reverse_colors: slot_reverse_colors.or_default(),
-            show_changes: slot_show_changes.or_default(),
+            aggregate_types: slot_aggregate_types,
+            field: slot_field.unwrap_or_default(),
+            is_extended_column: slot_is_extended_column.unwrap_or_default(),
+            reverse_colors: slot_reverse_colors.unwrap_or_default(),
+            show_changes: slot_show_changes.unwrap_or_default(),
         })
     }
 }
@@ -10193,31 +9731,37 @@ impl<'de> crate::struct_reader::FromMap<'de> for ReportCrossFilter {
         "relatedTableJoinColumn",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_criteria_items = crate::struct_reader::List::new();
-        let mut slot_operation = crate::struct_reader::Single::new("operation");
-        let mut slot_primary_table_column = crate::struct_reader::Single::new("primaryTableColumn");
-        let mut slot_related_table = crate::struct_reader::Single::new("relatedTable");
-        let mut slot_related_table_join_column =
-            crate::struct_reader::Single::new("relatedTableJoinColumn");
+        use crate::struct_reader::{append, ignore, read_single, required, Keys};
+        let mut slot_criteria_items = Default::default();
+        let mut slot_operation = None;
+        let mut slot_primary_table_column = None;
+        let mut slot_related_table = None;
+        let mut slot_related_table_join_column = None;
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("criteriaItems") => slot_criteria_items.read(&mut map)?,
-                Key::Declared("operation") => slot_operation.read(&mut map)?,
-                Key::Declared("primaryTableColumn") => slot_primary_table_column.read(&mut map)?,
-                Key::Declared("relatedTable") => slot_related_table.read(&mut map)?,
-                Key::Declared("relatedTableJoinColumn") => {
-                    slot_related_table_join_column.read(&mut map)?
-                }
+                Some(0) => append(&mut slot_criteria_items, &mut map)?,
+                Some(1) => read_single(&mut slot_operation, "operation", &mut map)?,
+                Some(2) => read_single(
+                    &mut slot_primary_table_column,
+                    "primaryTableColumn",
+                    &mut map,
+                )?,
+                Some(3) => read_single(&mut slot_related_table, "relatedTable", &mut map)?,
+                Some(4) => read_single(
+                    &mut slot_related_table_join_column,
+                    "relatedTableJoinColumn",
+                    &mut map,
+                )?,
                 _ => ignore(&mut map)?,
             }
         }
+        let slot_operation = required(slot_operation, "operation", &map)?;
         Ok(Self {
-            criteria_items: slot_criteria_items.finish(),
-            operation: slot_operation.required(&map)?,
-            primary_table_column: slot_primary_table_column.or_default(),
-            related_table: slot_related_table.or_default(),
-            related_table_join_column: slot_related_table_join_column.or_default(),
+            criteria_items: slot_criteria_items,
+            operation: slot_operation,
+            primary_table_column: slot_primary_table_column.unwrap_or_default(),
+            related_table: slot_related_table.unwrap_or_default(),
+            related_table_join_column: slot_related_table_join_column.unwrap_or_default(),
         })
     }
 }
@@ -10349,7 +9893,7 @@ pub(crate) static REPORT_CROSS_FILTER_DESCRIPTOR: crate::descriptor::TypeDescrip
 impl crate::descriptor::Described for ReportCrossFilter {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &REPORT_CROSS_FILTER_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ReportCustomDetailFormula {
     #[serde(rename = "calculatedFormula", default)]
@@ -10368,50 +9912,6 @@ pub struct ReportCustomDetailFormula {
     pub label: String,
     #[serde(rename = "scale", default)]
     pub scale: i32,
-}
-impl<'de> serde::Deserialize<'de> for ReportCustomDetailFormula {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for ReportCustomDetailFormula {
-    const NAME: &'static str = "ReportCustomDetailFormula";
-    const FIELDS: &'static [&'static str] = &[
-        "calculatedFormula",
-        "dataType",
-        "description",
-        "developerName",
-        "label",
-        "scale",
-    ];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_calculated_formula = crate::struct_reader::Single::new("calculatedFormula");
-        let mut slot_data_type = crate::struct_reader::Single::new("dataType");
-        let mut slot_description = crate::struct_reader::Single::new("description");
-        let mut slot_developer_name = crate::struct_reader::Single::new("developerName");
-        let mut slot_label = crate::struct_reader::Single::new("label");
-        let mut slot_scale = crate::struct_reader::Single::new("scale");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("calculatedFormula") => slot_calculated_formula.read(&mut map)?,
-                Key::Declared("dataType") => slot_data_type.read(&mut map)?,
-                Key::Declared("description") => slot_description.read(&mut map)?,
-                Key::Declared("developerName") => slot_developer_name.read(&mut map)?,
-                Key::Declared("label") => slot_label.read(&mut map)?,
-                Key::Declared("scale") => slot_scale.read(&mut map)?,
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            calculated_formula: slot_calculated_formula.or_default(),
-            data_type: slot_data_type.or_default(),
-            description: slot_description.or_default(),
-            developer_name: slot_developer_name.or_default(),
-            label: slot_label.or_default(),
-            scale: slot_scale.or_default(),
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl ReportCustomDetailFormula {
@@ -10553,7 +10053,7 @@ impl crate::descriptor::Described for ReportCustomDetailFormula {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &REPORT_CUSTOM_DETAIL_FORMULA_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ReportDataCategoryFilter {
     #[serde(rename = "dataCategory", default)]
@@ -10562,34 +10062,6 @@ pub struct ReportDataCategoryFilter {
     pub data_category_group: String,
     #[serde(rename = "operator")]
     pub operator: DataCategoryFilterOperation,
-}
-impl<'de> serde::Deserialize<'de> for ReportDataCategoryFilter {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for ReportDataCategoryFilter {
-    const NAME: &'static str = "ReportDataCategoryFilter";
-    const FIELDS: &'static [&'static str] = &["dataCategory", "dataCategoryGroup", "operator"];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_data_category = crate::struct_reader::Single::new("dataCategory");
-        let mut slot_data_category_group = crate::struct_reader::Single::new("dataCategoryGroup");
-        let mut slot_operator = crate::struct_reader::Single::new("operator");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("dataCategory") => slot_data_category.read(&mut map)?,
-                Key::Declared("dataCategoryGroup") => slot_data_category_group.read(&mut map)?,
-                Key::Declared("operator") => slot_operator.read(&mut map)?,
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            data_category: slot_data_category.or_default(),
-            data_category_group: slot_data_category_group.or_default(),
-            operator: slot_operator.required(&map)?,
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl ReportDataCategoryFilter {
@@ -10700,24 +10172,26 @@ impl<'de> crate::struct_reader::FromMap<'de> for ReportFilter {
     const NAME: &'static str = "ReportFilter";
     const FIELDS: &'static [&'static str] = &["booleanFilter", "criteriaItems", "language"];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_boolean_filter = crate::struct_reader::Single::new("booleanFilter");
-        let mut slot_criteria_items = crate::struct_reader::List::new();
-        let mut slot_language = crate::struct_reader::Single::new("language");
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        let mut slot_boolean_filter = None;
+        let mut slot_criteria_items = Default::default();
+        let mut slot_language = None;
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("booleanFilter") => slot_boolean_filter.read(&mut map)?,
-                Key::Declared("criteriaItems") => slot_criteria_items.read(&mut map)?,
-                Key::Declared("language") => {
-                    slot_language.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
+                Some(0) => read_single(&mut slot_boolean_filter, "booleanFilter", &mut map)?,
+                Some(1) => append(&mut slot_criteria_items, &mut map)?,
+                Some(2) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_language,
+                    "language",
+                    &mut map,
+                )?,
                 _ => ignore(&mut map)?,
             }
         }
         Ok(Self {
-            boolean_filter: slot_boolean_filter.or_default(),
-            criteria_items: slot_criteria_items.finish(),
-            language: slot_language.or_default(),
+            boolean_filter: slot_boolean_filter.unwrap_or_default(),
+            criteria_items: slot_criteria_items,
+            language: slot_language.unwrap_or_default(),
         })
     }
 }
@@ -10801,7 +10275,7 @@ pub(crate) static REPORT_FILTER_DESCRIPTOR: crate::descriptor::TypeDescriptor =
 impl crate::descriptor::Described for ReportFilter {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &REPORT_FILTER_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ReportFilterItem {
     #[serde(rename = "column", default)]
@@ -10809,12 +10283,14 @@ pub struct ReportFilterItem {
     #[serde(
         rename = "columnToColumn",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub column_to_column: Option<bool>,
     #[serde(
         rename = "isUnlocked",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_unlocked: Option<bool>,
@@ -10824,55 +10300,6 @@ pub struct ReportFilterItem {
     pub snapshot: Option<String>,
     #[serde(rename = "value", default, skip_serializing_if = "Option::is_none")]
     pub value: Option<String>,
-}
-impl<'de> serde::Deserialize<'de> for ReportFilterItem {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for ReportFilterItem {
-    const NAME: &'static str = "ReportFilterItem";
-    const FIELDS: &'static [&'static str] = &[
-        "column",
-        "columnToColumn",
-        "isUnlocked",
-        "operator",
-        "snapshot",
-        "value",
-    ];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_column = crate::struct_reader::Single::new("column");
-        let mut slot_column_to_column = crate::struct_reader::Single::new("columnToColumn");
-        let mut slot_is_unlocked = crate::struct_reader::Single::new("isUnlocked");
-        let mut slot_operator = crate::struct_reader::Single::new("operator");
-        let mut slot_snapshot = crate::struct_reader::Single::new("snapshot");
-        let mut slot_value = crate::struct_reader::Single::new("value");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("column") => slot_column.read(&mut map)?,
-                Key::Declared("columnToColumn") => {
-                    slot_column_to_column
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("isUnlocked") => {
-                    slot_is_unlocked.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("operator") => slot_operator.read(&mut map)?,
-                Key::Declared("snapshot") => slot_snapshot.read(&mut map)?,
-                Key::Declared("value") => slot_value.read(&mut map)?,
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            column: slot_column.or_default(),
-            column_to_column: slot_column_to_column.or_default(),
-            is_unlocked: slot_is_unlocked.or_default(),
-            operator: slot_operator.required(&map)?,
-            snapshot: slot_snapshot.or_default(),
-            value: slot_value.or_default(),
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl ReportFilterItem {
@@ -11049,36 +10476,39 @@ impl<'de> crate::struct_reader::FromMap<'de> for ReportFolder {
         "sharedTo",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
-        let mut slot_access_type = crate::struct_reader::Single::new("accessType");
-        let mut slot_folder_shares = crate::struct_reader::List::new();
-        let mut slot_name = crate::struct_reader::Single::new("name");
-        let mut slot_public_folder_access = crate::struct_reader::Single::new("publicFolderAccess");
-        let mut slot_shared_to = crate::struct_reader::Single::new("sharedTo");
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        let mut slot_full_name = None;
+        let mut slot_access_type = None;
+        let mut slot_folder_shares = Default::default();
+        let mut slot_name = None;
+        let mut slot_public_folder_access = None;
+        let mut slot_shared_to = None;
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
-                Key::Declared("accessType") => {
-                    slot_access_type.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("folderShares") => slot_folder_shares.read(&mut map)?,
-                Key::Declared("name") => slot_name.read(&mut map)?,
-                Key::Declared("publicFolderAccess") => {
-                    slot_public_folder_access
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("sharedTo") => slot_shared_to.read(&mut map)?,
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_access_type,
+                    "accessType",
+                    &mut map,
+                )?,
+                Some(2) => append(&mut slot_folder_shares, &mut map)?,
+                Some(3) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(4) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_public_folder_access,
+                    "publicFolderAccess",
+                    &mut map,
+                )?,
+                Some(5) => read_single(&mut slot_shared_to, "sharedTo", &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
         Ok(Self {
-            full_name: slot_full_name.or_default(),
-            access_type: slot_access_type.or_default(),
-            folder_shares: slot_folder_shares.finish(),
-            name: slot_name.or_default(),
-            public_folder_access: slot_public_folder_access.or_default(),
-            shared_to: slot_shared_to.or_default(),
+            full_name: slot_full_name.unwrap_or_default(),
+            access_type: slot_access_type.unwrap_or_default(),
+            folder_shares: slot_folder_shares,
+            name: slot_name.unwrap_or_default(),
+            public_folder_access: slot_public_folder_access.unwrap_or_default(),
+            shared_to: slot_shared_to.unwrap_or_default(),
         })
     }
 }
@@ -11317,24 +10747,26 @@ impl<'de> crate::struct_reader::FromMap<'de> for ReportFormattingRule {
     const NAME: &'static str = "ReportFormattingRule";
     const FIELDS: &'static [&'static str] = &["aggregate", "columnName", "values"];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_aggregate = crate::struct_reader::Single::new("aggregate");
-        let mut slot_column_name = crate::struct_reader::Single::new("columnName");
-        let mut slot_values = crate::struct_reader::List::new();
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        let mut slot_aggregate = None;
+        let mut slot_column_name = None;
+        let mut slot_values = Default::default();
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("aggregate") => {
-                    slot_aggregate.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("columnName") => slot_column_name.read(&mut map)?,
-                Key::Declared("values") => slot_values.read(&mut map)?,
+                Some(0) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_aggregate,
+                    "aggregate",
+                    &mut map,
+                )?,
+                Some(1) => read_single(&mut slot_column_name, "columnName", &mut map)?,
+                Some(2) => append(&mut slot_values, &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
         Ok(Self {
-            aggregate: slot_aggregate.or_default(),
-            column_name: slot_column_name.or_default(),
-            values: slot_values.finish(),
+            aggregate: slot_aggregate.unwrap_or_default(),
+            column_name: slot_column_name.unwrap_or_default(),
+            values: slot_values,
         })
     }
 }
@@ -11423,7 +10855,7 @@ impl crate::descriptor::Described for ReportFormattingRule {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &REPORT_FORMATTING_RULE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ReportFormattingRuleValue {
     #[serde(
@@ -11435,6 +10867,7 @@ pub struct ReportFormattingRuleValue {
     #[serde(
         rename = "rangeUpperBound",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     #[cfg_attr(
@@ -11445,34 +10878,6 @@ pub struct ReportFormattingRuleValue {
         )
     )]
     pub range_upper_bound: Option<crate::Decimal>,
-}
-impl<'de> serde::Deserialize<'de> for ReportFormattingRuleValue {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for ReportFormattingRuleValue {
-    const NAME: &'static str = "ReportFormattingRuleValue";
-    const FIELDS: &'static [&'static str] = &["backgroundColor", "rangeUpperBound"];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_background_color = crate::struct_reader::Single::new("backgroundColor");
-        let mut slot_range_upper_bound = crate::struct_reader::Single::new("rangeUpperBound");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("backgroundColor") => slot_background_color.read(&mut map)?,
-                Key::Declared("rangeUpperBound") => {
-                    slot_range_upper_bound
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            background_color: slot_background_color.or_default(),
-            range_upper_bound: slot_range_upper_bound.or_default(),
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl ReportFormattingRuleValue {
@@ -11598,18 +11003,20 @@ impl crate::descriptor::Described for ReportFormulaNullTreatment {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &REPORT_FORMULA_NULL_TREATMENT_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ReportGrouping {
     #[serde(
         rename = "aggregateType",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub aggregate_type: Option<ReportAggrType>,
     #[serde(
         rename = "dateGranularity",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub date_granularity: Option<UserDateGranularity>,
@@ -11629,63 +11036,13 @@ pub struct ReportGrouping {
     pub sort_by_name: Option<String>,
     #[serde(rename = "sortOrder")]
     pub sort_order: crate::common::SortOrder,
-    #[serde(rename = "sortType", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "sortType",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub sort_type: Option<ReportSortType>,
-}
-impl<'de> serde::Deserialize<'de> for ReportGrouping {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for ReportGrouping {
-    const NAME: &'static str = "ReportGrouping";
-    const FIELDS: &'static [&'static str] = &[
-        "aggregateType",
-        "dateGranularity",
-        "field",
-        "hierarchyApiName",
-        "sortByName",
-        "sortOrder",
-        "sortType",
-    ];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_aggregate_type = crate::struct_reader::Single::new("aggregateType");
-        let mut slot_date_granularity = crate::struct_reader::Single::new("dateGranularity");
-        let mut slot_field = crate::struct_reader::Single::new("field");
-        let mut slot_hierarchy_api_name = crate::struct_reader::Single::new("hierarchyApiName");
-        let mut slot_sort_by_name = crate::struct_reader::Single::new("sortByName");
-        let mut slot_sort_order = crate::struct_reader::Single::new("sortOrder");
-        let mut slot_sort_type = crate::struct_reader::Single::new("sortType");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("aggregateType") => {
-                    slot_aggregate_type.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("dateGranularity") => {
-                    slot_date_granularity
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("field") => slot_field.read(&mut map)?,
-                Key::Declared("hierarchyApiName") => slot_hierarchy_api_name.read(&mut map)?,
-                Key::Declared("sortByName") => slot_sort_by_name.read(&mut map)?,
-                Key::Declared("sortOrder") => slot_sort_order.read(&mut map)?,
-                Key::Declared("sortType") => {
-                    slot_sort_type.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            aggregate_type: slot_aggregate_type.or_default(),
-            date_granularity: slot_date_granularity.or_default(),
-            field: slot_field.or_default(),
-            hierarchy_api_name: slot_hierarchy_api_name.or_default(),
-            sort_by_name: slot_sort_by_name.or_default(),
-            sort_order: slot_sort_order.required(&map)?,
-            sort_type: slot_sort_type.or_default(),
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl ReportGrouping {
@@ -11840,7 +11197,7 @@ pub(crate) static REPORT_GROUPING_DESCRIPTOR: crate::descriptor::TypeDescriptor 
 impl crate::descriptor::Described for ReportGrouping {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &REPORT_GROUPING_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ReportHierarchyScopeBinding {
     #[serde(rename = "hierarchyApiName", default)]
@@ -11853,38 +11210,6 @@ pub struct ReportHierarchyScopeBinding {
     pub hierarchy_node_api_name: Option<String>,
     #[serde(rename = "scopeType")]
     pub scope_type: ReportHierarchyScopeType,
-}
-impl<'de> serde::Deserialize<'de> for ReportHierarchyScopeBinding {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for ReportHierarchyScopeBinding {
-    const NAME: &'static str = "ReportHierarchyScopeBinding";
-    const FIELDS: &'static [&'static str] =
-        &["hierarchyApiName", "hierarchyNodeApiName", "scopeType"];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_hierarchy_api_name = crate::struct_reader::Single::new("hierarchyApiName");
-        let mut slot_hierarchy_node_api_name =
-            crate::struct_reader::Single::new("hierarchyNodeApiName");
-        let mut slot_scope_type = crate::struct_reader::Single::new("scopeType");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("hierarchyApiName") => slot_hierarchy_api_name.read(&mut map)?,
-                Key::Declared("hierarchyNodeApiName") => {
-                    slot_hierarchy_node_api_name.read(&mut map)?
-                }
-                Key::Declared("scopeType") => slot_scope_type.read(&mut map)?,
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            hierarchy_api_name: slot_hierarchy_api_name.or_default(),
-            hierarchy_node_api_name: slot_hierarchy_node_api_name.or_default(),
-            scope_type: slot_scope_type.required(&map)?,
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl ReportHierarchyScopeBinding {
@@ -12054,16 +11379,16 @@ impl<'de> crate::struct_reader::FromMap<'de> for ReportHistoricalSelector {
     const NAME: &'static str = "ReportHistoricalSelector";
     const FIELDS: &'static [&'static str] = &["snapshot"];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_snapshot = crate::struct_reader::List::new();
+        use crate::struct_reader::{append, ignore, Keys};
+        let mut slot_snapshot = Default::default();
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("snapshot") => slot_snapshot.read(&mut map)?,
+                Some(0) => append(&mut slot_snapshot, &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
         Ok(Self {
-            snapshot: slot_snapshot.finish(),
+            snapshot: slot_snapshot,
         })
     }
 }
@@ -12124,19 +11449,19 @@ impl<'de> crate::struct_reader::FromMap<'de> for ReportLayoutSection {
     const NAME: &'static str = "ReportLayoutSection";
     const FIELDS: &'static [&'static str] = &["columns", "masterLabel"];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_columns = crate::struct_reader::List::new();
-        let mut slot_master_label = crate::struct_reader::Single::new("masterLabel");
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_columns = Default::default();
+        let mut slot_master_label = None;
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("columns") => slot_columns.read(&mut map)?,
-                Key::Declared("masterLabel") => slot_master_label.read(&mut map)?,
+                Some(0) => append(&mut slot_columns, &mut map)?,
+                Some(1) => read_single(&mut slot_master_label, "masterLabel", &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
         Ok(Self {
-            columns: slot_columns.finish(),
-            master_label: slot_master_label.or_default(),
+            columns: slot_columns,
+            master_label: slot_master_label.unwrap_or_default(),
         })
     }
 }
@@ -12204,38 +11529,13 @@ impl crate::descriptor::Described for ReportLayoutSection {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &REPORT_LAYOUT_SECTION_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ReportParam {
     #[serde(rename = "name", default)]
     pub name: String,
     #[serde(rename = "value", default)]
     pub value: String,
-}
-impl<'de> serde::Deserialize<'de> for ReportParam {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for ReportParam {
-    const NAME: &'static str = "ReportParam";
-    const FIELDS: &'static [&'static str] = &["name", "value"];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_name = crate::struct_reader::Single::new("name");
-        let mut slot_value = crate::struct_reader::Single::new("value");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("name") => slot_name.read(&mut map)?,
-                Key::Declared("value") => slot_value.read(&mut map)?,
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            name: slot_name.or_default(),
-            value: slot_value.or_default(),
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl ReportParam {
@@ -12364,7 +11664,7 @@ pub(crate) static REPORT_SORT_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor
 impl crate::descriptor::Described for ReportSortType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &REPORT_SORT_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ReportTimeFrameFilter {
     #[serde(rename = "dateColumn", default)]
@@ -12375,37 +11675,6 @@ pub struct ReportTimeFrameFilter {
     pub interval: UserDateInterval,
     #[serde(rename = "startDate", default, skip_serializing_if = "Option::is_none")]
     pub start_date: Option<crate::temporal_value::TemporalValue>,
-}
-impl<'de> serde::Deserialize<'de> for ReportTimeFrameFilter {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for ReportTimeFrameFilter {
-    const NAME: &'static str = "ReportTimeFrameFilter";
-    const FIELDS: &'static [&'static str] = &["dateColumn", "endDate", "interval", "startDate"];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_date_column = crate::struct_reader::Single::new("dateColumn");
-        let mut slot_end_date = crate::struct_reader::Single::new("endDate");
-        let mut slot_interval = crate::struct_reader::Single::new("interval");
-        let mut slot_start_date = crate::struct_reader::Single::new("startDate");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("dateColumn") => slot_date_column.read(&mut map)?,
-                Key::Declared("endDate") => slot_end_date.read(&mut map)?,
-                Key::Declared("interval") => slot_interval.read(&mut map)?,
-                Key::Declared("startDate") => slot_start_date.read(&mut map)?,
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            date_column: slot_date_column.or_default(),
-            end_date: slot_end_date.or_default(),
-            interval: slot_interval.required(&map)?,
-            start_date: slot_start_date.or_default(),
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl ReportTimeFrameFilter {
@@ -12563,46 +11832,52 @@ impl<'de> crate::struct_reader::FromMap<'de> for ReportType {
         "sections",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
-        let mut slot_autogenerated = crate::struct_reader::Single::new("autogenerated");
-        let mut slot_base_object = crate::struct_reader::Single::new("baseObject");
-        let mut slot_category = crate::struct_reader::Single::new("category");
-        let mut slot_deployed = crate::struct_reader::Single::new("deployed");
-        let mut slot_description = crate::struct_reader::Single::new("description");
-        let mut slot_join = crate::struct_reader::Single::new("join");
-        let mut slot_label = crate::struct_reader::Single::new("label");
-        let mut slot_sections = crate::struct_reader::List::new();
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        let mut slot_full_name = None;
+        let mut slot_autogenerated = None;
+        let mut slot_base_object = None;
+        let mut slot_category = None;
+        let mut slot_deployed = None;
+        let mut slot_description = None;
+        let mut slot_join = None;
+        let mut slot_label = None;
+        let mut slot_sections = Default::default();
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
-                Key::Declared("autogenerated") => {
-                    slot_autogenerated.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("baseObject") => {
-                    slot_base_object.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("category") => {
-                    slot_category.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("deployed") => slot_deployed.read(&mut map)?,
-                Key::Declared("description") => slot_description.read(&mut map)?,
-                Key::Declared("join") => slot_join.read(&mut map)?,
-                Key::Declared("label") => slot_label.read(&mut map)?,
-                Key::Declared("sections") => slot_sections.read(&mut map)?,
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_autogenerated,
+                    "autogenerated",
+                    &mut map,
+                )?,
+                Some(2) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_base_object,
+                    "baseObject",
+                    &mut map,
+                )?,
+                Some(3) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_category,
+                    "category",
+                    &mut map,
+                )?,
+                Some(4) => read_single(&mut slot_deployed, "deployed", &mut map)?,
+                Some(5) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(6) => read_single(&mut slot_join, "join", &mut map)?,
+                Some(7) => read_single(&mut slot_label, "label", &mut map)?,
+                Some(8) => append(&mut slot_sections, &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
         Ok(Self {
-            full_name: slot_full_name.or_default(),
-            autogenerated: slot_autogenerated.or_default(),
-            base_object: slot_base_object.or_default(),
-            category: slot_category.or_default(),
-            deployed: slot_deployed.or_default(),
-            description: slot_description.or_default(),
-            join: slot_join.or_default(),
-            label: slot_label.or_default(),
-            sections: slot_sections.finish(),
+            full_name: slot_full_name.unwrap_or_default(),
+            autogenerated: slot_autogenerated.unwrap_or_default(),
+            base_object: slot_base_object.unwrap_or_default(),
+            category: slot_category.unwrap_or_default(),
+            deployed: slot_deployed.unwrap_or_default(),
+            description: slot_description.unwrap_or_default(),
+            join: slot_join.unwrap_or_default(),
+            label: slot_label.unwrap_or_default(),
+            sections: slot_sections,
         })
     }
 }
@@ -12958,7 +12233,7 @@ pub(crate) static REPORT_TYPE_CATEGORY_DESCRIPTOR: crate::descriptor::TypeDescri
 impl crate::descriptor::Described for ReportTypeCategory {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &REPORT_TYPE_CATEGORY_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ReportTypeColumn {
     #[serde(rename = "checkedByDefault", default)]
@@ -12973,41 +12248,6 @@ pub struct ReportTypeColumn {
     pub field: String,
     #[serde(rename = "table", default)]
     pub table: String,
-}
-impl<'de> serde::Deserialize<'de> for ReportTypeColumn {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for ReportTypeColumn {
-    const NAME: &'static str = "ReportTypeColumn";
-    const FIELDS: &'static [&'static str] =
-        &["checkedByDefault", "displayNameOverride", "field", "table"];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_checked_by_default = crate::struct_reader::Single::new("checkedByDefault");
-        let mut slot_display_name_override =
-            crate::struct_reader::Single::new("displayNameOverride");
-        let mut slot_field = crate::struct_reader::Single::new("field");
-        let mut slot_table = crate::struct_reader::Single::new("table");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("checkedByDefault") => slot_checked_by_default.read(&mut map)?,
-                Key::Declared("displayNameOverride") => {
-                    slot_display_name_override.read(&mut map)?
-                }
-                Key::Declared("field") => slot_field.read(&mut map)?,
-                Key::Declared("table") => slot_table.read(&mut map)?,
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            checked_by_default: slot_checked_by_default.or_default(),
-            display_name_override: slot_display_name_override.or_default(),
-            field: slot_field.or_default(),
-            table: slot_table.or_default(),
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl ReportTypeColumn {

@@ -3,7 +3,7 @@
 /// The Metadata API type `BillingSettings`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-billingsettings.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct BillingSettings {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -101,132 +101,154 @@ pub struct BillingSettings {
     #[serde(
         rename = "enableAutomaticRefunds",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_automatic_refunds: Option<bool>,
     #[serde(
         rename = "enableBillingDisputeManagement",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_billing_dispute_management: Option<bool>,
     #[serde(
         rename = "enableBillingForecast",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_billing_forecast: Option<bool>,
     #[serde(
         rename = "enableBillingSetup",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_billing_setup: Option<bool>,
     #[serde(
         rename = "enableConvertedCrMemoCrMemoLnAppln",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_converted_cr_memo_cr_memo_ln_appln: Option<bool>,
     #[serde(
         rename = "enableCrMemoApplicationToPostedInvoices",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_cr_memo_application_to_posted_invoices: Option<bool>,
     #[serde(
         rename = "enableCreditMemoSequenceService",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_credit_memo_sequence_service: Option<bool>,
     #[serde(
         rename = "enableDunningOrchestration",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_dunning_orchestration: Option<bool>,
     #[serde(
         rename = "enableEnhancedPaymentData",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_enhanced_payment_data: Option<bool>,
     #[serde(
         rename = "enableFailedPaymentsRetry",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_failed_payments_retry: Option<bool>,
     #[serde(
         rename = "enableForeignExchangeTrxnJrnlCreation",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_foreign_exchange_trxn_jrnl_creation: Option<bool>,
     #[serde(
         rename = "enableInvoiceEmailDelivery",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_invoice_email_delivery: Option<bool>,
     #[serde(
         rename = "enableInvoicePdfGeneration",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_invoice_pdf_generation: Option<bool>,
     #[serde(
         rename = "enableInvoiceRiskScoring",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_invoice_risk_scoring: Option<bool>,
     #[serde(
         rename = "enableInvoiceSequenceService",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_invoice_sequence_service: Option<bool>,
     #[serde(
         rename = "enableMilestoneBillingForAmend",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_milestone_billing_for_amend: Option<bool>,
     #[serde(
         rename = "enableNegInvoiceLnConversionToCrMemoLn",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_neg_invoice_ln_conversion_to_cr_memo_ln: Option<bool>,
     #[serde(
         rename = "enablePaymentApplicationToPostedInvoices",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_payment_application_to_posted_invoices: Option<bool>,
     #[serde(
         rename = "enablePaymentSchedulesAndItemsCreation",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_payment_schedules_and_items_creation: Option<bool>,
     #[serde(
         rename = "enableTransactionJournalCreation",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_transaction_journal_creation: Option<bool>,
     #[serde(
         rename = "enableTransactionsApplicationToInvoices",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_transactions_application_to_invoices: Option<bool>,
     #[serde(
         rename = "enableTrxnAmountsStorageInCorpCurrency",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_trxn_amounts_storage_in_corp_currency: Option<bool>,
@@ -262,354 +284,6 @@ pub struct BillingSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub unrealised_loss_gl_account: Option<String>,
-}
-impl<'de> serde::Deserialize<'de> for BillingSettings {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for BillingSettings {
-    const NAME: &'static str = "BillingSettings";
-    const FIELDS: &'static [&'static str] = &[
-        "fullName",
-        "acctRecGlAccount",
-        "billingContextDefinition",
-        "billingContextSourceMapping",
-        "billingIntraCtxtSrcMapping",
-        "defaultAPClosureDPEDefnName",
-        "defaultApplyCreditMemoFlow",
-        "defaultBillingTreatment",
-        "defaultEmailTemplate",
-        "defaultFxGLDPEDefnName",
-        "defaultInvPreviewTemplate",
-        "defaultInvoiceDocTemplate",
-        "defaultLeapReopDPEDefnName",
-        "defaultLeapSumDPEDefnName",
-        "defaultLegalEntity",
-        "defaultTaxTreatment",
-        "enableAutomaticRefunds",
-        "enableBillingDisputeManagement",
-        "enableBillingForecast",
-        "enableBillingSetup",
-        "enableConvertedCrMemoCrMemoLnAppln",
-        "enableCrMemoApplicationToPostedInvoices",
-        "enableCreditMemoSequenceService",
-        "enableDunningOrchestration",
-        "enableEnhancedPaymentData",
-        "enableFailedPaymentsRetry",
-        "enableForeignExchangeTrxnJrnlCreation",
-        "enableInvoiceEmailDelivery",
-        "enableInvoicePdfGeneration",
-        "enableInvoiceRiskScoring",
-        "enableInvoiceSequenceService",
-        "enableMilestoneBillingForAmend",
-        "enableNegInvoiceLnConversionToCrMemoLn",
-        "enablePaymentApplicationToPostedInvoices",
-        "enablePaymentSchedulesAndItemsCreation",
-        "enableTransactionJournalCreation",
-        "enableTransactionsApplicationToInvoices",
-        "enableTrxnAmountsStorageInCorpCurrency",
-        "realisedGainGlAccount",
-        "realisedLossGlAccount",
-        "ruleBasedCrAndPymtAppln",
-        "sendTo",
-        "unrealisedGainGlAccount",
-        "unrealisedLossGlAccount",
-    ];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
-        let mut slot_acct_rec_gl_account = crate::struct_reader::Single::new("acctRecGlAccount");
-        let mut slot_billing_context_definition =
-            crate::struct_reader::Single::new("billingContextDefinition");
-        let mut slot_billing_context_source_mapping =
-            crate::struct_reader::Single::new("billingContextSourceMapping");
-        let mut slot_billing_intra_ctxt_src_mapping =
-            crate::struct_reader::Single::new("billingIntraCtxtSrcMapping");
-        let mut slot_default_ap_closure_dpe_defn_name =
-            crate::struct_reader::Single::new("defaultAPClosureDPEDefnName");
-        let mut slot_default_apply_credit_memo_flow =
-            crate::struct_reader::Single::new("defaultApplyCreditMemoFlow");
-        let mut slot_default_billing_treatment =
-            crate::struct_reader::Single::new("defaultBillingTreatment");
-        let mut slot_default_email_template =
-            crate::struct_reader::Single::new("defaultEmailTemplate");
-        let mut slot_default_fx_gldpe_defn_name =
-            crate::struct_reader::Single::new("defaultFxGLDPEDefnName");
-        let mut slot_default_inv_preview_template =
-            crate::struct_reader::Single::new("defaultInvPreviewTemplate");
-        let mut slot_default_invoice_doc_template =
-            crate::struct_reader::Single::new("defaultInvoiceDocTemplate");
-        let mut slot_default_leap_reop_dpe_defn_name =
-            crate::struct_reader::Single::new("defaultLeapReopDPEDefnName");
-        let mut slot_default_leap_sum_dpe_defn_name =
-            crate::struct_reader::Single::new("defaultLeapSumDPEDefnName");
-        let mut slot_default_legal_entity = crate::struct_reader::Single::new("defaultLegalEntity");
-        let mut slot_default_tax_treatment =
-            crate::struct_reader::Single::new("defaultTaxTreatment");
-        let mut slot_enable_automatic_refunds =
-            crate::struct_reader::Single::new("enableAutomaticRefunds");
-        let mut slot_enable_billing_dispute_management =
-            crate::struct_reader::Single::new("enableBillingDisputeManagement");
-        let mut slot_enable_billing_forecast =
-            crate::struct_reader::Single::new("enableBillingForecast");
-        let mut slot_enable_billing_setup = crate::struct_reader::Single::new("enableBillingSetup");
-        let mut slot_enable_converted_cr_memo_cr_memo_ln_appln =
-            crate::struct_reader::Single::new("enableConvertedCrMemoCrMemoLnAppln");
-        let mut slot_enable_cr_memo_application_to_posted_invoices =
-            crate::struct_reader::Single::new("enableCrMemoApplicationToPostedInvoices");
-        let mut slot_enable_credit_memo_sequence_service =
-            crate::struct_reader::Single::new("enableCreditMemoSequenceService");
-        let mut slot_enable_dunning_orchestration =
-            crate::struct_reader::Single::new("enableDunningOrchestration");
-        let mut slot_enable_enhanced_payment_data =
-            crate::struct_reader::Single::new("enableEnhancedPaymentData");
-        let mut slot_enable_failed_payments_retry =
-            crate::struct_reader::Single::new("enableFailedPaymentsRetry");
-        let mut slot_enable_foreign_exchange_trxn_jrnl_creation =
-            crate::struct_reader::Single::new("enableForeignExchangeTrxnJrnlCreation");
-        let mut slot_enable_invoice_email_delivery =
-            crate::struct_reader::Single::new("enableInvoiceEmailDelivery");
-        let mut slot_enable_invoice_pdf_generation =
-            crate::struct_reader::Single::new("enableInvoicePdfGeneration");
-        let mut slot_enable_invoice_risk_scoring =
-            crate::struct_reader::Single::new("enableInvoiceRiskScoring");
-        let mut slot_enable_invoice_sequence_service =
-            crate::struct_reader::Single::new("enableInvoiceSequenceService");
-        let mut slot_enable_milestone_billing_for_amend =
-            crate::struct_reader::Single::new("enableMilestoneBillingForAmend");
-        let mut slot_enable_neg_invoice_ln_conversion_to_cr_memo_ln =
-            crate::struct_reader::Single::new("enableNegInvoiceLnConversionToCrMemoLn");
-        let mut slot_enable_payment_application_to_posted_invoices =
-            crate::struct_reader::Single::new("enablePaymentApplicationToPostedInvoices");
-        let mut slot_enable_payment_schedules_and_items_creation =
-            crate::struct_reader::Single::new("enablePaymentSchedulesAndItemsCreation");
-        let mut slot_enable_transaction_journal_creation =
-            crate::struct_reader::Single::new("enableTransactionJournalCreation");
-        let mut slot_enable_transactions_application_to_invoices =
-            crate::struct_reader::Single::new("enableTransactionsApplicationToInvoices");
-        let mut slot_enable_trxn_amounts_storage_in_corp_currency =
-            crate::struct_reader::Single::new("enableTrxnAmountsStorageInCorpCurrency");
-        let mut slot_realised_gain_gl_account =
-            crate::struct_reader::Single::new("realisedGainGlAccount");
-        let mut slot_realised_loss_gl_account =
-            crate::struct_reader::Single::new("realisedLossGlAccount");
-        let mut slot_rule_based_cr_and_pymt_appln =
-            crate::struct_reader::Single::new("ruleBasedCrAndPymtAppln");
-        let mut slot_send_to = crate::struct_reader::Single::new("sendTo");
-        let mut slot_unrealised_gain_gl_account =
-            crate::struct_reader::Single::new("unrealisedGainGlAccount");
-        let mut slot_unrealised_loss_gl_account =
-            crate::struct_reader::Single::new("unrealisedLossGlAccount");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
-                Key::Declared("acctRecGlAccount") => slot_acct_rec_gl_account.read(&mut map)?,
-                Key::Declared("billingContextDefinition") => {
-                    slot_billing_context_definition.read(&mut map)?
-                }
-                Key::Declared("billingContextSourceMapping") => {
-                    slot_billing_context_source_mapping.read(&mut map)?
-                }
-                Key::Declared("billingIntraCtxtSrcMapping") => {
-                    slot_billing_intra_ctxt_src_mapping.read(&mut map)?
-                }
-                Key::Declared("defaultAPClosureDPEDefnName") => {
-                    slot_default_ap_closure_dpe_defn_name.read(&mut map)?
-                }
-                Key::Declared("defaultApplyCreditMemoFlow") => {
-                    slot_default_apply_credit_memo_flow.read(&mut map)?
-                }
-                Key::Declared("defaultBillingTreatment") => {
-                    slot_default_billing_treatment.read(&mut map)?
-                }
-                Key::Declared("defaultEmailTemplate") => {
-                    slot_default_email_template.read(&mut map)?
-                }
-                Key::Declared("defaultFxGLDPEDefnName") => {
-                    slot_default_fx_gldpe_defn_name.read(&mut map)?
-                }
-                Key::Declared("defaultInvPreviewTemplate") => {
-                    slot_default_inv_preview_template.read(&mut map)?
-                }
-                Key::Declared("defaultInvoiceDocTemplate") => {
-                    slot_default_invoice_doc_template.read(&mut map)?
-                }
-                Key::Declared("defaultLeapReopDPEDefnName") => {
-                    slot_default_leap_reop_dpe_defn_name.read(&mut map)?
-                }
-                Key::Declared("defaultLeapSumDPEDefnName") => {
-                    slot_default_leap_sum_dpe_defn_name.read(&mut map)?
-                }
-                Key::Declared("defaultLegalEntity") => slot_default_legal_entity.read(&mut map)?,
-                Key::Declared("defaultTaxTreatment") => {
-                    slot_default_tax_treatment.read(&mut map)?
-                }
-                Key::Declared("enableAutomaticRefunds") => {
-                    slot_enable_automatic_refunds
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("enableBillingDisputeManagement") => {
-                    slot_enable_billing_dispute_management
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("enableBillingForecast") => {
-                    slot_enable_billing_forecast
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("enableBillingSetup") => {
-                    slot_enable_billing_setup
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("enableConvertedCrMemoCrMemoLnAppln") => {
-                    slot_enable_converted_cr_memo_cr_memo_ln_appln
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("enableCrMemoApplicationToPostedInvoices") => {
-                    slot_enable_cr_memo_application_to_posted_invoices
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("enableCreditMemoSequenceService") => {
-                    slot_enable_credit_memo_sequence_service
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("enableDunningOrchestration") => {
-                    slot_enable_dunning_orchestration
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("enableEnhancedPaymentData") => {
-                    slot_enable_enhanced_payment_data
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("enableFailedPaymentsRetry") => {
-                    slot_enable_failed_payments_retry
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("enableForeignExchangeTrxnJrnlCreation") => {
-                    slot_enable_foreign_exchange_trxn_jrnl_creation
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("enableInvoiceEmailDelivery") => {
-                    slot_enable_invoice_email_delivery
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("enableInvoicePdfGeneration") => {
-                    slot_enable_invoice_pdf_generation
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("enableInvoiceRiskScoring") => {
-                    slot_enable_invoice_risk_scoring
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("enableInvoiceSequenceService") => {
-                    slot_enable_invoice_sequence_service
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("enableMilestoneBillingForAmend") => {
-                    slot_enable_milestone_billing_for_amend
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("enableNegInvoiceLnConversionToCrMemoLn") => {
-                    slot_enable_neg_invoice_ln_conversion_to_cr_memo_ln
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("enablePaymentApplicationToPostedInvoices") => {
-                    slot_enable_payment_application_to_posted_invoices
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("enablePaymentSchedulesAndItemsCreation") => {
-                    slot_enable_payment_schedules_and_items_creation
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("enableTransactionJournalCreation") => {
-                    slot_enable_transaction_journal_creation
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("enableTransactionsApplicationToInvoices") => {
-                    slot_enable_transactions_application_to_invoices
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("enableTrxnAmountsStorageInCorpCurrency") => {
-                    slot_enable_trxn_amounts_storage_in_corp_currency
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("realisedGainGlAccount") => {
-                    slot_realised_gain_gl_account.read(&mut map)?
-                }
-                Key::Declared("realisedLossGlAccount") => {
-                    slot_realised_loss_gl_account.read(&mut map)?
-                }
-                Key::Declared("ruleBasedCrAndPymtAppln") => {
-                    slot_rule_based_cr_and_pymt_appln.read(&mut map)?
-                }
-                Key::Declared("sendTo") => slot_send_to.read(&mut map)?,
-                Key::Declared("unrealisedGainGlAccount") => {
-                    slot_unrealised_gain_gl_account.read(&mut map)?
-                }
-                Key::Declared("unrealisedLossGlAccount") => {
-                    slot_unrealised_loss_gl_account.read(&mut map)?
-                }
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            full_name: slot_full_name.or_default(),
-            acct_rec_gl_account: slot_acct_rec_gl_account.or_default(),
-            billing_context_definition: slot_billing_context_definition.or_default(),
-            billing_context_source_mapping: slot_billing_context_source_mapping.or_default(),
-            billing_intra_ctxt_src_mapping: slot_billing_intra_ctxt_src_mapping.or_default(),
-            default_ap_closure_dpe_defn_name: slot_default_ap_closure_dpe_defn_name.or_default(),
-            default_apply_credit_memo_flow: slot_default_apply_credit_memo_flow.or_default(),
-            default_billing_treatment: slot_default_billing_treatment.or_default(),
-            default_email_template: slot_default_email_template.or_default(),
-            default_fx_gldpe_defn_name: slot_default_fx_gldpe_defn_name.or_default(),
-            default_inv_preview_template: slot_default_inv_preview_template.or_default(),
-            default_invoice_doc_template: slot_default_invoice_doc_template.or_default(),
-            default_leap_reop_dpe_defn_name: slot_default_leap_reop_dpe_defn_name.or_default(),
-            default_leap_sum_dpe_defn_name: slot_default_leap_sum_dpe_defn_name.or_default(),
-            default_legal_entity: slot_default_legal_entity.or_default(),
-            default_tax_treatment: slot_default_tax_treatment.or_default(),
-            enable_automatic_refunds: slot_enable_automatic_refunds.or_default(),
-            enable_billing_dispute_management: slot_enable_billing_dispute_management.or_default(),
-            enable_billing_forecast: slot_enable_billing_forecast.or_default(),
-            enable_billing_setup: slot_enable_billing_setup.or_default(),
-            enable_converted_cr_memo_cr_memo_ln_appln:
-                slot_enable_converted_cr_memo_cr_memo_ln_appln.or_default(),
-            enable_cr_memo_application_to_posted_invoices:
-                slot_enable_cr_memo_application_to_posted_invoices.or_default(),
-            enable_credit_memo_sequence_service: slot_enable_credit_memo_sequence_service
-                .or_default(),
-            enable_dunning_orchestration: slot_enable_dunning_orchestration.or_default(),
-            enable_enhanced_payment_data: slot_enable_enhanced_payment_data.or_default(),
-            enable_failed_payments_retry: slot_enable_failed_payments_retry.or_default(),
-            enable_foreign_exchange_trxn_jrnl_creation:
-                slot_enable_foreign_exchange_trxn_jrnl_creation.or_default(),
-            enable_invoice_email_delivery: slot_enable_invoice_email_delivery.or_default(),
-            enable_invoice_pdf_generation: slot_enable_invoice_pdf_generation.or_default(),
-            enable_invoice_risk_scoring: slot_enable_invoice_risk_scoring.or_default(),
-            enable_invoice_sequence_service: slot_enable_invoice_sequence_service.or_default(),
-            enable_milestone_billing_for_amend: slot_enable_milestone_billing_for_amend
-                .or_default(),
-            enable_neg_invoice_ln_conversion_to_cr_memo_ln:
-                slot_enable_neg_invoice_ln_conversion_to_cr_memo_ln.or_default(),
-            enable_payment_application_to_posted_invoices:
-                slot_enable_payment_application_to_posted_invoices.or_default(),
-            enable_payment_schedules_and_items_creation:
-                slot_enable_payment_schedules_and_items_creation.or_default(),
-            enable_transaction_journal_creation: slot_enable_transaction_journal_creation
-                .or_default(),
-            enable_transactions_application_to_invoices:
-                slot_enable_transactions_application_to_invoices.or_default(),
-            enable_trxn_amounts_storage_in_corp_currency:
-                slot_enable_trxn_amounts_storage_in_corp_currency.or_default(),
-            realised_gain_gl_account: slot_realised_gain_gl_account.or_default(),
-            realised_loss_gl_account: slot_realised_loss_gl_account.or_default(),
-            rule_based_cr_and_pymt_appln: slot_rule_based_cr_and_pymt_appln.or_default(),
-            send_to: slot_send_to.or_default(),
-            unrealised_gain_gl_account: slot_unrealised_gain_gl_account.or_default(),
-            unrealised_loss_gl_account: slot_unrealised_loss_gl_account.or_default(),
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl BillingSettings {
@@ -1505,7 +1179,7 @@ impl crate::traits::SettingsType for BillingSettings {
 /// The Metadata API type `OrchestrationPlanCtxMapping`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-orchestrationplanctxmapping.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct OrchestrationPlanCtxMapping {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -1528,58 +1202,6 @@ pub struct OrchestrationPlanCtxMapping {
     pub object_name: String,
     #[serde(rename = "orchestrationType")]
     pub orchestration_type: PlanUsageType,
-}
-impl<'de> serde::Deserialize<'de> for OrchestrationPlanCtxMapping {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for OrchestrationPlanCtxMapping {
-    const NAME: &'static str = "OrchestrationPlanCtxMapping";
-    const FIELDS: &'static [&'static str] = &[
-        "fullName",
-        "contextDefinition",
-        "contextItemNode",
-        "contextMapping",
-        "contextRootNode",
-        "label",
-        "objectName",
-        "orchestrationType",
-    ];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
-        let mut slot_context_definition = crate::struct_reader::Single::new("contextDefinition");
-        let mut slot_context_item_node = crate::struct_reader::Single::new("contextItemNode");
-        let mut slot_context_mapping = crate::struct_reader::Single::new("contextMapping");
-        let mut slot_context_root_node = crate::struct_reader::Single::new("contextRootNode");
-        let mut slot_label = crate::struct_reader::Single::new("label");
-        let mut slot_object_name = crate::struct_reader::Single::new("objectName");
-        let mut slot_orchestration_type = crate::struct_reader::Single::new("orchestrationType");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
-                Key::Declared("contextDefinition") => slot_context_definition.read(&mut map)?,
-                Key::Declared("contextItemNode") => slot_context_item_node.read(&mut map)?,
-                Key::Declared("contextMapping") => slot_context_mapping.read(&mut map)?,
-                Key::Declared("contextRootNode") => slot_context_root_node.read(&mut map)?,
-                Key::Declared("label") => slot_label.read(&mut map)?,
-                Key::Declared("objectName") => slot_object_name.read(&mut map)?,
-                Key::Declared("orchestrationType") => slot_orchestration_type.read(&mut map)?,
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            full_name: slot_full_name.or_default(),
-            context_definition: slot_context_definition.or_default(),
-            context_item_node: slot_context_item_node.or_default(),
-            context_mapping: slot_context_mapping.or_default(),
-            context_root_node: slot_context_root_node.or_default(),
-            label: slot_label.or_default(),
-            object_name: slot_object_name.or_default(),
-            orchestration_type: slot_orchestration_type.required(&map)?,
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl OrchestrationPlanCtxMapping {
@@ -1768,7 +1390,7 @@ impl crate::component::MetadataType for OrchestrationPlanCtxMapping {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct PaymentsSharingSettings {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -1776,39 +1398,10 @@ pub struct PaymentsSharingSettings {
     #[serde(
         rename = "delegatePaymentSharingToAccount",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub delegate_payment_sharing_to_account: Option<bool>,
-}
-impl<'de> serde::Deserialize<'de> for PaymentsSharingSettings {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for PaymentsSharingSettings {
-    const NAME: &'static str = "PaymentsSharingSettings";
-    const FIELDS: &'static [&'static str] = &["fullName", "delegatePaymentSharingToAccount"];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
-        let mut slot_delegate_payment_sharing_to_account =
-            crate::struct_reader::Single::new("delegatePaymentSharingToAccount");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
-                Key::Declared("delegatePaymentSharingToAccount") => {
-                    slot_delegate_payment_sharing_to_account
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            full_name: slot_full_name.or_default(),
-            delegate_payment_sharing_to_account: slot_delegate_payment_sharing_to_account
-                .or_default(),
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl PaymentsSharingSettings {
@@ -1952,7 +1545,7 @@ pub(crate) static PLAN_USAGE_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor 
 impl crate::descriptor::Described for PlanUsageType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &PLAN_USAGE_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct SequenceServiceSettings {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -1960,38 +1553,10 @@ pub struct SequenceServiceSettings {
     #[serde(
         rename = "enableSequenceService",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_sequence_service: Option<bool>,
-}
-impl<'de> serde::Deserialize<'de> for SequenceServiceSettings {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for SequenceServiceSettings {
-    const NAME: &'static str = "SequenceServiceSettings";
-    const FIELDS: &'static [&'static str] = &["fullName", "enableSequenceService"];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
-        let mut slot_enable_sequence_service =
-            crate::struct_reader::Single::new("enableSequenceService");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
-                Key::Declared("enableSequenceService") => {
-                    slot_enable_sequence_service
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            full_name: slot_full_name.or_default(),
-            enable_sequence_service: slot_enable_sequence_service.or_default(),
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl SequenceServiceSettings {

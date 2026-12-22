@@ -61,7 +61,7 @@ impl crate::descriptor::Described for AuthoringMode {
 /// The Metadata API type `DisclosureDefinition`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-disclosuredefinition.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct DisclosureDefinition {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -77,53 +77,12 @@ pub struct DisclosureDefinition {
     #[serde(
         rename = "isProtected",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_protected: Option<bool>,
     #[serde(rename = "masterLabel", default)]
     pub master_label: String,
-}
-impl<'de> serde::Deserialize<'de> for DisclosureDefinition {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for DisclosureDefinition {
-    const NAME: &'static str = "DisclosureDefinition";
-    const FIELDS: &'static [&'static str] = &[
-        "fullName",
-        "description",
-        "disclosureType",
-        "isProtected",
-        "masterLabel",
-    ];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
-        let mut slot_description = crate::struct_reader::Single::new("description");
-        let mut slot_disclosure_type = crate::struct_reader::Single::new("disclosureType");
-        let mut slot_is_protected = crate::struct_reader::Single::new("isProtected");
-        let mut slot_master_label = crate::struct_reader::Single::new("masterLabel");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
-                Key::Declared("description") => slot_description.read(&mut map)?,
-                Key::Declared("disclosureType") => slot_disclosure_type.read(&mut map)?,
-                Key::Declared("isProtected") => {
-                    slot_is_protected.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("masterLabel") => slot_master_label.read(&mut map)?,
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            full_name: slot_full_name.or_default(),
-            description: slot_description.or_default(),
-            disclosure_type: slot_disclosure_type.or_default(),
-            is_protected: slot_is_protected.or_default(),
-            master_label: slot_master_label.or_default(),
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl DisclosureDefinition {
@@ -254,7 +213,7 @@ impl crate::component::MetadataType for DisclosureDefinition {
 /// The Metadata API type `DisclosureDefinitionVersion`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-disclosuredefinitionversion.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct DisclosureDefinitionVersion {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -262,6 +221,7 @@ pub struct DisclosureDefinitionVersion {
     #[serde(
         rename = "authoringMode",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub authoring_mode: Option<AuthoringMode>,
@@ -285,17 +245,24 @@ pub struct DisclosureDefinitionVersion {
         skip_serializing_if = "Option::is_none"
     )]
     pub document_template_global_key: Option<String>,
-    #[serde(rename = "isActive", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "isActive",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub is_active: Option<bool>,
     #[serde(
         rename = "isCurrentVersion",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_current_version: Option<bool>,
     #[serde(
         rename = "isProtected",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_protected: Option<bool>,
@@ -315,102 +282,6 @@ pub struct DisclosureDefinitionVersion {
     pub omni_script_configuration: Option<String>,
     #[serde(rename = "versionNumber", default)]
     pub version_number: String,
-}
-impl<'de> serde::Deserialize<'de> for DisclosureDefinitionVersion {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for DisclosureDefinitionVersion {
-    const NAME: &'static str = "DisclosureDefinitionVersion";
-    const FIELDS: &'static [&'static str] = &[
-        "fullName",
-        "authoringMode",
-        "description",
-        "disclosureDefCurrVer",
-        "disclosureDefinition",
-        "documentTemplateGlobalKey",
-        "isActive",
-        "isCurrentVersion",
-        "isProtected",
-        "masterLabel",
-        "omniScriptCnfgApiName",
-        "omniScriptConfiguration",
-        "versionNumber",
-    ];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
-        let mut slot_authoring_mode = crate::struct_reader::Single::new("authoringMode");
-        let mut slot_description = crate::struct_reader::Single::new("description");
-        let mut slot_disclosure_def_curr_ver =
-            crate::struct_reader::Single::new("disclosureDefCurrVer");
-        let mut slot_disclosure_definition =
-            crate::struct_reader::Single::new("disclosureDefinition");
-        let mut slot_document_template_global_key =
-            crate::struct_reader::Single::new("documentTemplateGlobalKey");
-        let mut slot_is_active = crate::struct_reader::Single::new("isActive");
-        let mut slot_is_current_version = crate::struct_reader::Single::new("isCurrentVersion");
-        let mut slot_is_protected = crate::struct_reader::Single::new("isProtected");
-        let mut slot_master_label = crate::struct_reader::Single::new("masterLabel");
-        let mut slot_omni_script_cnfg_api_name =
-            crate::struct_reader::Single::new("omniScriptCnfgApiName");
-        let mut slot_omni_script_configuration =
-            crate::struct_reader::Single::new("omniScriptConfiguration");
-        let mut slot_version_number = crate::struct_reader::Single::new("versionNumber");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
-                Key::Declared("authoringMode") => {
-                    slot_authoring_mode.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("description") => slot_description.read(&mut map)?,
-                Key::Declared("disclosureDefCurrVer") => {
-                    slot_disclosure_def_curr_ver.read(&mut map)?
-                }
-                Key::Declared("disclosureDefinition") => {
-                    slot_disclosure_definition.read(&mut map)?
-                }
-                Key::Declared("documentTemplateGlobalKey") => {
-                    slot_document_template_global_key.read(&mut map)?
-                }
-                Key::Declared("isActive") => {
-                    slot_is_active.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("isCurrentVersion") => {
-                    slot_is_current_version
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("isProtected") => {
-                    slot_is_protected.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("masterLabel") => slot_master_label.read(&mut map)?,
-                Key::Declared("omniScriptCnfgApiName") => {
-                    slot_omni_script_cnfg_api_name.read(&mut map)?
-                }
-                Key::Declared("omniScriptConfiguration") => {
-                    slot_omni_script_configuration.read(&mut map)?
-                }
-                Key::Declared("versionNumber") => slot_version_number.read(&mut map)?,
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            full_name: slot_full_name.or_default(),
-            authoring_mode: slot_authoring_mode.or_default(),
-            description: slot_description.or_default(),
-            disclosure_def_curr_ver: slot_disclosure_def_curr_ver.or_default(),
-            disclosure_definition: slot_disclosure_definition.or_default(),
-            document_template_global_key: slot_document_template_global_key.or_default(),
-            is_active: slot_is_active.or_default(),
-            is_current_version: slot_is_current_version.or_default(),
-            is_protected: slot_is_protected.or_default(),
-            master_label: slot_master_label.or_default(),
-            omni_script_cnfg_api_name: slot_omni_script_cnfg_api_name.or_default(),
-            omni_script_configuration: slot_omni_script_configuration.or_default(),
-            version_number: slot_version_number.or_default(),
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl DisclosureDefinitionVersion {
@@ -701,7 +572,7 @@ impl crate::component::MetadataType for DisclosureDefinitionVersion {
 /// The Metadata API type `DisclosureType`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-disclosuretype.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct DisclosureType {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -729,61 +600,12 @@ pub struct DisclosureType {
     #[serde(
         rename = "isProtected",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_protected: Option<bool>,
     #[serde(rename = "masterLabel", default)]
     pub master_label: String,
-}
-impl<'de> serde::Deserialize<'de> for DisclosureType {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for DisclosureType {
-    const NAME: &'static str = "DisclosureType";
-    const FIELDS: &'static [&'static str] = &[
-        "fullName",
-        "description",
-        "disclosureBodyLogo",
-        "disclosureBodyUrl",
-        "disclosureCategory",
-        "isProtected",
-        "masterLabel",
-    ];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
-        let mut slot_description = crate::struct_reader::Single::new("description");
-        let mut slot_disclosure_body_logo = crate::struct_reader::Single::new("disclosureBodyLogo");
-        let mut slot_disclosure_body_url = crate::struct_reader::Single::new("disclosureBodyUrl");
-        let mut slot_disclosure_category = crate::struct_reader::Single::new("disclosureCategory");
-        let mut slot_is_protected = crate::struct_reader::Single::new("isProtected");
-        let mut slot_master_label = crate::struct_reader::Single::new("masterLabel");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
-                Key::Declared("description") => slot_description.read(&mut map)?,
-                Key::Declared("disclosureBodyLogo") => slot_disclosure_body_logo.read(&mut map)?,
-                Key::Declared("disclosureBodyUrl") => slot_disclosure_body_url.read(&mut map)?,
-                Key::Declared("disclosureCategory") => slot_disclosure_category.read(&mut map)?,
-                Key::Declared("isProtected") => {
-                    slot_is_protected.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("masterLabel") => slot_master_label.read(&mut map)?,
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            full_name: slot_full_name.or_default(),
-            description: slot_description.or_default(),
-            disclosure_body_logo: slot_disclosure_body_logo.or_default(),
-            disclosure_body_url: slot_disclosure_body_url.or_default(),
-            disclosure_category: slot_disclosure_category.or_default(),
-            is_protected: slot_is_protected.or_default(),
-            master_label: slot_master_label.or_default(),
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl DisclosureType {

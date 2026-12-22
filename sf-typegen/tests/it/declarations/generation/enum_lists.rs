@@ -62,3 +62,26 @@ fn an_optional_enum_keeps_the_empty_element_reader() {
         Some("crate::empty_element::NoneIfEmpty")
     );
 }
+
+/// Only structs with a list or map field emit `FromMap`; others derive `serde::Deserialize`.
+#[test]
+fn only_structs_with_list_or_map_fields_implement_from_map() {
+    let generated = generate("cross_file_references");
+    let derives_deserialize = |name: &str| {
+        let (_, item) = generated.struct_named(name);
+        let text = item
+            .attrs
+            .iter()
+            .filter(|attr| attr.path().is_ident("derive"))
+            .filter_map(|attr| attr.meta.require_list().ok())
+            .map(|list| list.tokens.to_string())
+            .collect::<Vec<_>>()
+            .join(" ");
+        text.contains("Deserialize")
+    };
+
+    assert!(generated.has_from_map(HOLDER));
+    assert!(!derives_deserialize(HOLDER));
+    assert!(!generated.has_from_map("FlowThing"));
+    assert!(derives_deserialize("FlowThing"));
+}

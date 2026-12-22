@@ -157,7 +157,7 @@ impl crate::descriptor::Described for ServiceAISetupDefStatus {
 /// The Metadata API type `ServiceAISetupDefinition`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-serviceaisetupdefinition.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ServiceAISetupDefinition {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -174,46 +174,6 @@ pub struct ServiceAISetupDefinition {
         skip_serializing_if = "Option::is_none"
     )]
     pub supported_languages: Option<String>,
-}
-impl<'de> serde::Deserialize<'de> for ServiceAISetupDefinition {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for ServiceAISetupDefinition {
-    const NAME: &'static str = "ServiceAISetupDefinition";
-    const FIELDS: &'static [&'static str] = &[
-        "fullName",
-        "appSourceType",
-        "name",
-        "setupStatus",
-        "supportedLanguages",
-    ];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
-        let mut slot_app_source_type = crate::struct_reader::Single::new("appSourceType");
-        let mut slot_name = crate::struct_reader::Single::new("name");
-        let mut slot_setup_status = crate::struct_reader::Single::new("setupStatus");
-        let mut slot_supported_languages = crate::struct_reader::Single::new("supportedLanguages");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
-                Key::Declared("appSourceType") => slot_app_source_type.read(&mut map)?,
-                Key::Declared("name") => slot_name.read(&mut map)?,
-                Key::Declared("setupStatus") => slot_setup_status.read(&mut map)?,
-                Key::Declared("supportedLanguages") => slot_supported_languages.read(&mut map)?,
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            full_name: slot_full_name.or_default(),
-            app_source_type: slot_app_source_type.required(&map)?,
-            name: slot_name.or_default(),
-            setup_status: slot_setup_status.required(&map)?,
-            supported_languages: slot_supported_languages.or_default(),
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl ServiceAISetupDefinition {
@@ -351,7 +311,7 @@ impl crate::component::MetadataType for ServiceAISetupDefinition {
 /// The Metadata API type `ServiceAISetupField`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-serviceaisetupfield.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ServiceAISetupField {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -368,54 +328,6 @@ pub struct ServiceAISetupField {
     pub name: String,
     #[serde(rename = "setupDefinition", default)]
     pub setup_definition: String,
-}
-impl<'de> serde::Deserialize<'de> for ServiceAISetupField {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for ServiceAISetupField {
-    const NAME: &'static str = "ServiceAISetupField";
-    const FIELDS: &'static [&'static str] = &[
-        "fullName",
-        "entity",
-        "field",
-        "fieldMappingType",
-        "fieldPosition",
-        "name",
-        "setupDefinition",
-    ];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
-        let mut slot_entity = crate::struct_reader::Single::new("entity");
-        let mut slot_field = crate::struct_reader::Single::new("field");
-        let mut slot_field_mapping_type = crate::struct_reader::Single::new("fieldMappingType");
-        let mut slot_field_position = crate::struct_reader::Single::new("fieldPosition");
-        let mut slot_name = crate::struct_reader::Single::new("name");
-        let mut slot_setup_definition = crate::struct_reader::Single::new("setupDefinition");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
-                Key::Declared("entity") => slot_entity.read(&mut map)?,
-                Key::Declared("field") => slot_field.read(&mut map)?,
-                Key::Declared("fieldMappingType") => slot_field_mapping_type.read(&mut map)?,
-                Key::Declared("fieldPosition") => slot_field_position.read(&mut map)?,
-                Key::Declared("name") => slot_name.read(&mut map)?,
-                Key::Declared("setupDefinition") => slot_setup_definition.read(&mut map)?,
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            full_name: slot_full_name.or_default(),
-            entity: slot_entity.or_default(),
-            field: slot_field.or_default(),
-            field_mapping_type: slot_field_mapping_type.required(&map)?,
-            field_position: slot_field_position.or_default(),
-            name: slot_name.or_default(),
-            setup_definition: slot_setup_definition.or_default(),
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl ServiceAISetupField {
@@ -799,114 +711,122 @@ impl<'de> crate::struct_reader::FromMap<'de> for ServiceChannel {
         "statusField",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
-        let mut slot_acw_extension_duration =
-            crate::struct_reader::Single::new("acwExtensionDuration");
-        let mut slot_after_convo_work_max_time =
-            crate::struct_reader::Single::new("afterConvoWorkMaxTime");
-        let mut slot_capacity_model = crate::struct_reader::Single::new("capacityModel");
-        let mut slot_does_check_cap_on_owner_change =
-            crate::struct_reader::Single::new("doesCheckCapOnOwnerChange");
-        let mut slot_does_check_cap_on_status_change =
-            crate::struct_reader::Single::new("doesCheckCapOnStatusChange");
-        let mut slot_does_minimize_widget_on_accept =
-            crate::struct_reader::Single::new("doesMinimizeWidgetOnAccept");
-        let mut slot_has_acw_extension_enabled =
-            crate::struct_reader::Single::new("hasAcwExtensionEnabled");
-        let mut slot_has_after_convo_work_timer =
-            crate::struct_reader::Single::new("hasAfterConvoWorkTimer");
-        let mut slot_has_auto_accept_enabled =
-            crate::struct_reader::Single::new("hasAutoAcceptEnabled");
-        let mut slot_interaction_component =
-            crate::struct_reader::Single::new("interactionComponent");
-        let mut slot_is_interruptible = crate::struct_reader::Single::new("isInterruptible");
-        let mut slot_label = crate::struct_reader::Single::new("label");
-        let mut slot_max_extensions = crate::struct_reader::Single::new("maxExtensions");
-        let mut slot_related_entity_type = crate::struct_reader::Single::new("relatedEntityType");
-        let mut slot_secondary_routing_priority_field =
-            crate::struct_reader::Single::new("secondaryRoutingPriorityField");
-        let mut slot_service_channel_field_priorities = crate::struct_reader::List::new();
-        let mut slot_service_channel_status_field_mappings = crate::struct_reader::List::new();
-        let mut slot_status_field = crate::struct_reader::Single::new("statusField");
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        let mut slot_full_name = None;
+        let mut slot_acw_extension_duration = None;
+        let mut slot_after_convo_work_max_time = None;
+        let mut slot_capacity_model = None;
+        let mut slot_does_check_cap_on_owner_change = None;
+        let mut slot_does_check_cap_on_status_change = None;
+        let mut slot_does_minimize_widget_on_accept = None;
+        let mut slot_has_acw_extension_enabled = None;
+        let mut slot_has_after_convo_work_timer = None;
+        let mut slot_has_auto_accept_enabled = None;
+        let mut slot_interaction_component = None;
+        let mut slot_is_interruptible = None;
+        let mut slot_label = None;
+        let mut slot_max_extensions = None;
+        let mut slot_related_entity_type = None;
+        let mut slot_secondary_routing_priority_field = None;
+        let mut slot_service_channel_field_priorities = Default::default();
+        let mut slot_service_channel_status_field_mappings = Default::default();
+        let mut slot_status_field = None;
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
-                Key::Declared("acwExtensionDuration") => {
-                    slot_acw_extension_duration
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_acw_extension_duration,
+                    "acwExtensionDuration",
+                    &mut map,
+                )?,
+                Some(2) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_after_convo_work_max_time,
+                    "afterConvoWorkMaxTime",
+                    &mut map,
+                )?,
+                Some(3) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_capacity_model,
+                    "capacityModel",
+                    &mut map,
+                )?,
+                Some(4) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_does_check_cap_on_owner_change,
+                    "doesCheckCapOnOwnerChange",
+                    &mut map,
+                )?,
+                Some(5) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_does_check_cap_on_status_change,
+                    "doesCheckCapOnStatusChange",
+                    &mut map,
+                )?,
+                Some(6) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_does_minimize_widget_on_accept,
+                    "doesMinimizeWidgetOnAccept",
+                    &mut map,
+                )?,
+                Some(7) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_has_acw_extension_enabled,
+                    "hasAcwExtensionEnabled",
+                    &mut map,
+                )?,
+                Some(8) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_has_after_convo_work_timer,
+                    "hasAfterConvoWorkTimer",
+                    &mut map,
+                )?,
+                Some(9) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_has_auto_accept_enabled,
+                    "hasAutoAcceptEnabled",
+                    &mut map,
+                )?,
+                Some(10) => read_single(
+                    &mut slot_interaction_component,
+                    "interactionComponent",
+                    &mut map,
+                )?,
+                Some(11) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_interruptible,
+                    "isInterruptible",
+                    &mut map,
+                )?,
+                Some(12) => read_single(&mut slot_label, "label", &mut map)?,
+                Some(13) => read_single(&mut slot_max_extensions, "maxExtensions", &mut map)?,
+                Some(14) => {
+                    read_single(&mut slot_related_entity_type, "relatedEntityType", &mut map)?
                 }
-                Key::Declared("afterConvoWorkMaxTime") => {
-                    slot_after_convo_work_max_time
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("capacityModel") => {
-                    slot_capacity_model.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("doesCheckCapOnOwnerChange") => {
-                    slot_does_check_cap_on_owner_change
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("doesCheckCapOnStatusChange") => slot_does_check_cap_on_status_change
-                    .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?,
-                Key::Declared("doesMinimizeWidgetOnAccept") => slot_does_minimize_widget_on_accept
-                    .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?,
-                Key::Declared("hasAcwExtensionEnabled") => {
-                    slot_has_acw_extension_enabled
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("hasAfterConvoWorkTimer") => {
-                    slot_has_after_convo_work_timer
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("hasAutoAcceptEnabled") => {
-                    slot_has_auto_accept_enabled
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("interactionComponent") => {
-                    slot_interaction_component.read(&mut map)?
-                }
-                Key::Declared("isInterruptible") => {
-                    slot_is_interruptible
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("label") => slot_label.read(&mut map)?,
-                Key::Declared("maxExtensions") => slot_max_extensions.read(&mut map)?,
-                Key::Declared("relatedEntityType") => slot_related_entity_type.read(&mut map)?,
-                Key::Declared("secondaryRoutingPriorityField") => {
-                    slot_secondary_routing_priority_field.read(&mut map)?
-                }
-                Key::Declared("serviceChannelFieldPriorities") => {
-                    slot_service_channel_field_priorities.read(&mut map)?
-                }
-                Key::Declared("serviceChannelStatusFieldMappings") => {
-                    slot_service_channel_status_field_mappings.read(&mut map)?
-                }
-                Key::Declared("statusField") => slot_status_field.read(&mut map)?,
+                Some(15) => read_single(
+                    &mut slot_secondary_routing_priority_field,
+                    "secondaryRoutingPriorityField",
+                    &mut map,
+                )?,
+                Some(16) => append(&mut slot_service_channel_field_priorities, &mut map)?,
+                Some(17) => append(&mut slot_service_channel_status_field_mappings, &mut map)?,
+                Some(18) => read_single(&mut slot_status_field, "statusField", &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
         Ok(Self {
-            full_name: slot_full_name.or_default(),
-            acw_extension_duration: slot_acw_extension_duration.or_default(),
-            after_convo_work_max_time: slot_after_convo_work_max_time.or_default(),
-            capacity_model: slot_capacity_model.or_default(),
-            does_check_cap_on_owner_change: slot_does_check_cap_on_owner_change.or_default(),
-            does_check_cap_on_status_change: slot_does_check_cap_on_status_change.or_default(),
-            does_minimize_widget_on_accept: slot_does_minimize_widget_on_accept.or_default(),
-            has_acw_extension_enabled: slot_has_acw_extension_enabled.or_default(),
-            has_after_convo_work_timer: slot_has_after_convo_work_timer.or_default(),
-            has_auto_accept_enabled: slot_has_auto_accept_enabled.or_default(),
-            interaction_component: slot_interaction_component.or_default(),
-            is_interruptible: slot_is_interruptible.or_default(),
-            label: slot_label.or_default(),
-            max_extensions: slot_max_extensions.or_default(),
-            related_entity_type: slot_related_entity_type.or_default(),
-            secondary_routing_priority_field: slot_secondary_routing_priority_field.or_default(),
-            service_channel_field_priorities: slot_service_channel_field_priorities.finish(),
-            service_channel_status_field_mappings: slot_service_channel_status_field_mappings
-                .finish(),
-            status_field: slot_status_field.or_default(),
+            full_name: slot_full_name.unwrap_or_default(),
+            acw_extension_duration: slot_acw_extension_duration.unwrap_or_default(),
+            after_convo_work_max_time: slot_after_convo_work_max_time.unwrap_or_default(),
+            capacity_model: slot_capacity_model.unwrap_or_default(),
+            does_check_cap_on_owner_change: slot_does_check_cap_on_owner_change.unwrap_or_default(),
+            does_check_cap_on_status_change: slot_does_check_cap_on_status_change
+                .unwrap_or_default(),
+            does_minimize_widget_on_accept: slot_does_minimize_widget_on_accept.unwrap_or_default(),
+            has_acw_extension_enabled: slot_has_acw_extension_enabled.unwrap_or_default(),
+            has_after_convo_work_timer: slot_has_after_convo_work_timer.unwrap_or_default(),
+            has_auto_accept_enabled: slot_has_auto_accept_enabled.unwrap_or_default(),
+            interaction_component: slot_interaction_component.unwrap_or_default(),
+            is_interruptible: slot_is_interruptible.unwrap_or_default(),
+            label: slot_label.unwrap_or_default(),
+            max_extensions: slot_max_extensions.unwrap_or_default(),
+            related_entity_type: slot_related_entity_type.unwrap_or_default(),
+            secondary_routing_priority_field: slot_secondary_routing_priority_field
+                .unwrap_or_default(),
+            service_channel_field_priorities: slot_service_channel_field_priorities,
+            service_channel_status_field_mappings: slot_service_channel_status_field_mappings,
+            status_field: slot_status_field.unwrap_or_default(),
         })
     }
 }
@@ -1305,38 +1225,13 @@ impl crate::component::MetadataType for ServiceChannel {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ServiceChannelFieldPriority {
     #[serde(rename = "priority", default)]
     pub priority: i32,
     #[serde(rename = "value", default)]
     pub value: String,
-}
-impl<'de> serde::Deserialize<'de> for ServiceChannelFieldPriority {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for ServiceChannelFieldPriority {
-    const NAME: &'static str = "ServiceChannelFieldPriority";
-    const FIELDS: &'static [&'static str] = &["priority", "value"];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_priority = crate::struct_reader::Single::new("priority");
-        let mut slot_value = crate::struct_reader::Single::new("value");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("priority") => slot_priority.read(&mut map)?,
-                Key::Declared("value") => slot_value.read(&mut map)?,
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            priority: slot_priority.or_default(),
-            value: slot_value.or_default(),
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl ServiceChannelFieldPriority {
@@ -1415,16 +1310,16 @@ impl<'de> crate::struct_reader::FromMap<'de> for ServiceChannelStatus {
     const NAME: &'static str = "ServiceChannelStatus";
     const FIELDS: &'static [&'static str] = &["channel"];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_channel = crate::struct_reader::List::new();
+        use crate::struct_reader::{append, ignore, Keys};
+        let mut slot_channel = Default::default();
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("channel") => slot_channel.read(&mut map)?,
+                Some(0) => append(&mut slot_channel, &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
         Ok(Self {
-            channel: slot_channel.finish(),
+            channel: slot_channel,
         })
     }
 }
@@ -1468,38 +1363,13 @@ impl crate::descriptor::Described for ServiceChannelStatus {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &SERVICE_CHANNEL_STATUS_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ServiceChannelStatusFieldMapping {
     #[serde(rename = "type")]
     pub r#type: StatusFieldMappingType,
     #[serde(rename = "value", default)]
     pub value: String,
-}
-impl<'de> serde::Deserialize<'de> for ServiceChannelStatusFieldMapping {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for ServiceChannelStatusFieldMapping {
-    const NAME: &'static str = "ServiceChannelStatusFieldMapping";
-    const FIELDS: &'static [&'static str] = &["type", "value"];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_type = crate::struct_reader::Single::new("type");
-        let mut slot_value = crate::struct_reader::Single::new("value");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("type") => slot_type.read(&mut map)?,
-                Key::Declared("value") => slot_value.read(&mut map)?,
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            r#type: slot_type.required(&map)?,
-            value: slot_value.or_default(),
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl ServiceChannelStatusFieldMapping {
@@ -1566,7 +1436,7 @@ impl crate::descriptor::Described for ServiceChannelStatusFieldMapping {
 /// The Metadata API type `ServicePresenceStatus`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-servicepresencestatus.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ServicePresenceStatus {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -1575,34 +1445,6 @@ pub struct ServicePresenceStatus {
     pub channels: Option<ServiceChannelStatus>,
     #[serde(rename = "label", default)]
     pub label: String,
-}
-impl<'de> serde::Deserialize<'de> for ServicePresenceStatus {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for ServicePresenceStatus {
-    const NAME: &'static str = "ServicePresenceStatus";
-    const FIELDS: &'static [&'static str] = &["fullName", "channels", "label"];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
-        let mut slot_channels = crate::struct_reader::Single::new("channels");
-        let mut slot_label = crate::struct_reader::Single::new("label");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
-                Key::Declared("channels") => slot_channels.read(&mut map)?,
-                Key::Declared("label") => slot_label.read(&mut map)?,
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            full_name: slot_full_name.or_default(),
-            channels: slot_channels.or_default(),
-            label: slot_label.or_default(),
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl ServicePresenceStatus {

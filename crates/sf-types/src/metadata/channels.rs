@@ -142,41 +142,42 @@ impl<'de> crate::struct_reader::FromMap<'de> for ChannelLayout {
         "recordType",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
-        let mut slot_does_exclude_field_labels =
-            crate::struct_reader::Single::new("doesExcludeFieldLabels");
-        let mut slot_does_exclude_files = crate::struct_reader::Single::new("doesExcludeFiles");
-        let mut slot_enabled_channels = crate::struct_reader::List::new();
-        let mut slot_label = crate::struct_reader::Single::new("label");
-        let mut slot_layout_items = crate::struct_reader::List::new();
-        let mut slot_record_type = crate::struct_reader::Single::new("recordType");
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        let mut slot_full_name = None;
+        let mut slot_does_exclude_field_labels = None;
+        let mut slot_does_exclude_files = None;
+        let mut slot_enabled_channels = Default::default();
+        let mut slot_label = None;
+        let mut slot_layout_items = Default::default();
+        let mut slot_record_type = None;
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
-                Key::Declared("doesExcludeFieldLabels") => {
-                    slot_does_exclude_field_labels
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("doesExcludeFiles") => {
-                    slot_does_exclude_files
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("enabledChannels") => slot_enabled_channels.read(&mut map)?,
-                Key::Declared("label") => slot_label.read(&mut map)?,
-                Key::Declared("layoutItems") => slot_layout_items.read(&mut map)?,
-                Key::Declared("recordType") => slot_record_type.read(&mut map)?,
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_does_exclude_field_labels,
+                    "doesExcludeFieldLabels",
+                    &mut map,
+                )?,
+                Some(2) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_does_exclude_files,
+                    "doesExcludeFiles",
+                    &mut map,
+                )?,
+                Some(3) => append(&mut slot_enabled_channels, &mut map)?,
+                Some(4) => read_single(&mut slot_label, "label", &mut map)?,
+                Some(5) => append(&mut slot_layout_items, &mut map)?,
+                Some(6) => read_single(&mut slot_record_type, "recordType", &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
         Ok(Self {
-            full_name: slot_full_name.or_default(),
-            does_exclude_field_labels: slot_does_exclude_field_labels.or_default(),
-            does_exclude_files: slot_does_exclude_files.or_default(),
-            enabled_channels: slot_enabled_channels.finish(),
-            label: slot_label.or_default(),
-            layout_items: slot_layout_items.finish(),
-            record_type: slot_record_type.or_default(),
+            full_name: slot_full_name.unwrap_or_default(),
+            does_exclude_field_labels: slot_does_exclude_field_labels.unwrap_or_default(),
+            does_exclude_files: slot_does_exclude_files.unwrap_or_default(),
+            enabled_channels: slot_enabled_channels,
+            label: slot_label.unwrap_or_default(),
+            layout_items: slot_layout_items,
+            record_type: slot_record_type.unwrap_or_default(),
         })
     }
 }
@@ -348,33 +349,11 @@ impl crate::component::MetadataType for ChannelLayout {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ChannelLayoutItem {
     #[serde(rename = "field", default)]
     pub field: String,
-}
-impl<'de> serde::Deserialize<'de> for ChannelLayoutItem {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for ChannelLayoutItem {
-    const NAME: &'static str = "ChannelLayoutItem";
-    const FIELDS: &'static [&'static str] = &["field"];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_field = crate::struct_reader::Single::new("field");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("field") => slot_field.read(&mut map)?,
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            field: slot_field.or_default(),
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl ChannelLayoutItem {
@@ -966,7 +945,7 @@ impl crate::descriptor::Described for CodeSubType {
 /// The Metadata API type `CommBlockOutTime`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-commblockouttime.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct CommBlockOutTime {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -1003,79 +982,6 @@ pub struct CommBlockOutTime {
     pub time_zone_sid_key: Option<String>,
     #[serde(rename = "timezoneCalculationMethod", default)]
     pub timezone_calculation_method: String,
-}
-impl<'de> serde::Deserialize<'de> for CommBlockOutTime {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for CommBlockOutTime {
-    const NAME: &'static str = "CommBlockOutTime";
-    const FIELDS: &'static [&'static str] = &[
-        "fullName",
-        "blockoutEndTime",
-        "blockoutName",
-        "blockoutStartTime",
-        "communicationSubscription",
-        "engagementChannelType",
-        "isActive",
-        "label",
-        "messagePurpose",
-        "timeZoneSidKey",
-        "timezoneCalculationMethod",
-    ];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
-        let mut slot_blockout_end_time = crate::struct_reader::Single::new("blockoutEndTime");
-        let mut slot_blockout_name = crate::struct_reader::Single::new("blockoutName");
-        let mut slot_blockout_start_time = crate::struct_reader::Single::new("blockoutStartTime");
-        let mut slot_communication_subscription =
-            crate::struct_reader::Single::new("communicationSubscription");
-        let mut slot_engagement_channel_type =
-            crate::struct_reader::Single::new("engagementChannelType");
-        let mut slot_is_active = crate::struct_reader::Single::new("isActive");
-        let mut slot_label = crate::struct_reader::Single::new("label");
-        let mut slot_message_purpose = crate::struct_reader::Single::new("messagePurpose");
-        let mut slot_time_zone_sid_key = crate::struct_reader::Single::new("timeZoneSidKey");
-        let mut slot_timezone_calculation_method =
-            crate::struct_reader::Single::new("timezoneCalculationMethod");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
-                Key::Declared("blockoutEndTime") => slot_blockout_end_time.read(&mut map)?,
-                Key::Declared("blockoutName") => slot_blockout_name.read(&mut map)?,
-                Key::Declared("blockoutStartTime") => slot_blockout_start_time.read(&mut map)?,
-                Key::Declared("communicationSubscription") => {
-                    slot_communication_subscription.read(&mut map)?
-                }
-                Key::Declared("engagementChannelType") => {
-                    slot_engagement_channel_type.read(&mut map)?
-                }
-                Key::Declared("isActive") => slot_is_active.read(&mut map)?,
-                Key::Declared("label") => slot_label.read(&mut map)?,
-                Key::Declared("messagePurpose") => slot_message_purpose.read(&mut map)?,
-                Key::Declared("timeZoneSidKey") => slot_time_zone_sid_key.read(&mut map)?,
-                Key::Declared("timezoneCalculationMethod") => {
-                    slot_timezone_calculation_method.read(&mut map)?
-                }
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            full_name: slot_full_name.or_default(),
-            blockout_end_time: slot_blockout_end_time.or_default(),
-            blockout_name: slot_blockout_name.or_default(),
-            blockout_start_time: slot_blockout_start_time.or_default(),
-            communication_subscription: slot_communication_subscription.or_default(),
-            engagement_channel_type: slot_engagement_channel_type.or_default(),
-            is_active: slot_is_active.or_default(),
-            label: slot_label.or_default(),
-            message_purpose: slot_message_purpose.or_default(),
-            time_zone_sid_key: slot_time_zone_sid_key.or_default(),
-            timezone_calculation_method: slot_timezone_calculation_method.or_default(),
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl CommBlockOutTime {
@@ -1326,7 +1232,7 @@ impl crate::component::MetadataType for CommBlockOutTime {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct CommunicationChannelLine {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -1334,6 +1240,7 @@ pub struct CommunicationChannelLine {
     #[serde(
         rename = "aggregatorName",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub aggregator_name: Option<AggregatorName>,
@@ -1345,19 +1252,26 @@ pub struct CommunicationChannelLine {
         skip_serializing_if = "Option::is_none"
     )]
     pub campaign_name: Option<String>,
-    #[serde(rename = "cliStatus", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "cliStatus",
+        default,
+        deserialize_with = "crate::empty_element::none_if_empty",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub cli_status: Option<CliStatus>,
     #[serde(rename = "code", default, skip_serializing_if = "Option::is_none")]
     pub code: Option<String>,
     #[serde(
         rename = "codeAcquisitionType",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub code_acquisition_type: Option<CodeAcquisitionType>,
     #[serde(
         rename = "codeFeature",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub code_feature: Option<CodeFeature>,
@@ -1376,30 +1290,35 @@ pub struct CommunicationChannelLine {
     #[serde(
         rename = "codeProvider",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub code_provider: Option<CodeProvider>,
     #[serde(
         rename = "codeProvisioningStatus",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub code_provisioning_status: Option<CodeProvisioningStatus>,
     #[serde(
         rename = "codeStatus",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub code_status: Option<CodeStatus>,
     #[serde(
         rename = "codeSubType",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub code_sub_type: Option<CodeSubType>,
     #[serde(
         rename = "communicationChannelLineType",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub communication_channel_line_type: Option<CommunicationChannelLineType>,
@@ -1422,42 +1341,49 @@ pub struct CommunicationChannelLine {
     #[serde(
         rename = "inboundCallDirection",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub inbound_call_direction: Option<bool>,
     #[serde(
         rename = "isChannelCreationLaunchPoint",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_channel_creation_launch_point: Option<bool>,
     #[serde(
         rename = "isCliMaskingEnabled",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_cli_masking_enabled: Option<bool>,
     #[serde(
         rename = "isDefaultForOutbound",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_default_for_outbound: Option<bool>,
     #[serde(
         rename = "isExternallyProcured",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_externally_procured: Option<bool>,
     #[serde(
         rename = "isMigrationComplete",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_migration_complete: Option<bool>,
     #[serde(
         rename = "isSyncGlobalDataStore",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_sync_global_data_store: Option<bool>,
@@ -1472,6 +1398,7 @@ pub struct CommunicationChannelLine {
     #[serde(
         rename = "outboundCallDirection",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub outbound_call_direction: Option<bool>,
@@ -1492,30 +1419,35 @@ pub struct CommunicationChannelLine {
     #[serde(
         rename = "pstnVoiceEnabled",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub pstn_voice_enabled: Option<bool>,
     #[serde(
         rename = "regulatoryStatus",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub regulatory_status: Option<RegulatoryStatus>,
     #[serde(
         rename = "smsEnabled",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub sms_enabled: Option<bool>,
     #[serde(
         rename = "sourceCountryCode",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub source_country_code: Option<SourceCountryCode>,
     #[serde(
         rename = "vendorRetry",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub vendor_retry: Option<i32>,
@@ -1528,285 +1460,17 @@ pub struct CommunicationChannelLine {
     #[serde(
         rename = "whatsappMessagingEnabled",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub whatsapp_messaging_enabled: Option<bool>,
     #[serde(
         rename = "whatsappVoiceEnabled",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub whatsapp_voice_enabled: Option<bool>,
-}
-impl<'de> serde::Deserialize<'de> for CommunicationChannelLine {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for CommunicationChannelLine {
-    const NAME: &'static str = "CommunicationChannelLine";
-    const FIELDS: &'static [&'static str] = &[
-        "fullName",
-        "aggregatorName",
-        "brandName",
-        "campaignName",
-        "cliStatus",
-        "code",
-        "codeAcquisitionType",
-        "codeFeature",
-        "codeOrderNumber",
-        "codePrefix",
-        "codeProvider",
-        "codeProvisioningStatus",
-        "codeStatus",
-        "codeSubType",
-        "communicationChannelLineType",
-        "country",
-        "externalCampaignIdentifier",
-        "externalCodeIdentifier",
-        "id",
-        "inboundCallDirection",
-        "isChannelCreationLaunchPoint",
-        "isCliMaskingEnabled",
-        "isDefaultForOutbound",
-        "isExternallyProcured",
-        "isMigrationComplete",
-        "isSyncGlobalDataStore",
-        "masterLabel",
-        "notes",
-        "outboundCallDirection",
-        "platform",
-        "primarySubTenantIdentifier",
-        "primaryTenantIdentifier",
-        "pstnVoiceEnabled",
-        "regulatoryStatus",
-        "smsEnabled",
-        "sourceCountryCode",
-        "vendorRetry",
-        "voiceEdgeLocation",
-        "whatsappMessagingEnabled",
-        "whatsappVoiceEnabled",
-    ];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
-        let mut slot_aggregator_name = crate::struct_reader::Single::new("aggregatorName");
-        let mut slot_brand_name = crate::struct_reader::Single::new("brandName");
-        let mut slot_campaign_name = crate::struct_reader::Single::new("campaignName");
-        let mut slot_cli_status = crate::struct_reader::Single::new("cliStatus");
-        let mut slot_code = crate::struct_reader::Single::new("code");
-        let mut slot_code_acquisition_type =
-            crate::struct_reader::Single::new("codeAcquisitionType");
-        let mut slot_code_feature = crate::struct_reader::Single::new("codeFeature");
-        let mut slot_code_order_number = crate::struct_reader::Single::new("codeOrderNumber");
-        let mut slot_code_prefix = crate::struct_reader::Single::new("codePrefix");
-        let mut slot_code_provider = crate::struct_reader::Single::new("codeProvider");
-        let mut slot_code_provisioning_status =
-            crate::struct_reader::Single::new("codeProvisioningStatus");
-        let mut slot_code_status = crate::struct_reader::Single::new("codeStatus");
-        let mut slot_code_sub_type = crate::struct_reader::Single::new("codeSubType");
-        let mut slot_communication_channel_line_type =
-            crate::struct_reader::Single::new("communicationChannelLineType");
-        let mut slot_country = crate::struct_reader::Single::new("country");
-        let mut slot_external_campaign_identifier =
-            crate::struct_reader::Single::new("externalCampaignIdentifier");
-        let mut slot_external_code_identifier =
-            crate::struct_reader::Single::new("externalCodeIdentifier");
-        let mut slot_id = crate::struct_reader::Single::new("id");
-        let mut slot_inbound_call_direction =
-            crate::struct_reader::Single::new("inboundCallDirection");
-        let mut slot_is_channel_creation_launch_point =
-            crate::struct_reader::Single::new("isChannelCreationLaunchPoint");
-        let mut slot_is_cli_masking_enabled =
-            crate::struct_reader::Single::new("isCliMaskingEnabled");
-        let mut slot_is_default_for_outbound =
-            crate::struct_reader::Single::new("isDefaultForOutbound");
-        let mut slot_is_externally_procured =
-            crate::struct_reader::Single::new("isExternallyProcured");
-        let mut slot_is_migration_complete =
-            crate::struct_reader::Single::new("isMigrationComplete");
-        let mut slot_is_sync_global_data_store =
-            crate::struct_reader::Single::new("isSyncGlobalDataStore");
-        let mut slot_master_label = crate::struct_reader::Single::new("masterLabel");
-        let mut slot_notes = crate::struct_reader::Single::new("notes");
-        let mut slot_outbound_call_direction =
-            crate::struct_reader::Single::new("outboundCallDirection");
-        let mut slot_platform = crate::struct_reader::Single::new("platform");
-        let mut slot_primary_sub_tenant_identifier =
-            crate::struct_reader::Single::new("primarySubTenantIdentifier");
-        let mut slot_primary_tenant_identifier =
-            crate::struct_reader::Single::new("primaryTenantIdentifier");
-        let mut slot_pstn_voice_enabled = crate::struct_reader::Single::new("pstnVoiceEnabled");
-        let mut slot_regulatory_status = crate::struct_reader::Single::new("regulatoryStatus");
-        let mut slot_sms_enabled = crate::struct_reader::Single::new("smsEnabled");
-        let mut slot_source_country_code = crate::struct_reader::Single::new("sourceCountryCode");
-        let mut slot_vendor_retry = crate::struct_reader::Single::new("vendorRetry");
-        let mut slot_voice_edge_location = crate::struct_reader::Single::new("voiceEdgeLocation");
-        let mut slot_whatsapp_messaging_enabled =
-            crate::struct_reader::Single::new("whatsappMessagingEnabled");
-        let mut slot_whatsapp_voice_enabled =
-            crate::struct_reader::Single::new("whatsappVoiceEnabled");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
-                Key::Declared("aggregatorName") => {
-                    slot_aggregator_name
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("brandName") => slot_brand_name.read(&mut map)?,
-                Key::Declared("campaignName") => slot_campaign_name.read(&mut map)?,
-                Key::Declared("cliStatus") => {
-                    slot_cli_status.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("code") => slot_code.read(&mut map)?,
-                Key::Declared("codeAcquisitionType") => {
-                    slot_code_acquisition_type
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("codeFeature") => {
-                    slot_code_feature.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("codeOrderNumber") => slot_code_order_number.read(&mut map)?,
-                Key::Declared("codePrefix") => slot_code_prefix.read(&mut map)?,
-                Key::Declared("codeProvider") => {
-                    slot_code_provider.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("codeProvisioningStatus") => {
-                    slot_code_provisioning_status
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("codeStatus") => {
-                    slot_code_status.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("codeSubType") => {
-                    slot_code_sub_type.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("communicationChannelLineType") => {
-                    slot_communication_channel_line_type
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("country") => slot_country.read(&mut map)?,
-                Key::Declared("externalCampaignIdentifier") => {
-                    slot_external_campaign_identifier.read(&mut map)?
-                }
-                Key::Declared("externalCodeIdentifier") => {
-                    slot_external_code_identifier.read(&mut map)?
-                }
-                Key::Declared("id") => slot_id.read(&mut map)?,
-                Key::Declared("inboundCallDirection") => {
-                    slot_inbound_call_direction
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("isChannelCreationLaunchPoint") => {
-                    slot_is_channel_creation_launch_point
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("isCliMaskingEnabled") => {
-                    slot_is_cli_masking_enabled
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("isDefaultForOutbound") => {
-                    slot_is_default_for_outbound
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("isExternallyProcured") => {
-                    slot_is_externally_procured
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("isMigrationComplete") => {
-                    slot_is_migration_complete
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("isSyncGlobalDataStore") => {
-                    slot_is_sync_global_data_store
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("masterLabel") => slot_master_label.read(&mut map)?,
-                Key::Declared("notes") => slot_notes.read(&mut map)?,
-                Key::Declared("outboundCallDirection") => {
-                    slot_outbound_call_direction
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("platform") => slot_platform.read(&mut map)?,
-                Key::Declared("primarySubTenantIdentifier") => {
-                    slot_primary_sub_tenant_identifier.read(&mut map)?
-                }
-                Key::Declared("primaryTenantIdentifier") => {
-                    slot_primary_tenant_identifier.read(&mut map)?
-                }
-                Key::Declared("pstnVoiceEnabled") => {
-                    slot_pstn_voice_enabled
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("regulatoryStatus") => {
-                    slot_regulatory_status
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("smsEnabled") => {
-                    slot_sms_enabled.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("sourceCountryCode") => {
-                    slot_source_country_code
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("vendorRetry") => {
-                    slot_vendor_retry.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("voiceEdgeLocation") => slot_voice_edge_location.read(&mut map)?,
-                Key::Declared("whatsappMessagingEnabled") => {
-                    slot_whatsapp_messaging_enabled
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("whatsappVoiceEnabled") => {
-                    slot_whatsapp_voice_enabled
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            full_name: slot_full_name.or_default(),
-            aggregator_name: slot_aggregator_name.or_default(),
-            brand_name: slot_brand_name.or_default(),
-            campaign_name: slot_campaign_name.or_default(),
-            cli_status: slot_cli_status.or_default(),
-            code: slot_code.or_default(),
-            code_acquisition_type: slot_code_acquisition_type.or_default(),
-            code_feature: slot_code_feature.or_default(),
-            code_order_number: slot_code_order_number.or_default(),
-            code_prefix: slot_code_prefix.or_default(),
-            code_provider: slot_code_provider.or_default(),
-            code_provisioning_status: slot_code_provisioning_status.or_default(),
-            code_status: slot_code_status.or_default(),
-            code_sub_type: slot_code_sub_type.or_default(),
-            communication_channel_line_type: slot_communication_channel_line_type.or_default(),
-            country: slot_country.or_default(),
-            external_campaign_identifier: slot_external_campaign_identifier.or_default(),
-            external_code_identifier: slot_external_code_identifier.or_default(),
-            id: slot_id.or_default(),
-            inbound_call_direction: slot_inbound_call_direction.or_default(),
-            is_channel_creation_launch_point: slot_is_channel_creation_launch_point.or_default(),
-            is_cli_masking_enabled: slot_is_cli_masking_enabled.or_default(),
-            is_default_for_outbound: slot_is_default_for_outbound.or_default(),
-            is_externally_procured: slot_is_externally_procured.or_default(),
-            is_migration_complete: slot_is_migration_complete.or_default(),
-            is_sync_global_data_store: slot_is_sync_global_data_store.or_default(),
-            master_label: slot_master_label.or_default(),
-            notes: slot_notes.or_default(),
-            outbound_call_direction: slot_outbound_call_direction.or_default(),
-            platform: slot_platform.or_default(),
-            primary_sub_tenant_identifier: slot_primary_sub_tenant_identifier.or_default(),
-            primary_tenant_identifier: slot_primary_tenant_identifier.or_default(),
-            pstn_voice_enabled: slot_pstn_voice_enabled.or_default(),
-            regulatory_status: slot_regulatory_status.or_default(),
-            sms_enabled: slot_sms_enabled.or_default(),
-            source_country_code: slot_source_country_code.or_default(),
-            vendor_retry: slot_vendor_retry.or_default(),
-            voice_edge_location: slot_voice_edge_location.or_default(),
-            whatsapp_messaging_enabled: slot_whatsapp_messaging_enabled.or_default(),
-            whatsapp_voice_enabled: slot_whatsapp_voice_enabled.or_default(),
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl CommunicationChannelLine {
@@ -2611,7 +2275,7 @@ impl crate::descriptor::Described for CommunicationChannelLineType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &COMMUNICATION_CHANNEL_LINE_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct EngmtChannelTypeConfig {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -2624,49 +2288,6 @@ pub struct EngmtChannelTypeConfig {
     pub label: String,
     #[serde(rename = "settingKey", default)]
     pub setting_key: String,
-}
-impl<'de> serde::Deserialize<'de> for EngmtChannelTypeConfig {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for EngmtChannelTypeConfig {
-    const NAME: &'static str = "EngmtChannelTypeConfig";
-    const FIELDS: &'static [&'static str] = &[
-        "fullName",
-        "engagementChannelType",
-        "isSettingEnabled",
-        "label",
-        "settingKey",
-    ];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
-        let mut slot_engagement_channel_type =
-            crate::struct_reader::Single::new("engagementChannelType");
-        let mut slot_is_setting_enabled = crate::struct_reader::Single::new("isSettingEnabled");
-        let mut slot_label = crate::struct_reader::Single::new("label");
-        let mut slot_setting_key = crate::struct_reader::Single::new("settingKey");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
-                Key::Declared("engagementChannelType") => {
-                    slot_engagement_channel_type.read(&mut map)?
-                }
-                Key::Declared("isSettingEnabled") => slot_is_setting_enabled.read(&mut map)?,
-                Key::Declared("label") => slot_label.read(&mut map)?,
-                Key::Declared("settingKey") => slot_setting_key.read(&mut map)?,
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            full_name: slot_full_name.or_default(),
-            engagement_channel_type: slot_engagement_channel_type.or_default(),
-            is_setting_enabled: slot_is_setting_enabled.or_default(),
-            label: slot_label.or_default(),
-            setting_key: slot_setting_key.or_default(),
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl EngmtChannelTypeConfig {

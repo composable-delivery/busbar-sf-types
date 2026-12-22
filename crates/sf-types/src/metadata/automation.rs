@@ -313,16 +313,16 @@ impl<'de> crate::struct_reader::FromMap<'de> for ApprovalAction {
     const NAME: &'static str = "ApprovalAction";
     const FIELDS: &'static [&'static str] = &["action"];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_action = crate::struct_reader::List::new();
+        use crate::struct_reader::{append, ignore, Keys};
+        let mut slot_action = Default::default();
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("action") => slot_action.read(&mut map)?,
+                Some(0) => append(&mut slot_action, &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
         Ok(Self {
-            action: slot_action.finish(),
+            action: slot_action,
         })
     }
 }
@@ -393,22 +393,22 @@ impl<'de> crate::struct_reader::FromMap<'de> for ApprovalEntryCriteria {
     const NAME: &'static str = "ApprovalEntryCriteria";
     const FIELDS: &'static [&'static str] = &["booleanFilter", "criteriaItems", "formula"];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_boolean_filter = crate::struct_reader::Single::new("booleanFilter");
-        let mut slot_criteria_items = crate::struct_reader::List::new();
-        let mut slot_formula = crate::struct_reader::Single::new("formula");
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_boolean_filter = None;
+        let mut slot_criteria_items = Default::default();
+        let mut slot_formula = None;
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("booleanFilter") => slot_boolean_filter.read(&mut map)?,
-                Key::Declared("criteriaItems") => slot_criteria_items.read(&mut map)?,
-                Key::Declared("formula") => slot_formula.read(&mut map)?,
+                Some(0) => read_single(&mut slot_boolean_filter, "booleanFilter", &mut map)?,
+                Some(1) => append(&mut slot_criteria_items, &mut map)?,
+                Some(2) => read_single(&mut slot_formula, "formula", &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
         Ok(Self {
-            boolean_filter: slot_boolean_filter.or_default(),
-            criteria_items: slot_criteria_items.finish(),
-            formula: slot_formula.or_default(),
+            boolean_filter: slot_boolean_filter.unwrap_or_default(),
+            criteria_items: slot_criteria_items,
+            formula: slot_formula.unwrap_or_default(),
         })
     }
 }
@@ -508,17 +508,15 @@ impl<'de> crate::struct_reader::FromMap<'de> for ApprovalPageField {
     const NAME: &'static str = "ApprovalPageField";
     const FIELDS: &'static [&'static str] = &["field"];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_field = crate::struct_reader::List::new();
+        use crate::struct_reader::{append, ignore, Keys};
+        let mut slot_field = Default::default();
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("field") => slot_field.read(&mut map)?,
+                Some(0) => append(&mut slot_field, &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
-        Ok(Self {
-            field: slot_field.finish(),
-        })
+        Ok(Self { field: slot_field })
     }
 }
 #[cfg(feature = "builders")]
@@ -707,111 +705,126 @@ impl<'de> crate::struct_reader::FromMap<'de> for ApprovalProcess {
         "showApprovalHistory",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
-        let mut slot_active = crate::struct_reader::Single::new("active");
-        let mut slot_allow_recall = crate::struct_reader::Single::new("allowRecall");
-        let mut slot_allowed_submitters = crate::struct_reader::List::new();
-        let mut slot_approval_page_fields = crate::struct_reader::Single::new("approvalPageFields");
-        let mut slot_approval_step = crate::struct_reader::List::new();
-        let mut slot_description = crate::struct_reader::Single::new("description");
-        let mut slot_email_template = crate::struct_reader::Single::new("emailTemplate");
-        let mut slot_enable_mobile_device_access =
-            crate::struct_reader::Single::new("enableMobileDeviceAccess");
-        let mut slot_entry_criteria = crate::struct_reader::Single::new("entryCriteria");
-        let mut slot_final_approval_actions =
-            crate::struct_reader::Single::new("finalApprovalActions");
-        let mut slot_final_approval_record_lock =
-            crate::struct_reader::Single::new("finalApprovalRecordLock");
-        let mut slot_final_rejection_actions =
-            crate::struct_reader::Single::new("finalRejectionActions");
-        let mut slot_final_rejection_record_lock =
-            crate::struct_reader::Single::new("finalRejectionRecordLock");
-        let mut slot_initial_submission_actions =
-            crate::struct_reader::Single::new("initialSubmissionActions");
-        let mut slot_label = crate::struct_reader::Single::new("label");
-        let mut slot_next_automated_approver =
-            crate::struct_reader::Single::new("nextAutomatedApprover");
-        let mut slot_post_template = crate::struct_reader::Single::new("postTemplate");
-        let mut slot_process_order = crate::struct_reader::Single::new("processOrder");
-        let mut slot_recall_actions = crate::struct_reader::Single::new("recallActions");
-        let mut slot_record_editability = crate::struct_reader::Single::new("recordEditability");
-        let mut slot_show_approval_history =
-            crate::struct_reader::Single::new("showApprovalHistory");
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, required, Keys};
+        let mut slot_full_name = None;
+        let mut slot_active = None;
+        let mut slot_allow_recall = None;
+        let mut slot_allowed_submitters = Default::default();
+        let mut slot_approval_page_fields = None;
+        let mut slot_approval_step = Default::default();
+        let mut slot_description = None;
+        let mut slot_email_template = None;
+        let mut slot_enable_mobile_device_access = None;
+        let mut slot_entry_criteria = None;
+        let mut slot_final_approval_actions = None;
+        let mut slot_final_approval_record_lock = None;
+        let mut slot_final_rejection_actions = None;
+        let mut slot_final_rejection_record_lock = None;
+        let mut slot_initial_submission_actions = None;
+        let mut slot_label = None;
+        let mut slot_next_automated_approver = None;
+        let mut slot_post_template = None;
+        let mut slot_process_order = None;
+        let mut slot_recall_actions = None;
+        let mut slot_record_editability = None;
+        let mut slot_show_approval_history = None;
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
-                Key::Declared("active") => slot_active.read(&mut map)?,
-                Key::Declared("allowRecall") => {
-                    slot_allow_recall.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(&mut slot_active, "active", &mut map)?,
+                Some(2) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_allow_recall,
+                    "allowRecall",
+                    &mut map,
+                )?,
+                Some(3) => append(&mut slot_allowed_submitters, &mut map)?,
+                Some(4) => read_single(
+                    &mut slot_approval_page_fields,
+                    "approvalPageFields",
+                    &mut map,
+                )?,
+                Some(5) => append(&mut slot_approval_step, &mut map)?,
+                Some(6) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(7) => read_single(&mut slot_email_template, "emailTemplate", &mut map)?,
+                Some(8) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_enable_mobile_device_access,
+                    "enableMobileDeviceAccess",
+                    &mut map,
+                )?,
+                Some(9) => read_single(&mut slot_entry_criteria, "entryCriteria", &mut map)?,
+                Some(10) => read_single(
+                    &mut slot_final_approval_actions,
+                    "finalApprovalActions",
+                    &mut map,
+                )?,
+                Some(11) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_final_approval_record_lock,
+                    "finalApprovalRecordLock",
+                    &mut map,
+                )?,
+                Some(12) => read_single(
+                    &mut slot_final_rejection_actions,
+                    "finalRejectionActions",
+                    &mut map,
+                )?,
+                Some(13) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_final_rejection_record_lock,
+                    "finalRejectionRecordLock",
+                    &mut map,
+                )?,
+                Some(14) => read_single(
+                    &mut slot_initial_submission_actions,
+                    "initialSubmissionActions",
+                    &mut map,
+                )?,
+                Some(15) => read_single(&mut slot_label, "label", &mut map)?,
+                Some(16) => read_single(
+                    &mut slot_next_automated_approver,
+                    "nextAutomatedApprover",
+                    &mut map,
+                )?,
+                Some(17) => read_single(&mut slot_post_template, "postTemplate", &mut map)?,
+                Some(18) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_process_order,
+                    "processOrder",
+                    &mut map,
+                )?,
+                Some(19) => read_single(&mut slot_recall_actions, "recallActions", &mut map)?,
+                Some(20) => {
+                    read_single(&mut slot_record_editability, "recordEditability", &mut map)?
                 }
-                Key::Declared("allowedSubmitters") => slot_allowed_submitters.read(&mut map)?,
-                Key::Declared("approvalPageFields") => slot_approval_page_fields.read(&mut map)?,
-                Key::Declared("approvalStep") => slot_approval_step.read(&mut map)?,
-                Key::Declared("description") => slot_description.read(&mut map)?,
-                Key::Declared("emailTemplate") => slot_email_template.read(&mut map)?,
-                Key::Declared("enableMobileDeviceAccess") => {
-                    slot_enable_mobile_device_access
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("entryCriteria") => slot_entry_criteria.read(&mut map)?,
-                Key::Declared("finalApprovalActions") => {
-                    slot_final_approval_actions.read(&mut map)?
-                }
-                Key::Declared("finalApprovalRecordLock") => {
-                    slot_final_approval_record_lock
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("finalRejectionActions") => {
-                    slot_final_rejection_actions.read(&mut map)?
-                }
-                Key::Declared("finalRejectionRecordLock") => {
-                    slot_final_rejection_record_lock
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("initialSubmissionActions") => {
-                    slot_initial_submission_actions.read(&mut map)?
-                }
-                Key::Declared("label") => slot_label.read(&mut map)?,
-                Key::Declared("nextAutomatedApprover") => {
-                    slot_next_automated_approver.read(&mut map)?
-                }
-                Key::Declared("postTemplate") => slot_post_template.read(&mut map)?,
-                Key::Declared("processOrder") => {
-                    slot_process_order.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("recallActions") => slot_recall_actions.read(&mut map)?,
-                Key::Declared("recordEditability") => slot_record_editability.read(&mut map)?,
-                Key::Declared("showApprovalHistory") => {
-                    slot_show_approval_history
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
+                Some(21) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_show_approval_history,
+                    "showApprovalHistory",
+                    &mut map,
+                )?,
                 _ => ignore(&mut map)?,
             }
         }
+        let slot_record_editability = required(slot_record_editability, "recordEditability", &map)?;
         Ok(Self {
-            full_name: slot_full_name.or_default(),
-            active: slot_active.or_default(),
-            allow_recall: slot_allow_recall.or_default(),
-            allowed_submitters: slot_allowed_submitters.finish(),
-            approval_page_fields: slot_approval_page_fields.or_default(),
-            approval_step: slot_approval_step.finish(),
-            description: slot_description.or_default(),
-            email_template: slot_email_template.or_default(),
-            enable_mobile_device_access: slot_enable_mobile_device_access.or_default(),
-            entry_criteria: slot_entry_criteria.or_default(),
-            final_approval_actions: slot_final_approval_actions.or_default(),
-            final_approval_record_lock: slot_final_approval_record_lock.or_default(),
-            final_rejection_actions: slot_final_rejection_actions.or_default(),
-            final_rejection_record_lock: slot_final_rejection_record_lock.or_default(),
-            initial_submission_actions: slot_initial_submission_actions.or_default(),
-            label: slot_label.or_default(),
-            next_automated_approver: slot_next_automated_approver.or_default(),
-            post_template: slot_post_template.or_default(),
-            process_order: slot_process_order.or_default(),
-            recall_actions: slot_recall_actions.or_default(),
-            record_editability: slot_record_editability.required(&map)?,
-            show_approval_history: slot_show_approval_history.or_default(),
+            full_name: slot_full_name.unwrap_or_default(),
+            active: slot_active.unwrap_or_default(),
+            allow_recall: slot_allow_recall.unwrap_or_default(),
+            allowed_submitters: slot_allowed_submitters,
+            approval_page_fields: slot_approval_page_fields.unwrap_or_default(),
+            approval_step: slot_approval_step,
+            description: slot_description.unwrap_or_default(),
+            email_template: slot_email_template.unwrap_or_default(),
+            enable_mobile_device_access: slot_enable_mobile_device_access.unwrap_or_default(),
+            entry_criteria: slot_entry_criteria.unwrap_or_default(),
+            final_approval_actions: slot_final_approval_actions.unwrap_or_default(),
+            final_approval_record_lock: slot_final_approval_record_lock.unwrap_or_default(),
+            final_rejection_actions: slot_final_rejection_actions.unwrap_or_default(),
+            final_rejection_record_lock: slot_final_rejection_record_lock.unwrap_or_default(),
+            initial_submission_actions: slot_initial_submission_actions.unwrap_or_default(),
+            label: slot_label.unwrap_or_default(),
+            next_automated_approver: slot_next_automated_approver.unwrap_or_default(),
+            post_template: slot_post_template.unwrap_or_default(),
+            process_order: slot_process_order.unwrap_or_default(),
+            recall_actions: slot_recall_actions.unwrap_or_default(),
+            record_editability: slot_record_editability,
+            show_approval_history: slot_show_approval_history.unwrap_or_default(),
         })
     }
 }
@@ -1256,12 +1269,13 @@ impl crate::component::MetadataType for ApprovalProcess {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ApprovalStep {
     #[serde(
         rename = "allowDelegate",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub allow_delegate: Option<bool>,
@@ -1288,6 +1302,7 @@ pub struct ApprovalStep {
     #[serde(
         rename = "ifCriteriaNotMet",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub if_criteria_not_met: Option<StepCriteriaNotMetType>,
@@ -1307,71 +1322,6 @@ pub struct ApprovalStep {
         skip_serializing_if = "Option::is_none"
     )]
     pub rejection_actions: Option<ApprovalAction>,
-}
-impl<'de> serde::Deserialize<'de> for ApprovalStep {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for ApprovalStep {
-    const NAME: &'static str = "ApprovalStep";
-    const FIELDS: &'static [&'static str] = &[
-        "allowDelegate",
-        "approvalActions",
-        "assignedApprover",
-        "description",
-        "entryCriteria",
-        "ifCriteriaNotMet",
-        "label",
-        "name",
-        "rejectBehavior",
-        "rejectionActions",
-    ];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_allow_delegate = crate::struct_reader::Single::new("allowDelegate");
-        let mut slot_approval_actions = crate::struct_reader::Single::new("approvalActions");
-        let mut slot_assigned_approver = crate::struct_reader::Single::new("assignedApprover");
-        let mut slot_description = crate::struct_reader::Single::new("description");
-        let mut slot_entry_criteria = crate::struct_reader::Single::new("entryCriteria");
-        let mut slot_if_criteria_not_met = crate::struct_reader::Single::new("ifCriteriaNotMet");
-        let mut slot_label = crate::struct_reader::Single::new("label");
-        let mut slot_name = crate::struct_reader::Single::new("name");
-        let mut slot_reject_behavior = crate::struct_reader::Single::new("rejectBehavior");
-        let mut slot_rejection_actions = crate::struct_reader::Single::new("rejectionActions");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("allowDelegate") => {
-                    slot_allow_delegate.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("approvalActions") => slot_approval_actions.read(&mut map)?,
-                Key::Declared("assignedApprover") => slot_assigned_approver.read(&mut map)?,
-                Key::Declared("description") => slot_description.read(&mut map)?,
-                Key::Declared("entryCriteria") => slot_entry_criteria.read(&mut map)?,
-                Key::Declared("ifCriteriaNotMet") => {
-                    slot_if_criteria_not_met
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("label") => slot_label.read(&mut map)?,
-                Key::Declared("name") => slot_name.read(&mut map)?,
-                Key::Declared("rejectBehavior") => slot_reject_behavior.read(&mut map)?,
-                Key::Declared("rejectionActions") => slot_rejection_actions.read(&mut map)?,
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            allow_delegate: slot_allow_delegate.or_default(),
-            approval_actions: slot_approval_actions.or_default(),
-            assigned_approver: slot_assigned_approver.or_default(),
-            description: slot_description.or_default(),
-            entry_criteria: slot_entry_criteria.or_default(),
-            if_criteria_not_met: slot_if_criteria_not_met.or_default(),
-            label: slot_label.or_default(),
-            name: slot_name.or_default(),
-            reject_behavior: slot_reject_behavior.or_default(),
-            rejection_actions: slot_rejection_actions.or_default(),
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl ApprovalStep {
@@ -1605,23 +1555,23 @@ impl<'de> crate::struct_reader::FromMap<'de> for ApprovalStepApprover {
     const NAME: &'static str = "ApprovalStepApprover";
     const FIELDS: &'static [&'static str] = &["approver", "whenMultipleApprovers"];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_approver = crate::struct_reader::List::new();
-        let mut slot_when_multiple_approvers =
-            crate::struct_reader::Single::new("whenMultipleApprovers");
+        use crate::struct_reader::{append, ignore, read_single_as, Keys};
+        let mut slot_approver = Default::default();
+        let mut slot_when_multiple_approvers = None;
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("approver") => slot_approver.read(&mut map)?,
-                Key::Declared("whenMultipleApprovers") => {
-                    slot_when_multiple_approvers
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
+                Some(0) => append(&mut slot_approver, &mut map)?,
+                Some(1) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_when_multiple_approvers,
+                    "whenMultipleApprovers",
+                    &mut map,
+                )?,
                 _ => ignore(&mut map)?,
             }
         }
         Ok(Self {
-            approver: slot_approver.finish(),
-            when_multiple_approvers: slot_when_multiple_approvers.or_default(),
+            approver: slot_approver,
+            when_multiple_approvers: slot_when_multiple_approvers.unwrap_or_default(),
         })
     }
 }
@@ -1686,33 +1636,11 @@ impl crate::descriptor::Described for ApprovalStepApprover {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &APPROVAL_STEP_APPROVER_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ApprovalStepRejectBehavior {
     #[serde(rename = "type")]
     pub r#type: StepRejectBehaviorType,
-}
-impl<'de> serde::Deserialize<'de> for ApprovalStepRejectBehavior {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for ApprovalStepRejectBehavior {
-    const NAME: &'static str = "ApprovalStepRejectBehavior";
-    const FIELDS: &'static [&'static str] = &["type"];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_type = crate::struct_reader::Single::new("type");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("type") => slot_type.read(&mut map)?,
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            r#type: slot_type.required(&map)?,
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl ApprovalStepRejectBehavior {
@@ -1756,38 +1684,13 @@ impl crate::descriptor::Described for ApprovalStepRejectBehavior {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &APPROVAL_STEP_REJECT_BEHAVIOR_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ApprovalSubmitter {
     #[serde(rename = "submitter", default, skip_serializing_if = "Option::is_none")]
     pub submitter: Option<String>,
     #[serde(rename = "type")]
     pub r#type: ProcessSubmitterType,
-}
-impl<'de> serde::Deserialize<'de> for ApprovalSubmitter {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for ApprovalSubmitter {
-    const NAME: &'static str = "ApprovalSubmitter";
-    const FIELDS: &'static [&'static str] = &["submitter", "type"];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_submitter = crate::struct_reader::Single::new("submitter");
-        let mut slot_type = crate::struct_reader::Single::new("type");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("submitter") => slot_submitter.read(&mut map)?,
-                Key::Declared("type") => slot_type.read(&mut map)?,
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            submitter: slot_submitter.or_default(),
-            r#type: slot_type.required(&map)?,
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl ApprovalSubmitter {
@@ -1852,38 +1755,13 @@ pub(crate) static APPROVAL_SUBMITTER_DESCRIPTOR: crate::descriptor::TypeDescript
 impl crate::descriptor::Described for ApprovalSubmitter {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &APPROVAL_SUBMITTER_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct Approver {
     #[serde(rename = "name", default, skip_serializing_if = "Option::is_none")]
     pub name: Option<String>,
     #[serde(rename = "type")]
     pub r#type: NextOwnerType,
-}
-impl<'de> serde::Deserialize<'de> for Approver {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for Approver {
-    const NAME: &'static str = "Approver";
-    const FIELDS: &'static [&'static str] = &["name", "type"];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_name = crate::struct_reader::Single::new("name");
-        let mut slot_type = crate::struct_reader::Single::new("type");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("name") => slot_name.read(&mut map)?,
-                Key::Declared("type") => slot_type.read(&mut map)?,
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            name: slot_name.or_default(),
-            r#type: slot_type.required(&map)?,
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl Approver {
@@ -2026,24 +1904,26 @@ impl<'de> crate::struct_reader::FromMap<'de> for AssignmentRule {
     const NAME: &'static str = "AssignmentRule";
     const FIELDS: &'static [&'static str] = &["fullName", "active", "ruleEntry"];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
-        let mut slot_active = crate::struct_reader::Single::new("active");
-        let mut slot_rule_entry = crate::struct_reader::List::new();
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        let mut slot_full_name = None;
+        let mut slot_active = None;
+        let mut slot_rule_entry = Default::default();
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
-                Key::Declared("active") => {
-                    slot_active.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("ruleEntry") => slot_rule_entry.read(&mut map)?,
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_active,
+                    "active",
+                    &mut map,
+                )?,
+                Some(2) => append(&mut slot_rule_entry, &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
         Ok(Self {
-            full_name: slot_full_name.or_default(),
-            active: slot_active.or_default(),
-            rule_entry: slot_rule_entry.finish(),
+            full_name: slot_full_name.unwrap_or_default(),
+            active: slot_active.unwrap_or_default(),
+            rule_entry: slot_rule_entry,
         })
     }
 }
@@ -2152,19 +2032,19 @@ impl<'de> crate::struct_reader::FromMap<'de> for AssignmentRules {
     const NAME: &'static str = "AssignmentRules";
     const FIELDS: &'static [&'static str] = &["fullName", "assignmentRule"];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
-        let mut slot_assignment_rule = crate::struct_reader::List::new();
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_full_name = None;
+        let mut slot_assignment_rule = Default::default();
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
-                Key::Declared("assignmentRule") => slot_assignment_rule.read(&mut map)?,
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => append(&mut slot_assignment_rule, &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
         Ok(Self {
-            full_name: slot_full_name.or_default(),
-            assignment_rule: slot_assignment_rule.finish(),
+            full_name: slot_full_name.unwrap_or_default(),
+            assignment_rule: slot_assignment_rule,
         })
     }
 }
@@ -2260,24 +2140,26 @@ impl<'de> crate::struct_reader::FromMap<'de> for AutoResponseRule {
     const NAME: &'static str = "AutoResponseRule";
     const FIELDS: &'static [&'static str] = &["fullName", "active", "ruleEntry"];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
-        let mut slot_active = crate::struct_reader::Single::new("active");
-        let mut slot_rule_entry = crate::struct_reader::List::new();
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        let mut slot_full_name = None;
+        let mut slot_active = None;
+        let mut slot_rule_entry = Default::default();
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
-                Key::Declared("active") => {
-                    slot_active.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("ruleEntry") => slot_rule_entry.read(&mut map)?,
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_active,
+                    "active",
+                    &mut map,
+                )?,
+                Some(2) => append(&mut slot_rule_entry, &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
         Ok(Self {
-            full_name: slot_full_name.or_default(),
-            active: slot_active.or_default(),
-            rule_entry: slot_rule_entry.finish(),
+            full_name: slot_full_name.unwrap_or_default(),
+            active: slot_active.unwrap_or_default(),
+            rule_entry: slot_rule_entry,
         })
     }
 }
@@ -2386,19 +2268,19 @@ impl<'de> crate::struct_reader::FromMap<'de> for AutoResponseRules {
     const NAME: &'static str = "AutoResponseRules";
     const FIELDS: &'static [&'static str] = &["fullName", "autoResponseRule"];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
-        let mut slot_auto_response_rule = crate::struct_reader::List::new();
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_full_name = None;
+        let mut slot_auto_response_rule = Default::default();
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
-                Key::Declared("autoResponseRule") => slot_auto_response_rule.read(&mut map)?,
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => append(&mut slot_auto_response_rule, &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
         Ok(Self {
-            full_name: slot_full_name.or_default(),
-            auto_response_rule: slot_auto_response_rule.finish(),
+            full_name: slot_full_name.unwrap_or_default(),
+            auto_response_rule: slot_auto_response_rule,
         })
     }
 }
@@ -2475,7 +2357,7 @@ impl crate::component::MetadataType for AutoResponseRules {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct AutomationPipeline {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -2505,6 +2387,7 @@ pub struct AutomationPipeline {
     #[serde(
         rename = "isTemplate",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_template: Option<bool>,
@@ -2524,86 +2407,6 @@ pub struct AutomationPipeline {
     pub trigger_type: AutomationPipelineTrigType,
     #[serde(rename = "spec", default)]
     pub spec: String,
-}
-impl<'de> serde::Deserialize<'de> for AutomationPipeline {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for AutomationPipeline {
-    const NAME: &'static str = "AutomationPipeline";
-    const FIELDS: &'static [&'static str] = &[
-        "fullName",
-        "ace",
-        "automationPipelineDefTmpl",
-        "automationPipelinePrmptTmpl",
-        "description",
-        "irBinary",
-        "isTemplate",
-        "masterLabel",
-        "source",
-        "status",
-        "summary",
-        "triggerType",
-        "spec",
-    ];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
-        let mut slot_ace = crate::struct_reader::Single::new("ace");
-        let mut slot_automation_pipeline_def_tmpl =
-            crate::struct_reader::Single::new("automationPipelineDefTmpl");
-        let mut slot_automation_pipeline_prmpt_tmpl =
-            crate::struct_reader::Single::new("automationPipelinePrmptTmpl");
-        let mut slot_description = crate::struct_reader::Single::new("description");
-        let mut slot_ir_binary = crate::struct_reader::Single::new("irBinary");
-        let mut slot_is_template = crate::struct_reader::Single::new("isTemplate");
-        let mut slot_master_label = crate::struct_reader::Single::new("masterLabel");
-        let mut slot_source = crate::struct_reader::Single::new("source");
-        let mut slot_status = crate::struct_reader::Single::new("status");
-        let mut slot_summary = crate::struct_reader::Single::new("summary");
-        let mut slot_trigger_type = crate::struct_reader::Single::new("triggerType");
-        let mut slot_spec = crate::struct_reader::Single::new("spec");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
-                Key::Declared("ace") => slot_ace.read(&mut map)?,
-                Key::Declared("automationPipelineDefTmpl") => {
-                    slot_automation_pipeline_def_tmpl.read(&mut map)?
-                }
-                Key::Declared("automationPipelinePrmptTmpl") => {
-                    slot_automation_pipeline_prmpt_tmpl.read(&mut map)?
-                }
-                Key::Declared("description") => slot_description.read(&mut map)?,
-                Key::Declared("irBinary") => slot_ir_binary.read(&mut map)?,
-                Key::Declared("isTemplate") => {
-                    slot_is_template.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("masterLabel") => slot_master_label.read(&mut map)?,
-                Key::Declared("source") => slot_source.read(&mut map)?,
-                Key::Declared("status") => slot_status.read(&mut map)?,
-                Key::Declared("summary") => slot_summary.read(&mut map)?,
-                Key::Declared("triggerType") => slot_trigger_type.read(&mut map)?,
-                Key::Declared("spec") => slot_spec.read(&mut map)?,
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            full_name: slot_full_name.or_default(),
-            ace: slot_ace.or_default(),
-            automation_pipeline_def_tmpl: slot_automation_pipeline_def_tmpl.or_default(),
-            automation_pipeline_prmpt_tmpl: slot_automation_pipeline_prmpt_tmpl.or_default(),
-            description: slot_description.or_default(),
-            ir_binary: slot_ir_binary.or_default(),
-            is_template: slot_is_template.or_default(),
-            master_label: slot_master_label.or_default(),
-            source: slot_source.or_default(),
-            status: slot_status.required(&map)?,
-            summary: slot_summary.or_default(),
-            trigger_type: slot_trigger_type.required(&map)?,
-            spec: slot_spec.or_default(),
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl AutomationPipeline {
@@ -3174,28 +2977,28 @@ impl<'de> crate::struct_reader::FromMap<'de> for CleanDataService {
         "matchEngine",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
-        let mut slot_clean_rules = crate::struct_reader::List::new();
-        let mut slot_description = crate::struct_reader::Single::new("description");
-        let mut slot_master_label = crate::struct_reader::Single::new("masterLabel");
-        let mut slot_match_engine = crate::struct_reader::Single::new("matchEngine");
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_full_name = None;
+        let mut slot_clean_rules = Default::default();
+        let mut slot_description = None;
+        let mut slot_master_label = None;
+        let mut slot_match_engine = None;
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
-                Key::Declared("cleanRules") => slot_clean_rules.read(&mut map)?,
-                Key::Declared("description") => slot_description.read(&mut map)?,
-                Key::Declared("masterLabel") => slot_master_label.read(&mut map)?,
-                Key::Declared("matchEngine") => slot_match_engine.read(&mut map)?,
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => append(&mut slot_clean_rules, &mut map)?,
+                Some(2) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(3) => read_single(&mut slot_master_label, "masterLabel", &mut map)?,
+                Some(4) => read_single(&mut slot_match_engine, "matchEngine", &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
         Ok(Self {
-            full_name: slot_full_name.or_default(),
-            clean_rules: slot_clean_rules.finish(),
-            description: slot_description.or_default(),
-            master_label: slot_master_label.or_default(),
-            match_engine: slot_match_engine.or_default(),
+            full_name: slot_full_name.unwrap_or_default(),
+            clean_rules: slot_clean_rules,
+            description: slot_description.unwrap_or_default(),
+            master_label: slot_master_label.unwrap_or_default(),
+            match_engine: slot_match_engine.unwrap_or_default(),
         })
     }
 }
@@ -3375,46 +3178,51 @@ impl<'de> crate::struct_reader::FromMap<'de> for CleanRule {
         "targetSobjectType",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_bulk_enabled = crate::struct_reader::Single::new("bulkEnabled");
-        let mut slot_bypass_triggers = crate::struct_reader::Single::new("bypassTriggers");
-        let mut slot_bypass_workflow = crate::struct_reader::Single::new("bypassWorkflow");
-        let mut slot_description = crate::struct_reader::Single::new("description");
-        let mut slot_developer_name = crate::struct_reader::Single::new("developerName");
-        let mut slot_field_mappings = crate::struct_reader::List::new();
-        let mut slot_master_label = crate::struct_reader::Single::new("masterLabel");
-        let mut slot_match_rule = crate::struct_reader::Single::new("matchRule");
-        let mut slot_source_sobject_type = crate::struct_reader::Single::new("sourceSobjectType");
-        let mut slot_status = crate::struct_reader::Single::new("status");
-        let mut slot_target_sobject_type = crate::struct_reader::Single::new("targetSobjectType");
+        use crate::struct_reader::{append, ignore, read_single, required, Keys};
+        let mut slot_bulk_enabled = None;
+        let mut slot_bypass_triggers = None;
+        let mut slot_bypass_workflow = None;
+        let mut slot_description = None;
+        let mut slot_developer_name = None;
+        let mut slot_field_mappings = Default::default();
+        let mut slot_master_label = None;
+        let mut slot_match_rule = None;
+        let mut slot_source_sobject_type = None;
+        let mut slot_status = None;
+        let mut slot_target_sobject_type = None;
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("bulkEnabled") => slot_bulk_enabled.read(&mut map)?,
-                Key::Declared("bypassTriggers") => slot_bypass_triggers.read(&mut map)?,
-                Key::Declared("bypassWorkflow") => slot_bypass_workflow.read(&mut map)?,
-                Key::Declared("description") => slot_description.read(&mut map)?,
-                Key::Declared("developerName") => slot_developer_name.read(&mut map)?,
-                Key::Declared("fieldMappings") => slot_field_mappings.read(&mut map)?,
-                Key::Declared("masterLabel") => slot_master_label.read(&mut map)?,
-                Key::Declared("matchRule") => slot_match_rule.read(&mut map)?,
-                Key::Declared("sourceSobjectType") => slot_source_sobject_type.read(&mut map)?,
-                Key::Declared("status") => slot_status.read(&mut map)?,
-                Key::Declared("targetSobjectType") => slot_target_sobject_type.read(&mut map)?,
+                Some(0) => read_single(&mut slot_bulk_enabled, "bulkEnabled", &mut map)?,
+                Some(1) => read_single(&mut slot_bypass_triggers, "bypassTriggers", &mut map)?,
+                Some(2) => read_single(&mut slot_bypass_workflow, "bypassWorkflow", &mut map)?,
+                Some(3) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(4) => read_single(&mut slot_developer_name, "developerName", &mut map)?,
+                Some(5) => append(&mut slot_field_mappings, &mut map)?,
+                Some(6) => read_single(&mut slot_master_label, "masterLabel", &mut map)?,
+                Some(7) => read_single(&mut slot_match_rule, "matchRule", &mut map)?,
+                Some(8) => {
+                    read_single(&mut slot_source_sobject_type, "sourceSobjectType", &mut map)?
+                }
+                Some(9) => read_single(&mut slot_status, "status", &mut map)?,
+                Some(10) => {
+                    read_single(&mut slot_target_sobject_type, "targetSobjectType", &mut map)?
+                }
                 _ => ignore(&mut map)?,
             }
         }
+        let slot_status = required(slot_status, "status", &map)?;
         Ok(Self {
-            bulk_enabled: slot_bulk_enabled.or_default(),
-            bypass_triggers: slot_bypass_triggers.or_default(),
-            bypass_workflow: slot_bypass_workflow.or_default(),
-            description: slot_description.or_default(),
-            developer_name: slot_developer_name.or_default(),
-            field_mappings: slot_field_mappings.finish(),
-            master_label: slot_master_label.or_default(),
-            match_rule: slot_match_rule.or_default(),
-            source_sobject_type: slot_source_sobject_type.or_default(),
-            status: slot_status.required(&map)?,
-            target_sobject_type: slot_target_sobject_type.or_default(),
+            bulk_enabled: slot_bulk_enabled.unwrap_or_default(),
+            bypass_triggers: slot_bypass_triggers.unwrap_or_default(),
+            bypass_workflow: slot_bypass_workflow.unwrap_or_default(),
+            description: slot_description.unwrap_or_default(),
+            developer_name: slot_developer_name.unwrap_or_default(),
+            field_mappings: slot_field_mappings,
+            master_label: slot_master_label.unwrap_or_default(),
+            match_rule: slot_match_rule.unwrap_or_default(),
+            source_sobject_type: slot_source_sobject_type.unwrap_or_default(),
+            status: slot_status,
+            target_sobject_type: slot_target_sobject_type.unwrap_or_default(),
         })
     }
 }
@@ -3906,57 +3714,59 @@ impl<'de> crate::struct_reader::FromMap<'de> for DuplicateRule {
         "sortOrder",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
-        let mut slot_action_on_insert = crate::struct_reader::Single::new("actionOnInsert");
-        let mut slot_action_on_update = crate::struct_reader::Single::new("actionOnUpdate");
-        let mut slot_alert_text = crate::struct_reader::Single::new("alertText");
-        let mut slot_description = crate::struct_reader::Single::new("description");
-        let mut slot_duplicate_rule_filter =
-            crate::struct_reader::Single::new("duplicateRuleFilter");
-        let mut slot_duplicate_rule_match_rules = crate::struct_reader::List::new();
-        let mut slot_is_active = crate::struct_reader::Single::new("isActive");
-        let mut slot_master_label = crate::struct_reader::Single::new("masterLabel");
-        let mut slot_operations_on_insert = crate::struct_reader::List::new();
-        let mut slot_operations_on_update = crate::struct_reader::List::new();
-        let mut slot_security_option = crate::struct_reader::Single::new("securityOption");
-        let mut slot_sort_order = crate::struct_reader::Single::new("sortOrder");
+        use crate::struct_reader::{append, ignore, read_single, required, Keys};
+        let mut slot_full_name = None;
+        let mut slot_action_on_insert = None;
+        let mut slot_action_on_update = None;
+        let mut slot_alert_text = None;
+        let mut slot_description = None;
+        let mut slot_duplicate_rule_filter = None;
+        let mut slot_duplicate_rule_match_rules = Default::default();
+        let mut slot_is_active = None;
+        let mut slot_master_label = None;
+        let mut slot_operations_on_insert = Default::default();
+        let mut slot_operations_on_update = Default::default();
+        let mut slot_security_option = None;
+        let mut slot_sort_order = None;
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
-                Key::Declared("actionOnInsert") => slot_action_on_insert.read(&mut map)?,
-                Key::Declared("actionOnUpdate") => slot_action_on_update.read(&mut map)?,
-                Key::Declared("alertText") => slot_alert_text.read(&mut map)?,
-                Key::Declared("description") => slot_description.read(&mut map)?,
-                Key::Declared("duplicateRuleFilter") => {
-                    slot_duplicate_rule_filter.read(&mut map)?
-                }
-                Key::Declared("duplicateRuleMatchRules") => {
-                    slot_duplicate_rule_match_rules.read(&mut map)?
-                }
-                Key::Declared("isActive") => slot_is_active.read(&mut map)?,
-                Key::Declared("masterLabel") => slot_master_label.read(&mut map)?,
-                Key::Declared("operationsOnInsert") => slot_operations_on_insert.read(&mut map)?,
-                Key::Declared("operationsOnUpdate") => slot_operations_on_update.read(&mut map)?,
-                Key::Declared("securityOption") => slot_security_option.read(&mut map)?,
-                Key::Declared("sortOrder") => slot_sort_order.read(&mut map)?,
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(&mut slot_action_on_insert, "actionOnInsert", &mut map)?,
+                Some(2) => read_single(&mut slot_action_on_update, "actionOnUpdate", &mut map)?,
+                Some(3) => read_single(&mut slot_alert_text, "alertText", &mut map)?,
+                Some(4) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(5) => read_single(
+                    &mut slot_duplicate_rule_filter,
+                    "duplicateRuleFilter",
+                    &mut map,
+                )?,
+                Some(6) => append(&mut slot_duplicate_rule_match_rules, &mut map)?,
+                Some(7) => read_single(&mut slot_is_active, "isActive", &mut map)?,
+                Some(8) => read_single(&mut slot_master_label, "masterLabel", &mut map)?,
+                Some(9) => append(&mut slot_operations_on_insert, &mut map)?,
+                Some(10) => append(&mut slot_operations_on_update, &mut map)?,
+                Some(11) => read_single(&mut slot_security_option, "securityOption", &mut map)?,
+                Some(12) => read_single(&mut slot_sort_order, "sortOrder", &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
+        let slot_action_on_insert = required(slot_action_on_insert, "actionOnInsert", &map)?;
+        let slot_action_on_update = required(slot_action_on_update, "actionOnUpdate", &map)?;
+        let slot_security_option = required(slot_security_option, "securityOption", &map)?;
         Ok(Self {
-            full_name: slot_full_name.or_default(),
-            action_on_insert: slot_action_on_insert.required(&map)?,
-            action_on_update: slot_action_on_update.required(&map)?,
-            alert_text: slot_alert_text.or_default(),
-            description: slot_description.or_default(),
-            duplicate_rule_filter: slot_duplicate_rule_filter.or_default(),
-            duplicate_rule_match_rules: slot_duplicate_rule_match_rules.finish(),
-            is_active: slot_is_active.or_default(),
-            master_label: slot_master_label.or_default(),
-            operations_on_insert: slot_operations_on_insert.finish(),
-            operations_on_update: slot_operations_on_update.finish(),
-            security_option: slot_security_option.required(&map)?,
-            sort_order: slot_sort_order.or_default(),
+            full_name: slot_full_name.unwrap_or_default(),
+            action_on_insert: slot_action_on_insert,
+            action_on_update: slot_action_on_update,
+            alert_text: slot_alert_text.unwrap_or_default(),
+            description: slot_description.unwrap_or_default(),
+            duplicate_rule_filter: slot_duplicate_rule_filter.unwrap_or_default(),
+            duplicate_rule_match_rules: slot_duplicate_rule_match_rules,
+            is_active: slot_is_active.unwrap_or_default(),
+            master_label: slot_master_label.unwrap_or_default(),
+            operations_on_insert: slot_operations_on_insert,
+            operations_on_update: slot_operations_on_update,
+            security_option: slot_security_option,
+            sort_order: slot_sort_order.unwrap_or_default(),
         })
     }
 }
@@ -4270,21 +4080,19 @@ impl<'de> crate::struct_reader::FromMap<'de> for DuplicateRuleFilter {
     const NAME: &'static str = "DuplicateRuleFilter";
     const FIELDS: &'static [&'static str] = &["booleanFilter", "duplicateRuleFilterItems"];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_boolean_filter = crate::struct_reader::Single::new("booleanFilter");
-        let mut slot_duplicate_rule_filter_items = crate::struct_reader::List::new();
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_boolean_filter = None;
+        let mut slot_duplicate_rule_filter_items = Default::default();
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("booleanFilter") => slot_boolean_filter.read(&mut map)?,
-                Key::Declared("duplicateRuleFilterItems") => {
-                    slot_duplicate_rule_filter_items.read(&mut map)?
-                }
+                Some(0) => read_single(&mut slot_boolean_filter, "booleanFilter", &mut map)?,
+                Some(1) => append(&mut slot_duplicate_rule_filter_items, &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
         Ok(Self {
-            boolean_filter: slot_boolean_filter.or_default(),
-            duplicate_rule_filter_items: slot_duplicate_rule_filter_items.finish(),
+            boolean_filter: slot_boolean_filter.unwrap_or_default(),
+            duplicate_rule_filter_items: slot_duplicate_rule_filter_items,
         })
     }
 }
@@ -4353,7 +4161,7 @@ impl crate::descriptor::Described for DuplicateRuleFilter {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &DUPLICATE_RULE_FILTER_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct DuplicateRuleFilterItem {
     #[serde(rename = "field", default)]
@@ -4372,50 +4180,6 @@ pub struct DuplicateRuleFilterItem {
     pub sort_order: i32,
     #[serde(rename = "table", default)]
     pub table: String,
-}
-impl<'de> serde::Deserialize<'de> for DuplicateRuleFilterItem {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for DuplicateRuleFilterItem {
-    const NAME: &'static str = "DuplicateRuleFilterItem";
-    const FIELDS: &'static [&'static str] = &[
-        "field",
-        "operation",
-        "value",
-        "valueField",
-        "sortOrder",
-        "table",
-    ];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_field = crate::struct_reader::Single::new("field");
-        let mut slot_operation = crate::struct_reader::Single::new("operation");
-        let mut slot_value = crate::struct_reader::Single::new("value");
-        let mut slot_value_field = crate::struct_reader::Single::new("valueField");
-        let mut slot_sort_order = crate::struct_reader::Single::new("sortOrder");
-        let mut slot_table = crate::struct_reader::Single::new("table");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("field") => slot_field.read(&mut map)?,
-                Key::Declared("operation") => slot_operation.read(&mut map)?,
-                Key::Declared("value") => slot_value.read(&mut map)?,
-                Key::Declared("valueField") => slot_value_field.read(&mut map)?,
-                Key::Declared("sortOrder") => slot_sort_order.read(&mut map)?,
-                Key::Declared("table") => slot_table.read(&mut map)?,
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            field: slot_field.or_default(),
-            operation: slot_operation.required(&map)?,
-            value: slot_value.or_default(),
-            value_field: slot_value_field.or_default(),
-            sort_order: slot_sort_order.or_default(),
-            table: slot_table.or_default(),
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl DuplicateRuleFilterItem {
@@ -4558,7 +4322,7 @@ impl crate::descriptor::Described for DuplicateRuleFilterItem {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &DUPLICATE_RULE_FILTER_ITEM_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct DuplicateRuleMatchRule {
     #[serde(rename = "matchRuleSObjectType", default)]
@@ -4571,38 +4335,6 @@ pub struct DuplicateRuleMatchRule {
         skip_serializing_if = "Option::is_none"
     )]
     pub object_mapping: Option<crate::common::ObjectMapping>,
-}
-impl<'de> serde::Deserialize<'de> for DuplicateRuleMatchRule {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for DuplicateRuleMatchRule {
-    const NAME: &'static str = "DuplicateRuleMatchRule";
-    const FIELDS: &'static [&'static str] =
-        &["matchRuleSObjectType", "matchingRule", "objectMapping"];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_match_rule_s_object_type =
-            crate::struct_reader::Single::new("matchRuleSObjectType");
-        let mut slot_matching_rule = crate::struct_reader::Single::new("matchingRule");
-        let mut slot_object_mapping = crate::struct_reader::Single::new("objectMapping");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("matchRuleSObjectType") => {
-                    slot_match_rule_s_object_type.read(&mut map)?
-                }
-                Key::Declared("matchingRule") => slot_matching_rule.read(&mut map)?,
-                Key::Declared("objectMapping") => slot_object_mapping.read(&mut map)?,
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            match_rule_s_object_type: slot_match_rule_s_object_type.or_default(),
-            matching_rule: slot_matching_rule.or_default(),
-            object_mapping: slot_object_mapping.or_default(),
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl DuplicateRuleMatchRule {
@@ -4754,47 +4486,53 @@ impl<'de> crate::struct_reader::FromMap<'de> for EscalationAction {
         "notifyToTemplate",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_assigned_to = crate::struct_reader::Single::new("assignedTo");
-        let mut slot_assigned_to_template = crate::struct_reader::Single::new("assignedToTemplate");
-        let mut slot_assigned_to_type = crate::struct_reader::Single::new("assignedToType");
-        let mut slot_minutes_to_escalation =
-            crate::struct_reader::Single::new("minutesToEscalation");
-        let mut slot_notify_case_owner = crate::struct_reader::Single::new("notifyCaseOwner");
-        let mut slot_notify_email = crate::struct_reader::List::new();
-        let mut slot_notify_to = crate::struct_reader::Single::new("notifyTo");
-        let mut slot_notify_to_template = crate::struct_reader::Single::new("notifyToTemplate");
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        let mut slot_assigned_to = None;
+        let mut slot_assigned_to_template = None;
+        let mut slot_assigned_to_type = None;
+        let mut slot_minutes_to_escalation = None;
+        let mut slot_notify_case_owner = None;
+        let mut slot_notify_email = Default::default();
+        let mut slot_notify_to = None;
+        let mut slot_notify_to_template = None;
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("assignedTo") => slot_assigned_to.read(&mut map)?,
-                Key::Declared("assignedToTemplate") => slot_assigned_to_template.read(&mut map)?,
-                Key::Declared("assignedToType") => {
-                    slot_assigned_to_type
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("minutesToEscalation") => {
-                    slot_minutes_to_escalation
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("notifyCaseOwner") => {
-                    slot_notify_case_owner
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("notifyEmail") => slot_notify_email.read(&mut map)?,
-                Key::Declared("notifyTo") => slot_notify_to.read(&mut map)?,
-                Key::Declared("notifyToTemplate") => slot_notify_to_template.read(&mut map)?,
+                Some(0) => read_single(&mut slot_assigned_to, "assignedTo", &mut map)?,
+                Some(1) => read_single(
+                    &mut slot_assigned_to_template,
+                    "assignedToTemplate",
+                    &mut map,
+                )?,
+                Some(2) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_assigned_to_type,
+                    "assignedToType",
+                    &mut map,
+                )?,
+                Some(3) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_minutes_to_escalation,
+                    "minutesToEscalation",
+                    &mut map,
+                )?,
+                Some(4) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_notify_case_owner,
+                    "notifyCaseOwner",
+                    &mut map,
+                )?,
+                Some(5) => append(&mut slot_notify_email, &mut map)?,
+                Some(6) => read_single(&mut slot_notify_to, "notifyTo", &mut map)?,
+                Some(7) => read_single(&mut slot_notify_to_template, "notifyToTemplate", &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
         Ok(Self {
-            assigned_to: slot_assigned_to.or_default(),
-            assigned_to_template: slot_assigned_to_template.or_default(),
-            assigned_to_type: slot_assigned_to_type.or_default(),
-            minutes_to_escalation: slot_minutes_to_escalation.or_default(),
-            notify_case_owner: slot_notify_case_owner.or_default(),
-            notify_email: slot_notify_email.finish(),
-            notify_to: slot_notify_to.or_default(),
-            notify_to_template: slot_notify_to_template.or_default(),
+            assigned_to: slot_assigned_to.unwrap_or_default(),
+            assigned_to_template: slot_assigned_to_template.unwrap_or_default(),
+            assigned_to_type: slot_assigned_to_type.unwrap_or_default(),
+            minutes_to_escalation: slot_minutes_to_escalation.unwrap_or_default(),
+            notify_case_owner: slot_notify_case_owner.unwrap_or_default(),
+            notify_email: slot_notify_email,
+            notify_to: slot_notify_to.unwrap_or_default(),
+            notify_to_template: slot_notify_to_template.unwrap_or_default(),
         })
     }
 }
@@ -4981,24 +4719,26 @@ impl<'de> crate::struct_reader::FromMap<'de> for EscalationRule {
     const NAME: &'static str = "EscalationRule";
     const FIELDS: &'static [&'static str] = &["fullName", "active", "ruleEntry"];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
-        let mut slot_active = crate::struct_reader::Single::new("active");
-        let mut slot_rule_entry = crate::struct_reader::List::new();
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        let mut slot_full_name = None;
+        let mut slot_active = None;
+        let mut slot_rule_entry = Default::default();
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
-                Key::Declared("active") => {
-                    slot_active.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("ruleEntry") => slot_rule_entry.read(&mut map)?,
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_active,
+                    "active",
+                    &mut map,
+                )?,
+                Some(2) => append(&mut slot_rule_entry, &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
         Ok(Self {
-            full_name: slot_full_name.or_default(),
-            active: slot_active.or_default(),
-            rule_entry: slot_rule_entry.finish(),
+            full_name: slot_full_name.unwrap_or_default(),
+            active: slot_active.unwrap_or_default(),
+            rule_entry: slot_rule_entry,
         })
     }
 }
@@ -5107,19 +4847,19 @@ impl<'de> crate::struct_reader::FromMap<'de> for EscalationRules {
     const NAME: &'static str = "EscalationRules";
     const FIELDS: &'static [&'static str] = &["fullName", "escalationRule"];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
-        let mut slot_escalation_rule = crate::struct_reader::List::new();
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_full_name = None;
+        let mut slot_escalation_rule = Default::default();
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
-                Key::Declared("escalationRule") => slot_escalation_rule.read(&mut map)?,
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => append(&mut slot_escalation_rule, &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
         Ok(Self {
-            full_name: slot_full_name.or_default(),
-            escalation_rule: slot_escalation_rule.finish(),
+            full_name: slot_full_name.unwrap_or_default(),
+            escalation_rule: slot_escalation_rule,
         })
     }
 }
@@ -5284,25 +5024,25 @@ impl<'de> crate::struct_reader::FromMap<'de> for FieldMapping {
         "masterLabel",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_s_object_type = crate::struct_reader::Single::new("SObjectType");
-        let mut slot_developer_name = crate::struct_reader::Single::new("developerName");
-        let mut slot_field_mapping_rows = crate::struct_reader::List::new();
-        let mut slot_master_label = crate::struct_reader::Single::new("masterLabel");
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_s_object_type = None;
+        let mut slot_developer_name = None;
+        let mut slot_field_mapping_rows = Default::default();
+        let mut slot_master_label = None;
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("SObjectType") => slot_s_object_type.read(&mut map)?,
-                Key::Declared("developerName") => slot_developer_name.read(&mut map)?,
-                Key::Declared("fieldMappingRows") => slot_field_mapping_rows.read(&mut map)?,
-                Key::Declared("masterLabel") => slot_master_label.read(&mut map)?,
+                Some(0) => read_single(&mut slot_s_object_type, "SObjectType", &mut map)?,
+                Some(1) => read_single(&mut slot_developer_name, "developerName", &mut map)?,
+                Some(2) => append(&mut slot_field_mapping_rows, &mut map)?,
+                Some(3) => read_single(&mut slot_master_label, "masterLabel", &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
         Ok(Self {
-            s_object_type: slot_s_object_type.or_default(),
-            developer_name: slot_developer_name.or_default(),
-            field_mapping_rows: slot_field_mapping_rows.finish(),
-            master_label: slot_master_label.or_default(),
+            s_object_type: slot_s_object_type.unwrap_or_default(),
+            developer_name: slot_developer_name.unwrap_or_default(),
+            field_mapping_rows: slot_field_mapping_rows,
+            master_label: slot_master_label.unwrap_or_default(),
         })
     }
 }
@@ -5412,7 +5152,7 @@ pub(crate) static FIELD_MAPPING_DESCRIPTOR: crate::descriptor::TypeDescriptor =
 impl crate::descriptor::Described for FieldMapping {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FIELD_MAPPING_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct FieldMappingField {
     #[serde(rename = "dataServiceField", default)]
@@ -5421,38 +5161,6 @@ pub struct FieldMappingField {
     pub data_service_object_name: String,
     #[serde(rename = "priority", default)]
     pub priority: i32,
-}
-impl<'de> serde::Deserialize<'de> for FieldMappingField {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for FieldMappingField {
-    const NAME: &'static str = "FieldMappingField";
-    const FIELDS: &'static [&'static str] =
-        &["dataServiceField", "dataServiceObjectName", "priority"];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_data_service_field = crate::struct_reader::Single::new("dataServiceField");
-        let mut slot_data_service_object_name =
-            crate::struct_reader::Single::new("dataServiceObjectName");
-        let mut slot_priority = crate::struct_reader::Single::new("priority");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("dataServiceField") => slot_data_service_field.read(&mut map)?,
-                Key::Declared("dataServiceObjectName") => {
-                    slot_data_service_object_name.read(&mut map)?
-                }
-                Key::Declared("priority") => slot_priority.read(&mut map)?,
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            data_service_field: slot_data_service_field.or_default(),
-            data_service_object_name: slot_data_service_object_name.or_default(),
-            priority: slot_priority.or_default(),
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl FieldMappingField {
@@ -5566,25 +5274,26 @@ impl<'de> crate::struct_reader::FromMap<'de> for FieldMappingRow {
         "mappingOperation",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_s_object_type = crate::struct_reader::Single::new("SObjectType");
-        let mut slot_field_mapping_fields = crate::struct_reader::List::new();
-        let mut slot_field_name = crate::struct_reader::Single::new("fieldName");
-        let mut slot_mapping_operation = crate::struct_reader::Single::new("mappingOperation");
+        use crate::struct_reader::{append, ignore, read_single, required, Keys};
+        let mut slot_s_object_type = None;
+        let mut slot_field_mapping_fields = Default::default();
+        let mut slot_field_name = None;
+        let mut slot_mapping_operation = None;
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("SObjectType") => slot_s_object_type.read(&mut map)?,
-                Key::Declared("fieldMappingFields") => slot_field_mapping_fields.read(&mut map)?,
-                Key::Declared("fieldName") => slot_field_name.read(&mut map)?,
-                Key::Declared("mappingOperation") => slot_mapping_operation.read(&mut map)?,
+                Some(0) => read_single(&mut slot_s_object_type, "SObjectType", &mut map)?,
+                Some(1) => append(&mut slot_field_mapping_fields, &mut map)?,
+                Some(2) => read_single(&mut slot_field_name, "fieldName", &mut map)?,
+                Some(3) => read_single(&mut slot_mapping_operation, "mappingOperation", &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
+        let slot_mapping_operation = required(slot_mapping_operation, "mappingOperation", &map)?;
         Ok(Self {
-            s_object_type: slot_s_object_type.or_default(),
-            field_mapping_fields: slot_field_mapping_fields.finish(),
-            field_name: slot_field_name.or_default(),
-            mapping_operation: slot_mapping_operation.required(&map)?,
+            s_object_type: slot_s_object_type.unwrap_or_default(),
+            field_mapping_fields: slot_field_mapping_fields,
+            field_name: slot_field_name.unwrap_or_default(),
+            mapping_operation: slot_mapping_operation,
         })
     }
 }
@@ -6097,31 +5806,32 @@ impl<'de> crate::struct_reader::FromMap<'de> for MatchingRule {
         "ruleStatus",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
-        let mut slot_boolean_filter = crate::struct_reader::Single::new("booleanFilter");
-        let mut slot_description = crate::struct_reader::Single::new("description");
-        let mut slot_label = crate::struct_reader::Single::new("label");
-        let mut slot_matching_rule_items = crate::struct_reader::List::new();
-        let mut slot_rule_status = crate::struct_reader::Single::new("ruleStatus");
+        use crate::struct_reader::{append, ignore, read_single, required, Keys};
+        let mut slot_full_name = None;
+        let mut slot_boolean_filter = None;
+        let mut slot_description = None;
+        let mut slot_label = None;
+        let mut slot_matching_rule_items = Default::default();
+        let mut slot_rule_status = None;
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
-                Key::Declared("booleanFilter") => slot_boolean_filter.read(&mut map)?,
-                Key::Declared("description") => slot_description.read(&mut map)?,
-                Key::Declared("label") => slot_label.read(&mut map)?,
-                Key::Declared("matchingRuleItems") => slot_matching_rule_items.read(&mut map)?,
-                Key::Declared("ruleStatus") => slot_rule_status.read(&mut map)?,
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(&mut slot_boolean_filter, "booleanFilter", &mut map)?,
+                Some(2) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(3) => read_single(&mut slot_label, "label", &mut map)?,
+                Some(4) => append(&mut slot_matching_rule_items, &mut map)?,
+                Some(5) => read_single(&mut slot_rule_status, "ruleStatus", &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
+        let slot_rule_status = required(slot_rule_status, "ruleStatus", &map)?;
         Ok(Self {
-            full_name: slot_full_name.or_default(),
-            boolean_filter: slot_boolean_filter.or_default(),
-            description: slot_description.or_default(),
-            label: slot_label.or_default(),
-            matching_rule_items: slot_matching_rule_items.finish(),
-            rule_status: slot_rule_status.required(&map)?,
+            full_name: slot_full_name.unwrap_or_default(),
+            boolean_filter: slot_boolean_filter.unwrap_or_default(),
+            description: slot_description.unwrap_or_default(),
+            label: slot_label.unwrap_or_default(),
+            matching_rule_items: slot_matching_rule_items,
+            rule_status: slot_rule_status,
         })
     }
 }
@@ -6271,12 +5981,13 @@ impl crate::component::MetadataType for MatchingRule {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct MatchingRuleItem {
     #[serde(
         rename = "blankValueBehavior",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub blank_value_behavior: Option<BlankValueBehavior>,
@@ -6284,37 +5995,6 @@ pub struct MatchingRuleItem {
     pub field_name: String,
     #[serde(rename = "matchingMethod")]
     pub matching_method: MatchingMethod,
-}
-impl<'de> serde::Deserialize<'de> for MatchingRuleItem {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for MatchingRuleItem {
-    const NAME: &'static str = "MatchingRuleItem";
-    const FIELDS: &'static [&'static str] = &["blankValueBehavior", "fieldName", "matchingMethod"];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_blank_value_behavior = crate::struct_reader::Single::new("blankValueBehavior");
-        let mut slot_field_name = crate::struct_reader::Single::new("fieldName");
-        let mut slot_matching_method = crate::struct_reader::Single::new("matchingMethod");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("blankValueBehavior") => {
-                    slot_blank_value_behavior
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("fieldName") => slot_field_name.read(&mut map)?,
-                Key::Declared("matchingMethod") => slot_matching_method.read(&mut map)?,
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            blank_value_behavior: slot_blank_value_behavior.or_default(),
-            field_name: slot_field_name.or_default(),
-            matching_method: slot_matching_method.required(&map)?,
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl MatchingRuleItem {
@@ -6494,19 +6174,19 @@ impl<'de> crate::struct_reader::FromMap<'de> for MatchingRules {
     const NAME: &'static str = "MatchingRules";
     const FIELDS: &'static [&'static str] = &["fullName", "matchingRules"];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
-        let mut slot_matching_rules = crate::struct_reader::List::new();
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_full_name = None;
+        let mut slot_matching_rules = Default::default();
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
-                Key::Declared("matchingRules") => slot_matching_rules.read(&mut map)?,
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => append(&mut slot_matching_rules, &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
         Ok(Self {
-            full_name: slot_full_name.or_default(),
-            matching_rules: slot_matching_rules.finish(),
+            full_name: slot_full_name.unwrap_or_default(),
+            matching_rules: slot_matching_rules,
         })
     }
 }
@@ -6583,48 +6263,18 @@ impl crate::component::MetadataType for MatchingRules {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct NextAutomatedApprover {
     #[serde(
         rename = "useApproverFieldOfRecordOwner",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub use_approver_field_of_record_owner: Option<bool>,
     #[serde(rename = "userHierarchyField", default)]
     pub user_hierarchy_field: String,
-}
-impl<'de> serde::Deserialize<'de> for NextAutomatedApprover {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for NextAutomatedApprover {
-    const NAME: &'static str = "NextAutomatedApprover";
-    const FIELDS: &'static [&'static str] =
-        &["useApproverFieldOfRecordOwner", "userHierarchyField"];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_use_approver_field_of_record_owner =
-            crate::struct_reader::Single::new("useApproverFieldOfRecordOwner");
-        let mut slot_user_hierarchy_field = crate::struct_reader::Single::new("userHierarchyField");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("useApproverFieldOfRecordOwner") => {
-                    slot_use_approver_field_of_record_owner
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("userHierarchyField") => slot_user_hierarchy_field.read(&mut map)?,
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            use_approver_field_of_record_owner: slot_use_approver_field_of_record_owner
-                .or_default(),
-            user_hierarchy_field: slot_user_hierarchy_field.or_default(),
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl NextAutomatedApprover {
@@ -7565,86 +7215,89 @@ impl<'de> crate::struct_reader::FromMap<'de> for RuleEntry {
         "template",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_assigned_to = crate::struct_reader::Single::new("assignedTo");
-        let mut slot_assigned_to_type = crate::struct_reader::Single::new("assignedToType");
-        let mut slot_boolean_filter = crate::struct_reader::Single::new("booleanFilter");
-        let mut slot_business_hours = crate::struct_reader::Single::new("businessHours");
-        let mut slot_business_hours_source =
-            crate::struct_reader::Single::new("businessHoursSource");
-        let mut slot_criteria_items = crate::struct_reader::List::new();
-        let mut slot_disable_escalation_when_modified =
-            crate::struct_reader::Single::new("disableEscalationWhenModified");
-        let mut slot_escalation_action = crate::struct_reader::List::new();
-        let mut slot_escalation_start_time =
-            crate::struct_reader::Single::new("escalationStartTime");
-        let mut slot_formula = crate::struct_reader::Single::new("formula");
-        let mut slot_notify_cc_recipients = crate::struct_reader::Single::new("notifyCcRecipients");
-        let mut slot_override_existing_teams =
-            crate::struct_reader::Single::new("overrideExistingTeams");
-        let mut slot_reply_to_email = crate::struct_reader::Single::new("replyToEmail");
-        let mut slot_sender_email = crate::struct_reader::Single::new("senderEmail");
-        let mut slot_sender_name = crate::struct_reader::Single::new("senderName");
-        let mut slot_team = crate::struct_reader::List::new();
-        let mut slot_template = crate::struct_reader::Single::new("template");
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        let mut slot_assigned_to = None;
+        let mut slot_assigned_to_type = None;
+        let mut slot_boolean_filter = None;
+        let mut slot_business_hours = None;
+        let mut slot_business_hours_source = None;
+        let mut slot_criteria_items = Default::default();
+        let mut slot_disable_escalation_when_modified = None;
+        let mut slot_escalation_action = Default::default();
+        let mut slot_escalation_start_time = None;
+        let mut slot_formula = None;
+        let mut slot_notify_cc_recipients = None;
+        let mut slot_override_existing_teams = None;
+        let mut slot_reply_to_email = None;
+        let mut slot_sender_email = None;
+        let mut slot_sender_name = None;
+        let mut slot_team = Default::default();
+        let mut slot_template = None;
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("assignedTo") => slot_assigned_to.read(&mut map)?,
-                Key::Declared("assignedToType") => {
-                    slot_assigned_to_type
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("booleanFilter") => slot_boolean_filter.read(&mut map)?,
-                Key::Declared("businessHours") => slot_business_hours.read(&mut map)?,
-                Key::Declared("businessHoursSource") => {
-                    slot_business_hours_source
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("criteriaItems") => slot_criteria_items.read(&mut map)?,
-                Key::Declared("disableEscalationWhenModified") => {
-                    slot_disable_escalation_when_modified
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("escalationAction") => slot_escalation_action.read(&mut map)?,
-                Key::Declared("escalationStartTime") => {
-                    slot_escalation_start_time
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("formula") => slot_formula.read(&mut map)?,
-                Key::Declared("notifyCcRecipients") => {
-                    slot_notify_cc_recipients
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("overrideExistingTeams") => {
-                    slot_override_existing_teams
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("replyToEmail") => slot_reply_to_email.read(&mut map)?,
-                Key::Declared("senderEmail") => slot_sender_email.read(&mut map)?,
-                Key::Declared("senderName") => slot_sender_name.read(&mut map)?,
-                Key::Declared("team") => slot_team.read(&mut map)?,
-                Key::Declared("template") => slot_template.read(&mut map)?,
+                Some(0) => read_single(&mut slot_assigned_to, "assignedTo", &mut map)?,
+                Some(1) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_assigned_to_type,
+                    "assignedToType",
+                    &mut map,
+                )?,
+                Some(2) => read_single(&mut slot_boolean_filter, "booleanFilter", &mut map)?,
+                Some(3) => read_single(&mut slot_business_hours, "businessHours", &mut map)?,
+                Some(4) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_business_hours_source,
+                    "businessHoursSource",
+                    &mut map,
+                )?,
+                Some(5) => append(&mut slot_criteria_items, &mut map)?,
+                Some(6) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_disable_escalation_when_modified,
+                    "disableEscalationWhenModified",
+                    &mut map,
+                )?,
+                Some(7) => append(&mut slot_escalation_action, &mut map)?,
+                Some(8) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_escalation_start_time,
+                    "escalationStartTime",
+                    &mut map,
+                )?,
+                Some(9) => read_single(&mut slot_formula, "formula", &mut map)?,
+                Some(10) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_notify_cc_recipients,
+                    "notifyCcRecipients",
+                    &mut map,
+                )?,
+                Some(11) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_override_existing_teams,
+                    "overrideExistingTeams",
+                    &mut map,
+                )?,
+                Some(12) => read_single(&mut slot_reply_to_email, "replyToEmail", &mut map)?,
+                Some(13) => read_single(&mut slot_sender_email, "senderEmail", &mut map)?,
+                Some(14) => read_single(&mut slot_sender_name, "senderName", &mut map)?,
+                Some(15) => append(&mut slot_team, &mut map)?,
+                Some(16) => read_single(&mut slot_template, "template", &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
         Ok(Self {
-            assigned_to: slot_assigned_to.or_default(),
-            assigned_to_type: slot_assigned_to_type.or_default(),
-            boolean_filter: slot_boolean_filter.or_default(),
-            business_hours: slot_business_hours.or_default(),
-            business_hours_source: slot_business_hours_source.or_default(),
-            criteria_items: slot_criteria_items.finish(),
-            disable_escalation_when_modified: slot_disable_escalation_when_modified.or_default(),
-            escalation_action: slot_escalation_action.finish(),
-            escalation_start_time: slot_escalation_start_time.or_default(),
-            formula: slot_formula.or_default(),
-            notify_cc_recipients: slot_notify_cc_recipients.or_default(),
-            override_existing_teams: slot_override_existing_teams.or_default(),
-            reply_to_email: slot_reply_to_email.or_default(),
-            sender_email: slot_sender_email.or_default(),
-            sender_name: slot_sender_name.or_default(),
-            team: slot_team.finish(),
-            template: slot_template.or_default(),
+            assigned_to: slot_assigned_to.unwrap_or_default(),
+            assigned_to_type: slot_assigned_to_type.unwrap_or_default(),
+            boolean_filter: slot_boolean_filter.unwrap_or_default(),
+            business_hours: slot_business_hours.unwrap_or_default(),
+            business_hours_source: slot_business_hours_source.unwrap_or_default(),
+            criteria_items: slot_criteria_items,
+            disable_escalation_when_modified: slot_disable_escalation_when_modified
+                .unwrap_or_default(),
+            escalation_action: slot_escalation_action,
+            escalation_start_time: slot_escalation_start_time.unwrap_or_default(),
+            formula: slot_formula.unwrap_or_default(),
+            notify_cc_recipients: slot_notify_cc_recipients.unwrap_or_default(),
+            override_existing_teams: slot_override_existing_teams.unwrap_or_default(),
+            reply_to_email: slot_reply_to_email.unwrap_or_default(),
+            sender_email: slot_sender_email.unwrap_or_default(),
+            sender_name: slot_sender_name.unwrap_or_default(),
+            team: slot_team,
+            template: slot_template.unwrap_or_default(),
         })
     }
 }
@@ -8213,46 +7866,46 @@ impl<'de> crate::struct_reader::FromMap<'de> for Workflow {
         "tasks",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
-        let mut slot_alerts = crate::struct_reader::List::new();
-        let mut slot_field_updates = crate::struct_reader::List::new();
-        let mut slot_flow_actions = crate::struct_reader::List::new();
-        let mut slot_flow_automation = crate::struct_reader::List::new();
-        let mut slot_knowledge_publishes = crate::struct_reader::List::new();
-        let mut slot_notifications = crate::struct_reader::List::new();
-        let mut slot_outbound_messages = crate::struct_reader::List::new();
-        let mut slot_rules = crate::struct_reader::List::new();
-        let mut slot_send = crate::struct_reader::List::new();
-        let mut slot_tasks = crate::struct_reader::List::new();
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_full_name = None;
+        let mut slot_alerts = Default::default();
+        let mut slot_field_updates = Default::default();
+        let mut slot_flow_actions = Default::default();
+        let mut slot_flow_automation = Default::default();
+        let mut slot_knowledge_publishes = Default::default();
+        let mut slot_notifications = Default::default();
+        let mut slot_outbound_messages = Default::default();
+        let mut slot_rules = Default::default();
+        let mut slot_send = Default::default();
+        let mut slot_tasks = Default::default();
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
-                Key::Declared("alerts") => slot_alerts.read(&mut map)?,
-                Key::Declared("fieldUpdates") => slot_field_updates.read(&mut map)?,
-                Key::Declared("flowActions") => slot_flow_actions.read(&mut map)?,
-                Key::Declared("flowAutomation") => slot_flow_automation.read(&mut map)?,
-                Key::Declared("knowledgePublishes") => slot_knowledge_publishes.read(&mut map)?,
-                Key::Declared("notifications") => slot_notifications.read(&mut map)?,
-                Key::Declared("outboundMessages") => slot_outbound_messages.read(&mut map)?,
-                Key::Declared("rules") => slot_rules.read(&mut map)?,
-                Key::Declared("send") => slot_send.read(&mut map)?,
-                Key::Declared("tasks") => slot_tasks.read(&mut map)?,
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => append(&mut slot_alerts, &mut map)?,
+                Some(2) => append(&mut slot_field_updates, &mut map)?,
+                Some(3) => append(&mut slot_flow_actions, &mut map)?,
+                Some(4) => append(&mut slot_flow_automation, &mut map)?,
+                Some(5) => append(&mut slot_knowledge_publishes, &mut map)?,
+                Some(6) => append(&mut slot_notifications, &mut map)?,
+                Some(7) => append(&mut slot_outbound_messages, &mut map)?,
+                Some(8) => append(&mut slot_rules, &mut map)?,
+                Some(9) => append(&mut slot_send, &mut map)?,
+                Some(10) => append(&mut slot_tasks, &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
         Ok(Self {
-            full_name: slot_full_name.or_default(),
-            alerts: slot_alerts.finish(),
-            field_updates: slot_field_updates.finish(),
-            flow_actions: slot_flow_actions.finish(),
-            flow_automation: slot_flow_automation.finish(),
-            knowledge_publishes: slot_knowledge_publishes.finish(),
-            notifications: slot_notifications.finish(),
-            outbound_messages: slot_outbound_messages.finish(),
-            rules: slot_rules.finish(),
-            send: slot_send.finish(),
-            tasks: slot_tasks.finish(),
+            full_name: slot_full_name.unwrap_or_default(),
+            alerts: slot_alerts,
+            field_updates: slot_field_updates,
+            flow_actions: slot_flow_actions,
+            flow_automation: slot_flow_automation,
+            knowledge_publishes: slot_knowledge_publishes,
+            notifications: slot_notifications,
+            outbound_messages: slot_outbound_messages,
+            rules: slot_rules,
+            send: slot_send,
+            tasks: slot_tasks,
         })
     }
 }
@@ -8566,45 +8219,48 @@ impl<'de> crate::struct_reader::FromMap<'de> for WorkflowAlert {
         "template",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
-        let mut slot_cc_emails = crate::struct_reader::List::new();
-        let mut slot_description = crate::struct_reader::Single::new("description");
-        let mut slot_prompt_template_version =
-            crate::struct_reader::Single::new("promptTemplateVersion");
-        let mut slot_protected = crate::struct_reader::Single::new("protected");
-        let mut slot_recipients = crate::struct_reader::List::new();
-        let mut slot_sender_address = crate::struct_reader::Single::new("senderAddress");
-        let mut slot_sender_type = crate::struct_reader::Single::new("senderType");
-        let mut slot_template = crate::struct_reader::Single::new("template");
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        let mut slot_full_name = None;
+        let mut slot_cc_emails = Default::default();
+        let mut slot_description = None;
+        let mut slot_prompt_template_version = None;
+        let mut slot_protected = None;
+        let mut slot_recipients = Default::default();
+        let mut slot_sender_address = None;
+        let mut slot_sender_type = None;
+        let mut slot_template = None;
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
-                Key::Declared("ccEmails") => slot_cc_emails.read(&mut map)?,
-                Key::Declared("description") => slot_description.read(&mut map)?,
-                Key::Declared("promptTemplateVersion") => {
-                    slot_prompt_template_version.read(&mut map)?
-                }
-                Key::Declared("protected") => slot_protected.read(&mut map)?,
-                Key::Declared("recipients") => slot_recipients.read(&mut map)?,
-                Key::Declared("senderAddress") => slot_sender_address.read(&mut map)?,
-                Key::Declared("senderType") => {
-                    slot_sender_type.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("template") => slot_template.read(&mut map)?,
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => append(&mut slot_cc_emails, &mut map)?,
+                Some(2) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(3) => read_single(
+                    &mut slot_prompt_template_version,
+                    "promptTemplateVersion",
+                    &mut map,
+                )?,
+                Some(4) => read_single(&mut slot_protected, "protected", &mut map)?,
+                Some(5) => append(&mut slot_recipients, &mut map)?,
+                Some(6) => read_single(&mut slot_sender_address, "senderAddress", &mut map)?,
+                Some(7) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_sender_type,
+                    "senderType",
+                    &mut map,
+                )?,
+                Some(8) => read_single(&mut slot_template, "template", &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
         Ok(Self {
-            full_name: slot_full_name.or_default(),
-            cc_emails: slot_cc_emails.finish(),
-            description: slot_description.or_default(),
-            prompt_template_version: slot_prompt_template_version.or_default(),
-            protected: slot_protected.or_default(),
-            recipients: slot_recipients.finish(),
-            sender_address: slot_sender_address.or_default(),
-            sender_type: slot_sender_type.or_default(),
-            template: slot_template.or_default(),
+            full_name: slot_full_name.unwrap_or_default(),
+            cc_emails: slot_cc_emails,
+            description: slot_description.unwrap_or_default(),
+            prompt_template_version: slot_prompt_template_version.unwrap_or_default(),
+            protected: slot_protected.unwrap_or_default(),
+            recipients: slot_recipients,
+            sender_address: slot_sender_address.unwrap_or_default(),
+            sender_type: slot_sender_type.unwrap_or_default(),
+            template: slot_template.unwrap_or_default(),
         })
     }
 }
@@ -8814,7 +8470,7 @@ impl crate::component::MetadataType for WorkflowAlert {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct WorkflowEmailRecipient {
     #[serde(rename = "field", default, skip_serializing_if = "Option::is_none")]
@@ -8823,34 +8479,6 @@ pub struct WorkflowEmailRecipient {
     pub recipient: Option<String>,
     #[serde(rename = "type")]
     pub r#type: ActionEmailRecipientTypes,
-}
-impl<'de> serde::Deserialize<'de> for WorkflowEmailRecipient {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for WorkflowEmailRecipient {
-    const NAME: &'static str = "WorkflowEmailRecipient";
-    const FIELDS: &'static [&'static str] = &["field", "recipient", "type"];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_field = crate::struct_reader::Single::new("field");
-        let mut slot_recipient = crate::struct_reader::Single::new("recipient");
-        let mut slot_type = crate::struct_reader::Single::new("type");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("field") => slot_field.read(&mut map)?,
-                Key::Declared("recipient") => slot_recipient.read(&mut map)?,
-                Key::Declared("type") => slot_type.read(&mut map)?,
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            field: slot_field.or_default(),
-            recipient: slot_recipient.or_default(),
-            r#type: slot_type.required(&map)?,
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl WorkflowEmailRecipient {
@@ -8934,7 +8562,7 @@ impl crate::descriptor::Described for WorkflowEmailRecipient {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &WORKFLOW_EMAIL_RECIPIENT_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct WorkflowFieldUpdate {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -8964,6 +8592,7 @@ pub struct WorkflowFieldUpdate {
     #[serde(
         rename = "lookupValueType",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub lookup_value_type: Option<LookupValueType>,
@@ -8978,6 +8607,7 @@ pub struct WorkflowFieldUpdate {
     #[serde(
         rename = "reevaluateOnChange",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub reevaluate_on_change: Option<bool>,
@@ -8987,84 +8617,6 @@ pub struct WorkflowFieldUpdate {
         skip_serializing_if = "Option::is_none"
     )]
     pub target_object: Option<String>,
-}
-impl<'de> serde::Deserialize<'de> for WorkflowFieldUpdate {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for WorkflowFieldUpdate {
-    const NAME: &'static str = "WorkflowFieldUpdate";
-    const FIELDS: &'static [&'static str] = &[
-        "fullName",
-        "description",
-        "field",
-        "formula",
-        "literalValue",
-        "lookupValue",
-        "lookupValueType",
-        "name",
-        "notifyAssignee",
-        "operation",
-        "protected",
-        "reevaluateOnChange",
-        "targetObject",
-    ];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
-        let mut slot_description = crate::struct_reader::Single::new("description");
-        let mut slot_field = crate::struct_reader::Single::new("field");
-        let mut slot_formula = crate::struct_reader::Single::new("formula");
-        let mut slot_literal_value = crate::struct_reader::Single::new("literalValue");
-        let mut slot_lookup_value = crate::struct_reader::Single::new("lookupValue");
-        let mut slot_lookup_value_type = crate::struct_reader::Single::new("lookupValueType");
-        let mut slot_name = crate::struct_reader::Single::new("name");
-        let mut slot_notify_assignee = crate::struct_reader::Single::new("notifyAssignee");
-        let mut slot_operation = crate::struct_reader::Single::new("operation");
-        let mut slot_protected = crate::struct_reader::Single::new("protected");
-        let mut slot_reevaluate_on_change = crate::struct_reader::Single::new("reevaluateOnChange");
-        let mut slot_target_object = crate::struct_reader::Single::new("targetObject");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
-                Key::Declared("description") => slot_description.read(&mut map)?,
-                Key::Declared("field") => slot_field.read(&mut map)?,
-                Key::Declared("formula") => slot_formula.read(&mut map)?,
-                Key::Declared("literalValue") => slot_literal_value.read(&mut map)?,
-                Key::Declared("lookupValue") => slot_lookup_value.read(&mut map)?,
-                Key::Declared("lookupValueType") => {
-                    slot_lookup_value_type
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("name") => slot_name.read(&mut map)?,
-                Key::Declared("notifyAssignee") => slot_notify_assignee.read(&mut map)?,
-                Key::Declared("operation") => slot_operation.read(&mut map)?,
-                Key::Declared("protected") => slot_protected.read(&mut map)?,
-                Key::Declared("reevaluateOnChange") => {
-                    slot_reevaluate_on_change
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("targetObject") => slot_target_object.read(&mut map)?,
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            full_name: slot_full_name.or_default(),
-            description: slot_description.or_default(),
-            field: slot_field.or_default(),
-            formula: slot_formula.or_default(),
-            literal_value: slot_literal_value.or_default(),
-            lookup_value: slot_lookup_value.or_default(),
-            lookup_value_type: slot_lookup_value_type.or_default(),
-            name: slot_name.or_default(),
-            notify_assignee: slot_notify_assignee.or_default(),
-            operation: slot_operation.required(&map)?,
-            protected: slot_protected.or_default(),
-            reevaluate_on_change: slot_reevaluate_on_change.or_default(),
-            target_object: slot_target_object.or_default(),
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl WorkflowFieldUpdate {
@@ -9340,7 +8892,7 @@ impl crate::component::MetadataType for WorkflowFieldUpdate {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct WorkflowFlowAutomation {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -9372,6 +8924,7 @@ pub struct WorkflowFlowAutomation {
     #[serde(
         rename = "isFlowAccessEnabled",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_flow_access_enabled: Option<bool>,
@@ -9399,76 +8952,6 @@ pub struct WorkflowFlowAutomation {
         skip_serializing_if = "Option::is_none"
     )]
     pub object_type: Option<String>,
-}
-impl<'de> serde::Deserialize<'de> for WorkflowFlowAutomation {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for WorkflowFlowAutomation {
-    const NAME: &'static str = "WorkflowFlowAutomation";
-    const FIELDS: &'static [&'static str] = &[
-        "fullName",
-        "activeOrLastInactiveVersion",
-        "activeOrLatestVersion",
-        "activeVersion",
-        "fireflyGuid",
-        "isFlowAccessEnabled",
-        "latestVersion",
-        "masterLabel",
-        "migratedFrom",
-        "objectType",
-    ];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
-        let mut slot_active_or_last_inactive_version =
-            crate::struct_reader::Single::new("activeOrLastInactiveVersion");
-        let mut slot_active_or_latest_version =
-            crate::struct_reader::Single::new("activeOrLatestVersion");
-        let mut slot_active_version = crate::struct_reader::Single::new("activeVersion");
-        let mut slot_firefly_guid = crate::struct_reader::Single::new("fireflyGuid");
-        let mut slot_is_flow_access_enabled =
-            crate::struct_reader::Single::new("isFlowAccessEnabled");
-        let mut slot_latest_version = crate::struct_reader::Single::new("latestVersion");
-        let mut slot_master_label = crate::struct_reader::Single::new("masterLabel");
-        let mut slot_migrated_from = crate::struct_reader::Single::new("migratedFrom");
-        let mut slot_object_type = crate::struct_reader::Single::new("objectType");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
-                Key::Declared("activeOrLastInactiveVersion") => {
-                    slot_active_or_last_inactive_version.read(&mut map)?
-                }
-                Key::Declared("activeOrLatestVersion") => {
-                    slot_active_or_latest_version.read(&mut map)?
-                }
-                Key::Declared("activeVersion") => slot_active_version.read(&mut map)?,
-                Key::Declared("fireflyGuid") => slot_firefly_guid.read(&mut map)?,
-                Key::Declared("isFlowAccessEnabled") => {
-                    slot_is_flow_access_enabled
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("latestVersion") => slot_latest_version.read(&mut map)?,
-                Key::Declared("masterLabel") => slot_master_label.read(&mut map)?,
-                Key::Declared("migratedFrom") => slot_migrated_from.read(&mut map)?,
-                Key::Declared("objectType") => slot_object_type.read(&mut map)?,
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            full_name: slot_full_name.or_default(),
-            active_or_last_inactive_version: slot_active_or_last_inactive_version.or_default(),
-            active_or_latest_version: slot_active_or_latest_version.or_default(),
-            active_version: slot_active_version.or_default(),
-            firefly_guid: slot_firefly_guid.or_default(),
-            is_flow_access_enabled: slot_is_flow_access_enabled.or_default(),
-            latest_version: slot_latest_version.or_default(),
-            master_label: slot_master_label.or_default(),
-            migrated_from: slot_migrated_from.or_default(),
-            object_type: slot_object_type.or_default(),
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl WorkflowFlowAutomation {
@@ -9681,7 +9164,7 @@ impl crate::component::MetadataType for WorkflowFlowAutomation {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct WorkflowKnowledgePublish {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -9700,50 +9183,6 @@ pub struct WorkflowKnowledgePublish {
     pub language: Option<String>,
     #[serde(rename = "protected", default)]
     pub protected: bool,
-}
-impl<'de> serde::Deserialize<'de> for WorkflowKnowledgePublish {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for WorkflowKnowledgePublish {
-    const NAME: &'static str = "WorkflowKnowledgePublish";
-    const FIELDS: &'static [&'static str] = &[
-        "fullName",
-        "action",
-        "description",
-        "label",
-        "language",
-        "protected",
-    ];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
-        let mut slot_action = crate::struct_reader::Single::new("action");
-        let mut slot_description = crate::struct_reader::Single::new("description");
-        let mut slot_label = crate::struct_reader::Single::new("label");
-        let mut slot_language = crate::struct_reader::Single::new("language");
-        let mut slot_protected = crate::struct_reader::Single::new("protected");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
-                Key::Declared("action") => slot_action.read(&mut map)?,
-                Key::Declared("description") => slot_description.read(&mut map)?,
-                Key::Declared("label") => slot_label.read(&mut map)?,
-                Key::Declared("language") => slot_language.read(&mut map)?,
-                Key::Declared("protected") => slot_protected.read(&mut map)?,
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            full_name: slot_full_name.or_default(),
-            action: slot_action.required(&map)?,
-            description: slot_description.or_default(),
-            label: slot_label.or_default(),
-            language: slot_language.or_default(),
-            protected: slot_protected.or_default(),
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl WorkflowKnowledgePublish {
@@ -9892,7 +9331,7 @@ impl crate::component::MetadataType for WorkflowKnowledgePublish {
 /// The Metadata API type `WorkflowNotification`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-workflownotification.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct WorkflowNotification {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -9900,6 +9339,7 @@ pub struct WorkflowNotification {
     #[serde(
         rename = "isProtected",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_protected: Option<bool>,
@@ -9908,6 +9348,7 @@ pub struct WorkflowNotification {
     #[serde(
         rename = "notificationType",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub notification_type: Option<NotificationDefinitionType>,
@@ -9920,6 +9361,7 @@ pub struct WorkflowNotification {
     #[serde(
         rename = "referenceObject",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub reference_object: Option<NotificationTriggerObject>,
@@ -9935,77 +9377,6 @@ pub struct WorkflowNotification {
     pub trigger_event_type: NotificationTriggerType,
     #[serde(rename = "usageType")]
     pub usage_type: NotificationUsageType,
-}
-impl<'de> serde::Deserialize<'de> for WorkflowNotification {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for WorkflowNotification {
-    const NAME: &'static str = "WorkflowNotification";
-    const FIELDS: &'static [&'static str] = &[
-        "fullName",
-        "isProtected",
-        "masterLabel",
-        "notificationType",
-        "refObjectApiName",
-        "referenceObject",
-        "relatedObjectApiRef",
-        "status",
-        "triggerEventType",
-        "usageType",
-    ];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
-        let mut slot_is_protected = crate::struct_reader::Single::new("isProtected");
-        let mut slot_master_label = crate::struct_reader::Single::new("masterLabel");
-        let mut slot_notification_type = crate::struct_reader::Single::new("notificationType");
-        let mut slot_ref_object_api_name = crate::struct_reader::Single::new("refObjectApiName");
-        let mut slot_reference_object = crate::struct_reader::Single::new("referenceObject");
-        let mut slot_related_object_api_ref =
-            crate::struct_reader::Single::new("relatedObjectApiRef");
-        let mut slot_status = crate::struct_reader::Single::new("status");
-        let mut slot_trigger_event_type = crate::struct_reader::Single::new("triggerEventType");
-        let mut slot_usage_type = crate::struct_reader::Single::new("usageType");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
-                Key::Declared("isProtected") => {
-                    slot_is_protected.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("masterLabel") => slot_master_label.read(&mut map)?,
-                Key::Declared("notificationType") => {
-                    slot_notification_type
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("refObjectApiName") => slot_ref_object_api_name.read(&mut map)?,
-                Key::Declared("referenceObject") => {
-                    slot_reference_object
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("relatedObjectApiRef") => {
-                    slot_related_object_api_ref.read(&mut map)?
-                }
-                Key::Declared("status") => slot_status.read(&mut map)?,
-                Key::Declared("triggerEventType") => slot_trigger_event_type.read(&mut map)?,
-                Key::Declared("usageType") => slot_usage_type.read(&mut map)?,
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            full_name: slot_full_name.or_default(),
-            is_protected: slot_is_protected.or_default(),
-            master_label: slot_master_label.or_default(),
-            notification_type: slot_notification_type.or_default(),
-            ref_object_api_name: slot_ref_object_api_name.or_default(),
-            reference_object: slot_reference_object.or_default(),
-            related_object_api_ref: slot_related_object_api_ref.or_default(),
-            status: slot_status.required(&map)?,
-            trigger_event_type: slot_trigger_event_type.required(&map)?,
-            usage_type: slot_usage_type.required(&map)?,
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl WorkflowNotification {
@@ -10290,47 +9661,47 @@ impl<'de> crate::struct_reader::FromMap<'de> for WorkflowOutboundMessage {
         "useDeadLetterQueue",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
-        let mut slot_api_version = crate::struct_reader::Single::new("apiVersion");
-        let mut slot_description = crate::struct_reader::Single::new("description");
-        let mut slot_endpoint_url = crate::struct_reader::Single::new("endpointUrl");
-        let mut slot_fields = crate::struct_reader::List::new();
-        let mut slot_include_session_id = crate::struct_reader::Single::new("includeSessionId");
-        let mut slot_integration_user = crate::struct_reader::Single::new("integrationUser");
-        let mut slot_name = crate::struct_reader::Single::new("name");
-        let mut slot_protected = crate::struct_reader::Single::new("protected");
-        let mut slot_use_dead_letter_queue =
-            crate::struct_reader::Single::new("useDeadLetterQueue");
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        let mut slot_full_name = None;
+        let mut slot_api_version = None;
+        let mut slot_description = None;
+        let mut slot_endpoint_url = None;
+        let mut slot_fields = Default::default();
+        let mut slot_include_session_id = None;
+        let mut slot_integration_user = None;
+        let mut slot_name = None;
+        let mut slot_protected = None;
+        let mut slot_use_dead_letter_queue = None;
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
-                Key::Declared("apiVersion") => slot_api_version.read(&mut map)?,
-                Key::Declared("description") => slot_description.read(&mut map)?,
-                Key::Declared("endpointUrl") => slot_endpoint_url.read(&mut map)?,
-                Key::Declared("fields") => slot_fields.read(&mut map)?,
-                Key::Declared("includeSessionId") => slot_include_session_id.read(&mut map)?,
-                Key::Declared("integrationUser") => slot_integration_user.read(&mut map)?,
-                Key::Declared("name") => slot_name.read(&mut map)?,
-                Key::Declared("protected") => slot_protected.read(&mut map)?,
-                Key::Declared("useDeadLetterQueue") => {
-                    slot_use_dead_letter_queue
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(&mut slot_api_version, "apiVersion", &mut map)?,
+                Some(2) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(3) => read_single(&mut slot_endpoint_url, "endpointUrl", &mut map)?,
+                Some(4) => append(&mut slot_fields, &mut map)?,
+                Some(5) => read_single(&mut slot_include_session_id, "includeSessionId", &mut map)?,
+                Some(6) => read_single(&mut slot_integration_user, "integrationUser", &mut map)?,
+                Some(7) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(8) => read_single(&mut slot_protected, "protected", &mut map)?,
+                Some(9) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_use_dead_letter_queue,
+                    "useDeadLetterQueue",
+                    &mut map,
+                )?,
                 _ => ignore(&mut map)?,
             }
         }
         Ok(Self {
-            full_name: slot_full_name.or_default(),
-            api_version: slot_api_version.or_default(),
-            description: slot_description.or_default(),
-            endpoint_url: slot_endpoint_url.or_default(),
-            fields: slot_fields.finish(),
-            include_session_id: slot_include_session_id.or_default(),
-            integration_user: slot_integration_user.or_default(),
-            name: slot_name.or_default(),
-            protected: slot_protected.or_default(),
-            use_dead_letter_queue: slot_use_dead_letter_queue.or_default(),
+            full_name: slot_full_name.unwrap_or_default(),
+            api_version: slot_api_version.unwrap_or_default(),
+            description: slot_description.unwrap_or_default(),
+            endpoint_url: slot_endpoint_url.unwrap_or_default(),
+            fields: slot_fields,
+            include_session_id: slot_include_session_id.unwrap_or_default(),
+            integration_user: slot_integration_user.unwrap_or_default(),
+            name: slot_name.unwrap_or_default(),
+            protected: slot_protected.unwrap_or_default(),
+            use_dead_letter_queue: slot_use_dead_letter_queue.unwrap_or_default(),
         })
     }
 }
@@ -10611,48 +9982,48 @@ impl<'de> crate::struct_reader::FromMap<'de> for WorkflowRule {
         "workflowTimeTriggers",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
-        let mut slot_actions = crate::struct_reader::List::new();
-        let mut slot_active = crate::struct_reader::Single::new("active");
-        let mut slot_boolean_filter = crate::struct_reader::Single::new("booleanFilter");
-        let mut slot_criteria_items = crate::struct_reader::List::new();
-        let mut slot_description = crate::struct_reader::Single::new("description");
-        let mut slot_failed_migration_tool_version =
-            crate::struct_reader::Single::new("failedMigrationToolVersion");
-        let mut slot_formula = crate::struct_reader::Single::new("formula");
-        let mut slot_trigger_type = crate::struct_reader::Single::new("triggerType");
-        let mut slot_workflow_time_triggers = crate::struct_reader::List::new();
+        use crate::struct_reader::{append, ignore, read_single, required, Keys};
+        let mut slot_full_name = None;
+        let mut slot_actions = Default::default();
+        let mut slot_active = None;
+        let mut slot_boolean_filter = None;
+        let mut slot_criteria_items = Default::default();
+        let mut slot_description = None;
+        let mut slot_failed_migration_tool_version = None;
+        let mut slot_formula = None;
+        let mut slot_trigger_type = None;
+        let mut slot_workflow_time_triggers = Default::default();
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
-                Key::Declared("actions") => slot_actions.read(&mut map)?,
-                Key::Declared("active") => slot_active.read(&mut map)?,
-                Key::Declared("booleanFilter") => slot_boolean_filter.read(&mut map)?,
-                Key::Declared("criteriaItems") => slot_criteria_items.read(&mut map)?,
-                Key::Declared("description") => slot_description.read(&mut map)?,
-                Key::Declared("failedMigrationToolVersion") => {
-                    slot_failed_migration_tool_version.read(&mut map)?
-                }
-                Key::Declared("formula") => slot_formula.read(&mut map)?,
-                Key::Declared("triggerType") => slot_trigger_type.read(&mut map)?,
-                Key::Declared("workflowTimeTriggers") => {
-                    slot_workflow_time_triggers.read(&mut map)?
-                }
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => append(&mut slot_actions, &mut map)?,
+                Some(2) => read_single(&mut slot_active, "active", &mut map)?,
+                Some(3) => read_single(&mut slot_boolean_filter, "booleanFilter", &mut map)?,
+                Some(4) => append(&mut slot_criteria_items, &mut map)?,
+                Some(5) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(6) => read_single(
+                    &mut slot_failed_migration_tool_version,
+                    "failedMigrationToolVersion",
+                    &mut map,
+                )?,
+                Some(7) => read_single(&mut slot_formula, "formula", &mut map)?,
+                Some(8) => read_single(&mut slot_trigger_type, "triggerType", &mut map)?,
+                Some(9) => append(&mut slot_workflow_time_triggers, &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
+        let slot_trigger_type = required(slot_trigger_type, "triggerType", &map)?;
         Ok(Self {
-            full_name: slot_full_name.or_default(),
-            actions: slot_actions.finish(),
-            active: slot_active.or_default(),
-            boolean_filter: slot_boolean_filter.or_default(),
-            criteria_items: slot_criteria_items.finish(),
-            description: slot_description.or_default(),
-            failed_migration_tool_version: slot_failed_migration_tool_version.or_default(),
-            formula: slot_formula.or_default(),
-            trigger_type: slot_trigger_type.required(&map)?,
-            workflow_time_triggers: slot_workflow_time_triggers.finish(),
+            full_name: slot_full_name.unwrap_or_default(),
+            actions: slot_actions,
+            active: slot_active.unwrap_or_default(),
+            boolean_filter: slot_boolean_filter.unwrap_or_default(),
+            criteria_items: slot_criteria_items,
+            description: slot_description.unwrap_or_default(),
+            failed_migration_tool_version: slot_failed_migration_tool_version.unwrap_or_default(),
+            formula: slot_formula.unwrap_or_default(),
+            trigger_type: slot_trigger_type,
+            workflow_time_triggers: slot_workflow_time_triggers,
         })
     }
 }
@@ -10883,7 +10254,7 @@ impl crate::component::MetadataType for WorkflowRule {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct WorkflowSend {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -10902,50 +10273,6 @@ pub struct WorkflowSend {
     pub language: Option<String>,
     #[serde(rename = "protected", default)]
     pub protected: bool,
-}
-impl<'de> serde::Deserialize<'de> for WorkflowSend {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for WorkflowSend {
-    const NAME: &'static str = "WorkflowSend";
-    const FIELDS: &'static [&'static str] = &[
-        "fullName",
-        "action",
-        "description",
-        "label",
-        "language",
-        "protected",
-    ];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
-        let mut slot_action = crate::struct_reader::Single::new("action");
-        let mut slot_description = crate::struct_reader::Single::new("description");
-        let mut slot_label = crate::struct_reader::Single::new("label");
-        let mut slot_language = crate::struct_reader::Single::new("language");
-        let mut slot_protected = crate::struct_reader::Single::new("protected");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
-                Key::Declared("action") => slot_action.read(&mut map)?,
-                Key::Declared("description") => slot_description.read(&mut map)?,
-                Key::Declared("label") => slot_label.read(&mut map)?,
-                Key::Declared("language") => slot_language.read(&mut map)?,
-                Key::Declared("protected") => slot_protected.read(&mut map)?,
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            full_name: slot_full_name.or_default(),
-            action: slot_action.required(&map)?,
-            description: slot_description.or_default(),
-            label: slot_label.or_default(),
-            language: slot_language.or_default(),
-            protected: slot_protected.or_default(),
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl WorkflowSend {
@@ -11090,7 +10417,7 @@ impl crate::component::MetadataType for WorkflowSend {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct WorkflowTask {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -11127,70 +10454,6 @@ pub struct WorkflowTask {
     pub status: String,
     #[serde(rename = "subject", default)]
     pub subject: String,
-}
-impl<'de> serde::Deserialize<'de> for WorkflowTask {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for WorkflowTask {
-    const NAME: &'static str = "WorkflowTask";
-    const FIELDS: &'static [&'static str] = &[
-        "fullName",
-        "assignedTo",
-        "assignedToType",
-        "description",
-        "dueDateOffset",
-        "notifyAssignee",
-        "offsetFromField",
-        "priority",
-        "protected",
-        "status",
-        "subject",
-    ];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
-        let mut slot_assigned_to = crate::struct_reader::Single::new("assignedTo");
-        let mut slot_assigned_to_type = crate::struct_reader::Single::new("assignedToType");
-        let mut slot_description = crate::struct_reader::Single::new("description");
-        let mut slot_due_date_offset = crate::struct_reader::Single::new("dueDateOffset");
-        let mut slot_notify_assignee = crate::struct_reader::Single::new("notifyAssignee");
-        let mut slot_offset_from_field = crate::struct_reader::Single::new("offsetFromField");
-        let mut slot_priority = crate::struct_reader::Single::new("priority");
-        let mut slot_protected = crate::struct_reader::Single::new("protected");
-        let mut slot_status = crate::struct_reader::Single::new("status");
-        let mut slot_subject = crate::struct_reader::Single::new("subject");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
-                Key::Declared("assignedTo") => slot_assigned_to.read(&mut map)?,
-                Key::Declared("assignedToType") => slot_assigned_to_type.read(&mut map)?,
-                Key::Declared("description") => slot_description.read(&mut map)?,
-                Key::Declared("dueDateOffset") => slot_due_date_offset.read(&mut map)?,
-                Key::Declared("notifyAssignee") => slot_notify_assignee.read(&mut map)?,
-                Key::Declared("offsetFromField") => slot_offset_from_field.read(&mut map)?,
-                Key::Declared("priority") => slot_priority.read(&mut map)?,
-                Key::Declared("protected") => slot_protected.read(&mut map)?,
-                Key::Declared("status") => slot_status.read(&mut map)?,
-                Key::Declared("subject") => slot_subject.read(&mut map)?,
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            full_name: slot_full_name.or_default(),
-            assigned_to: slot_assigned_to.or_default(),
-            assigned_to_type: slot_assigned_to_type.required(&map)?,
-            description: slot_description.or_default(),
-            due_date_offset: slot_due_date_offset.or_default(),
-            notify_assignee: slot_notify_assignee.or_default(),
-            offset_from_field: slot_offset_from_field.or_default(),
-            priority: slot_priority.or_default(),
-            protected: slot_protected.or_default(),
-            status: slot_status.or_default(),
-            subject: slot_subject.or_default(),
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl WorkflowTask {
@@ -11463,28 +10726,34 @@ impl<'de> crate::struct_reader::FromMap<'de> for WorkflowTimeTrigger {
         "workflowTimeTriggerUnit",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_actions = crate::struct_reader::List::new();
-        let mut slot_offset_from_field = crate::struct_reader::Single::new("offsetFromField");
-        let mut slot_time_length = crate::struct_reader::Single::new("timeLength");
-        let mut slot_workflow_time_trigger_unit =
-            crate::struct_reader::Single::new("workflowTimeTriggerUnit");
+        use crate::struct_reader::{append, ignore, read_single, required, Keys};
+        let mut slot_actions = Default::default();
+        let mut slot_offset_from_field = None;
+        let mut slot_time_length = None;
+        let mut slot_workflow_time_trigger_unit = None;
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("actions") => slot_actions.read(&mut map)?,
-                Key::Declared("offsetFromField") => slot_offset_from_field.read(&mut map)?,
-                Key::Declared("timeLength") => slot_time_length.read(&mut map)?,
-                Key::Declared("workflowTimeTriggerUnit") => {
-                    slot_workflow_time_trigger_unit.read(&mut map)?
-                }
+                Some(0) => append(&mut slot_actions, &mut map)?,
+                Some(1) => read_single(&mut slot_offset_from_field, "offsetFromField", &mut map)?,
+                Some(2) => read_single(&mut slot_time_length, "timeLength", &mut map)?,
+                Some(3) => read_single(
+                    &mut slot_workflow_time_trigger_unit,
+                    "workflowTimeTriggerUnit",
+                    &mut map,
+                )?,
                 _ => ignore(&mut map)?,
             }
         }
+        let slot_workflow_time_trigger_unit = required(
+            slot_workflow_time_trigger_unit,
+            "workflowTimeTriggerUnit",
+            &map,
+        )?;
         Ok(Self {
-            actions: slot_actions.finish(),
-            offset_from_field: slot_offset_from_field.or_default(),
-            time_length: slot_time_length.or_default(),
-            workflow_time_trigger_unit: slot_workflow_time_trigger_unit.required(&map)?,
+            actions: slot_actions,
+            offset_from_field: slot_offset_from_field.unwrap_or_default(),
+            time_length: slot_time_length.unwrap_or_default(),
+            workflow_time_trigger_unit: slot_workflow_time_trigger_unit,
         })
     }
 }

@@ -36,28 +36,28 @@ impl<'de> crate::struct_reader::FromMap<'de> for BriefcaseDefinition {
         "masterLabel",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
-        let mut slot_briefcase_rules = crate::struct_reader::List::new();
-        let mut slot_description = crate::struct_reader::Single::new("description");
-        let mut slot_is_active = crate::struct_reader::Single::new("isActive");
-        let mut slot_master_label = crate::struct_reader::Single::new("masterLabel");
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_full_name = None;
+        let mut slot_briefcase_rules = Default::default();
+        let mut slot_description = None;
+        let mut slot_is_active = None;
+        let mut slot_master_label = None;
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
-                Key::Declared("briefcaseRules") => slot_briefcase_rules.read(&mut map)?,
-                Key::Declared("description") => slot_description.read(&mut map)?,
-                Key::Declared("isActive") => slot_is_active.read(&mut map)?,
-                Key::Declared("masterLabel") => slot_master_label.read(&mut map)?,
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => append(&mut slot_briefcase_rules, &mut map)?,
+                Some(2) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(3) => read_single(&mut slot_is_active, "isActive", &mut map)?,
+                Some(4) => read_single(&mut slot_master_label, "masterLabel", &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
         Ok(Self {
-            full_name: slot_full_name.or_default(),
-            briefcase_rules: slot_briefcase_rules.finish(),
-            description: slot_description.or_default(),
-            is_active: slot_is_active.or_default(),
-            master_label: slot_master_label.or_default(),
+            full_name: slot_full_name.unwrap_or_default(),
+            briefcase_rules: slot_briefcase_rules,
+            description: slot_description.unwrap_or_default(),
+            is_active: slot_is_active.unwrap_or_default(),
+            master_label: slot_master_label.unwrap_or_default(),
         })
     }
 }
@@ -337,55 +337,61 @@ impl<'de> crate::struct_reader::FromMap<'de> for BriefcaseRule {
         "targetEntity",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_briefcase_rule_filters = crate::struct_reader::List::new();
-        let mut slot_filter_logic = crate::struct_reader::Single::new("filterLogic");
-        let mut slot_is_ascending_order = crate::struct_reader::Single::new("isAscendingOrder");
-        let mut slot_order_by = crate::struct_reader::Single::new("orderBy");
-        let mut slot_query_scope = crate::struct_reader::Single::new("queryScope");
-        let mut slot_record_limit = crate::struct_reader::Single::new("recordLimit");
-        let mut slot_related_rules = crate::struct_reader::List::new();
-        let mut slot_relationship_field = crate::struct_reader::Single::new("relationshipField");
-        let mut slot_relationship_type = crate::struct_reader::Single::new("relationshipType");
-        let mut slot_target_entity = crate::struct_reader::Single::new("targetEntity");
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        let mut slot_briefcase_rule_filters = Default::default();
+        let mut slot_filter_logic = None;
+        let mut slot_is_ascending_order = None;
+        let mut slot_order_by = None;
+        let mut slot_query_scope = None;
+        let mut slot_record_limit = None;
+        let mut slot_related_rules = Default::default();
+        let mut slot_relationship_field = None;
+        let mut slot_relationship_type = None;
+        let mut slot_target_entity = None;
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("briefcaseRuleFilters") => {
-                    slot_briefcase_rule_filters.read(&mut map)?
+                Some(0) => append(&mut slot_briefcase_rule_filters, &mut map)?,
+                Some(1) => read_single(&mut slot_filter_logic, "filterLogic", &mut map)?,
+                Some(2) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_ascending_order,
+                    "isAscendingOrder",
+                    &mut map,
+                )?,
+                Some(3) => read_single(&mut slot_order_by, "orderBy", &mut map)?,
+                Some(4) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_query_scope,
+                    "queryScope",
+                    &mut map,
+                )?,
+                Some(5) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_record_limit,
+                    "recordLimit",
+                    &mut map,
+                )?,
+                Some(6) => append(&mut slot_related_rules, &mut map)?,
+                Some(7) => {
+                    read_single(&mut slot_relationship_field, "relationshipField", &mut map)?
                 }
-                Key::Declared("filterLogic") => slot_filter_logic.read(&mut map)?,
-                Key::Declared("isAscendingOrder") => {
-                    slot_is_ascending_order
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("orderBy") => slot_order_by.read(&mut map)?,
-                Key::Declared("queryScope") => {
-                    slot_query_scope.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("recordLimit") => {
-                    slot_record_limit.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("relatedRules") => slot_related_rules.read(&mut map)?,
-                Key::Declared("relationshipField") => slot_relationship_field.read(&mut map)?,
-                Key::Declared("relationshipType") => {
-                    slot_relationship_type
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("targetEntity") => slot_target_entity.read(&mut map)?,
+                Some(8) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_relationship_type,
+                    "relationshipType",
+                    &mut map,
+                )?,
+                Some(9) => read_single(&mut slot_target_entity, "targetEntity", &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
         Ok(Self {
-            briefcase_rule_filters: slot_briefcase_rule_filters.finish(),
-            filter_logic: slot_filter_logic.or_default(),
-            is_ascending_order: slot_is_ascending_order.or_default(),
-            order_by: slot_order_by.or_default(),
-            query_scope: slot_query_scope.or_default(),
-            record_limit: slot_record_limit.or_default(),
-            related_rules: slot_related_rules.finish(),
-            relationship_field: slot_relationship_field.or_default(),
-            relationship_type: slot_relationship_type.or_default(),
-            target_entity: slot_target_entity.or_default(),
+            briefcase_rule_filters: slot_briefcase_rule_filters,
+            filter_logic: slot_filter_logic.unwrap_or_default(),
+            is_ascending_order: slot_is_ascending_order.unwrap_or_default(),
+            order_by: slot_order_by.unwrap_or_default(),
+            query_scope: slot_query_scope.unwrap_or_default(),
+            record_limit: slot_record_limit.unwrap_or_default(),
+            related_rules: slot_related_rules,
+            relationship_field: slot_relationship_field.unwrap_or_default(),
+            relationship_type: slot_relationship_type.unwrap_or_default(),
+            target_entity: slot_target_entity.unwrap_or_default(),
         })
     }
 }
@@ -603,7 +609,7 @@ pub(crate) static BRIEFCASE_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
 impl crate::descriptor::Described for BriefcaseRule {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &BRIEFCASE_RULE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct BriefcaseRuleFilter {
     #[serde(rename = "filterOperator")]
@@ -618,42 +624,6 @@ pub struct BriefcaseRuleFilter {
     pub filter_value: Option<String>,
     #[serde(rename = "targetEntityField", default)]
     pub target_entity_field: String,
-}
-impl<'de> serde::Deserialize<'de> for BriefcaseRuleFilter {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for BriefcaseRuleFilter {
-    const NAME: &'static str = "BriefcaseRuleFilter";
-    const FIELDS: &'static [&'static str] = &[
-        "filterOperator",
-        "filterSeqNumber",
-        "filterValue",
-        "targetEntityField",
-    ];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_filter_operator = crate::struct_reader::Single::new("filterOperator");
-        let mut slot_filter_seq_number = crate::struct_reader::Single::new("filterSeqNumber");
-        let mut slot_filter_value = crate::struct_reader::Single::new("filterValue");
-        let mut slot_target_entity_field = crate::struct_reader::Single::new("targetEntityField");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("filterOperator") => slot_filter_operator.read(&mut map)?,
-                Key::Declared("filterSeqNumber") => slot_filter_seq_number.read(&mut map)?,
-                Key::Declared("filterValue") => slot_filter_value.read(&mut map)?,
-                Key::Declared("targetEntityField") => slot_target_entity_field.read(&mut map)?,
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            filter_operator: slot_filter_operator.required(&map)?,
-            filter_seq_number: slot_filter_seq_number.or_default(),
-            filter_value: slot_filter_value.or_default(),
-            target_entity_field: slot_target_entity_field.or_default(),
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl BriefcaseRuleFilter {

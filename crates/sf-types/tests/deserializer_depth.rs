@@ -55,7 +55,11 @@ use syn::{Attribute, Expr, ExprLit, Fields, Item, Lit, Meta, Token, Type, UseTre
 /// consist of one call to. Each reads a scalar, a unit enum or a string, or reads one structure
 /// at the element it is given, and so counts that element once. `declared_enum::deserialize`
 /// asks the deserializer for a string only, as the last test shows.
-const AUDITED_FUNCTIONS: &[&str] = &["crate::declared_enum::deserialize"];
+const AUDITED_FUNCTIONS: &[&str] = &[
+    "crate::declared_enum::deserialize",
+    "crate::empty_element::none_if_empty",
+    "crate::xsi_value_reader::some",
+];
 
 /// The function that a generated `impl Deserialize` is one call to. It asks the deserializer for
 /// a struct and reads the entries of the map it gives through the `impl FromMap` of the type, so
@@ -63,10 +67,10 @@ const AUDITED_FUNCTIONS: &[&str] = &["crate::declared_enum::deserialize"];
 /// implementation reads it: the walk follows the fields of the definition.
 const STRUCT_READER: &str = "crate::struct_reader::deserialize";
 
-/// The types a field of a generated struct may be read through, in `read_as::<Reader, _>` in the
-/// `impl FromMap` of the struct, in place of the type's own `Deserialize`. Each reads a scalar, a
-/// unit enum or a string from the element it is given, or a list of them from adjacent elements
-/// of one name, and so counts no element but that one.
+/// The types a field of a generated struct may be read through, in `read_single_as::<Reader, _, _>`
+/// or `append_as::<Reader, _, _>` in the `impl FromMap` of the struct, in place of the type's own
+/// `Deserialize`. Each reads a scalar, a unit enum or a string from the element it is given, or a
+/// list of them from adjacent elements of one name, and so counts no element but that one.
 const AUDITED_READERS: &[&str] = &[
     "crate::empty_element::NoneIfEmpty",
     "crate::enum_list::EnumText",
@@ -152,22 +156,32 @@ fn one_call_of(implementation: &syn::ItemImpl) -> Option<String> {
     })
 }
 
-/// The types named as the first type argument of every call of `read_as` in an `impl`.
+/// The types named as the first type argument of every call of `read_single_as` or `append_as`
+/// in an `impl`.
 #[derive(Default)]
 struct ReadersIn(Vec<String>);
 
 impl<'ast> Visit<'ast> for ReadersIn {
-    fn visit_expr_method_call(&mut self, call: &'ast syn::ExprMethodCall) {
-        if call.method == "read_as" {
-            let reader = call.turbofish.as_ref().and_then(|arguments| {
-                arguments.args.iter().find_map(|argument| match argument {
-                    syn::GenericArgument::Type(ty) => segments_of(ty).map(|s| s.join("::")),
-                    _ => None,
-                })
-            });
-            self.0.push(reader.unwrap_or_default());
+    fn visit_expr_call(&mut self, call: &'ast syn::ExprCall) {
+        if let Expr::Path(callee) = &*call.func {
+            if let Some(last) = callee.path.segments.last() {
+                if last.ident == "read_single_as" || last.ident == "append_as" {
+                    let reader = match &last.arguments {
+                        syn::PathArguments::AngleBracketed(arguments) => {
+                            arguments.args.iter().find_map(|argument| match argument {
+                                syn::GenericArgument::Type(ty) => {
+                                    segments_of(ty).map(|s| s.join("::"))
+                                }
+                                _ => None,
+                            })
+                        }
+                        _ => None,
+                    };
+                    self.0.push(reader.unwrap_or_default());
+                }
+            }
         }
-        syn::visit::visit_expr_method_call(self, call);
+        syn::visit::visit_expr_call(self, call);
     }
 }
 
@@ -901,26 +915,34 @@ fn an_implementation_that_calls_the_struct_reader_reads_the_fields_of_the_struct
 /// The types an `impl FromMap` reads a field through are audited.
 #[test]
 fn a_reader_that_is_not_audited_is_reported() {
-    let source = |reader: &str| {
+    let source = |single_reader: &str, list_reader: &str| {
         format!(
             "impl MetadataType for Outer {{}}
-             struct Outer {{ count: Option<u32> }}
+             struct Outer {{ count: Option<u32>, items: Vec<String> }}
              impl<'de> FromMap<'de> for Outer {{
                  fn from_map<A: MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {{
-                     slot_count.read_as::<{reader}, _>(&mut map)?;
-                     slot_other.read_as(&mut map)?;
+                     read_single_as::<{single_reader}, _, _>(&mut slot_count, \"count\", &mut map)?;
+                     read_single_as(&mut slot_other, \"other\", &mut map)?;
+                     append_as::<{list_reader}, _, _>(&mut slot_items, &mut map)?;
                  }}
              }}"
         )
     };
     assert_eq!(
-        reported(&source("crate::empty_element::NoneIfEmpty")),
+        reported(&source(
+            "crate::empty_element::NoneIfEmpty",
+            "crate::enum_list::EnumText"
+        )),
         ["`Outer` reads a field through ``, which is not audited"]
     );
     assert_eq!(
-        reported(&source("crate::elsewhere::Reader")),
+        reported(&source(
+            "crate::elsewhere::Reader",
+            "crate::elsewhere::ListReader"
+        )),
         [
             "`Outer` reads a field through ``, which is not audited",
+            "`Outer` reads a field through `crate::elsewhere::ListReader`, which is not audited",
             "`Outer` reads a field through `crate::elsewhere::Reader`, which is not audited",
         ]
     );

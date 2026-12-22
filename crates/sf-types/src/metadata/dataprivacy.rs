@@ -156,122 +156,137 @@ impl<'de> crate::struct_reader::FromMap<'de> for ConsentPrefCstmzFormDef {
         "unsubscribeSectionTitle",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_capture_contact_point_type =
-            crate::struct_reader::Single::new("captureContactPointType");
-        let mut slot_consent_capture_source =
-            crate::struct_reader::Single::new("consentCaptureSource");
-        let mut slot_effective_to_date = crate::struct_reader::Single::new("effectiveToDate");
-        let mut slot_effective_to_date_time =
-            crate::struct_reader::Single::new("effectiveToDateTime");
-        let mut slot_effective_to_type = crate::struct_reader::Single::new("effectiveToType");
-        let mut slot_effective_to_unit = crate::struct_reader::Single::new("effectiveToUnit");
-        let mut slot_effective_to_value = crate::struct_reader::Single::new("effectiveToValue");
-        let mut slot_form_description = crate::struct_reader::Single::new("formDescription");
-        let mut slot_form_input_type = crate::struct_reader::Single::new("formInputType");
-        let mut slot_form_title = crate::struct_reader::Single::new("formTitle");
-        let mut slot_image_url = crate::struct_reader::Single::new("imageUrl");
-        let mut slot_input_opt_in_label = crate::struct_reader::Single::new("inputOptInLabel");
-        let mut slot_input_opt_out_label = crate::struct_reader::Single::new("inputOptOutLabel");
-        let mut slot_is_unsubscribe_rendered_top =
-            crate::struct_reader::Single::new("isUnsubscribeRenderedTop");
-        let mut slot_items = crate::struct_reader::List::new();
-        let mut slot_record_name_value = crate::struct_reader::Single::new("recordNameValue");
-        let mut slot_submit_button_label = crate::struct_reader::Single::new("submitButtonLabel");
-        let mut slot_unsubscribe_action_type =
-            crate::struct_reader::Single::new("unsubscribeActionType");
-        let mut slot_unsubscribe_input_type =
-            crate::struct_reader::Single::new("unsubscribeInputType");
-        let mut slot_unsubscribe_section_description =
-            crate::struct_reader::Single::new("unsubscribeSectionDescription");
-        let mut slot_unsubscribe_section_submit_label =
-            crate::struct_reader::Single::new("unsubscribeSectionSubmitLabel");
-        let mut slot_unsubscribe_section_title =
-            crate::struct_reader::Single::new("unsubscribeSectionTitle");
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        let mut slot_capture_contact_point_type = None;
+        let mut slot_consent_capture_source = None;
+        let mut slot_effective_to_date = None;
+        let mut slot_effective_to_date_time = None;
+        let mut slot_effective_to_type = None;
+        let mut slot_effective_to_unit = None;
+        let mut slot_effective_to_value = None;
+        let mut slot_form_description = None;
+        let mut slot_form_input_type = None;
+        let mut slot_form_title = None;
+        let mut slot_image_url = None;
+        let mut slot_input_opt_in_label = None;
+        let mut slot_input_opt_out_label = None;
+        let mut slot_is_unsubscribe_rendered_top = None;
+        let mut slot_items = Default::default();
+        let mut slot_record_name_value = None;
+        let mut slot_submit_button_label = None;
+        let mut slot_unsubscribe_action_type = None;
+        let mut slot_unsubscribe_input_type = None;
+        let mut slot_unsubscribe_section_description = None;
+        let mut slot_unsubscribe_section_submit_label = None;
+        let mut slot_unsubscribe_section_title = None;
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("captureContactPointType") => {
-                    slot_capture_contact_point_type
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
+                Some(0) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_capture_contact_point_type,
+                    "captureContactPointType",
+                    &mut map,
+                )?,
+                Some(1) => read_single(
+                    &mut slot_consent_capture_source,
+                    "consentCaptureSource",
+                    &mut map,
+                )?,
+                Some(2) => read_single(&mut slot_effective_to_date, "effectiveToDate", &mut map)?,
+                Some(3) => read_single(
+                    &mut slot_effective_to_date_time,
+                    "effectiveToDateTime",
+                    &mut map,
+                )?,
+                Some(4) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_effective_to_type,
+                    "effectiveToType",
+                    &mut map,
+                )?,
+                Some(5) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_effective_to_unit,
+                    "effectiveToUnit",
+                    &mut map,
+                )?,
+                Some(6) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_effective_to_value,
+                    "effectiveToValue",
+                    &mut map,
+                )?,
+                Some(7) => read_single(&mut slot_form_description, "formDescription", &mut map)?,
+                Some(8) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_form_input_type,
+                    "formInputType",
+                    &mut map,
+                )?,
+                Some(9) => read_single(&mut slot_form_title, "formTitle", &mut map)?,
+                Some(10) => read_single(&mut slot_image_url, "imageUrl", &mut map)?,
+                Some(11) => read_single(&mut slot_input_opt_in_label, "inputOptInLabel", &mut map)?,
+                Some(12) => {
+                    read_single(&mut slot_input_opt_out_label, "inputOptOutLabel", &mut map)?
                 }
-                Key::Declared("consentCaptureSource") => {
-                    slot_consent_capture_source.read(&mut map)?
+                Some(13) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_unsubscribe_rendered_top,
+                    "isUnsubscribeRenderedTop",
+                    &mut map,
+                )?,
+                Some(14) => append(&mut slot_items, &mut map)?,
+                Some(15) => read_single(&mut slot_record_name_value, "recordNameValue", &mut map)?,
+                Some(16) => {
+                    read_single(&mut slot_submit_button_label, "submitButtonLabel", &mut map)?
                 }
-                Key::Declared("effectiveToDate") => slot_effective_to_date.read(&mut map)?,
-                Key::Declared("effectiveToDateTime") => {
-                    slot_effective_to_date_time.read(&mut map)?
-                }
-                Key::Declared("effectiveToType") => {
-                    slot_effective_to_type
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("effectiveToUnit") => {
-                    slot_effective_to_unit
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("effectiveToValue") => {
-                    slot_effective_to_value
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("formDescription") => slot_form_description.read(&mut map)?,
-                Key::Declared("formInputType") => {
-                    slot_form_input_type
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("formTitle") => slot_form_title.read(&mut map)?,
-                Key::Declared("imageUrl") => slot_image_url.read(&mut map)?,
-                Key::Declared("inputOptInLabel") => slot_input_opt_in_label.read(&mut map)?,
-                Key::Declared("inputOptOutLabel") => slot_input_opt_out_label.read(&mut map)?,
-                Key::Declared("isUnsubscribeRenderedTop") => {
-                    slot_is_unsubscribe_rendered_top
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("items") => slot_items.read(&mut map)?,
-                Key::Declared("recordNameValue") => slot_record_name_value.read(&mut map)?,
-                Key::Declared("submitButtonLabel") => slot_submit_button_label.read(&mut map)?,
-                Key::Declared("unsubscribeActionType") => {
-                    slot_unsubscribe_action_type
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("unsubscribeInputType") => {
-                    slot_unsubscribe_input_type
-                        .read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("unsubscribeSectionDescription") => {
-                    slot_unsubscribe_section_description.read(&mut map)?
-                }
-                Key::Declared("unsubscribeSectionSubmitLabel") => {
-                    slot_unsubscribe_section_submit_label.read(&mut map)?
-                }
-                Key::Declared("unsubscribeSectionTitle") => {
-                    slot_unsubscribe_section_title.read(&mut map)?
-                }
+                Some(17) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_unsubscribe_action_type,
+                    "unsubscribeActionType",
+                    &mut map,
+                )?,
+                Some(18) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_unsubscribe_input_type,
+                    "unsubscribeInputType",
+                    &mut map,
+                )?,
+                Some(19) => read_single(
+                    &mut slot_unsubscribe_section_description,
+                    "unsubscribeSectionDescription",
+                    &mut map,
+                )?,
+                Some(20) => read_single(
+                    &mut slot_unsubscribe_section_submit_label,
+                    "unsubscribeSectionSubmitLabel",
+                    &mut map,
+                )?,
+                Some(21) => read_single(
+                    &mut slot_unsubscribe_section_title,
+                    "unsubscribeSectionTitle",
+                    &mut map,
+                )?,
                 _ => ignore(&mut map)?,
             }
         }
         Ok(Self {
-            capture_contact_point_type: slot_capture_contact_point_type.or_default(),
-            consent_capture_source: slot_consent_capture_source.or_default(),
-            effective_to_date: slot_effective_to_date.or_default(),
-            effective_to_date_time: slot_effective_to_date_time.or_default(),
-            effective_to_type: slot_effective_to_type.or_default(),
-            effective_to_unit: slot_effective_to_unit.or_default(),
-            effective_to_value: slot_effective_to_value.or_default(),
-            form_description: slot_form_description.or_default(),
-            form_input_type: slot_form_input_type.or_default(),
-            form_title: slot_form_title.or_default(),
-            image_url: slot_image_url.or_default(),
-            input_opt_in_label: slot_input_opt_in_label.or_default(),
-            input_opt_out_label: slot_input_opt_out_label.or_default(),
-            is_unsubscribe_rendered_top: slot_is_unsubscribe_rendered_top.or_default(),
-            items: slot_items.finish(),
-            record_name_value: slot_record_name_value.or_default(),
-            submit_button_label: slot_submit_button_label.or_default(),
-            unsubscribe_action_type: slot_unsubscribe_action_type.or_default(),
-            unsubscribe_input_type: slot_unsubscribe_input_type.or_default(),
-            unsubscribe_section_description: slot_unsubscribe_section_description.or_default(),
-            unsubscribe_section_submit_label: slot_unsubscribe_section_submit_label.or_default(),
-            unsubscribe_section_title: slot_unsubscribe_section_title.or_default(),
+            capture_contact_point_type: slot_capture_contact_point_type.unwrap_or_default(),
+            consent_capture_source: slot_consent_capture_source.unwrap_or_default(),
+            effective_to_date: slot_effective_to_date.unwrap_or_default(),
+            effective_to_date_time: slot_effective_to_date_time.unwrap_or_default(),
+            effective_to_type: slot_effective_to_type.unwrap_or_default(),
+            effective_to_unit: slot_effective_to_unit.unwrap_or_default(),
+            effective_to_value: slot_effective_to_value.unwrap_or_default(),
+            form_description: slot_form_description.unwrap_or_default(),
+            form_input_type: slot_form_input_type.unwrap_or_default(),
+            form_title: slot_form_title.unwrap_or_default(),
+            image_url: slot_image_url.unwrap_or_default(),
+            input_opt_in_label: slot_input_opt_in_label.unwrap_or_default(),
+            input_opt_out_label: slot_input_opt_out_label.unwrap_or_default(),
+            is_unsubscribe_rendered_top: slot_is_unsubscribe_rendered_top.unwrap_or_default(),
+            items: slot_items,
+            record_name_value: slot_record_name_value.unwrap_or_default(),
+            submit_button_label: slot_submit_button_label.unwrap_or_default(),
+            unsubscribe_action_type: slot_unsubscribe_action_type.unwrap_or_default(),
+            unsubscribe_input_type: slot_unsubscribe_input_type.unwrap_or_default(),
+            unsubscribe_section_description: slot_unsubscribe_section_description
+                .unwrap_or_default(),
+            unsubscribe_section_submit_label: slot_unsubscribe_section_submit_label
+                .unwrap_or_default(),
+            unsubscribe_section_title: slot_unsubscribe_section_title.unwrap_or_default(),
         })
     }
 }
@@ -704,7 +719,7 @@ impl crate::descriptor::Described for ConsentPrefCstmzFormDef {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &CONSENT_PREF_CSTMZ_FORM_DEF_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ConsentPrefCstmzFormItem {
     #[serde(rename = "item", default, skip_serializing_if = "Option::is_none")]
@@ -713,34 +728,6 @@ pub struct ConsentPrefCstmzFormItem {
     pub r#type: ConsentPrefCstmzFormItemType,
     #[serde(rename = "value", default)]
     pub value: String,
-}
-impl<'de> serde::Deserialize<'de> for ConsentPrefCstmzFormItem {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for ConsentPrefCstmzFormItem {
-    const NAME: &'static str = "ConsentPrefCstmzFormItem";
-    const FIELDS: &'static [&'static str] = &["item", "type", "value"];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_item = crate::struct_reader::Single::new("item");
-        let mut slot_type = crate::struct_reader::Single::new("type");
-        let mut slot_value = crate::struct_reader::Single::new("value");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("item") => slot_item.read(&mut map)?,
-                Key::Declared("type") => slot_type.read(&mut map)?,
-                Key::Declared("value") => slot_value.read(&mut map)?,
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            item: slot_item.or_default(),
-            r#type: slot_type.required(&map)?,
-            value: slot_value.or_default(),
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl ConsentPrefCstmzFormItem {
@@ -906,33 +893,11 @@ impl crate::descriptor::Described for ConsentPrefCstmzFormItemType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &CONSENT_PREF_CSTMZ_FORM_ITEM_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ConsentPrefFormAllowedDmn {
     #[serde(rename = "urlPattern", default)]
     pub url_pattern: String,
-}
-impl<'de> serde::Deserialize<'de> for ConsentPrefFormAllowedDmn {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for ConsentPrefFormAllowedDmn {
-    const NAME: &'static str = "ConsentPrefFormAllowedDmn";
-    const FIELDS: &'static [&'static str] = &["urlPattern"];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_url_pattern = crate::struct_reader::Single::new("urlPattern");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("urlPattern") => slot_url_pattern.read(&mut map)?,
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            url_pattern: slot_url_pattern.or_default(),
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl ConsentPrefFormAllowedDmn {
@@ -976,38 +941,13 @@ impl crate::descriptor::Described for ConsentPrefFormAllowedDmn {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &CONSENT_PREF_FORM_ALLOWED_DMN_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ConsentPrefFormCmpntAttr {
     #[serde(rename = "attributeKey", default)]
     pub attribute_key: String,
     #[serde(rename = "attributeValue", default)]
     pub attribute_value: String,
-}
-impl<'de> serde::Deserialize<'de> for ConsentPrefFormCmpntAttr {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for ConsentPrefFormCmpntAttr {
-    const NAME: &'static str = "ConsentPrefFormCmpntAttr";
-    const FIELDS: &'static [&'static str] = &["attributeKey", "attributeValue"];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_attribute_key = crate::struct_reader::Single::new("attributeKey");
-        let mut slot_attribute_value = crate::struct_reader::Single::new("attributeValue");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("attributeKey") => slot_attribute_key.read(&mut map)?,
-                Key::Declared("attributeValue") => slot_attribute_value.read(&mut map)?,
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            attribute_key: slot_attribute_key.or_default(),
-            attribute_value: slot_attribute_value.or_default(),
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl ConsentPrefFormCmpntAttr {
@@ -1233,36 +1173,39 @@ impl<'de> crate::struct_reader::FromMap<'de> for ConsentPreferenceFormCmpnt {
         "type",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_attributes = crate::struct_reader::List::new();
-        let mut slot_config_json = crate::struct_reader::Single::new("configJson");
-        let mut slot_form_identifier = crate::struct_reader::Single::new("formIdentifier");
-        let mut slot_index = crate::struct_reader::Single::new("index");
-        let mut slot_read_only = crate::struct_reader::Single::new("readOnly");
-        let mut slot_title = crate::struct_reader::Single::new("title");
-        let mut slot_type = crate::struct_reader::Single::new("type");
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, required, Keys};
+        let mut slot_attributes = Default::default();
+        let mut slot_config_json = None;
+        let mut slot_form_identifier = None;
+        let mut slot_index = None;
+        let mut slot_read_only = None;
+        let mut slot_title = None;
+        let mut slot_type = None;
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("attributes") => slot_attributes.read(&mut map)?,
-                Key::Declared("configJson") => slot_config_json.read(&mut map)?,
-                Key::Declared("formIdentifier") => slot_form_identifier.read(&mut map)?,
-                Key::Declared("index") => slot_index.read(&mut map)?,
-                Key::Declared("readOnly") => {
-                    slot_read_only.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("title") => slot_title.read(&mut map)?,
-                Key::Declared("type") => slot_type.read(&mut map)?,
+                Some(0) => append(&mut slot_attributes, &mut map)?,
+                Some(1) => read_single(&mut slot_config_json, "configJson", &mut map)?,
+                Some(2) => read_single(&mut slot_form_identifier, "formIdentifier", &mut map)?,
+                Some(3) => read_single(&mut slot_index, "index", &mut map)?,
+                Some(4) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_read_only,
+                    "readOnly",
+                    &mut map,
+                )?,
+                Some(5) => read_single(&mut slot_title, "title", &mut map)?,
+                Some(6) => read_single(&mut slot_type, "type", &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
+        let slot_type = required(slot_type, "type", &map)?;
         Ok(Self {
-            attributes: slot_attributes.finish(),
-            config_json: slot_config_json.or_default(),
-            form_identifier: slot_form_identifier.or_default(),
-            index: slot_index.or_default(),
-            read_only: slot_read_only.or_default(),
-            title: slot_title.or_default(),
-            r#type: slot_type.required(&map)?,
+            attributes: slot_attributes,
+            config_json: slot_config_json.unwrap_or_default(),
+            form_identifier: slot_form_identifier.unwrap_or_default(),
+            index: slot_index.unwrap_or_default(),
+            read_only: slot_read_only.unwrap_or_default(),
+            title: slot_title.unwrap_or_default(),
+            r#type: slot_type,
         })
     }
 }
@@ -1496,54 +1439,57 @@ impl<'de> crate::struct_reader::FromMap<'de> for ConsentPreferenceFormDef {
         "versions",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
-        let mut slot_allowed_domains = crate::struct_reader::List::new();
-        let mut slot_country = crate::struct_reader::Single::new("country");
-        let mut slot_default_variant = crate::struct_reader::Single::new("defaultVariant");
-        let mut slot_description = crate::struct_reader::Single::new("description");
-        let mut slot_form_type = crate::struct_reader::Single::new("formType");
-        let mut slot_label = crate::struct_reader::Single::new("label");
-        let mut slot_locale = crate::struct_reader::Single::new("locale");
-        let mut slot_parent_form_def = crate::struct_reader::Single::new("parentFormDef");
-        let mut slot_region = crate::struct_reader::Single::new("region");
-        let mut slot_related_consent_template =
-            crate::struct_reader::Single::new("relatedConsentTemplate");
-        let mut slot_versions = crate::struct_reader::List::new();
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        let mut slot_full_name = None;
+        let mut slot_allowed_domains = Default::default();
+        let mut slot_country = None;
+        let mut slot_default_variant = None;
+        let mut slot_description = None;
+        let mut slot_form_type = None;
+        let mut slot_label = None;
+        let mut slot_locale = None;
+        let mut slot_parent_form_def = None;
+        let mut slot_region = None;
+        let mut slot_related_consent_template = None;
+        let mut slot_versions = Default::default();
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
-                Key::Declared("allowedDomains") => slot_allowed_domains.read(&mut map)?,
-                Key::Declared("country") => slot_country.read(&mut map)?,
-                Key::Declared("defaultVariant") => slot_default_variant.read(&mut map)?,
-                Key::Declared("description") => slot_description.read(&mut map)?,
-                Key::Declared("formType") => {
-                    slot_form_type.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("label") => slot_label.read(&mut map)?,
-                Key::Declared("locale") => slot_locale.read(&mut map)?,
-                Key::Declared("parentFormDef") => slot_parent_form_def.read(&mut map)?,
-                Key::Declared("region") => slot_region.read(&mut map)?,
-                Key::Declared("relatedConsentTemplate") => {
-                    slot_related_consent_template.read(&mut map)?
-                }
-                Key::Declared("versions") => slot_versions.read(&mut map)?,
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => append(&mut slot_allowed_domains, &mut map)?,
+                Some(2) => read_single(&mut slot_country, "country", &mut map)?,
+                Some(3) => read_single(&mut slot_default_variant, "defaultVariant", &mut map)?,
+                Some(4) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(5) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_form_type,
+                    "formType",
+                    &mut map,
+                )?,
+                Some(6) => read_single(&mut slot_label, "label", &mut map)?,
+                Some(7) => read_single(&mut slot_locale, "locale", &mut map)?,
+                Some(8) => read_single(&mut slot_parent_form_def, "parentFormDef", &mut map)?,
+                Some(9) => read_single(&mut slot_region, "region", &mut map)?,
+                Some(10) => read_single(
+                    &mut slot_related_consent_template,
+                    "relatedConsentTemplate",
+                    &mut map,
+                )?,
+                Some(11) => append(&mut slot_versions, &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
         Ok(Self {
-            full_name: slot_full_name.or_default(),
-            allowed_domains: slot_allowed_domains.finish(),
-            country: slot_country.or_default(),
-            default_variant: slot_default_variant.or_default(),
-            description: slot_description.or_default(),
-            form_type: slot_form_type.or_default(),
-            label: slot_label.or_default(),
-            locale: slot_locale.or_default(),
-            parent_form_def: slot_parent_form_def.or_default(),
-            region: slot_region.or_default(),
-            related_consent_template: slot_related_consent_template.or_default(),
-            versions: slot_versions.finish(),
+            full_name: slot_full_name.unwrap_or_default(),
+            allowed_domains: slot_allowed_domains,
+            country: slot_country.unwrap_or_default(),
+            default_variant: slot_default_variant.unwrap_or_default(),
+            description: slot_description.unwrap_or_default(),
+            form_type: slot_form_type.unwrap_or_default(),
+            label: slot_label.unwrap_or_default(),
+            locale: slot_locale.unwrap_or_default(),
+            parent_form_def: slot_parent_form_def.unwrap_or_default(),
+            region: slot_region.unwrap_or_default(),
+            related_consent_template: slot_related_consent_template.unwrap_or_default(),
+            versions: slot_versions,
         })
     }
 }
@@ -1839,25 +1785,25 @@ impl<'de> crate::struct_reader::FromMap<'de> for ConsentPreferenceFormSect {
     const NAME: &'static str = "ConsentPreferenceFormSect";
     const FIELDS: &'static [&'static str] = &["attributes", "components", "displayText", "index"];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_attributes = crate::struct_reader::List::new();
-        let mut slot_components = crate::struct_reader::List::new();
-        let mut slot_display_text = crate::struct_reader::Single::new("displayText");
-        let mut slot_index = crate::struct_reader::Single::new("index");
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_attributes = Default::default();
+        let mut slot_components = Default::default();
+        let mut slot_display_text = None;
+        let mut slot_index = None;
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("attributes") => slot_attributes.read(&mut map)?,
-                Key::Declared("components") => slot_components.read(&mut map)?,
-                Key::Declared("displayText") => slot_display_text.read(&mut map)?,
-                Key::Declared("index") => slot_index.read(&mut map)?,
+                Some(0) => append(&mut slot_attributes, &mut map)?,
+                Some(1) => append(&mut slot_components, &mut map)?,
+                Some(2) => read_single(&mut slot_display_text, "displayText", &mut map)?,
+                Some(3) => read_single(&mut slot_index, "index", &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
         Ok(Self {
-            attributes: slot_attributes.finish(),
-            components: slot_components.finish(),
-            display_text: slot_display_text.or_default(),
-            index: slot_index.or_default(),
+            attributes: slot_attributes,
+            components: slot_components,
+            display_text: slot_display_text.unwrap_or_default(),
+            index: slot_index.unwrap_or_default(),
         })
     }
 }
@@ -2100,42 +2046,44 @@ impl<'de> crate::struct_reader::FromMap<'de> for ConsentPreferenceFormVer {
         "version",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_active = crate::struct_reader::Single::new("active");
-        let mut slot_apex_form_handler = crate::struct_reader::Single::new("apexFormHandler");
-        let mut slot_customizations = crate::struct_reader::List::new();
-        let mut slot_error_message = crate::struct_reader::Single::new("errorMessage");
-        let mut slot_form_settings = crate::struct_reader::Single::new("formSettings");
-        let mut slot_permission_set = crate::struct_reader::Single::new("permissionSet");
-        let mut slot_sections = crate::struct_reader::List::new();
-        let mut slot_success_message = crate::struct_reader::Single::new("successMessage");
-        let mut slot_version = crate::struct_reader::Single::new("version");
+        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        let mut slot_active = None;
+        let mut slot_apex_form_handler = None;
+        let mut slot_customizations = Default::default();
+        let mut slot_error_message = None;
+        let mut slot_form_settings = None;
+        let mut slot_permission_set = None;
+        let mut slot_sections = Default::default();
+        let mut slot_success_message = None;
+        let mut slot_version = None;
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("active") => {
-                    slot_active.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("apexFormHandler") => slot_apex_form_handler.read(&mut map)?,
-                Key::Declared("customizations") => slot_customizations.read(&mut map)?,
-                Key::Declared("errorMessage") => slot_error_message.read(&mut map)?,
-                Key::Declared("formSettings") => slot_form_settings.read(&mut map)?,
-                Key::Declared("permissionSet") => slot_permission_set.read(&mut map)?,
-                Key::Declared("sections") => slot_sections.read(&mut map)?,
-                Key::Declared("successMessage") => slot_success_message.read(&mut map)?,
-                Key::Declared("version") => slot_version.read(&mut map)?,
+                Some(0) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_active,
+                    "active",
+                    &mut map,
+                )?,
+                Some(1) => read_single(&mut slot_apex_form_handler, "apexFormHandler", &mut map)?,
+                Some(2) => append(&mut slot_customizations, &mut map)?,
+                Some(3) => read_single(&mut slot_error_message, "errorMessage", &mut map)?,
+                Some(4) => read_single(&mut slot_form_settings, "formSettings", &mut map)?,
+                Some(5) => read_single(&mut slot_permission_set, "permissionSet", &mut map)?,
+                Some(6) => append(&mut slot_sections, &mut map)?,
+                Some(7) => read_single(&mut slot_success_message, "successMessage", &mut map)?,
+                Some(8) => read_single(&mut slot_version, "version", &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
         Ok(Self {
-            active: slot_active.or_default(),
-            apex_form_handler: slot_apex_form_handler.or_default(),
-            customizations: slot_customizations.finish(),
-            error_message: slot_error_message.or_default(),
-            form_settings: slot_form_settings.or_default(),
-            permission_set: slot_permission_set.or_default(),
-            sections: slot_sections.finish(),
-            success_message: slot_success_message.or_default(),
-            version: slot_version.or_default(),
+            active: slot_active.unwrap_or_default(),
+            apex_form_handler: slot_apex_form_handler.unwrap_or_default(),
+            customizations: slot_customizations,
+            error_message: slot_error_message.unwrap_or_default(),
+            form_settings: slot_form_settings.unwrap_or_default(),
+            permission_set: slot_permission_set.unwrap_or_default(),
+            sections: slot_sections,
+            success_message: slot_success_message.unwrap_or_default(),
+            version: slot_version.unwrap_or_default(),
         })
     }
 }
@@ -2377,34 +2325,35 @@ impl<'de> crate::struct_reader::FromMap<'de> for ConsentTemplate {
         "type",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
-        let mut slot_description = crate::struct_reader::Single::new("description");
-        let mut slot_filter_groups = crate::struct_reader::List::new();
-        let mut slot_is_active = crate::struct_reader::Single::new("isActive");
-        let mut slot_label = crate::struct_reader::Single::new("label");
-        let mut slot_object_field_filters = crate::struct_reader::List::new();
-        let mut slot_type = crate::struct_reader::Single::new("type");
+        use crate::struct_reader::{append, ignore, read_single, required, Keys};
+        let mut slot_full_name = None;
+        let mut slot_description = None;
+        let mut slot_filter_groups = Default::default();
+        let mut slot_is_active = None;
+        let mut slot_label = None;
+        let mut slot_object_field_filters = Default::default();
+        let mut slot_type = None;
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
-                Key::Declared("description") => slot_description.read(&mut map)?,
-                Key::Declared("filterGroups") => slot_filter_groups.read(&mut map)?,
-                Key::Declared("isActive") => slot_is_active.read(&mut map)?,
-                Key::Declared("label") => slot_label.read(&mut map)?,
-                Key::Declared("objectFieldFilters") => slot_object_field_filters.read(&mut map)?,
-                Key::Declared("type") => slot_type.read(&mut map)?,
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(2) => append(&mut slot_filter_groups, &mut map)?,
+                Some(3) => read_single(&mut slot_is_active, "isActive", &mut map)?,
+                Some(4) => read_single(&mut slot_label, "label", &mut map)?,
+                Some(5) => append(&mut slot_object_field_filters, &mut map)?,
+                Some(6) => read_single(&mut slot_type, "type", &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
+        let slot_type = required(slot_type, "type", &map)?;
         Ok(Self {
-            full_name: slot_full_name.or_default(),
-            description: slot_description.or_default(),
-            filter_groups: slot_filter_groups.finish(),
-            is_active: slot_is_active.or_default(),
-            label: slot_label.or_default(),
-            object_field_filters: slot_object_field_filters.finish(),
-            r#type: slot_type.required(&map)?,
+            full_name: slot_full_name.unwrap_or_default(),
+            description: slot_description.unwrap_or_default(),
+            filter_groups: slot_filter_groups,
+            is_active: slot_is_active.unwrap_or_default(),
+            label: slot_label.unwrap_or_default(),
+            object_field_filters: slot_object_field_filters,
+            r#type: slot_type,
         })
     }
 }
@@ -2575,7 +2524,7 @@ impl crate::component::MetadataType for ConsentTemplate {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ConsentTemplateBasicFilter {
     #[serde(rename = "fieldType", default)]
@@ -2584,34 +2533,6 @@ pub struct ConsentTemplateBasicFilter {
     pub filter_value: String,
     #[serde(rename = "operator")]
     pub operator: ConsentTemplateFilterOperator,
-}
-impl<'de> serde::Deserialize<'de> for ConsentTemplateBasicFilter {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for ConsentTemplateBasicFilter {
-    const NAME: &'static str = "ConsentTemplateBasicFilter";
-    const FIELDS: &'static [&'static str] = &["fieldType", "filterValue", "operator"];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_field_type = crate::struct_reader::Single::new("fieldType");
-        let mut slot_filter_value = crate::struct_reader::Single::new("filterValue");
-        let mut slot_operator = crate::struct_reader::Single::new("operator");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("fieldType") => slot_field_type.read(&mut map)?,
-                Key::Declared("filterValue") => slot_filter_value.read(&mut map)?,
-                Key::Declared("operator") => slot_operator.read(&mut map)?,
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            field_type: slot_field_type.or_default(),
-            filter_value: slot_filter_value.or_default(),
-            operator: slot_operator.required(&map)?,
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl ConsentTemplateBasicFilter {
@@ -2699,33 +2620,11 @@ impl crate::descriptor::Described for ConsentTemplateBasicFilter {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &CONSENT_TEMPLATE_BASIC_FILTER_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ConsentTemplateContactPointFilter {
     #[serde(rename = "type")]
     pub r#type: ContactPointEntityType,
-}
-impl<'de> serde::Deserialize<'de> for ConsentTemplateContactPointFilter {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for ConsentTemplateContactPointFilter {
-    const NAME: &'static str = "ConsentTemplateContactPointFilter";
-    const FIELDS: &'static [&'static str] = &["type"];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_type = crate::struct_reader::Single::new("type");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("type") => slot_type.read(&mut map)?,
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            r#type: slot_type.required(&map)?,
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl ConsentTemplateContactPointFilter {
@@ -2786,21 +2685,19 @@ impl<'de> crate::struct_reader::FromMap<'de> for ConsentTemplateFilterGroup {
     const NAME: &'static str = "ConsentTemplateFilterGroup";
     const FIELDS: &'static [&'static str] = &["basicFilters", "contactPointFilters"];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_basic_filters = crate::struct_reader::List::new();
-        let mut slot_contact_point_filters = crate::struct_reader::List::new();
+        use crate::struct_reader::{append, ignore, Keys};
+        let mut slot_basic_filters = Default::default();
+        let mut slot_contact_point_filters = Default::default();
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("basicFilters") => slot_basic_filters.read(&mut map)?,
-                Key::Declared("contactPointFilters") => {
-                    slot_contact_point_filters.read(&mut map)?
-                }
+                Some(0) => append(&mut slot_basic_filters, &mut map)?,
+                Some(1) => append(&mut slot_contact_point_filters, &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
         Ok(Self {
-            basic_filters: slot_basic_filters.finish(),
-            contact_point_filters: slot_contact_point_filters.finish(),
+            basic_filters: slot_basic_filters,
+            contact_point_filters: slot_contact_point_filters,
         })
     }
 }
@@ -2931,38 +2828,13 @@ impl crate::descriptor::Described for ConsentTemplateFilterOperator {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &CONSENT_TEMPLATE_FILTER_OPERATOR_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ConsentTemplateObjectFieldFilter {
     #[serde(rename = "fieldRef", default, skip_serializing_if = "Option::is_none")]
     pub field_ref: Option<String>,
     #[serde(rename = "objectRef", default, skip_serializing_if = "Option::is_none")]
     pub object_ref: Option<String>,
-}
-impl<'de> serde::Deserialize<'de> for ConsentTemplateObjectFieldFilter {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for ConsentTemplateObjectFieldFilter {
-    const NAME: &'static str = "ConsentTemplateObjectFieldFilter";
-    const FIELDS: &'static [&'static str] = &["fieldRef", "objectRef"];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_field_ref = crate::struct_reader::Single::new("fieldRef");
-        let mut slot_object_ref = crate::struct_reader::Single::new("objectRef");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("fieldRef") => slot_field_ref.read(&mut map)?,
-                Key::Declared("objectRef") => slot_object_ref.read(&mut map)?,
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            field_ref: slot_field_ref.or_default(),
-            object_ref: slot_object_ref.or_default(),
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl ConsentTemplateObjectFieldFilter {
@@ -3250,7 +3122,7 @@ impl crate::descriptor::Described for ContactPointType {
 /// The Metadata API type `DsarPolicy`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-dsarpolicy.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct DsarPolicy {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -3265,37 +3137,6 @@ pub struct DsarPolicy {
     pub is_active: bool,
     #[serde(rename = "label", default)]
     pub label: String,
-}
-impl<'de> serde::Deserialize<'de> for DsarPolicy {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for DsarPolicy {
-    const NAME: &'static str = "DsarPolicy";
-    const FIELDS: &'static [&'static str] = &["fullName", "description", "isActive", "label"];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
-        let mut slot_description = crate::struct_reader::Single::new("description");
-        let mut slot_is_active = crate::struct_reader::Single::new("isActive");
-        let mut slot_label = crate::struct_reader::Single::new("label");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
-                Key::Declared("description") => slot_description.read(&mut map)?,
-                Key::Declared("isActive") => slot_is_active.read(&mut map)?,
-                Key::Declared("label") => slot_label.read(&mut map)?,
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            full_name: slot_full_name.or_default(),
-            description: slot_description.or_default(),
-            is_active: slot_is_active.or_default(),
-            label: slot_label.or_default(),
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl DsarPolicy {
@@ -3606,7 +3447,7 @@ impl crate::descriptor::Described for PrefCenterFormEffectiveUnit {
 /// The Metadata API type `PrivacyOrgConfig`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-privacyorgconfig.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct PrivacyOrgConfig {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -3619,40 +3460,6 @@ pub struct PrivacyOrgConfig {
     pub r#type: PrivacyOrgConfigType,
     #[serde(rename = "value", default, skip_serializing_if = "Option::is_none")]
     pub value: Option<String>,
-}
-impl<'de> serde::Deserialize<'de> for PrivacyOrgConfig {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for PrivacyOrgConfig {
-    const NAME: &'static str = "PrivacyOrgConfig";
-    const FIELDS: &'static [&'static str] = &["fullName", "apiVersion", "label", "type", "value"];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
-        let mut slot_api_version = crate::struct_reader::Single::new("apiVersion");
-        let mut slot_label = crate::struct_reader::Single::new("label");
-        let mut slot_type = crate::struct_reader::Single::new("type");
-        let mut slot_value = crate::struct_reader::Single::new("value");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
-                Key::Declared("apiVersion") => slot_api_version.read(&mut map)?,
-                Key::Declared("label") => slot_label.read(&mut map)?,
-                Key::Declared("type") => slot_type.read(&mut map)?,
-                Key::Declared("value") => slot_value.read(&mut map)?,
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            full_name: slot_full_name.or_default(),
-            api_version: slot_api_version.or_default(),
-            label: slot_label.or_default(),
-            r#type: slot_type.required(&map)?,
-            value: slot_value.or_default(),
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl PrivacyOrgConfig {
@@ -3848,7 +3655,7 @@ impl crate::descriptor::Described for PrivacyOrgConfigType {
 /// The Metadata API type `SensitiveDataRuleElmnt`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-sensitivedataruleelmnt.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct SensitiveDataRuleElmnt {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -3863,50 +3670,6 @@ pub struct SensitiveDataRuleElmnt {
     pub master_label: String,
     #[serde(rename = "type", default)]
     pub r#type: String,
-}
-impl<'de> serde::Deserialize<'de> for SensitiveDataRuleElmnt {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for SensitiveDataRuleElmnt {
-    const NAME: &'static str = "SensitiveDataRuleElmnt";
-    const FIELDS: &'static [&'static str] = &[
-        "fullName",
-        "category",
-        "id",
-        "isEnabled",
-        "masterLabel",
-        "type",
-    ];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
-        let mut slot_category = crate::struct_reader::Single::new("category");
-        let mut slot_id = crate::struct_reader::Single::new("id");
-        let mut slot_is_enabled = crate::struct_reader::Single::new("isEnabled");
-        let mut slot_master_label = crate::struct_reader::Single::new("masterLabel");
-        let mut slot_type = crate::struct_reader::Single::new("type");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
-                Key::Declared("category") => slot_category.read(&mut map)?,
-                Key::Declared("id") => slot_id.read(&mut map)?,
-                Key::Declared("isEnabled") => slot_is_enabled.read(&mut map)?,
-                Key::Declared("masterLabel") => slot_master_label.read(&mut map)?,
-                Key::Declared("type") => slot_type.read(&mut map)?,
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            full_name: slot_full_name.or_default(),
-            category: slot_category.or_default(),
-            id: slot_id.or_default(),
-            is_enabled: slot_is_enabled.or_default(),
-            master_label: slot_master_label.or_default(),
-            r#type: slot_type.or_default(),
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl SensitiveDataRuleElmnt {
@@ -4095,33 +3858,31 @@ impl<'de> crate::struct_reader::FromMap<'de> for SensitiveDataRuleElmntGrp {
         "sensitiveDataRuleElmnts",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
-        let mut slot_channel_name = crate::struct_reader::Single::new("channelName");
-        let mut slot_description = crate::struct_reader::Single::new("description");
-        let mut slot_id = crate::struct_reader::Single::new("id");
-        let mut slot_master_label = crate::struct_reader::Single::new("masterLabel");
-        let mut slot_sensitive_data_rule_elmnts = crate::struct_reader::List::new();
+        use crate::struct_reader::{append, ignore, read_single, Keys};
+        let mut slot_full_name = None;
+        let mut slot_channel_name = None;
+        let mut slot_description = None;
+        let mut slot_id = None;
+        let mut slot_master_label = None;
+        let mut slot_sensitive_data_rule_elmnts = Default::default();
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
-                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
-                Key::Declared("channelName") => slot_channel_name.read(&mut map)?,
-                Key::Declared("description") => slot_description.read(&mut map)?,
-                Key::Declared("id") => slot_id.read(&mut map)?,
-                Key::Declared("masterLabel") => slot_master_label.read(&mut map)?,
-                Key::Declared("sensitiveDataRuleElmnts") => {
-                    slot_sensitive_data_rule_elmnts.read(&mut map)?
-                }
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(&mut slot_channel_name, "channelName", &mut map)?,
+                Some(2) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(3) => read_single(&mut slot_id, "id", &mut map)?,
+                Some(4) => read_single(&mut slot_master_label, "masterLabel", &mut map)?,
+                Some(5) => append(&mut slot_sensitive_data_rule_elmnts, &mut map)?,
                 _ => ignore(&mut map)?,
             }
         }
         Ok(Self {
-            full_name: slot_full_name.or_default(),
-            channel_name: slot_channel_name.or_default(),
-            description: slot_description.or_default(),
-            id: slot_id.or_default(),
-            master_label: slot_master_label.or_default(),
-            sensitive_data_rule_elmnts: slot_sensitive_data_rule_elmnts.finish(),
+            full_name: slot_full_name.unwrap_or_default(),
+            channel_name: slot_channel_name.unwrap_or_default(),
+            description: slot_description.unwrap_or_default(),
+            id: slot_id.unwrap_or_default(),
+            master_label: slot_master_label.unwrap_or_default(),
+            sensitive_data_rule_elmnts: slot_sensitive_data_rule_elmnts,
         })
     }
 }

@@ -3,7 +3,7 @@
 /// The Metadata API type `GatewayProviderPaymentMethodType`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-gatewayproviderpaymentmethodtype.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct GatewayProviderPaymentMethodType {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -36,60 +36,6 @@ pub struct GatewayProviderPaymentMethodType {
         skip_serializing_if = "Option::is_none"
     )]
     pub record_type: Option<String>,
-}
-impl<'de> serde::Deserialize<'de> for GatewayProviderPaymentMethodType {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for GatewayProviderPaymentMethodType {
-    const NAME: &'static str = "GatewayProviderPaymentMethodType";
-    const FIELDS: &'static [&'static str] = &[
-        "fullName",
-        "comments",
-        "gtwyProviderPaymentMethodType",
-        "masterLabel",
-        "paymentGatewayProvider",
-        "paymentMethodType",
-        "recordType",
-    ];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
-        let mut slot_comments = crate::struct_reader::Single::new("comments");
-        let mut slot_gtwy_provider_payment_method_type =
-            crate::struct_reader::Single::new("gtwyProviderPaymentMethodType");
-        let mut slot_master_label = crate::struct_reader::Single::new("masterLabel");
-        let mut slot_payment_gateway_provider =
-            crate::struct_reader::Single::new("paymentGatewayProvider");
-        let mut slot_payment_method_type = crate::struct_reader::Single::new("paymentMethodType");
-        let mut slot_record_type = crate::struct_reader::Single::new("recordType");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
-                Key::Declared("comments") => slot_comments.read(&mut map)?,
-                Key::Declared("gtwyProviderPaymentMethodType") => {
-                    slot_gtwy_provider_payment_method_type.read(&mut map)?
-                }
-                Key::Declared("masterLabel") => slot_master_label.read(&mut map)?,
-                Key::Declared("paymentGatewayProvider") => {
-                    slot_payment_gateway_provider.read(&mut map)?
-                }
-                Key::Declared("paymentMethodType") => slot_payment_method_type.read(&mut map)?,
-                Key::Declared("recordType") => slot_record_type.read(&mut map)?,
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            full_name: slot_full_name.or_default(),
-            comments: slot_comments.or_default(),
-            gtwy_provider_payment_method_type: slot_gtwy_provider_payment_method_type.or_default(),
-            master_label: slot_master_label.or_default(),
-            payment_gateway_provider: slot_payment_gateway_provider.or_default(),
-            payment_method_type: slot_payment_method_type.or_default(),
-            record_type: slot_record_type.or_default(),
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl GatewayProviderPaymentMethodType {
@@ -381,7 +327,7 @@ impl crate::descriptor::Described for IdempotencySupportStatus {
 /// The Metadata API type `PaymentGatewayProvider`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-paymentgatewayprovider.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct PaymentGatewayProvider {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -397,6 +343,7 @@ pub struct PaymentGatewayProvider {
     #[serde(
         rename = "gatewayType",
         default,
+        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub gateway_type: Option<GatewayType>,
@@ -404,55 +351,6 @@ pub struct PaymentGatewayProvider {
     pub idempotency_supported: IdempotencySupportStatus,
     #[serde(rename = "masterLabel", default)]
     pub master_label: String,
-}
-impl<'de> serde::Deserialize<'de> for PaymentGatewayProvider {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for PaymentGatewayProvider {
-    const NAME: &'static str = "PaymentGatewayProvider";
-    const FIELDS: &'static [&'static str] = &[
-        "fullName",
-        "apexAdapter",
-        "comments",
-        "gatewayType",
-        "idempotencySupported",
-        "masterLabel",
-    ];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
-        let mut slot_apex_adapter = crate::struct_reader::Single::new("apexAdapter");
-        let mut slot_comments = crate::struct_reader::Single::new("comments");
-        let mut slot_gateway_type = crate::struct_reader::Single::new("gatewayType");
-        let mut slot_idempotency_supported =
-            crate::struct_reader::Single::new("idempotencySupported");
-        let mut slot_master_label = crate::struct_reader::Single::new("masterLabel");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
-                Key::Declared("apexAdapter") => slot_apex_adapter.read(&mut map)?,
-                Key::Declared("comments") => slot_comments.read(&mut map)?,
-                Key::Declared("gatewayType") => {
-                    slot_gateway_type.read_as::<crate::empty_element::NoneIfEmpty, _>(&mut map)?
-                }
-                Key::Declared("idempotencySupported") => {
-                    slot_idempotency_supported.read(&mut map)?
-                }
-                Key::Declared("masterLabel") => slot_master_label.read(&mut map)?,
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            full_name: slot_full_name.or_default(),
-            apex_adapter: slot_apex_adapter.or_default(),
-            comments: slot_comments.or_default(),
-            gateway_type: slot_gateway_type.or_default(),
-            idempotency_supported: slot_idempotency_supported.required(&map)?,
-            master_label: slot_master_label.or_default(),
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl PaymentGatewayProvider {
@@ -604,41 +502,13 @@ impl crate::component::MetadataType for PaymentGatewayProvider {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ProductFamilyUsage {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
     #[serde(rename = "productFamilyUsageType")]
     pub product_family_usage_type: ProductFamilyUsageType,
-}
-impl<'de> serde::Deserialize<'de> for ProductFamilyUsage {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        crate::struct_reader::deserialize(deserializer)
-    }
-}
-impl<'de> crate::struct_reader::FromMap<'de> for ProductFamilyUsage {
-    const NAME: &'static str = "ProductFamilyUsage";
-    const FIELDS: &'static [&'static str] = &["fullName", "productFamilyUsageType"];
-    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{ignore, Key, Keys};
-        let mut slot_full_name = crate::struct_reader::Single::new("fullName");
-        let mut slot_product_family_usage_type =
-            crate::struct_reader::Single::new("productFamilyUsageType");
-        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
-            match key {
-                Key::Declared("fullName") => slot_full_name.read(&mut map)?,
-                Key::Declared("productFamilyUsageType") => {
-                    slot_product_family_usage_type.read(&mut map)?
-                }
-                _ => ignore(&mut map)?,
-            }
-        }
-        Ok(Self {
-            full_name: slot_full_name.or_default(),
-            product_family_usage_type: slot_product_family_usage_type.required(&map)?,
-        })
-    }
 }
 #[cfg(feature = "builders")]
 impl ProductFamilyUsage {
