@@ -28,11 +28,13 @@
 //! in use before it. The text of the document is not counted: the caller holds it.
 use std::alloc::{GlobalAlloc, Layout, System};
 use std::collections::BTreeMap;
+use std::fs;
 use std::hint::black_box;
 use std::sync::atomic::{AtomicUsize, Ordering};
 
 use busbar_sf_types::document::Document;
 use busbar_sf_types::dyn_component::{parse_component, parse_component_strict, DynComponent};
+use serde::Serialize;
 
 mod parsing_documents;
 
@@ -173,6 +175,22 @@ impl<'a> Row<'a> {
         }
     }
 
+    fn report(&self, documents: usize, bytes: usize) -> OperationReport {
+        let (largest, document) = self.largest.expect("a corpus has a document");
+        OperationReport {
+            operation: self.name,
+            peak_bytes: self.peak,
+            kept_bytes: self.kept,
+            allocations: self.allocations,
+            peak_per_byte: self.peak as f64 / bytes as f64,
+            kept_per_byte: self.kept as f64 / bytes as f64,
+            allocs_per_doc: self.allocations as f64 / documents as f64,
+            largest_peak_bytes: largest,
+            largest_doc_bytes: document.xml.len(),
+            largest_doc_path: document.path.clone(),
+        }
+    }
+
     fn print(&self, documents: usize, bytes: usize) {
         let (largest, document) = self.largest.expect("a corpus has a document");
         println!(
@@ -186,6 +204,39 @@ impl<'a> Row<'a> {
             document.path,
         );
     }
+}
+
+#[derive(Serialize)]
+struct MemoryReport {
+    api_version: &'static str,
+    documents: usize,
+    bytes: usize,
+    overall: Vec<OperationReport>,
+    by_feature: Vec<FeatureReport>,
+}
+
+#[derive(Serialize)]
+struct OperationReport {
+    operation: &'static str,
+    peak_bytes: usize,
+    kept_bytes: usize,
+    allocations: usize,
+    peak_per_byte: f64,
+    kept_per_byte: f64,
+    allocs_per_doc: f64,
+    largest_peak_bytes: usize,
+    largest_doc_bytes: usize,
+    largest_doc_path: String,
+}
+
+#[derive(Serialize)]
+struct FeatureReport {
+    feature: &'static str,
+    documents: usize,
+    bytes: usize,
+    lenient: OperationReport,
+    strict: OperationReport,
+    write: OperationReport,
 }
 
 /// Per-feature heap accumulators collected during the corpus pass.
@@ -266,7 +317,7 @@ fn main() {
         "strict allocs/doc",
         "write peak/B"
     );
-    for (feature, stats) in features {
+    for (feature, stats) in &features {
         let (largest, document) = stats
             .lenient
             .largest
@@ -284,5 +335,35 @@ fn main() {
             document.xml.len(),
             document.path,
         );
+    }
+
+    if let Some(output_path) = std::env::var_os("BENCH_JSON_OUT") {
+        let report = MemoryReport {
+            api_version: name,
+            documents: documents.len(),
+            bytes,
+            overall: [&tree, &lenient, &strict, &write]
+                .into_iter()
+                .map(|row| row.report(documents.len(), bytes))
+                .collect(),
+            by_feature: features
+                .iter()
+                .map(|(feature, stats)| FeatureReport {
+                    feature,
+                    documents: stats.docs,
+                    bytes: stats.bytes,
+                    lenient: stats.lenient.report(stats.docs, stats.bytes),
+                    strict: stats.strict.report(stats.docs, stats.bytes),
+                    write: stats.write.report(stats.docs, stats.bytes),
+                })
+                .collect(),
+        };
+        let json = serde_json::to_string_pretty(&report).expect("memory report serializes to JSON");
+        fs::write(&output_path, format!("{json}\n")).unwrap_or_else(|error| {
+            panic!(
+                "failed to write BENCH_JSON_OUT {}: {error}",
+                output_path.to_string_lossy()
+            )
+        });
     }
 }

@@ -103,6 +103,7 @@ export default defineConfig({
           items: [
             { label: 'Cargo features', slug: 'reference/features' },
             { label: 'Modules', slug: 'reference/modules' },
+            { label: 'Benchmarks', slug: 'reference/benchmarks' },
             { label: 'Generated API docs', link: API_DOCS_URL, attrs: { rel: 'external' } },
             { label: 'Release notes', slug: 'reference/release-notes' },
           ],
