@@ -1,104 +1,63 @@
 //! Throughput of reading, parsing and writing the metadata documents of the latest default API
 //! version ([`busbar_sf_types::API_VERSION`]), grouped by Cargo feature.
 //!
-//! Works both for a single feature (for fast local iteration):
+//! It runs with one category feature, for a fast build:
 //! ```bash
 //! cargo bench -p busbar-sf-types --bench by_feature --no-default-features --features permissions,dyn-component
 //! ```
-//! and for all features:
+//! and with all of them:
 //! ```bash
 //! cargo bench -p busbar-sf-types --bench by_feature --features full,dyn-component
 //! ```
 //!
-//! Each feature is one Criterion group (`"{API_VERSION}/{feature}"`), ordered descending by
-//! total XML bytes, benchmarking the same four operations as the `corpus` benchmark:
-//!
-//! | Function | Measures |
-//! |---|---|
-//! | `read_events` | the XML reader alone, with no typed parse |
-//! | `scan_and_parse_lenient` | [`parse_component`]: the scan for undeclared elements, then the typed parse |
-//! | `scan_and_parse_strict` | [`parse_component_strict`]: the same scan and parse, refusing a document with an undeclared element |
-//! | `write` | [`DynComponent::erased_to_metadata_xml`] |
-use std::hint::black_box;
+//! Each feature is one Criterion group, `{API_VERSION}/{feature}`, and the groups come in
+//! descending order of the total bytes of their documents. A group has the four functions of
+//! the `corpus` benchmark: `read_events`, `scan_and_parse_lenient`, `scan_and_parse_strict` and
+//! `write`.
+use std::collections::BTreeMap;
 
-use busbar_sf_types::dyn_component::{parse_component, parse_component_strict, DynComponent};
-use criterion::{criterion_group, criterion_main, Criterion, Throughput};
-use quick_xml::events::Event;
-use quick_xml::Reader;
+use busbar_sf_types::dyn_component::parse_component_strict;
+use criterion::{criterion_group, criterion_main, Criterion};
 
 mod parsing_documents;
+mod throughput;
 
-use parsing_documents::{group_by_feature, load_latest};
+use parsing_documents::{load_latest, CorpusDocument};
 
-fn read_to_end(xml: &str) {
-    let mut reader = Reader::from_str(xml);
-    loop {
-        match reader
-            .read_event()
-            .expect("a parsed document is well formed")
-        {
-            Event::Eof => break,
-            event => {
-                black_box(event);
-            }
-        }
+/// The Cargo feature that compiles in the type of `document`.
+fn feature_of(document: &CorpusDocument) -> &'static str {
+    parse_component_strict(&document.root, &document.xml)
+        .expect("a strictly parsed document parses")
+        .descriptor()
+        .feature()
+}
+
+/// The documents of each Cargo feature, in descending order of their total bytes and then in
+/// ascending order of the feature's name.
+fn group_by_feature(documents: &[CorpusDocument]) -> Vec<(&'static str, Vec<&CorpusDocument>)> {
+    let mut by_feature: BTreeMap<&'static str, Vec<&CorpusDocument>> = BTreeMap::new();
+    for document in documents {
+        by_feature
+            .entry(feature_of(document))
+            .or_default()
+            .push(document);
     }
+    let bytes = |documents: &[&CorpusDocument]| -> usize {
+        documents.iter().map(|document| document.xml.len()).sum()
+    };
+    let mut groups: Vec<(&'static str, Vec<&CorpusDocument>)> = by_feature.into_iter().collect();
+    groups.sort_by(|(feature_a, documents_a), (feature_b, documents_b)| {
+        bytes(documents_b)
+            .cmp(&bytes(documents_a))
+            .then_with(|| feature_a.cmp(feature_b))
+    });
+    groups
 }
 
 fn by_feature(criterion: &mut Criterion) {
     let (name, documents) = load_latest();
-    let groups = group_by_feature(&documents);
-    for (feature, docs) in groups {
-        let bytes: usize = docs.iter().map(|document| document.xml.len()).sum();
-        println!("{name}/{feature}: {} documents, {bytes} bytes", docs.len());
-        let components: Vec<Box<dyn DynComponent>> = docs
-            .iter()
-            .map(|document| {
-                parse_component(&document.root, &document.xml)
-                    .expect("a strictly parsed document parses")
-            })
-            .collect();
-
-        let mut group = criterion.benchmark_group(format!("{name}/{feature}"));
-        group.sample_size(10);
-        group.throughput(Throughput::Bytes(bytes as u64));
-        group.bench_function("read_events", |bencher| {
-            bencher.iter(|| {
-                for document in &docs {
-                    read_to_end(black_box(&document.xml));
-                }
-            });
-        });
-        group.bench_function("scan_and_parse_lenient", |bencher| {
-            bencher.iter(|| {
-                for document in &docs {
-                    black_box(parse_component(
-                        black_box(&document.root),
-                        black_box(&document.xml),
-                    ))
-                    .ok();
-                }
-            });
-        });
-        group.bench_function("scan_and_parse_strict", |bencher| {
-            bencher.iter(|| {
-                for document in &docs {
-                    black_box(parse_component_strict(
-                        black_box(&document.root),
-                        black_box(&document.xml),
-                    ))
-                    .ok();
-                }
-            });
-        });
-        group.bench_function("write", |bencher| {
-            bencher.iter(|| {
-                for component in &components {
-                    black_box(black_box(component).erased_to_metadata_xml()).ok();
-                }
-            });
-        });
-        group.finish();
+    for (feature, documents) in group_by_feature(&documents) {
+        throughput::measure(criterion, &format!("{name}/{feature}"), &documents);
     }
 }
 

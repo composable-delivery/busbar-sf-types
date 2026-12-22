@@ -38,7 +38,7 @@ use serde::Serialize;
 
 mod parsing_documents;
 
-use parsing_documents::{load_latest, LoadedDocument};
+use parsing_documents::{load_latest, CorpusDocument};
 
 /// The bytes in use, the most in use since the last [`Heap::start`], and the allocations made.
 struct Heap {
@@ -152,7 +152,7 @@ struct Row<'a> {
     peak: usize,
     kept: usize,
     allocations: usize,
-    largest: Option<(usize, &'a LoadedDocument)>,
+    largest: Option<(usize, &'a CorpusDocument)>,
 }
 
 impl<'a> Row<'a> {
@@ -166,7 +166,7 @@ impl<'a> Row<'a> {
         }
     }
 
-    fn add(&mut self, used: Used, document: &'a LoadedDocument) {
+    fn add(&mut self, used: Used, document: &'a CorpusDocument) {
         self.peak += used.peak;
         self.kept += used.kept;
         self.allocations += used.allocations;
@@ -260,7 +260,7 @@ impl<'a> FeatureStats<'a> {
     }
 }
 
-fn parsed(document: &LoadedDocument) -> Box<dyn DynComponent> {
+fn parsed(document: &CorpusDocument) -> Box<dyn DynComponent> {
     parse_component(&document.root, &document.xml).expect("a strictly parsed document parses")
 }
 
@@ -285,7 +285,7 @@ fn main() {
         write.add(write_used, document);
 
         let stats = by_feature
-            .entry(document.feature)
+            .entry(component.descriptor().feature())
             .or_insert_with(FeatureStats::new);
         stats.docs += 1;
         stats.bytes += document.xml.len();
