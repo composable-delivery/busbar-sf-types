@@ -22,9 +22,10 @@ on:
         default: ""
         type: string
 
+# The job that builds and measures reads the repository only. The job that opens the pull request
+# for the benchmark page is the one that may write, and it runs no code of the crate.
 permissions:
-  contents: write
-  pull-requests: write
+  contents: read
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -52,6 +53,9 @@ jobs:
           save-if: ${{ github.ref == 'refs/heads/main' }}
 
       # The memory numbers are exact: the benchmark counts allocations and takes no samples.
+      # They need no fast code, so this step builds with little optimization and without
+      # link-time optimization, which takes far less memory and time than the build of the
+      # throughput steps. The two throughput steps share the other build.
       - name: Measure heap memory
         shell: bash
         env:
@@ -114,34 +118,6 @@ jobs:
             --runner "ubuntu-latest" \
             --out docs/reference/benchmarks.md
 
-      - name: Open or update benchmark docs PR (main branch only)
-        if: ${{ github.ref == 'refs/heads/main' && inputs.features == '' }}
-        shell: bash
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          if git diff --quiet docs/reference/benchmarks.md; then
-            echo "docs/reference/benchmarks.md is unchanged."
-            exit 0
-          fi
-          git config --global user.name 'github-actions[bot]'
-          git config --global user.email 'github-actions[bot]@users.noreply.github.com'
-          git checkout -B auto-bench/docs
-          git add docs/reference/benchmarks.md
-          git commit -m "docs: update benchmark results for ${GITHUB_SHA::8}"
-          git push --force origin auto-bench/docs
-          PR_NUMBER="$(gh pr list --head auto-bench/docs --state open --json number --jq '.[0].number // empty')"
-          BODY="Automated update of \`docs/reference/benchmarks.md\` from benchmark run ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }} (commit \`${GITHUB_SHA::8}\`)."
-          if [ -n "$PR_NUMBER" ]; then
-            gh pr edit "$PR_NUMBER" --body "$BODY"
-          else
-            gh pr create \
-              --base main \
-              --head auto-bench/docs \
-              --title "docs: update benchmark results" \
-              --body "$BODY"
-          fi
-
       - name: Summarize
         if: always()
         shell: bash
@@ -185,3 +161,59 @@ jobs:
             docs/reference/benchmarks.md
             target/criterion/
           retention-days: 30
+
+      # The page alone, for the job that opens the pull request.
+      - name: Upload the benchmark page
+        if: ${{ github.ref == 'refs/heads/main' && inputs.features == '' }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: benchmark-page
+          path: docs/reference/benchmarks.md
+          if-no-files-found: error
+          retention-days: 1
+
+  # Opens the pull request that updates the benchmark page, or updates the open one. It takes the
+  # page the job above rendered and runs nothing of the crate, so the token that may write is
+  # given to these steps only.
+  page:
+    name: Benchmark page pull request
+    needs: corpus
+    if: ${{ github.ref == 'refs/heads/main' && inputs.features == '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          name: benchmark-page
+          path: docs/reference
+      - name: Open or update the pull request
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          if git diff --quiet docs/reference/benchmarks.md; then
+            echo "docs/reference/benchmarks.md is unchanged."
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email 'github-actions[bot]@users.noreply.github.com'
+          git checkout -B auto-bench/docs
+          git add docs/reference/benchmarks.md
+          git commit -m "docs: update benchmark results for ${GITHUB_SHA::8}"
+          git push --force origin auto-bench/docs
+          PR_NUMBER="$(gh pr list --head auto-bench/docs --state open --json number --jq '.[0].number // empty')"
+          BODY="Automated update of \`docs/reference/benchmarks.md\` from benchmark run ${RUN_URL} (commit \`${GITHUB_SHA::8}\`)."
+          if [ -n "$PR_NUMBER" ]; then
+            gh pr edit "$PR_NUMBER" --body "$BODY"
+          else
+            gh pr create \
+              --base main \
+              --head auto-bench/docs \
+              --title "docs: update benchmark results" \
+              --body "$BODY"
+          fi
