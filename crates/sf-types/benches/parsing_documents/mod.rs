@@ -7,7 +7,7 @@ mod corpus_files;
 pub use corpus_files::{CorpusDocument, CORPORA};
 
 /// The number of documents of each corpus that parse strictly, as pinned by the `corpus` test.
-const PARSING_DOCUMENTS: [(&str, usize); 3] = [("66.0", 5987), ("67.0", 5997), ("68.0", 6031)];
+const PARSING_DOCUMENTS: [(&str, usize); 3] = [("66.0", 6020), ("67.0", 6034), ("68.0", 6068)];
 
 /// Loads the documents of the corpus `name` in `directory` that parse strictly, in path order.
 ///
