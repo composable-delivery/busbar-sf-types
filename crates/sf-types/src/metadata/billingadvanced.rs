@@ -101,154 +101,154 @@ pub struct BillingSettings {
     #[serde(
         rename = "enableAutomaticRefunds",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_automatic_refunds: Option<bool>,
     #[serde(
         rename = "enableBillingDisputeManagement",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_billing_dispute_management: Option<bool>,
     #[serde(
         rename = "enableBillingForecast",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_billing_forecast: Option<bool>,
     #[serde(
         rename = "enableBillingSetup",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_billing_setup: Option<bool>,
     #[serde(
         rename = "enableConvertedCrMemoCrMemoLnAppln",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_converted_cr_memo_cr_memo_ln_appln: Option<bool>,
     #[serde(
         rename = "enableCrMemoApplicationToPostedInvoices",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_cr_memo_application_to_posted_invoices: Option<bool>,
     #[serde(
         rename = "enableCreditMemoSequenceService",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_credit_memo_sequence_service: Option<bool>,
     #[serde(
         rename = "enableDunningOrchestration",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_dunning_orchestration: Option<bool>,
     #[serde(
         rename = "enableEnhancedPaymentData",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_enhanced_payment_data: Option<bool>,
     #[serde(
         rename = "enableFailedPaymentsRetry",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_failed_payments_retry: Option<bool>,
     #[serde(
         rename = "enableForeignExchangeTrxnJrnlCreation",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_foreign_exchange_trxn_jrnl_creation: Option<bool>,
     #[serde(
         rename = "enableInvoiceEmailDelivery",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_invoice_email_delivery: Option<bool>,
     #[serde(
         rename = "enableInvoicePdfGeneration",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_invoice_pdf_generation: Option<bool>,
     #[serde(
         rename = "enableInvoiceRiskScoring",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_invoice_risk_scoring: Option<bool>,
     #[serde(
         rename = "enableInvoiceSequenceService",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_invoice_sequence_service: Option<bool>,
     #[serde(
         rename = "enableMilestoneBillingForAmend",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_milestone_billing_for_amend: Option<bool>,
     #[serde(
         rename = "enableNegInvoiceLnConversionToCrMemoLn",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_neg_invoice_ln_conversion_to_cr_memo_ln: Option<bool>,
     #[serde(
         rename = "enablePaymentApplicationToPostedInvoices",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_payment_application_to_posted_invoices: Option<bool>,
     #[serde(
         rename = "enablePaymentSchedulesAndItemsCreation",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_payment_schedules_and_items_creation: Option<bool>,
     #[serde(
         rename = "enableTransactionJournalCreation",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_transaction_journal_creation: Option<bool>,
     #[serde(
         rename = "enableTransactionsApplicationToInvoices",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_transactions_application_to_invoices: Option<bool>,
     #[serde(
         rename = "enableTrxnAmountsStorageInCorpCurrency",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_trxn_amounts_storage_in_corp_currency: Option<bool>,
@@ -1398,7 +1398,7 @@ pub struct PaymentsSharingSettings {
     #[serde(
         rename = "delegatePaymentSharingToAccount",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub delegate_payment_sharing_to_account: Option<bool>,
@@ -1553,7 +1553,7 @@ pub struct SequenceServiceSettings {
     #[serde(
         rename = "enableSequenceService",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_sequence_service: Option<bool>,

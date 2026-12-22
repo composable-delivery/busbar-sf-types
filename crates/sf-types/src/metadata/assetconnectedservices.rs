@@ -8,14 +8,14 @@ pub struct IndustriesConnectedServiceSettings {
     #[serde(
         rename = "enablePrebuiltCmpntTlmtryMgmt",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_prebuilt_cmpnt_tlmtry_mgmt: Option<bool>,
     #[serde(
         rename = "enableTelemetryDefActnMgmt",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_telemetry_def_actn_mgmt: Option<bool>,
@@ -215,7 +215,7 @@ pub struct TelemetryActionDefStep {
     #[serde(
         rename = "delayInSeconds",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub delay_in_seconds: Option<i32>,
@@ -224,7 +224,7 @@ pub struct TelemetryActionDefStep {
     #[serde(
         rename = "isProtected",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_protected: Option<bool>,
@@ -513,7 +513,7 @@ pub struct TelemetryActionDefinition {
     #[serde(
         rename = "isProtected",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_protected: Option<bool>,
@@ -715,7 +715,7 @@ pub struct TelemetryActnDefStepAttr {
     #[serde(
         rename = "isProtected",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_protected: Option<bool>,
@@ -724,7 +724,7 @@ pub struct TelemetryActnDefStepAttr {
     #[serde(
         rename = "maximumValue",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     #[cfg_attr(
@@ -738,7 +738,7 @@ pub struct TelemetryActnDefStepAttr {
     #[serde(
         rename = "minimumValue",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     #[cfg_attr(
@@ -1161,7 +1161,7 @@ pub struct TelemetryDefinition {
     #[serde(
         rename = "isProtected",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_protected: Option<bool>,
@@ -1331,7 +1331,7 @@ pub struct TelemetryDefinitionVersion {
     #[serde(
         rename = "isProtected",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_protected: Option<bool>,
@@ -1348,7 +1348,7 @@ pub struct TelemetryDefinitionVersion {
     #[serde(
         rename = "versionNumber",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub version_number: Option<i32>,

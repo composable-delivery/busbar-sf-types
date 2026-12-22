@@ -432,7 +432,7 @@ pub struct VoiceEngagementMediaFile {
     #[serde(
         rename = "isCustom",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_custom: Option<bool>,
@@ -447,7 +447,7 @@ pub struct VoiceEngagementMediaFile {
     #[serde(
         rename = "uploadStatus",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub upload_status: Option<UploadStatus>,
@@ -767,7 +767,7 @@ pub struct VoiceEngmtMediaFileAsgnt {
     #[serde(
         rename = "assignmentType",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub assignment_type: Option<AssignmentType>,
@@ -776,14 +776,14 @@ pub struct VoiceEngmtMediaFileAsgnt {
     #[serde(
         rename = "isActive",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_active: Option<bool>,
     #[serde(
         rename = "isDefault",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_default: Option<bool>,

@@ -11,7 +11,7 @@ pub struct AssociationEngineSettings {
     #[serde(
         rename = "enableAssociationEngine",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_association_engine: Option<bool>,
@@ -286,7 +286,7 @@ pub struct BranchManagementSettings {
     #[serde(
         rename = "associateAccountWithBranch",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub associate_account_with_branch: Option<bool>,
@@ -395,14 +395,14 @@ pub struct DocumentType {
     #[serde(
         rename = "maximumFileSize",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub maximum_file_size: Option<i32>,
     #[serde(
         rename = "maximumFileUploadCount",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub maximum_file_upload_count: Option<i32>,
@@ -779,7 +779,7 @@ pub struct IndustriesContextSettings {
     #[serde(
         rename = "enableContextDefinitions",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_context_definitions: Option<bool>,
@@ -866,7 +866,7 @@ pub struct IndustriesEventOrchSettings {
     #[serde(
         rename = "enableEventOrchDecisionTable",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_event_orch_decision_table: Option<bool>,
@@ -956,7 +956,7 @@ pub struct IndustriesMfgSampleManagementSettings {
     #[serde(
         rename = "enableSampleManagement",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_sample_management: Option<bool>,
@@ -1042,7 +1042,7 @@ pub struct InterestTaggingSettings {
     #[serde(
         rename = "enableInterestTagging",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_interest_tagging: Option<bool>,
@@ -1134,7 +1134,7 @@ pub struct ParticipantRole {
     #[serde(
         rename = "isActive",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_active: Option<bool>,
@@ -1368,7 +1368,7 @@ pub struct RelatedRecordAssocCriteria {
     #[serde(
         rename = "isProtected",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_protected: Option<bool>,
@@ -1905,7 +1905,7 @@ pub struct TimelineObjectDefinition {
     #[serde(
         rename = "isActive",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_active: Option<bool>,

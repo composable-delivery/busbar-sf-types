@@ -1140,7 +1140,7 @@ pub struct ExplainabilityMsgTemplate {
     #[serde(
         rename = "isDefault",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_default: Option<bool>,
@@ -1811,7 +1811,7 @@ pub struct IntegrationProviderAttr {
     #[serde(
         rename = "doubleValue",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     #[cfg_attr(
@@ -1825,7 +1825,7 @@ pub struct IntegrationProviderAttr {
     #[serde(
         rename = "integerValue",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub integer_value: Option<i32>,
@@ -1834,7 +1834,7 @@ pub struct IntegrationProviderAttr {
     #[serde(
         rename = "percentageValue",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     #[cfg_attr(
@@ -1856,7 +1856,7 @@ pub struct IntegrationProviderAttr {
     #[serde(
         rename = "trueOrFalseValue",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub true_or_false_value: Option<bool>,
@@ -3049,7 +3049,7 @@ pub struct ServiceProcessAttribute {
     #[serde(
         rename = "attributeType",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub attribute_type: Option<SvcCtlgItemAttrAttributeType>,
@@ -3062,7 +3062,7 @@ pub struct ServiceProcessAttribute {
     #[serde(
         rename = "dataType",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub data_type: Option<SvcCatalogItemAttrDataType>,
@@ -3091,14 +3091,14 @@ pub struct ServiceProcessAttribute {
     #[serde(
         rename = "isAttrValueDerivAtRuntime",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_attr_value_deriv_at_runtime: Option<bool>,
     #[serde(
         rename = "isRequired",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_required: Option<bool>,
@@ -3119,7 +3119,7 @@ pub struct ServiceProcessAttribute {
     #[serde(
         rename = "sortOrder",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub sort_order: Option<i32>,
@@ -3420,7 +3420,7 @@ pub struct ServiceProcessDependency {
     #[serde(
         rename = "processStepName",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub process_step_name: Option<SvcCtlgItemDpndProcType>,
@@ -3617,28 +3617,28 @@ pub struct ServiceProcessSettings {
     #[serde(
         rename = "enableBankingServiceAgent",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_banking_service_agent: Option<bool>,
     #[serde(
         rename = "enableBankingServiceAgentExternal",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_banking_service_agent_external: Option<bool>,
     #[serde(
         rename = "enableExposeSvcPrcArtifactsPref",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_expose_svc_prc_artifacts_pref: Option<bool>,
     #[serde(
         rename = "enableStandardServiceProcess",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_standard_service_process: Option<bool>,

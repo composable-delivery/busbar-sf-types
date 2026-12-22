@@ -11,14 +11,14 @@ pub struct CommsServiceConsoleSettings {
     #[serde(
         rename = "enableCommsIntelligence",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_comms_intelligence: Option<bool>,
     #[serde(
         rename = "enableCommsServiceConsole",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_comms_service_console: Option<bool>,
@@ -132,7 +132,7 @@ pub struct ObjIntegProviderDefMapping {
     #[serde(
         rename = "isProtected",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_protected: Option<bool>,

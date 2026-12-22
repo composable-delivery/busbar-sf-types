@@ -1250,7 +1250,7 @@ pub struct Certificate {
     #[serde(
         rename = "encryptedWithPlatformEncryption",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub encrypted_with_platform_encryption: Option<bool>,
@@ -1263,7 +1263,7 @@ pub struct Certificate {
     #[serde(
         rename = "keySize",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub key_size: Option<i32>,
@@ -1272,7 +1272,7 @@ pub struct Certificate {
     #[serde(
         rename = "privateKeyExportable",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub private_key_exportable: Option<bool>,
@@ -2194,7 +2194,7 @@ pub struct IdentityVerificationProcFld {
     #[serde(
         rename = "fieldDataType",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub field_data_type: Option<IdentityVerificationProcFldFieldDataType>,
@@ -2211,14 +2211,14 @@ pub struct IdentityVerificationProcFld {
     #[serde(
         rename = "isActive",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_active: Option<bool>,
     #[serde(
         rename = "isManualInput",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_manual_input: Option<bool>,
@@ -4141,7 +4141,7 @@ pub struct SamlSsoConfig {
     #[serde(
         rename = "redirectBinding",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub redirect_binding: Option<bool>,
@@ -4176,7 +4176,7 @@ pub struct SamlSsoConfig {
     #[serde(
         rename = "singleLogoutBinding",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub single_logout_binding: Option<SamlSpSLOBinding>,
@@ -4189,21 +4189,21 @@ pub struct SamlSsoConfig {
     #[serde(
         rename = "useConfigRequestMethod",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub use_config_request_method: Option<bool>,
     #[serde(
         rename = "useSameDigestAlgoForSigning",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub use_same_digest_algo_for_signing: Option<bool>,
     #[serde(
         rename = "userProvisioning",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub user_provisioning: Option<bool>,

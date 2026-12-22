@@ -6,7 +6,7 @@ pub struct AppSettings {
     #[serde(
         rename = "appType",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub app_type: Option<ConnectedAppType>,
@@ -15,7 +15,7 @@ pub struct AppSettings {
     #[serde(
         rename = "enabled",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enabled: Option<bool>,
@@ -168,21 +168,21 @@ pub struct NotificationChannels {
     #[serde(
         rename = "desktopEnabled",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub desktop_enabled: Option<bool>,
     #[serde(
         rename = "mobileEnabled",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub mobile_enabled: Option<bool>,
     #[serde(
         rename = "slackEnabled",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub slack_enabled: Option<bool>,
@@ -962,7 +962,7 @@ pub struct NtfcnChannelRec {
     #[serde(
         rename = "active",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub active: Option<bool>,
@@ -2166,7 +2166,7 @@ pub struct PlatformEventMigration {
     #[serde(
         rename = "highVolumePosition",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub high_volume_position: Option<i32>,
@@ -2175,7 +2175,7 @@ pub struct PlatformEventMigration {
     #[serde(
         rename = "migrationStatus",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub migration_status: Option<PlatformEventsMigrationStatus>,
@@ -2356,14 +2356,14 @@ pub struct PlatformEventSubscriberConfig {
     #[serde(
         rename = "batchSize",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub batch_size: Option<i32>,
     #[serde(
         rename = "isProtected",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_protected: Option<bool>,
@@ -2372,7 +2372,7 @@ pub struct PlatformEventSubscriberConfig {
     #[serde(
         rename = "numPartitions",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub num_partitions: Option<i32>,

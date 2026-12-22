@@ -287,14 +287,14 @@ pub struct FieldServiceMobileConfig {
     #[serde(
         rename = "ascAutomaticMode",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub asc_automatic_mode: Option<AscAutomaticMode>,
     #[serde(
         rename = "ascCancellationTimerInSec",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub asc_cancellation_timer_in_sec: Option<i32>,
@@ -313,14 +313,14 @@ pub struct FieldServiceMobileConfig {
     #[serde(
         rename = "ascRadiusInMeters",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub asc_radius_in_meters: Option<i32>,
     #[serde(
         rename = "ascTimeLimitationInMin",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub asc_time_limitation_in_min: Option<i32>,
@@ -361,7 +361,7 @@ pub struct FieldServiceMobileConfig {
     #[serde(
         rename = "destinationType",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub destination_type: Option<DestinationTypeForMetadata>,
@@ -386,105 +386,105 @@ pub struct FieldServiceMobileConfig {
     #[serde(
         rename = "isAscTimeLimitEnabled",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_asc_time_limit_enabled: Option<bool>,
     #[serde(
         rename = "isAssignmentNotification",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_assignment_notification: Option<bool>,
     #[serde(
         rename = "isDispatchNotification",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_dispatch_notification: Option<bool>,
     #[serde(
         rename = "isFeedDisabled",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_feed_disabled: Option<bool>,
     #[serde(
         rename = "isFeedPrimingDisabled",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_feed_priming_disabled: Option<bool>,
     #[serde(
         rename = "isLimitedLocTrackingEnabled",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_limited_loc_tracking_enabled: Option<bool>,
     #[serde(
         rename = "isOptimizedImageUploadEnabled",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_optimized_image_upload_enabled: Option<bool>,
     #[serde(
         rename = "isProtected",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_protected: Option<bool>,
     #[serde(
         rename = "isScheduleViewResourceAbsences",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_schedule_view_resource_absences: Option<bool>,
     #[serde(
         rename = "isSendLocationHistory",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_send_location_history: Option<bool>,
     #[serde(
         rename = "isShowEditFullRecord",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_show_edit_full_record: Option<bool>,
     #[serde(
         rename = "isTimeSheetEnabled",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_time_sheet_enabled: Option<bool>,
     #[serde(
         rename = "isTimeZoneEnabled",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_time_zone_enabled: Option<bool>,
     #[serde(
         rename = "isUseSalesforceMobileActions",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_use_salesforce_mobile_actions: Option<bool>,
     #[serde(
         rename = "isVirtualMeasurement",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_virtual_measurement: Option<bool>,
@@ -521,7 +521,7 @@ pub struct FieldServiceMobileConfig {
     #[serde(
         rename = "timeIntervalSetupMins",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub time_interval_setup_mins: Option<TimeIntervalSetupForMetadata>,
@@ -2848,7 +2848,7 @@ pub struct SchedulingPolicyRule {
     #[serde(
         rename = "isActive",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_active: Option<bool>,

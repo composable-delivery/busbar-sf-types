@@ -2405,7 +2405,7 @@ pub struct ContextMappingConfig {
     #[serde(
         rename = "usageType",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub usage_type: Option<ContextMappingConfigUsageType>,

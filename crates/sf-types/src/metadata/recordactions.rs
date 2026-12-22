@@ -204,14 +204,14 @@ pub struct RecordActionDefaultItem {
     #[serde(
         rename = "isMandatory",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_mandatory: Option<bool>,
     #[serde(
         rename = "isUiRemoveHidden",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_ui_remove_hidden: Option<bool>,
@@ -1137,14 +1137,14 @@ pub struct RecordActionSelectableItem {
     #[serde(
         rename = "frequentActionSequenceNbr",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub frequent_action_sequence_nbr: Option<i32>,
     #[serde(
         rename = "isFrequentAction",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_frequent_action: Option<bool>,

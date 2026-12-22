@@ -580,7 +580,7 @@ pub struct DocumentExtractionDefStep {
     #[serde(
         rename = "stepNumber",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub step_number: Option<i32>,
@@ -1148,35 +1148,35 @@ pub struct EinsteinAISettings {
     #[serde(
         rename = "enableAIFeedbackWithDC",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_ai_feedback_with_dc: Option<bool>,
     #[serde(
         rename = "enableAITrustInputToxicityDetection",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_ai_trust_input_toxicity_detection: Option<bool>,
     #[serde(
         rename = "enableAITrustPromptInjectionDetection",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_ai_trust_prompt_injection_detection: Option<bool>,
     #[serde(
         rename = "enableAgentHealthMonitoringGA",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_agent_health_monitoring_ga: Option<bool>,
     #[serde(
         rename = "enableTrustPIIMasking",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_trust_pii_masking: Option<bool>,
@@ -1344,105 +1344,105 @@ pub struct EinsteinGptSettings {
     #[serde(
         rename = "disableAIProvAWSBedrock",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub disable_ai_prov_aws_bedrock: Option<bool>,
     #[serde(
         rename = "disableAIProvAzureOpenAI",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub disable_ai_prov_azure_open_ai: Option<bool>,
     #[serde(
         rename = "disableAIProvOpenAI",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub disable_ai_prov_open_ai: Option<bool>,
     #[serde(
         rename = "disableAIProvVertexGemini",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub disable_ai_prov_vertex_gemini: Option<bool>,
     #[serde(
         rename = "disableAIProviderRegionFallback",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub disable_ai_provider_region_fallback: Option<bool>,
     #[serde(
         rename = "enableAIModelBeta",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_ai_model_beta: Option<bool>,
     #[serde(
         rename = "enableDeployOnlyActivePromptTemplateVersion",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_deploy_only_active_prompt_template_version: Option<bool>,
     #[serde(
         rename = "enableEinsteinGPTDeployPromptTemplatesAsActive",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_einstein_gpt_deploy_prompt_templates_as_active: Option<bool>,
     #[serde(
         rename = "enableEinsteinGptAllowUnsafePTInputChanges",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_einstein_gpt_allow_unsafe_pt_input_changes: Option<bool>,
     #[serde(
         rename = "enableEinsteinGptGlobalLangSupport",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_einstein_gpt_global_lang_support: Option<bool>,
     #[serde(
         rename = "enableEinsteinGptPlatform",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_einstein_gpt_platform: Option<bool>,
     #[serde(
         rename = "enableEnhancedPromptSecurity",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_enhanced_prompt_security: Option<bool>,
     #[serde(
         rename = "enablePBJinjaSyntaxBeta",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_pb_jinja_syntax_beta: Option<bool>,
     #[serde(
         rename = "enableAiSkillRoleHierarchy",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_ai_skill_role_hierarchy: Option<bool>,
     #[serde(
         rename = "enablePBPreviewStartsWith",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_pb_preview_starts_with: Option<bool>,

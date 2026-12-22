@@ -2003,21 +2003,21 @@ pub struct OmniDataTransformItem {
     #[serde(
         rename = "disabled",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub disabled: Option<bool>,
     #[serde(
         rename = "filterDataType",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub filter_data_type: Option<ODTItemFilterDataType>,
     #[serde(
         rename = "filterGroup",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     #[cfg_attr(
@@ -2061,7 +2061,7 @@ pub struct OmniDataTransformItem {
     #[serde(
         rename = "formulaSequence",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     #[cfg_attr(
@@ -2089,7 +2089,7 @@ pub struct OmniDataTransformItem {
     #[serde(
         rename = "inputObjectQuerySequence",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     #[cfg_attr(
@@ -2109,7 +2109,7 @@ pub struct OmniDataTransformItem {
     #[serde(
         rename = "linkedObjectSequence",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     #[cfg_attr(
@@ -2203,7 +2203,7 @@ pub struct OmniDataTransformItem {
     #[serde(
         rename = "outputCreationSequence",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     #[cfg_attr(
@@ -2235,7 +2235,7 @@ pub struct OmniDataTransformItem {
     #[serde(
         rename = "requiredForUpsert",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub required_for_upsert: Option<bool>,
@@ -2248,7 +2248,7 @@ pub struct OmniDataTransformItem {
     #[serde(
         rename = "upsertKey",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub upsert_key: Option<bool>,
@@ -5748,7 +5748,7 @@ pub struct OmniUiCard {
     #[serde(
         rename = "isManagedUsingStdDesigner",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_managed_using_std_designer: Option<bool>,

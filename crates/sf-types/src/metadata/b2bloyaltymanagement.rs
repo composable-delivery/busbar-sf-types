@@ -1770,7 +1770,7 @@ pub struct ExpressionSetConditionCriteria {
     #[serde(
         rename = "valueType",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub value_type: Option<ExpsSetValueType>,
@@ -2736,7 +2736,7 @@ pub struct ExpressionSetElementParameter {
     #[serde(
         rename = "type",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub r#type: Option<ExpsSetValueType>,
@@ -5135,7 +5135,7 @@ pub struct IndustriesGamificationSettings {
     #[serde(
         rename = "enableGamification",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_gamification: Option<bool>,
@@ -5225,168 +5225,168 @@ pub struct IndustriesLoyaltySettings {
     #[serde(
         rename = "enableAutomaticMemberTierAssessmentSelection",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_automatic_member_tier_assessment_selection: Option<bool>,
     #[serde(
         rename = "enableAutomaticVoucherCodeGeneration",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_automatic_voucher_code_generation: Option<bool>,
     #[serde(
         rename = "enableConfigureClubs",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_configure_clubs: Option<bool>,
     #[serde(
         rename = "enableFixedTypeNQPAggregation",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_fixed_type_nqp_aggregation: Option<bool>,
     #[serde(
         rename = "enableLoyaltyActivityNQPTrace",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_loyalty_activity_nqp_trace: Option<bool>,
     #[serde(
         rename = "enableLoyaltyApiAccessForExternalSiteUsers",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_loyalty_api_access_for_external_site_users: Option<bool>,
     #[serde(
         rename = "enableLoyaltyGenerativeAi",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_loyalty_generative_ai: Option<bool>,
     #[serde(
         rename = "enableLoyaltyRedeemedPointsExpirationInfoPref",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_loyalty_redeemed_points_expiration_info_pref: Option<bool>,
     #[serde(
         rename = "enableLoyaltyRulesVerifyCdpMemberSegment",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_loyalty_rules_verify_cdp_member_segment: Option<bool>,
     #[serde(
         rename = "enableLoyaltyServiceExcellence",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_loyalty_service_excellence: Option<bool>,
     #[serde(
         rename = "enableNQPRealTimePointBalance",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_nqp_real_time_point_balance: Option<bool>,
     #[serde(
         rename = "enableNegativePointBalance",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_negative_point_balance: Option<bool>,
     #[serde(
         rename = "enableNonQualifyingPointsConsolidation",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_non_qualifying_points_consolidation: Option<bool>,
     #[serde(
         rename = "enableOnDemandMemberCurrencyCreation",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_on_demand_member_currency_creation: Option<bool>,
     #[serde(
         rename = "enablePointsLifecycleTracking",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_points_lifecycle_tracking: Option<bool>,
     #[serde(
         rename = "enableProcessTraceableTrxnAsync",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_process_traceable_trxn_async: Option<bool>,
     #[serde(
         rename = "enablePromSetupProcRuleStatusInheritDplymt",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_prom_setup_proc_rule_status_inherit_dplymt: Option<bool>,
     #[serde(
         rename = "enableQPRealTimePointBalance",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_qp_real_time_point_balance: Option<bool>,
     #[serde(
         rename = "enableSegmentQueryApiMultipleDataSpace",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_segment_query_api_multiple_data_space: Option<bool>,
     #[serde(
         rename = "enableSegmentQueryByDataGraph",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_segment_query_by_data_graph: Option<bool>,
     #[serde(
         rename = "enableTJOnRewardOnly",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_tj_on_reward_only: Option<bool>,
     #[serde(
         rename = "enableTransferPointsToMemberGroupsRealtime",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_transfer_points_to_member_groups_realtime: Option<bool>,
     #[serde(
         rename = "enableUsePromPtyUsageForEngmtTrail",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_use_prom_pty_usage_for_engmt_trail: Option<bool>,
     #[serde(
         rename = "enableMbrEngagementAttributeRetainProgress",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_mbr_engagement_attribute_retain_progress: Option<bool>,
@@ -7508,7 +7508,7 @@ pub struct LoyaltyProgramProcessActionParameter {
     #[serde(
         rename = "operator",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub operator: Option<LoyaltyPgmProcActParamOper>,
@@ -7517,7 +7517,7 @@ pub struct LoyaltyProgramProcessActionParameter {
     #[serde(
         rename = "sequenceNumber",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub sequence_number: Option<i32>,
@@ -7526,7 +7526,7 @@ pub struct LoyaltyProgramProcessActionParameter {
     #[serde(
         rename = "valueType",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub value_type: Option<LoyaltyPgmProcActParamType>,
@@ -7955,14 +7955,14 @@ pub struct LoyaltyProgramProcessParameter {
     #[serde(
         rename = "dataType",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub data_type: Option<LoyaltyPgmProcParmDataType>,
     #[serde(
         rename = "decimalPlaces",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub decimal_places: Option<i32>,
@@ -7975,21 +7975,21 @@ pub struct LoyaltyProgramProcessParameter {
     #[serde(
         rename = "isCollection",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_collection: Option<bool>,
     #[serde(
         rename = "isInput",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_input: Option<bool>,
     #[serde(
         rename = "isOutput",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_output: Option<bool>,
@@ -8004,7 +8004,7 @@ pub struct LoyaltyProgramProcessParameter {
     #[serde(
         rename = "parameterType",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub parameter_type: Option<LoyaltyPgmProcParmType>,

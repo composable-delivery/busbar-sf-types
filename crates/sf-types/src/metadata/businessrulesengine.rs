@@ -198,14 +198,14 @@ pub struct ExpressionSetObjectAliasField {
     #[serde(
         rename = "dataType",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub data_type: Option<crate::common::ExpsSetDataType>,
     #[serde(
         rename = "decimalScale",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub decimal_scale: Option<i32>,

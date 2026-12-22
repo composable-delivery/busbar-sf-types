@@ -813,7 +813,7 @@ pub struct AcctMgrTargetSettings {
     #[serde(
         rename = "acctMgrPeriodicTargetDstrCnt",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub acct_mgr_periodic_target_dstr_cnt: Option<i32>,
@@ -3671,7 +3671,7 @@ pub struct ObjectHierarchyRelationship {
     #[serde(
         rename = "mappingType",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub mapping_type: Option<ObjHierarchyMappingType>,

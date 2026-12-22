@@ -2877,7 +2877,7 @@ pub struct ConversationDefinitionChannelProvider {
     #[serde(
         rename = "agentRequired",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub agent_required: Option<bool>,
@@ -3022,7 +3022,7 @@ pub struct ConversationDefinitionNlpProvider {
     #[serde(
         rename = "language",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub language: Option<crate::common::Language>,
@@ -3391,7 +3391,7 @@ pub struct EinsteinDealInsightsSettings {
     #[serde(
         rename = "enableUnlikelyToCloseThisMonth",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_unlikely_to_close_this_month: Option<bool>,
@@ -3994,7 +3994,7 @@ pub struct MlIntentUtterance {
     #[serde(
         rename = "language",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub language: Option<crate::common::Language>,

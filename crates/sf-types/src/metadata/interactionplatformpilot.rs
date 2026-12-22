@@ -1724,14 +1724,14 @@ pub struct DataMapperDefinitionItem {
     #[serde(
         rename = "filterDataType",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub filter_data_type: Option<DMItemFilterDataType>,
     #[serde(
         rename = "filterGroup",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     #[cfg_attr(
@@ -1745,7 +1745,7 @@ pub struct DataMapperDefinitionItem {
     #[serde(
         rename = "filterOperator",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub filter_operator: Option<DMItemFilterOperator>,
@@ -1776,7 +1776,7 @@ pub struct DataMapperDefinitionItem {
     #[serde(
         rename = "formulaSequence",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     #[cfg_attr(
@@ -1804,7 +1804,7 @@ pub struct DataMapperDefinitionItem {
     #[serde(
         rename = "inputObjectQuerySequence",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     #[cfg_attr(
@@ -1818,21 +1818,21 @@ pub struct DataMapperDefinitionItem {
     #[serde(
         rename = "isDisabled",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_disabled: Option<bool>,
     #[serde(
         rename = "isRequiredForUpsert",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_required_for_upsert: Option<bool>,
     #[serde(
         rename = "isUpsertKey",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_upsert_key: Option<bool>,
@@ -1845,7 +1845,7 @@ pub struct DataMapperDefinitionItem {
     #[serde(
         rename = "linkedObjectSequence",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     #[cfg_attr(
@@ -1877,7 +1877,7 @@ pub struct DataMapperDefinitionItem {
     #[serde(
         rename = "outputCreationSequence",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     #[cfg_attr(
@@ -2706,21 +2706,21 @@ pub struct FlexcardDefinition {
     #[serde(
         rename = "isActive",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_active: Option<bool>,
     #[serde(
         rename = "isManagedUsingStdDesigner",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_managed_using_std_designer: Option<bool>,
     #[serde(
         rename = "isTrackingEnabled",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_tracking_enabled: Option<bool>,
@@ -3517,7 +3517,7 @@ pub struct FlexcardStatePropertySetConfig {
     #[serde(
         rename = "blankCardState",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub blank_card_state: Option<bool>,
@@ -3558,7 +3558,7 @@ pub struct FlexcardStatePropertySetConfig {
     #[serde(
         rename = "isSmartAction",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_smart_action: Option<bool>,
@@ -3923,14 +3923,14 @@ pub struct IntegrationProcdDefElmnt {
     #[serde(
         rename = "isActive",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_active: Option<bool>,
     #[serde(
         rename = "level",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     #[cfg_attr(
@@ -3962,7 +3962,7 @@ pub struct IntegrationProcdDefElmnt {
     #[serde(
         rename = "sequenceNumber",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     #[cfg_attr(
@@ -4964,7 +4964,7 @@ pub struct IntegrationProcedureElementPropertySetConfig {
     #[serde(
         rename = "chainOnStep",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub chain_on_step: Option<bool>,
@@ -4995,14 +4995,14 @@ pub struct IntegrationProcedureElementPropertySetConfig {
     #[serde(
         rename = "disOnTplt",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub dis_on_tplt: Option<bool>,
     #[serde(
         rename = "disableChainable",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub disable_chainable: Option<bool>,
@@ -5039,14 +5039,14 @@ pub struct IntegrationProcedureElementPropertySetConfig {
     #[serde(
         rename = "failOnBlockError",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub fail_on_block_error: Option<bool>,
     #[serde(
         rename = "failOnStepError",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub fail_on_step_error: Option<bool>,
@@ -5069,7 +5069,7 @@ pub struct IntegrationProcedureElementPropertySetConfig {
     #[serde(
         rename = "ignoreCache",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub ignore_cache: Option<bool>,
@@ -5104,14 +5104,14 @@ pub struct IntegrationProcedureElementPropertySetConfig {
     #[serde(
         rename = "isActive",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_active: Option<bool>,
     #[serde(
         rename = "isIfElseBlock",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_if_else_block: Option<bool>,
@@ -5224,21 +5224,21 @@ pub struct IntegrationProcedureElementPropertySetConfig {
     #[serde(
         rename = "returnFullDataJSON",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub return_full_data_json: Option<bool>,
     #[serde(
         rename = "returnOnlyAdditionalOutput",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub return_only_additional_output: Option<bool>,
     #[serde(
         rename = "returnOnlyFailureResponse",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub return_only_failure_response: Option<bool>,
@@ -5257,7 +5257,7 @@ pub struct IntegrationProcedureElementPropertySetConfig {
     #[serde(
         rename = "sendOnlyAdditionalInput",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub send_only_additional_input: Option<bool>,
@@ -5274,14 +5274,14 @@ pub struct IntegrationProcedureElementPropertySetConfig {
     #[serde(
         rename = "useFormulas",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub use_formulas: Option<bool>,
     #[serde(
         rename = "useTemplate",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub use_template: Option<bool>,
@@ -6425,63 +6425,63 @@ pub struct IntegrationProcedurePropertySetConfig {
     #[serde(
         rename = "autoSaveOnStepNext",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub auto_save_on_step_next: Option<bool>,
     #[serde(
         rename = "chainableActualTimeLimit",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub chainable_actual_time_limit: Option<i32>,
     #[serde(
         rename = "chainableCpuLimit",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub chainable_cpu_limit: Option<i32>,
     #[serde(
         rename = "chainableDMLRowsLimit",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub chainable_dml_rows_limit: Option<i32>,
     #[serde(
         rename = "chainableDMLStatementsLimit",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub chainable_dml_statements_limit: Option<i32>,
     #[serde(
         rename = "chainableHeapSizeLimit",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub chainable_heap_size_limit: Option<i32>,
     #[serde(
         rename = "chainableQueriesLimit",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub chainable_queries_limit: Option<i32>,
     #[serde(
         rename = "chainableQueryRowsLimit",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub chainable_query_rows_limit: Option<i32>,
     #[serde(
         rename = "chainableSoslQueriesLimit",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub chainable_sosl_queries_limit: Option<i32>,
@@ -6500,7 +6500,7 @@ pub struct IntegrationProcedurePropertySetConfig {
     #[serde(
         rename = "disableDefinitionCache",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub disable_definition_cache: Option<bool>,
@@ -6513,7 +6513,7 @@ pub struct IntegrationProcedurePropertySetConfig {
     #[serde(
         rename = "includeAllActionsInResponse",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub include_all_actions_in_response: Option<bool>,
@@ -6574,28 +6574,28 @@ pub struct IntegrationProcedurePropertySetConfig {
     #[serde(
         rename = "persistentComponent",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub persistent_component: Option<bool>,
     #[serde(
         rename = "queueableChainableCpuLimit",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub queueable_chainable_cpu_limit: Option<i32>,
     #[serde(
         rename = "queueableChainableHeapSizeLimit",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub queueable_chainable_heap_size_limit: Option<i32>,
     #[serde(
         rename = "queueableChainableQueriesLimit",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub queueable_chainable_queries_limit: Option<i32>,
@@ -6614,7 +6614,7 @@ pub struct IntegrationProcedurePropertySetConfig {
     #[serde(
         rename = "rollbackOnError",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub rollback_on_error: Option<bool>,
@@ -6633,7 +6633,7 @@ pub struct IntegrationProcedurePropertySetConfig {
     #[serde(
         rename = "ttlMinutes",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub ttl_minutes: Option<i32>,

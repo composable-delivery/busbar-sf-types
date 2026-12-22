@@ -279,7 +279,7 @@ pub struct AnalyticSnapshotMapping {
     #[serde(
         rename = "aggregateType",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub aggregate_type: Option<crate::common::ReportSummaryType>,
@@ -541,7 +541,7 @@ pub struct AnalyticsAgentDefinition {
     #[serde(
         rename = "isDiscoveryAgent",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_discovery_agent: Option<bool>,
@@ -556,14 +556,14 @@ pub struct AnalyticsAgentDefinition {
     #[serde(
         rename = "mode",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub mode: Option<AnalyticsAgentDefinitionMode>,
     #[serde(
         rename = "type",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub r#type: Option<AnalyticsAgentDefinitionType>,
@@ -875,7 +875,7 @@ pub struct AnalyticsAssetAction {
     #[serde(
         rename = "version",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     #[cfg_attr(
@@ -3204,7 +3204,7 @@ pub struct AnalyticsMetricWidgetDef {
     #[serde(
         rename = "version",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     #[cfg_attr(
@@ -4062,7 +4062,7 @@ pub struct AnalyticsVizField {
     #[serde(
         rename = "displayCategory",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub display_category: Option<VisualizationFieldDisplayCategoryType>,
@@ -4073,14 +4073,14 @@ pub struct AnalyticsVizField {
     #[serde(
         rename = "function",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub function: Option<VisualizationFieldFunctionType>,
     #[serde(
         rename = "hierarchyLevel",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub hierarchy_level: Option<i32>,
@@ -4125,14 +4125,14 @@ pub struct AnalyticsVizField {
     #[serde(
         rename = "role",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub role: Option<VisualizationFieldRoleType>,
     #[serde(
         rename = "type",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub r#type: Option<VisualizationFieldType>,
@@ -4489,7 +4489,7 @@ pub struct AnalyticsVizViewDef {
     #[serde(
         rename = "version",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     #[cfg_attr(
@@ -5025,7 +5025,7 @@ pub struct AnalyticsWorkspaceAsset {
     #[serde(
         rename = "metadataSourceType",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub metadata_source_type: Option<AnalyticsWorkspaceAssetMetadataSourceType>,
@@ -5404,7 +5404,7 @@ pub struct AnlytDshbrdWdgtDynamicTkn {
     #[serde(
         rename = "type",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub r#type: Option<AnalyticsDynamicTokenType>,
@@ -6518,7 +6518,7 @@ pub struct WaveAnalyticAssetCollectionItem {
     #[serde(
         rename = "sortOrder",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub sort_order: Option<i32>,
@@ -6879,7 +6879,7 @@ pub struct WaveComponent {
     #[serde(
         rename = "dateVersion",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub date_version: Option<i32>,
@@ -7078,7 +7078,7 @@ pub struct WaveDashboard {
     #[serde(
         rename = "dateVersion",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub date_version: Option<i32>,
@@ -8185,7 +8185,7 @@ pub struct WaveTemplateBundle {
     #[serde(
         rename = "assetVersion",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     #[cfg_attr(
@@ -8739,7 +8739,7 @@ pub struct WaveXmdDate {
     #[serde(
         rename = "compact",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub compact: Option<bool>,
@@ -8846,7 +8846,7 @@ pub struct WaveXmdDate {
     #[serde(
         rename = "isYearEndFiscalYear",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_year_end_fiscal_year: Option<bool>,
@@ -8855,7 +8855,7 @@ pub struct WaveXmdDate {
     #[serde(
         rename = "showInExplorer",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub show_in_explorer: Option<bool>,

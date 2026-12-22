@@ -357,7 +357,7 @@ pub struct PricingProcedureOutputMap {
     #[serde(
         rename = "isPricingRecipeActive",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_pricing_recipe_active: Option<bool>,
@@ -382,7 +382,7 @@ pub struct PricingProcedureOutputMap {
     #[serde(
         rename = "pricingElementType",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub pricing_element_type: Option<PricingElementType>,
@@ -1181,7 +1181,7 @@ pub struct ProcedureOutputResolution {
     #[serde(
         rename = "isInternal",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_internal: Option<bool>,

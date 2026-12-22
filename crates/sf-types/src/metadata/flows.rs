@@ -9391,7 +9391,7 @@ pub struct FlowDefinition {
     #[serde(
         rename = "activeVersionNumber",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub active_version_number: Option<i32>,
@@ -19304,7 +19304,7 @@ pub struct FlowSchedule {
     #[serde(
         rename = "dayOfMonthToRun",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub day_of_month_to_run: Option<i32>,
@@ -19321,14 +19321,14 @@ pub struct FlowSchedule {
     #[serde(
         rename = "frequency",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub frequency: Option<FlowStartFrequency>,
     #[serde(
         rename = "frequencyNumber",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub frequency_number: Option<i32>,

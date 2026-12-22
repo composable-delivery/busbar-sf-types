@@ -55,11 +55,12 @@ use syn::{Attribute, Expr, ExprLit, Fields, Item, Lit, Meta, Token, Type, UseTre
 /// consist of one call to. Each reads a scalar, a unit enum or a string, or reads one structure
 /// at the element it is given, and so counts that element once. `declared_enum::deserialize`
 /// asks the deserializer for a string only, as the last test shows.
-const AUDITED_FUNCTIONS: &[&str] = &[
-    "crate::declared_enum::deserialize",
-    "crate::empty_element::none_if_empty",
-    "crate::xsi_value_reader::some",
-];
+const AUDITED_FUNCTIONS: &[&str] = &["crate::declared_enum::deserialize"];
+
+/// The function that `deserialize_with` names to read a field through a type, as
+/// `crate::struct_reader::deserialize_as::<Reader, _, _>`. It reads what `Reader` reads, so
+/// `Reader` is one of [`AUDITED_READERS`].
+const READER_FUNCTION: &str = "crate::struct_reader::deserialize_as";
 
 /// The function that a generated `impl Deserialize` is one call to. It asks the deserializer for
 /// a struct and reads the entries of the map it gives through the `impl FromMap` of the type, so
@@ -508,6 +509,31 @@ fn string_value(meta: &Meta) -> Option<String> {
     }
 }
 
+/// Whether `function` is [`READER_FUNCTION`] with one of [`AUDITED_READERS`] as its first type
+/// argument.
+fn reads_through_audited(function: &str) -> bool {
+    let Ok(path) = syn::parse_str::<syn::ExprPath>(function) else {
+        return false;
+    };
+    let named: Vec<String> = path
+        .path
+        .segments
+        .iter()
+        .map(|segment| segment.ident.to_string())
+        .collect();
+    let Some(syn::PathArguments::AngleBracketed(arguments)) =
+        path.path.segments.last().map(|last| &last.arguments)
+    else {
+        return false;
+    };
+    let reader = arguments.args.iter().find_map(|argument| match argument {
+        syn::GenericArgument::Type(ty) => segments_of(ty).map(|segments| segments.join("::")),
+        _ => None,
+    });
+    named.join("::") == READER_FUNCTION
+        && reader.is_some_and(|reader| AUDITED_READERS.contains(&reader.as_str()))
+}
+
 /// What one `#[serde(...)]` option reaches: a shape to report, or a type to read as well.
 fn judge_option(meta: &Meta, reported: &mut Vec<String>, followed: &mut Vec<Type>) {
     let name = meta
@@ -524,7 +550,8 @@ fn judge_option(meta: &Meta, reported: &mut Vec<String>, followed: &mut Vec<Type
         }
         "with" | "deserialize_with" => {
             let function = string_value(meta).unwrap_or_default();
-            if !AUDITED_FUNCTIONS.contains(&function.as_str()) {
+            if !AUDITED_FUNCTIONS.contains(&function.as_str()) && !reads_through_audited(&function)
+            {
                 reported.push(format!("{name} = \"{function}\", which is not audited"));
             }
         }
@@ -829,6 +856,25 @@ fn a_function_that_is_not_audited_is_reported() {
             )]
         );
     }
+}
+
+/// A field read through `deserialize_as` is accepted only for an audited reader.
+#[test]
+fn a_reader_named_in_deserialize_with_is_audited() {
+    let found = |reader: &str| {
+        reported(&format!(
+            "impl MetadataType for Outer {{}}
+             struct Outer {{
+                 #[serde(deserialize_with = \"crate::struct_reader::deserialize_as::<{reader}, _, _>\")]
+                 x: Option<u32>,
+             }}"
+        ))
+    };
+    assert_eq!(found("crate::empty_element::NoneIfEmpty"), [""; 0]);
+    assert_eq!(
+        found("crate::elsewhere::Reader"),
+        ["`Outer` (inline.rs): deserialize_with = \"crate::struct_reader::deserialize_as::<crate::elsewhere::Reader, _, _>\", which is not audited"]
+    );
 }
 
 #[test]

@@ -135,6 +135,20 @@ impl<'de, F, R: ReadAs<F>> DeserializeSeed<'de> for As<F, R> {
     }
 }
 
+/// Reads an `F` the way `R` does: the function a derived struct names in
+/// `#[serde(deserialize_with = "...")]`, as `deserialize_as::<R, _, _>`.
+///
+/// # Errors
+///
+/// Returns the error of the deserializer.
+pub fn deserialize_as<'de, R, F, D>(deserializer: D) -> Result<F, D::Error>
+where
+    R: ReadAs<F>,
+    D: Deserializer<'de>,
+{
+    R::read_as(deserializer)
+}
+
 /// Reads the value of a single-occurrence field into `slot`, refusing a second occurrence.
 ///
 /// # Errors

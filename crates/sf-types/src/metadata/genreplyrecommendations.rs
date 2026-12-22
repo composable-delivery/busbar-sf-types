@@ -11,77 +11,77 @@ pub struct AIReplyRecommendationsSettings {
     #[serde(
         rename = "enableAIReplyRecommendations",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_ai_reply_recommendations: Option<bool>,
     #[serde(
         rename = "enableGenReplyRecommendations",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_gen_reply_recommendations: Option<bool>,
     #[serde(
         rename = "enableProactiveServiceReplies",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_proactive_service_replies: Option<bool>,
     #[serde(
         rename = "enableServiceEinsteinGPTGrounding",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_service_einstein_gpt_grounding: Option<bool>,
     #[serde(
         rename = "enableServiceRepliesAutoTranslate",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_service_replies_auto_translate: Option<bool>,
     #[serde(
         rename = "enableServiceRepliesCapabilityForSA",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_service_replies_capability_for_sa: Option<bool>,
     #[serde(
         rename = "enableServiceRepliesPause",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_service_replies_pause: Option<bool>,
     #[serde(
         rename = "enableServiceRepliesVoiceForSA",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_service_replies_voice_for_sa: Option<bool>,
     #[serde(
         rename = "hideSRPostButton",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub hide_sr_post_button: Option<bool>,
     #[serde(
         rename = "enableMultiIntentForSR",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_multi_intent_for_sr: Option<bool>,
     #[serde(
         rename = "enableServiceEinsteinGPTEmailGen",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_service_einstein_gpt_email_gen: Option<bool>,

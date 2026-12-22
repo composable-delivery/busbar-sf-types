@@ -78,7 +78,7 @@ pub struct ActivationPlatform {
     #[serde(
         rename = "activationFlowType",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub activation_flow_type: Option<ActivationFlowType>,
@@ -91,14 +91,14 @@ pub struct ActivationPlatform {
     #[serde(
         rename = "activationPlatformConnectorType",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub activation_platform_connector_type: Option<ActivationPlatformConnectorType>,
     #[serde(
         rename = "activationPlatformCreationType",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub activation_platform_creation_type: Option<ActivationPlatformCreationType>,
@@ -115,7 +115,7 @@ pub struct ActivationPlatform {
     #[serde(
         rename = "includeSegmentNames",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub include_segment_names: Option<bool>,
@@ -132,14 +132,14 @@ pub struct ActivationPlatform {
     #[serde(
         rename = "periodicRefreshFrequecy",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub periodic_refresh_frequecy: Option<ActivationPlatformPeriodicFullRefresh>,
     #[serde(
         rename = "platformProcessingType",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub platform_processing_type: Option<ActivationPlatformProcessingType>,
@@ -576,7 +576,7 @@ pub struct ActivationPlatformActvAttr {
     #[serde(
         rename = "applyHash",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub apply_hash: Option<bool>,
@@ -597,14 +597,14 @@ pub struct ActivationPlatformActvAttr {
     #[serde(
         rename = "isFromSourceObject",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_from_source_object: Option<bool>,
     #[serde(
         rename = "isIdentifier",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_identifier: Option<bool>,
@@ -1024,7 +1024,7 @@ pub struct ActivationPlatformField {
     #[serde(
         rename = "type",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub r#type: Option<ActivationPlatformFieldDataType>,
@@ -2052,7 +2052,7 @@ pub struct ActvPlatformAdncIdentifier {
     #[serde(
         rename = "identifierHashMethod",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub identifier_hash_method: Option<ActivationPlatformIdentifierHashMethod>,

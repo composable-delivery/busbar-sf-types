@@ -134,14 +134,14 @@ pub struct ServiceScheduleConfig {
     #[serde(
         rename = "areOnlyApprovedAbsnConsidered",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub are_only_approved_absn_considered: Option<bool>,
     #[serde(
         rename = "defaultAerialTravelSpeed",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub default_aerial_travel_speed: Option<i32>,
@@ -150,21 +150,21 @@ pub struct ServiceScheduleConfig {
     #[serde(
         rename = "isCmplxWrkSldngByTerrEnabled",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_cmplx_wrk_sldng_by_terr_enabled: Option<bool>,
     #[serde(
         rename = "isIndvRsrcCrewSchdConsidered",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_indv_rsrc_crew_schd_considered: Option<bool>,
     #[serde(
         rename = "isSvcRsrcCrewsSkillAgg",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_svc_rsrc_crews_skill_agg: Option<bool>,
@@ -173,21 +173,21 @@ pub struct ServiceScheduleConfig {
     #[serde(
         rename = "maxDaysForSchedulingHorizon",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub max_days_for_scheduling_horizon: Option<i32>,
     #[serde(
         rename = "schedulingMode",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub scheduling_mode: Option<SchedulingMode>,
     #[serde(
         rename = "travelTimeBuffer",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub travel_time_buffer: Option<i32>,

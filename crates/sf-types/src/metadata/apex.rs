@@ -1372,7 +1372,7 @@ pub struct DebugLevel {
     #[serde(
         rename = "dataAccess",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub data_access: Option<ApexLogLevel>,
@@ -1383,7 +1383,7 @@ pub struct DebugLevel {
     #[serde(
         rename = "nba",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub nba: Option<ApexLogLevel>,

@@ -84,7 +84,7 @@ pub struct AsyncResult {
     #[serde(
         rename = "statusCode",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub status_code: Option<StatusCode>,
@@ -1301,7 +1301,7 @@ pub struct DeployMessage {
     #[serde(
         rename = "columnNumber",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub column_number: Option<i32>,
@@ -1326,7 +1326,7 @@ pub struct DeployMessage {
     #[serde(
         rename = "lineNumber",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub line_number: Option<i32>,
@@ -1335,7 +1335,7 @@ pub struct DeployMessage {
     #[serde(
         rename = "problemType",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub problem_type: Option<DeployProblemType>,
@@ -9441,7 +9441,7 @@ pub struct FileProperties {
     #[serde(
         rename = "manageableState",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub manageable_state: Option<ManageableState>,
@@ -11344,7 +11344,7 @@ pub struct RunTestFailure {
     #[serde(
         rename = "seeAllData",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub see_all_data: Option<bool>,
@@ -11618,7 +11618,7 @@ pub struct RunTestSuccess {
     #[serde(
         rename = "seeAllData",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub see_all_data: Option<bool>,

@@ -211,7 +211,7 @@ pub struct ChatterExtension {
     #[serde(
         rename = "isProtected",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_protected: Option<bool>,
@@ -1509,7 +1509,7 @@ pub struct ConvMsgExternalTemplateVersion {
     #[serde(
         rename = "errorCode",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub error_code: Option<ConvMsgExternalErrorCode>,
@@ -1542,7 +1542,7 @@ pub struct ConvMsgExternalTemplateVersion {
     #[serde(
         rename = "rejectionReason",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub rejection_reason: Option<ConvMsgExternalRejectionReason>,
@@ -1555,7 +1555,7 @@ pub struct ConvMsgExternalTemplateVersion {
     #[serde(
         rename = "type",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub r#type: Option<ConvMsgExternalTemplateVersionType>,
@@ -5221,14 +5221,14 @@ pub struct ConversationMessageParameterPrimitiveDetails {
     #[serde(
         rename = "isList",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_list: Option<bool>,
     #[serde(
         rename = "isRequired",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_required: Option<bool>,
@@ -5237,7 +5237,7 @@ pub struct ConversationMessageParameterPrimitiveDetails {
     #[serde(
         rename = "maxListItems",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub max_list_items: Option<i32>,
@@ -5252,7 +5252,7 @@ pub struct ConversationMessageParameterPrimitiveDetails {
     #[serde(
         rename = "valueType",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub value_type: Option<ConversationMessageValueType>,
@@ -5673,7 +5673,7 @@ pub struct ConvertPackageOptions {
     #[serde(
         rename = "codecoverage",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub codecoverage: Option<bool>,
@@ -7215,14 +7215,14 @@ pub struct ExternalConversationBotDef {
     #[serde(
         rename = "isActive",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_active: Option<bool>,
     #[serde(
         rename = "type",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub r#type: Option<ExternalBotType>,
@@ -7361,7 +7361,7 @@ pub struct MessagingAuthorization {
     #[serde(
         rename = "enabled",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enabled: Option<bool>,
@@ -7580,7 +7580,7 @@ pub struct MessagingAutoResponse {
     #[serde(
         rename = "responseTimeoutInMins",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub response_timeout_in_mins: Option<i32>,
@@ -9450,7 +9450,7 @@ pub struct MessagingChannelUsage {
     #[serde(
         rename = "channelConsentType",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub channel_consent_type: Option<MessagingChannelConsentType>,

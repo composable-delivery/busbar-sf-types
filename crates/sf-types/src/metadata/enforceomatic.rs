@@ -747,14 +747,14 @@ pub struct PolicyRuleDefinitionSet {
     #[serde(
         rename = "builderCompatible",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub builder_compatible: Option<bool>,
     #[serde(
         rename = "builderValidated",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub builder_validated: Option<bool>,
@@ -769,7 +769,7 @@ pub struct PolicyRuleDefinitionSet {
     #[serde(
         rename = "replicated",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub replicated: Option<bool>,

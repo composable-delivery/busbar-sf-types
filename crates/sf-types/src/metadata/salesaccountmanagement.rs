@@ -11,7 +11,7 @@ pub struct AgentforceAccountManagementSettings {
     #[serde(
         rename = "enableAccountManagement",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_account_management: Option<bool>,
@@ -97,35 +97,35 @@ pub struct SalesDealAgentSettings {
     #[serde(
         rename = "enableAiGenActionItemRoleHierarchy",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_ai_gen_action_item_role_hierarchy: Option<bool>,
     #[serde(
         rename = "enableDealAgent",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_deal_agent: Option<bool>,
     #[serde(
         rename = "enableDealAgentAutoApproveAllTasks",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_deal_agent_auto_approve_all_tasks: Option<bool>,
     #[serde(
         rename = "enablePipelineManagementWizardEligible",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_pipeline_management_wizard_eligible: Option<bool>,
     #[serde(
         rename = "enableAiGenFieldUpdateUseOwnerLocale",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_ai_gen_field_update_use_owner_locale: Option<bool>,

@@ -229,7 +229,7 @@ pub struct IdentityRsolDataSyncDef {
     #[serde(
         rename = "processorType",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub processor_type: Option<IntegrationDataProcessorType>,
@@ -1348,7 +1348,7 @@ pub struct MtgPlbkDefStgCapability {
     #[serde(
         rename = "isAllowMultipleUse",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_allow_multiple_use: Option<bool>,
@@ -1361,7 +1361,7 @@ pub struct MtgPlbkDefStgCapability {
     #[serde(
         rename = "promptGeneratedTextType",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub prompt_generated_text_type: Option<MeetingPlaybookStageTextType>,

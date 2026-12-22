@@ -176,21 +176,21 @@ pub struct AppointmentSchedulingPolicy {
     #[serde(
         rename = "isExtlCalendarIntegEnabled",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_extl_calendar_integ_enabled: Option<bool>,
     #[serde(
         rename = "isSvcTerrOpHoursWithShiftsUsed",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_svc_terr_op_hours_with_shifts_used: Option<bool>,
     #[serde(
         rename = "isSvcTerritoryMemberShiftUsed",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_svc_territory_member_shift_used: Option<bool>,

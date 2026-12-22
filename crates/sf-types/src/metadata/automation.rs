@@ -1275,7 +1275,7 @@ pub struct ApprovalStep {
     #[serde(
         rename = "allowDelegate",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub allow_delegate: Option<bool>,
@@ -1302,7 +1302,7 @@ pub struct ApprovalStep {
     #[serde(
         rename = "ifCriteriaNotMet",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub if_criteria_not_met: Option<StepCriteriaNotMetType>,
@@ -2387,7 +2387,7 @@ pub struct AutomationPipeline {
     #[serde(
         rename = "isTemplate",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_template: Option<bool>,
@@ -5987,7 +5987,7 @@ pub struct MatchingRuleItem {
     #[serde(
         rename = "blankValueBehavior",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub blank_value_behavior: Option<BlankValueBehavior>,
@@ -6269,7 +6269,7 @@ pub struct NextAutomatedApprover {
     #[serde(
         rename = "useApproverFieldOfRecordOwner",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub use_approver_field_of_record_owner: Option<bool>,
@@ -8592,7 +8592,7 @@ pub struct WorkflowFieldUpdate {
     #[serde(
         rename = "lookupValueType",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub lookup_value_type: Option<LookupValueType>,
@@ -8607,7 +8607,7 @@ pub struct WorkflowFieldUpdate {
     #[serde(
         rename = "reevaluateOnChange",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub reevaluate_on_change: Option<bool>,
@@ -8924,7 +8924,7 @@ pub struct WorkflowFlowAutomation {
     #[serde(
         rename = "isFlowAccessEnabled",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_flow_access_enabled: Option<bool>,
@@ -9339,7 +9339,7 @@ pub struct WorkflowNotification {
     #[serde(
         rename = "isProtected",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_protected: Option<bool>,
@@ -9348,7 +9348,7 @@ pub struct WorkflowNotification {
     #[serde(
         rename = "notificationType",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub notification_type: Option<NotificationDefinitionType>,
@@ -9361,7 +9361,7 @@ pub struct WorkflowNotification {
     #[serde(
         rename = "referenceObject",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub reference_object: Option<NotificationTriggerObject>,

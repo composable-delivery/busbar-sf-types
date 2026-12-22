@@ -2,9 +2,9 @@
 //!
 //! Salesforce writes an empty element, such as `<gender></gender>`, for some absent optional
 //! values. The XML deserializer offers that element to the value's type, which refuses it.
-//! [`none_if_empty`] and [`NoneIfEmpty`] are the ways the generated types read those fields:
-//! an element that is empty or only whitespace is `None`, and any other content is read
-//! exactly as it is without them.
+//! [`NoneIfEmpty`] is the way the generated types read those fields: an element that is
+//! empty or only whitespace is `None`, and any other content is read exactly as it is without
+//! it.
 
 use crate::struct_reader::ReadAs;
 use serde::de::{Deserialize, DeserializeOwned, Deserializer, IntoDeserializer, Visitor};
@@ -20,13 +20,13 @@ use std::marker::PhantomData;
 /// that is not a valid `T` is an error. `T` is a generated enum (a
 /// [`DeclaredEnum`](crate::declared_enum::DeclaredEnum), for which text that is not blank
 /// and not a declared value is such content), a number, a [`Decimal`](crate::Decimal) or a
-/// boolean; generated types without list fields use `#[serde(deserialize_with = ...)]` with
-/// this function, and generated types with list fields read through [`NoneIfEmpty`].
+/// boolean; the generated types read their optional fields of those types through
+/// [`NoneIfEmpty`].
 ///
 /// # Errors
 ///
 /// Returns the deserializer's error when the element holds content that is not a valid `T`.
-pub(crate) fn none_if_empty<'de, D, T>(deserializer: D) -> Result<Option<T>, D::Error>
+fn none_if_empty<'de, D, T>(deserializer: D) -> Result<Option<T>, D::Error>
 where
     D: Deserializer<'de>,
     T: Deserialize<'de>,
@@ -36,11 +36,8 @@ where
     })
 }
 
-/// The way an optional enum, number, decimal or boolean is read by a generated `FromMap`
-/// implementation: `Some(value)` from an element with a value, and `None` from one that is
-/// empty or holds only whitespace.
-// A single-feature build may contain only derived structs calling `none_if_empty`.
-#[allow(dead_code)]
+/// The way an optional enum, number, decimal or boolean is read: `Some(value)` from an element
+/// with a value, and `None` from one that is empty or holds only whitespace.
 #[derive(Debug, Clone, Copy)]
 pub(crate) struct NoneIfEmpty;
 

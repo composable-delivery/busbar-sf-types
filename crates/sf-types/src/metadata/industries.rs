@@ -11,7 +11,7 @@ pub struct HealthInsDataSyncDefn {
     #[serde(
         rename = "batchSize",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub batch_size: Option<i32>,
@@ -30,14 +30,14 @@ pub struct HealthInsDataSyncDefn {
     #[serde(
         rename = "maxRetryAttempts",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub max_retry_attempts: Option<i32>,
     #[serde(
         rename = "retryDelaySeconds",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub retry_delay_seconds: Option<i32>,
@@ -48,7 +48,7 @@ pub struct HealthInsDataSyncDefn {
     #[serde(
         rename = "syncMode",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub sync_mode: Option<HealthInsSyncMode>,

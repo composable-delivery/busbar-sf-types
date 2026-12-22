@@ -803,7 +803,7 @@ pub struct LightningComponentBundle {
     #[serde(
         rename = "apiVersion",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     #[cfg_attr(
@@ -829,14 +829,14 @@ pub struct LightningComponentBundle {
     #[serde(
         rename = "isExplicitImport",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_explicit_import: Option<bool>,
     #[serde(
         rename = "isExposed",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_exposed: Option<bool>,
@@ -1148,7 +1148,7 @@ pub struct LightningExperienceTheme {
     #[serde(
         rename = "isDarkModeEnabled",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_dark_mode_enabled: Option<bool>,
@@ -1157,7 +1157,7 @@ pub struct LightningExperienceTheme {
     #[serde(
         rename = "shouldOverrideLoadingImage",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub should_override_loading_image: Option<bool>,
@@ -1621,7 +1621,7 @@ pub struct LightningOnboardingConfig {
     #[serde(
         rename = "feedbackFormDaysFrequency",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub feedback_form_days_frequency: Option<i32>,
@@ -1632,7 +1632,7 @@ pub struct LightningOnboardingConfig {
     #[serde(
         rename = "promptDelayTime",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub prompt_delay_time: Option<i32>,

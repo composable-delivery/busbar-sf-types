@@ -232,12 +232,10 @@ fn decimal_schema(field: &Field) -> Option<TokenStream> {
     Some(quote! { #[cfg_attr(feature = "schemars", schemars(with = #text #pattern))] })
 }
 
-/// The paths of the function (for `#[serde(deserialize_with = ...)]`) and `ReadAs` type (for
-/// generated `FromMap` implementations) that read a field in place of its own `Deserialize`.
-#[derive(Debug, Clone, Copy)]
-struct FieldReaderPaths {
-    deserialize_with: &'static str,
-    read_as: &'static str,
+/// The function a derived struct names in `#[serde(deserialize_with = "...")]` to read a field
+/// through `reader`, the path of an implementation of `struct_reader::ReadAs`.
+fn deserialize_with(reader: &str) -> String {
+    format!("crate::struct_reader::deserialize_as::<{reader}, _, _>")
 }
 
 /// Whether any field in `fields` is a list or map, requiring a custom `FromMap` implementation.
@@ -462,7 +460,7 @@ impl<'m> Emitter<'m> {
                 };
                 if let Some(module) = CRATE_PRIVATE_HAND_WRITTEN_MODULES
                     .iter()
-                    .find(|module| reader.read_as.starts_with(&format!("crate::{module}::")))
+                    .find(|module| reader.starts_with(&format!("crate::{module}::")))
                 {
                     features.entry(module).or_default().insert(self.feature(t));
                 }
@@ -751,29 +749,21 @@ impl<'m> Emitter<'m> {
         Some("crate::enum_list::EnumText")
     }
 
-    /// The paths of the function (for `#[serde(deserialize_with = ...)]`) and `ReadAs` type
-    /// (for generated `FromMap` implementations) that read `field` in place of the field's own
-    /// `Deserialize`, if any.
-    fn field_reader(&self, field: &Field) -> Option<FieldReaderPaths> {
-        if self.enum_list_reader(field).is_some() {
-            return Some(FieldReaderPaths {
-                deserialize_with: "crate::enum_list::from_text",
-                read_as: "crate::enum_list::EnumText",
-            });
+    /// The path of the type that reads `field` in place of the field's own `Deserialize`, if
+    /// any: an implementation of `struct_reader::ReadAs` for the field's type. A generated
+    /// `FromMap` implementation names it, and a derived struct reads through it with
+    /// [`deserialize_with`].
+    fn field_reader(&self, field: &Field) -> Option<&'static str> {
+        if let Some(reader) = self.enum_list_reader(field) {
+            return Some(reader);
         }
         if field.presence != Presence::Optional {
             return None;
         }
         if holds_one_xsi_value(field) {
-            Some(FieldReaderPaths {
-                deserialize_with: "crate::xsi_value_reader::some",
-                read_as: "crate::xsi_value_reader::SomeXsiValue",
-            })
+            Some("crate::xsi_value_reader::SomeXsiValue")
         } else if self.empty_is_absent(field) {
-            Some(FieldReaderPaths {
-                deserialize_with: "crate::empty_element::none_if_empty",
-                read_as: "crate::empty_element::NoneIfEmpty",
-            })
+            Some("crate::empty_element::NoneIfEmpty")
         } else {
             None
         }
@@ -861,12 +851,12 @@ impl<'m> Emitter<'m> {
                     } else {
                         match (f.presence, self.field_reader(f)) {
                             (Presence::Optional, Some(reader)) => {
-                                let dw = reader.deserialize_with;
-                                quote! { #[serde(rename = #wire, default, deserialize_with = #dw, skip_serializing_if = "Option::is_none")] }
+                                let function = deserialize_with(reader);
+                                quote! { #[serde(rename = #wire, default, deserialize_with = #function, skip_serializing_if = "Option::is_none")] }
                             }
                             (Presence::Required, Some(reader)) => {
-                                let dw = reader.deserialize_with;
-                                quote! { #[serde(rename = #wire, default, deserialize_with = #dw)] }
+                                let function = deserialize_with(reader);
+                                quote! { #[serde(rename = #wire, default, deserialize_with = #function)] }
                             }
                             (Presence::Optional, None) => {
                                 quote! { #[serde(rename = #wire, default, skip_serializing_if = "Option::is_none")] }
@@ -953,7 +943,7 @@ impl<'m> Emitter<'m> {
                 },
                 reader: self
                     .field_reader(f)
-                    .map(|r| r.read_as.parse().expect("a reader path is Rust tokens")),
+                    .map(|path| path.parse().expect("a reader path is Rust tokens")),
             })
             .collect()
     }

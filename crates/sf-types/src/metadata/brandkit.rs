@@ -8,14 +8,14 @@ pub struct BrandKitSettings {
     #[serde(
         rename = "enableBrandCenterCloning",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_brand_center_cloning: Option<bool>,
     #[serde(
         rename = "enableBrandCenterSetup",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_brand_center_setup: Option<bool>,

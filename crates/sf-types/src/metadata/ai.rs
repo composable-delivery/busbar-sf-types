@@ -171,7 +171,7 @@ pub struct AIApplicationConfig {
     #[serde(
         rename = "insightReasonEnabled",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub insight_reason_enabled: Option<bool>,
@@ -184,14 +184,14 @@ pub struct AIApplicationConfig {
     #[serde(
         rename = "rank",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub rank: Option<i32>,
     #[serde(
         rename = "scoringMode",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub scoring_mode: Option<AIScoringMode>,
@@ -527,7 +527,7 @@ pub struct AIFeatureExtractor {
     #[serde(
         rename = "batchInputSourceType",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub batch_input_source_type: Option<BatchInputSourceType>,
@@ -2583,7 +2583,7 @@ pub struct AIUsecaseFieldMapping {
     #[serde(
         rename = "sequenceNumber",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub sequence_number: Option<i32>,
@@ -3682,7 +3682,7 @@ pub struct AIWorksheetTemplateColumn {
     #[serde(
         rename = "type",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub r#type: Option<AIWorksheetColumnType>,
@@ -3910,7 +3910,7 @@ pub struct AiAgentBundleAssignment {
     #[serde(
         rename = "isPublic",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_public: Option<bool>,
@@ -6248,7 +6248,7 @@ pub struct AiEvalCopilotTestCaseConv {
     #[serde(
         rename = "index",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub index: Option<i32>,
@@ -7409,7 +7409,7 @@ pub struct AiPlannerVoiceAvatarDef {
     #[serde(
         rename = "replicaKey",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub replica_key: Option<AvatarReplicaKeyType>,
@@ -7574,7 +7574,7 @@ pub struct AiPlannerVoiceDef {
     #[serde(
         rename = "inboundFillerWordsBool",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub inbound_filler_words_bool: Option<bool>,
@@ -7613,7 +7613,7 @@ pub struct AiPlannerVoiceDef {
     #[serde(
         rename = "outboundSimilarity",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     #[cfg_attr(
@@ -7627,7 +7627,7 @@ pub struct AiPlannerVoiceDef {
     #[serde(
         rename = "outboundSpeedNum",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     #[cfg_attr(
@@ -7641,7 +7641,7 @@ pub struct AiPlannerVoiceDef {
     #[serde(
         rename = "outboundStability",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     #[cfg_attr(
@@ -7655,7 +7655,7 @@ pub struct AiPlannerVoiceDef {
     #[serde(
         rename = "outboundStyleExaggeration",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     #[cfg_attr(
@@ -9445,7 +9445,7 @@ pub struct AiTestCaseConvHistory {
     #[serde(
         rename = "index",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub index: Option<i32>,
@@ -14556,7 +14556,7 @@ pub struct MLField {
     #[serde(
         rename = "relationType",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub relation_type: Option<MLRelationType>,
@@ -14808,14 +14808,14 @@ pub struct MLFilter {
     #[serde(
         rename = "lhType",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub lh_type: Option<AIValueType>,
     #[serde(
         rename = "lhUnit",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub lh_unit: Option<AIFilterUnit>,
@@ -14834,14 +14834,14 @@ pub struct MLFilter {
     #[serde(
         rename = "rhType",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub rh_type: Option<AIValueType>,
     #[serde(
         rename = "rhUnit",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub rh_unit: Option<AIFilterUnit>,
@@ -14850,7 +14850,7 @@ pub struct MLFilter {
     #[serde(
         rename = "sortOrder",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub sort_order: Option<i32>,
@@ -15159,7 +15159,7 @@ pub struct MLPredictionDefinition {
     #[serde(
         rename = "priority",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub priority: Option<i32>,
@@ -16557,35 +16557,35 @@ pub struct McpServerToolDefinition {
     #[serde(
         rename = "destructive",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub destructive: Option<bool>,
     #[serde(
         rename = "idempotent",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub idempotent: Option<bool>,
     #[serde(
         rename = "openWorld",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub open_world: Option<bool>,
     #[serde(
         rename = "readOnly",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub read_only: Option<bool>,
     #[serde(
         rename = "returnDirect",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub return_direct: Option<bool>,
@@ -17915,14 +17915,14 @@ pub struct MlModelSchema {
     #[serde(
         rename = "format",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub format: Option<MlInferenceFormat>,
     #[serde(
         rename = "isMultiRowPrediction",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_multi_row_prediction: Option<bool>,
@@ -19405,7 +19405,7 @@ pub struct PromptVersion {
     #[serde(
         rename = "delayDays",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub delay_days: Option<i32>,
@@ -19424,7 +19424,7 @@ pub struct PromptVersion {
     #[serde(
         rename = "displayPosition",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub display_position: Option<PromptDisplayPosition>,
@@ -19433,7 +19433,7 @@ pub struct PromptVersion {
     #[serde(
         rename = "elementRelativePosition",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub element_relative_position: Option<PromptElementRelativePosition>,
@@ -19442,7 +19442,7 @@ pub struct PromptVersion {
     #[serde(
         rename = "experience",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub experience: Option<PromptExperience>,
@@ -19469,7 +19469,7 @@ pub struct PromptVersion {
     #[serde(
         rename = "imageLocation",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub image_location: Option<PromptImageLocation>,
@@ -19488,7 +19488,7 @@ pub struct PromptVersion {
     #[serde(
         rename = "isPublished",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_published: Option<bool>,
@@ -19515,14 +19515,14 @@ pub struct PromptVersion {
     #[serde(
         rename = "shouldDisplayActionButton",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub should_display_action_button: Option<bool>,
     #[serde(
         rename = "shouldIgnoreGlobalDelay",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub should_ignore_global_delay: Option<bool>,
@@ -19531,7 +19531,7 @@ pub struct PromptVersion {
     #[serde(
         rename = "stepNumber",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub step_number: Option<i32>,
@@ -19586,21 +19586,21 @@ pub struct PromptVersion {
     #[serde(
         rename = "themeColor",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub theme_color: Option<PromptThemeColor>,
     #[serde(
         rename = "themeSaturation",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub theme_saturation: Option<PromptThemeSaturation>,
     #[serde(
         rename = "timesToDisplay",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub times_to_display: Option<i32>,
@@ -19615,14 +19615,14 @@ pub struct PromptVersion {
     #[serde(
         rename = "userAccess",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub user_access: Option<PromptUserAccess>,
     #[serde(
         rename = "userProfileAccess",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub user_profile_access: Option<PromptUserProfileAccess>,

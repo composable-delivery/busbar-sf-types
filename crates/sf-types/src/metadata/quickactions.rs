@@ -2604,7 +2604,7 @@ pub struct QuickActionLayoutItem {
     #[serde(
         rename = "emptySpace",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub empty_space: Option<bool>,
@@ -2613,7 +2613,7 @@ pub struct QuickActionLayoutItem {
     #[serde(
         rename = "uiBehavior",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub ui_behavior: Option<crate::common::UiBehavior>,

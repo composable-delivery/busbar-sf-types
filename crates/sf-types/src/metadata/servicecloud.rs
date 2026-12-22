@@ -687,14 +687,14 @@ pub struct EmbeddedServiceAppointmentSettings {
     #[serde(
         rename = "shouldShowExistingAppointment",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub should_show_existing_appointment: Option<bool>,
     #[serde(
         rename = "shouldShowNewAppointment",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub should_show_new_appointment: Option<bool>,
@@ -912,7 +912,7 @@ pub struct EmbeddedServiceBranding {
     #[serde(
         rename = "height",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub height: Option<i32>,
@@ -951,7 +951,7 @@ pub struct EmbeddedServiceBranding {
     #[serde(
         rename = "width",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub width: Option<i32>,
@@ -2158,7 +2158,7 @@ pub struct EmbeddedServiceCustomComponent {
     #[serde(
         rename = "componentBundleType",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub component_bundle_type: Option<EmbeddedServiceComponentBundleType>,
@@ -2171,7 +2171,7 @@ pub struct EmbeddedServiceCustomComponent {
     #[serde(
         rename = "customComponentType",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub custom_component_type: Option<EmbeddedServiceCustomComponentType>,
@@ -5621,7 +5621,7 @@ pub struct EntitlementTemplate {
     #[serde(
         rename = "casesPerEntitlement",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub cases_per_entitlement: Option<i32>,
@@ -5634,14 +5634,14 @@ pub struct EntitlementTemplate {
     #[serde(
         rename = "isPerIncident",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_per_incident: Option<bool>,
     #[serde(
         rename = "term",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub term: Option<i32>,
@@ -6721,7 +6721,7 @@ pub struct MilestoneType {
     #[serde(
         rename = "recurrenceType",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub recurrence_type: Option<MilestoneTypeRecurrenceType>,

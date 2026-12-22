@@ -31,7 +31,7 @@ pub struct Portal {
     #[serde(
         rename = "enableSelfCloseCase",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_self_close_case: Option<bool>,
@@ -56,7 +56,7 @@ pub struct Portal {
     #[serde(
         rename = "isSelfRegistrationActivated",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_self_registration_activated: Option<bool>,
@@ -113,7 +113,7 @@ pub struct Portal {
     #[serde(
         rename = "selfRegUserDefaultRole",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub self_reg_user_default_role: Option<PortalRoles>,
@@ -126,7 +126,7 @@ pub struct Portal {
     #[serde(
         rename = "showActionConfirmation",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub show_action_confirmation: Option<bool>,

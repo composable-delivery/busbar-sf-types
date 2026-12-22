@@ -8,21 +8,21 @@ pub struct EinsteinAssistantSettings {
     #[serde(
         rename = "enableEinsteinAssistantDataExtractionEnabled",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_einstein_assistant_data_extraction_enabled: Option<bool>,
     #[serde(
         rename = "enableEinsteinAssistantEnabled",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_einstein_assistant_enabled: Option<bool>,
     #[serde(
         rename = "enableEinsteinEnableVoiceLogging",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_einstein_enable_voice_logging: Option<bool>,

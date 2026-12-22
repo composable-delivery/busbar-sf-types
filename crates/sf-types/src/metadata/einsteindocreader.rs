@@ -74,7 +74,7 @@ pub struct VirtualVisitConfig {
     #[serde(
         rename = "comprehendServiceType",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub comprehend_service_type: Option<VirtualVisitComprehendServiceType>,
@@ -105,7 +105,7 @@ pub struct VirtualVisitConfig {
     #[serde(
         rename = "isProtected",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_protected: Option<bool>,
@@ -132,7 +132,7 @@ pub struct VirtualVisitConfig {
     #[serde(
         rename = "usageType",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub usage_type: Option<VirtualVisitUsageType>,
@@ -151,7 +151,7 @@ pub struct VirtualVisitConfig {
     #[serde(
         rename = "visitRegion",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub visit_region: Option<VirtualVisitVisitRegion>,

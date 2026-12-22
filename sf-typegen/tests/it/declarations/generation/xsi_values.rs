@@ -1,5 +1,5 @@
 //! `CustomMetadataValue.value`, declared `any`, is written as `XsiValue` and read through
-//! `crate::xsi_value_reader::some`; the document types that reach it set `XSI_NAMESPACES`;
+//! `crate::xsi_value_reader::SomeXsiValue`; the document types that reach it set `XSI_NAMESPACES`;
 //! no other field changes.
 
 use crate::generated::{generate, Shape};
@@ -46,7 +46,7 @@ fn the_field_is_read_so_that_xsi_nil_is_not_none() {
     let generated = generate("xsi_values");
     assert_eq!(
         generated.reader("CustomMetadataValue", "value").as_deref(),
-        Some("crate::xsi_value_reader::some")
+        Some("crate::xsi_value_reader::SomeXsiValue")
     );
 }
 

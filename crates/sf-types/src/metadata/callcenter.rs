@@ -1226,7 +1226,7 @@ pub struct ScndTelephPrvdOtbdDtl {
     #[serde(
         rename = "outboundAuthEnabled",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub outbound_auth_enabled: Option<bool>,
@@ -1415,7 +1415,7 @@ pub struct SecondaryTelephonyProvider {
     #[serde(
         rename = "inboundAuthEnabled",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
+        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub inbound_auth_enabled: Option<bool>,
