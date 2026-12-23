@@ -1,9 +1,10 @@
-//! `parse_component` and `parse_component_strict` against inline metadata documents, with
-//! every feature enabled.
+//! `parse_component` and `read_component` against inline metadata documents, with every
+//! feature enabled.
 
 use busbar_sf_types::descriptor::{UNDECLARED_MAX_DEPTH, UNDECLARED_MAX_NAME_LEN};
+use busbar_sf_types::document::Document;
 use busbar_sf_types::dyn_component::{
-    parse_component, parse_component_strict, DynComponent, ParseComponentError,
+    parse_component, read_component, DynComponent, ParseComponentError,
 };
 use busbar_sf_types::metadata::apex::{ApexClass, ApexCodeUnitStatus};
 use busbar_sf_types::metadata::objects::CustomFieldTranslation;
@@ -73,11 +74,9 @@ fn a_settings_type_parses_by_name() {
 fn an_unknown_type_name_is_unknown_type() {
     let xml =
         fs::read_to_string(fixture_path(ACCOUNT_MERGE_CLASS)).expect("the fixture is readable");
-    for parse in [parse_component, parse_component_strict] {
-        match error(parse("NoSuchType", &xml)) {
-            ParseComponentError::UnknownType { type_name } => assert_eq!(type_name, "NoSuchType"),
-            other => panic!("{other:?}"),
-        }
+    match error(parse_component("NoSuchType", &xml)) {
+        ParseComponentError::UnknownType { type_name } => assert_eq!(type_name, "NoSuchType"),
+        other => panic!("{other:?}"),
     }
 }
 
@@ -101,20 +100,14 @@ fn a_document_that_is_not_xml_is_an_xml_error() {
 }
 
 #[test]
-fn an_undeclared_enum_value_and_an_empty_required_one_are_xml_errors() {
+fn an_undeclared_enum_value_is_refused_as_one_and_an_empty_required_one_is_an_xml_error() {
     let xml = apex_class("").replace("<status>Active</status>", "<status>Sleeping</status>");
-    let ParseComponentError::Xml(refused) = error(parse_component("ApexClass", &xml)) else {
-        panic!("an undeclared value is an XML error");
-    };
-    let cause = std::error::Error::source(&refused)
-        .expect("the read's error")
-        .to_string();
+    let refused = error(parse_component("ApexClass", &xml));
     assert!(
-        cause.contains(
-            "unknown variant `Sleeping`, expected one of `Inactive`, `Active`, `Deleted`"
-        ),
-        "{cause}"
+        matches!(refused, ParseComponentError::UndeclaredValues(_)),
+        "{refused:?}"
     );
+    assert!(std::error::Error::source(&refused).is_none());
     let component = parse_component("ApexClass", &apex_class("")).expect("a declared value");
     let class = component
         .as_any()
@@ -137,10 +130,9 @@ fn an_undeclared_enum_value_and_an_empty_required_one_are_xml_errors() {
 }
 
 #[test]
-fn an_unknown_element_is_ignored_by_parse_component_and_reported_by_the_strict_one() {
+fn an_unknown_element_is_refused_and_listed() {
     let xml = apex_class("\n    <notAField>x</notAField>");
-    parse_component("ApexClass", &xml).expect("an unknown element is ignored");
-    match error(parse_component_strict("ApexClass", &xml)) {
+    match error(parse_component("ApexClass", &xml)) {
         ParseComponentError::Undeclared(elements) => {
             let paths: Vec<&str> = elements.iter().map(|element| element.path()).collect();
             assert_eq!(paths, ["ApexClass/notAField"]);
@@ -161,14 +153,10 @@ fn undeclared_values(error: ParseComponentError) -> Vec<(String, &'static str)> 
 }
 
 #[test]
-fn an_undeclared_enum_value_is_an_xml_error_of_parse_component_and_located_by_the_strict_one() {
+fn an_undeclared_enum_value_is_located() {
     let xml = apex_class("").replace("<status>Active</status>", "<status>Sleeping</status>");
-    assert!(matches!(
-        error(parse_component("ApexClass", &xml)),
-        ParseComponentError::Xml(_)
-    ));
     assert_eq!(
-        undeclared_values(error(parse_component_strict("ApexClass", &xml))),
+        undeclared_values(error(parse_component("ApexClass", &xml))),
         [("ApexClass/status".to_owned(), "ApexCodeUnitStatus")]
     );
 }
@@ -176,7 +164,7 @@ fn an_undeclared_enum_value_is_an_xml_error_of_parse_component_and_located_by_th
 #[test]
 fn an_undeclared_value_holds_its_text_and_the_message_does_not() {
     let xml = apex_class("").replace("<status>Active</status>", "<status>Sleep&amp;ing</status>");
-    let error = error(parse_component_strict("ApexClass", &xml));
+    let error = error(parse_component("ApexClass", &xml));
     assert!(!error.to_string().contains("Sleep"), "{error}");
     match error {
         ParseComponentError::UndeclaredValues(values) => {
@@ -188,10 +176,10 @@ fn an_undeclared_value_holds_its_text_and_the_message_does_not() {
 }
 
 #[test]
-fn the_strict_parser_reports_undeclared_elements_before_undeclared_values() {
+fn undeclared_elements_are_reported_before_undeclared_values() {
     let xml = apex_class("\n    <notAField>x</notAField>")
         .replace("<status>Active</status>", "<status>Sleeping</status>");
-    match error(parse_component_strict("ApexClass", &xml)) {
+    match error(parse_component("ApexClass", &xml)) {
         ParseComponentError::Undeclared(elements) => {
             let paths: Vec<&str> = elements.iter().map(|element| element.path()).collect();
             assert_eq!(paths, ["ApexClass/notAField"]);
@@ -200,11 +188,11 @@ fn the_strict_parser_reports_undeclared_elements_before_undeclared_values() {
     }
 }
 
-/// An optional enum element that is empty is `None` to both parsers, and no value.
+/// An optional enum element that is empty is `None`, and no value.
 #[test]
-fn the_strict_parser_parses_an_empty_optional_enum_element() {
+fn an_empty_optional_enum_element_parses_as_absent() {
     let xml = apex_class("").replace("<status>Active</status>", "<status></status>");
-    let component = parse_component_strict("ApexClass", &xml).expect("an empty status is absent");
+    let component = parse_component("ApexClass", &xml).expect("an empty status is absent");
     let class = component
         .as_any()
         .downcast_ref::<ApexClass>()
@@ -220,7 +208,7 @@ fn the_undeclared_values_message_lists_ten_paths_and_holds_no_text() {
             "<aggregateTypes>s3cret</aggregateTypes>".repeat(count)
         )
     };
-    let refusal = |count: usize| error(parse_component_strict("Report", &report(count)));
+    let refusal = |count: usize| error(parse_component("Report", &report(count)));
 
     let one = refusal(0);
     assert_eq!(
@@ -242,19 +230,47 @@ fn the_undeclared_values_message_lists_ten_paths_and_holds_no_text() {
 }
 
 #[test]
-fn the_strict_parser_parses_a_document_that_declares_only_known_elements() {
+fn a_document_that_declares_only_known_elements_parses() {
     let xml =
         fs::read_to_string(fixture_path(ACCOUNT_MERGE_CLASS)).expect("the fixture is readable");
-    let component = parse_component_strict("ApexClass", &xml).expect("a valid document");
+    let component = parse_component("ApexClass", &xml).expect("a valid document");
     assert!(component.as_any().is::<ApexClass>());
 }
 
+/// What a check finds in a `Document` is the variant of `ParseComponentError`, as it is for a
+/// text, and never an `XmlError` inside `Xml`.
 #[test]
-fn the_strict_parser_reports_a_document_that_is_not_xml_as_an_xml_error() {
-    assert!(matches!(
-        error(parse_component_strict("ApexClass", "this is not xml")),
-        ParseComponentError::Xml(_)
-    ));
+fn read_component_refuses_what_parse_component_refuses_with_the_same_variant() {
+    let nil = format!(
+        r#"<ApexClass xmlns="{NAMESPACE}" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <apiVersion xsi:nil="true"/>
+</ApexClass>"#
+    );
+    let documents = [
+        apex_class("\n    <notAField>x</notAField>"),
+        apex_class("").replace("<status>Active</status>", "<status>Sleeping</status>"),
+        nil,
+    ];
+    let variant = |error: &ParseComponentError| match error {
+        ParseComponentError::Undeclared(_) => "Undeclared",
+        ParseComponentError::UndeclaredValues(_) => "UndeclaredValues",
+        ParseComponentError::NilRequired(_) => "NilRequired",
+        other => panic!("{other:?}"),
+    };
+    let mut variants = Vec::new();
+    for xml in &documents {
+        let document = Document::parse(xml).expect("well-formed");
+        let read = error(read_component("ApexClass", &document));
+        let parsed = error(parse_component("ApexClass", xml));
+        assert_eq!(read.to_string(), parsed.to_string());
+        assert_eq!(variant(&read), variant(&parsed));
+        variants.push(variant(&read));
+    }
+    assert_eq!(variants, ["Undeclared", "UndeclaredValues", "NilRequired"]);
+
+    let document = Document::parse(&apex_class("")).expect("well-formed");
+    let component = read_component("ApexClass", &document).expect("a valid document");
+    assert!(component.as_any().is::<ApexClass>());
 }
 
 #[test]
@@ -327,13 +343,8 @@ fn the_xml_error_message_is_fixed_and_the_cause_is_the_source() {
 fn the_undeclared_message_lists_ten_paths_and_counts_the_rest() {
     let extras =
         |count: usize| -> String { (0..count).map(|n| format!("<e{n}/>")).collect::<String>() };
-    let message = |count: usize| {
-        error(parse_component_strict(
-            "ApexClass",
-            &apex_class(&extras(count)),
-        ))
-        .to_string()
-    };
+    let message =
+        |count: usize| error(parse_component("ApexClass", &apex_class(&extras(count)))).to_string();
 
     let ten = message(10);
     assert!(ten.contains("ApexClass/e9"), "{ten}");
@@ -372,50 +383,43 @@ fn nested_apex_class(depth: usize) -> String {
 }
 
 #[test]
-fn both_functions_refuse_a_document_nested_deeper_than_the_limit_with_the_same_error() {
+fn a_document_nested_deeper_than_the_limit_is_refused_for_its_depth() {
     let xml = nested_apex_class(UNDECLARED_MAX_DEPTH + 1);
-    let [lenient, strict] =
-        [parse_component, parse_component_strict].map(|parse| error(parse("ApexClass", &xml)));
+    let refused = error(parse_component("ApexClass", &xml));
     assert!(
-        matches!(lenient, ParseComponentError::Xml(_)),
-        "{lenient:?}"
+        matches!(refused, ParseComponentError::Xml(_)),
+        "{refused:?}"
     );
-    assert!(matches!(strict, ParseComponentError::Xml(_)), "{strict:?}");
-    let source = |error: &ParseComponentError| {
-        let xml_error = std::error::Error::source(error).expect("an Xml error has a source");
-        xml_error
-            .source()
-            .expect("an XmlError has the refusal as its source")
-            .to_string()
-    };
-    assert_eq!(source(&lenient), source(&strict));
-    assert!(
-        source(&lenient).contains("nested deeper"),
-        "{}",
-        source(&lenient)
-    );
+    let xml_error = std::error::Error::source(&refused).expect("an Xml error has a source");
+    let source = xml_error
+        .source()
+        .expect("an XmlError has the refusal as its source")
+        .to_string();
+    assert!(source.contains("nested deeper"), "{source}");
 }
 
+/// The elements nested in the root are not fields of the type, so the document is refused for
+/// them and not for its depth.
 #[test]
 fn a_document_nested_at_the_limit_is_not_refused_for_its_depth() {
     let xml = nested_apex_class(UNDECLARED_MAX_DEPTH);
-    parse_component("ApexClass", &xml).expect("the depth limit is not exceeded");
-    assert!(matches!(
-        error(parse_component_strict("ApexClass", &xml)),
-        ParseComponentError::Undeclared(_)
-    ));
+    match error(parse_component("ApexClass", &xml)) {
+        ParseComponentError::Undeclared(elements) => {
+            let paths: Vec<&str> = elements.iter().map(|element| element.path()).collect();
+            assert_eq!(paths, ["ApexClass/a"]);
+        }
+        other => panic!("{other:?}"),
+    }
 }
 
 #[test]
-fn both_functions_refuse_an_over_long_element_name() {
+fn an_over_long_element_name_is_refused() {
     let name = "n".repeat(UNDECLARED_MAX_NAME_LEN + 1);
     let xml = apex_class(&format!("<{name}/>"));
-    for parse in [parse_component, parse_component_strict] {
-        assert!(matches!(
-            error(parse("ApexClass", &xml)),
-            ParseComponentError::Xml(_)
-        ));
-    }
+    assert!(matches!(
+        error(parse_component("ApexClass", &xml)),
+        ParseComponentError::Xml(_)
+    ));
 }
 
 /// A `*.fieldTranslation-meta.xml` document: the root element is the child type
@@ -433,20 +437,18 @@ fn field_translation(extra: &str) -> String {
 
 #[test]
 fn a_registry_child_type_parses_into_its_generated_type() {
-    for parse in [parse_component, parse_component_strict] {
-        let component =
-            parse("CustomFieldTranslation", &field_translation("")).expect("a valid document");
-        assert_eq!(
-            component.descriptor().salesforce_name(),
-            Some("CustomFieldTranslation")
-        );
-        let translation = component
-            .as_any()
-            .downcast_ref::<CustomFieldTranslation>()
-            .expect("a CustomFieldTranslation");
-        assert_eq!(translation.name, "Object__c");
-        assert_eq!(translation.label.as_deref(), Some("Label"));
-    }
+    let component = parse_component("CustomFieldTranslation", &field_translation(""))
+        .expect("a valid document");
+    assert_eq!(
+        component.descriptor().salesforce_name(),
+        Some("CustomFieldTranslation")
+    );
+    let translation = component
+        .as_any()
+        .downcast_ref::<CustomFieldTranslation>()
+        .expect("a CustomFieldTranslation");
+    assert_eq!(translation.name, "Object__c");
+    assert_eq!(translation.label.as_deref(), Some("Label"));
 }
 
 #[test]
@@ -469,7 +471,7 @@ fn a_registry_child_type_serializes_under_its_root_element_and_the_namespace() {
         xml.trim_end().ends_with("</CustomFieldTranslation>"),
         "{xml}"
     );
-    let again = parse_component_strict("CustomFieldTranslation", &xml).expect("parses again");
+    let again = parse_component("CustomFieldTranslation", &xml).expect("parses again");
     assert_eq!(
         component.as_any().downcast_ref::<CustomFieldTranslation>(),
         again.as_any().downcast_ref::<CustomFieldTranslation>()
@@ -477,10 +479,9 @@ fn a_registry_child_type_serializes_under_its_root_element_and_the_namespace() {
 }
 
 #[test]
-fn the_strict_parser_reports_an_undeclared_element_of_a_registry_child_type() {
+fn an_undeclared_element_of_a_registry_child_type_is_refused_and_listed() {
     let xml = field_translation("\n    <notAField>x</notAField>");
-    parse_component("CustomFieldTranslation", &xml).expect("an unknown element is ignored");
-    match error(parse_component_strict("CustomFieldTranslation", &xml)) {
+    match error(parse_component("CustomFieldTranslation", &xml)) {
         ParseComponentError::Undeclared(elements) => {
             let paths: Vec<&str> = elements.iter().map(|element| element.path()).collect();
             assert_eq!(paths, ["CustomFieldTranslation/notAField"]);
@@ -491,21 +492,22 @@ fn the_strict_parser_reports_an_undeclared_element_of_a_registry_child_type() {
 
 #[test]
 fn a_name_that_is_neither_a_component_nor_a_registry_child_type_is_still_unknown() {
-    for parse in [parse_component, parse_component_strict] {
-        assert!(matches!(
-            error(parse("CustomFieldTranslations", &field_translation(""))),
-            ParseComponentError::UnknownType { .. }
-        ));
-    }
+    assert!(matches!(
+        error(parse_component(
+            "CustomFieldTranslations",
+            &field_translation("")
+        )),
+        ParseComponentError::UnknownType { .. }
+    ));
 }
 
 #[test]
 fn every_message_names_a_type_or_element_paths() {
-    let strict = error(parse_component_strict(
+    let undeclared = error(parse_component(
         "ApexClass",
         &apex_class("\n    <notAField>x</notAField>"),
     ));
-    assert!(strict.to_string().contains("ApexClass/notAField"));
+    assert!(undeclared.to_string().contains("ApexClass/notAField"));
     assert!(!error(parse_component("NoSuchType", ""))
         .to_string()
         .is_empty());
@@ -521,7 +523,7 @@ fn past_the_report_cap(refused: &str) -> String {
 }
 
 #[test]
-fn both_functions_check_the_limits_after_the_report_is_full() {
+fn the_limits_are_checked_after_the_report_is_full() {
     let too_deep = format!(
         "{}{}",
         "<y>".repeat(UNDECLARED_MAX_DEPTH),
@@ -530,33 +532,33 @@ fn both_functions_check_the_limits_after_the_report_is_full() {
     let too_long = format!("<{}/>", "n".repeat(UNDECLARED_MAX_NAME_LEN + 1));
     for refused in [too_deep, too_long] {
         let xml = past_the_report_cap(&refused);
-        for parse in [parse_component, parse_component_strict] {
-            assert!(matches!(
-                error(parse("ApexClass", &xml)),
-                ParseComponentError::Xml(_)
-            ));
-        }
-    }
-}
-
-#[test]
-fn both_functions_refuse_content_after_the_root_when_the_report_is_full() {
-    let xml = format!("{}<ApexClass/>", past_the_report_cap(""));
-    for parse in [parse_component, parse_component_strict] {
         assert!(matches!(
-            error(parse("ApexClass", &xml)),
+            error(parse_component("ApexClass", &xml)),
             ParseComponentError::Xml(_)
         ));
     }
 }
 
 #[test]
-fn parse_component_refuses_a_document_whose_root_is_another_type() {
+fn content_after_the_root_is_refused_when_the_report_is_full() {
+    let xml = format!("{}<ApexClass/>", past_the_report_cap(""));
     assert!(matches!(
-        error(parse_component(
-            "ApexClass",
-            "<Other><status>Active</status></Other>"
-        )),
+        error(parse_component("ApexClass", &xml)),
         ParseComponentError::Xml(_)
     ));
+}
+
+/// A root element of another name is the one undeclared element: nothing below it is checked.
+#[test]
+fn parse_component_refuses_a_document_whose_root_is_another_type() {
+    match error(parse_component(
+        "ApexClass",
+        "<Other><status>Active</status></Other>",
+    )) {
+        ParseComponentError::Undeclared(elements) => {
+            let paths: Vec<&str> = elements.iter().map(|element| element.path()).collect();
+            assert_eq!(paths, ["Other"]);
+        }
+        other => panic!("{other:?}"),
+    }
 }

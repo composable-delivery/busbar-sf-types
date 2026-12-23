@@ -188,7 +188,7 @@ required-features = ["apex", "deploy", "scratch-org-settings"]
 
 [[test]]
 name = "hostile_readers"
-required-features = ["apex", "dyn-component"]
+required-features = ["ai", "apex", "dyn-component"]
 
 [[test]]
 name = "numeric_values"
@@ -236,7 +236,7 @@ dyn-component = []
 # value (descriptor::{ApiVersion, VersionRange, MemberVersions}, the TypeDescriptor accessors
 # and SUPPORTED_API_VERSIONS), and the checks of a document as the API version its package
 # states (descriptor::{undeclared_elements_at, undeclared_values_at} and, with dyn-component,
-# dyn_component::parse_component_strict_at). It adds items and changes none. The generator
+# dyn_component::parse_component_at). It adds items and changes none. The generator
 # defines it among the generated features below, where `full` enables it.
 
 # scratch-org-requirements: the scratch org features and settings that Salesforce's Metadata

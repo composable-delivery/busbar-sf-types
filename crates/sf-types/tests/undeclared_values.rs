@@ -7,14 +7,13 @@ use busbar_sf_types::common::ActionOverrideType;
 use busbar_sf_types::declared_enum::DeclaredEnum;
 use busbar_sf_types::descriptor::{
     catalog, undeclared_elements, undeclared_values, Described, FieldDescriptor, FieldTarget,
-    Multiplicity, Presence, TypeDescriptor, TypeKind, TypeRef, UNDECLARED_MAX_DEPTH,
-    UNDECLARED_MAX_NAME_LEN, UNDECLARED_MAX_REPORTED,
+    Multiplicity, Presence, TypeDescriptor, TypeKind, TypeRef, UndeclaredValue,
+    UNDECLARED_MAX_DEPTH, UNDECLARED_MAX_NAME_LEN, UNDECLARED_MAX_REPORTED,
 };
 use busbar_sf_types::metadata::apex::{ApexClass, ApexCodeUnitStatus};
 use busbar_sf_types::metadata::objects::{CustomObject, CustomObjectTranslation, Gender};
 use busbar_sf_types::metadata::reports::Report;
 use busbar_sf_types::traits::{XmlError, XmlSerializable};
-use std::error::Error;
 use std::fs;
 
 mod fixture_files;
@@ -68,28 +67,23 @@ fn read_gender(xml: &str) -> Option<Gender> {
         .gender
 }
 
-/// The cause of a typed read that must fail, as text.
-fn refusal<T: std::fmt::Debug>(result: Result<T, XmlError>, what: &str) -> String {
-    let error = result.expect_err(what);
-    error
-        .source()
-        .unwrap_or_else(|| panic!("{what:?}: {error:?} has no source"))
-        .to_string()
+/// The undeclared values a typed read that must fail was refused for.
+fn refusal<T: std::fmt::Debug>(result: Result<T, XmlError>, what: &str) -> Vec<UndeclaredValue> {
+    match result {
+        Err(XmlError::UndeclaredValues(values)) => values,
+        other => panic!("{what:?}: not refused for undeclared values: {other:?}"),
+    }
 }
 
-/// Asserts that `message` is a typed read's refusal of `text` as a value of the enum `T`: it
-/// holds the text and every value `T` declares.
-fn assert_names_undeclared<T: DeclaredEnum>(message: &str, text: &str) {
-    assert!(
-        message.contains(&format!("unknown variant `{text}`, expected one of ")),
-        "{text:?}: {message}"
-    );
-    for declared in T::DECLARED {
-        assert!(
-            message.contains(&format!("`{declared}`")),
-            "{text:?}: {declared} is not in: {message}"
-        );
-    }
+/// Asserts that `refused`, what a typed read was refused for, is the one refusal of `text` as
+/// a value of the enum `T`: it holds the text and the enum, whose declared values are every
+/// value `T` declares.
+fn assert_names_undeclared<T: DeclaredEnum>(refused: &[UndeclaredValue], text: &str) {
+    let [value] = refused else {
+        panic!("{text:?}: {refused:?}");
+    };
+    assert_eq!(value.text(), text);
+    assert_eq!(value.enum_type().declared_values(), T::DECLARED, "{text:?}");
 }
 
 #[test]
@@ -128,8 +122,9 @@ fn the_reported_value_names_the_enum_descriptor_and_not_the_text() {
 }
 
 /// What the function reports is what a typed read refuses: the same text is given to both, in
-/// every spelling a document can write it, and the read's error holds the text the function
-/// returns.
+/// every spelling a document can write it. A text the function does not report is read, so the
+/// reader of the enum accepts everything the check lets through, and the read's error holds
+/// the value the function returns.
 #[test]
 fn a_value_is_reported_exactly_when_a_typed_read_refuses_it_and_both_hold_the_same_text() {
     let spellings = [
@@ -172,8 +167,9 @@ fn a_value_is_reported_exactly_when_a_typed_read_refuses_it_and_both_hold_the_sa
                 let [value] = values.as_slice() else {
                     panic!("{spelling:?} was refused ({error:?}) and reported: {values:?}");
                 };
-                let message = refusal::<ApexClass>(Err(error), spelling);
-                assert_names_undeclared::<ApexCodeUnitStatus>(&message, value.text());
+                let refused = refusal::<ApexClass>(Err(error), spelling);
+                assert_eq!(refused, values, "{spelling:?}");
+                assert_names_undeclared::<ApexCodeUnitStatus>(&refused, value.text());
             }
         }
     }
@@ -182,8 +178,8 @@ fn a_value_is_reported_exactly_when_a_typed_read_refuses_it_and_both_hold_the_sa
 #[test]
 fn a_declared_value_with_whitespace_around_it_is_reported_as_a_read_refuses_it() {
     let xml = translation("<gender> Feminine </gender>");
-    let message = refusal(CustomObjectTranslation::from_metadata_xml(&xml), &xml);
-    assert_names_undeclared::<Gender>(&message, " Feminine ");
+    let refused = refusal(CustomObjectTranslation::from_metadata_xml(&xml), &xml);
+    assert_names_undeclared::<Gender>(&refused, " Feminine ");
     assert_eq!(
         found(CustomObjectTranslation::DESCRIPTOR, &xml),
         [("CustomObjectTranslation/gender".to_owned(), "Gender")]
@@ -235,7 +231,7 @@ fn a_nil_element_holds_no_value() {
 }
 
 /// `xsi:nil` is not consulted, so the text of an element that is marked nil and is not empty
-/// is checked like any other. The read gives `None` for such an optional element.
+/// is checked like any other, and the read refuses the document for it.
 #[test]
 fn a_nil_element_that_holds_text_is_checked_by_its_text() {
     let declared = translation(r#"<gender xsi:nil="true">Feminine</gender>"#);
@@ -244,7 +240,11 @@ fn a_nil_element_that_holds_text_is_checked_by_its_text() {
         Vec::new()
     );
     let undeclared = translation(r#"<gender xsi:nil="true">Plural</gender>"#);
-    assert_eq!(read_gender(&undeclared), None);
+    let refused = refusal(
+        CustomObjectTranslation::from_metadata_xml(&undeclared),
+        &undeclared,
+    );
+    assert_names_undeclared::<Gender>(&refused, "Plural");
     assert_eq!(
         found(CustomObjectTranslation::DESCRIPTOR, &undeclared),
         [("CustomObjectTranslation/gender".to_owned(), "Gender")]
@@ -330,8 +330,8 @@ fn a_value_declared_in_the_case_documents_write_is_declared_and_other_cases_are_
             "{declared}"
         );
     }
-    let message = refusal(read("LIGHTNINGCOMPONENT"), "LIGHTNINGCOMPONENT");
-    assert_names_undeclared::<ActionOverrideType>(&message, "LIGHTNINGCOMPONENT");
+    let refused = refusal(read("LIGHTNINGCOMPONENT"), "LIGHTNINGCOMPONENT");
+    assert_names_undeclared::<ActionOverrideType>(&refused, "LIGHTNINGCOMPONENT");
     assert_eq!(
         found(CustomObject::DESCRIPTOR, &object("LIGHTNINGCOMPONENT")),
         [(

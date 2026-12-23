@@ -2,11 +2,12 @@
 //! in each spelling Salesforce writes it.
 
 use busbar_sf_types::declared_enum::DeclaredEnum;
+use busbar_sf_types::descriptor::UndeclaredValue;
 use busbar_sf_types::dyn_component::parse_component;
 use busbar_sf_types::metadata::identity::Certificate;
 use busbar_sf_types::metadata::objects::{CustomObjectTranslation, Gender};
 use busbar_sf_types::settings::org_settings::AccountSettings;
-use busbar_sf_types::traits::XmlSerializable;
+use busbar_sf_types::traits::{XmlError, XmlSerializable};
 
 const NAMESPACE: &str = "http://soap.sforce.com/2006/04/metadata";
 
@@ -160,34 +161,29 @@ fn padded_values_parse_as_they_did_before() {
     assert_names_undeclared_gender(&gender_refusal("<gender> Feminine </gender>"), " Feminine ");
 }
 
-/// The cause of the refusal of a `CustomObjectTranslation` whose body is `body`.
-fn gender_refusal(body: &str) -> String {
-    let error =
-        CustomObjectTranslation::from_metadata_xml(&document("CustomObjectTranslation", body))
-            .expect_err(body);
-    std::error::Error::source(&error)
-        .unwrap_or_else(|| panic!("{body:?}: {error:?} has no source"))
-        .to_string()
-}
-
-/// Asserts that `message` says `text` is not a value of `Gender`: it holds the text and every
-/// value `Gender` declares.
-fn assert_names_undeclared_gender(message: &str, text: &str) {
-    assert!(
-        message.contains(&format!("unknown variant `{text}`, expected one of ")),
-        "{text:?}: {message}"
-    );
-    for declared in Gender::DECLARED {
-        assert!(
-            message.contains(&format!("`{declared}`")),
-            "{text:?}: {declared} is not in: {message}"
-        );
+/// The one undeclared value a `CustomObjectTranslation` whose body is `body` is refused for.
+fn gender_refusal(body: &str) -> UndeclaredValue {
+    match CustomObjectTranslation::from_metadata_xml(&document("CustomObjectTranslation", body)) {
+        Err(XmlError::UndeclaredValues(mut values)) if values.len() == 1 => values.remove(0),
+        other => panic!("{body:?}: not refused for one undeclared value: {other:?}"),
     }
 }
 
-/// An optional enum refuses a value it does not declare, with an error that holds the text and
-/// lists the declared values, and reads a declared value as its variant; an empty element
-/// stays `None`.
+/// Asserts that `value` says `text` is not a value of `Gender`: it holds the path of the
+/// element, the text, and the enum, whose declared values are every value `Gender` declares.
+fn assert_names_undeclared_gender(value: &UndeclaredValue, text: &str) {
+    assert_eq!(value.path(), "CustomObjectTranslation/gender", "{text:?}");
+    assert_eq!(value.text(), text);
+    assert_eq!(
+        value.enum_type().declared_values(),
+        Gender::DECLARED,
+        "{text:?}"
+    );
+}
+
+/// An optional enum refuses a value it does not declare, with an error that holds the path of
+/// the element, the text and the enum that declares the values, and reads a declared value as
+/// its variant; an empty element stays `None`.
 #[test]
 fn an_optional_enum_refuses_an_undeclared_value_and_an_empty_one_is_none() {
     let read = |body: &str| {

@@ -1,11 +1,14 @@
 //! Parses every metadata document of the retrieves of one org at three API versions and pins
 //! what happens to each.
 //!
-//! The tables below record the behaviour of the parsers as it is. A document that does not
-//! parse appears in a refused row; a change in any row fails the test with every difference
-//! and with the path, reason and error chain of every document behind a new or changed row.
+//! The tables below record the behaviour of `parse_component` as it is. It refuses a document
+//! that holds an element or an enum value its type does not declare, or `xsi:nil` on an
+//! element whose field needs a value, so a refused row is a document an org returned that the
+//! generated types do not describe. A document that does not parse appears in a refused row; a
+//! change in any row fails the test with every difference and with the path, reason and error
+//! chain of every document behind a new or changed row.
 //!
-//! A strictly parsed document is written back and compared with the original element by
+//! A parsed document is written back and compared with the original element by
 //! element: the path, the attributes and, for an element with no child element, the exact text.
 //! An element that states `xsi:nil="true"` compares as no element, because the org the
 //! documents came from deploys the two alike.
@@ -22,29 +25,25 @@ mod elements;
 mod tables;
 mod updates;
 
-use analysis::{Analysis, Strict, ANALYSES};
+use analysis::{Analysis, Parse, ANALYSES};
 use tables::{
-    cause_counts, differences, differing_rows, fidelity_counts, lenient_rows, refused_rows, totals,
+    cause_counts, differences, differing_rows, fidelity_counts, refused_rows, totals,
     whitespace_only_counts, RefusedRow,
 };
 
-/// `(corpus, documents, parsed strictly)`.
+/// `(corpus, documents, parsed)`.
 const EXPECTED_TOTALS: &[(&str, usize, usize)] = &[
     ("66.0", 6020, 6020),
     ("67.0", 6034, 6034),
     ("68.0", 6068, 6068),
 ];
 
-/// `(corpus, root element, reason, count)` of the documents strict parsing refuses: none. A
-/// row here would be a document an org returned that its type does not read.
+/// `(corpus, root element, reason, count)` of the documents parsing refuses: none. A row here
+/// would be a document an org returned that its type does not read.
 const EXPECTED_REFUSED: &[(&str, &str, &str, usize)] = &[];
 
-/// `(corpus, root element, count)` of the documents strict parsing refuses as undeclared that
-/// `parse_component` also refuses.
-const EXPECTED_LENIENT_REFUSED: &[(&str, &str, usize)] = &[];
-
 /// `(corpus, [same elements in the same order, same elements in another order, content differs,
-/// write failed, unreadable])` for the documents that parse strictly. The third count is a
+/// write failed, unreadable])` for the documents that parse. The third count is a
 /// known loss: the written document differs from the original in an element, an attribute or
 /// the text of a leaf.
 const EXPECTED_FIDELITY: &[(&str, [usize; 5])] = &[
@@ -69,9 +68,9 @@ const EXPECTED_DIFFERING: &[(&str, &str, usize)] = &[
 ];
 
 fn describe(analysis: &Analysis) -> String {
-    match &analysis.strict {
-        Strict::Parsed => format!("    {}: parsed", analysis.path),
-        Strict::Refused(refusal) => {
+    match &analysis.parse {
+        Parse::Parsed => format!("    {}: parsed", analysis.path),
+        Parse::Refused(refusal) => {
             let mut line = format!("    {}: {}", analysis.path, refusal.reason);
             for cause in &refusal.chain {
                 line.push_str("\n        caused by: ");
@@ -83,7 +82,7 @@ fn describe(analysis: &Analysis) -> String {
 }
 
 #[test]
-fn strict_parsing_is_pinned() {
+fn parsing_is_pinned() {
     let mut findings = Vec::new();
 
     let expected_totals: Vec<_> = EXPECTED_TOTALS
@@ -110,7 +109,7 @@ fn strict_parsing_is_pinned() {
         findings.extend(row_differences);
         findings.push("  documents behind a computed row that is not pinned:".to_owned());
         for analysis in ANALYSES.iter() {
-            if let Strict::Refused(refusal) = &analysis.strict {
+            if let Parse::Refused(refusal) = &analysis.parse {
                 let key = (&analysis.corpus.to_owned(), &analysis.root, &refusal.reason);
                 if changed.contains(&key) {
                     findings.push(describe(analysis));
@@ -121,37 +120,7 @@ fn strict_parsing_is_pinned() {
 
     assert!(
         findings.is_empty(),
-        "strict parsing differs from the pinned tables:\n{}",
-        findings.join("\n")
-    );
-}
-
-#[test]
-fn lenient_parsing_of_undeclared_documents_is_pinned() {
-    let expected: Vec<_> = EXPECTED_LENIENT_REFUSED
-        .iter()
-        .map(|&(corpus, root, count)| (corpus.to_owned(), root.to_owned(), count))
-        .collect();
-    let computed = lenient_rows();
-    let mut findings = differences(&expected, &computed);
-    if !findings.is_empty() {
-        let changed: Vec<_> = computed
-            .iter()
-            .filter(|row| !expected.contains(row))
-            .map(|(corpus, root, _)| (corpus, root))
-            .collect();
-        findings.push("  documents behind a computed row that is not pinned:".to_owned());
-        for analysis in ANALYSES.iter() {
-            if let Some(failure) = &analysis.lenient_failure {
-                if changed.contains(&(&analysis.corpus.to_owned(), &analysis.root)) {
-                    findings.push(format!("    {}: {failure}", analysis.path));
-                }
-            }
-        }
-    }
-    assert!(
-        findings.is_empty(),
-        "lenient parsing differs from the pinned table:\n{}",
+        "parsing differs from the pinned tables:\n{}",
         findings.join("\n")
     );
 }

@@ -208,6 +208,40 @@ fn an_element_that_loses_text_and_gets_children_loses_the_text_and_keeps_the_com
 }
 
 #[test]
+fn text_added_to_an_element_with_an_undeclared_child_and_trailing_whitespace_follows_the_child() {
+    for (old, expected) in [
+        ("<r><v><u/>\n</v></r>", "<r><v><u/>new</v></r>"),
+        ("<r><v>\n  <u/>\n</v></r>", "<r><v>\n  <u/>new</v></r>"),
+    ] {
+        let written = merged(old, "<r><v></v></r>", "<r><v>new</v></r>");
+        assert_eq!(written, expected, "{old}");
+    }
+}
+
+#[test]
+fn text_changed_in_an_element_with_an_undeclared_child_and_whitespace_follows_the_child() {
+    for (old, expected) in [
+        ("<r><v><u/>old\n</v></r>", "<r><v><u/>new</v></r>"),
+        ("<r><v>old<u/>\n</v></r>", "<r><v><u/>new</v></r>"),
+    ] {
+        let written = merged(old, "<r><v>old</v></r>", "<r><v>new</v></r>");
+        assert_eq!(written, expected, "{old}");
+    }
+}
+
+#[test]
+fn text_removed_from_an_element_with_an_undeclared_child_and_whitespace_leaves_the_child() {
+    for (old, expected) in [
+        ("<r><v><u/>old\n</v></r>", "<r><v><u/></v></r>"),
+        ("<r><v>\n  <u/>old\n</v></r>", "<r><v>\n  <u/></v></r>"),
+        ("<r><v>\n  <u/>\n  old\n</v></r>", "<r><v>\n  <u/></v></r>"),
+    ] {
+        let written = merged(old, "<r><v>old</v></r>", "<r><v></v></r>");
+        assert_eq!(written, expected, "{old}");
+    }
+}
+
+#[test]
 fn an_insertion_into_a_parent_with_only_whitespace_is_laid_out_on_lines() {
     assert_eq!(
         merged("<r>\n</r>", "<r/>", "<r><a>1</a></r>"),

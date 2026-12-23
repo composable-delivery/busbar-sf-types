@@ -1,10 +1,10 @@
 //! `from_metadata_xml` and `to_metadata_xml` against hand-written metadata types: the limits,
-//! the root element and the attributes of the root.
+//! the root element, the elements the type does not declare and the attributes of the root.
 
 use busbar_sf_types::component::{MetadataType, XsiNamespaces};
 use busbar_sf_types::descriptor::{
     Described, FieldDescriptor, FieldTarget, Multiplicity, Presence, ScalarKind, TypeDescriptor,
-    TypeKind, UNDECLARED_MAX_DEPTH, UNDECLARED_MAX_NAME_LEN,
+    TypeKind, TypeRef, UNDECLARED_MAX_DEPTH, UNDECLARED_MAX_NAME_LEN,
 };
 use busbar_sf_types::traits::{XmlError, XmlSerializable};
 use serde::{Deserialize, Serialize};
@@ -80,11 +80,11 @@ impl MetadataType for Gadget {
     }
 }
 
-/// A `Widget` document whose root holds `depth - 1` elements nested in one another, so `depth`
-/// elements are open at the deepest point.
-fn nested_widget(depth: usize) -> String {
+/// A `WhenUsedNested` document whose root holds `depth - 1` elements `x` nested in one another,
+/// so `depth` elements are open at the deepest point. The type declares every one of them.
+fn nested_document(depth: usize) -> String {
     format!(
-        "<Widget>{}{}</Widget>",
+        "<WhenUsedNested>{}{}</WhenUsedNested>",
         "<x>".repeat(depth - 1),
         "</x>".repeat(depth - 1)
     )
@@ -101,18 +101,58 @@ fn cause(error: &XmlError) -> String {
         .to_string()
 }
 
+/// The paths of the undeclared elements a read was refused for.
+fn undeclared_paths<T: std::fmt::Debug>(result: Result<T, XmlError>) -> Vec<String> {
+    match result {
+        Err(XmlError::Undeclared(elements)) => elements
+            .iter()
+            .map(|element| element.path().to_owned())
+            .collect(),
+        other => panic!("not refused for undeclared elements: {other:?}"),
+    }
+}
+
 #[test]
 fn from_metadata_xml_reads_a_document_at_the_depth_limit_and_refuses_one_deeper() {
-    assert!(Widget::from_metadata_xml(&nested_widget(UNDECLARED_MAX_DEPTH)).is_ok());
-    let error = Widget::from_metadata_xml(&nested_widget(UNDECLARED_MAX_DEPTH + 1))
+    let at_limit = WhenUsedNested::from_metadata_xml(&nested_document(UNDECLARED_MAX_DEPTH));
+    assert_eq!(
+        at_limit.expect("the depth limit is not exceeded"),
+        WhenUsedNested::nested(UNDECLARED_MAX_DEPTH)
+    );
+    let error = WhenUsedNested::from_metadata_xml(&nested_document(UNDECLARED_MAX_DEPTH + 1))
         .expect_err("one level too deep");
     assert!(cause(&error).contains("128"), "{error}");
 }
 
 #[test]
+fn from_metadata_xml_refuses_an_undeclared_element_and_lists_it() {
+    assert_eq!(
+        undeclared_paths(Widget::from_metadata_xml(
+            "<Widget><name>n</name><colour>red</colour></Widget>"
+        )),
+        ["Widget/colour"]
+    );
+    let error = Widget::from_metadata_xml("<Widget><colour>s3cret</colour></Widget>")
+        .expect_err("an undeclared element");
+    assert_eq!(
+        error.to_string(),
+        "the document holds elements the type does not declare: Widget/colour"
+    );
+    assert!(std::error::Error::source(&error).is_none());
+    assert!(!format!("{error:?}").contains("s3cret"), "{error:?}");
+}
+
+/// An element whose name is at the limit is refused because the type does not declare it, and
+/// one whose name is a byte longer because of its name.
+#[test]
 fn from_metadata_xml_refuses_an_over_long_name_without_quoting_it() {
     let at_limit = "n".repeat(UNDECLARED_MAX_NAME_LEN);
-    assert!(Widget::from_metadata_xml(&format!("<Widget><{at_limit}/></Widget>")).is_ok());
+    assert_eq!(
+        undeclared_paths(Widget::from_metadata_xml(&format!(
+            "<Widget><{at_limit}/></Widget>"
+        ))),
+        [format!("Widget/{at_limit}")]
+    );
 
     let long = "n".repeat(UNDECLARED_MAX_NAME_LEN + 1);
     let error = Widget::from_metadata_xml(&format!("<Widget><{long}/></Widget>"))
@@ -133,13 +173,23 @@ fn from_metadata_xml_refuses_a_document_longer_than_the_size_limit() {
     ))));
 }
 
+/// A root element of another name is the one undeclared element: nothing below it is checked,
+/// and nothing of its content is in the message.
 #[test]
 fn from_metadata_xml_refuses_a_document_of_another_type() {
-    let error = Widget::from_metadata_xml("<Other><name>n</name></Other>")
+    assert_eq!(
+        undeclared_paths(Widget::from_metadata_xml(
+            "<Other><name>n</name><colour>red</colour></Other>"
+        )),
+        ["Other"]
+    );
+    let error = Widget::from_metadata_xml("<Other><name>s3cret</name></Other>")
         .expect_err("the root is another type's");
-    assert!(cause(&error).contains("Widget"), "{error}");
-    assert!(!cause(&error).contains("Other"), "{error}");
-    assert!(!error.to_string().contains("Other"), "{error}");
+    assert_eq!(
+        error.to_string(),
+        "the document holds elements the type does not declare: Other"
+    );
+    assert!(!format!("{error:?}").contains("s3cret"), "{error:?}");
 }
 
 #[test]
@@ -201,8 +251,24 @@ struct WhenUsedNested {
     x: Option<Box<WhenUsedNested>>,
 }
 
+static NESTED_FIELDS: [FieldDescriptor; 1] = [FieldDescriptor::new(
+    "x",
+    "x",
+    Presence::Optional,
+    Multiplicity::One,
+    FieldTarget::Type(TypeRef::new(&NESTED_DESCRIPTOR)),
+)];
+static NESTED_DESCRIPTOR: TypeDescriptor = TypeDescriptor::new(
+    "WhenUsedNested",
+    Some("WhenUsedNested"),
+    TypeKind::MetadataComponent,
+    "tests::nested",
+    "nested",
+)
+.with_fields(&NESTED_FIELDS);
+
 impl Described for WhenUsedNested {
-    const DESCRIPTOR: &'static TypeDescriptor = &WIDGET_DESCRIPTOR;
+    const DESCRIPTOR: &'static TypeDescriptor = &NESTED_DESCRIPTOR;
 }
 
 impl MetadataType for WhenUsedNested {

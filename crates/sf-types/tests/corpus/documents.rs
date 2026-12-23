@@ -1,5 +1,5 @@
 //! `Document` over every fixture file: the text comes back byte for byte, and the typed read
-//! agrees with the parse functions of `dyn_component`.
+//! agrees with `parse_component`.
 //!
 //! A failure prints paths and byte offsets, never text of a document.
 
@@ -7,7 +7,7 @@ use std::collections::BTreeMap;
 
 use busbar_sf_types::document::{Document, DocumentError};
 use busbar_sf_types::dyn_component::{
-    parse_component, parse_component_strict, read_component, DynComponent, ParseComponentError,
+    parse_component, read_component, DynComponent, ParseComponentError,
 };
 
 use crate::corpus_files::{corpus_documents, CorpusDocument, CORPORA};
@@ -170,19 +170,13 @@ impl Outcome {
 }
 
 #[test]
-fn the_typed_read_accepts_and_refuses_what_the_parse_functions_do() {
+fn the_typed_read_accepts_and_refuses_what_parse_component_does() {
     let texts = texts();
     let mut typed_counts: BTreeMap<&str, (usize, usize, usize)> = BTreeMap::new();
     let mut disagreements = Vec::new();
     for (corpus, file) in &texts {
         let (path, root, text) = (&file.path, &file.root, &file.xml);
-        let lenient = Outcome::of(parse_component(root, text));
-        let strict = parse_component_strict(root, text);
-        let strict_undeclared = matches!(
-            strict,
-            Err(ParseComponentError::Undeclared(_) | ParseComponentError::UndeclaredValues(_))
-        );
-        let strict = Outcome::of(strict);
+        let parsed = Outcome::of(parse_component(root, text));
         let typed = match Document::parse(text) {
             Ok(document) => Outcome::of(read_component(root, &document)),
             Err(_) => Outcome::Refused,
@@ -193,20 +187,13 @@ fn the_typed_read_accepts_and_refuses_what_the_parse_functions_do() {
             Outcome::Refused => counts.1 += 1,
             Outcome::UnknownType => counts.2 += 1,
         }
-        // The typed read ignores an undeclared element and keeps an undeclared enum value as
-        // `parse_component` does, so it is compared with the strict parse only where the
-        // strict parse found neither.
-        if typed != lenient {
+        // The read of a `Document` makes the check `parse_component` makes of the text, so the
+        // two accept and refuse the same documents.
+        if typed != parsed {
             disagreements.push(format!(
                 "    {path}: typed read {}, parse_component {}",
                 typed.name(),
-                lenient.name()
-            ));
-        } else if !strict_undeclared && typed != strict {
-            disagreements.push(format!(
-                "    {path}: typed read {}, parse_component_strict {}",
-                typed.name(),
-                strict.name()
+                parsed.name()
             ));
         }
     }

@@ -124,9 +124,13 @@ const FIELD_ITEM: &str = "<fieldPermissions><field>Account.A</field></fieldPermi
 /// far more than any real document puts between two items of one list.
 const ELEMENTS_BETWEEN: usize = 50_000;
 
+/// An item of another list of a `PermissionSet`, which stands between two `fieldPermissions`
+/// items in the tests below.
+const OTHER_ITEM: &str = "<objectPermissions><object>Account</object></objectPermissions>";
+
 /// A `PermissionSet` whose two `fieldPermissions` items have `padding` elements between them.
 fn set_with_padding(padding: usize) -> String {
-    let between = "<pad><inner/></pad>".repeat(padding);
+    let between = OTHER_ITEM.repeat(padding);
     document(
         "PermissionSet",
         &format!("{FIELD_ITEM}{between}{FIELD_ITEM}"),
@@ -138,6 +142,7 @@ fn many_elements_between_two_items_are_read() {
     let set = PermissionSet::from_metadata_xml(&set_with_padding(ELEMENTS_BETWEEN))
         .expect("no bound limits the elements between two items");
     assert_eq!(set.field_permissions.len(), 2);
+    assert_eq!(set.object_permissions.len(), ELEMENTS_BETWEEN);
 }
 
 #[test]
@@ -165,12 +170,13 @@ fn runs_of_items_between_many_elements_keep_the_document_order() {
              <fieldPermissions><field>{object}.F2</field></fieldPermissions>"
         )
     };
-    let between = "<pad/>".repeat(ELEMENTS_BETWEEN);
+    let between = OTHER_ITEM.repeat(ELEMENTS_BETWEEN);
     let xml = document(
         "PermissionSet",
         &format!("{}{between}{}{between}{}", run("A"), run("B"), run("C")),
     );
     let set = PermissionSet::from_metadata_xml(&xml).expect("three runs");
+    assert_eq!(set.object_permissions.len(), 2 * ELEMENTS_BETWEEN);
     let fields: Vec<&str> = set
         .field_permissions
         .iter()
