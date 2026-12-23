@@ -522,7 +522,7 @@ fn declared_bases(path: &Path) -> BTreeMap<String, Vec<String>> {
     let source = std::fs::read_to_string(path).unwrap_or_else(|e| panic!("reading {path:?}: {e}"));
     let allocator = oxc_allocator::Allocator::default();
     let parsed = oxc_parser::Parser::new(&allocator, &source, oxc_span::SourceType::d_ts()).parse();
-    assert!(parsed.errors.is_empty(), "{path:?} does not parse");
+    assert!(!parsed.diagnostics.has_errors(), "{path:?} does not parse");
     let named = |ty: &TSType<'_>| match ty {
         TSType::TSTypeReference(r) => match &r.type_name {
             TSTypeName::IdentifierReference(id) => Some(id.name.to_string()),

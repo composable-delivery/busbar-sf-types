@@ -145,9 +145,22 @@ jobs:
         with:
           components: clippy
       - uses: Swatinem/rust-cache@v2
-      # Note: --all-features requires >8GB memory and will OOM in standard CI.
-      # Testing with default features provides good coverage.
-      - run: cargo clippy --workspace --all-targets -- -D warnings
+      - name: Lint with the default features
+        run: cargo clippy --workspace --all-targets -- -D warnings
+      # The JSON Schema derives of every type do not fit the runner's memory, so `schemars` is
+      # linted with the default features and every other feature is linted without it.
+      - name: Lint the schemars feature
+        run: cargo clippy -p busbar-sf-types --all-targets --features schemars -- -D warnings
+      - name: Lint every feature but schemars
+        run: >-
+          cargo clippy --workspace --all-targets --features
+          full,dyn-component,registry,canonical,builders,origin,sobject-active-scratch-org,sobject-apex-class,sobject-apex-trigger,sobject-organization,sobject-package-install-request,sobject-permission-set,sobject-permission-set-assignment,sobject-scratch-org-info,sobject-subscriber-package-version,sobject-user
+          -- -D warnings
+        env:
+          CARGO_PROFILE_DEV_DEBUG: line-tables-only
+          CARGO_INCREMENTAL: 0
+      - name: Lint with no feature
+        run: cargo clippy -p busbar-sf-types --all-targets --no-default-features -- -D warnings
 
   test:
     name: Test
