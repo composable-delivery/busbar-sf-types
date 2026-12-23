@@ -186,5 +186,5 @@ fn the_committed_pages_name_the_committed_types_but_for_the_pinned_ones() {
         .filter(|name| !generated.contains(name))
         .collect();
     assert_eq!(without, PAGES_WITHOUT_A_TYPE);
-    assert_eq!(pages.len(), 749);
+    assert_eq!(pages.len(), 753);
 }
