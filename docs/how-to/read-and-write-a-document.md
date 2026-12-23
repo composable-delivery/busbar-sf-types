@@ -47,22 +47,43 @@ A type whose name no other generated type has is also exported at the crate root
 
 ## What a read refuses
 
+`from_metadata_xml` scans the text once and reads it only when the scan finds nothing. A document that holds what the type does not declare is refused with the variant of `XmlError` that holds the findings:
+
+| Variant of `XmlError` | The document holds |
+|---|---|
+| `Undeclared` | an element that is not a field of its parent's type, or a root element whose local name is not the type's `XML_ROOT_ELEMENT` |
+| `UndeclaredValues` | no such element, and an element whose text is not a value of the enum its field holds |
+| `NilRequired` | neither, and an element that states `xsi:nil="true"` in a field that cannot be without a value |
+
+```rust
+use busbar_sf_types::metadata::apex::ApexClass;
+use busbar_sf_types::traits::{XmlError, XmlSerializable};
+
+let xml = r#"<ApexClass xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>66.0</apiVersion>
+    <notAField>1</notAField>
+</ApexClass>"#;
+
+let Err(XmlError::Undeclared(elements)) = ApexClass::from_metadata_xml(xml) else {
+    panic!("ApexClass declares no notAField");
+};
+assert_eq!(elements[0].path(), "ApexClass/notAField");
+```
+
+An element the types do not declare in a document an org returned is a defect of the generated types. The functions of `descriptor` list every finding of a document without reading it: see [Report what a document holds that its type does not declare](./parse-by-type-name.md#report-what-a-document-holds-that-its-type-does-not-declare).
+
 `from_metadata_xml` returns an `XmlError::Deserialize` for:
 
 | Document | Refused when |
 |---|---|
-| Root element | its local name is not the type's `XML_ROOT_ELEMENT` |
 | Content after the root element | it is anything but whitespace, comments and processing instructions |
 | Size | the text passes one of `document::Limits::DEFAULT`: 32 MiB, 128 open elements, a name of 255 bytes, 64 attributes on an element, 4 000 000 nodes |
-| An element whose field is an enum | its text is not a value the enum declares |
 | A required element whose type is an enum or a date | it is absent |
 | An element whose field is not a list | it comes up twice |
 
 The items of a list may have other elements between them. A read takes them as one list, in the order they have in the document, and reads the elements between them in the same pass, so what lies between two items is not limited.
 
-A read does not refuse an element the type does not declare: it ignores it. To find such elements, use the checks in [Parse a document by the name of its type](./parse-by-type-name.md#report-what-a-document-holds-that-its-type-does-not-declare).
-
-To read a text under other limits, parse it with `Document::parse_within` and read the type with `Document::read`. See [Change a document and keep the rest as written](./change-a-document.md).
+To read a text under other limits, parse it with `Document::parse_within` and read the type with `Document::read`, which makes the same checks. See [Change a document and keep the rest as written](./change-a-document.md).
 
 ## What a write produces
 
@@ -72,4 +93,4 @@ A decimal number keeps the scale it was read with: `66.0` is written as `66.0`.
 
 ## Handle the error
 
-`XmlError` is `#[non_exhaustive]`, so a `match` on it needs a wildcard arm. Its message is a fixed sentence; the underlying error is its `source()`.
+`XmlError` is `#[non_exhaustive]`, so a `match` on it needs a wildcard arm. The message of `Serialize` and of `Deserialize` is a fixed sentence, and the underlying error is the `source()`. The message of `Undeclared`, `UndeclaredValues` and `NilRequired` is a fixed sentence and at most the first 10 element paths; no message holds the text of an element.

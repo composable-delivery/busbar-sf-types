@@ -33,10 +33,16 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 ```
 
 1. `Document::parse` reads the text under `Limits::DEFAULT`. `to_xml` returns the text that was parsed.
-2. `read` returns the document as a type that implements `MetadataType`.
+2. `read` returns the document as a type that implements `MetadataType`. It makes the checks `from_metadata_xml` makes: see [What a read refuses](./read-and-write-a-document.md#what-a-read-refuses).
 3. Change the value.
 4. `update` writes the value into the document. In the example `<status>` stays before `<apiVersion>`, where the text had it, and only the version differs.
 5. `to_xml` returns the text after the update.
+
+## What the tree holds and what a read refuses
+
+`Document::parse` accepts any well-formed document within the limits, whatever elements it holds, and `to_xml` returns it as written. A read into a type is checked against the type: `read` refuses a document that holds an element or an enum value the type does not declare, or `xsi:nil` on an element whose field needs a value, with the `XmlError` variant that lists the findings. `update` reads the document first, so it refuses the same documents with `UpdateError::Read` and leaves them unchanged.
+
+An update keeps what the type does not read and a document that reads can hold: comments, processing instructions and attributes the type has no field for.
 
 ## Read under other limits
 
@@ -47,9 +53,10 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 | Error | Returned by | Says |
 |---|---|---|
 | `document::DocumentError` | `parse`, `parse_within` | which limit the text passed, or that it is not well-formed XML, holds a document type declaration, has no root element, or has content after the root element |
-| `document::UpdateError` | `update` | why the update was refused, such as a root element that is not the type's |
+| `traits::XmlError` | `read` | that the document does not read as the type, or what it holds that the type does not declare |
+| `document::UpdateError` | `update` | why the update was refused, such as a root element that is not the type's, or a document that does not read (`Read`, which holds the `XmlError`) |
 
-No error holds text of the document.
+No message of an error holds text of the document beyond the paths of elements.
 
 ## When the type is a name
 

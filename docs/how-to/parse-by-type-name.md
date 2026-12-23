@@ -40,19 +40,19 @@ fn main() -> Result<(), busbar_sf_types::dyn_component::ParseComponentError> {
 
 A name is the name of a metadata component, of a settings type, or of a child type that source format writes as a file of its own, such as `CustomFieldTranslation`.
 
-## Parse strictly
+## What a parse refuses
 
-A typed read ignores an element the type does not declare. `parse_component_strict` refuses a document that holds one:
+`parse_component` refuses a document that holds an element the type does not declare, as every typed read does:
 
 ```rust
-use busbar_sf_types::dyn_component::{parse_component_strict, ParseComponentError};
+use busbar_sf_types::dyn_component::{parse_component, ParseComponentError};
 
 let xml = r#"<ApexClass xmlns="http://soap.sforce.com/2006/04/metadata">
     <apiVersion>66.0</apiVersion>
     <notAField>1</notAField>
 </ApexClass>"#;
 
-let error = parse_component_strict("ApexClass", xml).expect_err("an undeclared element");
+let error = parse_component("ApexClass", xml).expect_err("an undeclared element");
 assert!(matches!(error, ParseComponentError::Undeclared(_)));
 ```
 
@@ -66,7 +66,7 @@ It makes three checks in one scan and reads the document only when they find not
 | `UnknownType` | (the name is not that of an enabled type) |
 | `Xml` | (the document is not valid for the type) |
 
-`ParseComponentError` is `#[non_exhaustive]`. To make the checks as the API version a package states, see [Check a document as an API version](./check-as-an-api-version.md).
+`ParseComponentError` is `#[non_exhaustive]`. What a check found is always one of its first three variants, never an `XmlError` inside `Xml`. To make the checks as the API version a package states, see [Check a document as an API version](./check-as-an-api-version.md).
 
 ## Report what a document holds that its type does not declare
 
@@ -95,4 +95,4 @@ fn main() -> Result<(), busbar_sf_types::traits::XmlError> {
 
 ## Read and update a `Document`
 
-`dyn_component::read_component(type_name, &Document)` reads a [`Document`](./change-a-document.md) as the named type, and `dyn_component::update_component(&mut Document, &dyn DynComponent)` writes a component back into it.
+`dyn_component::read_component(type_name, &Document)` reads a [`Document`](./change-a-document.md) as the named type, with the checks `parse_component` makes, and `dyn_component::update_component(&mut Document, &dyn DynComponent)` writes a component back into it.
