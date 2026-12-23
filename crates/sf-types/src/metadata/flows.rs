@@ -249,7 +249,9 @@ impl<'de> crate::struct_reader::FromMap<'de> for Flow {
         "waits",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, append_as, ignore, read_single, read_single_as, Keys};
+        use crate::struct_reader::{
+            append, append_as, read_single, read_single_as, skip_xml_markup_attribute, Keys,
+        };
         let mut slot_full_name = None;
         let mut slot_access_type = None;
         let mut slot_action_calls = Default::default();
@@ -412,7 +414,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for Flow {
                 )?,
                 Some(53) => append(&mut slot_variables, &mut map)?,
                 Some(54) => append(&mut slot_waits, &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -1773,7 +1775,9 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowActionCall {
         "versionString",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        use crate::struct_reader::{
+            append, read_single, read_single_as, skip_xml_markup_attribute, Keys,
+        };
         let mut slot_process_metadata_values = Default::default();
         let mut slot_description = None;
         let mut slot_name = None;
@@ -1858,7 +1862,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowActionCall {
                     &mut map,
                 )?,
                 Some(24) => read_single(&mut slot_version_string, "versionString", &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -2401,7 +2405,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowActionCallInputParameter {
     const NAME: &'static str = "FlowActionCallInputParameter";
     const FIELDS: &'static [&'static str] = &["processMetadataValues", "name", "value"];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, Keys};
+        use crate::struct_reader::{append, read_single, skip_xml_markup_attribute, Keys};
         let mut slot_process_metadata_values = Default::default();
         let mut slot_name = None;
         let mut slot_value = None;
@@ -2410,7 +2414,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowActionCallInputParameter {
                 Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
                 Some(1) => read_single(&mut slot_name, "name", &mut map)?,
                 Some(2) => read_single(&mut slot_value, "value", &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -2526,7 +2530,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowActionCallOutputParameter {
     const NAME: &'static str = "FlowActionCallOutputParameter";
     const FIELDS: &'static [&'static str] = &["processMetadataValues", "assignToReference", "name"];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, Keys};
+        use crate::struct_reader::{append, read_single, skip_xml_markup_attribute, Keys};
         let mut slot_process_metadata_values = Default::default();
         let mut slot_assign_to_reference = None;
         let mut slot_name = None;
@@ -2537,7 +2541,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowActionCallOutputParameter {
                     read_single(&mut slot_assign_to_reference, "assignToReference", &mut map)?
                 }
                 Some(2) => read_single(&mut slot_name, "name", &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -2653,7 +2657,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowActionCallPath {
     const NAME: &'static str = "FlowActionCallPath";
     const FIELDS: &'static [&'static str] = &["processMetadataValues", "connector", "pathName"];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, Keys};
+        use crate::struct_reader::{append, read_single, skip_xml_markup_attribute, Keys};
         let mut slot_process_metadata_values = Default::default();
         let mut slot_connector = None;
         let mut slot_path_name = None;
@@ -2662,7 +2666,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowActionCallPath {
                 Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
                 Some(1) => read_single(&mut slot_connector, "connector", &mut map)?,
                 Some(2) => read_single(&mut slot_path_name, "pathName", &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -2887,7 +2891,9 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowApexPluginCall {
         "outputParameters",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        use crate::struct_reader::{
+            append, read_single, read_single_as, skip_xml_markup_attribute, Keys,
+        };
         let mut slot_process_metadata_values = Default::default();
         let mut slot_description = None;
         let mut slot_name = None;
@@ -2920,7 +2926,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowApexPluginCall {
                 Some(10) => read_single(&mut slot_fault_connector, "faultConnector", &mut map)?,
                 Some(11) => append(&mut slot_input_parameters, &mut map)?,
                 Some(12) => append(&mut slot_output_parameters, &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -3226,7 +3232,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowApexPluginCallInputParamete
     const NAME: &'static str = "FlowApexPluginCallInputParameter";
     const FIELDS: &'static [&'static str] = &["processMetadataValues", "name", "value"];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, Keys};
+        use crate::struct_reader::{append, read_single, skip_xml_markup_attribute, Keys};
         let mut slot_process_metadata_values = Default::default();
         let mut slot_name = None;
         let mut slot_value = None;
@@ -3235,7 +3241,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowApexPluginCallInputParamete
                 Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
                 Some(1) => read_single(&mut slot_name, "name", &mut map)?,
                 Some(2) => read_single(&mut slot_value, "value", &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -3349,7 +3355,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowApexPluginCallOutputParamet
     const NAME: &'static str = "FlowApexPluginCallOutputParameter";
     const FIELDS: &'static [&'static str] = &["processMetadataValues", "assignToReference", "name"];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, Keys};
+        use crate::struct_reader::{append, read_single, skip_xml_markup_attribute, Keys};
         let mut slot_process_metadata_values = Default::default();
         let mut slot_assign_to_reference = None;
         let mut slot_name = None;
@@ -3360,7 +3366,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowApexPluginCallOutputParamet
                     read_single(&mut slot_assign_to_reference, "assignToReference", &mut map)?
                 }
                 Some(2) => read_single(&mut slot_name, "name", &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -3505,7 +3511,9 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowAssignment {
         "connector",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        use crate::struct_reader::{
+            append, read_single, read_single_as, skip_xml_markup_attribute, Keys,
+        };
         let mut slot_process_metadata_values = Default::default();
         let mut slot_description = None;
         let mut slot_name = None;
@@ -3532,7 +3540,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowAssignment {
                 Some(7) => read_single(&mut slot_location_y, "locationY", &mut map)?,
                 Some(8) => append(&mut slot_assignment_items, &mut map)?,
                 Some(9) => read_single(&mut slot_connector, "connector", &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -3788,7 +3796,9 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowAssignmentItem {
         "value",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        use crate::struct_reader::{
+            append, read_single, read_single_as, skip_xml_markup_attribute, Keys,
+        };
         let mut slot_process_metadata_values = Default::default();
         let mut slot_assign_to_reference = None;
         let mut slot_operator = None;
@@ -3805,7 +3815,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowAssignmentItem {
                     &mut map,
                 )?,
                 Some(3) => read_single(&mut slot_value, "value", &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -4043,7 +4053,9 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowAttribute {
     const NAME: &'static str = "FlowAttribute";
     const FIELDS: &'static [&'static str] = &["processMetadataValues", "type", "value"];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, required, Keys};
+        use crate::struct_reader::{
+            append, read_single, required, skip_xml_markup_attribute, Keys,
+        };
         let mut slot_process_metadata_values = Default::default();
         let mut slot_type = None;
         let mut slot_value = None;
@@ -4052,7 +4064,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowAttribute {
                 Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
                 Some(1) => read_single(&mut slot_type, "type", &mut map)?,
                 Some(2) => read_single(&mut slot_value, "value", &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         let slot_type = required(slot_type, "type", &map)?;
@@ -4225,12 +4237,12 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowBaseElement {
     const NAME: &'static str = "FlowBaseElement";
     const FIELDS: &'static [&'static str] = &["processMetadataValues"];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, Keys};
+        use crate::struct_reader::{append, skip_xml_markup_attribute, Keys};
         let mut slot_process_metadata_values = Default::default();
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
                 Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -4315,7 +4327,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowCapability {
         "inputs",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, Keys};
+        use crate::struct_reader::{append, read_single, skip_xml_markup_attribute, Keys};
         let mut slot_process_metadata_values = Default::default();
         let mut slot_description = None;
         let mut slot_name = None;
@@ -4328,7 +4340,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowCapability {
                 Some(2) => read_single(&mut slot_name, "name", &mut map)?,
                 Some(3) => read_single(&mut slot_capability_name, "capabilityName", &mut map)?,
                 Some(4) => append(&mut slot_inputs, &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -4496,7 +4508,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowCapabilityInput {
         "isCollection",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, Keys};
+        use crate::struct_reader::{append, read_single, skip_xml_markup_attribute, Keys};
         let mut slot_process_metadata_values = Default::default();
         let mut slot_description = None;
         let mut slot_name = None;
@@ -4515,7 +4527,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowCapabilityInput {
                 )?,
                 Some(4) => read_single(&mut slot_data_type, "dataType", &mut map)?,
                 Some(5) => read_single(&mut slot_is_collection, "isCollection", &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -4700,7 +4712,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowCategory {
         "masterLabel",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, Keys};
+        use crate::struct_reader::{append, read_single, skip_xml_markup_attribute, Keys};
         let mut slot_full_name = None;
         let mut slot_description = None;
         let mut slot_flow_category_items = Default::default();
@@ -4711,7 +4723,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowCategory {
                 Some(1) => read_single(&mut slot_description, "description", &mut map)?,
                 Some(2) => append(&mut slot_flow_category_items, &mut map)?,
                 Some(3) => read_single(&mut slot_master_label, "masterLabel", &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -4832,11 +4844,33 @@ impl crate::component::MetadataType for FlowCategory {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct FlowCategoryItems {
     #[serde(rename = "flow", default)]
     pub flow: String,
+}
+impl<'de> serde::Deserialize<'de> for FlowCategoryItems {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for FlowCategoryItems {
+    const NAME: &'static str = "FlowCategoryItems";
+    const FIELDS: &'static [&'static str] = &["flow"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, skip_xml_markup_attribute, Keys};
+        let mut slot_flow = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_flow, "flow", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            flow: slot_flow.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl FlowCategoryItems {
@@ -4923,7 +4957,9 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowChoice {
         "value",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, required, Keys};
+        use crate::struct_reader::{
+            append, read_single, required, skip_xml_markup_attribute, Keys,
+        };
         let mut slot_process_metadata_values = Default::default();
         let mut slot_description = None;
         let mut slot_name = None;
@@ -4942,7 +4978,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowChoice {
                 Some(5) => read_single(&mut slot_data_type, "dataType", &mut map)?,
                 Some(6) => read_single(&mut slot_user_input, "userInput", &mut map)?,
                 Some(7) => read_single(&mut slot_value, "value", &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         let slot_data_type = required(slot_data_type, "dataType", &map)?;
@@ -5170,7 +5206,9 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowChoiceUserInput {
         "validationRule",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        use crate::struct_reader::{
+            append, read_single, read_single_as, skip_xml_markup_attribute, Keys,
+        };
         let mut slot_process_metadata_values = Default::default();
         let mut slot_is_required = None;
         let mut slot_prompt_text = None;
@@ -5185,7 +5223,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowChoiceUserInput {
                 )?,
                 Some(2) => read_single(&mut slot_prompt_text, "promptText", &mut map)?,
                 Some(3) => read_single(&mut slot_validation_rule, "validationRule", &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -5344,7 +5382,9 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowCollectionFilterCondition {
         "rightValue",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        use crate::struct_reader::{
+            append, read_single, read_single_as, skip_xml_markup_attribute, Keys,
+        };
         let mut slot_process_metadata_values = Default::default();
         let mut slot_left_value_reference = None;
         let mut slot_object_field_name = None;
@@ -5371,7 +5411,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowCollectionFilterCondition {
                     &mut map,
                 )?,
                 Some(5) => read_single(&mut slot_right_value, "rightValue", &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -5588,7 +5628,9 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowCollectionFilterCriteria {
         "subType",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        use crate::struct_reader::{
+            append, read_single, read_single_as, skip_xml_markup_attribute, Keys,
+        };
         let mut slot_process_metadata_values = Default::default();
         let mut slot_description = None;
         let mut slot_name = None;
@@ -5631,7 +5673,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowCollectionFilterCriteria {
                 )?,
                 Some(10) => append(&mut slot_sort_options, &mut map)?,
                 Some(11) => read_single(&mut slot_sub_type, "subType", &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -5943,7 +5985,9 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowCollectionFilterSortOption 
         "sortOrder",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        use crate::struct_reader::{
+            append, read_single, read_single_as, skip_xml_markup_attribute, Keys,
+        };
         let mut slot_process_metadata_values = Default::default();
         let mut slot_nulls_first = None;
         let mut slot_object_reference_path = None;
@@ -5968,7 +6012,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowCollectionFilterSortOption 
                     "sortOrder",
                     &mut map,
                 )?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -6123,7 +6167,9 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowCollectionMapItem {
         "value",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, required, Keys};
+        use crate::struct_reader::{
+            append, read_single, required, skip_xml_markup_attribute, Keys,
+        };
         let mut slot_process_metadata_values = Default::default();
         let mut slot_assign_to_field_reference = None;
         let mut slot_operator = None;
@@ -6138,7 +6184,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowCollectionMapItem {
                 )?,
                 Some(2) => read_single(&mut slot_operator, "operator", &mut map)?,
                 Some(3) => read_single(&mut slot_value, "value", &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         let slot_operator = required(slot_operator, "operator", &map)?;
@@ -6353,7 +6399,9 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowCollectionProcessor {
         "sortOptions",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, read_single_as, required, Keys};
+        use crate::struct_reader::{
+            append, read_single, read_single_as, required, skip_xml_markup_attribute, Keys,
+        };
         let mut slot_process_metadata_values = Default::default();
         let mut slot_description = None;
         let mut slot_name = None;
@@ -6418,7 +6466,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowCollectionProcessor {
                     &mut map,
                 )?,
                 Some(18) => append(&mut slot_sort_options, &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         let slot_collection_processor_type = required(
@@ -6931,7 +6979,9 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowCollectionSortOption {
         "sortOrder",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, required, Keys};
+        use crate::struct_reader::{
+            append, read_single, required, skip_xml_markup_attribute, Keys,
+        };
         let mut slot_process_metadata_values = Default::default();
         let mut slot_does_put_empty_string_and_null_first = None;
         let mut slot_sort_field = None;
@@ -6946,7 +6996,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowCollectionSortOption {
                 )?,
                 Some(2) => read_single(&mut slot_sort_field, "sortField", &mut map)?,
                 Some(3) => read_single(&mut slot_sort_order, "sortOrder", &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         let slot_sort_order = required(slot_sort_order, "sortOrder", &map)?;
@@ -7438,7 +7488,9 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowCondition {
         "rightValue",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, required, Keys};
+        use crate::struct_reader::{
+            append, read_single, required, skip_xml_markup_attribute, Keys,
+        };
         let mut slot_process_metadata_values = Default::default();
         let mut slot_aggregation_field = None;
         let mut slot_aggregation_operator = None;
@@ -7467,7 +7519,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowCondition {
                 )?,
                 Some(7) => read_single(&mut slot_operator, "operator", &mut map)?,
                 Some(8) => read_single(&mut slot_right_value, "rightValue", &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         let slot_operator = required(slot_operator, "operator", &map)?;
@@ -7697,7 +7749,9 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowConnector {
     const NAME: &'static str = "FlowConnector";
     const FIELDS: &'static [&'static str] = &["processMetadataValues", "isGoTo", "targetReference"];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        use crate::struct_reader::{
+            append, read_single, read_single_as, skip_xml_markup_attribute, Keys,
+        };
         let mut slot_process_metadata_values = Default::default();
         let mut slot_is_go_to = None;
         let mut slot_target_reference = None;
@@ -7710,7 +7764,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowConnector {
                     &mut map,
                 )?,
                 Some(2) => read_single(&mut slot_target_reference, "targetReference", &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -7839,7 +7893,9 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowConstant {
         "value",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, required, Keys};
+        use crate::struct_reader::{
+            append, read_single, required, skip_xml_markup_attribute, Keys,
+        };
         let mut slot_process_metadata_values = Default::default();
         let mut slot_description = None;
         let mut slot_name = None;
@@ -7852,7 +7908,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowConstant {
                 Some(2) => read_single(&mut slot_name, "name", &mut map)?,
                 Some(3) => read_single(&mut slot_data_type, "dataType", &mut map)?,
                 Some(4) => read_single(&mut slot_value, "value", &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         let slot_data_type = required(slot_data_type, "dataType", &map)?;
@@ -8037,7 +8093,9 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowCustomError {
         "customErrorMessages",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        use crate::struct_reader::{
+            append, read_single, read_single_as, skip_xml_markup_attribute, Keys,
+        };
         let mut slot_process_metadata_values = Default::default();
         let mut slot_description = None;
         let mut slot_name = None;
@@ -8064,7 +8122,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowCustomError {
                 Some(7) => read_single(&mut slot_location_y, "locationY", &mut map)?,
                 Some(8) => read_single(&mut slot_connector, "connector", &mut map)?,
                 Some(9) => append(&mut slot_custom_error_messages, &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -8320,7 +8378,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowCustomErrorMessage {
         "isFieldError",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, Keys};
+        use crate::struct_reader::{append, read_single, skip_xml_markup_attribute, Keys};
         let mut slot_process_metadata_values = Default::default();
         let mut slot_error_message = None;
         let mut slot_field_selection = None;
@@ -8331,7 +8389,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowCustomErrorMessage {
                 Some(1) => read_single(&mut slot_error_message, "errorMessage", &mut map)?,
                 Some(2) => read_single(&mut slot_field_selection, "fieldSelection", &mut map)?,
                 Some(3) => read_single(&mut slot_is_field_error, "isFieldError", &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -8447,13 +8505,38 @@ impl crate::descriptor::Described for FlowCustomErrorMessage {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &FLOW_CUSTOM_ERROR_MESSAGE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct FlowCustomProperty {
     #[serde(rename = "name", default)]
     pub name: String,
     #[serde(rename = "value", default, skip_serializing_if = "Option::is_none")]
     pub value: Option<FlowElementReferenceOrValue>,
+}
+impl<'de> serde::Deserialize<'de> for FlowCustomProperty {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for FlowCustomProperty {
+    const NAME: &'static str = "FlowCustomProperty";
+    const FIELDS: &'static [&'static str] = &["name", "value"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, skip_xml_markup_attribute, Keys};
+        let mut slot_name = None;
+        let mut slot_value = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(1) => read_single(&mut slot_value, "value", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            name: slot_name.unwrap_or_default(),
+            value: slot_value.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl FlowCustomProperty {
@@ -8573,7 +8656,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowDataLookup {
         "sourceType",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, Keys};
+        use crate::struct_reader::{append, read_single, skip_xml_markup_attribute, Keys};
         let mut slot_process_metadata_values = Default::default();
         let mut slot_description = None;
         let mut slot_name = None;
@@ -8590,7 +8673,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowDataLookup {
                 Some(4) => read_single(&mut slot_lookup_reference, "lookupReference", &mut map)?,
                 Some(5) => read_single(&mut slot_source_api_name, "sourceApiName", &mut map)?,
                 Some(6) => read_single(&mut slot_source_type, "sourceType", &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -8802,7 +8885,9 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowDataTypeMapping {
         "valueMappingTransformType",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        use crate::struct_reader::{
+            append, read_single, read_single_as, skip_xml_markup_attribute, Keys,
+        };
         let mut slot_process_metadata_values = Default::default();
         let mut slot_apex_class = None;
         let mut slot_schema_uri = None;
@@ -8829,7 +8914,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowDataTypeMapping {
                     "valueMappingTransformType",
                     &mut map,
                 )?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -9081,7 +9166,9 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowDecision {
         "rules",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        use crate::struct_reader::{
+            append, read_single, read_single_as, skip_xml_markup_attribute, Keys,
+        };
         let mut slot_process_metadata_values = Default::default();
         let mut slot_description = None;
         let mut slot_name = None;
@@ -9116,7 +9203,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowDecision {
                     &mut map,
                 )?,
                 Some(11) => append(&mut slot_rules, &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -9383,7 +9470,7 @@ impl crate::descriptor::Described for FlowDecision {
 /// The Metadata API type `FlowDefinition`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-flowdefinition.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct FlowDefinition {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -9391,7 +9478,6 @@ pub struct FlowDefinition {
     #[serde(
         rename = "activeVersionNumber",
         default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub active_version_number: Option<i32>,
@@ -9413,6 +9499,50 @@ pub struct FlowDefinition {
         skip_serializing_if = "Option::is_none"
     )]
     pub master_label: Option<String>,
+}
+impl<'de> serde::Deserialize<'de> for FlowDefinition {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for FlowDefinition {
+    const NAME: &'static str = "FlowDefinition";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "activeVersionNumber",
+        "description",
+        "enrichments",
+        "masterLabel",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, read_single_as, skip_xml_markup_attribute, Keys};
+        let mut slot_full_name = None;
+        let mut slot_active_version_number = None;
+        let mut slot_description = None;
+        let mut slot_enrichments = None;
+        let mut slot_master_label = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_active_version_number,
+                    "activeVersionNumber",
+                    &mut map,
+                )?,
+                Some(2) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(3) => read_single(&mut slot_enrichments, "enrichments", &mut map)?,
+                Some(4) => read_single(&mut slot_master_label, "masterLabel", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            active_version_number: slot_active_version_number.unwrap_or_default(),
+            description: slot_description.unwrap_or_default(),
+            enrichments: slot_enrichments.unwrap_or_default(),
+            master_label: slot_master_label.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl FlowDefinition {
@@ -9617,7 +9747,9 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowDynamicChoiceSet {
         "valueField",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, read_single_as, required, Keys};
+        use crate::struct_reader::{
+            append, read_single, read_single_as, required, skip_xml_markup_attribute, Keys,
+        };
         let mut slot_process_metadata_values = Default::default();
         let mut slot_description = None;
         let mut slot_name = None;
@@ -9664,7 +9796,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowDynamicChoiceSet {
                     &mut map,
                 )?,
                 Some(15) => read_single(&mut slot_value_field, "valueField", &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         let slot_data_type = required(slot_data_type, "dataType", &map)?;
@@ -10035,7 +10167,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowElement {
     const NAME: &'static str = "FlowElement";
     const FIELDS: &'static [&'static str] = &["processMetadataValues", "description", "name"];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, Keys};
+        use crate::struct_reader::{append, read_single, skip_xml_markup_attribute, Keys};
         let mut slot_process_metadata_values = Default::default();
         let mut slot_description = None;
         let mut slot_name = None;
@@ -10044,7 +10176,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowElement {
                 Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
                 Some(1) => read_single(&mut slot_description, "description", &mut map)?,
                 Some(2) => read_single(&mut slot_name, "name", &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -10284,7 +10416,9 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowElementReferenceOrValue {
         "valueMapName",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        use crate::struct_reader::{
+            append, read_single, read_single_as, skip_xml_markup_attribute, Keys,
+        };
         let mut slot_apex_value = None;
         let mut slot_boolean_value = None;
         let mut slot_collection_elements = Default::default();
@@ -10363,7 +10497,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowElementReferenceOrValue {
                     &mut map,
                 )?,
                 Some(20) => read_single(&mut slot_value_map_name, "valueMapName", &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -11002,7 +11136,9 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowEnd {
         "locationY",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        use crate::struct_reader::{
+            append, read_single, read_single_as, skip_xml_markup_attribute, Keys,
+        };
         let mut slot_process_metadata_values = Default::default();
         let mut slot_description = None;
         let mut slot_name = None;
@@ -11025,7 +11161,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowEnd {
                 Some(5) => read_single(&mut slot_label, "label", &mut map)?,
                 Some(6) => read_single(&mut slot_location_x, "locationX", &mut map)?,
                 Some(7) => read_single(&mut slot_location_y, "locationY", &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -11357,7 +11493,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowExitEventInputParameter {
     const NAME: &'static str = "FlowExitEventInputParameter";
     const FIELDS: &'static [&'static str] = &["processMetadataValues", "name", "value"];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, Keys};
+        use crate::struct_reader::{append, read_single, skip_xml_markup_attribute, Keys};
         let mut slot_process_metadata_values = Default::default();
         let mut slot_name = None;
         let mut slot_value = None;
@@ -11366,7 +11502,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowExitEventInputParameter {
                 Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
                 Some(1) => read_single(&mut slot_name, "name", &mut map)?,
                 Some(2) => read_single(&mut slot_value, "value", &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -11478,7 +11614,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowExitEventOutputParameter {
     const NAME: &'static str = "FlowExitEventOutputParameter";
     const FIELDS: &'static [&'static str] = &["processMetadataValues", "assignToReference", "name"];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, Keys};
+        use crate::struct_reader::{append, read_single, skip_xml_markup_attribute, Keys};
         let mut slot_process_metadata_values = Default::default();
         let mut slot_assign_to_reference = None;
         let mut slot_name = None;
@@ -11489,7 +11625,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowExitEventOutputParameter {
                     read_single(&mut slot_assign_to_reference, "assignToReference", &mut map)?
                 }
                 Some(2) => read_single(&mut slot_name, "name", &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -11649,7 +11785,9 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowExitRule {
         "ruleOrder",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        use crate::struct_reader::{
+            append, read_single, read_single_as, skip_xml_markup_attribute, Keys,
+        };
         let mut slot_process_metadata_values = Default::default();
         let mut slot_description = None;
         let mut slot_name = None;
@@ -11682,7 +11820,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowExitRule {
                 Some(8) => read_single(&mut slot_logical_operator, "logicalOperator", &mut map)?,
                 Some(9) => append(&mut slot_output_parameters, &mut map)?,
                 Some(10) => read_single(&mut slot_rule_order, "ruleOrder", &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -11952,14 +12090,14 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowExpEngmtSignal {
     const NAME: &'static str = "FlowExpEngmtSignal";
     const FIELDS: &'static [&'static str] = &["processMetadataValues", "engagementSignal"];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, Keys};
+        use crate::struct_reader::{append, read_single, skip_xml_markup_attribute, Keys};
         let mut slot_process_metadata_values = Default::default();
         let mut slot_engagement_signal = None;
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
                 Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
                 Some(1) => read_single(&mut slot_engagement_signal, "engagementSignal", &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -12130,7 +12268,9 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowExperiment {
         "type",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        use crate::struct_reader::{
+            append, read_single, read_single_as, skip_xml_markup_attribute, Keys,
+        };
         let mut slot_process_metadata_values = Default::default();
         let mut slot_description = None;
         let mut slot_name = None;
@@ -12191,7 +12331,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowExperiment {
                     &mut map,
                 )?,
                 Some(16) => read_single(&mut slot_type, "type", &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -12648,7 +12788,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowExperimentPath {
         "percentage",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, Keys};
+        use crate::struct_reader::{append, read_single, skip_xml_markup_attribute, Keys};
         let mut slot_process_metadata_values = Default::default();
         let mut slot_description = None;
         let mut slot_name = None;
@@ -12663,7 +12803,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowExperimentPath {
                 Some(3) => read_single(&mut slot_connector, "connector", &mut map)?,
                 Some(4) => read_single(&mut slot_label, "label", &mut map)?,
                 Some(5) => read_single(&mut slot_percentage, "percentage", &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -12848,7 +12988,9 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowFormula {
         "scale",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        use crate::struct_reader::{
+            append, read_single, read_single_as, skip_xml_markup_attribute, Keys,
+        };
         let mut slot_process_metadata_values = Default::default();
         let mut slot_description = None;
         let mut slot_name = None;
@@ -12871,7 +13013,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowFormula {
                     "scale",
                     &mut map,
                 )?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -13020,11 +13162,33 @@ pub(crate) static FLOW_FORMULA_DESCRIPTOR: crate::descriptor::TypeDescriptor =
 impl crate::descriptor::Described for FlowFormula {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_FORMULA_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct FlowIcon {
     #[serde(rename = "iconName", default, skip_serializing_if = "Option::is_none")]
     pub icon_name: Option<String>,
+}
+impl<'de> serde::Deserialize<'de> for FlowIcon {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for FlowIcon {
+    const NAME: &'static str = "FlowIcon";
+    const FIELDS: &'static [&'static str] = &["iconName"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, skip_xml_markup_attribute, Keys};
+        let mut slot_icon_name = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_icon_name, "iconName", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            icon_name: slot_icon_name.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl FlowIcon {
@@ -13108,7 +13272,9 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowInlineTransform {
         "transformValues",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        use crate::struct_reader::{
+            append, read_single, read_single_as, skip_xml_markup_attribute, Keys,
+        };
         let mut slot_process_metadata_values = Default::default();
         let mut slot_apex_class = None;
         let mut slot_data_type = None;
@@ -13133,7 +13299,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowInlineTransform {
                 Some(4) => read_single(&mut slot_object_type, "objectType", &mut map)?,
                 Some(5) => read_single(&mut slot_schema_uri, "schemaUri", &mut map)?,
                 Some(6) => append(&mut slot_transform_values, &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -13393,7 +13559,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowInputFieldAssignment {
     const NAME: &'static str = "FlowInputFieldAssignment";
     const FIELDS: &'static [&'static str] = &["processMetadataValues", "field", "value"];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, Keys};
+        use crate::struct_reader::{append, read_single, skip_xml_markup_attribute, Keys};
         let mut slot_process_metadata_values = Default::default();
         let mut slot_field = None;
         let mut slot_value = None;
@@ -13402,7 +13568,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowInputFieldAssignment {
                 Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
                 Some(1) => read_single(&mut slot_field, "field", &mut map)?,
                 Some(2) => read_single(&mut slot_value, "value", &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -13495,13 +13661,40 @@ impl crate::descriptor::Described for FlowInputFieldAssignment {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &FLOW_INPUT_FIELD_ASSIGNMENT_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct FlowInputValidationRule {
     #[serde(rename = "errorMessage", default)]
     pub error_message: String,
     #[serde(rename = "formulaExpression", default)]
     pub formula_expression: String,
+}
+impl<'de> serde::Deserialize<'de> for FlowInputValidationRule {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for FlowInputValidationRule {
+    const NAME: &'static str = "FlowInputValidationRule";
+    const FIELDS: &'static [&'static str] = &["errorMessage", "formulaExpression"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, skip_xml_markup_attribute, Keys};
+        let mut slot_error_message = None;
+        let mut slot_formula_expression = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_error_message, "errorMessage", &mut map)?,
+                Some(1) => {
+                    read_single(&mut slot_formula_expression, "formulaExpression", &mut map)?
+                }
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            error_message: slot_error_message.unwrap_or_default(),
+            formula_expression: slot_formula_expression.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl FlowInputValidationRule {
@@ -13648,7 +13841,9 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowLoop {
         "noMoreValuesConnector",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        use crate::struct_reader::{
+            append, read_single, read_single_as, skip_xml_markup_attribute, Keys,
+        };
         let mut slot_process_metadata_values = Default::default();
         let mut slot_description = None;
         let mut slot_name = None;
@@ -13701,7 +13896,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowLoop {
                     "noMoreValuesConnector",
                     &mut map,
                 )?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -13987,13 +14182,38 @@ pub(crate) static FLOW_LOOP_DESCRIPTOR: crate::descriptor::TypeDescriptor =
 impl crate::descriptor::Described for FlowLoop {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_LOOP_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct FlowMetadataValue {
     #[serde(rename = "name", default)]
     pub name: String,
     #[serde(rename = "value", default, skip_serializing_if = "Option::is_none")]
     pub value: Option<FlowElementReferenceOrValue>,
+}
+impl<'de> serde::Deserialize<'de> for FlowMetadataValue {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for FlowMetadataValue {
+    const NAME: &'static str = "FlowMetadataValue";
+    const FIELDS: &'static [&'static str] = &["name", "value"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, skip_xml_markup_attribute, Keys};
+        let mut slot_name = None;
+        let mut slot_value = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(1) => read_single(&mut slot_value, "value", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            name: slot_name.unwrap_or_default(),
+            value: slot_value.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl FlowMetadataValue {
@@ -14104,7 +14324,9 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowNode {
         "locationY",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        use crate::struct_reader::{
+            append, read_single, read_single_as, skip_xml_markup_attribute, Keys,
+        };
         let mut slot_process_metadata_values = Default::default();
         let mut slot_description = None;
         let mut slot_name = None;
@@ -14127,7 +14349,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowNode {
                 Some(5) => read_single(&mut slot_label, "label", &mut map)?,
                 Some(6) => read_single(&mut slot_location_x, "locationX", &mut map)?,
                 Some(7) => read_single(&mut slot_location_y, "locationY", &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -14382,7 +14604,9 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowNodeGroup {
         "sourceReference",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, read_single_as, required, Keys};
+        use crate::struct_reader::{
+            append, read_single, read_single_as, required, skip_xml_markup_attribute, Keys,
+        };
         let mut slot_process_metadata_values = Default::default();
         let mut slot_description = None;
         let mut slot_name = None;
@@ -14417,7 +14641,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowNodeGroup {
                     &mut map,
                 )?,
                 Some(11) => read_single(&mut slot_source_reference, "sourceReference", &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         let slot_group_type = required(slot_group_type, "groupType", &map)?;
@@ -14773,7 +14997,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowObjectTrigger {
         "object",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, Keys};
+        use crate::struct_reader::{append, read_single, skip_xml_markup_attribute, Keys};
         let mut slot_process_metadata_values = Default::default();
         let mut slot_conditions = Default::default();
         let mut slot_filter_logic = None;
@@ -14786,7 +15010,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowObjectTrigger {
                 Some(2) => read_single(&mut slot_filter_logic, "filterLogic", &mut map)?,
                 Some(3) => read_single(&mut slot_label, "label", &mut map)?,
                 Some(4) => read_single(&mut slot_object, "object", &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -15003,7 +15227,9 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowOrchestratedStage {
         "stageSteps",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        use crate::struct_reader::{
+            append, read_single, read_single_as, skip_xml_markup_attribute, Keys,
+        };
         let mut slot_process_metadata_values = Default::default();
         let mut slot_description = None;
         let mut slot_name = None;
@@ -15052,7 +15278,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowOrchestratedStage {
                 Some(14) => append(&mut slot_exit_conditions, &mut map)?,
                 Some(15) => read_single(&mut slot_fault_connector, "faultConnector", &mut map)?,
                 Some(16) => append(&mut slot_stage_steps, &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -15446,7 +15672,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowOutputFieldAssignment {
     const FIELDS: &'static [&'static str] =
         &["processMetadataValues", "assignToReference", "field"];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, Keys};
+        use crate::struct_reader::{append, read_single, skip_xml_markup_attribute, Keys};
         let mut slot_process_metadata_values = Default::default();
         let mut slot_assign_to_reference = None;
         let mut slot_field = None;
@@ -15457,7 +15683,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowOutputFieldAssignment {
                     read_single(&mut slot_assign_to_reference, "assignToReference", &mut map)?
                 }
                 Some(2) => read_single(&mut slot_field, "field", &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -15696,7 +15922,9 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowRecordCreate {
         "upsertStandardIdField",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        use crate::struct_reader::{
+            append, read_single, read_single_as, skip_xml_markup_attribute, Keys,
+        };
         let mut slot_process_metadata_values = Default::default();
         let mut slot_description = None;
         let mut slot_name = None;
@@ -15791,7 +16019,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowRecordCreate {
                     "upsertStandardIdField",
                     &mut map,
                 )?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -16379,7 +16607,9 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowRecordDelete {
         "object",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        use crate::struct_reader::{
+            append, read_single, read_single_as, skip_xml_markup_attribute, Keys,
+        };
         let mut slot_process_metadata_values = Default::default();
         let mut slot_description = None;
         let mut slot_name = None;
@@ -16418,7 +16648,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowRecordDelete {
                     "object",
                     &mut map,
                 )?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -16739,7 +16969,9 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowRecordFilter {
     const FIELDS: &'static [&'static str] =
         &["processMetadataValues", "field", "operator", "value"];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        use crate::struct_reader::{
+            append, read_single, read_single_as, skip_xml_markup_attribute, Keys,
+        };
         let mut slot_process_metadata_values = Default::default();
         let mut slot_field = None;
         let mut slot_operator = None;
@@ -16754,7 +16986,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowRecordFilter {
                     &mut map,
                 )?,
                 Some(3) => read_single(&mut slot_value, "value", &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -17092,7 +17324,9 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowRecordLookup {
         "storeOutputAutomatically",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        use crate::struct_reader::{
+            append, read_single, read_single_as, skip_xml_markup_attribute, Keys,
+        };
         let mut slot_process_metadata_values = Default::default();
         let mut slot_description = None;
         let mut slot_name = None;
@@ -17165,7 +17399,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowRecordLookup {
                     "storeOutputAutomatically",
                     &mut map,
                 )?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -17700,7 +17934,9 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowRecordRollback {
         "connector",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        use crate::struct_reader::{
+            append, read_single, read_single_as, skip_xml_markup_attribute, Keys,
+        };
         let mut slot_process_metadata_values = Default::default();
         let mut slot_description = None;
         let mut slot_name = None;
@@ -17725,7 +17961,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowRecordRollback {
                 Some(6) => read_single(&mut slot_location_x, "locationX", &mut map)?,
                 Some(7) => read_single(&mut slot_location_y, "locationY", &mut map)?,
                 Some(8) => read_single(&mut slot_connector, "connector", &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -18008,7 +18244,9 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowRecordUpdate {
         "object",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        use crate::struct_reader::{
+            append, read_single, read_single_as, skip_xml_markup_attribute, Keys,
+        };
         let mut slot_process_metadata_values = Default::default();
         let mut slot_description = None;
         let mut slot_name = None;
@@ -18049,7 +18287,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowRecordUpdate {
                     "object",
                     &mut map,
                 )?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -18564,7 +18802,9 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowRelatedRecordLookup {
         "sortOrder",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        use crate::struct_reader::{
+            append, read_single, read_single_as, skip_xml_markup_attribute, Keys,
+        };
         let mut slot_process_metadata_values = Default::default();
         let mut slot_filter_logic = None;
         let mut slot_filters = Default::default();
@@ -18599,7 +18839,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowRelatedRecordLookup {
                     "sortOrder",
                     &mut map,
                 )?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -18902,7 +19142,9 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowRule {
         "label",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        use crate::struct_reader::{
+            append, read_single, read_single_as, skip_xml_markup_attribute, Keys,
+        };
         let mut slot_process_metadata_values = Default::default();
         let mut slot_description = None;
         let mut slot_name = None;
@@ -18933,7 +19175,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowRule {
                     &mut map,
                 )?,
                 Some(9) => read_single(&mut slot_label, "label", &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -19298,13 +19540,12 @@ pub(crate) static FLOW_RUN_IN_MODE_DESCRIPTOR: crate::descriptor::TypeDescriptor
 impl crate::descriptor::Described for FlowRunInMode {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_RUN_IN_MODE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct FlowSchedule {
     #[serde(
         rename = "dayOfMonthToRun",
         default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub day_of_month_to_run: Option<i32>,
@@ -19318,17 +19559,11 @@ pub struct FlowSchedule {
     pub end_date: Option<crate::temporal_value::TemporalValue>,
     #[serde(rename = "endTime", default, skip_serializing_if = "Option::is_none")]
     pub end_time: Option<crate::temporal_value::TemporalValue>,
-    #[serde(
-        rename = "frequency",
-        default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "frequency", default, skip_serializing_if = "Option::is_none")]
     pub frequency: Option<FlowStartFrequency>,
     #[serde(
         rename = "frequencyNumber",
         default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub frequency_number: Option<i32>,
@@ -19336,6 +19571,70 @@ pub struct FlowSchedule {
     pub start_date: Option<crate::temporal_value::TemporalValue>,
     #[serde(rename = "startTime", default, skip_serializing_if = "Option::is_none")]
     pub start_time: Option<crate::temporal_value::TemporalValue>,
+}
+impl<'de> serde::Deserialize<'de> for FlowSchedule {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for FlowSchedule {
+    const NAME: &'static str = "FlowSchedule";
+    const FIELDS: &'static [&'static str] = &[
+        "dayOfMonthToRun",
+        "daysOfWeekToRun",
+        "endDate",
+        "endTime",
+        "frequency",
+        "frequencyNumber",
+        "startDate",
+        "startTime",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, read_single_as, skip_xml_markup_attribute, Keys};
+        let mut slot_day_of_month_to_run = None;
+        let mut slot_days_of_week_to_run = None;
+        let mut slot_end_date = None;
+        let mut slot_end_time = None;
+        let mut slot_frequency = None;
+        let mut slot_frequency_number = None;
+        let mut slot_start_date = None;
+        let mut slot_start_time = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_day_of_month_to_run,
+                    "dayOfMonthToRun",
+                    &mut map,
+                )?,
+                Some(1) => read_single(&mut slot_days_of_week_to_run, "daysOfWeekToRun", &mut map)?,
+                Some(2) => read_single(&mut slot_end_date, "endDate", &mut map)?,
+                Some(3) => read_single(&mut slot_end_time, "endTime", &mut map)?,
+                Some(4) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_frequency,
+                    "frequency",
+                    &mut map,
+                )?,
+                Some(5) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_frequency_number,
+                    "frequencyNumber",
+                    &mut map,
+                )?,
+                Some(6) => read_single(&mut slot_start_date, "startDate", &mut map)?,
+                Some(7) => read_single(&mut slot_start_time, "startTime", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            day_of_month_to_run: slot_day_of_month_to_run.unwrap_or_default(),
+            days_of_week_to_run: slot_days_of_week_to_run.unwrap_or_default(),
+            end_date: slot_end_date.unwrap_or_default(),
+            end_time: slot_end_time.unwrap_or_default(),
+            frequency: slot_frequency.unwrap_or_default(),
+            frequency_number: slot_frequency_number.unwrap_or_default(),
+            start_date: slot_start_date.unwrap_or_default(),
+            start_time: slot_start_time.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl FlowSchedule {
@@ -19566,7 +19865,9 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowScheduledPath {
         "timeSource",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        use crate::struct_reader::{
+            append, read_single, read_single_as, skip_xml_markup_attribute, Keys,
+        };
         let mut slot_process_metadata_values = Default::default();
         let mut slot_description = None;
         let mut slot_name = None;
@@ -19611,7 +19912,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowScheduledPath {
                     "timeSource",
                     &mut map,
                 )?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -20185,7 +20486,9 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowScreen {
         "triggers",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        use crate::struct_reader::{
+            append, read_single, read_single_as, skip_xml_markup_attribute, Keys,
+        };
         let mut slot_process_metadata_values = Default::default();
         let mut slot_description = None;
         let mut slot_name = None;
@@ -20276,7 +20579,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowScreen {
                 Some(24) => read_single(&mut slot_stage_reference, "stageReference", &mut map)?,
                 Some(25) => append(&mut slot_style_settings, &mut map)?,
                 Some(26) => append(&mut slot_triggers, &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -20889,7 +21192,9 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowScreenAction {
         "versionString",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        use crate::struct_reader::{
+            append, read_single, read_single_as, skip_xml_markup_attribute, Keys,
+        };
         let mut slot_process_metadata_values = Default::default();
         let mut slot_description = None;
         let mut slot_name = None;
@@ -20914,7 +21219,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowScreenAction {
                 Some(6) => read_single(&mut slot_label, "label", &mut map)?,
                 Some(7) => read_single(&mut slot_name_segment, "nameSegment", &mut map)?,
                 Some(8) => read_single(&mut slot_version_string, "versionString", &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -21144,7 +21449,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowScreenActionInputParameter 
     const NAME: &'static str = "FlowScreenActionInputParameter";
     const FIELDS: &'static [&'static str] = &["processMetadataValues", "name", "value"];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, Keys};
+        use crate::struct_reader::{append, read_single, skip_xml_markup_attribute, Keys};
         let mut slot_process_metadata_values = Default::default();
         let mut slot_name = None;
         let mut slot_value = None;
@@ -21153,7 +21458,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowScreenActionInputParameter 
                 Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
                 Some(1) => read_single(&mut slot_name, "name", &mut map)?,
                 Some(2) => read_single(&mut slot_value, "value", &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -21418,7 +21723,9 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowScreenField {
         "visibilityRule",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, read_single_as, required, Keys};
+        use crate::struct_reader::{
+            append, read_single, read_single_as, required, skip_xml_markup_attribute, Keys,
+        };
         let mut slot_process_metadata_values = Default::default();
         let mut slot_description = None;
         let mut slot_name = None;
@@ -21525,7 +21832,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowScreenField {
                 Some(27) => read_single(&mut slot_style_properties, "styleProperties", &mut map)?,
                 Some(28) => read_single(&mut slot_validation_rule, "validationRule", &mut map)?,
                 Some(29) => read_single(&mut slot_visibility_rule, "visibilityRule", &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         let slot_field_type = required(slot_field_type, "fieldType", &map)?;
@@ -22186,7 +22493,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowScreenFieldInputParameter {
     const NAME: &'static str = "FlowScreenFieldInputParameter";
     const FIELDS: &'static [&'static str] = &["processMetadataValues", "name", "value"];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, Keys};
+        use crate::struct_reader::{append, read_single, skip_xml_markup_attribute, Keys};
         let mut slot_process_metadata_values = Default::default();
         let mut slot_name = None;
         let mut slot_value = None;
@@ -22195,7 +22502,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowScreenFieldInputParameter {
                 Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
                 Some(1) => read_single(&mut slot_name, "name", &mut map)?,
                 Some(2) => read_single(&mut slot_value, "value", &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -22374,7 +22681,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowScreenFieldOutputParameter 
     const NAME: &'static str = "FlowScreenFieldOutputParameter";
     const FIELDS: &'static [&'static str] = &["processMetadataValues", "assignToReference", "name"];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, Keys};
+        use crate::struct_reader::{append, read_single, skip_xml_markup_attribute, Keys};
         let mut slot_process_metadata_values = Default::default();
         let mut slot_assign_to_reference = None;
         let mut slot_name = None;
@@ -22385,7 +22692,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowScreenFieldOutputParameter 
                     read_single(&mut slot_assign_to_reference, "assignToReference", &mut map)?
                 }
                 Some(2) => read_single(&mut slot_name, "name", &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -22505,7 +22812,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowScreenFieldStyleProperties 
     const NAME: &'static str = "FlowScreenFieldStyleProperties";
     const FIELDS: &'static [&'static str] = &["styleSettings", "verticalAlignment", "width"];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, Keys};
+        use crate::struct_reader::{append, read_single, skip_xml_markup_attribute, Keys};
         let mut slot_style_settings = Default::default();
         let mut slot_vertical_alignment = None;
         let mut slot_width = None;
@@ -22516,7 +22823,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowScreenFieldStyleProperties 
                     read_single(&mut slot_vertical_alignment, "verticalAlignment", &mut map)?
                 }
                 Some(2) => read_single(&mut slot_width, "width", &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -22781,7 +23088,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowScreenRule {
         "ruleActions",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, Keys};
+        use crate::struct_reader::{append, read_single, skip_xml_markup_attribute, Keys};
         let mut slot_process_metadata_values = Default::default();
         let mut slot_condition_logic = None;
         let mut slot_conditions = Default::default();
@@ -22794,7 +23101,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowScreenRule {
                 Some(2) => append(&mut slot_conditions, &mut map)?,
                 Some(3) => read_single(&mut slot_label, "label", &mut map)?,
                 Some(4) => append(&mut slot_rule_actions, &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -22957,7 +23264,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowScreenRuleAction {
         "value",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, Keys};
+        use crate::struct_reader::{append, read_single, skip_xml_markup_attribute, Keys};
         let mut slot_process_metadata_values = Default::default();
         let mut slot_attribute = None;
         let mut slot_field_reference = None;
@@ -22968,7 +23275,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowScreenRuleAction {
                 Some(1) => read_single(&mut slot_attribute, "attribute", &mut map)?,
                 Some(2) => read_single(&mut slot_field_reference, "fieldReference", &mut map)?,
                 Some(3) => read_single(&mut slot_value, "value", &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -23110,7 +23417,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowScreenStyleSetting {
         "scope",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, Keys};
+        use crate::struct_reader::{append, read_single, skip_xml_markup_attribute, Keys};
         let mut slot_process_metadata_values = Default::default();
         let mut slot_property_name = None;
         let mut slot_property_value = None;
@@ -23121,7 +23428,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowScreenStyleSetting {
                 Some(1) => read_single(&mut slot_property_name, "propertyName", &mut map)?,
                 Some(2) => read_single(&mut slot_property_value, "propertyValue", &mut map)?,
                 Some(3) => read_single(&mut slot_scope, "scope", &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -23266,7 +23573,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowScreenTrigger {
         "handlers",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, Keys};
+        use crate::struct_reader::{append, read_single, skip_xml_markup_attribute, Keys};
         let mut slot_process_metadata_values = Default::default();
         let mut slot_event_name = None;
         let mut slot_event_source = None;
@@ -23277,7 +23584,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowScreenTrigger {
                 Some(1) => read_single(&mut slot_event_name, "eventName", &mut map)?,
                 Some(2) => read_single(&mut slot_event_source, "eventSource", &mut map)?,
                 Some(3) => append(&mut slot_handlers, &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -23432,7 +23739,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowScreenTriggerHandler {
         "screenActionName",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, Keys};
+        use crate::struct_reader::{append, read_single, skip_xml_markup_attribute, Keys};
         let mut slot_process_metadata_values = Default::default();
         let mut slot_condition_logic = None;
         let mut slot_conditions = Default::default();
@@ -23445,7 +23752,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowScreenTriggerHandler {
                 Some(2) => append(&mut slot_conditions, &mut map)?,
                 Some(3) => read_single(&mut slot_init_behavior, "initBehavior", &mut map)?,
                 Some(4) => read_single(&mut slot_screen_action_name, "screenActionName", &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -23645,7 +23952,9 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowSendToFlow {
         "storeOutputAutomatically",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        use crate::struct_reader::{
+            append, read_single, read_single_as, skip_xml_markup_attribute, Keys,
+        };
         let mut slot_process_metadata_values = Default::default();
         let mut slot_description = None;
         let mut slot_name = None;
@@ -23682,7 +23991,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowSendToFlow {
                     "storeOutputAutomatically",
                     &mut map,
                 )?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -24004,7 +24313,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowStage {
         "stageOrder",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, Keys};
+        use crate::struct_reader::{append, read_single, skip_xml_markup_attribute, Keys};
         let mut slot_process_metadata_values = Default::default();
         let mut slot_description = None;
         let mut slot_name = None;
@@ -24019,7 +24328,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowStage {
                 Some(3) => read_single(&mut slot_is_active, "isActive", &mut map)?,
                 Some(4) => read_single(&mut slot_label, "label", &mut map)?,
                 Some(5) => read_single(&mut slot_stage_order, "stageOrder", &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -24348,7 +24657,9 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowStageStep {
         "stepSubtype",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        use crate::struct_reader::{
+            append, read_single, read_single_as, skip_xml_markup_attribute, Keys,
+        };
         let mut slot_process_metadata_values = Default::default();
         let mut slot_description = None;
         let mut slot_name = None;
@@ -24475,7 +24786,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowStageStep {
                     "stepSubtype",
                     &mut map,
                 )?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -25240,7 +25551,9 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowStageStepAssignee {
     const NAME: &'static str = "FlowStageStepAssignee";
     const FIELDS: &'static [&'static str] = &["processMetadataValues", "assignee", "assigneeType"];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, required, Keys};
+        use crate::struct_reader::{
+            append, read_single, required, skip_xml_markup_attribute, Keys,
+        };
         let mut slot_process_metadata_values = Default::default();
         let mut slot_assignee = None;
         let mut slot_assignee_type = None;
@@ -25249,7 +25562,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowStageStepAssignee {
                 Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
                 Some(1) => read_single(&mut slot_assignee, "assignee", &mut map)?,
                 Some(2) => read_single(&mut slot_assignee_type, "assigneeType", &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         let slot_assignee_type = required(slot_assignee_type, "assigneeType", &map)?;
@@ -25438,7 +25751,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowStageStepAutoApprovalAction
     const NAME: &'static str = "FlowStageStepAutoApprovalActionInputParameter";
     const FIELDS: &'static [&'static str] = &["processMetadataValues", "name", "value"];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, Keys};
+        use crate::struct_reader::{append, read_single, skip_xml_markup_attribute, Keys};
         let mut slot_process_metadata_values = Default::default();
         let mut slot_name = None;
         let mut slot_value = None;
@@ -25447,7 +25760,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowStageStepAutoApprovalAction
                 Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
                 Some(1) => read_single(&mut slot_name, "name", &mut map)?,
                 Some(2) => read_single(&mut slot_value, "value", &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -25561,7 +25874,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowStageStepAutoApprovalAction
     const NAME: &'static str = "FlowStageStepAutoApprovalActionOutputParameter";
     const FIELDS: &'static [&'static str] = &["processMetadataValues", "assignToReference", "name"];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, Keys};
+        use crate::struct_reader::{append, read_single, skip_xml_markup_attribute, Keys};
         let mut slot_process_metadata_values = Default::default();
         let mut slot_assign_to_reference = None;
         let mut slot_name = None;
@@ -25572,7 +25885,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowStageStepAutoApprovalAction
                     read_single(&mut slot_assign_to_reference, "assignToReference", &mut map)?
                 }
                 Some(2) => read_single(&mut slot_name, "name", &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -25684,7 +25997,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowStageStepEntryActionInputPa
     const NAME: &'static str = "FlowStageStepEntryActionInputParameter";
     const FIELDS: &'static [&'static str] = &["processMetadataValues", "name", "value"];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, Keys};
+        use crate::struct_reader::{append, read_single, skip_xml_markup_attribute, Keys};
         let mut slot_process_metadata_values = Default::default();
         let mut slot_name = None;
         let mut slot_value = None;
@@ -25693,7 +26006,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowStageStepEntryActionInputPa
                 Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
                 Some(1) => read_single(&mut slot_name, "name", &mut map)?,
                 Some(2) => read_single(&mut slot_value, "value", &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -25807,7 +26120,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowStageStepEntryActionOutputP
     const NAME: &'static str = "FlowStageStepEntryActionOutputParameter";
     const FIELDS: &'static [&'static str] = &["processMetadataValues", "assignToReference", "name"];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, Keys};
+        use crate::struct_reader::{append, read_single, skip_xml_markup_attribute, Keys};
         let mut slot_process_metadata_values = Default::default();
         let mut slot_assign_to_reference = None;
         let mut slot_name = None;
@@ -25818,7 +26131,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowStageStepEntryActionOutputP
                     read_single(&mut slot_assign_to_reference, "assignToReference", &mut map)?
                 }
                 Some(2) => read_single(&mut slot_name, "name", &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -25930,7 +26243,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowStageStepExitActionInputPar
     const NAME: &'static str = "FlowStageStepExitActionInputParameter";
     const FIELDS: &'static [&'static str] = &["processMetadataValues", "name", "value"];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, Keys};
+        use crate::struct_reader::{append, read_single, skip_xml_markup_attribute, Keys};
         let mut slot_process_metadata_values = Default::default();
         let mut slot_name = None;
         let mut slot_value = None;
@@ -25939,7 +26252,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowStageStepExitActionInputPar
                 Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
                 Some(1) => read_single(&mut slot_name, "name", &mut map)?,
                 Some(2) => read_single(&mut slot_value, "value", &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -26053,7 +26366,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowStageStepExitActionOutputPa
     const NAME: &'static str = "FlowStageStepExitActionOutputParameter";
     const FIELDS: &'static [&'static str] = &["processMetadataValues", "assignToReference", "name"];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, Keys};
+        use crate::struct_reader::{append, read_single, skip_xml_markup_attribute, Keys};
         let mut slot_process_metadata_values = Default::default();
         let mut slot_assign_to_reference = None;
         let mut slot_name = None;
@@ -26064,7 +26377,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowStageStepExitActionOutputPa
                     read_single(&mut slot_assign_to_reference, "assignToReference", &mut map)?
                 }
                 Some(2) => read_single(&mut slot_name, "name", &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -26176,7 +26489,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowStageStepInputParameter {
     const NAME: &'static str = "FlowStageStepInputParameter";
     const FIELDS: &'static [&'static str] = &["processMetadataValues", "name", "value"];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, Keys};
+        use crate::struct_reader::{append, read_single, skip_xml_markup_attribute, Keys};
         let mut slot_process_metadata_values = Default::default();
         let mut slot_name = None;
         let mut slot_value = None;
@@ -26185,7 +26498,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowStageStepInputParameter {
                 Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
                 Some(1) => read_single(&mut slot_name, "name", &mut map)?,
                 Some(2) => read_single(&mut slot_value, "value", &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -26301,7 +26614,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowStageStepOutputConfigParam 
     const NAME: &'static str = "FlowStageStepOutputConfigParam";
     const FIELDS: &'static [&'static str] = &["processMetadataValues", "name", "value"];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, Keys};
+        use crate::struct_reader::{append, read_single, skip_xml_markup_attribute, Keys};
         let mut slot_process_metadata_values = Default::default();
         let mut slot_name = None;
         let mut slot_value = None;
@@ -26310,7 +26623,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowStageStepOutputConfigParam 
                 Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
                 Some(1) => read_single(&mut slot_name, "name", &mut map)?,
                 Some(2) => read_single(&mut slot_value, "value", &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -26424,7 +26737,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowStageStepOutputParameter {
     const NAME: &'static str = "FlowStageStepOutputParameter";
     const FIELDS: &'static [&'static str] = &["processMetadataValues", "assignToReference", "name"];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, Keys};
+        use crate::struct_reader::{append, read_single, skip_xml_markup_attribute, Keys};
         let mut slot_process_metadata_values = Default::default();
         let mut slot_assign_to_reference = None;
         let mut slot_name = None;
@@ -26435,7 +26748,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowStageStepOutputParameter {
                     read_single(&mut slot_assign_to_reference, "assignToReference", &mut map)?
                 }
                 Some(2) => read_single(&mut slot_name, "name", &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -26825,7 +27138,9 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowStart {
         "versionString",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        use crate::struct_reader::{
+            append, read_single, read_single_as, skip_xml_markup_attribute, Keys,
+        };
         let mut slot_process_metadata_values = Default::default();
         let mut slot_description = None;
         let mut slot_name = None;
@@ -27024,7 +27339,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowStart {
                 )?,
                 Some(51) => append(&mut slot_triggers, &mut map)?,
                 Some(52) => read_single(&mut slot_version_string, "versionString", &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -28214,7 +28529,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowStartInputParameter {
     const NAME: &'static str = "FlowStartInputParameter";
     const FIELDS: &'static [&'static str] = &["processMetadataValues", "name", "value"];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, Keys};
+        use crate::struct_reader::{append, read_single, skip_xml_markup_attribute, Keys};
         let mut slot_process_metadata_values = Default::default();
         let mut slot_name = None;
         let mut slot_value = None;
@@ -28223,7 +28538,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowStartInputParameter {
                 Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
                 Some(1) => read_single(&mut slot_name, "name", &mut map)?,
                 Some(2) => read_single(&mut slot_value, "value", &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -28369,7 +28684,9 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowStep {
         "connectors",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        use crate::struct_reader::{
+            append, read_single, read_single_as, skip_xml_markup_attribute, Keys,
+        };
         let mut slot_process_metadata_values = Default::default();
         let mut slot_description = None;
         let mut slot_name = None;
@@ -28394,7 +28711,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowStep {
                 Some(6) => read_single(&mut slot_location_x, "locationX", &mut map)?,
                 Some(7) => read_single(&mut slot_location_y, "locationY", &mut map)?,
                 Some(8) => append(&mut slot_connectors, &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -28663,7 +28980,9 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowSubflow {
         "storeOutputAutomatically",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        use crate::struct_reader::{
+            append, read_single, read_single_as, skip_xml_markup_attribute, Keys,
+        };
         let mut slot_process_metadata_values = Default::default();
         let mut slot_description = None;
         let mut slot_name = None;
@@ -28700,7 +29019,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowSubflow {
                     "storeOutputAutomatically",
                     &mut map,
                 )?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -29005,7 +29324,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowSubflowInputAssignment {
     const NAME: &'static str = "FlowSubflowInputAssignment";
     const FIELDS: &'static [&'static str] = &["processMetadataValues", "name", "value"];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, Keys};
+        use crate::struct_reader::{append, read_single, skip_xml_markup_attribute, Keys};
         let mut slot_process_metadata_values = Default::default();
         let mut slot_name = None;
         let mut slot_value = None;
@@ -29014,7 +29333,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowSubflowInputAssignment {
                 Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
                 Some(1) => read_single(&mut slot_name, "name", &mut map)?,
                 Some(2) => read_single(&mut slot_value, "value", &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -29134,7 +29453,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowSubflowOutputAssignment {
     const NAME: &'static str = "FlowSubflowOutputAssignment";
     const FIELDS: &'static [&'static str] = &["processMetadataValues", "assignToReference", "name"];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, Keys};
+        use crate::struct_reader::{append, read_single, skip_xml_markup_attribute, Keys};
         let mut slot_process_metadata_values = Default::default();
         let mut slot_assign_to_reference = None;
         let mut slot_name = None;
@@ -29145,7 +29464,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowSubflowOutputAssignment {
                     read_single(&mut slot_assign_to_reference, "assignToReference", &mut map)?
                 }
                 Some(2) => read_single(&mut slot_name, "name", &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -29325,7 +29644,9 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowTest {
         "testType",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        use crate::struct_reader::{
+            append, read_single, read_single_as, skip_xml_markup_attribute, Keys,
+        };
         let mut slot_full_name = None;
         let mut slot_description = None;
         let mut slot_does_commit_changes = None;
@@ -29376,7 +29697,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowTest {
                     "testType",
                     &mut map,
                 )?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -29721,14 +30042,14 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowTestAssertion {
     const NAME: &'static str = "FlowTestAssertion";
     const FIELDS: &'static [&'static str] = &["conditions", "errorMessage"];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, Keys};
+        use crate::struct_reader::{append, read_single, skip_xml_markup_attribute, Keys};
         let mut slot_conditions = Default::default();
         let mut slot_error_message = None;
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
                 Some(0) => append(&mut slot_conditions, &mut map)?,
                 Some(1) => read_single(&mut slot_error_message, "errorMessage", &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -29800,7 +30121,7 @@ pub(crate) static FLOW_TEST_ASSERTION_DESCRIPTOR: crate::descriptor::TypeDescrip
 impl crate::descriptor::Described for FlowTestAssertion {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_TEST_ASSERTION_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct FlowTestCondition {
     #[serde(rename = "leftValueReference", default)]
@@ -29813,6 +30134,39 @@ pub struct FlowTestCondition {
         skip_serializing_if = "Option::is_none"
     )]
     pub right_value: Option<FlowTestReferenceOrValue>,
+}
+impl<'de> serde::Deserialize<'de> for FlowTestCondition {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for FlowTestCondition {
+    const NAME: &'static str = "FlowTestCondition";
+    const FIELDS: &'static [&'static str] = &["leftValueReference", "operator", "rightValue"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, required, skip_xml_markup_attribute, Keys};
+        let mut slot_left_value_reference = None;
+        let mut slot_operator = None;
+        let mut slot_right_value = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(
+                    &mut slot_left_value_reference,
+                    "leftValueReference",
+                    &mut map,
+                )?,
+                Some(1) => read_single(&mut slot_operator, "operator", &mut map)?,
+                Some(2) => read_single(&mut slot_right_value, "rightValue", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        let slot_operator = required(slot_operator, "operator", &map)?;
+        Ok(Self {
+            left_value_reference: slot_left_value_reference.unwrap_or_default(),
+            operator: slot_operator,
+            right_value: slot_right_value.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl FlowTestCondition {
@@ -29895,7 +30249,7 @@ pub(crate) static FLOW_TEST_CONDITION_DESCRIPTOR: crate::descriptor::TypeDescrip
 impl crate::descriptor::Described for FlowTestCondition {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLOW_TEST_CONDITION_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct FlowTestDataSource {
     #[serde(rename = "apexClass", default, skip_serializing_if = "Option::is_none")]
@@ -29908,6 +30262,35 @@ pub struct FlowTestDataSource {
         skip_serializing_if = "Option::is_none"
     )]
     pub test_data_json: Option<String>,
+}
+impl<'de> serde::Deserialize<'de> for FlowTestDataSource {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for FlowTestDataSource {
+    const NAME: &'static str = "FlowTestDataSource";
+    const FIELDS: &'static [&'static str] = &["apexClass", "dataSourceType", "testDataJson"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, required, skip_xml_markup_attribute, Keys};
+        let mut slot_apex_class = None;
+        let mut slot_data_source_type = None;
+        let mut slot_test_data_json = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_apex_class, "apexClass", &mut map)?,
+                Some(1) => read_single(&mut slot_data_source_type, "dataSourceType", &mut map)?,
+                Some(2) => read_single(&mut slot_test_data_json, "testDataJson", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        let slot_data_source_type = required(slot_data_source_type, "dataSourceType", &map)?;
+        Ok(Self {
+            apex_class: slot_apex_class.unwrap_or_default(),
+            data_source_type: slot_data_source_type,
+            test_data_json: slot_test_data_json.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl FlowTestDataSource {
@@ -30053,11 +30436,33 @@ impl crate::descriptor::Described for FlowTestDataSourceType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &FLOW_TEST_DATA_SOURCE_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct FlowTestExtKeyField {
     #[serde(rename = "fieldName", default)]
     pub field_name: String,
+}
+impl<'de> serde::Deserialize<'de> for FlowTestExtKeyField {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for FlowTestExtKeyField {
+    const NAME: &'static str = "FlowTestExtKeyField";
+    const FIELDS: &'static [&'static str] = &["fieldName"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, skip_xml_markup_attribute, Keys};
+        let mut slot_field_name = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_field_name, "fieldName", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            field_name: slot_field_name.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl FlowTestExtKeyField {
@@ -30101,11 +30506,35 @@ impl crate::descriptor::Described for FlowTestExtKeyField {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &FLOW_TEST_EXT_KEY_FIELD_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct FlowTestFlowVersion {
     #[serde(rename = "flowVersionNumber", default)]
     pub flow_version_number: String,
+}
+impl<'de> serde::Deserialize<'de> for FlowTestFlowVersion {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for FlowTestFlowVersion {
+    const NAME: &'static str = "FlowTestFlowVersion";
+    const FIELDS: &'static [&'static str] = &["flowVersionNumber"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, skip_xml_markup_attribute, Keys};
+        let mut slot_flow_version_number = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => {
+                    read_single(&mut slot_flow_version_number, "flowVersionNumber", &mut map)?
+                }
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            flow_version_number: slot_flow_version_number.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl FlowTestFlowVersion {
@@ -30166,14 +30595,14 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowTestIsolObjExtlKey {
     const NAME: &'static str = "FlowTestIsolObjExtlKey";
     const FIELDS: &'static [&'static str] = &["keyFields", "objectType"];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, Keys};
+        use crate::struct_reader::{append, read_single, skip_xml_markup_attribute, Keys};
         let mut slot_key_fields = Default::default();
         let mut slot_object_type = None;
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
                 Some(0) => append(&mut slot_key_fields, &mut map)?,
                 Some(1) => read_single(&mut slot_object_type, "objectType", &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -30249,7 +30678,7 @@ impl crate::descriptor::Described for FlowTestIsolObjExtlKey {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &FLOW_TEST_ISOL_OBJ_EXTL_KEY_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct FlowTestParameter {
     #[serde(rename = "leftValueReference", default)]
@@ -30258,6 +30687,39 @@ pub struct FlowTestParameter {
     pub r#type: FlowTestParameterType,
     #[serde(rename = "value", default)]
     pub value: FlowTestReferenceOrValue,
+}
+impl<'de> serde::Deserialize<'de> for FlowTestParameter {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for FlowTestParameter {
+    const NAME: &'static str = "FlowTestParameter";
+    const FIELDS: &'static [&'static str] = &["leftValueReference", "type", "value"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, required, skip_xml_markup_attribute, Keys};
+        let mut slot_left_value_reference = None;
+        let mut slot_type = None;
+        let mut slot_value = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(
+                    &mut slot_left_value_reference,
+                    "leftValueReference",
+                    &mut map,
+                )?,
+                Some(1) => read_single(&mut slot_type, "type", &mut map)?,
+                Some(2) => read_single(&mut slot_value, "value", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        let slot_type = required(slot_type, "type", &map)?;
+        Ok(Self {
+            left_value_reference: slot_left_value_reference.unwrap_or_default(),
+            r#type: slot_type,
+            value: slot_value.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl FlowTestParameter {
@@ -30458,7 +30920,9 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowTestPoint {
         "pathAfterMockOutput",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        use crate::struct_reader::{
+            append, read_single, read_single_as, skip_xml_markup_attribute, Keys,
+        };
         let mut slot_assertions = Default::default();
         let mut slot_element_api_name = None;
         let mut slot_is_use_mock_output = None;
@@ -30479,7 +30943,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowTestPoint {
                     "pathAfterMockOutput",
                     &mut map,
                 )?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -30692,7 +31156,9 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowTestReferenceOrValue {
         "timeValue",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        use crate::struct_reader::{
+            append, read_single, read_single_as, skip_xml_markup_attribute, Keys,
+        };
         let mut slot_boolean_value = None;
         let mut slot_collection_elements = Default::default();
         let mut slot_date_time_value = None;
@@ -30723,7 +31189,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowTestReferenceOrValue {
                 Some(7) => read_single(&mut slot_sobject_value, "sobjectValue", &mut map)?,
                 Some(8) => read_single(&mut slot_string_value, "stringValue", &mut map)?,
                 Some(9) => read_single(&mut slot_time_value, "timeValue", &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -31041,7 +31507,9 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowTextTemplate {
         "text",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        use crate::struct_reader::{
+            append, read_single, read_single_as, skip_xml_markup_attribute, Keys,
+        };
         let mut slot_process_metadata_values = Default::default();
         let mut slot_description = None;
         let mut slot_name = None;
@@ -31058,7 +31526,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowTextTemplate {
                     &mut map,
                 )?,
                 Some(4) => read_single(&mut slot_text, "text", &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -31341,7 +31809,9 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowTransform {
         "transformValues",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        use crate::struct_reader::{
+            append, read_single, read_single_as, skip_xml_markup_attribute, Keys,
+        };
         let mut slot_process_metadata_values = Default::default();
         let mut slot_description = None;
         let mut slot_name = None;
@@ -31398,7 +31868,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowTransform {
                     &mut map,
                 )?,
                 Some(16) => append(&mut slot_transform_values, &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -31796,7 +32266,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowTransformValue {
         "transformValueName",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, Keys};
+        use crate::struct_reader::{append, read_single, skip_xml_markup_attribute, Keys};
         let mut slot_process_metadata_values = Default::default();
         let mut slot_transform_value_actions = Default::default();
         let mut slot_transform_value_description = None;
@@ -31821,7 +32291,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowTransformValue {
                     "transformValueName",
                     &mut map,
                 )?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -32019,7 +32489,9 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowTransformValueAction {
         "value",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, read_single_as, required, Keys};
+        use crate::struct_reader::{
+            append, read_single, read_single_as, required, skip_xml_markup_attribute, Keys,
+        };
         let mut slot_process_metadata_values = Default::default();
         let mut slot_action_name = None;
         let mut slot_action_type = None;
@@ -32056,7 +32528,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowTransformValueAction {
                 )?,
                 Some(8) => read_single(&mut slot_transform_type, "transformType", &mut map)?,
                 Some(9) => read_single(&mut slot_value, "value", &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         let slot_transform_type = required(slot_transform_type, "transformType", &map)?;
@@ -32309,7 +32781,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowTransformValueActionInputPa
     const NAME: &'static str = "FlowTransformValueActionInputParameter";
     const FIELDS: &'static [&'static str] = &["processMetadataValues", "name", "value"];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, Keys};
+        use crate::struct_reader::{append, read_single, skip_xml_markup_attribute, Keys};
         let mut slot_process_metadata_values = Default::default();
         let mut slot_name = None;
         let mut slot_value = None;
@@ -32318,7 +32790,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowTransformValueActionInputPa
                 Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
                 Some(1) => read_single(&mut slot_name, "name", &mut map)?,
                 Some(2) => read_single(&mut slot_value, "value", &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -32702,7 +33174,9 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowValueMap {
         "valueMapEntries",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, required, Keys};
+        use crate::struct_reader::{
+            append, read_single, required, skip_xml_markup_attribute, Keys,
+        };
         let mut slot_full_name = None;
         let mut slot_default_value = None;
         let mut slot_default_value_strategy = None;
@@ -32725,7 +33199,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowValueMap {
                 Some(5) => read_single(&mut slot_source_type, "sourceType", &mut map)?,
                 Some(6) => read_single(&mut slot_target_type, "targetType", &mut map)?,
                 Some(7) => append(&mut slot_value_map_entries, &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         let slot_default_value_strategy =
@@ -33071,13 +33545,38 @@ impl crate::descriptor::Described for FlowValueMapDefaultStrategy {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &FLOW_VALUE_MAP_DEFAULT_STRATEGY_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct FlowValueMapEntry {
     #[serde(rename = "sourceValue", default)]
     pub source_value: String,
     #[serde(rename = "targetValue", default)]
     pub target_value: String,
+}
+impl<'de> serde::Deserialize<'de> for FlowValueMapEntry {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for FlowValueMapEntry {
+    const NAME: &'static str = "FlowValueMapEntry";
+    const FIELDS: &'static [&'static str] = &["sourceValue", "targetValue"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, skip_xml_markup_attribute, Keys};
+        let mut slot_source_value = None;
+        let mut slot_target_value = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_source_value, "sourceValue", &mut map)?,
+                Some(1) => read_single(&mut slot_target_value, "targetValue", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            source_value: slot_source_value.unwrap_or_default(),
+            target_value: slot_target_value.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl FlowValueMapEntry {
@@ -33260,7 +33759,9 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowVariable {
         "value",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, read_single_as, required, Keys};
+        use crate::struct_reader::{
+            append, read_single, read_single_as, required, skip_xml_markup_attribute, Keys,
+        };
         let mut slot_process_metadata_values = Default::default();
         let mut slot_description = None;
         let mut slot_name = None;
@@ -33301,7 +33802,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowVariable {
                     &mut map,
                 )?,
                 Some(10) => read_single(&mut slot_value, "value", &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         let slot_data_type = required(slot_data_type, "dataType", &map)?;
@@ -33641,7 +34142,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowVisibilityRule {
     const FIELDS: &'static [&'static str] =
         &["processMetadataValues", "conditionLogic", "conditions"];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, Keys};
+        use crate::struct_reader::{append, read_single, skip_xml_markup_attribute, Keys};
         let mut slot_process_metadata_values = Default::default();
         let mut slot_condition_logic = None;
         let mut slot_conditions = Default::default();
@@ -33650,7 +34151,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowVisibilityRule {
                 Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
                 Some(1) => read_single(&mut slot_condition_logic, "conditionLogic", &mut map)?,
                 Some(2) => append(&mut slot_conditions, &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -33815,7 +34316,9 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowWait {
         "waitEvents",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        use crate::struct_reader::{
+            append, read_single, read_single_as, skip_xml_markup_attribute, Keys,
+        };
         let mut slot_process_metadata_values = Default::default();
         let mut slot_description = None;
         let mut slot_name = None;
@@ -33852,7 +34355,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowWait {
                 Some(10) => read_single(&mut slot_fault_connector, "faultConnector", &mut map)?,
                 Some(11) => read_single(&mut slot_time_zone_id, "timeZoneId", &mut map)?,
                 Some(12) => append(&mut slot_wait_events, &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -34280,7 +34783,9 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowWaitEvent {
         "resumeTime",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        use crate::struct_reader::{
+            append, read_single, read_single_as, skip_xml_markup_attribute, Keys,
+        };
         let mut slot_process_metadata_values = Default::default();
         let mut slot_description = None;
         let mut slot_name = None;
@@ -34365,7 +34870,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowWaitEvent {
                     &mut map,
                 )?,
                 Some(23) => read_single(&mut slot_resume_time, "resumeTime", &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -34882,7 +35387,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowWaitEventInputParameter {
     const NAME: &'static str = "FlowWaitEventInputParameter";
     const FIELDS: &'static [&'static str] = &["processMetadataValues", "name", "value"];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, Keys};
+        use crate::struct_reader::{append, read_single, skip_xml_markup_attribute, Keys};
         let mut slot_process_metadata_values = Default::default();
         let mut slot_name = None;
         let mut slot_value = None;
@@ -34891,7 +35396,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowWaitEventInputParameter {
                 Some(0) => append(&mut slot_process_metadata_values, &mut map)?,
                 Some(1) => read_single(&mut slot_name, "name", &mut map)?,
                 Some(2) => read_single(&mut slot_value, "value", &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -35003,7 +35508,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowWaitEventOutputParameter {
     const NAME: &'static str = "FlowWaitEventOutputParameter";
     const FIELDS: &'static [&'static str] = &["processMetadataValues", "assignToReference", "name"];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, Keys};
+        use crate::struct_reader::{append, read_single, skip_xml_markup_attribute, Keys};
         let mut slot_process_metadata_values = Default::default();
         let mut slot_assign_to_reference = None;
         let mut slot_name = None;
@@ -35014,7 +35519,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlowWaitEventOutputParameter {
                     read_single(&mut slot_assign_to_reference, "assignToReference", &mut map)?
                 }
                 Some(2) => read_single(&mut slot_name, "name", &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -35248,7 +35753,7 @@ impl crate::descriptor::Described for IterationOrder {
 /// The Metadata API type `ProcessFlowMigration`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-processflowmigration.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ProcessFlowMigration {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -35275,6 +35780,74 @@ pub struct ProcessFlowMigration {
     pub migrated_criteria_name: Option<String>,
     #[serde(rename = "processVersion", default)]
     pub process_version: String,
+}
+impl<'de> serde::Deserialize<'de> for ProcessFlowMigration {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for ProcessFlowMigration {
+    const NAME: &'static str = "ProcessFlowMigration";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "destinationFlowDefinition",
+        "destinationFlowVersion",
+        "developerName",
+        "masterLabel",
+        "migratedCriteriaLabel",
+        "migratedCriteriaName",
+        "processVersion",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, skip_xml_markup_attribute, Keys};
+        let mut slot_full_name = None;
+        let mut slot_destination_flow_definition = None;
+        let mut slot_destination_flow_version = None;
+        let mut slot_developer_name = None;
+        let mut slot_master_label = None;
+        let mut slot_migrated_criteria_label = None;
+        let mut slot_migrated_criteria_name = None;
+        let mut slot_process_version = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(
+                    &mut slot_destination_flow_definition,
+                    "destinationFlowDefinition",
+                    &mut map,
+                )?,
+                Some(2) => read_single(
+                    &mut slot_destination_flow_version,
+                    "destinationFlowVersion",
+                    &mut map,
+                )?,
+                Some(3) => read_single(&mut slot_developer_name, "developerName", &mut map)?,
+                Some(4) => read_single(&mut slot_master_label, "masterLabel", &mut map)?,
+                Some(5) => read_single(
+                    &mut slot_migrated_criteria_label,
+                    "migratedCriteriaLabel",
+                    &mut map,
+                )?,
+                Some(6) => read_single(
+                    &mut slot_migrated_criteria_name,
+                    "migratedCriteriaName",
+                    &mut map,
+                )?,
+                Some(7) => read_single(&mut slot_process_version, "processVersion", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            destination_flow_definition: slot_destination_flow_definition.unwrap_or_default(),
+            destination_flow_version: slot_destination_flow_version.unwrap_or_default(),
+            developer_name: slot_developer_name.unwrap_or_default(),
+            master_label: slot_master_label.unwrap_or_default(),
+            migrated_criteria_label: slot_migrated_criteria_label.unwrap_or_default(),
+            migrated_criteria_name: slot_migrated_criteria_name.unwrap_or_default(),
+            process_version: slot_process_version.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl ProcessFlowMigration {

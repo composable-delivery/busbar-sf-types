@@ -26,9 +26,11 @@
 //! that holds it was removed or replaced.
 //!
 //! P4 needs to know which elements of the document the update kept. It runs on a copy of the
-//! document in which every element carries a `zz-mark` attribute that no type declares; an
-//! element that the update kept keeps its attribute, and one that it removed, replaced or
-//! inserted has none. An attribute is not an element, so a marked document reads.
+//! document in which every element carries a namespace declaration, `xmlns:zz-mark`; an
+//! element that the update kept keeps its declaration, and one that it removed, replaced or
+//! inserted has none. A namespace declaration is markup of the document that a typed read
+//! reads past, so a marked document reads; any other attribute that no type declares is
+//! refused.
 //!
 //! A failure prints paths, element paths and counts, never text of a document. A class of
 //! documents that a property fails for because of how the generated struct serializes is pinned
@@ -326,7 +328,7 @@ fn pair(run: &mut Run, a: &Item, b: &Item) {
 }
 
 /// Checks the part of P4 about comments on a copy of `a` in which every element has a
-/// `zz-mark` attribute.
+/// [`MARK`] attribute.
 fn kept_comments(run: &mut Run, a: &Item, b: &Item, detail: &str) {
     let Some(marked_text) = mark(&a.document.to_xml()) else {
         run.fail("P4", a, "the elements cannot be marked", detail.to_owned());
@@ -396,7 +398,7 @@ const INJECTED_ELEMENT: &str = "zzUndeclared";
 /// The text of the comment that [`injected_comment`] adds.
 const INJECTED_COMMENT: &str = "zz-injected";
 
-/// The `zz-mark` of a start tag.
+/// The [`MARK`] of a start tag.
 fn mark_of(start: &quick_xml::events::BytesStart<'_>) -> Option<u32> {
     start
         .attributes()
@@ -517,7 +519,7 @@ fn injected_element(run: &mut Run, a: &Item, b: &Item, detail: &str) {
 }
 
 /// Checks the part of P4 about comments on a copy of `a` in which every element has a
-/// `zz-mark` attribute and which holds an injected comment.
+/// [`MARK`] attribute and which holds an injected comment.
 fn injected_comment(run: &mut Run, a: &Item, b: &Item, detail: &str) {
     let added = format!("<!--{INJECTED_COMMENT}-->");
     let Some((injected, holder)) = mark(&a.document.to_xml())
@@ -702,8 +704,9 @@ fn root_tag(xml: &str) -> String {
     }
 }
 
-/// The name of the attribute that [`mark`] adds to every element.
-const MARK: &str = "zz-mark";
+/// The name of the attribute that [`mark`] adds to every element: a namespace declaration,
+/// which a typed read reads past.
+const MARK: &str = "xmlns:zz-mark";
 
 /// Returns `xml` with the attribute `id="N"` added to every start tag and empty-element tag,
 /// `N` being the position of the element in document order, or `None` when `xml` cannot be

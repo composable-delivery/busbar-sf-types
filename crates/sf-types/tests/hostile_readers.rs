@@ -62,10 +62,11 @@ fn definition_nesting_namespaces(count: usize, depth: usize) -> String {
     )
 }
 
-/// An `ApexClass` whose root has `count` attributes of distinct names.
+/// An `ApexClass` whose root has `count` attributes of distinct names: namespace
+/// declarations, the attributes a typed read accepts on an element that declares none.
 fn apex_class_with_attributes(count: usize) -> String {
     let attributes: String = (0..count)
-        .map(|index| format!(" attribute{index}=\"v\""))
+        .map(|index| format!(" xmlns:a{index}=\"v\""))
         .collect();
     format!(
         "<ApexClass xmlns=\"{NAMESPACE}\"{attributes}><apiVersion>66.0</apiVersion></ApexClass>"

@@ -66,9 +66,10 @@ fn item(major: i32) -> String {
 }
 
 /// A `packageVersions` item with content that `PackageVersion` does not declare and a typed
-/// read accepts: an attribute, a comment and a processing instruction that hold `undeclared`.
+/// read accepts: a namespace declaration, a comment and a processing instruction that hold
+/// `undeclared`.
 fn item_with(major: i32, undeclared: &str) -> String {
-    format!("<packageVersions u=\"{undeclared}\"><majorNumber>{major}</majorNumber><minorNumber>0</minorNumber><!--{undeclared}--><?u {undeclared}?></packageVersions>")
+    format!("<packageVersions xmlns:u=\"{undeclared}\"><majorNumber>{major}</majorNumber><minorNumber>0</minorNumber><!--{undeclared}--><?u {undeclared}?></packageVersions>")
 }
 
 /// A `packageVersions` item as an update inserts it into a document indented by four spaces.
@@ -122,9 +123,9 @@ fn a_changed_scalar_changes_only_the_text_of_its_element() {
 #[test]
 fn an_unchanged_part_keeps_its_order_comments_attributes_and_empty_elements() {
     let xml = format!(
-        "<?xml version='1.0'?>\n<!-- before -->\n<ApexClass fqn=\"MyClass\" xmlns='{NAMESPACE}'>\n\
+        "<?xml version='1.0'?>\n<!-- before -->\n<ApexClass xmlns:fqn=\"MyClass\" xmlns='{NAMESPACE}'>\n\
          \t<status>Active</status>\n\t<!-- between -->\n\t<apiVersion>66.0</apiVersion>\n\
-         \t<fullName/>\n\t<packageVersions a=\"1\"><minorNumber>0</minorNumber><?b?><majorNumber>1</majorNumber></packageVersions>\n\
+         \t<fullName/>\n\t<packageVersions xmlns:a=\"1\"><minorNumber>0</minorNumber><?b?><majorNumber>1</majorNumber></packageVersions>\n\
          \t<content></content>\n</ApexClass>\n<!-- after -->\n"
     );
     let written = updated!(ApexClass, &xml, |class| {
@@ -136,7 +137,7 @@ fn an_unchanged_part_keeps_its_order_comments_attributes_and_empty_elements() {
 #[test]
 fn a_document_updated_with_its_own_value_is_unchanged() {
     let xml = format!(
-        "\u{feff}<ApexClass fqn=\"x\" xmlns=\"{NAMESPACE}\">\r\n  <!-- c -->\r\n  <status>Active</status>\r\n  \
+        "\u{feff}<ApexClass xmlns:fqn=\"x\" xmlns=\"{NAMESPACE}\">\r\n  <!-- c -->\r\n  <status>Active</status>\r\n  \
          <apiVersion>66.00</apiVersion>\r\n  <fullName/>\r\n</ApexClass>"
     );
     let mut document = Document::parse(&xml).expect("parses");
@@ -388,11 +389,11 @@ fn a_document_with_an_element_the_struct_does_not_declare_is_refused_and_left_un
 }
 
 /// What the struct does not declare and a typed read accepts stays where it is: comments,
-/// processing instructions and attributes.
+/// processing instructions and namespace declarations.
 #[test]
 fn content_the_struct_does_not_declare_and_a_read_accepts_survives() {
     let xml = class(
-        "    <!-- unknown\n        deep -->\n    <apiVersion a=\"1\">66.0</apiVersion>\n    \
+        "    <!-- unknown\n        deep -->\n    <apiVersion xmlns:a=\"1\">66.0</apiVersion>\n    \
          <status>Active</status>\n    <?other text?>\n",
     );
     let written = updated!(ApexClass, &xml, |class| {
@@ -402,7 +403,7 @@ fn content_the_struct_does_not_declare_and_a_read_accepts_survives() {
     assert_eq!(
         written,
         class(
-            "    <!-- unknown\n        deep -->\n    <apiVersion a=\"1\">70.0</apiVersion>\n    \
+            "    <!-- unknown\n        deep -->\n    <apiVersion xmlns:a=\"1\">70.0</apiVersion>\n    \
              <packageVersions>\n        <majorNumber>1</majorNumber>\n        <minorNumber>1</minorNumber>\n    </packageVersions>\n    \
              <status>Active</status>\n    <?other text?>\n"
         )
@@ -1065,13 +1066,22 @@ struct Gadget {
     name: String,
 }
 
-static GADGET_FIELDS: [FieldDescriptor; 1] = [FieldDescriptor::new(
-    "name",
-    "name",
-    Presence::Required,
-    Multiplicity::One,
-    FieldTarget::Scalar(ScalarKind::String),
-)];
+static GADGET_FIELDS: [FieldDescriptor; 2] = [
+    FieldDescriptor::new(
+        "kind",
+        "@kind",
+        Presence::Required,
+        Multiplicity::One,
+        FieldTarget::Scalar(ScalarKind::String),
+    ),
+    FieldDescriptor::new(
+        "name",
+        "name",
+        Presence::Required,
+        Multiplicity::One,
+        FieldTarget::Scalar(ScalarKind::String),
+    ),
+];
 static GADGET_DESCRIPTOR: TypeDescriptor = TypeDescriptor::new(
     "Gadget",
     Some("Gadget"),
@@ -1096,7 +1106,7 @@ impl MetadataType for Gadget {
 #[test]
 fn an_attribute_of_the_root_the_type_declares_is_updated() {
     let xml = format!(
-        "<Gadget xmlns=\"{NAMESPACE}\" kind=\"a\" extra=\"x\">\n  <!-- c -->\n  <name>n</name>\n</Gadget>\n"
+        "<Gadget xmlns=\"{NAMESPACE}\" kind=\"a\" xmlns:extra=\"x\">\n  <!-- c -->\n  <name>n</name>\n</Gadget>\n"
     );
     let written = updated!(Gadget, &xml, |gadget| gadget.kind = "b".to_owned());
     assert_eq!(written, xml.replace("kind=\"a\"", "kind=\"b\""));
@@ -1250,78 +1260,44 @@ fn an_update_of_the_text_of_an_element_with_an_undeclared_child_is_refused() {
     }
 }
 
-/// A comment in an element that holds text goes with the text when the text changes, and an
-/// attribute the type does not declare stays.
+/// A comment in an element that holds text goes with the text when the text changes, and a
+/// namespace declaration of the element stays.
 #[test]
 fn a_comment_in_an_element_goes_with_its_text_when_the_text_changes() {
-    let xml = record_holding("<value xsi:type=\"xsd:string\" u=\"1\"><!--u-->old\n</value>");
+    let xml = record_holding("<value xsi:type=\"xsd:string\" xmlns:u=\"1\"><!--u-->old\n</value>");
     let mut document = Document::parse(&xml).expect("the document parses");
     let mut record: CustomMetadata = document.read().expect("the document reads");
     record.values[0].value = Some(value(Some("xsd:string"), None, Some("new")));
     apply(&mut document, &record);
     assert_eq!(
         document.to_xml(),
-        record_holding("<value xsi:type=\"xsd:string\" u=\"1\">new</value>")
+        record_holding("<value xsi:type=\"xsd:string\" xmlns:u=\"1\">new</value>")
     );
 }
 
-/// Updates the document `xml`, whose one `values` item holds a value with a bare `type` or
-/// `nil` attribute, so that the value is `changed`, and returns the result of the update with
-/// the text of the document afterwards.
-fn update_with_bare_attribute(
-    xml: &str,
-    changed: Option<XsiValue>,
-) -> (Result<(), UpdateError>, String) {
-    let mut document = Document::parse(xml).expect("the document parses");
-    let mut record: CustomMetadata = document.read().expect("the document reads");
-    record.values[0].value = changed;
-    let result = document.update(&record);
-    (result, document.to_xml())
-}
-
+/// A `type` or `nil` attribute without the `xsi` prefix is not the attribute of the instance
+/// namespace, and no type declares it, so the document does not read.
 #[test]
-fn an_update_that_changes_the_type_or_nil_of_a_value_with_a_bare_attribute_is_refused() {
-    // `type` and `nil` in no namespace read as `xsi:type` and `xsi:nil`, and are not matched
-    // with the attributes of the instance namespace that the update writes.
-    let typed = record_holding("<value type=\"xsd:string\">x</value>");
-    let nil = record_holding("<value nil=\"true\"/>");
-    for (name, xml, changed) in [
+fn a_value_with_a_type_or_nil_attribute_that_has_no_prefix_is_refused() {
+    for (attribute, xml) in [
         (
-            "another type",
-            &typed,
-            value(Some("xsd:int"), None, Some("x")),
+            "type",
+            record_holding("<value type=\"xsd:string\">x</value>"),
         ),
-        ("type removed", &typed, value(None, None, Some("x"))),
-        ("nil set", &typed, value(None, Some("true"), None)),
-        ("nil removed", &nil, value(None, None, None)),
+        ("nil", record_holding("<value nil=\"true\"/>")),
     ] {
-        let (result, text) = update_with_bare_attribute(xml, Some(changed));
-        assert!(
-            matches!(result, Err(UpdateError::NotApplied { .. })),
-            "{name}: {result:?}"
+        let document = Document::parse(&xml).expect("the document parses");
+        let error = document
+            .read::<CustomMetadata>()
+            .expect_err("an undeclared attribute");
+        let XmlError::Undeclared(found) = &error else {
+            panic!("{attribute}: {error:?}");
+        };
+        let paths: Vec<&str> = found.iter().map(|attribute| attribute.path()).collect();
+        assert_eq!(
+            paths,
+            [format!("CustomMetadata/values/value/@{attribute}")],
+            "{attribute}"
         );
-        assert_eq!(&text, xml, "{name}: a refused update leaves the document");
     }
-}
-
-#[test]
-fn an_update_that_changes_other_parts_of_a_value_with_a_bare_attribute_keeps_the_attribute() {
-    let typed = record_holding("<value type=\"xsd:string\">x</value>");
-    let (result, text) =
-        update_with_bare_attribute(&typed, Some(value(Some("xsd:string"), None, Some("y"))));
-    assert!(result.is_ok(), "{result:?}");
-    assert_eq!(text, typed.replace(">x<", ">y<"));
-    // An attribute of the instance namespace is written beside a bare attribute of the other
-    // name when the result reads back as the value.
-    let nil = record_holding("<value nil=\"true\"/>");
-    let (result, text) =
-        update_with_bare_attribute(&nil, Some(value(Some("xsd:int"), Some("true"), None)));
-    assert!(result.is_ok(), "{result:?}");
-    assert_eq!(
-        text,
-        nil.replace(
-            "<value nil=\"true\"/>",
-            "<value nil=\"true\" xsi:type=\"xsd:int\"/>"
-        )
-    );
 }

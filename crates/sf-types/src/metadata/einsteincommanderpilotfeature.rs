@@ -42,7 +42,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for CommandAction {
         "target",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, Keys};
+        use crate::struct_reader::{append, read_single, skip_xml_markup_attribute, Keys};
         let mut slot_full_name = None;
         let mut slot_action_type = None;
         let mut slot_description = None;
@@ -61,7 +61,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for CommandAction {
                 Some(5) => append(&mut slot_parameters, &mut map)?,
                 Some(6) => append(&mut slot_response_templates, &mut map)?,
                 Some(7) => read_single(&mut slot_target, "target", &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -278,14 +278,14 @@ impl<'de> crate::struct_reader::FromMap<'de> for CommandActionIntent {
     const NAME: &'static str = "CommandActionIntent";
     const FIELDS: &'static [&'static str] = &["phrase", "responseTemplates"];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, Keys};
+        use crate::struct_reader::{append, read_single, skip_xml_markup_attribute, Keys};
         let mut slot_phrase = None;
         let mut slot_response_templates = Default::default();
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
                 Some(0) => read_single(&mut slot_phrase, "phrase", &mut map)?,
                 Some(1) => append(&mut slot_response_templates, &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -361,7 +361,7 @@ impl crate::descriptor::Described for CommandActionIntent {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &COMMAND_ACTION_INTENT_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct CommandActionParam {
     #[serde(
@@ -378,15 +378,49 @@ pub struct CommandActionParam {
     pub description: Option<String>,
     #[serde(rename = "name", default)]
     pub name: String,
-    #[serde(
-        rename = "required",
-        default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "required", default, skip_serializing_if = "Option::is_none")]
     pub required: Option<bool>,
     #[serde(rename = "type", default)]
     pub r#type: String,
+}
+impl<'de> serde::Deserialize<'de> for CommandActionParam {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for CommandActionParam {
+    const NAME: &'static str = "CommandActionParam";
+    const FIELDS: &'static [&'static str] =
+        &["defaultValue", "description", "name", "required", "type"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, read_single_as, skip_xml_markup_attribute, Keys};
+        let mut slot_default_value = None;
+        let mut slot_description = None;
+        let mut slot_name = None;
+        let mut slot_required = None;
+        let mut slot_type = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_default_value, "defaultValue", &mut map)?,
+                Some(1) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(2) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(3) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_required,
+                    "required",
+                    &mut map,
+                )?,
+                Some(4) => read_single(&mut slot_type, "type", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            default_value: slot_default_value.unwrap_or_default(),
+            description: slot_description.unwrap_or_default(),
+            name: slot_name.unwrap_or_default(),
+            required: slot_required.unwrap_or_default(),
+            r#type: slot_type.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl CommandActionParam {
@@ -505,11 +539,33 @@ pub(crate) static COMMAND_ACTION_PARAM_DESCRIPTOR: crate::descriptor::TypeDescri
 impl crate::descriptor::Described for CommandActionParam {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &COMMAND_ACTION_PARAM_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct CommandActionResponse {
     #[serde(rename = "template", default)]
     pub template: String,
+}
+impl<'de> serde::Deserialize<'de> for CommandActionResponse {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for CommandActionResponse {
+    const NAME: &'static str = "CommandActionResponse";
+    const FIELDS: &'static [&'static str] = &["template"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, skip_xml_markup_attribute, Keys};
+        let mut slot_template = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_template, "template", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            template: slot_template.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl CommandActionResponse {

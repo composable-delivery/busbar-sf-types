@@ -47,6 +47,7 @@ These compile and behave differently:
 
 - `from_metadata_xml` refuses a root element of another name, an element or an enum value the type does not declare, `xsi:nil` on an element whose field needs a value, content after the root, and a text beyond the default limits. See [reading](../../CHANGES-0.0.2.md#breaking-from_metadata_xml-checks-the-document).
 - A document or JSON value that omits a required element whose type is an enum is refused with `missing field`. See [required fields](../../CHANGES-0.0.2.md#breaking-required-and-optional-fields).
+- A JSON key that no field of the struct declares is refused with serde's unknown-field error, and an XML attribute the type does not declare, other than a namespace declaration or an `xsi` attribute, is refused with `XmlError::Undeclared`. 0.0.1 dropped both.
 - A `Decimal` field is written to JSON as a string and read from a string.
 
 ## 7. Settings and packaging records

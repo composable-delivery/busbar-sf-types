@@ -620,7 +620,9 @@ impl<'de> crate::struct_reader::FromMap<'de> for PriceRule {
         "status",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, required, Keys};
+        use crate::struct_reader::{
+            append, read_single, required, skip_xml_markup_attribute, Keys,
+        };
         let mut slot_full_name = None;
         let mut slot_condition_logic = None;
         let mut slot_description = None;
@@ -645,7 +647,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for PriceRule {
                 Some(8) => append(&mut slot_price_rule_execution_stages, &mut map)?,
                 Some(9) => read_single(&mut slot_sequence, "sequence", &mut map)?,
                 Some(10) => read_single(&mut slot_status, "status", &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         let slot_condition_logic = required(slot_condition_logic, "conditionLogic", &map)?;
@@ -954,7 +956,9 @@ impl<'de> crate::struct_reader::FromMap<'de> for PriceRuleAction {
         "type",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, required, Keys};
+        use crate::struct_reader::{
+            append, read_single, required, skip_xml_markup_attribute, Keys,
+        };
         let mut slot_condition_variable = None;
         let mut slot_price_rule_action_items = Default::default();
         let mut slot_sequence = None;
@@ -969,7 +973,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for PriceRuleAction {
                 Some(2) => read_single(&mut slot_sequence, "sequence", &mut map)?,
                 Some(3) => read_single(&mut slot_target_object, "targetObject", &mut map)?,
                 Some(4) => read_single(&mut slot_type, "type", &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         let slot_type = required(slot_type, "type", &map)?;
@@ -1100,7 +1104,7 @@ pub(crate) static PRICE_RULE_ACTION_DESCRIPTOR: crate::descriptor::TypeDescripto
 impl crate::descriptor::Described for PriceRuleAction {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &PRICE_RULE_ACTION_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct PriceRuleActionItem {
     #[serde(rename = "field", default)]
@@ -1111,6 +1115,38 @@ pub struct PriceRuleActionItem {
     pub field_value_type: InputValueType,
     #[serde(rename = "sequence", default)]
     pub sequence: i32,
+}
+impl<'de> serde::Deserialize<'de> for PriceRuleActionItem {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for PriceRuleActionItem {
+    const NAME: &'static str = "PriceRuleActionItem";
+    const FIELDS: &'static [&'static str] = &["field", "fieldValue", "fieldValueType", "sequence"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, required, skip_xml_markup_attribute, Keys};
+        let mut slot_field = None;
+        let mut slot_field_value = None;
+        let mut slot_field_value_type = None;
+        let mut slot_sequence = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_field, "field", &mut map)?,
+                Some(1) => read_single(&mut slot_field_value, "fieldValue", &mut map)?,
+                Some(2) => read_single(&mut slot_field_value_type, "fieldValueType", &mut map)?,
+                Some(3) => read_single(&mut slot_sequence, "sequence", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        let slot_field_value_type = required(slot_field_value_type, "fieldValueType", &map)?;
+        Ok(Self {
+            field: slot_field.unwrap_or_default(),
+            field_value: slot_field_value.unwrap_or_default(),
+            field_value_type: slot_field_value_type,
+            sequence: slot_sequence.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl PriceRuleActionItem {
@@ -1286,7 +1322,9 @@ impl<'de> crate::struct_reader::FromMap<'de> for PriceRuleCondition {
         "targetObject",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, read_single_as, required, Keys};
+        use crate::struct_reader::{
+            append, read_single, read_single_as, required, skip_xml_markup_attribute, Keys,
+        };
         let mut slot_accumulate_result_cond_input = None;
         let mut slot_accumulate_result_cond_input_type = None;
         let mut slot_accumulate_result_operator = None;
@@ -1333,7 +1371,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for PriceRuleCondition {
                 Some(8) => read_single(&mut slot_scope, "scope", &mut map)?,
                 Some(9) => read_single(&mut slot_sequence, "sequence", &mut map)?,
                 Some(10) => read_single(&mut slot_target_object, "targetObject", &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         let slot_match_type = required(slot_match_type, "matchType", &map)?;
@@ -1598,7 +1636,7 @@ pub(crate) static PRICE_RULE_CONDITION_DESCRIPTOR: crate::descriptor::TypeDescri
 impl crate::descriptor::Described for PriceRuleCondition {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &PRICE_RULE_CONDITION_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct PriceRuleConditionFilter {
     #[serde(rename = "field", default)]
@@ -1612,7 +1650,6 @@ pub struct PriceRuleConditionFilter {
     #[serde(
         rename = "fieldValueType",
         default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub field_value_type: Option<ConditionFilterInputValueType>,
@@ -1622,6 +1659,57 @@ pub struct PriceRuleConditionFilter {
     pub sequence: i32,
     #[serde(rename = "variable", default, skip_serializing_if = "Option::is_none")]
     pub variable: Option<String>,
+}
+impl<'de> serde::Deserialize<'de> for PriceRuleConditionFilter {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for PriceRuleConditionFilter {
+    const NAME: &'static str = "PriceRuleConditionFilter";
+    const FIELDS: &'static [&'static str] = &[
+        "field",
+        "fieldValue",
+        "fieldValueType",
+        "operator",
+        "sequence",
+        "variable",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{
+            read_single, read_single_as, required, skip_xml_markup_attribute, Keys,
+        };
+        let mut slot_field = None;
+        let mut slot_field_value = None;
+        let mut slot_field_value_type = None;
+        let mut slot_operator = None;
+        let mut slot_sequence = None;
+        let mut slot_variable = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_field, "field", &mut map)?,
+                Some(1) => read_single(&mut slot_field_value, "fieldValue", &mut map)?,
+                Some(2) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_field_value_type,
+                    "fieldValueType",
+                    &mut map,
+                )?,
+                Some(3) => read_single(&mut slot_operator, "operator", &mut map)?,
+                Some(4) => read_single(&mut slot_sequence, "sequence", &mut map)?,
+                Some(5) => read_single(&mut slot_variable, "variable", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        let slot_operator = required(slot_operator, "operator", &map)?;
+        Ok(Self {
+            field: slot_field.unwrap_or_default(),
+            field_value: slot_field_value.unwrap_or_default(),
+            field_value_type: slot_field_value_type.unwrap_or_default(),
+            operator: slot_operator,
+            sequence: slot_sequence.unwrap_or_default(),
+            variable: slot_variable.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl PriceRuleConditionFilter {
@@ -1760,11 +1848,33 @@ impl crate::descriptor::Described for PriceRuleConditionFilter {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &PRICE_RULE_CONDITION_FILTER_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct PriceRuleExecutionStage {
     #[serde(rename = "stage", default)]
     pub stage: String,
+}
+impl<'de> serde::Deserialize<'de> for PriceRuleExecutionStage {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for PriceRuleExecutionStage {
+    const NAME: &'static str = "PriceRuleExecutionStage";
+    const FIELDS: &'static [&'static str] = &["stage"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, skip_xml_markup_attribute, Keys};
+        let mut slot_stage = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_stage, "stage", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            stage: slot_stage.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl PriceRuleExecutionStage {

@@ -63,9 +63,10 @@ fn an_optional_enum_keeps_the_empty_element_reader() {
     );
 }
 
-/// Only structs with a list or map field emit `FromMap`; others derive `serde::Deserialize`.
+/// Every struct is read through `FromMap`, with or without a list or map field, and none
+/// derives `serde::Deserialize`, whose implementation drops a key that no field names.
 #[test]
-fn only_structs_with_list_or_map_fields_implement_from_map() {
+fn every_struct_implements_from_map_and_none_derives_deserialize() {
     let generated = generate("cross_file_references");
     let derives_deserialize = |name: &str| {
         let (_, item) = generated.struct_named(name);
@@ -82,6 +83,6 @@ fn only_structs_with_list_or_map_fields_implement_from_map() {
 
     assert!(generated.has_from_map(HOLDER));
     assert!(!derives_deserialize(HOLDER));
-    assert!(!generated.has_from_map("FlowThing"));
-    assert!(derives_deserialize("FlowThing"));
+    assert!(generated.has_from_map("FlowThing"));
+    assert!(!derives_deserialize("FlowThing"));
 }

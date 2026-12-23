@@ -156,7 +156,9 @@ impl<'de> crate::struct_reader::FromMap<'de> for ConsentPrefCstmzFormDef {
         "unsubscribeSectionTitle",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        use crate::struct_reader::{
+            append, read_single, read_single_as, skip_xml_markup_attribute, Keys,
+        };
         let mut slot_capture_contact_point_type = None;
         let mut slot_consent_capture_source = None;
         let mut slot_effective_to_date = None;
@@ -259,7 +261,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for ConsentPrefCstmzFormDef {
                     "unsubscribeSectionTitle",
                     &mut map,
                 )?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -719,7 +721,7 @@ impl crate::descriptor::Described for ConsentPrefCstmzFormDef {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &CONSENT_PREF_CSTMZ_FORM_DEF_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ConsentPrefCstmzFormItem {
     #[serde(rename = "item", default, skip_serializing_if = "Option::is_none")]
@@ -728,6 +730,35 @@ pub struct ConsentPrefCstmzFormItem {
     pub r#type: ConsentPrefCstmzFormItemType,
     #[serde(rename = "value", default)]
     pub value: String,
+}
+impl<'de> serde::Deserialize<'de> for ConsentPrefCstmzFormItem {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for ConsentPrefCstmzFormItem {
+    const NAME: &'static str = "ConsentPrefCstmzFormItem";
+    const FIELDS: &'static [&'static str] = &["item", "type", "value"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, required, skip_xml_markup_attribute, Keys};
+        let mut slot_item = None;
+        let mut slot_type = None;
+        let mut slot_value = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_item, "item", &mut map)?,
+                Some(1) => read_single(&mut slot_type, "type", &mut map)?,
+                Some(2) => read_single(&mut slot_value, "value", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        let slot_type = required(slot_type, "type", &map)?;
+        Ok(Self {
+            item: slot_item.unwrap_or_default(),
+            r#type: slot_type,
+            value: slot_value.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl ConsentPrefCstmzFormItem {
@@ -893,11 +924,33 @@ impl crate::descriptor::Described for ConsentPrefCstmzFormItemType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &CONSENT_PREF_CSTMZ_FORM_ITEM_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ConsentPrefFormAllowedDmn {
     #[serde(rename = "urlPattern", default)]
     pub url_pattern: String,
+}
+impl<'de> serde::Deserialize<'de> for ConsentPrefFormAllowedDmn {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for ConsentPrefFormAllowedDmn {
+    const NAME: &'static str = "ConsentPrefFormAllowedDmn";
+    const FIELDS: &'static [&'static str] = &["urlPattern"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, skip_xml_markup_attribute, Keys};
+        let mut slot_url_pattern = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_url_pattern, "urlPattern", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            url_pattern: slot_url_pattern.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl ConsentPrefFormAllowedDmn {
@@ -941,13 +994,38 @@ impl crate::descriptor::Described for ConsentPrefFormAllowedDmn {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &CONSENT_PREF_FORM_ALLOWED_DMN_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ConsentPrefFormCmpntAttr {
     #[serde(rename = "attributeKey", default)]
     pub attribute_key: String,
     #[serde(rename = "attributeValue", default)]
     pub attribute_value: String,
+}
+impl<'de> serde::Deserialize<'de> for ConsentPrefFormCmpntAttr {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for ConsentPrefFormCmpntAttr {
+    const NAME: &'static str = "ConsentPrefFormCmpntAttr";
+    const FIELDS: &'static [&'static str] = &["attributeKey", "attributeValue"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, skip_xml_markup_attribute, Keys};
+        let mut slot_attribute_key = None;
+        let mut slot_attribute_value = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_attribute_key, "attributeKey", &mut map)?,
+                Some(1) => read_single(&mut slot_attribute_value, "attributeValue", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            attribute_key: slot_attribute_key.unwrap_or_default(),
+            attribute_value: slot_attribute_value.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl ConsentPrefFormCmpntAttr {
@@ -1173,7 +1251,9 @@ impl<'de> crate::struct_reader::FromMap<'de> for ConsentPreferenceFormCmpnt {
         "type",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, read_single_as, required, Keys};
+        use crate::struct_reader::{
+            append, read_single, read_single_as, required, skip_xml_markup_attribute, Keys,
+        };
         let mut slot_attributes = Default::default();
         let mut slot_config_json = None;
         let mut slot_form_identifier = None;
@@ -1194,7 +1274,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for ConsentPreferenceFormCmpnt {
                 )?,
                 Some(5) => read_single(&mut slot_title, "title", &mut map)?,
                 Some(6) => read_single(&mut slot_type, "type", &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         let slot_type = required(slot_type, "type", &map)?;
@@ -1439,7 +1519,9 @@ impl<'de> crate::struct_reader::FromMap<'de> for ConsentPreferenceFormDef {
         "versions",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        use crate::struct_reader::{
+            append, read_single, read_single_as, skip_xml_markup_attribute, Keys,
+        };
         let mut slot_full_name = None;
         let mut slot_allowed_domains = Default::default();
         let mut slot_country = None;
@@ -1474,7 +1556,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for ConsentPreferenceFormDef {
                     &mut map,
                 )?,
                 Some(11) => append(&mut slot_versions, &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -1785,7 +1867,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for ConsentPreferenceFormSect {
     const NAME: &'static str = "ConsentPreferenceFormSect";
     const FIELDS: &'static [&'static str] = &["attributes", "components", "displayText", "index"];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, Keys};
+        use crate::struct_reader::{append, read_single, skip_xml_markup_attribute, Keys};
         let mut slot_attributes = Default::default();
         let mut slot_components = Default::default();
         let mut slot_display_text = None;
@@ -1796,7 +1878,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for ConsentPreferenceFormSect {
                 Some(1) => append(&mut slot_components, &mut map)?,
                 Some(2) => read_single(&mut slot_display_text, "displayText", &mut map)?,
                 Some(3) => read_single(&mut slot_index, "index", &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -2046,7 +2128,9 @@ impl<'de> crate::struct_reader::FromMap<'de> for ConsentPreferenceFormVer {
         "version",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        use crate::struct_reader::{
+            append, read_single, read_single_as, skip_xml_markup_attribute, Keys,
+        };
         let mut slot_active = None;
         let mut slot_apex_form_handler = None;
         let mut slot_customizations = Default::default();
@@ -2071,7 +2155,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for ConsentPreferenceFormVer {
                 Some(6) => append(&mut slot_sections, &mut map)?,
                 Some(7) => read_single(&mut slot_success_message, "successMessage", &mut map)?,
                 Some(8) => read_single(&mut slot_version, "version", &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -2325,7 +2409,9 @@ impl<'de> crate::struct_reader::FromMap<'de> for ConsentTemplate {
         "type",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, required, Keys};
+        use crate::struct_reader::{
+            append, read_single, required, skip_xml_markup_attribute, Keys,
+        };
         let mut slot_full_name = None;
         let mut slot_description = None;
         let mut slot_filter_groups = Default::default();
@@ -2342,7 +2428,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for ConsentTemplate {
                 Some(4) => read_single(&mut slot_label, "label", &mut map)?,
                 Some(5) => append(&mut slot_object_field_filters, &mut map)?,
                 Some(6) => read_single(&mut slot_type, "type", &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         let slot_type = required(slot_type, "type", &map)?;
@@ -2524,7 +2610,7 @@ impl crate::component::MetadataType for ConsentTemplate {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ConsentTemplateBasicFilter {
     #[serde(rename = "fieldType", default)]
@@ -2533,6 +2619,35 @@ pub struct ConsentTemplateBasicFilter {
     pub filter_value: String,
     #[serde(rename = "operator")]
     pub operator: ConsentTemplateFilterOperator,
+}
+impl<'de> serde::Deserialize<'de> for ConsentTemplateBasicFilter {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for ConsentTemplateBasicFilter {
+    const NAME: &'static str = "ConsentTemplateBasicFilter";
+    const FIELDS: &'static [&'static str] = &["fieldType", "filterValue", "operator"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, required, skip_xml_markup_attribute, Keys};
+        let mut slot_field_type = None;
+        let mut slot_filter_value = None;
+        let mut slot_operator = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_field_type, "fieldType", &mut map)?,
+                Some(1) => read_single(&mut slot_filter_value, "filterValue", &mut map)?,
+                Some(2) => read_single(&mut slot_operator, "operator", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        let slot_operator = required(slot_operator, "operator", &map)?;
+        Ok(Self {
+            field_type: slot_field_type.unwrap_or_default(),
+            filter_value: slot_filter_value.unwrap_or_default(),
+            operator: slot_operator,
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl ConsentTemplateBasicFilter {
@@ -2620,11 +2735,32 @@ impl crate::descriptor::Described for ConsentTemplateBasicFilter {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &CONSENT_TEMPLATE_BASIC_FILTER_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ConsentTemplateContactPointFilter {
     #[serde(rename = "type")]
     pub r#type: ContactPointEntityType,
+}
+impl<'de> serde::Deserialize<'de> for ConsentTemplateContactPointFilter {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for ConsentTemplateContactPointFilter {
+    const NAME: &'static str = "ConsentTemplateContactPointFilter";
+    const FIELDS: &'static [&'static str] = &["type"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, required, skip_xml_markup_attribute, Keys};
+        let mut slot_type = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_type, "type", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        let slot_type = required(slot_type, "type", &map)?;
+        Ok(Self { r#type: slot_type })
+    }
 }
 #[cfg(feature = "builders")]
 impl ConsentTemplateContactPointFilter {
@@ -2685,14 +2821,14 @@ impl<'de> crate::struct_reader::FromMap<'de> for ConsentTemplateFilterGroup {
     const NAME: &'static str = "ConsentTemplateFilterGroup";
     const FIELDS: &'static [&'static str] = &["basicFilters", "contactPointFilters"];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, Keys};
+        use crate::struct_reader::{append, skip_xml_markup_attribute, Keys};
         let mut slot_basic_filters = Default::default();
         let mut slot_contact_point_filters = Default::default();
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
                 Some(0) => append(&mut slot_basic_filters, &mut map)?,
                 Some(1) => append(&mut slot_contact_point_filters, &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -2828,13 +2964,38 @@ impl crate::descriptor::Described for ConsentTemplateFilterOperator {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &CONSENT_TEMPLATE_FILTER_OPERATOR_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ConsentTemplateObjectFieldFilter {
     #[serde(rename = "fieldRef", default, skip_serializing_if = "Option::is_none")]
     pub field_ref: Option<String>,
     #[serde(rename = "objectRef", default, skip_serializing_if = "Option::is_none")]
     pub object_ref: Option<String>,
+}
+impl<'de> serde::Deserialize<'de> for ConsentTemplateObjectFieldFilter {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for ConsentTemplateObjectFieldFilter {
+    const NAME: &'static str = "ConsentTemplateObjectFieldFilter";
+    const FIELDS: &'static [&'static str] = &["fieldRef", "objectRef"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, skip_xml_markup_attribute, Keys};
+        let mut slot_field_ref = None;
+        let mut slot_object_ref = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_field_ref, "fieldRef", &mut map)?,
+                Some(1) => read_single(&mut slot_object_ref, "objectRef", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            field_ref: slot_field_ref.unwrap_or_default(),
+            object_ref: slot_object_ref.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl ConsentTemplateObjectFieldFilter {
@@ -3122,7 +3283,7 @@ impl crate::descriptor::Described for ContactPointType {
 /// The Metadata API type `DsarPolicy`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-dsarpolicy.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct DsarPolicy {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -3137,6 +3298,37 @@ pub struct DsarPolicy {
     pub is_active: bool,
     #[serde(rename = "label", default)]
     pub label: String,
+}
+impl<'de> serde::Deserialize<'de> for DsarPolicy {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for DsarPolicy {
+    const NAME: &'static str = "DsarPolicy";
+    const FIELDS: &'static [&'static str] = &["fullName", "description", "isActive", "label"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, skip_xml_markup_attribute, Keys};
+        let mut slot_full_name = None;
+        let mut slot_description = None;
+        let mut slot_is_active = None;
+        let mut slot_label = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(2) => read_single(&mut slot_is_active, "isActive", &mut map)?,
+                Some(3) => read_single(&mut slot_label, "label", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            description: slot_description.unwrap_or_default(),
+            is_active: slot_is_active.unwrap_or_default(),
+            label: slot_label.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl DsarPolicy {
@@ -3447,7 +3639,7 @@ impl crate::descriptor::Described for PrefCenterFormEffectiveUnit {
 /// The Metadata API type `PrivacyOrgConfig`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-privacyorgconfig.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct PrivacyOrgConfig {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -3460,6 +3652,41 @@ pub struct PrivacyOrgConfig {
     pub r#type: PrivacyOrgConfigType,
     #[serde(rename = "value", default, skip_serializing_if = "Option::is_none")]
     pub value: Option<String>,
+}
+impl<'de> serde::Deserialize<'de> for PrivacyOrgConfig {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for PrivacyOrgConfig {
+    const NAME: &'static str = "PrivacyOrgConfig";
+    const FIELDS: &'static [&'static str] = &["fullName", "apiVersion", "label", "type", "value"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, required, skip_xml_markup_attribute, Keys};
+        let mut slot_full_name = None;
+        let mut slot_api_version = None;
+        let mut slot_label = None;
+        let mut slot_type = None;
+        let mut slot_value = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(&mut slot_api_version, "apiVersion", &mut map)?,
+                Some(2) => read_single(&mut slot_label, "label", &mut map)?,
+                Some(3) => read_single(&mut slot_type, "type", &mut map)?,
+                Some(4) => read_single(&mut slot_value, "value", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        let slot_type = required(slot_type, "type", &map)?;
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            api_version: slot_api_version.unwrap_or_default(),
+            label: slot_label.unwrap_or_default(),
+            r#type: slot_type,
+            value: slot_value.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl PrivacyOrgConfig {
@@ -3655,7 +3882,7 @@ impl crate::descriptor::Described for PrivacyOrgConfigType {
 /// The Metadata API type `SensitiveDataRuleElmnt`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-sensitivedataruleelmnt.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct SensitiveDataRuleElmnt {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -3670,6 +3897,50 @@ pub struct SensitiveDataRuleElmnt {
     pub master_label: String,
     #[serde(rename = "type", default)]
     pub r#type: String,
+}
+impl<'de> serde::Deserialize<'de> for SensitiveDataRuleElmnt {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for SensitiveDataRuleElmnt {
+    const NAME: &'static str = "SensitiveDataRuleElmnt";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "category",
+        "id",
+        "isEnabled",
+        "masterLabel",
+        "type",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, skip_xml_markup_attribute, Keys};
+        let mut slot_full_name = None;
+        let mut slot_category = None;
+        let mut slot_id = None;
+        let mut slot_is_enabled = None;
+        let mut slot_master_label = None;
+        let mut slot_type = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(&mut slot_category, "category", &mut map)?,
+                Some(2) => read_single(&mut slot_id, "id", &mut map)?,
+                Some(3) => read_single(&mut slot_is_enabled, "isEnabled", &mut map)?,
+                Some(4) => read_single(&mut slot_master_label, "masterLabel", &mut map)?,
+                Some(5) => read_single(&mut slot_type, "type", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            category: slot_category.unwrap_or_default(),
+            id: slot_id.unwrap_or_default(),
+            is_enabled: slot_is_enabled.unwrap_or_default(),
+            master_label: slot_master_label.unwrap_or_default(),
+            r#type: slot_type.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl SensitiveDataRuleElmnt {
@@ -3858,7 +4129,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for SensitiveDataRuleElmntGrp {
         "sensitiveDataRuleElmnts",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, Keys};
+        use crate::struct_reader::{append, read_single, skip_xml_markup_attribute, Keys};
         let mut slot_full_name = None;
         let mut slot_channel_name = None;
         let mut slot_description = None;
@@ -3873,7 +4144,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for SensitiveDataRuleElmntGrp {
                 Some(3) => read_single(&mut slot_id, "id", &mut map)?,
                 Some(4) => read_single(&mut slot_master_label, "masterLabel", &mut map)?,
                 Some(5) => append(&mut slot_sensitive_data_rule_elmnts, &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {

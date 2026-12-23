@@ -125,7 +125,7 @@ impl crate::descriptor::Described for ActionForSingleRecordFound {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &ACTION_FOR_SINGLE_RECORD_FOUND_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ChannelObjectLinkingRule {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -152,6 +152,91 @@ pub struct ChannelObjectLinkingRule {
     pub object_to_link: ObjectToLink,
     #[serde(rename = "ruleName", default)]
     pub rule_name: String,
+}
+impl<'de> serde::Deserialize<'de> for ChannelObjectLinkingRule {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for ChannelObjectLinkingRule {
+    const NAME: &'static str = "ChannelObjectLinkingRule";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "actionForNoRecordFound",
+        "actionForSingleRecordFound",
+        "channelType",
+        "description",
+        "isLinkedRecordOpenedAsSubTab",
+        "isRuleActive",
+        "masterLabel",
+        "objectToLink",
+        "ruleName",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, required, skip_xml_markup_attribute, Keys};
+        let mut slot_full_name = None;
+        let mut slot_action_for_no_record_found = None;
+        let mut slot_action_for_single_record_found = None;
+        let mut slot_channel_type = None;
+        let mut slot_description = None;
+        let mut slot_is_linked_record_opened_as_sub_tab = None;
+        let mut slot_is_rule_active = None;
+        let mut slot_master_label = None;
+        let mut slot_object_to_link = None;
+        let mut slot_rule_name = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(
+                    &mut slot_action_for_no_record_found,
+                    "actionForNoRecordFound",
+                    &mut map,
+                )?,
+                Some(2) => read_single(
+                    &mut slot_action_for_single_record_found,
+                    "actionForSingleRecordFound",
+                    &mut map,
+                )?,
+                Some(3) => read_single(&mut slot_channel_type, "channelType", &mut map)?,
+                Some(4) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(5) => read_single(
+                    &mut slot_is_linked_record_opened_as_sub_tab,
+                    "isLinkedRecordOpenedAsSubTab",
+                    &mut map,
+                )?,
+                Some(6) => read_single(&mut slot_is_rule_active, "isRuleActive", &mut map)?,
+                Some(7) => read_single(&mut slot_master_label, "masterLabel", &mut map)?,
+                Some(8) => read_single(&mut slot_object_to_link, "objectToLink", &mut map)?,
+                Some(9) => read_single(&mut slot_rule_name, "ruleName", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        let slot_action_for_no_record_found = required(
+            slot_action_for_no_record_found,
+            "actionForNoRecordFound",
+            &map,
+        )?;
+        let slot_action_for_single_record_found = required(
+            slot_action_for_single_record_found,
+            "actionForSingleRecordFound",
+            &map,
+        )?;
+        let slot_channel_type = required(slot_channel_type, "channelType", &map)?;
+        let slot_object_to_link = required(slot_object_to_link, "objectToLink", &map)?;
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            action_for_no_record_found: slot_action_for_no_record_found,
+            action_for_single_record_found: slot_action_for_single_record_found,
+            channel_type: slot_channel_type,
+            description: slot_description.unwrap_or_default(),
+            is_linked_record_opened_as_sub_tab: slot_is_linked_record_opened_as_sub_tab
+                .unwrap_or_default(),
+            is_rule_active: slot_is_rule_active.unwrap_or_default(),
+            master_label: slot_master_label.unwrap_or_default(),
+            object_to_link: slot_object_to_link,
+            rule_name: slot_rule_name.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl ChannelObjectLinkingRule {

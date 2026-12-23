@@ -71,7 +71,9 @@ impl<'de> crate::struct_reader::FromMap<'de> for BenefitAction {
         "type",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        use crate::struct_reader::{
+            append, read_single, read_single_as, skip_xml_markup_attribute, Keys,
+        };
         let mut slot_full_name = None;
         let mut slot_benefit_action_parameters = Default::default();
         let mut slot_description = None;
@@ -108,7 +110,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for BenefitAction {
                 )?,
                 Some(9) => read_single(&mut slot_process_type, "processType", &mut map)?,
                 Some(10) => read_single(&mut slot_type, "type", &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -503,7 +505,9 @@ impl<'de> crate::struct_reader::FromMap<'de> for BenefitActionParameter {
         "picklistName",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, required, Keys};
+        use crate::struct_reader::{
+            append, read_single, required, skip_xml_markup_attribute, Keys,
+        };
         let mut slot_data_type = None;
         let mut slot_master_label = None;
         let mut slot_name = None;
@@ -518,7 +522,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for BenefitActionParameter {
                 Some(3) => read_single(&mut slot_object_name, "objectName", &mut map)?,
                 Some(4) => append(&mut slot_parameter_values, &mut map)?,
                 Some(5) => read_single(&mut slot_picklist_name, "picklistName", &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         let slot_data_type = required(slot_data_type, "dataType", &map)?;
@@ -673,11 +677,33 @@ impl crate::descriptor::Described for BenefitActionParameter {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &BENEFIT_ACTION_PARAMETER_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct BenefitActionParameterValue {
     #[serde(rename = "parameterValue", default)]
     pub parameter_value: String,
+}
+impl<'de> serde::Deserialize<'de> for BenefitActionParameterValue {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for BenefitActionParameterValue {
+    const NAME: &'static str = "BenefitActionParameterValue";
+    const FIELDS: &'static [&'static str] = &["parameterValue"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, skip_xml_markup_attribute, Keys};
+        let mut slot_parameter_value = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_parameter_value, "parameterValue", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            parameter_value: slot_parameter_value.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl BenefitActionParameterValue {
@@ -1324,13 +1350,44 @@ impl crate::descriptor::Described for BusinessKnowledgeModel {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &BUSINESS_KNOWLEDGE_MODEL_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ExplainabilityMessageTemplateTokenMapping {
     #[serde(rename = "expressionSetMessageToken", default)]
     pub expression_set_message_token: String,
     #[serde(rename = "resourceReference", default)]
     pub resource_reference: String,
+}
+impl<'de> serde::Deserialize<'de> for ExplainabilityMessageTemplateTokenMapping {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for ExplainabilityMessageTemplateTokenMapping {
+    const NAME: &'static str = "ExplainabilityMessageTemplateTokenMapping";
+    const FIELDS: &'static [&'static str] = &["expressionSetMessageToken", "resourceReference"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, skip_xml_markup_attribute, Keys};
+        let mut slot_expression_set_message_token = None;
+        let mut slot_resource_reference = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(
+                    &mut slot_expression_set_message_token,
+                    "expressionSetMessageToken",
+                    &mut map,
+                )?,
+                Some(1) => {
+                    read_single(&mut slot_resource_reference, "resourceReference", &mut map)?
+                }
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            expression_set_message_token: slot_expression_set_message_token.unwrap_or_default(),
+            resource_reference: slot_resource_reference.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl ExplainabilityMessageTemplateTokenMapping {
@@ -1439,7 +1496,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for ExpressionSetAdvancedCondition 
         "successMessage",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, Keys};
+        use crate::struct_reader::{append, read_single, skip_xml_markup_attribute, Keys};
         let mut slot_condition_logic = None;
         let mut slot_criteria = Default::default();
         let mut slot_error_message = None;
@@ -1452,7 +1509,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for ExpressionSetAdvancedCondition 
                 Some(2) => read_single(&mut slot_error_message, "errorMessage", &mut map)?,
                 Some(3) => read_single(&mut slot_result_parameter, "resultParameter", &mut map)?,
                 Some(4) => read_single(&mut slot_success_message, "successMessage", &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -1585,7 +1642,7 @@ impl crate::descriptor::Described for ExpressionSetAdvancedCondition {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &EXPRESSION_SET_ADVANCED_CONDITION_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ExpressionSetAggregation {
     #[serde(rename = "aggergatedParameter", default)]
@@ -1594,6 +1651,42 @@ pub struct ExpressionSetAggregation {
     pub aggregate_function: ExpsSetAggregationFunction,
     #[serde(rename = "expression", default)]
     pub expression: String,
+}
+impl<'de> serde::Deserialize<'de> for ExpressionSetAggregation {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for ExpressionSetAggregation {
+    const NAME: &'static str = "ExpressionSetAggregation";
+    const FIELDS: &'static [&'static str] =
+        &["aggergatedParameter", "aggregateFunction", "expression"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, required, skip_xml_markup_attribute, Keys};
+        let mut slot_aggergated_parameter = None;
+        let mut slot_aggregate_function = None;
+        let mut slot_expression = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(
+                    &mut slot_aggergated_parameter,
+                    "aggergatedParameter",
+                    &mut map,
+                )?,
+                Some(1) => {
+                    read_single(&mut slot_aggregate_function, "aggregateFunction", &mut map)?
+                }
+                Some(2) => read_single(&mut slot_expression, "expression", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        let slot_aggregate_function = required(slot_aggregate_function, "aggregateFunction", &map)?;
+        Ok(Self {
+            aggergated_parameter: slot_aggergated_parameter.unwrap_or_default(),
+            aggregate_function: slot_aggregate_function,
+            expression: slot_expression.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl ExpressionSetAggregation {
@@ -1684,13 +1777,40 @@ impl crate::descriptor::Described for ExpressionSetAggregation {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &EXPRESSION_SET_AGGREGATION_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ExpressionSetAssignment {
     #[serde(rename = "assignedParameter", default)]
     pub assigned_parameter: String,
     #[serde(rename = "expression", default)]
     pub expression: String,
+}
+impl<'de> serde::Deserialize<'de> for ExpressionSetAssignment {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for ExpressionSetAssignment {
+    const NAME: &'static str = "ExpressionSetAssignment";
+    const FIELDS: &'static [&'static str] = &["assignedParameter", "expression"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, skip_xml_markup_attribute, Keys};
+        let mut slot_assigned_parameter = None;
+        let mut slot_expression = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => {
+                    read_single(&mut slot_assigned_parameter, "assignedParameter", &mut map)?
+                }
+                Some(1) => read_single(&mut slot_expression, "expression", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            assigned_parameter: slot_assigned_parameter.unwrap_or_default(),
+            expression: slot_expression.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl ExpressionSetAssignment {
@@ -1756,7 +1876,7 @@ impl crate::descriptor::Described for ExpressionSetAssignment {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &EXPRESSION_SET_ASSIGNMENT_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ExpressionSetConditionCriteria {
     #[serde(rename = "operator")]
@@ -1767,13 +1887,55 @@ pub struct ExpressionSetConditionCriteria {
     pub source_field_name: String,
     #[serde(rename = "value", default, skip_serializing_if = "Option::is_none")]
     pub value: Option<String>,
-    #[serde(
-        rename = "valueType",
-        default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "valueType", default, skip_serializing_if = "Option::is_none")]
     pub value_type: Option<ExpsSetValueType>,
+}
+impl<'de> serde::Deserialize<'de> for ExpressionSetConditionCriteria {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for ExpressionSetConditionCriteria {
+    const NAME: &'static str = "ExpressionSetConditionCriteria";
+    const FIELDS: &'static [&'static str] = &[
+        "operator",
+        "sequenceNumber",
+        "sourceFieldName",
+        "value",
+        "valueType",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{
+            read_single, read_single_as, required, skip_xml_markup_attribute, Keys,
+        };
+        let mut slot_operator = None;
+        let mut slot_sequence_number = None;
+        let mut slot_source_field_name = None;
+        let mut slot_value = None;
+        let mut slot_value_type = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_operator, "operator", &mut map)?,
+                Some(1) => read_single(&mut slot_sequence_number, "sequenceNumber", &mut map)?,
+                Some(2) => read_single(&mut slot_source_field_name, "sourceFieldName", &mut map)?,
+                Some(3) => read_single(&mut slot_value, "value", &mut map)?,
+                Some(4) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_value_type,
+                    "valueType",
+                    &mut map,
+                )?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        let slot_operator = required(slot_operator, "operator", &map)?;
+        Ok(Self {
+            operator: slot_operator,
+            sequence_number: slot_sequence_number.unwrap_or_default(),
+            source_field_name: slot_source_field_name.unwrap_or_default(),
+            value: slot_value.unwrap_or_default(),
+            value_type: slot_value_type.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl ExpressionSetConditionCriteria {
@@ -1895,7 +2057,7 @@ impl crate::descriptor::Described for ExpressionSetConditionCriteria {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &EXPRESSION_SET_CONDITION_CRITERIA_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ExpressionSetConditionExpression {
     #[serde(
@@ -1918,6 +2080,42 @@ pub struct ExpressionSetConditionExpression {
         skip_serializing_if = "Option::is_none"
     )]
     pub success_message: Option<String>,
+}
+impl<'de> serde::Deserialize<'de> for ExpressionSetConditionExpression {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for ExpressionSetConditionExpression {
+    const NAME: &'static str = "ExpressionSetConditionExpression";
+    const FIELDS: &'static [&'static str] = &[
+        "errorMessage",
+        "expression",
+        "resultParameter",
+        "successMessage",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, skip_xml_markup_attribute, Keys};
+        let mut slot_error_message = None;
+        let mut slot_expression = None;
+        let mut slot_result_parameter = None;
+        let mut slot_success_message = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_error_message, "errorMessage", &mut map)?,
+                Some(1) => read_single(&mut slot_expression, "expression", &mut map)?,
+                Some(2) => read_single(&mut slot_result_parameter, "resultParameter", &mut map)?,
+                Some(3) => read_single(&mut slot_success_message, "successMessage", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            error_message: slot_error_message.unwrap_or_default(),
+            expression: slot_expression.unwrap_or_default(),
+            result_parameter: slot_result_parameter.unwrap_or_default(),
+            success_message: slot_success_message.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl ExpressionSetConditionExpression {
@@ -2030,12 +2228,12 @@ impl<'de> crate::struct_reader::FromMap<'de> for ExpressionSetCustomElement {
     const NAME: &'static str = "ExpressionSetCustomElement";
     const FIELDS: &'static [&'static str] = &["parameters"];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, Keys};
+        use crate::struct_reader::{append, skip_xml_markup_attribute, Keys};
         let mut slot_parameters = Default::default();
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
                 Some(0) => append(&mut slot_parameters, &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -2109,7 +2307,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for ExpressionSetDecisionTable {
     const NAME: &'static str = "ExpressionSetDecisionTable";
     const FIELDS: &'static [&'static str] = &["decisionTableName", "mappings", "type"];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, Keys};
+        use crate::struct_reader::{append, read_single, skip_xml_markup_attribute, Keys};
         let mut slot_decision_table_name = None;
         let mut slot_mappings = Default::default();
         let mut slot_type = None;
@@ -2120,7 +2318,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for ExpressionSetDecisionTable {
                 }
                 Some(1) => append(&mut slot_mappings, &mut map)?,
                 Some(2) => read_single(&mut slot_type, "type", &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -2301,7 +2499,9 @@ impl<'de> crate::struct_reader::FromMap<'de> for ExpressionSetDefinitionVersion 
         "versionNumber",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, read_single_as, required, Keys};
+        use crate::struct_reader::{
+            append, read_single, read_single_as, required, skip_xml_markup_attribute, Keys,
+        };
         let mut slot_full_name = None;
         let mut slot_decimal_scale = None;
         let mut slot_description = None;
@@ -2364,7 +2564,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for ExpressionSetDefinitionVersion 
                 )?,
                 Some(14) => append(&mut slot_variables, &mut map)?,
                 Some(15) => read_single(&mut slot_version_number, "versionNumber", &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         let slot_status = required(slot_status, "status", &map)?;
@@ -2722,7 +2922,7 @@ impl crate::component::MetadataType for ExpressionSetDefinitionVersion {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ExpressionSetElementParameter {
     #[serde(rename = "dataType", default, skip_serializing_if = "Option::is_none")]
@@ -2733,15 +2933,52 @@ pub struct ExpressionSetElementParameter {
     pub name: String,
     #[serde(rename = "output", default)]
     pub output: bool,
-    #[serde(
-        rename = "type",
-        default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "type", default, skip_serializing_if = "Option::is_none")]
     pub r#type: Option<ExpsSetValueType>,
     #[serde(rename = "value", default)]
     pub value: String,
+}
+impl<'de> serde::Deserialize<'de> for ExpressionSetElementParameter {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for ExpressionSetElementParameter {
+    const NAME: &'static str = "ExpressionSetElementParameter";
+    const FIELDS: &'static [&'static str] =
+        &["dataType", "input", "name", "output", "type", "value"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, read_single_as, skip_xml_markup_attribute, Keys};
+        let mut slot_data_type = None;
+        let mut slot_input = None;
+        let mut slot_name = None;
+        let mut slot_output = None;
+        let mut slot_type = None;
+        let mut slot_value = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_data_type, "dataType", &mut map)?,
+                Some(1) => read_single(&mut slot_input, "input", &mut map)?,
+                Some(2) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(3) => read_single(&mut slot_output, "output", &mut map)?,
+                Some(4) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_type,
+                    "type",
+                    &mut map,
+                )?,
+                Some(5) => read_single(&mut slot_value, "value", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            data_type: slot_data_type.unwrap_or_default(),
+            input: slot_input.unwrap_or_default(),
+            name: slot_name.unwrap_or_default(),
+            output: slot_output.unwrap_or_default(),
+            r#type: slot_type.unwrap_or_default(),
+            value: slot_value.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl ExpressionSetElementParameter {
@@ -3052,7 +3289,9 @@ impl<'de> crate::struct_reader::FromMap<'de> for ExpressionSetStep {
         "subExpression",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, read_single_as, required, Keys};
+        use crate::struct_reader::{
+            append, read_single, read_single_as, required, skip_xml_markup_attribute, Keys,
+        };
         let mut slot_action_type = None;
         let mut slot_advanced_condition = None;
         let mut slot_aggregation = None;
@@ -3147,7 +3386,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for ExpressionSetStep {
                 )?,
                 Some(23) => read_single(&mut slot_step_type, "stepType", &mut map)?,
                 Some(24) => read_single(&mut slot_sub_expression, "subExpression", &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         let slot_step_type = required(slot_step_type, "stepType", &map)?;
@@ -3721,14 +3960,14 @@ impl<'de> crate::struct_reader::FromMap<'de> for ExpressionSetSubExpression {
     const NAME: &'static str = "ExpressionSetSubExpression";
     const FIELDS: &'static [&'static str] = &["expressionSet", "mappings"];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, Keys};
+        use crate::struct_reader::{append, read_single, skip_xml_markup_attribute, Keys};
         let mut slot_expression_set = None;
         let mut slot_mappings = Default::default();
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
                 Some(0) => read_single(&mut slot_expression_set, "expressionSet", &mut map)?,
                 Some(1) => append(&mut slot_mappings, &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -3902,7 +4141,9 @@ impl<'de> crate::struct_reader::FromMap<'de> for ExpressionSetVariable {
         "value",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, read_single_as, required, Keys};
+        use crate::struct_reader::{
+            append, read_single, read_single_as, required, skip_xml_markup_attribute, Keys,
+        };
         let mut slot_collection = None;
         let mut slot_data_type = None;
         let mut slot_decimal_places = None;
@@ -3963,7 +4204,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for ExpressionSetVariable {
                 Some(13) => read_single(&mut slot_result_step, "resultStep", &mut map)?,
                 Some(14) => read_single(&mut slot_type, "type", &mut map)?,
                 Some(15) => read_single(&mut slot_value, "value", &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         let slot_data_type = required(slot_data_type, "dataType", &map)?;
@@ -4363,7 +4604,9 @@ impl<'de> crate::struct_reader::FromMap<'de> for ExpressionSetVariableField {
         "objectName",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, read_single_as, required, Keys};
+        use crate::struct_reader::{
+            append, read_single, read_single_as, required, skip_xml_markup_attribute, Keys,
+        };
         let mut slot_data_type = None;
         let mut slot_decimal_places = None;
         let mut slot_fields = Default::default();
@@ -4388,7 +4631,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for ExpressionSetVariableField {
                 )?,
                 Some(5) => read_single(&mut slot_name, "name", &mut map)?,
                 Some(6) => read_single(&mut slot_object_name, "objectName", &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         let slot_data_type = required(slot_data_type, "dataType", &map)?;
@@ -5127,7 +5370,7 @@ impl crate::descriptor::Described for ExpsSetVariableType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &EXPS_SET_VARIABLE_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct IndustriesGamificationSettings {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -5135,10 +5378,38 @@ pub struct IndustriesGamificationSettings {
     #[serde(
         rename = "enableGamification",
         default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_gamification: Option<bool>,
+}
+impl<'de> serde::Deserialize<'de> for IndustriesGamificationSettings {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for IndustriesGamificationSettings {
+    const NAME: &'static str = "IndustriesGamificationSettings";
+    const FIELDS: &'static [&'static str] = &["fullName", "enableGamification"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, read_single_as, skip_xml_markup_attribute, Keys};
+        let mut slot_full_name = None;
+        let mut slot_enable_gamification = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_enable_gamification,
+                    "enableGamification",
+                    &mut map,
+                )?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            enable_gamification: slot_enable_gamification.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl IndustriesGamificationSettings {
@@ -5217,7 +5488,7 @@ impl crate::traits::SettingsType for IndustriesGamificationSettings {
 /// The Metadata API type `IndustriesLoyaltySettings`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-industriesloyaltysettings.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct IndustriesLoyaltySettings {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -5225,171 +5496,383 @@ pub struct IndustriesLoyaltySettings {
     #[serde(
         rename = "enableAutomaticMemberTierAssessmentSelection",
         default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_automatic_member_tier_assessment_selection: Option<bool>,
     #[serde(
         rename = "enableAutomaticVoucherCodeGeneration",
         default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_automatic_voucher_code_generation: Option<bool>,
     #[serde(
         rename = "enableConfigureClubs",
         default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_configure_clubs: Option<bool>,
     #[serde(
         rename = "enableFixedTypeNQPAggregation",
         default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_fixed_type_nqp_aggregation: Option<bool>,
     #[serde(
         rename = "enableLoyaltyActivityNQPTrace",
         default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_loyalty_activity_nqp_trace: Option<bool>,
     #[serde(
         rename = "enableLoyaltyApiAccessForExternalSiteUsers",
         default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_loyalty_api_access_for_external_site_users: Option<bool>,
     #[serde(
         rename = "enableLoyaltyGenerativeAi",
         default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_loyalty_generative_ai: Option<bool>,
     #[serde(
         rename = "enableLoyaltyRedeemedPointsExpirationInfoPref",
         default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_loyalty_redeemed_points_expiration_info_pref: Option<bool>,
     #[serde(
         rename = "enableLoyaltyRulesVerifyCdpMemberSegment",
         default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_loyalty_rules_verify_cdp_member_segment: Option<bool>,
     #[serde(
         rename = "enableLoyaltyServiceExcellence",
         default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_loyalty_service_excellence: Option<bool>,
     #[serde(
         rename = "enableNQPRealTimePointBalance",
         default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_nqp_real_time_point_balance: Option<bool>,
     #[serde(
         rename = "enableNegativePointBalance",
         default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_negative_point_balance: Option<bool>,
     #[serde(
         rename = "enableNonQualifyingPointsConsolidation",
         default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_non_qualifying_points_consolidation: Option<bool>,
     #[serde(
         rename = "enableOnDemandMemberCurrencyCreation",
         default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_on_demand_member_currency_creation: Option<bool>,
     #[serde(
         rename = "enablePointsLifecycleTracking",
         default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_points_lifecycle_tracking: Option<bool>,
     #[serde(
         rename = "enableProcessTraceableTrxnAsync",
         default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_process_traceable_trxn_async: Option<bool>,
     #[serde(
         rename = "enablePromSetupProcRuleStatusInheritDplymt",
         default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_prom_setup_proc_rule_status_inherit_dplymt: Option<bool>,
     #[serde(
         rename = "enableQPRealTimePointBalance",
         default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_qp_real_time_point_balance: Option<bool>,
     #[serde(
         rename = "enableSegmentQueryApiMultipleDataSpace",
         default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_segment_query_api_multiple_data_space: Option<bool>,
     #[serde(
         rename = "enableSegmentQueryByDataGraph",
         default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_segment_query_by_data_graph: Option<bool>,
     #[serde(
         rename = "enableTJOnRewardOnly",
         default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_tj_on_reward_only: Option<bool>,
     #[serde(
         rename = "enableTransferPointsToMemberGroupsRealtime",
         default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_transfer_points_to_member_groups_realtime: Option<bool>,
     #[serde(
         rename = "enableUsePromPtyUsageForEngmtTrail",
         default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_use_prom_pty_usage_for_engmt_trail: Option<bool>,
     #[serde(
         rename = "enableMbrEngagementAttributeRetainProgress",
         default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_mbr_engagement_attribute_retain_progress: Option<bool>,
+}
+impl<'de> serde::Deserialize<'de> for IndustriesLoyaltySettings {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for IndustriesLoyaltySettings {
+    const NAME: &'static str = "IndustriesLoyaltySettings";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "enableAutomaticMemberTierAssessmentSelection",
+        "enableAutomaticVoucherCodeGeneration",
+        "enableConfigureClubs",
+        "enableFixedTypeNQPAggregation",
+        "enableLoyaltyActivityNQPTrace",
+        "enableLoyaltyApiAccessForExternalSiteUsers",
+        "enableLoyaltyGenerativeAi",
+        "enableLoyaltyRedeemedPointsExpirationInfoPref",
+        "enableLoyaltyRulesVerifyCdpMemberSegment",
+        "enableLoyaltyServiceExcellence",
+        "enableNQPRealTimePointBalance",
+        "enableNegativePointBalance",
+        "enableNonQualifyingPointsConsolidation",
+        "enableOnDemandMemberCurrencyCreation",
+        "enablePointsLifecycleTracking",
+        "enableProcessTraceableTrxnAsync",
+        "enablePromSetupProcRuleStatusInheritDplymt",
+        "enableQPRealTimePointBalance",
+        "enableSegmentQueryApiMultipleDataSpace",
+        "enableSegmentQueryByDataGraph",
+        "enableTJOnRewardOnly",
+        "enableTransferPointsToMemberGroupsRealtime",
+        "enableUsePromPtyUsageForEngmtTrail",
+        "enableMbrEngagementAttributeRetainProgress",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, read_single_as, skip_xml_markup_attribute, Keys};
+        let mut slot_full_name = None;
+        let mut slot_enable_automatic_member_tier_assessment_selection = None;
+        let mut slot_enable_automatic_voucher_code_generation = None;
+        let mut slot_enable_configure_clubs = None;
+        let mut slot_enable_fixed_type_nqp_aggregation = None;
+        let mut slot_enable_loyalty_activity_nqp_trace = None;
+        let mut slot_enable_loyalty_api_access_for_external_site_users = None;
+        let mut slot_enable_loyalty_generative_ai = None;
+        let mut slot_enable_loyalty_redeemed_points_expiration_info_pref = None;
+        let mut slot_enable_loyalty_rules_verify_cdp_member_segment = None;
+        let mut slot_enable_loyalty_service_excellence = None;
+        let mut slot_enable_nqp_real_time_point_balance = None;
+        let mut slot_enable_negative_point_balance = None;
+        let mut slot_enable_non_qualifying_points_consolidation = None;
+        let mut slot_enable_on_demand_member_currency_creation = None;
+        let mut slot_enable_points_lifecycle_tracking = None;
+        let mut slot_enable_process_traceable_trxn_async = None;
+        let mut slot_enable_prom_setup_proc_rule_status_inherit_dplymt = None;
+        let mut slot_enable_qp_real_time_point_balance = None;
+        let mut slot_enable_segment_query_api_multiple_data_space = None;
+        let mut slot_enable_segment_query_by_data_graph = None;
+        let mut slot_enable_tj_on_reward_only = None;
+        let mut slot_enable_transfer_points_to_member_groups_realtime = None;
+        let mut slot_enable_use_prom_pty_usage_for_engmt_trail = None;
+        let mut slot_enable_mbr_engagement_attribute_retain_progress = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_enable_automatic_member_tier_assessment_selection,
+                    "enableAutomaticMemberTierAssessmentSelection",
+                    &mut map,
+                )?,
+                Some(2) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_enable_automatic_voucher_code_generation,
+                    "enableAutomaticVoucherCodeGeneration",
+                    &mut map,
+                )?,
+                Some(3) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_enable_configure_clubs,
+                    "enableConfigureClubs",
+                    &mut map,
+                )?,
+                Some(4) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_enable_fixed_type_nqp_aggregation,
+                    "enableFixedTypeNQPAggregation",
+                    &mut map,
+                )?,
+                Some(5) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_enable_loyalty_activity_nqp_trace,
+                    "enableLoyaltyActivityNQPTrace",
+                    &mut map,
+                )?,
+                Some(6) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_enable_loyalty_api_access_for_external_site_users,
+                    "enableLoyaltyApiAccessForExternalSiteUsers",
+                    &mut map,
+                )?,
+                Some(7) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_enable_loyalty_generative_ai,
+                    "enableLoyaltyGenerativeAi",
+                    &mut map,
+                )?,
+                Some(8) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_enable_loyalty_redeemed_points_expiration_info_pref,
+                    "enableLoyaltyRedeemedPointsExpirationInfoPref",
+                    &mut map,
+                )?,
+                Some(9) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_enable_loyalty_rules_verify_cdp_member_segment,
+                    "enableLoyaltyRulesVerifyCdpMemberSegment",
+                    &mut map,
+                )?,
+                Some(10) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_enable_loyalty_service_excellence,
+                    "enableLoyaltyServiceExcellence",
+                    &mut map,
+                )?,
+                Some(11) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_enable_nqp_real_time_point_balance,
+                    "enableNQPRealTimePointBalance",
+                    &mut map,
+                )?,
+                Some(12) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_enable_negative_point_balance,
+                    "enableNegativePointBalance",
+                    &mut map,
+                )?,
+                Some(13) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_enable_non_qualifying_points_consolidation,
+                    "enableNonQualifyingPointsConsolidation",
+                    &mut map,
+                )?,
+                Some(14) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_enable_on_demand_member_currency_creation,
+                    "enableOnDemandMemberCurrencyCreation",
+                    &mut map,
+                )?,
+                Some(15) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_enable_points_lifecycle_tracking,
+                    "enablePointsLifecycleTracking",
+                    &mut map,
+                )?,
+                Some(16) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_enable_process_traceable_trxn_async,
+                    "enableProcessTraceableTrxnAsync",
+                    &mut map,
+                )?,
+                Some(17) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_enable_prom_setup_proc_rule_status_inherit_dplymt,
+                    "enablePromSetupProcRuleStatusInheritDplymt",
+                    &mut map,
+                )?,
+                Some(18) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_enable_qp_real_time_point_balance,
+                    "enableQPRealTimePointBalance",
+                    &mut map,
+                )?,
+                Some(19) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_enable_segment_query_api_multiple_data_space,
+                    "enableSegmentQueryApiMultipleDataSpace",
+                    &mut map,
+                )?,
+                Some(20) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_enable_segment_query_by_data_graph,
+                    "enableSegmentQueryByDataGraph",
+                    &mut map,
+                )?,
+                Some(21) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_enable_tj_on_reward_only,
+                    "enableTJOnRewardOnly",
+                    &mut map,
+                )?,
+                Some(22) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_enable_transfer_points_to_member_groups_realtime,
+                    "enableTransferPointsToMemberGroupsRealtime",
+                    &mut map,
+                )?,
+                Some(23) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_enable_use_prom_pty_usage_for_engmt_trail,
+                    "enableUsePromPtyUsageForEngmtTrail",
+                    &mut map,
+                )?,
+                Some(24) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_enable_mbr_engagement_attribute_retain_progress,
+                    "enableMbrEngagementAttributeRetainProgress",
+                    &mut map,
+                )?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            enable_automatic_member_tier_assessment_selection:
+                slot_enable_automatic_member_tier_assessment_selection.unwrap_or_default(),
+            enable_automatic_voucher_code_generation: slot_enable_automatic_voucher_code_generation
+                .unwrap_or_default(),
+            enable_configure_clubs: slot_enable_configure_clubs.unwrap_or_default(),
+            enable_fixed_type_nqp_aggregation: slot_enable_fixed_type_nqp_aggregation
+                .unwrap_or_default(),
+            enable_loyalty_activity_nqp_trace: slot_enable_loyalty_activity_nqp_trace
+                .unwrap_or_default(),
+            enable_loyalty_api_access_for_external_site_users:
+                slot_enable_loyalty_api_access_for_external_site_users.unwrap_or_default(),
+            enable_loyalty_generative_ai: slot_enable_loyalty_generative_ai.unwrap_or_default(),
+            enable_loyalty_redeemed_points_expiration_info_pref:
+                slot_enable_loyalty_redeemed_points_expiration_info_pref.unwrap_or_default(),
+            enable_loyalty_rules_verify_cdp_member_segment:
+                slot_enable_loyalty_rules_verify_cdp_member_segment.unwrap_or_default(),
+            enable_loyalty_service_excellence: slot_enable_loyalty_service_excellence
+                .unwrap_or_default(),
+            enable_nqp_real_time_point_balance: slot_enable_nqp_real_time_point_balance
+                .unwrap_or_default(),
+            enable_negative_point_balance: slot_enable_negative_point_balance.unwrap_or_default(),
+            enable_non_qualifying_points_consolidation:
+                slot_enable_non_qualifying_points_consolidation.unwrap_or_default(),
+            enable_on_demand_member_currency_creation:
+                slot_enable_on_demand_member_currency_creation.unwrap_or_default(),
+            enable_points_lifecycle_tracking: slot_enable_points_lifecycle_tracking
+                .unwrap_or_default(),
+            enable_process_traceable_trxn_async: slot_enable_process_traceable_trxn_async
+                .unwrap_or_default(),
+            enable_prom_setup_proc_rule_status_inherit_dplymt:
+                slot_enable_prom_setup_proc_rule_status_inherit_dplymt.unwrap_or_default(),
+            enable_qp_real_time_point_balance: slot_enable_qp_real_time_point_balance
+                .unwrap_or_default(),
+            enable_segment_query_api_multiple_data_space:
+                slot_enable_segment_query_api_multiple_data_space.unwrap_or_default(),
+            enable_segment_query_by_data_graph: slot_enable_segment_query_by_data_graph
+                .unwrap_or_default(),
+            enable_tj_on_reward_only: slot_enable_tj_on_reward_only.unwrap_or_default(),
+            enable_transfer_points_to_member_groups_realtime:
+                slot_enable_transfer_points_to_member_groups_realtime.unwrap_or_default(),
+            enable_use_prom_pty_usage_for_engmt_trail:
+                slot_enable_use_prom_pty_usage_for_engmt_trail.unwrap_or_default(),
+            enable_mbr_engagement_attribute_retain_progress:
+                slot_enable_mbr_engagement_attribute_retain_progress.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl IndustriesLoyaltySettings {
@@ -6918,7 +7401,9 @@ impl<'de> crate::struct_reader::FromMap<'de> for LoyaltyProgramProcess {
         "status",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        use crate::struct_reader::{
+            append, read_single, read_single_as, skip_xml_markup_attribute, Keys,
+        };
         let mut slot_description = None;
         let mut slot_execution_type = None;
         let mut slot_journal_sub_type = None;
@@ -6949,7 +7434,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for LoyaltyProgramProcess {
                     "status",
                     &mut map,
                 )?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -7251,7 +7736,9 @@ impl<'de> crate::struct_reader::FromMap<'de> for LoyaltyProgramProcessAction {
         "loyaltyProgramProcess",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, read_single_as, required, Keys};
+        use crate::struct_reader::{
+            append, read_single, read_single_as, required, skip_xml_markup_attribute, Keys,
+        };
         let mut slot_action_name = None;
         let mut slot_action_parameters = Default::default();
         let mut slot_action_type = None;
@@ -7284,7 +7771,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for LoyaltyProgramProcessAction {
                     "loyaltyProgramProcess",
                     &mut map,
                 )?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         let slot_action_type = required(slot_action_type, "actionType", &map)?;
@@ -7502,34 +7989,75 @@ impl crate::descriptor::Described for LoyaltyProgramProcessAction {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &LOYALTY_PROGRAM_PROCESS_ACTION_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct LoyaltyProgramProcessActionParameter {
-    #[serde(
-        rename = "operator",
-        default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "operator", default, skip_serializing_if = "Option::is_none")]
     pub operator: Option<LoyaltyPgmProcActParamOper>,
     #[serde(rename = "parameterName", default)]
     pub parameter_name: String,
     #[serde(
         rename = "sequenceNumber",
         default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub sequence_number: Option<i32>,
     #[serde(rename = "value", default)]
     pub value: String,
-    #[serde(
-        rename = "valueType",
-        default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "valueType", default, skip_serializing_if = "Option::is_none")]
     pub value_type: Option<LoyaltyPgmProcActParamType>,
+}
+impl<'de> serde::Deserialize<'de> for LoyaltyProgramProcessActionParameter {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for LoyaltyProgramProcessActionParameter {
+    const NAME: &'static str = "LoyaltyProgramProcessActionParameter";
+    const FIELDS: &'static [&'static str] = &[
+        "operator",
+        "parameterName",
+        "sequenceNumber",
+        "value",
+        "valueType",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, read_single_as, skip_xml_markup_attribute, Keys};
+        let mut slot_operator = None;
+        let mut slot_parameter_name = None;
+        let mut slot_sequence_number = None;
+        let mut slot_value = None;
+        let mut slot_value_type = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_operator,
+                    "operator",
+                    &mut map,
+                )?,
+                Some(1) => read_single(&mut slot_parameter_name, "parameterName", &mut map)?,
+                Some(2) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_sequence_number,
+                    "sequenceNumber",
+                    &mut map,
+                )?,
+                Some(3) => read_single(&mut slot_value, "value", &mut map)?,
+                Some(4) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_value_type,
+                    "valueType",
+                    &mut map,
+                )?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            operator: slot_operator.unwrap_or_default(),
+            parameter_name: slot_parameter_name.unwrap_or_default(),
+            sequence_number: slot_sequence_number.unwrap_or_default(),
+            value: slot_value.unwrap_or_default(),
+            value_type: slot_value_type.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl LoyaltyProgramProcessActionParameter {
@@ -7681,7 +8209,9 @@ impl<'de> crate::struct_reader::FromMap<'de> for LoyaltyProgramProcessCondition 
         "conditionType",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        use crate::struct_reader::{
+            append, read_single, read_single_as, skip_xml_markup_attribute, Keys,
+        };
         let mut slot_condition_criteria = None;
         let mut slot_condition_filter_criteria = Default::default();
         let mut slot_condition_name = None;
@@ -7698,7 +8228,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for LoyaltyProgramProcessCondition 
                     "conditionType",
                     &mut map,
                 )?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -7816,7 +8346,7 @@ impl crate::descriptor::Described for LoyaltyProgramProcessCondition {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &LOYALTY_PROGRAM_PROCESS_CONDITION_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct LoyaltyProgramProcessConditionFilterCriteria {
     #[serde(rename = "operator")]
@@ -7829,6 +8359,48 @@ pub struct LoyaltyProgramProcessConditionFilterCriteria {
     pub value: Option<String>,
     #[serde(rename = "valueType")]
     pub value_type: LoyaltyPgmProcCondType,
+}
+impl<'de> serde::Deserialize<'de> for LoyaltyProgramProcessConditionFilterCriteria {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for LoyaltyProgramProcessConditionFilterCriteria {
+    const NAME: &'static str = "LoyaltyProgramProcessConditionFilterCriteria";
+    const FIELDS: &'static [&'static str] = &[
+        "operator",
+        "sequence",
+        "sourceFieldName",
+        "value",
+        "valueType",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, required, skip_xml_markup_attribute, Keys};
+        let mut slot_operator = None;
+        let mut slot_sequence = None;
+        let mut slot_source_field_name = None;
+        let mut slot_value = None;
+        let mut slot_value_type = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_operator, "operator", &mut map)?,
+                Some(1) => read_single(&mut slot_sequence, "sequence", &mut map)?,
+                Some(2) => read_single(&mut slot_source_field_name, "sourceFieldName", &mut map)?,
+                Some(3) => read_single(&mut slot_value, "value", &mut map)?,
+                Some(4) => read_single(&mut slot_value_type, "valueType", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        let slot_operator = required(slot_operator, "operator", &map)?;
+        let slot_value_type = required(slot_value_type, "valueType", &map)?;
+        Ok(Self {
+            operator: slot_operator,
+            sequence: slot_sequence.unwrap_or_default(),
+            source_field_name: slot_source_field_name.unwrap_or_default(),
+            value: slot_value.unwrap_or_default(),
+            value_type: slot_value_type,
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl LoyaltyProgramProcessConditionFilterCriteria {
@@ -7947,22 +8519,16 @@ impl crate::descriptor::Described for LoyaltyProgramProcessConditionFilterCriter
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &LOYALTY_PROGRAM_PROCESS_CONDITION_FILTER_CRITERIA_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct LoyaltyProgramProcessParameter {
     #[serde(rename = "condition", default, skip_serializing_if = "Option::is_none")]
     pub condition: Option<LoyaltyProgramProcessCondition>,
-    #[serde(
-        rename = "dataType",
-        default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "dataType", default, skip_serializing_if = "Option::is_none")]
     pub data_type: Option<LoyaltyPgmProcParmDataType>,
     #[serde(
         rename = "decimalPlaces",
         default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub decimal_places: Option<i32>,
@@ -7975,23 +8541,12 @@ pub struct LoyaltyProgramProcessParameter {
     #[serde(
         rename = "isCollection",
         default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_collection: Option<bool>,
-    #[serde(
-        rename = "isInput",
-        default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "isInput", default, skip_serializing_if = "Option::is_none")]
     pub is_input: Option<bool>,
-    #[serde(
-        rename = "isOutput",
-        default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "isOutput", default, skip_serializing_if = "Option::is_none")]
     pub is_output: Option<bool>,
     #[serde(
         rename = "objectName",
@@ -8004,12 +8559,99 @@ pub struct LoyaltyProgramProcessParameter {
     #[serde(
         rename = "parameterType",
         default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub parameter_type: Option<LoyaltyPgmProcParmType>,
     #[serde(rename = "value", default, skip_serializing_if = "Option::is_none")]
     pub value: Option<String>,
+}
+impl<'de> serde::Deserialize<'de> for LoyaltyProgramProcessParameter {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for LoyaltyProgramProcessParameter {
+    const NAME: &'static str = "LoyaltyProgramProcessParameter";
+    const FIELDS: &'static [&'static str] = &[
+        "condition",
+        "dataType",
+        "decimalPlaces",
+        "description",
+        "isCollection",
+        "isInput",
+        "isOutput",
+        "objectName",
+        "parameterName",
+        "parameterType",
+        "value",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, read_single_as, skip_xml_markup_attribute, Keys};
+        let mut slot_condition = None;
+        let mut slot_data_type = None;
+        let mut slot_decimal_places = None;
+        let mut slot_description = None;
+        let mut slot_is_collection = None;
+        let mut slot_is_input = None;
+        let mut slot_is_output = None;
+        let mut slot_object_name = None;
+        let mut slot_parameter_name = None;
+        let mut slot_parameter_type = None;
+        let mut slot_value = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_condition, "condition", &mut map)?,
+                Some(1) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_data_type,
+                    "dataType",
+                    &mut map,
+                )?,
+                Some(2) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_decimal_places,
+                    "decimalPlaces",
+                    &mut map,
+                )?,
+                Some(3) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(4) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_collection,
+                    "isCollection",
+                    &mut map,
+                )?,
+                Some(5) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_input,
+                    "isInput",
+                    &mut map,
+                )?,
+                Some(6) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_output,
+                    "isOutput",
+                    &mut map,
+                )?,
+                Some(7) => read_single(&mut slot_object_name, "objectName", &mut map)?,
+                Some(8) => read_single(&mut slot_parameter_name, "parameterName", &mut map)?,
+                Some(9) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_parameter_type,
+                    "parameterType",
+                    &mut map,
+                )?,
+                Some(10) => read_single(&mut slot_value, "value", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            condition: slot_condition.unwrap_or_default(),
+            data_type: slot_data_type.unwrap_or_default(),
+            decimal_places: slot_decimal_places.unwrap_or_default(),
+            description: slot_description.unwrap_or_default(),
+            is_collection: slot_is_collection.unwrap_or_default(),
+            is_input: slot_is_input.unwrap_or_default(),
+            is_output: slot_is_output.unwrap_or_default(),
+            object_name: slot_object_name.unwrap_or_default(),
+            parameter_name: slot_parameter_name.unwrap_or_default(),
+            parameter_type: slot_parameter_type.unwrap_or_default(),
+            value: slot_value.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl LoyaltyProgramProcessParameter {
@@ -8302,7 +8944,9 @@ impl<'de> crate::struct_reader::FromMap<'de> for LoyaltyProgramProcessRule {
         "stepMappings",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        use crate::struct_reader::{
+            append, read_single, read_single_as, skip_xml_markup_attribute, Keys,
+        };
         let mut slot_actions = Default::default();
         let mut slot_conditions = Default::default();
         let mut slot_description = None;
@@ -8335,7 +8979,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for LoyaltyProgramProcessRule {
                     &mut map,
                 )?,
                 Some(10) => append(&mut slot_step_mappings, &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -8592,7 +9236,7 @@ impl crate::descriptor::Described for LoyaltyProgramProcessRule {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &LOYALTY_PROGRAM_PROCESS_RULE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct LoyaltyProgramProcessRuleStepMapping {
     #[serde(rename = "associatedStep", default)]
@@ -8605,6 +9249,34 @@ pub struct LoyaltyProgramProcessRuleStepMapping {
     pub parent_step: Option<String>,
     #[serde(rename = "sequence", default)]
     pub sequence: i32,
+}
+impl<'de> serde::Deserialize<'de> for LoyaltyProgramProcessRuleStepMapping {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for LoyaltyProgramProcessRuleStepMapping {
+    const NAME: &'static str = "LoyaltyProgramProcessRuleStepMapping";
+    const FIELDS: &'static [&'static str] = &["associatedStep", "parentStep", "sequence"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, skip_xml_markup_attribute, Keys};
+        let mut slot_associated_step = None;
+        let mut slot_parent_step = None;
+        let mut slot_sequence = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_associated_step, "associatedStep", &mut map)?,
+                Some(1) => read_single(&mut slot_parent_step, "parentStep", &mut map)?,
+                Some(2) => read_single(&mut slot_sequence, "sequence", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            associated_step: slot_associated_step.unwrap_or_default(),
+            parent_step: slot_parent_step.unwrap_or_default(),
+            sequence: slot_sequence.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl LoyaltyProgramProcessRuleStepMapping {
@@ -8708,7 +9380,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for LoyaltyProgramSetup {
     const NAME: &'static str = "LoyaltyProgramSetup";
     const FIELDS: &'static [&'static str] = &["fullName", "label", "programProcesses"];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, Keys};
+        use crate::struct_reader::{append, read_single, skip_xml_markup_attribute, Keys};
         let mut slot_full_name = None;
         let mut slot_label = None;
         let mut slot_program_processes = Default::default();
@@ -8717,7 +9389,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for LoyaltyProgramSetup {
                 Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
                 Some(1) => read_single(&mut slot_label, "label", &mut map)?,
                 Some(2) => append(&mut slot_program_processes, &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -8818,7 +9490,7 @@ impl crate::component::MetadataType for LoyaltyProgramSetup {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ProductCatalogManagementSettings {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -8835,6 +9507,48 @@ pub struct ProductCatalogManagementSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub product_deep_clone_expression_set_org_value: Option<String>,
+}
+impl<'de> serde::Deserialize<'de> for ProductCatalogManagementSettings {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for ProductCatalogManagementSettings {
+    const NAME: &'static str = "ProductCatalogManagementSettings";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "productDeepCloneContextDefOrgValue",
+        "productDeepCloneExpressionSetOrgValue",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, skip_xml_markup_attribute, Keys};
+        let mut slot_full_name = None;
+        let mut slot_product_deep_clone_context_def_org_value = None;
+        let mut slot_product_deep_clone_expression_set_org_value = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(
+                    &mut slot_product_deep_clone_context_def_org_value,
+                    "productDeepCloneContextDefOrgValue",
+                    &mut map,
+                )?,
+                Some(2) => read_single(
+                    &mut slot_product_deep_clone_expression_set_org_value,
+                    "productDeepCloneExpressionSetOrgValue",
+                    &mut map,
+                )?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            product_deep_clone_context_def_org_value: slot_product_deep_clone_context_def_org_value
+                .unwrap_or_default(),
+            product_deep_clone_expression_set_org_value:
+                slot_product_deep_clone_expression_set_org_value.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl ProductCatalogManagementSettings {
@@ -8929,7 +9643,7 @@ impl crate::traits::SettingsType for ProductCatalogManagementSettings {
     const SCRATCH_DEF_KEY: &'static str = "productCatalogManagementSettings";
     const MEMBER_NAME: &'static str = "ProductCatalogManagement";
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ProductSpecificationRecType {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -8942,6 +9656,50 @@ pub struct ProductSpecificationRecType {
     pub product_specification_type: String,
     #[serde(rename = "recordType", default)]
     pub record_type: String,
+}
+impl<'de> serde::Deserialize<'de> for ProductSpecificationRecType {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for ProductSpecificationRecType {
+    const NAME: &'static str = "ProductSpecificationRecType";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "isCommercial",
+        "masterLabel",
+        "productSpecificationType",
+        "recordType",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, skip_xml_markup_attribute, Keys};
+        let mut slot_full_name = None;
+        let mut slot_is_commercial = None;
+        let mut slot_master_label = None;
+        let mut slot_product_specification_type = None;
+        let mut slot_record_type = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(&mut slot_is_commercial, "isCommercial", &mut map)?,
+                Some(2) => read_single(&mut slot_master_label, "masterLabel", &mut map)?,
+                Some(3) => read_single(
+                    &mut slot_product_specification_type,
+                    "productSpecificationType",
+                    &mut map,
+                )?,
+                Some(4) => read_single(&mut slot_record_type, "recordType", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            is_commercial: slot_is_commercial.unwrap_or_default(),
+            master_label: slot_master_label.unwrap_or_default(),
+            product_specification_type: slot_product_specification_type.unwrap_or_default(),
+            record_type: slot_record_type.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl ProductSpecificationRecType {
@@ -9076,7 +9834,7 @@ impl crate::component::MetadataType for ProductSpecificationRecType {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ProductSpecificationType {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -9089,6 +9847,34 @@ pub struct ProductSpecificationType {
     pub description: Option<String>,
     #[serde(rename = "masterLabel", default)]
     pub master_label: String,
+}
+impl<'de> serde::Deserialize<'de> for ProductSpecificationType {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for ProductSpecificationType {
+    const NAME: &'static str = "ProductSpecificationType";
+    const FIELDS: &'static [&'static str] = &["fullName", "description", "masterLabel"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, skip_xml_markup_attribute, Keys};
+        let mut slot_full_name = None;
+        let mut slot_description = None;
+        let mut slot_master_label = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(2) => read_single(&mut slot_master_label, "masterLabel", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            description: slot_description.unwrap_or_default(),
+            master_label: slot_master_label.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl ProductSpecificationType {

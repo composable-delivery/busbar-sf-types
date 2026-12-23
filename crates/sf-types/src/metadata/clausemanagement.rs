@@ -3,7 +3,7 @@
 /// The Metadata API type `ClauseCatgConfiguration`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-clausecatgconfiguration.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ClauseCatgConfiguration {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -17,7 +17,6 @@ pub struct ClauseCatgConfiguration {
     #[serde(
         rename = "isProtected",
         default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_protected: Option<bool>,
@@ -25,6 +24,53 @@ pub struct ClauseCatgConfiguration {
     pub master_label: String,
     #[serde(rename = "usageType")]
     pub usage_type: ClmCategoryUsageType,
+}
+impl<'de> serde::Deserialize<'de> for ClauseCatgConfiguration {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for ClauseCatgConfiguration {
+    const NAME: &'static str = "ClauseCatgConfiguration";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "description",
+        "isProtected",
+        "masterLabel",
+        "usageType",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{
+            read_single, read_single_as, required, skip_xml_markup_attribute, Keys,
+        };
+        let mut slot_full_name = None;
+        let mut slot_description = None;
+        let mut slot_is_protected = None;
+        let mut slot_master_label = None;
+        let mut slot_usage_type = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(2) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_protected,
+                    "isProtected",
+                    &mut map,
+                )?,
+                Some(3) => read_single(&mut slot_master_label, "masterLabel", &mut map)?,
+                Some(4) => read_single(&mut slot_usage_type, "usageType", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        let slot_usage_type = required(slot_usage_type, "usageType", &map)?;
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            description: slot_description.unwrap_or_default(),
+            is_protected: slot_is_protected.unwrap_or_default(),
+            master_label: slot_master_label.unwrap_or_default(),
+            usage_type: slot_usage_type,
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl ClauseCatgConfiguration {

@@ -7,9 +7,11 @@
 //! and the element's text as written, so a document that has no other attribute and no child
 //! element on the `value` element is written back with the same `value` element.
 
+use crate::struct_reader::{read_single, skip_xml_markup_attribute, FromMap, Keys};
 use jiff::civil::Date;
 use jiff::Timestamp;
-use serde::{Deserialize, Serialize};
+use serde::de::MapAccess;
+use serde::{Deserialize, Deserializer, Serialize};
 
 /// The `xsi:type` of text.
 const XSD_STRING: &str = "xsd:string";
@@ -52,15 +54,10 @@ const XSD_DATE_TIME: &str = "xsd:dateTime";
 ///
 /// The XML reader gives an attribute's name without its prefix, so the field names `@xsi:type`
 /// and `@xsi:nil` alone would match no attribute. The fields therefore also accept the keys
-/// `@type` and `@nil`, and the XML reader reads an attribute named `type` or `nil`, in any
-/// namespace or none, as `xsi:type` or `xsi:nil`. The writer always writes the `xsi` prefix.
-///
-/// [`Document::update`](crate::document::Document::update) does not match an attribute that
-/// has no namespace with the attribute of the instance namespace. An update of the rest of
-/// the element leaves the attribute as written. An update that gives the attribute another
-/// value, or removes it, writes or removes the attribute of the instance namespace and leaves
-/// the one that has none, so the document does not read back as the value, and the update is
-/// refused with [`UpdateError::NotApplied`](crate::document::UpdateError::NotApplied).
+/// `@type` and `@nil`. A typed read of a document refuses an attribute named `type` or `nil`
+/// that does not have the prefix `xsi`, as it refuses every attribute a type does not
+/// declare, so the keys are those of `xsi:type` and `xsi:nil`. The writer always writes the
+/// `xsi` prefix. A key that is none of these is refused.
 ///
 /// # Building a value
 ///
@@ -84,29 +81,49 @@ const XSD_DATE_TIME: &str = "xsd:dateTime";
 /// assert_eq!(XsiValue::double(42.0).text.as_deref(), Some("42.0"));
 /// assert!(XsiValue::nil().is_nil());
 /// ```
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default, Serialize, Deserialize)]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default, Serialize)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 #[non_exhaustive]
 pub struct XsiValue {
     /// The value of the `xsi:type` attribute, such as `xsd:string`.
-    #[serde(
-        rename = "@xsi:type",
-        alias = "@type",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "@xsi:type", default, skip_serializing_if = "Option::is_none")]
     pub xsi_type: Option<String>,
     /// The value of the `xsi:nil` attribute, such as `true`.
-    #[serde(
-        rename = "@xsi:nil",
-        alias = "@nil",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "@xsi:nil", default, skip_serializing_if = "Option::is_none")]
     pub xsi_nil: Option<String>,
     /// The text of the element.
     #[serde(rename = "$text", default, skip_serializing_if = "Option::is_none")]
     pub text: Option<String>,
+}
+
+impl<'de> Deserialize<'de> for XsiValue {
+    fn deserialize<D: Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+
+/// Each attribute is read from the key of its field and from the key the XML reader gives,
+/// which is the attribute's name without its prefix.
+impl<'de> FromMap<'de> for XsiValue {
+    const NAME: &'static str = "XsiValue";
+    const FIELDS: &'static [&'static str] = &["@xsi:type", "@type", "@xsi:nil", "@nil", "$text"];
+
+    fn from_map<A: MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        let (mut xsi_type, mut xsi_nil, mut text) = (None, None, None);
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0 | 1) => read_single(&mut xsi_type, "@xsi:type", &mut map)?,
+                Some(2 | 3) => read_single(&mut xsi_nil, "@xsi:nil", &mut map)?,
+                Some(4) => read_single(&mut text, "$text", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            xsi_type: xsi_type.unwrap_or_default(),
+            xsi_nil: xsi_nil.unwrap_or_default(),
+            text: text.unwrap_or_default(),
+        })
+    }
 }
 
 impl XsiValue {

@@ -3,7 +3,7 @@
 /// The Metadata API type `InboundCertificate`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-inboundcertificate.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct InboundCertificate {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -18,6 +18,51 @@ pub struct InboundCertificate {
     pub master_label: String,
     #[serde(rename = "serialId", default)]
     pub serial_id: String,
+}
+impl<'de> serde::Deserialize<'de> for InboundCertificate {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for InboundCertificate {
+    const NAME: &'static str = "InboundCertificate";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "content",
+        "expirationDate",
+        "issuer",
+        "masterLabel",
+        "serialId",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, required, skip_xml_markup_attribute, Keys};
+        let mut slot_full_name = None;
+        let mut slot_content = None;
+        let mut slot_expiration_date = None;
+        let mut slot_issuer = None;
+        let mut slot_master_label = None;
+        let mut slot_serial_id = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(&mut slot_content, "content", &mut map)?,
+                Some(2) => read_single(&mut slot_expiration_date, "expirationDate", &mut map)?,
+                Some(3) => read_single(&mut slot_issuer, "issuer", &mut map)?,
+                Some(4) => read_single(&mut slot_master_label, "masterLabel", &mut map)?,
+                Some(5) => read_single(&mut slot_serial_id, "serialId", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        let slot_expiration_date = required(slot_expiration_date, "expirationDate", &map)?;
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            content: slot_content.unwrap_or_default(),
+            expiration_date: slot_expiration_date,
+            issuer: slot_issuer.unwrap_or_default(),
+            master_label: slot_master_label.unwrap_or_default(),
+            serial_id: slot_serial_id.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl InboundCertificate {

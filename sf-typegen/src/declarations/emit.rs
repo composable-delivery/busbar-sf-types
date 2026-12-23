@@ -232,19 +232,6 @@ fn decimal_schema(field: &Field) -> Option<TokenStream> {
     Some(quote! { #[cfg_attr(feature = "schemars", schemars(with = #text #pattern))] })
 }
 
-/// The function a derived struct names in `#[serde(deserialize_with = "...")]` to read a field
-/// through `reader`, the path of an implementation of `struct_reader::ReadAs`.
-fn deserialize_with(reader: &str) -> String {
-    format!("crate::struct_reader::deserialize_as::<{reader}, _, _>")
-}
-
-/// Whether any field in `fields` is a list or map, requiring a custom `FromMap` implementation.
-fn has_appended_field(fields: &[Field]) -> bool {
-    fields
-        .iter()
-        .any(|f| matches!(f.multiplicity, Multiplicity::List | Multiplicity::Map))
-}
-
 /// Whether `field` is one `XsiValue`, which the XML reader would read as `None` for an element
 /// with `xsi:nil="true"` unless `crate::xsi_value_reader::some` reads it.
 fn holds_one_xsi_value(field: &Field) -> bool {
@@ -750,9 +737,8 @@ impl<'m> Emitter<'m> {
     }
 
     /// The path of the type that reads `field` in place of the field's own `Deserialize`, if
-    /// any: an implementation of `struct_reader::ReadAs` for the field's type. A generated
-    /// `FromMap` implementation names it, and a derived struct reads through it with
-    /// [`deserialize_with`].
+    /// any: an implementation of `struct_reader::ReadAs` for the field's type, which the
+    /// generated `FromMap` implementation names.
     fn field_reader(&self, field: &Field) -> Option<&'static str> {
         if let Some(reader) = self.enum_list_reader(field) {
             return Some(reader);
@@ -830,42 +816,21 @@ impl<'m> Emitter<'m> {
                 declared_enum(&name, &t.rust_name, variants, doc.as_ref(), description)
             }
             Body::Struct(fields) => {
-                let custom_deserialize = has_appended_field(fields);
                 let fields = fields.iter().map(|f| {
                     let field = ident(&f.rust_name);
                     let ty = self.field_type(f, &t.module);
                     let overlay_name = &f.wire_name;
                     let wire = &f.serde_name();
-                    let serde = if custom_deserialize {
-                        // `Deserialize` is written by `deserialize::impls`; `default` stays for
-                        // `schemars`, which leaves a field that has one out of `required`.
-                        match (f.presence, self.has_default(f)) {
-                            (Presence::Optional, _) => {
-                                quote! { #[serde(rename = #wire, default, skip_serializing_if = "Option::is_none")] }
-                            }
-                            (Presence::Required, true) => {
-                                quote! { #[serde(rename = #wire, default)] }
-                            }
-                            (Presence::Required, false) => quote! { #[serde(rename = #wire)] },
+                    // `Deserialize` is written by `deserialize::impls`; `default` stays for
+                    // `schemars`, which leaves a field that has one out of `required`.
+                    let serde = match (f.presence, self.has_default(f)) {
+                        (Presence::Optional, _) => {
+                            quote! { #[serde(rename = #wire, default, skip_serializing_if = "Option::is_none")] }
                         }
-                    } else {
-                        match (f.presence, self.field_reader(f)) {
-                            (Presence::Optional, Some(reader)) => {
-                                let function = deserialize_with(reader);
-                                quote! { #[serde(rename = #wire, default, deserialize_with = #function, skip_serializing_if = "Option::is_none")] }
-                            }
-                            (Presence::Required, Some(reader)) => {
-                                let function = deserialize_with(reader);
-                                quote! { #[serde(rename = #wire, default, deserialize_with = #function)] }
-                            }
-                            (Presence::Optional, None) => {
-                                quote! { #[serde(rename = #wire, default, skip_serializing_if = "Option::is_none")] }
-                            }
-                            (Presence::Required, None) if self.absent_reads_as_default(f) => {
-                                quote! { #[serde(rename = #wire, default)] }
-                            }
-                            (Presence::Required, None) => quote! { #[serde(rename = #wire)] },
+                        (Presence::Required, true) => {
+                            quote! { #[serde(rename = #wire, default)] }
                         }
+                        (Presence::Required, false) => quote! { #[serde(rename = #wire)] },
                     };
                     let field_doc = overlay.and_then(|o| o.fields.get(overlay_name)).map(|text| {
                         let text = format!(" {text}");
@@ -875,8 +840,6 @@ impl<'m> Emitter<'m> {
                     quote! { #field_doc #serde #schema pub #field: #ty }
                 });
                 let default = t.default.then(|| quote! { , Default });
-                let deserialize_derive =
-                    (!custom_deserialize).then(|| quote! { , serde::Deserialize });
                 let attributes: Vec<&str> = self
                     .model
                     .fields(id)
@@ -898,7 +861,7 @@ impl<'m> Emitter<'m> {
                 quote! {
                     #doc
                     #attribute_doc
-                    #[derive(Debug, Clone, PartialEq, serde::Serialize #deserialize_derive #default)]
+                    #[derive(Debug, Clone, PartialEq, serde::Serialize #default)]
                     #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
                     pub struct #name { #(#fields,)* }
                 }
@@ -916,9 +879,7 @@ impl<'m> Emitter<'m> {
             _ => TokenStream::new(),
         };
         let deserialize = match &t.body {
-            Body::Struct(fields)
-                if !self.declared.contains_key(&id) && has_appended_field(fields) =>
-            {
+            Body::Struct(fields) if !self.declared.contains_key(&id) => {
                 deserialize::impls(&name, &self.field_reads(fields))
             }
             _ => TokenStream::new(),

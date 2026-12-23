@@ -157,6 +157,9 @@ What to change: a `match` on `XmlError` needs a wildcard arm, and code that read
 |---|---|---|
 | Root element | not checked: a document of any root was read as the type | its local name must be `XML_ROOT_ELEMENT`, and only whitespace, comments and processing instructions may follow it |
 | An element the type does not declare | ignored | refused with `XmlError::Undeclared`, which lists the path of each such element; a root element of another name is one |
+| An attribute the type does not declare, other than a namespace declaration (`xmlns`, `xmlns:prefix`) or an attribute of the `xsi` namespace | ignored | refused with `XmlError::Undeclared`, which lists the path of the element, then `/@` and the attribute's name; this includes an attribute on an element that holds text, and a `type` or `nil` attribute without the `xsi` prefix, which 0.0.1 read as `xsi:type` or `xsi:nil` |
+| Text between the child elements of a struct | ignored | refused with `XmlError::Deserialize` |
+| A JSON key that no field of the struct declares | ignored | refused with serde's unknown-field error, which names the key and lists the declared ones |
 | An element whose text is not a value of the enum its field holds | refused by serde's derive | refused with `XmlError::UndeclaredValues`, which lists the path of each such element, when the document holds no undeclared element |
 | An element that states `xsi:nil="true"` in a field that cannot be without a value | not checked | refused with `XmlError::NilRequired`, which lists the path of each such element, when the document holds nothing undeclared |
 | Size | not bounded | scanned under `document::Limits::DEFAULT`: 32 MiB, 128 open elements, names of 255 bytes, 64 attributes on an element, 4 000 000 nodes |
@@ -249,7 +252,7 @@ A `sobjects::Picklist` holds a listed value of its enum or the text an org retur
 |---|---|---|
 | `schema_registry::all_schema_types()` | the names `schema_for_type` accepts | removed; `descriptor::catalog().types()` lists the enabled types |
 | `schema_registry::schema_for_type` | by type name | by Rust name, or `module::Name` for a name two modules share |
-| Struct derives | `Debug, Clone, Serialize, Deserialize, Default` | the same and `PartialEq`, except the eleven structs without `Default` named under [required fields](#breaking-required-and-optional-fields); structs with list or map fields use a generated `Deserialize` implementation (reading from a map and not from a sequence), while structs without list or map fields derive `Deserialize` |
+| Struct derives | `Debug, Clone, Serialize, Deserialize, Default` | the same and `PartialEq`, except the eleven structs without `Default` named under [required fields](#breaking-required-and-optional-fields); `Deserialize` is a generated implementation in place of the derive: it reads from a map and not from a sequence, and refuses a key that no field declares |
 | docs.rs | built with every feature | built with every feature but `schemars`, whose derives take the build past the memory docs.rs allows |
 
 ## New: `document`, a metadata document as written

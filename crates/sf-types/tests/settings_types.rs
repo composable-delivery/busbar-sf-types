@@ -116,7 +116,7 @@ fn the_member_of_every_settings_type_followed_by_settings_is_its_root_element() 
         );
         assert_eq!(
             refusal(parse_component(name, &other)),
-            ["the document holds elements the type does not declare: Other"],
+            ["the document holds elements or attributes the type does not declare: Other"],
             "{name}"
         );
         // A document with that root is read, or refused for its content: an empty document

@@ -3,7 +3,7 @@
 /// The Metadata API type `AgentforceAccountManagementSettings`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-agentforceaccountmanagementsettings.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct AgentforceAccountManagementSettings {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -11,10 +11,38 @@ pub struct AgentforceAccountManagementSettings {
     #[serde(
         rename = "enableAccountManagement",
         default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_account_management: Option<bool>,
+}
+impl<'de> serde::Deserialize<'de> for AgentforceAccountManagementSettings {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for AgentforceAccountManagementSettings {
+    const NAME: &'static str = "AgentforceAccountManagementSettings";
+    const FIELDS: &'static [&'static str] = &["fullName", "enableAccountManagement"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, read_single_as, skip_xml_markup_attribute, Keys};
+        let mut slot_full_name = None;
+        let mut slot_enable_account_management = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_enable_account_management,
+                    "enableAccountManagement",
+                    &mut map,
+                )?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            enable_account_management: slot_enable_account_management.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl AgentforceAccountManagementSettings {
@@ -89,7 +117,7 @@ impl crate::traits::SettingsType for AgentforceAccountManagementSettings {
 /// The Metadata API type `SalesDealAgentSettings`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-salesdealagentsettings.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct SalesDealAgentSettings {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -97,38 +125,101 @@ pub struct SalesDealAgentSettings {
     #[serde(
         rename = "enableAiGenActionItemRoleHierarchy",
         default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_ai_gen_action_item_role_hierarchy: Option<bool>,
     #[serde(
         rename = "enableDealAgent",
         default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_deal_agent: Option<bool>,
     #[serde(
         rename = "enableDealAgentAutoApproveAllTasks",
         default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_deal_agent_auto_approve_all_tasks: Option<bool>,
     #[serde(
         rename = "enablePipelineManagementWizardEligible",
         default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_pipeline_management_wizard_eligible: Option<bool>,
     #[serde(
         rename = "enableAiGenFieldUpdateUseOwnerLocale",
         default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_ai_gen_field_update_use_owner_locale: Option<bool>,
+}
+impl<'de> serde::Deserialize<'de> for SalesDealAgentSettings {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for SalesDealAgentSettings {
+    const NAME: &'static str = "SalesDealAgentSettings";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "enableAiGenActionItemRoleHierarchy",
+        "enableDealAgent",
+        "enableDealAgentAutoApproveAllTasks",
+        "enablePipelineManagementWizardEligible",
+        "enableAiGenFieldUpdateUseOwnerLocale",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, read_single_as, skip_xml_markup_attribute, Keys};
+        let mut slot_full_name = None;
+        let mut slot_enable_ai_gen_action_item_role_hierarchy = None;
+        let mut slot_enable_deal_agent = None;
+        let mut slot_enable_deal_agent_auto_approve_all_tasks = None;
+        let mut slot_enable_pipeline_management_wizard_eligible = None;
+        let mut slot_enable_ai_gen_field_update_use_owner_locale = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_enable_ai_gen_action_item_role_hierarchy,
+                    "enableAiGenActionItemRoleHierarchy",
+                    &mut map,
+                )?,
+                Some(2) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_enable_deal_agent,
+                    "enableDealAgent",
+                    &mut map,
+                )?,
+                Some(3) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_enable_deal_agent_auto_approve_all_tasks,
+                    "enableDealAgentAutoApproveAllTasks",
+                    &mut map,
+                )?,
+                Some(4) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_enable_pipeline_management_wizard_eligible,
+                    "enablePipelineManagementWizardEligible",
+                    &mut map,
+                )?,
+                Some(5) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_enable_ai_gen_field_update_use_owner_locale,
+                    "enableAiGenFieldUpdateUseOwnerLocale",
+                    &mut map,
+                )?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            enable_ai_gen_action_item_role_hierarchy: slot_enable_ai_gen_action_item_role_hierarchy
+                .unwrap_or_default(),
+            enable_deal_agent: slot_enable_deal_agent.unwrap_or_default(),
+            enable_deal_agent_auto_approve_all_tasks: slot_enable_deal_agent_auto_approve_all_tasks
+                .unwrap_or_default(),
+            enable_pipeline_management_wizard_eligible:
+                slot_enable_pipeline_management_wizard_eligible.unwrap_or_default(),
+            enable_ai_gen_field_update_use_owner_locale:
+                slot_enable_ai_gen_field_update_use_owner_locale.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl SalesDealAgentSettings {

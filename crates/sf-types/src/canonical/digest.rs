@@ -113,6 +113,7 @@ impl<'de> Deserialize<'de> for Digest {
 /// [`unclassified`](Self::unclassified) names each such list. [`compare`](Self::compare)
 /// reads two documents' digests.
 #[derive(Debug, Clone, PartialEq, Eq, Hash, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
 pub struct Digests {
     pub(super) basis: Digest,
     pub(super) ordered: Digest,
@@ -195,6 +196,7 @@ impl Digests {
 
 /// The unclassified lists of more than one item at one schema path of a document.
 #[derive(Debug, Clone, PartialEq, Eq, Hash, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
 pub struct UnclassifiedList {
     pub(super) path: String,
     pub(super) lists: usize,

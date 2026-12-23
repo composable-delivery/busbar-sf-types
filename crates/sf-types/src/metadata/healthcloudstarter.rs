@@ -42,7 +42,9 @@ impl<'de> crate::struct_reader::FromMap<'de> for CareRequestConfiguration {
         "masterLabel",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        use crate::struct_reader::{
+            append, read_single, read_single_as, skip_xml_markup_attribute, Keys,
+        };
         let mut slot_full_name = None;
         let mut slot_care_request_record_type = None;
         let mut slot_care_request_records = Default::default();
@@ -71,7 +73,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for CareRequestConfiguration {
                     &mut map,
                 )?,
                 Some(6) => read_single(&mut slot_master_label, "masterLabel", &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -257,11 +259,35 @@ impl crate::component::MetadataType for CareRequestConfiguration {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct CareRequestRecords {
     #[serde(rename = "careRequestRecord", default)]
     pub care_request_record: String,
+}
+impl<'de> serde::Deserialize<'de> for CareRequestRecords {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for CareRequestRecords {
+    const NAME: &'static str = "CareRequestRecords";
+    const FIELDS: &'static [&'static str] = &["careRequestRecord"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, skip_xml_markup_attribute, Keys};
+        let mut slot_care_request_record = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => {
+                    read_single(&mut slot_care_request_record, "careRequestRecord", &mut map)?
+                }
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            care_request_record: slot_care_request_record.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl CareRequestRecords {

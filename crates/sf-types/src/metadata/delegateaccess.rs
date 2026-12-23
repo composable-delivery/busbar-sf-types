@@ -44,7 +44,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for DelegateGroup {
         "roles",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, Keys};
+        use crate::struct_reader::{append, read_single, skip_xml_markup_attribute, Keys};
         let mut slot_full_name = None;
         let mut slot_custom_objects = Default::default();
         let mut slot_groups = Default::default();
@@ -65,7 +65,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for DelegateGroup {
                 Some(6) => append(&mut slot_permission_sets, &mut map)?,
                 Some(7) => append(&mut slot_profiles, &mut map)?,
                 Some(8) => append(&mut slot_roles, &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {

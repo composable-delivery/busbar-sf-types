@@ -66,7 +66,7 @@ impl crate::descriptor::Described for VirtualVisitComprehendServiceType {
 /// The Metadata API type `VirtualVisitConfig`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-virtualvisitconfig.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct VirtualVisitConfig {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -74,7 +74,6 @@ pub struct VirtualVisitConfig {
     #[serde(
         rename = "comprehendServiceType",
         default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub comprehend_service_type: Option<VirtualVisitComprehendServiceType>,
@@ -105,7 +104,6 @@ pub struct VirtualVisitConfig {
     #[serde(
         rename = "isProtected",
         default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_protected: Option<bool>,
@@ -129,12 +127,7 @@ pub struct VirtualVisitConfig {
         skip_serializing_if = "Option::is_none"
     )]
     pub storage_bucket_name: Option<String>,
-    #[serde(
-        rename = "usageType",
-        default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "usageType", default, skip_serializing_if = "Option::is_none")]
     pub usage_type: Option<VirtualVisitUsageType>,
     #[serde(
         rename = "videoCallApptTypeValue",
@@ -151,10 +144,132 @@ pub struct VirtualVisitConfig {
     #[serde(
         rename = "visitRegion",
         default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub visit_region: Option<VirtualVisitVisitRegion>,
+}
+impl<'de> serde::Deserialize<'de> for VirtualVisitConfig {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for VirtualVisitConfig {
+    const NAME: &'static str = "VirtualVisitConfig";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "comprehendServiceType",
+        "experienceCloudSiteUrl",
+        "externalMsgServiceIdentifier",
+        "externalRoleIdentifier",
+        "externalUserIdentifier",
+        "isProtected",
+        "masterLabel",
+        "messagingRegion",
+        "namedCredential",
+        "storageBucketName",
+        "usageType",
+        "videoCallApptTypeValue",
+        "videoControlRegion",
+        "visitRegion",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, read_single_as, skip_xml_markup_attribute, Keys};
+        let mut slot_full_name = None;
+        let mut slot_comprehend_service_type = None;
+        let mut slot_experience_cloud_site_url = None;
+        let mut slot_external_msg_service_identifier = None;
+        let mut slot_external_role_identifier = None;
+        let mut slot_external_user_identifier = None;
+        let mut slot_is_protected = None;
+        let mut slot_master_label = None;
+        let mut slot_messaging_region = None;
+        let mut slot_named_credential = None;
+        let mut slot_storage_bucket_name = None;
+        let mut slot_usage_type = None;
+        let mut slot_video_call_appt_type_value = None;
+        let mut slot_video_control_region = None;
+        let mut slot_visit_region = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_comprehend_service_type,
+                    "comprehendServiceType",
+                    &mut map,
+                )?,
+                Some(2) => read_single(
+                    &mut slot_experience_cloud_site_url,
+                    "experienceCloudSiteUrl",
+                    &mut map,
+                )?,
+                Some(3) => read_single(
+                    &mut slot_external_msg_service_identifier,
+                    "externalMsgServiceIdentifier",
+                    &mut map,
+                )?,
+                Some(4) => read_single(
+                    &mut slot_external_role_identifier,
+                    "externalRoleIdentifier",
+                    &mut map,
+                )?,
+                Some(5) => read_single(
+                    &mut slot_external_user_identifier,
+                    "externalUserIdentifier",
+                    &mut map,
+                )?,
+                Some(6) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_protected,
+                    "isProtected",
+                    &mut map,
+                )?,
+                Some(7) => read_single(&mut slot_master_label, "masterLabel", &mut map)?,
+                Some(8) => read_single(&mut slot_messaging_region, "messagingRegion", &mut map)?,
+                Some(9) => read_single(&mut slot_named_credential, "namedCredential", &mut map)?,
+                Some(10) => {
+                    read_single(&mut slot_storage_bucket_name, "storageBucketName", &mut map)?
+                }
+                Some(11) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_usage_type,
+                    "usageType",
+                    &mut map,
+                )?,
+                Some(12) => read_single(
+                    &mut slot_video_call_appt_type_value,
+                    "videoCallApptTypeValue",
+                    &mut map,
+                )?,
+                Some(13) => read_single(
+                    &mut slot_video_control_region,
+                    "videoControlRegion",
+                    &mut map,
+                )?,
+                Some(14) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_visit_region,
+                    "visitRegion",
+                    &mut map,
+                )?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            comprehend_service_type: slot_comprehend_service_type.unwrap_or_default(),
+            experience_cloud_site_url: slot_experience_cloud_site_url.unwrap_or_default(),
+            external_msg_service_identifier: slot_external_msg_service_identifier
+                .unwrap_or_default(),
+            external_role_identifier: slot_external_role_identifier.unwrap_or_default(),
+            external_user_identifier: slot_external_user_identifier.unwrap_or_default(),
+            is_protected: slot_is_protected.unwrap_or_default(),
+            master_label: slot_master_label.unwrap_or_default(),
+            messaging_region: slot_messaging_region.unwrap_or_default(),
+            named_credential: slot_named_credential.unwrap_or_default(),
+            storage_bucket_name: slot_storage_bucket_name.unwrap_or_default(),
+            usage_type: slot_usage_type.unwrap_or_default(),
+            video_call_appt_type_value: slot_video_call_appt_type_value.unwrap_or_default(),
+            video_control_region: slot_video_control_region.unwrap_or_default(),
+            visit_region: slot_visit_region.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl VirtualVisitConfig {

@@ -157,7 +157,7 @@ impl crate::descriptor::Described for ServiceAISetupDefStatus {
 /// The Metadata API type `ServiceAISetupDefinition`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-serviceaisetupdefinition.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ServiceAISetupDefinition {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -174,6 +174,52 @@ pub struct ServiceAISetupDefinition {
         skip_serializing_if = "Option::is_none"
     )]
     pub supported_languages: Option<String>,
+}
+impl<'de> serde::Deserialize<'de> for ServiceAISetupDefinition {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for ServiceAISetupDefinition {
+    const NAME: &'static str = "ServiceAISetupDefinition";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "appSourceType",
+        "name",
+        "setupStatus",
+        "supportedLanguages",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, required, skip_xml_markup_attribute, Keys};
+        let mut slot_full_name = None;
+        let mut slot_app_source_type = None;
+        let mut slot_name = None;
+        let mut slot_setup_status = None;
+        let mut slot_supported_languages = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(&mut slot_app_source_type, "appSourceType", &mut map)?,
+                Some(2) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(3) => read_single(&mut slot_setup_status, "setupStatus", &mut map)?,
+                Some(4) => read_single(
+                    &mut slot_supported_languages,
+                    "supportedLanguages",
+                    &mut map,
+                )?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        let slot_app_source_type = required(slot_app_source_type, "appSourceType", &map)?;
+        let slot_setup_status = required(slot_setup_status, "setupStatus", &map)?;
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            app_source_type: slot_app_source_type,
+            name: slot_name.unwrap_or_default(),
+            setup_status: slot_setup_status,
+            supported_languages: slot_supported_languages.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl ServiceAISetupDefinition {
@@ -311,7 +357,7 @@ impl crate::component::MetadataType for ServiceAISetupDefinition {
 /// The Metadata API type `ServiceAISetupField`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-serviceaisetupfield.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ServiceAISetupField {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -328,6 +374,55 @@ pub struct ServiceAISetupField {
     pub name: String,
     #[serde(rename = "setupDefinition", default)]
     pub setup_definition: String,
+}
+impl<'de> serde::Deserialize<'de> for ServiceAISetupField {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for ServiceAISetupField {
+    const NAME: &'static str = "ServiceAISetupField";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "entity",
+        "field",
+        "fieldMappingType",
+        "fieldPosition",
+        "name",
+        "setupDefinition",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, required, skip_xml_markup_attribute, Keys};
+        let mut slot_full_name = None;
+        let mut slot_entity = None;
+        let mut slot_field = None;
+        let mut slot_field_mapping_type = None;
+        let mut slot_field_position = None;
+        let mut slot_name = None;
+        let mut slot_setup_definition = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(&mut slot_entity, "entity", &mut map)?,
+                Some(2) => read_single(&mut slot_field, "field", &mut map)?,
+                Some(3) => read_single(&mut slot_field_mapping_type, "fieldMappingType", &mut map)?,
+                Some(4) => read_single(&mut slot_field_position, "fieldPosition", &mut map)?,
+                Some(5) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(6) => read_single(&mut slot_setup_definition, "setupDefinition", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        let slot_field_mapping_type = required(slot_field_mapping_type, "fieldMappingType", &map)?;
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            entity: slot_entity.unwrap_or_default(),
+            field: slot_field.unwrap_or_default(),
+            field_mapping_type: slot_field_mapping_type,
+            field_position: slot_field_position.unwrap_or_default(),
+            name: slot_name.unwrap_or_default(),
+            setup_definition: slot_setup_definition.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl ServiceAISetupField {
@@ -711,7 +806,9 @@ impl<'de> crate::struct_reader::FromMap<'de> for ServiceChannel {
         "statusField",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        use crate::struct_reader::{
+            append, read_single, read_single_as, skip_xml_markup_attribute, Keys,
+        };
         let mut slot_full_name = None;
         let mut slot_acw_extension_duration = None;
         let mut slot_after_convo_work_max_time = None;
@@ -802,7 +899,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for ServiceChannel {
                 Some(16) => append(&mut slot_service_channel_field_priorities, &mut map)?,
                 Some(17) => append(&mut slot_service_channel_status_field_mappings, &mut map)?,
                 Some(18) => read_single(&mut slot_status_field, "statusField", &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -1225,13 +1322,38 @@ impl crate::component::MetadataType for ServiceChannel {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ServiceChannelFieldPriority {
     #[serde(rename = "priority", default)]
     pub priority: i32,
     #[serde(rename = "value", default)]
     pub value: String,
+}
+impl<'de> serde::Deserialize<'de> for ServiceChannelFieldPriority {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for ServiceChannelFieldPriority {
+    const NAME: &'static str = "ServiceChannelFieldPriority";
+    const FIELDS: &'static [&'static str] = &["priority", "value"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, skip_xml_markup_attribute, Keys};
+        let mut slot_priority = None;
+        let mut slot_value = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_priority, "priority", &mut map)?,
+                Some(1) => read_single(&mut slot_value, "value", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            priority: slot_priority.unwrap_or_default(),
+            value: slot_value.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl ServiceChannelFieldPriority {
@@ -1310,12 +1432,12 @@ impl<'de> crate::struct_reader::FromMap<'de> for ServiceChannelStatus {
     const NAME: &'static str = "ServiceChannelStatus";
     const FIELDS: &'static [&'static str] = &["channel"];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, Keys};
+        use crate::struct_reader::{append, skip_xml_markup_attribute, Keys};
         let mut slot_channel = Default::default();
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
                 Some(0) => append(&mut slot_channel, &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -1363,13 +1485,39 @@ impl crate::descriptor::Described for ServiceChannelStatus {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &SERVICE_CHANNEL_STATUS_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ServiceChannelStatusFieldMapping {
     #[serde(rename = "type")]
     pub r#type: StatusFieldMappingType,
     #[serde(rename = "value", default)]
     pub value: String,
+}
+impl<'de> serde::Deserialize<'de> for ServiceChannelStatusFieldMapping {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for ServiceChannelStatusFieldMapping {
+    const NAME: &'static str = "ServiceChannelStatusFieldMapping";
+    const FIELDS: &'static [&'static str] = &["type", "value"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, required, skip_xml_markup_attribute, Keys};
+        let mut slot_type = None;
+        let mut slot_value = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_type, "type", &mut map)?,
+                Some(1) => read_single(&mut slot_value, "value", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        let slot_type = required(slot_type, "type", &map)?;
+        Ok(Self {
+            r#type: slot_type,
+            value: slot_value.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl ServiceChannelStatusFieldMapping {
@@ -1436,7 +1584,7 @@ impl crate::descriptor::Described for ServiceChannelStatusFieldMapping {
 /// The Metadata API type `ServicePresenceStatus`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-servicepresencestatus.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ServicePresenceStatus {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -1445,6 +1593,34 @@ pub struct ServicePresenceStatus {
     pub channels: Option<ServiceChannelStatus>,
     #[serde(rename = "label", default)]
     pub label: String,
+}
+impl<'de> serde::Deserialize<'de> for ServicePresenceStatus {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for ServicePresenceStatus {
+    const NAME: &'static str = "ServicePresenceStatus";
+    const FIELDS: &'static [&'static str] = &["fullName", "channels", "label"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, skip_xml_markup_attribute, Keys};
+        let mut slot_full_name = None;
+        let mut slot_channels = None;
+        let mut slot_label = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(&mut slot_channels, "channels", &mut map)?,
+                Some(2) => read_single(&mut slot_label, "label", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            channels: slot_channels.unwrap_or_default(),
+            label: slot_label.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl ServicePresenceStatus {

@@ -39,7 +39,9 @@ impl<'de> crate::struct_reader::FromMap<'de> for ApexClass {
         "status",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        use crate::struct_reader::{
+            append, read_single, read_single_as, skip_xml_markup_attribute, Keys,
+        };
         let mut slot_full_name = None;
         let mut slot_content = None;
         let mut slot_api_version = None;
@@ -56,7 +58,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for ApexClass {
                     "status",
                     &mut map,
                 )?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -316,7 +318,9 @@ impl<'de> crate::struct_reader::FromMap<'de> for ApexComponent {
         "packageVersions",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        use crate::struct_reader::{
+            append, read_single, read_single_as, skip_xml_markup_attribute, Keys,
+        };
         let mut slot_full_name = None;
         let mut slot_content = None;
         let mut slot_api_version = None;
@@ -335,7 +339,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for ApexComponent {
                 Some(3) => read_single(&mut slot_description, "description", &mut map)?,
                 Some(4) => read_single(&mut slot_label, "label", &mut map)?,
                 Some(5) => append(&mut slot_package_versions, &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -499,13 +503,38 @@ impl crate::component::WithContent for ApexComponent {
         self.content.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ApexEmailNotification {
     #[serde(rename = "email", default, skip_serializing_if = "Option::is_none")]
     pub email: Option<String>,
     #[serde(rename = "user", default, skip_serializing_if = "Option::is_none")]
     pub user: Option<String>,
+}
+impl<'de> serde::Deserialize<'de> for ApexEmailNotification {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for ApexEmailNotification {
+    const NAME: &'static str = "ApexEmailNotification";
+    const FIELDS: &'static [&'static str] = &["email", "user"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, skip_xml_markup_attribute, Keys};
+        let mut slot_email = None;
+        let mut slot_user = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_email, "email", &mut map)?,
+                Some(1) => read_single(&mut slot_user, "user", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            email: slot_email.unwrap_or_default(),
+            user: slot_user.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl ApexEmailNotification {
@@ -588,14 +617,14 @@ impl<'de> crate::struct_reader::FromMap<'de> for ApexEmailNotifications {
     const NAME: &'static str = "ApexEmailNotifications";
     const FIELDS: &'static [&'static str] = &["fullName", "apexEmailNotification"];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, Keys};
+        use crate::struct_reader::{append, read_single, skip_xml_markup_attribute, Keys};
         let mut slot_full_name = None;
         let mut slot_apex_email_notification = Default::default();
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
                 Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
                 Some(1) => append(&mut slot_apex_email_notification, &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -820,7 +849,9 @@ impl<'de> crate::struct_reader::FromMap<'de> for ApexPage {
         "packageVersions",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        use crate::struct_reader::{
+            append, read_single, read_single_as, skip_xml_markup_attribute, Keys,
+        };
         let mut slot_full_name = None;
         let mut slot_content = None;
         let mut slot_api_version = None;
@@ -847,7 +878,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for ApexPage {
                 Some(5) => read_single(&mut slot_description, "description", &mut map)?,
                 Some(6) => read_single(&mut slot_label, "label", &mut map)?,
                 Some(7) => append(&mut slot_package_versions, &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -1069,14 +1100,14 @@ impl<'de> crate::struct_reader::FromMap<'de> for ApexTestSuite {
     const NAME: &'static str = "ApexTestSuite";
     const FIELDS: &'static [&'static str] = &["fullName", "testClassName"];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, Keys};
+        use crate::struct_reader::{append, read_single, skip_xml_markup_attribute, Keys};
         let mut slot_full_name = None;
         let mut slot_test_class_name = Default::default();
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
                 Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
                 Some(1) => append(&mut slot_test_class_name, &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -1196,7 +1227,9 @@ impl<'de> crate::struct_reader::FromMap<'de> for ApexTrigger {
         "status",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, required, Keys};
+        use crate::struct_reader::{
+            append, read_single, required, skip_xml_markup_attribute, Keys,
+        };
         let mut slot_full_name = None;
         let mut slot_content = None;
         let mut slot_api_version = None;
@@ -1209,7 +1242,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for ApexTrigger {
                 Some(2) => read_single(&mut slot_api_version, "apiVersion", &mut map)?,
                 Some(3) => append(&mut slot_package_versions, &mut map)?,
                 Some(4) => read_single(&mut slot_status, "status", &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         let slot_status = required(slot_status, "status", &map)?;
@@ -1358,7 +1391,7 @@ impl crate::component::WithContent for ApexTrigger {
 /// The Metadata API type `DebugLevel`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-debuglevel.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct DebugLevel {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -1372,7 +1405,6 @@ pub struct DebugLevel {
     #[serde(
         rename = "dataAccess",
         default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub data_access: Option<ApexLogLevel>,
@@ -1380,12 +1412,7 @@ pub struct DebugLevel {
     pub database: ApexLogLevel,
     #[serde(rename = "label", default)]
     pub label: String,
-    #[serde(
-        rename = "nba",
-        default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "nba", default, skip_serializing_if = "Option::is_none")]
     pub nba: Option<ApexLogLevel>,
     #[serde(rename = "system")]
     pub system: ApexLogLevel,
@@ -1397,6 +1424,97 @@ pub struct DebugLevel {
     pub wave: ApexLogLevel,
     #[serde(rename = "workflow")]
     pub workflow: ApexLogLevel,
+}
+impl<'de> serde::Deserialize<'de> for DebugLevel {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for DebugLevel {
+    const NAME: &'static str = "DebugLevel";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "apexCode",
+        "apexProfiling",
+        "callout",
+        "dataAccess",
+        "database",
+        "label",
+        "nba",
+        "system",
+        "validation",
+        "visualforce",
+        "wave",
+        "workflow",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{
+            read_single, read_single_as, required, skip_xml_markup_attribute, Keys,
+        };
+        let mut slot_full_name = None;
+        let mut slot_apex_code = None;
+        let mut slot_apex_profiling = None;
+        let mut slot_callout = None;
+        let mut slot_data_access = None;
+        let mut slot_database = None;
+        let mut slot_label = None;
+        let mut slot_nba = None;
+        let mut slot_system = None;
+        let mut slot_validation = None;
+        let mut slot_visualforce = None;
+        let mut slot_wave = None;
+        let mut slot_workflow = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(&mut slot_apex_code, "apexCode", &mut map)?,
+                Some(2) => read_single(&mut slot_apex_profiling, "apexProfiling", &mut map)?,
+                Some(3) => read_single(&mut slot_callout, "callout", &mut map)?,
+                Some(4) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_data_access,
+                    "dataAccess",
+                    &mut map,
+                )?,
+                Some(5) => read_single(&mut slot_database, "database", &mut map)?,
+                Some(6) => read_single(&mut slot_label, "label", &mut map)?,
+                Some(7) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_nba,
+                    "nba",
+                    &mut map,
+                )?,
+                Some(8) => read_single(&mut slot_system, "system", &mut map)?,
+                Some(9) => read_single(&mut slot_validation, "validation", &mut map)?,
+                Some(10) => read_single(&mut slot_visualforce, "visualforce", &mut map)?,
+                Some(11) => read_single(&mut slot_wave, "wave", &mut map)?,
+                Some(12) => read_single(&mut slot_workflow, "workflow", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        let slot_apex_code = required(slot_apex_code, "apexCode", &map)?;
+        let slot_apex_profiling = required(slot_apex_profiling, "apexProfiling", &map)?;
+        let slot_callout = required(slot_callout, "callout", &map)?;
+        let slot_database = required(slot_database, "database", &map)?;
+        let slot_system = required(slot_system, "system", &map)?;
+        let slot_validation = required(slot_validation, "validation", &map)?;
+        let slot_visualforce = required(slot_visualforce, "visualforce", &map)?;
+        let slot_wave = required(slot_wave, "wave", &map)?;
+        let slot_workflow = required(slot_workflow, "workflow", &map)?;
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            apex_code: slot_apex_code,
+            apex_profiling: slot_apex_profiling,
+            callout: slot_callout,
+            data_access: slot_data_access.unwrap_or_default(),
+            database: slot_database,
+            label: slot_label.unwrap_or_default(),
+            nba: slot_nba.unwrap_or_default(),
+            system: slot_system,
+            validation: slot_validation,
+            visualforce: slot_visualforce,
+            wave: slot_wave,
+            workflow: slot_workflow,
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl DebugLevel {
@@ -1790,7 +1908,7 @@ impl crate::descriptor::Described for SControlContentSource {
 /// The Metadata API type `Scontrol`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-scontrol.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct Scontrol {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -1819,6 +1937,64 @@ pub struct Scontrol {
     pub name: String,
     #[serde(rename = "supportsCaching", default)]
     pub supports_caching: bool,
+}
+impl<'de> serde::Deserialize<'de> for Scontrol {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for Scontrol {
+    const NAME: &'static str = "Scontrol";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "content",
+        "contentSource",
+        "description",
+        "encodingKey",
+        "fileContent",
+        "fileName",
+        "name",
+        "supportsCaching",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, required, skip_xml_markup_attribute, Keys};
+        let mut slot_full_name = None;
+        let mut slot_content = None;
+        let mut slot_content_source = None;
+        let mut slot_description = None;
+        let mut slot_encoding_key = None;
+        let mut slot_file_content = None;
+        let mut slot_file_name = None;
+        let mut slot_name = None;
+        let mut slot_supports_caching = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(&mut slot_content, "content", &mut map)?,
+                Some(2) => read_single(&mut slot_content_source, "contentSource", &mut map)?,
+                Some(3) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(4) => read_single(&mut slot_encoding_key, "encodingKey", &mut map)?,
+                Some(5) => read_single(&mut slot_file_content, "fileContent", &mut map)?,
+                Some(6) => read_single(&mut slot_file_name, "fileName", &mut map)?,
+                Some(7) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(8) => read_single(&mut slot_supports_caching, "supportsCaching", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        let slot_content_source = required(slot_content_source, "contentSource", &map)?;
+        let slot_encoding_key = required(slot_encoding_key, "encodingKey", &map)?;
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            content: slot_content.unwrap_or_default(),
+            content_source: slot_content_source,
+            description: slot_description.unwrap_or_default(),
+            encoding_key: slot_encoding_key,
+            file_content: slot_file_content.unwrap_or_default(),
+            file_name: slot_file_name.unwrap_or_default(),
+            name: slot_name.unwrap_or_default(),
+            supports_caching: slot_supports_caching.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl Scontrol {
@@ -2029,7 +2205,7 @@ impl crate::component::WithContent for Scontrol {
 /// The Metadata API type `StaticResource`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-staticresource.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct StaticResource {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -2046,6 +2222,47 @@ pub struct StaticResource {
         skip_serializing_if = "Option::is_none"
     )]
     pub description: Option<String>,
+}
+impl<'de> serde::Deserialize<'de> for StaticResource {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for StaticResource {
+    const NAME: &'static str = "StaticResource";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "content",
+        "cacheControl",
+        "contentType",
+        "description",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, required, skip_xml_markup_attribute, Keys};
+        let mut slot_full_name = None;
+        let mut slot_content = None;
+        let mut slot_cache_control = None;
+        let mut slot_content_type = None;
+        let mut slot_description = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(&mut slot_content, "content", &mut map)?,
+                Some(2) => read_single(&mut slot_cache_control, "cacheControl", &mut map)?,
+                Some(3) => read_single(&mut slot_content_type, "contentType", &mut map)?,
+                Some(4) => read_single(&mut slot_description, "description", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        let slot_cache_control = required(slot_cache_control, "cacheControl", &map)?;
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            content: slot_content.unwrap_or_default(),
+            cache_control: slot_cache_control,
+            content_type: slot_content_type.unwrap_or_default(),
+            description: slot_description.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl StaticResource {

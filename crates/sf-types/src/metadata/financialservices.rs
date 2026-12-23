@@ -396,7 +396,9 @@ impl<'de> crate::struct_reader::FromMap<'de> for FinancialAppUiConfig {
         "tabs",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, read_single_as, required, Keys};
+        use crate::struct_reader::{
+            append, read_single, read_single_as, required, skip_xml_markup_attribute, Keys,
+        };
         let mut slot_full_name = None;
         let mut slot_app_domain = None;
         let mut slot_description = None;
@@ -417,7 +419,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for FinancialAppUiConfig {
                 Some(4) => read_single(&mut slot_label, "label", &mut map)?,
                 Some(5) => read_single(&mut slot_platform_type, "platformType", &mut map)?,
                 Some(6) => append(&mut slot_tabs, &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         let slot_app_domain = required(slot_app_domain, "appDomain", &map)?;
@@ -636,7 +638,9 @@ impl<'de> crate::struct_reader::FromMap<'de> for FinancialAppUiTabConfig {
         "tabType",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, read_single_as, required, Keys};
+        use crate::struct_reader::{
+            append, read_single, read_single_as, required, skip_xml_markup_attribute, Keys,
+        };
         let mut slot_components = Default::default();
         let mut slot_display_label = None;
         let mut slot_display_order = None;
@@ -653,7 +657,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for FinancialAppUiTabConfig {
                 )?,
                 Some(3) => read_single(&mut slot_tab_level, "tabLevel", &mut map)?,
                 Some(4) => read_single(&mut slot_tab_type, "tabType", &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         let slot_tab_level = required(slot_tab_level, "tabLevel", &map)?;
@@ -786,7 +790,7 @@ impl crate::descriptor::Described for FinancialAppUiTabConfig {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &FINANCIAL_APP_UI_TAB_CONFIG_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct FinancialAppUiTabCpntConfig {
     #[serde(
@@ -800,17 +804,62 @@ pub struct FinancialAppUiTabCpntConfig {
     #[serde(
         rename = "displayOrder",
         default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub display_order: Option<i32>,
-    #[serde(
-        rename = "isVisible",
-        default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "isVisible", default, skip_serializing_if = "Option::is_none")]
     pub is_visible: Option<bool>,
+}
+impl<'de> serde::Deserialize<'de> for FinancialAppUiTabCpntConfig {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for FinancialAppUiTabCpntConfig {
+    const NAME: &'static str = "FinancialAppUiTabCpntConfig";
+    const FIELDS: &'static [&'static str] = &[
+        "componentProperties",
+        "componentType",
+        "displayOrder",
+        "isVisible",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{
+            read_single, read_single_as, required, skip_xml_markup_attribute, Keys,
+        };
+        let mut slot_component_properties = None;
+        let mut slot_component_type = None;
+        let mut slot_display_order = None;
+        let mut slot_is_visible = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(
+                    &mut slot_component_properties,
+                    "componentProperties",
+                    &mut map,
+                )?,
+                Some(1) => read_single(&mut slot_component_type, "componentType", &mut map)?,
+                Some(2) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_display_order,
+                    "displayOrder",
+                    &mut map,
+                )?,
+                Some(3) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_visible,
+                    "isVisible",
+                    &mut map,
+                )?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        let slot_component_type = required(slot_component_type, "componentType", &map)?;
+        Ok(Self {
+            component_properties: slot_component_properties.unwrap_or_default(),
+            component_type: slot_component_type,
+            display_order: slot_display_order.unwrap_or_default(),
+            is_visible: slot_is_visible.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl FinancialAppUiTabCpntConfig {
@@ -910,7 +959,7 @@ impl crate::descriptor::Described for FinancialAppUiTabCpntConfig {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &FINANCIAL_APP_UI_TAB_CPNT_CONFIG_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct FinancialClientComponentConfig {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -923,15 +972,61 @@ pub struct FinancialClientComponentConfig {
     pub component_properties: Option<String>,
     #[serde(rename = "componentType")]
     pub component_type: FinancialAppComponentType,
-    #[serde(
-        rename = "isDefault",
-        default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "isDefault", default, skip_serializing_if = "Option::is_none")]
     pub is_default: Option<bool>,
     #[serde(rename = "label", default)]
     pub label: String,
+}
+impl<'de> serde::Deserialize<'de> for FinancialClientComponentConfig {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for FinancialClientComponentConfig {
+    const NAME: &'static str = "FinancialClientComponentConfig";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "componentProperties",
+        "componentType",
+        "isDefault",
+        "label",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{
+            read_single, read_single_as, required, skip_xml_markup_attribute, Keys,
+        };
+        let mut slot_full_name = None;
+        let mut slot_component_properties = None;
+        let mut slot_component_type = None;
+        let mut slot_is_default = None;
+        let mut slot_label = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(
+                    &mut slot_component_properties,
+                    "componentProperties",
+                    &mut map,
+                )?,
+                Some(2) => read_single(&mut slot_component_type, "componentType", &mut map)?,
+                Some(3) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_default,
+                    "isDefault",
+                    &mut map,
+                )?,
+                Some(4) => read_single(&mut slot_label, "label", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        let slot_component_type = required(slot_component_type, "componentType", &map)?;
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            component_properties: slot_component_properties.unwrap_or_default(),
+            component_type: slot_component_type,
+            is_default: slot_is_default.unwrap_or_default(),
+            label: slot_label.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl FinancialClientComponentConfig {
@@ -1059,7 +1154,7 @@ impl crate::component::MetadataType for FinancialClientComponentConfig {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct FinancialEvaluationDef {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -1074,6 +1169,38 @@ pub struct FinancialEvaluationDef {
     pub master_label: String,
     #[serde(rename = "rootObject", default)]
     pub root_object: String,
+}
+impl<'de> serde::Deserialize<'de> for FinancialEvaluationDef {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for FinancialEvaluationDef {
+    const NAME: &'static str = "FinancialEvaluationDef";
+    const FIELDS: &'static [&'static str] =
+        &["fullName", "description", "masterLabel", "rootObject"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, skip_xml_markup_attribute, Keys};
+        let mut slot_full_name = None;
+        let mut slot_description = None;
+        let mut slot_master_label = None;
+        let mut slot_root_object = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(2) => read_single(&mut slot_master_label, "masterLabel", &mut map)?,
+                Some(3) => read_single(&mut slot_root_object, "rootObject", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            description: slot_description.unwrap_or_default(),
+            master_label: slot_master_label.unwrap_or_default(),
+            root_object: slot_root_object.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl FinancialEvaluationDef {

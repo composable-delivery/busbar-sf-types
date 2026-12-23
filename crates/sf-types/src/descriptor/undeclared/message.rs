@@ -16,7 +16,7 @@ pub(crate) fn undeclared_elements(
     elements: &[UndeclaredElement],
     f: &mut fmt::Formatter<'_>,
 ) -> fmt::Result {
-    f.write_str("the document holds elements the type does not declare")?;
+    f.write_str("the document holds elements or attributes the type does not declare")?;
     let found = elements.iter().map(|e| (e.path(), Some(&e.reported)));
     write_found(f, ": ", found)
 }

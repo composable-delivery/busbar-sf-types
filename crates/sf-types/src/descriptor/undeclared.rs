@@ -17,9 +17,10 @@ use at::{At, Reported};
 use quick_xml::escape::unescape;
 use quick_xml::events::BytesStart;
 
-/// One element of a document that the type it was checked against does not declare.
+/// One element or attribute of a document that the type it was checked against does not
+/// declare.
 ///
-/// [`undeclared_elements`] returns one for each such element, in document order.
+/// [`undeclared_elements`] returns one for each such element and attribute, in document order.
 #[derive(Clone, PartialEq, Eq, Hash)]
 pub struct UndeclaredElement {
     path: String,
@@ -30,7 +31,9 @@ impl UndeclaredElement {
     /// Returns the element names from the root to the element, joined by `/`, such as
     /// `CustomObject/fields/notAField`.
     ///
-    /// Each name is the element's local name; a namespace prefix is not part of it.
+    /// Each name is the element's local name; a namespace prefix is not part of it. The path
+    /// of an attribute is that of its element, then `/@` and the attribute's name as the
+    /// document writes it, such as `CustomObject/fields/@notAnAttribute`.
     #[must_use]
     pub fn path(&self) -> &str {
         &self.path
@@ -180,10 +183,16 @@ pub(crate) struct Undeclared {
 /// last of the `SUPPORTED_API_VERSIONS`.
 ///
 /// Names are compared by local name: a namespace prefix and every `xmlns` declaration are
-/// ignored. Attributes and text are not checked: an attribute is never reported, whether the
-/// type declares it as an [attribute field](FieldDescriptor::is_attribute) or not, and a
-/// child element is never matched with an attribute field. [`undeclared_values`] checks the
-/// text of the elements that hold an enum.
+/// ignored. A child element is never matched with an attribute field.
+///
+/// An attribute of a checked element is reported, with the path of its element followed by
+/// `/@` and its name, such as `LightningComponentBundle/targets/@notAnAttribute`, unless it
+/// is a namespace declaration, has the prefix `xsi`, or is an
+/// [attribute field](FieldDescriptor::is_attribute) of the struct the element holds. An
+/// element that holds a scalar or an enum declares no attribute.
+///
+/// Text is not checked here: [`undeclared_values`] checks the text of the elements that hold
+/// an enum, and a typed read refuses text between the child elements of a struct.
 ///
 /// The document is input from outside the process, so the whole text is read under
 /// [`Limits::DEFAULT`]: at most [`UNDECLARED_MAX_DEPTH`] elements open at once, a name of at
@@ -493,6 +502,7 @@ impl Checker {
             );
             Scope::Unchecked
         });
+        self.check_attributes(scope, name, start)?;
         // An empty-element tag holds no text, which is not a value, and has no end tag.
         if empty {
             return Ok(());
@@ -506,6 +516,48 @@ impl Checker {
             Scope::Fields(_) | Scope::NoChildren => self.path.push(name.to_owned()),
         }
         self.scopes.push(scope);
+        Ok(())
+    }
+
+    /// Records each attribute of the element `name`, whose scope is `scope`, that the type
+    /// does not declare, with the path of the element followed by `/@` and the attribute's
+    /// name as the document writes it.
+    ///
+    /// A namespace declaration and an attribute with the prefix `xsi` are markup of the
+    /// document and are never recorded. Any other attribute is declared only when the element
+    /// holds a struct with an [attribute field](FieldDescriptor::is_attribute) of that name.
+    /// The attributes of an element that is not checked are not checked.
+    fn check_attributes(
+        &mut self,
+        scope: Scope,
+        name: &str,
+        start: &BytesStart<'_>,
+    ) -> Result<(), XmlError> {
+        if matches!(scope, Scope::Unchecked) {
+            return Ok(());
+        }
+        for attribute in start.attributes() {
+            let key = attribute.map_err(malformed)?.key;
+            if key.as_namespace_binding().is_some()
+                || key.prefix().is_some_and(|prefix| prefix.as_ref() == "xsi")
+            {
+                continue;
+            }
+            let attribute: &str = key.as_ref();
+            let declared = match scope {
+                Scope::Fields(owner) => attribute_field(owner, attribute)
+                    .ok_or_else(|| self.at.unknown_field(owner, attribute))
+                    .and_then(|field| self.at.holds_field(owner, field)),
+                Scope::Value(_) | Scope::NoChildren | Scope::Unchecked => Err(self.at.undeclared()),
+            };
+            if let Err(reported) = declared {
+                let path = format!("{}/@{attribute}", self.path_of(name));
+                record(
+                    &mut self.found.elements,
+                    UndeclaredElement { path, reported },
+                );
+            }
+        }
         Ok(())
     }
 
@@ -637,6 +689,14 @@ fn field_scope(
         }
     };
     Ok(at.holds_type(held).map(|()| scope(held)))
+}
+
+/// Returns the attribute field of `owner` for the attribute a document writes as `attribute`.
+fn attribute_field(owner: &TypeDescriptor, attribute: &str) -> Option<&'static FieldDescriptor> {
+    owner
+        .fields()
+        .iter()
+        .find(|field| field.wire_name().strip_prefix('@') == Some(attribute))
 }
 
 /// Whether an element that holds `field` cannot state `xsi:nil`: the field is checked and has

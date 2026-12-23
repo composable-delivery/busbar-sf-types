@@ -172,7 +172,9 @@ impl<'de> crate::struct_reader::FromMap<'de> for SalesAgreementSettings {
         "transactionGraceDay",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, read_single_as, required, Keys};
+        use crate::struct_reader::{
+            append, read_single, read_single_as, required, skip_xml_markup_attribute, Keys,
+        };
         let mut slot_full_name = None;
         let mut slot_actuals_calculation_mode = None;
         let mut slot_are_predfnd_status_val_overide = None;
@@ -243,7 +245,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for SalesAgreementSettings {
                     "transactionGraceDay",
                     &mut map,
                 )?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         let slot_actuals_calculation_mode = required(
