@@ -13,7 +13,7 @@ use busbar_sf_types::descriptor::{
     TypeKind,
 };
 use busbar_sf_types::document::{Document, Limits, UpdateError};
-use busbar_sf_types::dyn_component::{parse_component, update_component, UpdateComponentError};
+use busbar_sf_types::dyn_component::{parse_component, update_component};
 use busbar_sf_types::metadata::ai::{MLDataDefinition, MLField};
 use busbar_sf_types::metadata::apex::{ApexClass, ApexCodeUnitStatus, ApexTestSuite};
 use busbar_sf_types::metadata::custommetadata::{CustomMetadata, CustomMetadataValue};
@@ -750,8 +750,7 @@ fn a_component_is_refused_by_a_document_of_another_type() {
     assert!(
         matches!(
             &error,
-            UpdateComponentError::Update(UpdateError::RootMismatch { expected })
-                if expected == "ApexClass"
+            UpdateError::RootMismatch { expected } if expected == "ApexClass"
         ),
         "{error:?}"
     );
@@ -761,17 +760,9 @@ fn a_component_is_refused_by_a_document_of_another_type() {
     );
     let mut document = Document::parse(&broken).expect("parses");
     let error = update_component(&mut document, &*component).expect_err("does not read");
-    assert!(
-        matches!(error, UpdateComponentError::Update(UpdateError::Read(_))),
-        "{error:?}"
-    );
+    assert!(matches!(error, UpdateError::Read(_)), "{error:?}");
     assert_eq!(
         error.to_string(),
-        "the component was not written into the document"
-    );
-    let source = std::error::Error::source(&error).expect("the UpdateError is the source");
-    assert_eq!(
-        source.to_string(),
         "the document does not read as the type of the value"
     );
     assert_eq!(document.to_xml(), broken);

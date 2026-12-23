@@ -56,7 +56,6 @@ use crate::document::{check_root, Document, Limits, UpdateError};
 use crate::traits::{deserialize_unchecked, XmlError, XmlSerializable};
 use std::any::Any;
 use std::fmt;
-use thiserror::Error;
 
 /// Deserializes a document, scanned under the limits, into a component.
 type ParseFn = fn(&str, &Limits) -> Result<Box<dyn DynComponent>, XmlError>;
@@ -120,6 +119,15 @@ pub trait DynComponent: sealed::Sealed + fmt::Debug + Any + Send + Sync {
     /// Returns [`XmlError::Serialize`] when the component cannot be serialized.
     fn erased_to_metadata_xml(&self) -> Result<String, XmlError>;
 
+    /// Writes the component into `document`, as [`Document::update`] does with the
+    /// component's generated type.
+    ///
+    /// # Errors
+    ///
+    /// Returns the [`UpdateError`] of [`Document::update`]. The document is unchanged when an
+    /// error is returned.
+    fn erased_update(&self, document: &mut Document) -> Result<(), UpdateError>;
+
     /// Returns the component as [`Any`], for a downcast to its generated type by reference.
     fn as_any(&self) -> &dyn Any;
 
@@ -147,6 +155,10 @@ impl<T: MetadataType + fmt::Debug> DynComponent for T {
 
     fn erased_to_metadata_xml(&self) -> Result<String, XmlError> {
         XmlSerializable::to_metadata_xml(self)
+    }
+
+    fn erased_update(&self, document: &mut Document) -> Result<(), UpdateError> {
+        document.update(self)
     }
 
     fn as_any(&self) -> &dyn Any {
@@ -466,86 +478,23 @@ fn parse_declared(
 /// Writes `component` into `document`, changing only what differs from what the type of
 /// `component` reads from the document now.
 ///
-/// This is [`Document::update`] for a component whose type is known only at run time: the
-/// document is read as the component's type with [`read_component`], and the difference
-/// between that value and `component`, both serialized, is applied to the document.
+/// This is [`Document::update`] for a component whose type is known only at run time, and is
+/// [`DynComponent::erased_update`] of the component.
 ///
 /// # Errors
 ///
-/// Returns [`UpdateComponentError::UnknownType`] when no enabled component type is named for
-/// the root element of the serialized component, and [`UpdateComponentError::Update`] with
-/// the [`UpdateError`] of the failed step otherwise:
+/// Returns the [`UpdateError`] of [`Document::update`]:
 /// [`UpdateError::RootMismatch`] when the local name of the document's root element is not
 /// the component type's, [`UpdateError::Read`] when the document does not read as the type,
 /// [`UpdateError::Serialize`] when a value does not serialize,
-/// [`UpdateError::Serialized`] when the serialized component is not a document this crate
-/// reads, [`UpdateError::Namespace`] when a prefix declaration or an attribute the update
+/// [`UpdateError::Namespace`] when a prefix declaration or an attribute the update
 /// writes is bound to another namespace in the document, [`UpdateError::ExceedsLimits`] when
 /// the result exceeds the [`Limits`] the document was parsed under,
 /// and [`UpdateError::NotApplied`] when the result lost content of the document or does not
 /// read back as the component. The document is unchanged when an error is returned.
-///
-/// The serialized component is first parsed as a [`Document`] under
-/// [`Limits::DEFAULT`](crate::document::Limits::DEFAULT), to find its root element; the
-/// update then reads the serialized texts under the limits of `document`.
 pub fn update_component(
     document: &mut Document,
     component: &dyn DynComponent,
-) -> Result<(), UpdateComponentError> {
-    let new = component
-        .erased_to_metadata_xml()
-        .map_err(UpdateError::Serialize)?;
-    let root = Document::parse(&new)
-        .map_err(UpdateError::Serialized)?
-        .root_local_name()
-        .to_owned();
-    if document.root_local_name() != root {
-        return Err(UpdateError::RootMismatch { expected: root }.into());
-    }
-    let current = match read_component(&root, document) {
-        Ok(current) => current,
-        Err(ParseComponentError::UnknownType { type_name }) => {
-            return Err(UpdateComponentError::UnknownType { type_name });
-        }
-        Err(ParseComponentError::Xml(error)) => return Err(UpdateError::Read(error).into()),
-        Err(other) => {
-            return Err(UpdateError::Read(XmlError::Deserialize(Box::new(other))).into());
-        }
-    };
-    let base = current
-        .erased_to_metadata_xml()
-        .map_err(UpdateError::Serialize)?;
-    document
-        .update_texts(&base, &new, |result| {
-            read_component(&root, result)
-                .ok()?
-                .erased_to_metadata_xml()
-                .ok()
-        })
-        .map_err(UpdateComponentError::Update)
-}
-
-/// The error returned by [`update_component`].
-///
-/// The message of [`Update`](Self::Update) does not repeat the [`UpdateError`], which is
-/// reachable through [`source`](std::error::Error::source).
-#[derive(Debug, Error)]
-#[non_exhaustive]
-pub enum UpdateComponentError {
-    /// No enabled component type is named for the root element of the serialized component.
-    #[error("no metadata component type is named {type_name}")]
-    UnknownType {
-        /// The name that was looked up.
-        type_name: String,
-    },
-    /// The component was not written into the document, as
-    /// [`Document::update`] reports it.
-    #[error("the component was not written into the document")]
-    Update(#[source] UpdateError),
-}
-
-impl From<UpdateError> for UpdateComponentError {
-    fn from(error: UpdateError) -> Self {
-        Self::Update(error)
-    }
+) -> Result<(), UpdateError> {
+    component.erased_update(document)
 }

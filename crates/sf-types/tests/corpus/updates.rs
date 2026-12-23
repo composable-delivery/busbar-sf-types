@@ -38,9 +38,7 @@ use std::thread;
 
 use busbar_sf_types::descriptor::undeclared_elements;
 use busbar_sf_types::document::{Document, UpdateError};
-use busbar_sf_types::dyn_component::{
-    read_component, update_component, DynComponent, UpdateComponentError,
-};
+use busbar_sf_types::dyn_component::{read_component, update_component, DynComponent};
 use quick_xml::events::Event;
 use quick_xml::Reader;
 
@@ -131,14 +129,13 @@ impl Run {
 
 static RUN: LazyLock<Run> = LazyLock::new(run);
 
-fn refusal(error: &UpdateComponentError) -> String {
+fn refusal(error: &UpdateError) -> String {
     let variant = match error {
-        UpdateComponentError::Update(UpdateError::Read(_)) => "read",
-        UpdateComponentError::Update(UpdateError::Serialize(_)) => "serialize",
-        UpdateComponentError::Update(UpdateError::RootMismatch { .. }) => "root mismatch",
-        UpdateComponentError::Update(UpdateError::Serialized(_)) => "serialized",
-        UpdateComponentError::Update(UpdateError::NotApplied { .. }) => "not applied",
-        UpdateComponentError::UnknownType { .. } => "unknown type",
+        UpdateError::Read(_) => "read",
+        UpdateError::Serialize(_) => "serialize",
+        UpdateError::RootMismatch { .. } => "root mismatch",
+        UpdateError::Serialized(_) => "serialized",
+        UpdateError::NotApplied { .. } => "not applied",
         _ => "other",
     };
     format!("update refused: {variant}")
