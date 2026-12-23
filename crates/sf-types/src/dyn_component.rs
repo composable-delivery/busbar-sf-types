@@ -4,10 +4,11 @@
 //! type's name is known, as text, [`parse_component`] parses the document into the generated
 //! type of that name and returns it as a [`DynComponent`].
 //!
-//! [`parse_component_strict`] first checks that the document holds nothing the type does not
-//! declare, and `parse_component_strict_at` (with the `api-versions` feature) makes that check
-//! for an API version. [`read_component`] reads a [`Document`] as the type that a string names,
-//! and [`update_component`] writes a [`DynComponent`] back into a [`Document`].
+//! [`parse_component`] first checks that the document holds nothing the type does not
+//! declare, as every typed read does, and `parse_component_at` (with the `api-versions`
+//! feature) makes that check for an API version. [`read_component`] reads a [`Document`] as
+//! the type that a string names, with the same check, and [`update_component`] writes a
+//! [`DynComponent`] back into a [`Document`].
 //!
 //! This module is behind the `dyn-component` Cargo feature, because it instantiates a
 //! deserializer for every enabled component type. A name is looked up among the types whose
@@ -49,16 +50,15 @@ mod parser;
 
 use crate::component::MetadataType;
 use crate::descriptor::{
-    undeclared, Described, NilRequiredElement, Reported, TypeDescriptor, Undeclared,
-    UndeclaredElement, UndeclaredValue,
+    check_declared, message, Described, NilRequiredElement, TypeDescriptor, UndeclaredElement,
+    UndeclaredValue,
 };
-use crate::document::{check_root, Document, Limits, UpdateError};
+use crate::document::{Document, Limits, UpdateError};
 use crate::traits::{deserialize_unchecked, XmlError, XmlSerializable};
 use std::any::Any;
 use std::fmt;
-use thiserror::Error;
 
-/// Deserializes a document, scanned under the limits, into a component.
+/// Deserializes a document, checked under the limits, into a component.
 type ParseFn = fn(&str, &Limits) -> Result<Box<dyn DynComponent>, XmlError>;
 
 /// How to parse a document into one component type; the generated table holds one for each
@@ -66,8 +66,8 @@ type ParseFn = fn(&str, &Limits) -> Result<Box<dyn DynComponent>, XmlError>;
 struct Parser {
     /// The local name the root element of a document of the type must have.
     root: &'static str,
-    /// Deserializes a document into the type. The caller has checked the root element and has
-    /// scanned the document under the limits it passes.
+    /// Deserializes a document into the type, without scanning it. The caller has checked the
+    /// document against the type's descriptor under the limits it passes.
     parse: ParseFn,
 }
 
@@ -120,6 +120,16 @@ pub trait DynComponent: sealed::Sealed + fmt::Debug + Any + Send + Sync {
     /// Returns [`XmlError::Serialize`] when the component cannot be serialized.
     fn erased_to_metadata_xml(&self) -> Result<String, XmlError>;
 
+    /// Writes the component into `document`, as [`Document::update`] does with the
+    /// component's generated type.
+    ///
+    /// # Errors
+    ///
+    /// Returns the [`UpdateError`] of [`Document::update`], which is [`UpdateError::Read`] for
+    /// a document that holds what the component's type does not declare. The document is
+    /// unchanged when an error is returned.
+    fn erased_update(&self, document: &mut Document) -> Result<(), UpdateError>;
+
     /// Returns the component as [`Any`], for a downcast to its generated type by reference.
     fn as_any(&self) -> &dyn Any;
 
@@ -149,6 +159,10 @@ impl<T: MetadataType + fmt::Debug> DynComponent for T {
         XmlSerializable::to_metadata_xml(self)
     }
 
+    fn erased_update(&self, document: &mut Document) -> Result<(), UpdateError> {
+        document.update(self)
+    }
+
     fn as_any(&self) -> &dyn Any {
         self
     }
@@ -158,19 +172,20 @@ impl<T: MetadataType + fmt::Debug> DynComponent for T {
     }
 }
 
-/// How many paths the messages of [`ParseComponentError::Undeclared`],
-/// [`ParseComponentError::UndeclaredValues`] and [`ParseComponentError::NilRequired`] list.
-const UNDECLARED_DISPLAYED: usize = 10;
-
 /// The reason a document was not parsed into the component type named for it.
 ///
 /// A message is fixed text or element paths: the message of [`Xml`](Self::Xml) does not repeat
 /// the [`XmlError`], which is reachable through [`source`](std::error::Error::source), and the
 /// messages of [`Undeclared`](Self::Undeclared),
-/// [`UndeclaredValues`](Self::UndeclaredValues) and [`NilRequired`](Self::NilRequired) list at
-/// most the first 10 paths. No message
-/// and no [`Debug`] output holds the text of an element; [`UndeclaredValue::text`] returns the
-/// text of an undeclared value.
+/// [`UndeclaredValues`](Self::UndeclaredValues) and [`NilRequired`](Self::NilRequired) are
+/// those of the [`XmlError`] variants of the same names, which list at most the first 10
+/// paths. No message and no [`Debug`] output holds the text of an element;
+/// [`UndeclaredValue::text`] returns the text of an undeclared value.
+///
+/// What a check of the document found is held by the variant of this type and never by
+/// [`Xml`](Self::Xml): the functions of this module return
+/// [`ParseComponentError::Undeclared`] where a typed read returns [`XmlError::Undeclared`],
+/// and likewise for the other two.
 ///
 /// With the `api-versions` feature, the messages of [`Undeclared`](Self::Undeclared) and
 /// [`UndeclaredValues`](Self::UndeclaredValues) also state API versions; the message of
@@ -194,46 +209,19 @@ pub enum ParseComponentError {
     },
     /// The document is not valid for the type.
     Xml(XmlError),
-    /// The document holds elements the type does not declare. Only the strict parses,
-    /// [`parse_component_strict`] and `parse_component_strict_at`, return it.
+    /// The document holds elements the type does not declare.
     Undeclared(Vec<UndeclaredElement>),
-    /// The document declares nothing the type lacks, and holds elements whose text is not a
-    /// value the enum of their field declares. Only the strict parses return it.
+    /// The document holds no element the type does not declare, and holds elements whose text
+    /// is not a value the enum of their field declares.
     UndeclaredValues(Vec<UndeclaredValue>),
-    /// The document declares nothing the type lacks, and holds elements that state
-    /// `xsi:nil="true"` in a field that cannot be without a value. Only the strict parses
-    /// return it.
+    /// The document holds nothing the type does not declare, and holds elements that state
+    /// `xsi:nil="true"` in a field that cannot be without a value.
     NilRequired(Vec<NilRequiredElement>),
     /// The API version is not one of the
     /// [`SUPPORTED_API_VERSIONS`](crate::SUPPORTED_API_VERSIONS). Only
-    /// [`parse_component_strict_at`] returns it.
+    /// [`parse_component_at`] returns it.
     #[cfg(feature = "api-versions")]
     UnsupportedApiVersion(crate::descriptor::UnsupportedApiVersionError),
-}
-
-/// Writes the version `found` was checked as, when it is stated, then `before_paths`, the
-/// first [`UNDECLARED_DISPLAYED`] of `found`, separated by commas, and how many more there
-/// are. `found` gives the path of each and what is reported of it.
-fn write_found<'a>(
-    f: &mut fmt::Formatter<'_>,
-    before_paths: &str,
-    found: impl ExactSizeIterator<Item = (&'a str, &'a Reported)>,
-) -> fmt::Result {
-    let more = found.len().saturating_sub(UNDECLARED_DISPLAYED);
-    for (index, (path, reported)) in found.take(UNDECLARED_DISPLAYED).enumerate() {
-        if index == 0 {
-            reported.write_version(f)?;
-            f.write_str(before_paths)?;
-        } else {
-            f.write_str(", ")?;
-        }
-        f.write_str(path)?;
-        reported.write_declared_in(f)?;
-    }
-    if more > 0 {
-        write!(f, " and {more} more")?;
-    }
-    Ok(())
 }
 
 impl fmt::Display for ParseComponentError {
@@ -243,32 +231,9 @@ impl fmt::Display for ParseComponentError {
                 write!(f, "no metadata component type is named {type_name}")
             }
             Self::Xml(_) => f.write_str("the document is not valid for the type"),
-            Self::Undeclared(elements) => {
-                f.write_str("the document holds elements the type does not declare")?;
-                let found = elements.iter().map(|e| (e.path(), &e.reported));
-                write_found(f, ": ", found)
-            }
-            Self::UndeclaredValues(values) => {
-                f.write_str("the document holds enum values the type does not declare")?;
-                let found = values.iter().map(|v| (v.path(), &v.reported));
-                write_found(f, ", in: ", found)
-            }
-            Self::NilRequired(elements) => {
-                f.write_str(
-                    "the document states xsi:nil for elements the type requires a value of: ",
-                )?;
-                let more = elements.len().saturating_sub(UNDECLARED_DISPLAYED);
-                for (index, element) in elements.iter().take(UNDECLARED_DISPLAYED).enumerate() {
-                    if index > 0 {
-                        f.write_str(", ")?;
-                    }
-                    f.write_str(element.path())?;
-                }
-                if more > 0 {
-                    write!(f, " and {more} more")?;
-                }
-                Ok(())
-            }
+            Self::Undeclared(elements) => message::undeclared_elements(elements, f),
+            Self::UndeclaredValues(values) => message::undeclared_values(values, f),
+            Self::NilRequired(elements) => message::nil_required(elements, f),
             #[cfg(feature = "api-versions")]
             Self::UnsupportedApiVersion(error) => error.fmt(f),
         }
@@ -296,69 +261,33 @@ fn lookup(type_name: &str) -> Result<(Parser, &'static TypeDescriptor), ParseCom
     })
 }
 
+/// What a check of the document found becomes the variant of the same name, with the same
+/// findings; every other error is held by [`ParseComponentError::Xml`].
 impl From<XmlError> for ParseComponentError {
     fn from(error: XmlError) -> Self {
-        Self::Xml(error)
+        match error {
+            XmlError::Undeclared(elements) => Self::Undeclared(elements),
+            XmlError::UndeclaredValues(values) => Self::UndeclaredValues(values),
+            XmlError::NilRequired(elements) => Self::NilRequired(elements),
+            other => Self::Xml(other),
+        }
     }
 }
 
 /// Parses the metadata document `xml` into the generated type whose Salesforce name is
-/// `type_name`, such as `ApexClass` or `AccountSettings`.
+/// `type_name`, such as `ApexClass` or `AccountSettings`, after checking that the document
+/// holds no element and no enum value that the type does not declare and no `xsi:nil` in a
+/// field that needs a value.
 ///
-/// This is [`XmlSerializable::from_metadata_xml`] for the named type: an element the type does
-/// not declare is ignored, and text an enum of the type does not declare is an error of the
-/// read. [`parse_component_strict`] reports every such element and every such text instead.
-///
-/// The text is scanned once, under [`Limits::DEFAULT`](crate::document::Limits::DEFAULT), and
-/// then deserialized; the scan also checks the root element and what follows it, as
-/// [`XmlSerializable::from_metadata_xml`] does. Both parse functions read the whole document
-/// under the same limits.
-///
-/// # Errors
-///
-/// Returns [`ParseComponentError::UnknownType`] when no enabled component type has the name,
-/// and [`ParseComponentError::Xml`] when the document is not valid for the type, has a root
-/// element of another name, or exceeds a bound of
-/// [`Limits::DEFAULT`](crate::document::Limits::DEFAULT).
-pub fn parse_component(
-    type_name: &str,
-    xml: &str,
-) -> Result<Box<dyn DynComponent>, ParseComponentError> {
-    let (parser, _descriptor) = lookup(type_name)?;
-    check_root(xml, parser.root)?;
-    Ok((parser.parse)(xml, &Limits::DEFAULT)?)
-}
-
-/// Reads the [`Document`] `document` into the generated type whose Salesforce name is
-/// `type_name`.
-///
-/// This is [`Document::read`] for the type that a string names, as [`parse_component`] is
-/// [`XmlSerializable::from_metadata_xml`]: an element the type does not declare is ignored, and
-/// the text is not scanned again, because [`Document::parse`] checked it.
-///
-/// # Errors
-///
-/// Returns [`ParseComponentError::UnknownType`] when no enabled component type has the name,
-/// and [`ParseComponentError::Xml`] when the local name of the document's root element is not
-/// the type's root element name or the content is not valid for the type.
-pub fn read_component(
-    type_name: &str,
-    document: &Document,
-) -> Result<Box<dyn DynComponent>, ParseComponentError> {
-    let (parser, _descriptor) = lookup(type_name)?;
-    Ok(document.read_as(parser.root, parser.parse)?)
-}
-
-/// Parses the metadata document `xml` into the generated type whose Salesforce name is
-/// `type_name`, after checking that the document holds no element and no enum value that the
-/// type does not declare and no `xsi:nil` in a field that needs a value.
-///
-/// The check is [`undeclared_elements`], [`undeclared_values`] and
+/// This is [`XmlSerializable::from_metadata_xml`] for the named type. The check is
+/// [`undeclared_elements`], [`undeclared_values`] and
 /// [`nil_required_elements`](crate::descriptor::nil_required_elements) with the type's
 /// descriptor, made in one scan of the whole text under
 /// [`Limits::DEFAULT`](crate::document::Limits::DEFAULT); the document is deserialized only
-/// when the check finds nothing. A document whose root element has another name is reported
-/// as undeclared.
+/// when the check finds nothing. The one scan also checks that the text is well-formed and
+/// within the limits, and that only whitespace, comments and processing instructions follow
+/// the root element. A document whose root element has another name is reported as
+/// undeclared.
 ///
 /// The results are reported in the order elements, values, nil elements: a document that holds
 /// undeclared elements and undeclared values is refused with
@@ -376,16 +305,41 @@ pub fn read_component(
 /// [`ParseComponentError::NilRequired`] when it holds neither and holds an element that states
 /// `xsi:nil="true"` in a field that cannot be without a value, as
 /// [`nil_required_elements`](crate::descriptor::nil_required_elements) finds it, and
-/// [`ParseComponentError::Xml`] when the document is not valid for the type.
+/// [`ParseComponentError::Xml`] when the document is not well-formed, exceeds a bound of
+/// [`Limits::DEFAULT`](crate::document::Limits::DEFAULT) or is not valid for the type.
 ///
 /// [`undeclared_elements`]: crate::descriptor::undeclared_elements
 /// [`undeclared_values`]: crate::descriptor::undeclared_values
-pub fn parse_component_strict(
+pub fn parse_component(
     type_name: &str,
     xml: &str,
 ) -> Result<Box<dyn DynComponent>, ParseComponentError> {
     let (parser, descriptor) = lookup(type_name)?;
-    parse_declared(parser, undeclared(descriptor, xml)?, xml)
+    check_declared(descriptor, xml, &Limits::DEFAULT)?;
+    Ok((parser.parse)(xml, &Limits::DEFAULT)?)
+}
+
+/// Reads the [`Document`] `document` into the generated type whose Salesforce name is
+/// `type_name`, after checking that the document holds nothing the type does not declare.
+///
+/// This is [`Document::read`] for the type that a string names, as [`parse_component`] is
+/// [`XmlSerializable::from_metadata_xml`]: the text of the document is scanned once for the
+/// check [`parse_component`] makes, under the [`Limits`] the document was parsed under.
+///
+/// # Errors
+///
+/// Returns [`ParseComponentError::UnknownType`] when no enabled component type has the name,
+/// [`ParseComponentError::Xml`] when the local name of the document's root element is not
+/// the type's root element name or the content is not valid for the type, and
+/// [`ParseComponentError::Undeclared`], [`ParseComponentError::UndeclaredValues`] or
+/// [`ParseComponentError::NilRequired`] for the documents [`parse_component`] returns them
+/// for.
+pub fn read_component(
+    type_name: &str,
+    document: &Document,
+) -> Result<Box<dyn DynComponent>, ParseComponentError> {
+    let (parser, descriptor) = lookup(type_name)?;
+    Ok(document.read_as(parser.root, descriptor, parser.parse)?)
 }
 
 /// Parses the metadata document `xml` into the generated type whose Salesforce name is
@@ -394,7 +348,7 @@ pub fn parse_component_strict(
 /// value; `version` is the version the document's package
 /// states. Only the `api-versions` feature has this function.
 ///
-/// It is [`parse_component_strict`] with the check made by
+/// It is [`parse_component`] with the check made by
 /// [`undeclared_elements_at`](crate::descriptor::undeclared_elements_at),
 /// [`undeclared_values_at`](crate::descriptor::undeclared_values_at) for `version`, and the
 /// check of [`nil_required_elements`](crate::descriptor::nil_required_elements) in the same
@@ -408,7 +362,7 @@ pub fn parse_component_strict(
 ///
 /// Returns [`ParseComponentError::UnsupportedApiVersion`] when a component type has the name
 /// and `version` is not one of the [`SUPPORTED_API_VERSIONS`](crate::SUPPORTED_API_VERSIONS),
-/// and otherwise the errors of [`parse_component_strict`], for what the type does not declare
+/// and otherwise the errors of [`parse_component`], for what the type does not declare
 /// at `version`.
 ///
 /// # Examples
@@ -416,7 +370,7 @@ pub fn parse_component_strict(
 /// ```
 /// # #[cfg(feature = "apex")] {
 /// use busbar_sf_types::descriptor::ApiVersion;
-/// use busbar_sf_types::dyn_component::{parse_component_strict_at, ParseComponentError};
+/// use busbar_sf_types::dyn_component::{parse_component_at, ParseComponentError};
 ///
 /// let xml = r#"<ApexClass xmlns="http://soap.sforce.com/2006/04/metadata">
 ///     <apiVersion>66.0</apiVersion>
@@ -424,7 +378,7 @@ pub fn parse_component_strict(
 /// </ApexClass>"#;
 ///
 /// let Err(ParseComponentError::Undeclared(elements)) =
-///     parse_component_strict_at("ApexClass", ApiVersion::new(67), xml)
+///     parse_component_at("ApexClass", ApiVersion::new(67), xml)
 /// else {
 ///     panic!("ApexClass declares no packageName");
 /// };
@@ -432,7 +386,7 @@ pub fn parse_component_strict(
 /// # }
 /// ```
 #[cfg(feature = "api-versions")]
-pub fn parse_component_strict_at(
+pub fn parse_component_at(
     type_name: &str,
     version: crate::descriptor::ApiVersion,
     xml: &str,
@@ -440,112 +394,67 @@ pub fn parse_component_strict_at(
     let (parser, descriptor) = lookup(type_name)?;
     crate::descriptor::check_supported(version)
         .map_err(ParseComponentError::UnsupportedApiVersion)?;
-    let found = crate::descriptor::undeclared_at(descriptor, version, xml)?;
-    parse_declared(parser, found, xml)
-}
-
-/// Parses `xml` with `parser` when `found`, what a check of the document found that its type
-/// does not declare, is empty.
-fn parse_declared(
-    parser: Parser,
-    found: Undeclared,
-    xml: &str,
-) -> Result<Box<dyn DynComponent>, ParseComponentError> {
-    if !found.elements.is_empty() {
-        return Err(ParseComponentError::Undeclared(found.elements));
-    }
-    if !found.values.is_empty() {
-        return Err(ParseComponentError::UndeclaredValues(found.values));
-    }
-    if !found.nil_required.is_empty() {
-        return Err(ParseComponentError::NilRequired(found.nil_required));
-    }
+    crate::descriptor::undeclared_at(descriptor, version, xml)?.into_result()?;
     Ok((parser.parse)(xml, &Limits::DEFAULT)?)
 }
 
 /// Writes `component` into `document`, changing only what differs from what the type of
 /// `component` reads from the document now.
 ///
-/// This is [`Document::update`] for a component whose type is known only at run time: the
-/// document is read as the component's type with [`read_component`], and the difference
-/// between that value and `component`, both serialized, is applied to the document.
+/// This is [`Document::update`] for a component whose type is known only at run time, and is
+/// [`DynComponent::erased_update`] of the component. The document is read as
+/// [`Document::read`] reads it, so a document that holds what the type does not declare is
+/// refused with [`UpdateError::Read`].
 ///
 /// # Errors
 ///
-/// Returns [`UpdateComponentError::UnknownType`] when no enabled component type is named for
-/// the root element of the serialized component, and [`UpdateComponentError::Update`] with
-/// the [`UpdateError`] of the failed step otherwise:
+/// Returns the [`UpdateError`] of [`Document::update`]:
 /// [`UpdateError::RootMismatch`] when the local name of the document's root element is not
 /// the component type's, [`UpdateError::Read`] when the document does not read as the type,
+/// a document that holds an element or an enum value the type does not declare, or `xsi:nil`
+/// in a field that needs a value, among them,
 /// [`UpdateError::Serialize`] when a value does not serialize,
-/// [`UpdateError::Serialized`] when the serialized component is not a document this crate
-/// reads, [`UpdateError::Namespace`] when a prefix declaration or an attribute the update
+/// [`UpdateError::Namespace`] when a prefix declaration or an attribute the update
 /// writes is bound to another namespace in the document, [`UpdateError::ExceedsLimits`] when
 /// the result exceeds the [`Limits`] the document was parsed under,
 /// and [`UpdateError::NotApplied`] when the result lost content of the document or does not
 /// read back as the component. The document is unchanged when an error is returned.
-///
-/// The serialized component is first parsed as a [`Document`] under
-/// [`Limits::DEFAULT`](crate::document::Limits::DEFAULT), to find its root element; the
-/// update then reads the serialized texts under the limits of `document`.
 pub fn update_component(
     document: &mut Document,
     component: &dyn DynComponent,
-) -> Result<(), UpdateComponentError> {
-    let new = component
-        .erased_to_metadata_xml()
-        .map_err(UpdateError::Serialize)?;
-    let root = Document::parse(&new)
-        .map_err(UpdateError::Serialized)?
-        .root_local_name()
-        .to_owned();
-    if document.root_local_name() != root {
-        return Err(UpdateError::RootMismatch { expected: root }.into());
-    }
-    let current = match read_component(&root, document) {
-        Ok(current) => current,
-        Err(ParseComponentError::UnknownType { type_name }) => {
-            return Err(UpdateComponentError::UnknownType { type_name });
-        }
-        Err(ParseComponentError::Xml(error)) => return Err(UpdateError::Read(error).into()),
-        Err(other) => {
-            return Err(UpdateError::Read(XmlError::Deserialize(Box::new(other))).into());
-        }
-    };
-    let base = current
-        .erased_to_metadata_xml()
-        .map_err(UpdateError::Serialize)?;
-    document
-        .update_texts(&base, &new, |result| {
-            read_component(&root, result)
-                .ok()?
-                .erased_to_metadata_xml()
-                .ok()
-        })
-        .map_err(UpdateComponentError::Update)
+) -> Result<(), UpdateError> {
+    component.erased_update(document)
 }
 
-/// The error returned by [`update_component`].
-///
-/// The message of [`Update`](Self::Update) does not repeat the [`UpdateError`], which is
-/// reachable through [`source`](std::error::Error::source).
-#[derive(Debug, Error)]
-#[non_exhaustive]
-pub enum UpdateComponentError {
-    /// No enabled component type is named for the root element of the serialized component.
-    #[error("no metadata component type is named {type_name}")]
-    UnknownType {
-        /// The name that was looked up.
-        type_name: String,
-    },
-    /// The component was not written into the document, as
-    /// [`Document::update`] reports it.
-    #[error("the component was not written into the document")]
-    Update(#[source] UpdateError),
-}
+#[cfg(test)]
+mod tests {
+    use super::parser;
+    use crate::descriptor::catalog;
 
-impl From<UpdateError> for UpdateComponentError {
-    fn from(error: UpdateError) -> Self {
-        Self::Update(error)
+    /// A typed read of a text checks the root element against the Salesforce name of the
+    /// descriptor, and a read of a `Document` checks it against `XML_ROOT_ELEMENT` first. A type
+    /// for which the two differ would have every document refused.
+    #[test]
+    fn the_root_element_of_every_document_type_is_the_salesforce_name_of_its_descriptor() {
+        let mut checked = 0_usize;
+        for descriptor in catalog().types() {
+            let Some(name) = descriptor.salesforce_name() else {
+                continue;
+            };
+            let Some((parser, found)) = parser::parser(name) else {
+                continue;
+            };
+            assert_eq!(Some(parser.root), found.salesforce_name(), "{name}");
+            checked += 1;
+        }
+        let components = catalog()
+            .types()
+            .iter()
+            .filter(|descriptor| descriptor.kind().is_metadata_component())
+            .count();
+        assert!(
+            checked >= components,
+            "{checked} document types were checked of {components} enabled components"
+        );
     }
 }

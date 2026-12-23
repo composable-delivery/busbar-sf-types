@@ -54,7 +54,6 @@ impl At {
     }
 }
 
-#[cfg(feature = "dyn-component")]
 impl Reported {
     /// Writes nothing: no version was checked.
     pub(crate) fn write_version(&self, _f: &mut fmt::Formatter<'_>) -> fmt::Result {

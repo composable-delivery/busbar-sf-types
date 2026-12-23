@@ -26,8 +26,8 @@ use thiserror::Error;
 /// A caller that logs an error therefore prints its message and does not print the chain of
 /// its sources.
 ///
-/// Returned by [`Document::update`](super::Document::update), and wrapped by
-/// `dyn_component::UpdateComponentError` in the error of `dyn_component::update_component`.
+/// Returned by [`Document::update`](super::Document::update) and by
+/// `dyn_component::update_component`.
 #[derive(Debug, Error)]
 #[non_exhaustive]
 pub enum UpdateError {

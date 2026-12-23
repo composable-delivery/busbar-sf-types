@@ -11,53 +11,72 @@
 //!   there, and the root tag is the same, except for namespace declarations added to it that
 //!   the root of the value holds and for the attributes the type declares, which are the
 //!   value's.
-//! - P5: every element the type does not declare (as `undeclared_elements` reports for the
-//!   document) that is not inside a removed or replaced element is still there. The fixtures
-//!   declare every element they hold, so a second pass gives P5 and P4 something to find: it
-//!   injects an undeclared element and a comment as the first children of the first child
-//!   element of the root that has a child element (of the root when none has), and both must be
-//!   there after the update unless the element that holds them was removed or replaced.
+//! - P5: a document that holds an element the type does not declare (as `undeclared_elements`
+//!   reports for the document) is refused with `UpdateError::Read`, whose `XmlError::Undeclared`
+//!   lists the elements `undeclared_elements` reports, and the text of the document is left
+//!   byte for byte. The fixtures declare every element they hold, so a second pass gives P5
+//!   something to find: it injects an undeclared element as the first child of the first child
+//!   element of the root that has a child element (of the root when none has).
 //! - P6: updating the updated document with the value of the first gives a document that reads
 //!   as that value and, when the first update changed only the text of leaf elements, has the
 //!   text of the first document byte for byte.
 //!
-//! P4 and P5 need to know which elements of the document the update kept. They run on a copy of
-//! the document in which every element carries an `id` attribute that no type declares; an
+//! A third pass gives P4 a comment in every document: it injects a comment where the second
+//! pass injects an element, and the comment must be there after the update unless the element
+//! that holds it was removed or replaced.
+//!
+//! P4 needs to know which elements of the document the update kept. It runs on a copy of the
+//! document in which every element carries a `zz-mark` attribute that no type declares; an
 //! element that the update kept keeps its attribute, and one that it removed, replaced or
-//! inserted has none.
+//! inserted has none. An attribute is not an element, so a marked document reads.
 //!
 //! A failure prints paths, element paths and counts, never text of a document. A class of
 //! documents that a property fails for because of how the generated struct serializes is pinned
 //! in a table by fixture set, type and reason.
 
 use std::collections::{BTreeMap, HashMap, HashSet};
+use std::num::NonZeroUsize;
+use std::sync::atomic::{AtomicUsize, Ordering};
 use std::sync::LazyLock;
+use std::thread;
 
 use busbar_sf_types::descriptor::undeclared_elements;
 use busbar_sf_types::document::{Document, UpdateError};
-use busbar_sf_types::dyn_component::{
-    read_component, update_component, DynComponent, UpdateComponentError,
-};
+use busbar_sf_types::dyn_component::{read_component, update_component, DynComponent};
+use busbar_sf_types::traits::XmlError;
 use quick_xml::events::Event;
 use quick_xml::Reader;
 
 use crate::documents::texts;
 
-/// `(corpus, [documents, pairs, pairs whose update changed the text, comments checked,
-/// undeclared elements checked, pairs whose first update changed only leaf text, injected
-/// undeclared elements checked, injected comments checked])`: the documents that read, which P1
-/// updates with their own value; the pairs P2, P3, P4, P5 and P6 update; the pairs of them whose
-/// update changed the text of the document; the comments of the documents that P4 looked for in
-/// the result; the undeclared elements of the documents that P5 looked for in the result; the
-/// pairs for which P6 compared the text byte for byte; the injected undeclared elements and
-/// comments looked for in the result of an update that kept the element holding them.
+/// The number of counts in a row of [`EXPECTED_TESTED`].
+const COUNTS: usize = 7;
+
+/// The positions of the counts in a row of [`EXPECTED_TESTED`].
+const DOCUMENTS: usize = 0;
+const PAIRS: usize = 1;
+const CHANGED: usize = 2;
+const COMMENTS: usize = 3;
+const LEAF_ONLY: usize = 4;
+const INJECTED_ELEMENTS: usize = 5;
+const INJECTED_COMMENTS: usize = 6;
+
+/// `(corpus, [documents, pairs, pairs whose update changed the text, comments checked, pairs
+/// whose first update changed only leaf text, injected undeclared elements refused, injected
+/// comments checked])`: the documents that read, which P1 updates with their own value; the
+/// pairs P2, P3, P4, P5 and P6 update; the pairs of them whose update changed the text of the
+/// document; the comments of the documents that P4 looked for in the result; the pairs for
+/// which P6 compared the text byte for byte; the pairs whose document, with an undeclared
+/// element injected, P5 saw refused and unchanged; the injected comments looked for in the
+/// result of an update that kept the element holding them.
 ///
-/// The count of undeclared elements checked is 0 for every set because no fixture holds an
-/// undeclared element. The injected-element pass is what exercises that property.
-const EXPECTED_TESTED: &[(&str, [usize; 8])] = &[
-    ("66.0", [6020, 5781, 4324, 4865, 0, 2427, 3793, 3793]),
-    ("67.0", [6034, 5781, 4324, 4865, 0, 2427, 3793, 3793]),
-    ("68.0", [6068, 5784, 4327, 4865, 0, 2428, 3796, 3796]),
+/// A pair is not counted for an injected element when the element landed in content that the
+/// check does not look into, so that `undeclared_elements` does not report it, and is not
+/// counted for either injection when the root of its document is an empty-element tag.
+const EXPECTED_TESTED: &[(&str, [usize; COUNTS])] = &[
+    ("66.0", [6020, 5781, 4324, 4865, 2427, 5093, 3793]),
+    ("67.0", [6034, 5781, 4324, 4865, 2427, 5093, 3793]),
+    ("68.0", [6068, 5784, 4327, 4865, 2428, 5096, 3796]),
 ];
 
 /// `(property, corpus, root element, reason, count)` of the documents and pairs a property
@@ -95,10 +114,8 @@ fn items() -> Vec<Item> {
 /// What a run found.
 #[derive(Default)]
 struct Run {
-    /// `corpus -> [documents, pairs, pairs that changed the text, comments checked,
-    /// undeclared elements checked, pairs compared byte for byte by P6, injected undeclared
-    /// elements checked, injected comments checked]`.
-    tested: BTreeMap<&'static str, [usize; 8]>,
+    /// `corpus ->` the counts of a row of [`EXPECTED_TESTED`].
+    tested: BTreeMap<&'static str, [usize; COUNTS]>,
     /// `(property, corpus, root, reason) -> details`, a detail being a path and, where it helps,
     /// an element path.
     failures: BTreeMap<(&'static str, &'static str, String, String), Vec<String>>,
@@ -111,60 +128,117 @@ impl Run {
             .or_default()
             .push(detail);
     }
+
+    /// Adds what `later` found after what this run found.
+    fn join(&mut self, later: Run) {
+        for (corpus, counts) in later.tested {
+            let total = self.tested.entry(corpus).or_default();
+            for (sum, count) in total.iter_mut().zip(counts) {
+                *sum += count;
+            }
+        }
+        for (class, details) in later.failures {
+            self.failures.entry(class).or_default().extend(details);
+        }
+    }
 }
 
 static RUN: LazyLock<Run> = LazyLock::new(run);
 
-fn refusal(error: &UpdateComponentError) -> String {
+fn refusal(error: &UpdateError) -> String {
     let variant = match error {
-        UpdateComponentError::Update(UpdateError::Read(_)) => "read",
-        UpdateComponentError::Update(UpdateError::Serialize(_)) => "serialize",
-        UpdateComponentError::Update(UpdateError::RootMismatch { .. }) => "root mismatch",
-        UpdateComponentError::Update(UpdateError::Serialized(_)) => "serialized",
-        UpdateComponentError::Update(UpdateError::NotApplied { .. }) => "not applied",
-        UpdateComponentError::UnknownType { .. } => "unknown type",
+        UpdateError::Read(_) => "read",
+        UpdateError::Serialize(_) => "serialize",
+        UpdateError::RootMismatch { .. } => "root mismatch",
+        UpdateError::Serialized(_) => "serialized",
+        UpdateError::NotApplied { .. } => "not applied",
         _ => "other",
     };
     format!("update refused: {variant}")
 }
 
+/// Applies `check` to every element of `work` and returns what the checks found together, in
+/// the order of `work`.
+///
+/// The checks run on as many threads as the machine has. Each thread takes the next element
+/// that no thread has taken, so one large document does not hold back the others, and each
+/// element is checked into a `Run` of its own, which are joined in the order of `work`: the
+/// result is the one a single thread gives.
+fn checked<T: Sync>(work: &[T], check: impl Fn(&mut Run, &T) + Sync) -> Run {
+    let threads = thread::available_parallelism().map_or(1, NonZeroUsize::get);
+    let next = AtomicUsize::new(0);
+    let mut found: Vec<(usize, Run)> = thread::scope(|scope| {
+        let checking: Vec<_> = (0..threads)
+            .map(|_| {
+                scope.spawn(|| {
+                    let mut found = Vec::new();
+                    while let Some((index, element)) = {
+                        let index = next.fetch_add(1, Ordering::Relaxed);
+                        work.get(index).map(|element| (index, element))
+                    } {
+                        let mut run = Run::default();
+                        check(&mut run, element);
+                        found.push((index, run));
+                    }
+                    found
+                })
+            })
+            .collect();
+        checking
+            .into_iter()
+            .flat_map(|thread| thread.join().expect("a check does not panic"))
+            .collect()
+    });
+    found.sort_by_key(|&(index, _)| index);
+    let mut all = Run::default();
+    for (_, run) in found {
+        all.join(run);
+    }
+    all
+}
+
+/// Checks P1 for `item`.
+fn own_value(run: &mut Run, item: &Item) {
+    run.tested.entry(item.corpus).or_default()[DOCUMENTS] += 1;
+    let mut document = item.document.clone();
+    match update_component(&mut document, &*item.component) {
+        Err(error) => run.fail("P1", item, &refusal(&error), item.path.clone()),
+        Ok(()) if document.to_xml() != item.document.to_xml() => {
+            let at = first_divergence(&item.document.to_xml(), &document.to_xml());
+            run.fail(
+                "P1",
+                item,
+                "the text changed",
+                format!("{} at {at}", item.path),
+            );
+        }
+        Ok(()) => {}
+    }
+}
+
 fn run() -> Run {
     let items = items();
-    let mut run = Run::default();
-    for item in &items {
-        run.tested.entry(item.corpus).or_default()[0] += 1;
-        let mut document = item.document.clone();
-        match update_component(&mut document, &*item.component) {
-            Err(error) => run.fail("P1", item, &refusal(&error), item.path.clone()),
-            Ok(()) if document.to_xml() != item.document.to_xml() => {
-                let at = first_divergence(&item.document.to_xml(), &document.to_xml());
-                run.fail(
-                    "P1",
-                    item,
-                    "the text changed",
-                    format!("{} at {at}", item.path),
-                );
-            }
-            Ok(()) => {}
-        }
-    }
+    let mut run = checked(&items, own_value);
     let mut sets: BTreeMap<(&str, &str), Vec<&Item>> = BTreeMap::new();
     for item in &items {
         sets.entry((item.corpus, item.root.as_str()))
             .or_default()
             .push(item);
     }
+    let mut pairs: Vec<(&Item, &Item)> = Vec::new();
     for set in sets.values_mut() {
         set.sort_by(|a, b| a.path.cmp(&b.path));
         if set.len() < 2 {
             continue;
         }
         for (index, &a) in set.iter().enumerate() {
-            let b = set[(index + 1) % set.len()];
-            run.tested.entry(a.corpus).or_default()[1] += 1;
-            pair(&mut run, a, b);
+            pairs.push((a, set[(index + 1) % set.len()]));
         }
     }
+    run.join(checked(&pairs, |run, &(a, b)| {
+        run.tested.entry(a.corpus).or_default()[PAIRS] += 1;
+        pair(run, a, b);
+    }));
     run
 }
 
@@ -216,7 +290,7 @@ fn pair(run: &mut Run, a: &Item, b: &Item) {
 
     let once = updated.to_xml();
     if once != a.document.to_xml() {
-        run.tested.entry(a.corpus).or_default()[2] += 1;
+        run.tested.entry(a.corpus).or_default()[CHANGED] += 1;
     }
     let mut twice = updated.clone();
     match update_component(&mut twice, &*b.component) {
@@ -228,8 +302,9 @@ fn pair(run: &mut Run, a: &Item, b: &Item) {
         Ok(()) => {}
     }
 
-    kept_content(run, a, b, &detail);
-    injected_content(run, a, b, &detail);
+    kept_comments(run, a, b, &detail);
+    injected_element(run, a, b, &detail);
+    injected_comment(run, a, b, &detail);
 
     let written_root = b
         .component
@@ -250,9 +325,9 @@ fn pair(run: &mut Run, a: &Item, b: &Item) {
     round_trip(run, a, &updated, &detail);
 }
 
-/// Checks the part of P4 about comments, and P5, on a copy of `a` in which every element has an
-/// `id` attribute.
-fn kept_content(run: &mut Run, a: &Item, b: &Item, detail: &str) {
+/// Checks the part of P4 about comments on a copy of `a` in which every element has a
+/// `zz-mark` attribute.
+fn kept_comments(run: &mut Run, a: &Item, b: &Item, detail: &str) {
     let Some(marked_text) = mark(&a.document.to_xml()) else {
         run.fail("P4", a, "the elements cannot be marked", detail.to_owned());
         return;
@@ -285,7 +360,7 @@ fn kept_content(run: &mut Run, a: &Item, b: &Item, detail: &str) {
     }
 
     // P4: a comment stays when the element it is directly inside stays.
-    run.tested.entry(a.corpus).or_default()[3] += before.comments.len();
+    run.tested.entry(a.corpus).or_default()[COMMENTS] += before.comments.len();
     let mut available: HashMap<&(String, Option<u32>), usize> = HashMap::new();
     for comment in &after.comments {
         *available.entry(comment).or_default() += 1;
@@ -313,62 +388,12 @@ fn kept_content(run: &mut Run, a: &Item, b: &Item, detail: &str) {
             run.fail("P4", a, "a comment was lost", detail.to_owned());
         }
     }
-
-    // P5: an undeclared element stays when none of its ancestors was removed.
-    let Ok(reported) = undeclared_elements(a.component.descriptor(), &marked_text) else {
-        run.fail(
-            "P5",
-            a,
-            "the undeclared elements cannot be listed",
-            detail.to_owned(),
-        );
-        return;
-    };
-    let located = locate(&before, reported.iter().map(|u| u.path()));
-    if located.len() != reported.len() {
-        run.fail(
-            "P5",
-            a,
-            "an undeclared element cannot be located",
-            detail.to_owned(),
-        );
-        return;
-    }
-    let parents: HashMap<u32, Option<u32>> = before
-        .elements
-        .iter()
-        .filter_map(|e| Some((e.id?, e.parent)))
-        .collect();
-    run.tested.entry(a.corpus).or_default()[4] += located.len();
-    for &undeclared in &located {
-        let mut chain = vec![undeclared];
-        let mut at = parents.get(&undeclared).copied().flatten();
-        while let Some(parent) = at {
-            chain.push(parent);
-            at = parents.get(&parent).copied().flatten();
-        }
-        let ancestors_stay = chain.iter().skip(1).all(|id| present.contains(id));
-        if ancestors_stay && !present.contains(&undeclared) {
-            let path = before
-                .elements
-                .iter()
-                .find(|e| e.id == Some(undeclared))
-                .map(|e| e.path.clone())
-                .unwrap_or_default();
-            run.fail(
-                "P5",
-                a,
-                "an undeclared element was lost",
-                format!("{detail} at {path}"),
-            );
-        }
-    }
 }
 
-/// The `zz-mark` of the element that [`inject`] adds.
-const INJECTED_ELEMENT_MARK: u32 = 4_000_000_000;
+/// The name of the element that [`injected_element`] adds, which no type declares.
+const INJECTED_ELEMENT: &str = "zzUndeclared";
 
-/// The text of the comment that [`inject`] adds.
+/// The text of the comment that [`injected_comment`] adds.
 const INJECTED_COMMENT: &str = "zz-injected";
 
 /// The `zz-mark` of a start tag.
@@ -380,11 +405,11 @@ fn mark_of(start: &quick_xml::events::BytesStart<'_>) -> Option<u32> {
         .and_then(|a| a.value.parse().ok())
 }
 
-/// Returns the marked document `marked` with an undeclared element and a comment added as the
-/// first children of the first child element of the root that has a child element, or of the
-/// root when no child of the root has one, with the mark of the element that holds them. `None`
-/// when the root is an empty-element tag.
-fn inject(marked: &str) -> Option<(String, u32)> {
+/// Returns the marked document `marked` with `added` as the first child of the first child
+/// element of the root that has a child element, or of the root when no child of the root has
+/// one, with the mark of the element that holds it. `None` when the root is an empty-element
+/// tag.
+fn inject(marked: &str, added: &str) -> Option<(String, u32)> {
     let (bom, body) = match marked.strip_prefix('\u{feff}') {
         Some(rest) => ("\u{feff}", rest),
         None => ("", marked),
@@ -420,32 +445,99 @@ fn inject(marked: &str) -> Option<(String, u32)> {
         }
     }
     let (at, id) = holder.or(root)?;
-    let added =
-        format!("<zzUndeclared {MARK}=\"{INJECTED_ELEMENT_MARK}\"/><!--{INJECTED_COMMENT}-->");
     Some((
         format!("{bom}{}{added}{}", body.get(..at)?, body.get(at..)?),
         id,
     ))
 }
 
-/// Checks P5 and the part of P4 about comments on a copy of `a` in which every element has an
-/// `id` attribute and which holds an injected undeclared element and an injected comment.
-fn injected_content(run: &mut Run, a: &Item, b: &Item, detail: &str) {
-    let Some((injected, holder)) = mark(&a.document.to_xml()).as_deref().and_then(inject) else {
+/// Checks P5 on a copy of `a` that holds an injected undeclared element: the update with the
+/// value of `b` is refused for the elements `undeclared_elements` reports, and the document is
+/// left as it was.
+fn injected_element(run: &mut Run, a: &Item, b: &Item, detail: &str) {
+    let added = format!("<{INJECTED_ELEMENT}/>");
+    let Some((injected, _holder)) = mark(&a.document.to_xml())
+        .as_deref()
+        .and_then(|marked| inject(marked, &added))
+    else {
         return;
     };
+    let Ok(reported) = undeclared_elements(a.component.descriptor(), &injected) else {
+        run.fail(
+            "P5",
+            a,
+            "the undeclared elements cannot be listed",
+            detail.to_owned(),
+        );
+        return;
+    };
+    // The element landed in content that the check does not look into.
+    if reported.is_empty() {
+        return;
+    }
     let Ok(mut document) = Document::parse(&injected) else {
         run.fail(
             "P5",
             a,
-            "the document with injected content does not parse",
+            "the document with an injected element does not parse",
+            detail.to_owned(),
+        );
+        return;
+    };
+    match update_component(&mut document, &*b.component) {
+        Ok(()) => run.fail(
+            "P5",
+            a,
+            "a document with an undeclared element was updated",
+            detail.to_owned(),
+        ),
+        Err(UpdateError::Read(XmlError::Undeclared(refused))) if refused == reported => {
+            if document.to_xml() == injected {
+                run.tested.entry(a.corpus).or_default()[INJECTED_ELEMENTS] += 1;
+            } else {
+                run.fail("P5", a, "a refused update changed the text", {
+                    let at = first_divergence(&injected, &document.to_xml());
+                    format!("{detail} at {at}")
+                });
+            }
+        }
+        Err(UpdateError::Read(XmlError::Undeclared(_))) => run.fail(
+            "P5",
+            a,
+            "the refusal lists other elements than undeclared_elements",
+            detail.to_owned(),
+        ),
+        Err(error) => run.fail(
+            "P5",
+            a,
+            &format!("the injected {}", refusal(&error)),
+            detail.to_owned(),
+        ),
+    }
+}
+
+/// Checks the part of P4 about comments on a copy of `a` in which every element has a
+/// `zz-mark` attribute and which holds an injected comment.
+fn injected_comment(run: &mut Run, a: &Item, b: &Item, detail: &str) {
+    let added = format!("<!--{INJECTED_COMMENT}-->");
+    let Some((injected, holder)) = mark(&a.document.to_xml())
+        .as_deref()
+        .and_then(|marked| inject(marked, &added))
+    else {
+        return;
+    };
+    let Ok(mut document) = Document::parse(&injected) else {
+        run.fail(
+            "P4",
+            a,
+            "the document with an injected comment does not parse",
             detail.to_owned(),
         );
         return;
     };
     if let Err(error) = update_component(&mut document, &*b.component) {
         run.fail(
-            "P5",
+            "P4",
             a,
             &format!("the injected {}", refusal(&error)),
             detail.to_owned(),
@@ -458,17 +550,7 @@ fn injected_content(run: &mut Run, a: &Item, b: &Item, detail: &str) {
     if !present.contains(&holder) {
         return;
     }
-    let counts = run.tested.entry(a.corpus).or_default();
-    counts[6] += 1;
-    counts[7] += 1;
-    if !present.contains(&INJECTED_ELEMENT_MARK) {
-        run.fail(
-            "P5",
-            a,
-            "an injected undeclared element was lost",
-            detail.to_owned(),
-        );
-    }
+    run.tested.entry(a.corpus).or_default()[INJECTED_COMMENTS] += 1;
     let comment = (INJECTED_COMMENT.to_owned(), Some(holder));
     if !after.comments.contains(&comment) {
         run.fail("P4", a, "an injected comment was lost", detail.to_owned());
@@ -506,7 +588,7 @@ fn round_trip(run: &mut Run, a: &Item, updated: &Document, detail: &str) {
     // the leaf elements must come back byte for byte. A leaf whose content the first update
     // left as written must come back as written; one that it changed comes back as the
     // serializer spells the text, so it must decode to the text it had.
-    run.tested.entry(a.corpus).or_default()[5] += 1;
+    run.tested.entry(a.corpus).or_default()[LEAF_ONLY] += 1;
     if restored.skeleton != original.skeleton || restored.leaves.len() != original.leaves.len() {
         let at = first_divergence(&a.document.to_xml(), &back.to_xml());
         run.fail(
@@ -658,10 +740,6 @@ fn mark(xml: &str) -> Option<String> {
 struct ElementFact {
     /// The `id` the element carries, if it has one.
     id: Option<u32>,
-    /// The `id` of its parent.
-    parent: Option<u32>,
-    /// The local names from the root to the element, joined by `/`.
-    path: String,
     /// The text between the tags of the element as written, without its comments, when it has
     /// no child element.
     leaf_text: Option<String>,
@@ -681,51 +759,34 @@ fn facts(xml: &str) -> Facts {
         elements: Vec::new(),
         comments: Vec::new(),
     };
-    let mut open: Vec<(Option<u32>, String)> = Vec::new();
+    // The marks of the open elements.
+    let mut open: Vec<Option<u32>> = Vec::new();
     let mut reader = Reader::from_str(xml);
-    let element = |start: &quick_xml::events::BytesStart<'_>,
-                   open: &[(Option<u32>, String)]|
-     -> ElementFact {
-        let id = start
-            .attributes()
-            .flatten()
-            .find(|a| a.key.as_ref() == MARK)
-            .and_then(|a| a.value.parse().ok());
-        let local = start.local_name().as_ref().to_owned();
-        let path = open
-            .iter()
-            .map(|(_, name)| name.as_str())
-            .chain(std::iter::once(local.as_str()))
-            .collect::<Vec<_>>()
-            .join("/");
-        ElementFact {
-            id,
-            parent: open.last().and_then(|(id, _)| *id),
-            path,
-            leaf_text: None,
-        }
-    };
     // The open elements: the index of each in `facts.elements`, and its text so far; `None`
     // once it has a child element.
     let mut texts: Vec<(usize, Option<String>)> = Vec::new();
     while let Ok(event) = reader.read_event() {
         match event {
             Event::Start(start) => {
-                let fact = element(&start, &open);
-                open.push((fact.id, start.local_name().as_ref().to_owned()));
+                let id = mark_of(&start);
+                open.push(id);
                 if let Some(parent) = texts.last_mut() {
                     parent.1 = None;
                 }
                 texts.push((facts.elements.len(), Some(String::new())));
-                facts.elements.push(fact);
+                facts.elements.push(ElementFact {
+                    id,
+                    leaf_text: None,
+                });
             }
             Event::Empty(start) => {
-                let mut fact = element(&start, &open);
                 if let Some(parent) = texts.last_mut() {
                     parent.1 = None;
                 }
-                fact.leaf_text = Some(String::new());
-                facts.elements.push(fact);
+                facts.elements.push(ElementFact {
+                    id: mark_of(&start),
+                    leaf_text: Some(String::new()),
+                });
             }
             Event::End(_) => {
                 open.pop();
@@ -752,25 +813,12 @@ fn facts(xml: &str) -> Facts {
             }
             Event::Comment(comment) => facts
                 .comments
-                .push(((*comment).to_owned(), open.last().and_then(|(id, _)| *id))),
+                .push(((*comment).to_owned(), open.last().copied().flatten())),
             Event::Eof => break,
             _ => {}
         }
     }
     facts
-}
-
-/// The ids of the elements whose paths are `paths`, which are in document order: each path is
-/// matched to the first element after the previous match that has it.
-fn locate<'p>(facts: &Facts, paths: impl Iterator<Item = &'p str>) -> Vec<u32> {
-    let mut located = Vec::new();
-    let mut elements = facts.elements.iter();
-    for path in paths {
-        if let Some(found) = elements.find(|element| element.path == path) {
-            located.extend(found.id);
-        }
-    }
-    located
 }
 
 /// The content of a leaf element in a text.
@@ -1008,7 +1056,7 @@ fn p4_comments_outside_removed_elements_and_the_root_tag_are_kept() {
 }
 
 #[test]
-fn p5_undeclared_elements_outside_removed_elements_are_kept() {
+fn p5_a_document_with_an_undeclared_element_is_refused_and_left_unchanged() {
     check("P5");
 }
 
@@ -1019,18 +1067,18 @@ fn p6_updating_with_the_value_of_another_and_back_restores_the_document() {
 
 #[test]
 fn the_documents_and_pairs_tested_are_pinned() {
-    let computed: Vec<(String, [usize; 8])> = RUN
+    let computed: Vec<(String, [usize; COUNTS])> = RUN
         .tested
         .iter()
         .map(|(corpus, &counts)| ((*corpus).to_owned(), counts))
         .collect();
     for (corpus, counts) in &computed {
         assert!(
-            counts[6] > 0 && counts[7] > 0,
-            "{corpus}: the injected content was looked for in no result: {counts:?}"
+            counts[INJECTED_ELEMENTS] > 0 && counts[INJECTED_COMMENTS] > 0,
+            "{corpus}: the injected content was checked for no pair: {counts:?}"
         );
     }
-    let pinned: Vec<(String, [usize; 8])> = EXPECTED_TESTED
+    let pinned: Vec<(String, [usize; COUNTS])> = EXPECTED_TESTED
         .iter()
         .map(|&(corpus, counts)| (corpus.to_owned(), counts))
         .collect();

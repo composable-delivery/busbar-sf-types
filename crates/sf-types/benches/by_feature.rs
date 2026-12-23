@@ -11,12 +11,11 @@
 //! ```
 //!
 //! Each feature is one Criterion group, `{API_VERSION}/{feature}`, and the groups come in
-//! descending order of the total bytes of their documents. A group has the four functions of
-//! the `corpus` benchmark: `read_events`, `scan_and_parse_lenient`, `scan_and_parse_strict` and
-//! `write`.
+//! descending order of the total bytes of their documents. A group has the three functions of
+//! the `corpus` benchmark: `read_events`, `parse` and `write`.
 use std::collections::BTreeMap;
 
-use busbar_sf_types::dyn_component::parse_component_strict;
+use busbar_sf_types::dyn_component::parse_component;
 use criterion::{criterion_group, criterion_main, Criterion};
 
 mod parsing_documents;
@@ -26,8 +25,8 @@ use parsing_documents::{load_latest, CorpusDocument};
 
 /// The Cargo feature that compiles in the type of `document`.
 fn feature_of(document: &CorpusDocument) -> &'static str {
-    parse_component_strict(&document.root, &document.xml)
-        .expect("a strictly parsed document parses")
+    parse_component(&document.root, &document.xml)
+        .expect("a loaded document parses")
         .descriptor()
         .feature()
 }

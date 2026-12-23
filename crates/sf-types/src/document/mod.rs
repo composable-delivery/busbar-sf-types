@@ -8,6 +8,12 @@
 //! writes a changed struct back into the document and leaves what the change does not touch as
 //! it was.
 //!
+//! [`parse`](Document::parse) accepts any well-formed document within the limits, whatever
+//! elements it holds. A read into a type is checked against the type:
+//! [`read`](Document::read), and with it [`update`](Document::update), refuses a document that
+//! holds an element or an enum value the type does not declare, or `xsi:nil` on an element
+//! whose field needs a value.
+//!
 //! The text is read under [`Limits`], which bound its size, depth, names, attributes and
 //! nodes. [`DocumentError`] says which bound a text exceeded, or that it is not a document this
 //! crate reads. [`UpdateError`] says why an update was refused.
@@ -55,6 +61,7 @@ pub(crate) use view::{Child, Element};
 pub(crate) use scan::{scan, Sink, Token};
 
 use crate::component::MetadataType;
+use crate::descriptor::{check_declared, TypeDescriptor};
 use crate::traits::{deserialize_unchecked, XmlError, XmlSerializable};
 use node::{Builder, Kind, Node, NodeId};
 use std::fmt;
@@ -212,11 +219,17 @@ impl Document {
         name.split_once(':').map_or(name, |(_, local)| local)
     }
 
-    /// Reads the document as the generated type `T`.
+    /// Reads the document as the generated type `T`, and refuses a document that holds what
+    /// `T` does not declare.
     ///
-    /// Elements `T` does not declare are ignored, as
-    /// [`from_metadata_xml`](crate::traits::XmlSerializable::from_metadata_xml) ignores them;
-    /// [`undeclared_elements`](crate::descriptor::undeclared_elements) lists them.
+    /// The check is the one
+    /// [`from_metadata_xml`](crate::traits::XmlSerializable::from_metadata_xml) makes: the text
+    /// of the document is scanned once, under the [`Limits`] the document was parsed under,
+    /// for what [`undeclared_elements`](crate::descriptor::undeclared_elements),
+    /// [`undeclared_values`](crate::descriptor::undeclared_values) and
+    /// [`nil_required_elements`](crate::descriptor::nil_required_elements) find against the
+    /// descriptor of `T`, and is deserialized only when the scan finds nothing. The findings
+    /// are reported in the order elements, values, nil elements.
     ///
     /// # Errors
     ///
@@ -225,17 +238,34 @@ impl Document {
     /// valid for `T`, including when the document is nested deeper than
     /// [`UNDECLARED_MAX_DEPTH`](crate::descriptor::UNDECLARED_MAX_DEPTH) elements, even if the
     /// limits it was parsed under allow more.
+    ///
+    /// Returns [`XmlError::Undeclared`] when the document holds an element `T` does not
+    /// declare, [`XmlError::UndeclaredValues`] when it holds no such element and holds an
+    /// element whose text is not a value the enum of its field declares, and
+    /// [`XmlError::NilRequired`] when it holds neither and holds an element that states
+    /// `xsi:nil="true"` in a field that cannot be without a value.
     pub fn read<T: MetadataType>(&self) -> Result<T, XmlError> {
-        self.read_as(T::XML_ROOT_ELEMENT, deserialize_unchecked::<T>)
+        self.read_as(
+            T::XML_ROOT_ELEMENT,
+            T::DESCRIPTOR,
+            deserialize_unchecked::<T>,
+        )
     }
 
     /// Writes `value` into the document, changing only what differs from what `T` reads from
     /// the document now.
     ///
+    /// The document is read as [`read`](Self::read) reads it, so a document that holds an
+    /// element or an enum value `T` does not declare, or `xsi:nil` in a field that needs a
+    /// value, is refused with [`UpdateError::Read`] and is not changed. The content `T` does
+    /// not declare that a document that reads can hold is its comments, its processing
+    /// instructions, the attributes `T` has no field for, and what stands inside an element
+    /// the check does not look into.
+    ///
     /// The document as `T` reads it (`base`) is serialized, the value (`new`) is serialized,
     /// and the difference between the two is applied to the document. An element whose value
     /// is unchanged keeps its place, comments, attributes, form (`<a/>` or `<a></a>`) and
-    /// text as written, and so do the elements `T` does not declare. A comment or a
+    /// text as written. A comment or a
     /// processing instruction is content that `T` does not declare, so it is never removed with
     /// the element it stands above or beside; only the comments and processing instructions
     /// inside a removed, replaced or retexted element go with it. Text and CDATA sections that
@@ -275,7 +305,8 @@ impl Document {
     ///
     /// Returns [`UpdateError::RootMismatch`] when the local name of the root element is not
     /// [`T::XML_ROOT_ELEMENT`](MetadataType::XML_ROOT_ELEMENT), [`UpdateError::Read`] when
-    /// the document does not read as `T`, which includes a document nested deeper than
+    /// the document does not read as `T`, which includes a document that holds what `T` does
+    /// not declare, as [`read`](Self::read) refuses it, and a document nested deeper than
     /// [`UNDECLARED_MAX_DEPTH`](crate::descriptor::UNDECLARED_MAX_DEPTH) elements whatever its
     /// limits allow, [`UpdateError::Serialize`] when a value does not
     /// serialize, [`UpdateError::Serialized`] when a serialized text is not a document
@@ -457,16 +488,24 @@ impl Document {
     }
 
     /// Reads the document with `read` after checking that the local name of the root element
-    /// is `root`.
+    /// is `root` and that the document holds nothing the type described by `descriptor` does
+    /// not declare.
+    ///
+    /// The text of the document is scanned once, by
+    /// [`check_declared`](crate::descriptor::check_declared) under the limits the document
+    /// was parsed under, which its text is within.
     pub(crate) fn read_as<T>(
         &self,
         root: &str,
+        descriptor: &'static TypeDescriptor,
         read: impl FnOnce(&str, &Limits) -> Result<T, XmlError>,
     ) -> Result<T, XmlError> {
         if self.root_local_name() != root {
             return Err(XmlError::Deserialize(root_mismatch(root).into()));
         }
-        read(&self.to_xml(), &self.limits)
+        let xml = self.to_xml();
+        check_declared(descriptor, &xml, &self.limits)?;
+        read(&xml, &self.limits)
     }
 }
 
@@ -497,39 +536,4 @@ impl FromStr for Document {
 /// The message for a document whose root element is not `expected`.
 fn root_mismatch(expected: &str) -> String {
     format!("the root element is not named {expected}")
-}
-
-/// Scans `xml` under [`Limits::DEFAULT`], builds nothing, and checks that the local name of
-/// the root element is `expected`.
-///
-/// # Errors
-///
-/// Returns [`XmlError::Deserialize`] for any fault [`Document::parse`] finds, and when the
-/// root element has another name.
-pub(crate) fn check_root(xml: &str, expected: &str) -> Result<(), XmlError> {
-    struct RootCheck<'a> {
-        expected: &'a str,
-        checked: bool,
-    }
-    impl Sink for RootCheck<'_> {
-        type Error = XmlError;
-
-        fn token(&mut self, token: Token<'_>, _offset: usize) -> Result<(), XmlError> {
-            if let (Token::Open { start, .. }, false) = (token, self.checked) {
-                self.checked = true;
-                if start.local_name().as_ref() != self.expected {
-                    return Err(XmlError::Deserialize(root_mismatch(self.expected).into()));
-                }
-            }
-            Ok(())
-        }
-    }
-    scan(
-        xml,
-        &Limits::DEFAULT,
-        &mut RootCheck {
-            expected,
-            checked: false,
-        },
-    )
 }

@@ -9,7 +9,7 @@ pub const API_VERSION: &str = "68.0";
 /// A check as an earlier version, by
 /// [`undeclared_elements_at`](descriptor::undeclared_elements_at),
 /// [`undeclared_values_at`](descriptor::undeclared_values_at) or
-/// `parse_component_strict_at`, accepts what these types declare, less what an org is
+/// `parse_component_at`, accepts what these types declare, less what an org is
 /// known not to declare at that version: a type, a field or an enum value whose range
 /// of versions is known and does not contain it. Most have no range, because their
 /// history is not known, and are accepted at every supported version. What an org

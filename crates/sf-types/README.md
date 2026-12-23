@@ -63,17 +63,17 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 
 ## Parse by the name of the type
 
-With the `dyn-component` feature, a document is parsed as the type a string names. `parse_component_strict` also refuses a document that holds an element or an enum value the type does not declare.
+With the `dyn-component` feature, a document is parsed as the type a string names. Like every typed read, `parse_component` refuses a document that holds an element or an enum value the type does not declare.
 
 ```rust
-use busbar_sf_types::dyn_component::{parse_component_strict, ParseComponentError};
+use busbar_sf_types::dyn_component::{parse_component, ParseComponentError};
 
 let xml = r#"<ApexClass xmlns="http://soap.sforce.com/2006/04/metadata">
     <apiVersion>66.0</apiVersion>
     <notAField>1</notAField>
 </ApexClass>"#;
 
-let error = parse_component_strict("ApexClass", xml).expect_err("an undeclared element");
+let error = parse_component("ApexClass", xml).expect_err("an undeclared element");
 assert!(matches!(error, ParseComponentError::Undeclared(_)));
 ```
 

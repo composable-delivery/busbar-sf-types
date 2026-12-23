@@ -5,6 +5,7 @@
 // it the declarations of the types alone. Both files define `At` and `Reported`.
 #[cfg_attr(feature = "api-versions", path = "undeclared/at_version.rs")]
 pub(super) mod at;
+pub(crate) mod message;
 
 use super::{
     catalog, FieldDescriptor, FieldTarget, Multiplicity, Presence, ScalarKind, TypeDescriptor,
@@ -157,10 +158,10 @@ pub(crate) struct Undeclared {
 /// Returns every element of the metadata XML document `xml` that the type described by
 /// `descriptor` does not declare, in document order.
 ///
-/// The document is read, not deserialized: serde, as [`XmlSerializable::from_metadata_xml`]
-/// uses it, ignores an element the Rust type has no field for, and this function reports
-/// each one. Nothing is parsed into a value, so a value that would not deserialize is not an
-/// error here.
+/// The document is read, not deserialized: a typed read, such as
+/// [`XmlSerializable::from_metadata_xml`], refuses a document that holds such an element with
+/// [`XmlError::Undeclared`], which lists what this function returns. Nothing is parsed into a
+/// value, so a value that would not deserialize is not an error here.
 ///
 /// The root element must be named [`descriptor.salesforce_name()`](TypeDescriptor::salesforce_name);
 /// when it is not, the result is the root alone and nothing below it is checked. A child of
@@ -233,9 +234,9 @@ pub fn undeclared_elements(
 /// declares, in document order.
 ///
 /// The document is read, not deserialized: a typed read, such as
-/// [`XmlSerializable::from_metadata_xml`], fails at the first text an enum does not declare,
-/// and this function reports each element of the document that holds such text, with its
-/// path.
+/// [`XmlSerializable::from_metadata_xml`], refuses a document that holds such text with
+/// [`XmlError::UndeclaredValues`] when it holds no undeclared element, and this function
+/// returns each element that holds such text, with its path, for either document.
 ///
 /// The elements are found as [`undeclared_elements`] finds them, with the same root rule,
 /// `xsi:type` rule and local-name comparison, and nothing is checked inside an element that
@@ -311,9 +312,9 @@ pub fn undeclared_values(
 ///
 /// An org writes an element that has no value as `<profile xsi:nil="true"/>`. A typed read,
 /// such as [`XmlSerializable::from_metadata_xml`], gives `None` for it in an optional field.
-/// In a field that is not optional it has nothing to give: it reads a string as empty, which
-/// is another document when written back, and refuses most other types. This function reports
-/// each such element, so that the type can be corrected to declare the field optional.
+/// In a field that is not optional it has nothing to give, and refuses the document with
+/// [`XmlError::NilRequired`] when it holds nothing undeclared. This function returns each such
+/// element, so that the type can be corrected to declare the field optional.
 ///
 /// The elements are found as [`undeclared_elements`] finds them, with the same root rule and
 /// local-name comparison, and nothing is checked inside an element that function reports or
@@ -366,16 +367,64 @@ pub fn nil_required_elements(
 /// # Errors
 ///
 /// Returns [`XmlError::Deserialize`] in the cases [`undeclared_elements`] does.
-pub(crate) fn undeclared(
-    descriptor: &'static TypeDescriptor,
-    xml: &str,
-) -> Result<Undeclared, XmlError> {
-    check(descriptor, At::latest(), xml)
+fn undeclared(descriptor: &'static TypeDescriptor, xml: &str) -> Result<Undeclared, XmlError> {
+    check(descriptor, At::latest(), xml, &Limits::DEFAULT)
 }
 
-/// Scans `xml` once and returns what the type described by `descriptor` does not declare when
-/// the document is checked as `at`.
-fn check(descriptor: &'static TypeDescriptor, at: At, xml: &str) -> Result<Undeclared, XmlError> {
+/// Scans `xml` once under `limits` and refuses a document that holds what the type described
+/// by `descriptor` does not declare. Every typed read makes this check before it deserializes.
+///
+/// The one scan checks all of this: that the text is well-formed, within `limits`, holds a
+/// root element and no document type declaration, and holds nothing after the root but
+/// whitespace, comments and processing instructions; that the root element is named
+/// [`descriptor.salesforce_name()`](TypeDescriptor::salesforce_name); and what
+/// [`undeclared_elements`], [`undeclared_values`] and [`nil_required_elements`] find.
+///
+/// # Errors
+///
+/// Returns [`XmlError::Deserialize`] in the cases [`undeclared_elements`] does, with `limits`
+/// for [`Limits::DEFAULT`], and otherwise the error of [`Undeclared::into_result`]. A root
+/// element of another name is an [`XmlError::Undeclared`] that lists the root alone.
+pub(crate) fn check_declared(
+    descriptor: &'static TypeDescriptor,
+    xml: &str,
+    limits: &Limits,
+) -> Result<(), XmlError> {
+    check(descriptor, At::latest(), xml, limits)?.into_result()
+}
+
+impl Undeclared {
+    /// Returns the error for the first kind of finding that is not empty, in the order
+    /// elements, values, nil elements.
+    ///
+    /// # Errors
+    ///
+    /// Returns [`XmlError::Undeclared`] when an element is undeclared,
+    /// [`XmlError::UndeclaredValues`] when none is and an enum value is undeclared, and
+    /// [`XmlError::NilRequired`] when neither is and an element states `xsi:nil` in a field
+    /// that needs a value.
+    pub(crate) fn into_result(self) -> Result<(), XmlError> {
+        if !self.elements.is_empty() {
+            return Err(XmlError::Undeclared(self.elements));
+        }
+        if !self.values.is_empty() {
+            return Err(XmlError::UndeclaredValues(self.values));
+        }
+        if !self.nil_required.is_empty() {
+            return Err(XmlError::NilRequired(self.nil_required));
+        }
+        Ok(())
+    }
+}
+
+/// Scans `xml` once under `limits` and returns what the type described by `descriptor` does
+/// not declare when the document is checked as `at`.
+fn check(
+    descriptor: &'static TypeDescriptor,
+    at: At,
+    xml: &str,
+    limits: &Limits,
+) -> Result<Undeclared, XmlError> {
     let mut checker = Checker {
         descriptor,
         at,
@@ -384,7 +433,7 @@ fn check(descriptor: &'static TypeDescriptor, at: At, xml: &str) -> Result<Undec
         scopes: Vec::new(),
         text: String::new(),
     };
-    scan(xml, &Limits::DEFAULT, &mut checker)?;
+    scan(xml, limits, &mut checker)?;
     Ok(checker.found)
 }
 

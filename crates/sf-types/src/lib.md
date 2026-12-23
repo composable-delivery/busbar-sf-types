@@ -34,9 +34,15 @@ assert!(written.contains("<apiVersion>66.0</apiVersion>"));
 # Ok::<(), busbar_sf_types::traits::XmlError>(())
 ```
 
+A read into a type refuses a document that holds an element or an enum value the type does
+not declare, or `xsi:nil` on an element whose field needs a value: the
+[`XmlError`](traits::XmlError) lists the path of each. The functions of [`descriptor`] list
+the same findings without reading the document.
+
 A typed write is a new document: it does not keep the order of the elements, the comments
 or the empty elements of the text that was read. To change a document and keep the rest of
-it as written, hold it as a [`Document`](document::Document):
+it as written, hold it as a [`Document`](document::Document), which accepts any well-formed
+document and makes the same checks when a type is read from it:
 
 ```
 # #[cfg(feature = "apex")] {

@@ -1,16 +1,15 @@
-//! `nil_required_elements` and the refusal of the strict parse, against inline metadata
+//! `nil_required_elements` and the refusal of the typed reads, against inline metadata
 //! documents.
 //!
 //! Where a test states what a typed read does with the same document, it reads the document
 //! too, so the function and the reader cannot drift apart unnoticed.
 
 use busbar_sf_types::descriptor::{nil_required_elements, Described, TypeDescriptor};
-use busbar_sf_types::dyn_component::{
-    parse_component, parse_component_strict, ParseComponentError,
-};
+use busbar_sf_types::document::Document;
+use busbar_sf_types::dyn_component::{parse_component, ParseComponentError};
 use busbar_sf_types::metadata::apex::ApexClass;
 use busbar_sf_types::metadata::custommetadata::CustomMetadata;
-use busbar_sf_types::traits::XmlSerializable;
+use busbar_sf_types::traits::{XmlError, XmlSerializable};
 
 const NAMESPACE: &str = "http://soap.sforce.com/2006/04/metadata";
 const XSI: &str = "http://www.w3.org/2001/XMLSchema-instance";
@@ -53,36 +52,45 @@ fn a_nil_required_string_is_reported_and_an_xsi_value_is_not() {
     );
 }
 
-/// What the report guards against: the reader takes the nil string for an empty one.
+/// A nil string would read as an empty one, which is another document when written back, so
+/// the typed reads refuse the document and list the element.
 #[test]
-fn a_typed_read_takes_a_nil_required_string_for_an_empty_string() {
-    let record = CustomMetadata::from_metadata_xml(&record_with_nil_field()).expect("reads");
-    assert_eq!(record.values.len(), 1);
-    assert_eq!(record.values[0].field, "");
+fn a_typed_read_refuses_a_nil_required_string() {
+    let xml = record_with_nil_field();
+    let document = Document::parse(&xml).expect("well-formed");
+    for read in [
+        CustomMetadata::from_metadata_xml(&xml),
+        document.read::<CustomMetadata>(),
+    ] {
+        let Err(XmlError::NilRequired(elements)) = read else {
+            panic!("a typed read refuses a nil required element");
+        };
+        assert_eq!(elements.len(), 1);
+        assert_eq!(elements[0].path(), "CustomMetadata/values/field");
+    }
 }
 
 #[test]
-fn the_strict_parse_refuses_a_nil_required_element_and_the_lenient_parse_does_not() {
+fn parse_component_refuses_a_nil_required_element() {
     let xml = record_with_nil_field();
-    let Err(ParseComponentError::NilRequired(elements)) =
-        parse_component_strict("CustomMetadata", &xml)
+    let Err(ParseComponentError::NilRequired(elements)) = parse_component("CustomMetadata", &xml)
     else {
-        panic!("the strict parse refuses a nil required element");
+        panic!("the parse refuses a nil required element");
     };
     assert_eq!(elements.len(), 1);
     assert_eq!(elements[0].path(), "CustomMetadata/values/field");
-    assert!(parse_component("CustomMetadata", &xml).is_ok());
 }
 
 #[test]
 fn the_message_lists_the_paths() {
-    let error = parse_component_strict("CustomMetadata", &record_with_nil_field())
+    let message = "the document states xsi:nil for elements the type requires a value of: \
+                   CustomMetadata/values/field";
+    let error = parse_component("CustomMetadata", &record_with_nil_field())
         .expect_err("the document is refused");
-    assert_eq!(
-        error.to_string(),
-        "the document states xsi:nil for elements the type requires a value of: \
-         CustomMetadata/values/field"
-    );
+    assert_eq!(error.to_string(), message);
+    let error = CustomMetadata::from_metadata_xml(&record_with_nil_field())
+        .expect_err("the document is refused");
+    assert_eq!(error.to_string(), message);
 }
 
 #[test]
@@ -101,7 +109,7 @@ fn a_nil_optional_element_is_not_reported_and_reads_as_none() {
     assert_eq!(paths(ApexClass::DESCRIPTOR, &xml), [""; 0]);
     let class = ApexClass::from_metadata_xml(&xml).expect("reads");
     assert_eq!(class.status, None);
-    assert!(parse_component_strict("ApexClass", &xml).is_ok());
+    assert!(parse_component("ApexClass", &xml).is_ok());
 }
 
 #[test]
@@ -144,7 +152,7 @@ fn an_undeclared_element_is_refused_as_undeclared_before_a_nil_one() {
     );
     assert_eq!(paths(ApexClass::DESCRIPTOR, &xml), ["ApexClass/apiVersion"]);
     assert!(matches!(
-        parse_component_strict("ApexClass", &xml),
+        parse_component("ApexClass", &xml),
         Err(ParseComponentError::Undeclared(_))
     ));
 }
