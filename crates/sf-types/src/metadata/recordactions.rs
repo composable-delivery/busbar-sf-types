@@ -196,7 +196,7 @@ pub(crate) static PINNED_ACTION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
 impl crate::descriptor::Described for PinnedAction {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &PINNED_ACTION_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct RecordActionDefaultItem {
     #[serde(rename = "action", default)]
@@ -204,14 +204,12 @@ pub struct RecordActionDefaultItem {
     #[serde(
         rename = "isMandatory",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_mandatory: Option<bool>,
     #[serde(
         rename = "isUiRemoveHidden",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_ui_remove_hidden: Option<bool>,
@@ -221,6 +219,62 @@ pub struct RecordActionDefaultItem {
     pub position: i32,
     #[serde(rename = "type")]
     pub r#type: RecordActionType,
+}
+impl<'de> serde::Deserialize<'de> for RecordActionDefaultItem {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for RecordActionDefaultItem {
+    const NAME: &'static str = "RecordActionDefaultItem";
+    const FIELDS: &'static [&'static str] = &[
+        "action",
+        "isMandatory",
+        "isUiRemoveHidden",
+        "pinned",
+        "position",
+        "type",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{
+            read_single, read_single_as, required, skip_xml_markup_attribute, Keys,
+        };
+        let mut slot_action = None;
+        let mut slot_is_mandatory = None;
+        let mut slot_is_ui_remove_hidden = None;
+        let mut slot_pinned = None;
+        let mut slot_position = None;
+        let mut slot_type = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_action, "action", &mut map)?,
+                Some(1) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_mandatory,
+                    "isMandatory",
+                    &mut map,
+                )?,
+                Some(2) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_ui_remove_hidden,
+                    "isUiRemoveHidden",
+                    &mut map,
+                )?,
+                Some(3) => read_single(&mut slot_pinned, "pinned", &mut map)?,
+                Some(4) => read_single(&mut slot_position, "position", &mut map)?,
+                Some(5) => read_single(&mut slot_type, "type", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        let slot_pinned = required(slot_pinned, "pinned", &map)?;
+        let slot_type = required(slot_type, "type", &map)?;
+        Ok(Self {
+            action: slot_action.unwrap_or_default(),
+            is_mandatory: slot_is_mandatory.unwrap_or_default(),
+            is_ui_remove_hidden: slot_is_ui_remove_hidden.unwrap_or_default(),
+            pinned: slot_pinned,
+            position: slot_position.unwrap_or_default(),
+            r#type: slot_type,
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl RecordActionDefaultItem {
@@ -364,7 +418,7 @@ impl crate::descriptor::Described for RecordActionDefaultItem {
 /// The Metadata API type `RecordActionDeployment`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-recordactiondeployment.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct RecordActionDeployment {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -374,7 +428,6 @@ pub struct RecordActionDeployment {
     #[serde(
         rename = "componentName",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub component_name: Option<ComponentName>,
@@ -383,28 +436,24 @@ pub struct RecordActionDeployment {
     #[serde(
         rename = "hasComponents",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub has_components: Option<bool>,
     #[serde(
         rename = "hasGuidedActions",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub has_guided_actions: Option<bool>,
     #[serde(
         rename = "hasOmniscripts",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub has_omniscripts: Option<bool>,
     #[serde(
         rename = "hasRecommendations",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub has_recommendations: Option<bool>,
@@ -418,6 +467,92 @@ pub struct RecordActionDeployment {
     pub recommendation: Option<RecordActionRecommendation>,
     #[serde(rename = "selectableItems", default)]
     pub selectable_items: Vec<RecordActionSelectableItem>,
+}
+impl<'de> serde::Deserialize<'de> for RecordActionDeployment {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for RecordActionDeployment {
+    const NAME: &'static str = "RecordActionDeployment";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "channelConfigurations",
+        "componentName",
+        "deploymentContexts",
+        "hasComponents",
+        "hasGuidedActions",
+        "hasOmniscripts",
+        "hasRecommendations",
+        "masterLabel",
+        "recommendation",
+        "selectableItems",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{
+            append, read_single, read_single_as, skip_xml_markup_attribute, Keys,
+        };
+        let mut slot_full_name = None;
+        let mut slot_channel_configurations = Default::default();
+        let mut slot_component_name = None;
+        let mut slot_deployment_contexts = Default::default();
+        let mut slot_has_components = None;
+        let mut slot_has_guided_actions = None;
+        let mut slot_has_omniscripts = None;
+        let mut slot_has_recommendations = None;
+        let mut slot_master_label = None;
+        let mut slot_recommendation = None;
+        let mut slot_selectable_items = Default::default();
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => append(&mut slot_channel_configurations, &mut map)?,
+                Some(2) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_component_name,
+                    "componentName",
+                    &mut map,
+                )?,
+                Some(3) => append(&mut slot_deployment_contexts, &mut map)?,
+                Some(4) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_has_components,
+                    "hasComponents",
+                    &mut map,
+                )?,
+                Some(5) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_has_guided_actions,
+                    "hasGuidedActions",
+                    &mut map,
+                )?,
+                Some(6) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_has_omniscripts,
+                    "hasOmniscripts",
+                    &mut map,
+                )?,
+                Some(7) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_has_recommendations,
+                    "hasRecommendations",
+                    &mut map,
+                )?,
+                Some(8) => read_single(&mut slot_master_label, "masterLabel", &mut map)?,
+                Some(9) => read_single(&mut slot_recommendation, "recommendation", &mut map)?,
+                Some(10) => append(&mut slot_selectable_items, &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            channel_configurations: slot_channel_configurations,
+            component_name: slot_component_name.unwrap_or_default(),
+            deployment_contexts: slot_deployment_contexts,
+            has_components: slot_has_components.unwrap_or_default(),
+            has_guided_actions: slot_has_guided_actions.unwrap_or_default(),
+            has_omniscripts: slot_has_omniscripts.unwrap_or_default(),
+            has_recommendations: slot_has_recommendations.unwrap_or_default(),
+            master_label: slot_master_label.unwrap_or_default(),
+            recommendation: slot_recommendation.unwrap_or_default(),
+            selectable_items: slot_selectable_items,
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl RecordActionDeployment {
@@ -662,7 +797,7 @@ impl crate::component::MetadataType for RecordActionDeployment {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct RecordActionDeploymentChannel {
     #[serde(rename = "channel")]
@@ -672,10 +807,44 @@ pub struct RecordActionDeploymentChannel {
     #[serde(
         rename = "isAutopopEnabled",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_autopop_enabled: Option<bool>,
+}
+impl<'de> serde::Deserialize<'de> for RecordActionDeploymentChannel {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for RecordActionDeploymentChannel {
+    const NAME: &'static str = "RecordActionDeploymentChannel";
+    const FIELDS: &'static [&'static str] = &["channel", "channelItems", "isAutopopEnabled"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{
+            append, read_single, read_single_as, required, skip_xml_markup_attribute, Keys,
+        };
+        let mut slot_channel = None;
+        let mut slot_channel_items = Default::default();
+        let mut slot_is_autopop_enabled = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_channel, "channel", &mut map)?,
+                Some(1) => append(&mut slot_channel_items, &mut map)?,
+                Some(2) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_autopop_enabled,
+                    "isAutopopEnabled",
+                    &mut map,
+                )?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        let slot_channel = required(slot_channel, "channel", &map)?;
+        Ok(Self {
+            channel: slot_channel,
+            channel_items: slot_channel_items,
+            is_autopop_enabled: slot_is_autopop_enabled.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl RecordActionDeploymentChannel {
@@ -762,7 +931,7 @@ impl crate::descriptor::Described for RecordActionDeploymentChannel {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &RECORD_ACTION_DEPLOYMENT_CHANNEL_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct RecordActionDeploymentContext {
     #[serde(rename = "entityName", default)]
@@ -773,6 +942,35 @@ pub struct RecordActionDeploymentContext {
         skip_serializing_if = "Option::is_none"
     )]
     pub recommendation_strategy: Option<String>,
+}
+impl<'de> serde::Deserialize<'de> for RecordActionDeploymentContext {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for RecordActionDeploymentContext {
+    const NAME: &'static str = "RecordActionDeploymentContext";
+    const FIELDS: &'static [&'static str] = &["entityName", "recommendationStrategy"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, skip_xml_markup_attribute, Keys};
+        let mut slot_entity_name = None;
+        let mut slot_recommendation_strategy = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_entity_name, "entityName", &mut map)?,
+                Some(1) => read_single(
+                    &mut slot_recommendation_strategy,
+                    "recommendationStrategy",
+                    &mut map,
+                )?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            entity_name: slot_entity_name.unwrap_or_default(),
+            recommendation_strategy: slot_recommendation_strategy.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl RecordActionDeploymentContext {
@@ -841,7 +1039,7 @@ impl crate::descriptor::Described for RecordActionDeploymentContext {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &RECORD_ACTION_DEPLOYMENT_CONTEXT_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct RecordActionRecommendation {
     #[serde(
@@ -862,6 +1060,62 @@ pub struct RecordActionRecommendation {
     pub max_display_recommendations: i32,
     #[serde(rename = "shouldLaunchActionOnReject", default)]
     pub should_launch_action_on_reject: bool,
+}
+impl<'de> serde::Deserialize<'de> for RecordActionRecommendation {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for RecordActionRecommendation {
+    const NAME: &'static str = "RecordActionRecommendation";
+    const FIELDS: &'static [&'static str] = &[
+        "defaultStrategy",
+        "hasDescription",
+        "hasImage",
+        "hasRejectAction",
+        "hasTitle",
+        "maxDisplayRecommendations",
+        "shouldLaunchActionOnReject",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, skip_xml_markup_attribute, Keys};
+        let mut slot_default_strategy = None;
+        let mut slot_has_description = None;
+        let mut slot_has_image = None;
+        let mut slot_has_reject_action = None;
+        let mut slot_has_title = None;
+        let mut slot_max_display_recommendations = None;
+        let mut slot_should_launch_action_on_reject = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_default_strategy, "defaultStrategy", &mut map)?,
+                Some(1) => read_single(&mut slot_has_description, "hasDescription", &mut map)?,
+                Some(2) => read_single(&mut slot_has_image, "hasImage", &mut map)?,
+                Some(3) => read_single(&mut slot_has_reject_action, "hasRejectAction", &mut map)?,
+                Some(4) => read_single(&mut slot_has_title, "hasTitle", &mut map)?,
+                Some(5) => read_single(
+                    &mut slot_max_display_recommendations,
+                    "maxDisplayRecommendations",
+                    &mut map,
+                )?,
+                Some(6) => read_single(
+                    &mut slot_should_launch_action_on_reject,
+                    "shouldLaunchActionOnReject",
+                    &mut map,
+                )?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            default_strategy: slot_default_strategy.unwrap_or_default(),
+            has_description: slot_has_description.unwrap_or_default(),
+            has_image: slot_has_image.unwrap_or_default(),
+            has_reject_action: slot_has_reject_action.unwrap_or_default(),
+            has_title: slot_has_title.unwrap_or_default(),
+            max_display_recommendations: slot_max_display_recommendations.unwrap_or_default(),
+            should_launch_action_on_reject: slot_should_launch_action_on_reject.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl RecordActionRecommendation {
@@ -1018,7 +1272,7 @@ impl crate::descriptor::Described for RecordActionRecommendation {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &RECORD_ACTION_RECOMMENDATION_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct RecordActionSelectableItem {
     #[serde(rename = "action", default)]
@@ -1026,19 +1280,64 @@ pub struct RecordActionSelectableItem {
     #[serde(
         rename = "frequentActionSequenceNbr",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub frequent_action_sequence_nbr: Option<i32>,
     #[serde(
         rename = "isFrequentAction",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_frequent_action: Option<bool>,
     #[serde(rename = "type")]
     pub r#type: RecordActionType,
+}
+impl<'de> serde::Deserialize<'de> for RecordActionSelectableItem {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for RecordActionSelectableItem {
+    const NAME: &'static str = "RecordActionSelectableItem";
+    const FIELDS: &'static [&'static str] = &[
+        "action",
+        "frequentActionSequenceNbr",
+        "isFrequentAction",
+        "type",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{
+            read_single, read_single_as, required, skip_xml_markup_attribute, Keys,
+        };
+        let mut slot_action = None;
+        let mut slot_frequent_action_sequence_nbr = None;
+        let mut slot_is_frequent_action = None;
+        let mut slot_type = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_action, "action", &mut map)?,
+                Some(1) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_frequent_action_sequence_nbr,
+                    "frequentActionSequenceNbr",
+                    &mut map,
+                )?,
+                Some(2) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_frequent_action,
+                    "isFrequentAction",
+                    &mut map,
+                )?,
+                Some(3) => read_single(&mut slot_type, "type", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        let slot_type = required(slot_type, "type", &map)?;
+        Ok(Self {
+            action: slot_action.unwrap_or_default(),
+            frequent_action_sequence_nbr: slot_frequent_action_sequence_nbr.unwrap_or_default(),
+            is_frequent_action: slot_is_frequent_action.unwrap_or_default(),
+            r#type: slot_type,
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl RecordActionSelectableItem {

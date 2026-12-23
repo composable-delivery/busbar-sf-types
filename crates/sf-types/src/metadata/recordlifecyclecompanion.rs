@@ -3,7 +3,7 @@
 /// The Metadata API type `RecLifecyclCompanCpblDef`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-reclifecyclcompancpbldef.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct RecLifecyclCompanCpblDef {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -24,6 +24,62 @@ pub struct RecLifecyclCompanCpblDef {
     pub label: String,
     #[serde(rename = "recordCompanionDef", default)]
     pub record_companion_def: String,
+}
+impl<'de> serde::Deserialize<'de> for RecLifecyclCompanCpblDef {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for RecLifecyclCompanCpblDef {
+    const NAME: &'static str = "RecLifecyclCompanCpblDef";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "capabilityInstanceName",
+        "capabilityKey",
+        "configOverride",
+        "isActive",
+        "label",
+        "recordCompanionDef",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, skip_xml_markup_attribute, Keys};
+        let mut slot_full_name = None;
+        let mut slot_capability_instance_name = None;
+        let mut slot_capability_key = None;
+        let mut slot_config_override = None;
+        let mut slot_is_active = None;
+        let mut slot_label = None;
+        let mut slot_record_companion_def = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(
+                    &mut slot_capability_instance_name,
+                    "capabilityInstanceName",
+                    &mut map,
+                )?,
+                Some(2) => read_single(&mut slot_capability_key, "capabilityKey", &mut map)?,
+                Some(3) => read_single(&mut slot_config_override, "configOverride", &mut map)?,
+                Some(4) => read_single(&mut slot_is_active, "isActive", &mut map)?,
+                Some(5) => read_single(&mut slot_label, "label", &mut map)?,
+                Some(6) => read_single(
+                    &mut slot_record_companion_def,
+                    "recordCompanionDef",
+                    &mut map,
+                )?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            capability_instance_name: slot_capability_instance_name.unwrap_or_default(),
+            capability_key: slot_capability_key.unwrap_or_default(),
+            config_override: slot_config_override.unwrap_or_default(),
+            is_active: slot_is_active.unwrap_or_default(),
+            label: slot_label.unwrap_or_default(),
+            record_companion_def: slot_record_companion_def.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl RecLifecyclCompanCpblDef {
@@ -198,7 +254,7 @@ impl crate::component::MetadataType for RecLifecyclCompanCpblDef {
 /// The Metadata API type `RecLifecyclCompanDef`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-reclifecyclcompandef.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct RecLifecyclCompanDef {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -219,6 +275,54 @@ pub struct RecLifecyclCompanDef {
     pub namespace: String,
     #[serde(rename = "scope", default, skip_serializing_if = "Option::is_none")]
     pub scope: Option<String>,
+}
+impl<'de> serde::Deserialize<'de> for RecLifecyclCompanDef {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for RecLifecyclCompanDef {
+    const NAME: &'static str = "RecLifecyclCompanDef";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "configOverride",
+        "context",
+        "currentStatus",
+        "label",
+        "namespace",
+        "scope",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, skip_xml_markup_attribute, Keys};
+        let mut slot_full_name = None;
+        let mut slot_config_override = None;
+        let mut slot_context = None;
+        let mut slot_current_status = None;
+        let mut slot_label = None;
+        let mut slot_namespace = None;
+        let mut slot_scope = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(&mut slot_config_override, "configOverride", &mut map)?,
+                Some(2) => read_single(&mut slot_context, "context", &mut map)?,
+                Some(3) => read_single(&mut slot_current_status, "currentStatus", &mut map)?,
+                Some(4) => read_single(&mut slot_label, "label", &mut map)?,
+                Some(5) => read_single(&mut slot_namespace, "namespace", &mut map)?,
+                Some(6) => read_single(&mut slot_scope, "scope", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            config_override: slot_config_override.unwrap_or_default(),
+            context: slot_context.unwrap_or_default(),
+            current_status: slot_current_status.unwrap_or_default(),
+            label: slot_label.unwrap_or_default(),
+            namespace: slot_namespace.unwrap_or_default(),
+            scope: slot_scope.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl RecLifecyclCompanDef {

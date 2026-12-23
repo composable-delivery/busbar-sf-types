@@ -13,21 +13,39 @@
 //! [`Document::read`](crate::document::Document::read) and of the document checks of
 //! [`descriptor`](crate::descriptor).
 
-use crate::descriptor::UNDECLARED_MAX_DEPTH;
-use crate::document::check_root;
+use crate::descriptor::{
+    check_declared, message, NilRequiredElement, UndeclaredElement, UndeclaredValue,
+    UNDECLARED_MAX_DEPTH,
+};
 use serde::{de::DeserializeOwned, Serialize};
-use std::num::NonZeroUsize;
 use thiserror::Error;
 
 /// The error returned by [`XmlSerializable::to_metadata_xml`] and
 /// [`XmlSerializable::from_metadata_xml`], and by the functions that read a document.
 ///
-/// The message of a variant is a fixed sentence that names no value, so it can be logged when
-/// the document is not trusted. The underlying error, whose text can quote the document, is
-/// reachable through [`source`](std::error::Error::source).
+/// The message of [`Serialize`](Self::Serialize) and of [`Deserialize`](Self::Deserialize) is
+/// a fixed sentence that names no value; the underlying error, whose text can quote the
+/// document, is reachable through [`source`](std::error::Error::source). The messages of
+/// [`Undeclared`](Self::Undeclared), [`UndeclaredValues`](Self::UndeclaredValues) and
+/// [`NilRequired`](Self::NilRequired) are a fixed sentence and at most the first 10 element
+/// paths. No message and no [`Debug`](std::fmt::Debug) output holds the text of an element, so
+/// each can be logged when the document is not trusted; [`UndeclaredValue::text`] returns the
+/// text of an undeclared value.
 ///
-/// The `api-versions` feature adds the variant `UnsupportedApiVersion`, whose message names
-/// the API version the caller gave and the supported versions, and quotes no document.
+/// ```text
+/// the document holds elements or attributes the type does not declare: ApexClass/packageName
+/// the document holds enum values the type does not declare, in: ApexClass/status
+/// the document states xsi:nil for elements the type requires a value of: ApexClass/apiVersion
+/// ```
+///
+/// With the `api-versions` feature, the messages of [`Undeclared`](Self::Undeclared) and
+/// [`UndeclaredValues`](Self::UndeclaredValues) also state API versions. A document checked as
+/// a version before the last supported one is named with it, and each path is followed by the
+/// versions that are known to declare what it names: `(declared in 68.0)`, or, for a former
+/// field or value whose versions contain the version checked,
+/// `(declared in 66.0 to 67.0, which the types of 68.0 do not hold)`. The feature also adds
+/// the variant `UnsupportedApiVersion`, whose message names the API version the caller gave
+/// and the supported versions, and quotes no document.
 #[derive(Debug, Error)]
 #[non_exhaustive]
 pub enum XmlError {
@@ -37,6 +55,23 @@ pub enum XmlError {
     /// A document was not read.
     #[error("the document does not deserialize")]
     Deserialize(#[source] Box<dyn std::error::Error + Send + Sync>),
+    /// The document holds elements its type does not declare, which
+    /// [`undeclared_elements`](crate::descriptor::undeclared_elements) lists. A typed read
+    /// returns it.
+    #[error(fmt = message::undeclared_elements)]
+    Undeclared(Vec<UndeclaredElement>),
+    /// The document holds no element its type does not declare, and holds elements whose text
+    /// is not a value the enum of their field declares, which
+    /// [`undeclared_values`](crate::descriptor::undeclared_values) lists. A typed read returns
+    /// it.
+    #[error(fmt = message::undeclared_values)]
+    UndeclaredValues(Vec<UndeclaredValue>),
+    /// The document holds nothing its type does not declare, and holds elements that state
+    /// `xsi:nil="true"` in a field that cannot be without a value, which
+    /// [`nil_required_elements`](crate::descriptor::nil_required_elements) lists. A typed read
+    /// returns it.
+    #[error(fmt = message::nil_required)]
+    NilRequired(Vec<NilRequiredElement>),
     /// A document was to be checked as an API version that is not one of the
     /// [`SUPPORTED_API_VERSIONS`](crate::SUPPORTED_API_VERSIONS). Only
     /// [`undeclared_elements_at`](crate::descriptor::undeclared_elements_at) and
@@ -230,37 +265,56 @@ pub trait XmlSerializable: MetadataType {
         ))
     }
 
-    /// Deserialize from Salesforce Metadata API XML format.
+    /// Reads the value from the XML document of a component, and refuses a document that
+    /// holds what the type does not declare.
     ///
-    /// The items of a list may have other elements of the same parent between them. The events
-    /// of those elements are held until the next item is read, up to
-    /// [`SEPARATED_LIST_MAX_EVENTS`].
+    /// The items of a list may have other elements of the same parent between them: the items
+    /// of one list are read as one list, in the order they have in the document, and the
+    /// elements between them are read in the same pass, without being held.
     ///
     /// The text is scanned once, without building a tree, under
-    /// [`Limits::DEFAULT`](crate::document::Limits::DEFAULT); the scan also checks that the
-    /// local name of the root element is
-    /// [`XML_ROOT_ELEMENT`](MetadataType::XML_ROOT_ELEMENT) and that only whitespace, comments
-    /// and processing instructions follow the root.
-    /// [`Document`](crate::document::Document) is the lossless tree of the same text.
+    /// [`Limits::DEFAULT`](crate::document::Limits::DEFAULT), and is deserialized only when
+    /// the scan finds nothing. The one scan checks that the text is well-formed and within
+    /// the limits, that only whitespace, comments and processing instructions follow the root
+    /// element, and, against [`DESCRIPTOR`](crate::descriptor::Described::DESCRIPTOR), what
+    /// [`undeclared_elements`](crate::descriptor::undeclared_elements),
+    /// [`undeclared_values`](crate::descriptor::undeclared_values) and
+    /// [`nil_required_elements`](crate::descriptor::nil_required_elements) find. The root
+    /// element is checked there as well: a root whose local name is not the
+    /// [`salesforce_name`](crate::descriptor::TypeDescriptor::salesforce_name) of the
+    /// descriptor, which is [`XML_ROOT_ELEMENT`](MetadataType::XML_ROOT_ELEMENT) for every
+    /// generated type, is an undeclared element.
+    ///
+    /// The findings are reported in the order elements, values, nil elements: a document that
+    /// holds undeclared elements and undeclared values is refused with
+    /// [`XmlError::Undeclared`], which lists the elements alone.
+    /// [`Document`](crate::document::Document) is the lossless tree of the same text, and
+    /// accepts any well-formed document within its limits.
     ///
     /// # Errors
     ///
     /// Returns [`XmlError::Deserialize`] when the document is not well-formed, exceeds a bound
-    /// of [`Limits::DEFAULT`](crate::document::Limits::DEFAULT), has a root element of
-    /// another name, has other content after the
-    /// root element, is not valid for the type, or has more than
-    /// [`SEPARATED_LIST_MAX_EVENTS`] events between two items of one list. The source of a
-    /// refusal by the scan does not quote the document.
+    /// of [`Limits::DEFAULT`](crate::document::Limits::DEFAULT), has other content after the
+    /// root element, or is not valid for the type, an element that is not a list among them
+    /// that comes up twice. The source of a refusal by the scan does not quote the document.
+    ///
+    /// Returns [`XmlError::Undeclared`] when the document holds an element the type does not
+    /// declare, a root element of another name among them, [`XmlError::UndeclaredValues`] when
+    /// it holds no such element and holds an element whose text is not a value the enum of its
+    /// field declares, and [`XmlError::NilRequired`] when it holds neither and holds an element
+    /// that states `xsi:nil="true"` in a field that cannot be without a value.
     fn from_metadata_xml(xml: &str) -> Result<Self, XmlError> {
-        check_root(xml, Self::XML_ROOT_ELEMENT)?;
+        check_declared(Self::DESCRIPTOR, xml, &Limits::DEFAULT)?;
         deserialize_unchecked(xml, &Limits::DEFAULT)
     }
 }
 
 /// Deserializes `xml` into `T` without scanning it, under the bounds `limits` gives.
 ///
-/// The caller has scanned the text under `limits` already, so the deserializer's own limits are
-/// the ones that follow from `limits`:
+/// The caller has checked the text with
+/// [`check_declared`](crate::descriptor::check_declared) under `limits` already. This function
+/// ignores an element that `T` does not declare, which is why every typed read makes that
+/// check first. The deserializer's own limits are the ones that follow from `limits`:
 ///
 /// - Namespace declarations in scope: [`namespace_bindings_bound`], at most
 ///   [`Limits::max_attributes`] declarations on each of at most [`Limits::max_depth`] open
@@ -280,12 +334,12 @@ pub(crate) fn deserialize_unchecked<T: MetadataType>(
     limits: &Limits,
 ) -> Result<T, XmlError> {
     let mut deserializer = quick_xml::de::Deserializer::from_str(xml);
-    deserializer.event_buffer_size(NonZeroUsize::new(SEPARATED_LIST_MAX_EVENTS));
     deserializer
         .resolver_mut()
         .set_max_namespace_bindings(namespace_bindings_bound(limits));
     deserializer.recursion_limit(typed_read_depth(limits));
-    T::deserialize(&mut deserializer).map_err(|e| XmlError::Deserialize(Box::new(e)))
+    crate::struct_reader::reading_checked_xml(|| T::deserialize(&mut deserializer))
+        .map_err(|e| XmlError::Deserialize(Box::new(e)))
 }
 
 /// The most elements a typed read follows open at once under `limits`: the smaller of
@@ -299,15 +353,6 @@ fn typed_read_depth(limits: &Limits) -> usize {
 fn namespace_bindings_bound(limits: &Limits) -> usize {
     limits.max_attributes().saturating_mul(limits.max_depth())
 }
-
-/// The most XML events [`XmlSerializable::from_metadata_xml`] holds between two items of one
-/// list that are not adjacent.
-///
-/// An element, its end, and a run of text each count as events, so an element with children
-/// counts every event inside it. A document whose list items are adjacent holds no events, so
-/// its size is not limited by this constant. A document with more events than this between two
-/// items of one list is an [`XmlError::Deserialize`].
-pub const SEPARATED_LIST_MAX_EVENTS: usize = 1_000_000;
 
 /// Blanket implementation: all MetadataType types automatically support XML serialization
 impl<T: MetadataType> XmlSerializable for T {}

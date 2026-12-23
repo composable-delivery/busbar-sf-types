@@ -2,6 +2,7 @@
 //! with `prettyplease`.
 
 use super::constructors;
+use super::deserialize::{self, FieldRead, Occurrence};
 use super::documents::{string_field, Document};
 use super::features::Features;
 use super::features::{API_VERSIONS, COMMON, SCRATCH_ORG_REQUIREMENTS};
@@ -72,6 +73,7 @@ pub const HAND_WRITTEN_MODULES: &[&str] = &[
     "record_id",
     "registry",
     "sobjects",
+    "struct_reader",
     "text",
     "traits",
     "values",
@@ -93,6 +95,13 @@ const GATED_HAND_WRITTEN_MODULES: &[(&str, &str)] = &[
 /// module is unused in a build that has none.
 pub const CRATE_PRIVATE_HAND_WRITTEN_MODULES: &[&str] =
     &["empty_element", "enum_list", "xsi_value_reader"];
+
+/// The hand-written module the generated `Deserialize` implementations read through. The
+/// generated `lib.rs` declares it `pub` and hidden from the documentation: it is public because
+/// each generated struct names it, and it is no part of the API of the crate. It is not private
+/// because a private module's items that a build leaves unused, for lack of a type that reads
+/// that way, would be reported as dead code in that build.
+const HIDDEN_HAND_WRITTEN_MODULE: &str = "struct_reader";
 
 /// The hand-written module that holds `XsiValue`, which the generated `lib.rs` gates on the
 /// Cargo features of the types that hold an `XsiValue` field.
@@ -724,10 +733,12 @@ impl<'m> Emitter<'m> {
         {
             return None;
         }
-        Some("crate::enum_list::from_text")
+        Some("crate::enum_list::EnumText")
     }
 
-    /// The path of the function `field` is read through with `deserialize_with`, if any.
+    /// The path of the type that reads `field` in place of the field's own `Deserialize`, if
+    /// any: an implementation of `struct_reader::ReadAs` for the field's type, which the
+    /// generated `FromMap` implementation names.
     fn field_reader(&self, field: &Field) -> Option<&'static str> {
         if let Some(reader) = self.enum_list_reader(field) {
             return Some(reader);
@@ -736,12 +747,21 @@ impl<'m> Emitter<'m> {
             return None;
         }
         if holds_one_xsi_value(field) {
-            Some("crate::xsi_value_reader::some")
+            Some("crate::xsi_value_reader::SomeXsiValue")
         } else if self.empty_is_absent(field) {
-            Some("crate::empty_element::none_if_empty")
+            Some("crate::empty_element::NoneIfEmpty")
         } else {
             None
         }
+    }
+
+    /// Whether a document without the element of `field` reads as the `Default` of the field's
+    /// type: an optional field, a field read through a reader, or a required field that
+    /// [`Emitter::absent_reads_as_default`] says does.
+    fn has_default(&self, field: &Field) -> bool {
+        field.presence == Presence::Optional
+            || self.field_reader(field).is_some()
+            || self.absent_reads_as_default(field)
     }
 
     /// Whether a document without the element of a required `field` reads as the `Default` of
@@ -801,18 +821,16 @@ impl<'m> Emitter<'m> {
                     let ty = self.field_type(f, &t.module);
                     let overlay_name = &f.wire_name;
                     let wire = &f.serde_name();
-                    let serde = match (f.presence, self.field_reader(f)) {
-                        (Presence::Optional, Some(reader)) => {
-                            quote! { #[serde(rename = #wire, default, deserialize_with = #reader, skip_serializing_if = "Option::is_none")] }
-                        }
-                        (Presence::Required, Some(reader)) => {
-                            quote! { #[serde(rename = #wire, default, deserialize_with = #reader)] }
-                        }
-                        (Presence::Optional, None) => {
+                    // `Deserialize` is written by `deserialize::impls`; `default` stays for
+                    // `schemars`, which leaves a field that has one out of `required`.
+                    let serde = match (f.presence, self.has_default(f)) {
+                        (Presence::Optional, _) => {
                             quote! { #[serde(rename = #wire, default, skip_serializing_if = "Option::is_none")] }
                         }
-                        (Presence::Required, None) if self.absent_reads_as_default(f) => quote! { #[serde(rename = #wire, default)] },
-                        (Presence::Required, None) => quote! { #[serde(rename = #wire)] },
+                        (Presence::Required, true) => {
+                            quote! { #[serde(rename = #wire, default)] }
+                        }
+                        (Presence::Required, false) => quote! { #[serde(rename = #wire)] },
                     };
                     let field_doc = overlay.and_then(|o| o.fields.get(overlay_name)).map(|text| {
                         let text = format!(" {text}");
@@ -843,7 +861,7 @@ impl<'m> Emitter<'m> {
                 quote! {
                     #doc
                     #attribute_doc
-                    #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize #default)]
+                    #[derive(Debug, Clone, PartialEq, serde::Serialize #default)]
                     #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
                     pub struct #name { #(#fields,)* }
                 }
@@ -860,9 +878,35 @@ impl<'m> Emitter<'m> {
             }
             _ => TokenStream::new(),
         };
+        let deserialize = match &t.body {
+            Body::Struct(fields) if !self.declared.contains_key(&id) => {
+                deserialize::impls(&name, &self.field_reads(fields))
+            }
+            _ => TokenStream::new(),
+        };
         let descriptor = self.descriptor(id);
         let impls = self.impls(id);
-        quote! { #definition #constructors #descriptor #impls }
+        quote! { #definition #deserialize #constructors #descriptor #impls }
+    }
+
+    /// What [`deserialize::impls`] needs to know of each of `fields`.
+    fn field_reads(&self, fields: &[Field]) -> Vec<FieldRead> {
+        fields
+            .iter()
+            .map(|f| FieldRead {
+                field: ident(&f.rust_name),
+                key: f.serde_name(),
+                occurrence: match f.multiplicity {
+                    Multiplicity::One => Occurrence::Once {
+                        default: self.has_default(f),
+                    },
+                    Multiplicity::List | Multiplicity::Map => Occurrence::Appended,
+                },
+                reader: self
+                    .field_reader(f)
+                    .map(|path| path.parse().expect("a reader path is Rust tokens")),
+            })
+            .collect()
     }
 
     fn descriptor(&self, id: TypeId) -> TokenStream {
@@ -1267,6 +1311,9 @@ fn lib_rs(
                 None => quote! { pub(crate) mod #module; },
             };
         }
+        if *name == HIDDEN_HAND_WRITTEN_MODULE {
+            return quote! { #[doc(hidden)] pub mod #module; };
+        }
         match GATED_HAND_WRITTEN_MODULES
             .iter()
             .find(|(gated, _)| gated == name)
@@ -1286,7 +1333,7 @@ fn lib_rs(
         /// A check as an earlier version, by
         /// [`undeclared_elements_at`](descriptor::undeclared_elements_at),
         /// [`undeclared_values_at`](descriptor::undeclared_values_at) or
-        /// `parse_component_strict_at`, accepts what these types declare, less what an org is
+        /// `parse_component_at`, accepts what these types declare, less what an org is
         /// known not to declare at that version: a type, a field or an enum value whose range
         /// of versions is known and does not contain it. Most have no range, because their
         /// history is not known, and are accepted at every supported version. What an org

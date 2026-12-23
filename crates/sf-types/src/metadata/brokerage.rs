@@ -3,7 +3,7 @@
 /// The Metadata API type `IndustriesPricingSettings`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-industriespricingsettings.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct IndustriesPricingSettings {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -11,115 +11,255 @@ pub struct IndustriesPricingSettings {
     #[serde(
         rename = "enableAbpLog",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_abp_log: Option<bool>,
     #[serde(
         rename = "enableDebugPriceLogs",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_debug_price_logs: Option<bool>,
     #[serde(
         rename = "enableDerivedPricingLog",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_derived_pricing_log: Option<bool>,
     #[serde(
         rename = "enableHighAvailability",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_high_availability: Option<bool>,
     #[serde(
         rename = "enableHighestPriceCompliance",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_highest_price_compliance: Option<bool>,
     #[serde(
         rename = "enableLargeQuoteLog",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_large_quote_log: Option<bool>,
     #[serde(
         rename = "enableLargeTransactionPricing",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_large_transaction_pricing: Option<bool>,
     #[serde(
         rename = "enableLowestPriceCompliance",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_lowest_price_compliance: Option<bool>,
     #[serde(
         rename = "enablePriceGuidanceAccess",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_price_guidance_access: Option<bool>,
     #[serde(
         rename = "enablePricingProcParallelization",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_pricing_proc_parallelization: Option<bool>,
     #[serde(
         rename = "enablePricingWaterfall",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_pricing_waterfall: Option<bool>,
     #[serde(
         rename = "enablePricingWaterfallPersistence",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_pricing_waterfall_persistence: Option<bool>,
     #[serde(
         rename = "enablePromotionLog",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_promotion_log: Option<bool>,
     #[serde(
         rename = "enablePropagationLog",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_propagation_log: Option<bool>,
     #[serde(
         rename = "enableSalesforcePricing",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_salesforce_pricing: Option<bool>,
     #[serde(
         rename = "enableStandardQuoteLog",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_standard_quote_log: Option<bool>,
+}
+impl<'de> serde::Deserialize<'de> for IndustriesPricingSettings {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for IndustriesPricingSettings {
+    const NAME: &'static str = "IndustriesPricingSettings";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "enableAbpLog",
+        "enableDebugPriceLogs",
+        "enableDerivedPricingLog",
+        "enableHighAvailability",
+        "enableHighestPriceCompliance",
+        "enableLargeQuoteLog",
+        "enableLargeTransactionPricing",
+        "enableLowestPriceCompliance",
+        "enablePriceGuidanceAccess",
+        "enablePricingProcParallelization",
+        "enablePricingWaterfall",
+        "enablePricingWaterfallPersistence",
+        "enablePromotionLog",
+        "enablePropagationLog",
+        "enableSalesforcePricing",
+        "enableStandardQuoteLog",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, read_single_as, skip_xml_markup_attribute, Keys};
+        let mut slot_full_name = None;
+        let mut slot_enable_abp_log = None;
+        let mut slot_enable_debug_price_logs = None;
+        let mut slot_enable_derived_pricing_log = None;
+        let mut slot_enable_high_availability = None;
+        let mut slot_enable_highest_price_compliance = None;
+        let mut slot_enable_large_quote_log = None;
+        let mut slot_enable_large_transaction_pricing = None;
+        let mut slot_enable_lowest_price_compliance = None;
+        let mut slot_enable_price_guidance_access = None;
+        let mut slot_enable_pricing_proc_parallelization = None;
+        let mut slot_enable_pricing_waterfall = None;
+        let mut slot_enable_pricing_waterfall_persistence = None;
+        let mut slot_enable_promotion_log = None;
+        let mut slot_enable_propagation_log = None;
+        let mut slot_enable_salesforce_pricing = None;
+        let mut slot_enable_standard_quote_log = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_enable_abp_log,
+                    "enableAbpLog",
+                    &mut map,
+                )?,
+                Some(2) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_enable_debug_price_logs,
+                    "enableDebugPriceLogs",
+                    &mut map,
+                )?,
+                Some(3) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_enable_derived_pricing_log,
+                    "enableDerivedPricingLog",
+                    &mut map,
+                )?,
+                Some(4) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_enable_high_availability,
+                    "enableHighAvailability",
+                    &mut map,
+                )?,
+                Some(5) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_enable_highest_price_compliance,
+                    "enableHighestPriceCompliance",
+                    &mut map,
+                )?,
+                Some(6) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_enable_large_quote_log,
+                    "enableLargeQuoteLog",
+                    &mut map,
+                )?,
+                Some(7) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_enable_large_transaction_pricing,
+                    "enableLargeTransactionPricing",
+                    &mut map,
+                )?,
+                Some(8) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_enable_lowest_price_compliance,
+                    "enableLowestPriceCompliance",
+                    &mut map,
+                )?,
+                Some(9) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_enable_price_guidance_access,
+                    "enablePriceGuidanceAccess",
+                    &mut map,
+                )?,
+                Some(10) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_enable_pricing_proc_parallelization,
+                    "enablePricingProcParallelization",
+                    &mut map,
+                )?,
+                Some(11) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_enable_pricing_waterfall,
+                    "enablePricingWaterfall",
+                    &mut map,
+                )?,
+                Some(12) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_enable_pricing_waterfall_persistence,
+                    "enablePricingWaterfallPersistence",
+                    &mut map,
+                )?,
+                Some(13) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_enable_promotion_log,
+                    "enablePromotionLog",
+                    &mut map,
+                )?,
+                Some(14) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_enable_propagation_log,
+                    "enablePropagationLog",
+                    &mut map,
+                )?,
+                Some(15) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_enable_salesforce_pricing,
+                    "enableSalesforcePricing",
+                    &mut map,
+                )?,
+                Some(16) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_enable_standard_quote_log,
+                    "enableStandardQuoteLog",
+                    &mut map,
+                )?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            enable_abp_log: slot_enable_abp_log.unwrap_or_default(),
+            enable_debug_price_logs: slot_enable_debug_price_logs.unwrap_or_default(),
+            enable_derived_pricing_log: slot_enable_derived_pricing_log.unwrap_or_default(),
+            enable_high_availability: slot_enable_high_availability.unwrap_or_default(),
+            enable_highest_price_compliance: slot_enable_highest_price_compliance
+                .unwrap_or_default(),
+            enable_large_quote_log: slot_enable_large_quote_log.unwrap_or_default(),
+            enable_large_transaction_pricing: slot_enable_large_transaction_pricing
+                .unwrap_or_default(),
+            enable_lowest_price_compliance: slot_enable_lowest_price_compliance.unwrap_or_default(),
+            enable_price_guidance_access: slot_enable_price_guidance_access.unwrap_or_default(),
+            enable_pricing_proc_parallelization: slot_enable_pricing_proc_parallelization
+                .unwrap_or_default(),
+            enable_pricing_waterfall: slot_enable_pricing_waterfall.unwrap_or_default(),
+            enable_pricing_waterfall_persistence: slot_enable_pricing_waterfall_persistence
+                .unwrap_or_default(),
+            enable_promotion_log: slot_enable_promotion_log.unwrap_or_default(),
+            enable_propagation_log: slot_enable_propagation_log.unwrap_or_default(),
+            enable_salesforce_pricing: slot_enable_salesforce_pricing.unwrap_or_default(),
+            enable_standard_quote_log: slot_enable_standard_quote_log.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl IndustriesPricingSettings {
@@ -465,7 +605,7 @@ impl crate::traits::SettingsType for IndustriesPricingSettings {
     const SCRATCH_DEF_KEY: &'static str = "industriesPricingSettings";
     const MEMBER_NAME: &'static str = "IndustriesPricing";
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct InsPlcyCoverageSpecConfig {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -476,6 +616,50 @@ pub struct InsPlcyCoverageSpecConfig {
     pub is_network_tier_applicable: bool,
     #[serde(rename = "masterLabel", default)]
     pub master_label: String,
+}
+impl<'de> serde::Deserialize<'de> for InsPlcyCoverageSpecConfig {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for InsPlcyCoverageSpecConfig {
+    const NAME: &'static str = "InsPlcyCoverageSpecConfig";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "coverageSpecification",
+        "isNetworkTierApplicable",
+        "masterLabel",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, skip_xml_markup_attribute, Keys};
+        let mut slot_full_name = None;
+        let mut slot_coverage_specification = None;
+        let mut slot_is_network_tier_applicable = None;
+        let mut slot_master_label = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(
+                    &mut slot_coverage_specification,
+                    "coverageSpecification",
+                    &mut map,
+                )?,
+                Some(2) => read_single(
+                    &mut slot_is_network_tier_applicable,
+                    "isNetworkTierApplicable",
+                    &mut map,
+                )?,
+                Some(3) => read_single(&mut slot_master_label, "masterLabel", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            coverage_specification: slot_coverage_specification.unwrap_or_default(),
+            is_network_tier_applicable: slot_is_network_tier_applicable.unwrap_or_default(),
+            master_label: slot_master_label.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl InsPlcyCoverageSpecConfig {

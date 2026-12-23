@@ -3,7 +3,7 @@
 /// The Metadata API type `CommsServiceConsoleSettings`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-commsserviceconsolesettings.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct CommsServiceConsoleSettings {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -11,17 +11,55 @@ pub struct CommsServiceConsoleSettings {
     #[serde(
         rename = "enableCommsIntelligence",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_comms_intelligence: Option<bool>,
     #[serde(
         rename = "enableCommsServiceConsole",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_comms_service_console: Option<bool>,
+}
+impl<'de> serde::Deserialize<'de> for CommsServiceConsoleSettings {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for CommsServiceConsoleSettings {
+    const NAME: &'static str = "CommsServiceConsoleSettings";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "enableCommsIntelligence",
+        "enableCommsServiceConsole",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, read_single_as, skip_xml_markup_attribute, Keys};
+        let mut slot_full_name = None;
+        let mut slot_enable_comms_intelligence = None;
+        let mut slot_enable_comms_service_console = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_enable_comms_intelligence,
+                    "enableCommsIntelligence",
+                    &mut map,
+                )?,
+                Some(2) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_enable_comms_service_console,
+                    "enableCommsServiceConsole",
+                    &mut map,
+                )?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            enable_comms_intelligence: slot_enable_comms_intelligence.unwrap_or_default(),
+            enable_comms_service_console: slot_enable_comms_service_console.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl CommsServiceConsoleSettings {
@@ -114,7 +152,7 @@ impl crate::traits::SettingsType for CommsServiceConsoleSettings {
     const SCRATCH_DEF_KEY: &'static str = "commsServiceConsoleSettings";
     const MEMBER_NAME: &'static str = "CommsServiceConsole";
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ObjIntegProviderDefMapping {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -132,7 +170,6 @@ pub struct ObjIntegProviderDefMapping {
     #[serde(
         rename = "isProtected",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_protected: Option<bool>,
@@ -146,6 +183,66 @@ pub struct ObjIntegProviderDefMapping {
         skip_serializing_if = "Option::is_none"
     )]
     pub related_field_name: Option<String>,
+}
+impl<'de> serde::Deserialize<'de> for ObjIntegProviderDefMapping {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for ObjIntegProviderDefMapping {
+    const NAME: &'static str = "ObjIntegProviderDefMapping";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "changeEventType",
+        "fieldApiName",
+        "integrationProviderDef",
+        "isProtected",
+        "masterLabel",
+        "objectApiName",
+        "relatedFieldName",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, read_single_as, skip_xml_markup_attribute, Keys};
+        let mut slot_full_name = None;
+        let mut slot_change_event_type = None;
+        let mut slot_field_api_name = None;
+        let mut slot_integration_provider_def = None;
+        let mut slot_is_protected = None;
+        let mut slot_master_label = None;
+        let mut slot_object_api_name = None;
+        let mut slot_related_field_name = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(&mut slot_change_event_type, "changeEventType", &mut map)?,
+                Some(2) => read_single(&mut slot_field_api_name, "fieldApiName", &mut map)?,
+                Some(3) => read_single(
+                    &mut slot_integration_provider_def,
+                    "integrationProviderDef",
+                    &mut map,
+                )?,
+                Some(4) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_protected,
+                    "isProtected",
+                    &mut map,
+                )?,
+                Some(5) => read_single(&mut slot_master_label, "masterLabel", &mut map)?,
+                Some(6) => read_single(&mut slot_object_api_name, "objectApiName", &mut map)?,
+                Some(7) => read_single(&mut slot_related_field_name, "relatedFieldName", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            change_event_type: slot_change_event_type.unwrap_or_default(),
+            field_api_name: slot_field_api_name.unwrap_or_default(),
+            integration_provider_def: slot_integration_provider_def.unwrap_or_default(),
+            is_protected: slot_is_protected.unwrap_or_default(),
+            master_label: slot_master_label.unwrap_or_default(),
+            object_api_name: slot_object_api_name.unwrap_or_default(),
+            related_field_name: slot_related_field_name.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl ObjIntegProviderDefMapping {

@@ -3,7 +3,7 @@
 /// The Metadata API type `DynamicFulfillmentOrchestratorSettings`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-dynamicfulfillmentorchestratorsettings.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct DynamicFulfillmentOrchestratorSettings {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -11,59 +11,139 @@ pub struct DynamicFulfillmentOrchestratorSettings {
     #[serde(
         rename = "enableDFOFallout",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_dfo_fallout: Option<bool>,
     #[serde(
         rename = "enableDFOJeopardy",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_dfo_jeopardy: Option<bool>,
     #[serde(
         rename = "enableDFOPref",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_dfo_pref: Option<bool>,
     #[serde(
         rename = "enableDROBulkDequeUsingMQ",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_dro_bulk_deque_using_mq: Option<bool>,
     #[serde(
         rename = "enableDROCommonOrchestrator",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_dro_common_orchestrator: Option<bool>,
     #[serde(
         rename = "enableDROFutureDatedTasks",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_dro_future_dated_tasks: Option<bool>,
     #[serde(
         rename = "enableDROInflightRequest",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_dro_inflight_request: Option<bool>,
     #[serde(
         rename = "enableDROTaskSource",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_dro_task_source: Option<bool>,
+}
+impl<'de> serde::Deserialize<'de> for DynamicFulfillmentOrchestratorSettings {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for DynamicFulfillmentOrchestratorSettings {
+    const NAME: &'static str = "DynamicFulfillmentOrchestratorSettings";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "enableDFOFallout",
+        "enableDFOJeopardy",
+        "enableDFOPref",
+        "enableDROBulkDequeUsingMQ",
+        "enableDROCommonOrchestrator",
+        "enableDROFutureDatedTasks",
+        "enableDROInflightRequest",
+        "enableDROTaskSource",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, read_single_as, skip_xml_markup_attribute, Keys};
+        let mut slot_full_name = None;
+        let mut slot_enable_dfo_fallout = None;
+        let mut slot_enable_dfo_jeopardy = None;
+        let mut slot_enable_dfo_pref = None;
+        let mut slot_enable_dro_bulk_deque_using_mq = None;
+        let mut slot_enable_dro_common_orchestrator = None;
+        let mut slot_enable_dro_future_dated_tasks = None;
+        let mut slot_enable_dro_inflight_request = None;
+        let mut slot_enable_dro_task_source = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_enable_dfo_fallout,
+                    "enableDFOFallout",
+                    &mut map,
+                )?,
+                Some(2) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_enable_dfo_jeopardy,
+                    "enableDFOJeopardy",
+                    &mut map,
+                )?,
+                Some(3) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_enable_dfo_pref,
+                    "enableDFOPref",
+                    &mut map,
+                )?,
+                Some(4) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_enable_dro_bulk_deque_using_mq,
+                    "enableDROBulkDequeUsingMQ",
+                    &mut map,
+                )?,
+                Some(5) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_enable_dro_common_orchestrator,
+                    "enableDROCommonOrchestrator",
+                    &mut map,
+                )?,
+                Some(6) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_enable_dro_future_dated_tasks,
+                    "enableDROFutureDatedTasks",
+                    &mut map,
+                )?,
+                Some(7) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_enable_dro_inflight_request,
+                    "enableDROInflightRequest",
+                    &mut map,
+                )?,
+                Some(8) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_enable_dro_task_source,
+                    "enableDROTaskSource",
+                    &mut map,
+                )?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            enable_dfo_fallout: slot_enable_dfo_fallout.unwrap_or_default(),
+            enable_dfo_jeopardy: slot_enable_dfo_jeopardy.unwrap_or_default(),
+            enable_dfo_pref: slot_enable_dfo_pref.unwrap_or_default(),
+            enable_dro_bulk_deque_using_mq: slot_enable_dro_bulk_deque_using_mq.unwrap_or_default(),
+            enable_dro_common_orchestrator: slot_enable_dro_common_orchestrator.unwrap_or_default(),
+            enable_dro_future_dated_tasks: slot_enable_dro_future_dated_tasks.unwrap_or_default(),
+            enable_dro_inflight_request: slot_enable_dro_inflight_request.unwrap_or_default(),
+            enable_dro_task_source: slot_enable_dro_task_source.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl DynamicFulfillmentOrchestratorSettings {
@@ -249,7 +329,7 @@ impl crate::traits::SettingsType for DynamicFulfillmentOrchestratorSettings {
     const SCRATCH_DEF_KEY: &'static str = "dynamicFulfillmentOrchestratorSettings";
     const MEMBER_NAME: &'static str = "DynamicFulfillmentOrchestrator";
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct IncludeEstTaxInQuoteCPQSettings {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -257,10 +337,38 @@ pub struct IncludeEstTaxInQuoteCPQSettings {
     #[serde(
         rename = "enableQuoteEstimatedTaxCPQ",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_quote_estimated_tax_cpq: Option<bool>,
+}
+impl<'de> serde::Deserialize<'de> for IncludeEstTaxInQuoteCPQSettings {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for IncludeEstTaxInQuoteCPQSettings {
+    const NAME: &'static str = "IncludeEstTaxInQuoteCPQSettings";
+    const FIELDS: &'static [&'static str] = &["fullName", "enableQuoteEstimatedTaxCPQ"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, read_single_as, skip_xml_markup_attribute, Keys};
+        let mut slot_full_name = None;
+        let mut slot_enable_quote_estimated_tax_cpq = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_enable_quote_estimated_tax_cpq,
+                    "enableQuoteEstimatedTaxCPQ",
+                    &mut map,
+                )?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            enable_quote_estimated_tax_cpq: slot_enable_quote_estimated_tax_cpq.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl IncludeEstTaxInQuoteCPQSettings {
@@ -338,7 +446,7 @@ impl crate::traits::SettingsType for IncludeEstTaxInQuoteCPQSettings {
 /// The Metadata API type `IndustriesConstraintsSettings`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-industriesconstraintssettings.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct IndustriesConstraintsSettings {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -346,24 +454,70 @@ pub struct IndustriesConstraintsSettings {
     #[serde(
         rename = "enableAdvancedConfigurator",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_advanced_configurator: Option<bool>,
     #[serde(
         rename = "enableConstraintInstanceQtyAccess",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_constraint_instance_qty_access: Option<bool>,
     #[serde(
         rename = "enableConstraintStudio",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_constraint_studio: Option<bool>,
+}
+impl<'de> serde::Deserialize<'de> for IndustriesConstraintsSettings {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for IndustriesConstraintsSettings {
+    const NAME: &'static str = "IndustriesConstraintsSettings";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "enableAdvancedConfigurator",
+        "enableConstraintInstanceQtyAccess",
+        "enableConstraintStudio",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, read_single_as, skip_xml_markup_attribute, Keys};
+        let mut slot_full_name = None;
+        let mut slot_enable_advanced_configurator = None;
+        let mut slot_enable_constraint_instance_qty_access = None;
+        let mut slot_enable_constraint_studio = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_enable_advanced_configurator,
+                    "enableAdvancedConfigurator",
+                    &mut map,
+                )?,
+                Some(2) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_enable_constraint_instance_qty_access,
+                    "enableConstraintInstanceQtyAccess",
+                    &mut map,
+                )?,
+                Some(3) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_enable_constraint_studio,
+                    "enableConstraintStudio",
+                    &mut map,
+                )?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            enable_advanced_configurator: slot_enable_advanced_configurator.unwrap_or_default(),
+            enable_constraint_instance_qty_access: slot_enable_constraint_instance_qty_access
+                .unwrap_or_default(),
+            enable_constraint_studio: slot_enable_constraint_studio.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl IndustriesConstraintsSettings {
@@ -479,7 +633,7 @@ impl crate::traits::SettingsType for IndustriesConstraintsSettings {
 /// The Metadata API type `IndustriesRatingSettings`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-industriesratingsettings.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct IndustriesRatingSettings {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -487,24 +641,70 @@ pub struct IndustriesRatingSettings {
     #[serde(
         rename = "enableRating",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_rating: Option<bool>,
     #[serde(
         rename = "enableRatingWaterfall",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_rating_waterfall: Option<bool>,
     #[serde(
         rename = "enableRatingWaterfallPersistence",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_rating_waterfall_persistence: Option<bool>,
+}
+impl<'de> serde::Deserialize<'de> for IndustriesRatingSettings {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for IndustriesRatingSettings {
+    const NAME: &'static str = "IndustriesRatingSettings";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "enableRating",
+        "enableRatingWaterfall",
+        "enableRatingWaterfallPersistence",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, read_single_as, skip_xml_markup_attribute, Keys};
+        let mut slot_full_name = None;
+        let mut slot_enable_rating = None;
+        let mut slot_enable_rating_waterfall = None;
+        let mut slot_enable_rating_waterfall_persistence = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_enable_rating,
+                    "enableRating",
+                    &mut map,
+                )?,
+                Some(2) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_enable_rating_waterfall,
+                    "enableRatingWaterfall",
+                    &mut map,
+                )?,
+                Some(3) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_enable_rating_waterfall_persistence,
+                    "enableRatingWaterfallPersistence",
+                    &mut map,
+                )?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            enable_rating: slot_enable_rating.unwrap_or_default(),
+            enable_rating_waterfall: slot_enable_rating_waterfall.unwrap_or_default(),
+            enable_rating_waterfall_persistence: slot_enable_rating_waterfall_persistence
+                .unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl IndustriesRatingSettings {
@@ -617,7 +817,7 @@ impl crate::traits::SettingsType for IndustriesRatingSettings {
     const SCRATCH_DEF_KEY: &'static str = "industriesRatingSettings";
     const MEMBER_NAME: &'static str = "IndustriesRating";
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct LargeQuotesandOrdersForRlmSettings {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -625,10 +825,39 @@ pub struct LargeQuotesandOrdersForRlmSettings {
     #[serde(
         rename = "enableLargeQuotesandOrdersForRlm",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_large_quotesand_orders_for_rlm: Option<bool>,
+}
+impl<'de> serde::Deserialize<'de> for LargeQuotesandOrdersForRlmSettings {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for LargeQuotesandOrdersForRlmSettings {
+    const NAME: &'static str = "LargeQuotesandOrdersForRlmSettings";
+    const FIELDS: &'static [&'static str] = &["fullName", "enableLargeQuotesandOrdersForRlm"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, read_single_as, skip_xml_markup_attribute, Keys};
+        let mut slot_full_name = None;
+        let mut slot_enable_large_quotesand_orders_for_rlm = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_enable_large_quotesand_orders_for_rlm,
+                    "enableLargeQuotesandOrdersForRlm",
+                    &mut map,
+                )?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            enable_large_quotesand_orders_for_rlm: slot_enable_large_quotesand_orders_for_rlm
+                .unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl LargeQuotesandOrdersForRlmSettings {
@@ -703,7 +932,7 @@ impl crate::traits::SettingsType for LargeQuotesandOrdersForRlmSettings {
     const SCRATCH_DEF_KEY: &'static str = "largeQuotesandOrdersForRlmSettings";
     const MEMBER_NAME: &'static str = "LargeQuotesandOrdersForRlm";
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ProductConfiguratorSettings {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -711,10 +940,38 @@ pub struct ProductConfiguratorSettings {
     #[serde(
         rename = "enableProductConfigurator",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_product_configurator: Option<bool>,
+}
+impl<'de> serde::Deserialize<'de> for ProductConfiguratorSettings {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for ProductConfiguratorSettings {
+    const NAME: &'static str = "ProductConfiguratorSettings";
+    const FIELDS: &'static [&'static str] = &["fullName", "enableProductConfigurator"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, read_single_as, skip_xml_markup_attribute, Keys};
+        let mut slot_full_name = None;
+        let mut slot_enable_product_configurator = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_enable_product_configurator,
+                    "enableProductConfigurator",
+                    &mut map,
+                )?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            enable_product_configurator: slot_enable_product_configurator.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl ProductConfiguratorSettings {
@@ -793,7 +1050,7 @@ impl crate::traits::SettingsType for ProductConfiguratorSettings {
 /// The Metadata API type `RevenueManagementSettings`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-revenuemanagementsettings.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct RevenueManagementSettings {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -801,213 +1058,456 @@ pub struct RevenueManagementSettings {
     #[serde(
         rename = "enableAdvCreateOrdersFromQuote",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_adv_create_orders_from_quote: Option<bool>,
     #[serde(
         rename = "enableAdvancedDetailLinePricing",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_advanced_detail_line_pricing: Option<bool>,
     #[serde(
         rename = "enableAsIsRenewals",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_as_is_renewals: Option<bool>,
     #[serde(
         rename = "enableAsynchronousQuoteOpportunitySync",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_asynchronous_quote_opportunity_sync: Option<bool>,
     #[serde(
         rename = "enableAutoAddDerivedAsset",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_auto_add_derived_asset: Option<bool>,
     #[serde(
         rename = "enableAutoLineItemSequencing",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_auto_line_item_sequencing: Option<bool>,
     #[serde(
         rename = "enableConfigurePriceScale",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_configure_price_scale: Option<bool>,
     #[serde(
         rename = "enableContextReuse",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_context_reuse: Option<bool>,
     #[serde(
         rename = "enableCoreCPQ",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_core_cpq: Option<bool>,
     #[serde(
         rename = "enableDeltaPricing",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_delta_pricing: Option<bool>,
     #[serde(
         rename = "enableFullEscalationHydration",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_full_escalation_hydration: Option<bool>,
     #[serde(
         rename = "enableGroupRamp",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_group_ramp: Option<bool>,
     #[serde(
         rename = "enableGroupRampMultiSchedulePref",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_group_ramp_multi_schedule_pref: Option<bool>,
     #[serde(
         rename = "enableGroupRampPref",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_group_ramp_pref: Option<bool>,
     #[serde(
         rename = "enableGroupRampTrialSegmentPref",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_group_ramp_trial_segment_pref: Option<bool>,
     #[serde(
         rename = "enableLargeTransaction",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_large_transaction: Option<bool>,
     #[serde(
         rename = "enableRampDeal",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_ramp_deal: Option<bool>,
     #[serde(
         rename = "enableRevInstPricingDefaultPref",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_rev_inst_pricing_default_pref: Option<bool>,
     #[serde(
         rename = "enableRevUnifiedSetup",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_rev_unified_setup: Option<bool>,
     #[serde(
         rename = "enableRevenueAdjustment",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_revenue_adjustment: Option<bool>,
     #[serde(
         rename = "enableSTLEAutosave",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_stle_autosave: Option<bool>,
     #[serde(
         rename = "enableSalesPriceAmendments",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_sales_price_amendments: Option<bool>,
     #[serde(
         rename = "enableTransactionCloning",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_transaction_cloning: Option<bool>,
     #[serde(
         rename = "enableTransactionProcessor",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_transaction_processor: Option<bool>,
     #[serde(
         rename = "groupsEnabled",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub groups_enabled: Option<bool>,
     #[serde(
         rename = "hidePriceRefreshNtfcn",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub hide_price_refresh_ntfcn: Option<bool>,
     #[serde(
         rename = "rampUpliftType",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub ramp_uplift_type: Option<bool>,
     #[serde(
         rename = "relaxUniqueCipValidation",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub relax_unique_cip_validation: Option<bool>,
     #[serde(
         rename = "skipOrgSttPricing",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub skip_org_stt_pricing: Option<bool>,
     #[serde(
         rename = "enableSkipRenewalOptionalChildren",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_skip_renewal_optional_children: Option<bool>,
+}
+impl<'de> serde::Deserialize<'de> for RevenueManagementSettings {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for RevenueManagementSettings {
+    const NAME: &'static str = "RevenueManagementSettings";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "enableAdvCreateOrdersFromQuote",
+        "enableAdvancedDetailLinePricing",
+        "enableAsIsRenewals",
+        "enableAsynchronousQuoteOpportunitySync",
+        "enableAutoAddDerivedAsset",
+        "enableAutoLineItemSequencing",
+        "enableConfigurePriceScale",
+        "enableContextReuse",
+        "enableCoreCPQ",
+        "enableDeltaPricing",
+        "enableFullEscalationHydration",
+        "enableGroupRamp",
+        "enableGroupRampMultiSchedulePref",
+        "enableGroupRampPref",
+        "enableGroupRampTrialSegmentPref",
+        "enableLargeTransaction",
+        "enableRampDeal",
+        "enableRevInstPricingDefaultPref",
+        "enableRevUnifiedSetup",
+        "enableRevenueAdjustment",
+        "enableSTLEAutosave",
+        "enableSalesPriceAmendments",
+        "enableTransactionCloning",
+        "enableTransactionProcessor",
+        "groupsEnabled",
+        "hidePriceRefreshNtfcn",
+        "rampUpliftType",
+        "relaxUniqueCipValidation",
+        "skipOrgSttPricing",
+        "enableSkipRenewalOptionalChildren",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, read_single_as, skip_xml_markup_attribute, Keys};
+        let mut slot_full_name = None;
+        let mut slot_enable_adv_create_orders_from_quote = None;
+        let mut slot_enable_advanced_detail_line_pricing = None;
+        let mut slot_enable_as_is_renewals = None;
+        let mut slot_enable_asynchronous_quote_opportunity_sync = None;
+        let mut slot_enable_auto_add_derived_asset = None;
+        let mut slot_enable_auto_line_item_sequencing = None;
+        let mut slot_enable_configure_price_scale = None;
+        let mut slot_enable_context_reuse = None;
+        let mut slot_enable_core_cpq = None;
+        let mut slot_enable_delta_pricing = None;
+        let mut slot_enable_full_escalation_hydration = None;
+        let mut slot_enable_group_ramp = None;
+        let mut slot_enable_group_ramp_multi_schedule_pref = None;
+        let mut slot_enable_group_ramp_pref = None;
+        let mut slot_enable_group_ramp_trial_segment_pref = None;
+        let mut slot_enable_large_transaction = None;
+        let mut slot_enable_ramp_deal = None;
+        let mut slot_enable_rev_inst_pricing_default_pref = None;
+        let mut slot_enable_rev_unified_setup = None;
+        let mut slot_enable_revenue_adjustment = None;
+        let mut slot_enable_stle_autosave = None;
+        let mut slot_enable_sales_price_amendments = None;
+        let mut slot_enable_transaction_cloning = None;
+        let mut slot_enable_transaction_processor = None;
+        let mut slot_groups_enabled = None;
+        let mut slot_hide_price_refresh_ntfcn = None;
+        let mut slot_ramp_uplift_type = None;
+        let mut slot_relax_unique_cip_validation = None;
+        let mut slot_skip_org_stt_pricing = None;
+        let mut slot_enable_skip_renewal_optional_children = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_enable_adv_create_orders_from_quote,
+                    "enableAdvCreateOrdersFromQuote",
+                    &mut map,
+                )?,
+                Some(2) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_enable_advanced_detail_line_pricing,
+                    "enableAdvancedDetailLinePricing",
+                    &mut map,
+                )?,
+                Some(3) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_enable_as_is_renewals,
+                    "enableAsIsRenewals",
+                    &mut map,
+                )?,
+                Some(4) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_enable_asynchronous_quote_opportunity_sync,
+                    "enableAsynchronousQuoteOpportunitySync",
+                    &mut map,
+                )?,
+                Some(5) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_enable_auto_add_derived_asset,
+                    "enableAutoAddDerivedAsset",
+                    &mut map,
+                )?,
+                Some(6) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_enable_auto_line_item_sequencing,
+                    "enableAutoLineItemSequencing",
+                    &mut map,
+                )?,
+                Some(7) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_enable_configure_price_scale,
+                    "enableConfigurePriceScale",
+                    &mut map,
+                )?,
+                Some(8) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_enable_context_reuse,
+                    "enableContextReuse",
+                    &mut map,
+                )?,
+                Some(9) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_enable_core_cpq,
+                    "enableCoreCPQ",
+                    &mut map,
+                )?,
+                Some(10) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_enable_delta_pricing,
+                    "enableDeltaPricing",
+                    &mut map,
+                )?,
+                Some(11) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_enable_full_escalation_hydration,
+                    "enableFullEscalationHydration",
+                    &mut map,
+                )?,
+                Some(12) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_enable_group_ramp,
+                    "enableGroupRamp",
+                    &mut map,
+                )?,
+                Some(13) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_enable_group_ramp_multi_schedule_pref,
+                    "enableGroupRampMultiSchedulePref",
+                    &mut map,
+                )?,
+                Some(14) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_enable_group_ramp_pref,
+                    "enableGroupRampPref",
+                    &mut map,
+                )?,
+                Some(15) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_enable_group_ramp_trial_segment_pref,
+                    "enableGroupRampTrialSegmentPref",
+                    &mut map,
+                )?,
+                Some(16) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_enable_large_transaction,
+                    "enableLargeTransaction",
+                    &mut map,
+                )?,
+                Some(17) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_enable_ramp_deal,
+                    "enableRampDeal",
+                    &mut map,
+                )?,
+                Some(18) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_enable_rev_inst_pricing_default_pref,
+                    "enableRevInstPricingDefaultPref",
+                    &mut map,
+                )?,
+                Some(19) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_enable_rev_unified_setup,
+                    "enableRevUnifiedSetup",
+                    &mut map,
+                )?,
+                Some(20) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_enable_revenue_adjustment,
+                    "enableRevenueAdjustment",
+                    &mut map,
+                )?,
+                Some(21) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_enable_stle_autosave,
+                    "enableSTLEAutosave",
+                    &mut map,
+                )?,
+                Some(22) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_enable_sales_price_amendments,
+                    "enableSalesPriceAmendments",
+                    &mut map,
+                )?,
+                Some(23) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_enable_transaction_cloning,
+                    "enableTransactionCloning",
+                    &mut map,
+                )?,
+                Some(24) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_enable_transaction_processor,
+                    "enableTransactionProcessor",
+                    &mut map,
+                )?,
+                Some(25) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_groups_enabled,
+                    "groupsEnabled",
+                    &mut map,
+                )?,
+                Some(26) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_hide_price_refresh_ntfcn,
+                    "hidePriceRefreshNtfcn",
+                    &mut map,
+                )?,
+                Some(27) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_ramp_uplift_type,
+                    "rampUpliftType",
+                    &mut map,
+                )?,
+                Some(28) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_relax_unique_cip_validation,
+                    "relaxUniqueCipValidation",
+                    &mut map,
+                )?,
+                Some(29) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_skip_org_stt_pricing,
+                    "skipOrgSttPricing",
+                    &mut map,
+                )?,
+                Some(30) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_enable_skip_renewal_optional_children,
+                    "enableSkipRenewalOptionalChildren",
+                    &mut map,
+                )?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            enable_adv_create_orders_from_quote: slot_enable_adv_create_orders_from_quote
+                .unwrap_or_default(),
+            enable_advanced_detail_line_pricing: slot_enable_advanced_detail_line_pricing
+                .unwrap_or_default(),
+            enable_as_is_renewals: slot_enable_as_is_renewals.unwrap_or_default(),
+            enable_asynchronous_quote_opportunity_sync:
+                slot_enable_asynchronous_quote_opportunity_sync.unwrap_or_default(),
+            enable_auto_add_derived_asset: slot_enable_auto_add_derived_asset.unwrap_or_default(),
+            enable_auto_line_item_sequencing: slot_enable_auto_line_item_sequencing
+                .unwrap_or_default(),
+            enable_configure_price_scale: slot_enable_configure_price_scale.unwrap_or_default(),
+            enable_context_reuse: slot_enable_context_reuse.unwrap_or_default(),
+            enable_core_cpq: slot_enable_core_cpq.unwrap_or_default(),
+            enable_delta_pricing: slot_enable_delta_pricing.unwrap_or_default(),
+            enable_full_escalation_hydration: slot_enable_full_escalation_hydration
+                .unwrap_or_default(),
+            enable_group_ramp: slot_enable_group_ramp.unwrap_or_default(),
+            enable_group_ramp_multi_schedule_pref: slot_enable_group_ramp_multi_schedule_pref
+                .unwrap_or_default(),
+            enable_group_ramp_pref: slot_enable_group_ramp_pref.unwrap_or_default(),
+            enable_group_ramp_trial_segment_pref: slot_enable_group_ramp_trial_segment_pref
+                .unwrap_or_default(),
+            enable_large_transaction: slot_enable_large_transaction.unwrap_or_default(),
+            enable_ramp_deal: slot_enable_ramp_deal.unwrap_or_default(),
+            enable_rev_inst_pricing_default_pref: slot_enable_rev_inst_pricing_default_pref
+                .unwrap_or_default(),
+            enable_rev_unified_setup: slot_enable_rev_unified_setup.unwrap_or_default(),
+            enable_revenue_adjustment: slot_enable_revenue_adjustment.unwrap_or_default(),
+            enable_stle_autosave: slot_enable_stle_autosave.unwrap_or_default(),
+            enable_sales_price_amendments: slot_enable_sales_price_amendments.unwrap_or_default(),
+            enable_transaction_cloning: slot_enable_transaction_cloning.unwrap_or_default(),
+            enable_transaction_processor: slot_enable_transaction_processor.unwrap_or_default(),
+            groups_enabled: slot_groups_enabled.unwrap_or_default(),
+            hide_price_refresh_ntfcn: slot_hide_price_refresh_ntfcn.unwrap_or_default(),
+            ramp_uplift_type: slot_ramp_uplift_type.unwrap_or_default(),
+            relax_unique_cip_validation: slot_relax_unique_cip_validation.unwrap_or_default(),
+            skip_org_stt_pricing: slot_skip_org_stt_pricing.unwrap_or_default(),
+            enable_skip_renewal_optional_children: slot_enable_skip_renewal_optional_children
+                .unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl RevenueManagementSettings {

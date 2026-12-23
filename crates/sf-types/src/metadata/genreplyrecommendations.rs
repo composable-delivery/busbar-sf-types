@@ -3,7 +3,7 @@
 /// The Metadata API type `AIReplyRecommendationsSettings`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-aireplyrecommendationssettings.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct AIReplyRecommendationsSettings {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -11,80 +11,189 @@ pub struct AIReplyRecommendationsSettings {
     #[serde(
         rename = "enableAIReplyRecommendations",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_ai_reply_recommendations: Option<bool>,
     #[serde(
         rename = "enableGenReplyRecommendations",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_gen_reply_recommendations: Option<bool>,
     #[serde(
         rename = "enableProactiveServiceReplies",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_proactive_service_replies: Option<bool>,
     #[serde(
         rename = "enableServiceEinsteinGPTGrounding",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_service_einstein_gpt_grounding: Option<bool>,
     #[serde(
         rename = "enableServiceRepliesAutoTranslate",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_service_replies_auto_translate: Option<bool>,
     #[serde(
         rename = "enableServiceRepliesCapabilityForSA",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_service_replies_capability_for_sa: Option<bool>,
     #[serde(
         rename = "enableServiceRepliesPause",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_service_replies_pause: Option<bool>,
     #[serde(
         rename = "enableServiceRepliesVoiceForSA",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_service_replies_voice_for_sa: Option<bool>,
     #[serde(
         rename = "hideSRPostButton",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub hide_sr_post_button: Option<bool>,
     #[serde(
         rename = "enableMultiIntentForSR",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_multi_intent_for_sr: Option<bool>,
     #[serde(
         rename = "enableServiceEinsteinGPTEmailGen",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_service_einstein_gpt_email_gen: Option<bool>,
+}
+impl<'de> serde::Deserialize<'de> for AIReplyRecommendationsSettings {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for AIReplyRecommendationsSettings {
+    const NAME: &'static str = "AIReplyRecommendationsSettings";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "enableAIReplyRecommendations",
+        "enableGenReplyRecommendations",
+        "enableProactiveServiceReplies",
+        "enableServiceEinsteinGPTGrounding",
+        "enableServiceRepliesAutoTranslate",
+        "enableServiceRepliesCapabilityForSA",
+        "enableServiceRepliesPause",
+        "enableServiceRepliesVoiceForSA",
+        "hideSRPostButton",
+        "enableMultiIntentForSR",
+        "enableServiceEinsteinGPTEmailGen",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, read_single_as, skip_xml_markup_attribute, Keys};
+        let mut slot_full_name = None;
+        let mut slot_enable_ai_reply_recommendations = None;
+        let mut slot_enable_gen_reply_recommendations = None;
+        let mut slot_enable_proactive_service_replies = None;
+        let mut slot_enable_service_einstein_gpt_grounding = None;
+        let mut slot_enable_service_replies_auto_translate = None;
+        let mut slot_enable_service_replies_capability_for_sa = None;
+        let mut slot_enable_service_replies_pause = None;
+        let mut slot_enable_service_replies_voice_for_sa = None;
+        let mut slot_hide_sr_post_button = None;
+        let mut slot_enable_multi_intent_for_sr = None;
+        let mut slot_enable_service_einstein_gpt_email_gen = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_enable_ai_reply_recommendations,
+                    "enableAIReplyRecommendations",
+                    &mut map,
+                )?,
+                Some(2) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_enable_gen_reply_recommendations,
+                    "enableGenReplyRecommendations",
+                    &mut map,
+                )?,
+                Some(3) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_enable_proactive_service_replies,
+                    "enableProactiveServiceReplies",
+                    &mut map,
+                )?,
+                Some(4) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_enable_service_einstein_gpt_grounding,
+                    "enableServiceEinsteinGPTGrounding",
+                    &mut map,
+                )?,
+                Some(5) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_enable_service_replies_auto_translate,
+                    "enableServiceRepliesAutoTranslate",
+                    &mut map,
+                )?,
+                Some(6) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_enable_service_replies_capability_for_sa,
+                    "enableServiceRepliesCapabilityForSA",
+                    &mut map,
+                )?,
+                Some(7) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_enable_service_replies_pause,
+                    "enableServiceRepliesPause",
+                    &mut map,
+                )?,
+                Some(8) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_enable_service_replies_voice_for_sa,
+                    "enableServiceRepliesVoiceForSA",
+                    &mut map,
+                )?,
+                Some(9) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_hide_sr_post_button,
+                    "hideSRPostButton",
+                    &mut map,
+                )?,
+                Some(10) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_enable_multi_intent_for_sr,
+                    "enableMultiIntentForSR",
+                    &mut map,
+                )?,
+                Some(11) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_enable_service_einstein_gpt_email_gen,
+                    "enableServiceEinsteinGPTEmailGen",
+                    &mut map,
+                )?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            enable_ai_reply_recommendations: slot_enable_ai_reply_recommendations
+                .unwrap_or_default(),
+            enable_gen_reply_recommendations: slot_enable_gen_reply_recommendations
+                .unwrap_or_default(),
+            enable_proactive_service_replies: slot_enable_proactive_service_replies
+                .unwrap_or_default(),
+            enable_service_einstein_gpt_grounding: slot_enable_service_einstein_gpt_grounding
+                .unwrap_or_default(),
+            enable_service_replies_auto_translate: slot_enable_service_replies_auto_translate
+                .unwrap_or_default(),
+            enable_service_replies_capability_for_sa: slot_enable_service_replies_capability_for_sa
+                .unwrap_or_default(),
+            enable_service_replies_pause: slot_enable_service_replies_pause.unwrap_or_default(),
+            enable_service_replies_voice_for_sa: slot_enable_service_replies_voice_for_sa
+                .unwrap_or_default(),
+            hide_sr_post_button: slot_hide_sr_post_button.unwrap_or_default(),
+            enable_multi_intent_for_sr: slot_enable_multi_intent_for_sr.unwrap_or_default(),
+            enable_service_einstein_gpt_email_gen: slot_enable_service_einstein_gpt_email_gen
+                .unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl AIReplyRecommendationsSettings {

@@ -124,13 +124,39 @@ impl crate::descriptor::Described for LifeSciCategoryType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &LIFE_SCI_CATEGORY_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct LifeSciConfigAssignment {
     #[serde(rename = "assignedTo", default)]
     pub assigned_to: String,
     #[serde(rename = "assignmentLevel")]
     pub assignment_level: LifeSciAssignmentLevel,
+}
+impl<'de> serde::Deserialize<'de> for LifeSciConfigAssignment {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for LifeSciConfigAssignment {
+    const NAME: &'static str = "LifeSciConfigAssignment";
+    const FIELDS: &'static [&'static str] = &["assignedTo", "assignmentLevel"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, required, skip_xml_markup_attribute, Keys};
+        let mut slot_assigned_to = None;
+        let mut slot_assignment_level = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_assigned_to, "assignedTo", &mut map)?,
+                Some(1) => read_single(&mut slot_assignment_level, "assignmentLevel", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        let slot_assignment_level = required(slot_assignment_level, "assignmentLevel", &map)?;
+        Ok(Self {
+            assigned_to: slot_assigned_to.unwrap_or_default(),
+            assignment_level: slot_assignment_level,
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl LifeSciConfigAssignment {
@@ -199,7 +225,7 @@ impl crate::descriptor::Described for LifeSciConfigAssignment {
 /// The Metadata API type `LifeSciConfigCategory`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-lifesciconfigcategory.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct LifeSciConfigCategory {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -215,19 +241,68 @@ pub struct LifeSciConfigCategory {
     #[serde(
         rename = "isProtected",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_protected: Option<bool>,
     #[serde(rename = "masterLabel", default)]
     pub master_label: String,
-    #[serde(
-        rename = "type",
-        default,
-        deserialize_with = "crate::empty_element::none_if_empty",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "type", default, skip_serializing_if = "Option::is_none")]
     pub r#type: Option<LifeSciCategoryType>,
+}
+impl<'de> serde::Deserialize<'de> for LifeSciConfigCategory {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for LifeSciConfigCategory {
+    const NAME: &'static str = "LifeSciConfigCategory";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "category",
+        "categoryLabel",
+        "isProtected",
+        "masterLabel",
+        "type",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{
+            read_single, read_single_as, required, skip_xml_markup_attribute, Keys,
+        };
+        let mut slot_full_name = None;
+        let mut slot_category = None;
+        let mut slot_category_label = None;
+        let mut slot_is_protected = None;
+        let mut slot_master_label = None;
+        let mut slot_type = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(&mut slot_category, "category", &mut map)?,
+                Some(2) => read_single(&mut slot_category_label, "categoryLabel", &mut map)?,
+                Some(3) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_protected,
+                    "isProtected",
+                    &mut map,
+                )?,
+                Some(4) => read_single(&mut slot_master_label, "masterLabel", &mut map)?,
+                Some(5) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_type,
+                    "type",
+                    &mut map,
+                )?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        let slot_category = required(slot_category, "category", &map)?;
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            category: slot_category,
+            category_label: slot_category_label.unwrap_or_default(),
+            is_protected: slot_is_protected.unwrap_or_default(),
+            master_label: slot_master_label.unwrap_or_default(),
+            r#type: slot_type.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl LifeSciConfigCategory {
@@ -845,7 +920,7 @@ impl crate::descriptor::Described for LifeSciConfigFieldDataType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &LIFE_SCI_CONFIG_FIELD_DATA_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct LifeSciConfigFieldValue {
     #[serde(rename = "dataType")]
@@ -869,14 +944,12 @@ pub struct LifeSciConfigFieldValue {
     #[serde(
         rename = "hasBooleanValue",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub has_boolean_value: Option<bool>,
     #[serde(
         rename = "integerValue",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub integer_value: Option<i32>,
@@ -889,7 +962,6 @@ pub struct LifeSciConfigFieldValue {
     #[serde(
         rename = "numberValue",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     #[cfg_attr(
@@ -922,6 +994,97 @@ pub struct LifeSciConfigFieldValue {
     pub text_value: Option<String>,
     #[serde(rename = "urlValue", default, skip_serializing_if = "Option::is_none")]
     pub url_value: Option<String>,
+}
+impl<'de> serde::Deserialize<'de> for LifeSciConfigFieldValue {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for LifeSciConfigFieldValue {
+    const NAME: &'static str = "LifeSciConfigFieldValue";
+    const FIELDS: &'static [&'static str] = &[
+        "dataType",
+        "dateTimeValue",
+        "dateValue",
+        "fieldName",
+        "fieldValue",
+        "hasBooleanValue",
+        "integerValue",
+        "longTextValue",
+        "numberValue",
+        "objectValue",
+        "phoneValue",
+        "picklistValue",
+        "textValue",
+        "urlValue",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{
+            read_single, read_single_as, required, skip_xml_markup_attribute, Keys,
+        };
+        let mut slot_data_type = None;
+        let mut slot_date_time_value = None;
+        let mut slot_date_value = None;
+        let mut slot_field_name = None;
+        let mut slot_field_value = None;
+        let mut slot_has_boolean_value = None;
+        let mut slot_integer_value = None;
+        let mut slot_long_text_value = None;
+        let mut slot_number_value = None;
+        let mut slot_object_value = None;
+        let mut slot_phone_value = None;
+        let mut slot_picklist_value = None;
+        let mut slot_text_value = None;
+        let mut slot_url_value = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_data_type, "dataType", &mut map)?,
+                Some(1) => read_single(&mut slot_date_time_value, "dateTimeValue", &mut map)?,
+                Some(2) => read_single(&mut slot_date_value, "dateValue", &mut map)?,
+                Some(3) => read_single(&mut slot_field_name, "fieldName", &mut map)?,
+                Some(4) => read_single(&mut slot_field_value, "fieldValue", &mut map)?,
+                Some(5) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_has_boolean_value,
+                    "hasBooleanValue",
+                    &mut map,
+                )?,
+                Some(6) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_integer_value,
+                    "integerValue",
+                    &mut map,
+                )?,
+                Some(7) => read_single(&mut slot_long_text_value, "longTextValue", &mut map)?,
+                Some(8) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_number_value,
+                    "numberValue",
+                    &mut map,
+                )?,
+                Some(9) => read_single(&mut slot_object_value, "objectValue", &mut map)?,
+                Some(10) => read_single(&mut slot_phone_value, "phoneValue", &mut map)?,
+                Some(11) => read_single(&mut slot_picklist_value, "picklistValue", &mut map)?,
+                Some(12) => read_single(&mut slot_text_value, "textValue", &mut map)?,
+                Some(13) => read_single(&mut slot_url_value, "urlValue", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        let slot_data_type = required(slot_data_type, "dataType", &map)?;
+        Ok(Self {
+            data_type: slot_data_type,
+            date_time_value: slot_date_time_value.unwrap_or_default(),
+            date_value: slot_date_value.unwrap_or_default(),
+            field_name: slot_field_name.unwrap_or_default(),
+            field_value: slot_field_value.unwrap_or_default(),
+            has_boolean_value: slot_has_boolean_value.unwrap_or_default(),
+            integer_value: slot_integer_value.unwrap_or_default(),
+            long_text_value: slot_long_text_value.unwrap_or_default(),
+            number_value: slot_number_value.unwrap_or_default(),
+            object_value: slot_object_value.unwrap_or_default(),
+            phone_value: slot_phone_value.unwrap_or_default(),
+            picklist_value: slot_picklist_value.unwrap_or_default(),
+            text_value: slot_text_value.unwrap_or_default(),
+            url_value: slot_url_value.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl LifeSciConfigFieldValue {
@@ -1201,7 +1364,7 @@ impl crate::descriptor::Described for LifeSciConfigFieldValue {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &LIFE_SCI_CONFIG_FIELD_VALUE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct LifeSciConfigRecord {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -1218,24 +1381,17 @@ pub struct LifeSciConfigRecord {
         skip_serializing_if = "Option::is_none"
     )]
     pub field_values: Option<Vec<LifeSciConfigFieldValue>>,
-    #[serde(
-        rename = "isActive",
-        default,
-        deserialize_with = "crate::empty_element::none_if_empty",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "isActive", default, skip_serializing_if = "Option::is_none")]
     pub is_active: Option<bool>,
     #[serde(
         rename = "isOrgLevel",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_org_level: Option<bool>,
     #[serde(
         rename = "isProtected",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_protected: Option<bool>,
@@ -1251,6 +1407,88 @@ pub struct LifeSciConfigRecord {
     pub parent_config_record: Option<String>,
     #[serde(rename = "type", default, skip_serializing_if = "Option::is_none")]
     pub r#type: Option<String>,
+}
+impl<'de> serde::Deserialize<'de> for LifeSciConfigRecord {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for LifeSciConfigRecord {
+    const NAME: &'static str = "LifeSciConfigRecord";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "assignments",
+        "fieldValues",
+        "isActive",
+        "isOrgLevel",
+        "isProtected",
+        "lifeSciConfigCategory",
+        "masterLabel",
+        "parentConfigRecord",
+        "type",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{
+            append, read_single, read_single_as, skip_xml_markup_attribute, Keys,
+        };
+        let mut slot_full_name = None;
+        let mut slot_assignments = Default::default();
+        let mut slot_field_values = Default::default();
+        let mut slot_is_active = None;
+        let mut slot_is_org_level = None;
+        let mut slot_is_protected = None;
+        let mut slot_life_sci_config_category = None;
+        let mut slot_master_label = None;
+        let mut slot_parent_config_record = None;
+        let mut slot_type = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => append(&mut slot_assignments, &mut map)?,
+                Some(2) => append(&mut slot_field_values, &mut map)?,
+                Some(3) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_active,
+                    "isActive",
+                    &mut map,
+                )?,
+                Some(4) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_org_level,
+                    "isOrgLevel",
+                    &mut map,
+                )?,
+                Some(5) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_protected,
+                    "isProtected",
+                    &mut map,
+                )?,
+                Some(6) => read_single(
+                    &mut slot_life_sci_config_category,
+                    "lifeSciConfigCategory",
+                    &mut map,
+                )?,
+                Some(7) => read_single(&mut slot_master_label, "masterLabel", &mut map)?,
+                Some(8) => read_single(
+                    &mut slot_parent_config_record,
+                    "parentConfigRecord",
+                    &mut map,
+                )?,
+                Some(9) => read_single(&mut slot_type, "type", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            assignments: slot_assignments,
+            field_values: slot_field_values,
+            is_active: slot_is_active.unwrap_or_default(),
+            is_org_level: slot_is_org_level.unwrap_or_default(),
+            is_protected: slot_is_protected.unwrap_or_default(),
+            life_sci_config_category: slot_life_sci_config_category.unwrap_or_default(),
+            master_label: slot_master_label.unwrap_or_default(),
+            parent_config_record: slot_parent_config_record.unwrap_or_default(),
+            r#type: slot_type.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl LifeSciConfigRecord {
@@ -1484,7 +1722,7 @@ impl crate::component::MetadataType for LifeSciConfigRecord {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ProviderSampleLimitTemplate {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -1496,21 +1734,14 @@ pub struct ProviderSampleLimitTemplate {
     #[serde(
         rename = "isAdvanced",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_advanced: Option<bool>,
-    #[serde(
-        rename = "isCloned",
-        default,
-        deserialize_with = "crate::empty_element::none_if_empty",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "isCloned", default, skip_serializing_if = "Option::is_none")]
     pub is_cloned: Option<bool>,
     #[serde(
         rename = "isLawBased",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_law_based: Option<bool>,
@@ -1519,7 +1750,6 @@ pub struct ProviderSampleLimitTemplate {
     #[serde(
         rename = "priorityNumber",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub priority_number: Option<i32>,
@@ -1527,6 +1757,90 @@ pub struct ProviderSampleLimitTemplate {
     pub rule_condition: String,
     #[serde(rename = "ruleExpression", default)]
     pub rule_expression: String,
+}
+impl<'de> serde::Deserialize<'de> for ProviderSampleLimitTemplate {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for ProviderSampleLimitTemplate {
+    const NAME: &'static str = "ProviderSampleLimitTemplate";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "discrepancyAlertType",
+        "isActive",
+        "isAdvanced",
+        "isCloned",
+        "isLawBased",
+        "label",
+        "priorityNumber",
+        "ruleCondition",
+        "ruleExpression",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{
+            read_single, read_single_as, required, skip_xml_markup_attribute, Keys,
+        };
+        let mut slot_full_name = None;
+        let mut slot_discrepancy_alert_type = None;
+        let mut slot_is_active = None;
+        let mut slot_is_advanced = None;
+        let mut slot_is_cloned = None;
+        let mut slot_is_law_based = None;
+        let mut slot_label = None;
+        let mut slot_priority_number = None;
+        let mut slot_rule_condition = None;
+        let mut slot_rule_expression = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(
+                    &mut slot_discrepancy_alert_type,
+                    "discrepancyAlertType",
+                    &mut map,
+                )?,
+                Some(2) => read_single(&mut slot_is_active, "isActive", &mut map)?,
+                Some(3) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_advanced,
+                    "isAdvanced",
+                    &mut map,
+                )?,
+                Some(4) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_cloned,
+                    "isCloned",
+                    &mut map,
+                )?,
+                Some(5) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_law_based,
+                    "isLawBased",
+                    &mut map,
+                )?,
+                Some(6) => read_single(&mut slot_label, "label", &mut map)?,
+                Some(7) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_priority_number,
+                    "priorityNumber",
+                    &mut map,
+                )?,
+                Some(8) => read_single(&mut slot_rule_condition, "ruleCondition", &mut map)?,
+                Some(9) => read_single(&mut slot_rule_expression, "ruleExpression", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        let slot_discrepancy_alert_type =
+            required(slot_discrepancy_alert_type, "discrepancyAlertType", &map)?;
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            discrepancy_alert_type: slot_discrepancy_alert_type,
+            is_active: slot_is_active.unwrap_or_default(),
+            is_advanced: slot_is_advanced.unwrap_or_default(),
+            is_cloned: slot_is_cloned.unwrap_or_default(),
+            is_law_based: slot_is_law_based.unwrap_or_default(),
+            label: slot_label.unwrap_or_default(),
+            priority_number: slot_priority_number.unwrap_or_default(),
+            rule_condition: slot_rule_condition.unwrap_or_default(),
+            rule_expression: slot_rule_expression.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl ProviderSampleLimitTemplate {

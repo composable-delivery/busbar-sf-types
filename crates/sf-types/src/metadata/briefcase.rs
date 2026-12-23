@@ -3,7 +3,7 @@
 /// The Metadata API type `BriefcaseDefinition`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-briefcasedefinition.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct BriefcaseDefinition {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -20,6 +20,46 @@ pub struct BriefcaseDefinition {
     pub is_active: bool,
     #[serde(rename = "masterLabel", default)]
     pub master_label: String,
+}
+impl<'de> serde::Deserialize<'de> for BriefcaseDefinition {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for BriefcaseDefinition {
+    const NAME: &'static str = "BriefcaseDefinition";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "briefcaseRules",
+        "description",
+        "isActive",
+        "masterLabel",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, read_single, skip_xml_markup_attribute, Keys};
+        let mut slot_full_name = None;
+        let mut slot_briefcase_rules = Default::default();
+        let mut slot_description = None;
+        let mut slot_is_active = None;
+        let mut slot_master_label = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => append(&mut slot_briefcase_rules, &mut map)?,
+                Some(2) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(3) => read_single(&mut slot_is_active, "isActive", &mut map)?,
+                Some(4) => read_single(&mut slot_master_label, "masterLabel", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            briefcase_rules: slot_briefcase_rules,
+            description: slot_description.unwrap_or_default(),
+            is_active: slot_is_active.unwrap_or_default(),
+            master_label: slot_master_label.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl BriefcaseDefinition {
@@ -229,7 +269,7 @@ impl crate::descriptor::Described for BriefcaseFilterOperator {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &BRIEFCASE_FILTER_OPERATOR_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct BriefcaseRule {
     #[serde(rename = "briefcaseRuleFilters", default)]
@@ -243,7 +283,6 @@ pub struct BriefcaseRule {
     #[serde(
         rename = "isAscendingOrder",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_ascending_order: Option<bool>,
@@ -252,14 +291,12 @@ pub struct BriefcaseRule {
     #[serde(
         rename = "queryScope",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub query_scope: Option<crate::common::FilterScope>,
     #[serde(
         rename = "recordLimit",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub record_limit: Option<i32>,
@@ -274,12 +311,91 @@ pub struct BriefcaseRule {
     #[serde(
         rename = "relationshipType",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub relationship_type: Option<BriefcaseRuleRelationshipType>,
     #[serde(rename = "targetEntity", default)]
     pub target_entity: String,
+}
+impl<'de> serde::Deserialize<'de> for BriefcaseRule {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for BriefcaseRule {
+    const NAME: &'static str = "BriefcaseRule";
+    const FIELDS: &'static [&'static str] = &[
+        "briefcaseRuleFilters",
+        "filterLogic",
+        "isAscendingOrder",
+        "orderBy",
+        "queryScope",
+        "recordLimit",
+        "relatedRules",
+        "relationshipField",
+        "relationshipType",
+        "targetEntity",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{
+            append, read_single, read_single_as, skip_xml_markup_attribute, Keys,
+        };
+        let mut slot_briefcase_rule_filters = Default::default();
+        let mut slot_filter_logic = None;
+        let mut slot_is_ascending_order = None;
+        let mut slot_order_by = None;
+        let mut slot_query_scope = None;
+        let mut slot_record_limit = None;
+        let mut slot_related_rules = Default::default();
+        let mut slot_relationship_field = None;
+        let mut slot_relationship_type = None;
+        let mut slot_target_entity = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => append(&mut slot_briefcase_rule_filters, &mut map)?,
+                Some(1) => read_single(&mut slot_filter_logic, "filterLogic", &mut map)?,
+                Some(2) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_ascending_order,
+                    "isAscendingOrder",
+                    &mut map,
+                )?,
+                Some(3) => read_single(&mut slot_order_by, "orderBy", &mut map)?,
+                Some(4) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_query_scope,
+                    "queryScope",
+                    &mut map,
+                )?,
+                Some(5) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_record_limit,
+                    "recordLimit",
+                    &mut map,
+                )?,
+                Some(6) => append(&mut slot_related_rules, &mut map)?,
+                Some(7) => {
+                    read_single(&mut slot_relationship_field, "relationshipField", &mut map)?
+                }
+                Some(8) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_relationship_type,
+                    "relationshipType",
+                    &mut map,
+                )?,
+                Some(9) => read_single(&mut slot_target_entity, "targetEntity", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            briefcase_rule_filters: slot_briefcase_rule_filters,
+            filter_logic: slot_filter_logic.unwrap_or_default(),
+            is_ascending_order: slot_is_ascending_order.unwrap_or_default(),
+            order_by: slot_order_by.unwrap_or_default(),
+            query_scope: slot_query_scope.unwrap_or_default(),
+            record_limit: slot_record_limit.unwrap_or_default(),
+            related_rules: slot_related_rules,
+            relationship_field: slot_relationship_field.unwrap_or_default(),
+            relationship_type: slot_relationship_type.unwrap_or_default(),
+            target_entity: slot_target_entity.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl BriefcaseRule {
@@ -495,7 +611,7 @@ pub(crate) static BRIEFCASE_RULE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
 impl crate::descriptor::Described for BriefcaseRule {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &BRIEFCASE_RULE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct BriefcaseRuleFilter {
     #[serde(rename = "filterOperator")]
@@ -510,6 +626,45 @@ pub struct BriefcaseRuleFilter {
     pub filter_value: Option<String>,
     #[serde(rename = "targetEntityField", default)]
     pub target_entity_field: String,
+}
+impl<'de> serde::Deserialize<'de> for BriefcaseRuleFilter {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for BriefcaseRuleFilter {
+    const NAME: &'static str = "BriefcaseRuleFilter";
+    const FIELDS: &'static [&'static str] = &[
+        "filterOperator",
+        "filterSeqNumber",
+        "filterValue",
+        "targetEntityField",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, required, skip_xml_markup_attribute, Keys};
+        let mut slot_filter_operator = None;
+        let mut slot_filter_seq_number = None;
+        let mut slot_filter_value = None;
+        let mut slot_target_entity_field = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_filter_operator, "filterOperator", &mut map)?,
+                Some(1) => read_single(&mut slot_filter_seq_number, "filterSeqNumber", &mut map)?,
+                Some(2) => read_single(&mut slot_filter_value, "filterValue", &mut map)?,
+                Some(3) => {
+                    read_single(&mut slot_target_entity_field, "targetEntityField", &mut map)?
+                }
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        let slot_filter_operator = required(slot_filter_operator, "filterOperator", &map)?;
+        Ok(Self {
+            filter_operator: slot_filter_operator,
+            filter_seq_number: slot_filter_seq_number.unwrap_or_default(),
+            filter_value: slot_filter_value.unwrap_or_default(),
+            target_entity_field: slot_target_entity_field.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl BriefcaseRuleFilter {

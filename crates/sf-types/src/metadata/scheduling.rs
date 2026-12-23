@@ -279,7 +279,7 @@ impl crate::descriptor::Described for DestinationTypeForMetadata {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &DESTINATION_TYPE_FOR_METADATA_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct FieldServiceMobileConfig {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -287,14 +287,12 @@ pub struct FieldServiceMobileConfig {
     #[serde(
         rename = "ascAutomaticMode",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub asc_automatic_mode: Option<AscAutomaticMode>,
     #[serde(
         rename = "ascCancellationTimerInSec",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub asc_cancellation_timer_in_sec: Option<i32>,
@@ -313,14 +311,12 @@ pub struct FieldServiceMobileConfig {
     #[serde(
         rename = "ascRadiusInMeters",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub asc_radius_in_meters: Option<i32>,
     #[serde(
         rename = "ascTimeLimitationInMin",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub asc_time_limitation_in_min: Option<i32>,
@@ -361,7 +357,6 @@ pub struct FieldServiceMobileConfig {
     #[serde(
         rename = "destinationType",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub destination_type: Option<DestinationTypeForMetadata>,
@@ -386,105 +381,90 @@ pub struct FieldServiceMobileConfig {
     #[serde(
         rename = "isAscTimeLimitEnabled",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_asc_time_limit_enabled: Option<bool>,
     #[serde(
         rename = "isAssignmentNotification",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_assignment_notification: Option<bool>,
     #[serde(
         rename = "isDispatchNotification",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_dispatch_notification: Option<bool>,
     #[serde(
         rename = "isFeedDisabled",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_feed_disabled: Option<bool>,
     #[serde(
         rename = "isFeedPrimingDisabled",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_feed_priming_disabled: Option<bool>,
     #[serde(
         rename = "isLimitedLocTrackingEnabled",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_limited_loc_tracking_enabled: Option<bool>,
     #[serde(
         rename = "isOptimizedImageUploadEnabled",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_optimized_image_upload_enabled: Option<bool>,
     #[serde(
         rename = "isProtected",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_protected: Option<bool>,
     #[serde(
         rename = "isScheduleViewResourceAbsences",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_schedule_view_resource_absences: Option<bool>,
     #[serde(
         rename = "isSendLocationHistory",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_send_location_history: Option<bool>,
     #[serde(
         rename = "isShowEditFullRecord",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_show_edit_full_record: Option<bool>,
     #[serde(
         rename = "isTimeSheetEnabled",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_time_sheet_enabled: Option<bool>,
     #[serde(
         rename = "isTimeZoneEnabled",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_time_zone_enabled: Option<bool>,
     #[serde(
         rename = "isUseSalesforceMobileActions",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_use_salesforce_mobile_actions: Option<bool>,
     #[serde(
         rename = "isVirtualMeasurement",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_virtual_measurement: Option<bool>,
@@ -521,12 +501,477 @@ pub struct FieldServiceMobileConfig {
     #[serde(
         rename = "timeIntervalSetupMins",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub time_interval_setup_mins: Option<TimeIntervalSetupForMetadata>,
     #[serde(rename = "updateScheduleTimeMins", default)]
     pub update_schedule_time_mins: i32,
+}
+impl<'de> serde::Deserialize<'de> for FieldServiceMobileConfig {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for FieldServiceMobileConfig {
+    const NAME: &'static str = "FieldServiceMobileConfig";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "ascAutomaticMode",
+        "ascCancellationTimerInSec",
+        "ascCompletedStatus",
+        "ascOnSiteStatus",
+        "ascRadiusInMeters",
+        "ascTimeLimitationInMin",
+        "ascTravelStatus",
+        "bgGeoLocationAccuracy",
+        "bgGeoLocationMinUpdateFreqMins",
+        "brandInvertedColor",
+        "contrastInvertedColor",
+        "contrastPrimaryColor",
+        "contrastQuaternaryColor",
+        "contrastQuinaryColor",
+        "contrastSecondaryColor",
+        "contrastTertiaryColor",
+        "daysAfterCurrentServiceDate",
+        "daysBeforeCurrentServiceDate",
+        "defaultListViewDeveloperName",
+        "destinationType",
+        "feedbackPrimaryColor",
+        "feedbackSecondaryColor",
+        "feedbackSelectedColor",
+        "feedbackTertiaryColor",
+        "futureDaysInDatePicker",
+        "geoLocationAccuracy",
+        "geoLocationMinUpdateFreqMins",
+        "isAscTimeLimitEnabled",
+        "isAssignmentNotification",
+        "isDispatchNotification",
+        "isFeedDisabled",
+        "isFeedPrimingDisabled",
+        "isLimitedLocTrackingEnabled",
+        "isOptimizedImageUploadEnabled",
+        "isProtected",
+        "isScheduleViewResourceAbsences",
+        "isSendLocationHistory",
+        "isShowEditFullRecord",
+        "isTimeSheetEnabled",
+        "isTimeZoneEnabled",
+        "isUseSalesforceMobileActions",
+        "isVirtualMeasurement",
+        "masterLabel",
+        "maxNumberOfServiceAppointments",
+        "metadataCacheTimeDays",
+        "navbarBackgroundColor",
+        "navbarInvertedColor",
+        "optimizeImageSizeInMb",
+        "pastDaysInDatePicker",
+        "primaryBrandColor",
+        "quickStatusChangeFlowName",
+        "recordDataCacheTimeMins",
+        "secondaryBrandColor",
+        "timeIntervalSetupMins",
+        "updateScheduleTimeMins",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{
+            read_single, read_single_as, required, skip_xml_markup_attribute, Keys,
+        };
+        let mut slot_full_name = None;
+        let mut slot_asc_automatic_mode = None;
+        let mut slot_asc_cancellation_timer_in_sec = None;
+        let mut slot_asc_completed_status = None;
+        let mut slot_asc_on_site_status = None;
+        let mut slot_asc_radius_in_meters = None;
+        let mut slot_asc_time_limitation_in_min = None;
+        let mut slot_asc_travel_status = None;
+        let mut slot_bg_geo_location_accuracy = None;
+        let mut slot_bg_geo_location_min_update_freq_mins = None;
+        let mut slot_brand_inverted_color = None;
+        let mut slot_contrast_inverted_color = None;
+        let mut slot_contrast_primary_color = None;
+        let mut slot_contrast_quaternary_color = None;
+        let mut slot_contrast_quinary_color = None;
+        let mut slot_contrast_secondary_color = None;
+        let mut slot_contrast_tertiary_color = None;
+        let mut slot_days_after_current_service_date = None;
+        let mut slot_days_before_current_service_date = None;
+        let mut slot_default_list_view_developer_name = None;
+        let mut slot_destination_type = None;
+        let mut slot_feedback_primary_color = None;
+        let mut slot_feedback_secondary_color = None;
+        let mut slot_feedback_selected_color = None;
+        let mut slot_feedback_tertiary_color = None;
+        let mut slot_future_days_in_date_picker = None;
+        let mut slot_geo_location_accuracy = None;
+        let mut slot_geo_location_min_update_freq_mins = None;
+        let mut slot_is_asc_time_limit_enabled = None;
+        let mut slot_is_assignment_notification = None;
+        let mut slot_is_dispatch_notification = None;
+        let mut slot_is_feed_disabled = None;
+        let mut slot_is_feed_priming_disabled = None;
+        let mut slot_is_limited_loc_tracking_enabled = None;
+        let mut slot_is_optimized_image_upload_enabled = None;
+        let mut slot_is_protected = None;
+        let mut slot_is_schedule_view_resource_absences = None;
+        let mut slot_is_send_location_history = None;
+        let mut slot_is_show_edit_full_record = None;
+        let mut slot_is_time_sheet_enabled = None;
+        let mut slot_is_time_zone_enabled = None;
+        let mut slot_is_use_salesforce_mobile_actions = None;
+        let mut slot_is_virtual_measurement = None;
+        let mut slot_master_label = None;
+        let mut slot_max_number_of_service_appointments = None;
+        let mut slot_metadata_cache_time_days = None;
+        let mut slot_navbar_background_color = None;
+        let mut slot_navbar_inverted_color = None;
+        let mut slot_optimize_image_size_in_mb = None;
+        let mut slot_past_days_in_date_picker = None;
+        let mut slot_primary_brand_color = None;
+        let mut slot_quick_status_change_flow_name = None;
+        let mut slot_record_data_cache_time_mins = None;
+        let mut slot_secondary_brand_color = None;
+        let mut slot_time_interval_setup_mins = None;
+        let mut slot_update_schedule_time_mins = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_asc_automatic_mode,
+                    "ascAutomaticMode",
+                    &mut map,
+                )?,
+                Some(2) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_asc_cancellation_timer_in_sec,
+                    "ascCancellationTimerInSec",
+                    &mut map,
+                )?,
+                Some(3) => read_single(
+                    &mut slot_asc_completed_status,
+                    "ascCompletedStatus",
+                    &mut map,
+                )?,
+                Some(4) => read_single(&mut slot_asc_on_site_status, "ascOnSiteStatus", &mut map)?,
+                Some(5) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_asc_radius_in_meters,
+                    "ascRadiusInMeters",
+                    &mut map,
+                )?,
+                Some(6) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_asc_time_limitation_in_min,
+                    "ascTimeLimitationInMin",
+                    &mut map,
+                )?,
+                Some(7) => read_single(&mut slot_asc_travel_status, "ascTravelStatus", &mut map)?,
+                Some(8) => read_single(
+                    &mut slot_bg_geo_location_accuracy,
+                    "bgGeoLocationAccuracy",
+                    &mut map,
+                )?,
+                Some(9) => read_single(
+                    &mut slot_bg_geo_location_min_update_freq_mins,
+                    "bgGeoLocationMinUpdateFreqMins",
+                    &mut map,
+                )?,
+                Some(10) => read_single(
+                    &mut slot_brand_inverted_color,
+                    "brandInvertedColor",
+                    &mut map,
+                )?,
+                Some(11) => read_single(
+                    &mut slot_contrast_inverted_color,
+                    "contrastInvertedColor",
+                    &mut map,
+                )?,
+                Some(12) => read_single(
+                    &mut slot_contrast_primary_color,
+                    "contrastPrimaryColor",
+                    &mut map,
+                )?,
+                Some(13) => read_single(
+                    &mut slot_contrast_quaternary_color,
+                    "contrastQuaternaryColor",
+                    &mut map,
+                )?,
+                Some(14) => read_single(
+                    &mut slot_contrast_quinary_color,
+                    "contrastQuinaryColor",
+                    &mut map,
+                )?,
+                Some(15) => read_single(
+                    &mut slot_contrast_secondary_color,
+                    "contrastSecondaryColor",
+                    &mut map,
+                )?,
+                Some(16) => read_single(
+                    &mut slot_contrast_tertiary_color,
+                    "contrastTertiaryColor",
+                    &mut map,
+                )?,
+                Some(17) => read_single(
+                    &mut slot_days_after_current_service_date,
+                    "daysAfterCurrentServiceDate",
+                    &mut map,
+                )?,
+                Some(18) => read_single(
+                    &mut slot_days_before_current_service_date,
+                    "daysBeforeCurrentServiceDate",
+                    &mut map,
+                )?,
+                Some(19) => read_single(
+                    &mut slot_default_list_view_developer_name,
+                    "defaultListViewDeveloperName",
+                    &mut map,
+                )?,
+                Some(20) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_destination_type,
+                    "destinationType",
+                    &mut map,
+                )?,
+                Some(21) => read_single(
+                    &mut slot_feedback_primary_color,
+                    "feedbackPrimaryColor",
+                    &mut map,
+                )?,
+                Some(22) => read_single(
+                    &mut slot_feedback_secondary_color,
+                    "feedbackSecondaryColor",
+                    &mut map,
+                )?,
+                Some(23) => read_single(
+                    &mut slot_feedback_selected_color,
+                    "feedbackSelectedColor",
+                    &mut map,
+                )?,
+                Some(24) => read_single(
+                    &mut slot_feedback_tertiary_color,
+                    "feedbackTertiaryColor",
+                    &mut map,
+                )?,
+                Some(25) => read_single(
+                    &mut slot_future_days_in_date_picker,
+                    "futureDaysInDatePicker",
+                    &mut map,
+                )?,
+                Some(26) => read_single(
+                    &mut slot_geo_location_accuracy,
+                    "geoLocationAccuracy",
+                    &mut map,
+                )?,
+                Some(27) => read_single(
+                    &mut slot_geo_location_min_update_freq_mins,
+                    "geoLocationMinUpdateFreqMins",
+                    &mut map,
+                )?,
+                Some(28) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_asc_time_limit_enabled,
+                    "isAscTimeLimitEnabled",
+                    &mut map,
+                )?,
+                Some(29) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_assignment_notification,
+                    "isAssignmentNotification",
+                    &mut map,
+                )?,
+                Some(30) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_dispatch_notification,
+                    "isDispatchNotification",
+                    &mut map,
+                )?,
+                Some(31) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_feed_disabled,
+                    "isFeedDisabled",
+                    &mut map,
+                )?,
+                Some(32) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_feed_priming_disabled,
+                    "isFeedPrimingDisabled",
+                    &mut map,
+                )?,
+                Some(33) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_limited_loc_tracking_enabled,
+                    "isLimitedLocTrackingEnabled",
+                    &mut map,
+                )?,
+                Some(34) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_optimized_image_upload_enabled,
+                    "isOptimizedImageUploadEnabled",
+                    &mut map,
+                )?,
+                Some(35) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_protected,
+                    "isProtected",
+                    &mut map,
+                )?,
+                Some(36) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_schedule_view_resource_absences,
+                    "isScheduleViewResourceAbsences",
+                    &mut map,
+                )?,
+                Some(37) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_send_location_history,
+                    "isSendLocationHistory",
+                    &mut map,
+                )?,
+                Some(38) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_show_edit_full_record,
+                    "isShowEditFullRecord",
+                    &mut map,
+                )?,
+                Some(39) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_time_sheet_enabled,
+                    "isTimeSheetEnabled",
+                    &mut map,
+                )?,
+                Some(40) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_time_zone_enabled,
+                    "isTimeZoneEnabled",
+                    &mut map,
+                )?,
+                Some(41) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_use_salesforce_mobile_actions,
+                    "isUseSalesforceMobileActions",
+                    &mut map,
+                )?,
+                Some(42) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_virtual_measurement,
+                    "isVirtualMeasurement",
+                    &mut map,
+                )?,
+                Some(43) => read_single(&mut slot_master_label, "masterLabel", &mut map)?,
+                Some(44) => read_single(
+                    &mut slot_max_number_of_service_appointments,
+                    "maxNumberOfServiceAppointments",
+                    &mut map,
+                )?,
+                Some(45) => read_single(
+                    &mut slot_metadata_cache_time_days,
+                    "metadataCacheTimeDays",
+                    &mut map,
+                )?,
+                Some(46) => read_single(
+                    &mut slot_navbar_background_color,
+                    "navbarBackgroundColor",
+                    &mut map,
+                )?,
+                Some(47) => read_single(
+                    &mut slot_navbar_inverted_color,
+                    "navbarInvertedColor",
+                    &mut map,
+                )?,
+                Some(48) => read_single(
+                    &mut slot_optimize_image_size_in_mb,
+                    "optimizeImageSizeInMb",
+                    &mut map,
+                )?,
+                Some(49) => read_single(
+                    &mut slot_past_days_in_date_picker,
+                    "pastDaysInDatePicker",
+                    &mut map,
+                )?,
+                Some(50) => {
+                    read_single(&mut slot_primary_brand_color, "primaryBrandColor", &mut map)?
+                }
+                Some(51) => read_single(
+                    &mut slot_quick_status_change_flow_name,
+                    "quickStatusChangeFlowName",
+                    &mut map,
+                )?,
+                Some(52) => read_single(
+                    &mut slot_record_data_cache_time_mins,
+                    "recordDataCacheTimeMins",
+                    &mut map,
+                )?,
+                Some(53) => read_single(
+                    &mut slot_secondary_brand_color,
+                    "secondaryBrandColor",
+                    &mut map,
+                )?,
+                Some(54) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_time_interval_setup_mins,
+                    "timeIntervalSetupMins",
+                    &mut map,
+                )?,
+                Some(55) => read_single(
+                    &mut slot_update_schedule_time_mins,
+                    "updateScheduleTimeMins",
+                    &mut map,
+                )?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        let slot_bg_geo_location_accuracy =
+            required(slot_bg_geo_location_accuracy, "bgGeoLocationAccuracy", &map)?;
+        let slot_geo_location_accuracy =
+            required(slot_geo_location_accuracy, "geoLocationAccuracy", &map)?;
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            asc_automatic_mode: slot_asc_automatic_mode.unwrap_or_default(),
+            asc_cancellation_timer_in_sec: slot_asc_cancellation_timer_in_sec.unwrap_or_default(),
+            asc_completed_status: slot_asc_completed_status.unwrap_or_default(),
+            asc_on_site_status: slot_asc_on_site_status.unwrap_or_default(),
+            asc_radius_in_meters: slot_asc_radius_in_meters.unwrap_or_default(),
+            asc_time_limitation_in_min: slot_asc_time_limitation_in_min.unwrap_or_default(),
+            asc_travel_status: slot_asc_travel_status.unwrap_or_default(),
+            bg_geo_location_accuracy: slot_bg_geo_location_accuracy,
+            bg_geo_location_min_update_freq_mins: slot_bg_geo_location_min_update_freq_mins
+                .unwrap_or_default(),
+            brand_inverted_color: slot_brand_inverted_color.unwrap_or_default(),
+            contrast_inverted_color: slot_contrast_inverted_color.unwrap_or_default(),
+            contrast_primary_color: slot_contrast_primary_color.unwrap_or_default(),
+            contrast_quaternary_color: slot_contrast_quaternary_color.unwrap_or_default(),
+            contrast_quinary_color: slot_contrast_quinary_color.unwrap_or_default(),
+            contrast_secondary_color: slot_contrast_secondary_color.unwrap_or_default(),
+            contrast_tertiary_color: slot_contrast_tertiary_color.unwrap_or_default(),
+            days_after_current_service_date: slot_days_after_current_service_date
+                .unwrap_or_default(),
+            days_before_current_service_date: slot_days_before_current_service_date
+                .unwrap_or_default(),
+            default_list_view_developer_name: slot_default_list_view_developer_name
+                .unwrap_or_default(),
+            destination_type: slot_destination_type.unwrap_or_default(),
+            feedback_primary_color: slot_feedback_primary_color.unwrap_or_default(),
+            feedback_secondary_color: slot_feedback_secondary_color.unwrap_or_default(),
+            feedback_selected_color: slot_feedback_selected_color.unwrap_or_default(),
+            feedback_tertiary_color: slot_feedback_tertiary_color.unwrap_or_default(),
+            future_days_in_date_picker: slot_future_days_in_date_picker.unwrap_or_default(),
+            geo_location_accuracy: slot_geo_location_accuracy,
+            geo_location_min_update_freq_mins: slot_geo_location_min_update_freq_mins
+                .unwrap_or_default(),
+            is_asc_time_limit_enabled: slot_is_asc_time_limit_enabled.unwrap_or_default(),
+            is_assignment_notification: slot_is_assignment_notification.unwrap_or_default(),
+            is_dispatch_notification: slot_is_dispatch_notification.unwrap_or_default(),
+            is_feed_disabled: slot_is_feed_disabled.unwrap_or_default(),
+            is_feed_priming_disabled: slot_is_feed_priming_disabled.unwrap_or_default(),
+            is_limited_loc_tracking_enabled: slot_is_limited_loc_tracking_enabled
+                .unwrap_or_default(),
+            is_optimized_image_upload_enabled: slot_is_optimized_image_upload_enabled
+                .unwrap_or_default(),
+            is_protected: slot_is_protected.unwrap_or_default(),
+            is_schedule_view_resource_absences: slot_is_schedule_view_resource_absences
+                .unwrap_or_default(),
+            is_send_location_history: slot_is_send_location_history.unwrap_or_default(),
+            is_show_edit_full_record: slot_is_show_edit_full_record.unwrap_or_default(),
+            is_time_sheet_enabled: slot_is_time_sheet_enabled.unwrap_or_default(),
+            is_time_zone_enabled: slot_is_time_zone_enabled.unwrap_or_default(),
+            is_use_salesforce_mobile_actions: slot_is_use_salesforce_mobile_actions
+                .unwrap_or_default(),
+            is_virtual_measurement: slot_is_virtual_measurement.unwrap_or_default(),
+            master_label: slot_master_label.unwrap_or_default(),
+            max_number_of_service_appointments: slot_max_number_of_service_appointments
+                .unwrap_or_default(),
+            metadata_cache_time_days: slot_metadata_cache_time_days.unwrap_or_default(),
+            navbar_background_color: slot_navbar_background_color.unwrap_or_default(),
+            navbar_inverted_color: slot_navbar_inverted_color.unwrap_or_default(),
+            optimize_image_size_in_mb: slot_optimize_image_size_in_mb.unwrap_or_default(),
+            past_days_in_date_picker: slot_past_days_in_date_picker.unwrap_or_default(),
+            primary_brand_color: slot_primary_brand_color.unwrap_or_default(),
+            quick_status_change_flow_name: slot_quick_status_change_flow_name.unwrap_or_default(),
+            record_data_cache_time_mins: slot_record_data_cache_time_mins.unwrap_or_default(),
+            secondary_brand_color: slot_secondary_brand_color.unwrap_or_default(),
+            time_interval_setup_mins: slot_time_interval_setup_mins.unwrap_or_default(),
+            update_schedule_time_mins: slot_update_schedule_time_mins.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl FieldServiceMobileConfig {
@@ -1565,13 +2010,38 @@ impl crate::component::MetadataType for FieldServiceMobileConfig {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct FieldValue {
     #[serde(rename = "name", default)]
     pub name: String,
     #[serde(rename = "value", default, skip_serializing_if = "Option::is_none")]
     pub value: Option<serde_json::Value>,
+}
+impl<'de> serde::Deserialize<'de> for FieldValue {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for FieldValue {
+    const NAME: &'static str = "FieldValue";
+    const FIELDS: &'static [&'static str] = &["name", "value"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, skip_xml_markup_attribute, Keys};
+        let mut slot_name = None;
+        let mut slot_value = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(1) => read_single(&mut slot_value, "value", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            name: slot_name.unwrap_or_default(),
+            value: slot_value.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl FieldValue {
@@ -1851,7 +2321,7 @@ impl crate::descriptor::Described for SchedulingCategory {
 /// The Metadata API type `SchedulingObjective`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-schedulingobjective.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct SchedulingObjective {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -1865,7 +2335,6 @@ pub struct SchedulingObjective {
     #[serde(
         rename = "isProtected",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_protected: Option<bool>,
@@ -1877,6 +2346,75 @@ pub struct SchedulingObjective {
     pub scheduling_objective_parameters: Vec<SchedulingObjectiveParameter>,
     #[serde(rename = "schedulingObjectiveType")]
     pub scheduling_objective_type: SchedulingObjectiveType,
+}
+impl<'de> serde::Deserialize<'de> for SchedulingObjective {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for SchedulingObjective {
+    const NAME: &'static str = "SchedulingObjective";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "description",
+        "isProtected",
+        "masterLabel",
+        "schedulingCategory",
+        "schedulingObjectiveParameters",
+        "schedulingObjectiveType",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{
+            append, read_single, read_single_as, required, skip_xml_markup_attribute, Keys,
+        };
+        let mut slot_full_name = None;
+        let mut slot_description = None;
+        let mut slot_is_protected = None;
+        let mut slot_master_label = None;
+        let mut slot_scheduling_category = None;
+        let mut slot_scheduling_objective_parameters = Default::default();
+        let mut slot_scheduling_objective_type = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(2) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_protected,
+                    "isProtected",
+                    &mut map,
+                )?,
+                Some(3) => read_single(&mut slot_master_label, "masterLabel", &mut map)?,
+                Some(4) => read_single(
+                    &mut slot_scheduling_category,
+                    "schedulingCategory",
+                    &mut map,
+                )?,
+                Some(5) => append(&mut slot_scheduling_objective_parameters, &mut map)?,
+                Some(6) => read_single(
+                    &mut slot_scheduling_objective_type,
+                    "schedulingObjectiveType",
+                    &mut map,
+                )?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        let slot_scheduling_category =
+            required(slot_scheduling_category, "schedulingCategory", &map)?;
+        let slot_scheduling_objective_type = required(
+            slot_scheduling_objective_type,
+            "schedulingObjectiveType",
+            &map,
+        )?;
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            description: slot_description.unwrap_or_default(),
+            is_protected: slot_is_protected.unwrap_or_default(),
+            master_label: slot_master_label.unwrap_or_default(),
+            scheduling_category: slot_scheduling_category,
+            scheduling_objective_parameters: slot_scheduling_objective_parameters,
+            scheduling_objective_type: slot_scheduling_objective_type,
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl SchedulingObjective {
@@ -2050,13 +2588,39 @@ impl crate::component::MetadataType for SchedulingObjective {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct SchedulingObjectiveParameter {
     #[serde(rename = "parameterKey")]
     pub parameter_key: ObjectiveParameterKey,
     #[serde(rename = "value", default, skip_serializing_if = "Option::is_none")]
     pub value: Option<String>,
+}
+impl<'de> serde::Deserialize<'de> for SchedulingObjectiveParameter {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for SchedulingObjectiveParameter {
+    const NAME: &'static str = "SchedulingObjectiveParameter";
+    const FIELDS: &'static [&'static str] = &["parameterKey", "value"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, required, skip_xml_markup_attribute, Keys};
+        let mut slot_parameter_key = None;
+        let mut slot_value = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_parameter_key, "parameterKey", &mut map)?,
+                Some(1) => read_single(&mut slot_value, "value", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        let slot_parameter_key = required(slot_parameter_key, "parameterKey", &map)?;
+        Ok(Self {
+            parameter_key: slot_parameter_key,
+            value: slot_value.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl SchedulingObjectiveParameter {
@@ -2387,7 +2951,7 @@ impl crate::descriptor::Described for SchedulingParameterKey {
 /// The Metadata API type `SchedulingPolicy`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-schedulingpolicy.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct SchedulingPolicy {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -2395,7 +2959,6 @@ pub struct SchedulingPolicy {
     #[serde(
         rename = "dailyOptimization",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub daily_optimization: Option<bool>,
@@ -2408,7 +2971,6 @@ pub struct SchedulingPolicy {
     #[serde(
         rename = "isProtected",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_protected: Option<bool>,
@@ -2428,6 +2990,74 @@ pub struct SchedulingPolicy {
         skip_serializing_if = "Option::is_none"
     )]
     pub scheduling_policy_rules: Option<Vec<SchedulingPolicyRule>>,
+}
+impl<'de> serde::Deserialize<'de> for SchedulingPolicy {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for SchedulingPolicy {
+    const NAME: &'static str = "SchedulingPolicy";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "dailyOptimization",
+        "description",
+        "isProtected",
+        "masterLabel",
+        "schedulingCategory",
+        "schedulingPolicyObjectives",
+        "schedulingPolicyRules",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{
+            append, read_single, read_single_as, required, skip_xml_markup_attribute, Keys,
+        };
+        let mut slot_full_name = None;
+        let mut slot_daily_optimization = None;
+        let mut slot_description = None;
+        let mut slot_is_protected = None;
+        let mut slot_master_label = None;
+        let mut slot_scheduling_category = None;
+        let mut slot_scheduling_policy_objectives = Default::default();
+        let mut slot_scheduling_policy_rules = Default::default();
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_daily_optimization,
+                    "dailyOptimization",
+                    &mut map,
+                )?,
+                Some(2) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(3) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_protected,
+                    "isProtected",
+                    &mut map,
+                )?,
+                Some(4) => read_single(&mut slot_master_label, "masterLabel", &mut map)?,
+                Some(5) => read_single(
+                    &mut slot_scheduling_category,
+                    "schedulingCategory",
+                    &mut map,
+                )?,
+                Some(6) => append(&mut slot_scheduling_policy_objectives, &mut map)?,
+                Some(7) => append(&mut slot_scheduling_policy_rules, &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        let slot_scheduling_category =
+            required(slot_scheduling_category, "schedulingCategory", &map)?;
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            daily_optimization: slot_daily_optimization.unwrap_or_default(),
+            description: slot_description.unwrap_or_default(),
+            is_protected: slot_is_protected.unwrap_or_default(),
+            master_label: slot_master_label.unwrap_or_default(),
+            scheduling_category: slot_scheduling_category,
+            scheduling_policy_objectives: slot_scheduling_policy_objectives,
+            scheduling_policy_rules: slot_scheduling_policy_rules,
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl SchedulingPolicy {
@@ -2618,7 +3248,7 @@ impl crate::component::MetadataType for SchedulingPolicy {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct SchedulingPolicyObjective {
     #[serde(rename = "schedulingObjective", default)]
@@ -2631,6 +3261,38 @@ pub struct SchedulingPolicyObjective {
     pub scheduling_scope: Option<String>,
     #[serde(rename = "weight", default)]
     pub weight: i32,
+}
+impl<'de> serde::Deserialize<'de> for SchedulingPolicyObjective {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for SchedulingPolicyObjective {
+    const NAME: &'static str = "SchedulingPolicyObjective";
+    const FIELDS: &'static [&'static str] = &["schedulingObjective", "schedulingScope", "weight"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, skip_xml_markup_attribute, Keys};
+        let mut slot_scheduling_objective = None;
+        let mut slot_scheduling_scope = None;
+        let mut slot_weight = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(
+                    &mut slot_scheduling_objective,
+                    "schedulingObjective",
+                    &mut map,
+                )?,
+                Some(1) => read_single(&mut slot_scheduling_scope, "schedulingScope", &mut map)?,
+                Some(2) => read_single(&mut slot_weight, "weight", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            scheduling_objective: slot_scheduling_objective.unwrap_or_default(),
+            scheduling_scope: slot_scheduling_scope.unwrap_or_default(),
+            weight: slot_weight.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl SchedulingPolicyObjective {
@@ -2712,15 +3374,10 @@ impl crate::descriptor::Described for SchedulingPolicyObjective {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &SCHEDULING_POLICY_OBJECTIVE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct SchedulingPolicyRule {
-    #[serde(
-        rename = "isActive",
-        default,
-        deserialize_with = "crate::empty_element::none_if_empty",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "isActive", default, skip_serializing_if = "Option::is_none")]
     pub is_active: Option<bool>,
     #[serde(rename = "schedulingRule", default)]
     pub scheduling_rule: String,
@@ -2730,6 +3387,38 @@ pub struct SchedulingPolicyRule {
         skip_serializing_if = "Option::is_none"
     )]
     pub scheduling_scope: Option<String>,
+}
+impl<'de> serde::Deserialize<'de> for SchedulingPolicyRule {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for SchedulingPolicyRule {
+    const NAME: &'static str = "SchedulingPolicyRule";
+    const FIELDS: &'static [&'static str] = &["isActive", "schedulingRule", "schedulingScope"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, read_single_as, skip_xml_markup_attribute, Keys};
+        let mut slot_is_active = None;
+        let mut slot_scheduling_rule = None;
+        let mut slot_scheduling_scope = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_active,
+                    "isActive",
+                    &mut map,
+                )?,
+                Some(1) => read_single(&mut slot_scheduling_rule, "schedulingRule", &mut map)?,
+                Some(2) => read_single(&mut slot_scheduling_scope, "schedulingScope", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            is_active: slot_is_active.unwrap_or_default(),
+            scheduling_rule: slot_scheduling_rule.unwrap_or_default(),
+            scheduling_scope: slot_scheduling_scope.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl SchedulingPolicyRule {
@@ -2816,7 +3505,7 @@ impl crate::descriptor::Described for SchedulingPolicyRule {
 /// The Metadata API type `SchedulingRule`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-schedulingrule.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct SchedulingRule {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -2830,7 +3519,6 @@ pub struct SchedulingRule {
     #[serde(
         rename = "isProtected",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_protected: Option<bool>,
@@ -2842,6 +3530,72 @@ pub struct SchedulingRule {
     pub scheduling_rule_parameters: Vec<SchedulingRuleParameter>,
     #[serde(rename = "schedulingRuleType")]
     pub scheduling_rule_type: SchedulingRuleType,
+}
+impl<'de> serde::Deserialize<'de> for SchedulingRule {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for SchedulingRule {
+    const NAME: &'static str = "SchedulingRule";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "description",
+        "isProtected",
+        "masterLabel",
+        "schedulingCategory",
+        "schedulingRuleParameters",
+        "schedulingRuleType",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{
+            append, read_single, read_single_as, required, skip_xml_markup_attribute, Keys,
+        };
+        let mut slot_full_name = None;
+        let mut slot_description = None;
+        let mut slot_is_protected = None;
+        let mut slot_master_label = None;
+        let mut slot_scheduling_category = None;
+        let mut slot_scheduling_rule_parameters = Default::default();
+        let mut slot_scheduling_rule_type = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(2) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_protected,
+                    "isProtected",
+                    &mut map,
+                )?,
+                Some(3) => read_single(&mut slot_master_label, "masterLabel", &mut map)?,
+                Some(4) => read_single(
+                    &mut slot_scheduling_category,
+                    "schedulingCategory",
+                    &mut map,
+                )?,
+                Some(5) => append(&mut slot_scheduling_rule_parameters, &mut map)?,
+                Some(6) => read_single(
+                    &mut slot_scheduling_rule_type,
+                    "schedulingRuleType",
+                    &mut map,
+                )?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        let slot_scheduling_category =
+            required(slot_scheduling_category, "schedulingCategory", &map)?;
+        let slot_scheduling_rule_type =
+            required(slot_scheduling_rule_type, "schedulingRuleType", &map)?;
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            description: slot_description.unwrap_or_default(),
+            is_protected: slot_is_protected.unwrap_or_default(),
+            master_label: slot_master_label.unwrap_or_default(),
+            scheduling_category: slot_scheduling_category,
+            scheduling_rule_parameters: slot_scheduling_rule_parameters,
+            scheduling_rule_type: slot_scheduling_rule_type,
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl SchedulingRule {
@@ -3012,13 +3766,47 @@ impl crate::component::MetadataType for SchedulingRule {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct SchedulingRuleParameter {
     #[serde(rename = "schedulingParameterKey")]
     pub scheduling_parameter_key: SchedulingParameterKey,
     #[serde(rename = "value", default, skip_serializing_if = "Option::is_none")]
     pub value: Option<String>,
+}
+impl<'de> serde::Deserialize<'de> for SchedulingRuleParameter {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for SchedulingRuleParameter {
+    const NAME: &'static str = "SchedulingRuleParameter";
+    const FIELDS: &'static [&'static str] = &["schedulingParameterKey", "value"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, required, skip_xml_markup_attribute, Keys};
+        let mut slot_scheduling_parameter_key = None;
+        let mut slot_value = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(
+                    &mut slot_scheduling_parameter_key,
+                    "schedulingParameterKey",
+                    &mut map,
+                )?,
+                Some(1) => read_single(&mut slot_value, "value", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        let slot_scheduling_parameter_key = required(
+            slot_scheduling_parameter_key,
+            "schedulingParameterKey",
+            &map,
+        )?;
+        Ok(Self {
+            scheduling_parameter_key: slot_scheduling_parameter_key,
+            value: slot_value.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl SchedulingRuleParameter {
@@ -3186,7 +3974,7 @@ impl crate::descriptor::Described for SchedulingRuleType {
 /// The Metadata API type `Territory2`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-territory2.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct Territory2 {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -3237,6 +4025,86 @@ pub struct Territory2 {
     pub rule_associations: Vec<Territory2RuleAssociation>,
     #[serde(rename = "territory2Type", default)]
     pub territory_2_type: String,
+}
+impl<'de> serde::Deserialize<'de> for Territory2 {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for Territory2 {
+    const NAME: &'static str = "Territory2";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "accountAccessLevel",
+        "caseAccessLevel",
+        "contactAccessLevel",
+        "customFields",
+        "description",
+        "name",
+        "objectAccessLevels",
+        "opportunityAccessLevel",
+        "parentTerritory",
+        "ruleAssociations",
+        "territory2Type",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, read_single, skip_xml_markup_attribute, Keys};
+        let mut slot_full_name = None;
+        let mut slot_account_access_level = None;
+        let mut slot_case_access_level = None;
+        let mut slot_contact_access_level = None;
+        let mut slot_custom_fields = Default::default();
+        let mut slot_description = None;
+        let mut slot_name = None;
+        let mut slot_object_access_levels = Default::default();
+        let mut slot_opportunity_access_level = None;
+        let mut slot_parent_territory = None;
+        let mut slot_rule_associations = Default::default();
+        let mut slot_territory_2_type = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(
+                    &mut slot_account_access_level,
+                    "accountAccessLevel",
+                    &mut map,
+                )?,
+                Some(2) => read_single(&mut slot_case_access_level, "caseAccessLevel", &mut map)?,
+                Some(3) => read_single(
+                    &mut slot_contact_access_level,
+                    "contactAccessLevel",
+                    &mut map,
+                )?,
+                Some(4) => append(&mut slot_custom_fields, &mut map)?,
+                Some(5) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(6) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(7) => append(&mut slot_object_access_levels, &mut map)?,
+                Some(8) => read_single(
+                    &mut slot_opportunity_access_level,
+                    "opportunityAccessLevel",
+                    &mut map,
+                )?,
+                Some(9) => read_single(&mut slot_parent_territory, "parentTerritory", &mut map)?,
+                Some(10) => append(&mut slot_rule_associations, &mut map)?,
+                Some(11) => read_single(&mut slot_territory_2_type, "territory2Type", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            account_access_level: slot_account_access_level.unwrap_or_default(),
+            case_access_level: slot_case_access_level.unwrap_or_default(),
+            contact_access_level: slot_contact_access_level.unwrap_or_default(),
+            custom_fields: slot_custom_fields,
+            description: slot_description.unwrap_or_default(),
+            name: slot_name.unwrap_or_default(),
+            object_access_levels: slot_object_access_levels,
+            opportunity_access_level: slot_opportunity_access_level.unwrap_or_default(),
+            parent_territory: slot_parent_territory.unwrap_or_default(),
+            rule_associations: slot_rule_associations,
+            territory_2_type: slot_territory_2_type.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl Territory2 {
@@ -3501,13 +4369,38 @@ impl crate::component::MetadataType for Territory2 {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct Territory2AccessLevel {
     #[serde(rename = "accessLevel", default)]
     pub access_level: String,
     #[serde(rename = "objectType", default)]
     pub object_type: String,
+}
+impl<'de> serde::Deserialize<'de> for Territory2AccessLevel {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for Territory2AccessLevel {
+    const NAME: &'static str = "Territory2AccessLevel";
+    const FIELDS: &'static [&'static str] = &["accessLevel", "objectType"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, skip_xml_markup_attribute, Keys};
+        let mut slot_access_level = None;
+        let mut slot_object_type = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_access_level, "accessLevel", &mut map)?,
+                Some(1) => read_single(&mut slot_object_type, "objectType", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            access_level: slot_access_level.unwrap_or_default(),
+            object_type: slot_object_type.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl Territory2AccessLevel {
@@ -3576,7 +4469,7 @@ impl crate::descriptor::Described for Territory2AccessLevel {
 /// The Metadata API type `Territory2Model`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-territory2model.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct Territory2Model {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -3603,6 +4496,50 @@ pub struct Territory2Model {
         skip_serializing_if = "Option::is_none"
     )]
     pub user_record_access: Option<String>,
+}
+impl<'de> serde::Deserialize<'de> for Territory2Model {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for Territory2Model {
+    const NAME: &'static str = "Territory2Model";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "customFields",
+        "description",
+        "name",
+        "recordVisibility",
+        "userRecordAccess",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, read_single, skip_xml_markup_attribute, Keys};
+        let mut slot_full_name = None;
+        let mut slot_custom_fields = Default::default();
+        let mut slot_description = None;
+        let mut slot_name = None;
+        let mut slot_record_visibility = None;
+        let mut slot_user_record_access = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => append(&mut slot_custom_fields, &mut map)?,
+                Some(2) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(3) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(4) => read_single(&mut slot_record_visibility, "recordVisibility", &mut map)?,
+                Some(5) => read_single(&mut slot_user_record_access, "userRecordAccess", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            custom_fields: slot_custom_fields,
+            description: slot_description.unwrap_or_default(),
+            name: slot_name.unwrap_or_default(),
+            record_visibility: slot_record_visibility.unwrap_or_default(),
+            user_record_access: slot_user_record_access.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl Territory2Model {
@@ -3753,7 +4690,7 @@ impl crate::component::MetadataType for Territory2Model {
 /// The Metadata API type `Territory2Rule`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-territory2rule.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct Territory2Rule {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -3772,6 +4709,50 @@ pub struct Territory2Rule {
     pub object_type: String,
     #[serde(rename = "ruleItems", default)]
     pub rule_items: Vec<Territory2RuleItem>,
+}
+impl<'de> serde::Deserialize<'de> for Territory2Rule {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for Territory2Rule {
+    const NAME: &'static str = "Territory2Rule";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "active",
+        "booleanFilter",
+        "name",
+        "objectType",
+        "ruleItems",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, read_single, skip_xml_markup_attribute, Keys};
+        let mut slot_full_name = None;
+        let mut slot_active = None;
+        let mut slot_boolean_filter = None;
+        let mut slot_name = None;
+        let mut slot_object_type = None;
+        let mut slot_rule_items = Default::default();
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(&mut slot_active, "active", &mut map)?,
+                Some(2) => read_single(&mut slot_boolean_filter, "booleanFilter", &mut map)?,
+                Some(3) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(4) => read_single(&mut slot_object_type, "objectType", &mut map)?,
+                Some(5) => append(&mut slot_rule_items, &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            active: slot_active.unwrap_or_default(),
+            boolean_filter: slot_boolean_filter.unwrap_or_default(),
+            name: slot_name.unwrap_or_default(),
+            object_type: slot_object_type.unwrap_or_default(),
+            rule_items: slot_rule_items,
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl Territory2Rule {
@@ -3919,13 +4900,38 @@ impl crate::component::MetadataType for Territory2Rule {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct Territory2RuleAssociation {
     #[serde(rename = "inherited", default)]
     pub inherited: bool,
     #[serde(rename = "ruleName", default)]
     pub rule_name: String,
+}
+impl<'de> serde::Deserialize<'de> for Territory2RuleAssociation {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for Territory2RuleAssociation {
+    const NAME: &'static str = "Territory2RuleAssociation";
+    const FIELDS: &'static [&'static str] = &["inherited", "ruleName"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, skip_xml_markup_attribute, Keys};
+        let mut slot_inherited = None;
+        let mut slot_rule_name = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_inherited, "inherited", &mut map)?,
+                Some(1) => read_single(&mut slot_rule_name, "ruleName", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            inherited: slot_inherited.unwrap_or_default(),
+            rule_name: slot_rule_name.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl Territory2RuleAssociation {
@@ -3991,7 +4997,7 @@ impl crate::descriptor::Described for Territory2RuleAssociation {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &TERRITORY_2_RULE_ASSOCIATION_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct Territory2RuleItem {
     #[serde(rename = "field", default)]
@@ -4000,6 +5006,35 @@ pub struct Territory2RuleItem {
     pub operation: crate::common::FilterOperation,
     #[serde(rename = "value", default, skip_serializing_if = "Option::is_none")]
     pub value: Option<String>,
+}
+impl<'de> serde::Deserialize<'de> for Territory2RuleItem {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for Territory2RuleItem {
+    const NAME: &'static str = "Territory2RuleItem";
+    const FIELDS: &'static [&'static str] = &["field", "operation", "value"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, required, skip_xml_markup_attribute, Keys};
+        let mut slot_field = None;
+        let mut slot_operation = None;
+        let mut slot_value = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_field, "field", &mut map)?,
+                Some(1) => read_single(&mut slot_operation, "operation", &mut map)?,
+                Some(2) => read_single(&mut slot_value, "value", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        let slot_operation = required(slot_operation, "operation", &map)?;
+        Ok(Self {
+            field: slot_field.unwrap_or_default(),
+            operation: slot_operation,
+            value: slot_value.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl Territory2RuleItem {
@@ -4086,7 +5121,7 @@ impl crate::descriptor::Described for Territory2RuleItem {
 /// The Metadata API type `Territory2Type`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-territory2type.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct Territory2Type {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -4101,6 +5136,37 @@ pub struct Territory2Type {
     pub name: String,
     #[serde(rename = "priority", default)]
     pub priority: i32,
+}
+impl<'de> serde::Deserialize<'de> for Territory2Type {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for Territory2Type {
+    const NAME: &'static str = "Territory2Type";
+    const FIELDS: &'static [&'static str] = &["fullName", "description", "name", "priority"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, skip_xml_markup_attribute, Keys};
+        let mut slot_full_name = None;
+        let mut slot_description = None;
+        let mut slot_name = None;
+        let mut slot_priority = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(2) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(3) => read_single(&mut slot_priority, "priority", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            description: slot_description.unwrap_or_default(),
+            name: slot_name.unwrap_or_default(),
+            priority: slot_priority.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl Territory2Type {
@@ -4357,7 +5423,7 @@ impl crate::descriptor::Described for TimeSheetFrequency {
 /// The Metadata API type `TimeSheetTemplate`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-timesheettemplate.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct TimeSheetTemplate {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -4385,10 +5451,83 @@ pub struct TimeSheetTemplate {
     #[serde(
         rename = "isDuplicatePreventionEnabled",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_duplicate_prevention_enabled: Option<bool>,
+}
+impl<'de> serde::Deserialize<'de> for TimeSheetTemplate {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for TimeSheetTemplate {
+    const NAME: &'static str = "TimeSheetTemplate";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "active",
+        "description",
+        "frequency",
+        "masterLabel",
+        "startDate",
+        "timeSheetTemplateAssignments",
+        "workWeekEndDay",
+        "workWeekStartDay",
+        "isDuplicatePreventionEnabled",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{
+            append, read_single, read_single_as, required, skip_xml_markup_attribute, Keys,
+        };
+        let mut slot_full_name = None;
+        let mut slot_active = None;
+        let mut slot_description = None;
+        let mut slot_frequency = None;
+        let mut slot_master_label = None;
+        let mut slot_start_date = None;
+        let mut slot_time_sheet_template_assignments = Default::default();
+        let mut slot_work_week_end_day = None;
+        let mut slot_work_week_start_day = None;
+        let mut slot_is_duplicate_prevention_enabled = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(&mut slot_active, "active", &mut map)?,
+                Some(2) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(3) => read_single(&mut slot_frequency, "frequency", &mut map)?,
+                Some(4) => read_single(&mut slot_master_label, "masterLabel", &mut map)?,
+                Some(5) => read_single(&mut slot_start_date, "startDate", &mut map)?,
+                Some(6) => append(&mut slot_time_sheet_template_assignments, &mut map)?,
+                Some(7) => read_single(&mut slot_work_week_end_day, "workWeekEndDay", &mut map)?,
+                Some(8) => {
+                    read_single(&mut slot_work_week_start_day, "workWeekStartDay", &mut map)?
+                }
+                Some(9) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_duplicate_prevention_enabled,
+                    "isDuplicatePreventionEnabled",
+                    &mut map,
+                )?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        let slot_frequency = required(slot_frequency, "frequency", &map)?;
+        let slot_start_date = required(slot_start_date, "startDate", &map)?;
+        let slot_work_week_end_day = required(slot_work_week_end_day, "workWeekEndDay", &map)?;
+        let slot_work_week_start_day =
+            required(slot_work_week_start_day, "workWeekStartDay", &map)?;
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            active: slot_active.unwrap_or_default(),
+            description: slot_description.unwrap_or_default(),
+            frequency: slot_frequency,
+            master_label: slot_master_label.unwrap_or_default(),
+            start_date: slot_start_date,
+            time_sheet_template_assignments: slot_time_sheet_template_assignments,
+            work_week_end_day: slot_work_week_end_day,
+            work_week_start_day: slot_work_week_start_day,
+            is_duplicate_prevention_enabled: slot_is_duplicate_prevention_enabled
+                .unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl TimeSheetTemplate {
@@ -4618,7 +5757,7 @@ impl crate::component::MetadataType for TimeSheetTemplate {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct TimeSheetTemplateAssignment {
     #[serde(
@@ -4627,6 +5766,28 @@ pub struct TimeSheetTemplateAssignment {
         skip_serializing_if = "Option::is_none"
     )]
     pub assigned_to: Option<String>,
+}
+impl<'de> serde::Deserialize<'de> for TimeSheetTemplateAssignment {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for TimeSheetTemplateAssignment {
+    const NAME: &'static str = "TimeSheetTemplateAssignment";
+    const FIELDS: &'static [&'static str] = &["assignedTo"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, skip_xml_markup_attribute, Keys};
+        let mut slot_assigned_to = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_assigned_to, "assignedTo", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            assigned_to: slot_assigned_to.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl TimeSheetTemplateAssignment {

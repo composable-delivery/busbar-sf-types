@@ -128,7 +128,7 @@ impl crate::descriptor::Described for ConsentOwner {
 /// The Metadata API type `ConversationChannelDefinition`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-conversationchanneldefinition.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ConversationChannelDefinition {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -142,14 +142,12 @@ pub struct ConversationChannelDefinition {
     #[serde(
         rename = "connectedAppType",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub connected_app_type: Option<CustomChannelConnectedAppType>,
     #[serde(
         rename = "consentOwner",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub consent_owner: Option<ConsentOwner>,
@@ -186,35 +184,30 @@ pub struct ConversationChannelDefinition {
     #[serde(
         rename = "isConferenceSupported",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_conference_supported: Option<bool>,
     #[serde(
         rename = "isInboundAcknwOptionExposed",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_inbound_acknw_option_exposed: Option<bool>,
     #[serde(
         rename = "isProgressIndicatorOptExposed",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_progress_indicator_opt_exposed: Option<bool>,
     #[serde(
         rename = "isRoutingWorkResultSupported",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_routing_work_result_supported: Option<bool>,
     #[serde(
         rename = "isTypingIndicatorOptionHidden",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_typing_indicator_option_hidden: Option<bool>,
@@ -223,59 +216,262 @@ pub struct ConversationChannelDefinition {
     #[serde(
         rename = "maxParticipantsForCnfrOverride",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub max_participants_for_cnfr_override: Option<i32>,
     #[serde(
         rename = "routingOwner",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub routing_owner: Option<RoutingOwner>,
     #[serde(
         rename = "supportsCustomChannelParameters",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub supports_custom_channel_parameters: Option<bool>,
     #[serde(
         rename = "supportsDoubleOptInConsent",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub supports_double_opt_in_consent: Option<bool>,
     #[serde(
         rename = "supportsExplicitConsent",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub supports_explicit_consent: Option<bool>,
     #[serde(
         rename = "supportsImplicitConsent",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub supports_implicit_consent: Option<bool>,
     #[serde(
         rename = "supportsIsoCountryCode",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub supports_iso_country_code: Option<bool>,
     #[serde(
         rename = "supportsKeywords",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub supports_keywords: Option<bool>,
+}
+impl<'de> serde::Deserialize<'de> for ConversationChannelDefinition {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for ConversationChannelDefinition {
+    const NAME: &'static str = "ConversationChannelDefinition";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "connectedAppOauthLink",
+        "connectedAppType",
+        "consentOwner",
+        "conversationVendorInfo",
+        "customEventPayloadField",
+        "customEventTypeField",
+        "customIcon",
+        "customPlatformEvent",
+        "customerConnectedAppOauthLink",
+        "developerName",
+        "isConferenceSupported",
+        "isInboundAcknwOptionExposed",
+        "isProgressIndicatorOptExposed",
+        "isRoutingWorkResultSupported",
+        "isTypingIndicatorOptionHidden",
+        "masterLabel",
+        "maxParticipantsForCnfrOverride",
+        "routingOwner",
+        "supportsCustomChannelParameters",
+        "supportsDoubleOptInConsent",
+        "supportsExplicitConsent",
+        "supportsImplicitConsent",
+        "supportsIsoCountryCode",
+        "supportsKeywords",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, read_single_as, skip_xml_markup_attribute, Keys};
+        let mut slot_full_name = None;
+        let mut slot_connected_app_oauth_link = None;
+        let mut slot_connected_app_type = None;
+        let mut slot_consent_owner = None;
+        let mut slot_conversation_vendor_info = None;
+        let mut slot_custom_event_payload_field = None;
+        let mut slot_custom_event_type_field = None;
+        let mut slot_custom_icon = None;
+        let mut slot_custom_platform_event = None;
+        let mut slot_customer_connected_app_oauth_link = None;
+        let mut slot_developer_name = None;
+        let mut slot_is_conference_supported = None;
+        let mut slot_is_inbound_acknw_option_exposed = None;
+        let mut slot_is_progress_indicator_opt_exposed = None;
+        let mut slot_is_routing_work_result_supported = None;
+        let mut slot_is_typing_indicator_option_hidden = None;
+        let mut slot_master_label = None;
+        let mut slot_max_participants_for_cnfr_override = None;
+        let mut slot_routing_owner = None;
+        let mut slot_supports_custom_channel_parameters = None;
+        let mut slot_supports_double_opt_in_consent = None;
+        let mut slot_supports_explicit_consent = None;
+        let mut slot_supports_implicit_consent = None;
+        let mut slot_supports_iso_country_code = None;
+        let mut slot_supports_keywords = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(
+                    &mut slot_connected_app_oauth_link,
+                    "connectedAppOauthLink",
+                    &mut map,
+                )?,
+                Some(2) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_connected_app_type,
+                    "connectedAppType",
+                    &mut map,
+                )?,
+                Some(3) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_consent_owner,
+                    "consentOwner",
+                    &mut map,
+                )?,
+                Some(4) => read_single(
+                    &mut slot_conversation_vendor_info,
+                    "conversationVendorInfo",
+                    &mut map,
+                )?,
+                Some(5) => read_single(
+                    &mut slot_custom_event_payload_field,
+                    "customEventPayloadField",
+                    &mut map,
+                )?,
+                Some(6) => read_single(
+                    &mut slot_custom_event_type_field,
+                    "customEventTypeField",
+                    &mut map,
+                )?,
+                Some(7) => read_single(&mut slot_custom_icon, "customIcon", &mut map)?,
+                Some(8) => read_single(
+                    &mut slot_custom_platform_event,
+                    "customPlatformEvent",
+                    &mut map,
+                )?,
+                Some(9) => read_single(
+                    &mut slot_customer_connected_app_oauth_link,
+                    "customerConnectedAppOauthLink",
+                    &mut map,
+                )?,
+                Some(10) => read_single(&mut slot_developer_name, "developerName", &mut map)?,
+                Some(11) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_conference_supported,
+                    "isConferenceSupported",
+                    &mut map,
+                )?,
+                Some(12) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_inbound_acknw_option_exposed,
+                    "isInboundAcknwOptionExposed",
+                    &mut map,
+                )?,
+                Some(13) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_progress_indicator_opt_exposed,
+                    "isProgressIndicatorOptExposed",
+                    &mut map,
+                )?,
+                Some(14) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_routing_work_result_supported,
+                    "isRoutingWorkResultSupported",
+                    &mut map,
+                )?,
+                Some(15) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_typing_indicator_option_hidden,
+                    "isTypingIndicatorOptionHidden",
+                    &mut map,
+                )?,
+                Some(16) => read_single(&mut slot_master_label, "masterLabel", &mut map)?,
+                Some(17) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_max_participants_for_cnfr_override,
+                    "maxParticipantsForCnfrOverride",
+                    &mut map,
+                )?,
+                Some(18) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_routing_owner,
+                    "routingOwner",
+                    &mut map,
+                )?,
+                Some(19) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_supports_custom_channel_parameters,
+                    "supportsCustomChannelParameters",
+                    &mut map,
+                )?,
+                Some(20) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_supports_double_opt_in_consent,
+                    "supportsDoubleOptInConsent",
+                    &mut map,
+                )?,
+                Some(21) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_supports_explicit_consent,
+                    "supportsExplicitConsent",
+                    &mut map,
+                )?,
+                Some(22) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_supports_implicit_consent,
+                    "supportsImplicitConsent",
+                    &mut map,
+                )?,
+                Some(23) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_supports_iso_country_code,
+                    "supportsIsoCountryCode",
+                    &mut map,
+                )?,
+                Some(24) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_supports_keywords,
+                    "supportsKeywords",
+                    &mut map,
+                )?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            connected_app_oauth_link: slot_connected_app_oauth_link.unwrap_or_default(),
+            connected_app_type: slot_connected_app_type.unwrap_or_default(),
+            consent_owner: slot_consent_owner.unwrap_or_default(),
+            conversation_vendor_info: slot_conversation_vendor_info.unwrap_or_default(),
+            custom_event_payload_field: slot_custom_event_payload_field.unwrap_or_default(),
+            custom_event_type_field: slot_custom_event_type_field.unwrap_or_default(),
+            custom_icon: slot_custom_icon.unwrap_or_default(),
+            custom_platform_event: slot_custom_platform_event.unwrap_or_default(),
+            customer_connected_app_oauth_link: slot_customer_connected_app_oauth_link
+                .unwrap_or_default(),
+            developer_name: slot_developer_name.unwrap_or_default(),
+            is_conference_supported: slot_is_conference_supported.unwrap_or_default(),
+            is_inbound_acknw_option_exposed: slot_is_inbound_acknw_option_exposed
+                .unwrap_or_default(),
+            is_progress_indicator_opt_exposed: slot_is_progress_indicator_opt_exposed
+                .unwrap_or_default(),
+            is_routing_work_result_supported: slot_is_routing_work_result_supported
+                .unwrap_or_default(),
+            is_typing_indicator_option_hidden: slot_is_typing_indicator_option_hidden
+                .unwrap_or_default(),
+            master_label: slot_master_label.unwrap_or_default(),
+            max_participants_for_cnfr_override: slot_max_participants_for_cnfr_override
+                .unwrap_or_default(),
+            routing_owner: slot_routing_owner.unwrap_or_default(),
+            supports_custom_channel_parameters: slot_supports_custom_channel_parameters
+                .unwrap_or_default(),
+            supports_double_opt_in_consent: slot_supports_double_opt_in_consent.unwrap_or_default(),
+            supports_explicit_consent: slot_supports_explicit_consent.unwrap_or_default(),
+            supports_implicit_consent: slot_supports_implicit_consent.unwrap_or_default(),
+            supports_iso_country_code: slot_supports_iso_country_code.unwrap_or_default(),
+            supports_keywords: slot_supports_keywords.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl ConversationChannelDefinition {
@@ -808,7 +1004,7 @@ impl crate::component::MetadataType for ConversationChannelDefinition {
 /// The Metadata API type `ConversationVendorInfo`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-conversationvendorinfo.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ConversationVendorInfo {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -816,7 +1012,6 @@ pub struct ConversationVendorInfo {
     #[serde(
         rename = "agentSSOSupported",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub agent_sso_supported: Option<bool>,
@@ -835,7 +1030,6 @@ pub struct ConversationVendorInfo {
     #[serde(
         rename = "awsTenantVersion",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     #[cfg_attr(
@@ -855,7 +1049,6 @@ pub struct ConversationVendorInfo {
     #[serde(
         rename = "clientAuthMode",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub client_auth_mode: Option<ClientAuthMode>,
@@ -888,7 +1081,6 @@ pub struct ConversationVendorInfo {
     #[serde(
         rename = "einsteinConversationInsightsSupported",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub einstein_conversation_insights_supported: Option<bool>,
@@ -907,21 +1099,18 @@ pub struct ConversationVendorInfo {
     #[serde(
         rename = "intelligenceSupported",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub intelligence_supported: Option<bool>,
     #[serde(
         rename = "isTaxCompliant",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_tax_compliant: Option<bool>,
     #[serde(
         rename = "keyProvisioningSupported",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub key_provisioning_supported: Option<bool>,
@@ -930,7 +1119,6 @@ pub struct ConversationVendorInfo {
     #[serde(
         rename = "multiVendorConfigSupported",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub multi_vendor_config_supported: Option<bool>,
@@ -943,49 +1131,42 @@ pub struct ConversationVendorInfo {
     #[serde(
         rename = "namedCredentialSupported",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub named_credential_supported: Option<bool>,
     #[serde(
         rename = "partnerContactCenterListSupported",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub partner_contact_center_list_supported: Option<bool>,
     #[serde(
         rename = "partnerPhoneNumbersSupported",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub partner_phone_numbers_supported: Option<bool>,
     #[serde(
         rename = "partnerTransferDestinationsSupported",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub partner_transfer_destinations_supported: Option<bool>,
     #[serde(
         rename = "phoneNumberProcurementSupported",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub phone_number_procurement_supported: Option<bool>,
     #[serde(
         rename = "queueManagementSupported",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub queue_management_supported: Option<bool>,
     #[serde(
         rename = "serverAuthMode",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub server_auth_mode: Option<ServerAuthMode>,
@@ -998,38 +1179,284 @@ pub struct ConversationVendorInfo {
     #[serde(
         rename = "unifiedRoutingSupported",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub unified_routing_supported: Option<bool>,
     #[serde(
         rename = "universalCallRecordingAccessSupported",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub universal_call_recording_access_supported: Option<bool>,
     #[serde(
         rename = "userSyncingSupported",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub user_syncing_supported: Option<bool>,
     #[serde(
         rename = "vendorType",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub vendor_type: Option<ConversationVendorType>,
     #[serde(
         rename = "voicemailPersonalizationSupported",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub voicemail_personalization_supported: Option<bool>,
+}
+impl<'de> serde::Deserialize<'de> for ConversationVendorInfo {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for ConversationVendorInfo {
+    const NAME: &'static str = "ConversationVendorInfo";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "agentSSOSupported",
+        "awsAccountKey",
+        "awsRootEmail",
+        "awsTenantVersion",
+        "bridgeComponent",
+        "clientAuthMode",
+        "connectorUrl",
+        "customConfig",
+        "customIcon",
+        "customLoginUrl",
+        "developerName",
+        "einsteinConversationInsightsSupported",
+        "integrationClass",
+        "integrationClassName",
+        "intelligenceSupported",
+        "isTaxCompliant",
+        "keyProvisioningSupported",
+        "masterLabel",
+        "multiVendorConfigSupported",
+        "namedCredential",
+        "namedCredentialSupported",
+        "partnerContactCenterListSupported",
+        "partnerPhoneNumbersSupported",
+        "partnerTransferDestinationsSupported",
+        "phoneNumberProcurementSupported",
+        "queueManagementSupported",
+        "serverAuthMode",
+        "telephonySettingsComponent",
+        "unifiedRoutingSupported",
+        "universalCallRecordingAccessSupported",
+        "userSyncingSupported",
+        "vendorType",
+        "voicemailPersonalizationSupported",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, read_single_as, skip_xml_markup_attribute, Keys};
+        let mut slot_full_name = None;
+        let mut slot_agent_sso_supported = None;
+        let mut slot_aws_account_key = None;
+        let mut slot_aws_root_email = None;
+        let mut slot_aws_tenant_version = None;
+        let mut slot_bridge_component = None;
+        let mut slot_client_auth_mode = None;
+        let mut slot_connector_url = None;
+        let mut slot_custom_config = None;
+        let mut slot_custom_icon = None;
+        let mut slot_custom_login_url = None;
+        let mut slot_developer_name = None;
+        let mut slot_einstein_conversation_insights_supported = None;
+        let mut slot_integration_class = None;
+        let mut slot_integration_class_name = None;
+        let mut slot_intelligence_supported = None;
+        let mut slot_is_tax_compliant = None;
+        let mut slot_key_provisioning_supported = None;
+        let mut slot_master_label = None;
+        let mut slot_multi_vendor_config_supported = None;
+        let mut slot_named_credential = None;
+        let mut slot_named_credential_supported = None;
+        let mut slot_partner_contact_center_list_supported = None;
+        let mut slot_partner_phone_numbers_supported = None;
+        let mut slot_partner_transfer_destinations_supported = None;
+        let mut slot_phone_number_procurement_supported = None;
+        let mut slot_queue_management_supported = None;
+        let mut slot_server_auth_mode = None;
+        let mut slot_telephony_settings_component = None;
+        let mut slot_unified_routing_supported = None;
+        let mut slot_universal_call_recording_access_supported = None;
+        let mut slot_user_syncing_supported = None;
+        let mut slot_vendor_type = None;
+        let mut slot_voicemail_personalization_supported = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_agent_sso_supported,
+                    "agentSSOSupported",
+                    &mut map,
+                )?,
+                Some(2) => read_single(&mut slot_aws_account_key, "awsAccountKey", &mut map)?,
+                Some(3) => read_single(&mut slot_aws_root_email, "awsRootEmail", &mut map)?,
+                Some(4) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_aws_tenant_version,
+                    "awsTenantVersion",
+                    &mut map,
+                )?,
+                Some(5) => read_single(&mut slot_bridge_component, "bridgeComponent", &mut map)?,
+                Some(6) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_client_auth_mode,
+                    "clientAuthMode",
+                    &mut map,
+                )?,
+                Some(7) => read_single(&mut slot_connector_url, "connectorUrl", &mut map)?,
+                Some(8) => read_single(&mut slot_custom_config, "customConfig", &mut map)?,
+                Some(9) => read_single(&mut slot_custom_icon, "customIcon", &mut map)?,
+                Some(10) => read_single(&mut slot_custom_login_url, "customLoginUrl", &mut map)?,
+                Some(11) => read_single(&mut slot_developer_name, "developerName", &mut map)?,
+                Some(12) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_einstein_conversation_insights_supported,
+                    "einsteinConversationInsightsSupported",
+                    &mut map,
+                )?,
+                Some(13) => read_single(&mut slot_integration_class, "integrationClass", &mut map)?,
+                Some(14) => read_single(
+                    &mut slot_integration_class_name,
+                    "integrationClassName",
+                    &mut map,
+                )?,
+                Some(15) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_intelligence_supported,
+                    "intelligenceSupported",
+                    &mut map,
+                )?,
+                Some(16) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_tax_compliant,
+                    "isTaxCompliant",
+                    &mut map,
+                )?,
+                Some(17) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_key_provisioning_supported,
+                    "keyProvisioningSupported",
+                    &mut map,
+                )?,
+                Some(18) => read_single(&mut slot_master_label, "masterLabel", &mut map)?,
+                Some(19) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_multi_vendor_config_supported,
+                    "multiVendorConfigSupported",
+                    &mut map,
+                )?,
+                Some(20) => read_single(&mut slot_named_credential, "namedCredential", &mut map)?,
+                Some(21) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_named_credential_supported,
+                    "namedCredentialSupported",
+                    &mut map,
+                )?,
+                Some(22) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_partner_contact_center_list_supported,
+                    "partnerContactCenterListSupported",
+                    &mut map,
+                )?,
+                Some(23) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_partner_phone_numbers_supported,
+                    "partnerPhoneNumbersSupported",
+                    &mut map,
+                )?,
+                Some(24) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_partner_transfer_destinations_supported,
+                    "partnerTransferDestinationsSupported",
+                    &mut map,
+                )?,
+                Some(25) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_phone_number_procurement_supported,
+                    "phoneNumberProcurementSupported",
+                    &mut map,
+                )?,
+                Some(26) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_queue_management_supported,
+                    "queueManagementSupported",
+                    &mut map,
+                )?,
+                Some(27) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_server_auth_mode,
+                    "serverAuthMode",
+                    &mut map,
+                )?,
+                Some(28) => read_single(
+                    &mut slot_telephony_settings_component,
+                    "telephonySettingsComponent",
+                    &mut map,
+                )?,
+                Some(29) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_unified_routing_supported,
+                    "unifiedRoutingSupported",
+                    &mut map,
+                )?,
+                Some(30) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_universal_call_recording_access_supported,
+                    "universalCallRecordingAccessSupported",
+                    &mut map,
+                )?,
+                Some(31) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_user_syncing_supported,
+                    "userSyncingSupported",
+                    &mut map,
+                )?,
+                Some(32) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_vendor_type,
+                    "vendorType",
+                    &mut map,
+                )?,
+                Some(33) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_voicemail_personalization_supported,
+                    "voicemailPersonalizationSupported",
+                    &mut map,
+                )?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            agent_sso_supported: slot_agent_sso_supported.unwrap_or_default(),
+            aws_account_key: slot_aws_account_key.unwrap_or_default(),
+            aws_root_email: slot_aws_root_email.unwrap_or_default(),
+            aws_tenant_version: slot_aws_tenant_version.unwrap_or_default(),
+            bridge_component: slot_bridge_component.unwrap_or_default(),
+            client_auth_mode: slot_client_auth_mode.unwrap_or_default(),
+            connector_url: slot_connector_url.unwrap_or_default(),
+            custom_config: slot_custom_config.unwrap_or_default(),
+            custom_icon: slot_custom_icon.unwrap_or_default(),
+            custom_login_url: slot_custom_login_url.unwrap_or_default(),
+            developer_name: slot_developer_name.unwrap_or_default(),
+            einstein_conversation_insights_supported: slot_einstein_conversation_insights_supported
+                .unwrap_or_default(),
+            integration_class: slot_integration_class.unwrap_or_default(),
+            integration_class_name: slot_integration_class_name.unwrap_or_default(),
+            intelligence_supported: slot_intelligence_supported.unwrap_or_default(),
+            is_tax_compliant: slot_is_tax_compliant.unwrap_or_default(),
+            key_provisioning_supported: slot_key_provisioning_supported.unwrap_or_default(),
+            master_label: slot_master_label.unwrap_or_default(),
+            multi_vendor_config_supported: slot_multi_vendor_config_supported.unwrap_or_default(),
+            named_credential: slot_named_credential.unwrap_or_default(),
+            named_credential_supported: slot_named_credential_supported.unwrap_or_default(),
+            partner_contact_center_list_supported: slot_partner_contact_center_list_supported
+                .unwrap_or_default(),
+            partner_phone_numbers_supported: slot_partner_phone_numbers_supported
+                .unwrap_or_default(),
+            partner_transfer_destinations_supported: slot_partner_transfer_destinations_supported
+                .unwrap_or_default(),
+            phone_number_procurement_supported: slot_phone_number_procurement_supported
+                .unwrap_or_default(),
+            queue_management_supported: slot_queue_management_supported.unwrap_or_default(),
+            server_auth_mode: slot_server_auth_mode.unwrap_or_default(),
+            telephony_settings_component: slot_telephony_settings_component.unwrap_or_default(),
+            unified_routing_supported: slot_unified_routing_supported.unwrap_or_default(),
+            universal_call_recording_access_supported:
+                slot_universal_call_recording_access_supported.unwrap_or_default(),
+            user_syncing_supported: slot_user_syncing_supported.unwrap_or_default(),
+            vendor_type: slot_vendor_type.unwrap_or_default(),
+            voicemail_personalization_supported: slot_voicemail_personalization_supported
+                .unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl ConversationVendorInfo {
@@ -1851,7 +2278,7 @@ impl crate::descriptor::Described for CustomChannelConnectedAppType {
 /// The Metadata API type `LiveMessageSettings`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-livemessagesettings.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct LiveMessageSettings {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -1859,17 +2286,52 @@ pub struct LiveMessageSettings {
     #[serde(
         rename = "enableCheckCEUserPerm",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_check_ce_user_perm: Option<bool>,
     #[serde(
         rename = "enableLiveMessage",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_live_message: Option<bool>,
+}
+impl<'de> serde::Deserialize<'de> for LiveMessageSettings {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for LiveMessageSettings {
+    const NAME: &'static str = "LiveMessageSettings";
+    const FIELDS: &'static [&'static str] =
+        &["fullName", "enableCheckCEUserPerm", "enableLiveMessage"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, read_single_as, skip_xml_markup_attribute, Keys};
+        let mut slot_full_name = None;
+        let mut slot_enable_check_ce_user_perm = None;
+        let mut slot_enable_live_message = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_enable_check_ce_user_perm,
+                    "enableCheckCEUserPerm",
+                    &mut map,
+                )?,
+                Some(2) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_enable_live_message,
+                    "enableLiveMessage",
+                    &mut map,
+                )?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            enable_check_ce_user_perm: slot_enable_check_ce_user_perm.unwrap_or_default(),
+            enable_live_message: slot_enable_live_message.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl LiveMessageSettings {

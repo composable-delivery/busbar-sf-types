@@ -364,14 +364,18 @@ fn an_attribute_member_is_not_undeclared_content() {
 }
 
 #[test]
-fn an_attribute_the_type_does_not_declare_is_not_reported_and_an_element_of_its_name_is() {
+fn an_attribute_the_type_does_not_declare_is_reported_and_so_is_an_element_of_an_attributes_name() {
     let with_attribute = BUNDLE_WITH_PROPERTIES.replace(
         r#"<targetConfig targets="lightning__RecordPage">"#,
         r#"<targetConfig targets="lightning__RecordPage" unknown="x">"#,
     );
     let found = undeclared_elements(LightningComponentBundle::DESCRIPTOR, &with_attribute)
         .expect("the document is checked");
-    assert!(found.is_empty(), "{found:?}");
+    let paths: Vec<&str> = found.iter().map(|attribute| attribute.path()).collect();
+    assert_eq!(
+        paths,
+        ["LightningComponentBundle/targetConfigs/targetConfig/@unknown"]
+    );
 
     let with_element = BUNDLE_WITH_PROPERTIES.replace(
         r#"<targetConfig targets="lightning__RecordPage">"#,

@@ -3,7 +3,7 @@
 /// The Metadata API type `DelegateGroup`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-delegategroup.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct DelegateGroup {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -24,6 +24,62 @@ pub struct DelegateGroup {
     pub profiles: Vec<String>,
     #[serde(rename = "roles", default)]
     pub roles: Vec<String>,
+}
+impl<'de> serde::Deserialize<'de> for DelegateGroup {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for DelegateGroup {
+    const NAME: &'static str = "DelegateGroup";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "customObjects",
+        "groups",
+        "label",
+        "loginAccess",
+        "permissionSetGroups",
+        "permissionSets",
+        "profiles",
+        "roles",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, read_single, skip_xml_markup_attribute, Keys};
+        let mut slot_full_name = None;
+        let mut slot_custom_objects = Default::default();
+        let mut slot_groups = Default::default();
+        let mut slot_label = None;
+        let mut slot_login_access = None;
+        let mut slot_permission_set_groups = Default::default();
+        let mut slot_permission_sets = Default::default();
+        let mut slot_profiles = Default::default();
+        let mut slot_roles = Default::default();
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => append(&mut slot_custom_objects, &mut map)?,
+                Some(2) => append(&mut slot_groups, &mut map)?,
+                Some(3) => read_single(&mut slot_label, "label", &mut map)?,
+                Some(4) => read_single(&mut slot_login_access, "loginAccess", &mut map)?,
+                Some(5) => append(&mut slot_permission_set_groups, &mut map)?,
+                Some(6) => append(&mut slot_permission_sets, &mut map)?,
+                Some(7) => append(&mut slot_profiles, &mut map)?,
+                Some(8) => append(&mut slot_roles, &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            custom_objects: slot_custom_objects,
+            groups: slot_groups,
+            label: slot_label.unwrap_or_default(),
+            login_access: slot_login_access.unwrap_or_default(),
+            permission_set_groups: slot_permission_set_groups,
+            permission_sets: slot_permission_sets,
+            profiles: slot_profiles,
+            roles: slot_roles,
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl DelegateGroup {

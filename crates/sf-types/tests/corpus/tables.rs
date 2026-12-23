@@ -2,7 +2,7 @@
 use std::collections::BTreeMap;
 use std::fmt::Debug;
 
-use crate::analysis::{Fidelity, Strict, ANALYSES};
+use crate::analysis::{Fidelity, Parse, ANALYSES};
 use crate::corpus_files::CORPORA;
 use crate::elements::Cause;
 
@@ -13,7 +13,7 @@ pub type RefusedRow = (String, String, String, usize);
 pub fn refused_rows() -> Vec<RefusedRow> {
     let mut counts: BTreeMap<(String, String, String), usize> = BTreeMap::new();
     for analysis in ANALYSES.iter() {
-        if let Strict::Refused(refusal) = &analysis.strict {
+        if let Parse::Refused(refusal) = &analysis.parse {
             let key = (
                 analysis.corpus.to_owned(),
                 analysis.root.clone(),
@@ -39,14 +39,14 @@ pub fn totals() -> Vec<(String, usize, usize)> {
                     .filter(|analysis| analysis.corpus == *corpus)
             };
             let parsed = own()
-                .filter(|analysis| matches!(analysis.strict, Strict::Parsed))
+                .filter(|analysis| matches!(analysis.parse, Parse::Parsed))
                 .count();
             ((*corpus).to_owned(), own().count(), parsed)
         })
         .collect()
 }
 
-/// For each corpus, the number of strictly parsed documents per [`Fidelity`] class, indexed by
+/// For each corpus, the number of parsed documents per [`Fidelity`] class, indexed by
 /// [`Fidelity::index`].
 pub fn fidelity_counts() -> Vec<(String, [usize; 5])> {
     CORPORA
@@ -113,23 +113,6 @@ pub fn differing_rows() -> Vec<(String, String, usize)> {
     let mut counts: BTreeMap<(String, String), usize> = BTreeMap::new();
     for analysis in ANALYSES.iter() {
         if analysis.fidelity == Some(Fidelity::Differs) {
-            *counts
-                .entry((analysis.corpus.to_owned(), analysis.root.clone()))
-                .or_default() += 1;
-        }
-    }
-    counts
-        .into_iter()
-        .map(|((corpus, root), count)| (corpus, root, count))
-        .collect()
-}
-
-/// `(corpus, root element, count)` of the documents strict parsing refuses as undeclared that
-/// the lenient parse also refuses.
-pub fn lenient_rows() -> Vec<(String, String, usize)> {
-    let mut counts: BTreeMap<(String, String), usize> = BTreeMap::new();
-    for analysis in ANALYSES.iter() {
-        if analysis.lenient_failure.is_some() {
             *counts
                 .entry((analysis.corpus.to_owned(), analysis.root.clone()))
                 .or_default() += 1;

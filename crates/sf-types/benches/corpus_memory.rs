@@ -1,15 +1,19 @@
-//! Heap memory of reading, parsing and writing the metadata documents, retrieved from one org
-//! at three API versions, that parse strictly.
+//! Heap memory of reading, parsing and writing the metadata documents of the latest default API
+//! version ([`busbar_sf_types::API_VERSION`]) that parse.
+//!
+//! Runs over all enabled metadata categories: pass `--features full,dyn-component` for the full
+//! corpus, or a subset such as `--no-default-features --features permissions,dyn-component` for
+//! fast single-feature measurement.
 //!
 //! The program measures with a global allocator that counts, so its numbers are exact and the
-//! same on every run of one build: it takes no samples and reports no time. It prints one
-//! table for each corpus. Each row is one operation, applied to every document on its own:
+//! same on every run of one build: it takes no samples and reports no time. It prints an overall
+//! summary table followed by a per-feature breakdown sorted descending by total XML bytes. Each
+//! row in the summary table is one operation, applied to every document on its own:
 //!
 //! | Row | Operation |
 //! |---|---|
 //! | `document_tree` | [`Document::parse`]: the lossless tree |
-//! | `parse_lenient` | [`parse_component`]: the scan for undeclared elements, then the typed parse |
-//! | `parse_strict` | [`parse_component_strict`] |
+//! | `parse` | [`parse_component`]: the scan that checks the document against its type, then the typed parse |
 //! | `write` | [`DynComponent::erased_to_metadata_xml`] of the parsed component |
 //!
 //! | Column | Meaning |
@@ -22,15 +26,18 @@
 //! The peak of an operation is the most heap in use at one moment during it, above what was
 //! in use before it. The text of the document is not counted: the caller holds it.
 use std::alloc::{GlobalAlloc, Layout, System};
+use std::collections::BTreeMap;
+use std::fs;
 use std::hint::black_box;
 use std::sync::atomic::{AtomicUsize, Ordering};
 
 use busbar_sf_types::document::Document;
-use busbar_sf_types::dyn_component::{parse_component, parse_component_strict, DynComponent};
+use busbar_sf_types::dyn_component::{parse_component, DynComponent};
+use serde::Serialize;
 
 mod parsing_documents;
 
-use parsing_documents::{load, CorpusDocument, CORPORA};
+use parsing_documents::{load_latest, CorpusDocument};
 
 /// The bytes in use, the most in use since the last [`Heap::start`], and the allocations made.
 struct Heap {
@@ -167,6 +174,22 @@ impl<'a> Row<'a> {
         }
     }
 
+    fn report(&self, documents: usize, bytes: usize) -> OperationReport {
+        let (largest, document) = self.largest.expect("a corpus has a document");
+        OperationReport {
+            operation: self.name,
+            peak_bytes: self.peak,
+            kept_bytes: self.kept,
+            allocations: self.allocations,
+            peak_per_byte: self.peak as f64 / bytes as f64,
+            kept_per_byte: self.kept as f64 / bytes as f64,
+            allocs_per_doc: self.allocations as f64 / documents as f64,
+            largest_peak_bytes: largest,
+            largest_doc_bytes: document.xml.len(),
+            largest_doc_path: document.path.clone(),
+        }
+    }
+
     fn print(&self, documents: usize, bytes: usize) {
         let (largest, document) = self.largest.expect("a corpus has a document");
         println!(
@@ -182,38 +205,148 @@ impl<'a> Row<'a> {
     }
 }
 
+#[derive(Serialize)]
+struct MemoryReport {
+    api_version: &'static str,
+    documents: usize,
+    bytes: usize,
+    overall: Vec<OperationReport>,
+    by_feature: Vec<FeatureReport>,
+}
+
+#[derive(Serialize)]
+struct OperationReport {
+    operation: &'static str,
+    peak_bytes: usize,
+    kept_bytes: usize,
+    allocations: usize,
+    peak_per_byte: f64,
+    kept_per_byte: f64,
+    allocs_per_doc: f64,
+    largest_peak_bytes: usize,
+    largest_doc_bytes: usize,
+    largest_doc_path: String,
+}
+
+#[derive(Serialize)]
+struct FeatureReport {
+    feature: &'static str,
+    documents: usize,
+    bytes: usize,
+    parse: OperationReport,
+    write: OperationReport,
+}
+
+/// Per-feature heap accumulators collected during the corpus pass.
+struct FeatureStats<'a> {
+    docs: usize,
+    bytes: usize,
+    parse: Row<'a>,
+    write: Row<'a>,
+}
+
+impl<'a> FeatureStats<'a> {
+    fn new() -> Self {
+        Self {
+            docs: 0,
+            bytes: 0,
+            parse: Row::new("parse"),
+            write: Row::new("write"),
+        }
+    }
+}
+
 fn parsed(document: &CorpusDocument) -> Box<dyn DynComponent> {
-    parse_component(&document.root, &document.xml).expect("a strictly parsed document parses")
+    parse_component(&document.root, &document.xml).expect("a loaded document parses")
 }
 
 fn main() {
-    for (name, directory) in CORPORA {
-        let documents = load(name, directory);
-        let bytes: usize = documents.iter().map(|document| document.xml.len()).sum();
-        let mut tree = Row::new("document_tree");
-        let mut lenient = Row::new("parse_lenient");
-        let mut strict = Row::new("parse_strict");
-        let mut write = Row::new("write");
-        for document in &documents {
-            tree.add(measure(|| Document::parse(&document.xml)), document);
-            lenient.add(
-                measure(|| parse_component(&document.root, &document.xml)),
-                document,
-            );
-            strict.add(
-                measure(|| parse_component_strict(&document.root, &document.xml)),
-                document,
-            );
-            let component = parsed(document);
-            write.add(measure(|| component.erased_to_metadata_xml()), document);
-        }
-        println!("\n{name}: {} documents, {bytes} bytes", documents.len());
+    let (name, documents) = load_latest();
+    let bytes: usize = documents.iter().map(|document| document.xml.len()).sum();
+    let mut tree = Row::new("document_tree");
+    let mut parse = Row::new("parse");
+    let mut write = Row::new("write");
+    let mut by_feature: BTreeMap<&'static str, FeatureStats<'_>> = BTreeMap::new();
+    for document in &documents {
+        let tree_used = measure(|| Document::parse(&document.xml));
+        let parse_used = measure(|| parse_component(&document.root, &document.xml));
+        let component = parsed(document);
+        let write_used = measure(|| component.erased_to_metadata_xml());
+
+        tree.add(tree_used, document);
+        parse.add(parse_used, document);
+        write.add(write_used, document);
+
+        let stats = by_feature
+            .entry(component.descriptor().feature())
+            .or_insert_with(FeatureStats::new);
+        stats.docs += 1;
+        stats.bytes += document.xml.len();
+        stats.parse.add(parse_used, document);
+        stats.write.add(write_used, document);
+    }
+    println!("\n{name}: {} documents, {bytes} bytes", documents.len());
+    println!(
+        "{:<14} {:>9} {:>9} {:>10}   largest peak",
+        "", "peak/byte", "kept/byte", "allocs/doc"
+    );
+    for row in [&tree, &parse, &write] {
+        row.print(documents.len(), bytes);
+    }
+
+    let mut features: Vec<(&'static str, FeatureStats<'_>)> = by_feature.into_iter().collect();
+    features
+        .sort_by(|(feat_a, a), (feat_b, b)| b.bytes.cmp(&a.bytes).then_with(|| feat_a.cmp(feat_b)));
+    println!("\n{name} by feature (sorted by bytes):");
+    println!(
+        "{:<24} {:>5} {:>10} {:>12} {:>7} {:>10} {:>12}   largest parse peak",
+        "feature", "docs", "bytes", "parse peak/B", "kept/B", "allocs/doc", "write peak/B"
+    );
+    for (feature, stats) in &features {
+        let (largest, document) = stats
+            .parse
+            .largest
+            .expect("a feature group has at least one document");
         println!(
-            "{:<14} {:>9} {:>9} {:>10}   largest peak",
-            "", "peak/byte", "kept/byte", "allocs/doc"
+            "{feature:<24} {:>5} {:>10} {:>12.2} {:>7.2} {:>10.1} {:>12.2}   {} bytes for {} bytes of {}",
+            stats.docs,
+            stats.bytes,
+            stats.parse.peak as f64 / stats.bytes as f64,
+            stats.parse.kept as f64 / stats.bytes as f64,
+            stats.parse.allocations as f64 / stats.docs as f64,
+            stats.write.peak as f64 / stats.bytes as f64,
+            largest,
+            document.xml.len(),
+            document.path,
         );
-        for row in [&tree, &lenient, &strict, &write] {
-            row.print(documents.len(), bytes);
-        }
+    }
+
+    if let Some(output_path) = std::env::var_os("BENCH_JSON_OUT") {
+        let report = MemoryReport {
+            api_version: name,
+            documents: documents.len(),
+            bytes,
+            overall: [&tree, &parse, &write]
+                .into_iter()
+                .map(|row| row.report(documents.len(), bytes))
+                .collect(),
+            by_feature: features
+                .iter()
+                .map(|(feature, stats)| FeatureReport {
+                    feature,
+                    documents: stats.docs,
+                    bytes: stats.bytes,
+                    parse: stats.parse.report(stats.docs, stats.bytes),
+                    write: stats.write.report(stats.docs, stats.bytes),
+                })
+                .collect(),
+        };
+        let json = serde_json::to_string_pretty(&report).expect("memory report serializes to JSON");
+        fs::write(&output_path, format!("{json}\n")).unwrap_or_else(|error| {
+            panic!(
+                "failed to write BENCH_JSON_OUT {}: {error}",
+                output_path.to_string_lossy()
+            )
+        });
     }
 }

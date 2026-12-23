@@ -76,7 +76,7 @@ impl crate::descriptor::Described for ActualsCalculationMode {
 /// The Metadata API type `SalesAgreementSettings`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-salesagreementsettings.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct SalesAgreementSettings {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -86,14 +86,12 @@ pub struct SalesAgreementSettings {
     #[serde(
         rename = "arePredfndStatusValOveride",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub are_predfnd_status_val_overide: Option<bool>,
     #[serde(
         rename = "decimalScale",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub decimal_scale: Option<i32>,
@@ -108,7 +106,6 @@ pub struct SalesAgreementSettings {
     #[serde(
         rename = "futureActCalcSchedules",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub future_act_calc_schedules: Option<i32>,
@@ -135,7 +132,6 @@ pub struct SalesAgreementSettings {
     #[serde(
         rename = "renewalPeriodDayCount",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub renewal_period_day_count: Option<i32>,
@@ -148,10 +144,133 @@ pub struct SalesAgreementSettings {
     #[serde(
         rename = "transactionGraceDay",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub transaction_grace_day: Option<i32>,
+}
+impl<'de> serde::Deserialize<'de> for SalesAgreementSettings {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for SalesAgreementSettings {
+    const NAME: &'static str = "SalesAgreementSettings";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "actualsCalculationMode",
+        "arePredfndStatusValOveride",
+        "decimalScale",
+        "displayGroups",
+        "displayedAgreementTermsMetrics",
+        "futureActCalcSchedules",
+        "isOnlyApprovalProcessUsed",
+        "measureDefinitions",
+        "objectMapping",
+        "primaryNotifEmailAddress",
+        "renewalPeriodDayCount",
+        "secondaryNotifEmailAddress",
+        "transactionGraceDay",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{
+            append, read_single, read_single_as, required, skip_xml_markup_attribute, Keys,
+        };
+        let mut slot_full_name = None;
+        let mut slot_actuals_calculation_mode = None;
+        let mut slot_are_predfnd_status_val_overide = None;
+        let mut slot_decimal_scale = None;
+        let mut slot_display_groups = Default::default();
+        let mut slot_displayed_agreement_terms_metrics = None;
+        let mut slot_future_act_calc_schedules = None;
+        let mut slot_is_only_approval_process_used = None;
+        let mut slot_measure_definitions = Default::default();
+        let mut slot_object_mapping = None;
+        let mut slot_primary_notif_email_address = None;
+        let mut slot_renewal_period_day_count = None;
+        let mut slot_secondary_notif_email_address = None;
+        let mut slot_transaction_grace_day = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(
+                    &mut slot_actuals_calculation_mode,
+                    "actualsCalculationMode",
+                    &mut map,
+                )?,
+                Some(2) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_are_predfnd_status_val_overide,
+                    "arePredfndStatusValOveride",
+                    &mut map,
+                )?,
+                Some(3) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_decimal_scale,
+                    "decimalScale",
+                    &mut map,
+                )?,
+                Some(4) => append(&mut slot_display_groups, &mut map)?,
+                Some(5) => read_single(
+                    &mut slot_displayed_agreement_terms_metrics,
+                    "displayedAgreementTermsMetrics",
+                    &mut map,
+                )?,
+                Some(6) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_future_act_calc_schedules,
+                    "futureActCalcSchedules",
+                    &mut map,
+                )?,
+                Some(7) => read_single(
+                    &mut slot_is_only_approval_process_used,
+                    "isOnlyApprovalProcessUsed",
+                    &mut map,
+                )?,
+                Some(8) => append(&mut slot_measure_definitions, &mut map)?,
+                Some(9) => read_single(&mut slot_object_mapping, "objectMapping", &mut map)?,
+                Some(10) => read_single(
+                    &mut slot_primary_notif_email_address,
+                    "primaryNotifEmailAddress",
+                    &mut map,
+                )?,
+                Some(11) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_renewal_period_day_count,
+                    "renewalPeriodDayCount",
+                    &mut map,
+                )?,
+                Some(12) => read_single(
+                    &mut slot_secondary_notif_email_address,
+                    "secondaryNotifEmailAddress",
+                    &mut map,
+                )?,
+                Some(13) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_transaction_grace_day,
+                    "transactionGraceDay",
+                    &mut map,
+                )?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        let slot_actuals_calculation_mode = required(
+            slot_actuals_calculation_mode,
+            "actualsCalculationMode",
+            &map,
+        )?;
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            actuals_calculation_mode: slot_actuals_calculation_mode,
+            are_predfnd_status_val_overide: slot_are_predfnd_status_val_overide.unwrap_or_default(),
+            decimal_scale: slot_decimal_scale.unwrap_or_default(),
+            display_groups: slot_display_groups,
+            displayed_agreement_terms_metrics: slot_displayed_agreement_terms_metrics
+                .unwrap_or_default(),
+            future_act_calc_schedules: slot_future_act_calc_schedules.unwrap_or_default(),
+            is_only_approval_process_used: slot_is_only_approval_process_used.unwrap_or_default(),
+            measure_definitions: slot_measure_definitions,
+            object_mapping: slot_object_mapping.unwrap_or_default(),
+            primary_notif_email_address: slot_primary_notif_email_address.unwrap_or_default(),
+            renewal_period_day_count: slot_renewal_period_day_count.unwrap_or_default(),
+            secondary_notif_email_address: slot_secondary_notif_email_address.unwrap_or_default(),
+            transaction_grace_day: slot_transaction_grace_day.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl SalesAgreementSettings {

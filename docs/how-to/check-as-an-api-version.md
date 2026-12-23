@@ -16,7 +16,7 @@ The supported versions are 66.0 to 68.0, the constant `busbar_sf_types::SUPPORTE
 busbar-sf-types = { version = "0.0.2", features = ["apex", "api-versions", "dyn-component"] }
 ```
 
-`dyn-component` is needed only for the strict parse by name. `full` enables `api-versions`.
+`dyn-component` is needed only for the parse by name. `full` enables `api-versions`.
 
 ## Make an `ApiVersion`
 
@@ -57,11 +57,13 @@ fn main() -> Result<(), busbar_sf_types::traits::XmlError> {
 
 `declared_in()` returns the versions known to declare what was reported, or `None` when no supported version declares it. `descriptor::undeclared_values_at` makes the same check of enum values.
 
-## Parse strictly at a version
+## Parse at a version
+
+`parse_component_at` is `parse_component` with the checks made as the version given:
 
 ```rust
 use busbar_sf_types::descriptor::ApiVersion;
-use busbar_sf_types::dyn_component::{parse_component_strict_at, ParseComponentError};
+use busbar_sf_types::dyn_component::{parse_component_at, ParseComponentError};
 
 let xml = r#"<ApexClass xmlns="http://soap.sforce.com/2006/04/metadata">
     <apiVersion>66.0</apiVersion>
@@ -69,7 +71,7 @@ let xml = r#"<ApexClass xmlns="http://soap.sforce.com/2006/04/metadata">
 </ApexClass>"#;
 
 let Err(ParseComponentError::Undeclared(elements)) =
-    parse_component_strict_at("ApexClass", ApiVersion::new(67), xml)
+    parse_component_at("ApexClass", ApiVersion::new(67), xml)
 else {
     panic!("ApexClass declares no packageName");
 };
@@ -79,12 +81,12 @@ assert_eq!(elements[0].path(), "ApexClass/packageName");
 The message of the error names the version checked and, after each path, the versions known to declare it:
 
 ```text
-the document holds elements the type does not declare at 67.0: ConnectedApp/oauthConfig/isDPopEnabled (declared in 68.0)
+the document holds elements or attributes the type does not declare at 67.0: ConnectedApp/oauthConfig/isDPopEnabled (declared in 68.0)
 ```
 
 ## A version outside the supported ones
 
-A check as a version outside `SUPPORTED_API_VERSIONS` is refused with `XmlError::UnsupportedApiVersion`, or `ParseComponentError::UnsupportedApiVersion` from the strict parse:
+A check as a version outside `SUPPORTED_API_VERSIONS` is refused with `XmlError::UnsupportedApiVersion`, or `ParseComponentError::UnsupportedApiVersion` from `parse_component_at`:
 
 ```rust
 use busbar_sf_types::descriptor::{undeclared_elements_at, ApiVersion, Described};

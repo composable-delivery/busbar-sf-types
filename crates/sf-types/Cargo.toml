@@ -18,7 +18,7 @@ serde_json.workspace = true
 schemars = { version = "1.2", optional = true, features = ["derive"] }
 # Decimal, the type of a field the schema gives as xsd:double; serde-str reads it from text.
 rust_decimal = { version = "1.43.0", default-features = false, features = ["serde-str"] }
-quick-xml = { version = "0.42.0", features = ["serialize", "overlapped-lists"] }
+quick-xml = { version = "0.42.0", features = ["serialize"] }
 jiff = { version = "1.0.1", features = ["serde"] }
 # record_id::ParseRecordIdError and ParseKeyPrefixError
 thiserror.workspace = true
@@ -46,7 +46,12 @@ required-features = ["full", "dyn-component"]
 [[bench]]
 name = "corpus_memory"
 harness = false
-required-features = ["full", "dyn-component"]
+required-features = ["dyn-component"]
+
+[[bench]]
+name = "by_feature"
+harness = false
+required-features = ["dyn-component"]
 
 [[bench]]
 name = "canonical"
@@ -183,7 +188,7 @@ required-features = ["apex", "deploy", "scratch-org-settings"]
 
 [[test]]
 name = "hostile_readers"
-required-features = ["apex", "dyn-component"]
+required-features = ["ai", "apex", "dyn-component"]
 
 [[test]]
 name = "numeric_values"
@@ -192,6 +197,10 @@ required-features = ["full"]
 [[test]]
 name = "separated_lists"
 required-features = ["full", "dyn-component"]
+
+[[test]]
+name = "struct_reading"
+required-features = ["full"]
 
 [[test]]
 name = "corpus"
@@ -227,7 +236,7 @@ dyn-component = []
 # value (descriptor::{ApiVersion, VersionRange, MemberVersions}, the TypeDescriptor accessors
 # and SUPPORTED_API_VERSIONS), and the checks of a document as the API version its package
 # states (descriptor::{undeclared_elements_at, undeclared_values_at} and, with dyn-component,
-# dyn_component::parse_component_strict_at). It adds items and changes none. The generator
+# dyn_component::parse_component_at). It adds items and changes none. The generator
 # defines it among the generated features below, where `full` enables it.
 
 # scratch-org-requirements: the scratch org features and settings that Salesforce's Metadata

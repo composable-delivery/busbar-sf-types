@@ -1,4 +1,4 @@
-//! What the `api-versions` feature adds: the API versions the descriptors state, and the strict
+//! What the `api-versions` feature adds: the API versions the descriptors state, and the
 //! checks of a document as a version, with every feature enabled.
 
 use busbar_sf_types::descriptor::{
@@ -6,9 +6,7 @@ use busbar_sf_types::descriptor::{
     ApiVersion, FieldDescriptor, FieldTarget, MemberVersions, Multiplicity, Presence, ScalarKind,
     TypeDescriptor, TypeKind, TypeRef, UnsupportedApiVersionError, VersionRange,
 };
-use busbar_sf_types::dyn_component::{
-    parse_component_strict, parse_component_strict_at, ParseComponentError,
-};
+use busbar_sf_types::dyn_component::{parse_component, parse_component_at, ParseComponentError};
 use busbar_sf_types::traits::XmlError;
 use busbar_sf_types::{API_VERSION, SUPPORTED_API_VERSIONS};
 use std::fs;
@@ -322,7 +320,7 @@ fn an_ordinary_flow_is_accepted_at_every_supported_version() {
     for version in SUPPORTED {
         assert_eq!(elements(flow, version, &xml), [], "{version}");
         assert_eq!(values(flow, version, &xml), [], "{version}");
-        parse_component_strict_at("Flow", version, &xml)
+        parse_component_at("Flow", version, &xml)
             .unwrap_or_else(|error| panic!("{version}: {error}"));
     }
 }
@@ -358,7 +356,7 @@ fn a_settings_document_of_a_type_with_no_evidence_is_accepted_at_the_earliest_ve
     assert_eq!(settings.versions(), None);
     for version in SUPPORTED {
         assert_eq!(elements(settings, version, ACCOUNT_SETTINGS), []);
-        parse_component_strict_at("AccountSettings", version, ACCOUNT_SETTINGS)
+        parse_component_at("AccountSettings", version, ACCOUNT_SETTINGS)
             .unwrap_or_else(|error| panic!("{version}: {error}"));
     }
 }
@@ -377,8 +375,8 @@ fn a_field_first_seen_in_the_latest_version_is_accepted_there_and_refused_before
     let xml = dpop_app();
     let connected_app = named("ConnectedApp");
     assert_eq!(elements(connected_app, V68, &xml), []);
-    parse_component_strict_at("ConnectedApp", V68, &xml).expect("declared at 68.0");
-    parse_component_strict("ConnectedApp", &xml).expect("declared by the types");
+    parse_component_at("ConnectedApp", V68, &xml).expect("declared at 68.0");
+    parse_component("ConnectedApp", &xml).expect("declared by the types");
 
     let refused = vec![(
         "ConnectedApp/oauthConfig/isDPopEnabled".to_owned(),
@@ -386,7 +384,7 @@ fn a_field_first_seen_in_the_latest_version_is_accepted_there_and_refused_before
     )];
     for version in [V66, V67] {
         assert_eq!(elements(connected_app, version, &xml), refused, "{version}");
-        match parse_component_strict_at("ConnectedApp", version, &xml) {
+        match parse_component_at("ConnectedApp", version, &xml) {
             Err(ParseComponentError::Undeclared(found)) => {
                 assert_eq!(found.len(), 1);
                 assert_eq!(found[0].path(), "ConnectedApp/oauthConfig/isDPopEnabled");
@@ -400,18 +398,18 @@ fn a_field_first_seen_in_the_latest_version_is_accepted_there_and_refused_before
 
 #[test]
 fn the_message_of_a_refusal_names_the_version_checked_and_the_versions_that_declare() {
-    let error = parse_component_strict_at("ConnectedApp", V67, &dpop_app())
+    let error = parse_component_at("ConnectedApp", V67, &dpop_app())
         .expect_err("isDPopEnabled is absent at 67.0");
     assert_eq!(
         error.to_string(),
-        "the document holds elements the type does not declare at 67.0: \
+        "the document holds elements or attributes the type does not declare at 67.0: \
          ConnectedApp/oauthConfig/isDPopEnabled (declared in 68.0)"
     );
     let xml = connected_app("<notAField>1</notAField>");
-    let error = parse_component_strict_at("ConnectedApp", V67, &xml).expect_err("not a field");
+    let error = parse_component_at("ConnectedApp", V67, &xml).expect_err("not a field");
     assert_eq!(
         error.to_string(),
-        "the document holds elements the type does not declare at 67.0: \
+        "the document holds elements or attributes the type does not declare at 67.0: \
          ConnectedApp/oauthConfig/notAField"
     );
 }
@@ -470,11 +468,10 @@ fn a_root_type_absent_before_the_latest_version_is_refused_there() {
     let refused = [("AppFrameworkApp".to_owned(), Some(VersionRange::only(V68)))];
     assert_eq!(elements(app, V66, &xml), refused);
     assert_eq!(elements(app, V67, &xml), refused);
-    let error =
-        parse_component_strict_at("AppFrameworkApp", V66, &xml).expect_err("absent at 66.0");
+    let error = parse_component_at("AppFrameworkApp", V66, &xml).expect_err("absent at 66.0");
     assert_eq!(
         error.to_string(),
-        "the document holds elements the type does not declare at 66.0: \
+        "the document holds elements or attributes the type does not declare at 66.0: \
          AppFrameworkApp (declared in 68.0)"
     );
 }
@@ -527,20 +524,17 @@ fn a_former_field_is_refused_at_every_version_with_the_versions_that_declared_it
         Ok(_) => panic!("the document is refused"),
         Err(error) => error.to_string(),
     };
-    let at_latest = "the document holds elements the type does not declare: \
+    let at_latest = "the document holds elements or attributes the type does not declare: \
                      BotVersion/aiAgentFieldLevelRecordAccesses (declared in 66.0 to 67.0), \
                      BotVersion/neverAField";
     assert_eq!(
-        message(parse_component_strict_at("BotVersion", V68, &xml)),
+        message(parse_component_at("BotVersion", V68, &xml)),
         at_latest
     );
+    assert_eq!(message(parse_component("BotVersion", &xml)), at_latest);
     assert_eq!(
-        message(parse_component_strict("BotVersion", &xml)),
-        at_latest
-    );
-    assert_eq!(
-        message(parse_component_strict_at("BotVersion", V66, &xml)),
-        "the document holds elements the type does not declare at 66.0: \
+        message(parse_component_at("BotVersion", V66, &xml)),
+        "the document holds elements or attributes the type does not declare at 66.0: \
          BotVersion/aiAgentFieldLevelRecordAccesses \
          (declared in 66.0 to 67.0, which the types of 68.0 do not hold), \
          BotVersion/neverAField"
@@ -615,7 +609,7 @@ fn unsupported(version: ApiVersion) -> String {
         Err(XmlError::UnsupportedApiVersion(error)) => assert_eq!(checked(error), message),
         other => panic!("{version}: {other:?}"),
     }
-    match parse_component_strict_at("ConnectedApp", version, &xml) {
+    match parse_component_at("ConnectedApp", version, &xml) {
         Err(error @ ParseComponentError::UnsupportedApiVersion(_)) => {
             assert_eq!(error.to_string(), message);
         }
@@ -639,7 +633,7 @@ fn a_version_outside_the_supported_versions_is_an_error_that_names_both() {
 #[test]
 fn an_unknown_type_is_reported_before_an_unsupported_version() {
     assert!(matches!(
-        parse_component_strict_at("NotAType", ApiVersion::new(65), "<NotAType/>"),
+        parse_component_at("NotAType", ApiVersion::new(65), "<NotAType/>"),
         Err(ParseComponentError::UnknownType { .. })
     ));
 }
@@ -813,8 +807,8 @@ fn a_check_without_a_version_is_the_check_as_the_last_supported_version() {
             Err(error) => format!("{error:?}: {error}"),
         };
         assert_eq!(
-            outcome(parse_component_strict(name, xml)),
-            outcome(parse_component_strict_at(name, latest, xml)),
+            outcome(parse_component(name, xml)),
+            outcome(parse_component_at(name, latest, xml)),
             "{name}"
         );
     }
@@ -828,22 +822,19 @@ fn the_message_of_a_check_as_the_last_version_names_no_version() {
         Err(error) => error.to_string(),
     };
     let xml = connected_app("<notAField>1</notAField>");
-    let elements = "the document holds elements the type does not declare: \
+    let elements = "the document holds elements or attributes the type does not declare: \
                     ConnectedApp/oauthConfig/notAField";
+    assert_eq!(message(parse_component("ConnectedApp", &xml)), elements);
     assert_eq!(
-        message(parse_component_strict("ConnectedApp", &xml)),
-        elements
-    );
-    assert_eq!(
-        message(parse_component_strict_at("ConnectedApp", V68, &xml)),
+        message(parse_component_at("ConnectedApp", V68, &xml)),
         elements
     );
 
     let xml = apex_class("s3cret", "");
     let values = "the document holds enum values the type does not declare, in: ApexClass/status";
-    assert_eq!(message(parse_component_strict("ApexClass", &xml)), values);
+    assert_eq!(message(parse_component("ApexClass", &xml)), values);
     assert_eq!(
-        message(parse_component_strict_at("ApexClass", V67, &xml)),
+        message(parse_component_at("ApexClass", V67, &xml)),
         "the document holds enum values the type does not declare at 67.0, in: ApexClass/status"
     );
 }

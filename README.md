@@ -59,11 +59,16 @@ The second test command parses every document of the fixtures. It compiles every
 ## Benchmark
 
 ```bash
-cargo bench -p busbar-sf-types --bench corpus --features full,dyn-component          # throughput
-cargo bench -p busbar-sf-types --bench corpus_memory --features full,dyn-component   # heap memory
+cargo bench -p busbar-sf-types --bench corpus --features full,dyn-component          # overall throughput (latest API version)
+cargo bench -p busbar-sf-types --bench corpus_memory --features full,dyn-component   # heap memory + per-feature breakdown
+cargo bench -p busbar-sf-types --bench by_feature --features full,dyn-component      # per-feature throughput
+
+# Fast single-feature benchmark:
+cargo bench -p busbar-sf-types --bench corpus_memory --no-default-features --features permissions,dyn-component
+cargo bench -p busbar-sf-types --bench by_feature --no-default-features --features permissions,dyn-component
 ```
 
-Both run over the documents of the fixtures. The `Benchmarks` workflow runs them on a push to `main` and on request, and puts the results in the summary of the run.
+All corpus benchmarks run over the latest default API version (`API_VERSION`) of the fixtures. The `Benchmarks` workflow runs them on a push to `main` and on request (with an optional `features` input to benchmark a subset), and puts the results in the summary of the run.
 
 ## Contributing and licence
 

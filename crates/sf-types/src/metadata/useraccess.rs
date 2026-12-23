@@ -3,7 +3,7 @@
 /// The Metadata API type `ScopedAccess`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-scopedaccess.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ScopedAccess {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -18,6 +18,38 @@ pub struct ScopedAccess {
     pub label: String,
     #[serde(rename = "scopedAccessRules", default)]
     pub scoped_access_rules: Vec<ScopedAccessRule>,
+}
+impl<'de> serde::Deserialize<'de> for ScopedAccess {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for ScopedAccess {
+    const NAME: &'static str = "ScopedAccess";
+    const FIELDS: &'static [&'static str] =
+        &["fullName", "description", "label", "scopedAccessRules"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, read_single, skip_xml_markup_attribute, Keys};
+        let mut slot_full_name = None;
+        let mut slot_description = None;
+        let mut slot_label = None;
+        let mut slot_scoped_access_rules = Default::default();
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(2) => read_single(&mut slot_label, "label", &mut map)?,
+                Some(3) => append(&mut slot_scoped_access_rules, &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            description: slot_description.unwrap_or_default(),
+            label: slot_label.unwrap_or_default(),
+            scoped_access_rules: slot_scoped_access_rules,
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl ScopedAccess {
@@ -129,7 +161,7 @@ impl crate::component::MetadataType for ScopedAccess {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ScopedAccessRule {
     #[serde(rename = "action", default)]
@@ -146,6 +178,41 @@ pub struct ScopedAccessRule {
     pub effect: String,
     #[serde(rename = "resource", default)]
     pub resource: String,
+}
+impl<'de> serde::Deserialize<'de> for ScopedAccessRule {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for ScopedAccessRule {
+    const NAME: &'static str = "ScopedAccessRule";
+    const FIELDS: &'static [&'static str] =
+        &["action", "component", "description", "effect", "resource"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, skip_xml_markup_attribute, Keys};
+        let mut slot_action = None;
+        let mut slot_component = None;
+        let mut slot_description = None;
+        let mut slot_effect = None;
+        let mut slot_resource = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_action, "action", &mut map)?,
+                Some(1) => read_single(&mut slot_component, "component", &mut map)?,
+                Some(2) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(3) => read_single(&mut slot_effect, "effect", &mut map)?,
+                Some(4) => read_single(&mut slot_resource, "resource", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            action: slot_action.unwrap_or_default(),
+            component: slot_component.unwrap_or_default(),
+            description: slot_description.unwrap_or_default(),
+            effect: slot_effect.unwrap_or_default(),
+            resource: slot_resource.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl ScopedAccessRule {
@@ -271,7 +338,7 @@ impl crate::descriptor::Described for ScopedAccessRule {
 /// The Metadata API type `UserAuthCertificate`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-userauthcertificate.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct UserAuthCertificate {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -292,6 +359,54 @@ pub struct UserAuthCertificate {
     pub serial_number: String,
     #[serde(rename = "user", default)]
     pub user: String,
+}
+impl<'de> serde::Deserialize<'de> for UserAuthCertificate {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for UserAuthCertificate {
+    const NAME: &'static str = "UserAuthCertificate";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "content",
+        "developerName",
+        "expirationDate",
+        "masterLabel",
+        "serialNumber",
+        "user",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, skip_xml_markup_attribute, Keys};
+        let mut slot_full_name = None;
+        let mut slot_content = None;
+        let mut slot_developer_name = None;
+        let mut slot_expiration_date = None;
+        let mut slot_master_label = None;
+        let mut slot_serial_number = None;
+        let mut slot_user = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(&mut slot_content, "content", &mut map)?,
+                Some(2) => read_single(&mut slot_developer_name, "developerName", &mut map)?,
+                Some(3) => read_single(&mut slot_expiration_date, "expirationDate", &mut map)?,
+                Some(4) => read_single(&mut slot_master_label, "masterLabel", &mut map)?,
+                Some(5) => read_single(&mut slot_serial_number, "serialNumber", &mut map)?,
+                Some(6) => read_single(&mut slot_user, "user", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            content: slot_content.unwrap_or_default(),
+            developer_name: slot_developer_name.unwrap_or_default(),
+            expiration_date: slot_expiration_date.unwrap_or_default(),
+            master_label: slot_master_label.unwrap_or_default(),
+            serial_number: slot_serial_number.unwrap_or_default(),
+            user: slot_user.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl UserAuthCertificate {
@@ -471,7 +586,7 @@ impl crate::component::WithContent for UserAuthCertificate {
 /// The Metadata API type `UserProvisioningConfig`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-userprovisioningconfig.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct UserProvisioningConfig {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -484,12 +599,7 @@ pub struct UserProvisioningConfig {
     pub approval_required: Option<String>,
     #[serde(rename = "connectedApp", default)]
     pub connected_app: String,
-    #[serde(
-        rename = "enabled",
-        default,
-        deserialize_with = "crate::empty_element::none_if_empty",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "enabled", default, skip_serializing_if = "Option::is_none")]
     pub enabled: Option<bool>,
     #[serde(
         rename = "enabledOperations",
@@ -527,6 +637,88 @@ pub struct UserProvisioningConfig {
         skip_serializing_if = "Option::is_none"
     )]
     pub user_account_mapping: Option<String>,
+}
+impl<'de> serde::Deserialize<'de> for UserProvisioningConfig {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for UserProvisioningConfig {
+    const NAME: &'static str = "UserProvisioningConfig";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "approvalRequired",
+        "connectedApp",
+        "enabled",
+        "enabledOperations",
+        "flow",
+        "masterLabel",
+        "namedCredential",
+        "notes",
+        "onUpdateAttributes",
+        "reconFilter",
+        "userAccountMapping",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, read_single_as, skip_xml_markup_attribute, Keys};
+        let mut slot_full_name = None;
+        let mut slot_approval_required = None;
+        let mut slot_connected_app = None;
+        let mut slot_enabled = None;
+        let mut slot_enabled_operations = None;
+        let mut slot_flow = None;
+        let mut slot_master_label = None;
+        let mut slot_named_credential = None;
+        let mut slot_notes = None;
+        let mut slot_on_update_attributes = None;
+        let mut slot_recon_filter = None;
+        let mut slot_user_account_mapping = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(&mut slot_approval_required, "approvalRequired", &mut map)?,
+                Some(2) => read_single(&mut slot_connected_app, "connectedApp", &mut map)?,
+                Some(3) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_enabled,
+                    "enabled",
+                    &mut map,
+                )?,
+                Some(4) => {
+                    read_single(&mut slot_enabled_operations, "enabledOperations", &mut map)?
+                }
+                Some(5) => read_single(&mut slot_flow, "flow", &mut map)?,
+                Some(6) => read_single(&mut slot_master_label, "masterLabel", &mut map)?,
+                Some(7) => read_single(&mut slot_named_credential, "namedCredential", &mut map)?,
+                Some(8) => read_single(&mut slot_notes, "notes", &mut map)?,
+                Some(9) => read_single(
+                    &mut slot_on_update_attributes,
+                    "onUpdateAttributes",
+                    &mut map,
+                )?,
+                Some(10) => read_single(&mut slot_recon_filter, "reconFilter", &mut map)?,
+                Some(11) => read_single(
+                    &mut slot_user_account_mapping,
+                    "userAccountMapping",
+                    &mut map,
+                )?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            approval_required: slot_approval_required.unwrap_or_default(),
+            connected_app: slot_connected_app.unwrap_or_default(),
+            enabled: slot_enabled.unwrap_or_default(),
+            enabled_operations: slot_enabled_operations.unwrap_or_default(),
+            flow: slot_flow.unwrap_or_default(),
+            master_label: slot_master_label.unwrap_or_default(),
+            named_credential: slot_named_credential.unwrap_or_default(),
+            notes: slot_notes.unwrap_or_default(),
+            on_update_attributes: slot_on_update_attributes.unwrap_or_default(),
+            recon_filter: slot_recon_filter.unwrap_or_default(),
+            user_account_mapping: slot_user_account_mapping.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl UserProvisioningConfig {

@@ -3,7 +3,7 @@
 /// The Metadata API type `RegltCntntActnDef`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-regltcntntactndef.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct RegltCntntActnDef {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -16,13 +16,43 @@ pub struct RegltCntntActnDef {
     pub description: Option<String>,
     #[serde(rename = "label", default)]
     pub label: String,
-    #[serde(
-        rename = "sortOrder",
-        default,
-        deserialize_with = "crate::empty_element::none_if_empty",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "sortOrder", default, skip_serializing_if = "Option::is_none")]
     pub sort_order: Option<i32>,
+}
+impl<'de> serde::Deserialize<'de> for RegltCntntActnDef {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for RegltCntntActnDef {
+    const NAME: &'static str = "RegltCntntActnDef";
+    const FIELDS: &'static [&'static str] = &["fullName", "description", "label", "sortOrder"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, read_single_as, skip_xml_markup_attribute, Keys};
+        let mut slot_full_name = None;
+        let mut slot_description = None;
+        let mut slot_label = None;
+        let mut slot_sort_order = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(2) => read_single(&mut slot_label, "label", &mut map)?,
+                Some(3) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_sort_order,
+                    "sortOrder",
+                    &mut map,
+                )?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            description: slot_description.unwrap_or_default(),
+            label: slot_label.unwrap_or_default(),
+            sort_order: slot_sort_order.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl RegltCntntActnDef {
@@ -132,7 +162,7 @@ impl crate::component::MetadataType for RegltCntntActnDef {
 /// The Metadata API type `RegltCntntActnTgtDef`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-regltcntntactntgtdef.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct RegltCntntActnTgtDef {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -151,6 +181,62 @@ pub struct RegltCntntActnTgtDef {
     pub reglt_cntnt_actn_def: String,
     #[serde(rename = "targetObjectApiName", default)]
     pub target_object_api_name: String,
+}
+impl<'de> serde::Deserialize<'de> for RegltCntntActnTgtDef {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for RegltCntntActnTgtDef {
+    const NAME: &'static str = "RegltCntntActnTgtDef";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "accessLevel",
+        "label",
+        "parentObjectFieldName",
+        "regltCntntActnDef",
+        "targetObjectApiName",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, skip_xml_markup_attribute, Keys};
+        let mut slot_full_name = None;
+        let mut slot_access_level = None;
+        let mut slot_label = None;
+        let mut slot_parent_object_field_name = None;
+        let mut slot_reglt_cntnt_actn_def = None;
+        let mut slot_target_object_api_name = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(&mut slot_access_level, "accessLevel", &mut map)?,
+                Some(2) => read_single(&mut slot_label, "label", &mut map)?,
+                Some(3) => read_single(
+                    &mut slot_parent_object_field_name,
+                    "parentObjectFieldName",
+                    &mut map,
+                )?,
+                Some(4) => read_single(
+                    &mut slot_reglt_cntnt_actn_def,
+                    "regltCntntActnDef",
+                    &mut map,
+                )?,
+                Some(5) => read_single(
+                    &mut slot_target_object_api_name,
+                    "targetObjectApiName",
+                    &mut map,
+                )?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            access_level: slot_access_level.unwrap_or_default(),
+            label: slot_label.unwrap_or_default(),
+            parent_object_field_name: slot_parent_object_field_name.unwrap_or_default(),
+            reglt_cntnt_actn_def: slot_reglt_cntnt_actn_def.unwrap_or_default(),
+            target_object_api_name: slot_target_object_api_name.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl RegltCntntActnTgtDef {
@@ -310,7 +396,7 @@ impl crate::component::MetadataType for RegltCntntActnTgtDef {
 /// The Metadata API type `RegltCntntPolicyDef`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-regltcntntpolicydef.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct RegltCntntPolicyDef {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -323,6 +409,58 @@ pub struct RegltCntntPolicyDef {
     pub reglt_cntnt_proc_sts_def: String,
     #[serde(rename = "regltCntntRoleDef", default)]
     pub reglt_cntnt_role_def: String,
+}
+impl<'de> serde::Deserialize<'de> for RegltCntntPolicyDef {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for RegltCntntPolicyDef {
+    const NAME: &'static str = "RegltCntntPolicyDef";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "label",
+        "regltCntntActnDef",
+        "regltCntntProcStsDef",
+        "regltCntntRoleDef",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, skip_xml_markup_attribute, Keys};
+        let mut slot_full_name = None;
+        let mut slot_label = None;
+        let mut slot_reglt_cntnt_actn_def = None;
+        let mut slot_reglt_cntnt_proc_sts_def = None;
+        let mut slot_reglt_cntnt_role_def = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(&mut slot_label, "label", &mut map)?,
+                Some(2) => read_single(
+                    &mut slot_reglt_cntnt_actn_def,
+                    "regltCntntActnDef",
+                    &mut map,
+                )?,
+                Some(3) => read_single(
+                    &mut slot_reglt_cntnt_proc_sts_def,
+                    "regltCntntProcStsDef",
+                    &mut map,
+                )?,
+                Some(4) => read_single(
+                    &mut slot_reglt_cntnt_role_def,
+                    "regltCntntRoleDef",
+                    &mut map,
+                )?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            label: slot_label.unwrap_or_default(),
+            reglt_cntnt_actn_def: slot_reglt_cntnt_actn_def.unwrap_or_default(),
+            reglt_cntnt_proc_sts_def: slot_reglt_cntnt_proc_sts_def.unwrap_or_default(),
+            reglt_cntnt_role_def: slot_reglt_cntnt_role_def.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl RegltCntntPolicyDef {
@@ -461,7 +599,7 @@ impl crate::component::MetadataType for RegltCntntPolicyDef {
 /// The Metadata API type `RegltCntntProcDef`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-regltcntntprocdef.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct RegltCntntProcDef {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -472,15 +610,45 @@ pub struct RegltCntntProcDef {
         skip_serializing_if = "Option::is_none"
     )]
     pub description: Option<String>,
-    #[serde(
-        rename = "isActive",
-        default,
-        deserialize_with = "crate::empty_element::none_if_empty",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "isActive", default, skip_serializing_if = "Option::is_none")]
     pub is_active: Option<bool>,
     #[serde(rename = "label", default)]
     pub label: String,
+}
+impl<'de> serde::Deserialize<'de> for RegltCntntProcDef {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for RegltCntntProcDef {
+    const NAME: &'static str = "RegltCntntProcDef";
+    const FIELDS: &'static [&'static str] = &["fullName", "description", "isActive", "label"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, read_single_as, skip_xml_markup_attribute, Keys};
+        let mut slot_full_name = None;
+        let mut slot_description = None;
+        let mut slot_is_active = None;
+        let mut slot_label = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(2) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_active,
+                    "isActive",
+                    &mut map,
+                )?,
+                Some(3) => read_single(&mut slot_label, "label", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            description: slot_description.unwrap_or_default(),
+            is_active: slot_is_active.unwrap_or_default(),
+            label: slot_label.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl RegltCntntProcDef {
@@ -592,7 +760,7 @@ impl crate::component::MetadataType for RegltCntntProcDef {
 /// The Metadata API type `RegltCntntProcStsDef`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-regltcntntprocstsdef.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct RegltCntntProcStsDef {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -609,6 +777,52 @@ pub struct RegltCntntProcStsDef {
     pub reglt_cntnt_sts_def: String,
     #[serde(rename = "sortOrder", default)]
     pub sort_order: i32,
+}
+impl<'de> serde::Deserialize<'de> for RegltCntntProcStsDef {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for RegltCntntProcStsDef {
+    const NAME: &'static str = "RegltCntntProcStsDef";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "processStage",
+        "regltCntntProcDef",
+        "regltCntntStsDef",
+        "sortOrder",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, skip_xml_markup_attribute, Keys};
+        let mut slot_full_name = None;
+        let mut slot_process_stage = None;
+        let mut slot_reglt_cntnt_proc_def = None;
+        let mut slot_reglt_cntnt_sts_def = None;
+        let mut slot_sort_order = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(&mut slot_process_stage, "processStage", &mut map)?,
+                Some(2) => read_single(
+                    &mut slot_reglt_cntnt_proc_def,
+                    "regltCntntProcDef",
+                    &mut map,
+                )?,
+                Some(3) => {
+                    read_single(&mut slot_reglt_cntnt_sts_def, "regltCntntStsDef", &mut map)?
+                }
+                Some(4) => read_single(&mut slot_sort_order, "sortOrder", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            process_stage: slot_process_stage.unwrap_or_default(),
+            reglt_cntnt_proc_def: slot_reglt_cntnt_proc_def.unwrap_or_default(),
+            reglt_cntnt_sts_def: slot_reglt_cntnt_sts_def.unwrap_or_default(),
+            sort_order: slot_sort_order.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl RegltCntntProcStsDef {
@@ -741,7 +955,7 @@ impl crate::component::MetadataType for RegltCntntProcStsDef {
 /// The Metadata API type `RegltCntntRoleDef`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-regltcntntroledef.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct RegltCntntRoleDef {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -752,21 +966,11 @@ pub struct RegltCntntRoleDef {
         skip_serializing_if = "Option::is_none"
     )]
     pub description: Option<String>,
-    #[serde(
-        rename = "isActive",
-        default,
-        deserialize_with = "crate::empty_element::none_if_empty",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "isActive", default, skip_serializing_if = "Option::is_none")]
     pub is_active: Option<bool>,
     #[serde(rename = "label", default)]
     pub label: String,
-    #[serde(
-        rename = "roleType",
-        default,
-        deserialize_with = "crate::empty_element::none_if_empty",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "roleType", default, skip_serializing_if = "Option::is_none")]
     pub role_type: Option<RegltCntntRoleType>,
     #[serde(
         rename = "sourceSystemIdentifier",
@@ -780,6 +984,66 @@ pub struct RegltCntntRoleDef {
         skip_serializing_if = "Option::is_none"
     )]
     pub source_system_name: Option<String>,
+}
+impl<'de> serde::Deserialize<'de> for RegltCntntRoleDef {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for RegltCntntRoleDef {
+    const NAME: &'static str = "RegltCntntRoleDef";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "description",
+        "isActive",
+        "label",
+        "roleType",
+        "sourceSystemIdentifier",
+        "sourceSystemName",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, read_single_as, skip_xml_markup_attribute, Keys};
+        let mut slot_full_name = None;
+        let mut slot_description = None;
+        let mut slot_is_active = None;
+        let mut slot_label = None;
+        let mut slot_role_type = None;
+        let mut slot_source_system_identifier = None;
+        let mut slot_source_system_name = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(2) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_active,
+                    "isActive",
+                    &mut map,
+                )?,
+                Some(3) => read_single(&mut slot_label, "label", &mut map)?,
+                Some(4) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_role_type,
+                    "roleType",
+                    &mut map,
+                )?,
+                Some(5) => read_single(
+                    &mut slot_source_system_identifier,
+                    "sourceSystemIdentifier",
+                    &mut map,
+                )?,
+                Some(6) => read_single(&mut slot_source_system_name, "sourceSystemName", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            description: slot_description.unwrap_or_default(),
+            is_active: slot_is_active.unwrap_or_default(),
+            label: slot_label.unwrap_or_default(),
+            role_type: slot_role_type.unwrap_or_default(),
+            source_system_identifier: slot_source_system_identifier.unwrap_or_default(),
+            source_system_name: slot_source_system_name.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl RegltCntntRoleDef {
@@ -1007,7 +1271,7 @@ impl crate::descriptor::Described for RegltCntntRoleType {
 /// The Metadata API type `RegltCntntStsDef`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-regltcntntstsdef.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct RegltCntntStsDef {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -1020,6 +1284,34 @@ pub struct RegltCntntStsDef {
     pub description: Option<String>,
     #[serde(rename = "label", default)]
     pub label: String,
+}
+impl<'de> serde::Deserialize<'de> for RegltCntntStsDef {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for RegltCntntStsDef {
+    const NAME: &'static str = "RegltCntntStsDef";
+    const FIELDS: &'static [&'static str] = &["fullName", "description", "label"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, skip_xml_markup_attribute, Keys};
+        let mut slot_full_name = None;
+        let mut slot_description = None;
+        let mut slot_label = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(2) => read_single(&mut slot_label, "label", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            description: slot_description.unwrap_or_default(),
+            label: slot_label.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl RegltCntntStsDef {
@@ -1113,7 +1405,7 @@ impl crate::component::MetadataType for RegltCntntStsDef {
 /// The Metadata API type `RegltCntntTypeRoleDef`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-regltcntnttyperoledef.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct RegltCntntTypeRoleDef {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -1124,6 +1416,50 @@ pub struct RegltCntntTypeRoleDef {
     pub reglt_cntnt_role_def: String,
     #[serde(rename = "regltCntntTypeDef", default)]
     pub reglt_cntnt_type_def: String,
+}
+impl<'de> serde::Deserialize<'de> for RegltCntntTypeRoleDef {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for RegltCntntTypeRoleDef {
+    const NAME: &'static str = "RegltCntntTypeRoleDef";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "label",
+        "regltCntntRoleDef",
+        "regltCntntTypeDef",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, skip_xml_markup_attribute, Keys};
+        let mut slot_full_name = None;
+        let mut slot_label = None;
+        let mut slot_reglt_cntnt_role_def = None;
+        let mut slot_reglt_cntnt_type_def = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(&mut slot_label, "label", &mut map)?,
+                Some(2) => read_single(
+                    &mut slot_reglt_cntnt_role_def,
+                    "regltCntntRoleDef",
+                    &mut map,
+                )?,
+                Some(3) => read_single(
+                    &mut slot_reglt_cntnt_type_def,
+                    "regltCntntTypeDef",
+                    &mut map,
+                )?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            label: slot_label.unwrap_or_default(),
+            reglt_cntnt_role_def: slot_reglt_cntnt_role_def.unwrap_or_default(),
+            reglt_cntnt_type_def: slot_reglt_cntnt_type_def.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl RegltCntntTypeRoleDef {

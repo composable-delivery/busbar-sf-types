@@ -3,7 +3,10 @@
 //! every feature enabled.
 
 use busbar_sf_types::descriptor::{catalog, Described, TypeDescriptor, TypeKind};
-use busbar_sf_types::dyn_component::{parse_component, DynComponent, ParseComponentError};
+use busbar_sf_types::document::Document;
+use busbar_sf_types::dyn_component::{
+    parse_component, read_component, DynComponent, ParseComponentError,
+};
 use busbar_sf_types::metadata::fleetmanagement::IndustriesManufacturingSettings;
 use busbar_sf_types::metadata::objects::CustomFieldTranslation;
 use busbar_sf_types::registry::{self, RegisteredType};
@@ -101,10 +104,21 @@ fn the_member_of_every_settings_type_followed_by_settings_is_its_root_element() 
             .unwrap_or_else(|| panic!("{name} has a member"));
         let root = format!("{member}Settings");
         assert_eq!(root, name);
-        // The refusal of a document with another root element names the root the type reads.
+        // The refusal of a `Document` with another root element names the root the type reads,
+        // and a text with another root element is refused for that element.
         let mismatch = format!("the root element is not named {root}");
-        let other = parse_component(name, &format!(r#"<Other xmlns="{NAMESPACE}"/>"#));
-        assert_eq!(refusal(other).last(), Some(&mismatch), "{name}");
+        let other = format!(r#"<Other xmlns="{NAMESPACE}"/>"#);
+        let document = Document::parse(&other).expect("well-formed");
+        assert_eq!(
+            refusal(read_component(name, &document)).last(),
+            Some(&mismatch),
+            "{name}"
+        );
+        assert_eq!(
+            refusal(parse_component(name, &other)),
+            ["the document holds elements or attributes the type does not declare: Other"],
+            "{name}"
+        );
         // A document with that root is read, or refused for its content: an empty document
         // lacks the required elements of some types. One that is read is written with the
         // same root.

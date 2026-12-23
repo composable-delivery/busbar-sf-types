@@ -64,7 +64,7 @@ impl crate::descriptor::Described for ClassificationType {
 /// The Metadata API type `FieldRestrictionRule`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-fieldrestrictionrule.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct FieldRestrictionRule {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -76,7 +76,6 @@ pub struct FieldRestrictionRule {
     #[serde(
         rename = "classificationType",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub classification_type: Option<ClassificationType>,
@@ -98,6 +97,77 @@ pub struct FieldRestrictionRule {
     pub user_criteria: String,
     #[serde(rename = "version", default)]
     pub version: i32,
+}
+impl<'de> serde::Deserialize<'de> for FieldRestrictionRule {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for FieldRestrictionRule {
+    const NAME: &'static str = "FieldRestrictionRule";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "active",
+        "classification",
+        "classificationType",
+        "description",
+        "enforcementType",
+        "masterLabel",
+        "recordFilter",
+        "targetEntity",
+        "userCriteria",
+        "version",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{
+            append, read_single, read_single_as, required, skip_xml_markup_attribute, Keys,
+        };
+        let mut slot_full_name = None;
+        let mut slot_active = None;
+        let mut slot_classification = Default::default();
+        let mut slot_classification_type = None;
+        let mut slot_description = None;
+        let mut slot_enforcement_type = None;
+        let mut slot_master_label = None;
+        let mut slot_record_filter = None;
+        let mut slot_target_entity = None;
+        let mut slot_user_criteria = None;
+        let mut slot_version = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(&mut slot_active, "active", &mut map)?,
+                Some(2) => append(&mut slot_classification, &mut map)?,
+                Some(3) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_classification_type,
+                    "classificationType",
+                    &mut map,
+                )?,
+                Some(4) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(5) => read_single(&mut slot_enforcement_type, "enforcementType", &mut map)?,
+                Some(6) => read_single(&mut slot_master_label, "masterLabel", &mut map)?,
+                Some(7) => read_single(&mut slot_record_filter, "recordFilter", &mut map)?,
+                Some(8) => read_single(&mut slot_target_entity, "targetEntity", &mut map)?,
+                Some(9) => read_single(&mut slot_user_criteria, "userCriteria", &mut map)?,
+                Some(10) => read_single(&mut slot_version, "version", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        let slot_enforcement_type = required(slot_enforcement_type, "enforcementType", &map)?;
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            active: slot_active.unwrap_or_default(),
+            classification: slot_classification,
+            classification_type: slot_classification_type.unwrap_or_default(),
+            description: slot_description.unwrap_or_default(),
+            enforcement_type: slot_enforcement_type,
+            master_label: slot_master_label.unwrap_or_default(),
+            record_filter: slot_record_filter.unwrap_or_default(),
+            target_entity: slot_target_entity.unwrap_or_default(),
+            user_criteria: slot_user_criteria.unwrap_or_default(),
+            version: slot_version.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl FieldRestrictionRule {
@@ -348,7 +418,7 @@ impl crate::component::MetadataType for FieldRestrictionRule {
 /// The Metadata API type `FieldSrcTrgtRelationship`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-fieldsrctrgtrelationship.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct FieldSrcTrgtRelationship {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -379,6 +449,85 @@ pub struct FieldSrcTrgtRelationship {
     pub target_entity: String,
     #[serde(rename = "targetFieldName", default)]
     pub target_field_name: String,
+}
+impl<'de> serde::Deserialize<'de> for FieldSrcTrgtRelationship {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for FieldSrcTrgtRelationship {
+    const NAME: &'static str = "FieldSrcTrgtRelationship";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "definitionCreationType",
+        "lookupFieldName",
+        "masterLabel",
+        "owner",
+        "relationshipCardinality",
+        "sourceEntity",
+        "sourceFieldName",
+        "targetEntity",
+        "targetFieldName",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, required, skip_xml_markup_attribute, Keys};
+        let mut slot_full_name = None;
+        let mut slot_definition_creation_type = None;
+        let mut slot_lookup_field_name = None;
+        let mut slot_master_label = None;
+        let mut slot_owner = None;
+        let mut slot_relationship_cardinality = None;
+        let mut slot_source_entity = None;
+        let mut slot_source_field_name = None;
+        let mut slot_target_entity = None;
+        let mut slot_target_field_name = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(
+                    &mut slot_definition_creation_type,
+                    "definitionCreationType",
+                    &mut map,
+                )?,
+                Some(2) => read_single(&mut slot_lookup_field_name, "lookupFieldName", &mut map)?,
+                Some(3) => read_single(&mut slot_master_label, "masterLabel", &mut map)?,
+                Some(4) => read_single(&mut slot_owner, "owner", &mut map)?,
+                Some(5) => read_single(
+                    &mut slot_relationship_cardinality,
+                    "relationshipCardinality",
+                    &mut map,
+                )?,
+                Some(6) => read_single(&mut slot_source_entity, "sourceEntity", &mut map)?,
+                Some(7) => read_single(&mut slot_source_field_name, "sourceFieldName", &mut map)?,
+                Some(8) => read_single(&mut slot_target_entity, "targetEntity", &mut map)?,
+                Some(9) => read_single(&mut slot_target_field_name, "targetFieldName", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        let slot_definition_creation_type = required(
+            slot_definition_creation_type,
+            "definitionCreationType",
+            &map,
+        )?;
+        let slot_owner = required(slot_owner, "owner", &map)?;
+        let slot_relationship_cardinality = required(
+            slot_relationship_cardinality,
+            "relationshipCardinality",
+            &map,
+        )?;
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            definition_creation_type: slot_definition_creation_type,
+            lookup_field_name: slot_lookup_field_name.unwrap_or_default(),
+            master_label: slot_master_label.unwrap_or_default(),
+            owner: slot_owner,
+            relationship_cardinality: slot_relationship_cardinality,
+            source_entity: slot_source_entity.unwrap_or_default(),
+            source_field_name: slot_source_field_name.unwrap_or_default(),
+            target_entity: slot_target_entity.unwrap_or_default(),
+            target_field_name: slot_target_field_name.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl FieldSrcTrgtRelationship {

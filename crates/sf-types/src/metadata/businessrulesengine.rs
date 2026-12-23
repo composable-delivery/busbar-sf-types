@@ -3,7 +3,7 @@
 /// The Metadata API type `ExpressionSetObjectAlias`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-expressionsetobjectalias.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ExpressionSetObjectAlias {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -16,6 +16,50 @@ pub struct ExpressionSetObjectAlias {
     pub object_api_name: String,
     #[serde(rename = "usageType")]
     pub usage_type: crate::common::ExpsSetProcessType,
+}
+impl<'de> serde::Deserialize<'de> for ExpressionSetObjectAlias {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for ExpressionSetObjectAlias {
+    const NAME: &'static str = "ExpressionSetObjectAlias";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "dataType",
+        "mappings",
+        "objectApiName",
+        "usageType",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{
+            append, read_single, required, skip_xml_markup_attribute, Keys,
+        };
+        let mut slot_full_name = None;
+        let mut slot_data_type = None;
+        let mut slot_mappings = Default::default();
+        let mut slot_object_api_name = None;
+        let mut slot_usage_type = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(&mut slot_data_type, "dataType", &mut map)?,
+                Some(2) => append(&mut slot_mappings, &mut map)?,
+                Some(3) => read_single(&mut slot_object_api_name, "objectApiName", &mut map)?,
+                Some(4) => read_single(&mut slot_usage_type, "usageType", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        let slot_data_type = required(slot_data_type, "dataType", &map)?;
+        let slot_usage_type = required(slot_usage_type, "usageType", &map)?;
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            data_type: slot_data_type,
+            mappings: slot_mappings,
+            object_api_name: slot_object_api_name.unwrap_or_default(),
+            usage_type: slot_usage_type,
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl ExpressionSetObjectAlias {
@@ -150,20 +194,14 @@ impl crate::component::MetadataType for ExpressionSetObjectAlias {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ExpressionSetObjectAliasField {
-    #[serde(
-        rename = "dataType",
-        default,
-        deserialize_with = "crate::empty_element::none_if_empty",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "dataType", default, skip_serializing_if = "Option::is_none")]
     pub data_type: Option<crate::common::ExpsSetDataType>,
     #[serde(
         rename = "decimalScale",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub decimal_scale: Option<i32>,
@@ -171,6 +209,46 @@ pub struct ExpressionSetObjectAliasField {
     pub field_alias: String,
     #[serde(rename = "sourceFieldName", default)]
     pub source_field_name: String,
+}
+impl<'de> serde::Deserialize<'de> for ExpressionSetObjectAliasField {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for ExpressionSetObjectAliasField {
+    const NAME: &'static str = "ExpressionSetObjectAliasField";
+    const FIELDS: &'static [&'static str] =
+        &["dataType", "decimalScale", "fieldAlias", "sourceFieldName"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, read_single_as, skip_xml_markup_attribute, Keys};
+        let mut slot_data_type = None;
+        let mut slot_decimal_scale = None;
+        let mut slot_field_alias = None;
+        let mut slot_source_field_name = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_data_type,
+                    "dataType",
+                    &mut map,
+                )?,
+                Some(1) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_decimal_scale,
+                    "decimalScale",
+                    &mut map,
+                )?,
+                Some(2) => read_single(&mut slot_field_alias, "fieldAlias", &mut map)?,
+                Some(3) => read_single(&mut slot_source_field_name, "sourceFieldName", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            data_type: slot_data_type.unwrap_or_default(),
+            decimal_scale: slot_decimal_scale.unwrap_or_default(),
+            field_alias: slot_field_alias.unwrap_or_default(),
+            source_field_name: slot_source_field_name.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl ExpressionSetObjectAliasField {

@@ -3,17 +3,12 @@
 /// The Metadata API type `CampaignInfluenceModel`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-campaigninfluencemodel.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct CampaignInfluenceModel {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
-    #[serde(
-        rename = "isActive",
-        default,
-        deserialize_with = "crate::empty_element::none_if_empty",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "isActive", default, skip_serializing_if = "Option::is_none")]
     pub is_active: Option<bool>,
     #[serde(rename = "isDefaultModel", default)]
     pub is_default_model: bool,
@@ -33,6 +28,58 @@ pub struct CampaignInfluenceModel {
         skip_serializing_if = "Option::is_none"
     )]
     pub record_preference: Option<String>,
+}
+impl<'de> serde::Deserialize<'de> for CampaignInfluenceModel {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for CampaignInfluenceModel {
+    const NAME: &'static str = "CampaignInfluenceModel";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "isActive",
+        "isDefaultModel",
+        "isModelLocked",
+        "modelDescription",
+        "name",
+        "recordPreference",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, read_single_as, skip_xml_markup_attribute, Keys};
+        let mut slot_full_name = None;
+        let mut slot_is_active = None;
+        let mut slot_is_default_model = None;
+        let mut slot_is_model_locked = None;
+        let mut slot_model_description = None;
+        let mut slot_name = None;
+        let mut slot_record_preference = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_active,
+                    "isActive",
+                    &mut map,
+                )?,
+                Some(2) => read_single(&mut slot_is_default_model, "isDefaultModel", &mut map)?,
+                Some(3) => read_single(&mut slot_is_model_locked, "isModelLocked", &mut map)?,
+                Some(4) => read_single(&mut slot_model_description, "modelDescription", &mut map)?,
+                Some(5) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(6) => read_single(&mut slot_record_preference, "recordPreference", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            is_active: slot_is_active.unwrap_or_default(),
+            is_default_model: slot_is_default_model.unwrap_or_default(),
+            is_model_locked: slot_is_model_locked.unwrap_or_default(),
+            model_description: slot_model_description.unwrap_or_default(),
+            name: slot_name.unwrap_or_default(),
+            record_preference: slot_record_preference.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl CampaignInfluenceModel {
@@ -199,11 +246,33 @@ impl crate::component::MetadataType for CampaignInfluenceModel {
 /// The Metadata API type `MarketSegment`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-marketsegment.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct MarketSegment {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
+}
+impl<'de> serde::Deserialize<'de> for MarketSegment {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for MarketSegment {
+    const NAME: &'static str = "MarketSegment";
+    const FIELDS: &'static [&'static str] = &["fullName"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, skip_xml_markup_attribute, Keys};
+        let mut slot_full_name = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl MarketSegment {
@@ -255,11 +324,33 @@ impl crate::component::MetadataType for MarketSegment {
 /// The Metadata API type `MarketSegmentActivation`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-marketsegmentactivation.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct MarketSegmentActivation {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
+}
+impl<'de> serde::Deserialize<'de> for MarketSegmentActivation {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for MarketSegmentActivation {
+    const NAME: &'static str = "MarketSegmentActivation";
+    const FIELDS: &'static [&'static str] = &["fullName"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, skip_xml_markup_attribute, Keys};
+        let mut slot_full_name = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl MarketSegmentActivation {
@@ -312,7 +403,7 @@ impl crate::component::MetadataType for MarketSegmentActivation {
 /// The Metadata API type `MarketSegmentDefinition`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-marketsegmentdefinition.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct MarketSegmentDefinition {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -341,6 +432,59 @@ pub struct MarketSegmentDefinition {
     pub segment_on: Option<String>,
     #[serde(rename = "segmentType")]
     pub segment_type: MarketSegmentType,
+}
+impl<'de> serde::Deserialize<'de> for MarketSegmentDefinition {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for MarketSegmentDefinition {
+    const NAME: &'static str = "MarketSegmentDefinition";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "additionalMetadata",
+        "excludeCriteria",
+        "includeCriteria",
+        "masterLabel",
+        "segmentOn",
+        "segmentType",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, required, skip_xml_markup_attribute, Keys};
+        let mut slot_full_name = None;
+        let mut slot_additional_metadata = None;
+        let mut slot_exclude_criteria = None;
+        let mut slot_include_criteria = None;
+        let mut slot_master_label = None;
+        let mut slot_segment_on = None;
+        let mut slot_segment_type = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(
+                    &mut slot_additional_metadata,
+                    "additionalMetadata",
+                    &mut map,
+                )?,
+                Some(2) => read_single(&mut slot_exclude_criteria, "excludeCriteria", &mut map)?,
+                Some(3) => read_single(&mut slot_include_criteria, "includeCriteria", &mut map)?,
+                Some(4) => read_single(&mut slot_master_label, "masterLabel", &mut map)?,
+                Some(5) => read_single(&mut slot_segment_on, "segmentOn", &mut map)?,
+                Some(6) => read_single(&mut slot_segment_type, "segmentType", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        let slot_segment_type = required(slot_segment_type, "segmentType", &map)?;
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            additional_metadata: slot_additional_metadata.unwrap_or_default(),
+            exclude_criteria: slot_exclude_criteria.unwrap_or_default(),
+            include_criteria: slot_include_criteria.unwrap_or_default(),
+            master_label: slot_master_label.unwrap_or_default(),
+            segment_on: slot_segment_on.unwrap_or_default(),
+            segment_type: slot_segment_type,
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl MarketSegmentDefinition {
@@ -591,7 +735,7 @@ impl crate::descriptor::Described for MarketSegmentType {
 /// The Metadata API type `MarketingHierarchyGroupDef`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-marketinghierarchygroupdef.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct MarketingHierarchyGroupDef {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -602,17 +746,54 @@ pub struct MarketingHierarchyGroupDef {
         skip_serializing_if = "Option::is_none"
     )]
     pub description: Option<String>,
-    #[serde(
-        rename = "isActive",
-        default,
-        deserialize_with = "crate::empty_element::none_if_empty",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "isActive", default, skip_serializing_if = "Option::is_none")]
     pub is_active: Option<bool>,
     #[serde(rename = "label", default)]
     pub label: String,
     #[serde(rename = "usageType")]
     pub usage_type: MktHierarchyGroupUsageType,
+}
+impl<'de> serde::Deserialize<'de> for MarketingHierarchyGroupDef {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for MarketingHierarchyGroupDef {
+    const NAME: &'static str = "MarketingHierarchyGroupDef";
+    const FIELDS: &'static [&'static str] =
+        &["fullName", "description", "isActive", "label", "usageType"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{
+            read_single, read_single_as, required, skip_xml_markup_attribute, Keys,
+        };
+        let mut slot_full_name = None;
+        let mut slot_description = None;
+        let mut slot_is_active = None;
+        let mut slot_label = None;
+        let mut slot_usage_type = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(2) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_active,
+                    "isActive",
+                    &mut map,
+                )?,
+                Some(3) => read_single(&mut slot_label, "label", &mut map)?,
+                Some(4) => read_single(&mut slot_usage_type, "usageType", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        let slot_usage_type = required(slot_usage_type, "usageType", &map)?;
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            description: slot_description.unwrap_or_default(),
+            is_active: slot_is_active.unwrap_or_default(),
+            label: slot_label.unwrap_or_default(),
+            usage_type: slot_usage_type,
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl MarketingHierarchyGroupDef {
@@ -743,7 +924,7 @@ impl crate::component::MetadataType for MarketingHierarchyGroupDef {
 /// The Metadata API type `MarketingHierarchyGroupNodeDef`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-marketinghierarchygroupnodedef.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct MarketingHierarchyGroupNodeDef {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -762,6 +943,58 @@ pub struct MarketingHierarchyGroupNodeDef {
     pub marketing_hier_node_def: String,
     #[serde(rename = "parentRules", default)]
     pub parent_rules: Vec<MktHierGrpNodeRuleDef>,
+}
+impl<'de> serde::Deserialize<'de> for MarketingHierarchyGroupNodeDef {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for MarketingHierarchyGroupNodeDef {
+    const NAME: &'static str = "MarketingHierarchyGroupNodeDef";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "description",
+        "label",
+        "marketingHierGroupDef",
+        "marketingHierNodeDef",
+        "parentRules",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{append, read_single, skip_xml_markup_attribute, Keys};
+        let mut slot_full_name = None;
+        let mut slot_description = None;
+        let mut slot_label = None;
+        let mut slot_marketing_hier_group_def = None;
+        let mut slot_marketing_hier_node_def = None;
+        let mut slot_parent_rules = Default::default();
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(2) => read_single(&mut slot_label, "label", &mut map)?,
+                Some(3) => read_single(
+                    &mut slot_marketing_hier_group_def,
+                    "marketingHierGroupDef",
+                    &mut map,
+                )?,
+                Some(4) => read_single(
+                    &mut slot_marketing_hier_node_def,
+                    "marketingHierNodeDef",
+                    &mut map,
+                )?,
+                Some(5) => append(&mut slot_parent_rules, &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            description: slot_description.unwrap_or_default(),
+            label: slot_label.unwrap_or_default(),
+            marketing_hier_group_def: slot_marketing_hier_group_def.unwrap_or_default(),
+            marketing_hier_node_def: slot_marketing_hier_node_def.unwrap_or_default(),
+            parent_rules: slot_parent_rules,
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl MarketingHierarchyGroupNodeDef {
@@ -923,7 +1156,7 @@ impl crate::component::MetadataType for MarketingHierarchyGroupNodeDef {
 /// The Metadata API type `MarketingHierarchyNodeDef`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-marketinghierarchynodedef.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct MarketingHierarchyNodeDef {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -946,6 +1179,54 @@ pub struct MarketingHierarchyNodeDef {
         skip_serializing_if = "Option::is_none"
     )]
     pub associated_object_type: Option<String>,
+}
+impl<'de> serde::Deserialize<'de> for MarketingHierarchyNodeDef {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for MarketingHierarchyNodeDef {
+    const NAME: &'static str = "MarketingHierarchyNodeDef";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "description",
+        "isActive",
+        "label",
+        "sequence",
+        "associatedObjectType",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, skip_xml_markup_attribute, Keys};
+        let mut slot_full_name = None;
+        let mut slot_description = None;
+        let mut slot_is_active = None;
+        let mut slot_label = None;
+        let mut slot_sequence = None;
+        let mut slot_associated_object_type = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(2) => read_single(&mut slot_is_active, "isActive", &mut map)?,
+                Some(3) => read_single(&mut slot_label, "label", &mut map)?,
+                Some(4) => read_single(&mut slot_sequence, "sequence", &mut map)?,
+                Some(5) => read_single(
+                    &mut slot_associated_object_type,
+                    "associatedObjectType",
+                    &mut map,
+                )?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            description: slot_description.unwrap_or_default(),
+            is_active: slot_is_active.unwrap_or_default(),
+            label: slot_label.unwrap_or_default(),
+            sequence: slot_sequence.unwrap_or_default(),
+            associated_object_type: slot_associated_object_type.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl MarketingHierarchyNodeDef {
@@ -1095,7 +1376,7 @@ impl crate::component::MetadataType for MarketingHierarchyNodeDef {
 /// The Metadata API type `MktCalcInsightObjectDef`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-mktcalcinsightobjectdef.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct MktCalcInsightObjectDef {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -1122,6 +1403,53 @@ pub struct MktCalcInsightObjectDef {
     pub expression: Option<String>,
     #[serde(rename = "masterLabel", default)]
     pub master_label: String,
+}
+impl<'de> serde::Deserialize<'de> for MktCalcInsightObjectDef {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for MktCalcInsightObjectDef {
+    const NAME: &'static str = "MktCalcInsightObjectDef";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "builderExpression",
+        "creationType",
+        "description",
+        "expression",
+        "masterLabel",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, required, skip_xml_markup_attribute, Keys};
+        let mut slot_full_name = None;
+        let mut slot_builder_expression = None;
+        let mut slot_creation_type = None;
+        let mut slot_description = None;
+        let mut slot_expression = None;
+        let mut slot_master_label = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => {
+                    read_single(&mut slot_builder_expression, "builderExpression", &mut map)?
+                }
+                Some(2) => read_single(&mut slot_creation_type, "creationType", &mut map)?,
+                Some(3) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(4) => read_single(&mut slot_expression, "expression", &mut map)?,
+                Some(5) => read_single(&mut slot_master_label, "masterLabel", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        let slot_creation_type = required(slot_creation_type, "creationType", &map)?;
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            builder_expression: slot_builder_expression.unwrap_or_default(),
+            creation_type: slot_creation_type,
+            description: slot_description.unwrap_or_default(),
+            expression: slot_expression.unwrap_or_default(),
+            master_label: slot_master_label.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl MktCalcInsightObjectDef {
@@ -1273,7 +1601,7 @@ impl crate::component::MetadataType for MktCalcInsightObjectDef {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct MktDataConnection {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -1281,7 +1609,6 @@ pub struct MktDataConnection {
     #[serde(
         rename = "accessType",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub access_type: Option<MktDataConnectionAccessType>,
@@ -1296,7 +1623,6 @@ pub struct MktDataConnection {
     #[serde(
         rename = "connectionStatus",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub connection_status: Option<MktDataConnectionStatus>,
@@ -1320,6 +1646,99 @@ pub struct MktDataConnection {
     pub parameters: Vec<MktDataConnectionParam>,
     #[serde(rename = "shouldAutoCreatePolicies", default)]
     pub should_auto_create_policies: bool,
+}
+impl<'de> serde::Deserialize<'de> for MktDataConnection {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for MktDataConnection {
+    const NAME: &'static str = "MktDataConnection";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "accessType",
+        "baseConnection",
+        "connectionMethod",
+        "connectionStatus",
+        "connectorName",
+        "credentials",
+        "externalRecordIdentifier",
+        "isActivityEnabled",
+        "isSentosEnabled",
+        "masterLabel",
+        "parameters",
+        "shouldAutoCreatePolicies",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{
+            append, read_single, read_single_as, required, skip_xml_markup_attribute, Keys,
+        };
+        let mut slot_full_name = None;
+        let mut slot_access_type = None;
+        let mut slot_base_connection = None;
+        let mut slot_connection_method = None;
+        let mut slot_connection_status = None;
+        let mut slot_connector_name = None;
+        let mut slot_credentials = Default::default();
+        let mut slot_external_record_identifier = None;
+        let mut slot_is_activity_enabled = None;
+        let mut slot_is_sentos_enabled = None;
+        let mut slot_master_label = None;
+        let mut slot_parameters = Default::default();
+        let mut slot_should_auto_create_policies = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_access_type,
+                    "accessType",
+                    &mut map,
+                )?,
+                Some(2) => read_single(&mut slot_base_connection, "baseConnection", &mut map)?,
+                Some(3) => read_single(&mut slot_connection_method, "connectionMethod", &mut map)?,
+                Some(4) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_connection_status,
+                    "connectionStatus",
+                    &mut map,
+                )?,
+                Some(5) => read_single(&mut slot_connector_name, "connectorName", &mut map)?,
+                Some(6) => append(&mut slot_credentials, &mut map)?,
+                Some(7) => read_single(
+                    &mut slot_external_record_identifier,
+                    "externalRecordIdentifier",
+                    &mut map,
+                )?,
+                Some(8) => {
+                    read_single(&mut slot_is_activity_enabled, "isActivityEnabled", &mut map)?
+                }
+                Some(9) => read_single(&mut slot_is_sentos_enabled, "isSentosEnabled", &mut map)?,
+                Some(10) => read_single(&mut slot_master_label, "masterLabel", &mut map)?,
+                Some(11) => append(&mut slot_parameters, &mut map)?,
+                Some(12) => read_single(
+                    &mut slot_should_auto_create_policies,
+                    "shouldAutoCreatePolicies",
+                    &mut map,
+                )?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        let slot_connection_method = required(slot_connection_method, "connectionMethod", &map)?;
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            access_type: slot_access_type.unwrap_or_default(),
+            base_connection: slot_base_connection.unwrap_or_default(),
+            connection_method: slot_connection_method,
+            connection_status: slot_connection_status.unwrap_or_default(),
+            connector_name: slot_connector_name.unwrap_or_default(),
+            credentials: slot_credentials,
+            external_record_identifier: slot_external_record_identifier.unwrap_or_default(),
+            is_activity_enabled: slot_is_activity_enabled.unwrap_or_default(),
+            is_sentos_enabled: slot_is_sentos_enabled.unwrap_or_default(),
+            master_label: slot_master_label.unwrap_or_default(),
+            parameters: slot_parameters,
+            should_auto_create_policies: slot_should_auto_create_policies.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl MktDataConnection {
@@ -1669,7 +2088,7 @@ impl crate::descriptor::Described for MktDataConnectionAccessType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &MKT_DATA_CONNECTION_ACCESS_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct MktDataConnectionCred {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -1678,6 +2097,34 @@ pub struct MktDataConnectionCred {
     pub credential_name: String,
     #[serde(rename = "value", default)]
     pub value: String,
+}
+impl<'de> serde::Deserialize<'de> for MktDataConnectionCred {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for MktDataConnectionCred {
+    const NAME: &'static str = "MktDataConnectionCred";
+    const FIELDS: &'static [&'static str] = &["fullName", "credentialName", "value"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, skip_xml_markup_attribute, Keys};
+        let mut slot_full_name = None;
+        let mut slot_credential_name = None;
+        let mut slot_value = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(&mut slot_credential_name, "credentialName", &mut map)?,
+                Some(2) => read_single(&mut slot_value, "value", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            credential_name: slot_credential_name.unwrap_or_default(),
+            value: slot_value.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl MktDataConnectionCred {
@@ -1831,7 +2278,7 @@ impl crate::descriptor::Described for MktDataConnectionMethod {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &MKT_DATA_CONNECTION_METHOD_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct MktDataConnectionParam {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -1840,6 +2287,34 @@ pub struct MktDataConnectionParam {
     pub param_name: String,
     #[serde(rename = "value", default)]
     pub value: String,
+}
+impl<'de> serde::Deserialize<'de> for MktDataConnectionParam {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for MktDataConnectionParam {
+    const NAME: &'static str = "MktDataConnectionParam";
+    const FIELDS: &'static [&'static str] = &["fullName", "paramName", "value"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, skip_xml_markup_attribute, Keys};
+        let mut slot_full_name = None;
+        let mut slot_param_name = None;
+        let mut slot_value = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(&mut slot_param_name, "paramName", &mut map)?,
+                Some(2) => read_single(&mut slot_value, "value", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            param_name: slot_param_name.unwrap_or_default(),
+            value: slot_value.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl MktDataConnectionParam {
@@ -1931,7 +2406,7 @@ impl crate::component::MetadataType for MktDataConnectionParam {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct MktDataConnectionSrcParam {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -1940,6 +2415,34 @@ pub struct MktDataConnectionSrcParam {
     pub param_name: String,
     #[serde(rename = "value", default)]
     pub value: String,
+}
+impl<'de> serde::Deserialize<'de> for MktDataConnectionSrcParam {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for MktDataConnectionSrcParam {
+    const NAME: &'static str = "MktDataConnectionSrcParam";
+    const FIELDS: &'static [&'static str] = &["fullName", "paramName", "value"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, skip_xml_markup_attribute, Keys};
+        let mut slot_full_name = None;
+        let mut slot_param_name = None;
+        let mut slot_value = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(&mut slot_param_name, "paramName", &mut map)?,
+                Some(2) => read_single(&mut slot_value, "value", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            param_name: slot_param_name.unwrap_or_default(),
+            value: slot_value.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl MktDataConnectionSrcParam {
@@ -2124,7 +2627,7 @@ impl crate::descriptor::Described for MktDataConnectionStatus {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &MKT_DATA_CONNECTION_STATUS_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct MktDataTranField {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -2144,42 +2647,116 @@ pub struct MktDataTranField {
     #[serde(
         rename = "isDataRequired",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_data_required: Option<bool>,
-    #[serde(
-        rename = "length",
-        default,
-        deserialize_with = "crate::empty_element::none_if_empty",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "length", default, skip_serializing_if = "Option::is_none")]
     pub length: Option<i32>,
     #[serde(rename = "masterLabel", default)]
     pub master_label: String,
-    #[serde(
-        rename = "precision",
-        default,
-        deserialize_with = "crate::empty_element::none_if_empty",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "precision", default, skip_serializing_if = "Option::is_none")]
     pub precision: Option<i32>,
     #[serde(
         rename = "primaryIndexOrder",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub primary_index_order: Option<i32>,
-    #[serde(
-        rename = "scale",
-        default,
-        deserialize_with = "crate::empty_element::none_if_empty",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "scale", default, skip_serializing_if = "Option::is_none")]
     pub scale: Option<i32>,
     #[serde(rename = "sequence", default)]
     pub sequence: i32,
+}
+impl<'de> serde::Deserialize<'de> for MktDataTranField {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for MktDataTranField {
+    const NAME: &'static str = "MktDataTranField";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "creationType",
+        "datatype",
+        "dateFormat",
+        "externalName",
+        "isDataRequired",
+        "length",
+        "masterLabel",
+        "precision",
+        "primaryIndexOrder",
+        "scale",
+        "sequence",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{
+            read_single, read_single_as, required, skip_xml_markup_attribute, Keys,
+        };
+        let mut slot_full_name = None;
+        let mut slot_creation_type = None;
+        let mut slot_datatype = None;
+        let mut slot_date_format = None;
+        let mut slot_external_name = None;
+        let mut slot_is_data_required = None;
+        let mut slot_length = None;
+        let mut slot_master_label = None;
+        let mut slot_precision = None;
+        let mut slot_primary_index_order = None;
+        let mut slot_scale = None;
+        let mut slot_sequence = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(&mut slot_creation_type, "creationType", &mut map)?,
+                Some(2) => read_single(&mut slot_datatype, "datatype", &mut map)?,
+                Some(3) => read_single(&mut slot_date_format, "dateFormat", &mut map)?,
+                Some(4) => read_single(&mut slot_external_name, "externalName", &mut map)?,
+                Some(5) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_data_required,
+                    "isDataRequired",
+                    &mut map,
+                )?,
+                Some(6) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_length,
+                    "length",
+                    &mut map,
+                )?,
+                Some(7) => read_single(&mut slot_master_label, "masterLabel", &mut map)?,
+                Some(8) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_precision,
+                    "precision",
+                    &mut map,
+                )?,
+                Some(9) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_primary_index_order,
+                    "primaryIndexOrder",
+                    &mut map,
+                )?,
+                Some(10) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_scale,
+                    "scale",
+                    &mut map,
+                )?,
+                Some(11) => read_single(&mut slot_sequence, "sequence", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        let slot_creation_type = required(slot_creation_type, "creationType", &map)?;
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            creation_type: slot_creation_type,
+            datatype: slot_datatype.unwrap_or_default(),
+            date_format: slot_date_format.unwrap_or_default(),
+            external_name: slot_external_name.unwrap_or_default(),
+            is_data_required: slot_is_data_required.unwrap_or_default(),
+            length: slot_length.unwrap_or_default(),
+            master_label: slot_master_label.unwrap_or_default(),
+            precision: slot_precision.unwrap_or_default(),
+            primary_index_order: slot_primary_index_order.unwrap_or_default(),
+            scale: slot_scale.unwrap_or_default(),
+            sequence: slot_sequence.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl MktDataTranField {
@@ -2434,7 +3011,7 @@ impl crate::component::MetadataType for MktDataTranField {
 /// The Metadata API type `MktDataTranObject`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-mktdatatranobject.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct MktDataTranObject {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -2453,6 +3030,61 @@ pub struct MktDataTranObject {
     pub mkt_data_tran_fields: Vec<MktDataTranField>,
     #[serde(rename = "objectCategory", default)]
     pub object_category: String,
+}
+impl<'de> serde::Deserialize<'de> for MktDataTranObject {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for MktDataTranObject {
+    const NAME: &'static str = "MktDataTranObject";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "connector",
+        "creationType",
+        "dataSource",
+        "dataSourceObject",
+        "masterLabel",
+        "mktDataTranFields",
+        "objectCategory",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{
+            append, read_single, required, skip_xml_markup_attribute, Keys,
+        };
+        let mut slot_full_name = None;
+        let mut slot_connector = None;
+        let mut slot_creation_type = None;
+        let mut slot_data_source = None;
+        let mut slot_data_source_object = None;
+        let mut slot_master_label = None;
+        let mut slot_mkt_data_tran_fields = Default::default();
+        let mut slot_object_category = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(&mut slot_connector, "connector", &mut map)?,
+                Some(2) => read_single(&mut slot_creation_type, "creationType", &mut map)?,
+                Some(3) => read_single(&mut slot_data_source, "dataSource", &mut map)?,
+                Some(4) => read_single(&mut slot_data_source_object, "dataSourceObject", &mut map)?,
+                Some(5) => read_single(&mut slot_master_label, "masterLabel", &mut map)?,
+                Some(6) => append(&mut slot_mkt_data_tran_fields, &mut map)?,
+                Some(7) => read_single(&mut slot_object_category, "objectCategory", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        let slot_creation_type = required(slot_creation_type, "creationType", &map)?;
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            connector: slot_connector.unwrap_or_default(),
+            creation_type: slot_creation_type,
+            data_source: slot_data_source.unwrap_or_default(),
+            data_source_object: slot_data_source_object.unwrap_or_default(),
+            master_label: slot_master_label.unwrap_or_default(),
+            mkt_data_tran_fields: slot_mkt_data_tran_fields,
+            object_category: slot_object_category.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl MktDataTranObject {
@@ -2646,7 +3278,7 @@ impl crate::component::MetadataType for MktDataTranObject {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct MktDatalakeSrcKeyQualifier {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -2659,6 +3291,34 @@ pub struct MktDatalakeSrcKeyQualifier {
     pub description: Option<String>,
     #[serde(rename = "masterLabel", default)]
     pub master_label: String,
+}
+impl<'de> serde::Deserialize<'de> for MktDatalakeSrcKeyQualifier {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for MktDatalakeSrcKeyQualifier {
+    const NAME: &'static str = "MktDatalakeSrcKeyQualifier";
+    const FIELDS: &'static [&'static str] = &["fullName", "description", "masterLabel"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, skip_xml_markup_attribute, Keys};
+        let mut slot_full_name = None;
+        let mut slot_description = None;
+        let mut slot_master_label = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(2) => read_single(&mut slot_master_label, "masterLabel", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            description: slot_description.unwrap_or_default(),
+            master_label: slot_master_label.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl MktDatalakeSrcKeyQualifier {
@@ -2750,7 +3410,7 @@ impl crate::component::MetadataType for MktDatalakeSrcKeyQualifier {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct MktHierGrpNodeRuleDef {
     #[serde(
@@ -2759,12 +3419,7 @@ pub struct MktHierGrpNodeRuleDef {
         skip_serializing_if = "Option::is_none"
     )]
     pub eligible_parent_hier_grp_nd: Option<String>,
-    #[serde(
-        rename = "isActive",
-        default,
-        deserialize_with = "crate::empty_element::none_if_empty",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "isActive", default, skip_serializing_if = "Option::is_none")]
     pub is_active: Option<bool>,
     #[serde(rename = "relatedHierGroupNode", default)]
     pub related_hier_group_node: String,
@@ -2774,6 +3429,58 @@ pub struct MktHierGrpNodeRuleDef {
         skip_serializing_if = "Option::is_none"
     )]
     pub validation_error_message: Option<String>,
+}
+impl<'de> serde::Deserialize<'de> for MktHierGrpNodeRuleDef {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for MktHierGrpNodeRuleDef {
+    const NAME: &'static str = "MktHierGrpNodeRuleDef";
+    const FIELDS: &'static [&'static str] = &[
+        "eligibleParentHierGrpNd",
+        "isActive",
+        "relatedHierGroupNode",
+        "validationErrorMessage",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, read_single_as, skip_xml_markup_attribute, Keys};
+        let mut slot_eligible_parent_hier_grp_nd = None;
+        let mut slot_is_active = None;
+        let mut slot_related_hier_group_node = None;
+        let mut slot_validation_error_message = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(
+                    &mut slot_eligible_parent_hier_grp_nd,
+                    "eligibleParentHierGrpNd",
+                    &mut map,
+                )?,
+                Some(1) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_active,
+                    "isActive",
+                    &mut map,
+                )?,
+                Some(2) => read_single(
+                    &mut slot_related_hier_group_node,
+                    "relatedHierGroupNode",
+                    &mut map,
+                )?,
+                Some(3) => read_single(
+                    &mut slot_validation_error_message,
+                    "validationErrorMessage",
+                    &mut map,
+                )?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            eligible_parent_hier_grp_nd: slot_eligible_parent_hier_grp_nd.unwrap_or_default(),
+            is_active: slot_is_active.unwrap_or_default(),
+            related_hier_group_node: slot_related_hier_group_node.unwrap_or_default(),
+            validation_error_message: slot_validation_error_message.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl MktHierGrpNodeRuleDef {

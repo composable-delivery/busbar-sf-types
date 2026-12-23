@@ -3,7 +3,7 @@
 /// The Metadata API type `ReferralIntakeConfiguration`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-referralintakeconfiguration.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ReferralIntakeConfiguration {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -25,7 +25,6 @@ pub struct ReferralIntakeConfiguration {
     #[serde(
         rename = "isConfigurationDataSynced",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_configuration_data_synced: Option<bool>,
@@ -39,6 +38,68 @@ pub struct ReferralIntakeConfiguration {
         skip_serializing_if = "Option::is_none"
     )]
     pub omniscript_definition: Option<String>,
+}
+impl<'de> serde::Deserialize<'de> for ReferralIntakeConfiguration {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for ReferralIntakeConfiguration {
+    const NAME: &'static str = "ReferralIntakeConfiguration";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "contextDefinition",
+        "description",
+        "isActive",
+        "isConfigurationDataSynced",
+        "label",
+        "masterLabel",
+        "omniscriptDefinition",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, read_single_as, skip_xml_markup_attribute, Keys};
+        let mut slot_full_name = None;
+        let mut slot_context_definition = None;
+        let mut slot_description = None;
+        let mut slot_is_active = None;
+        let mut slot_is_configuration_data_synced = None;
+        let mut slot_label = None;
+        let mut slot_master_label = None;
+        let mut slot_omniscript_definition = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => {
+                    read_single(&mut slot_context_definition, "contextDefinition", &mut map)?
+                }
+                Some(2) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(3) => read_single(&mut slot_is_active, "isActive", &mut map)?,
+                Some(4) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_configuration_data_synced,
+                    "isConfigurationDataSynced",
+                    &mut map,
+                )?,
+                Some(5) => read_single(&mut slot_label, "label", &mut map)?,
+                Some(6) => read_single(&mut slot_master_label, "masterLabel", &mut map)?,
+                Some(7) => read_single(
+                    &mut slot_omniscript_definition,
+                    "omniscriptDefinition",
+                    &mut map,
+                )?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            context_definition: slot_context_definition.unwrap_or_default(),
+            description: slot_description.unwrap_or_default(),
+            is_active: slot_is_active.unwrap_or_default(),
+            is_configuration_data_synced: slot_is_configuration_data_synced.unwrap_or_default(),
+            label: slot_label.unwrap_or_default(),
+            master_label: slot_master_label.unwrap_or_default(),
+            omniscript_definition: slot_omniscript_definition.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl ReferralIntakeConfiguration {
@@ -220,7 +281,7 @@ impl crate::component::MetadataType for ReferralIntakeConfiguration {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ReferralReceiverConfiguration {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -239,6 +300,54 @@ pub struct ReferralReceiverConfiguration {
     pub master_label: String,
     #[serde(rename = "omniscriptDefinition", default)]
     pub omniscript_definition: String,
+}
+impl<'de> serde::Deserialize<'de> for ReferralReceiverConfiguration {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for ReferralReceiverConfiguration {
+    const NAME: &'static str = "ReferralReceiverConfiguration";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "description",
+        "isActive",
+        "label",
+        "masterLabel",
+        "omniscriptDefinition",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, skip_xml_markup_attribute, Keys};
+        let mut slot_full_name = None;
+        let mut slot_description = None;
+        let mut slot_is_active = None;
+        let mut slot_label = None;
+        let mut slot_master_label = None;
+        let mut slot_omniscript_definition = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(2) => read_single(&mut slot_is_active, "isActive", &mut map)?,
+                Some(3) => read_single(&mut slot_label, "label", &mut map)?,
+                Some(4) => read_single(&mut slot_master_label, "masterLabel", &mut map)?,
+                Some(5) => read_single(
+                    &mut slot_omniscript_definition,
+                    "omniscriptDefinition",
+                    &mut map,
+                )?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            description: slot_description.unwrap_or_default(),
+            is_active: slot_is_active.unwrap_or_default(),
+            label: slot_label.unwrap_or_default(),
+            master_label: slot_master_label.unwrap_or_default(),
+            omniscript_definition: slot_omniscript_definition.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl ReferralReceiverConfiguration {

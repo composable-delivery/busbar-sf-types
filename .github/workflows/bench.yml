@@ -1,7 +1,9 @@
 name: Benchmarks
 
-# Runs the two benchmarks of busbar-sf-types over the fixtures: `corpus` (throughput) and
-# `corpus_memory` (heap memory). The results are in the summary of the run and in its artifact.
+# Runs the benchmarks of busbar-sf-types over the latest default API version's fixtures:
+# `corpus_memory` (heap memory + per-feature breakdown), `corpus` (overall throughput), and
+# `by_feature` (per-feature throughput). Full runs also render `docs/reference/benchmarks.md`;
+# on `main`, a rolling PR updates the published docs page.
 
 on:
   push:
@@ -13,7 +15,15 @@ on:
       - "rust-toolchain.toml"
       - ".github/workflows/bench.yml"
   workflow_dispatch:
+    inputs:
+      features:
+        description: "Comma-separated Cargo features to benchmark (empty = full corpus + all features)"
+        required: false
+        default: ""
+        type: string
 
+# The job that builds and measures reads the repository only. The job that opens the pull request
+# for the benchmark page is the one that may write, and it runs no code of the crate.
 permissions:
   contents: read
 
@@ -24,6 +34,7 @@ concurrency:
 env:
   CARGO_TERM_COLOR: always
   CARGO_INCREMENTAL: 0
+  CARGO_BUILD_JOBS: 2
 
 jobs:
   corpus:
@@ -42,17 +53,70 @@ jobs:
           save-if: ${{ github.ref == 'refs/heads/main' }}
 
       # The memory numbers are exact: the benchmark counts allocations and takes no samples.
+      # They need no fast code, so this step builds with little optimization and without
+      # link-time optimization, which takes far less memory and time than the build of the
+      # throughput steps. The two throughput steps share the other build.
       - name: Measure heap memory
-        run: >-
-          cargo bench -p busbar-sf-types --bench corpus_memory --locked
-          --features full,dyn-component | tee memory.log
+        shell: bash
+        env:
+          CARGO_PROFILE_BENCH_OPT_LEVEL: 1
+          CARGO_PROFILE_BENCH_LTO: "false"
+          BENCH_FEATURES: ${{ inputs.features }}
+          BENCH_JSON_OUT: memory.json
+        run: |
+          set -o pipefail
+          if [ -n "$BENCH_FEATURES" ]; then
+            cargo bench -p busbar-sf-types --bench corpus_memory --locked \
+              --no-default-features --features "${BENCH_FEATURES},dyn-component" \
+              | tee memory.log
+          else
+            cargo bench -p busbar-sf-types --bench corpus_memory --locked \
+              --features full,dyn-component | tee memory.log
+          fi
 
       # The throughput numbers are those of a shared runner: compare them within one run.
       - name: Measure throughput
-        run: >-
-          cargo bench -p busbar-sf-types --bench corpus --locked
-          --features full,dyn-component -- --warm-up-time 1 --measurement-time 5
-          | tee throughput.log
+        if: ${{ inputs.features == '' }}
+        shell: bash
+        run: |
+          set -o pipefail
+          cargo bench -p busbar-sf-types --bench corpus --locked \
+            --features full,dyn-component -- --warm-up-time 1 --measurement-time 5 \
+            | tee throughput.log
+
+      - name: Measure per-feature throughput
+        shell: bash
+        env:
+          BENCH_FEATURES: ${{ inputs.features }}
+        run: |
+          set -o pipefail
+          if [ -n "$BENCH_FEATURES" ]; then
+            cargo bench -p busbar-sf-types --bench by_feature --locked \
+              --no-default-features --features "${BENCH_FEATURES},dyn-component" \
+              -- --warm-up-time 1 --measurement-time 3 | tee by_feature.log
+          else
+            cargo bench -p busbar-sf-types --bench by_feature --locked \
+              --features full,dyn-component -- --warm-up-time 0.5 --measurement-time 1 \
+              | tee by_feature.log
+          fi
+
+      - name: Set up Node
+        if: ${{ inputs.features == '' }}
+        uses: actions/setup-node@v6
+        with:
+          node-version: "22"
+
+      - name: Render benchmark docs
+        if: ${{ inputs.features == '' }}
+        shell: bash
+        run: |
+          node site/scripts/render-benchmarks.mjs \
+            --memory-json memory.json \
+            --criterion-dir target/criterion \
+            --commit "${{ github.sha }}" \
+            --run-url "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" \
+            --runner "ubuntu-latest" \
+            --out docs/reference/benchmarks.md
 
       - name: Summarize
         if: always()
@@ -62,14 +126,26 @@ jobs:
             echo "### Heap memory (\`corpus_memory\`)"
             echo ""
             echo '```text'
-            cat memory.log
+            if [ -f memory.log ]; then
+              cat memory.log
+            fi
             echo '```'
-            echo ""
-            echo "### Throughput on \`ubuntu-latest\` (\`corpus\`)"
-            echo ""
-            echo '```text'
-            grep -E "documents,|time:|thrpt:|^[0-9.]+/" throughput.log || cat throughput.log
-            echo '```'
+            if [ -f throughput.log ]; then
+              echo ""
+              echo "### Throughput on \`ubuntu-latest\` (\`corpus\`)"
+              echo ""
+              echo '```text'
+              grep -E "documents,|time:|thrpt:|^[0-9.]+/" throughput.log || cat throughput.log
+              echo '```'
+            fi
+            if [ -f by_feature.log ]; then
+              echo ""
+              echo "### Per-feature throughput on \`ubuntu-latest\` (\`by_feature\`)"
+              echo ""
+              echo '```text'
+              grep -E "documents,|time:|thrpt:|^[0-9.]+/" by_feature.log || cat by_feature.log
+              echo '```'
+            fi
           } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Upload the results
@@ -79,6 +155,65 @@ jobs:
           name: benchmark-results
           path: |
             memory.log
+            memory.json
             throughput.log
+            by_feature.log
+            docs/reference/benchmarks.md
             target/criterion/
           retention-days: 30
+
+      # The page alone, for the job that opens the pull request.
+      - name: Upload the benchmark page
+        if: ${{ github.ref == 'refs/heads/main' && inputs.features == '' }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: benchmark-page
+          path: docs/reference/benchmarks.md
+          if-no-files-found: error
+          retention-days: 1
+
+  # Opens the pull request that updates the benchmark page, or updates the open one. It takes the
+  # page the job above rendered and runs nothing of the crate, so the token that may write is
+  # given to these steps only.
+  page:
+    name: Benchmark page pull request
+    needs: corpus
+    if: ${{ github.ref == 'refs/heads/main' && inputs.features == '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          name: benchmark-page
+          path: docs/reference
+      - name: Open or update the pull request
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          if git diff --quiet docs/reference/benchmarks.md; then
+            echo "docs/reference/benchmarks.md is unchanged."
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email 'github-actions[bot]@users.noreply.github.com'
+          git checkout -B auto-bench/docs
+          git add docs/reference/benchmarks.md
+          git commit -m "docs: update benchmark results for ${GITHUB_SHA::8}"
+          git push --force origin auto-bench/docs
+          PR_NUMBER="$(gh pr list --head auto-bench/docs --state open --json number --jq '.[0].number // empty')"
+          BODY="Automated update of \`docs/reference/benchmarks.md\` from benchmark run ${RUN_URL} (commit \`${GITHUB_SHA::8}\`)."
+          if [ -n "$PR_NUMBER" ]; then
+            gh pr edit "$PR_NUMBER" --body "$BODY"
+          else
+            gh pr create \
+              --base main \
+              --head auto-bench/docs \
+              --title "docs: update benchmark results" \
+              --body "$BODY"
+          fi

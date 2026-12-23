@@ -3,7 +3,7 @@
 /// The Metadata API type `CustomFeedFilter`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-customfeedfilter.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct CustomFeedFilter {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -19,12 +19,57 @@ pub struct CustomFeedFilter {
     #[serde(
         rename = "isProtected",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_protected: Option<bool>,
     #[serde(rename = "label", default)]
     pub label: String,
+}
+impl<'de> serde::Deserialize<'de> for CustomFeedFilter {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for CustomFeedFilter {
+    const NAME: &'static str = "CustomFeedFilter";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "criteria",
+        "description",
+        "isProtected",
+        "label",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{
+            append, read_single, read_single_as, skip_xml_markup_attribute, Keys,
+        };
+        let mut slot_full_name = None;
+        let mut slot_criteria = Default::default();
+        let mut slot_description = None;
+        let mut slot_is_protected = None;
+        let mut slot_label = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => append(&mut slot_criteria, &mut map)?,
+                Some(2) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(3) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_protected,
+                    "isProtected",
+                    &mut map,
+                )?,
+                Some(4) => read_single(&mut slot_label, "label", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            criteria: slot_criteria,
+            description: slot_description.unwrap_or_default(),
+            is_protected: slot_is_protected.unwrap_or_default(),
+            label: slot_label.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl CustomFeedFilter {
@@ -154,7 +199,7 @@ impl crate::component::MetadataType for CustomFeedFilter {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct FeedFilterCriterion {
     #[serde(rename = "feedItemType")]
@@ -162,7 +207,6 @@ pub struct FeedFilterCriterion {
     #[serde(
         rename = "feedItemVisibility",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub feed_item_visibility: Option<FeedItemVisibility>,
@@ -172,6 +216,46 @@ pub struct FeedFilterCriterion {
         skip_serializing_if = "Option::is_none"
     )]
     pub related_s_object_type: Option<String>,
+}
+impl<'de> serde::Deserialize<'de> for FeedFilterCriterion {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for FeedFilterCriterion {
+    const NAME: &'static str = "FeedFilterCriterion";
+    const FIELDS: &'static [&'static str] =
+        &["feedItemType", "feedItemVisibility", "relatedSObjectType"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{
+            read_single, read_single_as, required, skip_xml_markup_attribute, Keys,
+        };
+        let mut slot_feed_item_type = None;
+        let mut slot_feed_item_visibility = None;
+        let mut slot_related_s_object_type = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_feed_item_type, "feedItemType", &mut map)?,
+                Some(1) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_feed_item_visibility,
+                    "feedItemVisibility",
+                    &mut map,
+                )?,
+                Some(2) => read_single(
+                    &mut slot_related_s_object_type,
+                    "relatedSObjectType",
+                    &mut map,
+                )?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        let slot_feed_item_type = required(slot_feed_item_type, "feedItemType", &map)?;
+        Ok(Self {
+            feed_item_type: slot_feed_item_type,
+            feed_item_visibility: slot_feed_item_visibility.unwrap_or_default(),
+            related_s_object_type: slot_related_s_object_type.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl FeedFilterCriterion {
@@ -319,17 +403,12 @@ impl crate::descriptor::Described for FeedItemVisibility {
 /// The Metadata API type `PostTemplate`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-posttemplate.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct PostTemplate {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
-    #[serde(
-        rename = "default",
-        default,
-        deserialize_with = "crate::empty_element::none_if_empty",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "default", default, skip_serializing_if = "Option::is_none")]
     pub default: Option<bool>,
     #[serde(
         rename = "description",
@@ -341,6 +420,47 @@ pub struct PostTemplate {
     pub fields: Vec<String>,
     #[serde(rename = "label", default)]
     pub label: String,
+}
+impl<'de> serde::Deserialize<'de> for PostTemplate {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for PostTemplate {
+    const NAME: &'static str = "PostTemplate";
+    const FIELDS: &'static [&'static str] =
+        &["fullName", "default", "description", "fields", "label"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{
+            append, read_single, read_single_as, skip_xml_markup_attribute, Keys,
+        };
+        let mut slot_full_name = None;
+        let mut slot_default = None;
+        let mut slot_description = None;
+        let mut slot_fields = Default::default();
+        let mut slot_label = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_default,
+                    "default",
+                    &mut map,
+                )?,
+                Some(2) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(3) => append(&mut slot_fields, &mut map)?,
+                Some(4) => read_single(&mut slot_label, "label", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            default: slot_default.unwrap_or_default(),
+            description: slot_description.unwrap_or_default(),
+            fields: slot_fields,
+            label: slot_label.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl PostTemplate {

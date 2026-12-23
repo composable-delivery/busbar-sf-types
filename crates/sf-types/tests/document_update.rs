@@ -13,12 +13,12 @@ use busbar_sf_types::descriptor::{
     TypeKind,
 };
 use busbar_sf_types::document::{Document, Limits, UpdateError};
-use busbar_sf_types::dyn_component::{parse_component, update_component, UpdateComponentError};
+use busbar_sf_types::dyn_component::{parse_component, update_component};
 use busbar_sf_types::metadata::ai::{MLDataDefinition, MLField};
 use busbar_sf_types::metadata::apex::{ApexClass, ApexCodeUnitStatus, ApexTestSuite};
 use busbar_sf_types::metadata::custommetadata::{CustomMetadata, CustomMetadataValue};
 use busbar_sf_types::packaging::packages::PackageVersion;
-use busbar_sf_types::traits::XmlSerializable;
+use busbar_sf_types::traits::{XmlError, XmlSerializable};
 use busbar_sf_types::xsi_value::XsiValue;
 use serde::{Deserialize, Serialize};
 
@@ -65,9 +65,11 @@ fn item(major: i32) -> String {
     format!("<packageVersions><majorNumber>{major}</majorNumber><minorNumber>0</minorNumber></packageVersions>")
 }
 
-/// A `packageVersions` item with the element `<u>` that `PackageVersion` does not declare.
+/// A `packageVersions` item with content that `PackageVersion` does not declare and a typed
+/// read accepts: a namespace declaration, a comment and a processing instruction that hold
+/// `undeclared`.
 fn item_with(major: i32, undeclared: &str) -> String {
-    format!("<packageVersions><majorNumber>{major}</majorNumber><minorNumber>0</minorNumber><u>{undeclared}</u></packageVersions>")
+    format!("<packageVersions xmlns:u=\"{undeclared}\"><majorNumber>{major}</majorNumber><minorNumber>0</minorNumber><!--{undeclared}--><?u {undeclared}?></packageVersions>")
 }
 
 /// A `packageVersions` item as an update inserts it into a document indented by four spaces.
@@ -121,9 +123,10 @@ fn a_changed_scalar_changes_only_the_text_of_its_element() {
 #[test]
 fn an_unchanged_part_keeps_its_order_comments_attributes_and_empty_elements() {
     let xml = format!(
-        "<?xml version='1.0'?>\n<!-- before -->\n<ApexClass fqn=\"MyClass\" xmlns='{NAMESPACE}'>\n\
+        "<?xml version='1.0'?>\n<!-- before -->\n<ApexClass xmlns:fqn=\"MyClass\" xmlns='{NAMESPACE}'>\n\
          \t<status>Active</status>\n\t<!-- between -->\n\t<apiVersion>66.0</apiVersion>\n\
-         \t<fullName/>\n\t<unknown a=\"1\"><b/></unknown>\n\t<content></content>\n</ApexClass>\n<!-- after -->\n"
+         \t<fullName/>\n\t<packageVersions xmlns:a=\"1\"><minorNumber>0</minorNumber><?b?><majorNumber>1</majorNumber></packageVersions>\n\
+         \t<content></content>\n</ApexClass>\n<!-- after -->\n"
     );
     let written = updated!(ApexClass, &xml, |class| {
         class.status = Some(ApexCodeUnitStatus::Deleted);
@@ -134,7 +137,7 @@ fn an_unchanged_part_keeps_its_order_comments_attributes_and_empty_elements() {
 #[test]
 fn a_document_updated_with_its_own_value_is_unchanged() {
     let xml = format!(
-        "\u{feff}<ApexClass fqn=\"x\" xmlns=\"{NAMESPACE}\">\r\n  <!-- c -->\r\n  <status>Active</status>\r\n  \
+        "\u{feff}<ApexClass xmlns:fqn=\"x\" xmlns=\"{NAMESPACE}\">\r\n  <!-- c -->\r\n  <status>Active</status>\r\n  \
          <apiVersion>66.00</apiVersion>\r\n  <fullName/>\r\n</ApexClass>"
     );
     let mut document = Document::parse(&xml).expect("parses");
@@ -364,11 +367,34 @@ fn an_optional_element_is_set_and_cleared() {
     assert_eq!(cleared, xml);
 }
 
+/// A document with an element the struct does not declare does not read as the type, so the
+/// update is refused for the elements, each listed by its path, and the document is unchanged.
 #[test]
-fn an_element_the_struct_does_not_declare_survives() {
+fn a_document_with_an_element_the_struct_does_not_declare_is_refused_and_left_unchanged() {
     let xml = class(
         "    <unknown>\n        <deep a=\"1\">text</deep>\n    </unknown>\n    <apiVersion>66.0</apiVersion>\n    \
          <status>Active</status>\n    <other/>\n",
+    );
+    let mut document = Document::parse(&xml).expect("the document parses");
+    let mut value = ApexClass::new(decimal("70.0"));
+    value.package_versions.push(version(1, 1));
+    let error = document.update(&value).expect_err("an undeclared element");
+    let UpdateError::Read(XmlError::Undeclared(elements)) = &error else {
+        panic!("{error:?}");
+    };
+    let paths: Vec<&str> = elements.iter().map(|element| element.path()).collect();
+    assert_eq!(paths, ["ApexClass/unknown", "ApexClass/other"]);
+    assert!(!format!("{error} {error:?}").contains("text"), "{error:?}");
+    assert_eq!(document.to_xml(), xml);
+}
+
+/// What the struct does not declare and a typed read accepts stays where it is: comments,
+/// processing instructions and namespace declarations.
+#[test]
+fn content_the_struct_does_not_declare_and_a_read_accepts_survives() {
+    let xml = class(
+        "    <!-- unknown\n        deep -->\n    <apiVersion xmlns:a=\"1\">66.0</apiVersion>\n    \
+         <status>Active</status>\n    <?other text?>\n",
     );
     let written = updated!(ApexClass, &xml, |class| {
         class.api_version = decimal("70.0");
@@ -377,9 +403,9 @@ fn an_element_the_struct_does_not_declare_survives() {
     assert_eq!(
         written,
         class(
-            "    <unknown>\n        <deep a=\"1\">text</deep>\n    </unknown>\n    <apiVersion>70.0</apiVersion>\n    \
+            "    <!-- unknown\n        deep -->\n    <apiVersion xmlns:a=\"1\">70.0</apiVersion>\n    \
              <packageVersions>\n        <majorNumber>1</majorNumber>\n        <minorNumber>1</minorNumber>\n    </packageVersions>\n    \
-             <status>Active</status>\n    <other/>\n"
+             <status>Active</status>\n    <?other text?>\n"
         )
     );
 }
@@ -750,8 +776,7 @@ fn a_component_is_refused_by_a_document_of_another_type() {
     assert!(
         matches!(
             &error,
-            UpdateComponentError::Update(UpdateError::RootMismatch { expected })
-                if expected == "ApexClass"
+            UpdateError::RootMismatch { expected } if expected == "ApexClass"
         ),
         "{error:?}"
     );
@@ -761,17 +786,9 @@ fn a_component_is_refused_by_a_document_of_another_type() {
     );
     let mut document = Document::parse(&broken).expect("parses");
     let error = update_component(&mut document, &*component).expect_err("does not read");
-    assert!(
-        matches!(error, UpdateComponentError::Update(UpdateError::Read(_))),
-        "{error:?}"
-    );
+    assert!(matches!(error, UpdateError::Read(_)), "{error:?}");
     assert_eq!(
         error.to_string(),
-        "the component was not written into the document"
-    );
-    let source = std::error::Error::source(&error).expect("the UpdateError is the source");
-    assert_eq!(
-        source.to_string(),
         "the document does not read as the type of the value"
     );
     assert_eq!(document.to_xml(), broken);
@@ -1049,13 +1066,22 @@ struct Gadget {
     name: String,
 }
 
-static GADGET_FIELDS: [FieldDescriptor; 1] = [FieldDescriptor::new(
-    "name",
-    "name",
-    Presence::Required,
-    Multiplicity::One,
-    FieldTarget::Scalar(ScalarKind::String),
-)];
+static GADGET_FIELDS: [FieldDescriptor; 2] = [
+    FieldDescriptor::new(
+        "kind",
+        "@kind",
+        Presence::Required,
+        Multiplicity::One,
+        FieldTarget::Scalar(ScalarKind::String),
+    ),
+    FieldDescriptor::new(
+        "name",
+        "name",
+        Presence::Required,
+        Multiplicity::One,
+        FieldTarget::Scalar(ScalarKind::String),
+    ),
+];
 static GADGET_DESCRIPTOR: TypeDescriptor = TypeDescriptor::new(
     "Gadget",
     Some("Gadget"),
@@ -1080,7 +1106,7 @@ impl MetadataType for Gadget {
 #[test]
 fn an_attribute_of_the_root_the_type_declares_is_updated() {
     let xml = format!(
-        "<Gadget xmlns=\"{NAMESPACE}\" kind=\"a\" extra=\"x\">\n  <!-- c -->\n  <name>n</name>\n</Gadget>\n"
+        "<Gadget xmlns=\"{NAMESPACE}\" kind=\"a\" xmlns:extra=\"x\">\n  <!-- c -->\n  <name>n</name>\n</Gadget>\n"
     );
     let written = updated!(Gadget, &xml, |gadget| gadget.kind = "b".to_owned());
     assert_eq!(written, xml.replace("kind=\"a\"", "kind=\"b\""));
@@ -1204,128 +1230,74 @@ fn record_holding(old_value: &str) -> String {
     )
 }
 
-/// Updates the value of the one `values` item of `xml` to the text `text`, checks that the
-/// document reads back as the value, and returns the text of the document.
-fn with_value_text(xml: &str, text: Option<&str>) -> String {
-    let mut document = Document::parse(xml).expect("the document parses");
+/// An element that holds text and an element its type does not declare does not read, so an
+/// update of its text is refused for the element and the document is unchanged. What the
+/// merge does with the text of such an element is tested on the three texts of a merge, in
+/// the unit tests of the document module.
+#[test]
+fn an_update_of_the_text_of_an_element_with_an_undeclared_child_is_refused() {
+    for old_value in [
+        "<value xsi:type=\"xsd:string\"><u/>\n</value>",
+        "<value xsi:type=\"xsd:string\">\n  <u/>\n</value>",
+        "<value xsi:type=\"xsd:string\"><u/>old\n</value>",
+        "<value xsi:type=\"xsd:string\">old<u/>\n</value>",
+        "<value xsi:type=\"xsd:string\">\n  <u/>old\n</value>",
+        "<value xsi:type=\"xsd:string\">\n  <u/>\n  old\n</value>",
+    ] {
+        let xml = record_holding(old_value);
+        let mut document = Document::parse(&xml).expect("the document parses");
+        let mut record = CustomMetadata::default();
+        let mut item = CustomMetadataValue::new("F__c");
+        item.value = Some(value(Some("xsd:string"), None, Some("new")));
+        record.values.push(item);
+        let error = document.update(&record).expect_err(old_value);
+        let UpdateError::Read(XmlError::Undeclared(elements)) = &error else {
+            panic!("{old_value}: {error:?}");
+        };
+        let paths: Vec<&str> = elements.iter().map(|element| element.path()).collect();
+        assert_eq!(paths, ["CustomMetadata/values/value/u"], "{old_value}");
+        assert_eq!(document.to_xml(), xml, "{old_value}");
+    }
+}
+
+/// A comment in an element that holds text goes with the text when the text changes, and a
+/// namespace declaration of the element stays.
+#[test]
+fn a_comment_in_an_element_goes_with_its_text_when_the_text_changes() {
+    let xml = record_holding("<value xsi:type=\"xsd:string\" xmlns:u=\"1\"><!--u-->old\n</value>");
+    let mut document = Document::parse(&xml).expect("the document parses");
     let mut record: CustomMetadata = document.read().expect("the document reads");
-    record.values[0].value = Some(value(Some("xsd:string"), None, text));
+    record.values[0].value = Some(value(Some("xsd:string"), None, Some("new")));
     apply(&mut document, &record);
-    document.to_xml()
-}
-
-#[test]
-fn text_added_to_an_element_with_an_undeclared_child_and_trailing_whitespace_reads_back() {
-    for (old_value, expected) in [
-        (
-            "<value xsi:type=\"xsd:string\"><u/>\n</value>",
-            "<value xsi:type=\"xsd:string\"><u/>new</value>",
-        ),
-        (
-            "<value xsi:type=\"xsd:string\">\n  <u/>\n</value>",
-            "<value xsi:type=\"xsd:string\">\n  <u/>new</value>",
-        ),
-    ] {
-        let written = with_value_text(&record_holding(old_value), Some("new"));
-        assert_eq!(written, record_holding(expected), "{old_value}");
-    }
-}
-
-#[test]
-fn text_changed_in_an_element_with_an_undeclared_child_and_whitespace_reads_back() {
-    for (old_value, expected) in [
-        (
-            "<value xsi:type=\"xsd:string\"><u/>old\n</value>",
-            "<value xsi:type=\"xsd:string\"><u/>new</value>",
-        ),
-        (
-            "<value xsi:type=\"xsd:string\">old<u/>\n</value>",
-            "<value xsi:type=\"xsd:string\"><u/>new</value>",
-        ),
-    ] {
-        let written = with_value_text(&record_holding(old_value), Some("new"));
-        assert_eq!(written, record_holding(expected), "{old_value}");
-    }
-}
-
-#[test]
-fn text_removed_from_an_element_with_an_undeclared_child_and_whitespace_reads_back() {
-    for (old_value, expected) in [
-        (
-            "<value xsi:type=\"xsd:string\"><u/>old\n</value>",
-            "<value xsi:type=\"xsd:string\"><u/></value>",
-        ),
-        (
-            "<value xsi:type=\"xsd:string\">\n  <u/>old\n</value>",
-            "<value xsi:type=\"xsd:string\">\n  <u/></value>",
-        ),
-        (
-            "<value xsi:type=\"xsd:string\">\n  <u/>\n  old\n</value>",
-            "<value xsi:type=\"xsd:string\">\n  <u/></value>",
-        ),
-    ] {
-        let written = with_value_text(&record_holding(old_value), None);
-        assert_eq!(written, record_holding(expected), "{old_value}");
-    }
-}
-
-/// Updates the document `xml`, whose one `values` item holds a value with a bare `type` or
-/// `nil` attribute, so that the value is `changed`, and returns the result of the update with
-/// the text of the document afterwards.
-fn update_with_bare_attribute(
-    xml: &str,
-    changed: Option<XsiValue>,
-) -> (Result<(), UpdateError>, String) {
-    let mut document = Document::parse(xml).expect("the document parses");
-    let mut record: CustomMetadata = document.read().expect("the document reads");
-    record.values[0].value = changed;
-    let result = document.update(&record);
-    (result, document.to_xml())
-}
-
-#[test]
-fn an_update_that_changes_the_type_or_nil_of_a_value_with_a_bare_attribute_is_refused() {
-    // `type` and `nil` in no namespace read as `xsi:type` and `xsi:nil`, and are not matched
-    // with the attributes of the instance namespace that the update writes.
-    let typed = record_holding("<value type=\"xsd:string\">x</value>");
-    let nil = record_holding("<value nil=\"true\"/>");
-    for (name, xml, changed) in [
-        (
-            "another type",
-            &typed,
-            value(Some("xsd:int"), None, Some("x")),
-        ),
-        ("type removed", &typed, value(None, None, Some("x"))),
-        ("nil set", &typed, value(None, Some("true"), None)),
-        ("nil removed", &nil, value(None, None, None)),
-    ] {
-        let (result, text) = update_with_bare_attribute(xml, Some(changed));
-        assert!(
-            matches!(result, Err(UpdateError::NotApplied { .. })),
-            "{name}: {result:?}"
-        );
-        assert_eq!(&text, xml, "{name}: a refused update leaves the document");
-    }
-}
-
-#[test]
-fn an_update_that_changes_other_parts_of_a_value_with_a_bare_attribute_keeps_the_attribute() {
-    let typed = record_holding("<value type=\"xsd:string\">x</value>");
-    let (result, text) =
-        update_with_bare_attribute(&typed, Some(value(Some("xsd:string"), None, Some("y"))));
-    assert!(result.is_ok(), "{result:?}");
-    assert_eq!(text, typed.replace(">x<", ">y<"));
-    // An attribute of the instance namespace is written beside a bare attribute of the other
-    // name when the result reads back as the value.
-    let nil = record_holding("<value nil=\"true\"/>");
-    let (result, text) =
-        update_with_bare_attribute(&nil, Some(value(Some("xsd:int"), Some("true"), None)));
-    assert!(result.is_ok(), "{result:?}");
     assert_eq!(
-        text,
-        nil.replace(
-            "<value nil=\"true\"/>",
-            "<value nil=\"true\" xsi:type=\"xsd:int\"/>"
-        )
+        document.to_xml(),
+        record_holding("<value xsi:type=\"xsd:string\" xmlns:u=\"1\">new</value>")
     );
+}
+
+/// A `type` or `nil` attribute without the `xsi` prefix is not the attribute of the instance
+/// namespace, and no type declares it, so the document does not read.
+#[test]
+fn a_value_with_a_type_or_nil_attribute_that_has_no_prefix_is_refused() {
+    for (attribute, xml) in [
+        (
+            "type",
+            record_holding("<value type=\"xsd:string\">x</value>"),
+        ),
+        ("nil", record_holding("<value nil=\"true\"/>")),
+    ] {
+        let document = Document::parse(&xml).expect("the document parses");
+        let error = document
+            .read::<CustomMetadata>()
+            .expect_err("an undeclared attribute");
+        let XmlError::Undeclared(found) = &error else {
+            panic!("{attribute}: {error:?}");
+        };
+        let paths: Vec<&str> = found.iter().map(|attribute| attribute.path()).collect();
+        assert_eq!(
+            paths,
+            [format!("CustomMetadata/values/value/@{attribute}")],
+            "{attribute}"
+        );
+    }
 }

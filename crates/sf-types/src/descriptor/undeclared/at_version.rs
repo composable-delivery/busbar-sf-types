@@ -5,6 +5,7 @@
 use super::{check, Undeclared, UndeclaredElement, UndeclaredValue};
 use crate::descriptor::versions::{check_supported, find};
 use crate::descriptor::{ApiVersion, FieldDescriptor, TypeDescriptor, VersionRange};
+use crate::document::Limits;
 use crate::traits::XmlError;
 use std::fmt;
 
@@ -81,7 +82,6 @@ impl At {
     }
 }
 
-#[cfg(feature = "dyn-component")]
 impl Reported {
     /// Writes ` at 67.0`, the version checked, unless it is the last supported version.
     pub(crate) fn write_version(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
@@ -317,5 +317,5 @@ pub(crate) fn undeclared_at(
     xml: &str,
 ) -> Result<Undeclared, XmlError> {
     check_supported(version)?;
-    check(descriptor, At(version), xml)
+    check(descriptor, At(version), xml, &Limits::DEFAULT)
 }

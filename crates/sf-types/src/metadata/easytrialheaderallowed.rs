@@ -3,7 +3,7 @@
 /// The Metadata API type `IntegArtifactDef`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-integartifactdef.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct IntegArtifactDef {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -16,13 +16,56 @@ pub struct IntegArtifactDef {
     pub group_id: String,
     #[serde(rename = "iconName", default, skip_serializing_if = "Option::is_none")]
     pub icon_name: Option<String>,
-    #[serde(
-        rename = "isGlobal",
-        default,
-        deserialize_with = "crate::empty_element::none_if_empty",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "isGlobal", default, skip_serializing_if = "Option::is_none")]
     pub is_global: Option<bool>,
+}
+impl<'de> serde::Deserialize<'de> for IntegArtifactDef {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for IntegArtifactDef {
+    const NAME: &'static str = "IntegArtifactDef";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "description",
+        "displayName",
+        "groupId",
+        "iconName",
+        "isGlobal",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, read_single_as, skip_xml_markup_attribute, Keys};
+        let mut slot_full_name = None;
+        let mut slot_description = None;
+        let mut slot_display_name = None;
+        let mut slot_group_id = None;
+        let mut slot_icon_name = None;
+        let mut slot_is_global = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(2) => read_single(&mut slot_display_name, "displayName", &mut map)?,
+                Some(3) => read_single(&mut slot_group_id, "groupId", &mut map)?,
+                Some(4) => read_single(&mut slot_icon_name, "iconName", &mut map)?,
+                Some(5) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_global,
+                    "isGlobal",
+                    &mut map,
+                )?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            description: slot_description.unwrap_or_default(),
+            display_name: slot_display_name.unwrap_or_default(),
+            group_id: slot_group_id.unwrap_or_default(),
+            icon_name: slot_icon_name.unwrap_or_default(),
+            is_global: slot_is_global.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl IntegArtifactDef {
@@ -171,7 +214,7 @@ impl crate::component::MetadataType for IntegArtifactDef {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct PaynowStarterUpgradeEnabledSettings {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -179,10 +222,38 @@ pub struct PaynowStarterUpgradeEnabledSettings {
     #[serde(
         rename = "paynowStarterUpgradeEnabled",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub paynow_starter_upgrade_enabled: Option<bool>,
+}
+impl<'de> serde::Deserialize<'de> for PaynowStarterUpgradeEnabledSettings {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for PaynowStarterUpgradeEnabledSettings {
+    const NAME: &'static str = "PaynowStarterUpgradeEnabledSettings";
+    const FIELDS: &'static [&'static str] = &["fullName", "paynowStarterUpgradeEnabled"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, read_single_as, skip_xml_markup_attribute, Keys};
+        let mut slot_full_name = None;
+        let mut slot_paynow_starter_upgrade_enabled = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_paynow_starter_upgrade_enabled,
+                    "paynowStarterUpgradeEnabled",
+                    &mut map,
+                )?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            paynow_starter_upgrade_enabled: slot_paynow_starter_upgrade_enabled.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl PaynowStarterUpgradeEnabledSettings {

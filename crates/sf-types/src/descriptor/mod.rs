@@ -30,9 +30,10 @@
 //! | [`undeclared_values`] | an element whose text is not a value of the enum its field holds |
 //! | [`nil_required_elements`] | an element that states `xsi:nil="true"` in a field that cannot be without a value |
 //!
-//! Each returns its findings in document order, with the path of each element, and a typed
-//! read does not report them: it ignores an undeclared element and fails at the first
-//! undeclared value. All three read the text under
+//! Each returns its findings in document order, with the path of each element. A typed read
+//! makes the three checks in one scan before it deserializes, and refuses a document for the
+//! first kind of finding it holds, with the [`XmlError`](crate::traits::XmlError) variant
+//! `Undeclared`, `UndeclaredValues` or `NilRequired`. All three read the text under
 //! [`Limits::DEFAULT`](crate::document::Limits::DEFAULT), accept at most
 //! [`UNDECLARED_MAX_DEPTH`] open elements and names of at most [`UNDECLARED_MAX_NAME_LEN`]
 //! bytes, and return at most [`UNDECLARED_MAX_REPORTED`] findings.
@@ -104,8 +105,7 @@ pub use requirements::{
 };
 pub use type_descriptor::{TypeDescriptor, TypeKind};
 pub use type_ref::TypeRef;
-#[cfg(feature = "dyn-component")]
-pub(crate) use undeclared::{at::Reported, undeclared, Undeclared};
+pub(crate) use undeclared::{check_declared, message};
 pub use undeclared::{
     nil_required_elements, undeclared_elements, undeclared_values, NilRequiredElement,
     UndeclaredElement, UndeclaredValue, UNDECLARED_MAX_DEPTH, UNDECLARED_MAX_NAME_LEN,

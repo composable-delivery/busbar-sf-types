@@ -256,7 +256,7 @@ impl crate::descriptor::Described for StepStandardActionType {
 /// The Metadata API type `TenantSecurityPlaybookDef`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-tenantsecurityplaybookdef.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct TenantSecurityPlaybookDef {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -265,6 +265,34 @@ pub struct TenantSecurityPlaybookDef {
     pub finding_category: String,
     #[serde(rename = "label", default)]
     pub label: String,
+}
+impl<'de> serde::Deserialize<'de> for TenantSecurityPlaybookDef {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for TenantSecurityPlaybookDef {
+    const NAME: &'static str = "TenantSecurityPlaybookDef";
+    const FIELDS: &'static [&'static str] = &["fullName", "findingCategory", "label"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, skip_xml_markup_attribute, Keys};
+        let mut slot_full_name = None;
+        let mut slot_finding_category = None;
+        let mut slot_label = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(&mut slot_finding_category, "findingCategory", &mut map)?,
+                Some(2) => read_single(&mut slot_label, "label", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            finding_category: slot_finding_category.unwrap_or_default(),
+            label: slot_label.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl TenantSecurityPlaybookDef {
@@ -359,7 +387,7 @@ impl crate::component::MetadataType for TenantSecurityPlaybookDef {
 /// The Metadata API type `TenantSecurityPlaybookDefStep`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-tenantsecurityplaybookdefstep.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct TenantSecurityPlaybookDefStep {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -379,6 +407,50 @@ pub struct TenantSecurityPlaybookDefStep {
         )
     )]
     pub step_ordinal: crate::Decimal,
+}
+impl<'de> serde::Deserialize<'de> for TenantSecurityPlaybookDefStep {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for TenantSecurityPlaybookDefStep {
+    const NAME: &'static str = "TenantSecurityPlaybookDefStep";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "label",
+        "playbookDefVersion",
+        "stepDefVersion",
+        "stepOrdinal",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, skip_xml_markup_attribute, Keys};
+        let mut slot_full_name = None;
+        let mut slot_label = None;
+        let mut slot_playbook_def_version = None;
+        let mut slot_step_def_version = None;
+        let mut slot_step_ordinal = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(&mut slot_label, "label", &mut map)?,
+                Some(2) => read_single(
+                    &mut slot_playbook_def_version,
+                    "playbookDefVersion",
+                    &mut map,
+                )?,
+                Some(3) => read_single(&mut slot_step_def_version, "stepDefVersion", &mut map)?,
+                Some(4) => read_single(&mut slot_step_ordinal, "stepOrdinal", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            label: slot_label.unwrap_or_default(),
+            playbook_def_version: slot_playbook_def_version.unwrap_or_default(),
+            step_def_version: slot_step_def_version.unwrap_or_default(),
+            step_ordinal: slot_step_ordinal.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl TenantSecurityPlaybookDefStep {
@@ -514,7 +586,7 @@ impl crate::component::MetadataType for TenantSecurityPlaybookDefStep {
 /// The Metadata API type `TenantSecurityPlaybookDefVer`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-tenantsecurityplaybookdefver.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct TenantSecurityPlaybookDefVer {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -534,6 +606,47 @@ pub struct TenantSecurityPlaybookDefVer {
         )
     )]
     pub version_number: crate::Decimal,
+}
+impl<'de> serde::Deserialize<'de> for TenantSecurityPlaybookDefVer {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for TenantSecurityPlaybookDefVer {
+    const NAME: &'static str = "TenantSecurityPlaybookDefVer";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "label",
+        "playbookDef",
+        "status",
+        "versionNumber",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, required, skip_xml_markup_attribute, Keys};
+        let mut slot_full_name = None;
+        let mut slot_label = None;
+        let mut slot_playbook_def = None;
+        let mut slot_status = None;
+        let mut slot_version_number = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(&mut slot_label, "label", &mut map)?,
+                Some(2) => read_single(&mut slot_playbook_def, "playbookDef", &mut map)?,
+                Some(3) => read_single(&mut slot_status, "status", &mut map)?,
+                Some(4) => read_single(&mut slot_version_number, "versionNumber", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        let slot_status = required(slot_status, "status", &map)?;
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            label: slot_label.unwrap_or_default(),
+            playbook_def: slot_playbook_def.unwrap_or_default(),
+            status: slot_status,
+            version_number: slot_version_number.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl TenantSecurityPlaybookDefVer {
@@ -669,7 +782,7 @@ impl crate::component::MetadataType for TenantSecurityPlaybookDefVer {
 /// The Metadata API type `TenantSecurityStepDef`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-tenantsecuritystepdef.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct TenantSecurityStepDef {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -678,6 +791,35 @@ pub struct TenantSecurityStepDef {
     pub label: String,
     #[serde(rename = "type")]
     pub r#type: StepDefType,
+}
+impl<'de> serde::Deserialize<'de> for TenantSecurityStepDef {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for TenantSecurityStepDef {
+    const NAME: &'static str = "TenantSecurityStepDef";
+    const FIELDS: &'static [&'static str] = &["fullName", "label", "type"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, required, skip_xml_markup_attribute, Keys};
+        let mut slot_full_name = None;
+        let mut slot_label = None;
+        let mut slot_type = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(&mut slot_label, "label", &mut map)?,
+                Some(2) => read_single(&mut slot_type, "type", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        let slot_type = required(slot_type, "type", &map)?;
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            label: slot_label.unwrap_or_default(),
+            r#type: slot_type,
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl TenantSecurityStepDef {
@@ -772,7 +914,7 @@ impl crate::component::MetadataType for TenantSecurityStepDef {
 /// The Metadata API type `TenantSecurityStepDefVer`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-tenantsecuritystepdefver.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct TenantSecurityStepDefVer {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -808,7 +950,6 @@ pub struct TenantSecurityStepDefVer {
     #[serde(
         rename = "standardActionType",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub standard_action_type: Option<StepStandardActionType>,
@@ -825,6 +966,82 @@ pub struct TenantSecurityStepDefVer {
         )
     )]
     pub version_number: crate::Decimal,
+}
+impl<'de> serde::Deserialize<'de> for TenantSecurityStepDefVer {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for TenantSecurityStepDefVer {
+    const NAME: &'static str = "TenantSecurityStepDefVer";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "actionType",
+        "description",
+        "displayText",
+        "flowApiName",
+        "flowInputParameters",
+        "label",
+        "standardActionType",
+        "status",
+        "stepDef",
+        "versionNumber",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{
+            read_single, read_single_as, required, skip_xml_markup_attribute, Keys,
+        };
+        let mut slot_full_name = None;
+        let mut slot_action_type = None;
+        let mut slot_description = None;
+        let mut slot_display_text = None;
+        let mut slot_flow_api_name = None;
+        let mut slot_flow_input_parameters = None;
+        let mut slot_label = None;
+        let mut slot_standard_action_type = None;
+        let mut slot_status = None;
+        let mut slot_step_def = None;
+        let mut slot_version_number = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(&mut slot_action_type, "actionType", &mut map)?,
+                Some(2) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(3) => read_single(&mut slot_display_text, "displayText", &mut map)?,
+                Some(4) => read_single(&mut slot_flow_api_name, "flowApiName", &mut map)?,
+                Some(5) => read_single(
+                    &mut slot_flow_input_parameters,
+                    "flowInputParameters",
+                    &mut map,
+                )?,
+                Some(6) => read_single(&mut slot_label, "label", &mut map)?,
+                Some(7) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_standard_action_type,
+                    "standardActionType",
+                    &mut map,
+                )?,
+                Some(8) => read_single(&mut slot_status, "status", &mut map)?,
+                Some(9) => read_single(&mut slot_step_def, "stepDef", &mut map)?,
+                Some(10) => read_single(&mut slot_version_number, "versionNumber", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        let slot_action_type = required(slot_action_type, "actionType", &map)?;
+        let slot_status = required(slot_status, "status", &map)?;
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            action_type: slot_action_type,
+            description: slot_description.unwrap_or_default(),
+            display_text: slot_display_text.unwrap_or_default(),
+            flow_api_name: slot_flow_api_name.unwrap_or_default(),
+            flow_input_parameters: slot_flow_input_parameters.unwrap_or_default(),
+            label: slot_label.unwrap_or_default(),
+            standard_action_type: slot_standard_action_type.unwrap_or_default(),
+            status: slot_status,
+            step_def: slot_step_def.unwrap_or_default(),
+            version_number: slot_version_number.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl TenantSecurityStepDefVer {

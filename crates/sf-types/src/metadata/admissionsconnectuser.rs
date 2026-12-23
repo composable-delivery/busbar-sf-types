@@ -3,7 +3,7 @@
 /// The Metadata API type `ActionPlanTemplate`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-actionplantemplate.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ActionPlanTemplate {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -15,7 +15,6 @@ pub struct ActionPlanTemplate {
     #[serde(
         rename = "actionPlanType",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub action_plan_type: Option<ActionPlanTemplateType>,
@@ -30,7 +29,6 @@ pub struct ActionPlanTemplate {
     #[serde(
         rename = "estimatedCompletionDays",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub estimated_completion_days: Option<i32>,
@@ -62,6 +60,107 @@ pub struct ActionPlanTemplate {
     pub target_entity_type: String,
     #[serde(rename = "uniqueName", default)]
     pub unique_name: String,
+}
+impl<'de> serde::Deserialize<'de> for ActionPlanTemplate {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for ActionPlanTemplate {
+    const NAME: &'static str = "ActionPlanTemplate";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "actionPlanTemplateItem",
+        "actionPlanTemplateItemDependencies",
+        "actionPlanType",
+        "category",
+        "description",
+        "estimatedCompletionDays",
+        "fileBasedTemplatePath",
+        "isAdHocItemCreationEnabled",
+        "name",
+        "sourceType",
+        "status",
+        "subcategory",
+        "targetEntityType",
+        "uniqueName",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{
+            append, read_single, read_single_as, skip_xml_markup_attribute, Keys,
+        };
+        let mut slot_full_name = None;
+        let mut slot_action_plan_template_item = Default::default();
+        let mut slot_action_plan_template_item_dependencies = Default::default();
+        let mut slot_action_plan_type = None;
+        let mut slot_category = None;
+        let mut slot_description = None;
+        let mut slot_estimated_completion_days = None;
+        let mut slot_file_based_template_path = None;
+        let mut slot_is_ad_hoc_item_creation_enabled = None;
+        let mut slot_name = None;
+        let mut slot_source_type = None;
+        let mut slot_status = None;
+        let mut slot_subcategory = None;
+        let mut slot_target_entity_type = None;
+        let mut slot_unique_name = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => append(&mut slot_action_plan_template_item, &mut map)?,
+                Some(2) => append(&mut slot_action_plan_template_item_dependencies, &mut map)?,
+                Some(3) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_action_plan_type,
+                    "actionPlanType",
+                    &mut map,
+                )?,
+                Some(4) => read_single(&mut slot_category, "category", &mut map)?,
+                Some(5) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(6) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_estimated_completion_days,
+                    "estimatedCompletionDays",
+                    &mut map,
+                )?,
+                Some(7) => read_single(
+                    &mut slot_file_based_template_path,
+                    "fileBasedTemplatePath",
+                    &mut map,
+                )?,
+                Some(8) => read_single(
+                    &mut slot_is_ad_hoc_item_creation_enabled,
+                    "isAdHocItemCreationEnabled",
+                    &mut map,
+                )?,
+                Some(9) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(10) => read_single(&mut slot_source_type, "sourceType", &mut map)?,
+                Some(11) => read_single(&mut slot_status, "status", &mut map)?,
+                Some(12) => read_single(&mut slot_subcategory, "subcategory", &mut map)?,
+                Some(13) => {
+                    read_single(&mut slot_target_entity_type, "targetEntityType", &mut map)?
+                }
+                Some(14) => read_single(&mut slot_unique_name, "uniqueName", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            action_plan_template_item: slot_action_plan_template_item,
+            action_plan_template_item_dependencies: slot_action_plan_template_item_dependencies,
+            action_plan_type: slot_action_plan_type.unwrap_or_default(),
+            category: slot_category.unwrap_or_default(),
+            description: slot_description.unwrap_or_default(),
+            estimated_completion_days: slot_estimated_completion_days.unwrap_or_default(),
+            file_based_template_path: slot_file_based_template_path.unwrap_or_default(),
+            is_ad_hoc_item_creation_enabled: slot_is_ad_hoc_item_creation_enabled
+                .unwrap_or_default(),
+            name: slot_name.unwrap_or_default(),
+            source_type: slot_source_type.unwrap_or_default(),
+            status: slot_status.unwrap_or_default(),
+            subcategory: slot_subcategory.unwrap_or_default(),
+            target_entity_type: slot_target_entity_type.unwrap_or_default(),
+            unique_name: slot_unique_name.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl ActionPlanTemplate {
@@ -386,7 +485,7 @@ impl crate::component::MetadataType for ActionPlanTemplate {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ActionPlanTemplateItem {
     #[serde(rename = "actionPlanTemplateItemValue", default)]
@@ -394,14 +493,12 @@ pub struct ActionPlanTemplateItem {
     #[serde(
         rename = "displayOrder",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub display_order: Option<i32>,
     #[serde(
         rename = "isRequired",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_required: Option<bool>,
@@ -411,6 +508,60 @@ pub struct ActionPlanTemplateItem {
     pub name: String,
     #[serde(rename = "uniqueName", default)]
     pub unique_name: String,
+}
+impl<'de> serde::Deserialize<'de> for ActionPlanTemplateItem {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for ActionPlanTemplateItem {
+    const NAME: &'static str = "ActionPlanTemplateItem";
+    const FIELDS: &'static [&'static str] = &[
+        "actionPlanTemplateItemValue",
+        "displayOrder",
+        "isRequired",
+        "itemEntityType",
+        "name",
+        "uniqueName",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{
+            append, read_single, read_single_as, skip_xml_markup_attribute, Keys,
+        };
+        let mut slot_action_plan_template_item_value = Default::default();
+        let mut slot_display_order = None;
+        let mut slot_is_required = None;
+        let mut slot_item_entity_type = None;
+        let mut slot_name = None;
+        let mut slot_unique_name = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => append(&mut slot_action_plan_template_item_value, &mut map)?,
+                Some(1) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_display_order,
+                    "displayOrder",
+                    &mut map,
+                )?,
+                Some(2) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_required,
+                    "isRequired",
+                    &mut map,
+                )?,
+                Some(3) => read_single(&mut slot_item_entity_type, "itemEntityType", &mut map)?,
+                Some(4) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(5) => read_single(&mut slot_unique_name, "uniqueName", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            action_plan_template_item_value: slot_action_plan_template_item_value,
+            display_order: slot_display_order.unwrap_or_default(),
+            is_required: slot_is_required.unwrap_or_default(),
+            item_entity_type: slot_item_entity_type.unwrap_or_default(),
+            name: slot_name.unwrap_or_default(),
+            unique_name: slot_unique_name.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl ActionPlanTemplateItem {
@@ -554,7 +705,7 @@ impl crate::descriptor::Described for ActionPlanTemplateItem {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &ACTION_PLAN_TEMPLATE_ITEM_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ActionPlanTemplateItemDependency {
     #[serde(rename = "creationType", default)]
@@ -565,6 +716,46 @@ pub struct ActionPlanTemplateItemDependency {
     pub previous_template_item: ActionPlanTemplateItem,
     #[serde(rename = "templateItem", default)]
     pub template_item: ActionPlanTemplateItem,
+}
+impl<'de> serde::Deserialize<'de> for ActionPlanTemplateItemDependency {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for ActionPlanTemplateItemDependency {
+    const NAME: &'static str = "ActionPlanTemplateItemDependency";
+    const FIELDS: &'static [&'static str] = &[
+        "creationType",
+        "name",
+        "previousTemplateItem",
+        "templateItem",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, skip_xml_markup_attribute, Keys};
+        let mut slot_creation_type = None;
+        let mut slot_name = None;
+        let mut slot_previous_template_item = None;
+        let mut slot_template_item = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_creation_type, "creationType", &mut map)?,
+                Some(1) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(2) => read_single(
+                    &mut slot_previous_template_item,
+                    "previousTemplateItem",
+                    &mut map,
+                )?,
+                Some(3) => read_single(&mut slot_template_item, "templateItem", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            creation_type: slot_creation_type.unwrap_or_default(),
+            name: slot_name.unwrap_or_default(),
+            previous_template_item: slot_previous_template_item.unwrap_or_default(),
+            template_item: slot_template_item.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl ActionPlanTemplateItemDependency {
@@ -670,7 +861,7 @@ impl crate::descriptor::Described for ActionPlanTemplateItemDependency {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &ACTION_PLAN_TEMPLATE_ITEM_DEPENDENCY_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ActionPlanTemplateItemValue {
     #[serde(rename = "itemEntityType", default)]
@@ -689,6 +880,38 @@ pub struct ActionPlanTemplateItemValue {
         skip_serializing_if = "Option::is_none"
     )]
     pub value_literal: Option<String>,
+}
+impl<'de> serde::Deserialize<'de> for ActionPlanTemplateItemValue {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for ActionPlanTemplateItemValue {
+    const NAME: &'static str = "ActionPlanTemplateItemValue";
+    const FIELDS: &'static [&'static str] =
+        &["itemEntityType", "name", "valueFormula", "valueLiteral"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, skip_xml_markup_attribute, Keys};
+        let mut slot_item_entity_type = None;
+        let mut slot_name = None;
+        let mut slot_value_formula = None;
+        let mut slot_value_literal = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_item_entity_type, "itemEntityType", &mut map)?,
+                Some(1) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(2) => read_single(&mut slot_value_formula, "valueFormula", &mut map)?,
+                Some(3) => read_single(&mut slot_value_literal, "valueLiteral", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            item_entity_type: slot_item_entity_type.unwrap_or_default(),
+            name: slot_name.unwrap_or_default(),
+            value_formula: slot_value_formula.unwrap_or_default(),
+            value_literal: slot_value_literal.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl ActionPlanTemplateItemValue {
@@ -917,7 +1140,7 @@ impl crate::descriptor::Described for ExternalTrackingVendor {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &EXTERNAL_TRACKING_VENDOR_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct OmniExtTrackingDef {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -946,6 +1169,81 @@ pub struct OmniExtTrackingDef {
     pub tracking_framework_information: String,
     #[serde(rename = "trackingServiceProvider")]
     pub tracking_service_provider: ExternalTrackingVendor,
+}
+impl<'de> serde::Deserialize<'de> for OmniExtTrackingDef {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for OmniExtTrackingDef {
+    const NAME: &'static str = "OmniExtTrackingDef";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "description",
+        "developerName",
+        "isActive",
+        "masterLabel",
+        "omniExtTrackingDefKey",
+        "omniExtTrackingEventDefs",
+        "trackingFrameworkInformation",
+        "trackingServiceProvider",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{
+            append, read_single, required, skip_xml_markup_attribute, Keys,
+        };
+        let mut slot_full_name = None;
+        let mut slot_description = None;
+        let mut slot_developer_name = None;
+        let mut slot_is_active = None;
+        let mut slot_master_label = None;
+        let mut slot_omni_ext_tracking_def_key = None;
+        let mut slot_omni_ext_tracking_event_defs = Default::default();
+        let mut slot_tracking_framework_information = None;
+        let mut slot_tracking_service_provider = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(2) => read_single(&mut slot_developer_name, "developerName", &mut map)?,
+                Some(3) => read_single(&mut slot_is_active, "isActive", &mut map)?,
+                Some(4) => read_single(&mut slot_master_label, "masterLabel", &mut map)?,
+                Some(5) => read_single(
+                    &mut slot_omni_ext_tracking_def_key,
+                    "omniExtTrackingDefKey",
+                    &mut map,
+                )?,
+                Some(6) => append(&mut slot_omni_ext_tracking_event_defs, &mut map)?,
+                Some(7) => read_single(
+                    &mut slot_tracking_framework_information,
+                    "trackingFrameworkInformation",
+                    &mut map,
+                )?,
+                Some(8) => read_single(
+                    &mut slot_tracking_service_provider,
+                    "trackingServiceProvider",
+                    &mut map,
+                )?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        let slot_tracking_service_provider = required(
+            slot_tracking_service_provider,
+            "trackingServiceProvider",
+            &map,
+        )?;
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            description: slot_description.unwrap_or_default(),
+            developer_name: slot_developer_name.unwrap_or_default(),
+            is_active: slot_is_active.unwrap_or_default(),
+            master_label: slot_master_label.unwrap_or_default(),
+            omni_ext_tracking_def_key: slot_omni_ext_tracking_def_key.unwrap_or_default(),
+            omni_ext_tracking_event_defs: slot_omni_ext_tracking_event_defs,
+            tracking_framework_information: slot_tracking_framework_information.unwrap_or_default(),
+            tracking_service_provider: slot_tracking_service_provider,
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl OmniExtTrackingDef {
@@ -1165,7 +1463,7 @@ impl crate::component::MetadataType for OmniExtTrackingDef {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct OmniInteractionAccessConfig {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -1204,6 +1502,124 @@ pub struct OmniInteractionAccessConfig {
         skip_serializing_if = "Option::is_none"
     )]
     pub setup_owner: Option<String>,
+}
+impl<'de> serde::Deserialize<'de> for OmniInteractionAccessConfig {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for OmniInteractionAccessConfig {
+    const NAME: &'static str = "OmniInteractionAccessConfig";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "configName",
+        "isAsyncCardCachingEnabled",
+        "isCardApexRemoteDisabled",
+        "isCardCacheDisabled",
+        "isCardDataTfrmDisabled",
+        "isCardIntegrationProcDisabled",
+        "isCardRestApiDisabled",
+        "isCardSoqlDisabled",
+        "isCardSoslDisabled",
+        "isCardStreamingApiDisabled",
+        "isDataTfrmEncrpFieldsDisabled",
+        "masterLabel",
+        "setupOwner",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, skip_xml_markup_attribute, Keys};
+        let mut slot_full_name = None;
+        let mut slot_config_name = None;
+        let mut slot_is_async_card_caching_enabled = None;
+        let mut slot_is_card_apex_remote_disabled = None;
+        let mut slot_is_card_cache_disabled = None;
+        let mut slot_is_card_data_tfrm_disabled = None;
+        let mut slot_is_card_integration_proc_disabled = None;
+        let mut slot_is_card_rest_api_disabled = None;
+        let mut slot_is_card_soql_disabled = None;
+        let mut slot_is_card_sosl_disabled = None;
+        let mut slot_is_card_streaming_api_disabled = None;
+        let mut slot_is_data_tfrm_encrp_fields_disabled = None;
+        let mut slot_master_label = None;
+        let mut slot_setup_owner = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(&mut slot_config_name, "configName", &mut map)?,
+                Some(2) => read_single(
+                    &mut slot_is_async_card_caching_enabled,
+                    "isAsyncCardCachingEnabled",
+                    &mut map,
+                )?,
+                Some(3) => read_single(
+                    &mut slot_is_card_apex_remote_disabled,
+                    "isCardApexRemoteDisabled",
+                    &mut map,
+                )?,
+                Some(4) => read_single(
+                    &mut slot_is_card_cache_disabled,
+                    "isCardCacheDisabled",
+                    &mut map,
+                )?,
+                Some(5) => read_single(
+                    &mut slot_is_card_data_tfrm_disabled,
+                    "isCardDataTfrmDisabled",
+                    &mut map,
+                )?,
+                Some(6) => read_single(
+                    &mut slot_is_card_integration_proc_disabled,
+                    "isCardIntegrationProcDisabled",
+                    &mut map,
+                )?,
+                Some(7) => read_single(
+                    &mut slot_is_card_rest_api_disabled,
+                    "isCardRestApiDisabled",
+                    &mut map,
+                )?,
+                Some(8) => read_single(
+                    &mut slot_is_card_soql_disabled,
+                    "isCardSoqlDisabled",
+                    &mut map,
+                )?,
+                Some(9) => read_single(
+                    &mut slot_is_card_sosl_disabled,
+                    "isCardSoslDisabled",
+                    &mut map,
+                )?,
+                Some(10) => read_single(
+                    &mut slot_is_card_streaming_api_disabled,
+                    "isCardStreamingApiDisabled",
+                    &mut map,
+                )?,
+                Some(11) => read_single(
+                    &mut slot_is_data_tfrm_encrp_fields_disabled,
+                    "isDataTfrmEncrpFieldsDisabled",
+                    &mut map,
+                )?,
+                Some(12) => read_single(&mut slot_master_label, "masterLabel", &mut map)?,
+                Some(13) => read_single(&mut slot_setup_owner, "setupOwner", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            config_name: slot_config_name.unwrap_or_default(),
+            is_async_card_caching_enabled: slot_is_async_card_caching_enabled.unwrap_or_default(),
+            is_card_apex_remote_disabled: slot_is_card_apex_remote_disabled.unwrap_or_default(),
+            is_card_cache_disabled: slot_is_card_cache_disabled.unwrap_or_default(),
+            is_card_data_tfrm_disabled: slot_is_card_data_tfrm_disabled.unwrap_or_default(),
+            is_card_integration_proc_disabled: slot_is_card_integration_proc_disabled
+                .unwrap_or_default(),
+            is_card_rest_api_disabled: slot_is_card_rest_api_disabled.unwrap_or_default(),
+            is_card_soql_disabled: slot_is_card_soql_disabled.unwrap_or_default(),
+            is_card_sosl_disabled: slot_is_card_sosl_disabled.unwrap_or_default(),
+            is_card_streaming_api_disabled: slot_is_card_streaming_api_disabled.unwrap_or_default(),
+            is_data_tfrm_encrp_fields_disabled: slot_is_data_tfrm_encrp_fields_disabled
+                .unwrap_or_default(),
+            master_label: slot_master_label.unwrap_or_default(),
+            setup_owner: slot_setup_owner.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl OmniInteractionAccessConfig {
@@ -1505,7 +1921,7 @@ impl crate::component::MetadataType for OmniInteractionAccessConfig {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct OmniInteractionConfig {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -1514,6 +1930,34 @@ pub struct OmniInteractionConfig {
     pub master_label: String,
     #[serde(rename = "value", default)]
     pub value: String,
+}
+impl<'de> serde::Deserialize<'de> for OmniInteractionConfig {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for OmniInteractionConfig {
+    const NAME: &'static str = "OmniInteractionConfig";
+    const FIELDS: &'static [&'static str] = &["fullName", "masterLabel", "value"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, skip_xml_markup_attribute, Keys};
+        let mut slot_full_name = None;
+        let mut slot_master_label = None;
+        let mut slot_value = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(&mut slot_master_label, "masterLabel", &mut map)?,
+                Some(2) => read_single(&mut slot_value, "value", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            master_label: slot_master_label.unwrap_or_default(),
+            value: slot_value.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl OmniInteractionConfig {
@@ -1605,7 +2049,7 @@ impl crate::component::MetadataType for OmniInteractionConfig {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct OmniTrackingGroup {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -1629,7 +2073,6 @@ pub struct OmniTrackingGroup {
     #[serde(
         rename = "maxAgeInDays",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub max_age_in_days: Option<i32>,
@@ -1649,6 +2092,89 @@ pub struct OmniTrackingGroup {
     pub omni_tracking_group_key: Option<String>,
     #[serde(rename = "startDate", default, skip_serializing_if = "Option::is_none")]
     pub start_date: Option<crate::temporal_value::TemporalValue>,
+}
+impl<'de> serde::Deserialize<'de> for OmniTrackingGroup {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for OmniTrackingGroup {
+    const NAME: &'static str = "OmniTrackingGroup";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "description",
+        "developerName",
+        "endDate",
+        "groupType",
+        "isActive",
+        "masterLabel",
+        "maxAgeInDays",
+        "omniExtTrackingDef",
+        "omniTrackingComponentDefs",
+        "omniTrackingGroupKey",
+        "startDate",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{
+            append, read_single, read_single_as, required, skip_xml_markup_attribute, Keys,
+        };
+        let mut slot_full_name = None;
+        let mut slot_description = None;
+        let mut slot_developer_name = None;
+        let mut slot_end_date = None;
+        let mut slot_group_type = None;
+        let mut slot_is_active = None;
+        let mut slot_master_label = None;
+        let mut slot_max_age_in_days = None;
+        let mut slot_omni_ext_tracking_def = None;
+        let mut slot_omni_tracking_component_defs = Default::default();
+        let mut slot_omni_tracking_group_key = None;
+        let mut slot_start_date = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(2) => read_single(&mut slot_developer_name, "developerName", &mut map)?,
+                Some(3) => read_single(&mut slot_end_date, "endDate", &mut map)?,
+                Some(4) => read_single(&mut slot_group_type, "groupType", &mut map)?,
+                Some(5) => read_single(&mut slot_is_active, "isActive", &mut map)?,
+                Some(6) => read_single(&mut slot_master_label, "masterLabel", &mut map)?,
+                Some(7) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_max_age_in_days,
+                    "maxAgeInDays",
+                    &mut map,
+                )?,
+                Some(8) => read_single(
+                    &mut slot_omni_ext_tracking_def,
+                    "omniExtTrackingDef",
+                    &mut map,
+                )?,
+                Some(9) => append(&mut slot_omni_tracking_component_defs, &mut map)?,
+                Some(10) => read_single(
+                    &mut slot_omni_tracking_group_key,
+                    "omniTrackingGroupKey",
+                    &mut map,
+                )?,
+                Some(11) => read_single(&mut slot_start_date, "startDate", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        let slot_group_type = required(slot_group_type, "groupType", &map)?;
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            description: slot_description.unwrap_or_default(),
+            developer_name: slot_developer_name.unwrap_or_default(),
+            end_date: slot_end_date.unwrap_or_default(),
+            group_type: slot_group_type,
+            is_active: slot_is_active.unwrap_or_default(),
+            master_label: slot_master_label.unwrap_or_default(),
+            max_age_in_days: slot_max_age_in_days.unwrap_or_default(),
+            omni_ext_tracking_def: slot_omni_ext_tracking_def.unwrap_or_default(),
+            omni_tracking_component_defs: slot_omni_tracking_component_defs,
+            omni_tracking_group_key: slot_omni_tracking_group_key.unwrap_or_default(),
+            start_date: slot_start_date.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl OmniTrackingGroup {

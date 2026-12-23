@@ -907,24 +907,99 @@ impl Generated {
         default
     }
 
-    /// The path named by the `deserialize_with` of field `field` (its Rust name) of struct
-    /// `owner`, if it has one.
-    pub fn deserialize_with(&self, owner: &str, field: &str) -> Option<String> {
-        let found = self.field(owner, field);
-        let mut with = None;
-        for attr in found.attrs.iter().filter(|a| a.path().is_ident("serde")) {
-            attr.parse_nested_meta(|meta| {
-                if meta.path.is_ident("deserialize_with") {
-                    let value: syn::LitStr = meta.value()?.parse()?;
-                    with = Some(value.value());
-                } else if meta.input.peek(syn::Token![=]) {
-                    let _: Expr = meta.value()?.parse()?;
-                }
-                Ok(())
+    /// The path of the type that reads field `field` (its Rust name) of struct `owner` in place
+    /// of the field's own `Deserialize`: the first type argument of
+    /// `read_single_as::<Reader, _, _>(&mut slot_<field>, ..)` or
+    /// `append_as::<Reader, _, _>(&mut slot_<field>, ..)` in `impl FromMap`.
+    pub fn reader(&self, owner: &str, field: &str) -> Option<String> {
+        /// The path of the first type argument of the last segment of `path`.
+        fn first_type_argument(path: &syn::Path) -> Option<String> {
+            let syn::PathArguments::AngleBracketed(arguments) = &path.segments.last()?.arguments
+            else {
+                return None;
+            };
+            arguments.args.iter().find_map(|argument| match argument {
+                GenericArgument::Type(Type::Path(path)) => Some(
+                    path.path
+                        .segments
+                        .iter()
+                        .map(|segment| segment.ident.to_string())
+                        .collect::<Vec<_>>()
+                        .join("::"),
+                ),
+                _ => None,
             })
-            .unwrap_or_else(|e| panic!("a serde attribute: {e}"));
         }
-        with
+
+        /// The turbofish type of each `read_single_as` or `append_as` call, with the slot
+        /// passed as its first argument.
+        #[derive(Default)]
+        struct Readers(Vec<(String, String)>);
+
+        impl<'ast> Visit<'ast> for Readers {
+            fn visit_expr_call(&mut self, call: &'ast syn::ExprCall) {
+                if let Expr::Path(callee) = &*call.func {
+                    if let Some(last) = callee.path.segments.last() {
+                        if last.ident == "read_single_as" || last.ident == "append_as" {
+                            let slot = call.args.first().and_then(|arg| match arg {
+                                Expr::Reference(reference) => match &*reference.expr {
+                                    Expr::Path(path) => {
+                                        path.path.get_ident().map(ToString::to_string)
+                                    }
+                                    _ => None,
+                                },
+                                _ => None,
+                            });
+                            let reader = first_type_argument(&callee.path);
+                            if let (Some(slot), Some(reader)) = (slot, reader) {
+                                self.0.push((slot, reader));
+                            }
+                        }
+                    }
+                }
+                syn::visit::visit_expr_call(self, call);
+            }
+        }
+
+        let (module, _) = self.struct_named(owner);
+        let mut readers = Readers::default();
+        for item in &self.modules[module].items {
+            if let Item::Impl(implementation) = item {
+                let reads_map = implementation
+                    .trait_
+                    .as_ref()
+                    .and_then(|(path, _)| path.segments.last())
+                    .is_some_and(|segment| segment.ident == "FromMap");
+                let for_owner = matches!(&*implementation.self_ty,
+                    Type::Path(path) if path.path.is_ident(owner));
+                if reads_map && for_owner {
+                    readers.visit_item_impl(implementation);
+                }
+            }
+        }
+        let slot = format!("slot_{field}");
+        readers
+            .0
+            .into_iter()
+            .find_map(|(name, reader)| (name == slot).then_some(reader))
+    }
+
+    /// Whether struct `owner` has a generated `impl FromMap`.
+    pub fn has_from_map(&self, owner: &str) -> bool {
+        let (module, _) = self.struct_named(owner);
+        self.modules[module].items.iter().any(|item| {
+            let Item::Impl(implementation) = item else {
+                return false;
+            };
+            let is_from_map = implementation
+                .trait_
+                .as_ref()
+                .and_then(|(path, _)| path.segments.last())
+                .is_some_and(|segment| segment.ident == "FromMap");
+            let for_name = matches!(&*implementation.self_ty,
+                Type::Path(path) if path.path.is_ident(owner));
+            is_from_map && for_name
+        })
     }
 
     /// Every field of every generated struct, as (module, struct, field, shape).

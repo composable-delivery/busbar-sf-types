@@ -1,15 +1,13 @@
-//! Reads every fixture document once and records how the parsers treat it.
+//! Reads every fixture document once and records how `parse_component` treats it.
 use std::error::Error;
 use std::sync::LazyLock;
 
-use busbar_sf_types::dyn_component::{
-    parse_component, parse_component_strict, ParseComponentError,
-};
+use busbar_sf_types::dyn_component::{parse_component, ParseComponentError};
 
 use crate::corpus_files::{corpus_documents, CorpusDocument, CORPORA};
 use crate::elements::{causes, elements, nil_as_absent, Cause};
 
-/// Why strict parsing did not produce a component.
+/// Why parsing did not produce a component.
 pub struct Refusal {
     /// Fixed text, with the element paths for an undeclared refusal and the enum names beside
     /// them for an undeclared-values refusal.
@@ -18,14 +16,14 @@ pub struct Refusal {
     pub chain: Vec<String>,
 }
 
-/// The outcome of [`parse_component_strict`] for one document.
-pub enum Strict {
+/// The outcome of [`parse_component`] for one document.
+pub enum Parse {
     Parsed,
     Refused(Refusal),
 }
 
-/// What writing a strictly parsed document back did to its elements, their attributes and the
-/// text of their leaves.
+/// What writing a parsed document back did to its elements, their attributes and the text of
+/// their leaves.
 #[derive(Clone, Copy, PartialEq, Eq)]
 pub enum Fidelity {
     /// The same elements in the same order.
@@ -60,10 +58,8 @@ pub struct Analysis {
     pub path: String,
     /// The root element name.
     pub root: String,
-    pub strict: Strict,
-    /// For an undeclared refusal: the error of the lenient parse, if it failed.
-    pub lenient_failure: Option<String>,
-    /// For a strictly parsed document.
+    pub parse: Parse,
+    /// For a parsed document.
     pub fidelity: Option<Fidelity>,
     /// For a document whose fidelity is [`Fidelity::Differs`]: how it differs.
     pub causes: Vec<Cause>,
@@ -97,27 +93,26 @@ fn analyze(corpus: &'static str, document: CorpusDocument) -> Analysis {
         corpus,
         path,
         root: root.clone(),
-        strict: Strict::Parsed,
-        lenient_failure: None,
+        parse: Parse::Parsed,
         fidelity: None,
         causes: Vec::new(),
     };
-    match parse_component_strict(&root, text) {
+    match parse_component(&root, text) {
         Ok(component) => {
             let (class, differences) = fidelity(text, component.erased_to_metadata_xml());
             analysis.fidelity = Some(class);
             analysis.causes = differences;
         }
         Err(error) => {
-            let (reason, undeclared) = match &error {
-                ParseComponentError::UnknownType { .. } => ("no type".to_owned(), false),
-                ParseComponentError::Xml(_) => ("not valid".to_owned(), false),
+            let reason = match &error {
+                ParseComponentError::UnknownType { .. } => "no type".to_owned(),
+                ParseComponentError::Xml(_) => "not valid".to_owned(),
                 ParseComponentError::Undeclared(elements) => {
                     let mut paths: Vec<&str> =
                         elements.iter().map(|element| element.path()).collect();
                     paths.sort_unstable();
                     paths.dedup();
-                    (format!("undeclared: {}", paths.join(", ")), true)
+                    format!("undeclared: {}", paths.join(", "))
                 }
                 ParseComponentError::UndeclaredValues(values) => {
                     let mut places: Vec<String> = values
@@ -128,28 +123,18 @@ fn analyze(corpus: &'static str, document: CorpusDocument) -> Analysis {
                         .collect();
                     places.sort_unstable();
                     places.dedup();
-                    (format!("undeclared values: {}", places.join(", ")), true)
+                    format!("undeclared values: {}", places.join(", "))
                 }
                 ParseComponentError::NilRequired(elements) => {
                     let mut paths: Vec<&str> =
                         elements.iter().map(|element| element.path()).collect();
                     paths.sort_unstable();
                     paths.dedup();
-                    (format!("nil where required: {}", paths.join(", ")), false)
+                    format!("nil where required: {}", paths.join(", "))
                 }
-                _ => ("other refusal".to_owned(), false),
+                _ => "other refusal".to_owned(),
             };
-            if undeclared {
-                if let Err(lenient) = parse_component(&root, text) {
-                    let mut message = lenient.to_string();
-                    for cause in source_chain(&lenient) {
-                        message.push_str(": ");
-                        message.push_str(&cause);
-                    }
-                    analysis.lenient_failure = Some(message);
-                }
-            }
-            analysis.strict = Strict::Refused(Refusal {
+            analysis.parse = Parse::Refused(Refusal {
                 reason,
                 chain: source_chain(&error),
             });

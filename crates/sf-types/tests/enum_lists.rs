@@ -1,9 +1,12 @@
 //! A list of enum values reads each item from the text of its element and writes one element per
 //! item, as a single enum field does. A value that is not declared, empty text included, is an
-//! error that holds the text and lists the declared values.
+//! error: of a document, one that holds the path of the element, the text and the enum that
+//! declares the values, and of JSON, one whose message holds the text and lists the declared
+//! values.
 
 use busbar_sf_types::common::{FormFactor, ReportSummaryType};
 use busbar_sf_types::declared_enum::DeclaredEnum;
+use busbar_sf_types::descriptor::UndeclaredValue;
 use busbar_sf_types::metadata::applications::CustomApplication;
 use busbar_sf_types::metadata::reports::{Report, ReportColumn, ReportFormat};
 use busbar_sf_types::traits::{XmlError, XmlSerializable};
@@ -48,23 +51,46 @@ fn parse_column(column: &str) -> ReportColumn {
     report.columns.remove(0)
 }
 
-/// The cause of the refusal of a `Report` whose single column holds `column`.
-fn column_refusal(column: &str) -> String {
+/// The one undeclared value a `Report` whose single column holds `column` is refused for.
+fn column_refusal(column: &str) -> UndeclaredValue {
     refusal(Report::from_metadata_xml(&report(column)), column)
 }
 
-/// The cause of a read of `what` that must fail, as text.
-fn refusal<T: std::fmt::Debug>(result: Result<T, XmlError>, what: &str) -> String {
+/// The one undeclared value a read of `what` is refused for. The message of the refusal lists
+/// the path of the element and holds nothing of its text.
+fn refusal<T: std::fmt::Debug>(result: Result<T, XmlError>, what: &str) -> UndeclaredValue {
     let error = result.expect_err(what);
-    assert_eq!(error.to_string(), "the document does not deserialize");
-    error
-        .source()
-        .unwrap_or_else(|| panic!("{what:?}: {error:?} has no source"))
-        .to_string()
+    assert!(error.source().is_none(), "{what:?}: {error:?}");
+    let message = error.to_string();
+    match error {
+        XmlError::UndeclaredValues(mut values) if values.len() == 1 => {
+            let value = values.remove(0);
+            assert_eq!(
+                message,
+                format!(
+                    "the document holds enum values the type does not declare, in: {}",
+                    value.path()
+                ),
+                "{what:?}"
+            );
+            value
+        }
+        other => panic!("{what:?}: not refused for one undeclared value: {other:?}"),
+    }
 }
 
-/// Asserts that `message` says `text` is not a value of the enum `T`: it holds the text and
-/// every value `T` declares.
+/// Asserts that `value` says `text`, in the element at `path`, is not a value of the enum `T`:
+/// it holds the path, the text and the enum, whose declared values are every value `T`
+/// declares.
+fn assert_undeclared_value<T: DeclaredEnum>(value: &UndeclaredValue, path: &str, text: &str) {
+    assert_eq!(value.path(), path, "{text:?}");
+    assert_eq!(value.text(), text);
+    assert!(!T::DECLARED.is_empty());
+    assert_eq!(value.enum_type().declared_values(), T::DECLARED, "{text:?}");
+}
+
+/// Asserts that the message of a JSON read says `text` is not a value of the enum `T`: it holds
+/// the text and every value `T` declares.
 fn assert_names_undeclared<T: DeclaredEnum>(message: &str, text: &str) {
     assert!(
         message.contains(&format!("unknown variant `{text}`, expected one of ")),
@@ -162,14 +188,17 @@ fn the_list_on_a_second_column_is_read_separately() {
     );
 }
 
-/// An item that is not a declared value is an error that holds its text and lists the
-/// declared values, whatever the items around it.
+/// The path of an item of the one column of [`report`].
+const ITEM_PATH: &str = "Report/columns/aggregateTypes";
+
+/// An item that is not a declared value is an error that holds its path, its text and the
+/// enum that declares the values, whatever the items around it.
 #[test]
-fn an_undeclared_item_is_an_error_that_holds_it_and_lists_the_declared_values() {
-    let message = column_refusal(
+fn an_undeclared_item_is_an_error_that_holds_it_and_the_enum_that_declares_the_values() {
+    let value = column_refusal(
         "<aggregateTypes>Sum</aggregateTypes><aggregateTypes>Mean</aggregateTypes><field>X</field>",
     );
-    assert_names_undeclared::<ReportSummaryType>(&message, "Mean");
+    assert_undeclared_value::<ReportSummaryType>(&value, ITEM_PATH, "Mean");
 }
 
 /// The element's name is not mistaken for the item: the item is the element's text.
@@ -177,8 +206,8 @@ fn an_undeclared_item_is_an_error_that_holds_it_and_lists_the_declared_values() 
 fn the_element_name_is_not_a_variant() {
     let column = parse_column("<aggregateTypes>Average</aggregateTypes><field>X</field>");
     assert_eq!(column.aggregate_types, [ReportSummaryType::Average]);
-    let message = column_refusal("<aggregateTypes>aggregateTypes</aggregateTypes><field>X</field>");
-    assert_names_undeclared::<ReportSummaryType>(&message, "aggregateTypes");
+    let value = column_refusal("<aggregateTypes>aggregateTypes</aggregateTypes><field>X</field>");
+    assert_undeclared_value::<ReportSummaryType>(&value, ITEM_PATH, "aggregateTypes");
 }
 
 #[test]
@@ -199,8 +228,8 @@ fn an_empty_item_is_an_error() {
 /// declared value it pads.
 #[test]
 fn an_item_is_not_trimmed() {
-    let message = column_refusal("<aggregateTypes> Sum </aggregateTypes><field>X</field>");
-    assert_names_undeclared::<ReportSummaryType>(&message, " Sum ");
+    let value = column_refusal("<aggregateTypes> Sum </aggregateTypes><field>X</field>");
+    assert_undeclared_value::<ReportSummaryType>(&value, ITEM_PATH, " Sum ");
 }
 
 #[test]
@@ -289,15 +318,17 @@ fn every_declared_value_reads_to_its_own_variant() {
     }
 }
 
-/// A single enum field refuses a value it does not declare, in XML and in JSON, with an error
-/// that holds the exact text, references resolved, and lists the declared values.
+/// A single enum field refuses a value it does not declare, in XML and in JSON. The error of
+/// the XML read holds the path of the element, the exact text, references resolved, and the
+/// enum that declares the values; the message of the JSON read holds the text and lists the
+/// declared values.
 #[test]
 fn a_single_enum_field_refuses_an_undeclared_value_and_names_it() {
     let text = "Matrix & Pivot <2027>";
     let escaped = "Matrix &amp; Pivot &lt;2027&gt;";
     let xml = document("Report", &format!("<format>{escaped}</format>"));
-    let message = refusal(Report::from_metadata_xml(&xml), text);
-    assert_names_undeclared::<ReportFormat>(&message, text);
+    let value = refusal(Report::from_metadata_xml(&xml), text);
+    assert_undeclared_value::<ReportFormat>(&value, "Report/format", text);
 
     let message = serde_json::from_value::<ReportFormat>(serde_json::json!(text))
         .expect_err(text)

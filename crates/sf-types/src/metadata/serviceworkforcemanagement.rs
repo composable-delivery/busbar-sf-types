@@ -3,7 +3,7 @@
 /// The Metadata API type `WorkforceEngagementSettings`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-workforceengagementsettings.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct WorkforceEngagementSettings {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -11,45 +11,112 @@ pub struct WorkforceEngagementSettings {
     #[serde(
         rename = "enableHistoricalAdherence",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_historical_adherence: Option<bool>,
     #[serde(
         rename = "enableIndividualAdherence",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_individual_adherence: Option<bool>,
     #[serde(
         rename = "enableIntradayManagement",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_intraday_management: Option<bool>,
     #[serde(
         rename = "enableRealTimeAdherence",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_real_time_adherence: Option<bool>,
     #[serde(
         rename = "enableWorkforceEngagement",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_workforce_engagement: Option<bool>,
     #[serde(
         rename = "enableWorkforceEngagementConfiguration",
         default,
-        deserialize_with = "crate::empty_element::none_if_empty",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_workforce_engagement_configuration: Option<bool>,
+}
+impl<'de> serde::Deserialize<'de> for WorkforceEngagementSettings {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for WorkforceEngagementSettings {
+    const NAME: &'static str = "WorkforceEngagementSettings";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "enableHistoricalAdherence",
+        "enableIndividualAdherence",
+        "enableIntradayManagement",
+        "enableRealTimeAdherence",
+        "enableWorkforceEngagement",
+        "enableWorkforceEngagementConfiguration",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, read_single_as, skip_xml_markup_attribute, Keys};
+        let mut slot_full_name = None;
+        let mut slot_enable_historical_adherence = None;
+        let mut slot_enable_individual_adherence = None;
+        let mut slot_enable_intraday_management = None;
+        let mut slot_enable_real_time_adherence = None;
+        let mut slot_enable_workforce_engagement = None;
+        let mut slot_enable_workforce_engagement_configuration = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_enable_historical_adherence,
+                    "enableHistoricalAdherence",
+                    &mut map,
+                )?,
+                Some(2) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_enable_individual_adherence,
+                    "enableIndividualAdherence",
+                    &mut map,
+                )?,
+                Some(3) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_enable_intraday_management,
+                    "enableIntradayManagement",
+                    &mut map,
+                )?,
+                Some(4) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_enable_real_time_adherence,
+                    "enableRealTimeAdherence",
+                    &mut map,
+                )?,
+                Some(5) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_enable_workforce_engagement,
+                    "enableWorkforceEngagement",
+                    &mut map,
+                )?,
+                Some(6) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_enable_workforce_engagement_configuration,
+                    "enableWorkforceEngagementConfiguration",
+                    &mut map,
+                )?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            enable_historical_adherence: slot_enable_historical_adherence.unwrap_or_default(),
+            enable_individual_adherence: slot_enable_individual_adherence.unwrap_or_default(),
+            enable_intraday_management: slot_enable_intraday_management.unwrap_or_default(),
+            enable_real_time_adherence: slot_enable_real_time_adherence.unwrap_or_default(),
+            enable_workforce_engagement: slot_enable_workforce_engagement.unwrap_or_default(),
+            enable_workforce_engagement_configuration:
+                slot_enable_workforce_engagement_configuration.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl WorkforceEngagementSettings {
