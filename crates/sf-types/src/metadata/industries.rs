@@ -3,17 +3,12 @@
 /// The Metadata API type `HealthInsDataSyncDefn`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-healthinsdatasyncdefn.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct HealthInsDataSyncDefn {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
-    #[serde(
-        rename = "batchSize",
-        default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "batchSize", default, skip_serializing_if = "Option::is_none")]
     pub batch_size: Option<i32>,
     #[serde(
         rename = "changeDetectionField",
@@ -30,14 +25,12 @@ pub struct HealthInsDataSyncDefn {
     #[serde(
         rename = "maxRetryAttempts",
         default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub max_retry_attempts: Option<i32>,
     #[serde(
         rename = "retryDelaySeconds",
         default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub retry_delay_seconds: Option<i32>,
@@ -45,13 +38,109 @@ pub struct HealthInsDataSyncDefn {
     pub source_object_api_name: String,
     #[serde(rename = "status")]
     pub status: HealthInsDataSyncDefnStatus,
-    #[serde(
-        rename = "syncMode",
-        default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "syncMode", default, skip_serializing_if = "Option::is_none")]
     pub sync_mode: Option<HealthInsSyncMode>,
+}
+impl<'de> serde::Deserialize<'de> for HealthInsDataSyncDefn {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for HealthInsDataSyncDefn {
+    const NAME: &'static str = "HealthInsDataSyncDefn";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "batchSize",
+        "changeDetectionField",
+        "executionProcessReference",
+        "executionProcessType",
+        "label",
+        "maxRetryAttempts",
+        "retryDelaySeconds",
+        "sourceObjectApiName",
+        "status",
+        "syncMode",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{
+            read_single, read_single_as, required, skip_xml_markup_attribute, Keys,
+        };
+        let mut slot_full_name = None;
+        let mut slot_batch_size = None;
+        let mut slot_change_detection_field = None;
+        let mut slot_execution_process_reference = None;
+        let mut slot_execution_process_type = None;
+        let mut slot_label = None;
+        let mut slot_max_retry_attempts = None;
+        let mut slot_retry_delay_seconds = None;
+        let mut slot_source_object_api_name = None;
+        let mut slot_status = None;
+        let mut slot_sync_mode = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_batch_size,
+                    "batchSize",
+                    &mut map,
+                )?,
+                Some(2) => read_single(
+                    &mut slot_change_detection_field,
+                    "changeDetectionField",
+                    &mut map,
+                )?,
+                Some(3) => read_single(
+                    &mut slot_execution_process_reference,
+                    "executionProcessReference",
+                    &mut map,
+                )?,
+                Some(4) => read_single(
+                    &mut slot_execution_process_type,
+                    "executionProcessType",
+                    &mut map,
+                )?,
+                Some(5) => read_single(&mut slot_label, "label", &mut map)?,
+                Some(6) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_max_retry_attempts,
+                    "maxRetryAttempts",
+                    &mut map,
+                )?,
+                Some(7) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_retry_delay_seconds,
+                    "retryDelaySeconds",
+                    &mut map,
+                )?,
+                Some(8) => read_single(
+                    &mut slot_source_object_api_name,
+                    "sourceObjectApiName",
+                    &mut map,
+                )?,
+                Some(9) => read_single(&mut slot_status, "status", &mut map)?,
+                Some(10) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_sync_mode,
+                    "syncMode",
+                    &mut map,
+                )?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        let slot_execution_process_type =
+            required(slot_execution_process_type, "executionProcessType", &map)?;
+        let slot_status = required(slot_status, "status", &map)?;
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            batch_size: slot_batch_size.unwrap_or_default(),
+            change_detection_field: slot_change_detection_field.unwrap_or_default(),
+            execution_process_reference: slot_execution_process_reference.unwrap_or_default(),
+            execution_process_type: slot_execution_process_type,
+            label: slot_label.unwrap_or_default(),
+            max_retry_attempts: slot_max_retry_attempts.unwrap_or_default(),
+            retry_delay_seconds: slot_retry_delay_seconds.unwrap_or_default(),
+            source_object_api_name: slot_source_object_api_name.unwrap_or_default(),
+            status: slot_status,
+            sync_mode: slot_sync_mode.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl HealthInsDataSyncDefn {

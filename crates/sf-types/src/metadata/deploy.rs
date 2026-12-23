@@ -44,7 +44,9 @@ impl<'de> crate::struct_reader::FromMap<'de> for DeployOptions {
         "testLevel",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        use crate::struct_reader::{
+            append, read_single, read_single_as, skip_xml_markup_attribute, Keys,
+        };
         let mut slot_allow_missing_files = None;
         let mut slot_auto_update_package = None;
         let mut slot_check_only = None;
@@ -75,7 +77,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for DeployOptions {
                     "testLevel",
                     &mut map,
                 )?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {

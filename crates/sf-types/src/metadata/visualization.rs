@@ -24,7 +24,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for EclairGeoData {
     const NAME: &'static str = "EclairGeoData";
     const FIELDS: &'static [&'static str] = &["fullName", "content", "maps", "masterLabel"];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, Keys};
+        use crate::struct_reader::{append, read_single, skip_xml_markup_attribute, Keys};
         let mut slot_full_name = None;
         let mut slot_content = None;
         let mut slot_maps = Default::default();
@@ -35,7 +35,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for EclairGeoData {
                 Some(1) => read_single(&mut slot_content, "content", &mut map)?,
                 Some(2) => append(&mut slot_maps, &mut map)?,
                 Some(3) => read_single(&mut slot_master_label, "masterLabel", &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -158,13 +158,12 @@ impl crate::component::WithContent for EclairGeoData {
         self.content.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct EclairMap {
     #[serde(
         rename = "boundingBoxBottom",
         default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     #[cfg_attr(
@@ -178,7 +177,6 @@ pub struct EclairMap {
     #[serde(
         rename = "boundingBoxLeft",
         default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     #[cfg_attr(
@@ -192,7 +190,6 @@ pub struct EclairMap {
     #[serde(
         rename = "boundingBoxRight",
         default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     #[cfg_attr(
@@ -206,7 +203,6 @@ pub struct EclairMap {
     #[serde(
         rename = "boundingBoxTop",
         default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     #[cfg_attr(
@@ -223,6 +219,70 @@ pub struct EclairMap {
     pub map_name: String,
     #[serde(rename = "projection", default)]
     pub projection: String,
+}
+impl<'de> serde::Deserialize<'de> for EclairMap {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for EclairMap {
+    const NAME: &'static str = "EclairMap";
+    const FIELDS: &'static [&'static str] = &[
+        "boundingBoxBottom",
+        "boundingBoxLeft",
+        "boundingBoxRight",
+        "boundingBoxTop",
+        "mapLabel",
+        "mapName",
+        "projection",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, read_single_as, skip_xml_markup_attribute, Keys};
+        let mut slot_bounding_box_bottom = None;
+        let mut slot_bounding_box_left = None;
+        let mut slot_bounding_box_right = None;
+        let mut slot_bounding_box_top = None;
+        let mut slot_map_label = None;
+        let mut slot_map_name = None;
+        let mut slot_projection = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_bounding_box_bottom,
+                    "boundingBoxBottom",
+                    &mut map,
+                )?,
+                Some(1) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_bounding_box_left,
+                    "boundingBoxLeft",
+                    &mut map,
+                )?,
+                Some(2) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_bounding_box_right,
+                    "boundingBoxRight",
+                    &mut map,
+                )?,
+                Some(3) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_bounding_box_top,
+                    "boundingBoxTop",
+                    &mut map,
+                )?,
+                Some(4) => read_single(&mut slot_map_label, "mapLabel", &mut map)?,
+                Some(5) => read_single(&mut slot_map_name, "mapName", &mut map)?,
+                Some(6) => read_single(&mut slot_projection, "projection", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            bounding_box_bottom: slot_bounding_box_bottom.unwrap_or_default(),
+            bounding_box_left: slot_bounding_box_left.unwrap_or_default(),
+            bounding_box_right: slot_bounding_box_right.unwrap_or_default(),
+            bounding_box_top: slot_bounding_box_top.unwrap_or_default(),
+            map_label: slot_map_label.unwrap_or_default(),
+            map_name: slot_map_name.unwrap_or_default(),
+            projection: slot_projection.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl EclairMap {

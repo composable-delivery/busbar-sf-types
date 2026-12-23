@@ -275,7 +275,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for CallCenter {
         "version",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, Keys};
+        use crate::struct_reader::{append, read_single, skip_xml_markup_attribute, Keys};
         let mut slot_full_name = None;
         let mut slot_adapter_url = None;
         let mut slot_contact_center_channels = Default::default();
@@ -300,7 +300,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for CallCenter {
                 Some(7) => append(&mut slot_sections, &mut map)?,
                 Some(8) => append(&mut slot_vendor_call_center_status_maps, &mut map)?,
                 Some(9) => read_single(&mut slot_version, "version", &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -543,7 +543,7 @@ impl crate::component::MetadataType for CallCenter {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct CallCenterItem {
     #[serde(rename = "label", default)]
@@ -552,6 +552,34 @@ pub struct CallCenterItem {
     pub name: String,
     #[serde(rename = "value", default)]
     pub value: String,
+}
+impl<'de> serde::Deserialize<'de> for CallCenterItem {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for CallCenterItem {
+    const NAME: &'static str = "CallCenterItem";
+    const FIELDS: &'static [&'static str] = &["label", "name", "value"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, skip_xml_markup_attribute, Keys};
+        let mut slot_label = None;
+        let mut slot_name = None;
+        let mut slot_value = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_label, "label", &mut map)?,
+                Some(1) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(2) => read_single(&mut slot_value, "value", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            label: slot_label.unwrap_or_default(),
+            name: slot_name.unwrap_or_default(),
+            value: slot_value.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl CallCenterItem {
@@ -657,7 +685,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for CallCenterSection {
     const NAME: &'static str = "CallCenterSection";
     const FIELDS: &'static [&'static str] = &["items", "label", "name"];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, Keys};
+        use crate::struct_reader::{append, read_single, skip_xml_markup_attribute, Keys};
         let mut slot_items = Default::default();
         let mut slot_label = None;
         let mut slot_name = None;
@@ -666,7 +694,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for CallCenterSection {
                 Some(0) => append(&mut slot_items, &mut map)?,
                 Some(1) => read_single(&mut slot_label, "label", &mut map)?,
                 Some(2) => read_single(&mut slot_name, "name", &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -760,7 +788,7 @@ impl crate::descriptor::Described for CallCenterSection {
 /// The Metadata API type `CallCoachingMediaProvider`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-callcoachingmediaprovider.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct CallCoachingMediaProvider {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -771,6 +799,46 @@ pub struct CallCoachingMediaProvider {
     pub provider_description: String,
     #[serde(rename = "providerName", default)]
     pub provider_name: String,
+}
+impl<'de> serde::Deserialize<'de> for CallCoachingMediaProvider {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for CallCoachingMediaProvider {
+    const NAME: &'static str = "CallCoachingMediaProvider";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "isActive",
+        "providerDescription",
+        "providerName",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, skip_xml_markup_attribute, Keys};
+        let mut slot_full_name = None;
+        let mut slot_is_active = None;
+        let mut slot_provider_description = None;
+        let mut slot_provider_name = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(&mut slot_is_active, "isActive", &mut map)?,
+                Some(2) => read_single(
+                    &mut slot_provider_description,
+                    "providerDescription",
+                    &mut map,
+                )?,
+                Some(3) => read_single(&mut slot_provider_name, "providerName", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            is_active: slot_is_active.unwrap_or_default(),
+            provider_description: slot_provider_description.unwrap_or_default(),
+            provider_name: slot_provider_name.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl CallCoachingMediaProvider {
@@ -880,7 +948,7 @@ impl crate::component::MetadataType for CallCoachingMediaProvider {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct CallCtrAgentFavTrfrDest {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -893,6 +961,50 @@ pub struct CallCtrAgentFavTrfrDest {
     pub name: String,
     #[serde(rename = "transferDestination", default)]
     pub transfer_destination: String,
+}
+impl<'de> serde::Deserialize<'de> for CallCtrAgentFavTrfrDest {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for CallCtrAgentFavTrfrDest {
+    const NAME: &'static str = "CallCtrAgentFavTrfrDest";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "agent",
+        "callCenter",
+        "name",
+        "transferDestination",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, skip_xml_markup_attribute, Keys};
+        let mut slot_full_name = None;
+        let mut slot_agent = None;
+        let mut slot_call_center = None;
+        let mut slot_name = None;
+        let mut slot_transfer_destination = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(&mut slot_agent, "agent", &mut map)?,
+                Some(2) => read_single(&mut slot_call_center, "callCenter", &mut map)?,
+                Some(3) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(4) => read_single(
+                    &mut slot_transfer_destination,
+                    "transferDestination",
+                    &mut map,
+                )?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            agent: slot_agent.unwrap_or_default(),
+            call_center: slot_call_center.unwrap_or_default(),
+            name: slot_name.unwrap_or_default(),
+            transfer_destination: slot_transfer_destination.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl CallCtrAgentFavTrfrDest {
@@ -1025,7 +1137,7 @@ impl crate::component::MetadataType for CallCtrAgentFavTrfrDest {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ContactCenterChannel {
     #[serde(rename = "channel", default)]
@@ -1056,6 +1168,62 @@ pub struct ContactCenterChannel {
         skip_serializing_if = "Option::is_none"
     )]
     pub voice_mail_handler: Option<String>,
+}
+impl<'de> serde::Deserialize<'de> for ContactCenterChannel {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for ContactCenterChannel {
+    const NAME: &'static str = "ContactCenterChannel";
+    const FIELDS: &'static [&'static str] = &[
+        "channel",
+        "contactCenter",
+        "omniCallbackFallbackQueue",
+        "omniCallbackHandler",
+        "voiceMailFallbackQueue",
+        "voiceMailHandler",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, skip_xml_markup_attribute, Keys};
+        let mut slot_channel = None;
+        let mut slot_contact_center = None;
+        let mut slot_omni_callback_fallback_queue = None;
+        let mut slot_omni_callback_handler = None;
+        let mut slot_voice_mail_fallback_queue = None;
+        let mut slot_voice_mail_handler = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_channel, "channel", &mut map)?,
+                Some(1) => read_single(&mut slot_contact_center, "contactCenter", &mut map)?,
+                Some(2) => read_single(
+                    &mut slot_omni_callback_fallback_queue,
+                    "omniCallbackFallbackQueue",
+                    &mut map,
+                )?,
+                Some(3) => read_single(
+                    &mut slot_omni_callback_handler,
+                    "omniCallbackHandler",
+                    &mut map,
+                )?,
+                Some(4) => read_single(
+                    &mut slot_voice_mail_fallback_queue,
+                    "voiceMailFallbackQueue",
+                    &mut map,
+                )?,
+                Some(5) => read_single(&mut slot_voice_mail_handler, "voiceMailHandler", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            channel: slot_channel.unwrap_or_default(),
+            contact_center: slot_contact_center.unwrap_or_default(),
+            omni_callback_fallback_queue: slot_omni_callback_fallback_queue.unwrap_or_default(),
+            omni_callback_handler: slot_omni_callback_handler.unwrap_or_default(),
+            voice_mail_fallback_queue: slot_voice_mail_fallback_queue.unwrap_or_default(),
+            voice_mail_handler: slot_voice_mail_handler.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl ContactCenterChannel {
@@ -1202,7 +1370,7 @@ impl crate::descriptor::Described for ContactCenterChannel {
 /// The Metadata API type `ScndTelephPrvdOtbdDtl`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/meta-scndtelephprvdotbddtl.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ScndTelephPrvdOtbdDtl {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -1226,7 +1394,6 @@ pub struct ScndTelephPrvdOtbdDtl {
     #[serde(
         rename = "outboundAuthEnabled",
         default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub outbound_auth_enabled: Option<bool>,
@@ -1236,6 +1403,62 @@ pub struct ScndTelephPrvdOtbdDtl {
         skip_serializing_if = "Option::is_none"
     )]
     pub secondary_telephony_provider: Option<String>,
+}
+impl<'de> serde::Deserialize<'de> for ScndTelephPrvdOtbdDtl {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for ScndTelephPrvdOtbdDtl {
+    const NAME: &'static str = "ScndTelephPrvdOtbdDtl";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "customHeader",
+        "hostConfig",
+        "id",
+        "masterLabel",
+        "outboundAuthEnabled",
+        "secondaryTelephonyProvider",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, read_single_as, skip_xml_markup_attribute, Keys};
+        let mut slot_full_name = None;
+        let mut slot_custom_header = None;
+        let mut slot_host_config = None;
+        let mut slot_id = None;
+        let mut slot_master_label = None;
+        let mut slot_outbound_auth_enabled = None;
+        let mut slot_secondary_telephony_provider = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(&mut slot_custom_header, "customHeader", &mut map)?,
+                Some(2) => read_single(&mut slot_host_config, "hostConfig", &mut map)?,
+                Some(3) => read_single(&mut slot_id, "id", &mut map)?,
+                Some(4) => read_single(&mut slot_master_label, "masterLabel", &mut map)?,
+                Some(5) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_outbound_auth_enabled,
+                    "outboundAuthEnabled",
+                    &mut map,
+                )?,
+                Some(6) => read_single(
+                    &mut slot_secondary_telephony_provider,
+                    "secondaryTelephonyProvider",
+                    &mut map,
+                )?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            custom_header: slot_custom_header.unwrap_or_default(),
+            host_config: slot_host_config.unwrap_or_default(),
+            id: slot_id.unwrap_or_default(),
+            master_label: slot_master_label.unwrap_or_default(),
+            outbound_auth_enabled: slot_outbound_auth_enabled.unwrap_or_default(),
+            secondary_telephony_provider: slot_secondary_telephony_provider.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl ScndTelephPrvdOtbdDtl {
@@ -1405,7 +1628,7 @@ impl crate::component::MetadataType for ScndTelephPrvdOtbdDtl {
 /// The Metadata API type `SecondaryTelephonyProvider`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/meta-secondarytelephonyprovider.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct SecondaryTelephonyProvider {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -1415,7 +1638,6 @@ pub struct SecondaryTelephonyProvider {
     #[serde(
         rename = "inboundAuthEnabled",
         default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub inbound_auth_enabled: Option<bool>,
@@ -1433,6 +1655,60 @@ pub struct SecondaryTelephonyProvider {
         skip_serializing_if = "Option::is_none"
     )]
     pub telephony_provider: Option<String>,
+}
+impl<'de> serde::Deserialize<'de> for SecondaryTelephonyProvider {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for SecondaryTelephonyProvider {
+    const NAME: &'static str = "SecondaryTelephonyProvider";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "id",
+        "inboundAuthEnabled",
+        "inboundIpAllowlist",
+        "masterLabel",
+        "telephonyProvider",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, read_single_as, skip_xml_markup_attribute, Keys};
+        let mut slot_full_name = None;
+        let mut slot_id = None;
+        let mut slot_inbound_auth_enabled = None;
+        let mut slot_inbound_ip_allowlist = None;
+        let mut slot_master_label = None;
+        let mut slot_telephony_provider = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(&mut slot_id, "id", &mut map)?,
+                Some(2) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_inbound_auth_enabled,
+                    "inboundAuthEnabled",
+                    &mut map,
+                )?,
+                Some(3) => read_single(
+                    &mut slot_inbound_ip_allowlist,
+                    "inboundIpAllowlist",
+                    &mut map,
+                )?,
+                Some(4) => read_single(&mut slot_master_label, "masterLabel", &mut map)?,
+                Some(5) => {
+                    read_single(&mut slot_telephony_provider, "telephonyProvider", &mut map)?
+                }
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            id: slot_id.unwrap_or_default(),
+            inbound_auth_enabled: slot_inbound_auth_enabled.unwrap_or_default(),
+            inbound_ip_allowlist: slot_inbound_ip_allowlist.unwrap_or_default(),
+            master_label: slot_master_label.unwrap_or_default(),
+            telephony_provider: slot_telephony_provider.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl SecondaryTelephonyProvider {
@@ -1581,7 +1857,7 @@ impl crate::component::MetadataType for SecondaryTelephonyProvider {
 /// The Metadata API type `TelephonyProvider`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/meta-telephonyprovider.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct TelephonyProvider {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -1602,6 +1878,60 @@ pub struct TelephonyProvider {
     pub provider_name: String,
     #[serde(rename = "trunkType")]
     pub trunk_type: TrunkType,
+}
+impl<'de> serde::Deserialize<'de> for TelephonyProvider {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for TelephonyProvider {
+    const NAME: &'static str = "TelephonyProvider";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "country",
+        "externalIdentifier",
+        "id",
+        "masterLabel",
+        "providerName",
+        "trunkType",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, required, skip_xml_markup_attribute, Keys};
+        let mut slot_full_name = None;
+        let mut slot_country = None;
+        let mut slot_external_identifier = None;
+        let mut slot_id = None;
+        let mut slot_master_label = None;
+        let mut slot_provider_name = None;
+        let mut slot_trunk_type = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(&mut slot_country, "country", &mut map)?,
+                Some(2) => read_single(
+                    &mut slot_external_identifier,
+                    "externalIdentifier",
+                    &mut map,
+                )?,
+                Some(3) => read_single(&mut slot_id, "id", &mut map)?,
+                Some(4) => read_single(&mut slot_master_label, "masterLabel", &mut map)?,
+                Some(5) => read_single(&mut slot_provider_name, "providerName", &mut map)?,
+                Some(6) => read_single(&mut slot_trunk_type, "trunkType", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        let slot_country = required(slot_country, "country", &map)?;
+        let slot_trunk_type = required(slot_trunk_type, "trunkType", &map)?;
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            country: slot_country,
+            external_identifier: slot_external_identifier.unwrap_or_default(),
+            id: slot_id.unwrap_or_default(),
+            master_label: slot_master_label.unwrap_or_default(),
+            provider_name: slot_provider_name.unwrap_or_default(),
+            trunk_type: slot_trunk_type,
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl TelephonyProvider {
@@ -1833,7 +2163,7 @@ impl crate::descriptor::Described for TrunkType {
 /// The Metadata API type `TrustedTelephonyProvider`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/meta-trustedtelephonyprovider.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct TrustedTelephonyProvider {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -1850,6 +2180,49 @@ pub struct TrustedTelephonyProvider {
         skip_serializing_if = "Option::is_none"
     )]
     pub telephony_provider: Option<String>,
+}
+impl<'de> serde::Deserialize<'de> for TrustedTelephonyProvider {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for TrustedTelephonyProvider {
+    const NAME: &'static str = "TrustedTelephonyProvider";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "id",
+        "masterLabel",
+        "providerCarrier",
+        "telephonyProvider",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, required, skip_xml_markup_attribute, Keys};
+        let mut slot_full_name = None;
+        let mut slot_id = None;
+        let mut slot_master_label = None;
+        let mut slot_provider_carrier = None;
+        let mut slot_telephony_provider = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(&mut slot_id, "id", &mut map)?,
+                Some(2) => read_single(&mut slot_master_label, "masterLabel", &mut map)?,
+                Some(3) => read_single(&mut slot_provider_carrier, "providerCarrier", &mut map)?,
+                Some(4) => {
+                    read_single(&mut slot_telephony_provider, "telephonyProvider", &mut map)?
+                }
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        let slot_provider_carrier = required(slot_provider_carrier, "providerCarrier", &map)?;
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            id: slot_id.unwrap_or_default(),
+            master_label: slot_master_label.unwrap_or_default(),
+            provider_carrier: slot_provider_carrier,
+            telephony_provider: slot_telephony_provider.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl TrustedTelephonyProvider {
@@ -1977,13 +2350,42 @@ impl crate::component::MetadataType for TrustedTelephonyProvider {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct VendorCallCenterStatusMap {
     #[serde(rename = "externalStatus", default)]
     pub external_status: String,
     #[serde(rename = "servicePresenceStatus", default)]
     pub service_presence_status: String,
+}
+impl<'de> serde::Deserialize<'de> for VendorCallCenterStatusMap {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for VendorCallCenterStatusMap {
+    const NAME: &'static str = "VendorCallCenterStatusMap";
+    const FIELDS: &'static [&'static str] = &["externalStatus", "servicePresenceStatus"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, skip_xml_markup_attribute, Keys};
+        let mut slot_external_status = None;
+        let mut slot_service_presence_status = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_external_status, "externalStatus", &mut map)?,
+                Some(1) => read_single(
+                    &mut slot_service_presence_status,
+                    "servicePresenceStatus",
+                    &mut map,
+                )?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            external_status: slot_external_status.unwrap_or_default(),
+            service_presence_status: slot_service_presence_status.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl VendorCallCenterStatusMap {

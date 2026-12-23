@@ -247,7 +247,9 @@ impl<'de> crate::struct_reader::FromMap<'de> for PolicyRuleDefinition {
         "whenPolicyRuleDefinitionClauseConjunction",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, read_single_as, required, Keys};
+        use crate::struct_reader::{
+            append, read_single, read_single_as, required, skip_xml_markup_attribute, Keys,
+        };
         let mut slot_full_name = None;
         let mut slot_action = Default::default();
         let mut slot_action_scope = None;
@@ -334,7 +336,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for PolicyRuleDefinition {
                     "whenPolicyRuleDefinitionClauseConjunction",
                     &mut map,
                 )?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         let slot_category = required(slot_category, "category", &map)?;
@@ -739,7 +741,7 @@ impl crate::component::MetadataType for PolicyRuleDefinition {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct PolicyRuleDefinitionSet {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -747,14 +749,12 @@ pub struct PolicyRuleDefinitionSet {
     #[serde(
         rename = "builderCompatible",
         default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub builder_compatible: Option<bool>,
     #[serde(
         rename = "builderValidated",
         default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub builder_validated: Option<bool>,
@@ -769,10 +769,65 @@ pub struct PolicyRuleDefinitionSet {
     #[serde(
         rename = "replicated",
         default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub replicated: Option<bool>,
+}
+impl<'de> serde::Deserialize<'de> for PolicyRuleDefinitionSet {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for PolicyRuleDefinitionSet {
+    const NAME: &'static str = "PolicyRuleDefinitionSet";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "builderCompatible",
+        "builderValidated",
+        "description",
+        "label",
+        "replicated",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, read_single_as, skip_xml_markup_attribute, Keys};
+        let mut slot_full_name = None;
+        let mut slot_builder_compatible = None;
+        let mut slot_builder_validated = None;
+        let mut slot_description = None;
+        let mut slot_label = None;
+        let mut slot_replicated = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_builder_compatible,
+                    "builderCompatible",
+                    &mut map,
+                )?,
+                Some(2) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_builder_validated,
+                    "builderValidated",
+                    &mut map,
+                )?,
+                Some(3) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(4) => read_single(&mut slot_label, "label", &mut map)?,
+                Some(5) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_replicated,
+                    "replicated",
+                    &mut map,
+                )?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            builder_compatible: slot_builder_compatible.unwrap_or_default(),
+            builder_validated: slot_builder_validated.unwrap_or_default(),
+            description: slot_description.unwrap_or_default(),
+            label: slot_label.unwrap_or_default(),
+            replicated: slot_replicated.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl PolicyRuleDefinitionSet {

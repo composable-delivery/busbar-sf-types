@@ -3,7 +3,7 @@
 /// The Metadata API type `PricingActionParameters`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-pricingactionparameters.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct PricingActionParameters {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -36,6 +36,64 @@ pub struct PricingActionParameters {
         skip_serializing_if = "Option::is_none"
     )]
     pub pricing_procedure: Option<String>,
+}
+impl<'de> serde::Deserialize<'de> for PricingActionParameters {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for PricingActionParameters {
+    const NAME: &'static str = "PricingActionParameters";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "contextDefinition",
+        "contextMapping",
+        "developerName",
+        "effectiveFrom",
+        "effectiveTo",
+        "masterLabel",
+        "objectName",
+        "pricingProcedure",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, skip_xml_markup_attribute, Keys};
+        let mut slot_full_name = None;
+        let mut slot_context_definition = None;
+        let mut slot_context_mapping = None;
+        let mut slot_developer_name = None;
+        let mut slot_effective_from = None;
+        let mut slot_effective_to = None;
+        let mut slot_master_label = None;
+        let mut slot_object_name = None;
+        let mut slot_pricing_procedure = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => {
+                    read_single(&mut slot_context_definition, "contextDefinition", &mut map)?
+                }
+                Some(2) => read_single(&mut slot_context_mapping, "contextMapping", &mut map)?,
+                Some(3) => read_single(&mut slot_developer_name, "developerName", &mut map)?,
+                Some(4) => read_single(&mut slot_effective_from, "effectiveFrom", &mut map)?,
+                Some(5) => read_single(&mut slot_effective_to, "effectiveTo", &mut map)?,
+                Some(6) => read_single(&mut slot_master_label, "masterLabel", &mut map)?,
+                Some(7) => read_single(&mut slot_object_name, "objectName", &mut map)?,
+                Some(8) => read_single(&mut slot_pricing_procedure, "pricingProcedure", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            context_definition: slot_context_definition.unwrap_or_default(),
+            context_mapping: slot_context_mapping.unwrap_or_default(),
+            developer_name: slot_developer_name.unwrap_or_default(),
+            effective_from: slot_effective_from.unwrap_or_default(),
+            effective_to: slot_effective_to.unwrap_or_default(),
+            master_label: slot_master_label.unwrap_or_default(),
+            object_name: slot_object_name.unwrap_or_default(),
+            pricing_procedure: slot_pricing_procedure.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl PricingActionParameters {
@@ -349,7 +407,7 @@ pub(crate) static PRICING_ELEMENT_TYPE_DESCRIPTOR: crate::descriptor::TypeDescri
 impl crate::descriptor::Described for PricingElementType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &PRICING_ELEMENT_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct PricingProcedureOutputMap {
     #[serde(rename = "fieldName", default, skip_serializing_if = "Option::is_none")]
@@ -357,7 +415,6 @@ pub struct PricingProcedureOutputMap {
     #[serde(
         rename = "isPricingRecipeActive",
         default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_pricing_recipe_active: Option<bool>,
@@ -382,10 +439,65 @@ pub struct PricingProcedureOutputMap {
     #[serde(
         rename = "pricingElementType",
         default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub pricing_element_type: Option<PricingElementType>,
+}
+impl<'de> serde::Deserialize<'de> for PricingProcedureOutputMap {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for PricingProcedureOutputMap {
+    const NAME: &'static str = "PricingProcedureOutputMap";
+    const FIELDS: &'static [&'static str] = &[
+        "fieldName",
+        "isPricingRecipeActive",
+        "outputFieldName",
+        "outputFieldNameString",
+        "outputType",
+        "pricingElementType",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, read_single_as, skip_xml_markup_attribute, Keys};
+        let mut slot_field_name = None;
+        let mut slot_is_pricing_recipe_active = None;
+        let mut slot_output_field_name = None;
+        let mut slot_output_field_name_string = None;
+        let mut slot_output_type = None;
+        let mut slot_pricing_element_type = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_field_name, "fieldName", &mut map)?,
+                Some(1) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_pricing_recipe_active,
+                    "isPricingRecipeActive",
+                    &mut map,
+                )?,
+                Some(2) => read_single(&mut slot_output_field_name, "outputFieldName", &mut map)?,
+                Some(3) => read_single(
+                    &mut slot_output_field_name_string,
+                    "outputFieldNameString",
+                    &mut map,
+                )?,
+                Some(4) => read_single(&mut slot_output_type, "outputType", &mut map)?,
+                Some(5) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_pricing_element_type,
+                    "pricingElementType",
+                    &mut map,
+                )?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            field_name: slot_field_name.unwrap_or_default(),
+            is_pricing_recipe_active: slot_is_pricing_recipe_active.unwrap_or_default(),
+            output_field_name: slot_output_field_name.unwrap_or_default(),
+            output_field_name_string: slot_output_field_name_string.unwrap_or_default(),
+            output_type: slot_output_type.unwrap_or_default(),
+            pricing_element_type: slot_pricing_element_type.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl PricingProcedureOutputMap {
@@ -595,7 +707,9 @@ impl<'de> crate::struct_reader::FromMap<'de> for PricingRecipe {
         "pricingUsageSubType",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        use crate::struct_reader::{
+            append, read_single, read_single_as, skip_xml_markup_attribute, Keys,
+        };
         let mut slot_full_name = None;
         let mut slot_default_pricing_procedure = None;
         let mut slot_default_pricing_procedure_developer_name = None;
@@ -642,7 +756,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for PricingRecipe {
                     "pricingUsageSubType",
                     &mut map,
                 )?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -952,7 +1066,9 @@ impl<'de> crate::struct_reader::FromMap<'de> for PricingRecipeTableMapping {
         "pricingRecipe",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        use crate::struct_reader::{
+            append, read_single, read_single_as, skip_xml_markup_attribute, Keys,
+        };
         let mut slot_file_based_decision_table_name = None;
         let mut slot_is_internal = None;
         let mut slot_lookup_table = None;
@@ -985,7 +1101,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for PricingRecipeTableMapping {
                 )?,
                 Some(5) => append(&mut slot_pricing_procedure_output_map_list, &mut map)?,
                 Some(6) => read_single(&mut slot_pricing_recipe, "pricingRecipe", &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -1167,7 +1283,7 @@ impl crate::descriptor::Described for PricingRecipeTableMapping {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &PRICING_RECIPE_TABLE_MAPPING_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ProcedureOutputResolution {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -1181,7 +1297,6 @@ pub struct ProcedureOutputResolution {
     #[serde(
         rename = "isInternal",
         default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_internal: Option<bool>,
@@ -1189,6 +1304,58 @@ pub struct ProcedureOutputResolution {
     pub master_label: String,
     #[serde(rename = "pricingElement", default)]
     pub pricing_element: String,
+}
+impl<'de> serde::Deserialize<'de> for ProcedureOutputResolution {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for ProcedureOutputResolution {
+    const NAME: &'static str = "ProcedureOutputResolution";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "developerName",
+        "formula",
+        "isActive",
+        "isInternal",
+        "masterLabel",
+        "pricingElement",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, read_single_as, skip_xml_markup_attribute, Keys};
+        let mut slot_full_name = None;
+        let mut slot_developer_name = None;
+        let mut slot_formula = None;
+        let mut slot_is_active = None;
+        let mut slot_is_internal = None;
+        let mut slot_master_label = None;
+        let mut slot_pricing_element = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(&mut slot_developer_name, "developerName", &mut map)?,
+                Some(2) => read_single(&mut slot_formula, "formula", &mut map)?,
+                Some(3) => read_single(&mut slot_is_active, "isActive", &mut map)?,
+                Some(4) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_internal,
+                    "isInternal",
+                    &mut map,
+                )?,
+                Some(5) => read_single(&mut slot_master_label, "masterLabel", &mut map)?,
+                Some(6) => read_single(&mut slot_pricing_element, "pricingElement", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            developer_name: slot_developer_name.unwrap_or_default(),
+            formula: slot_formula.unwrap_or_default(),
+            is_active: slot_is_active.unwrap_or_default(),
+            is_internal: slot_is_internal.unwrap_or_default(),
+            master_label: slot_master_label.unwrap_or_default(),
+            pricing_element: slot_pricing_element.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl ProcedureOutputResolution {

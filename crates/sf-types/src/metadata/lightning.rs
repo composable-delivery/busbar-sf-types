@@ -15,12 +15,12 @@ impl<'de> crate::struct_reader::FromMap<'de> for AllowedDomains {
     const NAME: &'static str = "AllowedDomains";
     const FIELDS: &'static [&'static str] = &["domain"];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, Keys};
+        use crate::struct_reader::{append, skip_xml_markup_attribute, Keys};
         let mut slot_domain = Default::default();
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
                 Some(0) => append(&mut slot_domain, &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -69,11 +69,33 @@ pub(crate) static ALLOWED_DOMAINS_DESCRIPTOR: crate::descriptor::TypeDescriptor 
 impl crate::descriptor::Described for AllowedDomains {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &ALLOWED_DOMAINS_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct Component {
     #[serde(rename = "componentName", default)]
     pub component_name: String,
+}
+impl<'de> serde::Deserialize<'de> for Component {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for Component {
+    const NAME: &'static str = "Component";
+    const FIELDS: &'static [&'static str] = &["componentName"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, skip_xml_markup_attribute, Keys};
+        let mut slot_component_name = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_component_name, "componentName", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            component_name: slot_component_name.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl Component {
@@ -131,12 +153,12 @@ impl<'de> crate::struct_reader::FromMap<'de> for Components {
     const NAME: &'static str = "Components";
     const FIELDS: &'static [&'static str] = &["component"];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, Keys};
+        use crate::struct_reader::{append, skip_xml_markup_attribute, Keys};
         let mut slot_component = Default::default();
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
                 Some(0) => append(&mut slot_component, &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -185,11 +207,33 @@ pub(crate) static COMPONENTS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
 impl crate::descriptor::Described for Components {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &COMPONENTS_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct Domain {
     #[serde(rename = "hostDomain", default)]
     pub host_domain: String,
+}
+impl<'de> serde::Deserialize<'de> for Domain {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for Domain {
+    const NAME: &'static str = "Domain";
+    const FIELDS: &'static [&'static str] = &["hostDomain"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, skip_xml_markup_attribute, Keys};
+        let mut slot_host_domain = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_host_domain, "hostDomain", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            host_domain: slot_host_domain.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl Domain {
@@ -273,7 +317,9 @@ impl<'de> crate::struct_reader::FromMap<'de> for LightningBolt {
         "summary",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, required, Keys};
+        use crate::struct_reader::{
+            append, read_single, required, skip_xml_markup_attribute, Keys,
+        };
         let mut slot_full_name = None;
         let mut slot_category = None;
         let mut slot_lightning_bolt_features = Default::default();
@@ -292,7 +338,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for LightningBolt {
                 Some(5) => read_single(&mut slot_master_label, "masterLabel", &mut map)?,
                 Some(6) => read_single(&mut slot_publisher, "publisher", &mut map)?,
                 Some(7) => read_single(&mut slot_summary, "summary", &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         let slot_category = required(slot_category, "category", &map)?;
@@ -614,7 +660,7 @@ impl crate::descriptor::Described for LightningBoltCategory {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &LIGHTNING_BOLT_CATEGORY_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct LightningBoltFeatures {
     #[serde(
@@ -627,6 +673,34 @@ pub struct LightningBoltFeatures {
     pub order: i32,
     #[serde(rename = "title", default)]
     pub title: String,
+}
+impl<'de> serde::Deserialize<'de> for LightningBoltFeatures {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for LightningBoltFeatures {
+    const NAME: &'static str = "LightningBoltFeatures";
+    const FIELDS: &'static [&'static str] = &["description", "order", "title"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, skip_xml_markup_attribute, Keys};
+        let mut slot_description = None;
+        let mut slot_order = None;
+        let mut slot_title = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(1) => read_single(&mut slot_order, "order", &mut map)?,
+                Some(2) => read_single(&mut slot_title, "title", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            description: slot_description.unwrap_or_default(),
+            order: slot_order.unwrap_or_default(),
+            title: slot_title.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl LightningBoltFeatures {
@@ -708,13 +782,38 @@ impl crate::descriptor::Described for LightningBoltFeatures {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &LIGHTNING_BOLT_FEATURES_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct LightningBoltImages {
     #[serde(rename = "image", default)]
     pub image: String,
     #[serde(rename = "order", default)]
     pub order: i32,
+}
+impl<'de> serde::Deserialize<'de> for LightningBoltImages {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for LightningBoltImages {
+    const NAME: &'static str = "LightningBoltImages";
+    const FIELDS: &'static [&'static str] = &["image", "order"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, skip_xml_markup_attribute, Keys};
+        let mut slot_image = None;
+        let mut slot_order = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_image, "image", &mut map)?,
+                Some(1) => read_single(&mut slot_order, "order", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            image: slot_image.unwrap_or_default(),
+            order: slot_order.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl LightningBoltImages {
@@ -778,13 +877,38 @@ impl crate::descriptor::Described for LightningBoltImages {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &LIGHTNING_BOLT_IMAGES_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct LightningBoltItems {
     #[serde(rename = "name", default)]
     pub name: String,
     #[serde(rename = "type", default)]
     pub r#type: String,
+}
+impl<'de> serde::Deserialize<'de> for LightningBoltItems {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for LightningBoltItems {
+    const NAME: &'static str = "LightningBoltItems";
+    const FIELDS: &'static [&'static str] = &["name", "type"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, skip_xml_markup_attribute, Keys};
+        let mut slot_name = None;
+        let mut slot_type = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(1) => read_single(&mut slot_type, "type", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            name: slot_name.unwrap_or_default(),
+            r#type: slot_type.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl LightningBoltItems {
@@ -852,7 +976,7 @@ impl crate::descriptor::Described for LightningBoltItems {
 /// The Metadata API type `LightningOutApp`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-lightningoutapp.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct LightningOutApp {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -876,17 +1000,67 @@ pub struct LightningOutApp {
     #[serde(
         rename = "isProtected",
         default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_protected: Option<bool>,
-    #[serde(
-        rename = "runtime",
-        default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "runtime", default, skip_serializing_if = "Option::is_none")]
     pub runtime: Option<LightningOutAppRuntimeType>,
+}
+impl<'de> serde::Deserialize<'de> for LightningOutApp {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for LightningOutApp {
+    const NAME: &'static str = "LightningOutApp";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "allowedDomains",
+        "applicationName",
+        "components",
+        "isEnabled",
+        "isProtected",
+        "runtime",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, read_single_as, skip_xml_markup_attribute, Keys};
+        let mut slot_full_name = None;
+        let mut slot_allowed_domains = None;
+        let mut slot_application_name = None;
+        let mut slot_components = None;
+        let mut slot_is_enabled = None;
+        let mut slot_is_protected = None;
+        let mut slot_runtime = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(&mut slot_allowed_domains, "allowedDomains", &mut map)?,
+                Some(2) => read_single(&mut slot_application_name, "applicationName", &mut map)?,
+                Some(3) => read_single(&mut slot_components, "components", &mut map)?,
+                Some(4) => read_single(&mut slot_is_enabled, "isEnabled", &mut map)?,
+                Some(5) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_protected,
+                    "isProtected",
+                    &mut map,
+                )?,
+                Some(6) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_runtime,
+                    "runtime",
+                    &mut map,
+                )?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            allowed_domains: slot_allowed_domains.unwrap_or_default(),
+            application_name: slot_application_name.unwrap_or_default(),
+            components: slot_components.unwrap_or_default(),
+            is_enabled: slot_is_enabled.unwrap_or_default(),
+            is_protected: slot_is_protected.unwrap_or_default(),
+            runtime: slot_runtime.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl LightningOutApp {
@@ -1141,7 +1315,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for LightningTypeBundle {
     const FIELDS: &'static [&'static str] =
         &["fullName", "description", "masterLabel", "resources"];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, Keys};
+        use crate::struct_reader::{append, read_single, skip_xml_markup_attribute, Keys};
         let mut slot_full_name = None;
         let mut slot_description = None;
         let mut slot_master_label = None;
@@ -1152,7 +1326,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for LightningTypeBundle {
                 Some(1) => read_single(&mut slot_description, "description", &mut map)?,
                 Some(2) => read_single(&mut slot_master_label, "masterLabel", &mut map)?,
                 Some(3) => append(&mut slot_resources, &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -1274,7 +1448,7 @@ impl crate::component::MetadataType for LightningTypeBundle {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct LightningTypeBundleResource {
     #[serde(rename = "fileName", default)]
@@ -1285,6 +1459,37 @@ pub struct LightningTypeBundleResource {
     pub file_type: String,
     #[serde(rename = "source", default)]
     pub source: String,
+}
+impl<'de> serde::Deserialize<'de> for LightningTypeBundleResource {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for LightningTypeBundleResource {
+    const NAME: &'static str = "LightningTypeBundleResource";
+    const FIELDS: &'static [&'static str] = &["fileName", "filePath", "fileType", "source"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, skip_xml_markup_attribute, Keys};
+        let mut slot_file_name = None;
+        let mut slot_file_path = None;
+        let mut slot_file_type = None;
+        let mut slot_source = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_file_name, "fileName", &mut map)?,
+                Some(1) => read_single(&mut slot_file_path, "filePath", &mut map)?,
+                Some(2) => read_single(&mut slot_file_type, "fileType", &mut map)?,
+                Some(3) => read_single(&mut slot_source, "source", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            file_name: slot_file_name.unwrap_or_default(),
+            file_path: slot_file_path.unwrap_or_default(),
+            file_type: slot_file_type.unwrap_or_default(),
+            source: slot_source.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl LightningTypeBundleResource {

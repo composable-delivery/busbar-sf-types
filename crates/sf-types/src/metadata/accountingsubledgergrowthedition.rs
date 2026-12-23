@@ -3,7 +3,7 @@
 /// The Metadata API type `AccountingFieldMapping`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-accountingfieldmapping.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct AccountingFieldMapping {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -13,28 +13,24 @@ pub struct AccountingFieldMapping {
     #[serde(
         rename = "isForAllocationType",
         default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_for_allocation_type: Option<bool>,
     #[serde(
         rename = "isForPaymentType",
         default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_for_payment_type: Option<bool>,
     #[serde(
         rename = "isForTransactionType",
         default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_for_transaction_type: Option<bool>,
     #[serde(
         rename = "isProtected",
         default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_protected: Option<bool>,
@@ -50,6 +46,89 @@ pub struct AccountingFieldMapping {
     pub source_field: Option<String>,
     #[serde(rename = "targetField", default)]
     pub target_field: String,
+}
+impl<'de> serde::Deserialize<'de> for AccountingFieldMapping {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for AccountingFieldMapping {
+    const NAME: &'static str = "AccountingFieldMapping";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "accountingModelConfig",
+        "isForAllocationType",
+        "isForPaymentType",
+        "isForTransactionType",
+        "isProtected",
+        "mappingBehavior",
+        "masterLabel",
+        "sourceField",
+        "targetField",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{
+            read_single, read_single_as, required, skip_xml_markup_attribute, Keys,
+        };
+        let mut slot_full_name = None;
+        let mut slot_accounting_model_config = None;
+        let mut slot_is_for_allocation_type = None;
+        let mut slot_is_for_payment_type = None;
+        let mut slot_is_for_transaction_type = None;
+        let mut slot_is_protected = None;
+        let mut slot_mapping_behavior = None;
+        let mut slot_master_label = None;
+        let mut slot_source_field = None;
+        let mut slot_target_field = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(
+                    &mut slot_accounting_model_config,
+                    "accountingModelConfig",
+                    &mut map,
+                )?,
+                Some(2) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_for_allocation_type,
+                    "isForAllocationType",
+                    &mut map,
+                )?,
+                Some(3) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_for_payment_type,
+                    "isForPaymentType",
+                    &mut map,
+                )?,
+                Some(4) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_for_transaction_type,
+                    "isForTransactionType",
+                    &mut map,
+                )?,
+                Some(5) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_protected,
+                    "isProtected",
+                    &mut map,
+                )?,
+                Some(6) => read_single(&mut slot_mapping_behavior, "mappingBehavior", &mut map)?,
+                Some(7) => read_single(&mut slot_master_label, "masterLabel", &mut map)?,
+                Some(8) => read_single(&mut slot_source_field, "sourceField", &mut map)?,
+                Some(9) => read_single(&mut slot_target_field, "targetField", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        let slot_mapping_behavior = required(slot_mapping_behavior, "mappingBehavior", &map)?;
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            accounting_model_config: slot_accounting_model_config.unwrap_or_default(),
+            is_for_allocation_type: slot_is_for_allocation_type.unwrap_or_default(),
+            is_for_payment_type: slot_is_for_payment_type.unwrap_or_default(),
+            is_for_transaction_type: slot_is_for_transaction_type.unwrap_or_default(),
+            is_protected: slot_is_protected.unwrap_or_default(),
+            mapping_behavior: slot_mapping_behavior,
+            master_label: slot_master_label.unwrap_or_default(),
+            source_field: slot_source_field.unwrap_or_default(),
+            target_field: slot_target_field.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl AccountingFieldMapping {
@@ -278,7 +357,7 @@ impl crate::component::MetadataType for AccountingFieldMapping {
 /// The Metadata API type `AccountingModelConfig`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-accountingmodelconfig.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct AccountingModelConfig {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -302,7 +381,6 @@ pub struct AccountingModelConfig {
     #[serde(
         rename = "expectedCashFlowGrouping",
         default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub expected_cash_flow_grouping: Option<ExpectedCashFlowGrouping>,
@@ -319,7 +397,6 @@ pub struct AccountingModelConfig {
     #[serde(
         rename = "isGroupedByFundAccount",
         default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_grouped_by_fund_account: Option<bool>,
@@ -336,7 +413,6 @@ pub struct AccountingModelConfig {
     #[serde(
         rename = "paidCashFlowGrouping",
         default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub paid_cash_flow_grouping: Option<PaidCashFlowGrouping>,
@@ -346,13 +422,131 @@ pub struct AccountingModelConfig {
         skip_serializing_if = "Option::is_none"
     )]
     pub record_type_filter: Option<String>,
-    #[serde(
-        rename = "runOrder",
-        default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "runOrder", default, skip_serializing_if = "Option::is_none")]
     pub run_order: Option<i32>,
+}
+impl<'de> serde::Deserialize<'de> for AccountingModelConfig {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for AccountingModelConfig {
+    const NAME: &'static str = "AccountingModelConfig";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "accountingType",
+        "defaultAccrualAccountCode",
+        "defaultWriteOffAccountCode",
+        "earliestCreatedDate",
+        "expectedCashFlowGrouping",
+        "financeBook",
+        "internalMappingDetails",
+        "isActive",
+        "isGroupedByFundAccount",
+        "isUsed",
+        "jobFilterCriteria",
+        "masterLabel",
+        "paidCashFlowGrouping",
+        "recordTypeFilter",
+        "runOrder",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{
+            read_single, read_single_as, required, skip_xml_markup_attribute, Keys,
+        };
+        let mut slot_full_name = None;
+        let mut slot_accounting_type = None;
+        let mut slot_default_accrual_account_code = None;
+        let mut slot_default_write_off_account_code = None;
+        let mut slot_earliest_created_date = None;
+        let mut slot_expected_cash_flow_grouping = None;
+        let mut slot_finance_book = None;
+        let mut slot_internal_mapping_details = None;
+        let mut slot_is_active = None;
+        let mut slot_is_grouped_by_fund_account = None;
+        let mut slot_is_used = None;
+        let mut slot_job_filter_criteria = None;
+        let mut slot_master_label = None;
+        let mut slot_paid_cash_flow_grouping = None;
+        let mut slot_record_type_filter = None;
+        let mut slot_run_order = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(&mut slot_accounting_type, "accountingType", &mut map)?,
+                Some(2) => read_single(
+                    &mut slot_default_accrual_account_code,
+                    "defaultAccrualAccountCode",
+                    &mut map,
+                )?,
+                Some(3) => read_single(
+                    &mut slot_default_write_off_account_code,
+                    "defaultWriteOffAccountCode",
+                    &mut map,
+                )?,
+                Some(4) => read_single(
+                    &mut slot_earliest_created_date,
+                    "earliestCreatedDate",
+                    &mut map,
+                )?,
+                Some(5) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_expected_cash_flow_grouping,
+                    "expectedCashFlowGrouping",
+                    &mut map,
+                )?,
+                Some(6) => read_single(&mut slot_finance_book, "financeBook", &mut map)?,
+                Some(7) => read_single(
+                    &mut slot_internal_mapping_details,
+                    "internalMappingDetails",
+                    &mut map,
+                )?,
+                Some(8) => read_single(&mut slot_is_active, "isActive", &mut map)?,
+                Some(9) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_grouped_by_fund_account,
+                    "isGroupedByFundAccount",
+                    &mut map,
+                )?,
+                Some(10) => read_single(&mut slot_is_used, "isUsed", &mut map)?,
+                Some(11) => {
+                    read_single(&mut slot_job_filter_criteria, "jobFilterCriteria", &mut map)?
+                }
+                Some(12) => read_single(&mut slot_master_label, "masterLabel", &mut map)?,
+                Some(13) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_paid_cash_flow_grouping,
+                    "paidCashFlowGrouping",
+                    &mut map,
+                )?,
+                Some(14) => {
+                    read_single(&mut slot_record_type_filter, "recordTypeFilter", &mut map)?
+                }
+                Some(15) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_run_order,
+                    "runOrder",
+                    &mut map,
+                )?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        let slot_accounting_type = required(slot_accounting_type, "accountingType", &map)?;
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            accounting_type: slot_accounting_type,
+            default_accrual_account_code: slot_default_accrual_account_code.unwrap_or_default(),
+            default_write_off_account_code: slot_default_write_off_account_code.unwrap_or_default(),
+            earliest_created_date: slot_earliest_created_date.unwrap_or_default(),
+            expected_cash_flow_grouping: slot_expected_cash_flow_grouping.unwrap_or_default(),
+            finance_book: slot_finance_book.unwrap_or_default(),
+            internal_mapping_details: slot_internal_mapping_details.unwrap_or_default(),
+            is_active: slot_is_active.unwrap_or_default(),
+            is_grouped_by_fund_account: slot_is_grouped_by_fund_account.unwrap_or_default(),
+            is_used: slot_is_used.unwrap_or_default(),
+            job_filter_criteria: slot_job_filter_criteria.unwrap_or_default(),
+            master_label: slot_master_label.unwrap_or_default(),
+            paid_cash_flow_grouping: slot_paid_cash_flow_grouping.unwrap_or_default(),
+            record_type_filter: slot_record_type_filter.unwrap_or_default(),
+            run_order: slot_run_order.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl AccountingModelConfig {
@@ -699,7 +893,7 @@ impl crate::component::MetadataType for AccountingModelConfig {
 /// The Metadata API type `AccountingSettings`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-accountingsettings.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct AccountingSettings {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -707,45 +901,111 @@ pub struct AccountingSettings {
     #[serde(
         rename = "enableAccountingSubledger",
         default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_accounting_subledger: Option<bool>,
     #[serde(
         rename = "enableAslDataCloud",
         default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_asl_data_cloud: Option<bool>,
     #[serde(
         rename = "enableFinancePeriod",
         default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_finance_period: Option<bool>,
     #[serde(
         rename = "enablePaymentMethodAdjust",
         default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_payment_method_adjust: Option<bool>,
     #[serde(
         rename = "enableScheduledJob",
         default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_scheduled_job: Option<bool>,
     #[serde(
         rename = "enableSkipReversalLogic",
         default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_skip_reversal_logic: Option<bool>,
+}
+impl<'de> serde::Deserialize<'de> for AccountingSettings {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for AccountingSettings {
+    const NAME: &'static str = "AccountingSettings";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "enableAccountingSubledger",
+        "enableAslDataCloud",
+        "enableFinancePeriod",
+        "enablePaymentMethodAdjust",
+        "enableScheduledJob",
+        "enableSkipReversalLogic",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, read_single_as, skip_xml_markup_attribute, Keys};
+        let mut slot_full_name = None;
+        let mut slot_enable_accounting_subledger = None;
+        let mut slot_enable_asl_data_cloud = None;
+        let mut slot_enable_finance_period = None;
+        let mut slot_enable_payment_method_adjust = None;
+        let mut slot_enable_scheduled_job = None;
+        let mut slot_enable_skip_reversal_logic = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_enable_accounting_subledger,
+                    "enableAccountingSubledger",
+                    &mut map,
+                )?,
+                Some(2) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_enable_asl_data_cloud,
+                    "enableAslDataCloud",
+                    &mut map,
+                )?,
+                Some(3) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_enable_finance_period,
+                    "enableFinancePeriod",
+                    &mut map,
+                )?,
+                Some(4) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_enable_payment_method_adjust,
+                    "enablePaymentMethodAdjust",
+                    &mut map,
+                )?,
+                Some(5) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_enable_scheduled_job,
+                    "enableScheduledJob",
+                    &mut map,
+                )?,
+                Some(6) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_enable_skip_reversal_logic,
+                    "enableSkipReversalLogic",
+                    &mut map,
+                )?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            enable_accounting_subledger: slot_enable_accounting_subledger.unwrap_or_default(),
+            enable_asl_data_cloud: slot_enable_asl_data_cloud.unwrap_or_default(),
+            enable_finance_period: slot_enable_finance_period.unwrap_or_default(),
+            enable_payment_method_adjust: slot_enable_payment_method_adjust.unwrap_or_default(),
+            enable_scheduled_job: slot_enable_scheduled_job.unwrap_or_default(),
+            enable_skip_reversal_logic: slot_enable_skip_reversal_logic.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl AccountingSettings {
@@ -966,9 +1226,25 @@ pub(crate) static ACCOUNTING_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor 
 impl crate::descriptor::Described for AccountingType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &ACCOUNTING_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct BatchCalcJobAbstractMetadataValue {}
+impl<'de> serde::Deserialize<'de> for BatchCalcJobAbstractMetadataValue {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for BatchCalcJobAbstractMetadataValue {
+    const NAME: &'static str = "BatchCalcJobAbstractMetadataValue";
+    const FIELDS: &'static [&'static str] = &[];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{skip_xml_markup_attribute, Keys};
+        while map.next_key_seed(Keys(Self::FIELDS))?.is_some() {
+            skip_xml_markup_attribute(&mut map)?;
+        }
+        Ok(Self {})
+    }
+}
 #[cfg(feature = "builders")]
 impl BatchCalcJobAbstractMetadataValue {
     /// Returns a `BatchCalcJobAbstractMetadataValue` with every field absent.
@@ -997,7 +1273,7 @@ impl crate::descriptor::Described for BatchCalcJobAbstractMetadataValue {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &BATCH_CALC_JOB_ABSTRACT_METADATA_VALUE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct BatchCalcJobActivity {
     #[serde(rename = "activityName", default)]
@@ -1008,6 +1284,38 @@ pub struct BatchCalcJobActivity {
     pub label: Option<String>,
     #[serde(rename = "name", default)]
     pub name: String,
+}
+impl<'de> serde::Deserialize<'de> for BatchCalcJobActivity {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for BatchCalcJobActivity {
+    const NAME: &'static str = "BatchCalcJobActivity";
+    const FIELDS: &'static [&'static str] = &["activityName", "activityType", "label", "name"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, required, skip_xml_markup_attribute, Keys};
+        let mut slot_activity_name = None;
+        let mut slot_activity_type = None;
+        let mut slot_label = None;
+        let mut slot_name = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_activity_name, "activityName", &mut map)?,
+                Some(1) => read_single(&mut slot_activity_type, "activityType", &mut map)?,
+                Some(2) => read_single(&mut slot_label, "label", &mut map)?,
+                Some(3) => read_single(&mut slot_name, "name", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        let slot_activity_type = required(slot_activity_type, "activityType", &map)?;
+        Ok(Self {
+            activity_name: slot_activity_name.unwrap_or_default(),
+            activity_type: slot_activity_type,
+            label: slot_label.unwrap_or_default(),
+            name: slot_name.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl BatchCalcJobActivity {
@@ -1236,7 +1544,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for BatchCalcJobAggregate {
         "sourceName",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, Keys};
+        use crate::struct_reader::{append, read_single, skip_xml_markup_attribute, Keys};
         let mut slot_description = None;
         let mut slot_fields = Default::default();
         let mut slot_group_by = Default::default();
@@ -1251,7 +1559,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for BatchCalcJobAggregate {
                 Some(3) => read_single(&mut slot_label, "label", &mut map)?,
                 Some(4) => read_single(&mut slot_name, "name", &mut map)?,
                 Some(5) => read_single(&mut slot_source_name, "sourceName", &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -1411,7 +1719,7 @@ impl crate::descriptor::Described for BatchCalcJobAggregate {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &BATCH_CALC_JOB_AGGREGATE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct BatchCalcJobAggregateField {
     #[serde(rename = "aggregateFunction")]
@@ -1420,6 +1728,37 @@ pub struct BatchCalcJobAggregateField {
     pub alias: String,
     #[serde(rename = "sourceFieldName", default)]
     pub source_field_name: String,
+}
+impl<'de> serde::Deserialize<'de> for BatchCalcJobAggregateField {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for BatchCalcJobAggregateField {
+    const NAME: &'static str = "BatchCalcJobAggregateField";
+    const FIELDS: &'static [&'static str] = &["aggregateFunction", "alias", "sourceFieldName"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, required, skip_xml_markup_attribute, Keys};
+        let mut slot_aggregate_function = None;
+        let mut slot_alias = None;
+        let mut slot_source_field_name = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => {
+                    read_single(&mut slot_aggregate_function, "aggregateFunction", &mut map)?
+                }
+                Some(1) => read_single(&mut slot_alias, "alias", &mut map)?,
+                Some(2) => read_single(&mut slot_source_field_name, "sourceFieldName", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        let slot_aggregate_function = required(slot_aggregate_function, "aggregateFunction", &map)?;
+        Ok(Self {
+            aggregate_function: slot_aggregate_function,
+            alias: slot_alias.unwrap_or_default(),
+            source_field_name: slot_source_field_name.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl BatchCalcJobAggregateField {
@@ -1640,7 +1979,9 @@ impl<'de> crate::struct_reader::FromMap<'de> for BatchCalcJobAtomicWriteback {
         "writebackSequence",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        use crate::struct_reader::{
+            append, read_single, read_single_as, skip_xml_markup_attribute, Keys,
+        };
         let mut slot_description = None;
         let mut slot_label = None;
         let mut slot_name = None;
@@ -1657,7 +1998,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for BatchCalcJobAtomicWriteback {
                     "writebackSequence",
                     &mut map,
                 )?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -1794,7 +2135,7 @@ impl crate::descriptor::Described for BatchCalcJobAtomicWriteback {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &BATCH_CALC_JOB_ATOMIC_WRITEBACK_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct BatchCalcJobAtomicWritebackRelationship {
     #[serde(
@@ -1825,6 +2166,66 @@ pub struct BatchCalcJobAtomicWritebackRelationship {
     pub relationship_name: Option<String>,
     #[serde(rename = "sequenceNumber", default)]
     pub sequence_number: i32,
+}
+impl<'de> serde::Deserialize<'de> for BatchCalcJobAtomicWritebackRelationship {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for BatchCalcJobAtomicWritebackRelationship {
+    const NAME: &'static str = "BatchCalcJobAtomicWritebackRelationship";
+    const FIELDS: &'static [&'static str] = &[
+        "childWritebackObjectField",
+        "childWritebackObjectName",
+        "parentWritebackObjectField",
+        "parentWritebackObjectName",
+        "relationshipName",
+        "sequenceNumber",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, skip_xml_markup_attribute, Keys};
+        let mut slot_child_writeback_object_field = None;
+        let mut slot_child_writeback_object_name = None;
+        let mut slot_parent_writeback_object_field = None;
+        let mut slot_parent_writeback_object_name = None;
+        let mut slot_relationship_name = None;
+        let mut slot_sequence_number = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(
+                    &mut slot_child_writeback_object_field,
+                    "childWritebackObjectField",
+                    &mut map,
+                )?,
+                Some(1) => read_single(
+                    &mut slot_child_writeback_object_name,
+                    "childWritebackObjectName",
+                    &mut map,
+                )?,
+                Some(2) => read_single(
+                    &mut slot_parent_writeback_object_field,
+                    "parentWritebackObjectField",
+                    &mut map,
+                )?,
+                Some(3) => read_single(
+                    &mut slot_parent_writeback_object_name,
+                    "parentWritebackObjectName",
+                    &mut map,
+                )?,
+                Some(4) => read_single(&mut slot_relationship_name, "relationshipName", &mut map)?,
+                Some(5) => read_single(&mut slot_sequence_number, "sequenceNumber", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            child_writeback_object_field: slot_child_writeback_object_field.unwrap_or_default(),
+            child_writeback_object_name: slot_child_writeback_object_name.unwrap_or_default(),
+            parent_writeback_object_field: slot_parent_writeback_object_field.unwrap_or_default(),
+            parent_writeback_object_name: slot_parent_writeback_object_name.unwrap_or_default(),
+            relationship_name: slot_relationship_name.unwrap_or_default(),
+            sequence_number: slot_sequence_number.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl BatchCalcJobAtomicWritebackRelationship {
@@ -2080,7 +2481,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for BatchCalcJobCustomNode {
         "sources",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, Keys};
+        use crate::struct_reader::{append, read_single, skip_xml_markup_attribute, Keys};
         let mut slot_description = None;
         let mut slot_extension_name = None;
         let mut slot_extension_namespace = None;
@@ -2101,7 +2502,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for BatchCalcJobCustomNode {
                 Some(4) => read_single(&mut slot_name, "name", &mut map)?,
                 Some(5) => append(&mut slot_parameters, &mut map)?,
                 Some(6) => append(&mut slot_sources, &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -2283,13 +2684,38 @@ impl crate::descriptor::Described for BatchCalcJobCustomNode {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &BATCH_CALC_JOB_CUSTOM_NODE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct BatchCalcJobCustomNodeParameter {
     #[serde(rename = "name", default)]
     pub name: String,
     #[serde(rename = "value", default, skip_serializing_if = "Option::is_none")]
     pub value: Option<String>,
+}
+impl<'de> serde::Deserialize<'de> for BatchCalcJobCustomNodeParameter {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for BatchCalcJobCustomNodeParameter {
+    const NAME: &'static str = "BatchCalcJobCustomNodeParameter";
+    const FIELDS: &'static [&'static str] = &["name", "value"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, skip_xml_markup_attribute, Keys};
+        let mut slot_name = None;
+        let mut slot_value = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(1) => read_single(&mut slot_value, "value", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            name: slot_name.unwrap_or_default(),
+            value: slot_value.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl BatchCalcJobCustomNodeParameter {
@@ -2502,7 +2928,9 @@ impl<'de> crate::struct_reader::FromMap<'de> for BatchCalcJobDatasource {
         "type",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, read_single_as, required, Keys};
+        use crate::struct_reader::{
+            append, read_single, read_single_as, required, skip_xml_markup_attribute, Keys,
+        };
         let mut slot_csv_delimiter = None;
         let mut slot_description = None;
         let mut slot_fields = Default::default();
@@ -2541,7 +2969,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for BatchCalcJobDatasource {
                     &mut map,
                 )?,
                 Some(11) => read_single(&mut slot_type, "type", &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         let slot_type = required(slot_type, "type", &map)?;
@@ -2815,27 +3243,60 @@ impl crate::descriptor::Described for BatchCalcJobDatasource {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &BATCH_CALC_JOB_DATASOURCE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct BatchCalcJobDatasourceField {
     #[serde(rename = "alias", default, skip_serializing_if = "Option::is_none")]
     pub alias: Option<String>,
-    #[serde(
-        rename = "dataType",
-        default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "dataType", default, skip_serializing_if = "Option::is_none")]
     pub data_type: Option<BatchCalcJobDataType>,
     #[serde(
         rename = "isPrimaryKey",
         default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_primary_key: Option<bool>,
     #[serde(rename = "name", default)]
     pub name: String,
+}
+impl<'de> serde::Deserialize<'de> for BatchCalcJobDatasourceField {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for BatchCalcJobDatasourceField {
+    const NAME: &'static str = "BatchCalcJobDatasourceField";
+    const FIELDS: &'static [&'static str] = &["alias", "dataType", "isPrimaryKey", "name"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, read_single_as, skip_xml_markup_attribute, Keys};
+        let mut slot_alias = None;
+        let mut slot_data_type = None;
+        let mut slot_is_primary_key = None;
+        let mut slot_name = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_alias, "alias", &mut map)?,
+                Some(1) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_data_type,
+                    "dataType",
+                    &mut map,
+                )?,
+                Some(2) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_primary_key,
+                    "isPrimaryKey",
+                    &mut map,
+                )?,
+                Some(3) => read_single(&mut slot_name, "name", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            alias: slot_alias.unwrap_or_default(),
+            data_type: slot_data_type.unwrap_or_default(),
+            is_primary_key: slot_is_primary_key.unwrap_or_default(),
+            name: slot_name.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl BatchCalcJobDatasourceField {
@@ -3339,7 +3800,9 @@ impl<'de> crate::struct_reader::FromMap<'de> for BatchCalcJobDefinition {
         "writebacks",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, read_single_as, required, Keys};
+        use crate::struct_reader::{
+            append, read_single, read_single_as, required, skip_xml_markup_attribute, Keys,
+        };
         let mut slot_full_name = None;
         let mut slot_activities = Default::default();
         let mut slot_aggregates = Default::default();
@@ -3438,7 +3901,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for BatchCalcJobDefinition {
                 )?,
                 Some(27) => append(&mut slot_transforms, &mut map)?,
                 Some(28) => append(&mut slot_writebacks, &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         let slot_status = required(slot_status, "status", &map)?;
@@ -4208,7 +4671,9 @@ impl<'de> crate::struct_reader::FromMap<'de> for BatchCalcJobFilter {
         "sourceName",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        use crate::struct_reader::{
+            append, read_single, read_single_as, skip_xml_markup_attribute, Keys,
+        };
         let mut slot_criteria = Default::default();
         let mut slot_description = None;
         let mut slot_filter_condition = None;
@@ -4235,7 +4700,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for BatchCalcJobFilter {
                 Some(5) => read_single(&mut slot_label, "label", &mut map)?,
                 Some(6) => read_single(&mut slot_name, "name", &mut map)?,
                 Some(7) => read_single(&mut slot_source_name, "sourceName", &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -4431,7 +4896,7 @@ impl crate::descriptor::Described for BatchCalcJobFilter {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &BATCH_CALC_JOB_FILTER_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct BatchCalcJobFilterCriteria {
     #[serde(
@@ -4448,6 +4913,47 @@ pub struct BatchCalcJobFilterCriteria {
     pub source_field_name: String,
     #[serde(rename = "value", default, skip_serializing_if = "Option::is_none")]
     pub value: Option<String>,
+}
+impl<'de> serde::Deserialize<'de> for BatchCalcJobFilterCriteria {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for BatchCalcJobFilterCriteria {
+    const NAME: &'static str = "BatchCalcJobFilterCriteria";
+    const FIELDS: &'static [&'static str] = &[
+        "inputVariable",
+        "operator",
+        "sequence",
+        "sourceFieldName",
+        "value",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, required, skip_xml_markup_attribute, Keys};
+        let mut slot_input_variable = None;
+        let mut slot_operator = None;
+        let mut slot_sequence = None;
+        let mut slot_source_field_name = None;
+        let mut slot_value = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_input_variable, "inputVariable", &mut map)?,
+                Some(1) => read_single(&mut slot_operator, "operator", &mut map)?,
+                Some(2) => read_single(&mut slot_sequence, "sequence", &mut map)?,
+                Some(3) => read_single(&mut slot_source_field_name, "sourceFieldName", &mut map)?,
+                Some(4) => read_single(&mut slot_value, "value", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        let slot_operator = required(slot_operator, "operator", &map)?;
+        Ok(Self {
+            input_variable: slot_input_variable.unwrap_or_default(),
+            operator: slot_operator,
+            sequence: slot_sequence.unwrap_or_default(),
+            source_field_name: slot_source_field_name.unwrap_or_default(),
+            value: slot_value.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl BatchCalcJobFilterCriteria {
@@ -4771,7 +5277,9 @@ impl<'de> crate::struct_reader::FromMap<'de> for BatchCalcJobForecast {
         "sourceName",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, read_single_as, required, Keys};
+        use crate::struct_reader::{
+            append, read_single, read_single_as, required, skip_xml_markup_attribute, Keys,
+        };
         let mut slot_accuracy_percent = None;
         let mut slot_aggregation_fields = Default::default();
         let mut slot_date_field_name = None;
@@ -4830,7 +5338,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for BatchCalcJobForecast {
                     &mut map,
                 )?,
                 Some(13) => read_single(&mut slot_source_name, "sourceName", &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         let slot_forecast_period_type =
@@ -5222,13 +5730,38 @@ impl crate::descriptor::Described for BatchCalcJobFrcstAccuracy {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &BATCH_CALC_JOB_FRCST_ACCURACY_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct BatchCalcJobFrcstGrpFld {
     #[serde(rename = "fieldName", default)]
     pub field_name: String,
     #[serde(rename = "groupBy", default, skip_serializing_if = "Option::is_none")]
     pub group_by: Option<String>,
+}
+impl<'de> serde::Deserialize<'de> for BatchCalcJobFrcstGrpFld {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for BatchCalcJobFrcstGrpFld {
+    const NAME: &'static str = "BatchCalcJobFrcstGrpFld";
+    const FIELDS: &'static [&'static str] = &["fieldName", "groupBy"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, skip_xml_markup_attribute, Keys};
+        let mut slot_field_name = None;
+        let mut slot_group_by = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_field_name, "fieldName", &mut map)?,
+                Some(1) => read_single(&mut slot_group_by, "groupBy", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            field_name: slot_field_name.unwrap_or_default(),
+            group_by: slot_group_by.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl BatchCalcJobFrcstGrpFld {
@@ -5741,7 +6274,9 @@ impl<'de> crate::struct_reader::FromMap<'de> for BatchCalcJobHierarchyPath {
         "sourceName",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        use crate::struct_reader::{
+            append, read_single, read_single_as, skip_xml_markup_attribute, Keys,
+        };
         let mut slot_aggregate_fields = Default::default();
         let mut slot_description = None;
         let mut slot_hierarchy_field_name = None;
@@ -5782,7 +6317,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for BatchCalcJobHierarchyPath {
                 )?,
                 Some(9) => read_single(&mut slot_self_field_name, "selfFieldName", &mut map)?,
                 Some(10) => read_single(&mut slot_source_name, "sourceName", &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -6043,7 +6578,7 @@ impl crate::descriptor::Described for BatchCalcJobHierarchyPath {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &BATCH_CALC_JOB_HIERARCHY_PATH_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct BatchCalcJobHierarchyPathAggregateField {
     #[serde(
@@ -6059,10 +6594,62 @@ pub struct BatchCalcJobHierarchyPathAggregateField {
     #[serde(
         rename = "shouldExcludeParentValue",
         default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub should_exclude_parent_value: Option<bool>,
+}
+impl<'de> serde::Deserialize<'de> for BatchCalcJobHierarchyPathAggregateField {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for BatchCalcJobHierarchyPathAggregateField {
+    const NAME: &'static str = "BatchCalcJobHierarchyPathAggregateField";
+    const FIELDS: &'static [&'static str] = &[
+        "aggregateFieldAliasName",
+        "aggregateFunction",
+        "aggregationFieldName",
+        "shouldExcludeParentValue",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{
+            read_single, read_single_as, required, skip_xml_markup_attribute, Keys,
+        };
+        let mut slot_aggregate_field_alias_name = None;
+        let mut slot_aggregate_function = None;
+        let mut slot_aggregation_field_name = None;
+        let mut slot_should_exclude_parent_value = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(
+                    &mut slot_aggregate_field_alias_name,
+                    "aggregateFieldAliasName",
+                    &mut map,
+                )?,
+                Some(1) => {
+                    read_single(&mut slot_aggregate_function, "aggregateFunction", &mut map)?
+                }
+                Some(2) => read_single(
+                    &mut slot_aggregation_field_name,
+                    "aggregationFieldName",
+                    &mut map,
+                )?,
+                Some(3) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_should_exclude_parent_value,
+                    "shouldExcludeParentValue",
+                    &mut map,
+                )?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        let slot_aggregate_function = required(slot_aggregate_function, "aggregateFunction", &map)?;
+        Ok(Self {
+            aggregate_field_alias_name: slot_aggregate_field_alias_name.unwrap_or_default(),
+            aggregate_function: slot_aggregate_function,
+            aggregation_field_name: slot_aggregation_field_name.unwrap_or_default(),
+            should_exclude_parent_value: slot_should_exclude_parent_value.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl BatchCalcJobHierarchyPathAggregateField {
@@ -6170,13 +6757,46 @@ impl crate::descriptor::Described for BatchCalcJobHierarchyPathAggregateField {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &BATCH_CALC_JOB_HIERARCHY_PATH_AGGREGATE_FIELD_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct BatchCalcJobJoinKey {
     #[serde(rename = "primarySourceFieldName", default)]
     pub primary_source_field_name: String,
     #[serde(rename = "secondarySourceFieldName", default)]
     pub secondary_source_field_name: String,
+}
+impl<'de> serde::Deserialize<'de> for BatchCalcJobJoinKey {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for BatchCalcJobJoinKey {
+    const NAME: &'static str = "BatchCalcJobJoinKey";
+    const FIELDS: &'static [&'static str] = &["primarySourceFieldName", "secondarySourceFieldName"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, skip_xml_markup_attribute, Keys};
+        let mut slot_primary_source_field_name = None;
+        let mut slot_secondary_source_field_name = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(
+                    &mut slot_primary_source_field_name,
+                    "primarySourceFieldName",
+                    &mut map,
+                )?,
+                Some(1) => read_single(
+                    &mut slot_secondary_source_field_name,
+                    "secondarySourceFieldName",
+                    &mut map,
+                )?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            primary_source_field_name: slot_primary_source_field_name.unwrap_or_default(),
+            secondary_source_field_name: slot_secondary_source_field_name.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl BatchCalcJobJoinKey {
@@ -6251,7 +6871,7 @@ impl crate::descriptor::Described for BatchCalcJobJoinKey {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &BATCH_CALC_JOB_JOIN_KEY_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct BatchCalcJobJoinResultField {
     #[serde(rename = "alias", default)]
@@ -6260,6 +6880,34 @@ pub struct BatchCalcJobJoinResultField {
     pub source_field_name: String,
     #[serde(rename = "sourceName", default)]
     pub source_name: String,
+}
+impl<'de> serde::Deserialize<'de> for BatchCalcJobJoinResultField {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for BatchCalcJobJoinResultField {
+    const NAME: &'static str = "BatchCalcJobJoinResultField";
+    const FIELDS: &'static [&'static str] = &["alias", "sourceFieldName", "sourceName"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, skip_xml_markup_attribute, Keys};
+        let mut slot_alias = None;
+        let mut slot_source_field_name = None;
+        let mut slot_source_name = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_alias, "alias", &mut map)?,
+                Some(1) => read_single(&mut slot_source_field_name, "sourceFieldName", &mut map)?,
+                Some(2) => read_single(&mut slot_source_name, "sourceName", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            alias: slot_alias.unwrap_or_default(),
+            source_field_name: slot_source_field_name.unwrap_or_default(),
+            source_name: slot_source_name.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl BatchCalcJobJoinResultField {
@@ -6347,13 +6995,39 @@ impl crate::descriptor::Described for BatchCalcJobJoinResultField {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &BATCH_CALC_JOB_JOIN_RESULT_FIELD_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct BatchCalcJobOrderByField {
     #[serde(rename = "name", default)]
     pub name: String,
     #[serde(rename = "orderType")]
     pub order_type: BatchCalcJobOrderType,
+}
+impl<'de> serde::Deserialize<'de> for BatchCalcJobOrderByField {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for BatchCalcJobOrderByField {
+    const NAME: &'static str = "BatchCalcJobOrderByField";
+    const FIELDS: &'static [&'static str] = &["name", "orderType"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, required, skip_xml_markup_attribute, Keys};
+        let mut slot_name = None;
+        let mut slot_order_type = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(1) => read_single(&mut slot_order_type, "orderType", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        let slot_order_type = required(slot_order_type, "orderType", &map)?;
+        Ok(Self {
+            name: slot_name.unwrap_or_default(),
+            order_type: slot_order_type,
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl BatchCalcJobOrderByField {
@@ -6481,7 +7155,7 @@ impl crate::descriptor::Described for BatchCalcJobOrderType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &BATCH_CALC_JOB_ORDER_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct BatchCalcJobParameter {
     #[serde(rename = "dataType")]
@@ -6504,6 +7178,51 @@ pub struct BatchCalcJobParameter {
     pub label: String,
     #[serde(rename = "name", default)]
     pub name: String,
+}
+impl<'de> serde::Deserialize<'de> for BatchCalcJobParameter {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for BatchCalcJobParameter {
+    const NAME: &'static str = "BatchCalcJobParameter";
+    const FIELDS: &'static [&'static str] = &[
+        "dataType",
+        "defaultValue",
+        "description",
+        "isMultiValue",
+        "label",
+        "name",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, required, skip_xml_markup_attribute, Keys};
+        let mut slot_data_type = None;
+        let mut slot_default_value = None;
+        let mut slot_description = None;
+        let mut slot_is_multi_value = None;
+        let mut slot_label = None;
+        let mut slot_name = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_data_type, "dataType", &mut map)?,
+                Some(1) => read_single(&mut slot_default_value, "defaultValue", &mut map)?,
+                Some(2) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(3) => read_single(&mut slot_is_multi_value, "isMultiValue", &mut map)?,
+                Some(4) => read_single(&mut slot_label, "label", &mut map)?,
+                Some(5) => read_single(&mut slot_name, "name", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        let slot_data_type = required(slot_data_type, "dataType", &map)?;
+        Ok(Self {
+            data_type: slot_data_type,
+            default_value: slot_default_value.unwrap_or_default(),
+            description: slot_description.unwrap_or_default(),
+            is_multi_value: slot_is_multi_value.unwrap_or_default(),
+            label: slot_label.unwrap_or_default(),
+            name: slot_name.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl BatchCalcJobParameter {
@@ -6786,7 +7505,9 @@ impl<'de> crate::struct_reader::FromMap<'de> for BatchCalcJobSourceJoin {
         "type",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, read_single_as, required, Keys};
+        use crate::struct_reader::{
+            append, read_single, read_single_as, required, skip_xml_markup_attribute, Keys,
+        };
         let mut slot_description = None;
         let mut slot_fields = Default::default();
         let mut slot_has_look_up_multiple_values = None;
@@ -6817,7 +7538,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for BatchCalcJobSourceJoin {
                     &mut map,
                 )?,
                 Some(8) => read_single(&mut slot_type, "type", &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         let slot_type = required(slot_type, "type", &map)?;
@@ -7138,7 +7859,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for BatchCalcJobStep {
     const NAME: &'static str = "BatchCalcJobStep";
     const FIELDS: &'static [&'static str] = &["label", "name", "processNodes", "sources"];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, Keys};
+        use crate::struct_reader::{append, read_single, skip_xml_markup_attribute, Keys};
         let mut slot_label = None;
         let mut slot_name = None;
         let mut slot_process_nodes = Default::default();
@@ -7149,7 +7870,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for BatchCalcJobStep {
                 Some(1) => read_single(&mut slot_name, "name", &mut map)?,
                 Some(2) => append(&mut slot_process_nodes, &mut map)?,
                 Some(3) => append(&mut slot_sources, &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -7263,7 +7984,7 @@ pub(crate) static BATCH_CALC_JOB_STEP_DESCRIPTOR: crate::descriptor::TypeDescrip
 impl crate::descriptor::Described for BatchCalcJobStep {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &BATCH_CALC_JOB_STEP_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct BatchCalcJobStepProcNode {
     #[serde(rename = "processNodeReferenceRecord", default)]
@@ -7271,10 +7992,42 @@ pub struct BatchCalcJobStepProcNode {
     #[serde(
         rename = "sequenceNumber",
         default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub sequence_number: Option<i32>,
+}
+impl<'de> serde::Deserialize<'de> for BatchCalcJobStepProcNode {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for BatchCalcJobStepProcNode {
+    const NAME: &'static str = "BatchCalcJobStepProcNode";
+    const FIELDS: &'static [&'static str] = &["processNodeReferenceRecord", "sequenceNumber"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, read_single_as, skip_xml_markup_attribute, Keys};
+        let mut slot_process_node_reference_record = None;
+        let mut slot_sequence_number = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(
+                    &mut slot_process_node_reference_record,
+                    "processNodeReferenceRecord",
+                    &mut map,
+                )?,
+                Some(1) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_sequence_number,
+                    "sequenceNumber",
+                    &mut map,
+                )?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            process_node_reference_record: slot_process_node_reference_record.unwrap_or_default(),
+            sequence_number: slot_sequence_number.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl BatchCalcJobStepProcNode {
@@ -7457,7 +8210,9 @@ impl<'de> crate::struct_reader::FromMap<'de> for BatchCalcJobTransform {
         "transformationType",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, required, Keys};
+        use crate::struct_reader::{
+            append, read_single, required, skip_xml_markup_attribute, Keys,
+        };
         let mut slot_description = None;
         let mut slot_dropped_fields = Default::default();
         let mut slot_expression_fields = Default::default();
@@ -7482,7 +8237,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for BatchCalcJobTransform {
                     "transformationType",
                     &mut map,
                 )?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         let slot_transformation_type =
@@ -7718,7 +8473,7 @@ impl crate::descriptor::Described for BatchCalcJobTransform {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &BATCH_CALC_JOB_TRANSFORM_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct BatchCalcJobTransformAddedField {
     #[serde(rename = "alias", default)]
@@ -7728,26 +8483,78 @@ pub struct BatchCalcJobTransformAddedField {
     #[serde(
         rename = "decimalPlaces",
         default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub decimal_places: Option<i32>,
     #[serde(
         rename = "displayOrder",
         default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub display_order: Option<i32>,
     #[serde(rename = "expression", default)]
     pub expression: String,
-    #[serde(
-        rename = "length",
-        default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "length", default, skip_serializing_if = "Option::is_none")]
     pub length: Option<i32>,
+}
+impl<'de> serde::Deserialize<'de> for BatchCalcJobTransformAddedField {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for BatchCalcJobTransformAddedField {
+    const NAME: &'static str = "BatchCalcJobTransformAddedField";
+    const FIELDS: &'static [&'static str] = &[
+        "alias",
+        "dataType",
+        "decimalPlaces",
+        "displayOrder",
+        "expression",
+        "length",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{
+            read_single, read_single_as, required, skip_xml_markup_attribute, Keys,
+        };
+        let mut slot_alias = None;
+        let mut slot_data_type = None;
+        let mut slot_decimal_places = None;
+        let mut slot_display_order = None;
+        let mut slot_expression = None;
+        let mut slot_length = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_alias, "alias", &mut map)?,
+                Some(1) => read_single(&mut slot_data_type, "dataType", &mut map)?,
+                Some(2) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_decimal_places,
+                    "decimalPlaces",
+                    &mut map,
+                )?,
+                Some(3) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_display_order,
+                    "displayOrder",
+                    &mut map,
+                )?,
+                Some(4) => read_single(&mut slot_expression, "expression", &mut map)?,
+                Some(5) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_length,
+                    "length",
+                    &mut map,
+                )?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        let slot_data_type = required(slot_data_type, "dataType", &map)?;
+        Ok(Self {
+            alias: slot_alias.unwrap_or_default(),
+            data_type: slot_data_type,
+            decimal_places: slot_decimal_places.unwrap_or_default(),
+            display_order: slot_display_order.unwrap_or_default(),
+            expression: slot_expression.unwrap_or_default(),
+            length: slot_length.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl BatchCalcJobTransformAddedField {
@@ -7879,11 +8686,33 @@ impl crate::descriptor::Described for BatchCalcJobTransformAddedField {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &BATCH_CALC_JOB_TRANSFORM_ADDED_FIELD_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct BatchCalcJobTransformDroppedField {
     #[serde(rename = "sourceFieldName", default)]
     pub source_field_name: String,
+}
+impl<'de> serde::Deserialize<'de> for BatchCalcJobTransformDroppedField {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for BatchCalcJobTransformDroppedField {
+    const NAME: &'static str = "BatchCalcJobTransformDroppedField";
+    const FIELDS: &'static [&'static str] = &["sourceFieldName"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, skip_xml_markup_attribute, Keys};
+        let mut slot_source_field_name = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_source_field_name, "sourceFieldName", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            source_field_name: slot_source_field_name.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl BatchCalcJobTransformDroppedField {
@@ -8030,7 +8859,9 @@ impl<'de> crate::struct_reader::FromMap<'de> for BatchCalcJobUnion {
         "sources",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        use crate::struct_reader::{
+            append, read_single, read_single_as, skip_xml_markup_attribute, Keys,
+        };
         let mut slot_description = None;
         let mut slot_is_disjointed_schema = None;
         let mut slot_label = None;
@@ -8047,7 +8878,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for BatchCalcJobUnion {
                 Some(2) => read_single(&mut slot_label, "label", &mut map)?,
                 Some(3) => read_single(&mut slot_name, "name", &mut map)?,
                 Some(4) => append(&mut slot_sources, &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -8390,20 +9221,14 @@ impl crate::descriptor::Described for BatchCalcJobWritebackKeyType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &BATCH_CALC_JOB_WRITEBACK_KEY_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct BatchCalcJobWritebackMapping {
-    #[serde(
-        rename = "fieldType",
-        default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "fieldType", default, skip_serializing_if = "Option::is_none")]
     pub field_type: Option<BatchCalcJobWritebackKeyType>,
     #[serde(
         rename = "isAutogenerated",
         default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_autogenerated: Option<bool>,
@@ -8422,7 +9247,6 @@ pub struct BatchCalcJobWritebackMapping {
     #[serde(
         rename = "runtimeParameter",
         default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub runtime_parameter: Option<bool>,
@@ -8434,6 +9258,66 @@ pub struct BatchCalcJobWritebackMapping {
         skip_serializing_if = "Option::is_none"
     )]
     pub target_field_name: Option<String>,
+}
+impl<'de> serde::Deserialize<'de> for BatchCalcJobWritebackMapping {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for BatchCalcJobWritebackMapping {
+    const NAME: &'static str = "BatchCalcJobWritebackMapping";
+    const FIELDS: &'static [&'static str] = &[
+        "fieldType",
+        "isAutogenerated",
+        "parentName",
+        "relationshipName",
+        "runtimeParameter",
+        "sourceFieldName",
+        "targetFieldName",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, read_single_as, skip_xml_markup_attribute, Keys};
+        let mut slot_field_type = None;
+        let mut slot_is_autogenerated = None;
+        let mut slot_parent_name = None;
+        let mut slot_relationship_name = None;
+        let mut slot_runtime_parameter = None;
+        let mut slot_source_field_name = None;
+        let mut slot_target_field_name = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_field_type,
+                    "fieldType",
+                    &mut map,
+                )?,
+                Some(1) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_autogenerated,
+                    "isAutogenerated",
+                    &mut map,
+                )?,
+                Some(2) => read_single(&mut slot_parent_name, "parentName", &mut map)?,
+                Some(3) => read_single(&mut slot_relationship_name, "relationshipName", &mut map)?,
+                Some(4) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_runtime_parameter,
+                    "runtimeParameter",
+                    &mut map,
+                )?,
+                Some(5) => read_single(&mut slot_source_field_name, "sourceFieldName", &mut map)?,
+                Some(6) => read_single(&mut slot_target_field_name, "targetFieldName", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            field_type: slot_field_type.unwrap_or_default(),
+            is_autogenerated: slot_is_autogenerated.unwrap_or_default(),
+            parent_name: slot_parent_name.unwrap_or_default(),
+            relationship_name: slot_relationship_name.unwrap_or_default(),
+            runtime_parameter: slot_runtime_parameter.unwrap_or_default(),
+            source_field_name: slot_source_field_name.unwrap_or_default(),
+            target_field_name: slot_target_field_name.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl BatchCalcJobWritebackMapping {
@@ -8740,7 +9624,9 @@ impl<'de> crate::struct_reader::FromMap<'de> for BatchCalcJobWritebackObject {
         "writebackUser",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        use crate::struct_reader::{
+            append, read_single, read_single_as, skip_xml_markup_attribute, Keys,
+        };
         let mut slot_can_wrtbck_to_non_editable_fields = None;
         let mut slot_description = None;
         let mut slot_external_id_field_name = None;
@@ -8843,7 +9729,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for BatchCalcJobWritebackObject {
                     &mut map,
                 )?,
                 Some(22) => read_single(&mut slot_writeback_user, "writebackUser", &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -9861,7 +10747,7 @@ impl crate::descriptor::Described for BatchJobDefinitionStatus {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &BATCH_JOB_DEFINITION_STATUS_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct BtchCalcJobFrcstAggrFld {
     #[serde(rename = "aggregateFunction")]
@@ -9870,6 +10756,42 @@ pub struct BtchCalcJobFrcstAggrFld {
     pub aggregation_result_label: String,
     #[serde(rename = "fieldName", default)]
     pub field_name: String,
+}
+impl<'de> serde::Deserialize<'de> for BtchCalcJobFrcstAggrFld {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for BtchCalcJobFrcstAggrFld {
+    const NAME: &'static str = "BtchCalcJobFrcstAggrFld";
+    const FIELDS: &'static [&'static str] =
+        &["aggregateFunction", "aggregationResultLabel", "fieldName"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, required, skip_xml_markup_attribute, Keys};
+        let mut slot_aggregate_function = None;
+        let mut slot_aggregation_result_label = None;
+        let mut slot_field_name = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => {
+                    read_single(&mut slot_aggregate_function, "aggregateFunction", &mut map)?
+                }
+                Some(1) => read_single(
+                    &mut slot_aggregation_result_label,
+                    "aggregationResultLabel",
+                    &mut map,
+                )?,
+                Some(2) => read_single(&mut slot_field_name, "fieldName", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        let slot_aggregate_function = required(slot_aggregate_function, "aggregateFunction", &map)?;
+        Ok(Self {
+            aggregate_function: slot_aggregate_function,
+            aggregation_result_label: slot_aggregation_result_label.unwrap_or_default(),
+            field_name: slot_field_name.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl BtchCalcJobFrcstAggrFld {
@@ -10027,9 +10949,25 @@ pub(crate) static CURRENCY_CONVERSION_DESCRIPTOR: crate::descriptor::TypeDescrip
 impl crate::descriptor::Described for CurrencyConversion {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &CURRENCY_CONVERSION_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct DpeToRecipeTranslateAbstractMetadataValue {}
+impl<'de> serde::Deserialize<'de> for DpeToRecipeTranslateAbstractMetadataValue {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for DpeToRecipeTranslateAbstractMetadataValue {
+    const NAME: &'static str = "DpeToRecipeTranslateAbstractMetadataValue";
+    const FIELDS: &'static [&'static str] = &[];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{skip_xml_markup_attribute, Keys};
+        while map.next_key_seed(Keys(Self::FIELDS))?.is_some() {
+            skip_xml_markup_attribute(&mut map)?;
+        }
+        Ok(Self {})
+    }
+}
 #[cfg(feature = "builders")]
 impl DpeToRecipeTranslateAbstractMetadataValue {
     /// Returns a `DpeToRecipeTranslateAbstractMetadataValue` with every field absent.

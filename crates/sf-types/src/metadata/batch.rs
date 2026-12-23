@@ -79,12 +79,12 @@ impl<'de> crate::struct_reader::FromMap<'de> for PublicGroups {
     const NAME: &'static str = "PublicGroups";
     const FIELDS: &'static [&'static str] = &["publicGroup"];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, Keys};
+        use crate::struct_reader::{append, skip_xml_markup_attribute, Keys};
         let mut slot_public_group = Default::default();
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
                 Some(0) => append(&mut slot_public_group, &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -199,7 +199,9 @@ impl<'de> crate::struct_reader::FromMap<'de> for Queue {
         "queueSobject",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        use crate::struct_reader::{
+            append, read_single, read_single_as, skip_xml_markup_attribute, Keys,
+        };
         let mut slot_full_name = None;
         let mut slot_description = None;
         let mut slot_does_include_bosses = None;
@@ -232,7 +234,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for Queue {
                     &mut map,
                 )?,
                 Some(8) => append(&mut slot_queue_sobject, &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -448,7 +450,7 @@ impl crate::component::MetadataType for Queue {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct QueueMembers {
     #[serde(
@@ -473,6 +475,54 @@ pub struct QueueMembers {
     pub roles: Option<Roles>,
     #[serde(rename = "users", default, skip_serializing_if = "Option::is_none")]
     pub users: Option<Users>,
+}
+impl<'de> serde::Deserialize<'de> for QueueMembers {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for QueueMembers {
+    const NAME: &'static str = "QueueMembers";
+    const FIELDS: &'static [&'static str] = &[
+        "publicGroups",
+        "roleAndSubordinates",
+        "roleAndSubordinatesInternal",
+        "roles",
+        "users",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, skip_xml_markup_attribute, Keys};
+        let mut slot_public_groups = None;
+        let mut slot_role_and_subordinates = None;
+        let mut slot_role_and_subordinates_internal = None;
+        let mut slot_roles = None;
+        let mut slot_users = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_public_groups, "publicGroups", &mut map)?,
+                Some(1) => read_single(
+                    &mut slot_role_and_subordinates,
+                    "roleAndSubordinates",
+                    &mut map,
+                )?,
+                Some(2) => read_single(
+                    &mut slot_role_and_subordinates_internal,
+                    "roleAndSubordinatesInternal",
+                    &mut map,
+                )?,
+                Some(3) => read_single(&mut slot_roles, "roles", &mut map)?,
+                Some(4) => read_single(&mut slot_users, "users", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            public_groups: slot_public_groups.unwrap_or_default(),
+            role_and_subordinates: slot_role_and_subordinates.unwrap_or_default(),
+            role_and_subordinates_internal: slot_role_and_subordinates_internal.unwrap_or_default(),
+            roles: slot_roles.unwrap_or_default(),
+            users: slot_users.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl QueueMembers {
@@ -721,7 +771,9 @@ impl<'de> crate::struct_reader::FromMap<'de> for QueueRoutingConfig {
         "userOverflowAssignee",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, read_single_as, required, Keys};
+        use crate::struct_reader::{
+            append, read_single, read_single_as, required, skip_xml_markup_attribute, Keys,
+        };
         let mut slot_full_name = None;
         let mut slot_capacity_percentage = None;
         let mut slot_capacity_type = None;
@@ -794,7 +846,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for QueueRoutingConfig {
                     "userOverflowAssignee",
                     &mut map,
                 )?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         let slot_routing_model = required(slot_routing_model, "routingModel", &map)?;
@@ -1135,11 +1187,33 @@ impl crate::component::MetadataType for QueueRoutingConfig {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct QueueRoutingConfigSkill {
     #[serde(rename = "skill", default, skip_serializing_if = "Option::is_none")]
     pub skill: Option<String>,
+}
+impl<'de> serde::Deserialize<'de> for QueueRoutingConfigSkill {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for QueueRoutingConfigSkill {
+    const NAME: &'static str = "QueueRoutingConfigSkill";
+    const FIELDS: &'static [&'static str] = &["skill"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, skip_xml_markup_attribute, Keys};
+        let mut slot_skill = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_skill, "skill", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            skill: slot_skill.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl QueueRoutingConfigSkill {
@@ -1181,11 +1255,33 @@ impl crate::descriptor::Described for QueueRoutingConfigSkill {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &QUEUE_ROUTING_CONFIG_SKILL_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct QueueSobject {
     #[serde(rename = "sobjectType", default)]
     pub sobject_type: String,
+}
+impl<'de> serde::Deserialize<'de> for QueueSobject {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for QueueSobject {
+    const NAME: &'static str = "QueueSobject";
+    const FIELDS: &'static [&'static str] = &["sobjectType"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, skip_xml_markup_attribute, Keys};
+        let mut slot_sobject_type = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_sobject_type, "sobjectType", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            sobject_type: slot_sobject_type.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl QueueSobject {
@@ -1243,12 +1339,12 @@ impl<'de> crate::struct_reader::FromMap<'de> for RoleAndSubordinates {
     const NAME: &'static str = "RoleAndSubordinates";
     const FIELDS: &'static [&'static str] = &["roleAndSubordinate"];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, Keys};
+        use crate::struct_reader::{append, skip_xml_markup_attribute, Keys};
         let mut slot_role_and_subordinate = Default::default();
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
                 Some(0) => append(&mut slot_role_and_subordinate, &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -1315,12 +1411,12 @@ impl<'de> crate::struct_reader::FromMap<'de> for RoleAndSubordinatesInternal {
     const NAME: &'static str = "RoleAndSubordinatesInternal";
     const FIELDS: &'static [&'static str] = &["roleAndSubordinateInternal"];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, Keys};
+        use crate::struct_reader::{append, skip_xml_markup_attribute, Keys};
         let mut slot_role_and_subordinate_internal = Default::default();
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
                 Some(0) => append(&mut slot_role_and_subordinate_internal, &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -1387,12 +1483,12 @@ impl<'de> crate::struct_reader::FromMap<'de> for Roles {
     const NAME: &'static str = "Roles";
     const FIELDS: &'static [&'static str] = &["role"];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, Keys};
+        use crate::struct_reader::{append, skip_xml_markup_attribute, Keys};
         let mut slot_role = Default::default();
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
                 Some(0) => append(&mut slot_role, &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self { role: slot_role })
@@ -1517,12 +1613,12 @@ impl<'de> crate::struct_reader::FromMap<'de> for Users {
     const NAME: &'static str = "Users";
     const FIELDS: &'static [&'static str] = &["user"];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, Keys};
+        use crate::struct_reader::{append, skip_xml_markup_attribute, Keys};
         let mut slot_user = Default::default();
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
                 Some(0) => append(&mut slot_user, &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self { user: slot_user })

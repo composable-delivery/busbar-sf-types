@@ -3,7 +3,7 @@
 /// The Metadata API type `AnimationRule`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-animationrule.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct AnimationRule {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -30,6 +30,76 @@ pub struct AnimationRule {
     pub target_field: String,
     #[serde(rename = "targetFieldChangeToValues", default)]
     pub target_field_change_to_values: String,
+}
+impl<'de> serde::Deserialize<'de> for AnimationRule {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for AnimationRule {
+    const NAME: &'static str = "AnimationRule";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "animationFrequency",
+        "developerName",
+        "isActive",
+        "masterLabel",
+        "recordTypeContext",
+        "recordTypeName",
+        "sobjectType",
+        "targetField",
+        "targetFieldChangeToValues",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, skip_xml_markup_attribute, Keys};
+        let mut slot_full_name = None;
+        let mut slot_animation_frequency = None;
+        let mut slot_developer_name = None;
+        let mut slot_is_active = None;
+        let mut slot_master_label = None;
+        let mut slot_record_type_context = None;
+        let mut slot_record_type_name = None;
+        let mut slot_sobject_type = None;
+        let mut slot_target_field = None;
+        let mut slot_target_field_change_to_values = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(
+                    &mut slot_animation_frequency,
+                    "animationFrequency",
+                    &mut map,
+                )?,
+                Some(2) => read_single(&mut slot_developer_name, "developerName", &mut map)?,
+                Some(3) => read_single(&mut slot_is_active, "isActive", &mut map)?,
+                Some(4) => read_single(&mut slot_master_label, "masterLabel", &mut map)?,
+                Some(5) => {
+                    read_single(&mut slot_record_type_context, "recordTypeContext", &mut map)?
+                }
+                Some(6) => read_single(&mut slot_record_type_name, "recordTypeName", &mut map)?,
+                Some(7) => read_single(&mut slot_sobject_type, "sobjectType", &mut map)?,
+                Some(8) => read_single(&mut slot_target_field, "targetField", &mut map)?,
+                Some(9) => read_single(
+                    &mut slot_target_field_change_to_values,
+                    "targetFieldChangeToValues",
+                    &mut map,
+                )?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            animation_frequency: slot_animation_frequency.unwrap_or_default(),
+            developer_name: slot_developer_name.unwrap_or_default(),
+            is_active: slot_is_active.unwrap_or_default(),
+            master_label: slot_master_label.unwrap_or_default(),
+            record_type_context: slot_record_type_context.unwrap_or_default(),
+            record_type_name: slot_record_type_name.unwrap_or_default(),
+            sobject_type: slot_sobject_type.unwrap_or_default(),
+            target_field: slot_target_field.unwrap_or_default(),
+            target_field_change_to_values: slot_target_field_change_to_values.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl AnimationRule {
@@ -257,7 +327,7 @@ impl crate::component::MetadataType for AnimationRule {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct FulfillmentStepType {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -270,6 +340,46 @@ pub struct FulfillmentStepType {
     pub is_active: bool,
     #[serde(rename = "masterLabel", default)]
     pub master_label: String,
+}
+impl<'de> serde::Deserialize<'de> for FulfillmentStepType {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for FulfillmentStepType {
+    const NAME: &'static str = "FulfillmentStepType";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "developerName",
+        "handler",
+        "isActive",
+        "masterLabel",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, skip_xml_markup_attribute, Keys};
+        let mut slot_full_name = None;
+        let mut slot_developer_name = None;
+        let mut slot_handler = None;
+        let mut slot_is_active = None;
+        let mut slot_master_label = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(&mut slot_developer_name, "developerName", &mut map)?,
+                Some(2) => read_single(&mut slot_handler, "handler", &mut map)?,
+                Some(3) => read_single(&mut slot_is_active, "isActive", &mut map)?,
+                Some(4) => read_single(&mut slot_master_label, "masterLabel", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            developer_name: slot_developer_name.unwrap_or_default(),
+            handler: slot_handler.unwrap_or_default(),
+            is_active: slot_is_active.unwrap_or_default(),
+            master_label: slot_master_label.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl FulfillmentStepType {
@@ -439,7 +549,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for PathAssistant {
         "recordTypeName",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, Keys};
+        use crate::struct_reader::{append, read_single, skip_xml_markup_attribute, Keys};
         let mut slot_full_name = None;
         let mut slot_active = None;
         let mut slot_entity_name = None;
@@ -456,7 +566,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for PathAssistant {
                 Some(4) => read_single(&mut slot_master_label, "masterLabel", &mut map)?,
                 Some(5) => append(&mut slot_path_assistant_steps, &mut map)?,
                 Some(6) => read_single(&mut slot_record_type_name, "recordTypeName", &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -658,7 +768,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for PathAssistantStep {
     const NAME: &'static str = "PathAssistantStep";
     const FIELDS: &'static [&'static str] = &["fieldNames", "info", "picklistValueName"];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, Keys};
+        use crate::struct_reader::{append, read_single, skip_xml_markup_attribute, Keys};
         let mut slot_field_names = Default::default();
         let mut slot_info = None;
         let mut slot_picklist_value_name = None;
@@ -669,7 +779,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for PathAssistantStep {
                 Some(2) => {
                     read_single(&mut slot_picklist_value_name, "picklistValueName", &mut map)?
                 }
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {

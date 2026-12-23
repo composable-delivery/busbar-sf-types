@@ -48,7 +48,9 @@ impl<'de> crate::struct_reader::FromMap<'de> for HomePageComponent {
         "width",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, read_single_as, required, Keys};
+        use crate::struct_reader::{
+            append, read_single, read_single_as, required, skip_xml_markup_attribute, Keys,
+        };
         let mut slot_full_name = None;
         let mut slot_body = None;
         let mut slot_height = None;
@@ -87,7 +89,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for HomePageComponent {
                     "width",
                     &mut map,
                 )?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         let slot_page_component_type =
@@ -322,7 +324,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for HomePageLayout {
     const NAME: &'static str = "HomePageLayout";
     const FIELDS: &'static [&'static str] = &["fullName", "narrowComponents", "wideComponents"];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, Keys};
+        use crate::struct_reader::{append, read_single, skip_xml_markup_attribute, Keys};
         let mut slot_full_name = None;
         let mut slot_narrow_components = Default::default();
         let mut slot_wide_components = Default::default();
@@ -331,7 +333,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for HomePageLayout {
                 Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
                 Some(1) => append(&mut slot_narrow_components, &mut map)?,
                 Some(2) => append(&mut slot_wide_components, &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {

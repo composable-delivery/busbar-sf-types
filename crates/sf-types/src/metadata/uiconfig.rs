@@ -56,7 +56,9 @@ impl<'de> crate::struct_reader::FromMap<'de> for DynUiCardElmntActionDef {
         "targetReferenceName",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, read_single_as, required, Keys};
+        use crate::struct_reader::{
+            append, read_single, read_single_as, required, skip_xml_markup_attribute, Keys,
+        };
         let mut slot_action_name = None;
         let mut slot_action_type = None;
         let mut slot_condition_configuration = None;
@@ -99,7 +101,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for DynUiCardElmntActionDef {
                     "targetReferenceName",
                     &mut map,
                 )?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         let slot_action_type = required(slot_action_type, "actionType", &map)?;
@@ -337,7 +339,7 @@ impl crate::descriptor::Described for DynUiCardElmntActionDef {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &DYN_UI_CARD_ELMNT_ACTION_DEF_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct DynUiCardElmntActnDtasrc {
     #[serde(rename = "datasourceName", default)]
@@ -350,6 +352,39 @@ pub struct DynUiCardElmntActnDtasrc {
     pub property_configuration: Option<String>,
     #[serde(rename = "type")]
     pub r#type: DynamicUiCardDatasourceType,
+}
+impl<'de> serde::Deserialize<'de> for DynUiCardElmntActnDtasrc {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for DynUiCardElmntActnDtasrc {
+    const NAME: &'static str = "DynUiCardElmntActnDtasrc";
+    const FIELDS: &'static [&'static str] = &["datasourceName", "propertyConfiguration", "type"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, required, skip_xml_markup_attribute, Keys};
+        let mut slot_datasource_name = None;
+        let mut slot_property_configuration = None;
+        let mut slot_type = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_datasource_name, "datasourceName", &mut map)?,
+                Some(1) => read_single(
+                    &mut slot_property_configuration,
+                    "propertyConfiguration",
+                    &mut map,
+                )?,
+                Some(2) => read_single(&mut slot_type, "type", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        let slot_type = required(slot_type, "type", &map)?;
+        Ok(Self {
+            datasource_name: slot_datasource_name.unwrap_or_default(),
+            property_configuration: slot_property_configuration.unwrap_or_default(),
+            r#type: slot_type,
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl DynUiCardElmntActnDtasrc {
@@ -492,7 +527,9 @@ impl<'de> crate::struct_reader::FromMap<'de> for DynUiCardEventActionDef {
         "targetReferenceName",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, read_single_as, required, Keys};
+        use crate::struct_reader::{
+            append, read_single, read_single_as, required, skip_xml_markup_attribute, Keys,
+        };
         let mut slot_action_name = None;
         let mut slot_action_type = None;
         let mut slot_dyn_ui_card_evnt_action_dtasrc = Default::default();
@@ -535,7 +572,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for DynUiCardEventActionDef {
                     "targetReferenceName",
                     &mut map,
                 )?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         let slot_action_type = required(slot_action_type, "actionType", &map)?;
@@ -769,7 +806,7 @@ impl crate::descriptor::Described for DynUiCardEventActionDef {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &DYN_UI_CARD_EVENT_ACTION_DEF_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct DynUiCardEvntActionDtasrc {
     #[serde(rename = "dataSourceName", default)]
@@ -782,6 +819,39 @@ pub struct DynUiCardEvntActionDtasrc {
     pub property_configuration: Option<String>,
     #[serde(rename = "type")]
     pub r#type: DynamicUiCardDatasourceType,
+}
+impl<'de> serde::Deserialize<'de> for DynUiCardEvntActionDtasrc {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for DynUiCardEvntActionDtasrc {
+    const NAME: &'static str = "DynUiCardEvntActionDtasrc";
+    const FIELDS: &'static [&'static str] = &["dataSourceName", "propertyConfiguration", "type"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, required, skip_xml_markup_attribute, Keys};
+        let mut slot_data_source_name = None;
+        let mut slot_property_configuration = None;
+        let mut slot_type = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_data_source_name, "dataSourceName", &mut map)?,
+                Some(1) => read_single(
+                    &mut slot_property_configuration,
+                    "propertyConfiguration",
+                    &mut map,
+                )?,
+                Some(2) => read_single(&mut slot_type, "type", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        let slot_type = required(slot_type, "type", &map)?;
+        Ok(Self {
+            data_source_name: slot_data_source_name.unwrap_or_default(),
+            property_configuration: slot_property_configuration.unwrap_or_default(),
+            r#type: slot_type,
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl DynUiCardEvntActionDtasrc {
@@ -1170,7 +1240,7 @@ impl crate::descriptor::Described for DynamicUiCardBaseElementType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &DYNAMIC_UI_CARD_BASE_ELEMENT_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct DynamicUiCardDataSource {
     #[serde(rename = "dataSourceName", default)]
@@ -1189,6 +1259,47 @@ pub struct DynamicUiCardDataSource {
     pub sample_response: Option<String>,
     #[serde(rename = "type")]
     pub r#type: DynamicUiCardDatasourceType,
+}
+impl<'de> serde::Deserialize<'de> for DynamicUiCardDataSource {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for DynamicUiCardDataSource {
+    const NAME: &'static str = "DynamicUiCardDataSource";
+    const FIELDS: &'static [&'static str] = &[
+        "dataSourceName",
+        "propertyConfiguration",
+        "sampleResponse",
+        "type",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, required, skip_xml_markup_attribute, Keys};
+        let mut slot_data_source_name = None;
+        let mut slot_property_configuration = None;
+        let mut slot_sample_response = None;
+        let mut slot_type = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_data_source_name, "dataSourceName", &mut map)?,
+                Some(1) => read_single(
+                    &mut slot_property_configuration,
+                    "propertyConfiguration",
+                    &mut map,
+                )?,
+                Some(2) => read_single(&mut slot_sample_response, "sampleResponse", &mut map)?,
+                Some(3) => read_single(&mut slot_type, "type", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        let slot_type = required(slot_type, "type", &map)?;
+        Ok(Self {
+            data_source_name: slot_data_source_name.unwrap_or_default(),
+            property_configuration: slot_property_configuration.unwrap_or_default(),
+            sample_response: slot_sample_response.unwrap_or_default(),
+            r#type: slot_type,
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl DynamicUiCardDataSource {
@@ -1399,7 +1510,9 @@ impl<'de> crate::struct_reader::FromMap<'de> for DynamicUiCardDefinition {
         "masterLabel",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        use crate::struct_reader::{
+            append, read_single, read_single_as, skip_xml_markup_attribute, Keys,
+        };
         let mut slot_full_name = None;
         let mut slot_active_version_number = None;
         let mut slot_dynamic_ui_card_version = Default::default();
@@ -1420,7 +1533,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for DynamicUiCardDefinition {
                     &mut map,
                 )?,
                 Some(4) => read_single(&mut slot_master_label, "masterLabel", &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -1624,7 +1737,9 @@ impl<'de> crate::struct_reader::FromMap<'de> for DynamicUiCardElementDef {
         "styleConfiguration",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        use crate::struct_reader::{
+            append, read_single, read_single_as, skip_xml_markup_attribute, Keys,
+        };
         let mut slot_base_element_type = None;
         let mut slot_condition_configuration = None;
         let mut slot_dyn_ui_card_elmnt_action_def = Default::default();
@@ -1667,7 +1782,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for DynamicUiCardElementDef {
                     "styleConfiguration",
                     &mut map,
                 )?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -1935,7 +2050,9 @@ impl<'de> crate::struct_reader::FromMap<'de> for DynamicUiCardEventDef {
         "type",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, read_single_as, required, Keys};
+        use crate::struct_reader::{
+            append, read_single, read_single_as, required, skip_xml_markup_attribute, Keys,
+        };
         let mut slot_channel_name = None;
         let mut slot_display_name = None;
         let mut slot_dyn_ui_card_event_action_def = Default::default();
@@ -1960,7 +2077,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for DynamicUiCardEventDef {
                     &mut map,
                 )?,
                 Some(6) => read_single(&mut slot_type, "type", &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         let slot_type = required(slot_type, "type", &map)?;
@@ -2265,11 +2382,32 @@ impl crate::descriptor::Described for DynamicUiCardSelectableMode {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &DYNAMIC_UI_CARD_SELECTABLE_MODE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct DynamicUiCardTarget {
     #[serde(rename = "type")]
     pub r#type: DynamicUiCardTargetType,
+}
+impl<'de> serde::Deserialize<'de> for DynamicUiCardTarget {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for DynamicUiCardTarget {
+    const NAME: &'static str = "DynamicUiCardTarget";
+    const FIELDS: &'static [&'static str] = &["type"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, required, skip_xml_markup_attribute, Keys};
+        let mut slot_type = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_type, "type", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        let slot_type = required(slot_type, "type", &map)?;
+        Ok(Self { r#type: slot_type })
+    }
 }
 #[cfg(feature = "builders")]
 impl DynamicUiCardTarget {
@@ -2452,7 +2590,7 @@ pub(crate) static DYNAMIC_UI_CARD_TYPE_DESCRIPTOR: crate::descriptor::TypeDescri
 impl crate::descriptor::Described for DynamicUiCardType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &DYNAMIC_UI_CARD_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct DynamicUiCardVariable {
     #[serde(
@@ -2476,7 +2614,6 @@ pub struct DynamicUiCardVariable {
     #[serde(
         rename = "displayOrder",
         default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub display_order: Option<i32>,
@@ -2490,19 +2627,9 @@ pub struct DynamicUiCardVariable {
         skip_serializing_if = "Option::is_none"
     )]
     pub list_values: Option<String>,
-    #[serde(
-        rename = "maxValue",
-        default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "maxValue", default, skip_serializing_if = "Option::is_none")]
     pub max_value: Option<i32>,
-    #[serde(
-        rename = "minValue",
-        default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "minValue", default, skip_serializing_if = "Option::is_none")]
     pub min_value: Option<i32>,
     #[serde(
         rename = "objectList",
@@ -2519,7 +2646,6 @@ pub struct DynamicUiCardVariable {
     #[serde(
         rename = "targetType",
         default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub target_type: Option<DynamicUiCardTargetType>,
@@ -2527,6 +2653,102 @@ pub struct DynamicUiCardVariable {
     pub r#type: String,
     #[serde(rename = "variableName", default)]
     pub variable_name: String,
+}
+impl<'de> serde::Deserialize<'de> for DynamicUiCardVariable {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for DynamicUiCardVariable {
+    const NAME: &'static str = "DynamicUiCardVariable";
+    const FIELDS: &'static [&'static str] = &[
+        "controllingAttribute",
+        "defaultValue",
+        "description",
+        "displayOrder",
+        "isRequired",
+        "label",
+        "listValues",
+        "maxValue",
+        "minValue",
+        "objectList",
+        "placeHolderText",
+        "targetType",
+        "type",
+        "variableName",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, read_single_as, skip_xml_markup_attribute, Keys};
+        let mut slot_controlling_attribute = None;
+        let mut slot_default_value = None;
+        let mut slot_description = None;
+        let mut slot_display_order = None;
+        let mut slot_is_required = None;
+        let mut slot_label = None;
+        let mut slot_list_values = None;
+        let mut slot_max_value = None;
+        let mut slot_min_value = None;
+        let mut slot_object_list = None;
+        let mut slot_place_holder_text = None;
+        let mut slot_target_type = None;
+        let mut slot_type = None;
+        let mut slot_variable_name = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(
+                    &mut slot_controlling_attribute,
+                    "controllingAttribute",
+                    &mut map,
+                )?,
+                Some(1) => read_single(&mut slot_default_value, "defaultValue", &mut map)?,
+                Some(2) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(3) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_display_order,
+                    "displayOrder",
+                    &mut map,
+                )?,
+                Some(4) => read_single(&mut slot_is_required, "isRequired", &mut map)?,
+                Some(5) => read_single(&mut slot_label, "label", &mut map)?,
+                Some(6) => read_single(&mut slot_list_values, "listValues", &mut map)?,
+                Some(7) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_max_value,
+                    "maxValue",
+                    &mut map,
+                )?,
+                Some(8) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_min_value,
+                    "minValue",
+                    &mut map,
+                )?,
+                Some(9) => read_single(&mut slot_object_list, "objectList", &mut map)?,
+                Some(10) => read_single(&mut slot_place_holder_text, "placeHolderText", &mut map)?,
+                Some(11) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_target_type,
+                    "targetType",
+                    &mut map,
+                )?,
+                Some(12) => read_single(&mut slot_type, "type", &mut map)?,
+                Some(13) => read_single(&mut slot_variable_name, "variableName", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            controlling_attribute: slot_controlling_attribute.unwrap_or_default(),
+            default_value: slot_default_value.unwrap_or_default(),
+            description: slot_description.unwrap_or_default(),
+            display_order: slot_display_order.unwrap_or_default(),
+            is_required: slot_is_required.unwrap_or_default(),
+            label: slot_label.unwrap_or_default(),
+            list_values: slot_list_values.unwrap_or_default(),
+            max_value: slot_max_value.unwrap_or_default(),
+            min_value: slot_min_value.unwrap_or_default(),
+            object_list: slot_object_list.unwrap_or_default(),
+            place_holder_text: slot_place_holder_text.unwrap_or_default(),
+            target_type: slot_target_type.unwrap_or_default(),
+            r#type: slot_type.unwrap_or_default(),
+            variable_name: slot_variable_name.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl DynamicUiCardVariable {
@@ -2919,7 +3141,9 @@ impl<'de> crate::struct_reader::FromMap<'de> for DynamicUiCardVersion {
         "versionNumber",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, read_single_as, required, Keys};
+        use crate::struct_reader::{
+            append, read_single, read_single_as, required, skip_xml_markup_attribute, Keys,
+        };
         let mut slot_author_name = None;
         let mut slot_card_name = None;
         let mut slot_custom_style_sheet = None;
@@ -2992,7 +3216,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for DynamicUiCardVersion {
                     &mut map,
                 )?,
                 Some(20) => read_single(&mut slot_version_number, "versionNumber", &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         let slot_type = required(slot_type, "type", &map)?;
@@ -3515,7 +3739,7 @@ impl crate::descriptor::Described for FormatType {
 /// The Metadata API type `UIBundle`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-uibundle.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct UIBundle {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -3531,7 +3755,6 @@ pub struct UIBundle {
     #[serde(
         rename = "isProtected",
         default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_protected: Option<bool>,
@@ -3541,6 +3764,58 @@ pub struct UIBundle {
     pub target: Option<String>,
     #[serde(rename = "version", default)]
     pub version: String,
+}
+impl<'de> serde::Deserialize<'de> for UIBundle {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for UIBundle {
+    const NAME: &'static str = "UIBundle";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "description",
+        "isActive",
+        "isProtected",
+        "masterLabel",
+        "target",
+        "version",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, read_single_as, skip_xml_markup_attribute, Keys};
+        let mut slot_full_name = None;
+        let mut slot_description = None;
+        let mut slot_is_active = None;
+        let mut slot_is_protected = None;
+        let mut slot_master_label = None;
+        let mut slot_target = None;
+        let mut slot_version = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(2) => read_single(&mut slot_is_active, "isActive", &mut map)?,
+                Some(3) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_protected,
+                    "isProtected",
+                    &mut map,
+                )?,
+                Some(4) => read_single(&mut slot_master_label, "masterLabel", &mut map)?,
+                Some(5) => read_single(&mut slot_target, "target", &mut map)?,
+                Some(6) => read_single(&mut slot_version, "version", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            description: slot_description.unwrap_or_default(),
+            is_active: slot_is_active.unwrap_or_default(),
+            is_protected: slot_is_protected.unwrap_or_default(),
+            master_label: slot_master_label.unwrap_or_default(),
+            target: slot_target.unwrap_or_default(),
+            version: slot_version.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl UIBundle {
@@ -3703,7 +3978,7 @@ impl crate::component::MetadataType for UIBundle {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct UiFormatSpecification {
     #[serde(rename = "formatProperties", default)]
@@ -3718,6 +3993,39 @@ pub struct UiFormatSpecification {
         skip_serializing_if = "Option::is_none"
     )]
     pub visibility_rule: Option<crate::common::UiFormulaRule>,
+}
+impl<'de> serde::Deserialize<'de> for UiFormatSpecification {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for UiFormatSpecification {
+    const NAME: &'static str = "UiFormatSpecification";
+    const FIELDS: &'static [&'static str] =
+        &["formatProperties", "formatType", "order", "visibilityRule"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, required, skip_xml_markup_attribute, Keys};
+        let mut slot_format_properties = None;
+        let mut slot_format_type = None;
+        let mut slot_order = None;
+        let mut slot_visibility_rule = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_format_properties, "formatProperties", &mut map)?,
+                Some(1) => read_single(&mut slot_format_type, "formatType", &mut map)?,
+                Some(2) => read_single(&mut slot_order, "order", &mut map)?,
+                Some(3) => read_single(&mut slot_visibility_rule, "visibilityRule", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        let slot_format_type = required(slot_format_type, "formatType", &map)?;
+        Ok(Self {
+            format_properties: slot_format_properties.unwrap_or_default(),
+            format_type: slot_format_type,
+            order: slot_order.unwrap_or_default(),
+            visibility_rule: slot_visibility_rule.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl UiFormatSpecification {
@@ -3852,7 +4160,9 @@ impl<'de> crate::struct_reader::FromMap<'de> for UiFormatSpecificationSet {
         "uiFormatSpecifications",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, required, Keys};
+        use crate::struct_reader::{
+            append, read_single, required, skip_xml_markup_attribute, Keys,
+        };
         let mut slot_full_name = None;
         let mut slot_field = None;
         let mut slot_format_type = None;
@@ -3867,7 +4177,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for UiFormatSpecificationSet {
                 Some(3) => read_single(&mut slot_master_label, "masterLabel", &mut map)?,
                 Some(4) => read_single(&mut slot_sobject_type, "sobjectType", &mut map)?,
                 Some(5) => append(&mut slot_ui_format_specifications, &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         let slot_format_type = required(slot_format_type, "formatType", &map)?;

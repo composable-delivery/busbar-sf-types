@@ -3,7 +3,7 @@
 /// The Metadata API type `AppointmentAssignmentPolicy`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-appointmentassignmentpolicy.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct AppointmentAssignmentPolicy {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -16,6 +16,59 @@ pub struct AppointmentAssignmentPolicy {
     pub policy_type: AssignmentPolicyType,
     #[serde(rename = "utilizationFactor")]
     pub utilization_factor: UtilizationFactor,
+}
+impl<'de> serde::Deserialize<'de> for AppointmentAssignmentPolicy {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for AppointmentAssignmentPolicy {
+    const NAME: &'static str = "AppointmentAssignmentPolicy";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "masterLabel",
+        "policyApplicableDuration",
+        "policyType",
+        "utilizationFactor",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, required, skip_xml_markup_attribute, Keys};
+        let mut slot_full_name = None;
+        let mut slot_master_label = None;
+        let mut slot_policy_applicable_duration = None;
+        let mut slot_policy_type = None;
+        let mut slot_utilization_factor = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(&mut slot_master_label, "masterLabel", &mut map)?,
+                Some(2) => read_single(
+                    &mut slot_policy_applicable_duration,
+                    "policyApplicableDuration",
+                    &mut map,
+                )?,
+                Some(3) => read_single(&mut slot_policy_type, "policyType", &mut map)?,
+                Some(4) => {
+                    read_single(&mut slot_utilization_factor, "utilizationFactor", &mut map)?
+                }
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        let slot_policy_applicable_duration = required(
+            slot_policy_applicable_duration,
+            "policyApplicableDuration",
+            &map,
+        )?;
+        let slot_policy_type = required(slot_policy_type, "policyType", &map)?;
+        let slot_utilization_factor = required(slot_utilization_factor, "utilizationFactor", &map)?;
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            master_label: slot_master_label.unwrap_or_default(),
+            policy_applicable_duration: slot_policy_applicable_duration,
+            policy_type: slot_policy_type,
+            utilization_factor: slot_utilization_factor,
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl AppointmentAssignmentPolicy {
@@ -154,7 +207,7 @@ impl crate::component::MetadataType for AppointmentAssignmentPolicy {
 /// The Metadata API type `AppointmentSchedulingPolicy`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-appointmentschedulingpolicy.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct AppointmentSchedulingPolicy {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -176,21 +229,18 @@ pub struct AppointmentSchedulingPolicy {
     #[serde(
         rename = "isExtlCalendarIntegEnabled",
         default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_extl_calendar_integ_enabled: Option<bool>,
     #[serde(
         rename = "isSvcTerrOpHoursWithShiftsUsed",
         default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_svc_terr_op_hours_with_shifts_used: Option<bool>,
     #[serde(
         rename = "isSvcTerritoryMemberShiftUsed",
         default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_svc_territory_member_shift_used: Option<bool>,
@@ -214,6 +264,158 @@ pub struct AppointmentSchedulingPolicy {
     pub should_use_primary_members: bool,
     #[serde(rename = "shouldUseSecondaryMembers", default)]
     pub should_use_secondary_members: bool,
+}
+impl<'de> serde::Deserialize<'de> for AppointmentSchedulingPolicy {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for AppointmentSchedulingPolicy {
+    const NAME: &'static str = "AppointmentSchedulingPolicy";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "appointmentAssignmentPolicy",
+        "appointmentStartTimeInterval",
+        "extCalEventHandler",
+        "isExtlCalendarIntegEnabled",
+        "isSvcTerrOpHoursWithShiftsUsed",
+        "isSvcTerritoryMemberShiftUsed",
+        "masterLabel",
+        "shouldCheckExternalCalendar",
+        "shouldConsiderCalendarEvents",
+        "shouldEnforceExcludedResource",
+        "shouldEnforceRequiredResource",
+        "shouldMatchSkill",
+        "shouldMatchSkillLevel",
+        "shouldRespectVisitingHours",
+        "shouldUsePrimaryMembers",
+        "shouldUseSecondaryMembers",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, read_single_as, skip_xml_markup_attribute, Keys};
+        let mut slot_full_name = None;
+        let mut slot_appointment_assignment_policy = None;
+        let mut slot_appointment_start_time_interval = None;
+        let mut slot_ext_cal_event_handler = None;
+        let mut slot_is_extl_calendar_integ_enabled = None;
+        let mut slot_is_svc_terr_op_hours_with_shifts_used = None;
+        let mut slot_is_svc_territory_member_shift_used = None;
+        let mut slot_master_label = None;
+        let mut slot_should_check_external_calendar = None;
+        let mut slot_should_consider_calendar_events = None;
+        let mut slot_should_enforce_excluded_resource = None;
+        let mut slot_should_enforce_required_resource = None;
+        let mut slot_should_match_skill = None;
+        let mut slot_should_match_skill_level = None;
+        let mut slot_should_respect_visiting_hours = None;
+        let mut slot_should_use_primary_members = None;
+        let mut slot_should_use_secondary_members = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(
+                    &mut slot_appointment_assignment_policy,
+                    "appointmentAssignmentPolicy",
+                    &mut map,
+                )?,
+                Some(2) => read_single(
+                    &mut slot_appointment_start_time_interval,
+                    "appointmentStartTimeInterval",
+                    &mut map,
+                )?,
+                Some(3) => read_single(
+                    &mut slot_ext_cal_event_handler,
+                    "extCalEventHandler",
+                    &mut map,
+                )?,
+                Some(4) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_extl_calendar_integ_enabled,
+                    "isExtlCalendarIntegEnabled",
+                    &mut map,
+                )?,
+                Some(5) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_svc_terr_op_hours_with_shifts_used,
+                    "isSvcTerrOpHoursWithShiftsUsed",
+                    &mut map,
+                )?,
+                Some(6) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_svc_territory_member_shift_used,
+                    "isSvcTerritoryMemberShiftUsed",
+                    &mut map,
+                )?,
+                Some(7) => read_single(&mut slot_master_label, "masterLabel", &mut map)?,
+                Some(8) => read_single(
+                    &mut slot_should_check_external_calendar,
+                    "shouldCheckExternalCalendar",
+                    &mut map,
+                )?,
+                Some(9) => read_single(
+                    &mut slot_should_consider_calendar_events,
+                    "shouldConsiderCalendarEvents",
+                    &mut map,
+                )?,
+                Some(10) => read_single(
+                    &mut slot_should_enforce_excluded_resource,
+                    "shouldEnforceExcludedResource",
+                    &mut map,
+                )?,
+                Some(11) => read_single(
+                    &mut slot_should_enforce_required_resource,
+                    "shouldEnforceRequiredResource",
+                    &mut map,
+                )?,
+                Some(12) => {
+                    read_single(&mut slot_should_match_skill, "shouldMatchSkill", &mut map)?
+                }
+                Some(13) => read_single(
+                    &mut slot_should_match_skill_level,
+                    "shouldMatchSkillLevel",
+                    &mut map,
+                )?,
+                Some(14) => read_single(
+                    &mut slot_should_respect_visiting_hours,
+                    "shouldRespectVisitingHours",
+                    &mut map,
+                )?,
+                Some(15) => read_single(
+                    &mut slot_should_use_primary_members,
+                    "shouldUsePrimaryMembers",
+                    &mut map,
+                )?,
+                Some(16) => read_single(
+                    &mut slot_should_use_secondary_members,
+                    "shouldUseSecondaryMembers",
+                    &mut map,
+                )?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            appointment_assignment_policy: slot_appointment_assignment_policy.unwrap_or_default(),
+            appointment_start_time_interval: slot_appointment_start_time_interval
+                .unwrap_or_default(),
+            ext_cal_event_handler: slot_ext_cal_event_handler.unwrap_or_default(),
+            is_extl_calendar_integ_enabled: slot_is_extl_calendar_integ_enabled.unwrap_or_default(),
+            is_svc_terr_op_hours_with_shifts_used: slot_is_svc_terr_op_hours_with_shifts_used
+                .unwrap_or_default(),
+            is_svc_territory_member_shift_used: slot_is_svc_territory_member_shift_used
+                .unwrap_or_default(),
+            master_label: slot_master_label.unwrap_or_default(),
+            should_check_external_calendar: slot_should_check_external_calendar.unwrap_or_default(),
+            should_consider_calendar_events: slot_should_consider_calendar_events
+                .unwrap_or_default(),
+            should_enforce_excluded_resource: slot_should_enforce_excluded_resource
+                .unwrap_or_default(),
+            should_enforce_required_resource: slot_should_enforce_required_resource
+                .unwrap_or_default(),
+            should_match_skill: slot_should_match_skill.unwrap_or_default(),
+            should_match_skill_level: slot_should_match_skill_level.unwrap_or_default(),
+            should_respect_visiting_hours: slot_should_respect_visiting_hours.unwrap_or_default(),
+            should_use_primary_members: slot_should_use_primary_members.unwrap_or_default(),
+            should_use_secondary_members: slot_should_use_secondary_members.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl AppointmentSchedulingPolicy {

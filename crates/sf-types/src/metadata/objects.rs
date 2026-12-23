@@ -79,12 +79,12 @@ impl<'de> crate::struct_reader::FromMap<'de> for ArticleTypeChannelDisplay {
     const NAME: &'static str = "ArticleTypeChannelDisplay";
     const FIELDS: &'static [&'static str] = &["articleTypeTemplates"];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, Keys};
+        use crate::struct_reader::{append, skip_xml_markup_attribute, Keys};
         let mut slot_article_type_templates = Default::default();
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
                 Some(0) => append(&mut slot_article_type_templates, &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -137,7 +137,7 @@ impl crate::descriptor::Described for ArticleTypeChannelDisplay {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &ARTICLE_TYPE_CHANNEL_DISPLAY_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ArticleTypeTemplate {
     #[serde(rename = "channel")]
@@ -146,6 +146,36 @@ pub struct ArticleTypeTemplate {
     pub page: Option<String>,
     #[serde(rename = "template")]
     pub template: Template,
+}
+impl<'de> serde::Deserialize<'de> for ArticleTypeTemplate {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for ArticleTypeTemplate {
+    const NAME: &'static str = "ArticleTypeTemplate";
+    const FIELDS: &'static [&'static str] = &["channel", "page", "template"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, required, skip_xml_markup_attribute, Keys};
+        let mut slot_channel = None;
+        let mut slot_page = None;
+        let mut slot_template = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_channel, "channel", &mut map)?,
+                Some(1) => read_single(&mut slot_page, "page", &mut map)?,
+                Some(2) => read_single(&mut slot_template, "template", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        let slot_channel = required(slot_channel, "channel", &map)?;
+        let slot_template = required(slot_template, "template", &map)?;
+        Ok(Self {
+            channel: slot_channel,
+            page: slot_page.unwrap_or_default(),
+            template: slot_template,
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl ArticleTypeTemplate {
@@ -257,7 +287,9 @@ impl<'de> crate::struct_reader::FromMap<'de> for BusinessProcess {
     const NAME: &'static str = "BusinessProcess";
     const FIELDS: &'static [&'static str] = &["fullName", "description", "isActive", "values"];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        use crate::struct_reader::{
+            append, read_single, read_single_as, skip_xml_markup_attribute, Keys,
+        };
         let mut slot_full_name = None;
         let mut slot_description = None;
         let mut slot_is_active = None;
@@ -272,7 +304,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for BusinessProcess {
                     &mut map,
                 )?,
                 Some(3) => append(&mut slot_values, &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -656,7 +688,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for CompactLayout {
     const NAME: &'static str = "CompactLayout";
     const FIELDS: &'static [&'static str] = &["fullName", "fields", "label"];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, Keys};
+        use crate::struct_reader::{append, read_single, skip_xml_markup_attribute, Keys};
         let mut slot_full_name = None;
         let mut slot_fields = Default::default();
         let mut slot_label = None;
@@ -665,7 +697,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for CompactLayout {
                 Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
                 Some(1) => append(&mut slot_fields, &mut map)?,
                 Some(2) => read_single(&mut slot_label, "label", &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -1163,7 +1195,9 @@ impl<'de> crate::struct_reader::FromMap<'de> for CustomField {
         "displayLocationInDecimal",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        use crate::struct_reader::{
+            append, read_single, read_single_as, skip_xml_markup_attribute, Keys,
+        };
         let mut slot_full_name = None;
         let mut slot_business_owner_group = None;
         let mut slot_business_owner_user = None;
@@ -1478,7 +1512,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for CustomField {
                     "displayLocationInDecimal",
                     &mut map,
                 )?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -2647,13 +2681,42 @@ impl crate::component::MetadataType for CustomField {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct CustomFieldBinding {
     #[serde(rename = "implementationField", default)]
     pub implementation_field: String,
     #[serde(rename = "interfaceField", default)]
     pub interface_field: String,
+}
+impl<'de> serde::Deserialize<'de> for CustomFieldBinding {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for CustomFieldBinding {
+    const NAME: &'static str = "CustomFieldBinding";
+    const FIELDS: &'static [&'static str] = &["implementationField", "interfaceField"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, skip_xml_markup_attribute, Keys};
+        let mut slot_implementation_field = None;
+        let mut slot_interface_field = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(
+                    &mut slot_implementation_field,
+                    "implementationField",
+                    &mut map,
+                )?,
+                Some(1) => read_single(&mut slot_interface_field, "interfaceField", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            implementation_field: slot_implementation_field.unwrap_or_default(),
+            interface_field: slot_interface_field.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl CustomFieldBinding {
@@ -2774,7 +2837,9 @@ impl<'de> crate::struct_reader::FromMap<'de> for CustomFieldTranslation {
         "startsWith",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        use crate::struct_reader::{
+            append, read_single, read_single_as, skip_xml_markup_attribute, Keys,
+        };
         let mut slot_case_values = Default::default();
         let mut slot_gender = None;
         let mut slot_help = None;
@@ -2805,7 +2870,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for CustomFieldTranslation {
                     "startsWith",
                     &mut map,
                 )?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -3026,7 +3091,7 @@ impl crate::component::MetadataType for CustomFieldTranslation {
 /// The Metadata API type `CustomIndex`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-customindex.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct CustomIndex {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -3034,17 +3099,51 @@ pub struct CustomIndex {
     #[serde(
         rename = "allowNullValues",
         default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub allow_null_values: Option<bool>,
     #[serde(
         rename = "booleanIndexedValue",
         default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub boolean_indexed_value: Option<bool>,
+}
+impl<'de> serde::Deserialize<'de> for CustomIndex {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for CustomIndex {
+    const NAME: &'static str = "CustomIndex";
+    const FIELDS: &'static [&'static str] = &["fullName", "allowNullValues", "booleanIndexedValue"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, read_single_as, skip_xml_markup_attribute, Keys};
+        let mut slot_full_name = None;
+        let mut slot_allow_null_values = None;
+        let mut slot_boolean_indexed_value = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_allow_null_values,
+                    "allowNullValues",
+                    &mut map,
+                )?,
+                Some(2) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_boolean_indexed_value,
+                    "booleanIndexedValue",
+                    &mut map,
+                )?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            allow_null_values: slot_allow_null_values.unwrap_or_default(),
+            boolean_indexed_value: slot_boolean_indexed_value.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl CustomIndex {
@@ -3479,7 +3578,9 @@ impl<'de> crate::struct_reader::FromMap<'de> for CustomObject {
         "webLinks",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        use crate::struct_reader::{
+            append, read_single, read_single_as, skip_xml_markup_attribute, Keys,
+        };
         let mut slot_full_name = None;
         let mut slot_action_overrides = Default::default();
         let mut slot_allow_in_chatter_groups = None;
@@ -3734,7 +3835,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for CustomObject {
                     &mut map,
                 )?,
                 Some(57) => append(&mut slot_web_links, &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -4914,7 +5015,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for CustomObjectBinding {
         "masterLabel",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, Keys};
+        use crate::struct_reader::{append, read_single, skip_xml_markup_attribute, Keys};
         let mut slot_full_name = None;
         let mut slot_fields = Default::default();
         let mut slot_implementation_object = None;
@@ -4931,7 +5032,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for CustomObjectBinding {
                 )?,
                 Some(3) => read_single(&mut slot_interface_object, "interfaceObject", &mut map)?,
                 Some(4) => read_single(&mut slot_master_label, "masterLabel", &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -5143,7 +5244,9 @@ impl<'de> crate::struct_reader::FromMap<'de> for CustomObjectTranslation {
         "workflowTasks",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        use crate::struct_reader::{
+            append, read_single, read_single_as, skip_xml_markup_attribute, Keys,
+        };
         let mut slot_full_name = None;
         let mut slot_case_values = Default::default();
         let mut slot_field_sets = Default::default();
@@ -5184,7 +5287,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for CustomObjectTranslation {
                 Some(12) => append(&mut slot_validation_rules, &mut map)?,
                 Some(13) => append(&mut slot_web_links, &mut map)?,
                 Some(14) => append(&mut slot_workflow_tasks, &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -5589,7 +5692,7 @@ impl crate::descriptor::Described for CustomSettingsType {
 /// The Metadata API type `CustomValue`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-customvalue.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct CustomValue {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -5604,15 +5707,58 @@ pub struct CustomValue {
         skip_serializing_if = "Option::is_none"
     )]
     pub description: Option<String>,
-    #[serde(
-        rename = "isActive",
-        default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "isActive", default, skip_serializing_if = "Option::is_none")]
     pub is_active: Option<bool>,
     #[serde(rename = "label", default, skip_serializing_if = "Option::is_none")]
     pub label: Option<String>,
+}
+impl<'de> serde::Deserialize<'de> for CustomValue {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for CustomValue {
+    const NAME: &'static str = "CustomValue";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "color",
+        "default",
+        "description",
+        "isActive",
+        "label",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, read_single_as, skip_xml_markup_attribute, Keys};
+        let mut slot_full_name = None;
+        let mut slot_color = None;
+        let mut slot_default = None;
+        let mut slot_description = None;
+        let mut slot_is_active = None;
+        let mut slot_label = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(&mut slot_color, "color", &mut map)?,
+                Some(2) => read_single(&mut slot_default, "default", &mut map)?,
+                Some(3) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(4) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_active,
+                    "isActive",
+                    &mut map,
+                )?,
+                Some(5) => read_single(&mut slot_label, "label", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            color: slot_color.unwrap_or_default(),
+            default: slot_default.unwrap_or_default(),
+            description: slot_description.unwrap_or_default(),
+            is_active: slot_is_active.unwrap_or_default(),
+            label: slot_label.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl CustomValue {
@@ -6242,7 +6388,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for FieldSet {
         "label",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, Keys};
+        use crate::struct_reader::{append, read_single, skip_xml_markup_attribute, Keys};
         let mut slot_full_name = None;
         let mut slot_available_fields = Default::default();
         let mut slot_description = None;
@@ -6255,7 +6401,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for FieldSet {
                 Some(2) => read_single(&mut slot_description, "description", &mut map)?,
                 Some(3) => append(&mut slot_displayed_fields, &mut map)?,
                 Some(4) => read_single(&mut slot_label, "label", &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -6398,7 +6544,7 @@ impl crate::component::MetadataType for FieldSet {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct FieldSetItem {
     #[serde(
@@ -6412,17 +6558,63 @@ pub struct FieldSetItem {
     #[serde(
         rename = "isFieldManaged",
         default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_field_managed: Option<bool>,
     #[serde(
         rename = "isRequired",
         default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_required: Option<bool>,
+}
+impl<'de> serde::Deserialize<'de> for FieldSetItem {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for FieldSetItem {
+    const NAME: &'static str = "FieldSetItem";
+    const FIELDS: &'static [&'static str] = &[
+        "alternativeDisplayFormat",
+        "field",
+        "isFieldManaged",
+        "isRequired",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, read_single_as, skip_xml_markup_attribute, Keys};
+        let mut slot_alternative_display_format = None;
+        let mut slot_field = None;
+        let mut slot_is_field_managed = None;
+        let mut slot_is_required = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(
+                    &mut slot_alternative_display_format,
+                    "alternativeDisplayFormat",
+                    &mut map,
+                )?,
+                Some(1) => read_single(&mut slot_field, "field", &mut map)?,
+                Some(2) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_field_managed,
+                    "isFieldManaged",
+                    &mut map,
+                )?,
+                Some(3) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_required,
+                    "isRequired",
+                    &mut map,
+                )?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            alternative_display_format: slot_alternative_display_format.unwrap_or_default(),
+            field: slot_field.unwrap_or_default(),
+            is_field_managed: slot_is_field_managed.unwrap_or_default(),
+            is_required: slot_is_required.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl FieldSetItem {
@@ -6521,13 +6713,38 @@ pub(crate) static FIELD_SET_ITEM_DESCRIPTOR: crate::descriptor::TypeDescriptor =
 impl crate::descriptor::Described for FieldSetItem {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FIELD_SET_ITEM_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct FieldSetTranslation {
     #[serde(rename = "label", default)]
     pub label: String,
     #[serde(rename = "name", default)]
     pub name: String,
+}
+impl<'de> serde::Deserialize<'de> for FieldSetTranslation {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for FieldSetTranslation {
+    const NAME: &'static str = "FieldSetTranslation";
+    const FIELDS: &'static [&'static str] = &["label", "name"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, skip_xml_markup_attribute, Keys};
+        let mut slot_label = None;
+        let mut slot_name = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_label, "label", &mut map)?,
+                Some(1) => read_single(&mut slot_name, "name", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            label: slot_label.unwrap_or_default(),
+            name: slot_name.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl FieldSetTranslation {
@@ -6929,7 +7146,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for GlobalValueSet {
         "sorted",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, Keys};
+        use crate::struct_reader::{append, read_single, skip_xml_markup_attribute, Keys};
         let mut slot_full_name = None;
         let mut slot_custom_value = Default::default();
         let mut slot_description = None;
@@ -6942,7 +7159,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for GlobalValueSet {
                 Some(2) => read_single(&mut slot_description, "description", &mut map)?,
                 Some(3) => read_single(&mut slot_master_label, "masterLabel", &mut map)?,
                 Some(4) => read_single(&mut slot_sorted, "sorted", &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -7102,14 +7319,14 @@ impl<'de> crate::struct_reader::FromMap<'de> for GlobalValueSetTranslation {
     const NAME: &'static str = "GlobalValueSetTranslation";
     const FIELDS: &'static [&'static str] = &["fullName", "valueTranslation"];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, Keys};
+        use crate::struct_reader::{append, read_single, skip_xml_markup_attribute, Keys};
         let mut slot_full_name = None;
         let mut slot_value_translation = Default::default();
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
                 Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
                 Some(1) => append(&mut slot_value_translation, &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -7193,7 +7410,7 @@ impl crate::component::MetadataType for GlobalValueSetTranslation {
 /// The Metadata API type `HistoryRetentionPolicy`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-historyretentionpolicy.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct HistoryRetentionPolicy {
     #[serde(rename = "archiveAfterMonths", default)]
@@ -7206,6 +7423,43 @@ pub struct HistoryRetentionPolicy {
         skip_serializing_if = "Option::is_none"
     )]
     pub description: Option<String>,
+}
+impl<'de> serde::Deserialize<'de> for HistoryRetentionPolicy {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for HistoryRetentionPolicy {
+    const NAME: &'static str = "HistoryRetentionPolicy";
+    const FIELDS: &'static [&'static str] =
+        &["archiveAfterMonths", "archiveRetentionYears", "description"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, skip_xml_markup_attribute, Keys};
+        let mut slot_archive_after_months = None;
+        let mut slot_archive_retention_years = None;
+        let mut slot_description = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(
+                    &mut slot_archive_after_months,
+                    "archiveAfterMonths",
+                    &mut map,
+                )?,
+                Some(1) => read_single(
+                    &mut slot_archive_retention_years,
+                    "archiveRetentionYears",
+                    &mut map,
+                )?,
+                Some(2) => read_single(&mut slot_description, "description", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            archive_after_months: slot_archive_after_months.unwrap_or_default(),
+            archive_retention_years: slot_archive_retention_years.unwrap_or_default(),
+            description: slot_description.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl HistoryRetentionPolicy {
@@ -7307,7 +7561,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for Index {
     const NAME: &'static str = "Index";
     const FIELDS: &'static [&'static str] = &["fullName", "fields", "label"];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, Keys};
+        use crate::struct_reader::{append, read_single, skip_xml_markup_attribute, Keys};
         let mut slot_full_name = None;
         let mut slot_fields = Default::default();
         let mut slot_label = None;
@@ -7316,7 +7570,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for Index {
                 Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
                 Some(1) => append(&mut slot_fields, &mut map)?,
                 Some(2) => read_single(&mut slot_label, "label", &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -7415,13 +7669,38 @@ impl crate::component::MetadataType for Index {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct IndexField {
     #[serde(rename = "name", default)]
     pub name: String,
     #[serde(rename = "sortDirection", default)]
     pub sort_direction: String,
+}
+impl<'de> serde::Deserialize<'de> for IndexField {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for IndexField {
+    const NAME: &'static str = "IndexField";
+    const FIELDS: &'static [&'static str] = &["name", "sortDirection"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, skip_xml_markup_attribute, Keys};
+        let mut slot_name = None;
+        let mut slot_sort_direction = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(1) => read_single(&mut slot_sort_direction, "sortDirection", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            name: slot_name.unwrap_or_default(),
+            sort_direction: slot_sort_direction.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl IndexField {
@@ -7551,13 +7830,38 @@ impl crate::descriptor::Described for InvalidMergeActionType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &INVALID_MERGE_ACTION_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct LayoutSectionTranslation {
     #[serde(rename = "label", default)]
     pub label: String,
     #[serde(rename = "section", default)]
     pub section: String,
+}
+impl<'de> serde::Deserialize<'de> for LayoutSectionTranslation {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for LayoutSectionTranslation {
+    const NAME: &'static str = "LayoutSectionTranslation";
+    const FIELDS: &'static [&'static str] = &["label", "section"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, skip_xml_markup_attribute, Keys};
+        let mut slot_label = None;
+        let mut slot_section = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_label, "label", &mut map)?,
+                Some(1) => read_single(&mut slot_section, "section", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            label: slot_label.unwrap_or_default(),
+            section: slot_section.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl LayoutSectionTranslation {
@@ -7646,7 +7950,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for LayoutTranslation {
     const NAME: &'static str = "LayoutTranslation";
     const FIELDS: &'static [&'static str] = &["layout", "layoutType", "sections"];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, Keys};
+        use crate::struct_reader::{append, read_single, skip_xml_markup_attribute, Keys};
         let mut slot_layout = None;
         let mut slot_layout_type = None;
         let mut slot_sections = Default::default();
@@ -7655,7 +7959,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for LayoutTranslation {
                 Some(0) => read_single(&mut slot_layout, "layout", &mut map)?,
                 Some(1) => read_single(&mut slot_layout_type, "layoutType", &mut map)?,
                 Some(2) => append(&mut slot_sections, &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -7800,7 +8104,9 @@ impl<'de> crate::struct_reader::FromMap<'de> for ListView {
         "sharedTo",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, read_single_as, required, Keys};
+        use crate::struct_reader::{
+            append, read_single, read_single_as, required, skip_xml_markup_attribute, Keys,
+        };
         let mut slot_full_name = None;
         let mut slot_boolean_filter = None;
         let mut slot_columns = Default::default();
@@ -7827,7 +8133,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for ListView {
                 )?,
                 Some(8) => read_single(&mut slot_queue, "queue", &mut map)?,
                 Some(9) => read_single(&mut slot_shared_to, "sharedTo", &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         let slot_filter_scope = required(slot_filter_scope, "filterScope", &map)?;
@@ -8060,7 +8366,7 @@ impl crate::component::MetadataType for ListView {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ListViewFilter {
     #[serde(rename = "field", default)]
@@ -8069,6 +8375,35 @@ pub struct ListViewFilter {
     pub operation: crate::common::FilterOperation,
     #[serde(rename = "value", default, skip_serializing_if = "Option::is_none")]
     pub value: Option<String>,
+}
+impl<'de> serde::Deserialize<'de> for ListViewFilter {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for ListViewFilter {
+    const NAME: &'static str = "ListViewFilter";
+    const FIELDS: &'static [&'static str] = &["field", "operation", "value"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, required, skip_xml_markup_attribute, Keys};
+        let mut slot_field = None;
+        let mut slot_operation = None;
+        let mut slot_value = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_field, "field", &mut map)?,
+                Some(1) => read_single(&mut slot_operation, "operation", &mut map)?,
+                Some(2) => read_single(&mut slot_value, "value", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        let slot_operation = required(slot_operation, "operation", &map)?;
+        Ok(Self {
+            field: slot_field.unwrap_or_default(),
+            operation: slot_operation,
+            value: slot_value.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl ListViewFilter {
@@ -8202,7 +8537,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for LookupFilter {
         "isOptional",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, Keys};
+        use crate::struct_reader::{append, read_single, skip_xml_markup_attribute, Keys};
         let mut slot_active = None;
         let mut slot_boolean_filter = None;
         let mut slot_description = None;
@@ -8219,7 +8554,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for LookupFilter {
                 Some(4) => append(&mut slot_filter_items, &mut map)?,
                 Some(5) => read_single(&mut slot_info_message, "infoMessage", &mut map)?,
                 Some(6) => read_single(&mut slot_is_optional, "isOptional", &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -8381,7 +8716,7 @@ pub(crate) static LOOKUP_FILTER_DESCRIPTOR: crate::descriptor::TypeDescriptor =
 impl crate::descriptor::Described for LookupFilter {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &LOOKUP_FILTER_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct LookupFilterTranslation {
     #[serde(
@@ -8392,6 +8727,35 @@ pub struct LookupFilterTranslation {
     pub error_message: Option<String>,
     #[serde(rename = "informationalMessage", default)]
     pub informational_message: String,
+}
+impl<'de> serde::Deserialize<'de> for LookupFilterTranslation {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for LookupFilterTranslation {
+    const NAME: &'static str = "LookupFilterTranslation";
+    const FIELDS: &'static [&'static str] = &["errorMessage", "informationalMessage"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, skip_xml_markup_attribute, Keys};
+        let mut slot_error_message = None;
+        let mut slot_informational_message = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_error_message, "errorMessage", &mut map)?,
+                Some(1) => read_single(
+                    &mut slot_informational_message,
+                    "informationalMessage",
+                    &mut map,
+                )?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            error_message: slot_error_message.unwrap_or_default(),
+            informational_message: slot_informational_message.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl LookupFilterTranslation {
@@ -8542,7 +8906,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for MarketingObjectIndex {
     const NAME: &'static str = "MarketingObjectIndex";
     const FIELDS: &'static [&'static str] = &["fields", "isPrimary", "isUnique", "label"];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, Keys};
+        use crate::struct_reader::{append, read_single, skip_xml_markup_attribute, Keys};
         let mut slot_fields = Default::default();
         let mut slot_is_primary = None;
         let mut slot_is_unique = None;
@@ -8553,7 +8917,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for MarketingObjectIndex {
                 Some(1) => read_single(&mut slot_is_primary, "isPrimary", &mut map)?,
                 Some(2) => read_single(&mut slot_is_unique, "isUnique", &mut map)?,
                 Some(3) => read_single(&mut slot_label, "label", &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -8667,7 +9031,7 @@ impl crate::descriptor::Described for MarketingObjectIndex {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &MARKETING_OBJECT_INDEX_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct MarketingObjectIndexField {
     #[serde(rename = "name", default)]
@@ -8680,6 +9044,34 @@ pub struct MarketingObjectIndexField {
         skip_serializing_if = "Option::is_none"
     )]
     pub sort_direction: Option<String>,
+}
+impl<'de> serde::Deserialize<'de> for MarketingObjectIndexField {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for MarketingObjectIndexField {
+    const NAME: &'static str = "MarketingObjectIndexField";
+    const FIELDS: &'static [&'static str] = &["name", "ordinal", "sortDirection"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, skip_xml_markup_attribute, Keys};
+        let mut slot_name = None;
+        let mut slot_ordinal = None;
+        let mut slot_sort_direction = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(1) => read_single(&mut slot_ordinal, "ordinal", &mut map)?,
+                Some(2) => read_single(&mut slot_sort_direction, "sortDirection", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            name: slot_name.unwrap_or_default(),
+            ordinal: slot_ordinal.unwrap_or_default(),
+            sort_direction: slot_sort_direction.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl MarketingObjectIndexField {
@@ -8761,22 +9153,16 @@ impl crate::descriptor::Described for MarketingObjectIndexField {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &MARKETING_OBJECT_INDEX_FIELD_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct MktDataLakeAttributes {
     #[serde(
         rename = "creationType",
         default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub creation_type: Option<crate::common::DefinitionCreationType>,
-    #[serde(
-        rename = "isEnabled",
-        default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "isEnabled", default, skip_serializing_if = "Option::is_none")]
     pub is_enabled: Option<bool>,
     #[serde(
         rename = "objectCategory",
@@ -8784,6 +9170,42 @@ pub struct MktDataLakeAttributes {
         skip_serializing_if = "Option::is_none"
     )]
     pub object_category: Option<String>,
+}
+impl<'de> serde::Deserialize<'de> for MktDataLakeAttributes {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for MktDataLakeAttributes {
+    const NAME: &'static str = "MktDataLakeAttributes";
+    const FIELDS: &'static [&'static str] = &["creationType", "isEnabled", "objectCategory"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, read_single_as, skip_xml_markup_attribute, Keys};
+        let mut slot_creation_type = None;
+        let mut slot_is_enabled = None;
+        let mut slot_object_category = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_creation_type,
+                    "creationType",
+                    &mut map,
+                )?,
+                Some(1) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_enabled,
+                    "isEnabled",
+                    &mut map,
+                )?,
+                Some(2) => read_single(&mut slot_object_category, "objectCategory", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            creation_type: slot_creation_type.unwrap_or_default(),
+            is_enabled: slot_is_enabled.unwrap_or_default(),
+            object_category: slot_object_category.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl MktDataLakeAttributes {
@@ -8866,7 +9288,7 @@ impl crate::descriptor::Described for MktDataLakeAttributes {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &MKT_DATA_LAKE_ATTRIBUTES_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct MktDataLakeFieldAttributes {
     #[serde(
@@ -8878,7 +9300,6 @@ pub struct MktDataLakeFieldAttributes {
     #[serde(
         rename = "definitionCreationType",
         default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub definition_creation_type: Option<crate::common::DefinitionCreationType>,
@@ -8891,21 +9312,18 @@ pub struct MktDataLakeFieldAttributes {
     #[serde(
         rename = "isEventDate",
         default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_event_date: Option<bool>,
     #[serde(
         rename = "isInternalOrganization",
         default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_internal_organization: Option<bool>,
     #[serde(
         rename = "isRecordModified",
         default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_record_modified: Option<bool>,
@@ -8924,17 +9342,99 @@ pub struct MktDataLakeFieldAttributes {
     #[serde(
         rename = "primaryIndexOrder",
         default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub primary_index_order: Option<i32>,
-    #[serde(
-        rename = "usageTag",
-        default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "usageTag", default, skip_serializing_if = "Option::is_none")]
     pub usage_tag: Option<crate::common::UsageTag>,
+}
+impl<'de> serde::Deserialize<'de> for MktDataLakeFieldAttributes {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for MktDataLakeFieldAttributes {
+    const NAME: &'static str = "MktDataLakeFieldAttributes";
+    const FIELDS: &'static [&'static str] = &[
+        "dateFormat",
+        "definitionCreationType",
+        "externalName",
+        "isEventDate",
+        "isInternalOrganization",
+        "isRecordModified",
+        "keyQualifierName",
+        "mktDatalakeSrcKeyQualifier",
+        "primaryIndexOrder",
+        "usageTag",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, read_single_as, skip_xml_markup_attribute, Keys};
+        let mut slot_date_format = None;
+        let mut slot_definition_creation_type = None;
+        let mut slot_external_name = None;
+        let mut slot_is_event_date = None;
+        let mut slot_is_internal_organization = None;
+        let mut slot_is_record_modified = None;
+        let mut slot_key_qualifier_name = None;
+        let mut slot_mkt_datalake_src_key_qualifier = None;
+        let mut slot_primary_index_order = None;
+        let mut slot_usage_tag = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_date_format, "dateFormat", &mut map)?,
+                Some(1) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_definition_creation_type,
+                    "definitionCreationType",
+                    &mut map,
+                )?,
+                Some(2) => read_single(&mut slot_external_name, "externalName", &mut map)?,
+                Some(3) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_event_date,
+                    "isEventDate",
+                    &mut map,
+                )?,
+                Some(4) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_internal_organization,
+                    "isInternalOrganization",
+                    &mut map,
+                )?,
+                Some(5) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_record_modified,
+                    "isRecordModified",
+                    &mut map,
+                )?,
+                Some(6) => read_single(&mut slot_key_qualifier_name, "keyQualifierName", &mut map)?,
+                Some(7) => read_single(
+                    &mut slot_mkt_datalake_src_key_qualifier,
+                    "mktDatalakeSrcKeyQualifier",
+                    &mut map,
+                )?,
+                Some(8) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_primary_index_order,
+                    "primaryIndexOrder",
+                    &mut map,
+                )?,
+                Some(9) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_usage_tag,
+                    "usageTag",
+                    &mut map,
+                )?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            date_format: slot_date_format.unwrap_or_default(),
+            definition_creation_type: slot_definition_creation_type.unwrap_or_default(),
+            external_name: slot_external_name.unwrap_or_default(),
+            is_event_date: slot_is_event_date.unwrap_or_default(),
+            is_internal_organization: slot_is_internal_organization.unwrap_or_default(),
+            is_record_modified: slot_is_record_modified.unwrap_or_default(),
+            key_qualifier_name: slot_key_qualifier_name.unwrap_or_default(),
+            mkt_datalake_src_key_qualifier: slot_mkt_datalake_src_key_qualifier.unwrap_or_default(),
+            primary_index_order: slot_primary_index_order.unwrap_or_default(),
+            usage_tag: slot_usage_tag.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl MktDataLakeFieldAttributes {
@@ -9137,13 +9637,12 @@ impl crate::descriptor::Described for MktDataLakeFieldAttributes {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &MKT_DATA_LAKE_FIELD_ATTRIBUTES_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct MktDataModelAttributes {
     #[serde(
         rename = "creationType",
         default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub creation_type: Option<crate::common::DefinitionCreationType>,
@@ -9171,31 +9670,19 @@ pub struct MktDataModelAttributes {
         skip_serializing_if = "Option::is_none"
     )]
     pub description: Option<String>,
-    #[serde(
-        rename = "isEnabled",
-        default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "isEnabled", default, skip_serializing_if = "Option::is_none")]
     pub is_enabled: Option<bool>,
     #[serde(
         rename = "isSegmentable",
         default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_segmentable: Option<bool>,
-    #[serde(
-        rename = "isSqlDmo",
-        default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "isSqlDmo", default, skip_serializing_if = "Option::is_none")]
     pub is_sql_dmo: Option<bool>,
     #[serde(
         rename = "isUsedForMetrics",
         default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_used_for_metrics: Option<bool>,
@@ -9235,6 +9722,120 @@ pub struct MktDataModelAttributes {
         skip_serializing_if = "Option::is_none"
     )]
     pub reference_entity_subject_area: Option<String>,
+}
+impl<'de> serde::Deserialize<'de> for MktDataModelAttributes {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for MktDataModelAttributes {
+    const NAME: &'static str = "MktDataModelAttributes";
+    const FIELDS: &'static [&'static str] = &[
+        "creationType",
+        "dataModelTaxonomy",
+        "dataSpaceName",
+        "dataSpacePrefix",
+        "description",
+        "isEnabled",
+        "isSegmentable",
+        "isSqlDmo",
+        "isUsedForMetrics",
+        "labelOverride",
+        "masterLabel",
+        "objectCategory",
+        "referenceEntityGroup",
+        "referenceEntityName",
+        "referenceEntitySubjectArea",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, read_single_as, skip_xml_markup_attribute, Keys};
+        let mut slot_creation_type = None;
+        let mut slot_data_model_taxonomy = None;
+        let mut slot_data_space_name = None;
+        let mut slot_data_space_prefix = None;
+        let mut slot_description = None;
+        let mut slot_is_enabled = None;
+        let mut slot_is_segmentable = None;
+        let mut slot_is_sql_dmo = None;
+        let mut slot_is_used_for_metrics = None;
+        let mut slot_label_override = None;
+        let mut slot_master_label = None;
+        let mut slot_object_category = None;
+        let mut slot_reference_entity_group = None;
+        let mut slot_reference_entity_name = None;
+        let mut slot_reference_entity_subject_area = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_creation_type,
+                    "creationType",
+                    &mut map,
+                )?,
+                Some(1) => {
+                    read_single(&mut slot_data_model_taxonomy, "dataModelTaxonomy", &mut map)?
+                }
+                Some(2) => read_single(&mut slot_data_space_name, "dataSpaceName", &mut map)?,
+                Some(3) => read_single(&mut slot_data_space_prefix, "dataSpacePrefix", &mut map)?,
+                Some(4) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(5) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_enabled,
+                    "isEnabled",
+                    &mut map,
+                )?,
+                Some(6) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_segmentable,
+                    "isSegmentable",
+                    &mut map,
+                )?,
+                Some(7) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_sql_dmo,
+                    "isSqlDmo",
+                    &mut map,
+                )?,
+                Some(8) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_used_for_metrics,
+                    "isUsedForMetrics",
+                    &mut map,
+                )?,
+                Some(9) => read_single(&mut slot_label_override, "labelOverride", &mut map)?,
+                Some(10) => read_single(&mut slot_master_label, "masterLabel", &mut map)?,
+                Some(11) => read_single(&mut slot_object_category, "objectCategory", &mut map)?,
+                Some(12) => read_single(
+                    &mut slot_reference_entity_group,
+                    "referenceEntityGroup",
+                    &mut map,
+                )?,
+                Some(13) => read_single(
+                    &mut slot_reference_entity_name,
+                    "referenceEntityName",
+                    &mut map,
+                )?,
+                Some(14) => read_single(
+                    &mut slot_reference_entity_subject_area,
+                    "referenceEntitySubjectArea",
+                    &mut map,
+                )?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            creation_type: slot_creation_type.unwrap_or_default(),
+            data_model_taxonomy: slot_data_model_taxonomy.unwrap_or_default(),
+            data_space_name: slot_data_space_name.unwrap_or_default(),
+            data_space_prefix: slot_data_space_prefix.unwrap_or_default(),
+            description: slot_description.unwrap_or_default(),
+            is_enabled: slot_is_enabled.unwrap_or_default(),
+            is_segmentable: slot_is_segmentable.unwrap_or_default(),
+            is_sql_dmo: slot_is_sql_dmo.unwrap_or_default(),
+            is_used_for_metrics: slot_is_used_for_metrics.unwrap_or_default(),
+            label_override: slot_label_override.unwrap_or_default(),
+            master_label: slot_master_label.unwrap_or_default(),
+            object_category: slot_object_category.unwrap_or_default(),
+            reference_entity_group: slot_reference_entity_group.unwrap_or_default(),
+            reference_entity_name: slot_reference_entity_name.unwrap_or_default(),
+            reference_entity_subject_area: slot_reference_entity_subject_area.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl MktDataModelAttributes {
@@ -9527,27 +10128,24 @@ impl crate::descriptor::Described for MktDataModelAttributes {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &MKT_DATA_MODEL_ATTRIBUTES_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct MktDataModelFieldAttributes {
     #[serde(
         rename = "definitionCreationType",
         default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub definition_creation_type: Option<crate::common::DefinitionCreationType>,
     #[serde(
         rename = "invalidMergeActionType",
         default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub invalid_merge_action_type: Option<InvalidMergeActionType>,
     #[serde(
         rename = "isDynamicLookup",
         default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_dynamic_lookup: Option<bool>,
@@ -9566,7 +10164,6 @@ pub struct MktDataModelFieldAttributes {
     #[serde(
         rename = "mappingAlertType",
         default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub mapping_alert_type: Option<MappingAlertType>,
@@ -9579,7 +10176,6 @@ pub struct MktDataModelFieldAttributes {
     #[serde(
         rename = "primaryIndexOrder",
         default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub primary_index_order: Option<i32>,
@@ -9589,13 +10185,96 @@ pub struct MktDataModelFieldAttributes {
         skip_serializing_if = "Option::is_none"
     )]
     pub ref_attr_developer_name: Option<String>,
-    #[serde(
-        rename = "usageTag",
-        default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "usageTag", default, skip_serializing_if = "Option::is_none")]
     pub usage_tag: Option<MktDataModelFieldUsageTag>,
+}
+impl<'de> serde::Deserialize<'de> for MktDataModelFieldAttributes {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for MktDataModelFieldAttributes {
+    const NAME: &'static str = "MktDataModelFieldAttributes";
+    const FIELDS: &'static [&'static str] = &[
+        "definitionCreationType",
+        "invalidMergeActionType",
+        "isDynamicLookup",
+        "keyQualifierName",
+        "labelOverride",
+        "mappingAlertType",
+        "masterLabel",
+        "primaryIndexOrder",
+        "refAttrDeveloperName",
+        "usageTag",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, read_single_as, skip_xml_markup_attribute, Keys};
+        let mut slot_definition_creation_type = None;
+        let mut slot_invalid_merge_action_type = None;
+        let mut slot_is_dynamic_lookup = None;
+        let mut slot_key_qualifier_name = None;
+        let mut slot_label_override = None;
+        let mut slot_mapping_alert_type = None;
+        let mut slot_master_label = None;
+        let mut slot_primary_index_order = None;
+        let mut slot_ref_attr_developer_name = None;
+        let mut slot_usage_tag = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_definition_creation_type,
+                    "definitionCreationType",
+                    &mut map,
+                )?,
+                Some(1) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_invalid_merge_action_type,
+                    "invalidMergeActionType",
+                    &mut map,
+                )?,
+                Some(2) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_dynamic_lookup,
+                    "isDynamicLookup",
+                    &mut map,
+                )?,
+                Some(3) => read_single(&mut slot_key_qualifier_name, "keyQualifierName", &mut map)?,
+                Some(4) => read_single(&mut slot_label_override, "labelOverride", &mut map)?,
+                Some(5) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_mapping_alert_type,
+                    "mappingAlertType",
+                    &mut map,
+                )?,
+                Some(6) => read_single(&mut slot_master_label, "masterLabel", &mut map)?,
+                Some(7) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_primary_index_order,
+                    "primaryIndexOrder",
+                    &mut map,
+                )?,
+                Some(8) => read_single(
+                    &mut slot_ref_attr_developer_name,
+                    "refAttrDeveloperName",
+                    &mut map,
+                )?,
+                Some(9) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_usage_tag,
+                    "usageTag",
+                    &mut map,
+                )?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            definition_creation_type: slot_definition_creation_type.unwrap_or_default(),
+            invalid_merge_action_type: slot_invalid_merge_action_type.unwrap_or_default(),
+            is_dynamic_lookup: slot_is_dynamic_lookup.unwrap_or_default(),
+            key_qualifier_name: slot_key_qualifier_name.unwrap_or_default(),
+            label_override: slot_label_override.unwrap_or_default(),
+            mapping_alert_type: slot_mapping_alert_type.unwrap_or_default(),
+            master_label: slot_master_label.unwrap_or_default(),
+            primary_index_order: slot_primary_index_order.unwrap_or_default(),
+            ref_attr_developer_name: slot_ref_attr_developer_name.unwrap_or_default(),
+            usage_tag: slot_usage_tag.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl MktDataModelFieldAttributes {
@@ -9864,39 +10543,74 @@ impl crate::descriptor::Described for MktDataModelFieldUsageTag {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &MKT_DATA_MODEL_FIELD_USAGE_TAG_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ObjectNameCaseValue {
-    #[serde(
-        rename = "article",
-        default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "article", default, skip_serializing_if = "Option::is_none")]
     pub article: Option<Article>,
-    #[serde(
-        rename = "caseType",
-        default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "caseType", default, skip_serializing_if = "Option::is_none")]
     pub case_type: Option<CaseType>,
-    #[serde(
-        rename = "plural",
-        default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "plural", default, skip_serializing_if = "Option::is_none")]
     pub plural: Option<bool>,
     #[serde(
         rename = "possessive",
         default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub possessive: Option<Possessive>,
     #[serde(rename = "value", default)]
     pub value: String,
+}
+impl<'de> serde::Deserialize<'de> for ObjectNameCaseValue {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for ObjectNameCaseValue {
+    const NAME: &'static str = "ObjectNameCaseValue";
+    const FIELDS: &'static [&'static str] =
+        &["article", "caseType", "plural", "possessive", "value"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, read_single_as, skip_xml_markup_attribute, Keys};
+        let mut slot_article = None;
+        let mut slot_case_type = None;
+        let mut slot_plural = None;
+        let mut slot_possessive = None;
+        let mut slot_value = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_article,
+                    "article",
+                    &mut map,
+                )?,
+                Some(1) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_case_type,
+                    "caseType",
+                    &mut map,
+                )?,
+                Some(2) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_plural,
+                    "plural",
+                    &mut map,
+                )?,
+                Some(3) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_possessive,
+                    "possessive",
+                    &mut map,
+                )?,
+                Some(4) => read_single(&mut slot_value, "value", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            article: slot_article.unwrap_or_default(),
+            case_type: slot_case_type.unwrap_or_default(),
+            plural: slot_plural.unwrap_or_default(),
+            possessive: slot_possessive.unwrap_or_default(),
+            value: slot_value.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl ObjectNameCaseValue {
@@ -10016,7 +10730,7 @@ impl crate::descriptor::Described for ObjectNameCaseValue {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &OBJECT_NAME_CASE_VALUE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct PicklistValueTranslation {
     #[serde(rename = "masterLabel", default)]
@@ -10027,6 +10741,31 @@ pub struct PicklistValueTranslation {
         skip_serializing_if = "Option::is_none"
     )]
     pub translation: Option<String>,
+}
+impl<'de> serde::Deserialize<'de> for PicklistValueTranslation {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for PicklistValueTranslation {
+    const NAME: &'static str = "PicklistValueTranslation";
+    const FIELDS: &'static [&'static str] = &["masterLabel", "translation"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, skip_xml_markup_attribute, Keys};
+        let mut slot_master_label = None;
+        let mut slot_translation = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_master_label, "masterLabel", &mut map)?,
+                Some(1) => read_single(&mut slot_translation, "translation", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            master_label: slot_master_label.unwrap_or_default(),
+            translation: slot_translation.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl PicklistValueTranslation {
@@ -10307,14 +11046,14 @@ impl<'de> crate::struct_reader::FromMap<'de> for ProfileSearchLayouts {
     const NAME: &'static str = "ProfileSearchLayouts";
     const FIELDS: &'static [&'static str] = &["fields", "profileName"];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, Keys};
+        use crate::struct_reader::{append, read_single, skip_xml_markup_attribute, Keys};
         let mut slot_fields = Default::default();
         let mut slot_profile_name = None;
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
                 Some(0) => append(&mut slot_fields, &mut map)?,
                 Some(1) => read_single(&mut slot_profile_name, "profileName", &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -10384,18 +11123,42 @@ impl crate::descriptor::Described for ProfileSearchLayouts {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &PROFILE_SEARCH_LAYOUTS_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct QuickActionParametersTranslation {
     #[serde(rename = "name", default)]
     pub name: String,
-    #[serde(
-        rename = "value",
-        default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::xsi_value_reader::SomeXsiValue, _, _>",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "value", default, skip_serializing_if = "Option::is_none")]
     pub value: Option<crate::xsi_value::XsiValue>,
+}
+impl<'de> serde::Deserialize<'de> for QuickActionParametersTranslation {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for QuickActionParametersTranslation {
+    const NAME: &'static str = "QuickActionParametersTranslation";
+    const FIELDS: &'static [&'static str] = &["name", "value"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, read_single_as, skip_xml_markup_attribute, Keys};
+        let mut slot_name = None;
+        let mut slot_value = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(1) => read_single_as::<crate::xsi_value_reader::SomeXsiValue, _, _>(
+                    &mut slot_value,
+                    "value",
+                    &mut map,
+                )?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            name: slot_name.unwrap_or_default(),
+            value: slot_value.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl QuickActionParametersTranslation {
@@ -10487,7 +11250,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for QuickActionTranslation {
         "quickActionParametersTranslation",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, Keys};
+        use crate::struct_reader::{append, read_single, skip_xml_markup_attribute, Keys};
         let mut slot_aspect = None;
         let mut slot_label = None;
         let mut slot_name = None;
@@ -10498,7 +11261,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for QuickActionTranslation {
                 Some(1) => read_single(&mut slot_label, "label", &mut map)?,
                 Some(2) => read_single(&mut slot_name, "name", &mut map)?,
                 Some(3) => append(&mut slot_quick_action_parameters_translation, &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -10664,7 +11427,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for RecordType {
         "picklistValues",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, Keys};
+        use crate::struct_reader::{append, read_single, skip_xml_markup_attribute, Keys};
         let mut slot_full_name = None;
         let mut slot_active = None;
         let mut slot_business_process = None;
@@ -10685,7 +11448,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for RecordType {
                 Some(4) => read_single(&mut slot_description, "description", &mut map)?,
                 Some(5) => read_single(&mut slot_label, "label", &mut map)?,
                 Some(6) => append(&mut slot_picklist_values, &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -10866,7 +11629,7 @@ impl crate::component::MetadataType for RecordType {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct RecordTypeTranslation {
     #[serde(
@@ -10879,6 +11642,34 @@ pub struct RecordTypeTranslation {
     pub label: String,
     #[serde(rename = "name", default)]
     pub name: String,
+}
+impl<'de> serde::Deserialize<'de> for RecordTypeTranslation {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for RecordTypeTranslation {
+    const NAME: &'static str = "RecordTypeTranslation";
+    const FIELDS: &'static [&'static str] = &["description", "label", "name"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, skip_xml_markup_attribute, Keys};
+        let mut slot_description = None;
+        let mut slot_label = None;
+        let mut slot_name = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(1) => read_single(&mut slot_label, "label", &mut map)?,
+                Some(2) => read_single(&mut slot_name, "name", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            description: slot_description.unwrap_or_default(),
+            label: slot_label.unwrap_or_default(),
+            name: slot_name.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl RecordTypeTranslation {
@@ -11009,7 +11800,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for SearchLayouts {
         "searchResultsCustomButtons",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, Keys};
+        use crate::struct_reader::{append, skip_xml_markup_attribute, Keys};
         let mut slot_custom_tab_list_additional_fields = Default::default();
         let mut slot_excluded_standard_buttons = Default::default();
         let mut slot_list_view_buttons = Default::default();
@@ -11032,7 +11823,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for SearchLayouts {
                 Some(7) => append(&mut slot_search_filter_fields, &mut map)?,
                 Some(8) => append(&mut slot_search_results_additional_fields, &mut map)?,
                 Some(9) => append(&mut slot_search_results_custom_buttons, &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -11451,13 +12242,38 @@ impl crate::descriptor::Described for SharingModel {
 /// The Metadata API type `SharingReason`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-sharingreason.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct SharingReason {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
     #[serde(rename = "label", default)]
     pub label: String,
+}
+impl<'de> serde::Deserialize<'de> for SharingReason {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for SharingReason {
+    const NAME: &'static str = "SharingReason";
+    const FIELDS: &'static [&'static str] = &["fullName", "label"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, skip_xml_markup_attribute, Keys};
+        let mut slot_full_name = None;
+        let mut slot_label = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(&mut slot_label, "label", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            label: slot_label.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl SharingReason {
@@ -11530,13 +12346,38 @@ impl crate::component::MetadataType for SharingReason {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct SharingReasonTranslation {
     #[serde(rename = "label", default)]
     pub label: String,
     #[serde(rename = "name", default)]
     pub name: String,
+}
+impl<'de> serde::Deserialize<'de> for SharingReasonTranslation {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for SharingReasonTranslation {
+    const NAME: &'static str = "SharingReasonTranslation";
+    const FIELDS: &'static [&'static str] = &["label", "name"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, skip_xml_markup_attribute, Keys};
+        let mut slot_label = None;
+        let mut slot_name = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_label, "label", &mut map)?,
+                Some(1) => read_single(&mut slot_name, "name", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            label: slot_label.unwrap_or_default(),
+            name: slot_name.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl SharingReasonTranslation {
@@ -11605,11 +12446,33 @@ impl crate::descriptor::Described for SharingReasonTranslation {
 /// The Metadata API type `SharingRecalculation`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-sharingrecalculation.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct SharingRecalculation {
     #[serde(rename = "className", default)]
     pub class_name: String,
+}
+impl<'de> serde::Deserialize<'de> for SharingRecalculation {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for SharingRecalculation {
+    const NAME: &'static str = "SharingRecalculation";
+    const FIELDS: &'static [&'static str] = &["className"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, skip_xml_markup_attribute, Keys};
+        let mut slot_class_name = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_class_name, "className", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            class_name: slot_class_name.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl SharingRecalculation {
@@ -11653,13 +12516,38 @@ impl crate::descriptor::Described for SharingRecalculation {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &SHARING_RECALCULATION_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct StandardFieldTranslation {
     #[serde(rename = "label", default, skip_serializing_if = "Option::is_none")]
     pub label: Option<String>,
     #[serde(rename = "name", default)]
     pub name: String,
+}
+impl<'de> serde::Deserialize<'de> for StandardFieldTranslation {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for StandardFieldTranslation {
+    const NAME: &'static str = "StandardFieldTranslation";
+    const FIELDS: &'static [&'static str] = &["label", "name"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, skip_xml_markup_attribute, Keys};
+        let mut slot_label = None;
+        let mut slot_name = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_label, "label", &mut map)?,
+                Some(1) => read_single(&mut slot_name, "name", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            label: slot_label.unwrap_or_default(),
+            name: slot_name.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl StandardFieldTranslation {
@@ -11725,7 +12613,7 @@ impl crate::descriptor::Described for StandardFieldTranslation {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &STANDARD_FIELD_TRANSLATION_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct StandardValue {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -11740,47 +12628,29 @@ pub struct StandardValue {
         skip_serializing_if = "Option::is_none"
     )]
     pub description: Option<String>,
-    #[serde(
-        rename = "isActive",
-        default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "isActive", default, skip_serializing_if = "Option::is_none")]
     pub is_active: Option<bool>,
     #[serde(rename = "label", default, skip_serializing_if = "Option::is_none")]
     pub label: Option<String>,
     #[serde(
         rename = "allowEmail",
         default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub allow_email: Option<bool>,
-    #[serde(
-        rename = "closed",
-        default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "closed", default, skip_serializing_if = "Option::is_none")]
     pub closed: Option<bool>,
-    #[serde(
-        rename = "converted",
-        default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "converted", default, skip_serializing_if = "Option::is_none")]
     pub converted: Option<bool>,
     #[serde(
         rename = "cssExposed",
         default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub css_exposed: Option<bool>,
     #[serde(
         rename = "forecastCategory",
         default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub forecast_category: Option<crate::common::ForecastCategories>,
@@ -11793,14 +12663,12 @@ pub struct StandardValue {
     #[serde(
         rename = "highPriority",
         default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub high_priority: Option<bool>,
     #[serde(
         rename = "probability",
         default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub probability: Option<i32>,
@@ -11810,20 +12678,138 @@ pub struct StandardValue {
         skip_serializing_if = "Option::is_none"
     )]
     pub reverse_role: Option<String>,
-    #[serde(
-        rename = "reviewed",
-        default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "reviewed", default, skip_serializing_if = "Option::is_none")]
     pub reviewed: Option<bool>,
-    #[serde(
-        rename = "won",
-        default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "won", default, skip_serializing_if = "Option::is_none")]
     pub won: Option<bool>,
+}
+impl<'de> serde::Deserialize<'de> for StandardValue {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for StandardValue {
+    const NAME: &'static str = "StandardValue";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "color",
+        "default",
+        "description",
+        "isActive",
+        "label",
+        "allowEmail",
+        "closed",
+        "converted",
+        "cssExposed",
+        "forecastCategory",
+        "groupingString",
+        "highPriority",
+        "probability",
+        "reverseRole",
+        "reviewed",
+        "won",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, read_single_as, skip_xml_markup_attribute, Keys};
+        let mut slot_full_name = None;
+        let mut slot_color = None;
+        let mut slot_default = None;
+        let mut slot_description = None;
+        let mut slot_is_active = None;
+        let mut slot_label = None;
+        let mut slot_allow_email = None;
+        let mut slot_closed = None;
+        let mut slot_converted = None;
+        let mut slot_css_exposed = None;
+        let mut slot_forecast_category = None;
+        let mut slot_grouping_string = None;
+        let mut slot_high_priority = None;
+        let mut slot_probability = None;
+        let mut slot_reverse_role = None;
+        let mut slot_reviewed = None;
+        let mut slot_won = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(&mut slot_color, "color", &mut map)?,
+                Some(2) => read_single(&mut slot_default, "default", &mut map)?,
+                Some(3) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(4) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_active,
+                    "isActive",
+                    &mut map,
+                )?,
+                Some(5) => read_single(&mut slot_label, "label", &mut map)?,
+                Some(6) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_allow_email,
+                    "allowEmail",
+                    &mut map,
+                )?,
+                Some(7) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_closed,
+                    "closed",
+                    &mut map,
+                )?,
+                Some(8) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_converted,
+                    "converted",
+                    &mut map,
+                )?,
+                Some(9) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_css_exposed,
+                    "cssExposed",
+                    &mut map,
+                )?,
+                Some(10) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_forecast_category,
+                    "forecastCategory",
+                    &mut map,
+                )?,
+                Some(11) => read_single(&mut slot_grouping_string, "groupingString", &mut map)?,
+                Some(12) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_high_priority,
+                    "highPriority",
+                    &mut map,
+                )?,
+                Some(13) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_probability,
+                    "probability",
+                    &mut map,
+                )?,
+                Some(14) => read_single(&mut slot_reverse_role, "reverseRole", &mut map)?,
+                Some(15) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_reviewed,
+                    "reviewed",
+                    &mut map,
+                )?,
+                Some(16) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_won,
+                    "won",
+                    &mut map,
+                )?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            color: slot_color.unwrap_or_default(),
+            default: slot_default.unwrap_or_default(),
+            description: slot_description.unwrap_or_default(),
+            is_active: slot_is_active.unwrap_or_default(),
+            label: slot_label.unwrap_or_default(),
+            allow_email: slot_allow_email.unwrap_or_default(),
+            closed: slot_closed.unwrap_or_default(),
+            converted: slot_converted.unwrap_or_default(),
+            css_exposed: slot_css_exposed.unwrap_or_default(),
+            forecast_category: slot_forecast_category.unwrap_or_default(),
+            grouping_string: slot_grouping_string.unwrap_or_default(),
+            high_priority: slot_high_priority.unwrap_or_default(),
+            probability: slot_probability.unwrap_or_default(),
+            reverse_role: slot_reverse_role.unwrap_or_default(),
+            reviewed: slot_reviewed.unwrap_or_default(),
+            won: slot_won.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl StandardValue {
@@ -12176,7 +13162,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for StandardValueSet {
     const FIELDS: &'static [&'static str] =
         &["fullName", "groupingStringEnum", "sorted", "standardValue"];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, Keys};
+        use crate::struct_reader::{append, read_single, skip_xml_markup_attribute, Keys};
         let mut slot_full_name = None;
         let mut slot_grouping_string_enum = None;
         let mut slot_sorted = None;
@@ -12191,7 +13177,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for StandardValueSet {
                 )?,
                 Some(2) => read_single(&mut slot_sorted, "sorted", &mut map)?,
                 Some(3) => append(&mut slot_standard_value, &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -12327,14 +13313,14 @@ impl<'de> crate::struct_reader::FromMap<'de> for StandardValueSetTranslation {
     const NAME: &'static str = "StandardValueSetTranslation";
     const FIELDS: &'static [&'static str] = &["fullName", "valueTranslation"];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, Keys};
+        use crate::struct_reader::{append, read_single, skip_xml_markup_attribute, Keys};
         let mut slot_full_name = None;
         let mut slot_value_translation = Default::default();
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
                 Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
                 Some(1) => append(&mut slot_value_translation, &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -12674,7 +13660,7 @@ impl crate::descriptor::Described for TreatBlanksAs {
 /// The Metadata API type `ValidationRule`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-validationrule.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ValidationRule {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -12697,6 +13683,56 @@ pub struct ValidationRule {
     pub error_display_field: Option<String>,
     #[serde(rename = "errorMessage", default)]
     pub error_message: String,
+}
+impl<'de> serde::Deserialize<'de> for ValidationRule {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for ValidationRule {
+    const NAME: &'static str = "ValidationRule";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "active",
+        "description",
+        "errorConditionFormula",
+        "errorDisplayField",
+        "errorMessage",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, skip_xml_markup_attribute, Keys};
+        let mut slot_full_name = None;
+        let mut slot_active = None;
+        let mut slot_description = None;
+        let mut slot_error_condition_formula = None;
+        let mut slot_error_display_field = None;
+        let mut slot_error_message = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(&mut slot_active, "active", &mut map)?,
+                Some(2) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(3) => read_single(
+                    &mut slot_error_condition_formula,
+                    "errorConditionFormula",
+                    &mut map,
+                )?,
+                Some(4) => {
+                    read_single(&mut slot_error_display_field, "errorDisplayField", &mut map)?
+                }
+                Some(5) => read_single(&mut slot_error_message, "errorMessage", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            active: slot_active.unwrap_or_default(),
+            description: slot_description.unwrap_or_default(),
+            error_condition_formula: slot_error_condition_formula.unwrap_or_default(),
+            error_display_field: slot_error_display_field.unwrap_or_default(),
+            error_message: slot_error_message.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl ValidationRule {
@@ -12847,13 +13883,38 @@ impl crate::component::MetadataType for ValidationRule {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ValidationRuleTranslation {
     #[serde(rename = "errorMessage", default)]
     pub error_message: String,
     #[serde(rename = "name", default)]
     pub name: String,
+}
+impl<'de> serde::Deserialize<'de> for ValidationRuleTranslation {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for ValidationRuleTranslation {
+    const NAME: &'static str = "ValidationRuleTranslation";
+    const FIELDS: &'static [&'static str] = &["errorMessage", "name"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, skip_xml_markup_attribute, Keys};
+        let mut slot_error_message = None;
+        let mut slot_name = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_error_message, "errorMessage", &mut map)?,
+                Some(1) => read_single(&mut slot_name, "name", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            error_message: slot_error_message.unwrap_or_default(),
+            name: slot_name.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl ValidationRuleTranslation {
@@ -12964,7 +14025,9 @@ impl<'de> crate::struct_reader::FromMap<'de> for ValueSet {
         "valueSettings",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        use crate::struct_reader::{
+            append, read_single, read_single_as, skip_xml_markup_attribute, Keys,
+        };
         let mut slot_controlling_field = None;
         let mut slot_restricted = None;
         let mut slot_value_set_definition = None;
@@ -12985,7 +14048,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for ValueSet {
                 )?,
                 Some(3) => read_single(&mut slot_value_set_name, "valueSetName", &mut map)?,
                 Some(4) => append(&mut slot_value_settings, &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -13131,14 +14194,14 @@ impl<'de> crate::struct_reader::FromMap<'de> for ValueSetValuesDefinition {
     const NAME: &'static str = "ValueSetValuesDefinition";
     const FIELDS: &'static [&'static str] = &["sorted", "value"];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, Keys};
+        use crate::struct_reader::{append, read_single, skip_xml_markup_attribute, Keys};
         let mut slot_sorted = None;
         let mut slot_value = Default::default();
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
                 Some(0) => read_single(&mut slot_sorted, "sorted", &mut map)?,
                 Some(1) => append(&mut slot_value, &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -13225,14 +14288,14 @@ impl<'de> crate::struct_reader::FromMap<'de> for ValueSettings {
     const NAME: &'static str = "ValueSettings";
     const FIELDS: &'static [&'static str] = &["controllingFieldValue", "valueName"];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, Keys};
+        use crate::struct_reader::{append, read_single, skip_xml_markup_attribute, Keys};
         let mut slot_controlling_field_value = Default::default();
         let mut slot_value_name = None;
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
                 Some(0) => append(&mut slot_controlling_field_value, &mut map)?,
                 Some(1) => read_single(&mut slot_value_name, "valueName", &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -13308,7 +14371,7 @@ pub(crate) static VALUE_SETTINGS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
 impl crate::descriptor::Described for ValueSettings {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &VALUE_SETTINGS_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ValueTranslation {
     #[serde(rename = "masterLabel", default)]
@@ -13319,6 +14382,31 @@ pub struct ValueTranslation {
         skip_serializing_if = "Option::is_none"
     )]
     pub translation: Option<String>,
+}
+impl<'de> serde::Deserialize<'de> for ValueTranslation {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for ValueTranslation {
+    const NAME: &'static str = "ValueTranslation";
+    const FIELDS: &'static [&'static str] = &["masterLabel", "translation"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, skip_xml_markup_attribute, Keys};
+        let mut slot_master_label = None;
+        let mut slot_translation = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_master_label, "masterLabel", &mut map)?,
+                Some(1) => read_single(&mut slot_translation, "translation", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            master_label: slot_master_label.unwrap_or_default(),
+            translation: slot_translation.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl ValueTranslation {
@@ -13386,7 +14474,7 @@ impl crate::descriptor::Described for ValueTranslation {
 /// The Metadata API type `WebLink`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-weblink.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct WebLink {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -13404,42 +14492,32 @@ pub struct WebLink {
     #[serde(
         rename = "encodingKey",
         default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub encoding_key: Option<crate::common::Encoding>,
     #[serde(
         rename = "hasMenubar",
         default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub has_menubar: Option<bool>,
     #[serde(
         rename = "hasScrollbars",
         default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub has_scrollbars: Option<bool>,
     #[serde(
         rename = "hasToolbar",
         default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub has_toolbar: Option<bool>,
-    #[serde(
-        rename = "height",
-        default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "height", default, skip_serializing_if = "Option::is_none")]
     pub height: Option<i32>,
     #[serde(
         rename = "isResizable",
         default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_resizable: Option<bool>,
@@ -13455,19 +14533,13 @@ pub struct WebLink {
     pub open_type: crate::common::WebLinkWindowType,
     #[serde(rename = "page", default, skip_serializing_if = "Option::is_none")]
     pub page: Option<String>,
-    #[serde(
-        rename = "position",
-        default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "position", default, skip_serializing_if = "Option::is_none")]
     pub position: Option<crate::common::WebLinkPosition>,
     #[serde(rename = "protected", default)]
     pub protected: bool,
     #[serde(
         rename = "requireRowSelection",
         default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub require_row_selection: Option<bool>,
@@ -13476,26 +14548,177 @@ pub struct WebLink {
     #[serde(
         rename = "showsLocation",
         default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub shows_location: Option<bool>,
     #[serde(
         rename = "showsStatus",
         default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub shows_status: Option<bool>,
     #[serde(rename = "url", default, skip_serializing_if = "Option::is_none")]
     pub url: Option<String>,
-    #[serde(
-        rename = "width",
-        default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "width", default, skip_serializing_if = "Option::is_none")]
     pub width: Option<i32>,
+}
+impl<'de> serde::Deserialize<'de> for WebLink {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for WebLink {
+    const NAME: &'static str = "WebLink";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "availability",
+        "description",
+        "displayType",
+        "encodingKey",
+        "hasMenubar",
+        "hasScrollbars",
+        "hasToolbar",
+        "height",
+        "isResizable",
+        "linkType",
+        "masterLabel",
+        "openType",
+        "page",
+        "position",
+        "protected",
+        "requireRowSelection",
+        "scontrol",
+        "showsLocation",
+        "showsStatus",
+        "url",
+        "width",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{
+            read_single, read_single_as, required, skip_xml_markup_attribute, Keys,
+        };
+        let mut slot_full_name = None;
+        let mut slot_availability = None;
+        let mut slot_description = None;
+        let mut slot_display_type = None;
+        let mut slot_encoding_key = None;
+        let mut slot_has_menubar = None;
+        let mut slot_has_scrollbars = None;
+        let mut slot_has_toolbar = None;
+        let mut slot_height = None;
+        let mut slot_is_resizable = None;
+        let mut slot_link_type = None;
+        let mut slot_master_label = None;
+        let mut slot_open_type = None;
+        let mut slot_page = None;
+        let mut slot_position = None;
+        let mut slot_protected = None;
+        let mut slot_require_row_selection = None;
+        let mut slot_scontrol = None;
+        let mut slot_shows_location = None;
+        let mut slot_shows_status = None;
+        let mut slot_url = None;
+        let mut slot_width = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(&mut slot_availability, "availability", &mut map)?,
+                Some(2) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(3) => read_single(&mut slot_display_type, "displayType", &mut map)?,
+                Some(4) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_encoding_key,
+                    "encodingKey",
+                    &mut map,
+                )?,
+                Some(5) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_has_menubar,
+                    "hasMenubar",
+                    &mut map,
+                )?,
+                Some(6) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_has_scrollbars,
+                    "hasScrollbars",
+                    &mut map,
+                )?,
+                Some(7) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_has_toolbar,
+                    "hasToolbar",
+                    &mut map,
+                )?,
+                Some(8) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_height,
+                    "height",
+                    &mut map,
+                )?,
+                Some(9) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_resizable,
+                    "isResizable",
+                    &mut map,
+                )?,
+                Some(10) => read_single(&mut slot_link_type, "linkType", &mut map)?,
+                Some(11) => read_single(&mut slot_master_label, "masterLabel", &mut map)?,
+                Some(12) => read_single(&mut slot_open_type, "openType", &mut map)?,
+                Some(13) => read_single(&mut slot_page, "page", &mut map)?,
+                Some(14) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_position,
+                    "position",
+                    &mut map,
+                )?,
+                Some(15) => read_single(&mut slot_protected, "protected", &mut map)?,
+                Some(16) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_require_row_selection,
+                    "requireRowSelection",
+                    &mut map,
+                )?,
+                Some(17) => read_single(&mut slot_scontrol, "scontrol", &mut map)?,
+                Some(18) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_shows_location,
+                    "showsLocation",
+                    &mut map,
+                )?,
+                Some(19) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_shows_status,
+                    "showsStatus",
+                    &mut map,
+                )?,
+                Some(20) => read_single(&mut slot_url, "url", &mut map)?,
+                Some(21) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_width,
+                    "width",
+                    &mut map,
+                )?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        let slot_availability = required(slot_availability, "availability", &map)?;
+        let slot_display_type = required(slot_display_type, "displayType", &map)?;
+        let slot_link_type = required(slot_link_type, "linkType", &map)?;
+        let slot_open_type = required(slot_open_type, "openType", &map)?;
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            availability: slot_availability,
+            description: slot_description.unwrap_or_default(),
+            display_type: slot_display_type,
+            encoding_key: slot_encoding_key.unwrap_or_default(),
+            has_menubar: slot_has_menubar.unwrap_or_default(),
+            has_scrollbars: slot_has_scrollbars.unwrap_or_default(),
+            has_toolbar: slot_has_toolbar.unwrap_or_default(),
+            height: slot_height.unwrap_or_default(),
+            is_resizable: slot_is_resizable.unwrap_or_default(),
+            link_type: slot_link_type,
+            master_label: slot_master_label.unwrap_or_default(),
+            open_type: slot_open_type,
+            page: slot_page.unwrap_or_default(),
+            position: slot_position.unwrap_or_default(),
+            protected: slot_protected.unwrap_or_default(),
+            require_row_selection: slot_require_row_selection.unwrap_or_default(),
+            scontrol: slot_scontrol.unwrap_or_default(),
+            shows_location: slot_shows_location.unwrap_or_default(),
+            shows_status: slot_shows_status.unwrap_or_default(),
+            url: slot_url.unwrap_or_default(),
+            width: slot_width.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl WebLink {
@@ -13929,13 +15152,38 @@ impl crate::component::MetadataType for WebLink {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct WebLinkTranslation {
     #[serde(rename = "label", default)]
     pub label: String,
     #[serde(rename = "name", default)]
     pub name: String,
+}
+impl<'de> serde::Deserialize<'de> for WebLinkTranslation {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for WebLinkTranslation {
+    const NAME: &'static str = "WebLinkTranslation";
+    const FIELDS: &'static [&'static str] = &["label", "name"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, skip_xml_markup_attribute, Keys};
+        let mut slot_label = None;
+        let mut slot_name = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_label, "label", &mut map)?,
+                Some(1) => read_single(&mut slot_name, "name", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            label: slot_label.unwrap_or_default(),
+            name: slot_name.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl WebLinkTranslation {
@@ -14000,7 +15248,7 @@ pub(crate) static WEB_LINK_TRANSLATION_DESCRIPTOR: crate::descriptor::TypeDescri
 impl crate::descriptor::Described for WebLinkTranslation {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &WEB_LINK_TRANSLATION_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct WorkflowTaskTranslation {
     #[serde(
@@ -14013,6 +15261,34 @@ pub struct WorkflowTaskTranslation {
     pub name: String,
     #[serde(rename = "subject", default, skip_serializing_if = "Option::is_none")]
     pub subject: Option<String>,
+}
+impl<'de> serde::Deserialize<'de> for WorkflowTaskTranslation {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for WorkflowTaskTranslation {
+    const NAME: &'static str = "WorkflowTaskTranslation";
+    const FIELDS: &'static [&'static str] = &["description", "name", "subject"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, skip_xml_markup_attribute, Keys};
+        let mut slot_description = None;
+        let mut slot_name = None;
+        let mut slot_subject = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(1) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(2) => read_single(&mut slot_subject, "subject", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            description: slot_description.unwrap_or_default(),
+            name: slot_name.unwrap_or_default(),
+            subject: slot_subject.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl WorkflowTaskTranslation {

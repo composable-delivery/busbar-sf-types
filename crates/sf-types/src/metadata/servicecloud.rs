@@ -3,7 +3,7 @@
 /// The Metadata API type `CaseSubjectParticle`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-casesubjectparticle.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct CaseSubjectParticle {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -14,6 +14,38 @@ pub struct CaseSubjectParticle {
     pub text_field: Option<String>,
     #[serde(rename = "type")]
     pub r#type: CaseSubjectParticleType,
+}
+impl<'de> serde::Deserialize<'de> for CaseSubjectParticle {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for CaseSubjectParticle {
+    const NAME: &'static str = "CaseSubjectParticle";
+    const FIELDS: &'static [&'static str] = &["fullName", "index", "textField", "type"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, required, skip_xml_markup_attribute, Keys};
+        let mut slot_full_name = None;
+        let mut slot_index = None;
+        let mut slot_text_field = None;
+        let mut slot_type = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(&mut slot_index, "index", &mut map)?,
+                Some(2) => read_single(&mut slot_text_field, "textField", &mut map)?,
+                Some(3) => read_single(&mut slot_type, "type", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        let slot_type = required(slot_type, "type", &map)?;
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            index: slot_index.unwrap_or_default(),
+            text_field: slot_text_field.unwrap_or_default(),
+            r#type: slot_type,
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl CaseSubjectParticle {
@@ -251,7 +283,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for ChoiceList {
     const FIELDS: &'static [&'static str] =
         &["fullName", "choiceListValue", "description", "masterLabel"];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, Keys};
+        use crate::struct_reader::{append, read_single, skip_xml_markup_attribute, Keys};
         let mut slot_full_name = None;
         let mut slot_choice_list_value = Default::default();
         let mut slot_description = None;
@@ -262,7 +294,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for ChoiceList {
                 Some(1) => append(&mut slot_choice_list_value, &mut map)?,
                 Some(2) => read_single(&mut slot_description, "description", &mut map)?,
                 Some(3) => read_single(&mut slot_master_label, "masterLabel", &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -409,7 +441,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for ChoiceListValue {
         "valueName",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, Keys};
+        use crate::struct_reader::{append, read_single, skip_xml_markup_attribute, Keys};
         let mut slot_embedded_service_custom_labels = Default::default();
         let mut slot_is_default_value = None;
         let mut slot_order = None;
@@ -420,7 +452,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for ChoiceListValue {
                 Some(1) => read_single(&mut slot_is_default_value, "isDefaultValue", &mut map)?,
                 Some(2) => read_single(&mut slot_order, "order", &mut map)?,
                 Some(3) => read_single(&mut slot_value_name, "valueName", &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -534,7 +566,7 @@ pub(crate) static CHOICE_LIST_VALUE_DESCRIPTOR: crate::descriptor::TypeDescripto
 impl crate::descriptor::Described for ChoiceListValue {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &CHOICE_LIST_VALUE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct EmbdMsgChannelInvitationCondition {
     #[serde(rename = "conditionType")]
@@ -551,6 +583,52 @@ pub struct EmbdMsgChannelInvitationCondition {
     pub sequence: i32,
     #[serde(rename = "value", default)]
     pub value: String,
+}
+impl<'de> serde::Deserialize<'de> for EmbdMsgChannelInvitationCondition {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for EmbdMsgChannelInvitationCondition {
+    const NAME: &'static str = "EmbdMsgChannelInvitationCondition";
+    const FIELDS: &'static [&'static str] = &[
+        "conditionType",
+        "customVariableName",
+        "operand",
+        "sequence",
+        "value",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, required, skip_xml_markup_attribute, Keys};
+        let mut slot_condition_type = None;
+        let mut slot_custom_variable_name = None;
+        let mut slot_operand = None;
+        let mut slot_sequence = None;
+        let mut slot_value = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_condition_type, "conditionType", &mut map)?,
+                Some(1) => read_single(
+                    &mut slot_custom_variable_name,
+                    "customVariableName",
+                    &mut map,
+                )?,
+                Some(2) => read_single(&mut slot_operand, "operand", &mut map)?,
+                Some(3) => read_single(&mut slot_sequence, "sequence", &mut map)?,
+                Some(4) => read_single(&mut slot_value, "value", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        let slot_condition_type = required(slot_condition_type, "conditionType", &map)?;
+        let slot_operand = required(slot_operand, "operand", &map)?;
+        Ok(Self {
+            condition_type: slot_condition_type,
+            custom_variable_name: slot_custom_variable_name.unwrap_or_default(),
+            operand: slot_operand,
+            sequence: slot_sequence.unwrap_or_default(),
+            value: slot_value.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl EmbdMsgChannelInvitationCondition {
@@ -669,7 +747,7 @@ impl crate::descriptor::Described for EmbdMsgChannelInvitationCondition {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &EMBD_MSG_CHANNEL_INVITATION_CONDITION_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct EmbeddedServiceAppointmentSettings {
     #[serde(
@@ -687,17 +765,72 @@ pub struct EmbeddedServiceAppointmentSettings {
     #[serde(
         rename = "shouldShowExistingAppointment",
         default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub should_show_existing_appointment: Option<bool>,
     #[serde(
         rename = "shouldShowNewAppointment",
         default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub should_show_new_appointment: Option<bool>,
+}
+impl<'de> serde::Deserialize<'de> for EmbeddedServiceAppointmentSettings {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for EmbeddedServiceAppointmentSettings {
+    const NAME: &'static str = "EmbeddedServiceAppointmentSettings";
+    const FIELDS: &'static [&'static str] = &[
+        "appointmentConfirmImg",
+        "enabled",
+        "homeImg",
+        "logoImg",
+        "shouldShowExistingAppointment",
+        "shouldShowNewAppointment",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, read_single_as, skip_xml_markup_attribute, Keys};
+        let mut slot_appointment_confirm_img = None;
+        let mut slot_enabled = None;
+        let mut slot_home_img = None;
+        let mut slot_logo_img = None;
+        let mut slot_should_show_existing_appointment = None;
+        let mut slot_should_show_new_appointment = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(
+                    &mut slot_appointment_confirm_img,
+                    "appointmentConfirmImg",
+                    &mut map,
+                )?,
+                Some(1) => read_single(&mut slot_enabled, "enabled", &mut map)?,
+                Some(2) => read_single(&mut slot_home_img, "homeImg", &mut map)?,
+                Some(3) => read_single(&mut slot_logo_img, "logoImg", &mut map)?,
+                Some(4) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_should_show_existing_appointment,
+                    "shouldShowExistingAppointment",
+                    &mut map,
+                )?,
+                Some(5) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_should_show_new_appointment,
+                    "shouldShowNewAppointment",
+                    &mut map,
+                )?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            appointment_confirm_img: slot_appointment_confirm_img.unwrap_or_default(),
+            enabled: slot_enabled.unwrap_or_default(),
+            home_img: slot_home_img.unwrap_or_default(),
+            logo_img: slot_logo_img.unwrap_or_default(),
+            should_show_existing_appointment: slot_should_show_existing_appointment
+                .unwrap_or_default(),
+            should_show_new_appointment: slot_should_show_new_appointment.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl EmbeddedServiceAppointmentSettings {
@@ -888,7 +1021,7 @@ impl crate::descriptor::Described for EmbeddedServiceAuthMethod {
 /// The Metadata API type `EmbeddedServiceBranding`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-embeddedservicebranding.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct EmbeddedServiceBranding {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -909,12 +1042,7 @@ pub struct EmbeddedServiceBranding {
     pub embedded_service_config: String,
     #[serde(rename = "font", default, skip_serializing_if = "Option::is_none")]
     pub font: Option<String>,
-    #[serde(
-        rename = "height",
-        default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "height", default, skip_serializing_if = "Option::is_none")]
     pub height: Option<i32>,
     #[serde(rename = "masterLabel", default)]
     pub master_label: String,
@@ -948,13 +1076,104 @@ pub struct EmbeddedServiceBranding {
         skip_serializing_if = "Option::is_none"
     )]
     pub secondary_nav_bar_color: Option<String>,
-    #[serde(
-        rename = "width",
-        default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "width", default, skip_serializing_if = "Option::is_none")]
     pub width: Option<i32>,
+}
+impl<'de> serde::Deserialize<'de> for EmbeddedServiceBranding {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for EmbeddedServiceBranding {
+    const NAME: &'static str = "EmbeddedServiceBranding";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "contrastInvertedColor",
+        "contrastPrimaryColor",
+        "embeddedServiceConfig",
+        "font",
+        "height",
+        "masterLabel",
+        "navBarColor",
+        "navBarTextColor",
+        "primaryColor",
+        "secondaryColor",
+        "secondaryNavBarColor",
+        "width",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, read_single_as, skip_xml_markup_attribute, Keys};
+        let mut slot_full_name = None;
+        let mut slot_contrast_inverted_color = None;
+        let mut slot_contrast_primary_color = None;
+        let mut slot_embedded_service_config = None;
+        let mut slot_font = None;
+        let mut slot_height = None;
+        let mut slot_master_label = None;
+        let mut slot_nav_bar_color = None;
+        let mut slot_nav_bar_text_color = None;
+        let mut slot_primary_color = None;
+        let mut slot_secondary_color = None;
+        let mut slot_secondary_nav_bar_color = None;
+        let mut slot_width = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(
+                    &mut slot_contrast_inverted_color,
+                    "contrastInvertedColor",
+                    &mut map,
+                )?,
+                Some(2) => read_single(
+                    &mut slot_contrast_primary_color,
+                    "contrastPrimaryColor",
+                    &mut map,
+                )?,
+                Some(3) => read_single(
+                    &mut slot_embedded_service_config,
+                    "embeddedServiceConfig",
+                    &mut map,
+                )?,
+                Some(4) => read_single(&mut slot_font, "font", &mut map)?,
+                Some(5) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_height,
+                    "height",
+                    &mut map,
+                )?,
+                Some(6) => read_single(&mut slot_master_label, "masterLabel", &mut map)?,
+                Some(7) => read_single(&mut slot_nav_bar_color, "navBarColor", &mut map)?,
+                Some(8) => read_single(&mut slot_nav_bar_text_color, "navBarTextColor", &mut map)?,
+                Some(9) => read_single(&mut slot_primary_color, "primaryColor", &mut map)?,
+                Some(10) => read_single(&mut slot_secondary_color, "secondaryColor", &mut map)?,
+                Some(11) => read_single(
+                    &mut slot_secondary_nav_bar_color,
+                    "secondaryNavBarColor",
+                    &mut map,
+                )?,
+                Some(12) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_width,
+                    "width",
+                    &mut map,
+                )?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            contrast_inverted_color: slot_contrast_inverted_color.unwrap_or_default(),
+            contrast_primary_color: slot_contrast_primary_color.unwrap_or_default(),
+            embedded_service_config: slot_embedded_service_config.unwrap_or_default(),
+            font: slot_font.unwrap_or_default(),
+            height: slot_height.unwrap_or_default(),
+            master_label: slot_master_label.unwrap_or_default(),
+            nav_bar_color: slot_nav_bar_color.unwrap_or_default(),
+            nav_bar_text_color: slot_nav_bar_text_color.unwrap_or_default(),
+            primary_color: slot_primary_color.unwrap_or_default(),
+            secondary_color: slot_secondary_color.unwrap_or_default(),
+            secondary_nav_bar_color: slot_secondary_nav_bar_color.unwrap_or_default(),
+            width: slot_width.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl EmbeddedServiceBranding {
@@ -1548,7 +1767,9 @@ impl<'de> crate::struct_reader::FromMap<'de> for EmbeddedServiceConfig {
         "site",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, read_single_as, required, Keys};
+        use crate::struct_reader::{
+            append, read_single, read_single_as, required, skip_xml_markup_attribute, Keys,
+        };
         let mut slot_full_name = None;
         let mut slot_are_guest_users_allowed = None;
         let mut slot_auth_method = None;
@@ -1637,7 +1858,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for EmbeddedServiceConfig {
                     &mut map,
                 )?,
                 Some(21) => read_single(&mut slot_site, "site", &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         let slot_deployment_feature = required(slot_deployment_feature, "deploymentFeature", &map)?;
@@ -2152,13 +2373,12 @@ impl crate::component::MetadataType for EmbeddedServiceConfig {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct EmbeddedServiceCustomComponent {
     #[serde(
         rename = "componentBundleType",
         default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub component_bundle_type: Option<EmbeddedServiceComponentBundleType>,
@@ -2171,10 +2391,49 @@ pub struct EmbeddedServiceCustomComponent {
     #[serde(
         rename = "customComponentType",
         default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub custom_component_type: Option<EmbeddedServiceCustomComponentType>,
+}
+impl<'de> serde::Deserialize<'de> for EmbeddedServiceCustomComponent {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for EmbeddedServiceCustomComponent {
+    const NAME: &'static str = "EmbeddedServiceCustomComponent";
+    const FIELDS: &'static [&'static str] = &[
+        "componentBundleType",
+        "customComponent",
+        "customComponentType",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, read_single_as, skip_xml_markup_attribute, Keys};
+        let mut slot_component_bundle_type = None;
+        let mut slot_custom_component = None;
+        let mut slot_custom_component_type = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_component_bundle_type,
+                    "componentBundleType",
+                    &mut map,
+                )?,
+                Some(1) => read_single(&mut slot_custom_component, "customComponent", &mut map)?,
+                Some(2) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_custom_component_type,
+                    "customComponentType",
+                    &mut map,
+                )?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            component_bundle_type: slot_component_bundle_type.unwrap_or_default(),
+            custom_component: slot_custom_component.unwrap_or_default(),
+            custom_component_type: slot_custom_component_type.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl EmbeddedServiceCustomComponent {
@@ -2493,7 +2752,7 @@ impl crate::descriptor::Described for EmbeddedServiceDeploymentType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &EMBEDDED_SERVICE_DEPLOYMENT_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct EmbeddedServiceFlow {
     #[serde(rename = "flow", default)]
@@ -2502,6 +2761,39 @@ pub struct EmbeddedServiceFlow {
     pub flow_type: EmbeddedServiceFlowType,
     #[serde(rename = "isAuthenticationRequired", default)]
     pub is_authentication_required: bool,
+}
+impl<'de> serde::Deserialize<'de> for EmbeddedServiceFlow {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for EmbeddedServiceFlow {
+    const NAME: &'static str = "EmbeddedServiceFlow";
+    const FIELDS: &'static [&'static str] = &["flow", "flowType", "isAuthenticationRequired"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, required, skip_xml_markup_attribute, Keys};
+        let mut slot_flow = None;
+        let mut slot_flow_type = None;
+        let mut slot_is_authentication_required = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_flow, "flow", &mut map)?,
+                Some(1) => read_single(&mut slot_flow_type, "flowType", &mut map)?,
+                Some(2) => read_single(
+                    &mut slot_is_authentication_required,
+                    "isAuthenticationRequired",
+                    &mut map,
+                )?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        let slot_flow_type = required(slot_flow_type, "flowType", &map)?;
+        Ok(Self {
+            flow: slot_flow.unwrap_or_default(),
+            flow_type: slot_flow_type,
+            is_authentication_required: slot_is_authentication_required.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl EmbeddedServiceFlow {
@@ -2588,13 +2880,38 @@ impl crate::descriptor::Described for EmbeddedServiceFlow {
 /// The Metadata API type `EmbeddedServiceFlowConfig`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-embeddedserviceflowconfig.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct EmbeddedServiceFlowConfig {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
     #[serde(rename = "enabled", default)]
     pub enabled: bool,
+}
+impl<'de> serde::Deserialize<'de> for EmbeddedServiceFlowConfig {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for EmbeddedServiceFlowConfig {
+    const NAME: &'static str = "EmbeddedServiceFlowConfig";
+    const FIELDS: &'static [&'static str] = &["fullName", "enabled"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, skip_xml_markup_attribute, Keys};
+        let mut slot_full_name = None;
+        let mut slot_enabled = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(&mut slot_enabled, "enabled", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            enabled: slot_enabled.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl EmbeddedServiceFlowConfig {
@@ -2772,7 +3089,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for EmbeddedServiceForm {
         "isActive",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single_as, Keys};
+        use crate::struct_reader::{append, read_single_as, skip_xml_markup_attribute, Keys};
         let mut slot_display_context = None;
         let mut slot_embedded_service_form_fields = Default::default();
         let mut slot_form_type = None;
@@ -2795,7 +3112,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for EmbeddedServiceForm {
                     "isActive",
                     &mut map,
                 )?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -3020,7 +3337,9 @@ impl<'de> crate::struct_reader::FromMap<'de> for EmbeddedServiceFormField {
         "messagingChannelParameterType",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, read_single_as, required, Keys};
+        use crate::struct_reader::{
+            append, read_single, read_single_as, required, skip_xml_markup_attribute, Keys,
+        };
         let mut slot_choice_list = None;
         let mut slot_display_order = None;
         let mut slot_embedded_service_custom_labels = Default::default();
@@ -3051,7 +3370,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for EmbeddedServiceFormField {
                     "messagingChannelParameterType",
                     &mut map,
                 )?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         let slot_form_field_type = required(slot_form_field_type, "formFieldType", &map)?;
@@ -3417,7 +3736,9 @@ impl<'de> crate::struct_reader::FromMap<'de> for EmbeddedServiceLayout {
     const NAME: &'static str = "EmbeddedServiceLayout";
     const FIELDS: &'static [&'static str] = &["embeddedServiceLayoutRules", "layout", "layoutType"];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        use crate::struct_reader::{
+            append, read_single, read_single_as, skip_xml_markup_attribute, Keys,
+        };
         let mut slot_embedded_service_layout_rules = Default::default();
         let mut slot_layout = None;
         let mut slot_layout_type = None;
@@ -3430,7 +3751,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for EmbeddedServiceLayout {
                     "layoutType",
                     &mut map,
                 )?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -3526,11 +3847,35 @@ impl crate::descriptor::Described for EmbeddedServiceLayout {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &EMBEDDED_SERVICE_LAYOUT_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct EmbeddedServiceLayoutRule {
     #[serde(rename = "appointmentStatus", default)]
     pub appointment_status: String,
+}
+impl<'de> serde::Deserialize<'de> for EmbeddedServiceLayoutRule {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for EmbeddedServiceLayoutRule {
+    const NAME: &'static str = "EmbeddedServiceLayoutRule";
+    const FIELDS: &'static [&'static str] = &["appointmentStatus"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, skip_xml_markup_attribute, Keys};
+        let mut slot_appointment_status = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => {
+                    read_single(&mut slot_appointment_status, "appointmentStatus", &mut map)?
+                }
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            appointment_status: slot_appointment_status.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl EmbeddedServiceLayoutRule {
@@ -3734,7 +4079,9 @@ impl<'de> crate::struct_reader::FromMap<'de> for EmbeddedServiceMessagingChannel
         "fabDisplayModeForWeb",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        use crate::struct_reader::{
+            append, read_single, read_single_as, skip_xml_markup_attribute, Keys,
+        };
         let mut slot_business_hours = None;
         let mut slot_display_name_format = None;
         let mut slot_embd_msg_channel_invitation_conditions = Default::default();
@@ -3823,7 +4170,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for EmbeddedServiceMessagingChannel
                     "fabDisplayModeForWeb",
                     &mut map,
                 )?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -4356,7 +4703,9 @@ impl<'de> crate::struct_reader::FromMap<'de> for EntitlementProcess {
         "versionNumber",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        use crate::struct_reader::{
+            append, read_single, read_single_as, skip_xml_markup_attribute, Keys,
+        };
         let mut slot_full_name = None;
         let mut slot_s_object_type = None;
         let mut slot_active = None;
@@ -4423,7 +4772,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for EntitlementProcess {
                     "versionNumber",
                     &mut map,
                 )?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -4905,7 +5254,9 @@ impl<'de> crate::struct_reader::FromMap<'de> for EntitlementProcessMilestoneItem
         "useCriteriaStartTime",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        use crate::struct_reader::{
+            append, read_single, read_single_as, skip_xml_markup_attribute, Keys,
+        };
         let mut slot_agreement_type = None;
         let mut slot_business_hours = None;
         let mut slot_criteria_boolean_filter = None;
@@ -4974,7 +5325,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for EntitlementProcessMilestoneItem
                     "useCriteriaStartTime",
                     &mut map,
                 )?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -5324,7 +5675,9 @@ impl<'de> crate::struct_reader::FromMap<'de> for EntitlementProcessMilestoneTime
     const NAME: &'static str = "EntitlementProcessMilestoneTimeTrigger";
     const FIELDS: &'static [&'static str] = &["actions", "timeLength", "workflowTimeTriggerUnit"];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, read_single_as, required, Keys};
+        use crate::struct_reader::{
+            append, read_single, read_single_as, required, skip_xml_markup_attribute, Keys,
+        };
         let mut slot_actions = Default::default();
         let mut slot_time_length = None;
         let mut slot_workflow_time_trigger_unit = None;
@@ -5341,7 +5694,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for EntitlementProcessMilestoneTime
                     "workflowTimeTriggerUnit",
                     &mut map,
                 )?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         let slot_workflow_time_trigger_unit = required(
@@ -5476,7 +5829,9 @@ impl<'de> crate::struct_reader::FromMap<'de> for EntitlementRule {
         "order",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        use crate::struct_reader::{
+            append, read_single, read_single_as, skip_xml_markup_attribute, Keys,
+        };
         let mut slot_criteria_boolean_filter = None;
         let mut slot_criteria_filter_items = Default::default();
         let mut slot_entitlement_name = None;
@@ -5495,7 +5850,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for EntitlementRule {
                     "order",
                     &mut map,
                 )?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -5607,7 +5962,7 @@ impl crate::descriptor::Described for EntitlementRule {
 /// The Metadata API type `EntitlementTemplate`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-entitlementtemplate.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct EntitlementTemplate {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -5621,7 +5976,6 @@ pub struct EntitlementTemplate {
     #[serde(
         rename = "casesPerEntitlement",
         default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub cases_per_entitlement: Option<i32>,
@@ -5634,19 +5988,77 @@ pub struct EntitlementTemplate {
     #[serde(
         rename = "isPerIncident",
         default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_per_incident: Option<bool>,
-    #[serde(
-        rename = "term",
-        default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "term", default, skip_serializing_if = "Option::is_none")]
     pub term: Option<i32>,
     #[serde(rename = "type", default, skip_serializing_if = "Option::is_none")]
     pub r#type: Option<String>,
+}
+impl<'de> serde::Deserialize<'de> for EntitlementTemplate {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for EntitlementTemplate {
+    const NAME: &'static str = "EntitlementTemplate";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "businessHours",
+        "casesPerEntitlement",
+        "entitlementProcess",
+        "isPerIncident",
+        "term",
+        "type",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, read_single_as, skip_xml_markup_attribute, Keys};
+        let mut slot_full_name = None;
+        let mut slot_business_hours = None;
+        let mut slot_cases_per_entitlement = None;
+        let mut slot_entitlement_process = None;
+        let mut slot_is_per_incident = None;
+        let mut slot_term = None;
+        let mut slot_type = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(&mut slot_business_hours, "businessHours", &mut map)?,
+                Some(2) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_cases_per_entitlement,
+                    "casesPerEntitlement",
+                    &mut map,
+                )?,
+                Some(3) => read_single(
+                    &mut slot_entitlement_process,
+                    "entitlementProcess",
+                    &mut map,
+                )?,
+                Some(4) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_per_incident,
+                    "isPerIncident",
+                    &mut map,
+                )?,
+                Some(5) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_term,
+                    "term",
+                    &mut map,
+                )?,
+                Some(6) => read_single(&mut slot_type, "type", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            business_hours: slot_business_hours.unwrap_or_default(),
+            cases_per_entitlement: slot_cases_per_entitlement.unwrap_or_default(),
+            entitlement_process: slot_entitlement_process.unwrap_or_default(),
+            is_per_incident: slot_is_per_incident.unwrap_or_default(),
+            term: slot_term.unwrap_or_default(),
+            r#type: slot_type.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl EntitlementTemplate {
@@ -5972,7 +6384,7 @@ impl crate::descriptor::Described for EswInvitationConditionResource {
 /// The Metadata API type `LiveChatSensitiveDataRule`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-livechatsensitivedatarule.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct LiveChatSensitiveDataRule {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -6003,6 +6415,69 @@ pub struct LiveChatSensitiveDataRule {
     pub replacement: Option<String>,
     #[serde(rename = "version")]
     pub version: SensitiveDataRuleVersion,
+}
+impl<'de> serde::Deserialize<'de> for LiveChatSensitiveDataRule {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for LiveChatSensitiveDataRule {
+    const NAME: &'static str = "LiveChatSensitiveDataRule";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "actionType",
+        "description",
+        "enforceOn",
+        "isEnabled",
+        "pattern",
+        "priority",
+        "processingType",
+        "replacement",
+        "version",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, required, skip_xml_markup_attribute, Keys};
+        let mut slot_full_name = None;
+        let mut slot_action_type = None;
+        let mut slot_description = None;
+        let mut slot_enforce_on = None;
+        let mut slot_is_enabled = None;
+        let mut slot_pattern = None;
+        let mut slot_priority = None;
+        let mut slot_processing_type = None;
+        let mut slot_replacement = None;
+        let mut slot_version = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(&mut slot_action_type, "actionType", &mut map)?,
+                Some(2) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(3) => read_single(&mut slot_enforce_on, "enforceOn", &mut map)?,
+                Some(4) => read_single(&mut slot_is_enabled, "isEnabled", &mut map)?,
+                Some(5) => read_single(&mut slot_pattern, "pattern", &mut map)?,
+                Some(6) => read_single(&mut slot_priority, "priority", &mut map)?,
+                Some(7) => read_single(&mut slot_processing_type, "processingType", &mut map)?,
+                Some(8) => read_single(&mut slot_replacement, "replacement", &mut map)?,
+                Some(9) => read_single(&mut slot_version, "version", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        let slot_action_type = required(slot_action_type, "actionType", &map)?;
+        let slot_processing_type = required(slot_processing_type, "processingType", &map)?;
+        let slot_version = required(slot_version, "version", &map)?;
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            action_type: slot_action_type,
+            description: slot_description.unwrap_or_default(),
+            enforce_on: slot_enforce_on.unwrap_or_default(),
+            is_enabled: slot_is_enabled.unwrap_or_default(),
+            pattern: slot_pattern.unwrap_or_default(),
+            priority: slot_priority.unwrap_or_default(),
+            processing_type: slot_processing_type,
+            replacement: slot_replacement.unwrap_or_default(),
+            version: slot_version,
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl LiveChatSensitiveDataRule {
@@ -6331,7 +6806,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for MilestoneCompletionCriteria {
         "milestoneCriteriaFormula",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, Keys};
+        use crate::struct_reader::{append, read_single, skip_xml_markup_attribute, Keys};
         let mut slot_criteria_boolean_filter = None;
         let mut slot_criteria_object_name = None;
         let mut slot_criteria_object_type = None;
@@ -6360,7 +6835,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for MilestoneCompletionCriteria {
                     "milestoneCriteriaFormula",
                     &mut map,
                 )?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -6525,7 +7000,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for MilestonePauseCriteria {
         "milestoneCriteriaFormula",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, Keys};
+        use crate::struct_reader::{append, read_single, skip_xml_markup_attribute, Keys};
         let mut slot_criteria_boolean_filter = None;
         let mut slot_milestone_criteria_filter_items = Default::default();
         let mut slot_milestone_criteria_formula = None;
@@ -6542,7 +7017,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for MilestonePauseCriteria {
                     "milestoneCriteriaFormula",
                     &mut map,
                 )?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -6707,7 +7182,7 @@ impl crate::descriptor::Described for MilestoneTimeUnits {
 /// The Metadata API type `MilestoneType`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-milestonetype.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct MilestoneType {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -6721,10 +7196,41 @@ pub struct MilestoneType {
     #[serde(
         rename = "recurrenceType",
         default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub recurrence_type: Option<MilestoneTypeRecurrenceType>,
+}
+impl<'de> serde::Deserialize<'de> for MilestoneType {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for MilestoneType {
+    const NAME: &'static str = "MilestoneType";
+    const FIELDS: &'static [&'static str] = &["fullName", "description", "recurrenceType"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, read_single_as, skip_xml_markup_attribute, Keys};
+        let mut slot_full_name = None;
+        let mut slot_description = None;
+        let mut slot_recurrence_type = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(2) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_recurrence_type,
+                    "recurrenceType",
+                    &mut map,
+                )?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            description: slot_description.unwrap_or_default(),
+            recurrence_type: slot_recurrence_type.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl MilestoneType {

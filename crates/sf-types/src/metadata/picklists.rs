@@ -90,7 +90,9 @@ impl<'de> crate::struct_reader::FromMap<'de> for PicklistValue {
         "won",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        use crate::struct_reader::{
+            append, read_single, read_single_as, skip_xml_markup_attribute, Keys,
+        };
         let mut slot_full_name = None;
         let mut slot_color = None;
         let mut slot_default = None;
@@ -165,7 +167,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for PicklistValue {
                     "won",
                     &mut map,
                 )?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -516,14 +518,14 @@ impl<'de> crate::struct_reader::FromMap<'de> for RecordTypePicklistValue {
     const NAME: &'static str = "RecordTypePicklistValue";
     const FIELDS: &'static [&'static str] = &["picklist", "values"];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, Keys};
+        use crate::struct_reader::{append, read_single, skip_xml_markup_attribute, Keys};
         let mut slot_picklist = None;
         let mut slot_values = Default::default();
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
                 Some(0) => read_single(&mut slot_picklist, "picklist", &mut map)?,
                 Some(1) => append(&mut slot_values, &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {

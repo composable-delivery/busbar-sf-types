@@ -197,7 +197,7 @@ impl<T: MetadataType + fmt::Debug> DynComponent for T {
 /// variant `UnsupportedApiVersion`, whose message is that of its `UnsupportedApiVersionError`.
 ///
 /// ```text
-/// the document holds elements the type does not declare at 67.0: ConnectedApp/oauthConfig/isDPopEnabled (declared in 68.0)
+/// the document holds elements or attributes the type does not declare at 67.0: ConnectedApp/oauthConfig/isDPopEnabled (declared in 68.0)
 /// ```
 #[derive(Debug)]
 #[non_exhaustive]
@@ -209,7 +209,7 @@ pub enum ParseComponentError {
     },
     /// The document is not valid for the type.
     Xml(XmlError),
-    /// The document holds elements the type does not declare.
+    /// The document holds elements or attributes the type does not declare.
     Undeclared(Vec<UndeclaredElement>),
     /// The document holds no element the type does not declare, and holds elements whose text
     /// is not a value the enum of their field declares.

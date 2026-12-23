@@ -34,7 +34,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for ContextAttrHydrationDetail {
         "queryAttribute",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, Keys};
+        use crate::struct_reader::{append, read_single, skip_xml_markup_attribute, Keys};
         let mut slot_context_attr_hydration_details = Default::default();
         let mut slot_inherited_from = None;
         let mut slot_object_name = None;
@@ -45,7 +45,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for ContextAttrHydrationDetail {
                 Some(1) => read_single(&mut slot_inherited_from, "inheritedFrom", &mut map)?,
                 Some(2) => read_single(&mut slot_object_name, "objectName", &mut map)?,
                 Some(3) => read_single(&mut slot_query_attribute, "queryAttribute", &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -238,7 +238,9 @@ impl<'de> crate::struct_reader::FromMap<'de> for ContextAttribute {
         "value",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, read_single_as, required, Keys};
+        use crate::struct_reader::{
+            append, read_single, read_single_as, required, skip_xml_markup_attribute, Keys,
+        };
         let mut slot_context_tags = Default::default();
         let mut slot_custom_mapping_allowed = None;
         let mut slot_data_type = None;
@@ -287,7 +289,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for ContextAttribute {
                     "value",
                     &mut map,
                 )?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         let slot_data_type = required(slot_data_type, "dataType", &map)?;
@@ -791,7 +793,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for ContextAttributeMapping {
         "inheritedFrom",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, Keys};
+        use crate::struct_reader::{append, read_single, skip_xml_markup_attribute, Keys};
         let mut slot_context_attr_hydration_details = Default::default();
         let mut slot_context_attribute = None;
         let mut slot_context_input_attribute_name = None;
@@ -808,7 +810,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for ContextAttributeMapping {
                 )?,
                 Some(3) => append(&mut slot_ctx_attr_hydration_ctxs, &mut map)?,
                 Some(4) => read_single(&mut slot_inherited_from, "inheritedFrom", &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -1068,7 +1070,9 @@ impl<'de> crate::struct_reader::FromMap<'de> for ContextDefinition {
         "title",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        use crate::struct_reader::{
+            append, read_single, read_single_as, skip_xml_markup_attribute, Keys,
+        };
         let mut slot_full_name = None;
         let mut slot_can_be_reference_definition = None;
         let mut slot_cloned_from = None;
@@ -1127,7 +1131,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for ContextDefinition {
                 Some(13) => read_single(&mut slot_master_label, "masterLabel", &mut map)?,
                 Some(14) => read_single(&mut slot_release_version, "releaseVersion", &mut map)?,
                 Some(15) => read_single(&mut slot_title, "title", &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -1484,7 +1488,7 @@ impl crate::component::MetadataType for ContextDefinition {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ContextDefinitionFilter {
     #[serde(
@@ -1509,6 +1513,46 @@ pub struct ContextDefinitionFilter {
         skip_serializing_if = "Option::is_none"
     )]
     pub inherited_from: Option<String>,
+}
+impl<'de> serde::Deserialize<'de> for ContextDefinitionFilter {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for ContextDefinitionFilter {
+    const NAME: &'static str = "ContextDefinitionFilter";
+    const FIELDS: &'static [&'static str] = &[
+        "description",
+        "filterApiName",
+        "filterName",
+        "filtersPerNode",
+        "inheritedFrom",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, skip_xml_markup_attribute, Keys};
+        let mut slot_description = None;
+        let mut slot_filter_api_name = None;
+        let mut slot_filter_name = None;
+        let mut slot_filters_per_node = None;
+        let mut slot_inherited_from = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(1) => read_single(&mut slot_filter_api_name, "filterApiName", &mut map)?,
+                Some(2) => read_single(&mut slot_filter_name, "filterName", &mut map)?,
+                Some(3) => read_single(&mut slot_filters_per_node, "filtersPerNode", &mut map)?,
+                Some(4) => read_single(&mut slot_inherited_from, "inheritedFrom", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            description: slot_description.unwrap_or_default(),
+            filter_api_name: slot_filter_api_name.unwrap_or_default(),
+            filter_name: slot_filter_name.unwrap_or_default(),
+            filters_per_node: slot_filters_per_node.unwrap_or_default(),
+            inherited_from: slot_inherited_from.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl ContextDefinitionFilter {
@@ -1628,7 +1672,7 @@ impl crate::descriptor::Described for ContextDefinitionFilter {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &CONTEXT_DEFINITION_FILTER_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ContextDefinitionReference {
     #[serde(
@@ -1639,6 +1683,35 @@ pub struct ContextDefinitionReference {
     pub inherited_from: Option<String>,
     #[serde(rename = "referenceContextDefinition", default)]
     pub reference_context_definition: String,
+}
+impl<'de> serde::Deserialize<'de> for ContextDefinitionReference {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for ContextDefinitionReference {
+    const NAME: &'static str = "ContextDefinitionReference";
+    const FIELDS: &'static [&'static str] = &["inheritedFrom", "referenceContextDefinition"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, skip_xml_markup_attribute, Keys};
+        let mut slot_inherited_from = None;
+        let mut slot_reference_context_definition = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_inherited_from, "inheritedFrom", &mut map)?,
+                Some(1) => read_single(
+                    &mut slot_reference_context_definition,
+                    "referenceContextDefinition",
+                    &mut map,
+                )?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            inherited_from: slot_inherited_from.unwrap_or_default(),
+            reference_context_definition: slot_reference_context_definition.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl ContextDefinitionReference {
@@ -1707,7 +1780,7 @@ impl crate::descriptor::Described for ContextDefinitionReference {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &CONTEXT_DEFINITION_REFERENCE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ContextDefinitionTfrm {
     #[serde(
@@ -1720,6 +1793,39 @@ pub struct ContextDefinitionTfrm {
     pub source_transformation: String,
     #[serde(rename = "type")]
     pub r#type: ContextTfrmSourceType,
+}
+impl<'de> serde::Deserialize<'de> for ContextDefinitionTfrm {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for ContextDefinitionTfrm {
+    const NAME: &'static str = "ContextDefinitionTfrm";
+    const FIELDS: &'static [&'static str] = &["inheritedFrom", "sourceTransformation", "type"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, required, skip_xml_markup_attribute, Keys};
+        let mut slot_inherited_from = None;
+        let mut slot_source_transformation = None;
+        let mut slot_type = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_inherited_from, "inheritedFrom", &mut map)?,
+                Some(1) => read_single(
+                    &mut slot_source_transformation,
+                    "sourceTransformation",
+                    &mut map,
+                )?,
+                Some(2) => read_single(&mut slot_type, "type", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        let slot_type = required(slot_type, "type", &map)?;
+        Ok(Self {
+            inherited_from: slot_inherited_from.unwrap_or_default(),
+            source_transformation: slot_source_transformation.unwrap_or_default(),
+            r#type: slot_type,
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl ContextDefinitionTfrm {
@@ -1871,7 +1977,9 @@ impl<'de> crate::struct_reader::FromMap<'de> for ContextDefinitionVersion {
         "versionNumber",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        use crate::struct_reader::{
+            append, read_single, read_single_as, skip_xml_markup_attribute, Keys,
+        };
         let mut slot_context_definition_filters = Default::default();
         let mut slot_context_definition_tfrms = Default::default();
         let mut slot_context_mappings = Default::default();
@@ -1906,7 +2014,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for ContextDefinitionVersion {
                 )?,
                 Some(8) => read_single(&mut slot_start_date, "startDate", &mut map)?,
                 Some(9) => read_single(&mut slot_version_number, "versionNumber", &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -2204,7 +2312,9 @@ impl<'de> crate::struct_reader::FromMap<'de> for ContextMapping {
         "title",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        use crate::struct_reader::{
+            append, read_single, read_single_as, skip_xml_markup_attribute, Keys,
+        };
         let mut slot_context_mapping_intents = Default::default();
         let mut slot_context_node_mappings = Default::default();
         let mut slot_default = None;
@@ -2223,7 +2333,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for ContextMapping {
                 Some(3) => read_single(&mut slot_description, "description", &mut map)?,
                 Some(4) => read_single(&mut slot_inherited_from, "inheritedFrom", &mut map)?,
                 Some(5) => read_single(&mut slot_title, "title", &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -2381,7 +2491,7 @@ pub(crate) static CONTEXT_MAPPING_DESCRIPTOR: crate::descriptor::TypeDescriptor 
 impl crate::descriptor::Described for ContextMapping {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &CONTEXT_MAPPING_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ContextMappingConfig {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -2402,13 +2512,58 @@ pub struct ContextMappingConfig {
     pub context_mapping: Option<String>,
     #[serde(rename = "masterLabel", default)]
     pub master_label: String,
-    #[serde(
-        rename = "usageType",
-        default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "usageType", default, skip_serializing_if = "Option::is_none")]
     pub usage_type: Option<ContextMappingConfigUsageType>,
+}
+impl<'de> serde::Deserialize<'de> for ContextMappingConfig {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for ContextMappingConfig {
+    const NAME: &'static str = "ContextMappingConfig";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "active",
+        "contextDefinition",
+        "contextMapping",
+        "masterLabel",
+        "usageType",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, read_single_as, skip_xml_markup_attribute, Keys};
+        let mut slot_full_name = None;
+        let mut slot_active = None;
+        let mut slot_context_definition = None;
+        let mut slot_context_mapping = None;
+        let mut slot_master_label = None;
+        let mut slot_usage_type = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(&mut slot_active, "active", &mut map)?,
+                Some(2) => {
+                    read_single(&mut slot_context_definition, "contextDefinition", &mut map)?
+                }
+                Some(3) => read_single(&mut slot_context_mapping, "contextMapping", &mut map)?,
+                Some(4) => read_single(&mut slot_master_label, "masterLabel", &mut map)?,
+                Some(5) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_usage_type,
+                    "usageType",
+                    &mut map,
+                )?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            active: slot_active.unwrap_or_default(),
+            context_definition: slot_context_definition.unwrap_or_default(),
+            context_mapping: slot_context_mapping.unwrap_or_default(),
+            master_label: slot_master_label.unwrap_or_default(),
+            usage_type: slot_usage_type.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl ContextMappingConfig {
@@ -2628,11 +2783,34 @@ impl crate::descriptor::Described for ContextMappingConfigUsageType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &CONTEXT_MAPPING_CONFIG_USAGE_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ContextMappingIntent {
     #[serde(rename = "mappingIntent")]
     pub mapping_intent: ContextMappingIntentType,
+}
+impl<'de> serde::Deserialize<'de> for ContextMappingIntent {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for ContextMappingIntent {
+    const NAME: &'static str = "ContextMappingIntent";
+    const FIELDS: &'static [&'static str] = &["mappingIntent"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, required, skip_xml_markup_attribute, Keys};
+        let mut slot_mapping_intent = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_mapping_intent, "mappingIntent", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        let slot_mapping_intent = required(slot_mapping_intent, "mappingIntent", &map)?;
+        Ok(Self {
+            mapping_intent: slot_mapping_intent,
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl ContextMappingIntent {
@@ -2818,7 +2996,9 @@ impl<'de> crate::struct_reader::FromMap<'de> for ContextNode {
         "transposable",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        use crate::struct_reader::{
+            append, read_single, read_single_as, skip_xml_markup_attribute, Keys,
+        };
         let mut slot_canonical_node = None;
         let mut slot_context_attributes = Default::default();
         let mut slot_context_node_attr_dictionaries = Default::default();
@@ -2847,7 +3027,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for ContextNode {
                     "transposable",
                     &mut map,
                 )?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -3064,13 +3244,46 @@ pub(crate) static CONTEXT_NODE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
 impl crate::descriptor::Described for ContextNode {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &CONTEXT_NODE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ContextNodeAttrDictionary {
     #[serde(rename = "contextAttrDictIdentifier", default)]
     pub context_attr_dict_identifier: String,
     #[serde(rename = "contextNodeTagPrefix", default)]
     pub context_node_tag_prefix: String,
+}
+impl<'de> serde::Deserialize<'de> for ContextNodeAttrDictionary {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for ContextNodeAttrDictionary {
+    const NAME: &'static str = "ContextNodeAttrDictionary";
+    const FIELDS: &'static [&'static str] = &["contextAttrDictIdentifier", "contextNodeTagPrefix"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, skip_xml_markup_attribute, Keys};
+        let mut slot_context_attr_dict_identifier = None;
+        let mut slot_context_node_tag_prefix = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(
+                    &mut slot_context_attr_dict_identifier,
+                    "contextAttrDictIdentifier",
+                    &mut map,
+                )?,
+                Some(1) => read_single(
+                    &mut slot_context_node_tag_prefix,
+                    "contextNodeTagPrefix",
+                    &mut map,
+                )?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            context_attr_dict_identifier: slot_context_attr_dict_identifier.unwrap_or_default(),
+            context_node_tag_prefix: slot_context_node_tag_prefix.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl ContextNodeAttrDictionary {
@@ -3204,7 +3417,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for ContextNodeMapping {
         "object",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, Keys};
+        use crate::struct_reader::{append, read_single, skip_xml_markup_attribute, Keys};
         let mut slot_context_attribute_mappings = Default::default();
         let mut slot_context_node = None;
         let mut slot_context_node_attr_dictionaries = Default::default();
@@ -3225,7 +3438,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for ContextNodeMapping {
                     &mut map,
                 )?,
                 Some(6) => read_single(&mut slot_object, "object", &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -3397,7 +3610,7 @@ pub(crate) static CONTEXT_NODE_MAPPING_DESCRIPTOR: crate::descriptor::TypeDescri
 impl crate::descriptor::Described for ContextNodeMapping {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &CONTEXT_NODE_MAPPING_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ContextTag {
     #[serde(
@@ -3408,6 +3621,31 @@ pub struct ContextTag {
     pub inherited_from: Option<String>,
     #[serde(rename = "title", default)]
     pub title: String,
+}
+impl<'de> serde::Deserialize<'de> for ContextTag {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for ContextTag {
+    const NAME: &'static str = "ContextTag";
+    const FIELDS: &'static [&'static str] = &["inheritedFrom", "title"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, skip_xml_markup_attribute, Keys};
+        let mut slot_inherited_from = None;
+        let mut slot_title = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_inherited_from, "inheritedFrom", &mut map)?,
+                Some(1) => read_single(&mut slot_title, "title", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            inherited_from: slot_inherited_from.unwrap_or_default(),
+            title: slot_title.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl ContextTag {
@@ -3531,7 +3769,7 @@ impl crate::descriptor::Described for ContextTfrmSourceType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &CONTEXT_TFRM_SOURCE_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct CtxAttrHydrationCtx {
     #[serde(rename = "contextQueryAttribute", default)]
@@ -3542,6 +3780,35 @@ pub struct CtxAttrHydrationCtx {
         skip_serializing_if = "Option::is_none"
     )]
     pub inherited_from: Option<String>,
+}
+impl<'de> serde::Deserialize<'de> for CtxAttrHydrationCtx {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for CtxAttrHydrationCtx {
+    const NAME: &'static str = "CtxAttrHydrationCtx";
+    const FIELDS: &'static [&'static str] = &["contextQueryAttribute", "inheritedFrom"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, skip_xml_markup_attribute, Keys};
+        let mut slot_context_query_attribute = None;
+        let mut slot_inherited_from = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(
+                    &mut slot_context_query_attribute,
+                    "contextQueryAttribute",
+                    &mut map,
+                )?,
+                Some(1) => read_single(&mut slot_inherited_from, "inheritedFrom", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            context_query_attribute: slot_context_query_attribute.unwrap_or_default(),
+            inherited_from: slot_inherited_from.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl CtxAttrHydrationCtx {
@@ -3610,7 +3877,7 @@ impl crate::descriptor::Described for CtxAttrHydrationCtx {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &CTX_ATTR_HYDRATION_CTX_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct InsPolicyLifecycleConfig {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -3643,6 +3910,74 @@ pub struct InsPolicyLifecycleConfig {
         skip_serializing_if = "Option::is_none"
     )]
     pub standard_context_mapping: Option<String>,
+}
+impl<'de> serde::Deserialize<'de> for InsPolicyLifecycleConfig {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for InsPolicyLifecycleConfig {
+    const NAME: &'static str = "InsPolicyLifecycleConfig";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "customContextDefinition",
+        "customContextMapping",
+        "displayFields",
+        "policyProcessType",
+        "standardContextDefinition",
+        "standardContextMapping",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, required, skip_xml_markup_attribute, Keys};
+        let mut slot_full_name = None;
+        let mut slot_custom_context_definition = None;
+        let mut slot_custom_context_mapping = None;
+        let mut slot_display_fields = None;
+        let mut slot_policy_process_type = None;
+        let mut slot_standard_context_definition = None;
+        let mut slot_standard_context_mapping = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(
+                    &mut slot_custom_context_definition,
+                    "customContextDefinition",
+                    &mut map,
+                )?,
+                Some(2) => read_single(
+                    &mut slot_custom_context_mapping,
+                    "customContextMapping",
+                    &mut map,
+                )?,
+                Some(3) => read_single(&mut slot_display_fields, "displayFields", &mut map)?,
+                Some(4) => {
+                    read_single(&mut slot_policy_process_type, "policyProcessType", &mut map)?
+                }
+                Some(5) => read_single(
+                    &mut slot_standard_context_definition,
+                    "standardContextDefinition",
+                    &mut map,
+                )?,
+                Some(6) => read_single(
+                    &mut slot_standard_context_mapping,
+                    "standardContextMapping",
+                    &mut map,
+                )?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        let slot_policy_process_type =
+            required(slot_policy_process_type, "policyProcessType", &map)?;
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            custom_context_definition: slot_custom_context_definition.unwrap_or_default(),
+            custom_context_mapping: slot_custom_context_mapping.unwrap_or_default(),
+            display_fields: slot_display_fields.unwrap_or_default(),
+            policy_process_type: slot_policy_process_type,
+            standard_context_definition: slot_standard_context_definition.unwrap_or_default(),
+            standard_context_mapping: slot_standard_context_mapping.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl InsPolicyLifecycleConfig {

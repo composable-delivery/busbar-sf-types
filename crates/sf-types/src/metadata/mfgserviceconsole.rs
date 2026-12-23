@@ -3,7 +3,7 @@
 /// The Metadata API type `MfgServiceConsoleSettings`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-mfgserviceconsolesettings.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct MfgServiceConsoleSettings {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -11,10 +11,38 @@ pub struct MfgServiceConsoleSettings {
     #[serde(
         rename = "enableMfgServiceConsole",
         default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_mfg_service_console: Option<bool>,
+}
+impl<'de> serde::Deserialize<'de> for MfgServiceConsoleSettings {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for MfgServiceConsoleSettings {
+    const NAME: &'static str = "MfgServiceConsoleSettings";
+    const FIELDS: &'static [&'static str] = &["fullName", "enableMfgServiceConsole"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, read_single_as, skip_xml_markup_attribute, Keys};
+        let mut slot_full_name = None;
+        let mut slot_enable_mfg_service_console = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_enable_mfg_service_console,
+                    "enableMfgServiceConsole",
+                    &mut map,
+                )?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            enable_mfg_service_console: slot_enable_mfg_service_console.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl MfgServiceConsoleSettings {

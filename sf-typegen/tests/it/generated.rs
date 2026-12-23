@@ -909,13 +909,8 @@ impl Generated {
 
     /// The path of the type that reads field `field` (its Rust name) of struct `owner` in place
     /// of the field's own `Deserialize`: the first type argument of
-    /// `#[serde(deserialize_with = "crate::struct_reader::deserialize_as::<Reader, _, _>")]`
-    /// for a derived struct, or of `read_single_as::<Reader, _, _>(&mut slot_<field>, ..)` /
+    /// `read_single_as::<Reader, _, _>(&mut slot_<field>, ..)` or
     /// `append_as::<Reader, _, _>(&mut slot_<field>, ..)` in `impl FromMap`.
-    ///
-    /// # Panics
-    ///
-    /// Panics when a `deserialize_with` names another function.
     pub fn reader(&self, owner: &str, field: &str) -> Option<String> {
         /// The path of the first type argument of the last segment of `path`.
         fn first_type_argument(path: &syn::Path) -> Option<String> {
@@ -934,37 +929,6 @@ impl Generated {
                 ),
                 _ => None,
             })
-        }
-
-        let found = self.field(owner, field);
-        let mut with = None;
-        for attr in found.attrs.iter().filter(|a| a.path().is_ident("serde")) {
-            attr.parse_nested_meta(|meta| {
-                if meta.path.is_ident("deserialize_with") {
-                    let value: syn::LitStr = meta.value()?.parse()?;
-                    with = Some(value.value());
-                } else if meta.input.peek(syn::Token![=]) {
-                    let _: Expr = meta.value()?.parse()?;
-                }
-                Ok(())
-            })
-            .unwrap_or_else(|e| panic!("a serde attribute: {e}"));
-        }
-        if let Some(function) = with {
-            let path: syn::ExprPath = syn::parse_str(&function)
-                .unwrap_or_else(|e| panic!("`{function}` is not a path: {e}"));
-            let named: Vec<String> = path
-                .path
-                .segments
-                .iter()
-                .map(|segment| segment.ident.to_string())
-                .collect();
-            assert_eq!(
-                named.join("::"),
-                "crate::struct_reader::deserialize_as",
-                "{owner}.{field} is read with `{function}`"
-            );
-            return first_type_argument(&path.path);
         }
 
         /// The turbofish type of each `read_single_as` or `append_as` call, with the slot

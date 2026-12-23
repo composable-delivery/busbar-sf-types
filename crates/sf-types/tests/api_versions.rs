@@ -402,14 +402,14 @@ fn the_message_of_a_refusal_names_the_version_checked_and_the_versions_that_decl
         .expect_err("isDPopEnabled is absent at 67.0");
     assert_eq!(
         error.to_string(),
-        "the document holds elements the type does not declare at 67.0: \
+        "the document holds elements or attributes the type does not declare at 67.0: \
          ConnectedApp/oauthConfig/isDPopEnabled (declared in 68.0)"
     );
     let xml = connected_app("<notAField>1</notAField>");
     let error = parse_component_at("ConnectedApp", V67, &xml).expect_err("not a field");
     assert_eq!(
         error.to_string(),
-        "the document holds elements the type does not declare at 67.0: \
+        "the document holds elements or attributes the type does not declare at 67.0: \
          ConnectedApp/oauthConfig/notAField"
     );
 }
@@ -471,7 +471,7 @@ fn a_root_type_absent_before_the_latest_version_is_refused_there() {
     let error = parse_component_at("AppFrameworkApp", V66, &xml).expect_err("absent at 66.0");
     assert_eq!(
         error.to_string(),
-        "the document holds elements the type does not declare at 66.0: \
+        "the document holds elements or attributes the type does not declare at 66.0: \
          AppFrameworkApp (declared in 68.0)"
     );
 }
@@ -524,7 +524,7 @@ fn a_former_field_is_refused_at_every_version_with_the_versions_that_declared_it
         Ok(_) => panic!("the document is refused"),
         Err(error) => error.to_string(),
     };
-    let at_latest = "the document holds elements the type does not declare: \
+    let at_latest = "the document holds elements or attributes the type does not declare: \
                      BotVersion/aiAgentFieldLevelRecordAccesses (declared in 66.0 to 67.0), \
                      BotVersion/neverAField";
     assert_eq!(
@@ -534,7 +534,7 @@ fn a_former_field_is_refused_at_every_version_with_the_versions_that_declared_it
     assert_eq!(message(parse_component("BotVersion", &xml)), at_latest);
     assert_eq!(
         message(parse_component_at("BotVersion", V66, &xml)),
-        "the document holds elements the type does not declare at 66.0: \
+        "the document holds elements or attributes the type does not declare at 66.0: \
          BotVersion/aiAgentFieldLevelRecordAccesses \
          (declared in 66.0 to 67.0, which the types of 68.0 do not hold), \
          BotVersion/neverAField"
@@ -822,7 +822,7 @@ fn the_message_of_a_check_as_the_last_version_names_no_version() {
         Err(error) => error.to_string(),
     };
     let xml = connected_app("<notAField>1</notAField>");
-    let elements = "the document holds elements the type does not declare: \
+    let elements = "the document holds elements or attributes the type does not declare: \
                     ConnectedApp/oauthConfig/notAField";
     assert_eq!(message(parse_component("ConnectedApp", &xml)), elements);
     assert_eq!(

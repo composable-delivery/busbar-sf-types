@@ -33,7 +33,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for BusinessProcessDefinition {
         "sequenceNumber",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, Keys};
+        use crate::struct_reader::{append, read_single, skip_xml_markup_attribute, Keys};
         let mut slot_business_process_feedbacks = Default::default();
         let mut slot_description = None;
         let mut slot_developer_name = None;
@@ -46,7 +46,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for BusinessProcessDefinition {
                 Some(2) => read_single(&mut slot_developer_name, "developerName", &mut map)?,
                 Some(3) => read_single(&mut slot_master_label, "masterLabel", &mut map)?,
                 Some(4) => read_single(&mut slot_sequence_number, "sequenceNumber", &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -182,7 +182,7 @@ impl crate::descriptor::Described for BusinessProcessDefinition {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &BUSINESS_PROCESS_DEFINITION_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct BusinessProcessFeedback {
     #[serde(rename = "actionName", default)]
@@ -191,6 +191,35 @@ pub struct BusinessProcessFeedback {
     pub action_param: String,
     #[serde(rename = "actionType")]
     pub action_type: ExpFeedbackCollType,
+}
+impl<'de> serde::Deserialize<'de> for BusinessProcessFeedback {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for BusinessProcessFeedback {
+    const NAME: &'static str = "BusinessProcessFeedback";
+    const FIELDS: &'static [&'static str] = &["actionName", "actionParam", "actionType"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, required, skip_xml_markup_attribute, Keys};
+        let mut slot_action_name = None;
+        let mut slot_action_param = None;
+        let mut slot_action_type = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_action_name, "actionName", &mut map)?,
+                Some(1) => read_single(&mut slot_action_param, "actionParam", &mut map)?,
+                Some(2) => read_single(&mut slot_action_type, "actionType", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        let slot_action_type = required(slot_action_type, "actionType", &map)?;
+        Ok(Self {
+            action_name: slot_action_name.unwrap_or_default(),
+            action_param: slot_action_param.unwrap_or_default(),
+            action_type: slot_action_type,
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl BusinessProcessFeedback {
@@ -314,7 +343,9 @@ impl<'de> crate::struct_reader::FromMap<'de> for BusinessProcessGroup {
         "masterLabel",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, required, Keys};
+        use crate::struct_reader::{
+            append, read_single, required, skip_xml_markup_attribute, Keys,
+        };
         let mut slot_full_name = None;
         let mut slot_business_process_definitions = Default::default();
         let mut slot_customer_satisfaction_metric = None;
@@ -331,7 +362,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for BusinessProcessGroup {
                 )?,
                 Some(3) => read_single(&mut slot_description, "description", &mut map)?,
                 Some(4) => read_single(&mut slot_master_label, "masterLabel", &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         let slot_customer_satisfaction_metric = required(

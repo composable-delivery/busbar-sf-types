@@ -1,6 +1,6 @@
-//! The reading of a generated struct that holds a list or map field from the entries of a map.
+//! The reading of a generated struct from the entries of a map.
 //!
-//! For each struct with a list or map field, the generator writes `impl Deserialize` as a
+//! For each struct, the generator writes `impl Deserialize` as a
 //! [`FromMap`] implementation that [`deserialize`] drives. Each field is held in a local slot
 //! while the entries are read: an `Option<F>` for a field that one element or attribute gives,
 //! and an [`Appendable`] collection for a list or map field. [`Keys`] maps each wire name to
@@ -14,15 +14,19 @@
 //!   of one name as the value of one key, and the key comes up again for a later run of them.
 //!   A JSON object has the key once, with an array.
 //!
-//! A key that no field declares is read and dropped with [`ignore`]. A required single field
-//! that no entry gave is refused with [`missing_field`](serde::de::Error::missing_field) via
-//! [`required`]; an optional or defaulted field takes its `Default`.
+//! A key that no field declares is refused with
+//! [`unknown_field`](serde::de::Error::unknown_field), in XML and in JSON alike, so no read
+//! drops a value. The one exception is an XML namespace declaration or `xsi` attribute, which
+//! is markup of the document: the check of a document against its type accepts no other
+//! undeclared attribute, and the read that follows it, run by `reading_checked_xml`, reads
+//! past those with [`skip_xml_markup_attribute`]. A required
+//! single field that no entry gave is refused with
+//! [`missing_field`](serde::de::Error::missing_field) via [`required`]; an optional or
+//! defaulted field takes its `Default`.
 //!
 //! The implementation reads a struct from a map, which every self-describing format gives, and
 //! not from a sequence, which serde's derived implementation also accepts. No format writes
 //! these structs as a sequence.
-//!
-//! Structs without any list or map field derive `serde::Deserialize` directly.
 //!
 //! The module is public because the generated code names it, and is hidden from the
 //! documentation: it is no part of the API of the crate.
@@ -30,6 +34,7 @@
 use serde::de::{
     Deserialize, DeserializeSeed, Deserializer, Error, IgnoredAny, MapAccess, Visitor,
 };
+use std::cell::Cell;
 use std::collections::BTreeMap;
 use std::fmt;
 use std::marker::PhantomData;
@@ -79,8 +84,10 @@ impl<'de, T: FromMap<'de>> Visitor<'de> for StructVisitor<T> {
     }
 }
 
-/// The seed that reads a key and returns its index in the slice of field names, or `None` for
-/// an undeclared key.
+/// The seed that reads a key and returns its index in the slice of field names. A key that
+/// no field declares is refused with [`unknown_field`](serde::de::Error::unknown_field),
+/// except that a read of a checked XML document gives `None` for an attribute's key, which
+/// is then markup of the document.
 #[derive(Debug, Clone, Copy)]
 pub struct Keys(pub &'static [&'static str]);
 
@@ -100,16 +107,49 @@ impl<'de> Visitor<'de> for Keys {
     }
 
     fn visit_str<E: Error>(self, name: &str) -> Result<Self::Value, E> {
-        Ok(self.0.iter().position(|field| *field == name))
+        match self.0.iter().position(|field| *field == name) {
+            Some(index) => Ok(Some(index)),
+            None if name.starts_with('@') && READS_CHECKED_XML.get() => Ok(None),
+            None => Err(E::unknown_field(name, self.0)),
+        }
     }
 }
 
-/// Reads and drops the value of a key that no field declares.
+thread_local! {
+    /// Whether the read in progress on this thread is one [`reading_checked_xml`] runs.
+    static READS_CHECKED_XML: Cell<bool> = const { Cell::new(false) };
+}
+
+/// Runs `read`, a typed read of an XML document whose attributes the check of the document
+/// against its type has accepted, and returns what it returns.
+///
+/// The attributes that check accepts and no field declares are the namespace declarations
+/// and the attributes with the prefix `xsi`: markup of the document, which holds nothing of
+/// the component. The XML deserializer gives each as a key that begins with `@`, without its
+/// prefix, so the key alone does not tell `xsi:type` from an undeclared `type`. During
+/// `read`, [`Keys`] therefore gives `None` for a key that begins with `@` and that no field
+/// declares, where any other read refuses it.
+pub(crate) fn reading_checked_xml<T>(read: impl FnOnce() -> T) -> T {
+    /// Restores the flag when the read returns or unwinds.
+    struct Restore(bool);
+
+    impl Drop for Restore {
+        fn drop(&mut self) {
+            READS_CHECKED_XML.set(self.0);
+        }
+    }
+
+    let _restore = Restore(READS_CHECKED_XML.replace(true));
+    read()
+}
+
+/// Reads and drops the value of an XML markup attribute that no field declares: the value of
+/// a key for which [`Keys`] gives `None`.
 ///
 /// # Errors
 ///
 /// Returns the error of the map.
-pub fn ignore<'de, A: MapAccess<'de>>(map: &mut A) -> Result<(), A::Error> {
+pub fn skip_xml_markup_attribute<'de, A: MapAccess<'de>>(map: &mut A) -> Result<(), A::Error> {
     map.next_value::<IgnoredAny>().map(drop)
 }
 
@@ -133,20 +173,6 @@ impl<'de, F, R: ReadAs<F>> DeserializeSeed<'de> for As<F, R> {
     fn deserialize<D: Deserializer<'de>>(self, deserializer: D) -> Result<F, D::Error> {
         R::read_as(deserializer)
     }
-}
-
-/// Reads an `F` the way `R` does: the function a derived struct names in
-/// `#[serde(deserialize_with = "...")]`, as `deserialize_as::<R, _, _>`.
-///
-/// # Errors
-///
-/// Returns the error of the deserializer.
-pub fn deserialize_as<'de, R, F, D>(deserializer: D) -> Result<F, D::Error>
-where
-    R: ReadAs<F>,
-    D: Deserializer<'de>,
-{
-    R::read_as(deserializer)
 }
 
 /// Reads the value of a single-occurrence field into `slot`, refusing a second occurrence.

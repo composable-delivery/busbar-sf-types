@@ -3,7 +3,7 @@
 /// The Metadata API type `CustomApplicationComponent`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-customapplicationcomponent.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct CustomApplicationComponent {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -29,16 +29,10 @@ pub struct CustomApplicationComponent {
     #[serde(
         rename = "buttonWidth",
         default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub button_width: Option<i32>,
-    #[serde(
-        rename = "height",
-        default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "height", default, skip_serializing_if = "Option::is_none")]
     pub height: Option<i32>,
     #[serde(rename = "isHeightFixed", default)]
     pub is_height_fixed: bool,
@@ -48,13 +42,84 @@ pub struct CustomApplicationComponent {
     pub is_width_fixed: bool,
     #[serde(rename = "visualforcePage", default)]
     pub visualforce_page: String,
-    #[serde(
-        rename = "width",
-        default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "width", default, skip_serializing_if = "Option::is_none")]
     pub width: Option<i32>,
+}
+impl<'de> serde::Deserialize<'de> for CustomApplicationComponent {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for CustomApplicationComponent {
+    const NAME: &'static str = "CustomApplicationComponent";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "buttonIconUrl",
+        "buttonStyle",
+        "buttonText",
+        "buttonWidth",
+        "height",
+        "isHeightFixed",
+        "isHidden",
+        "isWidthFixed",
+        "visualforcePage",
+        "width",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, read_single_as, skip_xml_markup_attribute, Keys};
+        let mut slot_full_name = None;
+        let mut slot_button_icon_url = None;
+        let mut slot_button_style = None;
+        let mut slot_button_text = None;
+        let mut slot_button_width = None;
+        let mut slot_height = None;
+        let mut slot_is_height_fixed = None;
+        let mut slot_is_hidden = None;
+        let mut slot_is_width_fixed = None;
+        let mut slot_visualforce_page = None;
+        let mut slot_width = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(&mut slot_button_icon_url, "buttonIconUrl", &mut map)?,
+                Some(2) => read_single(&mut slot_button_style, "buttonStyle", &mut map)?,
+                Some(3) => read_single(&mut slot_button_text, "buttonText", &mut map)?,
+                Some(4) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_button_width,
+                    "buttonWidth",
+                    &mut map,
+                )?,
+                Some(5) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_height,
+                    "height",
+                    &mut map,
+                )?,
+                Some(6) => read_single(&mut slot_is_height_fixed, "isHeightFixed", &mut map)?,
+                Some(7) => read_single(&mut slot_is_hidden, "isHidden", &mut map)?,
+                Some(8) => read_single(&mut slot_is_width_fixed, "isWidthFixed", &mut map)?,
+                Some(9) => read_single(&mut slot_visualforce_page, "visualforcePage", &mut map)?,
+                Some(10) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_width,
+                    "width",
+                    &mut map,
+                )?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            button_icon_url: slot_button_icon_url.unwrap_or_default(),
+            button_style: slot_button_style.unwrap_or_default(),
+            button_text: slot_button_text.unwrap_or_default(),
+            button_width: slot_button_width.unwrap_or_default(),
+            height: slot_height.unwrap_or_default(),
+            is_height_fixed: slot_is_height_fixed.unwrap_or_default(),
+            is_hidden: slot_is_hidden.unwrap_or_default(),
+            is_width_fixed: slot_is_width_fixed.unwrap_or_default(),
+            visualforce_page: slot_visualforce_page.unwrap_or_default(),
+            width: slot_width.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl CustomApplicationComponent {
@@ -284,7 +349,7 @@ impl crate::component::MetadataType for CustomApplicationComponent {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct CustomHelpMenuItem {
     #[serde(rename = "linkUrl", default)]
@@ -293,6 +358,34 @@ pub struct CustomHelpMenuItem {
     pub master_label: String,
     #[serde(rename = "sortOrder", default)]
     pub sort_order: i32,
+}
+impl<'de> serde::Deserialize<'de> for CustomHelpMenuItem {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for CustomHelpMenuItem {
+    const NAME: &'static str = "CustomHelpMenuItem";
+    const FIELDS: &'static [&'static str] = &["linkUrl", "masterLabel", "sortOrder"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, skip_xml_markup_attribute, Keys};
+        let mut slot_link_url = None;
+        let mut slot_master_label = None;
+        let mut slot_sort_order = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_link_url, "linkUrl", &mut map)?,
+                Some(1) => read_single(&mut slot_master_label, "masterLabel", &mut map)?,
+                Some(2) => read_single(&mut slot_sort_order, "sortOrder", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            link_url: slot_link_url.unwrap_or_default(),
+            master_label: slot_master_label.unwrap_or_default(),
+            sort_order: slot_sort_order.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl CustomHelpMenuItem {
@@ -400,7 +493,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for CustomHelpMenuSection {
     const NAME: &'static str = "CustomHelpMenuSection";
     const FIELDS: &'static [&'static str] = &["fullName", "customHelpMenuItems", "masterLabel"];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, Keys};
+        use crate::struct_reader::{append, read_single, skip_xml_markup_attribute, Keys};
         let mut slot_full_name = None;
         let mut slot_custom_help_menu_items = Default::default();
         let mut slot_master_label = None;
@@ -409,7 +502,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for CustomHelpMenuSection {
                 Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
                 Some(1) => append(&mut slot_custom_help_menu_items, &mut map)?,
                 Some(2) => read_single(&mut slot_master_label, "masterLabel", &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -512,7 +605,7 @@ impl crate::component::MetadataType for CustomHelpMenuSection {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct CustomLabel {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -531,6 +624,50 @@ pub struct CustomLabel {
     pub short_description: String,
     #[serde(rename = "value", default)]
     pub value: String,
+}
+impl<'de> serde::Deserialize<'de> for CustomLabel {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for CustomLabel {
+    const NAME: &'static str = "CustomLabel";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "categories",
+        "language",
+        "protected",
+        "shortDescription",
+        "value",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, skip_xml_markup_attribute, Keys};
+        let mut slot_full_name = None;
+        let mut slot_categories = None;
+        let mut slot_language = None;
+        let mut slot_protected = None;
+        let mut slot_short_description = None;
+        let mut slot_value = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(&mut slot_categories, "categories", &mut map)?,
+                Some(2) => read_single(&mut slot_language, "language", &mut map)?,
+                Some(3) => read_single(&mut slot_protected, "protected", &mut map)?,
+                Some(4) => read_single(&mut slot_short_description, "shortDescription", &mut map)?,
+                Some(5) => read_single(&mut slot_value, "value", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            categories: slot_categories.unwrap_or_default(),
+            language: slot_language.unwrap_or_default(),
+            protected: slot_protected.unwrap_or_default(),
+            short_description: slot_short_description.unwrap_or_default(),
+            value: slot_value.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl CustomLabel {
@@ -699,14 +836,14 @@ impl<'de> crate::struct_reader::FromMap<'de> for CustomLabels {
     const NAME: &'static str = "CustomLabels";
     const FIELDS: &'static [&'static str] = &["fullName", "labels"];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, Keys};
+        use crate::struct_reader::{append, read_single, skip_xml_markup_attribute, Keys};
         let mut slot_full_name = None;
         let mut slot_labels = Default::default();
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
                 Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
                 Some(1) => append(&mut slot_labels, &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -816,7 +953,9 @@ impl<'de> crate::struct_reader::FromMap<'de> for CustomMetadata {
     const FIELDS: &'static [&'static str] =
         &["fullName", "description", "label", "protected", "values"];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        use crate::struct_reader::{
+            append, read_single, read_single_as, skip_xml_markup_attribute, Keys,
+        };
         let mut slot_full_name = None;
         let mut slot_description = None;
         let mut slot_label = None;
@@ -833,7 +972,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for CustomMetadata {
                     &mut map,
                 )?,
                 Some(4) => append(&mut slot_values, &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -966,18 +1105,42 @@ impl crate::component::MetadataType for CustomMetadata {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct CustomMetadataValue {
     #[serde(rename = "field", default)]
     pub field: String,
-    #[serde(
-        rename = "value",
-        default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::xsi_value_reader::SomeXsiValue, _, _>",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "value", default, skip_serializing_if = "Option::is_none")]
     pub value: Option<crate::xsi_value::XsiValue>,
+}
+impl<'de> serde::Deserialize<'de> for CustomMetadataValue {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for CustomMetadataValue {
+    const NAME: &'static str = "CustomMetadataValue";
+    const FIELDS: &'static [&'static str] = &["field", "value"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, read_single_as, skip_xml_markup_attribute, Keys};
+        let mut slot_field = None;
+        let mut slot_value = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_field, "field", &mut map)?,
+                Some(1) => read_single_as::<crate::xsi_value_reader::SomeXsiValue, _, _>(
+                    &mut slot_value,
+                    "value",
+                    &mut map,
+                )?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            field: slot_field.unwrap_or_default(),
+            value: slot_value.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl CustomMetadataValue {
@@ -1043,7 +1206,7 @@ impl crate::descriptor::Described for CustomMetadataValue {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &CUSTOM_METADATA_VALUE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct CustomNotificationActionDefinition {
     #[serde(rename = "actionLabel", default)]
@@ -1058,6 +1221,39 @@ pub struct CustomNotificationActionDefinition {
     pub action_target: Option<String>,
     #[serde(rename = "actionType")]
     pub action_type: NotificationActionType,
+}
+impl<'de> serde::Deserialize<'de> for CustomNotificationActionDefinition {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for CustomNotificationActionDefinition {
+    const NAME: &'static str = "CustomNotificationActionDefinition";
+    const FIELDS: &'static [&'static str] =
+        &["actionLabel", "actionName", "actionTarget", "actionType"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, required, skip_xml_markup_attribute, Keys};
+        let mut slot_action_label = None;
+        let mut slot_action_name = None;
+        let mut slot_action_target = None;
+        let mut slot_action_type = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_action_label, "actionLabel", &mut map)?,
+                Some(1) => read_single(&mut slot_action_name, "actionName", &mut map)?,
+                Some(2) => read_single(&mut slot_action_target, "actionTarget", &mut map)?,
+                Some(3) => read_single(&mut slot_action_type, "actionType", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        let slot_action_type = required(slot_action_type, "actionType", &map)?;
+        Ok(Self {
+            action_label: slot_action_label.unwrap_or_default(),
+            action_name: slot_action_name.unwrap_or_default(),
+            action_target: slot_action_target.unwrap_or_default(),
+            action_type: slot_action_type,
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl CustomNotificationActionDefinition {
@@ -1174,14 +1370,14 @@ impl<'de> crate::struct_reader::FromMap<'de> for CustomNotificationActionGroup {
     const NAME: &'static str = "CustomNotificationActionGroup";
     const FIELDS: &'static [&'static str] = &["actions", "groupName"];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, Keys};
+        use crate::struct_reader::{append, read_single, skip_xml_markup_attribute, Keys};
         let mut slot_actions = Default::default();
         let mut slot_group_name = None;
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
                 Some(0) => append(&mut slot_actions, &mut map)?,
                 Some(1) => read_single(&mut slot_group_name, "groupName", &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -1302,7 +1498,9 @@ impl<'de> crate::struct_reader::FromMap<'de> for CustomNotificationType {
         "slack",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        use crate::struct_reader::{
+            append, read_single, read_single_as, skip_xml_markup_attribute, Keys,
+        };
         let mut slot_full_name = None;
         let mut slot_action_groups = Default::default();
         let mut slot_custom_notif_type_name = None;
@@ -1329,7 +1527,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for CustomNotificationType {
                     "slack",
                     &mut map,
                 )?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -1533,7 +1731,7 @@ impl crate::component::MetadataType for CustomNotificationType {
 /// The Metadata API type `CustomPageWebLink`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-custompageweblink.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct CustomPageWebLink {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -1551,42 +1749,32 @@ pub struct CustomPageWebLink {
     #[serde(
         rename = "encodingKey",
         default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub encoding_key: Option<crate::common::Encoding>,
     #[serde(
         rename = "hasMenubar",
         default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub has_menubar: Option<bool>,
     #[serde(
         rename = "hasScrollbars",
         default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub has_scrollbars: Option<bool>,
     #[serde(
         rename = "hasToolbar",
         default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub has_toolbar: Option<bool>,
-    #[serde(
-        rename = "height",
-        default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "height", default, skip_serializing_if = "Option::is_none")]
     pub height: Option<i32>,
     #[serde(
         rename = "isResizable",
         default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_resizable: Option<bool>,
@@ -1602,19 +1790,13 @@ pub struct CustomPageWebLink {
     pub open_type: crate::common::WebLinkWindowType,
     #[serde(rename = "page", default, skip_serializing_if = "Option::is_none")]
     pub page: Option<String>,
-    #[serde(
-        rename = "position",
-        default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "position", default, skip_serializing_if = "Option::is_none")]
     pub position: Option<crate::common::WebLinkPosition>,
     #[serde(rename = "protected", default)]
     pub protected: bool,
     #[serde(
         rename = "requireRowSelection",
         default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub require_row_selection: Option<bool>,
@@ -1623,26 +1805,177 @@ pub struct CustomPageWebLink {
     #[serde(
         rename = "showsLocation",
         default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub shows_location: Option<bool>,
     #[serde(
         rename = "showsStatus",
         default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub shows_status: Option<bool>,
     #[serde(rename = "url", default, skip_serializing_if = "Option::is_none")]
     pub url: Option<String>,
-    #[serde(
-        rename = "width",
-        default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "width", default, skip_serializing_if = "Option::is_none")]
     pub width: Option<i32>,
+}
+impl<'de> serde::Deserialize<'de> for CustomPageWebLink {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for CustomPageWebLink {
+    const NAME: &'static str = "CustomPageWebLink";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "availability",
+        "description",
+        "displayType",
+        "encodingKey",
+        "hasMenubar",
+        "hasScrollbars",
+        "hasToolbar",
+        "height",
+        "isResizable",
+        "linkType",
+        "masterLabel",
+        "openType",
+        "page",
+        "position",
+        "protected",
+        "requireRowSelection",
+        "scontrol",
+        "showsLocation",
+        "showsStatus",
+        "url",
+        "width",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{
+            read_single, read_single_as, required, skip_xml_markup_attribute, Keys,
+        };
+        let mut slot_full_name = None;
+        let mut slot_availability = None;
+        let mut slot_description = None;
+        let mut slot_display_type = None;
+        let mut slot_encoding_key = None;
+        let mut slot_has_menubar = None;
+        let mut slot_has_scrollbars = None;
+        let mut slot_has_toolbar = None;
+        let mut slot_height = None;
+        let mut slot_is_resizable = None;
+        let mut slot_link_type = None;
+        let mut slot_master_label = None;
+        let mut slot_open_type = None;
+        let mut slot_page = None;
+        let mut slot_position = None;
+        let mut slot_protected = None;
+        let mut slot_require_row_selection = None;
+        let mut slot_scontrol = None;
+        let mut slot_shows_location = None;
+        let mut slot_shows_status = None;
+        let mut slot_url = None;
+        let mut slot_width = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(&mut slot_availability, "availability", &mut map)?,
+                Some(2) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(3) => read_single(&mut slot_display_type, "displayType", &mut map)?,
+                Some(4) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_encoding_key,
+                    "encodingKey",
+                    &mut map,
+                )?,
+                Some(5) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_has_menubar,
+                    "hasMenubar",
+                    &mut map,
+                )?,
+                Some(6) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_has_scrollbars,
+                    "hasScrollbars",
+                    &mut map,
+                )?,
+                Some(7) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_has_toolbar,
+                    "hasToolbar",
+                    &mut map,
+                )?,
+                Some(8) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_height,
+                    "height",
+                    &mut map,
+                )?,
+                Some(9) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_resizable,
+                    "isResizable",
+                    &mut map,
+                )?,
+                Some(10) => read_single(&mut slot_link_type, "linkType", &mut map)?,
+                Some(11) => read_single(&mut slot_master_label, "masterLabel", &mut map)?,
+                Some(12) => read_single(&mut slot_open_type, "openType", &mut map)?,
+                Some(13) => read_single(&mut slot_page, "page", &mut map)?,
+                Some(14) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_position,
+                    "position",
+                    &mut map,
+                )?,
+                Some(15) => read_single(&mut slot_protected, "protected", &mut map)?,
+                Some(16) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_require_row_selection,
+                    "requireRowSelection",
+                    &mut map,
+                )?,
+                Some(17) => read_single(&mut slot_scontrol, "scontrol", &mut map)?,
+                Some(18) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_shows_location,
+                    "showsLocation",
+                    &mut map,
+                )?,
+                Some(19) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_shows_status,
+                    "showsStatus",
+                    &mut map,
+                )?,
+                Some(20) => read_single(&mut slot_url, "url", &mut map)?,
+                Some(21) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_width,
+                    "width",
+                    &mut map,
+                )?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        let slot_availability = required(slot_availability, "availability", &map)?;
+        let slot_display_type = required(slot_display_type, "displayType", &map)?;
+        let slot_link_type = required(slot_link_type, "linkType", &map)?;
+        let slot_open_type = required(slot_open_type, "openType", &map)?;
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            availability: slot_availability,
+            description: slot_description.unwrap_or_default(),
+            display_type: slot_display_type,
+            encoding_key: slot_encoding_key.unwrap_or_default(),
+            has_menubar: slot_has_menubar.unwrap_or_default(),
+            has_scrollbars: slot_has_scrollbars.unwrap_or_default(),
+            has_toolbar: slot_has_toolbar.unwrap_or_default(),
+            height: slot_height.unwrap_or_default(),
+            is_resizable: slot_is_resizable.unwrap_or_default(),
+            link_type: slot_link_type,
+            master_label: slot_master_label.unwrap_or_default(),
+            open_type: slot_open_type,
+            page: slot_page.unwrap_or_default(),
+            position: slot_position.unwrap_or_default(),
+            protected: slot_protected.unwrap_or_default(),
+            require_row_selection: slot_require_row_selection.unwrap_or_default(),
+            scontrol: slot_scontrol.unwrap_or_default(),
+            shows_location: slot_shows_location.unwrap_or_default(),
+            shows_status: slot_shows_status.unwrap_or_default(),
+            url: slot_url.unwrap_or_default(),
+            width: slot_width.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl CustomPageWebLink {
@@ -2126,7 +2459,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for CustomPermission {
         "requiredPermission",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, Keys};
+        use crate::struct_reader::{append, read_single, skip_xml_markup_attribute, Keys};
         let mut slot_full_name = None;
         let mut slot_connected_app = None;
         let mut slot_description = None;
@@ -2147,7 +2480,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for CustomPermission {
                 Some(4) => read_single(&mut slot_is_licensed, "isLicensed", &mut map)?,
                 Some(5) => read_single(&mut slot_label, "label", &mut map)?,
                 Some(6) => append(&mut slot_required_permission, &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -2328,13 +2661,38 @@ impl crate::component::MetadataType for CustomPermission {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct CustomPermissionDependencyRequired {
     #[serde(rename = "customPermission", default)]
     pub custom_permission: String,
     #[serde(rename = "dependency", default)]
     pub dependency: bool,
+}
+impl<'de> serde::Deserialize<'de> for CustomPermissionDependencyRequired {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for CustomPermissionDependencyRequired {
+    const NAME: &'static str = "CustomPermissionDependencyRequired";
+    const FIELDS: &'static [&'static str] = &["customPermission", "dependency"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, skip_xml_markup_attribute, Keys};
+        let mut slot_custom_permission = None;
+        let mut slot_dependency = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_custom_permission, "customPermission", &mut map)?,
+                Some(1) => read_single(&mut slot_dependency, "dependency", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            custom_permission: slot_custom_permission.unwrap_or_default(),
+            dependency: slot_dependency.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl CustomPermissionDependencyRequired {
@@ -2496,7 +2854,9 @@ impl<'de> crate::struct_reader::FromMap<'de> for CustomTab {
         "urlEncodingKey",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        use crate::struct_reader::{
+            append, read_single, read_single_as, skip_xml_markup_attribute, Keys,
+        };
         let mut slot_full_name = None;
         let mut slot_action_overrides = Default::default();
         let mut slot_aura_component = None;
@@ -2549,7 +2909,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for CustomTab {
                     "urlEncodingKey",
                     &mut map,
                 )?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {

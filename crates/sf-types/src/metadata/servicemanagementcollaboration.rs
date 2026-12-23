@@ -129,7 +129,7 @@ impl crate::descriptor::Described for CollabAppObjTargetApplication {
 /// The Metadata API type `SrvcMgmtCollabAppFldDef`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-srvcmgmtcollabappflddef.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct SrvcMgmtCollabAppFldDef {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -144,6 +144,54 @@ pub struct SrvcMgmtCollabAppFldDef {
     pub label: String,
     #[serde(rename = "srvcMgmtCollabAppObjDef", default)]
     pub srvc_mgmt_collab_app_obj_def: String,
+}
+impl<'de> serde::Deserialize<'de> for SrvcMgmtCollabAppFldDef {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for SrvcMgmtCollabAppFldDef {
+    const NAME: &'static str = "SrvcMgmtCollabAppFldDef";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "displayOrder",
+        "fieldApiName",
+        "fieldLabel",
+        "label",
+        "srvcMgmtCollabAppObjDef",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, skip_xml_markup_attribute, Keys};
+        let mut slot_full_name = None;
+        let mut slot_display_order = None;
+        let mut slot_field_api_name = None;
+        let mut slot_field_label = None;
+        let mut slot_label = None;
+        let mut slot_srvc_mgmt_collab_app_obj_def = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(&mut slot_display_order, "displayOrder", &mut map)?,
+                Some(2) => read_single(&mut slot_field_api_name, "fieldApiName", &mut map)?,
+                Some(3) => read_single(&mut slot_field_label, "fieldLabel", &mut map)?,
+                Some(4) => read_single(&mut slot_label, "label", &mut map)?,
+                Some(5) => read_single(
+                    &mut slot_srvc_mgmt_collab_app_obj_def,
+                    "srvcMgmtCollabAppObjDef",
+                    &mut map,
+                )?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            display_order: slot_display_order.unwrap_or_default(),
+            field_api_name: slot_field_api_name.unwrap_or_default(),
+            field_label: slot_field_label.unwrap_or_default(),
+            label: slot_label.unwrap_or_default(),
+            srvc_mgmt_collab_app_obj_def: slot_srvc_mgmt_collab_app_obj_def.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl SrvcMgmtCollabAppFldDef {
@@ -299,7 +347,7 @@ impl crate::component::MetadataType for SrvcMgmtCollabAppFldDef {
 /// The Metadata API type `SrvcMgmtCollabAppObjDef`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-srvcmgmtcollabappobjdef.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct SrvcMgmtCollabAppObjDef {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -316,6 +364,63 @@ pub struct SrvcMgmtCollabAppObjDef {
     pub tab_name: String,
     #[serde(rename = "targetApplication")]
     pub target_application: CollabAppObjTargetApplication,
+}
+impl<'de> serde::Deserialize<'de> for SrvcMgmtCollabAppObjDef {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for SrvcMgmtCollabAppObjDef {
+    const NAME: &'static str = "SrvcMgmtCollabAppObjDef";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "collaborationChannel",
+        "isActive",
+        "label",
+        "objectApiName",
+        "tabName",
+        "targetApplication",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, required, skip_xml_markup_attribute, Keys};
+        let mut slot_full_name = None;
+        let mut slot_collaboration_channel = None;
+        let mut slot_is_active = None;
+        let mut slot_label = None;
+        let mut slot_object_api_name = None;
+        let mut slot_tab_name = None;
+        let mut slot_target_application = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(
+                    &mut slot_collaboration_channel,
+                    "collaborationChannel",
+                    &mut map,
+                )?,
+                Some(2) => read_single(&mut slot_is_active, "isActive", &mut map)?,
+                Some(3) => read_single(&mut slot_label, "label", &mut map)?,
+                Some(4) => read_single(&mut slot_object_api_name, "objectApiName", &mut map)?,
+                Some(5) => read_single(&mut slot_tab_name, "tabName", &mut map)?,
+                Some(6) => {
+                    read_single(&mut slot_target_application, "targetApplication", &mut map)?
+                }
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        let slot_collaboration_channel =
+            required(slot_collaboration_channel, "collaborationChannel", &map)?;
+        let slot_target_application = required(slot_target_application, "targetApplication", &map)?;
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            collaboration_channel: slot_collaboration_channel,
+            is_active: slot_is_active.unwrap_or_default(),
+            label: slot_label.unwrap_or_default(),
+            object_api_name: slot_object_api_name.unwrap_or_default(),
+            tab_name: slot_tab_name.unwrap_or_default(),
+            target_application: slot_target_application,
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl SrvcMgmtCollabAppObjDef {

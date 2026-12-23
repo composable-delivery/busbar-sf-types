@@ -61,7 +61,7 @@ pub(crate) static CCRD_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
 impl crate::descriptor::Described for CCRDType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &CCRD_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ClaimCoverageProdtProcDef {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -92,6 +92,69 @@ pub struct ClaimCoverageProdtProcDef {
     pub master_label: String,
     #[serde(rename = "policyCoverageProdt", default)]
     pub policy_coverage_prodt: String,
+}
+impl<'de> serde::Deserialize<'de> for ClaimCoverageProdtProcDef {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for ClaimCoverageProdtProcDef {
+    const NAME: &'static str = "ClaimCoverageProdtProcDef";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "active",
+        "calcAdjustmentDef",
+        "claimPaymentType",
+        "displayFieldSet",
+        "limitProcessingDef",
+        "masterLabel",
+        "policyCoverageProdt",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, required, skip_xml_markup_attribute, Keys};
+        let mut slot_full_name = None;
+        let mut slot_active = None;
+        let mut slot_calc_adjustment_def = None;
+        let mut slot_claim_payment_type = None;
+        let mut slot_display_field_set = None;
+        let mut slot_limit_processing_def = None;
+        let mut slot_master_label = None;
+        let mut slot_policy_coverage_prodt = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(&mut slot_active, "active", &mut map)?,
+                Some(2) => {
+                    read_single(&mut slot_calc_adjustment_def, "calcAdjustmentDef", &mut map)?
+                }
+                Some(3) => read_single(&mut slot_claim_payment_type, "claimPaymentType", &mut map)?,
+                Some(4) => read_single(&mut slot_display_field_set, "displayFieldSet", &mut map)?,
+                Some(5) => read_single(
+                    &mut slot_limit_processing_def,
+                    "limitProcessingDef",
+                    &mut map,
+                )?,
+                Some(6) => read_single(&mut slot_master_label, "masterLabel", &mut map)?,
+                Some(7) => read_single(
+                    &mut slot_policy_coverage_prodt,
+                    "policyCoverageProdt",
+                    &mut map,
+                )?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        let slot_claim_payment_type = required(slot_claim_payment_type, "claimPaymentType", &map)?;
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            active: slot_active.unwrap_or_default(),
+            calc_adjustment_def: slot_calc_adjustment_def.unwrap_or_default(),
+            claim_payment_type: slot_claim_payment_type,
+            display_field_set: slot_display_field_set.unwrap_or_default(),
+            limit_processing_def: slot_limit_processing_def.unwrap_or_default(),
+            master_label: slot_master_label.unwrap_or_default(),
+            policy_coverage_prodt: slot_policy_coverage_prodt.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl ClaimCoverageProdtProcDef {
@@ -280,7 +343,7 @@ impl crate::component::MetadataType for ClaimCoverageProdtProcDef {
 /// The Metadata API type `InsPlcyLimitConsumptionRule`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-insplcylimitconsumptionrule.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct InsPlcyLimitConsumptionRule {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -297,6 +360,63 @@ pub struct InsPlcyLimitConsumptionRule {
     pub master_label: String,
     #[serde(rename = "policyProduct", default)]
     pub policy_product: String,
+}
+impl<'de> serde::Deserialize<'de> for InsPlcyLimitConsumptionRule {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for InsPlcyLimitConsumptionRule {
+    const NAME: &'static str = "InsPlcyLimitConsumptionRule";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "consumptionMode",
+        "isEnabled",
+        "isEnabledForAssets",
+        "isEnabledForParticipants",
+        "masterLabel",
+        "policyProduct",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, required, skip_xml_markup_attribute, Keys};
+        let mut slot_full_name = None;
+        let mut slot_consumption_mode = None;
+        let mut slot_is_enabled = None;
+        let mut slot_is_enabled_for_assets = None;
+        let mut slot_is_enabled_for_participants = None;
+        let mut slot_master_label = None;
+        let mut slot_policy_product = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(&mut slot_consumption_mode, "consumptionMode", &mut map)?,
+                Some(2) => read_single(&mut slot_is_enabled, "isEnabled", &mut map)?,
+                Some(3) => read_single(
+                    &mut slot_is_enabled_for_assets,
+                    "isEnabledForAssets",
+                    &mut map,
+                )?,
+                Some(4) => read_single(
+                    &mut slot_is_enabled_for_participants,
+                    "isEnabledForParticipants",
+                    &mut map,
+                )?,
+                Some(5) => read_single(&mut slot_master_label, "masterLabel", &mut map)?,
+                Some(6) => read_single(&mut slot_policy_product, "policyProduct", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        let slot_consumption_mode = required(slot_consumption_mode, "consumptionMode", &map)?;
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            consumption_mode: slot_consumption_mode,
+            is_enabled: slot_is_enabled.unwrap_or_default(),
+            is_enabled_for_assets: slot_is_enabled_for_assets.unwrap_or_default(),
+            is_enabled_for_participants: slot_is_enabled_for_participants.unwrap_or_default(),
+            master_label: slot_master_label.unwrap_or_default(),
+            policy_product: slot_policy_product.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl InsPlcyLimitConsumptionRule {

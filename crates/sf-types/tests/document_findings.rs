@@ -52,13 +52,22 @@ struct Gadget {
     name: String,
 }
 
-static GADGET_FIELDS: [FieldDescriptor; 1] = [FieldDescriptor::new(
-    "name",
-    "name",
-    Presence::Required,
-    Multiplicity::One,
-    FieldTarget::Scalar(ScalarKind::String),
-)];
+static GADGET_FIELDS: [FieldDescriptor; 2] = [
+    FieldDescriptor::new(
+        "kind",
+        "@kind",
+        Presence::Required,
+        Multiplicity::One,
+        FieldTarget::Scalar(ScalarKind::String),
+    ),
+    FieldDescriptor::new(
+        "name",
+        "name",
+        Presence::Required,
+        Multiplicity::One,
+        FieldTarget::Scalar(ScalarKind::String),
+    ),
+];
 static GADGET_DESCRIPTOR: TypeDescriptor = TypeDescriptor::new(
     "Gadget",
     Some("Gadget"),
@@ -136,7 +145,7 @@ fn from_metadata_xml_refuses_an_undeclared_element_and_lists_it() {
         .expect_err("an undeclared element");
     assert_eq!(
         error.to_string(),
-        "the document holds elements the type does not declare: Widget/colour"
+        "the document holds elements or attributes the type does not declare: Widget/colour"
     );
     assert!(std::error::Error::source(&error).is_none());
     assert!(!format!("{error:?}").contains("s3cret"), "{error:?}");
@@ -187,7 +196,7 @@ fn from_metadata_xml_refuses_a_document_of_another_type() {
         .expect_err("the root is another type's");
     assert_eq!(
         error.to_string(),
-        "the document holds elements the type does not declare: Other"
+        "the document holds elements or attributes the type does not declare: Other"
     );
     assert!(!format!("{error:?}").contains("s3cret"), "{error:?}");
 }

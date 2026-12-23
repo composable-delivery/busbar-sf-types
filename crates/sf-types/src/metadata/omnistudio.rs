@@ -34,7 +34,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for ComponentInstance {
         "visibilityRule",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, Keys};
+        use crate::struct_reader::{append, read_single, skip_xml_markup_attribute, Keys};
         let mut slot_component_instance_properties = Default::default();
         let mut slot_component_name = None;
         let mut slot_identifier = None;
@@ -45,7 +45,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for ComponentInstance {
                 Some(1) => read_single(&mut slot_component_name, "componentName", &mut map)?,
                 Some(2) => read_single(&mut slot_identifier, "identifier", &mut map)?,
                 Some(3) => read_single(&mut slot_visibility_rule, "visibilityRule", &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -159,22 +159,52 @@ pub(crate) static COMPONENT_INSTANCE_DESCRIPTOR: crate::descriptor::TypeDescript
 impl crate::descriptor::Described for ComponentInstance {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &COMPONENT_INSTANCE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ComponentInstanceProperty {
     #[serde(rename = "name", default, skip_serializing_if = "Option::is_none")]
     pub name: Option<String>,
-    #[serde(
-        rename = "type",
-        default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "type", default, skip_serializing_if = "Option::is_none")]
     pub r#type: Option<ComponentInstancePropertyTypeEnum>,
     #[serde(rename = "value", default, skip_serializing_if = "Option::is_none")]
     pub value: Option<String>,
     #[serde(rename = "valueList", default, skip_serializing_if = "Option::is_none")]
     pub value_list: Option<ComponentInstancePropertyList>,
+}
+impl<'de> serde::Deserialize<'de> for ComponentInstanceProperty {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for ComponentInstanceProperty {
+    const NAME: &'static str = "ComponentInstanceProperty";
+    const FIELDS: &'static [&'static str] = &["name", "type", "value", "valueList"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, read_single_as, skip_xml_markup_attribute, Keys};
+        let mut slot_name = None;
+        let mut slot_type = None;
+        let mut slot_value = None;
+        let mut slot_value_list = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(1) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_type,
+                    "type",
+                    &mut map,
+                )?,
+                Some(2) => read_single(&mut slot_value, "value", &mut map)?,
+                Some(3) => read_single(&mut slot_value_list, "valueList", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            name: slot_name.unwrap_or_default(),
+            r#type: slot_type.unwrap_or_default(),
+            value: slot_value.unwrap_or_default(),
+            value_list: slot_value_list.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl ComponentInstanceProperty {
@@ -286,12 +316,12 @@ impl<'de> crate::struct_reader::FromMap<'de> for ComponentInstancePropertyList {
     const NAME: &'static str = "ComponentInstancePropertyList";
     const FIELDS: &'static [&'static str] = &["valueListItems"];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, Keys};
+        use crate::struct_reader::{append, skip_xml_markup_attribute, Keys};
         let mut slot_value_list_items = Default::default();
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
                 Some(0) => append(&mut slot_value_list_items, &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -344,7 +374,7 @@ impl crate::descriptor::Described for ComponentInstancePropertyList {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &COMPONENT_INSTANCE_PROPERTY_LIST_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ComponentInstancePropertyListItem {
     #[serde(rename = "value", default, skip_serializing_if = "Option::is_none")]
@@ -355,6 +385,31 @@ pub struct ComponentInstancePropertyListItem {
         skip_serializing_if = "Option::is_none"
     )]
     pub visibility_rule: Option<crate::common::UiFormulaRule>,
+}
+impl<'de> serde::Deserialize<'de> for ComponentInstancePropertyListItem {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for ComponentInstancePropertyListItem {
+    const NAME: &'static str = "ComponentInstancePropertyListItem";
+    const FIELDS: &'static [&'static str] = &["value", "visibilityRule"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, skip_xml_markup_attribute, Keys};
+        let mut slot_value = None;
+        let mut slot_visibility_rule = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_value, "value", &mut map)?,
+                Some(1) => read_single(&mut slot_visibility_rule, "visibilityRule", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            value: slot_value.unwrap_or_default(),
+            visibility_rule: slot_visibility_rule.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl ComponentInstancePropertyListItem {
@@ -509,7 +564,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for FieldInstance {
         "visibilityRule",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, Keys};
+        use crate::struct_reader::{append, read_single, skip_xml_markup_attribute, Keys};
         let mut slot_field_instance_properties = Default::default();
         let mut slot_field_item = None;
         let mut slot_identifier = None;
@@ -520,7 +575,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for FieldInstance {
                 Some(1) => read_single(&mut slot_field_item, "fieldItem", &mut map)?,
                 Some(2) => read_single(&mut slot_identifier, "identifier", &mut map)?,
                 Some(3) => read_single(&mut slot_visibility_rule, "visibilityRule", &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -634,13 +689,38 @@ pub(crate) static FIELD_INSTANCE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
 impl crate::descriptor::Described for FieldInstance {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FIELD_INSTANCE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct FieldInstanceProperty {
     #[serde(rename = "name", default, skip_serializing_if = "Option::is_none")]
     pub name: Option<String>,
     #[serde(rename = "value", default, skip_serializing_if = "Option::is_none")]
     pub value: Option<String>,
+}
+impl<'de> serde::Deserialize<'de> for FieldInstanceProperty {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for FieldInstanceProperty {
+    const NAME: &'static str = "FieldInstanceProperty";
+    const FIELDS: &'static [&'static str] = &["name", "value"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, skip_xml_markup_attribute, Keys};
+        let mut slot_name = None;
+        let mut slot_value = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(1) => read_single(&mut slot_value, "value", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            name: slot_name.unwrap_or_default(),
+            value: slot_value.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl FieldInstanceProperty {
@@ -773,7 +853,9 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlexiPage {
         "type",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, required, Keys};
+        use crate::struct_reader::{
+            append, read_single, required, skip_xml_markup_attribute, Keys,
+        };
         let mut slot_full_name = None;
         let mut slot_description = None;
         let mut slot_events = Default::default();
@@ -802,7 +884,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlexiPage {
                 Some(8) => read_single(&mut slot_sobject_type, "sobjectType", &mut map)?,
                 Some(9) => read_single(&mut slot_template, "template", &mut map)?,
                 Some(10) => read_single(&mut slot_type, "type", &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         let slot_type = required(slot_type, "type", &map)?;
@@ -1089,7 +1171,9 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlexiPageEvent {
     const FIELDS: &'static [&'static str] =
         &["sourceName", "sourceProperties", "sourceType", "targets"];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, required, Keys};
+        use crate::struct_reader::{
+            append, read_single, required, skip_xml_markup_attribute, Keys,
+        };
         let mut slot_source_name = None;
         let mut slot_source_properties = Default::default();
         let mut slot_source_type = None;
@@ -1100,7 +1184,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlexiPageEvent {
                 Some(1) => append(&mut slot_source_properties, &mut map)?,
                 Some(2) => read_single(&mut slot_source_type, "sourceType", &mut map)?,
                 Some(3) => append(&mut slot_targets, &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         let slot_source_type = required(slot_source_type, "sourceType", &map)?;
@@ -1214,13 +1298,38 @@ pub(crate) static FLEXI_PAGE_EVENT_DESCRIPTOR: crate::descriptor::TypeDescriptor
 impl crate::descriptor::Described for FlexiPageEvent {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &FLEXI_PAGE_EVENT_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct FlexiPageEventPropertyMapping {
     #[serde(rename = "name", default)]
     pub name: String,
     #[serde(rename = "value", default, skip_serializing_if = "Option::is_none")]
     pub value: Option<String>,
+}
+impl<'de> serde::Deserialize<'de> for FlexiPageEventPropertyMapping {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for FlexiPageEventPropertyMapping {
+    const NAME: &'static str = "FlexiPageEventPropertyMapping";
+    const FIELDS: &'static [&'static str] = &["name", "value"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, skip_xml_markup_attribute, Keys};
+        let mut slot_name = None;
+        let mut slot_value = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(1) => read_single(&mut slot_value, "value", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            name: slot_name.unwrap_or_default(),
+            value: slot_value.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl FlexiPageEventPropertyMapping {
@@ -1286,13 +1395,38 @@ impl crate::descriptor::Described for FlexiPageEventPropertyMapping {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &FLEXI_PAGE_EVENT_PROPERTY_MAPPING_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct FlexiPageEventSourceProperty {
     #[serde(rename = "name", default)]
     pub name: String,
     #[serde(rename = "value", default)]
     pub value: String,
+}
+impl<'de> serde::Deserialize<'de> for FlexiPageEventSourceProperty {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for FlexiPageEventSourceProperty {
+    const NAME: &'static str = "FlexiPageEventSourceProperty";
+    const FIELDS: &'static [&'static str] = &["name", "value"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, skip_xml_markup_attribute, Keys};
+        let mut slot_name = None;
+        let mut slot_value = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(1) => read_single(&mut slot_value, "value", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            name: slot_name.unwrap_or_default(),
+            value: slot_value.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl FlexiPageEventSourceProperty {
@@ -1381,7 +1515,9 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlexiPageEventTarget {
     const NAME: &'static str = "FlexiPageEventTarget";
     const FIELDS: &'static [&'static str] = &["mappings", "method", "name", "properties", "type"];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, required, Keys};
+        use crate::struct_reader::{
+            append, read_single, required, skip_xml_markup_attribute, Keys,
+        };
         let mut slot_mappings = Default::default();
         let mut slot_method = None;
         let mut slot_name = None;
@@ -1394,7 +1530,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlexiPageEventTarget {
                 Some(2) => read_single(&mut slot_name, "name", &mut map)?,
                 Some(3) => append(&mut slot_properties, &mut map)?,
                 Some(4) => read_single(&mut slot_type, "type", &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         let slot_type = required(slot_type, "type", &map)?;
@@ -1535,13 +1671,38 @@ impl crate::descriptor::Described for FlexiPageEventTarget {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &FLEXI_PAGE_EVENT_TARGET_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct FlexiPageEventTargetProperty {
     #[serde(rename = "name", default)]
     pub name: String,
     #[serde(rename = "value", default)]
     pub value: String,
+}
+impl<'de> serde::Deserialize<'de> for FlexiPageEventTargetProperty {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for FlexiPageEventTargetProperty {
+    const NAME: &'static str = "FlexiPageEventTargetProperty";
+    const FIELDS: &'static [&'static str] = &["name", "value"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, skip_xml_markup_attribute, Keys};
+        let mut slot_name = None;
+        let mut slot_value = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_name, "name", &mut map)?,
+                Some(1) => read_single(&mut slot_value, "value", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            name: slot_name.unwrap_or_default(),
+            value: slot_value.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl FlexiPageEventTargetProperty {
@@ -1661,7 +1822,9 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlexiPageRegion {
         "componentInstances",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, read_single_as, required, Keys};
+        use crate::struct_reader::{
+            append, read_single, read_single_as, required, skip_xml_markup_attribute, Keys,
+        };
         let mut slot_appendable = None;
         let mut slot_item_instances = Default::default();
         let mut slot_mode = None;
@@ -1696,7 +1859,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlexiPageRegion {
                 )?,
                 Some(6) => read_single(&mut slot_type, "type", &mut map)?,
                 Some(7) => append(&mut slot_component_instances, &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         let slot_type = required(slot_type, "type", &map)?;
@@ -2038,14 +2201,14 @@ impl<'de> crate::struct_reader::FromMap<'de> for FlexiPageTemplateInstance {
     const NAME: &'static str = "FlexiPageTemplateInstance";
     const FIELDS: &'static [&'static str] = &["name", "properties"];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, Keys};
+        use crate::struct_reader::{append, read_single, skip_xml_markup_attribute, Keys};
         let mut slot_name = None;
         let mut slot_properties = Default::default();
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
                 Some(0) => read_single(&mut slot_name, "name", &mut map)?,
                 Some(1) => append(&mut slot_properties, &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -2499,7 +2662,7 @@ impl crate::descriptor::Described for FlexipageEventTargetTypeEnum {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &FLEXIPAGE_EVENT_TARGET_TYPE_ENUM_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ItemInstance {
     #[serde(
@@ -2514,6 +2677,33 @@ pub struct ItemInstance {
         skip_serializing_if = "Option::is_none"
     )]
     pub field_instance: Option<FieldInstance>,
+}
+impl<'de> serde::Deserialize<'de> for ItemInstance {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for ItemInstance {
+    const NAME: &'static str = "ItemInstance";
+    const FIELDS: &'static [&'static str] = &["componentInstance", "fieldInstance"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, skip_xml_markup_attribute, Keys};
+        let mut slot_component_instance = None;
+        let mut slot_field_instance = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => {
+                    read_single(&mut slot_component_instance, "componentInstance", &mut map)?
+                }
+                Some(1) => read_single(&mut slot_field_instance, "fieldInstance", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            component_instance: slot_component_instance.unwrap_or_default(),
+            field_instance: slot_field_instance.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl ItemInstance {
@@ -2638,7 +2828,7 @@ impl crate::descriptor::Described for OmniAnalyticsComponentType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &OMNI_ANALYTICS_COMPONENT_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct OmniExtTrackingEventDef {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -2671,6 +2861,72 @@ pub struct OmniExtTrackingEventDef {
     pub omni_ext_tracking_event_def_key: Option<String>,
     #[serde(rename = "payloadTemplate", default)]
     pub payload_template: String,
+}
+impl<'de> serde::Deserialize<'de> for OmniExtTrackingEventDef {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for OmniExtTrackingEventDef {
+    const NAME: &'static str = "OmniExtTrackingEventDef";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "componentType",
+        "description",
+        "developerName",
+        "inclusionRule",
+        "masterLabel",
+        "omniExtTrackingDef",
+        "omniExtTrackingEventDefKey",
+        "payloadTemplate",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, required, skip_xml_markup_attribute, Keys};
+        let mut slot_full_name = None;
+        let mut slot_component_type = None;
+        let mut slot_description = None;
+        let mut slot_developer_name = None;
+        let mut slot_inclusion_rule = None;
+        let mut slot_master_label = None;
+        let mut slot_omni_ext_tracking_def = None;
+        let mut slot_omni_ext_tracking_event_def_key = None;
+        let mut slot_payload_template = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(&mut slot_component_type, "componentType", &mut map)?,
+                Some(2) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(3) => read_single(&mut slot_developer_name, "developerName", &mut map)?,
+                Some(4) => read_single(&mut slot_inclusion_rule, "inclusionRule", &mut map)?,
+                Some(5) => read_single(&mut slot_master_label, "masterLabel", &mut map)?,
+                Some(6) => read_single(
+                    &mut slot_omni_ext_tracking_def,
+                    "omniExtTrackingDef",
+                    &mut map,
+                )?,
+                Some(7) => read_single(
+                    &mut slot_omni_ext_tracking_event_def_key,
+                    "omniExtTrackingEventDefKey",
+                    &mut map,
+                )?,
+                Some(8) => read_single(&mut slot_payload_template, "payloadTemplate", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        let slot_component_type = required(slot_component_type, "componentType", &map)?;
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            component_type: slot_component_type,
+            description: slot_description.unwrap_or_default(),
+            developer_name: slot_developer_name.unwrap_or_default(),
+            inclusion_rule: slot_inclusion_rule.unwrap_or_default(),
+            master_label: slot_master_label.unwrap_or_default(),
+            omni_ext_tracking_def: slot_omni_ext_tracking_def.unwrap_or_default(),
+            omni_ext_tracking_event_def_key: slot_omni_ext_tracking_event_def_key
+                .unwrap_or_default(),
+            payload_template: slot_payload_template.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl OmniExtTrackingEventDef {
@@ -2879,7 +3135,7 @@ impl crate::component::MetadataType for OmniExtTrackingEventDef {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct OmniTrackingComponentDef {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -2911,6 +3167,62 @@ pub struct OmniTrackingComponentDef {
         skip_serializing_if = "Option::is_none"
     )]
     pub omni_tracking_group: Option<String>,
+}
+impl<'de> serde::Deserialize<'de> for OmniTrackingComponentDef {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for OmniTrackingComponentDef {
+    const NAME: &'static str = "OmniTrackingComponentDef";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "componentType",
+        "componentVersion",
+        "developerName",
+        "masterLabel",
+        "omniTrackingComponentDefKey",
+        "omniTrackingGroup",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, required, skip_xml_markup_attribute, Keys};
+        let mut slot_full_name = None;
+        let mut slot_component_type = None;
+        let mut slot_component_version = None;
+        let mut slot_developer_name = None;
+        let mut slot_master_label = None;
+        let mut slot_omni_tracking_component_def_key = None;
+        let mut slot_omni_tracking_group = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(&mut slot_component_type, "componentType", &mut map)?,
+                Some(2) => read_single(&mut slot_component_version, "componentVersion", &mut map)?,
+                Some(3) => read_single(&mut slot_developer_name, "developerName", &mut map)?,
+                Some(4) => read_single(&mut slot_master_label, "masterLabel", &mut map)?,
+                Some(5) => read_single(
+                    &mut slot_omni_tracking_component_def_key,
+                    "omniTrackingComponentDefKey",
+                    &mut map,
+                )?,
+                Some(6) => {
+                    read_single(&mut slot_omni_tracking_group, "omniTrackingGroup", &mut map)?
+                }
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        let slot_component_type = required(slot_component_type, "componentType", &map)?;
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            component_type: slot_component_type,
+            component_version: slot_component_version.unwrap_or_default(),
+            developer_name: slot_developer_name.unwrap_or_default(),
+            master_label: slot_master_label.unwrap_or_default(),
+            omni_tracking_component_def_key: slot_omni_tracking_component_def_key
+                .unwrap_or_default(),
+            omni_tracking_group: slot_omni_tracking_group.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl OmniTrackingComponentDef {

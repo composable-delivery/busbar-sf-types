@@ -33,7 +33,7 @@ use thiserror::Error;
 /// text of an undeclared value.
 ///
 /// ```text
-/// the document holds elements the type does not declare: ApexClass/packageName
+/// the document holds elements or attributes the type does not declare: ApexClass/packageName
 /// the document holds enum values the type does not declare, in: ApexClass/status
 /// the document states xsi:nil for elements the type requires a value of: ApexClass/apiVersion
 /// ```
@@ -338,7 +338,8 @@ pub(crate) fn deserialize_unchecked<T: MetadataType>(
         .resolver_mut()
         .set_max_namespace_bindings(namespace_bindings_bound(limits));
     deserializer.recursion_limit(typed_read_depth(limits));
-    T::deserialize(&mut deserializer).map_err(|e| XmlError::Deserialize(Box::new(e)))
+    crate::struct_reader::reading_checked_xml(|| T::deserialize(&mut deserializer))
+        .map_err(|e| XmlError::Deserialize(Box::new(e)))
 }
 
 /// The most elements a typed read follows open at once under `limits`: the smaller of

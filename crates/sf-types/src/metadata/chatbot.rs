@@ -103,7 +103,9 @@ impl<'de> crate::struct_reader::FromMap<'de> for Bot {
         "type",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        use crate::struct_reader::{
+            append, read_single, read_single_as, skip_xml_markup_attribute, Keys,
+        };
         let mut slot_full_name = None;
         let mut slot_agent_dsl_enabled = None;
         let mut slot_agent_template = None;
@@ -170,7 +172,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for Bot {
                     "type",
                     &mut map,
                 )?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -591,7 +593,9 @@ impl<'de> crate::struct_reader::FromMap<'de> for BotBlock {
         "richContentEnabled",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        use crate::struct_reader::{
+            append, read_single, read_single_as, skip_xml_markup_attribute, Keys,
+        };
         let mut slot_full_name = None;
         let mut slot_bot_block_versions = Default::default();
         let mut slot_description = None;
@@ -610,7 +614,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for BotBlock {
                     "richContentEnabled",
                     &mut map,
                 )?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -818,7 +822,9 @@ impl<'de> crate::struct_reader::FromMap<'de> for BotBlockVersion {
         "status",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, required, Keys};
+        use crate::struct_reader::{
+            append, read_single, required, skip_xml_markup_attribute, Keys,
+        };
         let mut slot_full_name = None;
         let mut slot_bot_dialogs = Default::default();
         let mut slot_conversation_goals = Default::default();
@@ -843,7 +849,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for BotBlockVersion {
                 Some(6) => read_single(&mut slot_ml_domain, "mlDomain", &mut map)?,
                 Some(7) => read_single(&mut slot_permission_set, "permissionSet", &mut map)?,
                 Some(8) => read_single(&mut slot_status, "status", &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         let slot_status = required(slot_status, "status", &map)?;
@@ -1073,7 +1079,7 @@ impl crate::component::MetadataType for BotBlockVersion {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct BotDialogGroup {
     #[serde(
@@ -1086,6 +1092,34 @@ pub struct BotDialogGroup {
     pub developer_name: String,
     #[serde(rename = "label", default)]
     pub label: String,
+}
+impl<'de> serde::Deserialize<'de> for BotDialogGroup {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for BotDialogGroup {
+    const NAME: &'static str = "BotDialogGroup";
+    const FIELDS: &'static [&'static str] = &["description", "developerName", "label"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, skip_xml_markup_attribute, Keys};
+        let mut slot_description = None;
+        let mut slot_developer_name = None;
+        let mut slot_label = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(1) => read_single(&mut slot_developer_name, "developerName", &mut map)?,
+                Some(2) => read_single(&mut slot_label, "label", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            description: slot_description.unwrap_or_default(),
+            developer_name: slot_developer_name.unwrap_or_default(),
+            label: slot_label.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl BotDialogGroup {
@@ -1323,7 +1357,9 @@ impl<'de> crate::struct_reader::FromMap<'de> for BotTemplate {
         "type",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        use crate::struct_reader::{
+            append, read_single, read_single_as, skip_xml_markup_attribute, Keys,
+        };
         let mut slot_full_name = None;
         let mut slot_agent_type = None;
         let mut slot_bot_dialog_groups = Default::default();
@@ -1374,7 +1410,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for BotTemplate {
                     "type",
                     &mut map,
                 )?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -1976,7 +2012,9 @@ impl<'de> crate::struct_reader::FromMap<'de> for BotVersion {
         "welcomeRecommendations",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, read_single_as, Keys};
+        use crate::struct_reader::{
+            append, read_single, read_single_as, skip_xml_markup_attribute, Keys,
+        };
         let mut slot_full_name = None;
         let mut slot_article_answers_gpt_enabled = None;
         let mut slot_bot_dialog_groups = Default::default();
@@ -2119,7 +2157,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for BotVersion {
                     &mut map,
                 )?,
                 Some(31) => append(&mut slot_welcome_recommendations, &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -2871,18 +2909,46 @@ impl crate::descriptor::Described for ConvDefBlockVersionStatus {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &CONV_DEF_BLOCK_VERSION_STATUS_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ConversationDefinitionChannelProvider {
     #[serde(
         rename = "agentRequired",
         default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub agent_required: Option<bool>,
     #[serde(rename = "chatButtonName", default)]
     pub chat_button_name: String,
+}
+impl<'de> serde::Deserialize<'de> for ConversationDefinitionChannelProvider {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for ConversationDefinitionChannelProvider {
+    const NAME: &'static str = "ConversationDefinitionChannelProvider";
+    const FIELDS: &'static [&'static str] = &["agentRequired", "chatButtonName"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, read_single_as, skip_xml_markup_attribute, Keys};
+        let mut slot_agent_required = None;
+        let mut slot_chat_button_name = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_agent_required,
+                    "agentRequired",
+                    &mut map,
+                )?,
+                Some(1) => read_single(&mut slot_chat_button_name, "chatButtonName", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            agent_required: slot_agent_required.unwrap_or_default(),
+            chat_button_name: slot_chat_button_name.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl ConversationDefinitionChannelProvider {
@@ -2944,13 +3010,38 @@ impl crate::descriptor::Described for ConversationDefinitionChannelProvider {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &CONVERSATION_DEFINITION_CHANNEL_PROVIDER_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ConversationDefinitionGoal {
     #[serde(rename = "developerName", default)]
     pub developer_name: String,
     #[serde(rename = "label", default)]
     pub label: String,
+}
+impl<'de> serde::Deserialize<'de> for ConversationDefinitionGoal {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for ConversationDefinitionGoal {
+    const NAME: &'static str = "ConversationDefinitionGoal";
+    const FIELDS: &'static [&'static str] = &["developerName", "label"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, skip_xml_markup_attribute, Keys};
+        let mut slot_developer_name = None;
+        let mut slot_label = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_developer_name, "developerName", &mut map)?,
+                Some(1) => read_single(&mut slot_label, "label", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            developer_name: slot_developer_name.unwrap_or_default(),
+            label: slot_label.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl ConversationDefinitionGoal {
@@ -3016,15 +3107,10 @@ impl crate::descriptor::Described for ConversationDefinitionGoal {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &CONVERSATION_DEFINITION_GOAL_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ConversationDefinitionNlpProvider {
-    #[serde(
-        rename = "language",
-        default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "language", default, skip_serializing_if = "Option::is_none")]
     pub language: Option<crate::common::Language>,
     #[serde(
         rename = "nlpProviderName",
@@ -3034,6 +3120,41 @@ pub struct ConversationDefinitionNlpProvider {
     pub nlp_provider_name: Option<String>,
     #[serde(rename = "nlpProviderType")]
     pub nlp_provider_type: ConversationDefinitionNlpProviderType,
+}
+impl<'de> serde::Deserialize<'de> for ConversationDefinitionNlpProvider {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for ConversationDefinitionNlpProvider {
+    const NAME: &'static str = "ConversationDefinitionNlpProvider";
+    const FIELDS: &'static [&'static str] = &["language", "nlpProviderName", "nlpProviderType"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{
+            read_single, read_single_as, required, skip_xml_markup_attribute, Keys,
+        };
+        let mut slot_language = None;
+        let mut slot_nlp_provider_name = None;
+        let mut slot_nlp_provider_type = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_language,
+                    "language",
+                    &mut map,
+                )?,
+                Some(1) => read_single(&mut slot_nlp_provider_name, "nlpProviderName", &mut map)?,
+                Some(2) => read_single(&mut slot_nlp_provider_type, "nlpProviderType", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        let slot_nlp_provider_type = required(slot_nlp_provider_type, "nlpProviderType", &map)?;
+        Ok(Self {
+            language: slot_language.unwrap_or_default(),
+            nlp_provider_name: slot_nlp_provider_name.unwrap_or_default(),
+            nlp_provider_type: slot_nlp_provider_type,
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl ConversationDefinitionNlpProvider {
@@ -3181,11 +3302,35 @@ impl crate::descriptor::Described for ConversationDefinitionNlpProviderType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &CONVERSATION_DEFINITION_NLP_PROVIDER_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ConversationDefinitionPlanner {
     #[serde(rename = "genAiPlannerName", default)]
     pub gen_ai_planner_name: String,
+}
+impl<'de> serde::Deserialize<'de> for ConversationDefinitionPlanner {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for ConversationDefinitionPlanner {
+    const NAME: &'static str = "ConversationDefinitionPlanner";
+    const FIELDS: &'static [&'static str] = &["genAiPlannerName"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, skip_xml_markup_attribute, Keys};
+        let mut slot_gen_ai_planner_name = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => {
+                    read_single(&mut slot_gen_ai_planner_name, "genAiPlannerName", &mut map)?
+                }
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            gen_ai_planner_name: slot_gen_ai_planner_name.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl ConversationDefinitionPlanner {
@@ -3229,13 +3374,39 @@ impl crate::descriptor::Described for ConversationDefinitionPlanner {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &CONVERSATION_DEFINITION_PLANNER_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ConversationSystemDialog {
     #[serde(rename = "dialog", default)]
     pub dialog: String,
     #[serde(rename = "type")]
     pub r#type: ConversationSystemDialogType,
+}
+impl<'de> serde::Deserialize<'de> for ConversationSystemDialog {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for ConversationSystemDialog {
+    const NAME: &'static str = "ConversationSystemDialog";
+    const FIELDS: &'static [&'static str] = &["dialog", "type"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, required, skip_xml_markup_attribute, Keys};
+        let mut slot_dialog = None;
+        let mut slot_type = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_dialog, "dialog", &mut map)?,
+                Some(1) => read_single(&mut slot_type, "type", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        let slot_type = required(slot_type, "type", &map)?;
+        Ok(Self {
+            dialog: slot_dialog.unwrap_or_default(),
+            r#type: slot_type,
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl ConversationSystemDialog {
@@ -3383,7 +3554,7 @@ impl crate::descriptor::Described for ConversationSystemDialogType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &CONVERSATION_SYSTEM_DIALOG_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct EinsteinDealInsightsSettings {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -3391,10 +3562,39 @@ pub struct EinsteinDealInsightsSettings {
     #[serde(
         rename = "enableUnlikelyToCloseThisMonth",
         default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub enable_unlikely_to_close_this_month: Option<bool>,
+}
+impl<'de> serde::Deserialize<'de> for EinsteinDealInsightsSettings {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for EinsteinDealInsightsSettings {
+    const NAME: &'static str = "EinsteinDealInsightsSettings";
+    const FIELDS: &'static [&'static str] = &["fullName", "enableUnlikelyToCloseThisMonth"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, read_single_as, skip_xml_markup_attribute, Keys};
+        let mut slot_full_name = None;
+        let mut slot_enable_unlikely_to_close_this_month = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_enable_unlikely_to_close_this_month,
+                    "enableUnlikelyToCloseThisMonth",
+                    &mut map,
+                )?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            enable_unlikely_to_close_this_month: slot_enable_unlikely_to_close_this_month
+                .unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl EinsteinDealInsightsSettings {
@@ -3494,7 +3694,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for LocalMlDomain {
     const NAME: &'static str = "LocalMlDomain";
     const FIELDS: &'static [&'static str] = &["label", "mlIntents", "mlSlotClasses", "name"];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, Keys};
+        use crate::struct_reader::{append, read_single, skip_xml_markup_attribute, Keys};
         let mut slot_label = None;
         let mut slot_ml_intents = Default::default();
         let mut slot_ml_slot_classes = Default::default();
@@ -3505,7 +3705,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for LocalMlDomain {
                 Some(1) => append(&mut slot_ml_intents, &mut map)?,
                 Some(2) => append(&mut slot_ml_slot_classes, &mut map)?,
                 Some(3) => read_single(&mut slot_name, "name", &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -3654,7 +3854,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for MlDomain {
         "mlSlotClasses",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, Keys};
+        use crate::struct_reader::{append, read_single, skip_xml_markup_attribute, Keys};
         let mut slot_full_name = None;
         let mut slot_description = None;
         let mut slot_label = None;
@@ -3667,7 +3867,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for MlDomain {
                 Some(2) => read_single(&mut slot_label, "label", &mut map)?,
                 Some(3) => append(&mut slot_ml_intents, &mut map)?,
                 Some(4) => append(&mut slot_ml_slot_classes, &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -3840,7 +4040,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for MlIntent {
         "relatedMlIntents",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, Keys};
+        use crate::struct_reader::{append, read_single, skip_xml_markup_attribute, Keys};
         let mut slot_description = None;
         let mut slot_developer_name = None;
         let mut slot_label = None;
@@ -3853,7 +4053,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for MlIntent {
                 Some(2) => read_single(&mut slot_label, "label", &mut map)?,
                 Some(3) => append(&mut slot_ml_intent_utterances, &mut map)?,
                 Some(4) => append(&mut slot_related_ml_intents, &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -3988,18 +4188,42 @@ pub(crate) static ML_INTENT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
 impl crate::descriptor::Described for MlIntent {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &ML_INTENT_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct MlIntentUtterance {
-    #[serde(
-        rename = "language",
-        default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "language", default, skip_serializing_if = "Option::is_none")]
     pub language: Option<crate::common::Language>,
     #[serde(rename = "utterance", default)]
     pub utterance: String,
+}
+impl<'de> serde::Deserialize<'de> for MlIntentUtterance {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for MlIntentUtterance {
+    const NAME: &'static str = "MlIntentUtterance";
+    const FIELDS: &'static [&'static str] = &["language", "utterance"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, read_single_as, skip_xml_markup_attribute, Keys};
+        let mut slot_language = None;
+        let mut slot_utterance = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_language,
+                    "language",
+                    &mut map,
+                )?,
+                Some(1) => read_single(&mut slot_utterance, "utterance", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            language: slot_language.unwrap_or_default(),
+            utterance: slot_utterance.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl MlIntentUtterance {
@@ -4064,11 +4288,33 @@ pub(crate) static ML_INTENT_UTTERANCE_DESCRIPTOR: crate::descriptor::TypeDescrip
 impl crate::descriptor::Described for MlIntentUtterance {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &ML_INTENT_UTTERANCE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct MlRelatedIntent {
     #[serde(rename = "relatedMlIntent", default)]
     pub related_ml_intent: String,
+}
+impl<'de> serde::Deserialize<'de> for MlRelatedIntent {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for MlRelatedIntent {
+    const NAME: &'static str = "MlRelatedIntent";
+    const FIELDS: &'static [&'static str] = &["relatedMlIntent"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, skip_xml_markup_attribute, Keys};
+        let mut slot_related_ml_intent = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_related_ml_intent, "relatedMlIntent", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            related_ml_intent: slot_related_ml_intent.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl MlRelatedIntent {
@@ -4158,7 +4404,9 @@ impl<'de> crate::struct_reader::FromMap<'de> for MlSlotClass {
         "mlSlotClassValues",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, read_single_as, required, Keys};
+        use crate::struct_reader::{
+            append, read_single, read_single_as, required, skip_xml_markup_attribute, Keys,
+        };
         let mut slot_data_type = None;
         let mut slot_description = None;
         let mut slot_developer_name = None;
@@ -4179,7 +4427,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for MlSlotClass {
                 )?,
                 Some(5) => read_single(&mut slot_label, "label", &mut map)?,
                 Some(6) => append(&mut slot_ml_slot_class_values, &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         let slot_data_type = required(slot_data_type, "dataType", &map)?;
@@ -4515,7 +4763,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for MlSlotClassValue {
     const NAME: &'static str = "MlSlotClassValue";
     const FIELDS: &'static [&'static str] = &["synonymGroup", "synonymGroups", "value"];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, Keys};
+        use crate::struct_reader::{append, read_single, skip_xml_markup_attribute, Keys};
         let mut slot_synonym_group = None;
         let mut slot_synonym_groups = Default::default();
         let mut slot_value = None;
@@ -4524,7 +4772,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for MlSlotClassValue {
                 Some(0) => read_single(&mut slot_synonym_group, "synonymGroup", &mut map)?,
                 Some(1) => append(&mut slot_synonym_groups, &mut map)?,
                 Some(2) => read_single(&mut slot_value, "value", &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -4618,7 +4866,7 @@ pub(crate) static ML_SLOT_CLASS_VALUE_DESCRIPTOR: crate::descriptor::TypeDescrip
 impl crate::descriptor::Described for MlSlotClassValue {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &ML_SLOT_CLASS_VALUE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct PageContextVariable {
     #[serde(
@@ -4639,6 +4887,47 @@ pub struct PageContextVariable {
     pub developer_name: String,
     #[serde(rename = "label", default)]
     pub label: String,
+}
+impl<'de> serde::Deserialize<'de> for PageContextVariable {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for PageContextVariable {
+    const NAME: &'static str = "PageContextVariable";
+    const FIELDS: &'static [&'static str] = &[
+        "SObjectType",
+        "dataType",
+        "description",
+        "developerName",
+        "label",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, required, skip_xml_markup_attribute, Keys};
+        let mut slot_s_object_type = None;
+        let mut slot_data_type = None;
+        let mut slot_description = None;
+        let mut slot_developer_name = None;
+        let mut slot_label = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_s_object_type, "SObjectType", &mut map)?,
+                Some(1) => read_single(&mut slot_data_type, "dataType", &mut map)?,
+                Some(2) => read_single(&mut slot_description, "description", &mut map)?,
+                Some(3) => read_single(&mut slot_developer_name, "developerName", &mut map)?,
+                Some(4) => read_single(&mut slot_label, "label", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        let slot_data_type = required(slot_data_type, "dataType", &map)?;
+        Ok(Self {
+            s_object_type: slot_s_object_type.unwrap_or_default(),
+            data_type: slot_data_type,
+            description: slot_description.unwrap_or_default(),
+            developer_name: slot_developer_name.unwrap_or_default(),
+            label: slot_label.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl PageContextVariable {
@@ -4762,7 +5051,7 @@ impl crate::descriptor::Described for PageContextVariable {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &PAGE_CONTEXT_VARIABLE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct WelcomeRecommendation {
     #[serde(
@@ -4771,6 +5060,28 @@ pub struct WelcomeRecommendation {
         skip_serializing_if = "Option::is_none"
     )]
     pub static_utterance: Option<String>,
+}
+impl<'de> serde::Deserialize<'de> for WelcomeRecommendation {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for WelcomeRecommendation {
+    const NAME: &'static str = "WelcomeRecommendation";
+    const FIELDS: &'static [&'static str] = &["staticUtterance"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, skip_xml_markup_attribute, Keys};
+        let mut slot_static_utterance = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_static_utterance, "staticUtterance", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            static_utterance: slot_static_utterance.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl WelcomeRecommendation {

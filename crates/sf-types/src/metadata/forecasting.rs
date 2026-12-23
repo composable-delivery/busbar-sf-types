@@ -3,7 +3,7 @@
 /// The Metadata API type `ForecastingFilter`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-forecastingfilter.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ForecastingFilter {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -33,12 +33,80 @@ pub struct ForecastingFilter {
     #[serde(
         rename = "isProtected",
         default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_protected: Option<bool>,
     #[serde(rename = "masterLabel", default)]
     pub master_label: String,
+}
+impl<'de> serde::Deserialize<'de> for ForecastingFilter {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for ForecastingFilter {
+    const NAME: &'static str = "ForecastingFilter";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "filterLogic",
+        "forecastingCustomCategory",
+        "forecastingType",
+        "forecastingTypeSource",
+        "forecastingTypeSourceCategory",
+        "isProtected",
+        "masterLabel",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, read_single_as, skip_xml_markup_attribute, Keys};
+        let mut slot_full_name = None;
+        let mut slot_filter_logic = None;
+        let mut slot_forecasting_custom_category = None;
+        let mut slot_forecasting_type = None;
+        let mut slot_forecasting_type_source = None;
+        let mut slot_forecasting_type_source_category = None;
+        let mut slot_is_protected = None;
+        let mut slot_master_label = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(&mut slot_filter_logic, "filterLogic", &mut map)?,
+                Some(2) => read_single(
+                    &mut slot_forecasting_custom_category,
+                    "forecastingCustomCategory",
+                    &mut map,
+                )?,
+                Some(3) => read_single(&mut slot_forecasting_type, "forecastingType", &mut map)?,
+                Some(4) => read_single(
+                    &mut slot_forecasting_type_source,
+                    "forecastingTypeSource",
+                    &mut map,
+                )?,
+                Some(5) => read_single(
+                    &mut slot_forecasting_type_source_category,
+                    "forecastingTypeSourceCategory",
+                    &mut map,
+                )?,
+                Some(6) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_protected,
+                    "isProtected",
+                    &mut map,
+                )?,
+                Some(7) => read_single(&mut slot_master_label, "masterLabel", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            filter_logic: slot_filter_logic.unwrap_or_default(),
+            forecasting_custom_category: slot_forecasting_custom_category.unwrap_or_default(),
+            forecasting_type: slot_forecasting_type.unwrap_or_default(),
+            forecasting_type_source: slot_forecasting_type_source.unwrap_or_default(),
+            forecasting_type_source_category: slot_forecasting_type_source_category
+                .unwrap_or_default(),
+            is_protected: slot_is_protected.unwrap_or_default(),
+            master_label: slot_master_label.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl ForecastingFilter {
@@ -235,7 +303,7 @@ impl crate::component::MetadataType for ForecastingFilter {
 /// The Metadata API type `ForecastingFilterCondition`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-forecastingfiltercondition.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ForecastingFilterCondition {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -255,7 +323,6 @@ pub struct ForecastingFilterCondition {
     #[serde(
         rename = "isProtected",
         default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_protected: Option<bool>,
@@ -267,6 +334,79 @@ pub struct ForecastingFilterCondition {
     pub sort_order: i32,
     #[serde(rename = "value", default, skip_serializing_if = "Option::is_none")]
     pub value: Option<String>,
+}
+impl<'de> serde::Deserialize<'de> for ForecastingFilterCondition {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for ForecastingFilterCondition {
+    const NAME: &'static str = "ForecastingFilterCondition";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "colName",
+        "fieldName",
+        "forecastingFilter",
+        "forecastingSourceDefinition",
+        "isProtected",
+        "masterLabel",
+        "operation",
+        "sortOrder",
+        "value",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{
+            read_single, read_single_as, required, skip_xml_markup_attribute, Keys,
+        };
+        let mut slot_full_name = None;
+        let mut slot_col_name = None;
+        let mut slot_field_name = None;
+        let mut slot_forecasting_filter = None;
+        let mut slot_forecasting_source_definition = None;
+        let mut slot_is_protected = None;
+        let mut slot_master_label = None;
+        let mut slot_operation = None;
+        let mut slot_sort_order = None;
+        let mut slot_value = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(&mut slot_col_name, "colName", &mut map)?,
+                Some(2) => read_single(&mut slot_field_name, "fieldName", &mut map)?,
+                Some(3) => {
+                    read_single(&mut slot_forecasting_filter, "forecastingFilter", &mut map)?
+                }
+                Some(4) => read_single(
+                    &mut slot_forecasting_source_definition,
+                    "forecastingSourceDefinition",
+                    &mut map,
+                )?,
+                Some(5) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_protected,
+                    "isProtected",
+                    &mut map,
+                )?,
+                Some(6) => read_single(&mut slot_master_label, "masterLabel", &mut map)?,
+                Some(7) => read_single(&mut slot_operation, "operation", &mut map)?,
+                Some(8) => read_single(&mut slot_sort_order, "sortOrder", &mut map)?,
+                Some(9) => read_single(&mut slot_value, "value", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        let slot_operation = required(slot_operation, "operation", &map)?;
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            col_name: slot_col_name.unwrap_or_default(),
+            field_name: slot_field_name.unwrap_or_default(),
+            forecasting_filter: slot_forecasting_filter.unwrap_or_default(),
+            forecasting_source_definition: slot_forecasting_source_definition.unwrap_or_default(),
+            is_protected: slot_is_protected.unwrap_or_default(),
+            master_label: slot_master_label.unwrap_or_default(),
+            operation: slot_operation,
+            sort_order: slot_sort_order.unwrap_or_default(),
+            value: slot_value.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl ForecastingFilterCondition {
@@ -523,7 +663,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for ForecastingGroup {
         "sourceObject",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{append, ignore, read_single, Keys};
+        use crate::struct_reader::{append, read_single, skip_xml_markup_attribute, Keys};
         let mut slot_full_name = None;
         let mut slot_developer_name = None;
         let mut slot_forecasting_group_items = Default::default();
@@ -538,7 +678,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for ForecastingGroup {
                 Some(3) => read_single(&mut slot_group_field, "groupField", &mut map)?,
                 Some(4) => read_single(&mut slot_master_label, "masterLabel", &mut map)?,
                 Some(5) => read_single(&mut slot_source_object, "sourceObject", &mut map)?,
-                _ => ignore(&mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
         Ok(Self {
@@ -702,7 +842,7 @@ impl crate::component::MetadataType for ForecastingGroup {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ForecastingGroupItem {
     #[serde(rename = "displayPosition", default)]
@@ -713,6 +853,31 @@ pub struct ForecastingGroupItem {
         skip_serializing_if = "Option::is_none"
     )]
     pub source_api_value: Option<String>,
+}
+impl<'de> serde::Deserialize<'de> for ForecastingGroupItem {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for ForecastingGroupItem {
+    const NAME: &'static str = "ForecastingGroupItem";
+    const FIELDS: &'static [&'static str] = &["displayPosition", "sourceApiValue"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, skip_xml_markup_attribute, Keys};
+        let mut slot_display_position = None;
+        let mut slot_source_api_value = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_display_position, "displayPosition", &mut map)?,
+                Some(1) => read_single(&mut slot_source_api_value, "sourceApiValue", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            display_position: slot_display_position.unwrap_or_default(),
+            source_api_value: slot_source_api_value.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl ForecastingGroupItem {
@@ -779,7 +944,7 @@ impl crate::descriptor::Described for ForecastingGroupItem {
 /// The Metadata API type `ForecastingSourceDefinition`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-forecastingsourcedefinition.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ForecastingSourceDefinition {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -813,7 +978,6 @@ pub struct ForecastingSourceDefinition {
     #[serde(
         rename = "isProtected",
         default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_protected: Option<bool>,
@@ -839,6 +1003,82 @@ pub struct ForecastingSourceDefinition {
     pub territory_2_field: Option<String>,
     #[serde(rename = "userField", default, skip_serializing_if = "Option::is_none")]
     pub user_field: Option<String>,
+}
+impl<'de> serde::Deserialize<'de> for ForecastingSourceDefinition {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for ForecastingSourceDefinition {
+    const NAME: &'static str = "ForecastingSourceDefinition";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "categoryField",
+        "cdpDataspace",
+        "dateField",
+        "externalSourceObject",
+        "familyField",
+        "isProtected",
+        "masterLabel",
+        "measureField",
+        "sourceObject",
+        "territory2Field",
+        "userField",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, read_single_as, skip_xml_markup_attribute, Keys};
+        let mut slot_full_name = None;
+        let mut slot_category_field = None;
+        let mut slot_cdp_dataspace = None;
+        let mut slot_date_field = None;
+        let mut slot_external_source_object = None;
+        let mut slot_family_field = None;
+        let mut slot_is_protected = None;
+        let mut slot_master_label = None;
+        let mut slot_measure_field = None;
+        let mut slot_source_object = None;
+        let mut slot_territory_2_field = None;
+        let mut slot_user_field = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(&mut slot_category_field, "categoryField", &mut map)?,
+                Some(2) => read_single(&mut slot_cdp_dataspace, "cdpDataspace", &mut map)?,
+                Some(3) => read_single(&mut slot_date_field, "dateField", &mut map)?,
+                Some(4) => read_single(
+                    &mut slot_external_source_object,
+                    "externalSourceObject",
+                    &mut map,
+                )?,
+                Some(5) => read_single(&mut slot_family_field, "familyField", &mut map)?,
+                Some(6) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_protected,
+                    "isProtected",
+                    &mut map,
+                )?,
+                Some(7) => read_single(&mut slot_master_label, "masterLabel", &mut map)?,
+                Some(8) => read_single(&mut slot_measure_field, "measureField", &mut map)?,
+                Some(9) => read_single(&mut slot_source_object, "sourceObject", &mut map)?,
+                Some(10) => read_single(&mut slot_territory_2_field, "territory2Field", &mut map)?,
+                Some(11) => read_single(&mut slot_user_field, "userField", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            category_field: slot_category_field.unwrap_or_default(),
+            cdp_dataspace: slot_cdp_dataspace.unwrap_or_default(),
+            date_field: slot_date_field.unwrap_or_default(),
+            external_source_object: slot_external_source_object.unwrap_or_default(),
+            family_field: slot_family_field.unwrap_or_default(),
+            is_protected: slot_is_protected.unwrap_or_default(),
+            master_label: slot_master_label.unwrap_or_default(),
+            measure_field: slot_measure_field.unwrap_or_default(),
+            source_object: slot_source_object.unwrap_or_default(),
+            territory_2_field: slot_territory_2_field.unwrap_or_default(),
+            user_field: slot_user_field.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl ForecastingSourceDefinition {
@@ -1098,7 +1338,7 @@ impl crate::component::MetadataType for ForecastingSourceDefinition {
 /// The Metadata API type `ForecastingType`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-forecastingtype.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ForecastingType {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -1120,7 +1360,6 @@ pub struct ForecastingType {
     #[serde(
         rename = "hasCustomGroup",
         default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub has_custom_group: Option<bool>,
@@ -1150,6 +1389,99 @@ pub struct ForecastingType {
         skip_serializing_if = "Option::is_none"
     )]
     pub territory_2_model: Option<String>,
+}
+impl<'de> serde::Deserialize<'de> for ForecastingType {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for ForecastingType {
+    const NAME: &'static str = "ForecastingType";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "active",
+        "amount",
+        "dateType",
+        "developerName",
+        "forecastingGroupDeveloperName",
+        "hasCustomGroup",
+        "hasProductFamily",
+        "masterLabel",
+        "opportunitySplitType",
+        "opptyLineItemSplitType",
+        "quantity",
+        "roleType",
+        "territory2Model",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, read_single_as, skip_xml_markup_attribute, Keys};
+        let mut slot_full_name = None;
+        let mut slot_active = None;
+        let mut slot_amount = None;
+        let mut slot_date_type = None;
+        let mut slot_developer_name = None;
+        let mut slot_forecasting_group_developer_name = None;
+        let mut slot_has_custom_group = None;
+        let mut slot_has_product_family = None;
+        let mut slot_master_label = None;
+        let mut slot_opportunity_split_type = None;
+        let mut slot_oppty_line_item_split_type = None;
+        let mut slot_quantity = None;
+        let mut slot_role_type = None;
+        let mut slot_territory_2_model = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(&mut slot_active, "active", &mut map)?,
+                Some(2) => read_single(&mut slot_amount, "amount", &mut map)?,
+                Some(3) => read_single(&mut slot_date_type, "dateType", &mut map)?,
+                Some(4) => read_single(&mut slot_developer_name, "developerName", &mut map)?,
+                Some(5) => read_single(
+                    &mut slot_forecasting_group_developer_name,
+                    "forecastingGroupDeveloperName",
+                    &mut map,
+                )?,
+                Some(6) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_has_custom_group,
+                    "hasCustomGroup",
+                    &mut map,
+                )?,
+                Some(7) => read_single(&mut slot_has_product_family, "hasProductFamily", &mut map)?,
+                Some(8) => read_single(&mut slot_master_label, "masterLabel", &mut map)?,
+                Some(9) => read_single(
+                    &mut slot_opportunity_split_type,
+                    "opportunitySplitType",
+                    &mut map,
+                )?,
+                Some(10) => read_single(
+                    &mut slot_oppty_line_item_split_type,
+                    "opptyLineItemSplitType",
+                    &mut map,
+                )?,
+                Some(11) => read_single(&mut slot_quantity, "quantity", &mut map)?,
+                Some(12) => read_single(&mut slot_role_type, "roleType", &mut map)?,
+                Some(13) => read_single(&mut slot_territory_2_model, "territory2Model", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            active: slot_active.unwrap_or_default(),
+            amount: slot_amount.unwrap_or_default(),
+            date_type: slot_date_type.unwrap_or_default(),
+            developer_name: slot_developer_name.unwrap_or_default(),
+            forecasting_group_developer_name: slot_forecasting_group_developer_name
+                .unwrap_or_default(),
+            has_custom_group: slot_has_custom_group.unwrap_or_default(),
+            has_product_family: slot_has_product_family.unwrap_or_default(),
+            master_label: slot_master_label.unwrap_or_default(),
+            opportunity_split_type: slot_opportunity_split_type.unwrap_or_default(),
+            oppty_line_item_split_type: slot_oppty_line_item_split_type.unwrap_or_default(),
+            quantity: slot_quantity.unwrap_or_default(),
+            role_type: slot_role_type.unwrap_or_default(),
+            territory_2_model: slot_territory_2_model.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl ForecastingType {
@@ -1455,7 +1787,7 @@ impl crate::component::MetadataType for ForecastingType {
 /// The Metadata API type `ForecastingTypeSource`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-forecastingtypesource.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ForecastingTypeSource {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -1467,7 +1799,6 @@ pub struct ForecastingTypeSource {
     #[serde(
         rename = "isProtected",
         default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
         skip_serializing_if = "Option::is_none"
     )]
     pub is_protected: Option<bool>,
@@ -1487,6 +1818,70 @@ pub struct ForecastingTypeSource {
     pub relation_field: Option<String>,
     #[serde(rename = "sourceGroup", default)]
     pub source_group: i32,
+}
+impl<'de> serde::Deserialize<'de> for ForecastingTypeSource {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for ForecastingTypeSource {
+    const NAME: &'static str = "ForecastingTypeSource";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "forecastingSourceDefinition",
+        "forecastingType",
+        "isProtected",
+        "masterLabel",
+        "parentSourceDefinition",
+        "relationField",
+        "sourceGroup",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, read_single_as, skip_xml_markup_attribute, Keys};
+        let mut slot_full_name = None;
+        let mut slot_forecasting_source_definition = None;
+        let mut slot_forecasting_type = None;
+        let mut slot_is_protected = None;
+        let mut slot_master_label = None;
+        let mut slot_parent_source_definition = None;
+        let mut slot_relation_field = None;
+        let mut slot_source_group = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(
+                    &mut slot_forecasting_source_definition,
+                    "forecastingSourceDefinition",
+                    &mut map,
+                )?,
+                Some(2) => read_single(&mut slot_forecasting_type, "forecastingType", &mut map)?,
+                Some(3) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_is_protected,
+                    "isProtected",
+                    &mut map,
+                )?,
+                Some(4) => read_single(&mut slot_master_label, "masterLabel", &mut map)?,
+                Some(5) => read_single(
+                    &mut slot_parent_source_definition,
+                    "parentSourceDefinition",
+                    &mut map,
+                )?,
+                Some(6) => read_single(&mut slot_relation_field, "relationField", &mut map)?,
+                Some(7) => read_single(&mut slot_source_group, "sourceGroup", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            forecasting_source_definition: slot_forecasting_source_definition.unwrap_or_default(),
+            forecasting_type: slot_forecasting_type.unwrap_or_default(),
+            is_protected: slot_is_protected.unwrap_or_default(),
+            master_label: slot_master_label.unwrap_or_default(),
+            parent_source_definition: slot_parent_source_definition.unwrap_or_default(),
+            relation_field: slot_relation_field.unwrap_or_default(),
+            source_group: slot_source_group.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl ForecastingTypeSource {
@@ -1680,7 +2075,7 @@ impl crate::component::MetadataType for ForecastingTypeSource {
 /// The Metadata API type `WinProbabilityScoringSetup`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-winprobabilityscoringsetup.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct WinProbabilityScoringSetup {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -1699,13 +2094,60 @@ pub struct WinProbabilityScoringSetup {
     pub configuration_label: Option<String>,
     #[serde(rename = "label", default)]
     pub label: String,
-    #[serde(
-        rename = "status",
-        default,
-        deserialize_with = "crate::struct_reader::deserialize_as::<crate::empty_element::NoneIfEmpty, _, _>",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "status", default, skip_serializing_if = "Option::is_none")]
     pub status: Option<WinProbabilityScoringStatus>,
+}
+impl<'de> serde::Deserialize<'de> for WinProbabilityScoringSetup {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for WinProbabilityScoringSetup {
+    const NAME: &'static str = "WinProbabilityScoringSetup";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "configDeveloperName",
+        "configurationLabel",
+        "label",
+        "status",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, read_single_as, skip_xml_markup_attribute, Keys};
+        let mut slot_full_name = None;
+        let mut slot_config_developer_name = None;
+        let mut slot_configuration_label = None;
+        let mut slot_label = None;
+        let mut slot_status = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(
+                    &mut slot_config_developer_name,
+                    "configDeveloperName",
+                    &mut map,
+                )?,
+                Some(2) => read_single(
+                    &mut slot_configuration_label,
+                    "configurationLabel",
+                    &mut map,
+                )?,
+                Some(3) => read_single(&mut slot_label, "label", &mut map)?,
+                Some(4) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_status,
+                    "status",
+                    &mut map,
+                )?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            config_developer_name: slot_config_developer_name.unwrap_or_default(),
+            configuration_label: slot_configuration_label.unwrap_or_default(),
+            label: slot_label.unwrap_or_default(),
+            status: slot_status.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl WinProbabilityScoringSetup {

@@ -3,7 +3,7 @@
 /// The Metadata API type `CallCenterRoutingMap`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-callcenterroutingmap.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct CallCenterRoutingMap {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -24,6 +24,54 @@ pub struct CallCenterRoutingMap {
     pub quick_connect: Option<String>,
     #[serde(rename = "referenceRecord", default)]
     pub reference_record: String,
+}
+impl<'de> serde::Deserialize<'de> for CallCenterRoutingMap {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for CallCenterRoutingMap {
+    const NAME: &'static str = "CallCenterRoutingMap";
+    const FIELDS: &'static [&'static str] = &[
+        "fullName",
+        "callCenter",
+        "developerName",
+        "externalId",
+        "masterLabel",
+        "quickConnect",
+        "referenceRecord",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, skip_xml_markup_attribute, Keys};
+        let mut slot_full_name = None;
+        let mut slot_call_center = None;
+        let mut slot_developer_name = None;
+        let mut slot_external_id = None;
+        let mut slot_master_label = None;
+        let mut slot_quick_connect = None;
+        let mut slot_reference_record = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_full_name, "fullName", &mut map)?,
+                Some(1) => read_single(&mut slot_call_center, "callCenter", &mut map)?,
+                Some(2) => read_single(&mut slot_developer_name, "developerName", &mut map)?,
+                Some(3) => read_single(&mut slot_external_id, "externalId", &mut map)?,
+                Some(4) => read_single(&mut slot_master_label, "masterLabel", &mut map)?,
+                Some(5) => read_single(&mut slot_quick_connect, "quickConnect", &mut map)?,
+                Some(6) => read_single(&mut slot_reference_record, "referenceRecord", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            full_name: slot_full_name.unwrap_or_default(),
+            call_center: slot_call_center.unwrap_or_default(),
+            developer_name: slot_developer_name.unwrap_or_default(),
+            external_id: slot_external_id.unwrap_or_default(),
+            master_label: slot_master_label.unwrap_or_default(),
+            quick_connect: slot_quick_connect.unwrap_or_default(),
+            reference_record: slot_reference_record.unwrap_or_default(),
+        })
+    }
 }
 #[cfg(feature = "builders")]
 impl CallCenterRoutingMap {

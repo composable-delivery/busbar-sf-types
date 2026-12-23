@@ -81,7 +81,7 @@ assert_eq!(elements[0].path(), "ApexClass/packageName");
 The message of the error names the version checked and, after each path, the versions known to declare it:
 
 ```text
-the document holds elements the type does not declare at 67.0: ConnectedApp/oauthConfig/isDPopEnabled (declared in 68.0)
+the document holds elements or attributes the type does not declare at 67.0: ConnectedApp/oauthConfig/isDPopEnabled (declared in 68.0)
 ```
 
 ## A version outside the supported ones
