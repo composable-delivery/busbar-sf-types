@@ -31,7 +31,10 @@
 //! in a table by fixture set, type and reason.
 
 use std::collections::{BTreeMap, HashMap, HashSet};
+use std::num::NonZeroUsize;
+use std::sync::atomic::{AtomicUsize, Ordering};
 use std::sync::LazyLock;
+use std::thread;
 
 use busbar_sf_types::descriptor::undeclared_elements;
 use busbar_sf_types::document::{Document, UpdateError};
@@ -111,6 +114,19 @@ impl Run {
             .or_default()
             .push(detail);
     }
+
+    /// Adds what `later` found after what this run found.
+    fn join(&mut self, later: Run) {
+        for (corpus, counts) in later.tested {
+            let total = self.tested.entry(corpus).or_default();
+            for (sum, count) in total.iter_mut().zip(counts) {
+                *sum += count;
+            }
+        }
+        for (class, details) in later.failures {
+            self.failures.entry(class).or_default().extend(details);
+        }
+    }
 }
 
 static RUN: LazyLock<Run> = LazyLock::new(run);
@@ -128,43 +144,88 @@ fn refusal(error: &UpdateComponentError) -> String {
     format!("update refused: {variant}")
 }
 
+/// Applies `check` to every element of `work` and returns what the checks found together, in
+/// the order of `work`.
+///
+/// The checks run on as many threads as the machine has. Each thread takes the next element
+/// that no thread has taken, so one large document does not hold back the others, and each
+/// element is checked into a `Run` of its own, which are joined in the order of `work`: the
+/// result is the one a single thread gives.
+fn checked<T: Sync>(work: &[T], check: impl Fn(&mut Run, &T) + Sync) -> Run {
+    let threads = thread::available_parallelism().map_or(1, NonZeroUsize::get);
+    let next = AtomicUsize::new(0);
+    let mut found: Vec<(usize, Run)> = thread::scope(|scope| {
+        let checking: Vec<_> = (0..threads)
+            .map(|_| {
+                scope.spawn(|| {
+                    let mut found = Vec::new();
+                    while let Some((index, element)) = {
+                        let index = next.fetch_add(1, Ordering::Relaxed);
+                        work.get(index).map(|element| (index, element))
+                    } {
+                        let mut run = Run::default();
+                        check(&mut run, element);
+                        found.push((index, run));
+                    }
+                    found
+                })
+            })
+            .collect();
+        checking
+            .into_iter()
+            .flat_map(|thread| thread.join().expect("a check does not panic"))
+            .collect()
+    });
+    found.sort_by_key(|&(index, _)| index);
+    let mut all = Run::default();
+    for (_, run) in found {
+        all.join(run);
+    }
+    all
+}
+
+/// Checks P1 for `item`.
+fn own_value(run: &mut Run, item: &Item) {
+    run.tested.entry(item.corpus).or_default()[0] += 1;
+    let mut document = item.document.clone();
+    match update_component(&mut document, &*item.component) {
+        Err(error) => run.fail("P1", item, &refusal(&error), item.path.clone()),
+        Ok(()) if document.to_xml() != item.document.to_xml() => {
+            let at = first_divergence(&item.document.to_xml(), &document.to_xml());
+            run.fail(
+                "P1",
+                item,
+                "the text changed",
+                format!("{} at {at}", item.path),
+            );
+        }
+        Ok(()) => {}
+    }
+}
+
 fn run() -> Run {
     let items = items();
-    let mut run = Run::default();
-    for item in &items {
-        run.tested.entry(item.corpus).or_default()[0] += 1;
-        let mut document = item.document.clone();
-        match update_component(&mut document, &*item.component) {
-            Err(error) => run.fail("P1", item, &refusal(&error), item.path.clone()),
-            Ok(()) if document.to_xml() != item.document.to_xml() => {
-                let at = first_divergence(&item.document.to_xml(), &document.to_xml());
-                run.fail(
-                    "P1",
-                    item,
-                    "the text changed",
-                    format!("{} at {at}", item.path),
-                );
-            }
-            Ok(()) => {}
-        }
-    }
+    let mut run = checked(&items, own_value);
     let mut sets: BTreeMap<(&str, &str), Vec<&Item>> = BTreeMap::new();
     for item in &items {
         sets.entry((item.corpus, item.root.as_str()))
             .or_default()
             .push(item);
     }
+    let mut pairs: Vec<(&Item, &Item)> = Vec::new();
     for set in sets.values_mut() {
         set.sort_by(|a, b| a.path.cmp(&b.path));
         if set.len() < 2 {
             continue;
         }
         for (index, &a) in set.iter().enumerate() {
-            let b = set[(index + 1) % set.len()];
-            run.tested.entry(a.corpus).or_default()[1] += 1;
-            pair(&mut run, a, b);
+            pairs.push((a, set[(index + 1) % set.len()]));
         }
     }
+    run.join(checked(&pairs, |run, &(a, b)| {
+        run.tested.entry(a.corpus).or_default()[1] += 1;
+        pair(run, a, b);
+    }));
     run
 }
 
