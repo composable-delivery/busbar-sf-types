@@ -1,6 +1,5 @@
 //! Throughput of the canonical digest of the metadata documents of the latest default API
-//! version ([`busbar_sf_types::API_VERSION`]), beside the strict typed parse of the same
-//! documents.
+//! version ([`busbar_sf_types::API_VERSION`]), beside the typed parse of the same documents.
 //!
 //! The corpus is one Criterion group whose throughput is the total bytes of the documents
 //! that have a canonical form; every iteration covers the whole set. The documents are those
@@ -9,7 +8,7 @@
 //!
 //! | Function | Measures |
 //! |---|---|
-//! | `scan_and_parse_strict` | `parse_component_strict`, as the `corpus` benchmark measures it |
+//! | `parse` | `parse_component`, as the `corpus` benchmark measures it |
 //! | `document_parse` | [`Document::parse`] alone |
 //! | `document_parse_and_digest` | [`Document::parse`], then [`canonical::digest`] |
 use std::hint::black_box;
@@ -17,7 +16,7 @@ use std::hint::black_box;
 use busbar_sf_types::canonical::{self, Options};
 use busbar_sf_types::descriptor::{catalog, TypeDescriptor};
 use busbar_sf_types::document::Document;
-use busbar_sf_types::dyn_component::parse_component_strict;
+use busbar_sf_types::dyn_component::parse_component;
 use criterion::{criterion_group, criterion_main, Criterion, Throughput};
 
 mod parsing_documents;
@@ -56,10 +55,10 @@ fn canonical_digest(criterion: &mut Criterion) {
     let mut group = criterion.benchmark_group(format!("canonical {name}"));
     group.sample_size(10);
     group.throughput(Throughput::Bytes(bytes as u64));
-    group.bench_function("scan_and_parse_strict", |bencher| {
+    group.bench_function("parse", |bencher| {
         bencher.iter(|| {
             for (root, xml, _) in &documents {
-                black_box(parse_component_strict(black_box(root), black_box(xml))).ok();
+                black_box(parse_component(black_box(root), black_box(xml))).ok();
             }
         });
     });

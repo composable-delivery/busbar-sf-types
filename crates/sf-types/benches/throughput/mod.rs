@@ -1,8 +1,8 @@
-//! The four throughput measurements of a set of metadata documents, shared by the `corpus` and
-//! `by_feature` benchmarks.
+//! The three throughput measurements of a set of metadata documents, shared by the `corpus`
+//! and `by_feature` benchmarks.
 use std::hint::black_box;
 
-use busbar_sf_types::dyn_component::{parse_component, parse_component_strict, DynComponent};
+use busbar_sf_types::dyn_component::{parse_component, DynComponent};
 use criterion::{Criterion, Throughput};
 use quick_xml::events::Event;
 use quick_xml::Reader;
@@ -31,8 +31,7 @@ fn read_to_end(xml: &str) {
 /// | Function | Measures |
 /// |---|---|
 /// | `read_events` | the XML reader alone, with no typed parse |
-/// | `scan_and_parse_lenient` | [`parse_component`]: the scan for undeclared elements, then the typed parse |
-/// | `scan_and_parse_strict` | [`parse_component_strict`]: the same scan and parse, refusing a document with an undeclared element |
+/// | `parse` | [`parse_component`]: the scan that checks the document against its type, then the typed parse |
 /// | `write` | [`DynComponent::erased_to_metadata_xml`] |
 ///
 /// # Panics
@@ -44,8 +43,7 @@ pub fn measure(criterion: &mut Criterion, group_name: &str, documents: &[&Corpus
     let components: Vec<Box<dyn DynComponent>> = documents
         .iter()
         .map(|document| {
-            parse_component(&document.root, &document.xml)
-                .expect("a strictly parsed document parses")
+            parse_component(&document.root, &document.xml).expect("a loaded document parses")
         })
         .collect();
 
@@ -59,21 +57,10 @@ pub fn measure(criterion: &mut Criterion, group_name: &str, documents: &[&Corpus
             }
         });
     });
-    group.bench_function("scan_and_parse_lenient", |bencher| {
+    group.bench_function("parse", |bencher| {
         bencher.iter(|| {
             for document in documents {
                 black_box(parse_component(
-                    black_box(&document.root),
-                    black_box(&document.xml),
-                ))
-                .ok();
-            }
-        });
-    });
-    group.bench_function("scan_and_parse_strict", |bencher| {
-        bencher.iter(|| {
-            for document in documents {
-                black_box(parse_component_strict(
                     black_box(&document.root),
                     black_box(&document.xml),
                 ))

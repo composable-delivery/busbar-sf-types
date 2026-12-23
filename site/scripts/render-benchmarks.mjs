@@ -79,9 +79,9 @@ function parseMemoryLog(raw) {
   const lines = stripAnsi(raw).split(/\r?\n/);
   const headerRe = /^(\d+\.\d+):\s+(\d+)\s+documents,\s+(\d+)\s+bytes$/;
   const overallRe =
-    /^(document_tree|parse_lenient|parse_strict|write)\s+([\d.]+)\s+([\d.]+)\s+([\d.]+)\s+(\d+)\s+bytes for\s+(\d+)\s+bytes of\s+(.+)$/;
+    /^(document_tree|parse|write)\s+([\d.]+)\s+([\d.]+)\s+([\d.]+)\s+(\d+)\s+bytes for\s+(\d+)\s+bytes of\s+(.+)$/;
   const featureRe =
-    /^(\S+)\s+(\d+)\s+(\d+)\s+([\d.]+)\s+([\d.]+)\s+([\d.]+)\s+([\d.]+)\s+([\d.]+)\s+(\d+)\s+bytes for\s+(\d+)\s+bytes of\s+(.+)$/;
+    /^(\S+)\s+(\d+)\s+(\d+)\s+([\d.]+)\s+([\d.]+)\s+([\d.]+)\s+([\d.]+)\s+(\d+)\s+bytes for\s+(\d+)\s+bytes of\s+(.+)$/;
 
   let apiVersion = null;
   let documents = 0;
@@ -127,22 +127,18 @@ function parseMemoryLog(raw) {
           feature: m[1],
           documents: docs,
           bytes: featBytes,
-          lenient: {
-            operation: 'parse_lenient',
+          parse: {
+            operation: 'parse',
             peak_per_byte: Number(m[4]),
             kept_per_byte: Number(m[5]),
             allocs_per_doc: Number(m[6]),
-            largest_peak_bytes: Number(m[9]),
-            largest_doc_bytes: Number(m[10]),
-            largest_doc_path: m[11].trim(),
-          },
-          strict: {
-            operation: 'parse_strict',
-            allocs_per_doc: Number(m[7]),
+            largest_peak_bytes: Number(m[8]),
+            largest_doc_bytes: Number(m[9]),
+            largest_doc_path: m[10].trim(),
           },
           write: {
             operation: 'write',
-            peak_per_byte: Number(m[8]),
+            peak_per_byte: Number(m[7]),
           },
         });
       }
@@ -248,7 +244,7 @@ function renderMarkdown(memory, criterion, meta) {
 
   const metaParts = [
     `API version \`${api}\``,
-    `${fmtInt(memory.documents)} strictly-parsed documents (${fmtBytes(memory.bytes)} / ${fmtInt(memory.bytes)} bytes)`,
+    `${fmtInt(memory.documents)} parsed documents (${fmtBytes(memory.bytes)} / ${fmtInt(memory.bytes)} bytes)`,
   ];
   if (meta.commit) {
     const shortSha = meta.commit.slice(0, 8);
@@ -297,7 +293,7 @@ function renderMarkdown(memory, criterion, meta) {
     '|---|---:|---:|---:|',
   );
 
-  for (const op of ['read_events', 'scan_and_parse_lenient', 'scan_and_parse_strict', 'write']) {
+  for (const op of ['read_events', 'parse', 'write']) {
     const entry = overallCrit.get(op);
     if (!entry) continue;
     const ratio = op === 'read_events' ? '1.00×' : fmtRatio(entry.ns, readerCrit?.ns);
@@ -314,14 +310,14 @@ function renderMarkdown(memory, criterion, meta) {
     '',
     '### Heap memory by feature',
     '',
-    '| Feature | Docs | Input size | Lenient peak/B | Kept/B | Lenient allocs/doc | Strict allocs/doc | Write peak/B | Largest lenient peak |',
-    '|---|---:|---:|---:|---:|---:|---:|---:|---|',
+    '| Feature | Docs | Input size | Parse peak/B | Kept/B | Parse allocs/doc | Write peak/B | Largest parse peak |',
+    '|---|---:|---:|---:|---:|---:|---:|---|',
   );
 
   for (const feat of memory.by_feature) {
-    const rel = shortPath(feat.lenient.largest_doc_path, api);
+    const rel = shortPath(feat.parse.largest_doc_path, api);
     lines.push(
-      `| \`${feat.feature}\` | ${fmtInt(feat.documents)} | ${fmtBytes(feat.bytes)} | ${feat.lenient.peak_per_byte.toFixed(2)} | ${feat.lenient.kept_per_byte.toFixed(2)} | ${feat.lenient.allocs_per_doc.toFixed(1)} | ${feat.strict.allocs_per_doc.toFixed(1)} | ${feat.write.peak_per_byte.toFixed(2)} | ${fmtBytes(feat.lenient.largest_peak_bytes)} for ${fmtBytes(feat.lenient.largest_doc_bytes)} of \`${escapeCell(rel)}\` |`,
+      `| \`${feat.feature}\` | ${fmtInt(feat.documents)} | ${fmtBytes(feat.bytes)} | ${feat.parse.peak_per_byte.toFixed(2)} | ${feat.parse.kept_per_byte.toFixed(2)} | ${feat.parse.allocs_per_doc.toFixed(1)} | ${feat.write.peak_per_byte.toFixed(2)} | ${fmtBytes(feat.parse.largest_peak_bytes)} for ${fmtBytes(feat.parse.largest_doc_bytes)} of \`${escapeCell(rel)}\` |`,
     );
   }
 
@@ -329,18 +325,17 @@ function renderMarkdown(memory, criterion, meta) {
     '',
     '### Throughput by feature',
     '',
-    '| Feature | Docs | Input size | `read_events` | Lenient | Lenient / reader | Strict | Write |',
-    '|---|---:|---:|---:|---:|---:|---:|---:|',
+    '| Feature | Docs | Input size | `read_events` | Parse | Parse / reader | Write |',
+    '|---|---:|---:|---:|---:|---:|---:|',
   );
 
   for (const feat of memory.by_feature) {
     const featCrit = criterion.get(`${api}/${feat.feature}`) ?? new Map();
     const r = featCrit.get('read_events');
-    const l = featCrit.get('scan_and_parse_lenient');
-    const s = featCrit.get('scan_and_parse_strict');
+    const p = featCrit.get('parse');
     const w = featCrit.get('write');
     lines.push(
-      `| \`${feat.feature}\` | ${fmtInt(feat.documents)} | ${fmtBytes(feat.bytes)} | ${fmtRate(r?.mibPerSec ?? null)} | ${fmtRate(l?.mibPerSec ?? null)} | ${fmtRatio(l?.ns, r?.ns)} | ${fmtRate(s?.mibPerSec ?? null)} | ${fmtRate(w?.mibPerSec ?? null)} |`,
+      `| \`${feat.feature}\` | ${fmtInt(feat.documents)} | ${fmtBytes(feat.bytes)} | ${fmtRate(r?.mibPerSec ?? null)} | ${fmtRate(p?.mibPerSec ?? null)} | ${fmtRatio(p?.ns, r?.ns)} | ${fmtRate(w?.mibPerSec ?? null)} |`,
     );
   }
 

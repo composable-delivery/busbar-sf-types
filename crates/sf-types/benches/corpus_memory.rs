@@ -1,5 +1,5 @@
 //! Heap memory of reading, parsing and writing the metadata documents of the latest default API
-//! version ([`busbar_sf_types::API_VERSION`]) that parse strictly.
+//! version ([`busbar_sf_types::API_VERSION`]) that parse.
 //!
 //! Runs over all enabled metadata categories: pass `--features full,dyn-component` for the full
 //! corpus, or a subset such as `--no-default-features --features permissions,dyn-component` for
@@ -13,8 +13,7 @@
 //! | Row | Operation |
 //! |---|---|
 //! | `document_tree` | [`Document::parse`]: the lossless tree |
-//! | `parse_lenient` | [`parse_component`]: the scan for undeclared elements, then the typed parse |
-//! | `parse_strict` | [`parse_component_strict`] |
+//! | `parse` | [`parse_component`]: the scan that checks the document against its type, then the typed parse |
 //! | `write` | [`DynComponent::erased_to_metadata_xml`] of the parsed component |
 //!
 //! | Column | Meaning |
@@ -33,7 +32,7 @@ use std::hint::black_box;
 use std::sync::atomic::{AtomicUsize, Ordering};
 
 use busbar_sf_types::document::Document;
-use busbar_sf_types::dyn_component::{parse_component, parse_component_strict, DynComponent};
+use busbar_sf_types::dyn_component::{parse_component, DynComponent};
 use serde::Serialize;
 
 mod parsing_documents;
@@ -234,8 +233,7 @@ struct FeatureReport {
     feature: &'static str,
     documents: usize,
     bytes: usize,
-    lenient: OperationReport,
-    strict: OperationReport,
+    parse: OperationReport,
     write: OperationReport,
 }
 
@@ -243,8 +241,7 @@ struct FeatureReport {
 struct FeatureStats<'a> {
     docs: usize,
     bytes: usize,
-    lenient: Row<'a>,
-    strict: Row<'a>,
+    parse: Row<'a>,
     write: Row<'a>,
 }
 
@@ -253,35 +250,31 @@ impl<'a> FeatureStats<'a> {
         Self {
             docs: 0,
             bytes: 0,
-            lenient: Row::new("parse_lenient"),
-            strict: Row::new("parse_strict"),
+            parse: Row::new("parse"),
             write: Row::new("write"),
         }
     }
 }
 
 fn parsed(document: &CorpusDocument) -> Box<dyn DynComponent> {
-    parse_component(&document.root, &document.xml).expect("a strictly parsed document parses")
+    parse_component(&document.root, &document.xml).expect("a loaded document parses")
 }
 
 fn main() {
     let (name, documents) = load_latest();
     let bytes: usize = documents.iter().map(|document| document.xml.len()).sum();
     let mut tree = Row::new("document_tree");
-    let mut lenient = Row::new("parse_lenient");
-    let mut strict = Row::new("parse_strict");
+    let mut parse = Row::new("parse");
     let mut write = Row::new("write");
     let mut by_feature: BTreeMap<&'static str, FeatureStats<'_>> = BTreeMap::new();
     for document in &documents {
         let tree_used = measure(|| Document::parse(&document.xml));
-        let lenient_used = measure(|| parse_component(&document.root, &document.xml));
-        let strict_used = measure(|| parse_component_strict(&document.root, &document.xml));
+        let parse_used = measure(|| parse_component(&document.root, &document.xml));
         let component = parsed(document);
         let write_used = measure(|| component.erased_to_metadata_xml());
 
         tree.add(tree_used, document);
-        lenient.add(lenient_used, document);
-        strict.add(strict_used, document);
+        parse.add(parse_used, document);
         write.add(write_used, document);
 
         let stats = by_feature
@@ -289,8 +282,7 @@ fn main() {
             .or_insert_with(FeatureStats::new);
         stats.docs += 1;
         stats.bytes += document.xml.len();
-        stats.lenient.add(lenient_used, document);
-        stats.strict.add(strict_used, document);
+        stats.parse.add(parse_used, document);
         stats.write.add(write_used, document);
     }
     println!("\n{name}: {} documents, {bytes} bytes", documents.len());
@@ -298,7 +290,7 @@ fn main() {
         "{:<14} {:>9} {:>9} {:>10}   largest peak",
         "", "peak/byte", "kept/byte", "allocs/doc"
     );
-    for row in [&tree, &lenient, &strict, &write] {
+    for row in [&tree, &parse, &write] {
         row.print(documents.len(), bytes);
     }
 
@@ -307,29 +299,21 @@ fn main() {
         .sort_by(|(feat_a, a), (feat_b, b)| b.bytes.cmp(&a.bytes).then_with(|| feat_a.cmp(feat_b)));
     println!("\n{name} by feature (sorted by bytes):");
     println!(
-        "{:<24} {:>5} {:>10} {:>14} {:>7} {:>10} {:>17} {:>12}   largest lenient peak",
-        "feature",
-        "docs",
-        "bytes",
-        "lenient peak/B",
-        "kept/B",
-        "allocs/doc",
-        "strict allocs/doc",
-        "write peak/B"
+        "{:<24} {:>5} {:>10} {:>12} {:>7} {:>10} {:>12}   largest parse peak",
+        "feature", "docs", "bytes", "parse peak/B", "kept/B", "allocs/doc", "write peak/B"
     );
     for (feature, stats) in &features {
         let (largest, document) = stats
-            .lenient
+            .parse
             .largest
             .expect("a feature group has at least one document");
         println!(
-            "{feature:<24} {:>5} {:>10} {:>14.2} {:>7.2} {:>10.1} {:>17.1} {:>12.2}   {} bytes for {} bytes of {}",
+            "{feature:<24} {:>5} {:>10} {:>12.2} {:>7.2} {:>10.1} {:>12.2}   {} bytes for {} bytes of {}",
             stats.docs,
             stats.bytes,
-            stats.lenient.peak as f64 / stats.bytes as f64,
-            stats.lenient.kept as f64 / stats.bytes as f64,
-            stats.lenient.allocations as f64 / stats.docs as f64,
-            stats.strict.allocations as f64 / stats.docs as f64,
+            stats.parse.peak as f64 / stats.bytes as f64,
+            stats.parse.kept as f64 / stats.bytes as f64,
+            stats.parse.allocations as f64 / stats.docs as f64,
             stats.write.peak as f64 / stats.bytes as f64,
             largest,
             document.xml.len(),
@@ -342,7 +326,7 @@ fn main() {
             api_version: name,
             documents: documents.len(),
             bytes,
-            overall: [&tree, &lenient, &strict, &write]
+            overall: [&tree, &parse, &write]
                 .into_iter()
                 .map(|row| row.report(documents.len(), bytes))
                 .collect(),
@@ -352,8 +336,7 @@ fn main() {
                     feature,
                     documents: stats.docs,
                     bytes: stats.bytes,
-                    lenient: stats.lenient.report(stats.docs, stats.bytes),
-                    strict: stats.strict.report(stats.docs, stats.bytes),
+                    parse: stats.parse.report(stats.docs, stats.bytes),
                     write: stats.write.report(stats.docs, stats.bytes),
                 })
                 .collect(),
