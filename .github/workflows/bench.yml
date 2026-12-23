@@ -62,7 +62,8 @@ jobs:
           CARGO_PROFILE_BENCH_OPT_LEVEL: 1
           CARGO_PROFILE_BENCH_LTO: "false"
           BENCH_FEATURES: ${{ inputs.features }}
-          BENCH_JSON_OUT: memory.json
+          # Cargo runs a benchmark in the directory of its package, so the path is absolute.
+          BENCH_JSON_OUT: ${{ github.workspace }}/memory.json
         run: |
           set -o pipefail
           if [ -n "$BENCH_FEATURES" ]; then
