@@ -54,6 +54,11 @@ harness = false
 required-features = ["dyn-component"]
 
 [[bench]]
+name = "json"
+harness = false
+required-features = ["full", "dyn-component"]
+
+[[bench]]
 name = "canonical"
 harness = false
 required-features = ["full", "dyn-component", "canonical"]

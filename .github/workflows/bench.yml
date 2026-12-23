@@ -101,6 +101,16 @@ jobs:
               | tee by_feature.log
           fi
 
+      # Reading and writing as JSON beside XML, for the three types with the most bytes.
+      - name: Measure JSON beside XML
+        if: ${{ inputs.features == '' }}
+        shell: bash
+        run: |
+          set -o pipefail
+          cargo bench -p busbar-sf-types --bench json --locked \
+            --features full,dyn-component -- --warm-up-time 1 --measurement-time 3 \
+            | tee json.log
+
       - name: Set up Node
         if: ${{ inputs.features == '' }}
         uses: actions/setup-node@v6
@@ -147,6 +157,14 @@ jobs:
               grep -E "documents,|time:|thrpt:|^[0-9.]+/" by_feature.log || cat by_feature.log
               echo '```'
             fi
+            if [ -f json.log ]; then
+              echo ""
+              echo "### JSON beside XML on \`ubuntu-latest\` (\`json\`)"
+              echo ""
+              echo '```text'
+              grep -E "documents,|time:|thrpt:|^[0-9.]+ json/" json.log || cat json.log
+              echo '```'
+            fi
           } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Upload the results
@@ -159,6 +177,7 @@ jobs:
             memory.json
             throughput.log
             by_feature.log
+            json.log
             docs/reference/benchmarks.md
             target/criterion/
           retention-days: 30
