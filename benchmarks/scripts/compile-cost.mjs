@@ -87,11 +87,9 @@ function timed(args) {
   return { ok: done.status === 0, seconds, rss };
 }
 
+// The library as Cargo places it for the profile: where `deps/` is differs between Cargo versions.
 function rlibBytes() {
-  const deps = path.join(target, 'release', 'deps');
-  const found = fs.readdirSync(deps).filter((file) => /^libbusbar_sf_types-.*\.rlib$/.test(file));
-  if (found.length !== 1) throw new Error(`Expected one rlib in ${deps}, found ${found.length}`);
-  return fs.statSync(path.join(deps, found[0])).size;
+  return fs.statSync(path.join(target, 'release', 'libbusbar_sf_types.rlib')).size;
 }
 
 const from = provenance();
