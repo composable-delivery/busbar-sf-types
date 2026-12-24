@@ -1,380 +1,245 @@
-// Generates docs/reference/benchmarks.md from structured heap memory output (or memory.log)
-// and Criterion JSON files under target/criterion/. Zero external dependencies.
+// Renders docs/reference/benchmarks.md from a results file written by the scripts of
+// benchmarks/ (see benchmarks/README.md). Zero external dependencies.
+//
+//   node site/scripts/render-benchmarks.mjs --results benchmarks/results/0.0.2.json
 import fs from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { parseFlags, readJson, repoRoot } from '../../benchmarks/scripts/results.mjs';
 
-const scriptsDir = path.dirname(fileURLToPath(import.meta.url));
-const siteDir = path.resolve(scriptsDir, '..');
-const repoRoot = path.resolve(siteDir, '..');
+const flags = parseFlags(process.argv.slice(2));
+if (!flags.results) throw new Error('Provide --results <path>.');
+const out = flags.out ?? path.join(repoRoot, 'docs', 'reference', 'benchmarks.md');
+const data = readJson(flags.results);
+const env = data.environment;
+const repository = (
+  flags.repo ?? fs.readFileSync(path.join(repoRoot, 'Cargo.toml'), 'utf8').match(/^repository = "([^"]+)"/m)[1]
+).replace(/\/$/, '');
 
-function parseArgs(argv) {
-  const args = {
-    memoryJson: null,
-    memoryLog: null,
-    criterionDir: null,
-    out: path.join(repoRoot, 'docs', 'reference', 'benchmarks.md'),
-    commit: null,
-    runUrl: null,
-    runner: 'ubuntu-latest',
-    date: new Date().toISOString().slice(0, 10),
-  };
-  for (let i = 0; i < argv.length; i += 1) {
-    const flag = argv[i];
-    const value = argv[i + 1];
-    switch (flag) {
-      case '--memory-json':
-        args.memoryJson = value;
-        i += 1;
-        break;
-      case '--memory-log':
-        args.memoryLog = value;
-        i += 1;
-        break;
-      case '--criterion-dir':
-        args.criterionDir = value;
-        i += 1;
-        break;
-      case '--out':
-        args.out = value;
-        i += 1;
-        break;
-      case '--commit':
-        args.commit = value;
-        i += 1;
-        break;
-      case '--run-url':
-        args.runUrl = value;
-        i += 1;
-        break;
-      case '--runner':
-        args.runner = value;
-        i += 1;
-        break;
-      case '--date':
-        args.date = value;
-        i += 1;
-        break;
-      default:
-        throw new Error(`Unknown argument: ${flag}`);
-    }
-  }
-  if (!args.memoryJson && !args.memoryLog) {
-    throw new Error('Provide either --memory-json <path> or --memory-log <path>.');
-  }
-  if (!args.criterionDir) {
-    throw new Error('Provide --criterion-dir <path>.');
-  }
-  return args;
+/** The entries by `id`, each a map of metric to entry. */
+const byId = new Map();
+for (const result of data.results) {
+  if (!byId.has(result.id)) byId.set(result.id, {});
+  byId.get(result.id)[result.metric] = result;
 }
+const get = (id, metric) => byId.get(id)?.[metric]?.value;
 
-/** Strips ANSI escape codes if reading a captured terminal log. */
-function stripAnsi(text) {
-  // eslint-disable-next-line no-control-regex
-  return text.replace(/\x1b\[[0-9;]*m/g, '');
-}
-
-/** Parses plain-text memory.log output into the same shape as BENCH_JSON_OUT. */
-function parseMemoryLog(raw) {
-  const lines = stripAnsi(raw).split(/\r?\n/);
-  const headerRe = /^(\d+\.\d+):\s+(\d+)\s+documents,\s+(\d+)\s+bytes$/;
-  const overallRe =
-    /^(document_tree|parse|write)\s+([\d.]+)\s+([\d.]+)\s+([\d.]+)\s+(\d+)\s+bytes for\s+(\d+)\s+bytes of\s+(.+)$/;
-  const featureRe =
-    /^(\S+)\s+(\d+)\s+(\d+)\s+([\d.]+)\s+([\d.]+)\s+([\d.]+)\s+([\d.]+)\s+(\d+)\s+bytes for\s+(\d+)\s+bytes of\s+(.+)$/;
-
-  let apiVersion = null;
-  let documents = 0;
-  let bytes = 0;
-  let section = 'overall';
-  const overall = [];
-  const byFeature = [];
-
-  for (const line of lines) {
-    const trimmed = line.trim();
-    if (!trimmed) continue;
-    const header = trimmed.match(headerRe);
-    if (header) {
-      apiVersion = header[1];
-      documents = Number(header[2]);
-      bytes = Number(header[3]);
-      section = 'overall';
-      continue;
-    }
-    if (trimmed.includes('by feature')) {
-      section = 'feature';
-      continue;
-    }
-    if (section === 'overall') {
-      const m = trimmed.match(overallRe);
-      if (m) {
-        overall.push({
-          operation: m[1],
-          peak_per_byte: Number(m[2]),
-          kept_per_byte: Number(m[3]),
-          allocs_per_doc: Number(m[4]),
-          largest_peak_bytes: Number(m[5]),
-          largest_doc_bytes: Number(m[6]),
-          largest_doc_path: m[7].trim(),
-        });
-      }
-    } else if (section === 'feature') {
-      const m = trimmed.match(featureRe);
-      if (m) {
-        const docs = Number(m[2]);
-        const featBytes = Number(m[3]);
-        byFeature.push({
-          feature: m[1],
-          documents: docs,
-          bytes: featBytes,
-          parse: {
-            operation: 'parse',
-            peak_per_byte: Number(m[4]),
-            kept_per_byte: Number(m[5]),
-            allocs_per_doc: Number(m[6]),
-            largest_peak_bytes: Number(m[8]),
-            largest_doc_bytes: Number(m[9]),
-            largest_doc_path: m[10].trim(),
-          },
-          write: {
-            operation: 'write',
-            peak_per_byte: Number(m[7]),
-          },
-        });
-      }
-    }
-  }
-
-  if (!apiVersion || overall.length === 0) {
-    throw new Error('Could not parse heap memory report from memory log.');
-  }
-
-  return {
-    api_version: apiVersion,
-    documents,
-    bytes,
-    overall,
-    by_feature: byFeature,
-  };
-}
-
-/** Recursively collects Criterion new/benchmark.json + new/estimates.json pairs. */
-function collectCriterion(criterionDir) {
-  const results = new Map();
-  const walk = (dir) => {
-    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
-      const fullPath = path.join(dir, entry.name);
-      if (entry.isDirectory()) {
-        if (entry.name === 'new') {
-          const benchPath = path.join(fullPath, 'benchmark.json');
-          const estPath = path.join(fullPath, 'estimates.json');
-          if (fs.existsSync(benchPath) && fs.existsSync(estPath)) {
-            const bench = JSON.parse(fs.readFileSync(benchPath, 'utf8'));
-            const est = JSON.parse(fs.readFileSync(estPath, 'utf8'));
-            const ns = est.slope?.point_estimate ?? est.mean.point_estimate;
-            const bytes = bench.throughput?.Bytes ?? null;
-            const mibPerSec =
-              bytes !== null && ns > 0 ? bytes / (ns / 1e9) / (1024 * 1024) : null;
-            if (!results.has(bench.group_id)) {
-              results.set(bench.group_id, new Map());
-            }
-            results.get(bench.group_id).set(bench.function_id, {
-              ns,
-              bytes,
-              mibPerSec,
-            });
-          }
-          continue;
-        }
-        if (entry.name === 'base' || entry.name === 'change' || entry.name === 'report') {
-          continue;
-        }
-        walk(fullPath);
-      }
-    }
-  };
-  walk(criterionDir);
-  return results;
-}
-
-function fmtInt(n) {
-  return n.toLocaleString('en-US');
-}
-
-function fmtBytes(bytes) {
-  if (bytes >= 1024 * 1024) {
-    return `${(bytes / (1024 * 1024)).toFixed(2)} MiB`;
-  }
-  if (bytes >= 1024) {
-    return `${(bytes / 1024).toFixed(1)} KiB`;
-  }
-  return `${bytes} B`;
-}
-
-function fmtDuration(ns) {
+const NONE = '—';
+const int = (n) => (n === undefined ? NONE : Math.round(n).toLocaleString('en-US'));
+const fixed = (n, digits = 2) => (n === undefined ? NONE : n.toFixed(digits));
+const bytes = (n) => {
+  if (n === undefined) return NONE;
+  if (n >= 1024 * 1024) return `${(n / (1024 * 1024)).toFixed(2)} MiB`;
+  return n >= 1024 ? `${(n / 1024).toFixed(1)} KiB` : `${n} B`;
+};
+const duration = (ns) => {
+  if (ns === undefined) return NONE;
   if (ns >= 1e9) return `${(ns / 1e9).toFixed(3)} s`;
   if (ns >= 1e6) return `${(ns / 1e6).toFixed(2)} ms`;
-  if (ns >= 1e3) return `${(ns / 1e3).toFixed(1)} µs`;
-  return `${ns.toFixed(0)} ns`;
-}
+  return ns >= 1e3 ? `${(ns / 1e3).toFixed(1)} µs` : `${ns.toFixed(0)} ns`;
+};
+const rate = (n) => (n === undefined ? NONE : `${n.toFixed(1)} MiB/s`);
+const ratio = (value, base) => (value && base ? `${(value / base).toFixed(2)}×` : NONE);
+const table = (heads, rows) => [
+  `| ${heads.join(' | ')} |`,
+  `|${heads.map((head, i) => (i === 0 ? '---' : '---:')).join('|')}|`,
+  ...rows.map((cells) => `| ${cells.join(' | ')} |`),
+];
+const PENDING = '*No numbers yet: the release run fills this section.*';
+const tableOr = (heads, rows) => (rows.length > 0 ? table(heads, rows) : [PENDING]);
+/** The third part of the ids that start with `prefix`, in the order of the results. */
+const namesAfter = (prefix) => [
+  ...new Set(
+    data.results.filter((r) => r.id.startsWith(prefix)).map((r) => r.id.slice(prefix.length).split('/')[0]),
+  ),
+];
 
-function fmtRate(mibPerSec) {
-  if (mibPerSec === null || !Number.isFinite(mibPerSec)) return '—';
-  return `${mibPerSec.toFixed(1)} MiB/s`;
-}
+const commit = (sha) => `[\`${sha.slice(0, 8)}\`](${repository}/commit/${sha})`;
+const meta = [
+  `API version \`${env.api_version}\``,
+  `${int(env.documents)} documents (${bytes(env.bytes)})`,
+  `commit ${commit(env.commit)}`,
+  `\`${env.toolchain}\``,
+  `runner \`${env.runner}\``,
+  `fixtures \`${env.fixtures_commit?.slice(0, 8) ?? 'unknown'}\``,
+  `${env.date}`,
+  ...(env.run_url ? [`[workflow run](${env.run_url})`] : []),
+];
 
-function fmtRatio(value, base) {
-  if (!value || !base || !Number.isFinite(value / base)) return '—';
-  return `${(value / base).toFixed(2)}×`;
-}
-
-function escapeCell(text) {
-  return String(text).replace(/\|/g, '\\|');
-}
-
-function shortPath(fullPath, apiVersion) {
-  const prefix = `retrieved/${apiVersion}/`;
-  return fullPath.startsWith(prefix) ? fullPath.slice(prefix.length) : fullPath;
-}
-
-function renderMarkdown(memory, criterion, meta) {
-  const api = memory.api_version;
-  const overallCrit = criterion.get(api) ?? new Map();
-  const readerCrit = overallCrit.get('read_events') ?? null;
-
-  const metaParts = [
-    `API version \`${api}\``,
-    `${fmtInt(memory.documents)} parsed documents (${fmtBytes(memory.bytes)} / ${fmtInt(memory.bytes)} bytes)`,
+// Heap
+const operations = ['document_tree', 'parse', 'write'].filter((op) => byId.has(`corpus_memory/${op}`));
+const heapRows = operations.map((op) => {
+  const id = `corpus_memory/${op}`;
+  const largest = byId.get(id).largest_peak;
+  return [
+    `\`${op}\``,
+    fixed(get(id, 'peak_per_byte')),
+    fixed(get(id, 'kept_per_byte')),
+    fixed(get(id, 'allocs_per_doc'), 1),
+    largest
+      ? `${bytes(largest.value)} for ${bytes(largest.document_bytes)} of \`${largest.document.replace(`retrieved/${env.api_version}/`, '').replace(/\|/g, '\\|')}\``
+      : NONE,
   ];
-  if (meta.commit) {
-    const shortSha = meta.commit.slice(0, 8);
-    metaParts.push(
-      `commit [\`${shortSha}\`](https://github.com/composable-delivery/busbar-sf-types/commit/${meta.commit})`,
-    );
-  }
-  if (meta.runUrl) {
-    metaParts.push(`[workflow run](${meta.runUrl})`);
-  }
-  metaParts.push(`${meta.date}`, `runner \`${meta.runner}\``);
-
-  const lines = [
-    '---',
-    'title: Benchmarks',
-    'description: Heap memory, allocation counts and parsing throughput of busbar-sf-types across the latest Salesforce API metadata corpus, overall and by Cargo feature.',
-    '---',
-    '',
-    '# Benchmarks',
-    '',
-    'Heap memory, allocation counts, and throughput for reading, parsing, and writing the metadata fixtures of the latest default Salesforce API version. This page is generated automatically by the **Benchmarks** workflow (`site/scripts/render-benchmarks.mjs`).',
-    '',
-    '> [!NOTE]',
-    `> Measured on ${metaParts.join(' · ')}.`,
-    '>',
-    '> Heap memory counts (`peak/B`, `kept/B`, `allocs/doc`) come from a counting global allocator and are **exact and deterministic** across runs. Throughput numbers come from a shared CI runner whose CPU speed varies between VMs — compare **vs. `read_events`** within the same run rather than raw MiB/s across runs.',
-    '',
-    '## Heap memory',
-    '',
-    '| Operation | Peak / input byte | Kept / input byte | Allocs / doc | Largest single-file peak |',
-    '|---|---:|---:|---:|---|',
+});
+const features = namesAfter('corpus_memory/by_feature/');
+const featureHeapRows = features.map((feature) => {
+  const id = `corpus_memory/by_feature/${feature}`;
+  return [
+    `\`${feature}\``,
+    int(get(id, 'documents')),
+    bytes(get(id, 'bytes')),
+    fixed(get(`${id}/parse`, 'peak_per_byte')),
+    fixed(get(`${id}/parse`, 'kept_per_byte')),
+    fixed(get(`${id}/parse`, 'allocs_per_doc'), 1),
+    fixed(get(`${id}/write`, 'peak_per_byte')),
   ];
-
-  for (const row of memory.overall) {
-    const rel = shortPath(row.largest_doc_path, api);
-    lines.push(
-      `| \`${row.operation}\` | ${row.peak_per_byte.toFixed(2)} | ${row.kept_per_byte.toFixed(2)} | ${row.allocs_per_doc.toFixed(1)} | ${fmtBytes(row.largest_peak_bytes)} for ${fmtBytes(row.largest_doc_bytes)} of \`${escapeCell(rel)}\` |`,
-    );
-  }
-
-  lines.push(
-    '',
-    '## Throughput',
-    '',
-    '| Operation | Time | Throughput | vs. `read_events` |',
-    '|---|---:|---:|---:|',
-  );
-
-  for (const op of ['read_events', 'parse', 'write']) {
-    const entry = overallCrit.get(op);
-    if (!entry) continue;
-    const ratio = op === 'read_events' ? '1.00×' : fmtRatio(entry.ns, readerCrit?.ns);
-    lines.push(
-      `| \`${op}\` | ${fmtDuration(entry.ns)} | ${fmtRate(entry.mibPerSec)} | ${ratio} |`,
-    );
-  }
-
-  lines.push(
-    '',
-    '## By Cargo feature',
-    '',
-    'Features are ordered descending by total input XML bytes across the corpus.',
-    '',
-    '### Heap memory by feature',
-    '',
-    '| Feature | Docs | Input size | Parse peak/B | Kept/B | Parse allocs/doc | Write peak/B | Largest parse peak |',
-    '|---|---:|---:|---:|---:|---:|---:|---|',
-  );
-
-  for (const feat of memory.by_feature) {
-    const rel = shortPath(feat.parse.largest_doc_path, api);
-    lines.push(
-      `| \`${feat.feature}\` | ${fmtInt(feat.documents)} | ${fmtBytes(feat.bytes)} | ${feat.parse.peak_per_byte.toFixed(2)} | ${feat.parse.kept_per_byte.toFixed(2)} | ${feat.parse.allocs_per_doc.toFixed(1)} | ${feat.write.peak_per_byte.toFixed(2)} | ${fmtBytes(feat.parse.largest_peak_bytes)} for ${fmtBytes(feat.parse.largest_doc_bytes)} of \`${escapeCell(rel)}\` |`,
-    );
-  }
-
-  lines.push(
-    '',
-    '### Throughput by feature',
-    '',
-    '| Feature | Docs | Input size | `read_events` | Parse | Parse / reader | Write |',
-    '|---|---:|---:|---:|---:|---:|---:|',
-  );
-
-  for (const feat of memory.by_feature) {
-    const featCrit = criterion.get(`${api}/${feat.feature}`) ?? new Map();
-    const r = featCrit.get('read_events');
-    const p = featCrit.get('parse');
-    const w = featCrit.get('write');
-    lines.push(
-      `| \`${feat.feature}\` | ${fmtInt(feat.documents)} | ${fmtBytes(feat.bytes)} | ${fmtRate(r?.mibPerSec ?? null)} | ${fmtRate(p?.mibPerSec ?? null)} | ${fmtRatio(p?.ns, r?.ns)} | ${fmtRate(w?.mibPerSec ?? null)} |`,
-    );
-  }
-
-  lines.push(
-    '',
-    '## Reproducing locally',
-    '',
-    'See [Cargo features](./features.md) for the full list of category features.',
-    '',
-    '```bash',
-    '# Full latest API corpus',
-    'cargo bench -p busbar-sf-types --bench corpus_memory --features all-types,dyn-component',
-    'cargo bench -p busbar-sf-types --bench corpus --features all-types,dyn-component',
-    'cargo bench -p busbar-sf-types --bench by_feature --features all-types,dyn-component',
-    '',
-    '# Single feature (fast compile)',
-    'cargo bench -p busbar-sf-types --bench corpus_memory --no-default-features --features permissions,dyn-component',
-    'cargo bench -p busbar-sf-types --bench by_feature --no-default-features --features permissions,dyn-component',
-    '```',
-    '',
-  );
-
-  return lines.join('\n');
-}
-
-const args = parseArgs(process.argv.slice(2));
-const memory = args.memoryJson
-  ? JSON.parse(fs.readFileSync(args.memoryJson, 'utf8'))
-  : parseMemoryLog(fs.readFileSync(args.memoryLog, 'utf8'));
-const criterion = collectCriterion(args.criterionDir);
-const markdown = renderMarkdown(memory, criterion, {
-  commit: args.commit,
-  runUrl: args.runUrl,
-  runner: args.runner,
-  date: args.date,
 });
 
-fs.mkdirSync(path.dirname(args.out), { recursive: true });
-fs.writeFileSync(args.out, markdown);
-console.log(
-  `[render-benchmarks] Wrote ${args.out} (${memory.by_feature.length} features, API ${memory.api_version}).`,
-);
+// Throughput
+const throughputRows = (prefix, names, base) =>
+  names
+    .filter((name) => byId.has(`${prefix}/${name}`))
+    .map((name) => [
+      `\`${name}\``,
+      duration(get(`${prefix}/${name}`, 'time')),
+      rate(get(`${prefix}/${name}`, 'throughput')),
+      ratio(get(`${prefix}/${name}`, 'time'), get(`${prefix}/${base}`, 'time')),
+    ]);
+const timedFeatures = namesAfter('by_feature/');
+const featureRows = timedFeatures.map((feature) => {
+  const id = (name) => `by_feature/${feature}/${name}`;
+  const size = `corpus_memory/by_feature/${feature}`;
+  return [
+    `\`${feature}\``,
+    bytes(get(size, 'bytes')),
+    rate(get(id('read_events'), 'throughput')),
+    rate(get(id('parse'), 'throughput')),
+    ratio(get(id('parse'), 'time'), get(id('read_events'), 'time')),
+    rate(get(id('write'), 'throughput')),
+  ];
+});
+const jsonRows = namesAfter('json/').map((type) => {
+  const id = (name) => `json/${type}/${name}`;
+  return [
+    `\`${type}\``,
+    rate(get(id('from_xml'), 'throughput')),
+    rate(get(id('to_xml'), 'throughput')),
+    rate(get(id('from_json'), 'throughput')),
+    rate(get(id('to_json'), 'throughput')),
+    ratio(get(id('size'), 'json_bytes'), get(id('size'), 'xml_bytes')),
+  ];
+});
+
+// Compile cost
+const compileRows = namesAfter('compile/').map((set) => {
+  const check = `compile/${set}/check`;
+  const release = `compile/${set}/release`;
+  const seconds = (id) => (get(id, 'wall_time') === undefined ? NONE : `${get(id, 'wall_time').toFixed(1)} s`);
+  return [
+    `\`${set}\``,
+    seconds(check),
+    bytes(get(check, 'peak_rss')),
+    seconds(release),
+    bytes(get(release, 'peak_rss')),
+    bytes(get(release, 'rlib_size')),
+  ];
+});
+const compiled = data.results.filter((result) => result.bench === 'compile');
+const compileFrom = [...new Set(compiled.map((r) => `commit ${commit(r.commit)} on \`${r.runner}\` (${r.profile})`))];
+
+const lines = [
+  '---',
+  'title: Benchmarks',
+  'description: Heap memory, throughput and compile cost of busbar-sf-types, measured over retrieved Salesforce metadata.',
+  '---',
+  '',
+  '# Benchmarks',
+  '',
+  `What reading, writing and building busbar-sf-types ${data.version} costs, measured over the metadata documents retrieved from one Salesforce org. This page is rendered from [\`benchmarks/results/${data.version}.json\`](${repository}/blob/main/benchmarks/results/${data.version}.json) by \`site/scripts/render-benchmarks.mjs\`.`,
+  '',
+  ...(data.provisional
+    ? [
+        '> [!WARNING]',
+        '> **Provisional numbers**, to be replaced by the run on the release commit.',
+        '',
+      ]
+    : []),
+  '> [!NOTE]',
+  `> Measured on ${meta.join(' · ')}.`,
+  '>',
+  '> Heap numbers are counted by the allocator and are the same on every run of one build. Times come from one machine, often a shared runner: compare them within one run, for example against `read_events`, and not across runs.',
+  '',
+  '## Heap memory',
+  '',
+  `\`corpus_memory\`: what each operation allocates, document by document. Built as \`${env.memory_profile}\`. These are the numbers a pull request is gated on.`,
+  '',
+  '`document_tree` reads the lossless `Document`; `parse` is `parse_component` (the check of the document against its type, then the typed read); `write` writes the typed component. *Peak / byte* is the most heap in use during the operation per byte of XML, *kept / byte* what the result still holds, *allocs / doc* the mean number of allocations.',
+  '',
+  ...tableOr(['Operation', 'Peak / byte', 'Kept / byte', 'Allocs / doc', 'Largest single-document peak'], heapRows),
+  '',
+  '## Throughput',
+  '',
+  `\`corpus\`: every document once per iteration. \`read_events\` is the XML reader alone, the floor for any read. Built as \`${env.throughput_profile}\`, as are the benches below.`,
+  '',
+  ...tableOr(['Operation', 'Time', 'Throughput', 'vs. `read_events`'], throughputRows('corpus', ['read_events', 'parse', 'write'], 'read_events')),
+  '',
+  '## Canonical digests',
+  '',
+  '`canonical`: what change detection costs over the documents that have a canonical form. `parse` is the typed read for comparison, `document_parse` the lossless tree alone, and `document_parse_and_digest` the tree and its BLAKE3 digest.',
+  '',
+  ...tableOr(['Operation', 'Time', 'Throughput', 'vs. `parse`'], throughputRows('canonical', ['parse', 'document_parse', 'document_parse_and_digest'], 'parse')),
+  '',
+  '## JSON beside XML',
+  '',
+  '`json`: reading and writing the same components as XML and as JSON, for the three types with the most bytes. All four rates are over the XML bytes, so they compare as documents per second do.',
+  '',
+  ...tableOr(['Type', 'Read XML', 'Write XML', 'Read JSON', 'Write JSON', 'JSON size / XML size'], jsonRows),
+  '',
+  '## By Cargo feature',
+  '',
+  '### Throughput',
+  '',
+  '`by_feature`: the throughput benchmark for the features whose documents hold the most bytes. The others are too small to time reliably.',
+  '',
+  ...tableOr(['Feature', 'Input', '`read_events`', 'Parse', 'Parse time / reader time', 'Write'], featureRows),
+  '',
+  '### Heap memory',
+  '',
+  '`corpus_memory` again, for every feature, in descending order of input bytes.',
+  '',
+  ...tableOr(['Feature', 'Docs', 'Input', 'Parse peak / byte', 'Parse kept / byte', 'Parse allocs / doc', 'Write peak / byte'], featureHeapRows),
+  '',
+  '## Compile cost',
+  '',
+  'A clean build of the library and its dependencies for each feature set: `default`, the two groups, the `permissions` category, and each capability feature added to the default. *Peak memory* is that of the largest compiler process.',
+  '',
+  ...tableOr(['Feature set', '`check`', '`check` peak memory', 'Release build', 'Release peak memory', '`.rlib`'], compileRows),
+  ...(compileFrom.length > 0 ? ['', `Measured at ${compileFrom.join('; ')}.`] : []),
+  '',
+  '## Reproducing',
+  '',
+  `One command runs everything on this page and rewrites it; [\`benchmarks/README.md\`](${repository}/blob/main/benchmarks/README.md) says how.`,
+  '',
+  '```bash',
+  'benchmarks/run-release.sh',
+  '```',
+  '',
+  'Each bench on its own:',
+  '',
+  '```bash',
+  'benchmarks/scripts/heap.sh memory.json   # corpus_memory, as the pull-request gate builds it',
+  'cargo bench -p busbar-sf-types --bench corpus --features all-types,dyn-component',
+  'cargo bench -p busbar-sf-types --bench by_feature --features all-types,dyn-component',
+  'cargo bench -p busbar-sf-types --bench json --features all-types,dyn-component',
+  'cargo bench -p busbar-sf-types --bench canonical --features all-types,dyn-component,canonical',
+  '',
+  '# One category, for a fast build',
+  'cargo bench -p busbar-sf-types --bench by_feature --no-default-features --features permissions,dyn-component',
+  '```',
+  '',
+  'See [Cargo features](./features.md) for the category features.',
+  '',
+];
+
+fs.mkdirSync(path.dirname(out), { recursive: true });
+fs.writeFileSync(out, lines.join('\n'));
+console.log(`[render-benchmarks] Wrote ${path.relative(process.cwd(), out)} from ${data.results.length} results.`);
