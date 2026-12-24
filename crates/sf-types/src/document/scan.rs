@@ -68,8 +68,14 @@ pub(crate) fn scan<S: Sink>(xml: &str, limits: &Limits, sink: &mut S) -> Result<
     } else {
         0
     };
+    let body = xml.get(bom..).unwrap_or_default();
+    // quick-xml drops a byte-order mark at the start of what it is given without counting it,
+    // which would shift every position it reports. A second mark is text before the root.
+    if body.starts_with('\u{feff}') {
+        return Err(DocumentError::NotWellFormed { offset: bom }.into());
+    }
     Scan {
-        body: xml.get(bom..).unwrap_or_default(),
+        body,
         bom,
         limits,
         nodes: 0,
