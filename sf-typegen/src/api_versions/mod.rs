@@ -14,15 +14,24 @@
 //! | 2. distill the versions | [`ApiVersionHistory`] | the [`VersionRange`] of each type, field and value that a version shows absent |
 //! | 3. write | [`ApiVersionsCommand`] | the JSON of [`ApiVersionHistory`] |
 //!
+//! A reply can leave out what the org does declare: the replies of the org that
+//! `api-versions.json` was made from have no `describeValueType` answer for `PrivacySettings`
+//! before 68.0, and its retrieves at 66.0 and 67.0 hold the settings. A retrieve is the
+//! stronger evidence, so [`ApiVersionEvidence`], the hand-maintained file
+//! `sf-typegen/schema/api-version-evidence.toml`, states what a retrieve holds, and
+//! [`ApiVersionHistory::with_evidence`] widens the ranges to include it.
+//!
 //! The file holds names and versions: no reply text, host name or org id. Reading it is strict:
 //! it carries a `format` version, and a key that is not a field of the file is refused.
 
 mod api_version;
 mod command;
 mod described;
+mod evidence;
 mod history;
 
 pub use api_version::{ApiVersion, ParseApiVersionError, VersionRange};
 pub use command::{ApiVersionsCommand, ApiVersionsError, ApiVersionsSummary, UsageProblem};
 pub use described::{DescribeReadError, DescribedVersion};
+pub use evidence::{ApiVersionEvidence, DeclaredAt, EvidenceError};
 pub use history::{ApiVersionHistory, DistillError, HistoryReadError};
