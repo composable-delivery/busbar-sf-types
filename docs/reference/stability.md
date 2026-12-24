@@ -13,6 +13,11 @@ A version on crates.io is never replaced. A release that does not compile, loses
 
 The version of the crate does not follow the version of `@salesforce/types`, the npm package most types are generated from.
 
+What a release may change includes two things that need care on an upgrade:
+
+- **The arguments of `new`** (the `builders` feature). `new` takes the required fields that are not `bool`, by position and in the order the struct declares them. A release can add, remove or reorder them, and two arguments of the same type that trade places still compile. The `with_` setters name each field, so they are the safer form where the type implements `Default`.
+- **The basis of a canonical digest** (the `canonical` feature). Digests can be compared only when their `Digests::basis()` is equal. The basis covers the version of the canonical form, the facts of the type's descriptors and the options, so a release can change it. Store the basis beside the digests, and compute them again when it differs from the one the upgraded crate gives. `Digests::compare` returns `Comparison::DifferentBasis` in that case.
+
 ## Preview features
 
 Every feature of 0.0.2 is **preview**: its API, names and behaviour may change in any release. The records in [features/](https://github.com/composable-delivery/busbar-sf-types/tree/main/features) state the status of each and its open risks.
@@ -40,6 +45,10 @@ For a program that uses the crate, this means:
 - **Handle the error for each document**, so that one refused component does not stop the others.
 
 A refusal of a document retrieved at a supported version is a gap in the types. [Report it](https://github.com/composable-delivery/busbar-sf-types/issues) with the element that the error names.
+
+## What the types are checked against
+
+The types are generated from what Salesforce's packages declare. The test corpus, retrieved from one Developer Edition org at 66.0, 67.0 and 68.0, holds documents of 341 of the 1,001 types that implement `MetadataType`. **The other 660 have no retrieved document of their own.** Some may appear inside other documents, but do not take it that any of them has been compared with what an org returns: read your own retrieve of such a type before you depend on it.
 
 ## Platforms
 
