@@ -17,7 +17,7 @@ The full text is in [licenses/Salesforce-LICENSE.txt](licenses/Salesforce-LICENS
 
 ## Metadata Types
 
-The types of the `metadata`, `settings`, `common`, `cross_category` and `uncategorized` modules are generated from the TypeScript declarations of:
+The types of the `metadata`, `settings`, `common` and `cross_category` modules are generated from the TypeScript declarations of:
 
 - **npm Package**: [@salesforce/types](https://www.npmjs.com/package/@salesforce/types) (`lib/metadata.d.ts`)
 - **Licence declared in `package.json`**: BSD-3-Clause
