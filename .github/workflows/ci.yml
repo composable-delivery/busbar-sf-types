@@ -8,9 +8,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
-  issues: write
-  pull-requests: write
+  contents: read
 
 env:
   RUST_BACKTRACE: 1
@@ -28,6 +26,12 @@ jobs:
   regen:
     name: Regenerate Types (npm + codegen) and enforce clean diff
     runs-on: ubuntu-latest
+    # On a push to main this job pushes a branch and opens a pull request with regenerated
+    # types; it also keeps the typegen report issue.
+    permissions:
+      contents: write
+      issues: write
+      pull-requests: write
     steps:
       - uses: actions/checkout@v7
 
@@ -85,6 +89,8 @@ jobs:
         if: steps.check-changes.outputs.changes == 'true' && github.ref == 'refs/heads/main' && github.event_name == 'push'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # Through the environment, so that the shell never parses the message.
+          HEAD_COMMIT_MESSAGE: ${{ github.event.head_commit.message }}
         run: |
           # Configure git
           git config --global user.name 'github-actions[bot]'
@@ -106,7 +112,7 @@ jobs:
           git push origin "$BRANCH_NAME"
           
           # Get the original commit message for context
-          ORIGINAL_MSG="${{ github.event.head_commit.message }}"
+          ORIGINAL_MSG="$HEAD_COMMIT_MESSAGE"
           if [[ -z "$ORIGINAL_MSG" ]]; then
             ORIGINAL_MSG="(manual workflow dispatch)"
           fi
