@@ -48,6 +48,7 @@ For each unresolved import, find the type in [the path table](../../CHANGES-0.0.
 
 The glob re-exports of the modules are gone, and many types are in another module than before. The crate root has each type whose feature is enabled, whichever module holds it.
 
+<!-- snippet: ignore -->
 ```rust
 // 0.0.1
 use busbar_sf_types::metadata::{CustomObject, LightningComponentBundle, PermissionSetTabSetting};
@@ -69,11 +70,15 @@ The same holds for `common::enums` and `uncategorized`, which are removed. The t
 
 Every variant is in upper camel case. The text read and written is unchanged.
 
+<!-- snippet: ignore -->
 ```rust
 // 0.0.1
 let operation = FilterOperation::notEqual;
 ```
 
+<!-- snippet-setup
+use busbar_sf_types::FilterOperation;
+-->
 ```rust
 // 0.0.2
 let operation = FilterOperation::NotEqual;
@@ -85,6 +90,7 @@ An enum can also have lost values, because Salesforce's declarations changed: se
 
 0.0.1 had no `Option` field. A field that the declarations give as optional is now an `Option`, a number has its own type, and a field that was `serde_json::Value` has the type it refers to.
 
+<!-- snippet: ignore -->
 ```rust
 // 0.0.1
 let apex = ApexSettings {
@@ -103,6 +109,9 @@ let bundle = LightningComponentBundle {
 };
 ```
 
+<!-- snippet-setup
+use busbar_sf_types::{ApexSettings, CustomObject, DeploymentStatus, LightningComponentBundle};
+-->
 ```rust
 // 0.0.2
 let apex = ApexSettings {
@@ -123,6 +132,7 @@ let bundle = LightningComponentBundle {
 
 Where the program reads a field, "not set" is `None` and no longer an empty string, `false` or `0.0`.
 
+<!-- snippet: ignore -->
 ```rust
 // 0.0.1
 if !object.label.is_empty() && object.deployment_status == serde_json::json!("Deployed") {
@@ -130,6 +140,10 @@ if !object.label.is_empty() && object.deployment_status == serde_json::json!("De
 }
 ```
 
+<!-- snippet-setup
+use busbar_sf_types::{CustomObject, DeploymentStatus};
+let object = CustomObject::default();
+-->
 ```rust
 // 0.0.2
 let labelled = object.label.as_deref().is_some_and(|label| !label.is_empty());
@@ -144,6 +158,7 @@ Not every string became an `Option`: a field the declarations require, such as `
 
 `SettingsType` and `JsonSerializable` no longer imply `MetadataType`, so add it to the bound. `full_name()` is removed; `api_name()` returns the component's `fullName`.
 
+<!-- snippet: ignore -->
 ```rust
 // 0.0.1
 fn type_name<T: SettingsType>() -> &'static str {
@@ -159,6 +174,9 @@ fn manifest_name<T: MetadataType>(value: &T) -> Option<String> {
 }
 ```
 
+<!-- snippet-setup
+use busbar_sf_types::traits::{JsonSerializable, MetadataType, SettingsType};
+-->
 ```rust
 // 0.0.2
 fn type_name<T: MetadataType + SettingsType>() -> &'static str {
@@ -176,6 +194,7 @@ fn manifest_name<T: MetadataType>(value: &T) -> Option<String> {
 
 `XmlError` holds its source error in place of a message, and a `match` on it needs a wildcard arm.
 
+<!-- snippet: ignore -->
 ```rust
 // 0.0.1
 fn explain(error: XmlError) -> String {
@@ -186,6 +205,9 @@ fn explain(error: XmlError) -> String {
 }
 ```
 
+<!-- snippet-setup
+use busbar_sf_types::traits::XmlError;
+-->
 ```rust
 // 0.0.2
 fn explain(error: XmlError) -> String {
@@ -207,12 +229,16 @@ Also:
 
 This compiles and behaves differently. 0.0.1 dropped a JSON key that no field declares, and read an absent enum as its first value. 0.0.2 refuses both, so that a read that succeeds has lost nothing. There is no lenient mode.
 
+<!-- snippet: ignore -->
 ```rust
 // 0.0.1: both succeed
 let set: PermissionSet = serde_json::from_str(r#"{"label":"Sales","somethingElse":1}"#)?;
 let tab: PermissionSetTabSetting = serde_json::from_str(r#"{"tab":"Invoice__c"}"#)?;
 ```
 
+<!-- snippet-setup fallible
+use busbar_sf_types::{PermissionSet, PermissionSetTabSetting};
+-->
 ```rust
 // 0.0.2: remove the undeclared key, and state the required value
 let set: PermissionSet = serde_json::from_str(r#"{"label":"Sales"}"#)?;
@@ -258,6 +284,12 @@ fn without_unset(value: Value) -> Option<Value> {
 
 With `text` holding the stored JSON:
 
+<!-- snippet-setup fallible
+use busbar_sf_types::ApexSettings;
+use serde_json::Value;
+let text = r#"{"enableCompileOnDeploy":true}"#.to_string();
+fn without_unset(value: Value) -> Option<Value> { Some(value) }
+-->
 ```rust
 let stored: Value = serde_json::from_str(&text)?;
 let apex: ApexSettings = serde_json::from_value(without_unset(stored).unwrap_or_default())?;
@@ -276,6 +308,8 @@ A value that 0.0.2 writes leaves out each `None`, so the `apex` of step 4 is wri
 
 0.0.1 had no XML implementation. In 0.0.2 every `MetadataType` reads and writes Metadata API XML.
 
+<!-- snippet-setup fallible
+-->
 ```rust
 use busbar_sf_types::traits::XmlSerializable;
 use busbar_sf_types::PermissionSet;

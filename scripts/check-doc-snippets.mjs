@@ -15,6 +15,8 @@
 //   -->
 //   ```rust
 //
+// A block may use `serde_json`, which a program that reads JSON depends on itself.
+//
 // `<!-- snippet-setup fallible` also makes the block the body of a function that returns a
 // `Result`, so that it may use `?`.
 //
@@ -131,6 +133,7 @@ const messages = cargo([
 ]);
 const directories = new Set();
 let library;
+let serdeJson;
 for (const line of messages.split('\n')) {
   if (!line.startsWith('{')) continue;
   const message = JSON.parse(line);
@@ -139,9 +142,11 @@ for (const line of messages.split('\n')) {
     if (!/\.(rlib|rmeta|so|dylib|dll)$/.test(file)) continue;
     directories.add(path.dirname(file));
     if (message.target.name === 'busbar_sf_types' && file.endsWith('.rlib')) library = file;
+    if (message.target.name === 'serde_json' && file.endsWith('.rlib')) serdeJson = file;
   }
 }
 if (!library) throw new Error('cargo built no rlib of busbar-sf-types');
+if (!serdeJson) throw new Error('cargo built no rlib of serde_json');
 
 const work = path.join(metadata.target_directory, 'doc-snippets');
 fs.rmSync(work, { recursive: true, force: true });
@@ -170,6 +175,7 @@ for (const page of pages) {
     [
       '--test', '--edition', '2021', '--crate-name', 'snippets',
       '--extern', `busbar_sf_types=${library}`,
+      '--extern', `serde_json=${serdeJson}`,
       ...[...directories].flatMap((dir) => ['-L', `dependency=${dir}`]),
       page,
     ],
