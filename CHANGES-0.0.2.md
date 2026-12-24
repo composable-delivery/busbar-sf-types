@@ -21,6 +21,7 @@ The crate documentation and README of 0.0.1 named the dependency `sf-generated-t
 - **Field types.** `serde_json::Value` became the named type, `f64` became `i32`, `i64`, `Decimal` or stayed `f64`, and a date held as a `String` became a `TemporalValue`. See [field types](#breaking-field-types).
 - **Enum variants.** Every variant is in upper camel case. See [enums](#breaking-enums).
 - **Traits.** 837 types that are still generated no longer implement `MetadataType`, `JsonSerializable` no longer implies it, and `XmlError` changed. See [traits](#breaking-traits-and-errors).
+- **Debug output.** Passwords, tokens, keys and connections in generated types print as `[REDACTED]`. See [the fields](#changed-debug-hides-values-that-grant-access).
 - **Strict reads.** A key that no field declares is refused, where 0.0.1 dropped it. JSON that 0.0.1 wrote for a value with a number or a since-removed field is not readable by 0.0.2. See [reading](#breaking-reads-are-strict).
 - **Settings types.** 52 types that implemented `SettingsType` do not. See [settings](#breaking-settings-types).
 
@@ -40,7 +41,7 @@ The crate documentation and README of 0.0.1 named the dependency `sf-generated-t
 - `descriptor::OrgSupport` reads one org's `describeMetadata` result and list of settings components, and names the types of a set that the org does not declare (`metadata_api` with `registry`).
 - `sobjects` holds typed records of ten standard objects (`sobject-…`, one feature for each object; `all-sobjects` for all of them).
 - `settings::scratch_def::ScratchOrgSettings` has one field for each settings type (`scratch-org-settings`).
-- `schema_registry::schema_for_type` returns the JSON Schema of a type by name (`schemars`).
+- `schema_registry::schema_for_type` returns the JSON Schema of a type by name (`schemars`). The schemas state no `additionalProperties`, so one admits a key that the type's reader refuses.
 - `record_id::RecordId` and `record_id::KeyPrefix` are checked record IDs and key prefixes (no feature).
 - `values` holds checked values: `DurationDays` and `Features` (no feature), `Username`, `OrgName` and `TextPattern` (`text-pattern`), `Origin` (`origin`).
 - `text` holds the types of a string field whose text is the name of an object, the path of a field or a formula: `ObjectName`, `FieldPath` and `Formula` (no feature).
@@ -130,6 +131,7 @@ This is the design, and there is no lenient mode: a read that succeeds has dropp
 | An XML element whose text is not a value of its enum | | refused with `XmlError::UndeclaredValues` |
 | `xsi:nil="true"` in a field that cannot be without a value | | refused with `XmlError::NilRequired` |
 | A root element of another name, text between child elements, content after the root | | refused |
+| A second byte-order mark at the start, or a tag with an empty name, such as `< a/>` | | refused with `DocumentError::NotWellFormed` |
 | Size of a document | | scanned under `document::Limits::DEFAULT`: 32 MiB, 128 open elements, names of 255 bytes, 64 attributes on an element, 4 000 000 nodes |
 
 The items of a list may have other elements between them; they are read as one list, in document order. To read under other bounds, parse with `Document::parse_within` and read with `Document::read`, which makes the same checks. The functions of [`descriptor`](#new-checks-of-a-document-and-the-parse-by-name) list every finding of a document without reading it.
@@ -139,6 +141,27 @@ What a program written for 0.0.1 does:
 - **JSON it receives.** Send only keys the types declare. A program that keeps data of its own beside a settings value keeps it outside that object.
 - **JSON 0.0.1 wrote.** 0.0.1 wrote every field. 0.0.2 refuses, among other things, `0.0` where the field is now an integer (``invalid type: floating point `0.0`, expected i32``), a number where the field is now a `Decimal`, and a key of a [removed field](#fields-removed). Write it again from the program's own data, or remove what was never set before reading it: [the upgrade guide](docs/how-to/upgrade-from-0-0-1.md) has a function that does.
 - **Documents from an org.** Retrieve at a supported API version, 66.0 to 68.0, which an org of a newer version still serves. An element that such a document holds and the types refuse is a defect of the generated types: report it.
+
+## Changed: `Debug` hides values that grant access
+
+The `Debug` output of a generated type prints `[REDACTED]` in place of the value of each field below. 0.0.1 derived `Debug` and printed the value. An absent value prints as `None`. Only `Debug` hides these fields: they are public, and JSON and XML are written with their values, because the document or request needs them.
+
+33 fields of 26 types, by their names in the document or request:
+
+| Module | Fields |
+|---|---|
+| `metadata::communities` | `NetworkAuthApiSettings`: `recaptchaSecretKey` |
+| `metadata::datacloud` | `DataConnectorS3`: `s3SecretKey` |
+| `metadata::financialservicesuser` | `OmniScriptElementPropertySetConfig`: `googleMapsAPIKey` |
+| `metadata::identity` | `AuthProvider`: `consumerSecret`, `ecKey` |
+| `metadata::integration` | `ConnectedAppOauthConfig`: `consumerSecret`; `ExternalDataSource`: `oauthRefreshToken`, `oauthToken`, `password`; `NamedCredential`: `awsAccessSecret`, `oauthRefreshToken`, `oauthToken`, `password` |
+| `metadata::marketing` | `MktDataConnectionCred`: `value` |
+| `metadata::messaging` | `MessagingMobileAppChannel`: `accessToken` |
+| `packaging::bundles` | `BundleInstallOptions`: `connection`; `BundleUninstallOptions`: `connection`; `BundleVersionCreateOptions`: `connection` |
+| `packaging::packages` | `InstalledPackage`: `password`; `Package2Version`: `InstallKey`; `Package2VersionCreateRequest`: `InstallKey`; `PackageAncestryOptions`: `connection`; `PackageInstallCreateRequest`: `Password`; `PackageOptions`: `connection`; `PackageUploadRequest`: `Password`; `PackageVersionCreateRequest`: `InstallKey`; `PackageVersionDependencyOptions`: `connection`; `PackageVersionOptions`: `connection`; `PackageVersionUpdateOptions`: `InstallKey`; `SubscriberPackageVersionOptions`: `connection`, `password` |
+| `settings::org_settings` | `ExtlClntAppApplePushConfig`: `password`; `ExtlClntAppGlobalOauthSettings`: `consumerSecret` |
+
+The list is kept by hand in `sf-typegen/src/declarations/secret_fields.rs`. A secret held in any other field is printed.
 
 ## Breaking: traits and errors
 
@@ -327,6 +350,8 @@ With `registry`, the module holds one `RegisteredType` for each type of `metadat
 | the child components inside a parent's document | `child_components` |
 
 A `RegisteredType` states `name()`, `directory_name()`, `suffix()`, `in_folder()`, `folder_type()`, `children()`, the strategies `adapter()`, `transformer()`, `decomposition()` and `recomposition()`, and `descriptor()`, the generated type of the same name. The module names the strategies; it does not resolve files or convert between formats.
+
+`child_components` refuses a document longer than the 32 MiB of `Limits::DEFAULT` and one with a document type declaration, as `Document::parse` does. The error is an `XmlError::Deserialize`. A parent type without child types returns an empty list, and its document is not read.
 
 ## New: `canonical`, the canonical form of a document and its digests
 
