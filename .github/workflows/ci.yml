@@ -146,8 +146,9 @@ jobs:
       - uses: Swatinem/rust-cache@v2
       - name: Lint with the default features
         run: cargo clippy --workspace --all-targets -- -D warnings
-      # The JSON Schema derives of every type do not fit the runner's memory, so `schemars` is
-      # linted with the default features and every other feature is linted without it.
+      # The JSON Schema derives of every type are costly to build (the tests of `full` take
+      # about 9 GB of memory), so `schemars` is linted here with the default features only and
+      # every other feature is linted without it. The groups job checks `full`.
       - name: Lint the schemars feature
         run: cargo clippy -p busbar-sf-types --all-targets --features schemars -- -D warnings
       - name: Lint every feature but schemars
@@ -179,8 +180,8 @@ jobs:
       - run: npm ci
       # One test runs `cargo tree --offline` over every feature, so every locked crate is fetched.
       - run: cargo fetch --locked
-      # Note: --all-features requires >8GB memory and will OOM in standard CI.
-      # Testing with default features provides good coverage.
+      # The default features only, which keeps this job cheap. The fixtures, feature-tests and
+      # groups jobs test the other features.
       - run: cargo test --workspace
 
   fixtures:
@@ -210,6 +211,221 @@ jobs:
       - run: >-
           cargo test -p busbar-sf-types --doc --features
           apex,objects,settings,packaging,dyn-component,registry,api-versions,text-pattern,origin,sobject-active-scratch-org,sobject-apex-class,sobject-apex-trigger,sobject-organization,sobject-package-install-request,sobject-permission-set,sobject-permission-set-assignment,sobject-scratch-org-info,sobject-subscriber-package-version,sobject-user
+
+  # The tests of the modules behind the features that neither `cargo test --workspace` nor the
+  # fixture tests enable: it::schema, it::values and it::sobjects. tests/numeric_values.rs needs
+  # `all-types`, so its `schemars` tests are not run here; the `full` entry of the groups job
+  # runs them.
+  feature-tests:
+    name: Feature-gated tests
+    runs-on: ubuntu-latest
+    needs: [regen]
+    timeout-minutes: 30
+    env:
+      CARGO_PROFILE_TEST_DEBUG: line-tables-only
+      CARGO_INCREMENTAL: 0
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: true
+      - run: rustup toolchain install
+      - uses: Swatinem/rust-cache@v2
+      - run: >-
+          cargo test --locked -p busbar-sf-types --features
+          apex,objects,permissions,flows,schemars,text-pattern,origin,all-sobjects
+
+  # Every feature compiles with nothing else enabled, and so does no feature at all. A feature
+  # that does not cannot be fixed in a published version. cargo-hack reads the feature table, so
+  # a new feature is covered without a change here. `--no-dev-deps` is not used: it rewrites
+  # Cargo.toml, and `check` of the library builds no dev-dependency.
+  each-feature:
+    name: Each feature alone (${{ matrix.partition }}/4)
+    runs-on: ubuntu-latest
+    needs: [regen]
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        partition: [1, 2, 3, 4]
+    env:
+      CARGO_PROFILE_DEV_DEBUG: 0
+      CARGO_INCREMENTAL: 0
+    steps:
+      - uses: actions/checkout@v7
+      - run: rustup toolchain install
+      - uses: Swatinem/rust-cache@v2
+        with:
+          shared-key: each-feature
+          save-if: ${{ matrix.partition == 1 }}
+      - run: cargo install --locked cargo-hack --version 0.6.48
+      - run: >-
+          cargo hack check -p busbar-sf-types --each-feature --exclude-all-features --locked
+          --partition ${{ matrix.partition }}/4
+
+  # The feature groups, each on its own. `full` enables `schemars`, whose derives take the most
+  # memory of any build here (about 9 GB for the tests), so it builds the two test targets that
+  # need it and not every one of them.
+  groups:
+    name: Feature group (${{ matrix.group }})
+    runs-on: ubuntu-latest
+    needs: [regen]
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        group: [all-types, all-sobjects, full]
+    env:
+      CARGO_PROFILE_DEV_DEBUG: 0
+      CARGO_PROFILE_TEST_DEBUG: 0
+      CARGO_INCREMENTAL: 0
+    steps:
+      # The fixtures are a submodule: tests behind the features include files of it.
+      - uses: actions/checkout@v7
+        with:
+          submodules: true
+      - run: rustup toolchain install
+      - uses: Swatinem/rust-cache@v2
+        with:
+          key: group-${{ matrix.group }}
+      # The tests of `all-types` run in the fixtures job, which enables it.
+      - name: Check every target
+        if: matrix.group != 'all-sobjects'
+        run: >-
+          cargo check --locked -p busbar-sf-types --all-targets --features ${{ matrix.group }}
+      - name: Test all-sobjects
+        if: matrix.group == 'all-sobjects'
+        run: cargo test --locked -p busbar-sf-types --features all-sobjects
+      - name: Test full
+        if: matrix.group == 'full'
+        run: >-
+          cargo test --locked -p busbar-sf-types --features full
+          --test numeric_values --test it
+
+  # The minimum supported Rust version, read from the manifest, with the default features, the
+  # features docs.rs builds with and every feature.
+  msrv:
+    name: Minimum supported Rust version
+    runs-on: ubuntu-latest
+    needs: [regen]
+    timeout-minutes: 45
+    env:
+      CARGO_PROFILE_DEV_DEBUG: 0
+      CARGO_INCREMENTAL: 0
+    steps:
+      - uses: actions/checkout@v7
+      - run: rustup toolchain install
+      - name: Install the version of rust-version
+        run: |
+          msrv="$(cargo metadata --locked --no-deps --format-version 1 \
+            | jq -r '.packages[] | select(.name == "busbar-sf-types") | .rust_version')"
+          rustup toolchain install "$msrv" --profile minimal
+          echo "MSRV=$msrv" >> "$GITHUB_ENV"
+      - uses: Swatinem/rust-cache@v2
+        with:
+          key: msrv
+      - name: Check with the default features
+        run: cargo "+$MSRV" check --locked -p busbar-sf-types
+      - name: Check with the features docs.rs uses
+        run: |
+          features="$(cargo metadata --locked --no-deps --format-version 1 \
+            | jq -r '.packages[] | select(.name == "busbar-sf-types")
+              | .metadata.docs.rs.features | join(",")')"
+          cargo "+$MSRV" check --locked -p busbar-sf-types --features "$features"
+      - name: Check with every feature
+        run: cargo "+$MSRV" check --locked -p busbar-sf-types --features full
+
+  wasm:
+    name: wasm32
+    runs-on: ubuntu-latest
+    needs: [regen]
+    timeout-minutes: 45
+    env:
+      CARGO_PROFILE_DEV_DEBUG: 0
+      CARGO_INCREMENTAL: 0
+    steps:
+      - uses: actions/checkout@v7
+      - run: rustup toolchain install
+      - run: rustup target add wasm32-unknown-unknown
+      - uses: Swatinem/rust-cache@v2
+        with:
+          key: wasm
+      - run: cargo check --locked -p busbar-sf-types --target wasm32-unknown-unknown
+      - run: >-
+          cargo check --locked -p busbar-sf-types --target wasm32-unknown-unknown
+          --features full
+
+  # Compiles and links every benchmark and runs none. `full` meets the required features of
+  # each, so a new benchmark is not left out silently. The benchmarks workflow runs after a
+  # merge, with optimization; this build needs none.
+  benches:
+    name: Benchmarks compile
+    runs-on: ubuntu-latest
+    needs: [regen]
+    timeout-minutes: 60
+    env:
+      CARGO_INCREMENTAL: 0
+      CARGO_PROFILE_BENCH_OPT_LEVEL: 0
+      CARGO_PROFILE_BENCH_LTO: "false"
+      CARGO_PROFILE_BENCH_CODEGEN_UNITS: 16
+      CARGO_PROFILE_BENCH_DEBUG: 0
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: true
+      - run: rustup toolchain install
+      - uses: Swatinem/rust-cache@v2
+        with:
+          key: bench-compile
+      - run: cargo bench --locked -p busbar-sf-types --benches --no-run --features full
+
+  # docs.rs builds with a nightly compiler and `--cfg docsrs`, which enables `doc_cfg`. The
+  # nightly is dated so that a change of the compiler reaches this job only when this line does.
+  docsrs:
+    name: Documentation as docs.rs builds it
+    runs-on: ubuntu-latest
+    needs: [regen]
+    timeout-minutes: 45
+    env:
+      DOCS_NIGHTLY: nightly-2026-12-20
+      CARGO_PROFILE_DEV_DEBUG: 0
+      CARGO_INCREMENTAL: 0
+    steps:
+      - uses: actions/checkout@v7
+      - run: rustup toolchain install
+      - run: rustup toolchain install "$DOCS_NIGHTLY" --profile minimal
+      - uses: Swatinem/rust-cache@v2
+        with:
+          key: docsrs
+      - name: Build the docs with --cfg docsrs (deny warnings)
+        run: |
+          features="$(cargo metadata --locked --no-deps --format-version 1 \
+            | jq -r '.packages[] | select(.name == "busbar-sf-types")
+              | .metadata.docs.rs.features | join(",")')"
+          cargo "+$DOCS_NIGHTLY" doc --locked -p busbar-sf-types --no-deps --features "$features"
+        env:
+          RUSTDOCFLAGS: --cfg docsrs -D warnings
+
+  # Every Rust block of docs/ compiles and passes, and every page of docs/ is in the sidebar of
+  # the site.
+  snippets:
+    name: Documentation snippets
+    runs-on: ubuntu-latest
+    needs: [regen]
+    timeout-minutes: 45
+    env:
+      CARGO_PROFILE_DEV_DEBUG: 0
+      CARGO_INCREMENTAL: 0
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "22"
+      - run: node scripts/check-orphan-docs.mjs
+      - run: rustup toolchain install
+      - uses: Swatinem/rust-cache@v2
+        with:
+          key: snippets
+      - run: node scripts/check-doc-snippets.mjs
 
   docs:
     name: Documentation
@@ -264,24 +480,3 @@ jobs:
 
       - name: Check the internal links of the built site
         run: npm run check-links
-
-  # TODO: Re-enable schema generation once generated types reliably derive JsonSchema.
-  # Currently, some generated types do not implement `schemars::JsonSchema`, causing CI failures under `--features "full schemars"`.
-  #
-  # schema:
-  #   name: Generate JSON Schemas
-  #   runs-on: ubuntu-latest
-  #   needs: [regen]
-  #   steps:
-  #     - uses: actions/checkout@v7
-  #     - uses: dtolnay/rust-toolchain@stable
-  #     - uses: Swatinem/rust-cache@v2
-  #
-  #     - name: Generate JSON Schemas (busbar-sf-types)
-  #       run: cargo run -p busbar-sf-types --bin schema-gen --features "full schemars" -- schemas
-  #
-  #     - name: Upload JSON Schemas
-  #       uses: actions/upload-artifact@v7
-  #       with:
-  #         name: salesforce-json-schemas
-  #         path: schemas/

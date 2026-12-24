@@ -17,6 +17,14 @@ A metadata document is an XML file. The crate reads it into a struct whose field
 </ApexClass>
 ```
 
+<!-- snippet-setup fallible
+use busbar_sf_types::metadata::apex::{ApexClass, ApexCodeUnitStatus};
+use busbar_sf_types::traits::XmlSerializable;
+let xml = r#"<ApexClass xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>66.0</apiVersion>
+    <status>Active</status>
+</ApexClass>"#;
+-->
 ```rust
 let class = ApexClass::from_metadata_xml(xml)?;
 assert_eq!(class.status, Some(ApexCodeUnitStatus::Active));
