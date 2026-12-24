@@ -66,7 +66,7 @@ jobs:
         run: node --test benchmarks/scripts/gate.test.mjs
       - name: Check that the page is what its results file renders
         run: |
-          results=$(ls benchmarks/results/*.json | sort -V | tail -1)
+          results=$(find benchmarks/results -name "*.json" | sort -V | tail -1)
           node site/scripts/render-benchmarks.mjs --results "$results"
           git diff --exit-code docs/reference/benchmarks.md
       - uses: Swatinem/rust-cache@v2
