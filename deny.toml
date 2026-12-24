@@ -1,0 +1,39 @@
+# cargo-deny, run by .github/workflows/deny.yml: `cargo deny check`.
+
+[graph]
+# Optional dependencies (schemars, secrecy, url, ...) reach users who enable the feature.
+all-features = true
+
+[advisories]
+# Every advisory fails the check. An exception goes here with its reason and the condition
+# under which it is removed.
+ignore = []
+yanked = "deny"
+
+[licenses]
+# The crate is MIT OR Apache-2.0: every dependency must be usable under terms that add no
+# copyleft condition to that choice. These are the licences the tree needs and no more.
+allow = [
+    "MIT",
+    "Apache-2.0",
+    "Apache-2.0 WITH LLVM-exception", # dragonbox_ecma, under the generator's parser
+    "Unicode-3.0", # the ICU4X crates behind `url`, and unicode-ident
+    "Zlib",        # foldhash and konst
+]
+confidence-threshold = 0.93
+
+[bans]
+# Two versions of a crate are reported, not refused: the tree has syn 2 and 3, among others.
+multiple-versions = "warn"
+wildcards = "deny"
+# A path dependency inside the workspace states no version.
+allow-wildcard-paths = true
+deny = [
+    # The reader and writer of every document. Two versions would give two XML behaviours
+    # and two error types.
+    { crate = "quick-xml", deny-multiple-versions = true },
+]
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"
