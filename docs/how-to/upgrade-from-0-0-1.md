@@ -11,7 +11,7 @@ This page takes a program written for the published 0.0.1 to 0.0.2. The steps ar
 
 - **Rust 1.94 or later.** 0.0.1 declared 1.91.
 - **The licence changes.** 0.0.2 is `MIT OR Apache-2.0`; 0.0.1 declares `BSD-3-Clause`. See [licence](../../CHANGES-0.0.2.md#breaking-rust-version-dependencies-and-licence).
-- **Check that your types still exist.** 319 types of 0.0.1 are [not generated](../../CHANGES-0.0.2.md#types-removed-by-their-module-in-001), among them those of the `copilot` and `slack` modules.
+- **Check that your types still exist.** 320 types of 0.0.1 are [not generated](../../CHANGES-0.0.2.md#types-removed-by-their-module-in-001), among them those of the `copilot` and `slack` modules. One is `Picklist`: `sobjects::Picklist<V>` in 0.0.2 is a different type.
 
 ## 1. Change the dependency
 
@@ -29,9 +29,24 @@ Change these features if you enable them:
 | `settings`, for settings types that need an org feature | `scratch-org-settings`, which enables every settings type. `org-shape` enables it |
 | `codecoverage`, `components`, `conditions`, `copilot`, `decisions`, `discovery`, `explainability`, `lifesciences`, `loyalty`, `navigation`, `policies`, `relatedrecords`, `reputation`, `slack`, `standard`, `telemetry` or `workspace` | the feature of the module that holds your type now, from [the path table](../../CHANGES-0.0.2.md#types-whose-module-path-changed-1387) |
 
+A type can also be behind another feature although 0.0.2 still has the feature you enable. With `experience`, this import compiles against 0.0.1:
+
+```rust
+use busbar_sf_types::CommunityRoles;
+```
+
+Against 0.0.2 it is an unresolved import (error E0432) until you enable `communities`:
+
+```toml
+[dependencies]
+busbar-sf-types = { version = "0.0.2", features = ["experience", "communities"] }
+```
+
+For each unresolved import, find the type in [the path table](../../CHANGES-0.0.2.md#types-whose-module-path-changed-1387) and enable what its "Also enable" column names. A type that is not in the table has not moved: check [the types removed](../../CHANGES-0.0.2.md#types-removed-by-their-module-in-001).
+
 ## 2. Import types from the crate root
 
-The glob re-exports of the modules are gone, and many types are in another module than before. The crate root has each type, whichever module holds it.
+The glob re-exports of the modules are gone, and many types are in another module than before. The crate root has each type whose feature is enabled, whichever module holds it.
 
 ```rust
 // 0.0.1
