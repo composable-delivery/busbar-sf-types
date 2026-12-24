@@ -18,7 +18,11 @@ fuzz_target!(|data: &[u8]| {
         return;
     };
     let parsed = Document::parse(text).is_ok();
-    for descriptor in [CustomObject::DESCRIPTOR, Flow::DESCRIPTOR, Profile::DESCRIPTOR] {
+    for descriptor in [
+        CustomObject::DESCRIPTOR,
+        Flow::DESCRIPTOR,
+        Profile::DESCRIPTOR,
+    ] {
         let elements = undeclared_elements(descriptor, text);
         let values = undeclared_values(descriptor, text);
         let nil = nil_required_elements(descriptor, text);
