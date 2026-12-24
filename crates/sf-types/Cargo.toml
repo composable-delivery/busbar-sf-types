@@ -69,12 +69,8 @@ path = "src/bin/schema_gen.rs"
 required-features = ["schemars"]
 
 [[example]]
-name = "test_empty_vec"
-required-features = ["apex"]
-
-[[example]]
 name = "xml_demo"
-required-features = ["settings"]
+required-features = ["accountplans"]
 
 [[example]]
 name = "canonical_tree"
@@ -98,7 +94,7 @@ required-features = ["apex"]
 
 [[test]]
 name = "xml_test"
-required-features = ["settings"]
+required-features = ["settings", "accountplans"]
 
 [[test]]
 name = "registry"

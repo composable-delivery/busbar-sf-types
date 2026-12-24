@@ -33,12 +33,7 @@ fn main() {
     println!("3. Deserialized back to struct:");
     println!("   {:?}\n", deserialized);
 
-    // Verify roundtrip
-    println!("4. Roundtrip verification:");
-    println!(
-        "   enable_account_plan: {:?} -> {:?} ✓",
-        settings.enable_account_plan, deserialized.enable_account_plan
-    );
-
-    println!("\n=== Success! ===");
+    // The value read back is the value written.
+    assert_eq!(deserialized, settings);
+    println!("4. The roundtrip kept every field.");
 }
