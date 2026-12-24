@@ -1,0 +1,26 @@
+name: cargo-deny
+
+# Advisories, licences, duplicate quick-xml and sources of the locked dependencies; deny.toml
+# holds the rules. Weekly too, because an advisory can appear with no change here.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  schedule:
+    - cron: "17 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  deny:
+    name: cargo deny check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: EmbarkStudios/cargo-deny-action@v2
+        with:
+          command: check
