@@ -24,8 +24,9 @@ changed:
   - { release: 0.0.2, pr: 156, summary: "generated list-field deserializers allocate less (fixes #119)" }
   - { release: 0.0.2, pr: 160, summary: "every generated typed read checks the document; refuses undeclared keys and attributes" }
   - { release: 0.0.2, pr: pending, summary: "all-types holds every generated type category; full is every feature; metadata-etl is what full was on main before (all-types, api-versions, scratch-org-requirements)" }
+  - { release: 0.0.2, pr: pending, summary: "Debug prints [REDACTED] for 33 fields of 26 types that hold a credential (sf-typegen/src/declarations/secret_fields.rs)" }
 docs: [docs/explanation/how-the-types-are-generated.md, docs/how-to/choose-features.md, docs/reference/features.md, docs/reference/modules.md, docs/how-to/upgrade-from-0-0-1.md, docs/how-to/look-up-a-metadata-type.md, docs/explanation/docs-rs-without-schemars.md, CHANGES-0.0.2.md, CONTRIBUTING.md, crates/sf-types/src/lib.md, README.md]
-tests: [sf-typegen/tests/it/, crates/sf-types/tests/settings_types.rs, crates/sf-types/tests/required_enums.rs, crates/sf-types/tests/omitted_types.rs, crates/sf-types/tests/numeric_values.rs, crates/sf-types/tests/fidelity.rs, crates/sf-types/tests/deserializer_depth.rs, fixture-components/]
+tests: [sf-typegen/tests/it/, crates/sf-types/tests/settings_types.rs, crates/sf-types/tests/required_enums.rs, crates/sf-types/tests/omitted_types.rs, crates/sf-types/tests/numeric_values.rs, crates/sf-types/tests/fidelity.rs, crates/sf-types/tests/deserializer_depth.rs, crates/sf-types/tests/secret_redaction.rs, fixture-components/]
 benches: [crates/sf-types/benches/by_feature.rs, crates/sf-types/benches/corpus.rs, crates/sf-types/benches/corpus_memory.rs]
 depends_on: [typed-xml-documents, descriptor-and-org-support, registry]
 ---

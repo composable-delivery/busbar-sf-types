@@ -18,6 +18,7 @@ changed:
   - { release: 0.0.2, pr: 142, summary: "docs.rs and CI doc build run without schemars (2f3f3666)" }
   - { release: 0.0.2, pr: 162, summary: "benches/json.rs: JSON beside XML for Profile, PermissionSet, CustomObject" }
   - { release: 0.0.2, pr: pending, summary: "full now enables it: full is every feature of the crate, checked by sf-typegen/tests/it/feature_groups.rs" }
+  - { release: 0.0.2, pr: pending, summary: "tests/schema_agreement.rs: what the reader accepts validates; the documentation says that the schemas admit undeclared keys" }
 docs:
   - crates/sf-types/src/lib.md
   - docs/reference/features.md
@@ -27,6 +28,7 @@ docs:
   - docs/index.md
   - CHANGES-0.0.2.md
 tests:
+  - crates/sf-types/tests/schema_agreement.rs
   - crates/sf-types/tests/it/schema.rs
   - crates/sf-types/tests/numeric_values.rs
   - crates/sf-types/tests/text_values.rs
@@ -127,7 +129,7 @@ Missing, wrong or misaligned:
 
 - **Compile cost.** A schema derive for every enabled type. docs.rs cannot build it, and the full-feature build OOMs standard runners. Users must select categories.
 - **Silent `None`.** A typo, a type whose feature is off, an excluded secret type, and an sObject record all return `None` with no reason given. There is no enumeration API; `catalog().types()` is the workaround and lists types the registry may not hold.
-- **Schema and reader mismatch on unknown keys (likely, not verified).** The reader refuses undeclared JSON keys (src/struct_reader.rs:18, :113). No `deny_unknown_fields` or `additionalProperties: false` appears in the generated code, and schemars emits `additionalProperties: false` only for those. If so, schemas admit documents the reader refuses. This undercuts the agent-validation job. A test would settle it.
+- **Schema and reader mismatch on unknown keys.** The reader refuses undeclared JSON keys (src/struct_reader.rs:18, :113). The schemas state no `additionalProperties`, so they admit documents the reader refuses. tests/schema_agreement.rs tests both, and the documentation of `schema_registry` says so. This undercuts the agent-validation job.
 - **Decimal.** The test notes the schema admits a JSON number as well as the patterned string (numeric_values.rs). The docs say "a string with a pattern".
 - **Latent naming bug.** `module::Name` keys: none exist today (0 of 3,180 arms). If two modules ever share a name, `schema-gen` looks up `rust_name()` (schema_gen.rs:35) and would skip both types, or the two files would collide. That path is untested.
 - **No cache.** Each call rebuilds the schema with `schema_for!`.

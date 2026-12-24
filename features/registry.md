@@ -13,6 +13,7 @@ changed:
   - { release: 0.0.2, pr: 131, summary: "generator reads uniqueIdElement and the beta permission-set preset to mark 44 lists as sets (carried to main by #113)" }
   - { release: 0.0.2, pr: 132, summary: "registry tests read retrieved documents as inputs (carried to main by #113)" }
   - { release: 0.0.2, pr: pending, summary: "full now enables it: full is every feature of the crate, checked by sf-typegen/tests/it/feature_groups.rs" }
+  - { release: 0.0.2, pr: pending, summary: "child_components refuses a document over Limits::DEFAULT.max_input_bytes() and a document type declaration" }
 docs:
   - docs/how-to/look-up-a-metadata-type.md
   - docs/how-to/choose-features.md
@@ -25,6 +26,7 @@ docs:
   - ATTRIBUTION.md
   - README.md
 tests:
+  - crates/sf-types/tests/hostile_input.rs
   - crates/sf-types/tests/registry.rs
   - crates/sf-types/tests/registry_full.rs
   - crates/sf-types/tests/registry_file/mod.rs

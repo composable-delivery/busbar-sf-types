@@ -26,6 +26,8 @@ docs:
   - sf-typegen/schema/text-kinds.toml
   - README.md
 tests:
+  - crates/sf-types/tests/rest_responses.rs
+  - crates/sf-types/tests/secret_redaction.rs
   - crates/sf-types/tests/it/record_id.rs
   - crates/sf-types/tests/it/values/
   - crates/sf-types/tests/it/sobjects/
