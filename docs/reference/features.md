@@ -24,7 +24,7 @@ Minimum supported Rust version: 1.94.
 | `scratch-org-settings` | Every settings type, and `settings::scratch_def::ScratchOrgSettings`, the typed `settings` object of a scratch org definition |
 | `packaging` | `packaging::packages`: the Tooling API records and requests of packaging |
 | `metadata_api` | The Metadata API's own result types, in `metadata::metadata_api`; with `registry`, also `descriptor::OrgSupport` and `descriptor::Support` |
-| `api_schema_types` | `ApiSchemaTypes`, the index of every metadata type, and the categories it refers to |
+| `api_schema_types` | `cross_category::api_schema_types::ApiSchemaTypes`, the index type of the `@salesforce/types` declarations, and the categories it refers to |
 | `all-types` | Every generated metadata, settings and packaging type category, `metadata_api` and `api_schema_types` among them. No capability feature |
 | `all-sobjects` | The ten `sobject-…` record features |
 | `full` | Every feature of the crate |
@@ -34,7 +34,7 @@ Minimum supported Rust version: 1.94.
 | `canonical` | The canonical form of a metadata document read against its type, and the BLAKE3 digests of it that two copies of one component share whatever their formatting |
 | `scratch-org-requirements` | The scratch org features and settings that Salesforce's Metadata Coverage Report names for a Metadata API component, and the types an org with no added feature supports: `TypeDescriptor::scratch_org_requirement` and `descriptor::ScratchOrgRequirements` |
 | `builders` | A `with_<field>` setter for each field of every generated struct except the records of `sobjects`. `new` takes the required fields other than `bool`, in declaration order, and exists for a struct with at most seven of them; a required `bool` starts `false`. A setter of a list or map takes an iterator and adds to it; a string is `impl Into<String>`; a boxed field takes the unboxed type |
-| `schemars` | `schemars::JsonSchema` on the generated types, but not on the two records that hold a secret, `PackageInstallRequest` and `ScratchOrgInfo`, and the module `schema_registry`, whose `schema_for_type` returns the schema of the enabled type a string names |
+| `schemars` | `schemars::JsonSchema` on the generated types, but not on the two records that hold a secret, `PackageInstallRequest` and `ScratchOrgInfo`, and the module `schema_registry`, whose `schema_for_type` returns the schema of an enabled metadata, settings or packaging type that a string names. It has none for a record that only `sobjects` declares, whose schema `schemars::schema_for!` derives, and a name such as `ApexClass` gives the metadata type's schema, not the record's. Nor has it one for a `…WithoutSecrets` type |
 | `text-pattern` | The checked values `values::Username`, `values::OrgName` and `values::TextPattern` |
 | `origin` | The checked value `values::Origin`, and `text-pattern` |
 | `sobject-…` | The typed record of one standard object in `sobjects` |
