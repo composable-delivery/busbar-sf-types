@@ -1,0 +1,60 @@
+name: Fuzz
+
+# The cargo-fuzz targets of fuzz/, each for a short time. Not run on pull requests: a finding
+# depends on chance, so it would fail a change that did not cause it.
+on:
+  schedule:
+    - cron: '30 2 * * *'
+  workflow_dispatch:
+    inputs:
+      seconds:
+        description: Seconds each target runs
+        type: number
+        default: 300
+
+permissions:
+  contents: read
+
+concurrency:
+  group: fuzz-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  fuzz:
+    name: ${{ matrix.target }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        target: [document_parse, typed_read, check_scan, dyn_parse, canonical]
+    steps:
+      # The seed corpus is copied from the fixtures, which are a submodule.
+      - uses: actions/checkout@v7
+        with:
+          submodules: true
+      # libFuzzer's instrumentation needs a nightly compiler.
+      - name: Set up Rust
+        run: rustup toolchain install nightly --profile minimal
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: fuzz
+      - name: Install cargo-fuzz
+        run: cargo +nightly install --locked cargo-fuzz
+      - name: Seed the corpus
+        run: ./fuzz/seed-corpus.sh
+      - name: Fuzz
+        env:
+          TARGET: ${{ matrix.target }}
+          SECONDS_PER_TARGET: ${{ inputs.seconds || 300 }}
+        run: |
+          cargo +nightly fuzz run "$TARGET" -- \
+            -max_total_time="$SECONDS_PER_TARGET" -max_len=65536 -timeout=25 \
+            -dict="$PWD/fuzz/xml.dict" -print_final_stats=1
+      - name: Upload the inputs that failed
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: fuzz-artifacts-${{ matrix.target }}
+          path: fuzz/artifacts/${{ matrix.target }}/
+          if-no-files-found: ignore

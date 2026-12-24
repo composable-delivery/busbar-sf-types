@@ -34,6 +34,7 @@ mod placement;
 mod report;
 mod requirement_table;
 mod resolution;
+mod secret_fields;
 mod source;
 mod sources;
 mod tables;

@@ -68,8 +68,14 @@ pub(crate) fn scan<S: Sink>(xml: &str, limits: &Limits, sink: &mut S) -> Result<
     } else {
         0
     };
+    let body = xml.get(bom..).unwrap_or_default();
+    // quick-xml drops a byte-order mark at the start of what it is given without counting it,
+    // which would shift every position it reports. A second mark is text before the root.
+    if body.starts_with('\u{feff}') {
+        return Err(DocumentError::NotWellFormed { offset: bom }.into());
+    }
     Scan {
-        body: xml.get(bom..).unwrap_or_default(),
+        body,
         bom,
         limits,
         nodes: 0,
@@ -246,6 +252,10 @@ impl<'a> Scan<'a> {
         let name_too_long = DocumentError::NameTooLong {
             limit: self.limits.max_name_len(),
         };
+        // quick-xml reads a tag such as `< a/>` as one whose name is empty.
+        if start.name().as_ref().is_empty() {
+            return Err(DocumentError::NotWellFormed { offset });
+        }
         if start.name().as_ref().len() > self.limits.max_name_len() {
             return Err(name_too_long);
         }

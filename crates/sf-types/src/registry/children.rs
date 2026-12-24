@@ -2,6 +2,7 @@
 //! component.
 
 use super::RegisteredType;
+use crate::document::Limits;
 use crate::traits::XmlError;
 use quick_xml::escape::resolve_predefined_entity;
 use quick_xml::events::{BytesRef, Event};
@@ -72,15 +73,19 @@ impl ChildComponent {
 /// name is not checked. A parent without child types returns an empty list, and the document
 /// is not read.
 ///
-/// The document is input from outside the process, so the function bounds what it holds: at
+/// The document is input from outside the process, so the function refuses what
+/// [`Document::parse`](crate::document::Document::parse) refuses for its size or for a
+/// document type declaration, and bounds what it holds: at most
+/// [`Limits::max_input_bytes`] of [`Limits::DEFAULT`], at
 /// most [`CHILDREN_MAX_DEPTH`] elements open at once, a name of at most
 /// [`CHILDREN_MAX_NAME_LEN`] bytes, and at most [`CHILDREN_MAX`] children. Memory is allocated
 /// for the names returned and for the name being read.
 ///
 /// # Errors
 ///
-/// Returns [`XmlError::Deserialize`] when the document is not well-formed XML, holds no root
-/// element, holds an element after the root, is nested deeper than [`CHILDREN_MAX_DEPTH`],
+/// Returns [`XmlError::Deserialize`] when the document is longer than
+/// [`Limits::max_input_bytes`] of [`Limits::DEFAULT`], has a document type declaration, is not
+/// well-formed XML, holds no root element, holds an element after the root, is nested deeper than [`CHILDREN_MAX_DEPTH`],
 /// holds a name longer than [`CHILDREN_MAX_NAME_LEN`] or more than [`CHILDREN_MAX`] children,
 /// holds an entity reference other than the five predefined ones and character references, or
 /// holds a child element without its identifying element or with an empty one. The messages
@@ -112,6 +117,12 @@ pub fn child_components(
     if parent.children().is_empty() {
         return Ok(Vec::new());
     }
+    let limit = Limits::DEFAULT.max_input_bytes();
+    if xml.len() > limit {
+        return Err(XmlError::Deserialize(
+            format!("the document is longer than {limit} bytes").into(),
+        ));
+    }
     let mut reader = Reader::from_str(xml);
     let mut walk = Walk::new(parent);
     loop {
@@ -122,6 +133,11 @@ pub fn child_components(
                 walk.leave()?;
             }
             Event::End(_) => walk.leave()?,
+            Event::DocType(_) => {
+                return Err(XmlError::Deserialize(
+                    "the document has a document type declaration".into(),
+                ));
+            }
             Event::Text(text) if walk.collecting() => walk.push(&text)?,
             Event::CData(data) if walk.collecting() => walk.push(&data)?,
             Event::GeneralRef(reference) if walk.collecting() => walk.push_reference(&reference)?,

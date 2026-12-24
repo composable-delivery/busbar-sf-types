@@ -9206,7 +9206,9 @@ impl crate::component::MetadataType for Network {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+///
+/// `Debug` writes `[REDACTED]` for the values that grant access. Serialization writes them.
+#[derive(Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct NetworkAuthApiSettings {
     #[serde(
@@ -9356,6 +9358,93 @@ pub struct NetworkAuthApiSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub registration_user_default_profile: Option<String>,
+}
+impl std::fmt::Debug for NetworkAuthApiSettings {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.debug_struct("NetworkAuthApiSettings")
+            .field(
+                "does_forgot_password_require_auth",
+                &self.does_forgot_password_require_auth,
+            )
+            .field(
+                "does_password_login_require_auth",
+                &self.does_password_login_require_auth,
+            )
+            .field(
+                "does_pwdless_login_require_auth",
+                &self.does_pwdless_login_require_auth,
+            )
+            .field(
+                "does_registration_require_auth",
+                &self.does_registration_require_auth,
+            )
+            .field("email_tmpls_allowlist", &self.email_tmpls_allowlist)
+            .field(
+                "headless_discovery_execution_user",
+                &self.headless_discovery_execution_user,
+            )
+            .field(
+                "headless_discovery_handler",
+                &self.headless_discovery_handler,
+            )
+            .field(
+                "is_first_party_apps_allowed",
+                &self.is_first_party_apps_allowed,
+            )
+            .field("is_forgot_pwd_allowed", &self.is_forgot_pwd_allowed)
+            .field(
+                "is_forgot_pwd_email_template_allowlisting_enabled",
+                &self.is_forgot_pwd_email_template_allowlisting_enabled,
+            )
+            .field(
+                "is_headless_user_registration_allowed",
+                &self.is_headless_user_registration_allowed,
+            )
+            .field("is_pwdless_login_allowed", &self.is_pwdless_login_allowed)
+            .field(
+                "is_recaptcha_required_forgot_pwd",
+                &self.is_recaptcha_required_forgot_pwd,
+            )
+            .field(
+                "is_recaptcha_required_pwdless_login",
+                &self.is_recaptcha_required_pwdless_login,
+            )
+            .field(
+                "is_recaptcha_required_rgstr",
+                &self.is_recaptcha_required_rgstr,
+            )
+            .field(
+                "is_universal_client_rgstr_allowed",
+                &self.is_universal_client_rgstr_allowed,
+            )
+            .field(
+                "is_user_disambiguation_allowed_forgot_pwd",
+                &self.is_user_disambiguation_allowed_forgot_pwd,
+            )
+            .field(
+                "is_user_disambiguation_allowed_username_pwd",
+                &self.is_user_disambiguation_allowed_username_pwd,
+            )
+            .field(
+                "max_password_reset_attempts",
+                &self.max_password_reset_attempts,
+            )
+            .field("recaptcha_score_threshold", &self.recaptcha_score_threshold)
+            .field(
+                "recaptcha_secret_key",
+                &self.recaptcha_secret_key.as_ref().map(|_| "[REDACTED]"),
+            )
+            .field(
+                "registration_execution_user",
+                &self.registration_execution_user,
+            )
+            .field("registration_handler", &self.registration_handler)
+            .field(
+                "registration_user_default_profile",
+                &self.registration_user_default_profile,
+            )
+            .finish()
+    }
 }
 impl<'de> serde::Deserialize<'de> for NetworkAuthApiSettings {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {

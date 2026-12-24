@@ -10530,7 +10530,9 @@ impl crate::descriptor::Described for MessagingKeywordType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &MESSAGING_KEYWORD_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+///
+/// `Debug` writes `[REDACTED]` for the values that grant access. Serialization writes them.
+#[derive(Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct MessagingMobileAppChannel {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -10569,6 +10571,33 @@ pub struct MessagingMobileAppChannel {
         skip_serializing_if = "Option::is_none"
     )]
     pub messaging_channel: Option<String>,
+}
+impl std::fmt::Debug for MessagingMobileAppChannel {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.debug_struct("MessagingMobileAppChannel")
+            .field("full_name", &self.full_name)
+            .field(
+                "access_token",
+                &self.access_token.as_ref().map(|_| "[REDACTED]"),
+            )
+            .field("application_identifier", &self.application_identifier)
+            .field("application_name", &self.application_name)
+            .field("application_properties", &self.application_properties)
+            .field("developer_name", &self.developer_name)
+            .field(
+                "in_app_message_display_properties",
+                &self.in_app_message_display_properties,
+            )
+            .field("is_newsflash_active", &self.is_newsflash_active)
+            .field(
+                "is_push_secrets_provisioned",
+                &self.is_push_secrets_provisioned,
+            )
+            .field("is_soft_deleted", &self.is_soft_deleted)
+            .field("master_label", &self.master_label)
+            .field("messaging_channel", &self.messaging_channel)
+            .finish()
+    }
 }
 impl<'de> serde::Deserialize<'de> for MessagingMobileAppChannel {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {

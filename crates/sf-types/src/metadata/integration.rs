@@ -3685,7 +3685,9 @@ impl crate::descriptor::Described for ConnectedAppOauthAssetToken {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &CONNECTED_APP_OAUTH_ASSET_TOKEN_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+///
+/// `Debug` writes `[REDACTED]` for the values that grant access. Serialization writes them.
+#[derive(Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ConnectedAppOauthConfig {
     #[serde(
@@ -3836,6 +3838,68 @@ pub struct ConnectedAppOauthConfig {
         skip_serializing_if = "Option::is_none"
     )]
     pub single_logout_url: Option<String>,
+}
+impl std::fmt::Debug for ConnectedAppOauthConfig {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.debug_struct("ConnectedAppOauthConfig")
+            .field("asset_token_config", &self.asset_token_config)
+            .field("callback_url", &self.callback_url)
+            .field("certificate", &self.certificate)
+            .field("consumer_key", &self.consumer_key)
+            .field(
+                "consumer_secret",
+                &self.consumer_secret.as_ref().map(|_| "[REDACTED]"),
+            )
+            .field("id_token_config", &self.id_token_config)
+            .field("is_admin_approved", &self.is_admin_approved)
+            .field(
+                "is_client_credential_enabled",
+                &self.is_client_credential_enabled,
+            )
+            .field(
+                "is_code_credential_enabled",
+                &self.is_code_credential_enabled,
+            )
+            .field(
+                "is_code_credential_post_only",
+                &self.is_code_credential_post_only,
+            )
+            .field(
+                "is_consumer_secret_optional",
+                &self.is_consumer_secret_optional,
+            )
+            .field("is_d_pop_enabled", &self.is_d_pop_enabled)
+            .field("is_device_flow_enabled", &self.is_device_flow_enabled)
+            .field(
+                "is_enforce_refresh_token_ttl",
+                &self.is_enforce_refresh_token_ttl,
+            )
+            .field("is_introspect_all_tokens", &self.is_introspect_all_tokens)
+            .field("is_ip_binding_enabled", &self.is_ip_binding_enabled)
+            .field("is_named_user_jwt_enabled", &self.is_named_user_jwt_enabled)
+            .field("is_pk_im_tls_enabled", &self.is_pk_im_tls_enabled)
+            .field("is_pkce_required", &self.is_pkce_required)
+            .field(
+                "is_refresh_token_rotation_enabled",
+                &self.is_refresh_token_rotation_enabled,
+            )
+            .field(
+                "is_secret_required_for_refresh_token",
+                &self.is_secret_required_for_refresh_token,
+            )
+            .field(
+                "is_secret_required_for_token_exchange",
+                &self.is_secret_required_for_token_exchange,
+            )
+            .field("is_token_exchange_enabled", &self.is_token_exchange_enabled)
+            .field(
+                "oauth_client_credential_user",
+                &self.oauth_client_credential_user,
+            )
+            .field("scopes", &self.scopes)
+            .field("single_logout_url", &self.single_logout_url)
+            .finish()
+    }
 }
 impl<'de> serde::Deserialize<'de> for ConnectedAppOauthConfig {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
@@ -7376,7 +7440,9 @@ impl crate::descriptor::Described for ExternalCredentialParameter {
 /// The Metadata API type `ExternalDataSource`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-externaldatasource.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+///
+/// `Debug` writes `[REDACTED]` for the values that grant access. Serialization writes them.
+#[derive(Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ExternalDataSource {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -7456,6 +7522,41 @@ pub struct ExternalDataSource {
     pub username: Option<String>,
     #[serde(rename = "version", default, skip_serializing_if = "Option::is_none")]
     pub version: Option<String>,
+}
+impl std::fmt::Debug for ExternalDataSource {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.debug_struct("ExternalDataSource")
+            .field("full_name", &self.full_name)
+            .field("auth_provider", &self.auth_provider)
+            .field("certificate", &self.certificate)
+            .field("custom_configuration", &self.custom_configuration)
+            .field("custom_http_headers", &self.custom_http_headers)
+            .field("endpoint", &self.endpoint)
+            .field(
+                "external_data_src_descriptors",
+                &self.external_data_src_descriptors,
+            )
+            .field("is_writable", &self.is_writable)
+            .field("label", &self.label)
+            .field("named_credential", &self.named_credential)
+            .field(
+                "oauth_refresh_token",
+                &self.oauth_refresh_token.as_ref().map(|_| "[REDACTED]"),
+            )
+            .field("oauth_scope", &self.oauth_scope)
+            .field(
+                "oauth_token",
+                &self.oauth_token.as_ref().map(|_| "[REDACTED]"),
+            )
+            .field("password", &self.password.as_ref().map(|_| "[REDACTED]"))
+            .field("principal_type", &self.principal_type)
+            .field("protocol", &self.protocol)
+            .field("repository", &self.repository)
+            .field("type", &self.r#type)
+            .field("username", &self.username)
+            .field("version", &self.version)
+            .finish()
+    }
 }
 impl<'de> serde::Deserialize<'de> for ExternalDataSource {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
@@ -9241,7 +9342,9 @@ impl crate::descriptor::Described for ExternalServiceRegistrationProviderType {
 /// The Metadata API type `NamedCredential`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-namedcredential.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+///
+/// `Debug` writes `[REDACTED]` for the values that grant access. Serialization writes them.
+#[derive(Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct NamedCredential {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -9394,6 +9497,70 @@ pub struct NamedCredential {
     pub protocol: Option<AuthenticationProtocol>,
     #[serde(rename = "username", default, skip_serializing_if = "Option::is_none")]
     pub username: Option<String>,
+}
+impl std::fmt::Debug for NamedCredential {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.debug_struct("NamedCredential")
+            .field("full_name", &self.full_name)
+            .field(
+                "allow_merge_fields_in_body",
+                &self.allow_merge_fields_in_body,
+            )
+            .field(
+                "allow_merge_fields_in_header",
+                &self.allow_merge_fields_in_header,
+            )
+            .field("auth_provider", &self.auth_provider)
+            .field("auth_token_endpoint_url", &self.auth_token_endpoint_url)
+            .field("aws_access_key", &self.aws_access_key)
+            .field(
+                "aws_access_secret",
+                &self.aws_access_secret.as_ref().map(|_| "[REDACTED]"),
+            )
+            .field("aws_region", &self.aws_region)
+            .field("aws_service", &self.aws_service)
+            .field("callout_status", &self.callout_status)
+            .field("certificate", &self.certificate)
+            .field("description", &self.description)
+            .field("endpoint", &self.endpoint)
+            .field(
+                "generate_authorization_header",
+                &self.generate_authorization_header,
+            )
+            .field("jwt_audience", &self.jwt_audience)
+            .field("jwt_formula_subject", &self.jwt_formula_subject)
+            .field("jwt_issuer", &self.jwt_issuer)
+            .field("jwt_signing_certificate", &self.jwt_signing_certificate)
+            .field("jwt_text_subject", &self.jwt_text_subject)
+            .field(
+                "jwt_validity_period_seconds",
+                &self.jwt_validity_period_seconds,
+            )
+            .field("label", &self.label)
+            .field(
+                "named_credential_parameters",
+                &self.named_credential_parameters,
+            )
+            .field("named_credential_type", &self.named_credential_type)
+            .field(
+                "oauth_refresh_token",
+                &self.oauth_refresh_token.as_ref().map(|_| "[REDACTED]"),
+            )
+            .field("oauth_scope", &self.oauth_scope)
+            .field(
+                "oauth_token",
+                &self.oauth_token.as_ref().map(|_| "[REDACTED]"),
+            )
+            .field(
+                "outbound_network_connection",
+                &self.outbound_network_connection,
+            )
+            .field("password", &self.password.as_ref().map(|_| "[REDACTED]"))
+            .field("principal_type", &self.principal_type)
+            .field("protocol", &self.protocol)
+            .field("username", &self.username)
+            .finish()
+    }
 }
 impl<'de> serde::Deserialize<'de> for NamedCredential {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {

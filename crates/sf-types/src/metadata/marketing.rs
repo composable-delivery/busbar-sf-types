@@ -2088,7 +2088,9 @@ impl crate::descriptor::Described for MktDataConnectionAccessType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &MKT_DATA_CONNECTION_ACCESS_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+///
+/// `Debug` writes `[REDACTED]` for the values that grant access. Serialization writes them.
+#[derive(Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct MktDataConnectionCred {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -2097,6 +2099,15 @@ pub struct MktDataConnectionCred {
     pub credential_name: String,
     #[serde(rename = "value", default)]
     pub value: String,
+}
+impl std::fmt::Debug for MktDataConnectionCred {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.debug_struct("MktDataConnectionCred")
+            .field("full_name", &self.full_name)
+            .field("credential_name", &self.credential_name)
+            .field("value", &"[REDACTED]")
+            .finish()
+    }
 }
 impl<'de> serde::Deserialize<'de> for MktDataConnectionCred {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
