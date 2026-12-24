@@ -66,14 +66,12 @@ jobs:
         run: node --test benchmarks/scripts/gate.test.mjs
       - name: Check that the page is what its results file renders
         run: |
-          version=$(cargo metadata --no-deps --format-version 1 \
-            | jq -r '.packages[] | select(.name == "busbar-sf-types") | .version')
-          node site/scripts/render-benchmarks.mjs --results "benchmarks/results/$version.json"
+          results=$(ls benchmarks/results/*.json | sort -V | tail -1)
+          node site/scripts/render-benchmarks.mjs --results "$results"
           git diff --exit-code docs/reference/benchmarks.md
       - uses: Swatinem/rust-cache@v2
         with:
-          shared-key: bench-heap
-          save-if: false
+          key: bench-heap
       - name: Measure heap memory
         run: benchmarks/scripts/heap.sh memory.json
       - name: Compare with the baseline
