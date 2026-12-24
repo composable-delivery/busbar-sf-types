@@ -119,7 +119,7 @@ jobs:
           fi
 
       - name: Check the feature registry
-        run: python3 scripts/check-feature-registry.py
+        run: ruby scripts/check-feature-registry.rb
 
   rehearse:
     name: Package and dry run
