@@ -2,6 +2,7 @@
 //! Translations, Localization.
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct AiCoachAgentScnrDefTranslation {
     #[serde(
         rename = "description",
@@ -145,6 +146,7 @@ impl crate::descriptor::Described for AiCoachAgentScnrDefTranslation {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct BotBlockTranslation {
     #[serde(rename = "botBlockVersions", default)]
     pub bot_block_versions: Vec<BotBlockVersionTranslation>,
@@ -245,6 +247,7 @@ impl crate::descriptor::Described for BotBlockTranslation {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct BotBlockVersionTranslation {
     #[serde(rename = "botDialogs", default)]
     pub bot_dialogs: Vec<BotDialogTranslation>,
@@ -345,6 +348,7 @@ impl crate::descriptor::Described for BotBlockVersionTranslation {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct BotDialogTranslation {
     #[serde(rename = "botSteps", default)]
     pub bot_steps: Vec<BotStepTranslation>,
@@ -468,6 +472,7 @@ impl crate::descriptor::Described for BotDialogTranslation {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct BotMessageTranslation {
     #[serde(rename = "message", default, skip_serializing_if = "Option::is_none")]
     pub message: Option<String>,
@@ -567,6 +572,7 @@ impl crate::descriptor::Described for BotMessageTranslation {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct BotQuickReplyOptionTranslation {
     #[serde(
         rename = "literalValue",
@@ -675,6 +681,7 @@ impl crate::descriptor::Described for BotQuickReplyOptionTranslation {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct BotStepTranslation {
     #[serde(rename = "botMessages", default)]
     pub bot_messages: Vec<BotMessageTranslation>,
@@ -866,6 +873,7 @@ impl crate::descriptor::Described for BotStepTranslation {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct BotTemplateTranslation {
     #[serde(rename = "botDialogs", default)]
     pub bot_dialogs: Vec<BotDialogTranslation>,
@@ -966,6 +974,7 @@ impl crate::descriptor::Described for BotTemplateTranslation {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct BotTranslation {
     #[serde(rename = "botVersions", default)]
     pub bot_versions: Vec<BotVersionTranslation>,
@@ -1065,6 +1074,7 @@ impl crate::descriptor::Described for BotTranslation {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct BotVariableOperationTranslation {
     #[serde(rename = "botMessages", default)]
     pub bot_messages: Vec<BotMessageTranslation>,
@@ -1321,6 +1331,7 @@ impl crate::descriptor::Described for BotVariableOperationTranslation {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct BotVersionTranslation {
     #[serde(rename = "botDialogs", default)]
     pub bot_dialogs: Vec<BotDialogTranslation>,
@@ -1421,6 +1432,7 @@ impl crate::descriptor::Described for BotVersionTranslation {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ContextDefinitionTranslation {
     #[serde(
         rename = "description",
@@ -1545,6 +1557,7 @@ impl crate::descriptor::Described for ContextDefinitionTranslation {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ConversationMessageConstantValueTranslation {
     #[serde(rename = "name", default)]
     pub name: String,
@@ -1641,6 +1654,7 @@ impl crate::descriptor::Described for ConversationMessageConstantValueTranslatio
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-conversationmessagedefinitiontranslation.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ConversationMessageDefinitionTranslation {
     #[serde(rename = "constantValueTranslations", default)]
     pub constant_value_translations: Vec<ConversationMessageConstantValueTranslation>,
@@ -1763,6 +1777,7 @@ impl crate::descriptor::Described for ConversationMessageDefinitionTranslation {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct CustomApplicationTranslation {
     #[serde(
         rename = "description",
@@ -1887,6 +1902,7 @@ impl crate::descriptor::Described for CustomApplicationTranslation {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct CustomLabelTranslation {
     #[serde(rename = "label", default)]
     pub label: String,
@@ -1984,6 +2000,7 @@ impl crate::descriptor::Described for CustomLabelTranslation {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct CustomPageWebLinkTranslation {
     #[serde(rename = "label", default)]
     pub label: String,
@@ -2081,6 +2098,7 @@ impl crate::descriptor::Described for CustomPageWebLinkTranslation {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct CustomTabTranslation {
     #[serde(rename = "label", default)]
     pub label: String,
@@ -2178,6 +2196,7 @@ impl crate::descriptor::Described for CustomTabTranslation {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct DashboardComponentTranslation {
     #[serde(
         rename = "description",
@@ -2325,6 +2344,7 @@ impl crate::descriptor::Described for DashboardComponentTranslation {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct DashboardTranslation {
     #[serde(
         rename = "description",
@@ -2449,6 +2469,7 @@ impl crate::descriptor::Described for DashboardTranslation {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct DataConnectorAttributeOptTranslation {
     #[serde(rename = "label", default)]
     pub label: String,
@@ -2542,6 +2563,7 @@ impl crate::descriptor::Described for DataConnectorAttributeOptTranslation {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct DataConnectorAttributeTranslation {
     #[serde(
         rename = "errorMessage",
@@ -2743,6 +2765,7 @@ impl crate::descriptor::Described for DataConnectorAttributeTranslation {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct DataConnectorErrorTranslation {
     #[serde(rename = "label", default)]
     pub label: String,
@@ -2840,6 +2863,7 @@ impl crate::descriptor::Described for DataConnectorErrorTranslation {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct DataConnectorTranslation {
     #[serde(rename = "attributes", default)]
     pub attributes: Vec<DataConnectorAttributeTranslation>,
@@ -3062,6 +3086,7 @@ impl crate::descriptor::Described for DataConnectorTranslation {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ExplainabilityMsgTemplateFieldTranslation {
     #[serde(
         rename = "description",
@@ -3205,6 +3230,7 @@ impl crate::descriptor::Described for ExplainabilityMsgTemplateFieldTranslation 
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct FlowChoiceTranslation {
     #[serde(
         rename = "choiceText",
@@ -3329,6 +3355,7 @@ impl crate::descriptor::Described for FlowChoiceTranslation {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct FlowChoiceUserInputTranslation {
     #[serde(
         rename = "promptText",
@@ -3434,6 +3461,7 @@ impl crate::descriptor::Described for FlowChoiceUserInputTranslation {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct FlowComplexLiteralTranslation {
     #[serde(
         rename = "customAspectKey",
@@ -3532,6 +3560,7 @@ impl crate::descriptor::Described for FlowComplexLiteralTranslation {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct FlowCustomErrorMessageTranslation {
     #[serde(rename = "developerName", default)]
     pub developer_name: String,
@@ -3650,6 +3679,7 @@ impl crate::descriptor::Described for FlowCustomErrorMessageTranslation {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct FlowDefinitionTranslation {
     #[serde(rename = "flows", default)]
     pub flows: Vec<FlowTranslation>,
@@ -3770,6 +3800,7 @@ impl crate::descriptor::Described for FlowDefinitionTranslation {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct FlowFerovTranslation {
     #[serde(rename = "complexValues", default)]
     pub complex_values: Vec<FlowComplexLiteralTranslation>,
@@ -3871,6 +3902,7 @@ impl crate::descriptor::Described for FlowFerovTranslation {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct FlowInputParameterTranslation {
     #[serde(rename = "name", default)]
     pub name: String,
@@ -3968,6 +4000,7 @@ impl crate::descriptor::Described for FlowInputParameterTranslation {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct FlowInputValidationRuleTranslation {
     #[serde(
         rename = "errorMessage",
@@ -4040,6 +4073,7 @@ impl crate::descriptor::Described for FlowInputValidationRuleTranslation {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct FlowOrchestrationStageTranslation {
     #[serde(rename = "name", default)]
     pub name: String,
@@ -4137,6 +4171,7 @@ impl crate::descriptor::Described for FlowOrchestrationStageTranslation {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct FlowOrchestrationStepTranslation {
     #[serde(rename = "name", default)]
     pub name: String,
@@ -4230,6 +4265,7 @@ impl crate::descriptor::Described for FlowOrchestrationStepTranslation {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct FlowScreenFieldTranslation {
     #[serde(rename = "fieldText", default, skip_serializing_if = "Option::is_none")]
     pub field_text: Option<String>,
@@ -4412,6 +4448,7 @@ impl crate::descriptor::Described for FlowScreenFieldTranslation {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct FlowScreenTranslation {
     #[serde(
         rename = "backButtonLabel",
@@ -4658,6 +4695,7 @@ impl crate::descriptor::Described for FlowScreenTranslation {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct FlowStageTranslation {
     #[serde(rename = "label", default, skip_serializing_if = "Option::is_none")]
     pub label: Option<String>,
@@ -4755,6 +4793,7 @@ impl crate::descriptor::Described for FlowStageTranslation {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct FlowTextTemplateTranslation {
     #[serde(rename = "name", default)]
     pub name: String,
@@ -4852,6 +4891,7 @@ impl crate::descriptor::Described for FlowTextTemplateTranslation {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct FlowTranslation {
     #[serde(rename = "choices", default)]
     pub choices: Vec<FlowChoiceTranslation>,
@@ -5127,6 +5167,7 @@ impl crate::descriptor::Described for FlowTranslation {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct GlobalQuickActionTranslation {
     #[serde(rename = "aspect", default, skip_serializing_if = "Option::is_none")]
     pub aspect: Option<String>,
@@ -5247,6 +5288,7 @@ impl crate::descriptor::Described for GlobalQuickActionTranslation {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct IdentityVerificationFieldTranslation {
     #[serde(
         rename = "customFieldLabel",
@@ -5390,6 +5432,7 @@ impl crate::descriptor::Described for IdentityVerificationFieldTranslation {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct LifeSciConfigCategoryTranslation {
     #[serde(rename = "label", default)]
     pub label: String,
@@ -5483,6 +5526,7 @@ impl crate::descriptor::Described for LifeSciConfigCategoryTranslation {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct LifeSciConfigRecordTranslation {
     #[serde(rename = "label", default)]
     pub label: String,
@@ -5580,6 +5624,7 @@ impl crate::descriptor::Described for LifeSciConfigRecordTranslation {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct PipelineInspMetricConfigTranslation {
     #[serde(rename = "label", default)]
     pub label: String,
@@ -5673,6 +5718,7 @@ impl crate::descriptor::Described for PipelineInspMetricConfigTranslation {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ProductSpecificationTypeTranslation {
     #[serde(
         rename = "description",
@@ -5791,6 +5837,7 @@ impl crate::descriptor::Described for ProductSpecificationTypeTranslation {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct PromptTranslation {
     #[serde(
         rename = "description",
@@ -5940,6 +5987,7 @@ impl crate::descriptor::Described for PromptTranslation {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct PromptVersionTranslation {
     #[serde(
         rename = "actionButtonLabel",
@@ -6336,6 +6384,7 @@ impl crate::descriptor::Described for PromptVersionTranslation {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct RecordAlertCategoryTranslation {
     #[serde(
         rename = "description",
@@ -6460,6 +6509,7 @@ impl crate::descriptor::Described for RecordAlertCategoryTranslation {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct RecordAlertTemplateTranslation {
     #[serde(
         rename = "description",
@@ -6607,6 +6657,7 @@ impl crate::descriptor::Described for RecordAlertTemplateTranslation {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ReportAggregateTranslation {
     #[serde(rename = "label", default, skip_serializing_if = "Option::is_none")]
     pub label: Option<String>,
@@ -6727,6 +6778,7 @@ impl crate::descriptor::Described for ReportAggregateTranslation {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ReportBucketFieldTranslation {
     #[serde(rename = "label", default, skip_serializing_if = "Option::is_none")]
     pub label: Option<String>,
@@ -6847,6 +6899,7 @@ impl crate::descriptor::Described for ReportBucketFieldTranslation {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ReportChartTranslation {
     #[serde(rename = "label", default, skip_serializing_if = "Option::is_none")]
     pub label: Option<String>,
@@ -6944,6 +6997,7 @@ impl crate::descriptor::Described for ReportChartTranslation {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ReportTranslation {
     #[serde(
         rename = "description",
@@ -7067,6 +7121,7 @@ impl crate::descriptor::Described for ReportTranslation {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ReportTypeColumnTranslation {
     #[serde(rename = "label", default)]
     pub label: String,
@@ -7164,6 +7219,7 @@ impl crate::descriptor::Described for ReportTypeColumnTranslation {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ReportTypeSectionTranslation {
     #[serde(rename = "columns", default)]
     pub columns: Vec<ReportTypeColumnTranslation>,
@@ -7287,6 +7343,7 @@ impl crate::descriptor::Described for ReportTypeSectionTranslation {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ReportTypeTranslation {
     #[serde(
         rename = "description",
@@ -7437,6 +7494,7 @@ impl crate::descriptor::Described for ReportTypeTranslation {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ScontrolTranslation {
     #[serde(rename = "label", default)]
     pub label: String,
@@ -7533,6 +7591,7 @@ impl crate::descriptor::Described for ScontrolTranslation {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ServiceProcessAttributeTranslation {
     #[serde(rename = "label", default)]
     pub label: String,
@@ -7655,6 +7714,7 @@ impl crate::descriptor::Described for ServiceProcessAttributeTranslation {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ServiceProcessItemGroupTranslation {
     #[serde(rename = "groupName", default)]
     pub group_name: String,
@@ -7777,6 +7837,7 @@ impl crate::descriptor::Described for ServiceProcessItemGroupTranslation {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct TimelineObjectDefinitionTranslation {
     #[serde(rename = "label", default, skip_serializing_if = "Option::is_none")]
     pub label: Option<String>,
@@ -7873,6 +7934,7 @@ impl crate::descriptor::Described for TimelineObjectDefinitionTranslation {
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-translations.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct Translations {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,

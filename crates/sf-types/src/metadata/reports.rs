@@ -449,6 +449,7 @@ impl crate::descriptor::Described for ChartRangeType {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ChartSummary {
     #[serde(rename = "aggregate", default, skip_serializing_if = "Option::is_none")]
     pub aggregate: Option<crate::common::ReportSummaryType>,
@@ -880,6 +881,7 @@ impl crate::descriptor::Described for ChartUnits {
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-dashboard.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct Dashboard {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
@@ -1712,6 +1714,7 @@ impl crate::component::MetadataType for Dashboard {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct DashboardComponent {
     #[serde(
         rename = "autoselectColumnsFromReport",
@@ -3236,6 +3239,7 @@ impl crate::descriptor::Described for DashboardComponent {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct DashboardComponentColumn {
     #[serde(
         rename = "breakPoint1",
@@ -3594,6 +3598,7 @@ impl crate::descriptor::Described for DashboardComponentColumn {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct DashboardComponentContent {
     #[serde(
         rename = "additionalInfo",
@@ -3955,6 +3960,7 @@ impl crate::descriptor::Described for DashboardComponentFilter {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct DashboardComponentGroupingSort {
     #[serde(rename = "groupingLevel", default)]
     pub grouping_level: String,
@@ -4118,6 +4124,7 @@ impl crate::descriptor::Described for DashboardComponentGroupingSort {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct DashboardComponentGroupingSortProperties {
     #[serde(rename = "groupingSorts", default)]
     pub grouping_sorts: Vec<DashboardComponentGroupingSort>,
@@ -4191,6 +4198,7 @@ impl crate::descriptor::Described for DashboardComponentGroupingSortProperties {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct DashboardComponentSection {
     #[serde(rename = "columnSize")]
     pub column_size: DashboardComponentSize,
@@ -4359,6 +4367,7 @@ impl crate::descriptor::Described for DashboardComponentSize {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct DashboardComponentSortInfo {
     #[serde(
         rename = "sortColumn",
@@ -4638,6 +4647,7 @@ impl crate::descriptor::Described for DashboardComponentType {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct DashboardDynamicValue {
     #[serde(
         rename = "additionalInfo",
@@ -4770,6 +4780,7 @@ impl crate::descriptor::Described for DashboardDynamicValue {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct DashboardFilter {
     #[serde(rename = "dashboardFilterOptions", default)]
     pub dashboard_filter_options: Vec<DashboardFilterOption>,
@@ -4870,6 +4881,7 @@ impl crate::descriptor::Described for DashboardFilter {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct DashboardFilterColumn {
     #[serde(rename = "column", default)]
     pub column: String,
@@ -5045,6 +5057,7 @@ impl crate::descriptor::Described for DashboardFilterOperation {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct DashboardFilterOption {
     #[serde(rename = "operator")]
     pub operator: DashboardFilterOperation,
@@ -5145,6 +5158,7 @@ impl crate::descriptor::Described for DashboardFilterOption {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct DashboardFlexTableComponentProperties {
     #[serde(
         rename = "decimalPrecision",
@@ -5345,6 +5359,7 @@ impl crate::descriptor::Described for DashboardFlexTableComponentProperties {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct DashboardFolder {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
@@ -5572,6 +5587,7 @@ impl crate::component::MetadataType for DashboardFolder {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct DashboardGridComponent {
     #[serde(rename = "colSpan", default)]
     pub col_span: i32,
@@ -5746,6 +5762,7 @@ impl crate::descriptor::Described for DashboardGridComponent {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct DashboardGridLayout {
     #[serde(rename = "dashboardGridComponents", default)]
     pub dashboard_grid_components: Vec<DashboardGridComponent>,
@@ -5867,6 +5884,7 @@ impl crate::descriptor::Described for DashboardGridLayout {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct DashboardTableColumn {
     #[serde(
         rename = "aggregateType",
@@ -6320,6 +6338,7 @@ impl crate::descriptor::Described for ObjectFilterOperator {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ObjectRelationship {
     #[serde(rename = "join", default, skip_serializing_if = "Option::is_none")]
     pub join: Option<Box<ObjectRelationship>>,
@@ -6442,6 +6461,7 @@ impl crate::descriptor::Described for ObjectRelationship {
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-report.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct Report {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
@@ -7752,6 +7772,7 @@ impl crate::descriptor::Described for ReportAggrType {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ReportAggregate {
     #[serde(
         rename = "acrossGroupingContext",
@@ -8179,6 +8200,7 @@ impl crate::descriptor::Described for ReportAggregateDatatype {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ReportAggregateFilter {
     #[serde(rename = "aggregate", default)]
     pub aggregate: String,
@@ -8303,6 +8325,7 @@ impl crate::descriptor::Described for ReportAggregateFilter {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ReportAggregateReference {
     #[serde(rename = "aggregate", default)]
     pub aggregate: String,
@@ -8373,6 +8396,7 @@ impl crate::descriptor::Described for ReportAggregateReference {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ReportBlockInfo {
     #[serde(rename = "aggregateReferences", default)]
     pub aggregate_references: Vec<ReportAggregateReference>,
@@ -8495,6 +8519,7 @@ impl crate::descriptor::Described for ReportBlockInfo {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ReportBucketField {
     #[serde(rename = "bucketType")]
     pub bucket_type: ReportBucketFieldType,
@@ -8762,6 +8787,7 @@ impl crate::descriptor::Described for ReportBucketField {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ReportBucketFieldSourceValue {
     #[serde(rename = "from", default, skip_serializing_if = "Option::is_none")]
     pub from: Option<String>,
@@ -8947,6 +8973,7 @@ impl crate::descriptor::Described for ReportBucketFieldType {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ReportBucketFieldValue {
     #[serde(rename = "sourceValues", default)]
     pub source_values: Vec<ReportBucketFieldSourceValue>,
@@ -9047,6 +9074,7 @@ impl crate::descriptor::Described for ReportBucketFieldValue {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ReportChart {
     #[serde(
         rename = "backgroundColor1",
@@ -9897,6 +9925,7 @@ impl crate::descriptor::Described for ReportChartSize {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ReportColorRange {
     #[serde(rename = "aggregate", default, skip_serializing_if = "Option::is_none")]
     pub aggregate: Option<crate::common::ReportSummaryType>,
@@ -10155,6 +10184,7 @@ impl crate::descriptor::Described for ReportColorRange {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ReportColumn {
     #[serde(rename = "aggregateTypes", default)]
     pub aggregate_types: Vec<crate::common::ReportSummaryType>,
@@ -10358,6 +10388,7 @@ impl crate::descriptor::Described for ReportColumn {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ReportCrossFilter {
     #[serde(rename = "criteriaItems", default)]
     pub criteria_items: Vec<ReportFilterItem>,
@@ -10551,6 +10582,7 @@ impl crate::descriptor::Described for ReportCrossFilter {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ReportCustomDetailFormula {
     #[serde(rename = "calculatedFormula", default)]
     pub calculated_formula: String,
@@ -10757,6 +10789,7 @@ impl crate::descriptor::Described for ReportCustomDetailFormula {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ReportDataCategoryFilter {
     #[serde(rename = "dataCategory", default)]
     pub data_category: String,
@@ -10884,6 +10917,7 @@ impl crate::descriptor::Described for ReportDataCategoryFilter {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ReportFilter {
     #[serde(
         rename = "booleanFilter",
@@ -11012,6 +11046,7 @@ impl crate::descriptor::Described for ReportFilter {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ReportFilterItem {
     #[serde(rename = "column", default)]
     pub column: String,
@@ -11226,6 +11261,7 @@ impl crate::descriptor::Described for ReportFilterItem {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ReportFolder {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
@@ -11520,6 +11556,7 @@ impl crate::descriptor::Described for ReportFormat {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ReportFormattingRule {
     #[serde(rename = "aggregate", default, skip_serializing_if = "Option::is_none")]
     pub aggregate: Option<crate::common::ReportSummaryType>,
@@ -11649,6 +11686,7 @@ impl crate::descriptor::Described for ReportFormattingRule {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ReportFormattingRuleValue {
     #[serde(
         rename = "backgroundColor",
@@ -11825,6 +11863,7 @@ impl crate::descriptor::Described for ReportFormulaNullTreatment {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ReportGrouping {
     #[serde(
         rename = "aggregateType",
@@ -12075,6 +12114,7 @@ impl crate::descriptor::Described for ReportGrouping {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ReportHierarchyScopeBinding {
     #[serde(rename = "hierarchyApiName", default)]
     pub hierarchy_api_name: String,
@@ -12276,6 +12316,7 @@ impl crate::descriptor::Described for ReportHierarchyScopeType {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ReportHistoricalSelector {
     #[serde(rename = "snapshot", default)]
     pub snapshot: Vec<String>,
@@ -12344,6 +12385,7 @@ impl crate::descriptor::Described for ReportHistoricalSelector {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ReportLayoutSection {
     #[serde(rename = "columns", default)]
     pub columns: Vec<ReportTypeColumn>,
@@ -12441,6 +12483,7 @@ impl crate::descriptor::Described for ReportLayoutSection {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ReportParam {
     #[serde(rename = "name", default)]
     pub name: String,
@@ -12601,6 +12644,7 @@ impl crate::descriptor::Described for ReportSortType {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ReportTimeFrameFilter {
     #[serde(rename = "dateColumn", default)]
     pub date_column: String,
@@ -12748,6 +12792,7 @@ impl crate::descriptor::Described for ReportTimeFrameFilter {
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-reporttype.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ReportType {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
@@ -13204,6 +13249,7 @@ impl crate::descriptor::Described for ReportTypeCategory {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ReportTypeColumn {
     #[serde(rename = "checkedByDefault", default)]
     pub checked_by_default: bool,

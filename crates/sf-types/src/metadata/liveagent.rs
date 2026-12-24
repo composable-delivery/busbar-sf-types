@@ -2,6 +2,7 @@
 //! Components that need the LIVEAGENT scratch org feature.
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct AgentConfigAssignments {
     #[serde(rename = "profiles", default, skip_serializing_if = "Option::is_none")]
     pub profiles: Option<AgentConfigProfileAssignments>,
@@ -96,6 +97,7 @@ impl crate::descriptor::Described for AgentConfigAssignments {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct AgentConfigButtons {
     #[serde(rename = "button", default)]
     pub button: Vec<String>,
@@ -163,6 +165,7 @@ impl crate::descriptor::Described for AgentConfigButtons {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct AgentConfigProfileAssignments {
     #[serde(rename = "profile", default)]
     pub profile: Vec<String>,
@@ -231,6 +234,7 @@ impl crate::descriptor::Described for AgentConfigProfileAssignments {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct AgentConfigSkills {
     #[serde(rename = "skill", default)]
     pub skill: Vec<String>,
@@ -296,6 +300,7 @@ impl crate::descriptor::Described for AgentConfigSkills {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct AgentConfigUserAssignments {
     #[serde(rename = "user", default)]
     pub user: Vec<String>,
@@ -430,6 +435,7 @@ impl crate::descriptor::Described for EmbeddedServiceFontSize {
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-embeddedserviceliveagent.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct EmbeddedServiceLiveAgent {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
@@ -1077,6 +1083,7 @@ impl crate::component::MetadataType for EmbeddedServiceLiveAgent {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct EmbeddedServiceQuickAction {
     #[serde(rename = "embeddedServiceLiveAgent", default)]
     pub embedded_service_live_agent: String,
@@ -1383,6 +1390,7 @@ impl crate::descriptor::Described for EmbeddedServiceScenario {
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-livechatagentconfig.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct LiveChatAgentConfig {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
@@ -2398,6 +2406,7 @@ impl crate::component::MetadataType for LiveChatAgentConfig {
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-livechatbutton.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct LiveChatButton {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
@@ -3559,6 +3568,7 @@ impl crate::component::MetadataType for LiveChatButton {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct LiveChatButtonDeployments {
     #[serde(rename = "deployment", default)]
     pub deployment: Vec<String>,
@@ -3982,6 +3992,7 @@ impl crate::descriptor::Described for LiveChatButtonRoutingType {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct LiveChatButtonSkills {
     #[serde(rename = "skill", default)]
     pub skill: Vec<String>,
@@ -4113,6 +4124,7 @@ impl crate::descriptor::Described for LiveChatButtonType {
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-livechatdeployment.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct LiveChatDeployment {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
@@ -4515,6 +4527,7 @@ impl crate::component::MetadataType for LiveChatDeployment {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct LiveChatDeploymentDomainWhitelist {
     #[serde(rename = "domain", default)]
     pub domain: Vec<String>,
@@ -4583,6 +4596,7 @@ impl crate::descriptor::Described for LiveChatDeploymentDomainWhitelist {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct SupervisorAgentConfigSkills {
     #[serde(rename = "skill", default)]
     pub skill: Vec<String>,

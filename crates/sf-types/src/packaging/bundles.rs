@@ -2,6 +2,7 @@
 //! Package bundles, their versions, and the requests that create, install and uninstall them.
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct Bundle {
     #[serde(rename = "BundleName", default)]
     pub bundle_name: String,
@@ -283,6 +284,7 @@ impl crate::descriptor::Described for Bundle {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct BundleCreateOptions {
     #[serde(rename = "BundleName", default)]
     pub bundle_name: String,
@@ -382,6 +384,7 @@ impl crate::descriptor::Described for BundleCreateOptions {
 /// `Debug` writes `[REDACTED]` for the values that grant access. Serialization writes them.
 #[derive(Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct BundleInstallOptions {
     #[serde(rename = "connection", default)]
     pub connection: serde_json::Value,
@@ -580,6 +583,7 @@ impl crate::descriptor::Described for BundleInstallOptions {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct BundleInstallOptionsPolling {
     #[serde(rename = "timeout", default)]
     pub timeout: serde_json::Value,
@@ -672,6 +676,7 @@ impl crate::descriptor::Described for BundleInstallOptionsPolling {
 /// `Debug` writes `[REDACTED]` for the values that grant access. Serialization writes them.
 #[derive(Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct BundleUninstallOptions {
     #[serde(rename = "connection", default)]
     pub connection: serde_json::Value,
@@ -833,6 +838,7 @@ impl crate::descriptor::Described for BundleUninstallOptions {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct BundleUninstallOptionsPolling {
     #[serde(rename = "timeout", default)]
     pub timeout: serde_json::Value,
@@ -923,6 +929,7 @@ impl crate::descriptor::Described for BundleUninstallOptionsPolling {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct BundleVersion {
     #[serde(rename = "Id", default)]
     pub id: String,
@@ -1223,6 +1230,7 @@ impl crate::descriptor::Described for BundleVersion {
 /// `Debug` writes `[REDACTED]` for the values that grant access. Serialization writes them.
 #[derive(Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct BundleVersionCreateOptions {
     #[serde(rename = "connection", default)]
     pub connection: serde_json::Value,
@@ -1522,6 +1530,7 @@ impl crate::descriptor::Described for BundleVersionCreateOptions {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct BundleVersionCreateOptionsPolling {
     #[serde(rename = "timeout", default)]
     pub timeout: serde_json::Value,
@@ -1612,6 +1621,7 @@ impl crate::descriptor::Described for BundleVersionCreateOptionsPolling {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct PkgBundleVerUninstallReq {
     #[serde(rename = "PackageBundleVersionId", default)]
     pub package_bundle_version_id: String,
@@ -1759,6 +1769,7 @@ impl crate::descriptor::Described for PkgBundleVerUninstallReq {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct PkgBundleVerUninstallReqResult {
     #[serde(rename = "PackageBundleVersionId", default)]
     pub package_bundle_version_id: String,
@@ -2020,6 +2031,7 @@ impl crate::descriptor::Described for PkgBundleVerUninstallReqResult {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct PkgBundleVersionInstallReq {
     #[serde(rename = "PackageBundleVersionId", default)]
     pub package_bundle_version_id: String,
@@ -2134,6 +2146,7 @@ impl crate::descriptor::Described for PkgBundleVersionInstallReq {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct PkgBundleVersionInstallReqResult {
     #[serde(rename = "PackageBundleVersionId", default)]
     pub package_bundle_version_id: String,

@@ -2,6 +2,7 @@
 //! Components that need the RATEMANAGEMENT scratch org feature.
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ProcedurePlanCriterion {
     #[serde(
         rename = "actualValue",
@@ -273,6 +274,7 @@ impl crate::descriptor::Described for ProcedurePlanCriterion {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ProcedurePlanDefinition {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
@@ -522,6 +524,7 @@ impl crate::component::MetadataType for ProcedurePlanDefinition {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ProcedurePlanDefinitionVersion {
     #[serde(rename = "contextDefinition", default)]
     pub context_definition: String,
@@ -890,6 +893,7 @@ impl crate::descriptor::Described for ProcedurePlanDefinitionVersion {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ProcedurePlanOption {
     #[serde(rename = "apexClass", default, skip_serializing_if = "Option::is_none")]
     pub apex_class: Option<String>,
@@ -1439,6 +1443,7 @@ impl crate::descriptor::Described for ProcedurePlanOption {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ProcedurePlanSection {
     #[serde(
         rename = "description",

@@ -2,6 +2,7 @@
 //! Components that need the CONTEXTSERVICE scratch org feature.
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ContextAttrHydrationDetail {
     #[serde(
         rename = "contextAttrHydrationDetails",
@@ -163,6 +164,7 @@ impl crate::descriptor::Described for ContextAttrHydrationDetail {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ContextAttribute {
     #[serde(
         rename = "contextTags",
@@ -750,6 +752,7 @@ impl crate::descriptor::Described for ContextAttributeFieldType {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ContextAttributeMapping {
     #[serde(
         rename = "contextAttrHydrationDetails",
@@ -958,6 +961,7 @@ impl crate::descriptor::Described for ContextAttributeMapping {
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-contextdefinition.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ContextDefinition {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
@@ -1490,6 +1494,7 @@ impl crate::component::MetadataType for ContextDefinition {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ContextDefinitionFilter {
     #[serde(
         rename = "description",
@@ -1674,6 +1679,7 @@ impl crate::descriptor::Described for ContextDefinitionFilter {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ContextDefinitionReference {
     #[serde(
         rename = "inheritedFrom",
@@ -1782,6 +1788,7 @@ impl crate::descriptor::Described for ContextDefinitionReference {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ContextDefinitionTfrm {
     #[serde(
         rename = "inheritedFrom",
@@ -1911,6 +1918,7 @@ impl crate::descriptor::Described for ContextDefinitionTfrm {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ContextDefinitionVersion {
     #[serde(
         rename = "contextDefinitionFilters",
@@ -2266,6 +2274,7 @@ impl crate::descriptor::Described for ContextDefinitionVersion {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ContextMapping {
     #[serde(
         rename = "contextMappingIntents",
@@ -2493,6 +2502,7 @@ impl crate::descriptor::Described for ContextMapping {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ContextMappingConfig {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
@@ -2785,6 +2795,7 @@ impl crate::descriptor::Described for ContextMappingConfigUsageType {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ContextMappingIntent {
     #[serde(rename = "mappingIntent")]
     pub mapping_intent: ContextMappingIntentType,
@@ -2925,6 +2936,7 @@ impl crate::descriptor::Described for ContextMappingIntentType {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ContextNode {
     #[serde(
         rename = "canonicalNode",
@@ -3246,6 +3258,7 @@ impl crate::descriptor::Described for ContextNode {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ContextNodeAttrDictionary {
     #[serde(rename = "contextAttrDictIdentifier", default)]
     pub context_attr_dict_identifier: String,
@@ -3360,6 +3373,7 @@ impl crate::descriptor::Described for ContextNodeAttrDictionary {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ContextNodeMapping {
     #[serde(
         rename = "contextAttributeMappings",
@@ -3612,6 +3626,7 @@ impl crate::descriptor::Described for ContextNodeMapping {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ContextTag {
     #[serde(
         rename = "inheritedFrom",
@@ -3771,6 +3786,7 @@ impl crate::descriptor::Described for ContextTfrmSourceType {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct CtxAttrHydrationCtx {
     #[serde(rename = "contextQueryAttribute", default)]
     pub context_query_attribute: String,
@@ -3879,6 +3895,7 @@ impl crate::descriptor::Described for CtxAttrHydrationCtx {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct InsPolicyLifecycleConfig {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,

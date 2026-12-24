@@ -2,6 +2,7 @@
 //! Metadata packages and their versions, package ancestry and dependency graphs.
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct AncestorRecord {
     #[serde(rename = "Id", default)]
     pub id: String,
@@ -206,6 +207,7 @@ impl crate::descriptor::Described for AncestorRecord {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct AncestorRecordPackageBundle {
     #[serde(rename = "Id", default)]
     pub id: String,
@@ -488,6 +490,7 @@ impl crate::descriptor::Described for AncestorRecordPackageBundle {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct AncestryRepresentationProducer {
     #[serde(rename = "label", default)]
     pub label: String,
@@ -585,6 +588,7 @@ impl crate::descriptor::Described for AncestryRepresentationProducer {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct AncestryRepresentationProducerOptions {
     #[serde(
         rename = "packageNode",
@@ -728,6 +732,7 @@ impl crate::descriptor::Described for AncestryRepresentationProducerOptions {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct DependencyGraphData {
     #[serde(rename = "creator", default)]
     pub creator: String,
@@ -848,6 +853,7 @@ impl crate::descriptor::Described for DependencyGraphData {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct DependencyGraphEdge {
     #[serde(rename = "source", default)]
     pub source: String,
@@ -945,6 +951,7 @@ impl crate::descriptor::Described for DependencyGraphEdge {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct DependencyGraphNode {
     #[serde(rename = "subscriberPackageVersionId", default)]
     pub subscriber_package_version_id: String,
@@ -1075,6 +1082,7 @@ impl crate::descriptor::Described for DependencyGraphNode {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct IPackageVersion1GP {}
 impl<'de> serde::Deserialize<'de> for IPackageVersion1GP {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
@@ -1120,6 +1128,7 @@ impl crate::descriptor::Described for IPackageVersion1GP {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct IPackageVersion2GP {}
 impl<'de> serde::Deserialize<'de> for IPackageVersion2GP {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
@@ -1165,6 +1174,7 @@ impl crate::descriptor::Described for IPackageVersion2GP {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct MDFolderForArtifactOptions {
     #[serde(
         rename = "packageName",
@@ -1426,6 +1436,7 @@ impl crate::descriptor::Described for MDFolderForArtifactOptions {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct MetadataPackage {
     #[serde(rename = "Id", default)]
     pub id: String,
@@ -1646,6 +1657,7 @@ impl crate::descriptor::Described for MetadataPackagePackageCategory {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct MetadataPackageVersion {
     #[serde(rename = "Id", default)]
     pub id: String,

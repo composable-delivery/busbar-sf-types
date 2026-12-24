@@ -5,6 +5,7 @@
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-flow.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct Flow {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
@@ -1636,6 +1637,7 @@ impl crate::descriptor::Described for FlowAccessType {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct FlowActionCall {
     #[serde(rename = "processMetadataValues", default)]
     pub process_metadata_values: Vec<FlowMetadataValue>,
@@ -2388,6 +2390,7 @@ impl crate::descriptor::Described for FlowActionCall {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct FlowActionCallInputParameter {
     #[serde(rename = "processMetadataValues", default)]
     pub process_metadata_values: Vec<FlowMetadataValue>,
@@ -2513,6 +2516,7 @@ impl crate::descriptor::Described for FlowActionCallInputParameter {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct FlowActionCallOutputParameter {
     #[serde(rename = "processMetadataValues", default)]
     pub process_metadata_values: Vec<FlowMetadataValue>,
@@ -2640,6 +2644,7 @@ impl crate::descriptor::Described for FlowActionCallOutputParameter {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct FlowActionCallPath {
     #[serde(rename = "processMetadataValues", default)]
     pub process_metadata_values: Vec<FlowMetadataValue>,
@@ -2828,6 +2833,7 @@ impl crate::descriptor::Described for FlowActionCallTimeoutPath {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct FlowApexPluginCall {
     #[serde(rename = "processMetadataValues", default)]
     pub process_metadata_values: Vec<FlowMetadataValue>,
@@ -3215,6 +3221,7 @@ impl crate::descriptor::Described for FlowApexPluginCall {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct FlowApexPluginCallInputParameter {
     #[serde(rename = "processMetadataValues", default)]
     pub process_metadata_values: Vec<FlowMetadataValue>,
@@ -3338,6 +3345,7 @@ impl crate::descriptor::Described for FlowApexPluginCallInputParameter {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct FlowApexPluginCallOutputParameter {
     #[serde(rename = "processMetadataValues", default)]
     pub process_metadata_values: Vec<FlowMetadataValue>,
@@ -3461,6 +3469,7 @@ impl crate::descriptor::Described for FlowApexPluginCallOutputParameter {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct FlowAssignment {
     #[serde(rename = "processMetadataValues", default)]
     pub process_metadata_values: Vec<FlowMetadataValue>,
@@ -3768,6 +3777,7 @@ impl crate::descriptor::Described for FlowAssignment {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct FlowAssignmentItem {
     #[serde(rename = "processMetadataValues", default)]
     pub process_metadata_values: Vec<FlowMetadataValue>,
@@ -4036,6 +4046,7 @@ impl crate::descriptor::Described for FlowAssignmentOperator {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct FlowAttribute {
     #[serde(rename = "processMetadataValues", default)]
     pub process_metadata_values: Vec<FlowMetadataValue>,
@@ -4224,6 +4235,7 @@ impl crate::descriptor::Described for FlowAttributeType {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct FlowBaseElement {
     #[serde(rename = "processMetadataValues", default)]
     pub process_metadata_values: Vec<FlowMetadataValue>,
@@ -4296,6 +4308,7 @@ impl crate::descriptor::Described for FlowBaseElement {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct FlowCapability {
     #[serde(rename = "processMetadataValues", default)]
     pub process_metadata_values: Vec<FlowMetadataValue>,
@@ -4474,6 +4487,7 @@ impl crate::descriptor::Described for FlowCapability {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct FlowCapabilityInput {
     #[serde(rename = "processMetadataValues", default)]
     pub process_metadata_values: Vec<FlowMetadataValue>,
@@ -4684,6 +4698,7 @@ impl crate::descriptor::Described for FlowCapabilityInput {
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-flowcategory.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct FlowCategory {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
@@ -4846,6 +4861,7 @@ impl crate::component::MetadataType for FlowCategory {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct FlowCategoryItems {
     #[serde(rename = "flow", default)]
     pub flow: String,
@@ -4913,6 +4929,7 @@ impl crate::descriptor::Described for FlowCategoryItems {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct FlowChoice {
     #[serde(rename = "processMetadataValues", default)]
     pub process_metadata_values: Vec<FlowMetadataValue>,
@@ -5170,6 +5187,7 @@ impl crate::descriptor::Described for FlowChoice {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct FlowChoiceUserInput {
     #[serde(rename = "processMetadataValues", default)]
     pub process_metadata_values: Vec<FlowMetadataValue>,
@@ -5336,6 +5354,7 @@ impl crate::descriptor::Described for FlowChoiceUserInput {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct FlowCollectionFilterCondition {
     #[serde(rename = "processMetadataValues", default)]
     pub process_metadata_values: Vec<FlowMetadataValue>,
@@ -5560,6 +5579,7 @@ impl crate::descriptor::Described for FlowCollectionFilterCondition {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct FlowCollectionFilterCriteria {
     #[serde(rename = "processMetadataValues", default)]
     pub process_metadata_values: Vec<FlowMetadataValue>,
@@ -5950,6 +5970,7 @@ impl crate::descriptor::Described for FlowCollectionFilterCriteria {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct FlowCollectionFilterSortOption {
     #[serde(rename = "processMetadataValues", default)]
     pub process_metadata_values: Vec<FlowMetadataValue>,
@@ -6143,6 +6164,7 @@ impl crate::descriptor::Described for FlowCollectionFilterSortOption {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct FlowCollectionMapItem {
     #[serde(rename = "processMetadataValues", default)]
     pub process_metadata_values: Vec<FlowMetadataValue>,
@@ -6310,6 +6332,7 @@ impl crate::descriptor::Described for FlowCollectionMapItem {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct FlowCollectionProcessor {
     #[serde(rename = "processMetadataValues", default)]
     pub process_metadata_values: Vec<FlowMetadataValue>,
@@ -6955,6 +6978,7 @@ impl crate::descriptor::Described for FlowCollectionProcessorType {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct FlowCollectionSortOption {
     #[serde(rename = "processMetadataValues", default)]
     pub process_metadata_values: Vec<FlowMetadataValue>,
@@ -7425,6 +7449,7 @@ impl crate::descriptor::Described for FlowComplexValueType {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct FlowCondition {
     #[serde(rename = "processMetadataValues", default)]
     pub process_metadata_values: Vec<FlowMetadataValue>,
@@ -7732,6 +7757,7 @@ impl crate::descriptor::Described for FlowCondition {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct FlowConnector {
     #[serde(rename = "processMetadataValues", default)]
     pub process_metadata_values: Vec<FlowMetadataValue>,
@@ -7862,6 +7888,7 @@ impl crate::descriptor::Described for FlowConnector {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct FlowConstant {
     #[serde(rename = "processMetadataValues", default)]
     pub process_metadata_values: Vec<FlowMetadataValue>,
@@ -8043,6 +8070,7 @@ impl crate::descriptor::Described for FlowConstant {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct FlowCustomError {
     #[serde(rename = "processMetadataValues", default)]
     pub process_metadata_values: Vec<FlowMetadataValue>,
@@ -8350,6 +8378,7 @@ impl crate::descriptor::Described for FlowCustomError {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct FlowCustomErrorMessage {
     #[serde(rename = "processMetadataValues", default)]
     pub process_metadata_values: Vec<FlowMetadataValue>,
@@ -8507,6 +8536,7 @@ impl crate::descriptor::Described for FlowCustomErrorMessage {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct FlowCustomProperty {
     #[serde(rename = "name", default)]
     pub name: String,
@@ -8603,6 +8633,7 @@ impl crate::descriptor::Described for FlowCustomProperty {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct FlowDataLookup {
     #[serde(rename = "processMetadataValues", default)]
     pub process_metadata_values: Vec<FlowMetadataValue>,
@@ -8837,6 +8868,7 @@ impl crate::descriptor::Described for FlowDataLookup {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct FlowDataTypeMapping {
     #[serde(rename = "processMetadataValues", default)]
     pub process_metadata_values: Vec<FlowMetadataValue>,
@@ -9102,6 +9134,7 @@ impl crate::descriptor::Described for FlowDataTypeMapping {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct FlowDecision {
     #[serde(rename = "processMetadataValues", default)]
     pub process_metadata_values: Vec<FlowMetadataValue>,
@@ -9472,6 +9505,7 @@ impl crate::descriptor::Described for FlowDecision {
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-flowdefinition.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct FlowDefinition {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
@@ -9663,6 +9697,7 @@ impl crate::component::MetadataType for FlowDefinition {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct FlowDynamicChoiceSet {
     #[serde(rename = "processMetadataValues", default)]
     pub process_metadata_values: Vec<FlowMetadataValue>,
@@ -10146,6 +10181,7 @@ impl crate::descriptor::Described for FlowDynamicChoiceSet {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct FlowElement {
     #[serde(rename = "processMetadataValues", default)]
     pub process_metadata_values: Vec<FlowMetadataValue>,
@@ -10270,6 +10306,7 @@ impl crate::descriptor::Described for FlowElement {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct FlowElementReferenceOrValue {
     #[serde(rename = "apexValue", default, skip_serializing_if = "Option::is_none")]
     pub apex_value: Option<String>,
@@ -11092,6 +11129,7 @@ impl crate::descriptor::Described for FlowElementSubtype {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct FlowEnd {
     #[serde(rename = "processMetadataValues", default)]
     pub process_metadata_values: Vec<FlowMetadataValue>,
@@ -11476,6 +11514,7 @@ impl crate::descriptor::Described for FlowEnvironment {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct FlowExitEventInputParameter {
     #[serde(rename = "processMetadataValues", default)]
     pub process_metadata_values: Vec<FlowMetadataValue>,
@@ -11597,6 +11636,7 @@ impl crate::descriptor::Described for FlowExitEventInputParameter {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct FlowExitEventOutputParameter {
     #[serde(rename = "processMetadataValues", default)]
     pub process_metadata_values: Vec<FlowMetadataValue>,
@@ -11724,6 +11764,7 @@ impl crate::descriptor::Described for FlowExitEventOutputParameter {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct FlowExitRule {
     #[serde(rename = "processMetadataValues", default)]
     pub process_metadata_values: Vec<FlowMetadataValue>,
@@ -12075,6 +12116,7 @@ impl crate::descriptor::Described for FlowExitRule {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct FlowExpEngmtSignal {
     #[serde(rename = "processMetadataValues", default)]
     pub process_metadata_values: Vec<FlowMetadataValue>,
@@ -12177,6 +12219,7 @@ impl crate::descriptor::Described for FlowExpEngmtSignal {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct FlowExperiment {
     #[serde(rename = "processMetadataValues", default)]
     pub process_metadata_values: Vec<FlowMetadataValue>,
@@ -12754,6 +12797,7 @@ impl crate::descriptor::Described for FlowExperimentFallbackMode {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct FlowExperimentPath {
     #[serde(rename = "processMetadataValues", default)]
     pub process_metadata_values: Vec<FlowMetadataValue>,
@@ -12954,6 +12998,7 @@ impl crate::descriptor::Described for FlowExperimentPath {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct FlowFormula {
     #[serde(rename = "processMetadataValues", default)]
     pub process_metadata_values: Vec<FlowMetadataValue>,
@@ -13164,6 +13209,7 @@ impl crate::descriptor::Described for FlowFormula {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct FlowIcon {
     #[serde(rename = "iconName", default, skip_serializing_if = "Option::is_none")]
     pub icon_name: Option<String>,
@@ -13231,6 +13277,7 @@ impl crate::descriptor::Described for FlowIcon {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct FlowInlineTransform {
     #[serde(rename = "processMetadataValues", default)]
     pub process_metadata_values: Vec<FlowMetadataValue>,
@@ -13542,6 +13589,7 @@ impl crate::descriptor::Described for FlowInputConfiguratorMode {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct FlowInputFieldAssignment {
     #[serde(rename = "processMetadataValues", default)]
     pub process_metadata_values: Vec<FlowMetadataValue>,
@@ -13663,6 +13711,7 @@ impl crate::descriptor::Described for FlowInputFieldAssignment {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct FlowInputValidationRule {
     #[serde(rename = "errorMessage", default)]
     pub error_message: String,
@@ -13762,6 +13811,7 @@ impl crate::descriptor::Described for FlowInputValidationRule {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct FlowLoop {
     #[serde(rename = "processMetadataValues", default)]
     pub process_metadata_values: Vec<FlowMetadataValue>,
@@ -14184,6 +14234,7 @@ impl crate::descriptor::Described for FlowLoop {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct FlowMetadataValue {
     #[serde(rename = "name", default)]
     pub name: String,
@@ -14280,6 +14331,7 @@ impl crate::descriptor::Described for FlowMetadataValue {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct FlowNode {
     #[serde(rename = "processMetadataValues", default)]
     pub process_metadata_values: Vec<FlowMetadataValue>,
@@ -14536,6 +14588,7 @@ impl crate::descriptor::Described for FlowNode {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct FlowNodeGroup {
     #[serde(rename = "processMetadataValues", default)]
     pub process_metadata_values: Vec<FlowMetadataValue>,
@@ -14966,6 +15019,7 @@ impl crate::descriptor::Described for FlowNodeGroupType {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct FlowObjectTrigger {
     #[serde(rename = "processMetadataValues", default)]
     pub process_metadata_values: Vec<FlowMetadataValue>,
@@ -15140,6 +15194,7 @@ impl crate::descriptor::Described for FlowObjectTrigger {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct FlowOrchestratedStage {
     #[serde(rename = "processMetadataValues", default)]
     pub process_metadata_values: Vec<FlowMetadataValue>,
@@ -15654,6 +15709,7 @@ impl crate::descriptor::Described for FlowOrchestratedStage {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct FlowOutputFieldAssignment {
     #[serde(rename = "processMetadataValues", default)]
     pub process_metadata_values: Vec<FlowMetadataValue>,
@@ -15782,6 +15838,7 @@ impl crate::descriptor::Described for FlowOutputFieldAssignment {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct FlowRecordCreate {
     #[serde(rename = "processMetadataValues", default)]
     pub process_metadata_values: Vec<FlowMetadataValue>,
@@ -16533,6 +16590,7 @@ impl crate::descriptor::Described for FlowRecordCreate {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct FlowRecordDelete {
     #[serde(rename = "processMetadataValues", default)]
     pub process_metadata_values: Vec<FlowMetadataValue>,
@@ -16949,6 +17007,7 @@ impl crate::descriptor::Described for FlowRecordDelete {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct FlowRecordFilter {
     #[serde(rename = "processMetadataValues", default)]
     pub process_metadata_values: Vec<FlowMetadataValue>,
@@ -17207,6 +17266,7 @@ impl crate::descriptor::Described for FlowRecordFilterOperator {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct FlowRecordLookup {
     #[serde(rename = "processMetadataValues", default)]
     pub process_metadata_values: Vec<FlowMetadataValue>,
@@ -17887,6 +17947,7 @@ impl crate::descriptor::Described for FlowRecordLookup {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct FlowRecordRollback {
     #[serde(rename = "processMetadataValues", default)]
     pub process_metadata_values: Vec<FlowMetadataValue>,
@@ -18167,6 +18228,7 @@ impl crate::descriptor::Described for FlowRecordRollback {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct FlowRecordUpdate {
     #[serde(rename = "processMetadataValues", default)]
     pub process_metadata_values: Vec<FlowMetadataValue>,
@@ -18733,6 +18795,7 @@ impl crate::descriptor::Described for FlowRegionContainerType {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct FlowRelatedRecordLookup {
     #[serde(rename = "processMetadataValues", default)]
     pub process_metadata_values: Vec<FlowMetadataValue>,
@@ -19088,6 +19151,7 @@ impl crate::descriptor::Described for FlowRelatedRecordLookup {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct FlowRule {
     #[serde(rename = "processMetadataValues", default)]
     pub process_metadata_values: Vec<FlowMetadataValue>,
@@ -19542,6 +19606,7 @@ impl crate::descriptor::Described for FlowRunInMode {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct FlowSchedule {
     #[serde(
         rename = "dayOfMonthToRun",
@@ -19796,6 +19861,7 @@ impl crate::descriptor::Described for FlowSchedule {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct FlowScheduledPath {
     #[serde(rename = "processMetadataValues", default)]
     pub process_metadata_values: Vec<FlowMetadataValue>,
@@ -20341,6 +20407,7 @@ impl crate::descriptor::Described for FlowScheduledPathType {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct FlowScreen {
     #[serde(rename = "processMetadataValues", default)]
     pub process_metadata_values: Vec<FlowMetadataValue>,
@@ -21133,6 +21200,7 @@ impl crate::descriptor::Described for FlowScreen {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct FlowScreenAction {
     #[serde(rename = "processMetadataValues", default)]
     pub process_metadata_values: Vec<FlowMetadataValue>,
@@ -21432,6 +21500,7 @@ impl crate::descriptor::Described for FlowScreenAction {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct FlowScreenActionInputParameter {
     #[serde(rename = "processMetadataValues", default)]
     pub process_metadata_values: Vec<FlowMetadataValue>,
@@ -21557,6 +21626,7 @@ impl crate::descriptor::Described for FlowScreenActionInputParameter {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct FlowScreenField {
     #[serde(rename = "processMetadataValues", default)]
     pub process_metadata_values: Vec<FlowMetadataValue>,
@@ -22476,6 +22546,7 @@ impl crate::descriptor::Described for FlowScreenField {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct FlowScreenFieldInputParameter {
     #[serde(rename = "processMetadataValues", default)]
     pub process_metadata_values: Vec<FlowMetadataValue>,
@@ -22664,6 +22735,7 @@ impl crate::descriptor::Described for FlowScreenFieldInputsRevisited {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct FlowScreenFieldOutputParameter {
     #[serde(rename = "processMetadataValues", default)]
     pub process_metadata_values: Vec<FlowMetadataValue>,
@@ -22791,6 +22863,7 @@ impl crate::descriptor::Described for FlowScreenFieldOutputParameter {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct FlowScreenFieldStyleProperties {
     #[serde(
         rename = "styleSettings",
@@ -23057,6 +23130,7 @@ impl crate::descriptor::Described for FlowScreenFieldType {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct FlowScreenRule {
     #[serde(rename = "processMetadataValues", default)]
     pub process_metadata_values: Vec<FlowMetadataValue>,
@@ -23240,6 +23314,7 @@ impl crate::descriptor::Described for FlowScreenRule {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct FlowScreenRuleAction {
     #[serde(rename = "processMetadataValues", default)]
     pub process_metadata_values: Vec<FlowMetadataValue>,
@@ -23393,6 +23468,7 @@ impl crate::descriptor::Described for FlowScreenRuleAction {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct FlowScreenStyleSetting {
     #[serde(rename = "processMetadataValues", default)]
     pub process_metadata_values: Vec<FlowMetadataValue>,
@@ -23549,6 +23625,7 @@ impl crate::descriptor::Described for FlowScreenStyleSetting {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct FlowScreenTrigger {
     #[serde(rename = "processMetadataValues", default)]
     pub process_metadata_values: Vec<FlowMetadataValue>,
@@ -23704,6 +23781,7 @@ impl crate::descriptor::Described for FlowScreenTrigger {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct FlowScreenTriggerHandler {
     #[serde(rename = "processMetadataValues", default)]
     pub process_metadata_values: Vec<FlowMetadataValue>,
@@ -23889,6 +23967,7 @@ impl crate::descriptor::Described for FlowScreenTriggerHandler {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct FlowSendToFlow {
     #[serde(rename = "processMetadataValues", default)]
     pub process_metadata_values: Vec<FlowMetadataValue>,
@@ -24279,6 +24358,7 @@ impl crate::descriptor::Described for FlowSendToFlow {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct FlowStage {
     #[serde(rename = "processMetadataValues", default)]
     pub process_metadata_values: Vec<FlowMetadataValue>,
@@ -24479,6 +24559,7 @@ impl crate::descriptor::Described for FlowStage {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct FlowStageStep {
     #[serde(rename = "processMetadataValues", default)]
     pub process_metadata_values: Vec<FlowMetadataValue>,
@@ -25534,6 +25615,7 @@ impl crate::descriptor::Described for FlowStageStep {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct FlowStageStepAssignee {
     #[serde(rename = "processMetadataValues", default)]
     pub process_metadata_values: Vec<FlowMetadataValue>,
@@ -25734,6 +25816,7 @@ impl crate::descriptor::Described for FlowStageStepAssigneeType {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct FlowStageStepAutoApprovalActionInputParameter {
     #[serde(rename = "processMetadataValues", default)]
     pub process_metadata_values: Vec<FlowMetadataValue>,
@@ -25857,6 +25940,7 @@ impl crate::descriptor::Described for FlowStageStepAutoApprovalActionInputParame
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct FlowStageStepAutoApprovalActionOutputParameter {
     #[serde(rename = "processMetadataValues", default)]
     pub process_metadata_values: Vec<FlowMetadataValue>,
@@ -25980,6 +26064,7 @@ impl crate::descriptor::Described for FlowStageStepAutoApprovalActionOutputParam
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct FlowStageStepEntryActionInputParameter {
     #[serde(rename = "processMetadataValues", default)]
     pub process_metadata_values: Vec<FlowMetadataValue>,
@@ -26103,6 +26188,7 @@ impl crate::descriptor::Described for FlowStageStepEntryActionInputParameter {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct FlowStageStepEntryActionOutputParameter {
     #[serde(rename = "processMetadataValues", default)]
     pub process_metadata_values: Vec<FlowMetadataValue>,
@@ -26226,6 +26312,7 @@ impl crate::descriptor::Described for FlowStageStepEntryActionOutputParameter {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct FlowStageStepExitActionInputParameter {
     #[serde(rename = "processMetadataValues", default)]
     pub process_metadata_values: Vec<FlowMetadataValue>,
@@ -26349,6 +26436,7 @@ impl crate::descriptor::Described for FlowStageStepExitActionInputParameter {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct FlowStageStepExitActionOutputParameter {
     #[serde(rename = "processMetadataValues", default)]
     pub process_metadata_values: Vec<FlowMetadataValue>,
@@ -26472,6 +26560,7 @@ impl crate::descriptor::Described for FlowStageStepExitActionOutputParameter {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct FlowStageStepInputParameter {
     #[serde(rename = "processMetadataValues", default)]
     pub process_metadata_values: Vec<FlowMetadataValue>,
@@ -26597,6 +26686,7 @@ impl crate::descriptor::Described for FlowStageStepInputParameter {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct FlowStageStepOutputConfigParam {
     #[serde(rename = "processMetadataValues", default)]
     pub process_metadata_values: Vec<FlowMetadataValue>,
@@ -26720,6 +26810,7 @@ impl crate::descriptor::Described for FlowStageStepOutputConfigParam {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct FlowStageStepOutputParameter {
     #[serde(rename = "processMetadataValues", default)]
     pub process_metadata_values: Vec<FlowMetadataValue>,
@@ -26847,6 +26938,7 @@ impl crate::descriptor::Described for FlowStageStepOutputParameter {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct FlowStart {
     #[serde(rename = "processMetadataValues", default)]
     pub process_metadata_values: Vec<FlowMetadataValue>,
@@ -28512,6 +28604,7 @@ impl crate::descriptor::Described for FlowStartFrequency {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct FlowStartInputParameter {
     #[serde(rename = "processMetadataValues", default)]
     pub process_metadata_values: Vec<FlowMetadataValue>,
@@ -28637,6 +28730,7 @@ impl crate::descriptor::Described for FlowStartInputParameter {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct FlowStep {
     #[serde(rename = "processMetadataValues", default)]
     pub process_metadata_values: Vec<FlowMetadataValue>,
@@ -28917,6 +29011,7 @@ impl crate::descriptor::Described for FlowStep {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct FlowSubflow {
     #[serde(rename = "processMetadataValues", default)]
     pub process_metadata_values: Vec<FlowMetadataValue>,
@@ -29307,6 +29402,7 @@ impl crate::descriptor::Described for FlowSubflow {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct FlowSubflowInputAssignment {
     #[serde(rename = "processMetadataValues", default)]
     pub process_metadata_values: Vec<FlowMetadataValue>,
@@ -29432,6 +29528,7 @@ impl crate::descriptor::Described for FlowSubflowInputAssignment {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct FlowSubflowOutputAssignment {
     #[serde(rename = "processMetadataValues", default)]
     pub process_metadata_values: Vec<FlowMetadataValue>,
@@ -29566,6 +29663,7 @@ impl crate::descriptor::Described for FlowSubflowOutputAssignment {
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-flowtest.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct FlowTest {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
@@ -30023,6 +30121,7 @@ impl crate::component::MetadataType for FlowTest {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct FlowTestAssertion {
     #[serde(rename = "conditions", default)]
     pub conditions: Vec<FlowTestCondition>,
@@ -30123,6 +30222,7 @@ impl crate::descriptor::Described for FlowTestAssertion {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct FlowTestCondition {
     #[serde(rename = "leftValueReference", default)]
     pub left_value_reference: String,
@@ -30251,6 +30351,7 @@ impl crate::descriptor::Described for FlowTestCondition {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct FlowTestDataSource {
     #[serde(rename = "apexClass", default, skip_serializing_if = "Option::is_none")]
     pub apex_class: Option<String>,
@@ -30438,6 +30539,7 @@ impl crate::descriptor::Described for FlowTestDataSourceType {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct FlowTestExtKeyField {
     #[serde(rename = "fieldName", default)]
     pub field_name: String,
@@ -30508,6 +30610,7 @@ impl crate::descriptor::Described for FlowTestExtKeyField {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct FlowTestFlowVersion {
     #[serde(rename = "flowVersionNumber", default)]
     pub flow_version_number: String,
@@ -30580,6 +30683,7 @@ impl crate::descriptor::Described for FlowTestFlowVersion {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct FlowTestIsolObjExtlKey {
     #[serde(rename = "keyFields", default)]
     pub key_fields: Vec<FlowTestExtKeyField>,
@@ -30680,6 +30784,7 @@ impl crate::descriptor::Described for FlowTestIsolObjExtlKey {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct FlowTestParameter {
     #[serde(rename = "leftValueReference", default)]
     pub left_value_reference: String,
@@ -30885,6 +30990,7 @@ impl crate::descriptor::Described for FlowTestParameterType {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct FlowTestPoint {
     #[serde(rename = "assertions", default)]
     pub assertions: Vec<FlowTestAssertion>,
@@ -31083,6 +31189,7 @@ impl crate::descriptor::Described for FlowTestPoint {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct FlowTestReferenceOrValue {
     #[serde(
         rename = "booleanValue",
@@ -31472,6 +31579,7 @@ impl crate::descriptor::Described for FlowTestType {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct FlowTextTemplate {
     #[serde(rename = "processMetadataValues", default)]
     pub process_metadata_values: Vec<FlowMetadataValue>,
@@ -31726,6 +31834,7 @@ impl crate::descriptor::Described for FlowTransactionModel {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct FlowTransform {
     #[serde(rename = "processMetadataValues", default)]
     pub process_metadata_values: Vec<FlowMetadataValue>,
@@ -32227,6 +32336,7 @@ impl crate::descriptor::Described for FlowTransform {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct FlowTransformValue {
     #[serde(rename = "processMetadataValues", default)]
     pub process_metadata_values: Vec<FlowMetadataValue>,
@@ -32427,6 +32537,7 @@ impl crate::descriptor::Described for FlowTransformValue {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct FlowTransformValueAction {
     #[serde(rename = "processMetadataValues", default)]
     pub process_metadata_values: Vec<FlowMetadataValue>,
@@ -32764,6 +32875,7 @@ impl crate::descriptor::Described for FlowTransformValueAction {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct FlowTransformValueActionInputParameter {
     #[serde(rename = "processMetadataValues", default)]
     pub process_metadata_values: Vec<FlowMetadataValue>,
@@ -33130,6 +33242,7 @@ impl crate::descriptor::Described for FlowTriggerType {
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-flowvaluemap.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct FlowValueMap {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
@@ -33547,6 +33660,7 @@ impl crate::descriptor::Described for FlowValueMapDefaultStrategy {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct FlowValueMapEntry {
     #[serde(rename = "sourceValue", default)]
     pub source_value: String,
@@ -33702,6 +33816,7 @@ impl crate::descriptor::Described for FlowValueMappingType {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct FlowVariable {
     #[serde(rename = "processMetadataValues", default)]
     pub process_metadata_values: Vec<FlowMetadataValue>,
@@ -34120,6 +34235,7 @@ impl crate::descriptor::Described for FlowVersionStatus {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct FlowVisibilityRule {
     #[serde(rename = "processMetadataValues", default)]
     pub process_metadata_values: Vec<FlowMetadataValue>,
@@ -34245,6 +34361,7 @@ impl crate::descriptor::Described for FlowVisibilityRule {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct FlowWait {
     #[serde(rename = "processMetadataValues", default)]
     pub process_metadata_values: Vec<FlowMetadataValue>,
@@ -34647,6 +34764,7 @@ impl crate::descriptor::Described for FlowWait {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct FlowWaitEvent {
     #[serde(rename = "processMetadataValues", default)]
     pub process_metadata_values: Vec<FlowMetadataValue>,
@@ -35370,6 +35488,7 @@ impl crate::descriptor::Described for FlowWaitEvent {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct FlowWaitEventInputParameter {
     #[serde(rename = "processMetadataValues", default)]
     pub process_metadata_values: Vec<FlowMetadataValue>,
@@ -35491,6 +35610,7 @@ impl crate::descriptor::Described for FlowWaitEventInputParameter {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct FlowWaitEventOutputParameter {
     #[serde(rename = "processMetadataValues", default)]
     pub process_metadata_values: Vec<FlowMetadataValue>,
@@ -35755,6 +35875,7 @@ impl crate::descriptor::Described for IterationOrder {
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-processflowmigration.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ProcessFlowMigration {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,

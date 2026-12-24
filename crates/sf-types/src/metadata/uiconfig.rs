@@ -2,6 +2,7 @@
 //! UI Configuration, UI Formulas, UI Formats.
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct DynUiCardElmntActionDef {
     #[serde(rename = "actionName", default)]
     pub action_name: String,
@@ -341,6 +342,7 @@ impl crate::descriptor::Described for DynUiCardElmntActionDef {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct DynUiCardElmntActnDtasrc {
     #[serde(rename = "datasourceName", default)]
     pub datasource_name: String,
@@ -473,6 +475,7 @@ impl crate::descriptor::Described for DynUiCardElmntActnDtasrc {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct DynUiCardEventActionDef {
     #[serde(rename = "actionName", default)]
     pub action_name: String,
@@ -808,6 +811,7 @@ impl crate::descriptor::Described for DynUiCardEventActionDef {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct DynUiCardEvntActionDtasrc {
     #[serde(rename = "dataSourceName", default)]
     pub data_source_name: String,
@@ -1242,6 +1246,7 @@ impl crate::descriptor::Described for DynamicUiCardBaseElementType {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct DynamicUiCardDataSource {
     #[serde(rename = "dataSourceName", default)]
     pub data_source_name: String,
@@ -1475,6 +1480,7 @@ impl crate::descriptor::Described for DynamicUiCardDatasourceType {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct DynamicUiCardDefinition {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
@@ -1674,6 +1680,7 @@ impl crate::component::MetadataType for DynamicUiCardDefinition {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct DynamicUiCardElementDef {
     #[serde(
         rename = "baseElementType",
@@ -2001,6 +2008,7 @@ impl crate::descriptor::Described for DynamicUiCardElementDef {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct DynamicUiCardEventDef {
     #[serde(
         rename = "channelName",
@@ -2384,6 +2392,7 @@ impl crate::descriptor::Described for DynamicUiCardSelectableMode {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct DynamicUiCardTarget {
     #[serde(rename = "type")]
     pub r#type: DynamicUiCardTargetType,
@@ -2592,6 +2601,7 @@ impl crate::descriptor::Described for DynamicUiCardType {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct DynamicUiCardVariable {
     #[serde(
         rename = "controllingAttribute",
@@ -3030,6 +3040,7 @@ impl crate::descriptor::Described for DynamicUiCardVariable {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct DynamicUiCardVersion {
     #[serde(
         rename = "authorName",
@@ -3741,6 +3752,7 @@ impl crate::descriptor::Described for FormatType {
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-uibundle.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct UIBundle {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
@@ -3980,6 +3992,7 @@ impl crate::component::MetadataType for UIBundle {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct UiFormatSpecification {
     #[serde(rename = "formatProperties", default)]
     pub format_properties: String,
@@ -4130,6 +4143,7 @@ impl crate::descriptor::Described for UiFormatSpecification {
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-uiformatspecificationset.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct UiFormatSpecificationSet {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,

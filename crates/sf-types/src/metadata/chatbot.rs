@@ -5,6 +5,7 @@
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-bot.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct Bot {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
@@ -555,6 +556,7 @@ impl crate::component::MetadataType for Bot {
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-botblock.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct BotBlock {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
@@ -775,6 +777,7 @@ impl crate::component::MetadataType for BotBlock {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct BotBlockVersion {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
@@ -1081,6 +1084,7 @@ impl crate::component::MetadataType for BotBlockVersion {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct BotDialogGroup {
     #[serde(
         rename = "description",
@@ -1271,6 +1275,7 @@ impl crate::descriptor::Described for BotSourceType {
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-bottemplate.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct BotTemplate {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
@@ -1821,6 +1826,7 @@ impl crate::component::MetadataType for BotTemplate {
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-botversion.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct BotVersion {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
@@ -2911,6 +2917,7 @@ impl crate::descriptor::Described for ConvDefBlockVersionStatus {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ConversationDefinitionChannelProvider {
     #[serde(
         rename = "agentRequired",
@@ -3012,6 +3019,7 @@ impl crate::descriptor::Described for ConversationDefinitionChannelProvider {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ConversationDefinitionGoal {
     #[serde(rename = "developerName", default)]
     pub developer_name: String,
@@ -3109,6 +3117,7 @@ impl crate::descriptor::Described for ConversationDefinitionGoal {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ConversationDefinitionNlpProvider {
     #[serde(rename = "language", default, skip_serializing_if = "Option::is_none")]
     pub language: Option<crate::common::Language>,
@@ -3304,6 +3313,7 @@ impl crate::descriptor::Described for ConversationDefinitionNlpProviderType {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ConversationDefinitionPlanner {
     #[serde(rename = "genAiPlannerName", default)]
     pub gen_ai_planner_name: String,
@@ -3376,6 +3386,7 @@ impl crate::descriptor::Described for ConversationDefinitionPlanner {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ConversationSystemDialog {
     #[serde(rename = "dialog", default)]
     pub dialog: String,
@@ -3556,6 +3567,7 @@ impl crate::descriptor::Described for ConversationSystemDialogType {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct EinsteinDealInsightsSettings {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
@@ -3675,6 +3687,7 @@ impl crate::traits::SettingsType for EinsteinDealInsightsSettings {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct LocalMlDomain {
     #[serde(rename = "label", default)]
     pub label: String,
@@ -3823,6 +3836,7 @@ impl crate::descriptor::Described for LocalMlDomain {
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-mldomain.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct MlDomain {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
@@ -4009,6 +4023,7 @@ impl crate::component::MetadataType for MlDomain {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct MlIntent {
     #[serde(
         rename = "description",
@@ -4190,6 +4205,7 @@ impl crate::descriptor::Described for MlIntent {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct MlIntentUtterance {
     #[serde(rename = "language", default, skip_serializing_if = "Option::is_none")]
     pub language: Option<crate::common::Language>,
@@ -4290,6 +4306,7 @@ impl crate::descriptor::Described for MlIntentUtterance {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct MlRelatedIntent {
     #[serde(rename = "relatedMlIntent", default)]
     pub related_ml_intent: String,
@@ -4359,6 +4376,7 @@ impl crate::descriptor::Described for MlRelatedIntent {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct MlSlotClass {
     #[serde(rename = "dataType")]
     pub data_type: MlSlotClassDataType,
@@ -4742,6 +4760,7 @@ impl crate::descriptor::Described for MlSlotClassExtractionType {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct MlSlotClassValue {
     #[serde(
         rename = "synonymGroup",
@@ -4868,6 +4887,7 @@ impl crate::descriptor::Described for MlSlotClassValue {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct PageContextVariable {
     #[serde(
         rename = "SObjectType",
@@ -5053,6 +5073,7 @@ impl crate::descriptor::Described for PageContextVariable {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct WelcomeRecommendation {
     #[serde(
         rename = "staticUtterance",

@@ -872,7 +872,9 @@ impl<'m> Emitter<'m> {
                     #attribute_doc
                     #secret_doc
                     #[derive(#debug Clone, PartialEq, serde::Serialize #default)]
+                    // The reader refuses a key that no field names, so the schema does too.
                     #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+                    #[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
                     pub struct #name { #(#fields,)* }
                     #redacted
                 }
@@ -1317,9 +1319,9 @@ impl<'m> Emitter<'m> {
         quote! {
             #![doc = " JSON Schemas of the enabled types, by Rust name (`module::Name` for a name two modules share)."]
             #![doc = ""]
-            #![doc = " The schemas state no `additionalProperties`, so they are looser than the readers: where a"]
-            #![doc = " type's `Deserialize` refuses a key that the type does not declare, its schema still admits"]
-            #![doc = " it. A JSON value that validates is therefore not certain to deserialize."]
+            #![doc = " The schema of a struct states `additionalProperties: false`, because its `Deserialize` refuses"]
+            #![doc = " a key that the type does not declare. A schema does not state every rule of a reader, so a"]
+            #![doc = " JSON value that validates is not certain to deserialize."]
             /// The JSON Schema of the enabled type named `type_name`, or `None` when no enabled
             /// type has that name.
             #[must_use]

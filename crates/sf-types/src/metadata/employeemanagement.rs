@@ -2,6 +2,7 @@
 //! Components that need the EMPLOYEEMANAGEMENT scratch org feature.
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct EmployeeDataSyncField {
     #[serde(
         rename = "description",
@@ -202,6 +203,7 @@ impl crate::descriptor::Described for EmployeeDataSyncField {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct EmployeeDataSyncProfile {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,

@@ -2,6 +2,7 @@
 //! Lightning Bolt, Lightning Framework Types.
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct AllowedDomains {
     #[serde(rename = "domain", default)]
     pub domain: Vec<Domain>,
@@ -71,6 +72,7 @@ impl crate::descriptor::Described for AllowedDomains {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct Component {
     #[serde(rename = "componentName", default)]
     pub component_name: String,
@@ -140,6 +142,7 @@ impl crate::descriptor::Described for Component {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct Components {
     #[serde(rename = "component", default)]
     pub component: Vec<Component>,
@@ -209,6 +212,7 @@ impl crate::descriptor::Described for Components {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct Domain {
     #[serde(rename = "hostDomain", default)]
     pub host_domain: String,
@@ -281,6 +285,7 @@ impl crate::descriptor::Described for Domain {
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-lightningbolt.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct LightningBolt {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
@@ -662,6 +667,7 @@ impl crate::descriptor::Described for LightningBoltCategory {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct LightningBoltFeatures {
     #[serde(
         rename = "description",
@@ -784,6 +790,7 @@ impl crate::descriptor::Described for LightningBoltFeatures {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct LightningBoltImages {
     #[serde(rename = "image", default)]
     pub image: String,
@@ -879,6 +886,7 @@ impl crate::descriptor::Described for LightningBoltImages {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct LightningBoltItems {
     #[serde(rename = "name", default)]
     pub name: String,
@@ -978,6 +986,7 @@ impl crate::descriptor::Described for LightningBoltItems {
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-lightningoutapp.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct LightningOutApp {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
@@ -1291,6 +1300,7 @@ impl crate::descriptor::Described for LightningOutAppRuntimeType {
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-lightningtypebundle.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct LightningTypeBundle {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
@@ -1450,6 +1460,7 @@ impl crate::component::MetadataType for LightningTypeBundle {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct LightningTypeBundleResource {
     #[serde(rename = "fileName", default)]
     pub file_name: String,

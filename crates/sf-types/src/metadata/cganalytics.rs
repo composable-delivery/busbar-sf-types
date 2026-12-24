@@ -2,6 +2,7 @@
 //! Components that need the CGANALYTICS scratch org feature.
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct AnalyticsDatasetDefinition {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
@@ -190,6 +191,7 @@ impl crate::component::MetadataType for AnalyticsDatasetDefinition {
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-discoveryaimodel.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct DiscoveryAIModel {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
@@ -773,6 +775,7 @@ impl crate::descriptor::Described for DiscoveryAlgorithmType {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct DiscoveryCustomPrescribableFieldDefinition {
     #[serde(rename = "filters", default)]
     pub filters: Vec<DiscoveryFilter>,
@@ -865,6 +868,7 @@ impl crate::descriptor::Described for DiscoveryCustomPrescribableFieldDefinition
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct DiscoveryDeployedModel {
     #[serde(rename = "active", default)]
     pub active: bool,
@@ -1139,6 +1143,7 @@ impl crate::descriptor::Described for DiscoveryDeployedModel {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct DiscoveryFieldMap {
     #[serde(rename = "mappedField", default)]
     pub mapped_field: String,
@@ -1421,6 +1426,7 @@ impl crate::descriptor::Described for DiscoveryFieldMapSourceType {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct DiscoveryFilter {
     #[serde(rename = "field", default)]
     pub field: String,
@@ -1758,6 +1764,7 @@ impl crate::descriptor::Described for DiscoveryFilterOperator {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct DiscoveryFilterValue {
     #[serde(rename = "type")]
     pub r#type: DiscoveryFilterValueType,
@@ -1921,6 +1928,7 @@ impl crate::descriptor::Described for DiscoveryFilterValueType {
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-discoverygoal.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct DiscoveryGoal {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
@@ -2276,6 +2284,7 @@ impl crate::component::MetadataType for DiscoveryGoal {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct DiscoveryGoalOutcome {
     #[serde(rename = "field", default)]
     pub field: String,
@@ -2428,6 +2437,7 @@ impl crate::descriptor::Described for DiscoveryGoalOutcome {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct DiscoveryModelCard {
     #[serde(
         rename = "contactEmail",
@@ -2573,6 +2583,7 @@ impl crate::descriptor::Described for DiscoveryModelCard {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct DiscoveryModelField {
     #[serde(
         rename = "isDisparateImpact",
@@ -2982,6 +2993,7 @@ impl crate::descriptor::Described for DiscoveryModelSourceType {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct DiscoveryModelTransform {
     #[serde(rename = "config", default, skip_serializing_if = "Option::is_none")]
     pub config: Option<String>,
@@ -3272,6 +3284,7 @@ impl crate::descriptor::Described for DiscoveryPredictionType {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct DiscoveryPrescribableField {
     #[serde(rename = "customDefinitions", default)]
     pub custom_definitions: Vec<DiscoveryCustomPrescribableFieldDefinition>,
@@ -3437,6 +3450,7 @@ impl crate::descriptor::Described for DiscoveryPushbackType {
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-discoverystory.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct DiscoveryStory {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
@@ -3773,6 +3787,7 @@ impl crate::component::WithContent for DiscoveryStory {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct DiscoveryStoryOutcome {
     #[serde(
         rename = "failureValue",

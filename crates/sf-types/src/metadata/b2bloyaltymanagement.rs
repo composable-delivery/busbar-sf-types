@@ -2,6 +2,7 @@
 //! Components that need the B2BLOYALTYMANAGEMENT scratch org feature.
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct BenefitAction {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
@@ -463,6 +464,7 @@ impl crate::descriptor::Described for BenefitActionDataType {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct BenefitActionParameter {
     #[serde(rename = "dataType")]
     pub data_type: BenefitActionDataType,
@@ -679,6 +681,7 @@ impl crate::descriptor::Described for BenefitActionParameter {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct BenefitActionParameterValue {
     #[serde(rename = "parameterValue", default)]
     pub parameter_value: String,
@@ -1352,6 +1355,7 @@ impl crate::descriptor::Described for BusinessKnowledgeModel {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ExplainabilityMessageTemplateTokenMapping {
     #[serde(rename = "expressionSetMessageToken", default)]
     pub expression_set_message_token: String,
@@ -1457,6 +1461,7 @@ impl crate::descriptor::Described for ExplainabilityMessageTemplateTokenMapping 
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ExpressionSetAdvancedCondition {
     #[serde(rename = "conditionLogic", default)]
     pub condition_logic: String,
@@ -1644,6 +1649,7 @@ impl crate::descriptor::Described for ExpressionSetAdvancedCondition {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ExpressionSetAggregation {
     #[serde(rename = "aggergatedParameter", default)]
     pub aggergated_parameter: String,
@@ -1779,6 +1785,7 @@ impl crate::descriptor::Described for ExpressionSetAggregation {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ExpressionSetAssignment {
     #[serde(rename = "assignedParameter", default)]
     pub assigned_parameter: String,
@@ -1878,6 +1885,7 @@ impl crate::descriptor::Described for ExpressionSetAssignment {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ExpressionSetConditionCriteria {
     #[serde(rename = "operator")]
     pub operator: ExpsSetConditionOperator,
@@ -2059,6 +2067,7 @@ impl crate::descriptor::Described for ExpressionSetConditionCriteria {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ExpressionSetConditionExpression {
     #[serde(
         rename = "errorMessage",
@@ -2211,6 +2220,7 @@ impl crate::descriptor::Described for ExpressionSetConditionExpression {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ExpressionSetCustomElement {
     #[serde(
         rename = "parameters",
@@ -2290,6 +2300,7 @@ impl crate::descriptor::Described for ExpressionSetCustomElement {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ExpressionSetDecisionTable {
     #[serde(rename = "decisionTableName", default)]
     pub decision_table_name: String,
@@ -2415,6 +2426,7 @@ impl crate::descriptor::Described for ExpressionSetDecisionTable {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ExpressionSetDefinitionVersion {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
@@ -2924,6 +2936,7 @@ impl crate::component::MetadataType for ExpressionSetDefinitionVersion {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ExpressionSetElementParameter {
     #[serde(rename = "dataType", default, skip_serializing_if = "Option::is_none")]
     pub data_type: Option<String>,
@@ -3118,6 +3131,7 @@ impl crate::descriptor::Described for ExpressionSetElementParameter {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ExpressionSetStep {
     #[serde(
         rename = "actionType",
@@ -3945,6 +3959,7 @@ impl crate::descriptor::Described for ExpressionSetStep {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ExpressionSetSubExpression {
     #[serde(rename = "expressionSet", default)]
     pub expression_set: String,
@@ -4045,6 +4060,7 @@ impl crate::descriptor::Described for ExpressionSetSubExpression {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ExpressionSetVariable {
     #[serde(
         rename = "collection",
@@ -4555,6 +4571,7 @@ impl crate::descriptor::Described for ExpressionSetVariable {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ExpressionSetVariableField {
     #[serde(rename = "dataType")]
     pub data_type: crate::common::ExpsSetDataType,
@@ -5372,6 +5389,7 @@ impl crate::descriptor::Described for ExpsSetVariableType {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct IndustriesGamificationSettings {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
@@ -5490,6 +5508,7 @@ impl crate::traits::SettingsType for IndustriesGamificationSettings {
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-industriesloyaltysettings.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct IndustriesLoyaltySettings {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
@@ -7335,6 +7354,7 @@ impl crate::descriptor::Described for LoyaltyPgmProcStatus {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct LoyaltyProgramProcess {
     #[serde(
         rename = "description",
@@ -7669,6 +7689,7 @@ impl crate::descriptor::Described for LoyaltyProgramProcess {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct LoyaltyProgramProcessAction {
     #[serde(rename = "actionName", default)]
     pub action_name: String,
@@ -7991,6 +8012,7 @@ impl crate::descriptor::Described for LoyaltyProgramProcessAction {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct LoyaltyProgramProcessActionParameter {
     #[serde(rename = "operator", default, skip_serializing_if = "Option::is_none")]
     pub operator: Option<LoyaltyPgmProcActParamOper>,
@@ -8173,6 +8195,7 @@ impl crate::descriptor::Described for LoyaltyProgramProcessActionParameter {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct LoyaltyProgramProcessCondition {
     #[serde(
         rename = "conditionCriteria",
@@ -8348,6 +8371,7 @@ impl crate::descriptor::Described for LoyaltyProgramProcessCondition {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct LoyaltyProgramProcessConditionFilterCriteria {
     #[serde(rename = "operator")]
     pub operator: LoyaltyPgmProcCondOperator,
@@ -8521,6 +8545,7 @@ impl crate::descriptor::Described for LoyaltyProgramProcessConditionFilterCriter
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct LoyaltyProgramProcessParameter {
     #[serde(rename = "condition", default, skip_serializing_if = "Option::is_none")]
     pub condition: Option<LoyaltyProgramProcessCondition>,
@@ -8879,6 +8904,7 @@ impl crate::descriptor::Described for LoyaltyProgramProcessParameter {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct LoyaltyProgramProcessRule {
     #[serde(rename = "actions", default, skip_serializing_if = "Option::is_none")]
     pub actions: Option<Vec<LoyaltyProgramProcessAction>>,
@@ -9238,6 +9264,7 @@ impl crate::descriptor::Described for LoyaltyProgramProcessRule {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct LoyaltyProgramProcessRuleStepMapping {
     #[serde(rename = "associatedStep", default)]
     pub associated_step: String,
@@ -9359,6 +9386,7 @@ impl crate::descriptor::Described for LoyaltyProgramProcessRuleStepMapping {
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-loyaltyprogramsetup.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct LoyaltyProgramSetup {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
@@ -9492,6 +9520,7 @@ impl crate::component::MetadataType for LoyaltyProgramSetup {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ProductCatalogManagementSettings {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
@@ -9645,6 +9674,7 @@ impl crate::traits::SettingsType for ProductCatalogManagementSettings {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ProductSpecificationRecType {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
@@ -9836,6 +9866,7 @@ impl crate::component::MetadataType for ProductSpecificationRecType {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ProductSpecificationType {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,

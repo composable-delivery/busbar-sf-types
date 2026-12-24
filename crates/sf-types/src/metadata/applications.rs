@@ -2,6 +2,7 @@
 //! Applications, App Menus, App Branding.
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct AppActionOverride {
     #[serde(
         rename = "actionName",
@@ -251,6 +252,7 @@ impl crate::descriptor::Described for AppActionOverride {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct AppBrand {
     #[serde(
         rename = "footerColor",
@@ -438,6 +440,7 @@ impl crate::descriptor::Described for AppBrand {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct AppComponentList {
     #[serde(rename = "alignment", default)]
     pub alignment: String,
@@ -541,6 +544,7 @@ impl crate::descriptor::Described for AppComponentList {
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-appframeworkapp.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct AppFrameworkApp {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
@@ -856,6 +860,7 @@ impl crate::component::MetadataType for AppFrameworkApp {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct AppFrameworkInstalledAsset {
     #[serde(
         rename = "appAssetVersion",
@@ -1057,6 +1062,7 @@ impl crate::descriptor::Described for AppFrameworkInstalledAsset {
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-appframeworktemplatebundle.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct AppFrameworkTemplateBundle {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
@@ -1375,6 +1381,7 @@ impl crate::component::MetadataType for AppFrameworkTemplateBundle {
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-appmenu.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct AppMenu {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
@@ -1479,6 +1486,7 @@ impl crate::component::MetadataType for AppMenu {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct AppMenuItem {
     #[serde(rename = "name", default)]
     pub name: String,
@@ -1575,6 +1583,7 @@ impl crate::descriptor::Described for AppMenuItem {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct AppPreferences {
     #[serde(rename = "enableCustomizeMyTabs", default)]
     pub enable_customize_my_tabs: bool,
@@ -1856,6 +1865,7 @@ impl crate::descriptor::Described for AppPreferences {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct AppProfileActionOverride {
     #[serde(rename = "actionName", default)]
     pub action_name: String,
@@ -2094,6 +2104,7 @@ impl crate::descriptor::Described for AppProfileActionOverride {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct AppWorkspaceConfig {
     #[serde(rename = "mappings", default)]
     pub mappings: Vec<WorkspaceMapping>,
@@ -2247,6 +2258,7 @@ impl crate::descriptor::Described for AppointmentEndpointName {
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-apptbookingconfig.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ApptBookingConfig {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
@@ -2704,6 +2716,7 @@ impl crate::component::MetadataType for ApptBookingConfig {
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-apptbookingurlconfig.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ApptBookingUrlConfig {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
@@ -2924,6 +2937,7 @@ impl crate::component::MetadataType for ApptBookingUrlConfig {
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-customapplication.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct CustomApplication {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
@@ -3641,6 +3655,7 @@ impl crate::component::MetadataType for CustomApplication {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct CustomShortcut {
     #[serde(rename = "action", default)]
     pub action: String,
@@ -3817,6 +3832,7 @@ impl crate::descriptor::Described for CustomShortcut {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct DefaultShortcut {
     #[serde(rename = "action", default)]
     pub action: String,
@@ -3936,6 +3952,7 @@ impl crate::descriptor::Described for DefaultShortcut {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct KeyboardShortcuts {
     #[serde(rename = "customShortcuts", default)]
     pub custom_shortcuts: Vec<CustomShortcut>,
@@ -4035,6 +4052,7 @@ impl crate::descriptor::Described for KeyboardShortcuts {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ListPlacement {
     #[serde(rename = "height", default, skip_serializing_if = "Option::is_none")]
     pub height: Option<i32>,
@@ -4181,6 +4199,7 @@ impl crate::descriptor::Described for ListPlacement {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct LiveAgentConfig {
     #[serde(
         rename = "enableLiveChat",
@@ -4536,6 +4555,7 @@ impl crate::descriptor::Described for NavType {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct PushNotification {
     #[serde(rename = "fieldNames", default)]
     pub field_names: Vec<String>,
@@ -4636,6 +4656,7 @@ impl crate::descriptor::Described for PushNotification {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ServiceCloudConsoleConfig {
     #[serde(
         rename = "componentList",
@@ -5023,6 +5044,7 @@ impl crate::descriptor::Described for ServiceCloudConsoleConfig {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct TabLimitConfig {
     #[serde(
         rename = "maxNumberOfPrimaryTabs",
@@ -5199,6 +5221,7 @@ impl crate::descriptor::Described for UiType {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct WorkspaceMapping {
     #[serde(rename = "fieldName", default, skip_serializing_if = "Option::is_none")]
     pub field_name: Option<String>,

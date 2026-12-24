@@ -2,6 +2,7 @@
 //! Components that need the SURVEYADVANCEDFEATURES scratch org feature.
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct BusinessProcessDefinition {
     #[serde(rename = "businessProcessFeedbacks", default)]
     pub business_process_feedbacks: Vec<BusinessProcessFeedback>,
@@ -184,6 +185,7 @@ impl crate::descriptor::Described for BusinessProcessDefinition {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct BusinessProcessFeedback {
     #[serde(rename = "actionName", default)]
     pub action_name: String,
@@ -312,6 +314,7 @@ impl crate::descriptor::Described for BusinessProcessFeedback {
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-businessprocessgroup.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct BusinessProcessGroup {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,

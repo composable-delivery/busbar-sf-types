@@ -2,6 +2,7 @@
 //! Page layouts and UI configuration.
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct AnalyticsCloudComponentLayoutItem {
     #[serde(rename = "assetType", default)]
     pub asset_type: String,
@@ -306,6 +307,7 @@ impl crate::descriptor::Described for AnalyticsCloudComponentLayoutItem {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct Container {
     #[serde(rename = "height", default, skip_serializing_if = "Option::is_none")]
     pub height: Option<i32>,
@@ -545,6 +547,7 @@ impl crate::descriptor::Described for Container {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct CustomConsoleComponents {
     #[serde(
         rename = "primaryTabComponents",
@@ -654,6 +657,7 @@ impl crate::descriptor::Described for CustomConsoleComponents {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct FeedLayout {
     #[serde(
         rename = "autocollapsePublisher",
@@ -1008,6 +1012,7 @@ impl crate::descriptor::Described for FeedLayout {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct FeedLayoutComponent {
     #[serde(rename = "componentType")]
     pub component_type: FeedLayoutComponentType,
@@ -1226,6 +1231,7 @@ impl crate::descriptor::Described for FeedLayoutComponentType {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct FeedLayoutFilter {
     #[serde(
         rename = "feedFilterName",
@@ -1493,6 +1499,7 @@ impl crate::descriptor::Described for FeedLayoutFilterType {
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-layout.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct Layout {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
@@ -2254,6 +2261,7 @@ impl crate::component::MetadataType for Layout {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct LayoutColumn {
     #[serde(rename = "layoutItems", default)]
     pub layout_items: Vec<LayoutItem>,
@@ -2408,6 +2416,7 @@ impl crate::descriptor::Described for LayoutHeader {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct LayoutItem {
     #[serde(
         rename = "analyticsCloudComponent",
@@ -2832,6 +2841,7 @@ impl crate::descriptor::Described for LayoutItem {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct LayoutSection {
     #[serde(
         rename = "customLabel",
@@ -3057,6 +3067,7 @@ impl crate::descriptor::Described for LayoutSection {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct MiniLayout {
     #[serde(rename = "fields", default)]
     pub fields: Vec<String>,
@@ -3153,6 +3164,7 @@ impl crate::descriptor::Described for MiniLayout {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct PrimaryTabComponents {
     #[serde(rename = "containers", default)]
     pub containers: Vec<Container>,
@@ -3223,6 +3235,7 @@ impl crate::descriptor::Described for PrimaryTabComponents {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct RelatedContent {
     #[serde(rename = "relatedContentItems", default)]
     pub related_content_items: Vec<RelatedContentItem>,
@@ -3295,6 +3308,7 @@ impl crate::descriptor::Described for RelatedContent {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct RelatedContentItem {
     #[serde(rename = "layoutItem", default)]
     pub layout_item: LayoutItem,
@@ -3364,6 +3378,7 @@ impl crate::descriptor::Described for RelatedContentItem {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct RelatedList {
     #[serde(rename = "hideOnDetail", default)]
     pub hide_on_detail: bool,
@@ -3460,6 +3475,7 @@ impl crate::descriptor::Described for RelatedList {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct RelatedListItem {
     #[serde(rename = "customButtons", default)]
     pub custom_buttons: Vec<String>,
@@ -3697,6 +3713,7 @@ impl crate::descriptor::Described for RelatedListItem {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ReportChartComponentLayoutItem {
     #[serde(rename = "cacheData", default, skip_serializing_if = "Option::is_none")]
     pub cache_data: Option<bool>,
@@ -4045,6 +4062,7 @@ impl crate::descriptor::Described for ReportChartComponentSize {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct SidebarComponent {
     #[serde(rename = "componentType", default)]
     pub component_type: String,
@@ -4385,6 +4403,7 @@ impl crate::descriptor::Described for SidebarComponent {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct SubtabComponents {
     #[serde(rename = "containers", default)]
     pub containers: Vec<Container>,
@@ -4454,6 +4473,7 @@ impl crate::descriptor::Described for SubtabComponents {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct SummaryLayout {
     #[serde(rename = "masterLabel", default)]
     pub master_label: String,
@@ -4666,6 +4686,7 @@ impl crate::descriptor::Described for SummaryLayout {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct SummaryLayoutItem {
     #[serde(
         rename = "customLink",
