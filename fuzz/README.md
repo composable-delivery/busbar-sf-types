@@ -7,7 +7,7 @@
 |---|---|---|
 | `document_parse` | text | What `Document::parse` accepts is written back byte for byte. |
 | `typed_read` | a document | A typed read of five types; what it reads, it writes to text that reads again. |
-| `check_scan` | a document | The checks against a type and `child_components` do not panic, and refuse what the tree refuses. |
+| `check_scan` | a document | The checks against a type and `child_components` do not panic; the checks refuse what the tree refuses. |
 | `dyn_parse` | a type's name, a line feed, a document | What parses by name writes text that parses again. |
 | `canonical` | a document | The canonical form and its digests are deterministic, and exist together. |
 

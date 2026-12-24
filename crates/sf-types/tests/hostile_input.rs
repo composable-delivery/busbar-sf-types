@@ -406,7 +406,8 @@ fn a_very_long_list_is_read_by_every_reader_in_bounded_time() {
     assert!(start.elapsed() < TIME_BOUND, "{:?}", start.elapsed());
 }
 
-/// The registry's reader of a parent's children has its own bounds, and takes no [`Limits`].
+/// The registry's reader of a parent's children takes no [`Limits`]; it applies the default
+/// size limit and bounds of its own.
 #[test]
 fn child_components_refuses_deep_broken_and_entity_laden_documents() {
     let object = registry::type_named("CustomObject").expect("registered");
@@ -425,7 +426,6 @@ fn child_components_refuses_deep_broken_and_entity_laden_documents() {
 }
 
 #[test]
-#[ignore = "open defect: child_components does not refuse a document type declaration"]
 fn child_components_refuses_a_document_type_declaration() {
     let object = registry::type_named("CustomObject").expect("registered");
     let xml = "<!DOCTYPE CustomObject><CustomObject/>";
@@ -433,7 +433,6 @@ fn child_components_refuses_a_document_type_declaration() {
 }
 
 #[test]
-#[ignore = "open defect: child_components has no input size limit"]
 fn child_components_refuses_input_over_the_size_limit() {
     let object = registry::type_named("CustomObject").expect("registered");
     let limit = Limits::DEFAULT.max_input_bytes();

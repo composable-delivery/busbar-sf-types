@@ -1,5 +1,5 @@
 //! The checks of a document against its type, and the registry's reader of child components,
-//! never panic, and refuse what the tree refuses.
+//! never panic. The checks refuse what the tree refuses.
 
 #![no_main]
 
