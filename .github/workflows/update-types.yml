@@ -18,6 +18,8 @@ concurrency:
 permissions:
   contents: write
   pull-requests: write
+  # To start CI on the commits this workflow pushes: GITHUB_TOKEN's pushes start no workflow.
+  actions: write
 
 jobs:
   update-types:
@@ -52,19 +54,20 @@ jobs:
       - name: Regenerate Rust types
         run: bash ./scripts/generate.sh
 
-      - name: Extract @salesforce/types version
+      # The crate has its own version (Cargo.toml), which a new @salesforce/types does not
+      # change; the two are named apart.
+      - name: Read the versions
         id: versions
         run: |
           SFDC_VERSION=$(cat .typegen-reports/salesforce_types_version.txt)
-          echo "salesforce_types_version=$SFDC_VERSION" >> $GITHUB_OUTPUT
-          
-          # For now, crate version matches salesforce/types major.minor
-          # This can be updated if different versioning scheme is needed
-          CRATE_VERSION="$SFDC_VERSION"
-          echo "crate_version=$CRATE_VERSION" >> $GITHUB_OUTPUT
-          
-          echo "Salesforce Types Version: $SFDC_VERSION"
-          echo "Crate Version: $CRATE_VERSION"
+          PACKAGING_VERSION=$(node -p "require('./node_modules/@salesforce/packaging/package.json').version")
+          CRATE_VERSION=$(cargo metadata --no-deps --format-version 1 \
+            | jq -r '.packages[] | select(.name == "busbar-sf-types") | .version')
+          {
+            echo "salesforce_types_version=$SFDC_VERSION"
+            echo "salesforce_packaging_version=$PACKAGING_VERSION"
+            echo "crate_version=$CRATE_VERSION"
+          } >> "$GITHUB_OUTPUT"
 
       - name: Check if open PR exists for this version
         id: check-pr
@@ -83,10 +86,10 @@ jobs:
             --jq 'length' 2>/dev/null || echo "0")
           
           if [ "$PR_COUNT" -gt 0 ]; then
-            echo "has_open_pr=true" >> $GITHUB_OUTPUT
+            echo "has_open_pr=true" >> "$GITHUB_OUTPUT"
             echo "Found existing open PR for version $SFDC_VERSION"
           else
-            echo "has_open_pr=false" >> $GITHUB_OUTPUT
+            echo "has_open_pr=false" >> "$GITHUB_OUTPUT"
             echo "No existing PR for version $SFDC_VERSION"
           fi
 
@@ -95,9 +98,9 @@ jobs:
         run: |
           # Use git status to also detect untracked new files (e.g., new category modules)
           if [[ -n "$(git status --porcelain=v1)" ]]; then
-            echo "changes=true" >> $GITHUB_OUTPUT
+            echo "changes=true" >> "$GITHUB_OUTPUT"
           else
-            echo "changes=false" >> $GITHUB_OUTPUT
+            echo "changes=false" >> "$GITHUB_OUTPUT"
           fi
 
       - name: Commit and Push changes
@@ -105,10 +108,10 @@ jobs:
         run: |
           git config --global user.name 'github-actions[bot]'
           git config --global user.email 'github-actions[bot]@users.noreply.github.com'
-          git add crates/sf-types/src/ .typegen-reports/ sf-typegen/schema/documentation-pages.json
+          git add crates/sf-types/src/ crates/sf-types/Cargo.toml .typegen-reports/ sf-typegen/schema/documentation-pages.json
           
           # If this is a PR (e.g. from Dependabot), commit to the branch
-          if [ "${{ github.event_name }}" == "pull_request" ]; then
+          if [ "$GITHUB_EVENT_NAME" == "pull_request" ]; then
              git commit -m "chore: regenerate types for updated @salesforce/types"
              
              # Pull with rebase to handle any remote changes
@@ -137,29 +140,75 @@ jobs:
                  fi
                fi
              done
+             gh workflow run ci.yml --ref "$HEAD_REF" \
+               || echo "::warning::CI was not started on $HEAD_REF; start it by hand"
           else
              # If this is a scheduled/manual run, only create PR if no existing PR for this version
-             if [ "${{ steps.check-pr.outputs.has_open_pr }}" == "true" ]; then
-               echo "Skipping PR creation: open PR already exists for @salesforce/types@${{ steps.versions.outputs.salesforce_types_version }}"
+             if [ "$HAS_OPEN_PR" == "true" ]; then
+               echo "Skipping PR creation: an open PR already exists for @salesforce/types@$SFDC_VERSION"
                exit 0
              fi
-             
+
              # Create PR with version-based branch name
              # Branch format: types/salesforce-X.Y.Z
-             BRANCH_NAME="types/salesforce-${{ steps.versions.outputs.salesforce_types_version }}"
-             CRATE_VERSION="${{ steps.versions.outputs.crate_version }}"
-             
-             git commit -m "chore: regenerate types for @salesforce/types@${{ steps.versions.outputs.salesforce_types_version }}"
+             BRANCH_NAME="types/salesforce-$SFDC_VERSION"
+
+             git commit -m "chore: regenerate types for @salesforce/types@$SFDC_VERSION"
              git checkout -b "$BRANCH_NAME"
 
              # The branch is this workflow's own, regenerated from main on
              # every run, and no open PR uses it (checked above). A branch left
              # by an earlier run is replaced, not merged into.
              git push --force origin "$BRANCH_NAME"
+
+             # The package names are in backticks, so the body mentions no one.
+             cat > "$RUNNER_TEMP/body.md" <<BODY
+          ## Generated from \`@salesforce/types\` $SFDC_VERSION
+
+          - \`@salesforce/types\` $SFDC_VERSION
+          - \`@salesforce/packaging\` $PACKAGING_VERSION
+          - The crate version is unchanged: $CRATE_VERSION in \`Cargo.toml\`
+
+          The generator wrote the changes under \`crates/sf-types\`, and its reports are in
+          \`.typegen-reports/\`. CI was started on this branch; its checks show on the commit.
+          BODY
              gh pr create \
-               --title "chore: types for @salesforce/types@${{ steps.versions.outputs.salesforce_types_version }} (crate v$CRATE_VERSION)" \
-               --body $'## Generated from @salesforce/types@${{ steps.versions.outputs.salesforce_types_version }}\n\nAutomatically generated types update.\n\n**Source**: @salesforce/types@${{ steps.versions.outputs.salesforce_types_version }}\n**Crate Version**: '"$CRATE_VERSION"$'\n\nThis crate is fully auto-generated. No manual type definitions—only Salesforce metadata via codegen.\n\nChanges are tracked in \`.typegen-reports/\` for CI automation.'
+               --title "chore: types for @salesforce/types@$SFDC_VERSION" \
+               --body-file "$RUNNER_TEMP/body.md"
+             gh workflow run ci.yml --ref "$BRANCH_NAME"
           fi
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           HEAD_REF: ${{ github.head_ref }}
+          HAS_OPEN_PR: ${{ steps.check-pr.outputs.has_open_pr }}
+          SFDC_VERSION: ${{ steps.versions.outputs.salesforce_types_version }}
+          PACKAGING_VERSION: ${{ steps.versions.outputs.salesforce_packaging_version }}
+          CRATE_VERSION: ${{ steps.versions.outputs.crate_version }}
+
+      # The metadata registry is vendored from source-deploy-retrieve and nothing above
+      # refreshes it. The copy must be the file of the commit its SOURCE names; a newer file
+      # upstream is reported for a maintainer to take, and changes nothing here.
+      - name: Check the vendored metadata registry
+        if: always()
+        run: |
+          dir=sf-typegen/registry/source-deploy-retrieve
+          status=0
+          for pair in "metadataRegistry.json src/registry/metadataRegistry.json" \
+              "presets/decomposePermissionSetBeta.json src/registry/presets/decomposePermissionSetBeta.json"; do
+            read -r local upstream <<< "$pair"
+            source="$dir/SOURCE"
+            if [[ "$local" == presets/* ]]; then source="$dir/presets/SOURCE"; fi
+            commit=$(grep -Ex '[0-9a-f]{40}' "$source")
+            base=https://raw.githubusercontent.com/forcedotcom/source-deploy-retrieve
+            curl --fail --silent --show-error --retry 3 --output "$RUNNER_TEMP/pinned.json" "$base/$commit/$upstream"
+            curl --fail --silent --show-error --retry 3 --output "$RUNNER_TEMP/latest.json" "$base/main/$upstream"
+            if ! cmp --silent "$dir/$local" "$RUNNER_TEMP/pinned.json"; then
+              echo "::error file=$dir/$local::This is not the file of commit $commit"
+              status=1
+            fi
+            if ! cmp --silent "$dir/$local" "$RUNNER_TEMP/latest.json"; then
+              echo "::warning file=$dir/$local::source-deploy-retrieve has a newer $upstream"
+              echo "- \`$local\`: upstream main differs from the vendored commit $commit" >> "$GITHUB_STEP_SUMMARY"
+            fi
+          done
+          exit "$status"
