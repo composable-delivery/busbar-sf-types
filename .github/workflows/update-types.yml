@@ -140,8 +140,10 @@ jobs:
                  fi
                fi
              done
-             gh workflow run ci.yml --ref "$HEAD_REF" \
-               || echo "::warning::CI was not started on $HEAD_REF; start it by hand"
+             for workflow in ci.yml deny.yml; do
+               gh workflow run "$workflow" --ref "$HEAD_REF" \
+                 || echo "::warning::$workflow was not started on $HEAD_REF; start it by hand"
+             done
           else
              # If this is a scheduled/manual run, only create PR if no existing PR for this version
              if [ "$HAS_OPEN_PR" == "true" ]; then
@@ -176,6 +178,7 @@ jobs:
                --title "chore: types for @salesforce/types@$SFDC_VERSION" \
                --body-file "$RUNNER_TEMP/body.md"
              gh workflow run ci.yml --ref "$BRANCH_NAME"
+             gh workflow run deny.yml --ref "$BRANCH_NAME"
           fi
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

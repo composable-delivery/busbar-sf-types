@@ -123,7 +123,7 @@ These are repository and crates.io settings. No file in the repository applies t
 
 - Require a pull request, and block force pushes and deletion.
 - Require these status checks: every job of `ci.yml` (`Format`, `Regenerate Types (npm + codegen) and enforce clean diff`, `Clippy (-D warnings)`, `Test`, `Fixture tests`, `Documentation`, `Documentation site`, and any added since), `cargo deny check` and `Feature registry`.
-- A pull request opened by a workflow with `GITHUB_TOKEN` gets no CI by itself. The types-update workflow starts `ci.yml` on its branch; for the others (benchmark page, auto-regeneration) start it with `gh workflow run ci.yml --ref <branch>`. A `cargo deny check` or `Feature registry` that such a branch lacks is started the same way, with `deny.yml`.
+- A pull request opened by a workflow with `GITHUB_TOKEN` gets no CI by itself. The types-update workflow starts `ci.yml` and `deny.yml` on its branch; for the others (benchmark page, auto-regeneration) start it with `gh workflow run ci.yml --ref <branch>`. A `cargo deny check` or `Feature registry` that such a branch lacks is started the same way, with `deny.yml`.
 
 ### Protect the release tags
 
