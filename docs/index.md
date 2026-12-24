@@ -104,10 +104,11 @@ One task on each page.
 
 ### Look something up
 *Reference*
-The features, the modules and every change of a release.
+The features, the modules, what a version promises and every change of a release.
 
 - [Cargo features](./reference/features.md)
 - [Modules](./reference/modules.md)
+- [Stability and support](./reference/stability.md)
 - [Benchmarks](./reference/benchmarks.md)
 - [Generated API docs on docs.rs](https://docs.rs/busbar-sf-types)
 - [Release notes](../CHANGES-0.0.2.md)

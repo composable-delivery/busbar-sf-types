@@ -52,7 +52,7 @@ The types are generated from what Salesforce's packages declare. The test corpus
 
 ## Platforms
 
-CI builds and tests on 64-bit Linux (`ubuntu-latest`). No CI job builds for `wasm32`, so it is not a supported target.
+CI builds and tests on 64-bit Linux (`ubuntu-latest`). It also checks that the library compiles for `wasm32-unknown-unknown`, with the default features and with `full`, but runs no test on that target.
 
 ## Licence
 
