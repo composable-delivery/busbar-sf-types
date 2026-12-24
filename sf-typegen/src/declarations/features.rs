@@ -22,6 +22,10 @@ pub(super) const API_VERSIONS: &str = "api-versions";
 /// hand-written code that reads it: the scratch org features and settings a type needs. It has
 /// no module and enables nothing; `full` enables it.
 pub(super) const SCRATCH_ORG_REQUIREMENTS: &str = "scratch-org-requirements";
+/// The feature of the generated crate that compiles the generated declaration table and the
+/// hand-written code that reads it: the input that declared a type, a field or an enum value.
+/// It has no module and enables nothing, and `full` does not enable it.
+pub(super) const DECLARATION_SOURCES: &str = "declaration-sources";
 
 /// The pairs of features `(a, b)` where a type of `a` has a base, or a field, whose type is in
 /// `b`, and the container of the scratch-org settings, whose feature also needs `settings`.
@@ -137,6 +141,7 @@ impl Features {
         table.insert(API_VERSIONS.to_owned(), BTreeSet::new());
         full.insert(SCRATCH_ORG_REQUIREMENTS.to_owned());
         table.insert(SCRATCH_ORG_REQUIREMENTS.to_owned(), BTreeSet::new());
+        table.insert(DECLARATION_SOURCES.to_owned(), BTreeSet::new());
         table.insert(FULL.to_owned(), full);
         Ok(Self { merged, table })
     }

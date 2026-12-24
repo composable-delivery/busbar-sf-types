@@ -7689,6 +7689,11 @@ pub(crate) static FEATURES: &[crate::descriptor::FeatureDescriptor] = &[
         enabled: cfg!(feature = "dealintelligence"),
     },
     crate::descriptor::FeatureDescriptor {
+        name: "declaration-sources",
+        enables: &[],
+        enabled: cfg!(feature = "declaration-sources"),
+    },
+    crate::descriptor::FeatureDescriptor {
         name: "delegateaccess",
         enables: &["common"],
         enabled: cfg!(feature = "delegateaccess"),

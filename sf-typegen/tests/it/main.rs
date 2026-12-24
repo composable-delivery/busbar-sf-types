@@ -16,6 +16,7 @@ mod committed_crate;
 mod committed_list_semantics;
 mod committed_omissions;
 mod committed_sobjects;
+mod declaration_table;
 mod declarations;
 mod documentation_pages;
 mod error_chains;

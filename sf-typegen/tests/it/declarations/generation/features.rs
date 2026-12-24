@@ -275,6 +275,21 @@ fn full_enables_every_module_feature_after_merging_and_api_versions() {
 }
 
 #[test]
+fn declaration_sources_enables_nothing_and_full_does_not_enable_it() {
+    for case in ["component_cycle", "api_schema_types"] {
+        let generated = generate(case);
+        assert!(
+            enables(&generated.generation, "declaration-sources").is_empty(),
+            "{case}"
+        );
+        assert!(
+            !enables(&generated.generation, "full").contains("declaration-sources"),
+            "{case}"
+        );
+    }
+}
+
+#[test]
 fn merged_feature_name_over_the_limit_is_a_merged_feature_name_too_long_error() {
     let members = [
         "digitalexperience",

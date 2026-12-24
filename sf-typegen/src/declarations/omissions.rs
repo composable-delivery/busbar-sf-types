@@ -8,7 +8,7 @@
 
 use super::additions::{self, enum_values, is_string_alias, mapped_scalar, struct_members};
 use super::model::settings_member;
-use super::resolution::Program;
+use super::resolution::{MergedInput, Program};
 use super::typescript::{Member, TsKind, TsType};
 use super::GenerationError;
 use crate::schema_additions::{
@@ -181,7 +181,7 @@ pub(super) fn merge(
     omissions: &Omissions,
 ) -> Result<Program, GenerationError> {
     check(&program, omissions)?;
-    program = additions::merge(program, &omissions.to_additions())?;
+    program = additions::merge(program, &omissions.to_additions(), MergedInput::Omissions)?;
     merge_checked(&mut program, omissions)?;
     Ok(program)
 }

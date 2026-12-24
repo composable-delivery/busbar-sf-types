@@ -48,6 +48,11 @@
 //! names for a Metadata API component, and `ScratchOrgRequirements` unites them over a set of
 //! types.
 //!
+//! With the `declaration-sources` feature, `TypeDescriptor::declared_by`,
+//! `TypeDescriptor::field_declaration` and `TypeDescriptor::value_declared_by` state which
+//! input of the generator declared a type, a field or an enum value, and `declaration_inputs`
+//! lists the inputs with the name and version of each package.
+//!
 //! With the `metadata_api` and `registry` features, `OrgSupport` reads the results of one org
 //! to `describeMetadata` and to `listMetadata` for `Settings`, and states for a type whether
 //! the org declares it (`Support`) and which types of a set it does not. A folder type is
@@ -73,6 +78,8 @@
 //! ```
 
 mod catalog;
+#[cfg(feature = "declaration-sources")]
+mod declarations;
 mod described;
 mod feature_descriptor;
 mod field_descriptor;
@@ -88,6 +95,13 @@ mod undeclared;
 mod versions;
 
 pub use catalog::{catalog, Catalog};
+#[cfg(feature = "declaration-sources")]
+pub use declarations::{
+    declaration_inputs, Change, DeclarationInput, DeclarationInputKind, DeclarationSource,
+    FieldDeclaration, OmissionBasis, Revision,
+};
+#[cfg(feature = "declaration-sources")]
+pub(crate) use declarations::{declaration_statics, TypeDeclaration};
 pub use described::Described;
 pub use feature_descriptor::FeatureDescriptor;
 pub use field_descriptor::{

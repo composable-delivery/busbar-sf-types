@@ -2,10 +2,13 @@
 //! with `prettyplease`.
 
 use super::constructors;
+use super::declaration_facts::{
+    Change, DeclarationFacts, Declarer, FieldRow, InputKind, OmissionBasis, RevisionRow,
+};
 use super::deserialize::{self, FieldRead, Occurrence};
 use super::documents::{string_field, Document};
 use super::features::Features;
-use super::features::{API_VERSIONS, COMMON, SCRATCH_ORG_REQUIREMENTS};
+use super::features::{API_VERSIONS, COMMON, DECLARATION_SOURCES, SCRATCH_ORG_REQUIREMENTS};
 use super::list_semantics;
 use super::model::{
     scratch_def_key, Body, Field, GenType, Model, Target, TypeId, SCRATCH_DEF_MODULE,
@@ -119,6 +122,10 @@ const VERSION_TABLE: &str = "version_table.rs";
 /// private module `requirement_table` and the hand-written `descriptor` module reads.
 const REQUIREMENT_TABLE: &str = "requirement_table.rs";
 
+/// The file of the declaration table, which the generated `lib.rs` declares as the private
+/// module `declaration_table` and the hand-written `descriptor` module reads.
+const DECLARATION_TABLE: &str = "declaration_table.rs";
+
 /// The widest line of the version table.
 const VERSION_TABLE_WIDTH: usize = 100;
 
@@ -147,13 +154,16 @@ pub(super) struct DeclaredItems {
     pub secret: bool,
 }
 
-/// The generated tables that files state: the API versions and the scratch org requirements.
+/// The generated tables that files state: the API versions, the scratch org requirements and
+/// the declaring inputs.
 #[derive(Debug, Clone, Copy)]
 pub(super) struct Tables<'t> {
     /// The API versions the version table states.
     pub versions: &'t VersionTable,
     /// The scratch org requirements the requirement table states.
     pub requirements: &'t RequirementTable,
+    /// The declaring inputs the declaration table states.
+    pub declarations: &'t DeclarationFacts,
 }
 
 /// Every generated file, by path relative to the source directory, with its text.
@@ -185,6 +195,8 @@ struct Emitter<'m> {
     versions: &'m VersionTable,
     /// The scratch org requirements the requirement table states.
     requirements: &'m RequirementTable,
+    /// The declaring inputs the declaration table states.
+    declarations: &'m DeclarationFacts,
     model: &'m Model,
     features: &'m Features,
     documentation: Documentation<'m>,
@@ -396,6 +408,7 @@ impl<'m> Emitter<'m> {
             api_version,
             versions: tables.versions,
             requirements: tables.requirements,
+            declarations: tables.declarations,
             model,
             features,
             documentation,
@@ -499,6 +512,10 @@ impl<'m> Emitter<'m> {
         files.insert(
             PathBuf::from(REQUIREMENT_TABLE),
             requirement_table(self.requirements),
+        );
+        files.insert(
+            PathBuf::from(DECLARATION_TABLE),
+            declaration_table(self.declarations),
         );
         files.insert(
             PathBuf::from("descriptor_table.rs"),
@@ -1350,6 +1367,8 @@ fn lib_rs(
         mod version_table;
         #[cfg(feature = #SCRATCH_ORG_REQUIREMENTS)]
         mod requirement_table;
+        #[cfg(feature = #DECLARATION_SOURCES)]
+        mod declaration_table;
         pub mod prelude;
         #[cfg(feature = "schemars")]
         pub mod schema_registry;
@@ -1457,6 +1476,160 @@ fn requirement_table(table: &RequirementTable) -> String {
     );
     text.push_str("}\n");
     text
+}
+
+/// The text of `declaration_table.rs`: one invocation of the generated crate's
+/// `declaration_statics` macro, which holds the inputs, the declarer of the types that have no
+/// row, and a row for each other type.
+///
+/// An input is written as its kind, its name and, when it has one, its version. A declarer is
+/// written as the index of its input, in parentheses with what it rests on for an entry of the
+/// omissions. A type has a row when its declarer is not the default one or when it has a field
+/// or a value of its own to state: the row is its module, its Rust name and its declarer, then,
+/// when it has either, its fields in braces and its values in braces, each in parentheses. A
+/// field whose one revision is the numeric kind that the input after `numeric_kind_by` gave it
+/// is written with `numeric_kind` in place of its revisions.
+fn declaration_table(facts: &DeclarationFacts) -> String {
+    let declarer = |by: &Declarer| match &by.basis {
+        None => by.input.to_string(),
+        Some(OmissionBasis::Retrieve) => format!("({} retrieve)", by.input),
+        Some(OmissionBasis::EvidenceUrl(url)) => format!("({} evidence {url:?})", by.input),
+        Some(OmissionBasis::ReferenceUrl(url)) => format!("({} reference {url:?})", by.input),
+    };
+    let numeric_kind_by = facts
+        .types
+        .iter()
+        .flat_map(|row| row.fields.values())
+        .find_map(|field| match field.revised_by.as_slice() {
+            [RevisionRow {
+                by,
+                change: Change::NumericKind,
+            }] if by.basis.is_none() => Some(by.clone()),
+            _ => None,
+        });
+    let revisions = |field: &FieldRow| {
+        let only_numeric_kind = match (field.revised_by.as_slice(), &numeric_kind_by) {
+            ([revision], Some(by)) => revision.change == Change::NumericKind && revision.by == *by,
+            _ => false,
+        };
+        if only_numeric_kind {
+            return " numeric_kind".to_owned();
+        }
+        if field.revised_by.is_empty() {
+            return String::new();
+        }
+        let listed: Vec<String> = field
+            .revised_by
+            .iter()
+            .map(|revision| {
+                let change = match revision.change {
+                    Change::NumericKind => "NumericKind",
+                    Change::List => "List",
+                    Change::Corrected => "Corrected",
+                    Change::XsiValue => "XsiValue",
+                };
+                format!("{} {change}", declarer(&revision.by))
+            })
+            .collect();
+        format!(" [{}]", listed.join(", "))
+    };
+    // Without a type there is no row to leave out; the generator, the last input, stands in.
+    let default = facts.default_declarer().unwrap_or(Declarer {
+        input: facts.inputs.len().saturating_sub(1),
+        basis: None,
+    });
+    let mut text = format!(
+        "//{GENERATED}\n//! The inputs of the generator, and the input that declared each \
+         generated type, field and enum value.\n//! A type that the default input declared \
+         has no row, and a row states a field or a value only where\n//! its input is not \
+         the type's or an input revised it.\ncrate::descriptor::declaration_statics! {{\n"
+    );
+    section(
+        &mut text,
+        "inputs",
+        facts.inputs.iter().map(|input| {
+            let kind = match input.kind {
+                InputKind::Package => "package",
+                InputKind::WsdlAdditions => "wsdl_additions",
+                InputKind::Omissions => "omissions",
+                InputKind::Generator => "generator",
+            };
+            match &input.version {
+                Some(version) => format!("{kind} {:?} {version:?},", input.name),
+                None => format!("{kind} {:?},", input.name),
+            }
+        }),
+    );
+    text.push_str(&format!("    default {}\n", declarer(&default)));
+    if let Some(by) = &numeric_kind_by {
+        text.push_str(&format!("    numeric_kind_by {}\n", declarer(by)));
+    }
+    let rows = facts
+        .types
+        .iter()
+        .filter(|row| {
+            row.declared_by != default || !row.fields.is_empty() || !row.values.is_empty()
+        })
+        .map(|row| {
+            let head = format!(
+                "{:?} {:?} {}",
+                row.module,
+                row.rust_name,
+                declarer(&row.declared_by)
+            );
+            if row.fields.is_empty() && row.values.is_empty() {
+                return vec![head + ","];
+            }
+            let mut entries = vec![head + " {"];
+            entries.extend(row.fields.iter().map(|(name, field)| {
+                format!(
+                    "({name:?} {}{})",
+                    declarer(&field.declared_by),
+                    revisions(field)
+                )
+            }));
+            entries.push("} {".to_owned());
+            entries.extend(
+                row.values
+                    .iter()
+                    .map(|(value, by)| format!("({value:?} {})", declarer(by))),
+            );
+            entries.push("},".to_owned());
+            entries
+        });
+    row_section(&mut text, "types", rows);
+    text.push_str("}\n");
+    text
+}
+
+/// Adds to `text` the section `name` of a table whose `rows` each begin a line: the entries of
+/// a row are packed into its line, and into further lines indented once more when the row is
+/// longer than [`VERSION_TABLE_WIDTH`].
+fn row_section(text: &mut String, name: &str, rows: impl Iterator<Item = Vec<String>>) {
+    const INDENT: &str = "        ";
+    const CONTINUED: &str = "            ";
+    let mut lines: Vec<String> = Vec::new();
+    for row in rows {
+        let mut line = String::new();
+        for entry in row {
+            if line.is_empty() {
+                line = format!("{INDENT}{entry}");
+            } else if line.len() + 1 + entry.len() <= VERSION_TABLE_WIDTH {
+                line.push(' ');
+                line.push_str(&entry);
+            } else {
+                lines.push(std::mem::replace(&mut line, format!("{CONTINUED}{entry}")));
+            }
+        }
+        if !line.is_empty() {
+            lines.push(line);
+        }
+    }
+    if lines.is_empty() {
+        text.push_str(&format!("    {name} {{}}\n"));
+    } else {
+        text.push_str(&format!("    {name} {{\n{}\n    }}\n", lines.join("\n")));
+    }
 }
 
 /// Adds to `text` the section `name` of a table: `entries`, packed into lines.

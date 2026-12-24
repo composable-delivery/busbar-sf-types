@@ -365,6 +365,13 @@ fn summarize(generation: &Generation) {
     for name in &generation.unlisted_requirements {
         println!("  not in the requirement table: {name}");
     }
+    println!(
+        "{} entries of the schema additions and the omissions name nothing generated and are not in the declaration table",
+        generation.unlisted_declarations.len()
+    );
+    for entry in &generation.unlisted_declarations {
+        println!("  not in the declaration table: {entry}");
+    }
     let requirements = &generation.requirements;
     if requirements.requirements_given && !requirements.baseline_given {
         println!("no baseline file was given: no component is assigned by requirement");

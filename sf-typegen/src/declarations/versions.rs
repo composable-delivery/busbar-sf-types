@@ -348,6 +348,7 @@ mod tests {
             body,
             default: true,
             with_content: false,
+            origin: crate::declarations::model::Origin::Generator,
         }
     }
 

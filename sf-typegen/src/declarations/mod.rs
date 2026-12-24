@@ -15,6 +15,7 @@
 
 mod additions;
 mod constructors;
+mod declaration_facts;
 mod declared;
 mod declared_records;
 mod descriptor;
@@ -42,6 +43,11 @@ mod typescript;
 mod versions;
 
 pub use additions::AdditionsError;
+pub use declaration_facts::{
+    Change, DeclarationFacts, DeclarationFactsError, Declarer, FieldRow, InputKind, InputRow,
+    OmissionBasis, PackageManifestError, RevisionRow, TypeRow, ADDITIONS_INPUT, GENERATOR_INPUT,
+    OMISSIONS_INPUT,
+};
 pub use declared::{DeclaredField, DeclaredSchema, DeclaredStruct, DeclaredTarget};
 pub use descriptor::{
     FieldDescriptor, FieldTarget, ListSemantics, ModuleDescriptor, Multiplicity,

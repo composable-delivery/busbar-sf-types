@@ -1,12 +1,14 @@
 //! The generated types, built from the parsed declarations: each struct with its merged
 //! fields, each enum with its variants, and where each one goes.
 
+use super::declaration_facts::DeclarationFactsError;
 use super::documents::Document;
 use super::naming::{field_ident_name, pascal_case, snake_case, type_ident_name};
 use super::resolution::{Binding, DeclarationId, Program, ResolveError};
 use super::typescript::{Definition, Member, TsKind, TsType};
 use super::{
-    GenerationError, Multiplicity, OmissionsError, Presence, ScalarKind, TypeKind, UnresolvedReason,
+    GenerationError, Multiplicity, OmissionsError, PackageName, Presence, ScalarKind, TypeKind,
+    UnresolvedReason,
 };
 use crate::categories::{ABSTRACT_METADATA_BASES, INDEX_TYPES};
 use crate::categorizer::{Categorizer, Category};
@@ -88,6 +90,22 @@ pub(super) struct GenType {
     pub default: bool,
     /// Whether the type's bases reach `MetadataWithContent`.
     pub with_content: bool,
+    /// The input that declares the type.
+    pub origin: Origin,
+}
+
+/// The input that declares a generated type. A struct written for an inline object type has
+/// the origin of the type that holds it.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub(super) enum Origin {
+    /// A file of the package's source.
+    Package(PackageName),
+    /// The schema additions.
+    Additions,
+    /// The omissions.
+    Omissions,
+    /// The generator, which writes the scratch-org settings container.
+    Generator,
 }
 
 /// A struct's fields or an enum's variants.
@@ -296,7 +314,7 @@ impl<'p> Builder<'p> {
         };
         builder.structs_for_object_aliases();
         builder.drop_structs_with_unwritable_bases()?;
-        builder.assign_ids();
+        builder.assign_ids()?;
         Ok(builder)
     }
 
@@ -411,7 +429,13 @@ impl<'p> Builder<'p> {
         }
     }
 
-    fn assign_ids(&mut self) {
+    /// Gives each declaration that is written as a struct or an enum its type.
+    ///
+    /// # Errors
+    ///
+    /// Returns [`DeclarationFactsError::UnattributedType`] for a declaration in a file that
+    /// no source's root holds and no merge wrote, so no input is known to declare it.
+    fn assign_ids(&mut self) -> Result<(), GenerationError> {
         for (id, shape) in &self.shapes {
             let body = match shape {
                 Shape::Struct { .. } => Body::Struct(Vec::new()),
@@ -419,6 +443,17 @@ impl<'p> Builder<'p> {
                 _ => continue,
             };
             let name = id.name().to_owned();
+            let origin = self.program.origin_of(id.file).ok_or_else(|| {
+                DeclarationFactsError::UnattributedType {
+                    name: name.clone(),
+                    file: self
+                        .program
+                        .files
+                        .get(id.file)
+                        .map(|file| file.path.clone())
+                        .unwrap_or_default(),
+                }
+            })?;
             let category = self.categorizer.find(&name);
             let type_id = self.types.len();
             self.ids.insert(id.clone(), type_id);
@@ -438,9 +473,11 @@ impl<'p> Builder<'p> {
                 body,
                 default: true,
                 with_content: false,
+                origin,
             });
             self.own_fields.push(Vec::new());
         }
+        Ok(())
     }
 
     fn finish(mut self) -> Result<Model, GenerationError> {
@@ -856,6 +893,7 @@ impl<'p> Builder<'p> {
             body,
             default: true,
             with_content: false,
+            origin: owner_type.origin.clone(),
         };
         self.types.push(placed);
         self.own_fields.push(Vec::new());
@@ -1066,6 +1104,7 @@ impl<'p> Builder<'p> {
             body: Body::Struct(fields),
             default: true,
             with_content: false,
+            origin: Origin::Generator,
         });
     }
 

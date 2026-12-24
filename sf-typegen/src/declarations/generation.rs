@@ -1,5 +1,6 @@
 //! [`DeclarationSources::generate`] and its result, [`Generation`].
 
+use super::declaration_facts::{DeclarationFacts, DeclarationFactsError};
 use super::declared_records::declared_records;
 use super::documents::{self, Documents};
 use super::emit;
@@ -203,9 +204,20 @@ struct Unlisted {
     api_versions: Vec<String>,
     /// The names of the requirements and baseline files.
     requirements: Vec<String>,
+    /// The entries of the schema additions and the omissions.
+    declarations: Vec<String>,
 }
 
-/// The [`Generation`] of `model`.
+/// What the generated tables state beside the types, and what they leave out.
+#[derive(Debug, Default)]
+struct Tabled {
+    /// The entries the tables leave out.
+    unlisted: Unlisted,
+    /// What the declaration table states.
+    declarations: DeclarationFacts,
+}
+
+/// The [`Generation`] of `model`, with what its tables state.
 fn describe(
     model: &Model,
     features: &Features,
@@ -213,8 +225,12 @@ fn describe(
     files_written: Vec<PathBuf>,
     files_removed: Vec<PathBuf>,
     requirements: RequirementsReport,
-    unlisted: Unlisted,
+    tabled: Tabled,
 ) -> Generation {
+    let Tabled {
+        unlisted,
+        declarations,
+    } = tabled;
     let path_of = |id: usize| {
         model.types.get(id).map(|t| TypePath {
             module: t.module.clone(),
@@ -322,6 +338,8 @@ fn describe(
         unparsed_children: documents.unparsed.clone(),
         unlisted_api_versions: unlisted.api_versions,
         unlisted_requirements: unlisted.requirements,
+        unlisted_declarations: unlisted.declarations,
+        declarations,
     }
 }
 
@@ -489,7 +507,7 @@ pub struct Generation {
     /// mapped to the features it enables.
     ///
     /// The generator owns every module feature, every alias of one, `api-versions`,
-    /// `scratch-org-requirements` and `full`; any other
+    /// `scratch-org-requirements`, `declaration-sources` and `full`; any other
     /// entry of the manifest's table (`default`, `schemars`, an aggregate such as
     /// `deployments`) is kept as it is and is not listed here. Ownership is by name: an
     /// existing entry whose name the generator computes is rewritten, whoever wrote it, so no
@@ -526,8 +544,10 @@ pub struct Generation {
     ///    `version_table.rs` and the hand-written code that reads it.
     /// 6. `scratch-org-requirements` has no module and enables nothing: it compiles the
     ///    generated `requirement_table.rs` and the hand-written code that reads it.
-    /// 7. `full` enables every module feature after merging, `api-versions` and
-    ///    `scratch-org-requirements`.
+    /// 7. `declaration-sources` has no module and enables nothing: it compiles the generated
+    ///    `declaration_table.rs` and the hand-written code that reads it.
+    /// 8. `full` enables every module feature after merging, `api-versions` and
+    ///    `scratch-org-requirements`, and no other feature of rules 5 to 7.
     pub features: BTreeMap<String, BTreeSet<String>>,
     /// Every field generated as `serde_json::Value`, with the reason, ordered by owner and
     /// field.
@@ -569,6 +589,15 @@ pub struct Generation {
     /// See [`DeclarationSources::with_requirements`] and
     /// [`DeclarationSources::with_baseline`].
     pub unlisted_requirements: Vec<String>,
+    /// Every entry of the schema additions and the omissions that names no generated type,
+    /// field or enum value, which the generated declaration table therefore leaves out, in
+    /// ascending order: the input's name, a colon and the entry (a type as its name, a field
+    /// as `Type.field`, an attribute as `Type.@attribute` and an enum value as
+    /// `Enum: value`). Empty without both inputs.
+    pub unlisted_declarations: Vec<String>,
+    /// Which input declared each generated type, field and enum value, as the generated
+    /// declaration table states it.
+    pub declarations: DeclarationFacts,
 }
 
 impl DeclarationSources {
@@ -764,6 +793,7 @@ impl DeclarationSources {
             self.registry(),
             &model.types,
         );
+        let (declarations, unlisted_declarations) = DeclarationFacts::of(&model, self)?;
         let declared = declared_items(&model, &api_version)?;
         let documents = self
             .registry()
@@ -782,6 +812,7 @@ impl DeclarationSources {
             emit::Tables {
                 versions: &versions,
                 requirements: &requirement_table,
+                declarations: &declarations,
             },
         );
         let emitted = format_files(output.source_dir(), emitted, &format)?;
@@ -829,9 +860,13 @@ impl DeclarationSources {
             files_written,
             files_removed,
             requirements,
-            Unlisted {
-                api_versions: versions.lacking,
-                requirements: requirement_table.unlisted,
+            Tabled {
+                unlisted: Unlisted {
+                    api_versions: versions.lacking,
+                    requirements: requirement_table.unlisted,
+                    declarations: unlisted_declarations,
+                },
+                declarations,
             },
         ))
     }
@@ -935,7 +970,7 @@ impl DeclarationSources {
                 Vec::new(),
                 Vec::new(),
                 RequirementsReport::default(),
-                Unlisted::default(),
+                Tabled::default(),
             )
             .types,
             records,
@@ -1147,6 +1182,9 @@ pub enum GenerationError {
     /// The omissions do not apply to the declarations and the additions.
     #[error(transparent)]
     Omissions(#[from] OmissionsError),
+    /// The input that declared a type, a field or an enum value cannot be stated.
+    #[error(transparent)]
+    DeclarationFacts(#[from] DeclarationFactsError),
     /// A child type of the registry or of a preset states a set that the declarations do not
     /// hold, or two statements give one list different keys.
     #[error(transparent)]

@@ -26,6 +26,8 @@ pub mod canonical;
 pub mod common;
 pub mod component;
 pub mod cross_category;
+#[cfg(feature = "declaration-sources")]
+mod declaration_table;
 pub mod declared_enum;
 pub mod descriptor;
 mod descriptor_table;

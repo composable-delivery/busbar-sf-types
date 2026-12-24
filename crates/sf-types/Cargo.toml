@@ -148,6 +148,10 @@ name = "scratch_org_requirements"
 required-features = ["full", "scratch-org-requirements"]
 
 [[test]]
+name = "declaration_sources"
+required-features = ["full", "declaration-sources"]
+
+[[test]]
 name = "org_support"
 required-features = ["metadata_api", "registry", "ai", "apex", "documents", "email", "objects", "reports", "settings"]
 
@@ -250,6 +254,13 @@ dyn-component = []
 # RequirementSource}, the TypeDescriptor accessor scratch_org_requirement, and the functions
 # requirement_sources and baseline_sources). It adds items and changes none. The generator
 # defines it among the generated features below, where `full` enables it.
+
+# declaration-sources: the input of the generator that declared a type, a field or an enum
+# value, and each input that revised a field (descriptor::{DeclarationSource,
+# DeclarationInput, DeclarationInputKind, OmissionBasis, FieldDeclaration, Revision, Change},
+# the TypeDescriptor accessors declared_by, field_declaration and value_declared_by, and the
+# function declaration_inputs). It adds items and changes none. The generator defines it among
+# the generated features below, and `full` does not enable it.
 
 # registry: the metadata type registry of Salesforce's source-deploy-retrieve library, a table
 # of every metadata type's directory, suffix, child types and file layout.
@@ -392,6 +403,7 @@ datacloud = ["common", "marketing"]
 datamaskuser = ["common"]
 dataprivacy = ["common"]
 dealintelligence = ["common"]
+declaration-sources = []
 delegateaccess = ["common"]
 deploy = ["common"]
 digitalassetmanagement = ["common"]

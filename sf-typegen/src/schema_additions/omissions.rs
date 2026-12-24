@@ -35,9 +35,11 @@ fn declared_type(type_name: &str) -> &str {
 /// observed. The evidence [`RETRIEVE_EVIDENCE`] (`"retrieve"`) says that a document of the
 /// retrieved fixtures holds it. It names no document: the crate's `committed_omissions` test
 /// searches the retrieve for one that holds what the entry declares, so the file names no
-/// component of any org. Any other evidence, such as the URL of a file in a public
-/// repository, is a source note this repository does not check, for a thing no document of
-/// the retrieve holds. A correction of a type that no document holds states a `reference` in
+/// component of any org. Any other evidence is the `https` URL of a file, such as one in a
+/// public repository, that holds a thing no document of the retrieve holds; no test reads the
+/// file the URL names. The generator refuses an entry whose evidence is neither, because the
+/// generated declaration table states what each entry rests on.
+/// A correction of a type that no document holds states a `reference` in
 /// place of an `evidence`, as described below.
 ///
 /// ```toml
@@ -58,17 +60,17 @@ fn declared_type(type_name: &str) -> &str {
 /// type = "boolean"
 /// optional = true
 /// list = false
-/// evidence = "API 68.0, ExampleSettings"
+/// evidence = "https://example.com/project/settings/Example.settings"
 ///
 /// [[enum]]                      # an enumeration no source declares
 /// name = "ExampleMode"
 /// values = ["Fast", "Slow"]
-/// evidence = "API 68.0, ExampleSettings"
+/// evidence = "retrieve"
 ///
 /// [[enum_value]]                # a value a declared enumeration lacks
 /// enum = "ExampleKind"
 /// value = "extra"
-/// evidence = "API 68.0, ExampleSettings"
+/// evidence = "retrieve"
 ///
 /// [[correction]]                # an element a source declares with the wrong type
 /// on = "ExampleBundle"
