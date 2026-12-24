@@ -66,7 +66,7 @@ API surface:
 - Table stakes: Salesforce's own `@salesforce/types` (TypeScript, generated from WSDL, [npm](https://www.npmjs.com/package/%40salesforce%2Ftypes)) and source-deploy-retrieve's registry ([SDR](https://raw.githubusercontent.com/forcedotcom/source-deploy-retrieve/HEAD/HANDBOOK.md)) already give JS tools the type list. This crate re-targets those inputs to Rust.
 - Differentiated, from the code: the declarations are corrected with evidence checked by a test (omissions.toml entries must name a fixture that holds the element; how-the-types-are-generated.md "Corrections, and their evidence"). Enums are exact. Numeric kinds come from the org's schema. Settings and packaging types sit beside metadata types.
 - Differentiated, inference: no Rust alternative with this scope was found. The search was not exhaustive.
-- Cost: a large breaking migration from 0.0.1 (CHANGES-0.0.2.md:9-20) and a long compile when using `full`.
+- Cost: a large breaking migration from 0.0.1 (CHANGES-0.0.2.md:9-20) and a long compile when using `all-types`.
 
 ## History
 
@@ -118,7 +118,7 @@ PR #133 does not resolve in gh. Which commits inside #113 belong to which stacke
 ## Benchmark needs
 
 - Today: `by_feature.rs` gives per-category runtime throughput. Nothing measures the cost the docs warn about.
-- Compile time and peak RSS for `default`, for single categories (small `permissions` versus large `objects` and `flows`), for the busbar-sf-api feature set, and for `full` (with and without `schemars`, and with `builders`). Track debug and release builds, in CI per PR.
+- Compile time and peak RSS for `default`, for single categories (small `permissions` versus large `objects` and `flows`), for the busbar-sf-api feature set, and for `all-types` (with and without `schemars`, and with `builders`). Track debug and release builds, in CI per PR.
 - rlib size and the size of a final binary per feature set, plus monomorphization and codegen-unit counts for the largest modules.
 - Generator wall time and memory for one full `generate.sh` run, so that regressions in sf-typegen show up.
 - Runtime scaling by document complexity: deep nesting (Flow), wide lists (Profile, PermissionSet with thousands of entries), and large CustomObject trees. Include a regression guard on the #156 list-allocation fix.

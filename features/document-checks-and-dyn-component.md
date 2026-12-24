@@ -102,7 +102,7 @@ Surface (verified on `main`):
 - Tests of the checks: `undeclared_elements.rs` (19), `undeclared_values.rs` (22) and `nil_required.rs` (10). The related files are `empty_elements.rs`, `hostile_readers.rs`, `hostile_document.rs`, `document_update.rs` and `api_versions.rs`.
 - The retrieved-org corpus tests (`tests/corpus/documents.rs`, `analysis.rs`, `updates.rs`) run `parse_component`, `read_component` and `update_component` over real documents. I did not run them.
 - An in-module unit test asserts that each parser's root equals its descriptor's name. sf-typegen tests check the generated table.
-- Benches: `parse_component` is the "parse" operation in `corpus`, `corpus_memory`, `by_feature`, `canonical`, `throughput` and `parsing_documents`. `.github/workflows/bench.yml` runs them with `full,dyn-component`. I did not run the tests or the benches for this review.
+- Benches: `parse_component` is the "parse" operation in `corpus`, `corpus_memory`, `by_feature`, `canonical`, `throughput` and `parsing_documents`. `.github/workflows/bench.yml` runs them with `all-types,dyn-component`. I did not run the tests or the benches for this review.
 
 ## Documentation state
 
@@ -139,7 +139,7 @@ Exists: the end-to-end `parse_component` cost over the corpus, per feature, with
 - **`*_at` versus the unversioned checks**, to measure the overhead of the version lookup.
 - **Name lookup** for `parse_component` across about 1,000 arms, an unknown name, and a hit late in the table.
 - **`read_component` + `update_component`** on a large `Document` compared with a full reserialize.
-- **Build-time metrics:** `cargo build` time and the `.rlib` and binary size with `full` versus `full,dyn-component`. This is the reason it is opt-in, so it should be tracked.
+- **Build-time metrics:** `cargo build` time and the `.rlib` and binary size with `all-types` versus `all-types,dyn-component`. This is the reason it is opt-in, so it should be tracked.
 
 ## Open questions for the maintainers
 

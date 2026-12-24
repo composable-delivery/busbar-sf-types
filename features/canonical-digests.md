@@ -144,10 +144,10 @@ API surface (re-exported in src/canonical/mod.rs:87-98, 119-237):
   - Stability across a re-read and a `to_xml` round trip (per the code report; not re-read here).
 - Doctests: the Workflow example in mod.rs (CDATA, prefix and reordered copy compare `Same`)
   and the `child_element_names` example.
-- `examples/canonical_tree.rs` requires `canonical, full, registry` (Cargo.toml:75-76).
+- `examples/canonical_tree.rs` requires `canonical, all-types, registry` (Cargo.toml:75-76).
 - `benches/canonical.rs` is a Criterion group with `parse`, `document_parse` and
   `document_parse_and_digest`, measuring throughput in bytes, with sample_size 10. It requires
-  `full, dyn-component, canonical`.
+  `all-types, dyn-component, canonical`.
 - CI runs the test suite with `canonical` enabled (.github/workflows/ci.yml, per the code
   report).
 
@@ -193,7 +193,7 @@ API surface (re-exported in src/canonical/mod.rs:87-98, 119-237):
   corpus test and bench).
 - **Normalizer identity.** How a user `Normalizer` contributes to the basis was not verified.
   If two different normalizers can share a basis, `compare` could say `Same` wrongly.
-- **Cost.** Useful only with the generated type categories enabled, and `full` is the
+- **Cost.** Useful only with the generated type categories enabled, and `all-types` is the
   expensive part of the build. blake3 itself is small (no SIMD features).
 
 ## Benchmark needs

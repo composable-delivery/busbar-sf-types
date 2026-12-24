@@ -107,9 +107,9 @@ at 100 by the API, so the file-level match was not checked.
 ## Evidence
 
 - `crates/sf-types/tests/registry.rs`: 34 tests (ApexClass directory and adapter, CustomObject decomposition, child to parent, legacy suffixes, `child_components`). Requires `registry`.
-- `crates/sf-types/tests/registry_full.rs` (`full` + `registry`): `WITHOUT_DESCRIPTOR = 69` registry types have no generated descriptor (line 7). This is a tripwire that changes whenever SDR or the generated types change. Every descriptor maps to a component of the same name.
+- `crates/sf-types/tests/registry_full.rs` (`all-types` + `registry`): `WITHOUT_DESCRIPTOR = 69` registry types have no generated descriptor (line 7). This is a tripwire that changes whenever SDR or the generated types change. Every descriptor maps to a component of the same name.
 - `tests/canonical` requires `registry`. `settings_types`, `org_support` and `org_support_baseline` exercise `type_of` and `OrgSupport`.
-- CI runs `cargo test` with `full,...,registry,...` (`.github/workflows/ci.yml:195,200,219`).
+- CI runs `cargo test` with `all-types,...,registry,...` (`.github/workflows/ci.yml:195,200,219`).
 - Doctests in `registry/mod.rs` and `children.rs`. Example: `examples/canonical_tree.rs`.
 - Generator: `sf-typegen/tests/it/declarations/generation/registry_documents.rs` with fixtures `registry_children/` and `registry_shared_child_name/`.
 - Benches: none. No file in `crates/sf-types/benches/` uses `registry`. The `canonical` bench uses `canonical` without `registry`. No property tests.

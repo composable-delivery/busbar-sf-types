@@ -105,7 +105,7 @@ Release-history correction. CHANGES-0.0.2.md:23, :186 and :253 say `all_schema_t
 - tests/numeric_values.rs:138-210: `schema_for_type("ApexClass")` validated with `jsonschema` (dev-dep, Cargo.toml:34) against what the deserializer reads for `apiVersion`.
 - Pattern and schema tests: tests/text_values.rs, tests/it/values/{duration_days,org_name,username,origin}.rs, tests/it/record_id.rs:173, tests/it/sobjects/{date_time,field_type,picklist,time_of_day,permission_set_assignment}.rs, tests/it/descriptor/catalog.rs:248. All are `#[cfg(feature = "schemars")]`.
 - Serde JSON: tests/it/json.rs is a 32-line helper (`round_trip`, `without_empty_lists`) used by the round-trip tests.
-- Bench: benches/json.rs (`required-features = ["full","dyn-component"]`, Cargo.toml:57-59). It times from_xml, to_xml, from_json and to_json for Profile, PermissionSet and CustomObject, and checks the JSON round trip first. No results were verified here. The #162 author did not run it locally.
+- Bench: benches/json.rs (`required-features = ["all-types","dyn-component"]`, Cargo.toml:57-59). It times from_xml, to_xml, from_json and to_json for Profile, PermissionSet and CustomObject, and checks the JSON round trip first. No results were verified here. The #162 author did not run it locally.
 - No examples use `schema_registry` or `schema-gen`.
 
 ## Documentation state
@@ -143,9 +143,9 @@ Exists: benches/json.rs, which compares JSON and XML throughput for 3 types over
 Should add:
 - **JSON at scale.** JSON read and write across all fixture types grouped by category, plus a synthetic scale sweep (a CustomObject with 10, 100, 1,000 and 5,000 fields; a Profile with growing permission lists). Measure throughput and peak memory, the same way as corpus_memory.
 - **`schema_for_type` latency.** Cold and warm, for small (an enum), medium (ApexClass) and large (Profile, CustomObject, Flow) types. Also schema size in bytes and `$defs` count.
-- **`schema-gen` end to end.** Wall time and output size with `full` and with a few-category set.
+- **`schema-gen` end to end.** Wall time and output size with `all-types` and with a few-category set.
 - **Validation cost.** `jsonschema` validator compile plus validate per document, against a typed `serde_json::from_str`, which is the cheaper check if all you need is "does it parse".
-- **Compile-time and memory budget of `schemars`.** Build time and peak RSS for `common`, `common,objects,permissions` and `full,schemars`, tracked per release. This is the cost that limits the feature (docs.rs and CI OOM).
+- **Compile-time and memory budget of `schemars`.** Build time and peak RSS for `common`, `common,objects,permissions` and `all-types,schemars`, tracked per release. This is the cost that limits the feature (docs.rs and CI OOM).
 
 ## Open questions for the maintainers
 

@@ -69,7 +69,7 @@ API surface (all gated by `api-versions`):
 
 ## Evidence
 
-- `crates/sf-types/tests/api_versions.rs` (977 lines; needs `full` and `dyn-component`, `Cargo.toml:137-139`). It covers parsing, serde and ordering of `ApiVersion`; range containment; every stated range lying inside the supported versions; a field refused only where an org shows absence; a former field refused at every version; refusal through an `xsi:type` subtype; a root type absent at a version (`AppFrameworkApp` at 66.0); an unsupported version, with an unknown type reported first; the check without a version equal to the check at the last version; and the messages. `the_committed_version_table_names_only_generated_types_and_their_members` (around line 923) re-parses `version_table.rs`.
+- `crates/sf-types/tests/api_versions.rs` (977 lines; needs `all-types` and `dyn-component`, `Cargo.toml:137-139`). It covers parsing, serde and ordering of `ApiVersion`; range containment; every stated range lying inside the supported versions; a field refused only where an org shows absence; a former field refused at every version; refusal through an `xsi:type` subtype; a root type absent at a version (`AppFrameworkApp` at 66.0); an unsupported version, with an unknown type reported first; the check without a version equal to the check at the last version; and the messages. `the_committed_version_table_names_only_generated_types_and_their_members` (around line 923) re-parses `version_table.rs`.
 - One retrieved real document, a 68.0 Flow, is checked clean at every version (#132). Apart from that, there are no tests against retrieved 66.0 or 67.0 documents.
 - Generator unit tests are in `sf-typegen/src/api_versions/` and `sf-typegen/src/declarations/versions.rs`. CI runs a feature set that includes `api-versions` (`.github/workflows/ci.yml:200`).
 - No benches, examples or property tests. Tests were not run for this record.
@@ -99,7 +99,7 @@ Nothing exists today. Benches in `crates/sf-types/benches/` (by_feature, canonic
 - Overhead of `undeclared_elements_at` and `undeclared_values_at` against `undeclared_elements` and `undeclared_values` on the same documents. Use small (ApexClass), medium (ConnectedApp, Flow) and large (Profile, CustomObject with hundreds of fields) documents, at 66.0 and at 68.0.
 - `parse_component_at` against `parse_component` across the fixture corpus, as throughput in documents per second and MB per second.
 - Table lookup cost per descriptor (binary search by name), and that types without a range pay about nothing.
-- Compile time and binary size, with and without `api-versions`, for `common` and for `full`.
+- Compile time and binary size, with and without `api-versions`, for `common` and for `all-types`.
 
 ## Open questions for the maintainers
 

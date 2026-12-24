@@ -136,7 +136,7 @@ API surface, all under `descriptor` (descriptor/mod.rs:82-105):
 - crates/sf-types/tests/scratch_org_requirements.rs has 10 tests. They cover baseline,
   precedence of baseline over a sample, the content of a sample, `NotStated` versus
   `NotAComponent`, the order of a union and how duplicates fold into it, serialization of a
-  union, and source labels. The tests need `full` and `scratch-org-requirements`
+  union, and source labels. The tests need `all-types` and `scratch-org-requirements`
   (Cargo.toml:142-143).
 - crates/sf-types/tests/requirement_table.rs checks every catalog descriptor against
   sf-typegen/schema/*.json. Both the generator and this test read the same files, so the test

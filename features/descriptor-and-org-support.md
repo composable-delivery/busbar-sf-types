@@ -210,15 +210,15 @@ descriptor data is not verified: `git log` shows no #154 commit on `descriptor_t
 
 None exist today. They should measure:
 - `catalog()`, then `types()` iteration, `types_named` and `feature()` lookups, with
-  `default`, a mid set (the busbar-sf-api set) and `full` (about thousands of types). Check that
+  `default`, a mid set (the busbar-sf-api set) and `all-types` (about thousands of types). Check that
   lookups stay logarithmic.
 - `TypeDescriptor::field(wire_name)` on a type with few fields and on the widest type (for
   example `CustomObject`). `field()` may be a linear scan (not verified).
 - `OrgSupport::new` on a real describe result (about 600 objects) plus about 300 settings
   components. Then `of` and `not_declared` over 10, 1k and the whole catalog.
-- Serializing the catalog to JSON under `full` (size and time).
+- Serializing the catalog to JSON under `all-types` (size and time).
 - Compile time and rlib size added by `descriptor_table.rs`, for `default`, the
-  busbar-sf-api set and `full`.
+  busbar-sf-api set and `all-types`.
 
 ## Open questions for the maintainers
 

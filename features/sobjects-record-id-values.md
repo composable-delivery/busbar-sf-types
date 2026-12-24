@@ -178,7 +178,7 @@ the gates named.
     with `proptest-regressions/sobjects/date_time.txt`;
   - `tests/it/temporal_value.rs`;
   - `tests/text_values.rs`;
-  - `tests/text_kinds/main.rs`, which needs `full` (Cargo.toml:112-115) and parses each retrieved
+  - `tests/text_kinds/main.rs`, which needs `all-types` (Cargo.toml:112-115) and parses each retrieved
     value of a text-kinds field as its type;
   - `tests/undeclared_values.rs`.
 - Generator: `sf-typegen/tests/it/committed_sobjects.rs` checks that the committed records match

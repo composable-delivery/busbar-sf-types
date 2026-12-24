@@ -8,7 +8,7 @@ The registry serves three purposes:
 2. **Release notes.** `CHANGES-<version>.md` entries name the feature ids they touch, so a release can be read per feature.
 3. **Product review.** Status, value and top job in the index show where the crate is strong and where it still needs work. Doc gaps, bench needs and risks are kept in each record.
 
-The records were first written for the 0.0.2 review (everything in `v0.0.1..origin/main`, 198 non-merge commits, 50 merged PRs). The bodies, and their line numbers, describe `origin/main` at 6092b3e2. The front matter and the statements about `full` have since been brought up to the 0.0.2 release branches.
+The records were first written for the 0.0.2 review (everything in `v0.0.1..origin/main`, 198 non-merge commits, 50 merged PRs). The bodies, and their line numbers, describe `origin/main` at 6092b3e2. The front matter and the Cargo feature names have since been brought up to the 0.0.2 release branches; where a body quotes a documentation page, the quotation is as the page was at 6092b3e2.
 
 ## Record format
 
@@ -22,7 +22,7 @@ status: preview                   # experimental | preview | stable | deprecated
 cargo_features: [registry]        # Cargo features of crates/sf-types that turn it on.
                                   # "none" (or "none (...)") means always compiled. Quote any item that holds a comma or "::".
 in_default: false                 # compiled with default features? (a trailing comment may qualify a partial answer)
-in_full: false                    # compiled with `full`?
+in_full: true                     # compiled with `full`? `full` is every feature, so always true
 modules: ["busbar_sf_types::registry"]   # public paths, quoted, fully qualified
 introduced: { release: 0.0.2, prs: [113] }   # prs: [] when it came with the initial commit
 changed:                          # one entry per PR that changed it, oldest first; a PR may appear more than once
