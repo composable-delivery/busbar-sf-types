@@ -44,29 +44,36 @@ A struct with more than seven such arguments has no `new`. `Package2Version` is 
 
 A setter of a list or a map takes an iterator and adds its items to what the field holds, so two calls give the items of both:
 
-<!-- snippet-setup
-use busbar_sf_types::metadata::objects::{CustomField, CustomObject};
--->
 ```rust
-let field = |name: &str| CustomField::new().with_full_name(name);
-let object = CustomObject::new()
-    .with_fields([field("A__c")])
-    .with_fields([field("B__c"), field("C__c")]);
-assert_eq!(object.fields.len(), 3);
+use busbar_sf_types::metadata::objects::{CustomField, CustomObject};
+
+fn main() {
+    let field = |name: &str| CustomField::new().with_full_name(name);
+    let object = CustomObject::new()
+        .with_fields([field("A__c")])
+        .with_fields([field("B__c"), field("C__c")]);
+    assert_eq!(object.fields.len(), 3);
+}
 ```
 
 ## Set a value only sometimes
 
 The fields are public. To set one only when a condition holds, assign it:
 
-<!-- snippet-setup
-use busbar_sf_types::metadata::reports::{Report, ReportFormat};
-let description: Option<&str> = None;
--->
 ```rust
-let mut report = Report::new(ReportFormat::Summary, "Accounts", "AccountList");
-if let Some(text) = description {
-    report.description = Some(text.to_owned());
+use busbar_sf_types::metadata::reports::{Report, ReportFormat};
+
+fn report(description: Option<&str>) -> Report {
+    let mut report = Report::new(ReportFormat::Summary, "Accounts", "AccountList");
+    if let Some(text) = description {
+        report.description = Some(text.to_owned());
+    }
+    report
+}
+
+fn main() {
+    assert_eq!(report(None).description, None);
+    assert_eq!(report(Some("Open accounts")).description.as_deref(), Some("Open accounts"));
 }
 ```
 
