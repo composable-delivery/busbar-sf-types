@@ -58,7 +58,9 @@ impl Catalog {
         self.modules
     }
 
-    /// Returns every entry of the crate's `[features]` table, ordered by name.
+    /// Returns the entries of the crate's `[features]` table that the generator writes, ordered
+    /// by name: the categories, `all-types`, `api-versions` and `scratch-org-requirements`.
+    /// A feature written by hand, such as `full` or `registry`, is not listed.
     #[must_use]
     pub const fn features(&self) -> &'static [FeatureDescriptor] {
         self.features

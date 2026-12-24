@@ -16,7 +16,7 @@ The supported versions are 66.0 to 68.0, the constant `busbar_sf_types::SUPPORTE
 busbar-sf-types = { version = "0.0.2", features = ["apex", "api-versions", "dyn-component"] }
 ```
 
-`dyn-component` is needed only for the parse by name. `full` enables `api-versions`.
+`dyn-component` is needed only for the parse by name. The bundle `metadata-etl` enables `api-versions` with every type.
 
 ## Make an `ApiVersion`
 
