@@ -3,7 +3,8 @@
 //! is refused by both.
 //!
 //! They do not agree on an undeclared key: the reader refuses it and the schema, which states
-//! no `additionalProperties`, admits it. One ignored test states the agreement that is wanted.
+//! no `additionalProperties`, admits it. The documentation of `schema_registry` says so, and
+//! one ignored test states the agreement that would remove the difference.
 
 #![cfg(all(
     feature = "schemars",
@@ -243,7 +244,7 @@ fn an_undeclared_key_is_refused_by_the_reader() {
 }
 
 #[test]
-#[ignore = "open defect: the schemas state no additionalProperties, so admit keys the reader refuses"]
+#[ignore = "documented difference: the schemas state no additionalProperties, so admit keys the reader refuses"]
 fn an_undeclared_key_is_refused_by_the_schema() {
     for sample in samples() {
         let mut changed = sample.documents[0].clone();

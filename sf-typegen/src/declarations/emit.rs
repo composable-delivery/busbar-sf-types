@@ -1316,6 +1316,10 @@ impl<'m> Emitter<'m> {
         });
         quote! {
             #![doc = " JSON Schemas of the enabled types, by Rust name (`module::Name` for a name two modules share)."]
+            #![doc = ""]
+            #![doc = " The schemas state no `additionalProperties`, so they are looser than the readers: where a"]
+            #![doc = " type's `Deserialize` refuses a key that the type does not declare, its schema still admits"]
+            #![doc = " it. A JSON value that validates is therefore not certain to deserialize."]
             /// The JSON Schema of the enabled type named `type_name`, or `None` when no enabled
             /// type has that name.
             #[must_use]
