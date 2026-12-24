@@ -25,7 +25,8 @@ Most of `crates/sf-types/src` is generated. A generated file begins with the lin
 | The describe of each listed standard object | the object modules of `sobjects` |
 | What an org answers to `describeMetadata` and `describeValueType` at each API version | the version table of the `api-versions` feature |
 | The sample scratch org definitions of the Metadata Coverage Report and the types an org with no added feature supports (`sf-typegen/schema/type-requirements.json`, `sf-typegen/schema/baseline-types.json`) | the requirement table of the `scratch-org-requirements` feature |
-| Salesforce's index of documentation pages | the link from a type to its page |
+| Salesforce's index of documentation pages | the link from a type to its page, in the type's documentation and in the table of the `documentation-links` feature |
+| The names and locked versions of the npm packages, `sf-typegen/schema/wsdl-additions.json` and `sf-typegen/schema/omissions.toml` | the table of the `declaration-sources` feature |
 
 The declarations are incomplete and in places wrong. `sf-typegen/schema/omissions.toml` states each correction. A test proves each by finding a document of the retrieved fixtures that holds it; an entry no such document holds cites a URL instead. The file names no component of an org.
 

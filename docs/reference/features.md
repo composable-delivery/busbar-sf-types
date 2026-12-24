@@ -27,6 +27,8 @@ Minimum supported Rust version: 1.94.
 | `dyn-component` | The module `dyn_component`: parsing, checking and updating a document as the type a string names |
 | `registry` | The module `registry`: the metadata type registry |
 | `api-versions` | The API versions in which an org is known to declare a type, a field or an enum value, the constant `SUPPORTED_API_VERSIONS`, and the checks of a document as the API version its package states |
+| `declaration-sources` | The input of the generator that declared a type, a field or an enum value, and each input that revised a field, with the name and version of each npm package |
+| `documentation-links` | The URL of the page of the Metadata API Developer Guide that documents a metadata type, and the title of the guide |
 | `canonical` | The canonical form of a metadata document read against its type, and the BLAKE3 digests of it that two copies of one component share whatever their formatting |
 | `builders` | A `with_<field>` setter for each field of every generated struct except the records of `sobjects`. `new` takes the required fields other than `bool`, in declaration order, and exists for a struct with at most seven of them; a required `bool` starts `false`. A setter of a list or map takes an iterator and adds to it; a string is `impl Into<String>`; a boxed field takes the unboxed type |
 | `schemars` | `schemars::JsonSchema` on every generated type, and the module `schema_registry`, whose `schema_for_type` returns the schema of the enabled type a string names |
@@ -34,7 +36,7 @@ Minimum supported Rust version: 1.94.
 | `origin` | The checked value `values::Origin`, and `text-pattern` |
 | `sobject-…` | The typed record of one standard object in `sobjects` |
 
-`full` does not enable `dyn-component`, `registry`, `canonical`, `builders`, `schemars`, `text-pattern`, `origin` or any `sobject-…` feature.
+`full` does not enable `dyn-component`, `registry`, `canonical`, `builders`, `declaration-sources`, `documentation-links`, `schemars`, `text-pattern`, `origin` or any `sobject-…` feature.
 
 `descriptor::catalog().features()` returns every feature of the crate with the features it enables, and each `TypeDescriptor` names the feature of its type.
 
@@ -73,7 +75,7 @@ A bundle enables a set of other features for one kind of work.
 
 ## The features docs.rs builds with
 
-The documentation on docs.rs is built with `full`, `dyn-component`, `registry`, `canonical`, `builders`, `text-pattern`, `origin` and every `sobject-…` feature. It is built without `schemars`; [Why docs.rs is built without schemars](../explanation/docs-rs-without-schemars.md) gives the reason.
+The documentation on docs.rs is built with `full`, `dyn-component`, `registry`, `canonical`, `builders`, `declaration-sources`, `documentation-links`, `text-pattern`, `origin` and every `sobject-…` feature. It is built without `schemars`; [Why docs.rs is built without schemars](../explanation/docs-rs-without-schemars.md) gives the reason.
 
 ## Optional dependencies
 

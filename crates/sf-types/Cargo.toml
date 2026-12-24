@@ -561,6 +561,8 @@ features = [
     "registry",
     "canonical",
     "builders",
+    "declaration-sources",
+    "documentation-links",
     "text-pattern",
     "origin",
     "sobject-active-scratch-org",

@@ -106,6 +106,8 @@ assert_eq!(registry::parent_of(field).map(|parent| parent.name()), Some("CustomO
 | `builders` | a `with_<field>` setter for each field of every generated struct, and `new` taking its required fields other than `bool`, for a struct with at most seven; a list or map setter adds |
 | `api-versions` | the API versions in which a type, field or enum value is known to exist, and checks of a document as an earlier API version |
 | `scratch-org-requirements` | the scratch org features and settings that Salesforce's Metadata Coverage Report names for a Metadata API component, and the types an org with no added feature supports; a folder type states the requirement of the type it holds |
+| `declaration-sources` | which input of the generator declared a type, a field or an enum value, with the name and version of each npm package; not in `full` |
+| `documentation-links` | the URL of the page of the Metadata API Developer Guide that documents a metadata type; not in `full` |
 | `metadata_api` | the Metadata API's own result types; with `registry` also `descriptor::OrgSupport`, which reads an org's `describeMetadata` result and list of settings components and names the types it does not declare, judging a folder type by the type it holds |
 | `schemars` | `schemars::JsonSchema` on every generated type |
 | `text-pattern`, `origin` | checked values, such as a user name or an org's HTTPS origin |
