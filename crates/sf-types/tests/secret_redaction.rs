@@ -5,12 +5,7 @@
 //! packaging type is a request or options object that has to be sent, so it keeps its plain
 //! field type and serializes the value; only its `Debug` hides it.
 
-#![cfg(all(
-    feature = "packaging",
-    feature = "packagebundles",
-    feature = "sobject-scratch-org-info",
-    feature = "sobject-package-install-request"
-))]
+#![cfg(all(feature = "packaging", feature = "packagebundles"))]
 
 use busbar_sf_types::packaging::bundles::{
     BundleInstallOptions, BundleUninstallOptions, BundleVersionCreateOptions,
@@ -21,16 +16,11 @@ use busbar_sf_types::packaging::packages::{
     PackageVersionDependencyOptions, PackageVersionOptions, PackageVersionUpdateOptions,
     SubscriberPackageVersionOptions,
 };
-use busbar_sf_types::sobjects::package_install_request::PackageInstallRequest;
-use busbar_sf_types::sobjects::scratch_org_info::ScratchOrgInfo;
 use serde::{de::DeserializeOwned, Serialize};
 use serde_json::{json, Value};
 use std::fmt::Debug;
 
 const SECRET: &str = "s3cr3t-do-not-print-7f2a";
-
-static_assertions::assert_not_impl_any!(ScratchOrgInfo: Serialize);
-static_assertions::assert_not_impl_any!(PackageInstallRequest: Serialize);
 
 fn assert_hidden(value: &impl Debug, what: &str) {
     for text in [format!("{value:?}"), format!("{value:#?}")] {
@@ -91,17 +81,32 @@ fn an_absent_secret_reads_as_absent_in_debug() {
     assert!(format!("{request:?}").contains("password: None"));
 }
 
-#[test]
-fn records_do_not_write_a_secret_in_debug() {
-    let record: ScratchOrgInfo =
-        serde_json::from_value(json!({ "AuthCode": SECRET })).expect("reads");
-    assert!(record.auth_code.is_some());
-    assert_hidden(&record, "ScratchOrgInfo");
+#[cfg(all(
+    feature = "sobject-scratch-org-info",
+    feature = "sobject-package-install-request"
+))]
+mod records {
+    use super::{assert_hidden, SECRET};
+    use busbar_sf_types::sobjects::package_install_request::PackageInstallRequest;
+    use busbar_sf_types::sobjects::scratch_org_info::ScratchOrgInfo;
+    use serde::Serialize;
+    use serde_json::json;
 
-    let request: PackageInstallRequest =
-        serde_json::from_value(json!({ "Password": SECRET })).expect("reads");
-    assert!(request.password.is_some());
-    assert_hidden(&request, "PackageInstallRequest");
+    static_assertions::assert_not_impl_any!(ScratchOrgInfo: Serialize);
+    static_assertions::assert_not_impl_any!(PackageInstallRequest: Serialize);
+
+    #[test]
+    fn records_do_not_write_a_secret_in_debug() {
+        let record: ScratchOrgInfo =
+            serde_json::from_value(json!({ "AuthCode": SECRET })).expect("reads");
+        assert!(record.auth_code.is_some());
+        assert_hidden(&record, "ScratchOrgInfo");
+
+        let request: PackageInstallRequest =
+            serde_json::from_value(json!({ "Password": SECRET })).expect("reads");
+        assert!(request.password.is_some());
+        assert_hidden(&request, "PackageInstallRequest");
+    }
 }
 
 /// Metadata and settings types hold secrets in plain fields too, and derive `Debug`.
