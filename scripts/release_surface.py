@@ -239,11 +239,11 @@ def compare(base_rev):
     new_items, new_impls = parse(new_files)
     declared_texts(new_files, new_items)
     old, new = generated(old_items), generated(new_items)
-    old_names = {i["name"] for i in old_items}
-    new_names = {i["name"] for i in new_items}
     c = {"old": old, "new": new, "old_impls": old_impls, "new_impls": new_impls}
-    c["removed"] = [old[n] for n in old if n not in new_names]
-    c["added"] = [new[n] for n in new if n not in old_names]
+    # Generated against generated: a hand-written item of the same name, such as
+    # `sobjects::Picklist`, is another type.
+    c["removed"] = [old[n] for n in old if n not in new]
+    c["added"] = [new[n] for n in new if n not in old]
     both = sorted(set(old) & set(new))
     c["both"] = both
     c["moved"] = [n for n in both if old[n]["module"] != new[n]["module"]]
@@ -281,6 +281,46 @@ def compare(base_rev):
     c["old_features"] = manifest(base_rev)["features"]
     c["new_features"] = manifest(None)["features"]
     return c
+
+
+def module_feature(module):
+    """The Cargo feature that compiles the types of a generated module, in either version."""
+    top, _, leaf = module.partition("::")
+    if top == "uncategorized":
+        return "full"
+    if top == "packaging":
+        return {"packages": "packaging", "bundles": "packagebundles", "versions": "packageversions"}[leaf]
+    if top == "settings":
+        return "settings"
+    return leaf or top
+
+
+def enabled(features, name):
+    """The features that enabling `name` enables, itself among them."""
+    seen, todo = set(), [name]
+    while todo:
+        feature = todo.pop()
+        if feature in features and feature not in seen:
+            seen.add(feature)
+            todo += features[feature]
+    return seen
+
+
+def feature_to_add(c, old_module, new_module):
+    """(whether 0.0.2 has the old module's feature, the feature a program has to add or None)"""
+    was, now = module_feature(old_module), module_feature(new_module)
+    kept = was in c["new_features"]
+    return kept, None if now in enabled(c["new_features"], was) else now
+
+
+def needing_a_feature(c):
+    """The moved types that the feature of their old module, which 0.0.2 has, does not enable."""
+    out = []
+    for n in c["moved"]:
+        kept, add = feature_to_add(c, c["old"][n]["module"], c["new"][n]["module"])
+        if kept and add:
+            out.append(n)
+    return out
 
 
 def requiredness(c):
@@ -404,7 +444,7 @@ def tables(c):
         a, b = set(c["old_features"][name]), set(c["new_features"][name])
         # `full` and `metadata-etl` are stated through `all-types`, so the entries they list
         # do not show what changed. The prose of CHANGES describes both.
-        if a != b and name not in ("full", "metadata-etl", "schemars"):
+        if a != b and name not in ("full", "metadata-etl"):
             add(f"| `{name}` | {code(sorted(a - b))} | {code(sorted(b - a))} |")
 
     add("")
@@ -429,13 +469,21 @@ def tables(c):
     add("")
     add(f"## Types whose module path changed ({len(c['moved'])})")
     add("")
-    add("| From | To | Types |")
-    add("|---|---|---|")
+    add(
+        f"{len(needing_a_feature(c))} of these types were in a module whose feature 0.0.2 still has "
+        "and that does not enable the feature of their module now. The second column is what to enable: "
+        "nothing, where the feature of the 0.0.1 module still compiles the type."
+    )
+    add("")
+    add("| From | Also enable | To | Types |")
+    add("|---|---|---|---|")
     moves = collections.defaultdict(list)
     for n in c["moved"]:
         moves[(old[n]["module"], new[n]["module"])].append(n)
     for (a, b), names in sorted(moves.items()):
-        add(f"| `{a}` | `{b}` | {code(sorted(names))} |")
+        _, feature = feature_to_add(c, a, b)
+        also = f"`{feature}`" if feature else "nothing"
+        add(f"| `{a}` | {also} | `{b}` | {code(sorted(names))} |")
 
     if c["kind_changed"]:
         add("")
@@ -456,6 +504,7 @@ def facts(c):
         "removed": len(c["removed"]),
         "added": len(c["added"]),
         "moved": len(c["moved"]),
+        "moved, old feature kept but not enough": len(needing_a_feature(c)),
         "kind changed": c["kind_changed"],
         "fields removed": len(c["fields_removed"]),
         "fields added": len(c["fields_added"]),

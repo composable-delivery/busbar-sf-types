@@ -15,7 +15,7 @@ The crate documentation and README of 0.0.1 named the dependency `sf-generated-t
 - **Licence.** 0.0.2 is `MIT OR Apache-2.0`. 0.0.1 declares `BSD-3-Clause`, and that release does not change. See [licence](#breaking-rust-version-dependencies-and-licence).
 - **Rust.** The minimum supported Rust version is 1.94; 0.0.1 declared 1.91.
 - **Cargo features.** 17 features are removed with their modules. `full` now means every feature; the types alone are `all-types`. See [features](#breaking-cargo-features).
-- **Removed types.** 319 types of 0.0.1 are not generated. See [the list](#types-removed-by-their-module-in-001).
+- **Removed types.** 320 types of 0.0.1 are not generated. See [the list](#types-removed-by-their-module-in-001). One of them is `Picklist`, of the `picklists` module: `sobjects::Picklist<V>` in 0.0.2 is a different type.
 - **Import paths.** `busbar_sf_types::metadata::CustomObject` and `settings::ApexSettings` no longer exist: name a type at the crate root. See [paths](#breaking-import-paths).
 - **Optional fields.** 0.0.1 had no `Option` field. In 0.0.2 a field the declarations give as optional is an `Option`. See [optional fields](#breaking-optional-and-required-fields).
 - **Field types.** `serde_json::Value` became the named type, `f64` became `i32`, `i64`, `Decimal` or stayed `f64`, and a date held as a `String` became a `TemporalValue`. See [field types](#breaking-field-types).
@@ -62,7 +62,7 @@ The crate documentation and README of 0.0.1 named the dependency `sf-generated-t
 | `metadata`, `settings`, `packaging` modules | compiled when one of their features is on | always compiled; each submodule is behind its feature |
 | `common` module | always compiled | behind the default feature `common`, which every category feature enables |
 
-A type's module is chosen by which components use it. Import a type from the crate root: that path is the same whichever module holds the type. [Types whose module path changed](#types-whose-module-path-changed-1387) lists every move.
+A type's module is chosen by which components use it. Import a type from the crate root: that path is the same whichever module holds the type, and is there when the feature of that module is enabled, which [can be another feature than in 0.0.1](#breaking-cargo-features). [Types whose module path changed](#types-whose-module-path-changed-1387) lists every move.
 
 `prelude` exports the types of the enabled modules in both versions. In 0.0.2 it also exports the traits `MetadataType`, `WithContent`, `DeclaredEnum` and `Described`, and the function `descriptor::catalog`.
 
@@ -182,6 +182,7 @@ What to change: a `match` on `XmlError` needs a wildcard arm, and code that used
 What to change:
 
 - **`full`.** A program that enabled `full` for the types enables `all-types`. `full` now compiles `schemars` and every capability, and needs far more memory to build than `all-types`. `metadata-etl` is for the types with `api-versions` and `scratch-org-requirements`.
+- **A type that moved to another feature.** A feature that 0.0.2 still has need not compile the types it compiled in 0.0.1. With `experience`, `use busbar_sf_types::CommunityRoles;` compiles against 0.0.1 and is an unresolved import (E0432) against 0.0.2 until `communities` is enabled. For each unresolved import, look the type up in [the path table](#types-whose-module-path-changed-1387) and enable what its "Also enable" column names.
 - **A removed feature.** Enable the feature of the module that holds the type in 0.0.2, which [the path table](#types-whose-module-path-changed-1387) gives and `descriptor::Described::DESCRIPTOR` states as `feature()`.
 - **`settings`.** Where a program uses a settings type that needs an org feature, enable that category or `scratch-org-settings`.
 
@@ -422,7 +423,7 @@ Retrieves of one org at API 66.0, 67.0 and 68.0 hold documents that the TypeScri
 | Generated types implementing `MetadataType` | 1721 | 1001 |
 | Generated types implementing `SettingsType` | 261 | 306 |
 | Generated types implementing `JsonSerializable` | 261 | 365 |
-| Types removed | | 319 |
+| Types removed | | 320 |
 | Types added | | 852 |
 | Types whose module path changed | | 1387 |
 | Fields removed from types in both versions | | 749 |
@@ -461,6 +462,7 @@ Retrieves of one org at API 66.0, 67.0 and 68.0 hold documents that the TypeScri
 - `metadata::messaging`: `ConvReasonReportDefinition`, `ConvReasonReportSegmentDef`, `MessagingChannelParameterValueMapping`, `MessagingChannelTargetLookupValueType`
 - `metadata::omnichannel`: `WorkSkillRouting`, `WorkSkillRoutingAttribute`
 - `metadata::omnistudio`: `FlexiPageCompSchemaPropertyDef`, `FlexipageDataSource`, `FlexipageDataSourceModeEnum`, `FlexipageDataSourceTypeEnum`, `FlexipageSchemaPropType`
+- `metadata::picklists`: `Picklist`
 - `metadata::platformevents`: `EventDelivery`, `EventDeliveryType`, `EventParameterMap`, `EventSubscription`, `EventSubtype`, `PlatformLicenseDefinition`, `PlatformSchemaContentType`
 - `metadata::policies`: `PolicyRuleDefinitionClauseConjunction`, `PolicyRuleDefinitionCondition`, `PolicyRuleResourceDomain`, `PolicyRuleValueSet`
 - `metadata::quickactions`: `GlobalPicklist`, `GlobalPicklistValue`, `QuickActionParameterType`, `QuickActionParameters`
@@ -819,6 +821,7 @@ Features in both versions whose own list changed, other than `full` and `metadat
 | `org-shape` | `settings` | `scratch-org-settings` |
 | `packaging` |  | `dep:secrecy` |
 | `reports` |  | `folders` |
+| `schemars` |  | `schemars/rust_decimal1` |
 | `search` |  | `objects` |
 | `settings` |  | `businessrules` |
 
@@ -943,393 +946,395 @@ None.
 
 ## Types whose module path changed (1387)
 
-| From | To | Types |
-|---|---|---|
-| `common::enums` | `common` | `Encoding`, `FilterOperation`, `FilterScope`, `ForecastCategories`, `Language`, `SortOrder`, `UiBehavior`, `WebLinkAvailability`, `WebLinkDisplayType`, `WebLinkPosition`, `WebLinkType`, `WebLinkWindowType` |
-| `common::enums` | `metadata::automation` | `ActionEmailRecipientTypes`, `ActionEmailSenderType`, `ActionTaskAssignedToTypes`, `FieldUpdateOperation` |
-| `common::enums` | `metadata::layouts` | `SummaryLayoutStyle` |
-| `common::enums` | `metadata::metadata_api` | `DeployStatus`, `ManageableState`, `RetrieveStatus` |
-| `common::enums` | `metadata::objects` | `Article`, `DeleteConstraint`, `DeploymentStatus`, `EncryptedFieldMaskChar`, `EncryptedFieldMaskType`, `FieldManageability`, `FieldType`, `Gender`, `Possessive`, `SetupObjectVisibility`, `StartsWith`, `TreatBlanksAs` |
-| `common::enums` | `metadata::omnistudio` | `ComponentInstancePropertyTypeEnum` |
-| `common::enums` | `metadata::permissions` | `TabVisibility` |
-| `common::enums` | `metadata::platformevents` | `PlatformCacheType` |
-| `common::enums` | `metadata::reports` | `ChartBackgroundDirection`, `ChartLegendPosition`, `ChartPosition`, `ChartRangeType`, `ChartTheme`, `ChartType`, `ChartUnits` |
-| `common::enums` | `metadata::transactionsecurity` | `MonitoredEvents` |
-| `common::enums` | `packaging::packages` | `APIAccessLevel` |
-| `metadata::activation` | `metadata::businessrules` | `ContextRuleStatus`, `ContextRuleUsageType` |
-| `metadata::activation` | `metadata::contextservice` | `ContextAttrHydrationDetail`, `ContextAttribute`, `ContextAttributeDataType`, `ContextAttributeFieldType`, `ContextAttributeMapping`, `ContextDefinition`, `ContextDefinitionFilter`, `ContextDefinitionReference`, `ContextDefinitionVersion`, `ContextMapping`, `ContextMappingConfig`, `ContextMappingConfigUsageType`, `ContextMappingIntent`, `ContextMappingIntentType`, `ContextNode`, `ContextNodeAttrDictionary`, `ContextNodeMapping`, `ContextTag` |
-| `metadata::activation` | `metadata::enablement` | `EnablementAggregationType`, `EnablementFilterOperator`, `EnablementMeasureDefinition`, `EnablementMeasureFilterDefinition`, `EnablementMeasureRelatedObjectDefinition`, `EnablementMeasureSourceObjectDefinition`, `EnablementProgramDefinition`, `EnablementProgramSection`, `EnablementProgramTask`, `EnablementProgramTaskCmsContent`, `EnablementProgramTaskCustomContent`, `EnablementProgramTaskExercise`, `EnablementProgramTaskExternalContent`, `EnablementProgramTaskFeedbackContent`, `EnablementProgramTaskMilestone`, `EnablementProgramTaskMilestoneMeasure` |
-| `metadata::ai` | `common` | `GenAiBotToneType` |
-| `metadata::ai` | `metadata::chatbot` | `MlDomain`, `MlIntent`, `MlIntentUtterance`, `MlRelatedIntent`, `MlSlotClass`, `MlSlotClassDataType`, `MlSlotClassExtractionType`, `MlSlotClassValue` |
-| `metadata::ai` | `metadata::translations` | `AiCoachAgentScnrDefTranslation`, `PromptTranslation`, `PromptVersionTranslation` |
-| `metadata::analytics` | `metadata::cganalytics` | `AnalyticsDatasetDefinition` |
-| `metadata::analytics` | `metadata::consentbannersettings` | `DatasetColumnDataType` |
-| `metadata::analytics` | `metadata::layouts` | `AnalyticsCloudComponentLayoutItem` |
-| `metadata::applications` | `common` | `ApplicationSourceType` |
-| `metadata::applications` | `metadata::automation` | `Approver` |
-| `metadata::applications` | `metadata::b2cloyaltymanagementplus` | `AppDomainUsageType`, `ApplicationSubtypeDefinition` |
-| `metadata::applications` | `metadata::benefitmanagement` | `ApplicationObjectName`, `ApplicationRecordTypeConfig`, `ApplicationUsageType` |
-| `metadata::applications` | `settings::org_settings` | `ApplePushEnvironmentType`, `ApptAssistantRadiusUnit` |
-| `metadata::assessments` | `metadata::omnistudioorgperm` | `AssessmentDefinitionMetadata` |
-| `metadata::automation` | `common` | `WorkflowActionReference`, `WorkflowActionType` |
-| `metadata::automation` | `metadata::objects` | `WorkflowTaskTranslation` |
-| `metadata::automation` | `metadata::workflowflowactionfeature` | `WorkflowFlowActionParameter` |
-| `metadata::batch` | `metadata::accountingsubledgergrowthedition` | `BatchCalcJobAggregateField`, `BatchCalcJobAggregateFunction`, `BatchCalcJobAtomicWritebackRelationship`, `BatchCalcJobCSVDelimiter`, `BatchCalcJobCustomNodeParameter`, `BatchCalcJobDataType`, `BatchCalcJobDatasourceField`, `BatchCalcJobDatasourceType`, `BatchCalcJobDefRunMode`, `BatchCalcJobDefinition`, `BatchCalcJobFileSource`, `BatchCalcJobFilterCriteria`, `BatchCalcJobFilterOperator`, `BatchCalcJobFrcstAccuracy`, `BatchCalcJobFrcstGrpFld`, `BatchCalcJobFrcstModel`, `BatchCalcJobFrcstPeriodType`, `BatchCalcJobFrcstSeasonality`, `BatchCalcJobJoinKey`, `BatchCalcJobJoinResultField`, `BatchCalcJobOrderByField`, `BatchCalcJobOrderType`, `BatchCalcJobParameterDataType`, `BatchCalcJobSourceJoinType`, `BatchCalcJobTransformAddedField`, `BatchCalcJobTransformDroppedField`, `BatchCalcJobTransformType`, `BatchCalcJobWritebackKeyType`, `BatchCalcJobWritebackMapping`, `BatchCalcJobWritebackOpn`, `BatchCalcJobWritebackType`, `BatchCalcProcessType`, `BatchJobDefinitionStatus` |
-| `metadata::batch` | `metadata::advanceddecisiontable` | `BatchDataSource`, `BatchDataSourceOrderField`, `BatchDataSrcFilterCriteria`, `BatchProcessJobDefinition` |
-| `metadata::batch` | `metadata::ai` | `BatchInputSourceType` |
-| `metadata::batch` | `metadata::metadata_api` | `AsyncRequestState`, `AsyncResult` |
-| `metadata::bots` | `common` | `BotDialog`, `BotInvocation`, `BotInvocationMapping`, `BotInvocationMappingType`, `BotMessage`, `BotNavigation`, `BotNavigationLink`, `BotNavigationType`, `BotQuickReplyOption`, `BotQuickReplyType`, `BotStep`, `BotStepCondition`, `BotStepConditionOperatorType`, `BotStepType`, `BotType`, `BotVariableOperand`, `BotVariableOperation`, `BotVariableOperationType`, `BotWidgetType` |
-| `metadata::bots` | `metadata::chatbot` | `Bot`, `BotBlock`, `BotBlockVersion`, `BotDialogGroup`, `BotSourceType`, `BotTemplate`, `BotVersion` |
-| `metadata::bots` | `metadata::messaging` | `BotProvider` |
-| `metadata::bots` | `metadata::translations` | `BotBlockTranslation`, `BotBlockVersionTranslation`, `BotDialogTranslation`, `BotMessageTranslation`, `BotQuickReplyOptionTranslation`, `BotStepTranslation`, `BotTemplateTranslation`, `BotTranslation`, `BotVariableOperationTranslation`, `BotVersionTranslation` |
-| `metadata::businessrules` | `metadata::automation` | `BusinessHoursSourceType`, `RuleEntry` |
-| `metadata::businessrules` | `metadata::b2bloyaltymanagement` | `BusinessKnowledgeModel` |
-| `metadata::businessrules` | `metadata::b2cloyaltymanagementplus` | `BusinessProcessTypeDefinition` |
-| `metadata::businessrules` | `metadata::cpq` | `RuleStatus` |
-| `metadata::businessrules` | `metadata::enforceomatic` | `RuleConsumer`, `RulePrincipalScopeType`, `RuleResourceScopeType` |
-| `metadata::businessrules` | `metadata::surveyadvancedfeatures` | `BusinessProcessDefinition`, `BusinessProcessFeedback`, `BusinessProcessGroup` |
-| `metadata::callcenter` | `metadata::byotexternaltelephonyplatformlicense` | `CallCenterRoutingMap` |
-| `metadata::callcenter` | `metadata::integration` | `CalloutStatus` |
-| `metadata::channels` | `metadata::messaging` | `ChannelMode` |
-| `metadata::channels` | `metadata::objectlinking` | `ChannelObjectLinkingRule`, `ChannelType` |
-| `metadata::channels` | `metadata::objects` | `Channel` |
-| `metadata::channels` | `metadata::recordactions` | `ChannelSource` |
-| `metadata::codecoverage` | `metadata::channels` | `CodeFeature`, `CodeProvider`, `CodeProvisioningStatus`, `CodeStatus`, `CodeSubType` |
-| `metadata::codecoverage` | `metadata::metadata_api` | `CodeCoverageResult`, `CodeCoverageWarning`, `CodeLocation` |
-| `metadata::commerce` | `common` | `OrderLifeCycleType`, `ProductGrouping`, `WebStoreType` |
-| `metadata::commerce` | `metadata::b2bloyaltymanagement` | `ProductSpecificationRecType`, `ProductSpecificationType` |
-| `metadata::commerce` | `metadata::b2ccommercegmv` | `WebStoreTemplate` |
-| `metadata::commerce` | `metadata::highscaleorders` | `ProductAttributeSet`, `ProductAttributeSetItem` |
-| `metadata::commerce` | `metadata::industriesepcmvpnext` | `ProductAttrDisplayConfig` |
-| `metadata::commerce` | `metadata::webstoredefinitionenabled` | `WebStoreBundle` |
-| `metadata::components` | `metadata::omnistudio` | `ComponentInstance`, `ComponentInstanceProperty`, `ComponentInstancePropertyList`, `ComponentInstancePropertyListItem` |
-| `metadata::components` | `metadata::recordactions` | `ComponentName` |
-| `metadata::conditions` | `metadata::cpq` | `ConditionAggregationFunction`, `ConditionFilterInputValueType`, `ConditionFilterOperator`, `ConditionLogic`, `ConditionType` |
-| `metadata::cpq` | `common` | `PricingStrategy` |
-| `metadata::cpq` | `metadata::salesforcepricing` | `PricingActionParameters`, `PricingElementType`, `PricingProcedureOutputMap`, `PricingRecipe`, `PricingRecipeTableMapping` |
-| `metadata::custommetadata` | `metadata::agentforceforpartnersonwhatsapp` | `CustomChannelConnectedAppType` |
-| `metadata::custommetadata` | `metadata::integration` | `CustomHttpHeader` |
-| `metadata::custommetadata` | `metadata::layouts` | `CustomConsoleComponents` |
-| `metadata::custommetadata` | `metadata::objects` | `CustomSettingsType` |
-| `metadata::custommetadata` | `metadata::translations` | `CustomLabelTranslation`, `CustomPageWebLinkTranslation`, `CustomTabTranslation` |
-| `metadata::datacloud` | `common` | `DataConnectionStatus`, `DataConnectorType` |
-| `metadata::datacloud` | `metadata::advanceddecisiontable` | `DataSourceType` |
-| `metadata::datacloud` | `metadata::consentbannersettings` | `DatatableDataType` |
-| `metadata::datacloud` | `metadata::reports` | `DataCategoryFilterOperation` |
-| `metadata::datacloud` | `metadata::translations` | `DataConnectorAttributeOptTranslation`, `DataConnectorAttributeTranslation`, `DataConnectorErrorTranslation`, `DataConnectorTranslation` |
-| `metadata::decisions` | `common` | `CalculatedInsightCreationType`, `ExpsSetDataType`, `ExpsSetInterfaceSourceType`, `ExpsSetProcessType` |
-| `metadata::decisions` | `metadata::advanceddecisiontable` | `DecisionMatrixColumnType`, `DecisionMatrixDataType`, `DecisionMatrixDefStatus`, `DecisionMatrixDefinition`, `DecisionMatrixDefinitionVersion`, `DecisionMatrixDefinitionVersionColumn`, `DecisionMatrixType`, `DecisionTable`, `DecisionTableCollectOperator`, `DecisionTableConditionType`, `DecisionTableDataSourceType`, `DecisionTableDatasetLink`, `DecisionTableDownloadStatus`, `DecisionTableExecutionType`, `DecisionTableHitPolicy`, `DecisionTableOperator`, `DecisionTableParameter`, `DecisionTableParameterType`, `DecisionTableRefreshStatus`, `DecisionTableSortType`, `DecisionTableSourceCriteria`, `DecisionTableStatus`, `DecisionTableType`, `DecisionTableUploadStatus`, `DecisionTblDatasetParameter`, `ExpressionSetDefinition`, `ExpsSetExecutionScale`, `ExpsSetUsageSubtype` |
-| `metadata::decisions` | `metadata::ai` | `ExpressionType` |
-| `metadata::decisions` | `metadata::b2bloyaltymanagement` | `ExpressionSetAdvancedCondition`, `ExpressionSetAggregation`, `ExpressionSetAssignment`, `ExpressionSetConditionCriteria`, `ExpressionSetConditionExpression`, `ExpressionSetCustomElement`, `ExpressionSetDecisionTable`, `ExpressionSetDefinitionVersion`, `ExpressionSetElementParameter`, `ExpressionSetStep`, `ExpressionSetSubExpression`, `ExpressionSetVariable`, `ExpressionSetVariableField`, `ExpsSetAggregationFunction`, `ExpsSetConditionOperator`, `ExpsSetStatus`, `ExpsSetStepType`, `ExpsSetValueType`, `ExpsSetVariableLookupType`, `ExpsSetVariableType` |
-| `metadata::decisions` | `metadata::b2cloyaltymanagementplus` | `ExpressionSetMessageToken`, `ExpressionSetStepType` |
-| `metadata::decisions` | `metadata::businessrulesengine` | `ExpressionSetObjectAlias`, `ExpressionSetObjectAliasField`, `ExpsSetObjectDataType` |
-| `metadata::decisions` | `metadata::datacloud` | `CalculatedInsightDefinitionType` |
-| `metadata::decisions` | `metadata::embeddedaiformfg` | `CalculationFrequency` |
-| `metadata::deploy` | `metadata::metadata_api` | `DeployDetails`, `DeployMessage`, `DeployProblemType`, `DeployResult` |
-| `metadata::digitalexperience` | `metadata::communities` | `DigitalExperienceConfig` |
-| `metadata::discovery` | `metadata::cganalytics` | `DiscoveryAIModelStatus`, `DiscoveryAlgorithmType`, `DiscoveryCustomPrescribableFieldDefinition`, `DiscoveryDeployedModel`, `DiscoveryFieldMap`, `DiscoveryFieldMapSourceType`, `DiscoveryFilter`, `DiscoveryFilterFieldType`, `DiscoveryFilterOperator`, `DiscoveryFilterValue`, `DiscoveryFilterValueType`, `DiscoveryGoal`, `DiscoveryGoalOutcome`, `DiscoveryModelCard`, `DiscoveryModelField`, `DiscoveryModelFieldType`, `DiscoveryModelRuntimeType`, `DiscoveryModelSourceType`, `DiscoveryModelTransform`, `DiscoveryOutcomeGoal`, `DiscoveryPredictionType`, `DiscoveryPrescribableField`, `DiscoveryPushbackType`, `DiscoveryStoryOutcome` |
-| `metadata::documents` | `metadata::actionableeventorchestration` | `DocumentType` |
-| `metadata::documents` | `metadata::benefitmanagement` | `DocumentCategory`, `DocumentCategoryDocumentType`, `DocumentGenerationMechanism`, `DocumentGenerationSetting`, `DocumentTemplateStatus`, `DocumentTemplateType`, `DocumentTemplateUsageType` |
-| `metadata::email` | `settings::org_settings` | `EmailToCaseOnFailureActionType`, `EmailToCaseRoutingAddress`, `EmailToCaseRoutingAddressType` |
-| `metadata::experience` | `common` | `SiteType` |
-| `metadata::experience` | `metadata::communities` | `CommunityBaseTemplate`, `CommunityCustomThemeLayoutType`, `CommunityRoles`, `CommunityTemplateBundleInfo`, `CommunityTemplateBundleInfoType`, `CommunityTemplateCategory`, `CommunityTemplateDefinition`, `CommunityTemplatePageSetting`, `CommunityThemeDefinition`, `CommunityThemeLayoutType`, `CommunityThemeRouteOverride`, `CommunityThemeSetting`, `ExperienceBundle`, `ExperienceResource`, `ExperienceResources`, `Network`, `NetworkEmailTmplAllowlist`, `NetworkMemberGroup`, `NetworkPageOverride`, `NetworkPageOverrideSetting`, `NetworkStatus`, `NetworkTabSet`, `NetworkUserType`, `Site`, `SitesArchiveStatus` |
-| `metadata::experience` | `settings::org_settings` | `NetworkAccess` |
-| `metadata::explainability` | `metadata::b2bloyaltymanagement` | `ExplainabilityMessageTemplateTokenMapping` |
-| `metadata::explainability` | `metadata::b2cloyaltymanagementplus` | `ExplainabilityActionDefinition`, `ExplainabilityActionVersion`, `ExplainabilityMsgTemplate` |
-| `metadata::explainability` | `metadata::translations` | `ExplainabilityMsgTemplateFieldTranslation` |
-| `metadata::externalapps` | `metadata::admissionsconnectuser` | `ExternalTrackingVendor` |
-| `metadata::externalapps` | `metadata::genaiassessmentquestions` | `ExternalStoragePrvdConfig` |
-| `metadata::externalapps` | `metadata::integration` | `ExternalCredentialParamType`, `ExternalCredentialParameter`, `ExternalDataSourceType`, `ExternalPrincipalType` |
-| `metadata::externalapps` | `metadata::messaging` | `ExternalBotType`, `ExternalConversationBotDef` |
-| `metadata::externalapps` | `metadata::networksecurity` | `ExternalConnectionStatus`, `ExternalConnectionType` |
-| `metadata::externalapps` | `settings::org_settings` | `ExternalAppIdTokenConfig`, `ExtlClntAppAndroidPushConfig`, `ExtlClntAppApplePushConfig`, `ExtlClntAppNotificationType`, `ExtlClntAppOauthIpRange`, `ExtlClntAppOauthSettingsAttribute` |
-| `metadata::features` | `metadata::ai` | `FeatureInputType` |
-| `metadata::feed` | `common` | `FeedItemType` |
-| `metadata::feed` | `metadata::layouts` | `FeedLayoutComponentType`, `FeedLayoutFilterPosition`, `FeedLayoutFilterType` |
-| `metadata::feed` | `settings::org_settings` | `FeedItemDisplayFormat` |
-| `metadata::fieldmappings` | `metadata::advanceddecisiontable` | `ResourceInitializationType` |
-| `metadata::fieldmappings` | `metadata::automation` | `FieldMapping`, `FieldMappingField`, `FieldMappingRow` |
-| `metadata::fieldmappings` | `metadata::enforceomatic` | `ResourceTransform` |
-| `metadata::fieldmappings` | `metadata::objectmappings` | `FieldSourceTargetMap` |
-| `metadata::fieldmappings` | `metadata::objects` | `FieldSetItem`, `FieldSetTranslation` |
-| `metadata::fieldmappings` | `metadata::omnistudio` | `FieldInstance`, `FieldInstanceProperty` |
-| `metadata::fieldmappings` | `metadata::quickactions` | `FieldOverride` |
-| `metadata::fieldmappings` | `metadata::scheduling` | `FieldValue` |
-| `metadata::flows` | `common` | `FlowDataType`, `FlowProcessType` |
-| `metadata::flows` | `metadata::metadata_api` | `FlowCoverageResult`, `FlowCoverageWarning` |
-| `metadata::flows` | `metadata::translations` | `FlowChoiceTranslation`, `FlowChoiceUserInputTranslation`, `FlowComplexLiteralTranslation`, `FlowCustomErrorMessageTranslation`, `FlowDefinitionTranslation`, `FlowFerovTranslation`, `FlowInputParameterTranslation`, `FlowInputValidationRuleTranslation`, `FlowOrchestrationStageTranslation`, `FlowOrchestrationStepTranslation`, `FlowScreenFieldTranslation`, `FlowScreenTranslation`, `FlowStageTranslation`, `FlowTextTemplateTranslation`, `FlowTranslation` |
-| `metadata::folders` | `common` | `FolderAccessTypes`, `FolderShare`, `FolderShareAccessLevel`, `FolderSharedToType`, `PublicFolderAccess` |
-| `metadata::folders` | `metadata::batch` | `PublicGroups` |
-| `metadata::forecasting` | `common` | `AdvAcctFcstAggregationType`, `AdvAcctFcstComputationMethod`, `AdvAcctFcstMeasureType`, `AdvAcctForecastMeasureDef`, `AdvAcctFrcstDisplayGroup`, `AdvAcctFrcstDisplayGroupType`, `AdvAcctFrcstDplyGroupItem` |
-| `metadata::forecasting` | `metadata::embeddedaiformfg` | `AdvAccForecastSetStatus`, `AdvAccountForecastFormula`, `AdvAccountForecastPeriod`, `AdvAccountForecastSet`, `AdvAcctFcstCalcFrequency`, `AdvAcctFcstFormulaType`, `AdvAcctForecastAdjPeriod`, `AdvAcctForecastDimSource`, `AdvAcctForecastDimension`, `AdvAcctForecastPeriodGroup` |
-| `metadata::forecasting` | `settings::org_settings` | `ForecastingCategoryMapping`, `ForecastingDateType`, `ForecastingObjectListLabelMapping` |
-| `metadata::identity` | `common` | `SamlInitiationMethod` |
-| `metadata::identity` | `metadata::b2cloyaltymanagementplus` | `IdentityVerificationProcDef`, `IdentityVerificationSearchLayoutType` |
-| `metadata::identity` | `metadata::disclosureframework` | `AuthoringMode` |
-| `metadata::identity` | `metadata::externalapps` | `IdentityProviderAuthFlow`, `IdentityProviderAuthProtocol` |
-| `metadata::identity` | `metadata::integration` | `AuthenticationProtocol`, `SamlEncryptionType`, `SamlIdpSLOBinding`, `SamlNameIdFormatType`, `SamlSigningAlgoType`, `SamlSubjectType` |
-| `metadata::identity` | `metadata::permissions` | `LoginFlow`, `LoginFlowType` |
-| `metadata::identity` | `metadata::translations` | `IdentityVerificationFieldTranslation` |
-| `metadata::industries` | `metadata::brokerage` | `InsPlcyCoverageSpecConfig` |
-| `metadata::industries` | `metadata::contextservice` | `InsPolicyLifecycleConfig`, `InsPolicyLifecycleProcess` |
-| `metadata::industries` | `metadata::embeddedaiformfg` | `MfgProgramTemplate`, `MfgProgramTemplateItem`, `MfgProgramTemplateStatus`, `MfgProgramTransformationType` |
-| `metadata::industries` | `metadata::genaiassessmentquestions` | `CareLimitType`, `CareLimitTypeMetricType`, `CareProviderAfflRoleConfig`, `CareProviderAfflType`, `CareProviderSearchConfig`, `CareSystemFieldMapping` |
-| `metadata::industries` | `metadata::healthcloudstarter` | `CareRequestConfiguration`, `CareRequestRecords` |
-| `metadata::industries` | `metadata::insurancebrokerage` | `InsPlcyLineOfBusConfig`, `InsPolicyManagementConfig`, `InsRatePlanCmsnConfig`, `InsRatePlanCmsnConfigCalcType`, `InsRatePlanTypeConfig` |
-| `metadata::industries` | `metadata::materialityassessment` | `VehicleAssetEmssnSrcCnfg`, `VehicleAssetType` |
-| `metadata::invocable` | `common` | `InvocableActionType` |
-| `metadata::layouts` | `common` | `LayoutSectionStyle`, `PlatformActionList`, `PlatformActionListItem`, `QuickActionList`, `QuickActionListItem` |
-| `metadata::layouts` | `metadata::objects` | `LayoutSectionTranslation`, `LayoutTranslation` |
-| `metadata::lifesciences` | `metadata::industriesunifiedinventory` | `LifeSciAssignmentLevel`, `LifeSciCategoryType`, `LifeSciConfigAssignment`, `LifeSciConfigCategory`, `LifeSciConfigCategoryType`, `LifeSciConfigFieldDataType`, `LifeSciConfigFieldValue`, `LifeSciConfigRecord` |
-| `metadata::lightning` | `metadata::lwc` | `LightningMessageField` |
-| `metadata::loyalty` | `metadata::b2bloyaltymanagement` | `BenefitAction`, `BenefitActionDataType`, `BenefitActionParameter`, `BenefitActionParameterValue`, `LoyaltyPgmProcActParamOper`, `LoyaltyPgmProcActParamType`, `LoyaltyPgmProcActionType`, `LoyaltyPgmProcCondOperator`, `LoyaltyPgmProcCondType`, `LoyaltyPgmProcCrudActType`, `LoyaltyPgmProcExecutionType`, `LoyaltyPgmProcParmDataType`, `LoyaltyPgmProcParmType`, `LoyaltyPgmProcRuleStatus`, `LoyaltyPgmProcRuleType`, `LoyaltyPgmProcStatus`, `LoyaltyProgramProcess`, `LoyaltyProgramProcessAction`, `LoyaltyProgramProcessActionParameter`, `LoyaltyProgramProcessCondition`, `LoyaltyProgramProcessConditionFilterCriteria`, `LoyaltyProgramProcessParameter`, `LoyaltyProgramProcessRule`, `LoyaltyProgramProcessRuleStepMapping`, `LoyaltyProgramSetup` |
-| `metadata::managedcontent` | `metadata::communities` | `ManagedTopics` |
-| `metadata::managedcontent` | `metadata::digitalexperience` | `ManagedContentSpaceModuleStatusEnum` |
-| `metadata::mappings` | `metadata::accountingsubledgergrowthedition` | `MappingBehaviorType` |
-| `metadata::mappings` | `metadata::automation` | `MappingOperation` |
-| `metadata::mappings` | `metadata::embeddedaiformfg` | `MappingUsageType` |
-| `metadata::mappings` | `metadata::objects` | `MappingAlertType` |
-| `metadata::marketing` | `metadata::communities` | `Audience`, `AudienceCriteria`, `AudienceCriteriaType`, `AudienceCriteriaValue`, `AudienceCriterion`, `AudienceCriterionOperator`, `AudienceCriterionType` |
-| `metadata::marketing` | `metadata::marketingappextaction` | `MarketingAppExtAction`, `MarketingAppExtension` |
-| `metadata::marketing` | `metadata::objects` | `MktDataLakeAttributes`, `MktDataLakeFieldAttributes`, `MktDataModelAttributes`, `MktDataModelFieldAttributes`, `MktDataModelFieldUsageTag` |
-| `metadata::marketing` | `metadata::pardotadvanced` | `MarketingAppExtActivity` |
-| `metadata::messaging` | `common` | `ConversationContextVariable`, `ConversationContextVariableMapping`, `ConversationDataType`, `ConversationDefinitionLogicalOperatorType`, `ConversationDefinitionRichMessage`, `ConversationDefinitionStepGoalMapping`, `ConversationInvocableTargetType`, `ConversationMappingType`, `ConversationMessageExecutionType`, `ConversationRecordLookup`, `ConversationRecordLookupCondition`, `ConversationRecordLookupField`, `ConversationSystemMessage`, `ConversationSystemMessageMapping`, `ConversationSystemMessageParamType`, `ConversationSystemMessageType`, `ConversationVariable`, `ConversationVariableCollectionType`, `ConversationVariableOperandSourceType`, `ConversationVariableType`, `ConversationVariableVisibilityType` |
-| `metadata::messaging` | `metadata::agentforceforpartnersonwhatsapp` | `ConversationChannelDefinition`, `ConversationVendorInfo`, `ConversationVendorType` |
-| `metadata::messaging` | `metadata::chatbot` | `ConvDefBlockVersionStatus`, `ConversationDefinitionChannelProvider`, `ConversationDefinitionGoal`, `ConversationDefinitionNlpProvider`, `ConversationDefinitionNlpProviderType`, `ConversationDefinitionPlanner`, `ConversationSystemDialog`, `ConversationSystemDialogType` |
-| `metadata::messaging` | `metadata::experience` | `ChatterAnswersReputationLevel` |
-| `metadata::messaging` | `metadata::servicecloud` | `MessagingChannelParameterType` |
-| `metadata::messaging` | `metadata::translations` | `ConversationMessageConstantValueTranslation`, `ConversationMessageDefinitionTranslation` |
-| `metadata::navigation` | `metadata::communities` | `NavigationLinkSet`, `NavigationMenu`, `NavigationMenuItem`, `NavigationMenuItemBranding`, `NavigationSubMenu` |
-| `metadata::nba` | `metadata::communities` | `RecommendationAudience`, `RecommendationAudienceDetail`, `RecommendationChannel`, `RecommendationDefinition`, `RecommendationDefinitionDetail` |
-| `metadata::objectmappings` | `common` | `ObjectMapping`, `ObjectMappingField` |
-| `metadata::objectmappings` | `metadata::accesspropagation` | `ObjectAccessLevel` |
-| `metadata::objectmappings` | `metadata::datacloud` | `ObjectUsage` |
-| `metadata::objectmappings` | `metadata::embeddedaiformfg` | `ObjectHierarchyRelationship` |
-| `metadata::objectmappings` | `metadata::genaiassessmentquestions` | `ObjectRelationshipType` |
-| `metadata::objectmappings` | `metadata::objectlinking` | `ObjectToLink` |
-| `metadata::objectmappings` | `metadata::objects` | `ObjectNameCaseValue` |
-| `metadata::objectmappings` | `metadata::reports` | `ObjectFilterOperator`, `ObjectRelationship` |
-| `metadata::objectmappings` | `metadata::scheduling` | `ObjectiveParameterKey` |
-| `metadata::objectmappings` | `settings::org_settings` | `ObjectMappingItem`, `ObjectSearchSetting` |
-| `metadata::objects` | `common` | `ActionOverride`, `ActionOverrideType` |
-| `metadata::objects` | `metadata::b2ccommercegmv` | `CustomFieldDisplay`, `CustomFieldDisplayType` |
-| `metadata::omnistudio` | `metadata::admissionsconnectuser` | `OmniExtTrackingDef`, `OmniInteractionAccessConfig`, `OmniInteractionConfig`, `OmniTrackingGroup`, `OmniTrackingGroupType` |
-| `metadata::omnistudio` | `metadata::eanduagentforce` | `OmniSpvsrConfigAIAgent`, `OmniSuperSkillVisibilityType`, `OmniSupervisorActionName`, `OmniSupervisorActionTab`, `OmniSupervisorConfig`, `OmniSupervisorConfigAction`, `OmniSupervisorConfigGroup`, `OmniSupervisorConfigProfile`, `OmniSupervisorConfigQueue`, `OmniSupervisorConfigSkill`, `OmniSupervisorConfigTab`, `OmniSupervisorConfigUser`, `OmniSupervisorTabType` |
-| `metadata::omnistudio` | `metadata::omnistudioorgperm` | `OmniAssessmentTaskMetadata`, `OmniDataTransform`, `OmniDataTransformInputType`, `OmniDataTransformItem`, `OmniIntegrationProcedure`, `OmniProcessElement`, `OmniProcessType`, `OmniScript`, `OmniUiCard`, `OmniUiCardType` |
-| `metadata::permissions` | `common` | `ProfileActionOverride`, `ProfileObjectPermissions` |
-| `metadata::permissions` | `metadata::objects` | `ProfileSearchLayouts`, `SharingModel`, `SharingReasonTranslation`, `SharingRecalculation` |
-| `metadata::picklists` | `metadata::metadata_api` | `PicklistEntry` |
-| `metadata::picklists` | `metadata::objects` | `PicklistValueTranslation` |
-| `metadata::platformevents` | `common` | `PlatformActionListContext`, `PlatformActionType` |
-| `metadata::platformevents` | `metadata::custommetadata` | `NotificationActionType` |
-| `metadata::platformevents` | `metadata::eventlogfile` | `EventLogObject` |
-| `metadata::platformevents` | `metadata::integration` | `EventRelayAdminState`, `EventRelayUsageType`, `PlatformEventChannelEventType`, `PlatformEventChannelType` |
-| `metadata::platformevents` | `metadata::managedcontent` | `EventSubscriptionAdminState`, `EventSubscriptionReplayPreset` |
-| `metadata::platformevents` | `metadata::objects` | `PlatformEventPublishBehavior`, `PlatformEventType` |
-| `metadata::platformevents` | `metadata::quickactions` | `PlatformActionGroupCategory` |
-| `metadata::policies` | `metadata::assetscheduling` | `PolicyApplicableDuration` |
-| `metadata::policies` | `metadata::enforceomatic` | `PolicyRuleDefinition`, `PolicyRuleDefinitionSet` |
-| `metadata::policies` | `metadata::externalapps` | `PolicyAction` |
-| `metadata::portals` | `metadata::commonprm` | `PortalDelegablePermissionSet` |
-| `metadata::quickactions` | `metadata::admissionsconnectuser` | `ActionPlanTemplate`, `ActionPlanTemplateItem`, `ActionPlanTemplateItemDependency`, `ActionPlanTemplateItemValue`, `ActionPlanTemplateType` |
-| `metadata::quickactions` | `metadata::objects` | `QuickActionParametersTranslation`, `QuickActionTranslation` |
-| `metadata::quickactions` | `metadata::translations` | `GlobalQuickActionTranslation` |
-| `metadata::recordactions` | `metadata::associationengine` | `RecordAggregationDefinition`, `RecordAggregationDefinitionAggregationType`, `RecordAggregationDefinitionStatus`, `RecordAggregationJoinCondition`, `RecordAggregationJoinConditionType`, `RecordAggregationObject`, `RecordAlertCategory`, `RecordAlertDataSource`, `RecordAlertDataSourceType`, `RecordAlertTemplate` |
-| `metadata::recordactions` | `metadata::automation` | `RecordEditabilityType` |
-| `metadata::recordactions` | `metadata::flows` | `RecordTriggerType` |
-| `metadata::recordactions` | `metadata::objects` | `RecordTypeTranslation` |
-| `metadata::recordactions` | `metadata::picklists` | `RecordTypePicklistValue` |
-| `metadata::relatedrecords` | `metadata::accesspropagation` | `RelatedRecordAccessDef`, `RelatedRecordAccessDefShareTo`, `RelatedRecordAccessDefStatus`, `RelatedRecordAccessFltr`, `RelatedRecordAccessMap` |
-| `metadata::relatedrecords` | `metadata::actionableeventorchestration` | `RelatedRecordAssocCriteria` |
-| `metadata::relatedrecords` | `metadata::layouts` | `RelatedContent`, `RelatedContentItem` |
-| `metadata::reports` | `common` | `ReportSummaryType` |
-| `metadata::reports` | `metadata::analytics` | `ReportJobSourceTypes` |
-| `metadata::reports` | `metadata::layouts` | `ReportChartComponentLayoutItem`, `ReportChartComponentSize` |
-| `metadata::reports` | `metadata::translations` | `ReportTypeColumnTranslation`, `ReportTypeSectionTranslation`, `ReportTypeTranslation` |
-| `metadata::reputation` | `metadata::communities` | `ReputationBranding`, `ReputationLevel`, `ReputationLevelDefinitions`, `ReputationPointsRule`, `ReputationPointsRules` |
-| `metadata::reputation` | `metadata::experience` | `ReputationLevels` |
-| `metadata::scheduling` | `metadata::assetscheduling` | `AppointmentAssignmentPolicy`, `AppointmentSchedulingPolicy` |
-| `metadata::scheduling` | `metadata::sfscoremigration` | `SchedulingMode` |
-| `metadata::scheduling` | `settings::org_settings` | `Territory2SettingsOpportunityFilter`, `Territory2SupportedObject` |
-| `metadata::search` | `settings::org_settings` | `SearchSettingsByObject` |
-| `metadata::servicecatalog` | `metadata::applications` | `ServiceCloudConsoleConfig` |
-| `metadata::servicecatalog` | `metadata::b2cloyaltymanagementplus` | `ServiceProcess`, `ServiceProcessAttribute`, `ServiceProcessDependency`, `ServiceProcessItemGroup`, `SvcCatalogItemAttrDataType`, `SvcCatalogItemDependencyType`, `SvcCatalogItemUsageType`, `SvcCtlgItemAttrAttributeType`, `SvcCtlgItemDpndProcType` |
-| `metadata::servicecatalog` | `metadata::customerservicecatalog` | `SvcCatalogCategory`, `SvcCatalogFilterCondition`, `SvcCatalogFilterCriteria`, `SvcCatalogFulfillFlowItem`, `SvcCatalogFulfillmentFlow` |
-| `metadata::servicecatalog` | `metadata::sfscoremigration` | `ServiceScheduleConfig` |
-| `metadata::servicecatalog` | `metadata::translations` | `ServiceProcessAttributeTranslation`, `ServiceProcessItemGroupTranslation` |
-| `metadata::servicecloud` | `common` | `EmbeddedServiceCustomLabel`, `EmbeddedServiceCustomization`, `EmbeddedServiceFeature`, `EmbeddedServiceLabelKey`, `EmbeddedServiceResource`, `EmbeddedServiceResourceType` |
-| `metadata::servicecloud` | `metadata::applications` | `LiveAgentConfig` |
-| `metadata::servicecloud` | `metadata::automation` | `KnowledgeWorkflowAction` |
-| `metadata::servicecloud` | `metadata::emergencymanagement` | `ServiceMgmtKnwlgArtclConfig` |
-| `metadata::servicecloud` | `metadata::liveagent` | `EmbeddedServiceFontSize`, `EmbeddedServiceLiveAgent`, `EmbeddedServiceQuickAction`, `EmbeddedServiceQuickActionType`, `EmbeddedServiceScenario`, `LiveChatAgentConfig`, `LiveChatButton`, `LiveChatButtonDeployments`, `LiveChatButtonInviteEndPosition`, `LiveChatButtonInviteStartPosition`, `LiveChatButtonPresentation`, `LiveChatButtonRoutingType`, `LiveChatButtonSkills`, `LiveChatButtonType`, `LiveChatDeployment`, `LiveChatDeploymentDomainWhitelist` |
-| `metadata::servicecloud` | `metadata::messaging` | `EmbeddedMessagingChannel` |
-| `metadata::servicecloud` | `metadata::objects` | `CaseType` |
-| `metadata::servicecloud` | `settings::org_settings` | `CaseSubjectOption`, `EmbeddedServiceChannelType`, `EmbeddedServiceMenuItem`, `KnowledgeCaseEditor`, `KnowledgeCaseField`, `KnowledgeLanguage`, `KnowledgeLanguageLookupValueType`, `KnowledgeWorkOrderField`, `KnowledgeWorkOrderLineItemField` |
-| `metadata::telemetry` | `metadata::assetconnectedservices` | `TelemetryActionDefStep`, `TelemetryActionDefinition`, `TelemetryActnDefStepAttr`, `TelemetryActnDefStepAttrType`, `TelemetryActnDefStepOpType`, `TelemetryDefinition`, `TelemetryDefinitionVersion` |
-| `metadata::translations` | `metadata::datacloud` | `TranslationAspect` |
-| `metadata::translations` | `metadata::objects` | `StandardFieldTranslation` |
-| `metadata::uiconfig` | `common` | `UiFormulaCriterion`, `UiFormulaRule` |
-| `metadata::uiconfig` | `metadata::applications` | `UiType` |
-| `metadata::uiconfig` | `metadata::commercebuyermessaging` | `UiPreviewMessageTabDef` |
-| `metadata::uiconfig` | `metadata::permissions` | `UiLoginFlowType` |
-| `metadata::useraccess` | `metadata::batch` | `Users` |
-| `metadata::useraccess` | `metadata::communities` | `UserCriteria` |
-| `metadata::useraccess` | `metadata::reports` | `UserDateGranularity`, `UserDateInterval` |
-| `metadata::visualization` | `metadata::analytics` | `VisualizationFieldDisplayCategoryType`, `VisualizationFieldFunctionType`, `VisualizationFieldRoleType`, `VisualizationFieldType` |
-| `metadata::workspace` | `metadata::applications` | `TabLimitConfig`, `WorkspaceMapping` |
-| `settings::org_settings` | `metadata::accountingsubledgergrowthedition` | `AccountingSettings` |
-| `settings::org_settings` | `metadata::accountplans` | `AccountPlanSettings` |
-| `settings::org_settings` | `metadata::actionableeventorchestration` | `AssociationEngineSettings`, `BranchManagementSettings`, `IndustriesContextSettings`, `IndustriesEventOrchSettings`, `InterestTaggingSettings` |
-| `settings::org_settings` | `metadata::agentforceforhealthcloudaddon` | `EinsteinAISettings`, `EinsteinGptSettings` |
-| `settings::org_settings` | `metadata::agentforceforpartnersonwhatsapp` | `LiveMessageSettings` |
-| `settings::org_settings` | `metadata::assetconnectedservices` | `IndustriesConnectedServiceSettings` |
-| `settings::org_settings` | `metadata::associationengine` | `ClaimFinancialSettings` |
-| `settings::org_settings` | `metadata::automotivedealeressentials` | `IndustriesAutomotiveSettings` |
-| `settings::org_settings` | `metadata::b2bcommerce` | `InventorySettings` |
-| `settings::org_settings` | `metadata::b2bloyaltymanagement` | `IndustriesGamificationSettings`, `IndustriesLoyaltySettings`, `ProductCatalogManagementSettings` |
-| `settings::org_settings` | `metadata::billingadvanced` | `BillingSettings`, `PaymentsSharingSettings`, `SequenceServiceSettings` |
-| `settings::org_settings` | `metadata::brokerage` | `IndustriesPricingSettings` |
-| `settings::org_settings` | `metadata::caseclassification` | `EinsteinAgentSettings` |
-| `settings::org_settings` | `metadata::channelpartnerinventory` | `IndustriesChannelPartnerInventorySettings` |
-| `settings::org_settings` | `metadata::chatbot` | `EinsteinDealInsightsSettings` |
-| `settings::org_settings` | `metadata::chatteranswers` | `ChatterAnswersSettings` |
-| `settings::org_settings` | `metadata::claimmgmtfoundation` | `ClaimMgmtFoundationEnabledSettings`, `WarrantyLifecycleMgmtSettings` |
-| `settings::org_settings` | `metadata::commercerlmsubscription` | `DynamicFulfillmentOrchestratorSettings`, `IncludeEstTaxInQuoteCPQSettings`, `IndustriesRatingSettings`, `LargeQuotesandOrdersForRlmSettings`, `ProductConfiguratorSettings`, `RevenueManagementSettings` |
-| `settings::org_settings` | `metadata::commsb2cserviceconsole` | `CommsServiceConsoleSettings` |
-| `settings::org_settings` | `metadata::commscloud` | `TmfOutboundNotificationSettings` |
-| `settings::org_settings` | `metadata::communities` | `NetworkAuthApiSettings` |
-| `settings::org_settings` | `metadata::consumergoods` | `SalesAgreementSettings` |
-| `settings::org_settings` | `metadata::crmuser` | `HighVelocitySalesSettings`, `SalesWorkQueueSettings` |
-| `settings::org_settings` | `metadata::eanducoretimesheetservice` | `LaborCostOptimizationSettings` |
-| `settings::org_settings` | `metadata::einsteinassistant` | `EinsteinAssistantSettings` |
-| `settings::org_settings` | `metadata::embeddedaiformfg` | `AccountForecastSettings`, `AcctMgrTargetSettings` |
-| `settings::org_settings` | `metadata::eventlogfile` | `EventLogObjectSettings` |
-| `settings::org_settings` | `metadata::fleetmanagement` | `IndustriesManufacturingSettings` |
-| `settings::org_settings` | `metadata::genaiassessmentquestions` | `CareBenefitVerifySettings`, `IndustriesLsCommercialSettings` |
-| `settings::org_settings` | `metadata::genreplyrecommendations` | `AIReplyRecommendationsSettings` |
-| `settings::org_settings` | `metadata::globalpromotionsmgmtbasic` | `IndustriesUnifiedPromotionsSettings` |
-| `settings::org_settings` | `metadata::industriesfieldservice` | `IndustriesFieldServiceSettings` |
-| `settings::org_settings` | `metadata::industriesmanufacturing` | `ChannelRevMgmtSettings` |
-| `settings::org_settings` | `metadata::insurancebrokerage` | `IndustriesUsageSettings` |
-| `settings::org_settings` | `metadata::inventoryreplenishment` | `InventoryReplenishmentSettings` |
-| `settings::org_settings` | `metadata::licensingsettings` | `LicensingSettings` |
-| `settings::org_settings` | `metadata::mediaanalytics` | `OpportunityScoreSettings` |
-| `settings::org_settings` | `metadata::mediacloud` | `MediaAdSalesSettings`, `MediaAgentSettings` |
-| `settings::org_settings` | `metadata::mfgserviceconsole` | `MfgServiceConsoleSettings` |
-| `settings::org_settings` | `metadata::multichannelnotificationsfeature` | `ServiceCloudNotificationOrchestratorSettings` |
-| `settings::org_settings` | `metadata::nftcloudentities` | `Web3Settings` |
-| `settings::org_settings` | `metadata::objects` | `ValueSettings` |
-| `settings::org_settings` | `metadata::permissions` | `AccountSharingRuleSettings` |
-| `settings::org_settings` | `metadata::platformevents` | `AppSettings`, `NotificationTypeSettings` |
-| `settings::org_settings` | `metadata::referralmarketing` | `ReferralMarketingSettings` |
-| `settings::org_settings` | `metadata::revsubscriptionmanagement` | `CollectionsDashboardSettings`, `IncludeEstTaxInQuoteSettings`, `InvLatePymntRiskCalcSettings` |
-| `settings::org_settings` | `metadata::salesaccountmanagement` | `SalesDealAgentSettings` |
-| `settings::org_settings` | `metadata::servicecloud` | `EmbeddedServiceAppointmentSettings` |
-| `settings::org_settings` | `metadata::serviceworkforcemanagement` | `WorkforceEngagementSettings` |
-| `uncategorized` | `common` | `AccessMethod`, `CanvasLocationOptions`, `CanvasOptions`, `CountryIsoCode`, `CurrencyIsoCode`, `DefinitionCreationType`, `DevicePlatformType`, `EnforcementType`, `FilterItem`, `FormFactor`, `MessageType`, `Metadata`, `MetadataWithContent`, `PeriodTypes`, `RoleOrTerritory`, `SessionSecurityLevel`, `SharedTo`, `SynonymGroup`, `TaxLocaleType`, `UsageTag` |
-| `uncategorized` | `cross_category::api_schema_types` | `ApiSchemaTypes` |
-| `uncategorized` | `metadata::accesspropagation` | `RRADJctObjFilterLogic`, `RRADSourceObjFilterLogic`, `RRADTargetObjFilterLogic`, `RRAFObjectType`, `RRAFOperator` |
-| `uncategorized` | `metadata::accountingsubledgergrowthedition` | `AccountingFieldMapping`, `AccountingModelConfig`, `AccountingType`, `BtchCalcJobFrcstAggrFld`, `ExecutionPlatformObjectType`, `ExecutionPlatformType`, `ExpectedCashFlowGrouping`, `PaidCashFlowGrouping` |
-| `uncategorized` | `metadata::accountplans` | `AccountPlanObjMeasCalcCond`, `AccountPlanObjMeasCalcDef` |
-| `uncategorized` | `metadata::actionableeventorchestration` | `AssociationEventType`, `AssociationStatusType`, `AssociationType`, `Icon`, `IconUsageType`, `ParticipantRole`, `ParticipantRoleAccessLevel`, `RelationshipGraphDefVersion`, `RelationshipGraphDefinition`, `TimelineObjectDefinition` |
-| `uncategorized` | `metadata::activation` | `ActvPfrmDataConnectorS3`, `ActvPlatformAdncIdentifier`, `ActvPlatformFieldValue`, `ActvPlatformOAuthConnector`, `OAuthProviderType` |
-| `uncategorized` | `metadata::advanceddecisiontable` | `DTParameterDataType`, `DTSourceCriteriaOperator`, `DTSourceCriteriaValueType` |
-| `uncategorized` | `metadata::agentforceforpartnersonwhatsapp` | `ClientAuthMode`, `ConsentOwner`, `RoutingOwner`, `ServerAuthMode` |
-| `uncategorized` | `metadata::ai` | `AIApplication`, `AIApplicationConfig`, `AIApplicationStatus`, `AIApplicationType`, `AIFeatureExtractor`, `AIFilterOperation`, `AIFilterUnit`, `AIPredictionType`, `AIScoringMode`, `AIScoringModelDefVersion`, `AIScoringModelDefVersionMode`, `AIScoringModelDefinition`, `AIScoringStep`, `AIUsecaseDefinition`, `AIUsecaseFieldMapping`, `AIUsecaseModel`, `AIValueType`, `ApiSource`, `AttributeMappingType`, `AttributeType`, `CreatorType`, `ExtractorType`, `MLDataDefinition`, `MLDataDefinitionType`, `MLField`, `MLFieldType`, `MLFilter`, `MLPredictionDefinition`, `MLPredictionDefinitionStatus`, `MLRecommendationDefinition`, `MLRecommendationDefinitionStatus`, `MLRelationType`, `MappedFieldType`, `McpServerDefinition`, `McpServerPromptDefinition`, `McpServerToolApiDefinition`, `McpServerToolDefinition`, `PlannerAttrMappingType`, `PlannerFunctionInvocableTargetType`, `PlannerType`, `PluginType`, `RcmdSourceType`, `SurfaceType` |
-| `uncategorized` | `metadata::analytics` | `AnlytDshbrdWdgtDynamicTkn`, `ReferencedDashboard` |
-| `uncategorized` | `metadata::apex` | `LogType`, `SControlContentSource`, `StaticResourceCacheControl` |
-| `uncategorized` | `metadata::applications` | `CustomApplication`, `DefaultShortcut`, `KeyboardShortcuts`, `ListPlacement`, `NavType`, `PushNotification` |
-| `uncategorized` | `metadata::assetconnectedservices` | `TelActnDefStepAttrDataType` |
-| `uncategorized` | `metadata::assetscheduling` | `AssignmentPolicyType`, `UtilizationFactor` |
-| `uncategorized` | `metadata::associationengine` | `RecAlrtDataSrcExpSetDef`, `RetrievalSummaryDefField`, `RetrievalSummaryDefObject`, `RetrievalSummaryDefinition` |
-| `uncategorized` | `metadata::automation` | `AssignToLookupValueType`, `BlankValueBehavior`, `CleanDataService`, `CleanRule`, `CleanRuleStatus`, `DupeActionType`, `DupeSecurityOptionType`, `DuplicateRuleFilter`, `DuplicateRuleMatchRule`, `EscalationAction`, `EscalationStartTimeType`, `LookupValueType`, `MatchingMethod`, `MatchingRuleItem`, `MatchingRuleStatus`, `NextAutomatedApprover`, `NextOwnerType`, `ProcessSubmitterType`, `RoutingType`, `SendAction`, `StepCriteriaNotMetType`, `StepRejectBehaviorType` |
-| `uncategorized` | `metadata::b2cloyaltymanagementplus` | `ActionLogSchemaType`, `AttrDataType`, `DefinitionType`, `EASAppType`, `EvaluationResult`, `IntegrationProviderAttr`, `IntegrationProviderDef` |
-| `uncategorized` | `metadata::batch` | `CapacityType`, `RoleAndSubordinates`, `RoleAndSubordinatesInternal`, `Roles`, `RoutingModel` |
-| `uncategorized` | `metadata::benefitmanagement` | `ConfigGroup`, `ConfigType`, `ESignatureConfig`, `ESignatureEnvelopeConfig`, `GenerationMechanism`, `PreviewType`, `TargetTokenItemObject`, `TargetTokenObject`, `TokenMappingMethodType`, `TokenMappingType`, `Vendor` |
-| `uncategorized` | `metadata::businessrules` | `ExecutionType` |
-| `uncategorized` | `metadata::callcenter` | `ContactCenterChannel`, `VendorCallCenterStatusMap` |
-| `uncategorized` | `metadata::channels` | `AggregatorName`, `CommunicationChannelLine`, `CommunicationChannelLineType`, `RegulatoryStatus`, `SourceCountryCode` |
-| `uncategorized` | `metadata::chatbot` | `LocalMlDomain`, `PageContextVariable` |
-| `uncategorized` | `metadata::clausemanagement` | `ClauseCatgConfiguration`, `ClmCategoryUsageType` |
-| `uncategorized` | `metadata::commerce` | `GatewayProviderPaymentMethodType`, `GatewayType`, `IdempotencySupportStatus` |
-| `uncategorized` | `metadata::commercebuyermessaging` | `SupportedChannel` |
-| `uncategorized` | `metadata::commonprm` | `AccountRelationshipShareRule`, `PersonAccountOwnerPowerUser` |
-| `uncategorized` | `metadata::commsb2cserviceconsole` | `ObjIntegProviderDefMapping` |
-| `uncategorized` | `metadata::communities` | `CMSConnectAsset`, `CMSConnectLanguage`, `CMSConnectPersonalization`, `CMSConnectResourceDefinition`, `CMSConnectResourceType`, `CMSConnectSource`, `CMSConnectionSourceType`, `CMSConnectionStatus`, `CMSSourceConnectionType`, `FormulaFilterType`, `Keyword`, `KeywordList`, `ModeratedEntityField`, `ModerationRule`, `ModerationRuleAction`, `ModerationRuleType`, `PersonalizationTargetInfo`, `PersonalizationTargetInfos`, `RateLimitTimePeriod`, `ScheduledRecommendation`, `ScheduledRecommendationDetail` |
-| `uncategorized` | `metadata::consentbannersettings` | `ActionableListDatasetColumn`, `ActionableListDefinition`, `ActionableListKPIAggType`, `ActionableListKPIStType`, `ActionableListMemberStatus`, `ActionableListSourceType`, `ActionableListType`, `ActnblListKeyPrfmIndDef` |
-| `uncategorized` | `metadata::consumergoods` | `ActualsCalculationMode` |
-| `uncategorized` | `metadata::contextservice` | `CtxAttrHydrationCtx` |
-| `uncategorized` | `metadata::cpq` | `AccumulateResultCondInputType`, `AccumulateResultOperator`, `InputValueType`, `TargetEntityMatchType`, `TypeOfAction` |
-| `uncategorized` | `metadata::customerservicecatalog` | `CriteriaRelationshipType`, `CriterionOperator`, `PropertyDisplayType` |
-| `uncategorized` | `metadata::custommetadata` | `CustomHelpMenuItem` |
-| `uncategorized` | `metadata::datacloud` | `AccelerationEnabled`, `ExtDataTranFieldTemplate`, `ExtDataTranObjectTemplate`, `InternalDataConnector`, `LocalizedValue`, `StorageType`, `StreamType`, `StreamingAppDataConnector`, `StreamingAppDataConnectorType` |
-| `uncategorized` | `metadata::dataprivacy` | `ContactPointType` |
-| `uncategorized` | `metadata::delegateaccess` | `DelegateGroup` |
-| `uncategorized` | `metadata::deploy` | `TestLevel` |
-| `uncategorized` | `metadata::digitalassetmanagement` | `DgtAssetMgmtProvider`, `DgtAssetMgmtPrvdLghtCpnt`, `DgtAssetMgmtPrvdLghtCpntType` |
-| `uncategorized` | `metadata::digitalexperience` | `SharedWith` |
-| `uncategorized` | `metadata::digitalinsuranceclaimmanagement` | `CCRDType`, `ClaimCoverageProdtProcDef` |
-| `uncategorized` | `metadata::disclosureframework` | `DisclosureDefinition`, `DisclosureDefinitionVersion`, `DisclosureType` |
-| `uncategorized` | `metadata::educationcloud` | `LearningAchievementConfig`, `LearningAchievementType`, `LocationUse` |
-| `uncategorized` | `metadata::einsteincommanderpilotfeature` | `CommandAction`, `CommandActionIntent`, `CommandActionParam`, `CommandActionResponse` |
-| `uncategorized` | `metadata::einsteindocreader` | `VirtualVisitComprehendServiceType`, `VirtualVisitConfig`, `VirtualVisitUsageType`, `VirtualVisitVisitRegion` |
-| `uncategorized` | `metadata::email` | `Attachment` |
-| `uncategorized` | `metadata::embeddedaiformfg` | `AccountForecastFormula`, `ForecastFrequency`, `ForecastPeriodGroupStatus`, `FormulaType`, `ObjHierarchyMappingType`, `TeamMemberHierarchyType` |
-| `uncategorized` | `metadata::employeemanagement` | `EmployeeDataSyncField`, `EmployeeDataSyncProfile` |
-| `uncategorized` | `metadata::enablement` | `EnblCompositeMilestoneType`, `EnblProgramMeasureStatus`, `EnblProgramTaskSubCategory`, `LearningItemType`, `ProgramExtContentDefProvider`, `ProgramTaskDefCategory` |
-| `uncategorized` | `metadata::enforceomatic` | `Category`, `PrincipalAuthenticationLevel` |
-| `uncategorized` | `metadata::experience` | `BrandingSet`, `BrandingSetProperty`, `IdeaReputationLevel` |
-| `uncategorized` | `metadata::externalapps` | `AvailabilityStatus`, `CanvasMetadata`, `JWTSessionTimeoutType`, `PermittedUsersPolicyType`, `RefreshTokenPolicyType`, `ScreenLockTimeout` |
-| `uncategorized` | `metadata::feed` | `CustomFeedFilter`, `PostTemplate` |
-| `uncategorized` | `metadata::fieldmappings` | `ClassificationType`, `RelationshipCardinality` |
-| `uncategorized` | `metadata::flows` | `IterationOrder` |
-| `uncategorized` | `metadata::folders` | `Group` |
-| `uncategorized` | `metadata::genaiassessmentquestions` | `ProviderSearchObjectMapping`, `ScoreCategory`, `ScoreCategoryCalcInsight`, `ScoreRangeClassification`, `SourceSystemFieldRole`, `UIObjectRelationConfig`, `UIObjectRelationFieldConfig` |
-| `uncategorized` | `metadata::highscaleorders` | `ExtensionPointName`, `RegisteredExternalService`, `RegistryProviderType` |
-| `uncategorized` | `metadata::homepage` | `PageComponentType`, `PageComponentWidth` |
-| `uncategorized` | `metadata::identity` | `MuleSoftControlPlane`, `MyDomainDiscoverableLogin` |
-| `uncategorized` | `metadata::insurancebrokerage` | `CmsnStmtLineItemConfig`, `CmsnStmtLineItemTypConfig`, `CommissionStatementConfig` |
-| `uncategorized` | `metadata::integration` | `APIInstanceAccessStatus`, `APIInstanceApprovalType`, `APIType`, `ApiNamedQuery`, `ApiNamedQueryParameter`, `CatalogedApi`, `CatalogedApiArtifactVersionInfo`, `CatalogedApiInstance`, `CatalogedApiVersion`, `CspTrustedSiteContext`, `DeviceType`, `EnrichedField` |
-| `uncategorized` | `metadata::invocable` | `EmpSvcInvocableActionDef`, `EmployeeUseCaseMethod`, `EmployeeUseCaseStatus` |
-| `uncategorized` | `metadata::layouts` | `Container`, `PrimaryTabComponents`, `SidebarComponent`, `SubtabComponents` |
-| `uncategorized` | `metadata::lightning` | `LightningOutApp`, `LightningTypeBundle`, `LightningTypeBundleResource` |
-| `uncategorized` | `metadata::liveagent` | `AgentConfigAssignments`, `AgentConfigButtons`, `AgentConfigProfileAssignments`, `AgentConfigSkills`, `AgentConfigUserAssignments`, `SupervisorAgentConfigSkills`, `SupervisorAgentStatusFilter` |
-| `uncategorized` | `metadata::lwc` | `Capabilities`, `LwcResource`, `LwcResources`, `Targets` |
-| `uncategorized` | `metadata::managedcontent` | `MCNodeType`, `TopicsForObjects` |
-| `uncategorized` | `metadata::mappings` | `StaticDynamicValMapping` |
-| `uncategorized` | `metadata::materialityassessment` | `BldgEnrgyIntensityCnfg`, `BuildingEnergyIntensityType`, `FuelType`, `FuelTypeSustnUom`, `StationaryAssetType`, `StnryAssetEnvSrcCnfg`, `SustainabilityUom`, `SustnUomConversion`, `UnitType` |
-| `uncategorized` | `metadata::mediaanalytics` | `PipelineInspMetricConfig`, `PipelineInspectionMetric` |
-| `uncategorized` | `metadata::messaging` | `AutoResponseContentType`, `ExtConvParticipantIntegDef`, `ExtConvParticipantIntegDefStatus` |
-| `uncategorized` | `metadata::metadata_api` | `CancelDeployResult`, `DeleteResult`, `DescribeMetadataObject`, `DescribeMetadataResult`, `DescribeValueTypeResult`, `Error`, `ExtendedErrorCode`, `ExtendedErrorDetails`, `FileProperties`, `ListMetadataQuery`, `LogCategory`, `LogCategoryLevel`, `LogInfo`, `ReadResult`, `RetrieveMessage`, `RetrieveRequest`, `RetrieveResult`, `RunTestFailure`, `RunTestSuccess`, `RunTestsResult`, `SaveResult`, `StatusCode`, `UpsertResult`, `ValueTypeField` |
-| `uncategorized` | `metadata::mobilesecurity` | `MobSecurityCertPinConfig` |
-| `uncategorized` | `metadata::nba` | `IfExpression`, `MapExpression` |
-| `uncategorized` | `metadata::networksecurity` | `BlacklistedConsumer`, `CorsWhitelistOrigin`, `IPAddressFeature`, `IPAddressRange`, `IPAddressUsageScope`, `InboundConnPropertyName`, `InboundNetworkConnProperty`, `InboundNetworkConnection`, `OutboundConnPropertyName`, `OutboundNetworkConnProperty`, `OutboundNetworkConnection`, `RedirectWhitelistUrl` |
-| `uncategorized` | `metadata::objectlinking` | `ActionForNoRecordFound`, `ActionForSingleRecordFound` |
-| `uncategorized` | `metadata::objects` | `ArticleTypeChannelDisplay`, `ArticleTypeTemplate`, `CustomIndex`, `ElementType`, `EncryptionScheme`, `InvalidMergeActionType`, `ListViewFilter`, `LookupFilter`, `LookupFilterTranslation`, `SummaryOperations`, `Template`, `ValidationRuleTranslation`, `ValueTranslation`, `WebLinkTranslation` |
-| `uncategorized` | `metadata::omnistudio` | `ItemInstance`, `RegionFlagStatus` |
-| `uncategorized` | `metadata::omnistudioorgperm` | `ODTItemFilterDataType` |
-| `uncategorized` | `metadata::orchestration` | `OrchestrationContext`, `OrchestrationContextDataset`, `OrchestrationContextEvent` |
-| `uncategorized` | `metadata::permissions` | `AccessMapping`, `CategoryGroupVisibility`, `LicenseDefinition`, `LicensedCustomPermissions`, `RestrictionRule` |
-| `uncategorized` | `metadata::quickactions` | `ActionSubtype`, `ItemActionType`, `ItemCategory` |
-| `uncategorized` | `metadata::recordactions` | `PinnedAction` |
-| `uncategorized` | `metadata::referralmarketing` | `CommunicationChannelType`, `ReferralMarketingConfig` |
-| `uncategorized` | `metadata::reports` | `ChartAxis`, `ChartColorPalettes`, `ChartSummary` |
-| `uncategorized` | `metadata::salesforcepricing` | `ProcedureOutputResolution` |
-| `uncategorized` | `metadata::scheduling` | `AscAutomaticMode`, `BgGeoLocationAccuracy`, `DaysOfWeek`, `DestinationTypeForMetadata`, `GeoLocationAccuracy`, `TimeIntervalSetupForMetadata`, `TimeSheetFrequency`, `TimeSheetTemplate`, `TimeSheetTemplateAssignment` |
-| `uncategorized` | `metadata::search` | `SynonymDictionary` |
-| `uncategorized` | `metadata::servicecatalog` | `CapacityModel`, `StatusFieldMappingType` |
-| `uncategorized` | `metadata::servicecloud` | `ChoiceList`, `ChoiceListValue`, `EmbdMsgChannelInvitationCondition`, `EswInvitationConditionOperator`, `EswInvitationConditionResource`, `MilestoneCompletionCriteria`, `MilestoneTimeUnits`, `MilestoneType`, `MilestoneTypeRecurrenceType`, `SensitiveDataActionType`, `SensitiveDataRuleProcessing`, `SensitiveDataRuleVersion` |
-| `uncategorized` | `metadata::serviceplanner` | `GenOpPlanEligibilityConfig` |
-| `uncategorized` | `metadata::sfscoremigration` | `DistanceMeasurementUnit` |
-| `uncategorized` | `metadata::stages` | `AnimationRule`, `FulfillmentStepType` |
-| `uncategorized` | `metadata::surveyadvancedfeatures` | `ExpFeedbackCollType`, `SurveyQuestionType` |
-| `uncategorized` | `metadata::tagging` | `Tag`, `TagOption`, `TagProperty`, `TagSet` |
-| `uncategorized` | `metadata::teamsintegrationfeature` | `SrvcMgmtCollabAppChannelType`, `SrvcMgmtCollabAppRefObjType`, `SrvcMgmtObjCollabAppCnfg` |
-| `uncategorized` | `metadata::transactionsecurity` | `TxnSecurityPolicyType` |
-| `uncategorized` | `metadata::translations` | `CustomApplicationTranslation`, `PipelineInspMetricConfigTranslation`, `ScontrolTranslation` |
-| `uncategorized` | `metadata::uiconfig` | `FormatType` |
-| `uncategorized` | `metadata::visualization` | `EclairMap` |
-| `uncategorized` | `metadata::voice` | `AssignmentType`, `UploadStatus`, `VoiceEngagementMediaFile`, `VoiceEngagementMediaUsage`, `VoiceEngmtMediaFileAsgnt` |
-| `uncategorized` | `settings::org_settings` | `Complexity`, `CountriesAndStates`, `Country`, `EdgeRoutingOption`, `Expiration`, `FileDownloadBehavior`, `FileType`, `FileTypeDispositionAssignmentBean`, `FindSimilarOppFilter`, `Holiday`, `IFrameWhitelistContext`, `IframeWhiteListUrl`, `IpRange`, `LockoutInterval`, `MaxLoginAttempts`, `OpportunityListFieldsLabelMapping`, `OrgDomainProdSuffix`, `OrgDomainRedirectOption`, `OrgDomainShard`, `PasswordPolicies`, `PushServiceType`, `QuestionRestriction`, `RealTimeEvent`, `SessionTimeout`, `State`, `UntrustedRedirectEnum`, `VisibleOrRequired`, `WeightedSourceCategory`, `WorkOrderDurationSource` |
+573 of these types were in a module whose feature 0.0.2 still has and that does not enable the feature of their module now. The second column is what to enable: nothing, where the feature of the 0.0.1 module still compiles the type.
+
+| From | Also enable | To | Types |
+|---|---|---|---|
+| `common::enums` | `common` | `common` | `Encoding`, `FilterOperation`, `FilterScope`, `ForecastCategories`, `Language`, `SortOrder`, `UiBehavior`, `WebLinkAvailability`, `WebLinkDisplayType`, `WebLinkPosition`, `WebLinkType`, `WebLinkWindowType` |
+| `common::enums` | `automation` | `metadata::automation` | `ActionEmailRecipientTypes`, `ActionEmailSenderType`, `ActionTaskAssignedToTypes`, `FieldUpdateOperation` |
+| `common::enums` | `layouts` | `metadata::layouts` | `SummaryLayoutStyle` |
+| `common::enums` | `metadata_api` | `metadata::metadata_api` | `DeployStatus`, `ManageableState`, `RetrieveStatus` |
+| `common::enums` | `objects` | `metadata::objects` | `Article`, `DeleteConstraint`, `DeploymentStatus`, `EncryptedFieldMaskChar`, `EncryptedFieldMaskType`, `FieldManageability`, `FieldType`, `Gender`, `Possessive`, `SetupObjectVisibility`, `StartsWith`, `TreatBlanksAs` |
+| `common::enums` | `omnistudio` | `metadata::omnistudio` | `ComponentInstancePropertyTypeEnum` |
+| `common::enums` | `permissions` | `metadata::permissions` | `TabVisibility` |
+| `common::enums` | `platformevents` | `metadata::platformevents` | `PlatformCacheType` |
+| `common::enums` | `reports` | `metadata::reports` | `ChartBackgroundDirection`, `ChartLegendPosition`, `ChartPosition`, `ChartRangeType`, `ChartTheme`, `ChartType`, `ChartUnits` |
+| `common::enums` | `transactionsecurity` | `metadata::transactionsecurity` | `MonitoredEvents` |
+| `common::enums` | `packaging` | `packaging::packages` | `APIAccessLevel` |
+| `metadata::activation` | `businessrules` | `metadata::businessrules` | `ContextRuleStatus`, `ContextRuleUsageType` |
+| `metadata::activation` | `contextservice` | `metadata::contextservice` | `ContextAttrHydrationDetail`, `ContextAttribute`, `ContextAttributeDataType`, `ContextAttributeFieldType`, `ContextAttributeMapping`, `ContextDefinition`, `ContextDefinitionFilter`, `ContextDefinitionReference`, `ContextDefinitionVersion`, `ContextMapping`, `ContextMappingConfig`, `ContextMappingConfigUsageType`, `ContextMappingIntent`, `ContextMappingIntentType`, `ContextNode`, `ContextNodeAttrDictionary`, `ContextNodeMapping`, `ContextTag` |
+| `metadata::activation` | `enablement` | `metadata::enablement` | `EnablementAggregationType`, `EnablementFilterOperator`, `EnablementMeasureDefinition`, `EnablementMeasureFilterDefinition`, `EnablementMeasureRelatedObjectDefinition`, `EnablementMeasureSourceObjectDefinition`, `EnablementProgramDefinition`, `EnablementProgramSection`, `EnablementProgramTask`, `EnablementProgramTaskCmsContent`, `EnablementProgramTaskCustomContent`, `EnablementProgramTaskExercise`, `EnablementProgramTaskExternalContent`, `EnablementProgramTaskFeedbackContent`, `EnablementProgramTaskMilestone`, `EnablementProgramTaskMilestoneMeasure` |
+| `metadata::ai` | nothing | `common` | `GenAiBotToneType` |
+| `metadata::ai` | `chatbot` | `metadata::chatbot` | `MlDomain`, `MlIntent`, `MlIntentUtterance`, `MlRelatedIntent`, `MlSlotClass`, `MlSlotClassDataType`, `MlSlotClassExtractionType`, `MlSlotClassValue` |
+| `metadata::ai` | `translations` | `metadata::translations` | `AiCoachAgentScnrDefTranslation`, `PromptTranslation`, `PromptVersionTranslation` |
+| `metadata::analytics` | `cganalytics` | `metadata::cganalytics` | `AnalyticsDatasetDefinition` |
+| `metadata::analytics` | `consentbannersettings` | `metadata::consentbannersettings` | `DatasetColumnDataType` |
+| `metadata::analytics` | `layouts` | `metadata::layouts` | `AnalyticsCloudComponentLayoutItem` |
+| `metadata::applications` | nothing | `common` | `ApplicationSourceType` |
+| `metadata::applications` | `automation` | `metadata::automation` | `Approver` |
+| `metadata::applications` | `b2cloyaltymanagementplus` | `metadata::b2cloyaltymanagementplus` | `AppDomainUsageType`, `ApplicationSubtypeDefinition` |
+| `metadata::applications` | `benefitmanagement` | `metadata::benefitmanagement` | `ApplicationObjectName`, `ApplicationRecordTypeConfig`, `ApplicationUsageType` |
+| `metadata::applications` | `settings` | `settings::org_settings` | `ApplePushEnvironmentType`, `ApptAssistantRadiusUnit` |
+| `metadata::assessments` | `omnistudioorgperm` | `metadata::omnistudioorgperm` | `AssessmentDefinitionMetadata` |
+| `metadata::automation` | nothing | `common` | `WorkflowActionReference`, `WorkflowActionType` |
+| `metadata::automation` | `objects` | `metadata::objects` | `WorkflowTaskTranslation` |
+| `metadata::automation` | nothing | `metadata::workflowflowactionfeature` | `WorkflowFlowActionParameter` |
+| `metadata::batch` | `accountingsubledgergrowthedition` | `metadata::accountingsubledgergrowthedition` | `BatchCalcJobAggregateField`, `BatchCalcJobAggregateFunction`, `BatchCalcJobAtomicWritebackRelationship`, `BatchCalcJobCSVDelimiter`, `BatchCalcJobCustomNodeParameter`, `BatchCalcJobDataType`, `BatchCalcJobDatasourceField`, `BatchCalcJobDatasourceType`, `BatchCalcJobDefRunMode`, `BatchCalcJobDefinition`, `BatchCalcJobFileSource`, `BatchCalcJobFilterCriteria`, `BatchCalcJobFilterOperator`, `BatchCalcJobFrcstAccuracy`, `BatchCalcJobFrcstGrpFld`, `BatchCalcJobFrcstModel`, `BatchCalcJobFrcstPeriodType`, `BatchCalcJobFrcstSeasonality`, `BatchCalcJobJoinKey`, `BatchCalcJobJoinResultField`, `BatchCalcJobOrderByField`, `BatchCalcJobOrderType`, `BatchCalcJobParameterDataType`, `BatchCalcJobSourceJoinType`, `BatchCalcJobTransformAddedField`, `BatchCalcJobTransformDroppedField`, `BatchCalcJobTransformType`, `BatchCalcJobWritebackKeyType`, `BatchCalcJobWritebackMapping`, `BatchCalcJobWritebackOpn`, `BatchCalcJobWritebackType`, `BatchCalcProcessType`, `BatchJobDefinitionStatus` |
+| `metadata::batch` | `advanceddecisiontable` | `metadata::advanceddecisiontable` | `BatchDataSource`, `BatchDataSourceOrderField`, `BatchDataSrcFilterCriteria`, `BatchProcessJobDefinition` |
+| `metadata::batch` | `ai` | `metadata::ai` | `BatchInputSourceType` |
+| `metadata::batch` | `metadata_api` | `metadata::metadata_api` | `AsyncRequestState`, `AsyncResult` |
+| `metadata::bots` | nothing | `common` | `BotDialog`, `BotInvocation`, `BotInvocationMapping`, `BotInvocationMappingType`, `BotMessage`, `BotNavigation`, `BotNavigationLink`, `BotNavigationType`, `BotQuickReplyOption`, `BotQuickReplyType`, `BotStep`, `BotStepCondition`, `BotStepConditionOperatorType`, `BotStepType`, `BotType`, `BotVariableOperand`, `BotVariableOperation`, `BotVariableOperationType`, `BotWidgetType` |
+| `metadata::bots` | `chatbot` | `metadata::chatbot` | `Bot`, `BotBlock`, `BotBlockVersion`, `BotDialogGroup`, `BotSourceType`, `BotTemplate`, `BotVersion` |
+| `metadata::bots` | `messaging` | `metadata::messaging` | `BotProvider` |
+| `metadata::bots` | `translations` | `metadata::translations` | `BotBlockTranslation`, `BotBlockVersionTranslation`, `BotDialogTranslation`, `BotMessageTranslation`, `BotQuickReplyOptionTranslation`, `BotStepTranslation`, `BotTemplateTranslation`, `BotTranslation`, `BotVariableOperationTranslation`, `BotVersionTranslation` |
+| `metadata::businessrules` | `automation` | `metadata::automation` | `BusinessHoursSourceType`, `RuleEntry` |
+| `metadata::businessrules` | `b2bloyaltymanagement` | `metadata::b2bloyaltymanagement` | `BusinessKnowledgeModel` |
+| `metadata::businessrules` | `b2cloyaltymanagementplus` | `metadata::b2cloyaltymanagementplus` | `BusinessProcessTypeDefinition` |
+| `metadata::businessrules` | `cpq` | `metadata::cpq` | `RuleStatus` |
+| `metadata::businessrules` | `enforceomatic` | `metadata::enforceomatic` | `RuleConsumer`, `RulePrincipalScopeType`, `RuleResourceScopeType` |
+| `metadata::businessrules` | `surveyadvancedfeatures` | `metadata::surveyadvancedfeatures` | `BusinessProcessDefinition`, `BusinessProcessFeedback`, `BusinessProcessGroup` |
+| `metadata::callcenter` | `byotexternaltelephonyplatformlicense` | `metadata::byotexternaltelephonyplatformlicense` | `CallCenterRoutingMap` |
+| `metadata::callcenter` | `integration` | `metadata::integration` | `CalloutStatus` |
+| `metadata::channels` | `messaging` | `metadata::messaging` | `ChannelMode` |
+| `metadata::channels` | `objectlinking` | `metadata::objectlinking` | `ChannelObjectLinkingRule`, `ChannelType` |
+| `metadata::channels` | `objects` | `metadata::objects` | `Channel` |
+| `metadata::channels` | `recordactions` | `metadata::recordactions` | `ChannelSource` |
+| `metadata::codecoverage` | `channels` | `metadata::channels` | `CodeFeature`, `CodeProvider`, `CodeProvisioningStatus`, `CodeStatus`, `CodeSubType` |
+| `metadata::codecoverage` | `metadata_api` | `metadata::metadata_api` | `CodeCoverageResult`, `CodeCoverageWarning`, `CodeLocation` |
+| `metadata::commerce` | nothing | `common` | `OrderLifeCycleType`, `ProductGrouping`, `WebStoreType` |
+| `metadata::commerce` | `b2bloyaltymanagement` | `metadata::b2bloyaltymanagement` | `ProductSpecificationRecType`, `ProductSpecificationType` |
+| `metadata::commerce` | `b2ccommercegmv` | `metadata::b2ccommercegmv` | `WebStoreTemplate` |
+| `metadata::commerce` | `highscaleorders` | `metadata::highscaleorders` | `ProductAttributeSet`, `ProductAttributeSetItem` |
+| `metadata::commerce` | `industriesepcmvpnext` | `metadata::industriesepcmvpnext` | `ProductAttrDisplayConfig` |
+| `metadata::commerce` | `webstoredefinitionenabled` | `metadata::webstoredefinitionenabled` | `WebStoreBundle` |
+| `metadata::components` | `omnistudio` | `metadata::omnistudio` | `ComponentInstance`, `ComponentInstanceProperty`, `ComponentInstancePropertyList`, `ComponentInstancePropertyListItem` |
+| `metadata::components` | `recordactions` | `metadata::recordactions` | `ComponentName` |
+| `metadata::conditions` | `cpq` | `metadata::cpq` | `ConditionAggregationFunction`, `ConditionFilterInputValueType`, `ConditionFilterOperator`, `ConditionLogic`, `ConditionType` |
+| `metadata::cpq` | nothing | `common` | `PricingStrategy` |
+| `metadata::cpq` | `salesforcepricing` | `metadata::salesforcepricing` | `PricingActionParameters`, `PricingElementType`, `PricingProcedureOutputMap`, `PricingRecipe`, `PricingRecipeTableMapping` |
+| `metadata::custommetadata` | `agentforceforpartnersonwhatsapp` | `metadata::agentforceforpartnersonwhatsapp` | `CustomChannelConnectedAppType` |
+| `metadata::custommetadata` | `integration` | `metadata::integration` | `CustomHttpHeader` |
+| `metadata::custommetadata` | `layouts` | `metadata::layouts` | `CustomConsoleComponents` |
+| `metadata::custommetadata` | `objects` | `metadata::objects` | `CustomSettingsType` |
+| `metadata::custommetadata` | `translations` | `metadata::translations` | `CustomLabelTranslation`, `CustomPageWebLinkTranslation`, `CustomTabTranslation` |
+| `metadata::datacloud` | nothing | `common` | `DataConnectionStatus`, `DataConnectorType` |
+| `metadata::datacloud` | `advanceddecisiontable` | `metadata::advanceddecisiontable` | `DataSourceType` |
+| `metadata::datacloud` | `consentbannersettings` | `metadata::consentbannersettings` | `DatatableDataType` |
+| `metadata::datacloud` | `reports` | `metadata::reports` | `DataCategoryFilterOperation` |
+| `metadata::datacloud` | `translations` | `metadata::translations` | `DataConnectorAttributeOptTranslation`, `DataConnectorAttributeTranslation`, `DataConnectorErrorTranslation`, `DataConnectorTranslation` |
+| `metadata::decisions` | `common` | `common` | `CalculatedInsightCreationType`, `ExpsSetDataType`, `ExpsSetInterfaceSourceType`, `ExpsSetProcessType` |
+| `metadata::decisions` | `advanceddecisiontable` | `metadata::advanceddecisiontable` | `DecisionMatrixColumnType`, `DecisionMatrixDataType`, `DecisionMatrixDefStatus`, `DecisionMatrixDefinition`, `DecisionMatrixDefinitionVersion`, `DecisionMatrixDefinitionVersionColumn`, `DecisionMatrixType`, `DecisionTable`, `DecisionTableCollectOperator`, `DecisionTableConditionType`, `DecisionTableDataSourceType`, `DecisionTableDatasetLink`, `DecisionTableDownloadStatus`, `DecisionTableExecutionType`, `DecisionTableHitPolicy`, `DecisionTableOperator`, `DecisionTableParameter`, `DecisionTableParameterType`, `DecisionTableRefreshStatus`, `DecisionTableSortType`, `DecisionTableSourceCriteria`, `DecisionTableStatus`, `DecisionTableType`, `DecisionTableUploadStatus`, `DecisionTblDatasetParameter`, `ExpressionSetDefinition`, `ExpsSetExecutionScale`, `ExpsSetUsageSubtype` |
+| `metadata::decisions` | `ai` | `metadata::ai` | `ExpressionType` |
+| `metadata::decisions` | `b2bloyaltymanagement` | `metadata::b2bloyaltymanagement` | `ExpressionSetAdvancedCondition`, `ExpressionSetAggregation`, `ExpressionSetAssignment`, `ExpressionSetConditionCriteria`, `ExpressionSetConditionExpression`, `ExpressionSetCustomElement`, `ExpressionSetDecisionTable`, `ExpressionSetDefinitionVersion`, `ExpressionSetElementParameter`, `ExpressionSetStep`, `ExpressionSetSubExpression`, `ExpressionSetVariable`, `ExpressionSetVariableField`, `ExpsSetAggregationFunction`, `ExpsSetConditionOperator`, `ExpsSetStatus`, `ExpsSetStepType`, `ExpsSetValueType`, `ExpsSetVariableLookupType`, `ExpsSetVariableType` |
+| `metadata::decisions` | `b2cloyaltymanagementplus` | `metadata::b2cloyaltymanagementplus` | `ExpressionSetMessageToken`, `ExpressionSetStepType` |
+| `metadata::decisions` | `businessrulesengine` | `metadata::businessrulesengine` | `ExpressionSetObjectAlias`, `ExpressionSetObjectAliasField`, `ExpsSetObjectDataType` |
+| `metadata::decisions` | `datacloud` | `metadata::datacloud` | `CalculatedInsightDefinitionType` |
+| `metadata::decisions` | `embeddedaiformfg` | `metadata::embeddedaiformfg` | `CalculationFrequency` |
+| `metadata::deploy` | `metadata_api` | `metadata::metadata_api` | `DeployDetails`, `DeployMessage`, `DeployProblemType`, `DeployResult` |
+| `metadata::digitalexperience` | `communities` | `metadata::communities` | `DigitalExperienceConfig` |
+| `metadata::discovery` | `cganalytics` | `metadata::cganalytics` | `DiscoveryAIModelStatus`, `DiscoveryAlgorithmType`, `DiscoveryCustomPrescribableFieldDefinition`, `DiscoveryDeployedModel`, `DiscoveryFieldMap`, `DiscoveryFieldMapSourceType`, `DiscoveryFilter`, `DiscoveryFilterFieldType`, `DiscoveryFilterOperator`, `DiscoveryFilterValue`, `DiscoveryFilterValueType`, `DiscoveryGoal`, `DiscoveryGoalOutcome`, `DiscoveryModelCard`, `DiscoveryModelField`, `DiscoveryModelFieldType`, `DiscoveryModelRuntimeType`, `DiscoveryModelSourceType`, `DiscoveryModelTransform`, `DiscoveryOutcomeGoal`, `DiscoveryPredictionType`, `DiscoveryPrescribableField`, `DiscoveryPushbackType`, `DiscoveryStoryOutcome` |
+| `metadata::documents` | `actionableeventorchestration` | `metadata::actionableeventorchestration` | `DocumentType` |
+| `metadata::documents` | `benefitmanagement` | `metadata::benefitmanagement` | `DocumentCategory`, `DocumentCategoryDocumentType`, `DocumentGenerationMechanism`, `DocumentGenerationSetting`, `DocumentTemplateStatus`, `DocumentTemplateType`, `DocumentTemplateUsageType` |
+| `metadata::email` | `settings` | `settings::org_settings` | `EmailToCaseOnFailureActionType`, `EmailToCaseRoutingAddress`, `EmailToCaseRoutingAddressType` |
+| `metadata::experience` | nothing | `common` | `SiteType` |
+| `metadata::experience` | `communities` | `metadata::communities` | `CommunityBaseTemplate`, `CommunityCustomThemeLayoutType`, `CommunityRoles`, `CommunityTemplateBundleInfo`, `CommunityTemplateBundleInfoType`, `CommunityTemplateCategory`, `CommunityTemplateDefinition`, `CommunityTemplatePageSetting`, `CommunityThemeDefinition`, `CommunityThemeLayoutType`, `CommunityThemeRouteOverride`, `CommunityThemeSetting`, `ExperienceBundle`, `ExperienceResource`, `ExperienceResources`, `Network`, `NetworkEmailTmplAllowlist`, `NetworkMemberGroup`, `NetworkPageOverride`, `NetworkPageOverrideSetting`, `NetworkStatus`, `NetworkTabSet`, `NetworkUserType`, `Site`, `SitesArchiveStatus` |
+| `metadata::experience` | `settings` | `settings::org_settings` | `NetworkAccess` |
+| `metadata::explainability` | `b2bloyaltymanagement` | `metadata::b2bloyaltymanagement` | `ExplainabilityMessageTemplateTokenMapping` |
+| `metadata::explainability` | `b2cloyaltymanagementplus` | `metadata::b2cloyaltymanagementplus` | `ExplainabilityActionDefinition`, `ExplainabilityActionVersion`, `ExplainabilityMsgTemplate` |
+| `metadata::explainability` | `translations` | `metadata::translations` | `ExplainabilityMsgTemplateFieldTranslation` |
+| `metadata::externalapps` | `admissionsconnectuser` | `metadata::admissionsconnectuser` | `ExternalTrackingVendor` |
+| `metadata::externalapps` | `genaiassessmentquestions` | `metadata::genaiassessmentquestions` | `ExternalStoragePrvdConfig` |
+| `metadata::externalapps` | `integration` | `metadata::integration` | `ExternalCredentialParamType`, `ExternalCredentialParameter`, `ExternalDataSourceType`, `ExternalPrincipalType` |
+| `metadata::externalapps` | `messaging` | `metadata::messaging` | `ExternalBotType`, `ExternalConversationBotDef` |
+| `metadata::externalapps` | `networksecurity` | `metadata::networksecurity` | `ExternalConnectionStatus`, `ExternalConnectionType` |
+| `metadata::externalapps` | `settings` | `settings::org_settings` | `ExternalAppIdTokenConfig`, `ExtlClntAppAndroidPushConfig`, `ExtlClntAppApplePushConfig`, `ExtlClntAppNotificationType`, `ExtlClntAppOauthIpRange`, `ExtlClntAppOauthSettingsAttribute` |
+| `metadata::features` | `ai` | `metadata::ai` | `FeatureInputType` |
+| `metadata::feed` | nothing | `common` | `FeedItemType` |
+| `metadata::feed` | `layouts` | `metadata::layouts` | `FeedLayoutComponentType`, `FeedLayoutFilterPosition`, `FeedLayoutFilterType` |
+| `metadata::feed` | `settings` | `settings::org_settings` | `FeedItemDisplayFormat` |
+| `metadata::fieldmappings` | `advanceddecisiontable` | `metadata::advanceddecisiontable` | `ResourceInitializationType` |
+| `metadata::fieldmappings` | `automation` | `metadata::automation` | `FieldMapping`, `FieldMappingField`, `FieldMappingRow` |
+| `metadata::fieldmappings` | `enforceomatic` | `metadata::enforceomatic` | `ResourceTransform` |
+| `metadata::fieldmappings` | `objectmappings` | `metadata::objectmappings` | `FieldSourceTargetMap` |
+| `metadata::fieldmappings` | `objects` | `metadata::objects` | `FieldSetItem`, `FieldSetTranslation` |
+| `metadata::fieldmappings` | `omnistudio` | `metadata::omnistudio` | `FieldInstance`, `FieldInstanceProperty` |
+| `metadata::fieldmappings` | `quickactions` | `metadata::quickactions` | `FieldOverride` |
+| `metadata::fieldmappings` | `scheduling` | `metadata::scheduling` | `FieldValue` |
+| `metadata::flows` | nothing | `common` | `FlowDataType`, `FlowProcessType` |
+| `metadata::flows` | `metadata_api` | `metadata::metadata_api` | `FlowCoverageResult`, `FlowCoverageWarning` |
+| `metadata::flows` | `translations` | `metadata::translations` | `FlowChoiceTranslation`, `FlowChoiceUserInputTranslation`, `FlowComplexLiteralTranslation`, `FlowCustomErrorMessageTranslation`, `FlowDefinitionTranslation`, `FlowFerovTranslation`, `FlowInputParameterTranslation`, `FlowInputValidationRuleTranslation`, `FlowOrchestrationStageTranslation`, `FlowOrchestrationStepTranslation`, `FlowScreenFieldTranslation`, `FlowScreenTranslation`, `FlowStageTranslation`, `FlowTextTemplateTranslation`, `FlowTranslation` |
+| `metadata::folders` | nothing | `common` | `FolderAccessTypes`, `FolderShare`, `FolderShareAccessLevel`, `FolderSharedToType`, `PublicFolderAccess` |
+| `metadata::folders` | `batch` | `metadata::batch` | `PublicGroups` |
+| `metadata::forecasting` | nothing | `common` | `AdvAcctFcstAggregationType`, `AdvAcctFcstComputationMethod`, `AdvAcctFcstMeasureType`, `AdvAcctForecastMeasureDef`, `AdvAcctFrcstDisplayGroup`, `AdvAcctFrcstDisplayGroupType`, `AdvAcctFrcstDplyGroupItem` |
+| `metadata::forecasting` | `embeddedaiformfg` | `metadata::embeddedaiformfg` | `AdvAccForecastSetStatus`, `AdvAccountForecastFormula`, `AdvAccountForecastPeriod`, `AdvAccountForecastSet`, `AdvAcctFcstCalcFrequency`, `AdvAcctFcstFormulaType`, `AdvAcctForecastAdjPeriod`, `AdvAcctForecastDimSource`, `AdvAcctForecastDimension`, `AdvAcctForecastPeriodGroup` |
+| `metadata::forecasting` | `settings` | `settings::org_settings` | `ForecastingCategoryMapping`, `ForecastingDateType`, `ForecastingObjectListLabelMapping` |
+| `metadata::identity` | nothing | `common` | `SamlInitiationMethod` |
+| `metadata::identity` | `b2cloyaltymanagementplus` | `metadata::b2cloyaltymanagementplus` | `IdentityVerificationProcDef`, `IdentityVerificationSearchLayoutType` |
+| `metadata::identity` | `disclosureframework` | `metadata::disclosureframework` | `AuthoringMode` |
+| `metadata::identity` | `externalapps` | `metadata::externalapps` | `IdentityProviderAuthFlow`, `IdentityProviderAuthProtocol` |
+| `metadata::identity` | `integration` | `metadata::integration` | `AuthenticationProtocol`, `SamlEncryptionType`, `SamlIdpSLOBinding`, `SamlNameIdFormatType`, `SamlSigningAlgoType`, `SamlSubjectType` |
+| `metadata::identity` | `permissions` | `metadata::permissions` | `LoginFlow`, `LoginFlowType` |
+| `metadata::identity` | `translations` | `metadata::translations` | `IdentityVerificationFieldTranslation` |
+| `metadata::industries` | `brokerage` | `metadata::brokerage` | `InsPlcyCoverageSpecConfig` |
+| `metadata::industries` | `contextservice` | `metadata::contextservice` | `InsPolicyLifecycleConfig`, `InsPolicyLifecycleProcess` |
+| `metadata::industries` | `embeddedaiformfg` | `metadata::embeddedaiformfg` | `MfgProgramTemplate`, `MfgProgramTemplateItem`, `MfgProgramTemplateStatus`, `MfgProgramTransformationType` |
+| `metadata::industries` | `genaiassessmentquestions` | `metadata::genaiassessmentquestions` | `CareLimitType`, `CareLimitTypeMetricType`, `CareProviderAfflRoleConfig`, `CareProviderAfflType`, `CareProviderSearchConfig`, `CareSystemFieldMapping` |
+| `metadata::industries` | `healthcloudstarter` | `metadata::healthcloudstarter` | `CareRequestConfiguration`, `CareRequestRecords` |
+| `metadata::industries` | `insurancebrokerage` | `metadata::insurancebrokerage` | `InsPlcyLineOfBusConfig`, `InsPolicyManagementConfig`, `InsRatePlanCmsnConfig`, `InsRatePlanCmsnConfigCalcType`, `InsRatePlanTypeConfig` |
+| `metadata::industries` | `materialityassessment` | `metadata::materialityassessment` | `VehicleAssetEmssnSrcCnfg`, `VehicleAssetType` |
+| `metadata::invocable` | nothing | `common` | `InvocableActionType` |
+| `metadata::layouts` | nothing | `common` | `LayoutSectionStyle`, `PlatformActionList`, `PlatformActionListItem`, `QuickActionList`, `QuickActionListItem` |
+| `metadata::layouts` | `objects` | `metadata::objects` | `LayoutSectionTranslation`, `LayoutTranslation` |
+| `metadata::lifesciences` | `industriesunifiedinventory` | `metadata::industriesunifiedinventory` | `LifeSciAssignmentLevel`, `LifeSciCategoryType`, `LifeSciConfigAssignment`, `LifeSciConfigCategory`, `LifeSciConfigCategoryType`, `LifeSciConfigFieldDataType`, `LifeSciConfigFieldValue`, `LifeSciConfigRecord` |
+| `metadata::lightning` | `lwc` | `metadata::lwc` | `LightningMessageField` |
+| `metadata::loyalty` | `b2bloyaltymanagement` | `metadata::b2bloyaltymanagement` | `BenefitAction`, `BenefitActionDataType`, `BenefitActionParameter`, `BenefitActionParameterValue`, `LoyaltyPgmProcActParamOper`, `LoyaltyPgmProcActParamType`, `LoyaltyPgmProcActionType`, `LoyaltyPgmProcCondOperator`, `LoyaltyPgmProcCondType`, `LoyaltyPgmProcCrudActType`, `LoyaltyPgmProcExecutionType`, `LoyaltyPgmProcParmDataType`, `LoyaltyPgmProcParmType`, `LoyaltyPgmProcRuleStatus`, `LoyaltyPgmProcRuleType`, `LoyaltyPgmProcStatus`, `LoyaltyProgramProcess`, `LoyaltyProgramProcessAction`, `LoyaltyProgramProcessActionParameter`, `LoyaltyProgramProcessCondition`, `LoyaltyProgramProcessConditionFilterCriteria`, `LoyaltyProgramProcessParameter`, `LoyaltyProgramProcessRule`, `LoyaltyProgramProcessRuleStepMapping`, `LoyaltyProgramSetup` |
+| `metadata::managedcontent` | `communities` | `metadata::communities` | `ManagedTopics` |
+| `metadata::managedcontent` | `digitalexperience` | `metadata::digitalexperience` | `ManagedContentSpaceModuleStatusEnum` |
+| `metadata::mappings` | `accountingsubledgergrowthedition` | `metadata::accountingsubledgergrowthedition` | `MappingBehaviorType` |
+| `metadata::mappings` | `automation` | `metadata::automation` | `MappingOperation` |
+| `metadata::mappings` | `embeddedaiformfg` | `metadata::embeddedaiformfg` | `MappingUsageType` |
+| `metadata::mappings` | `objects` | `metadata::objects` | `MappingAlertType` |
+| `metadata::marketing` | `communities` | `metadata::communities` | `Audience`, `AudienceCriteria`, `AudienceCriteriaType`, `AudienceCriteriaValue`, `AudienceCriterion`, `AudienceCriterionOperator`, `AudienceCriterionType` |
+| `metadata::marketing` | `marketingappextaction` | `metadata::marketingappextaction` | `MarketingAppExtAction`, `MarketingAppExtension` |
+| `metadata::marketing` | `objects` | `metadata::objects` | `MktDataLakeAttributes`, `MktDataLakeFieldAttributes`, `MktDataModelAttributes`, `MktDataModelFieldAttributes`, `MktDataModelFieldUsageTag` |
+| `metadata::marketing` | `pardotadvanced` | `metadata::pardotadvanced` | `MarketingAppExtActivity` |
+| `metadata::messaging` | nothing | `common` | `ConversationContextVariable`, `ConversationContextVariableMapping`, `ConversationDataType`, `ConversationDefinitionLogicalOperatorType`, `ConversationDefinitionRichMessage`, `ConversationDefinitionStepGoalMapping`, `ConversationInvocableTargetType`, `ConversationMappingType`, `ConversationMessageExecutionType`, `ConversationRecordLookup`, `ConversationRecordLookupCondition`, `ConversationRecordLookupField`, `ConversationSystemMessage`, `ConversationSystemMessageMapping`, `ConversationSystemMessageParamType`, `ConversationSystemMessageType`, `ConversationVariable`, `ConversationVariableCollectionType`, `ConversationVariableOperandSourceType`, `ConversationVariableType`, `ConversationVariableVisibilityType` |
+| `metadata::messaging` | `agentforceforpartnersonwhatsapp` | `metadata::agentforceforpartnersonwhatsapp` | `ConversationChannelDefinition`, `ConversationVendorInfo`, `ConversationVendorType` |
+| `metadata::messaging` | `chatbot` | `metadata::chatbot` | `ConvDefBlockVersionStatus`, `ConversationDefinitionChannelProvider`, `ConversationDefinitionGoal`, `ConversationDefinitionNlpProvider`, `ConversationDefinitionNlpProviderType`, `ConversationDefinitionPlanner`, `ConversationSystemDialog`, `ConversationSystemDialogType` |
+| `metadata::messaging` | `experience` | `metadata::experience` | `ChatterAnswersReputationLevel` |
+| `metadata::messaging` | `servicecloud` | `metadata::servicecloud` | `MessagingChannelParameterType` |
+| `metadata::messaging` | `translations` | `metadata::translations` | `ConversationMessageConstantValueTranslation`, `ConversationMessageDefinitionTranslation` |
+| `metadata::navigation` | `communities` | `metadata::communities` | `NavigationLinkSet`, `NavigationMenu`, `NavigationMenuItem`, `NavigationMenuItemBranding`, `NavigationSubMenu` |
+| `metadata::nba` | `communities` | `metadata::communities` | `RecommendationAudience`, `RecommendationAudienceDetail`, `RecommendationChannel`, `RecommendationDefinition`, `RecommendationDefinitionDetail` |
+| `metadata::objectmappings` | nothing | `common` | `ObjectMapping`, `ObjectMappingField` |
+| `metadata::objectmappings` | `accesspropagation` | `metadata::accesspropagation` | `ObjectAccessLevel` |
+| `metadata::objectmappings` | `datacloud` | `metadata::datacloud` | `ObjectUsage` |
+| `metadata::objectmappings` | `embeddedaiformfg` | `metadata::embeddedaiformfg` | `ObjectHierarchyRelationship` |
+| `metadata::objectmappings` | `genaiassessmentquestions` | `metadata::genaiassessmentquestions` | `ObjectRelationshipType` |
+| `metadata::objectmappings` | `objectlinking` | `metadata::objectlinking` | `ObjectToLink` |
+| `metadata::objectmappings` | `objects` | `metadata::objects` | `ObjectNameCaseValue` |
+| `metadata::objectmappings` | `reports` | `metadata::reports` | `ObjectFilterOperator`, `ObjectRelationship` |
+| `metadata::objectmappings` | `scheduling` | `metadata::scheduling` | `ObjectiveParameterKey` |
+| `metadata::objectmappings` | `settings` | `settings::org_settings` | `ObjectMappingItem`, `ObjectSearchSetting` |
+| `metadata::objects` | nothing | `common` | `ActionOverride`, `ActionOverrideType` |
+| `metadata::objects` | `b2ccommercegmv` | `metadata::b2ccommercegmv` | `CustomFieldDisplay`, `CustomFieldDisplayType` |
+| `metadata::omnistudio` | `admissionsconnectuser` | `metadata::admissionsconnectuser` | `OmniExtTrackingDef`, `OmniInteractionAccessConfig`, `OmniInteractionConfig`, `OmniTrackingGroup`, `OmniTrackingGroupType` |
+| `metadata::omnistudio` | `eanduagentforce` | `metadata::eanduagentforce` | `OmniSpvsrConfigAIAgent`, `OmniSuperSkillVisibilityType`, `OmniSupervisorActionName`, `OmniSupervisorActionTab`, `OmniSupervisorConfig`, `OmniSupervisorConfigAction`, `OmniSupervisorConfigGroup`, `OmniSupervisorConfigProfile`, `OmniSupervisorConfigQueue`, `OmniSupervisorConfigSkill`, `OmniSupervisorConfigTab`, `OmniSupervisorConfigUser`, `OmniSupervisorTabType` |
+| `metadata::omnistudio` | `omnistudioorgperm` | `metadata::omnistudioorgperm` | `OmniAssessmentTaskMetadata`, `OmniDataTransform`, `OmniDataTransformInputType`, `OmniDataTransformItem`, `OmniIntegrationProcedure`, `OmniProcessElement`, `OmniProcessType`, `OmniScript`, `OmniUiCard`, `OmniUiCardType` |
+| `metadata::permissions` | nothing | `common` | `ProfileActionOverride`, `ProfileObjectPermissions` |
+| `metadata::permissions` | `objects` | `metadata::objects` | `ProfileSearchLayouts`, `SharingModel`, `SharingReasonTranslation`, `SharingRecalculation` |
+| `metadata::picklists` | `metadata_api` | `metadata::metadata_api` | `PicklistEntry` |
+| `metadata::picklists` | `objects` | `metadata::objects` | `PicklistValueTranslation` |
+| `metadata::platformevents` | nothing | `common` | `PlatformActionListContext`, `PlatformActionType` |
+| `metadata::platformevents` | `custommetadata` | `metadata::custommetadata` | `NotificationActionType` |
+| `metadata::platformevents` | `eventlogfile` | `metadata::eventlogfile` | `EventLogObject` |
+| `metadata::platformevents` | `integration` | `metadata::integration` | `EventRelayAdminState`, `EventRelayUsageType`, `PlatformEventChannelEventType`, `PlatformEventChannelType` |
+| `metadata::platformevents` | `managedcontent` | `metadata::managedcontent` | `EventSubscriptionAdminState`, `EventSubscriptionReplayPreset` |
+| `metadata::platformevents` | `objects` | `metadata::objects` | `PlatformEventPublishBehavior`, `PlatformEventType` |
+| `metadata::platformevents` | `quickactions` | `metadata::quickactions` | `PlatformActionGroupCategory` |
+| `metadata::policies` | `assetscheduling` | `metadata::assetscheduling` | `PolicyApplicableDuration` |
+| `metadata::policies` | `enforceomatic` | `metadata::enforceomatic` | `PolicyRuleDefinition`, `PolicyRuleDefinitionSet` |
+| `metadata::policies` | `externalapps` | `metadata::externalapps` | `PolicyAction` |
+| `metadata::portals` | `commonprm` | `metadata::commonprm` | `PortalDelegablePermissionSet` |
+| `metadata::quickactions` | `admissionsconnectuser` | `metadata::admissionsconnectuser` | `ActionPlanTemplate`, `ActionPlanTemplateItem`, `ActionPlanTemplateItemDependency`, `ActionPlanTemplateItemValue`, `ActionPlanTemplateType` |
+| `metadata::quickactions` | `objects` | `metadata::objects` | `QuickActionParametersTranslation`, `QuickActionTranslation` |
+| `metadata::quickactions` | `translations` | `metadata::translations` | `GlobalQuickActionTranslation` |
+| `metadata::recordactions` | `associationengine` | `metadata::associationengine` | `RecordAggregationDefinition`, `RecordAggregationDefinitionAggregationType`, `RecordAggregationDefinitionStatus`, `RecordAggregationJoinCondition`, `RecordAggregationJoinConditionType`, `RecordAggregationObject`, `RecordAlertCategory`, `RecordAlertDataSource`, `RecordAlertDataSourceType`, `RecordAlertTemplate` |
+| `metadata::recordactions` | `automation` | `metadata::automation` | `RecordEditabilityType` |
+| `metadata::recordactions` | `flows` | `metadata::flows` | `RecordTriggerType` |
+| `metadata::recordactions` | `objects` | `metadata::objects` | `RecordTypeTranslation` |
+| `metadata::recordactions` | `picklists` | `metadata::picklists` | `RecordTypePicklistValue` |
+| `metadata::relatedrecords` | `accesspropagation` | `metadata::accesspropagation` | `RelatedRecordAccessDef`, `RelatedRecordAccessDefShareTo`, `RelatedRecordAccessDefStatus`, `RelatedRecordAccessFltr`, `RelatedRecordAccessMap` |
+| `metadata::relatedrecords` | `actionableeventorchestration` | `metadata::actionableeventorchestration` | `RelatedRecordAssocCriteria` |
+| `metadata::relatedrecords` | `layouts` | `metadata::layouts` | `RelatedContent`, `RelatedContentItem` |
+| `metadata::reports` | nothing | `common` | `ReportSummaryType` |
+| `metadata::reports` | `analytics` | `metadata::analytics` | `ReportJobSourceTypes` |
+| `metadata::reports` | `layouts` | `metadata::layouts` | `ReportChartComponentLayoutItem`, `ReportChartComponentSize` |
+| `metadata::reports` | `translations` | `metadata::translations` | `ReportTypeColumnTranslation`, `ReportTypeSectionTranslation`, `ReportTypeTranslation` |
+| `metadata::reputation` | `communities` | `metadata::communities` | `ReputationBranding`, `ReputationLevel`, `ReputationLevelDefinitions`, `ReputationPointsRule`, `ReputationPointsRules` |
+| `metadata::reputation` | `experience` | `metadata::experience` | `ReputationLevels` |
+| `metadata::scheduling` | `assetscheduling` | `metadata::assetscheduling` | `AppointmentAssignmentPolicy`, `AppointmentSchedulingPolicy` |
+| `metadata::scheduling` | `sfscoremigration` | `metadata::sfscoremigration` | `SchedulingMode` |
+| `metadata::scheduling` | `settings` | `settings::org_settings` | `Territory2SettingsOpportunityFilter`, `Territory2SupportedObject` |
+| `metadata::search` | `settings` | `settings::org_settings` | `SearchSettingsByObject` |
+| `metadata::servicecatalog` | `applications` | `metadata::applications` | `ServiceCloudConsoleConfig` |
+| `metadata::servicecatalog` | `b2cloyaltymanagementplus` | `metadata::b2cloyaltymanagementplus` | `ServiceProcess`, `ServiceProcessAttribute`, `ServiceProcessDependency`, `ServiceProcessItemGroup`, `SvcCatalogItemAttrDataType`, `SvcCatalogItemDependencyType`, `SvcCatalogItemUsageType`, `SvcCtlgItemAttrAttributeType`, `SvcCtlgItemDpndProcType` |
+| `metadata::servicecatalog` | `customerservicecatalog` | `metadata::customerservicecatalog` | `SvcCatalogCategory`, `SvcCatalogFilterCondition`, `SvcCatalogFilterCriteria`, `SvcCatalogFulfillFlowItem`, `SvcCatalogFulfillmentFlow` |
+| `metadata::servicecatalog` | `sfscoremigration` | `metadata::sfscoremigration` | `ServiceScheduleConfig` |
+| `metadata::servicecatalog` | `translations` | `metadata::translations` | `ServiceProcessAttributeTranslation`, `ServiceProcessItemGroupTranslation` |
+| `metadata::servicecloud` | nothing | `common` | `EmbeddedServiceCustomLabel`, `EmbeddedServiceCustomization`, `EmbeddedServiceFeature`, `EmbeddedServiceLabelKey`, `EmbeddedServiceResource`, `EmbeddedServiceResourceType` |
+| `metadata::servicecloud` | `applications` | `metadata::applications` | `LiveAgentConfig` |
+| `metadata::servicecloud` | `automation` | `metadata::automation` | `KnowledgeWorkflowAction` |
+| `metadata::servicecloud` | `emergencymanagement` | `metadata::emergencymanagement` | `ServiceMgmtKnwlgArtclConfig` |
+| `metadata::servicecloud` | `liveagent` | `metadata::liveagent` | `EmbeddedServiceFontSize`, `EmbeddedServiceLiveAgent`, `EmbeddedServiceQuickAction`, `EmbeddedServiceQuickActionType`, `EmbeddedServiceScenario`, `LiveChatAgentConfig`, `LiveChatButton`, `LiveChatButtonDeployments`, `LiveChatButtonInviteEndPosition`, `LiveChatButtonInviteStartPosition`, `LiveChatButtonPresentation`, `LiveChatButtonRoutingType`, `LiveChatButtonSkills`, `LiveChatButtonType`, `LiveChatDeployment`, `LiveChatDeploymentDomainWhitelist` |
+| `metadata::servicecloud` | `messaging` | `metadata::messaging` | `EmbeddedMessagingChannel` |
+| `metadata::servicecloud` | `objects` | `metadata::objects` | `CaseType` |
+| `metadata::servicecloud` | `settings` | `settings::org_settings` | `CaseSubjectOption`, `EmbeddedServiceChannelType`, `EmbeddedServiceMenuItem`, `KnowledgeCaseEditor`, `KnowledgeCaseField`, `KnowledgeLanguage`, `KnowledgeLanguageLookupValueType`, `KnowledgeWorkOrderField`, `KnowledgeWorkOrderLineItemField` |
+| `metadata::telemetry` | `assetconnectedservices` | `metadata::assetconnectedservices` | `TelemetryActionDefStep`, `TelemetryActionDefinition`, `TelemetryActnDefStepAttr`, `TelemetryActnDefStepAttrType`, `TelemetryActnDefStepOpType`, `TelemetryDefinition`, `TelemetryDefinitionVersion` |
+| `metadata::translations` | `datacloud` | `metadata::datacloud` | `TranslationAspect` |
+| `metadata::translations` | `objects` | `metadata::objects` | `StandardFieldTranslation` |
+| `metadata::uiconfig` | nothing | `common` | `UiFormulaCriterion`, `UiFormulaRule` |
+| `metadata::uiconfig` | `applications` | `metadata::applications` | `UiType` |
+| `metadata::uiconfig` | `commercebuyermessaging` | `metadata::commercebuyermessaging` | `UiPreviewMessageTabDef` |
+| `metadata::uiconfig` | `permissions` | `metadata::permissions` | `UiLoginFlowType` |
+| `metadata::useraccess` | `batch` | `metadata::batch` | `Users` |
+| `metadata::useraccess` | `communities` | `metadata::communities` | `UserCriteria` |
+| `metadata::useraccess` | `reports` | `metadata::reports` | `UserDateGranularity`, `UserDateInterval` |
+| `metadata::visualization` | `analytics` | `metadata::analytics` | `VisualizationFieldDisplayCategoryType`, `VisualizationFieldFunctionType`, `VisualizationFieldRoleType`, `VisualizationFieldType` |
+| `metadata::workspace` | `applications` | `metadata::applications` | `TabLimitConfig`, `WorkspaceMapping` |
+| `settings::org_settings` | `accountingsubledgergrowthedition` | `metadata::accountingsubledgergrowthedition` | `AccountingSettings` |
+| `settings::org_settings` | `accountplans` | `metadata::accountplans` | `AccountPlanSettings` |
+| `settings::org_settings` | `actionableeventorchestration` | `metadata::actionableeventorchestration` | `AssociationEngineSettings`, `BranchManagementSettings`, `IndustriesContextSettings`, `IndustriesEventOrchSettings`, `InterestTaggingSettings` |
+| `settings::org_settings` | `agentforceforhealthcloudaddon` | `metadata::agentforceforhealthcloudaddon` | `EinsteinAISettings`, `EinsteinGptSettings` |
+| `settings::org_settings` | `agentforceforpartnersonwhatsapp` | `metadata::agentforceforpartnersonwhatsapp` | `LiveMessageSettings` |
+| `settings::org_settings` | `assetconnectedservices` | `metadata::assetconnectedservices` | `IndustriesConnectedServiceSettings` |
+| `settings::org_settings` | `associationengine` | `metadata::associationengine` | `ClaimFinancialSettings` |
+| `settings::org_settings` | `automotivedealeressentials` | `metadata::automotivedealeressentials` | `IndustriesAutomotiveSettings` |
+| `settings::org_settings` | `b2bcommerce` | `metadata::b2bcommerce` | `InventorySettings` |
+| `settings::org_settings` | `b2bloyaltymanagement` | `metadata::b2bloyaltymanagement` | `IndustriesGamificationSettings`, `IndustriesLoyaltySettings`, `ProductCatalogManagementSettings` |
+| `settings::org_settings` | `billingadvanced` | `metadata::billingadvanced` | `BillingSettings`, `PaymentsSharingSettings`, `SequenceServiceSettings` |
+| `settings::org_settings` | `brokerage` | `metadata::brokerage` | `IndustriesPricingSettings` |
+| `settings::org_settings` | `caseclassification` | `metadata::caseclassification` | `EinsteinAgentSettings` |
+| `settings::org_settings` | `channelpartnerinventory` | `metadata::channelpartnerinventory` | `IndustriesChannelPartnerInventorySettings` |
+| `settings::org_settings` | `chatbot` | `metadata::chatbot` | `EinsteinDealInsightsSettings` |
+| `settings::org_settings` | `chatteranswers` | `metadata::chatteranswers` | `ChatterAnswersSettings` |
+| `settings::org_settings` | `claimmgmtfoundation` | `metadata::claimmgmtfoundation` | `ClaimMgmtFoundationEnabledSettings`, `WarrantyLifecycleMgmtSettings` |
+| `settings::org_settings` | `commercerlmsubscription` | `metadata::commercerlmsubscription` | `DynamicFulfillmentOrchestratorSettings`, `IncludeEstTaxInQuoteCPQSettings`, `IndustriesRatingSettings`, `LargeQuotesandOrdersForRlmSettings`, `ProductConfiguratorSettings`, `RevenueManagementSettings` |
+| `settings::org_settings` | `commsb2cserviceconsole` | `metadata::commsb2cserviceconsole` | `CommsServiceConsoleSettings` |
+| `settings::org_settings` | `commscloud` | `metadata::commscloud` | `TmfOutboundNotificationSettings` |
+| `settings::org_settings` | `communities` | `metadata::communities` | `NetworkAuthApiSettings` |
+| `settings::org_settings` | `consumergoods` | `metadata::consumergoods` | `SalesAgreementSettings` |
+| `settings::org_settings` | `crmuser` | `metadata::crmuser` | `HighVelocitySalesSettings`, `SalesWorkQueueSettings` |
+| `settings::org_settings` | `eanducoretimesheetservice` | `metadata::eanducoretimesheetservice` | `LaborCostOptimizationSettings` |
+| `settings::org_settings` | `einsteinassistant` | `metadata::einsteinassistant` | `EinsteinAssistantSettings` |
+| `settings::org_settings` | `embeddedaiformfg` | `metadata::embeddedaiformfg` | `AccountForecastSettings`, `AcctMgrTargetSettings` |
+| `settings::org_settings` | `eventlogfile` | `metadata::eventlogfile` | `EventLogObjectSettings` |
+| `settings::org_settings` | `fleetmanagement` | `metadata::fleetmanagement` | `IndustriesManufacturingSettings` |
+| `settings::org_settings` | `genaiassessmentquestions` | `metadata::genaiassessmentquestions` | `CareBenefitVerifySettings`, `IndustriesLsCommercialSettings` |
+| `settings::org_settings` | `genreplyrecommendations` | `metadata::genreplyrecommendations` | `AIReplyRecommendationsSettings` |
+| `settings::org_settings` | `globalpromotionsmgmtbasic` | `metadata::globalpromotionsmgmtbasic` | `IndustriesUnifiedPromotionsSettings` |
+| `settings::org_settings` | `industriesfieldservice` | `metadata::industriesfieldservice` | `IndustriesFieldServiceSettings` |
+| `settings::org_settings` | `industriesmanufacturing` | `metadata::industriesmanufacturing` | `ChannelRevMgmtSettings` |
+| `settings::org_settings` | `insurancebrokerage` | `metadata::insurancebrokerage` | `IndustriesUsageSettings` |
+| `settings::org_settings` | `inventoryreplenishment` | `metadata::inventoryreplenishment` | `InventoryReplenishmentSettings` |
+| `settings::org_settings` | `licensingsettings` | `metadata::licensingsettings` | `LicensingSettings` |
+| `settings::org_settings` | `mediaanalytics` | `metadata::mediaanalytics` | `OpportunityScoreSettings` |
+| `settings::org_settings` | `mediacloud` | `metadata::mediacloud` | `MediaAdSalesSettings`, `MediaAgentSettings` |
+| `settings::org_settings` | `mfgserviceconsole` | `metadata::mfgserviceconsole` | `MfgServiceConsoleSettings` |
+| `settings::org_settings` | `multichannelnotificationsfeature` | `metadata::multichannelnotificationsfeature` | `ServiceCloudNotificationOrchestratorSettings` |
+| `settings::org_settings` | `nftcloudentities` | `metadata::nftcloudentities` | `Web3Settings` |
+| `settings::org_settings` | `objects` | `metadata::objects` | `ValueSettings` |
+| `settings::org_settings` | `permissions` | `metadata::permissions` | `AccountSharingRuleSettings` |
+| `settings::org_settings` | `platformevents` | `metadata::platformevents` | `AppSettings`, `NotificationTypeSettings` |
+| `settings::org_settings` | `referralmarketing` | `metadata::referralmarketing` | `ReferralMarketingSettings` |
+| `settings::org_settings` | `revsubscriptionmanagement` | `metadata::revsubscriptionmanagement` | `CollectionsDashboardSettings`, `IncludeEstTaxInQuoteSettings`, `InvLatePymntRiskCalcSettings` |
+| `settings::org_settings` | `salesaccountmanagement` | `metadata::salesaccountmanagement` | `SalesDealAgentSettings` |
+| `settings::org_settings` | `servicecloud` | `metadata::servicecloud` | `EmbeddedServiceAppointmentSettings` |
+| `settings::org_settings` | `serviceworkforcemanagement` | `metadata::serviceworkforcemanagement` | `WorkforceEngagementSettings` |
+| `uncategorized` | nothing | `common` | `AccessMethod`, `CanvasLocationOptions`, `CanvasOptions`, `CountryIsoCode`, `CurrencyIsoCode`, `DefinitionCreationType`, `DevicePlatformType`, `EnforcementType`, `FilterItem`, `FormFactor`, `MessageType`, `Metadata`, `MetadataWithContent`, `PeriodTypes`, `RoleOrTerritory`, `SessionSecurityLevel`, `SharedTo`, `SynonymGroup`, `TaxLocaleType`, `UsageTag` |
+| `uncategorized` | nothing | `cross_category::api_schema_types` | `ApiSchemaTypes` |
+| `uncategorized` | nothing | `metadata::accesspropagation` | `RRADJctObjFilterLogic`, `RRADSourceObjFilterLogic`, `RRADTargetObjFilterLogic`, `RRAFObjectType`, `RRAFOperator` |
+| `uncategorized` | nothing | `metadata::accountingsubledgergrowthedition` | `AccountingFieldMapping`, `AccountingModelConfig`, `AccountingType`, `BtchCalcJobFrcstAggrFld`, `ExecutionPlatformObjectType`, `ExecutionPlatformType`, `ExpectedCashFlowGrouping`, `PaidCashFlowGrouping` |
+| `uncategorized` | nothing | `metadata::accountplans` | `AccountPlanObjMeasCalcCond`, `AccountPlanObjMeasCalcDef` |
+| `uncategorized` | nothing | `metadata::actionableeventorchestration` | `AssociationEventType`, `AssociationStatusType`, `AssociationType`, `Icon`, `IconUsageType`, `ParticipantRole`, `ParticipantRoleAccessLevel`, `RelationshipGraphDefVersion`, `RelationshipGraphDefinition`, `TimelineObjectDefinition` |
+| `uncategorized` | nothing | `metadata::activation` | `ActvPfrmDataConnectorS3`, `ActvPlatformAdncIdentifier`, `ActvPlatformFieldValue`, `ActvPlatformOAuthConnector`, `OAuthProviderType` |
+| `uncategorized` | nothing | `metadata::advanceddecisiontable` | `DTParameterDataType`, `DTSourceCriteriaOperator`, `DTSourceCriteriaValueType` |
+| `uncategorized` | nothing | `metadata::agentforceforpartnersonwhatsapp` | `ClientAuthMode`, `ConsentOwner`, `RoutingOwner`, `ServerAuthMode` |
+| `uncategorized` | nothing | `metadata::ai` | `AIApplication`, `AIApplicationConfig`, `AIApplicationStatus`, `AIApplicationType`, `AIFeatureExtractor`, `AIFilterOperation`, `AIFilterUnit`, `AIPredictionType`, `AIScoringMode`, `AIScoringModelDefVersion`, `AIScoringModelDefVersionMode`, `AIScoringModelDefinition`, `AIScoringStep`, `AIUsecaseDefinition`, `AIUsecaseFieldMapping`, `AIUsecaseModel`, `AIValueType`, `ApiSource`, `AttributeMappingType`, `AttributeType`, `CreatorType`, `ExtractorType`, `MLDataDefinition`, `MLDataDefinitionType`, `MLField`, `MLFieldType`, `MLFilter`, `MLPredictionDefinition`, `MLPredictionDefinitionStatus`, `MLRecommendationDefinition`, `MLRecommendationDefinitionStatus`, `MLRelationType`, `MappedFieldType`, `McpServerDefinition`, `McpServerPromptDefinition`, `McpServerToolApiDefinition`, `McpServerToolDefinition`, `PlannerAttrMappingType`, `PlannerFunctionInvocableTargetType`, `PlannerType`, `PluginType`, `RcmdSourceType`, `SurfaceType` |
+| `uncategorized` | nothing | `metadata::analytics` | `AnlytDshbrdWdgtDynamicTkn`, `ReferencedDashboard` |
+| `uncategorized` | nothing | `metadata::apex` | `LogType`, `SControlContentSource`, `StaticResourceCacheControl` |
+| `uncategorized` | nothing | `metadata::applications` | `CustomApplication`, `DefaultShortcut`, `KeyboardShortcuts`, `ListPlacement`, `NavType`, `PushNotification` |
+| `uncategorized` | nothing | `metadata::assetconnectedservices` | `TelActnDefStepAttrDataType` |
+| `uncategorized` | nothing | `metadata::assetscheduling` | `AssignmentPolicyType`, `UtilizationFactor` |
+| `uncategorized` | nothing | `metadata::associationengine` | `RecAlrtDataSrcExpSetDef`, `RetrievalSummaryDefField`, `RetrievalSummaryDefObject`, `RetrievalSummaryDefinition` |
+| `uncategorized` | nothing | `metadata::automation` | `AssignToLookupValueType`, `BlankValueBehavior`, `CleanDataService`, `CleanRule`, `CleanRuleStatus`, `DupeActionType`, `DupeSecurityOptionType`, `DuplicateRuleFilter`, `DuplicateRuleMatchRule`, `EscalationAction`, `EscalationStartTimeType`, `LookupValueType`, `MatchingMethod`, `MatchingRuleItem`, `MatchingRuleStatus`, `NextAutomatedApprover`, `NextOwnerType`, `ProcessSubmitterType`, `RoutingType`, `SendAction`, `StepCriteriaNotMetType`, `StepRejectBehaviorType` |
+| `uncategorized` | nothing | `metadata::b2cloyaltymanagementplus` | `ActionLogSchemaType`, `AttrDataType`, `DefinitionType`, `EASAppType`, `EvaluationResult`, `IntegrationProviderAttr`, `IntegrationProviderDef` |
+| `uncategorized` | nothing | `metadata::batch` | `CapacityType`, `RoleAndSubordinates`, `RoleAndSubordinatesInternal`, `Roles`, `RoutingModel` |
+| `uncategorized` | nothing | `metadata::benefitmanagement` | `ConfigGroup`, `ConfigType`, `ESignatureConfig`, `ESignatureEnvelopeConfig`, `GenerationMechanism`, `PreviewType`, `TargetTokenItemObject`, `TargetTokenObject`, `TokenMappingMethodType`, `TokenMappingType`, `Vendor` |
+| `uncategorized` | nothing | `metadata::businessrules` | `ExecutionType` |
+| `uncategorized` | nothing | `metadata::callcenter` | `ContactCenterChannel`, `VendorCallCenterStatusMap` |
+| `uncategorized` | nothing | `metadata::channels` | `AggregatorName`, `CommunicationChannelLine`, `CommunicationChannelLineType`, `RegulatoryStatus`, `SourceCountryCode` |
+| `uncategorized` | nothing | `metadata::chatbot` | `LocalMlDomain`, `PageContextVariable` |
+| `uncategorized` | nothing | `metadata::clausemanagement` | `ClauseCatgConfiguration`, `ClmCategoryUsageType` |
+| `uncategorized` | nothing | `metadata::commerce` | `GatewayProviderPaymentMethodType`, `GatewayType`, `IdempotencySupportStatus` |
+| `uncategorized` | nothing | `metadata::commercebuyermessaging` | `SupportedChannel` |
+| `uncategorized` | nothing | `metadata::commonprm` | `AccountRelationshipShareRule`, `PersonAccountOwnerPowerUser` |
+| `uncategorized` | nothing | `metadata::commsb2cserviceconsole` | `ObjIntegProviderDefMapping` |
+| `uncategorized` | nothing | `metadata::communities` | `CMSConnectAsset`, `CMSConnectLanguage`, `CMSConnectPersonalization`, `CMSConnectResourceDefinition`, `CMSConnectResourceType`, `CMSConnectSource`, `CMSConnectionSourceType`, `CMSConnectionStatus`, `CMSSourceConnectionType`, `FormulaFilterType`, `Keyword`, `KeywordList`, `ModeratedEntityField`, `ModerationRule`, `ModerationRuleAction`, `ModerationRuleType`, `PersonalizationTargetInfo`, `PersonalizationTargetInfos`, `RateLimitTimePeriod`, `ScheduledRecommendation`, `ScheduledRecommendationDetail` |
+| `uncategorized` | nothing | `metadata::consentbannersettings` | `ActionableListDatasetColumn`, `ActionableListDefinition`, `ActionableListKPIAggType`, `ActionableListKPIStType`, `ActionableListMemberStatus`, `ActionableListSourceType`, `ActionableListType`, `ActnblListKeyPrfmIndDef` |
+| `uncategorized` | nothing | `metadata::consumergoods` | `ActualsCalculationMode` |
+| `uncategorized` | nothing | `metadata::contextservice` | `CtxAttrHydrationCtx` |
+| `uncategorized` | nothing | `metadata::cpq` | `AccumulateResultCondInputType`, `AccumulateResultOperator`, `InputValueType`, `TargetEntityMatchType`, `TypeOfAction` |
+| `uncategorized` | nothing | `metadata::customerservicecatalog` | `CriteriaRelationshipType`, `CriterionOperator`, `PropertyDisplayType` |
+| `uncategorized` | nothing | `metadata::custommetadata` | `CustomHelpMenuItem` |
+| `uncategorized` | nothing | `metadata::datacloud` | `AccelerationEnabled`, `ExtDataTranFieldTemplate`, `ExtDataTranObjectTemplate`, `InternalDataConnector`, `LocalizedValue`, `StorageType`, `StreamType`, `StreamingAppDataConnector`, `StreamingAppDataConnectorType` |
+| `uncategorized` | nothing | `metadata::dataprivacy` | `ContactPointType` |
+| `uncategorized` | nothing | `metadata::delegateaccess` | `DelegateGroup` |
+| `uncategorized` | nothing | `metadata::deploy` | `TestLevel` |
+| `uncategorized` | nothing | `metadata::digitalassetmanagement` | `DgtAssetMgmtProvider`, `DgtAssetMgmtPrvdLghtCpnt`, `DgtAssetMgmtPrvdLghtCpntType` |
+| `uncategorized` | nothing | `metadata::digitalexperience` | `SharedWith` |
+| `uncategorized` | nothing | `metadata::digitalinsuranceclaimmanagement` | `CCRDType`, `ClaimCoverageProdtProcDef` |
+| `uncategorized` | nothing | `metadata::disclosureframework` | `DisclosureDefinition`, `DisclosureDefinitionVersion`, `DisclosureType` |
+| `uncategorized` | nothing | `metadata::educationcloud` | `LearningAchievementConfig`, `LearningAchievementType`, `LocationUse` |
+| `uncategorized` | nothing | `metadata::einsteincommanderpilotfeature` | `CommandAction`, `CommandActionIntent`, `CommandActionParam`, `CommandActionResponse` |
+| `uncategorized` | nothing | `metadata::einsteindocreader` | `VirtualVisitComprehendServiceType`, `VirtualVisitConfig`, `VirtualVisitUsageType`, `VirtualVisitVisitRegion` |
+| `uncategorized` | nothing | `metadata::email` | `Attachment` |
+| `uncategorized` | nothing | `metadata::embeddedaiformfg` | `AccountForecastFormula`, `ForecastFrequency`, `ForecastPeriodGroupStatus`, `FormulaType`, `ObjHierarchyMappingType`, `TeamMemberHierarchyType` |
+| `uncategorized` | nothing | `metadata::employeemanagement` | `EmployeeDataSyncField`, `EmployeeDataSyncProfile` |
+| `uncategorized` | nothing | `metadata::enablement` | `EnblCompositeMilestoneType`, `EnblProgramMeasureStatus`, `EnblProgramTaskSubCategory`, `LearningItemType`, `ProgramExtContentDefProvider`, `ProgramTaskDefCategory` |
+| `uncategorized` | nothing | `metadata::enforceomatic` | `Category`, `PrincipalAuthenticationLevel` |
+| `uncategorized` | nothing | `metadata::experience` | `BrandingSet`, `BrandingSetProperty`, `IdeaReputationLevel` |
+| `uncategorized` | nothing | `metadata::externalapps` | `AvailabilityStatus`, `CanvasMetadata`, `JWTSessionTimeoutType`, `PermittedUsersPolicyType`, `RefreshTokenPolicyType`, `ScreenLockTimeout` |
+| `uncategorized` | nothing | `metadata::feed` | `CustomFeedFilter`, `PostTemplate` |
+| `uncategorized` | nothing | `metadata::fieldmappings` | `ClassificationType`, `RelationshipCardinality` |
+| `uncategorized` | nothing | `metadata::flows` | `IterationOrder` |
+| `uncategorized` | nothing | `metadata::folders` | `Group` |
+| `uncategorized` | nothing | `metadata::genaiassessmentquestions` | `ProviderSearchObjectMapping`, `ScoreCategory`, `ScoreCategoryCalcInsight`, `ScoreRangeClassification`, `SourceSystemFieldRole`, `UIObjectRelationConfig`, `UIObjectRelationFieldConfig` |
+| `uncategorized` | nothing | `metadata::highscaleorders` | `ExtensionPointName`, `RegisteredExternalService`, `RegistryProviderType` |
+| `uncategorized` | nothing | `metadata::homepage` | `PageComponentType`, `PageComponentWidth` |
+| `uncategorized` | nothing | `metadata::identity` | `MuleSoftControlPlane`, `MyDomainDiscoverableLogin` |
+| `uncategorized` | nothing | `metadata::insurancebrokerage` | `CmsnStmtLineItemConfig`, `CmsnStmtLineItemTypConfig`, `CommissionStatementConfig` |
+| `uncategorized` | nothing | `metadata::integration` | `APIInstanceAccessStatus`, `APIInstanceApprovalType`, `APIType`, `ApiNamedQuery`, `ApiNamedQueryParameter`, `CatalogedApi`, `CatalogedApiArtifactVersionInfo`, `CatalogedApiInstance`, `CatalogedApiVersion`, `CspTrustedSiteContext`, `DeviceType`, `EnrichedField` |
+| `uncategorized` | nothing | `metadata::invocable` | `EmpSvcInvocableActionDef`, `EmployeeUseCaseMethod`, `EmployeeUseCaseStatus` |
+| `uncategorized` | nothing | `metadata::layouts` | `Container`, `PrimaryTabComponents`, `SidebarComponent`, `SubtabComponents` |
+| `uncategorized` | nothing | `metadata::lightning` | `LightningOutApp`, `LightningTypeBundle`, `LightningTypeBundleResource` |
+| `uncategorized` | nothing | `metadata::liveagent` | `AgentConfigAssignments`, `AgentConfigButtons`, `AgentConfigProfileAssignments`, `AgentConfigSkills`, `AgentConfigUserAssignments`, `SupervisorAgentConfigSkills`, `SupervisorAgentStatusFilter` |
+| `uncategorized` | nothing | `metadata::lwc` | `Capabilities`, `LwcResource`, `LwcResources`, `Targets` |
+| `uncategorized` | nothing | `metadata::managedcontent` | `MCNodeType`, `TopicsForObjects` |
+| `uncategorized` | nothing | `metadata::mappings` | `StaticDynamicValMapping` |
+| `uncategorized` | nothing | `metadata::materialityassessment` | `BldgEnrgyIntensityCnfg`, `BuildingEnergyIntensityType`, `FuelType`, `FuelTypeSustnUom`, `StationaryAssetType`, `StnryAssetEnvSrcCnfg`, `SustainabilityUom`, `SustnUomConversion`, `UnitType` |
+| `uncategorized` | nothing | `metadata::mediaanalytics` | `PipelineInspMetricConfig`, `PipelineInspectionMetric` |
+| `uncategorized` | nothing | `metadata::messaging` | `AutoResponseContentType`, `ExtConvParticipantIntegDef`, `ExtConvParticipantIntegDefStatus` |
+| `uncategorized` | nothing | `metadata::metadata_api` | `CancelDeployResult`, `DeleteResult`, `DescribeMetadataObject`, `DescribeMetadataResult`, `DescribeValueTypeResult`, `Error`, `ExtendedErrorCode`, `ExtendedErrorDetails`, `FileProperties`, `ListMetadataQuery`, `LogCategory`, `LogCategoryLevel`, `LogInfo`, `ReadResult`, `RetrieveMessage`, `RetrieveRequest`, `RetrieveResult`, `RunTestFailure`, `RunTestSuccess`, `RunTestsResult`, `SaveResult`, `StatusCode`, `UpsertResult`, `ValueTypeField` |
+| `uncategorized` | nothing | `metadata::mobilesecurity` | `MobSecurityCertPinConfig` |
+| `uncategorized` | nothing | `metadata::nba` | `IfExpression`, `MapExpression` |
+| `uncategorized` | nothing | `metadata::networksecurity` | `BlacklistedConsumer`, `CorsWhitelistOrigin`, `IPAddressFeature`, `IPAddressRange`, `IPAddressUsageScope`, `InboundConnPropertyName`, `InboundNetworkConnProperty`, `InboundNetworkConnection`, `OutboundConnPropertyName`, `OutboundNetworkConnProperty`, `OutboundNetworkConnection`, `RedirectWhitelistUrl` |
+| `uncategorized` | nothing | `metadata::objectlinking` | `ActionForNoRecordFound`, `ActionForSingleRecordFound` |
+| `uncategorized` | nothing | `metadata::objects` | `ArticleTypeChannelDisplay`, `ArticleTypeTemplate`, `CustomIndex`, `ElementType`, `EncryptionScheme`, `InvalidMergeActionType`, `ListViewFilter`, `LookupFilter`, `LookupFilterTranslation`, `SummaryOperations`, `Template`, `ValidationRuleTranslation`, `ValueTranslation`, `WebLinkTranslation` |
+| `uncategorized` | nothing | `metadata::omnistudio` | `ItemInstance`, `RegionFlagStatus` |
+| `uncategorized` | nothing | `metadata::omnistudioorgperm` | `ODTItemFilterDataType` |
+| `uncategorized` | nothing | `metadata::orchestration` | `OrchestrationContext`, `OrchestrationContextDataset`, `OrchestrationContextEvent` |
+| `uncategorized` | nothing | `metadata::permissions` | `AccessMapping`, `CategoryGroupVisibility`, `LicenseDefinition`, `LicensedCustomPermissions`, `RestrictionRule` |
+| `uncategorized` | nothing | `metadata::quickactions` | `ActionSubtype`, `ItemActionType`, `ItemCategory` |
+| `uncategorized` | nothing | `metadata::recordactions` | `PinnedAction` |
+| `uncategorized` | nothing | `metadata::referralmarketing` | `CommunicationChannelType`, `ReferralMarketingConfig` |
+| `uncategorized` | nothing | `metadata::reports` | `ChartAxis`, `ChartColorPalettes`, `ChartSummary` |
+| `uncategorized` | nothing | `metadata::salesforcepricing` | `ProcedureOutputResolution` |
+| `uncategorized` | nothing | `metadata::scheduling` | `AscAutomaticMode`, `BgGeoLocationAccuracy`, `DaysOfWeek`, `DestinationTypeForMetadata`, `GeoLocationAccuracy`, `TimeIntervalSetupForMetadata`, `TimeSheetFrequency`, `TimeSheetTemplate`, `TimeSheetTemplateAssignment` |
+| `uncategorized` | nothing | `metadata::search` | `SynonymDictionary` |
+| `uncategorized` | nothing | `metadata::servicecatalog` | `CapacityModel`, `StatusFieldMappingType` |
+| `uncategorized` | nothing | `metadata::servicecloud` | `ChoiceList`, `ChoiceListValue`, `EmbdMsgChannelInvitationCondition`, `EswInvitationConditionOperator`, `EswInvitationConditionResource`, `MilestoneCompletionCriteria`, `MilestoneTimeUnits`, `MilestoneType`, `MilestoneTypeRecurrenceType`, `SensitiveDataActionType`, `SensitiveDataRuleProcessing`, `SensitiveDataRuleVersion` |
+| `uncategorized` | nothing | `metadata::serviceplanner` | `GenOpPlanEligibilityConfig` |
+| `uncategorized` | nothing | `metadata::sfscoremigration` | `DistanceMeasurementUnit` |
+| `uncategorized` | nothing | `metadata::stages` | `AnimationRule`, `FulfillmentStepType` |
+| `uncategorized` | nothing | `metadata::surveyadvancedfeatures` | `ExpFeedbackCollType`, `SurveyQuestionType` |
+| `uncategorized` | nothing | `metadata::tagging` | `Tag`, `TagOption`, `TagProperty`, `TagSet` |
+| `uncategorized` | nothing | `metadata::teamsintegrationfeature` | `SrvcMgmtCollabAppChannelType`, `SrvcMgmtCollabAppRefObjType`, `SrvcMgmtObjCollabAppCnfg` |
+| `uncategorized` | nothing | `metadata::transactionsecurity` | `TxnSecurityPolicyType` |
+| `uncategorized` | nothing | `metadata::translations` | `CustomApplicationTranslation`, `PipelineInspMetricConfigTranslation`, `ScontrolTranslation` |
+| `uncategorized` | nothing | `metadata::uiconfig` | `FormatType` |
+| `uncategorized` | nothing | `metadata::visualization` | `EclairMap` |
+| `uncategorized` | nothing | `metadata::voice` | `AssignmentType`, `UploadStatus`, `VoiceEngagementMediaFile`, `VoiceEngagementMediaUsage`, `VoiceEngmtMediaFileAsgnt` |
+| `uncategorized` | nothing | `settings::org_settings` | `Complexity`, `CountriesAndStates`, `Country`, `EdgeRoutingOption`, `Expiration`, `FileDownloadBehavior`, `FileType`, `FileTypeDispositionAssignmentBean`, `FindSimilarOppFilter`, `Holiday`, `IFrameWhitelistContext`, `IframeWhiteListUrl`, `IpRange`, `LockoutInterval`, `MaxLoginAttempts`, `OpportunityListFieldsLabelMapping`, `OrgDomainProdSuffix`, `OrgDomainRedirectOption`, `OrgDomainShard`, `PasswordPolicies`, `PushServiceType`, `QuestionRestriction`, `RealTimeEvent`, `SessionTimeout`, `State`, `UntrustedRedirectEnum`, `VisibleOrRequired`, `WeightedSourceCategory`, `WorkOrderDurationSource` |
 
 <!-- generated by scripts/release_surface.py: end -->
