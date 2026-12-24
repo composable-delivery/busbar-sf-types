@@ -11,27 +11,34 @@ use busbar_sf_types::metadata::lwc::{
 };
 use busbar_sf_types::metadata::objects::CustomObjectTranslation;
 use busbar_sf_types::traits::{XmlError, XmlSerializable};
+use std::sync::LazyLock;
 
-// The fixtures are files of the checkout of sf-metadata-fixtures under `tests/fixtures`. When
-// one of them is absent this file does not compile; `git submodule update --init` fetches the
-// checkout.
+// The fixtures are files of the checkout of sf-metadata-fixtures under `tests/fixtures`, which
+// the published package leaves out. A test fails when one of them is absent;
+// `git submodule update --init` fetches the checkout. They are read when a test runs, so that
+// this file compiles without them.
+
+/// The text of the file `path` of the retrieve at 68.0.
+fn retrieved(path: &str) -> String {
+    let file = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
+        .join("tests/fixtures/retrieved/68.0")
+        .join(path);
+    std::fs::read_to_string(&file).unwrap_or_else(|e| panic!("{}: {e}", file.display()))
+}
 
 /// A bundle with two properties that carry only attributes, and `objects` after them.
-const BUNDLE_WITH_PROPERTIES: &str =
-    include_str!("fixtures/retrieved/68.0/lwc/rd2ChangeLog/rd2ChangeLog.js-meta.xml");
+static BUNDLE_WITH_PROPERTIES: LazyLock<String> =
+    LazyLock::new(|| retrieved("lwc/rd2ChangeLog/rd2ChangeLog.js-meta.xml"));
 /// A bundle whose target configuration holds an `actionType`.
-const BUNDLE_WITH_ACTION_TYPE: &str =
-    include_str!("fixtures/retrieved/68.0/lwc/refundPayment/refundPayment.js-meta.xml");
+static BUNDLE_WITH_ACTION_TYPE: LazyLock<String> =
+    LazyLock::new(|| retrieved("lwc/refundPayment/refundPayment.js-meta.xml"));
 /// A bundle with `objects` before its `property` elements.
-const BUNDLE_WITH_OBJECTS_FIRST: &str =
-    include_str!("fixtures/retrieved/68.0/lwc/potentialDuplicates/potentialDuplicates.js-meta.xml");
-
-const FEATURE_PARAMETER_BOOLEAN: &str = include_str!(
-    "fixtures/retrieved/68.0/featureParameters/IsEnabled_GiftEntry.featureParameterBoolean"
-);
-const FEATURE_PARAMETER_INTEGER_UNDER_BOOLEAN_ROOT: &str = include_str!(
-    "fixtures/retrieved/68.0/featureParameters/Data_CountErrorLog.featureParameterInteger"
-);
+static BUNDLE_WITH_OBJECTS_FIRST: LazyLock<String> =
+    LazyLock::new(|| retrieved("lwc/potentialDuplicates/potentialDuplicates.js-meta.xml"));
+static FEATURE_PARAMETER_BOOLEAN: LazyLock<String> =
+    LazyLock::new(|| retrieved("featureParameters/IsEnabled_GiftEntry.featureParameterBoolean"));
+static FEATURE_PARAMETER_INTEGER_UNDER_BOOLEAN_ROOT: LazyLock<String> =
+    LazyLock::new(|| retrieved("featureParameters/Data_CountErrorLog.featureParameterInteger"));
 /// A translation whose quick action has one parameter with a nil value. The retrieve holds no
 /// translation of a quick action parameter; the omissions file cites the public document that
 /// has this shape.
@@ -54,7 +61,7 @@ const OBJECT_TRANSLATION: &str = r#"<?xml version="1.0" encoding="UTF-8"?>
 
 #[test]
 fn a_boolean_feature_parameter_reads_and_writes_back() {
-    let read = FeatureParameterBoolean::from_metadata_xml(FEATURE_PARAMETER_BOOLEAN)
+    let read = FeatureParameterBoolean::from_metadata_xml(FEATURE_PARAMETER_BOOLEAN.as_str())
         .expect("the fixture reads");
     assert_eq!(
         read.dataflow_direction,
@@ -97,7 +104,8 @@ fn both_dataflow_directions_round_trip() {
 
 #[test]
 fn a_boolean_feature_parameter_is_updated_in_place() {
-    let mut document = Document::parse(FEATURE_PARAMETER_BOOLEAN).expect("the fixture parses");
+    let mut document =
+        Document::parse(FEATURE_PARAMETER_BOOLEAN.as_str()).expect("the fixture parses");
     let mut value: FeatureParameterBoolean = document.read().expect("the fixture reads");
     value.value = Some(true);
     document.update(&value).expect("the update is accepted");
@@ -180,8 +188,8 @@ fn configs(bundle: &LightningComponentBundle) -> &[TargetConfig] {
 
 #[test]
 fn target_configurations_read_with_their_attributes_and_children() {
-    let bundle =
-        LightningComponentBundle::from_metadata_xml(BUNDLE_WITH_PROPERTIES).expect("it reads");
+    let bundle = LightningComponentBundle::from_metadata_xml(BUNDLE_WITH_PROPERTIES.as_str())
+        .expect("it reads");
     let [config] = configs(&bundle) else {
         panic!("one target configuration");
     };
@@ -206,7 +214,7 @@ fn target_configurations_read_with_their_attributes_and_children() {
         .as_deref()
         .is_some_and(|text| text.starts_with("Select Change Types")));
 
-    let action = LightningComponentBundle::from_metadata_xml(BUNDLE_WITH_ACTION_TYPE)
+    let action = LightningComponentBundle::from_metadata_xml(BUNDLE_WITH_ACTION_TYPE.as_str())
         .expect("the action bundle reads");
     assert_eq!(
         configs(&action)[0].action_type.as_deref(),
@@ -218,9 +226,9 @@ fn target_configurations_read_with_their_attributes_and_children() {
 #[test]
 fn target_configurations_are_written_as_attributes_and_read_back() {
     for text in [
-        BUNDLE_WITH_PROPERTIES,
-        BUNDLE_WITH_ACTION_TYPE,
-        BUNDLE_WITH_OBJECTS_FIRST,
+        BUNDLE_WITH_PROPERTIES.as_str(),
+        BUNDLE_WITH_ACTION_TYPE.as_str(),
+        BUNDLE_WITH_OBJECTS_FIRST.as_str(),
     ] {
         let bundle = LightningComponentBundle::from_metadata_xml(text).expect("it reads");
         let written = bundle.to_metadata_xml().expect("it writes");
@@ -234,8 +242,8 @@ fn target_configurations_are_written_as_attributes_and_read_back() {
             bundle
         );
     }
-    let bundle =
-        LightningComponentBundle::from_metadata_xml(BUNDLE_WITH_PROPERTIES).expect("it reads");
+    let bundle = LightningComponentBundle::from_metadata_xml(BUNDLE_WITH_PROPERTIES.as_str())
+        .expect("it reads");
     let written = bundle.to_metadata_xml().expect("it writes");
     assert!(
         written.contains(
@@ -247,10 +255,10 @@ fn target_configurations_are_written_as_attributes_and_read_back() {
 
 #[test]
 fn an_unchanged_attribute_keeps_its_bytes_under_update() {
-    let mut document = Document::parse(BUNDLE_WITH_PROPERTIES).expect("it parses");
+    let mut document = Document::parse(BUNDLE_WITH_PROPERTIES.as_str()).expect("it parses");
     let value: LightningComponentBundle = document.read().expect("it reads");
     document.update(&value).expect("the update is accepted");
-    assert_eq!(document.to_xml(), BUNDLE_WITH_PROPERTIES);
+    assert_eq!(document.to_xml(), BUNDLE_WITH_PROPERTIES.as_str());
 
     // Another element changes; the attributes, which keep their order in the document and
     // which the struct writes in another order, are not rewritten.
@@ -266,7 +274,7 @@ fn an_unchanged_attribute_keeps_its_bytes_under_update() {
 
 #[test]
 fn a_changed_attribute_is_rewritten_in_place() {
-    let mut document = Document::parse(BUNDLE_WITH_PROPERTIES).expect("it parses");
+    let mut document = Document::parse(BUNDLE_WITH_PROPERTIES.as_str()).expect("it parses");
     let mut value: LightningComponentBundle = document.read().expect("it reads");
     let config = &mut value
         .target_configs
@@ -290,7 +298,7 @@ fn a_changed_attribute_is_rewritten_in_place() {
 
 #[test]
 fn an_attribute_removed_and_one_added_are_updated_in_place() {
-    let mut document = Document::parse(BUNDLE_WITH_PROPERTIES).expect("it parses");
+    let mut document = Document::parse(BUNDLE_WITH_PROPERTIES.as_str()).expect("it parses");
     let mut value: LightningComponentBundle = document.read().expect("it reads");
     let property = &mut value
         .target_configs
@@ -319,7 +327,7 @@ fn an_attribute_removed_and_one_added_are_updated_in_place() {
 
 #[test]
 fn an_optional_list_that_is_present_and_empty_is_updated() {
-    let mut document = Document::parse(BUNDLE_WITH_PROPERTIES).expect("it parses");
+    let mut document = Document::parse(BUNDLE_WITH_PROPERTIES.as_str()).expect("it parses");
     let mut value: LightningComponentBundle = document.read().expect("it reads");
     let config = &mut value
         .target_configs
@@ -353,9 +361,9 @@ fn the_descriptor_says_which_fields_are_attributes() {
 #[test]
 fn an_attribute_member_is_not_undeclared_content() {
     for text in [
-        BUNDLE_WITH_PROPERTIES,
-        BUNDLE_WITH_ACTION_TYPE,
-        BUNDLE_WITH_OBJECTS_FIRST,
+        BUNDLE_WITH_PROPERTIES.as_str(),
+        BUNDLE_WITH_ACTION_TYPE.as_str(),
+        BUNDLE_WITH_OBJECTS_FIRST.as_str(),
     ] {
         let found = undeclared_elements(LightningComponentBundle::DESCRIPTOR, text)
             .expect("the document is checked");
@@ -392,8 +400,8 @@ fn an_attribute_the_type_does_not_declare_is_reported_and_so_is_an_element_of_an
 
 #[test]
 fn json_names_an_attribute_with_the_at_sign_its_serde_name_has() {
-    let bundle =
-        LightningComponentBundle::from_metadata_xml(BUNDLE_WITH_ACTION_TYPE).expect("it reads");
+    let bundle = LightningComponentBundle::from_metadata_xml(BUNDLE_WITH_ACTION_TYPE.as_str())
+        .expect("it reads");
     let json = serde_json::to_value(&bundle).expect("it serializes");
     assert_eq!(
         json["targetConfigs"]["targetConfig"][0]["@targets"],
