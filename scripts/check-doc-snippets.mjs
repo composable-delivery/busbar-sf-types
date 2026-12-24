@@ -19,6 +19,10 @@
 // `Result`, so that it may use `?`.
 //
 // A block that cannot be compiled at all is marked `<!-- snippet: ignore -->`.
+//
+// Only a fence that starts its line and is tagged `rust` is checked. A fence tagged `rs` or
+// `Rust`, or Rust fenced inside a blockquote or a list marker's line, is an error rather than
+// a block that is silently left out.
 import { execFileSync, spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -63,6 +67,9 @@ function rustBlocksOf(text, file) {
     }
     const fence = /^( *)(`{3,}|~{3,})\s*(.*)$/.exec(line);
     if (!fence) {
+      if (/^\s*(?:(?:>|[-*+]|\d+[.)])\s*)*(?:`{3,}|~{3,})\s*\{?\.?(?:rust|rs)\b/i.test(line)) {
+        throw new Error(`${file}:${i + 1}: a Rust fence here is not checked; start the line with \`\`\`rust`);
+      }
       if (line.trim() !== '' && (setup || ignore)) {
         throw new Error(`${file}:${i + 1}: a snippet comment must be followed by a Rust block`);
       }
@@ -79,6 +86,9 @@ function rustBlocksOf(text, file) {
     if (i === lines.length) throw new Error(`${file}:${open + 1}: unclosed code block`);
 
     if (!/^rust\b/.test(info)) {
+      if (/^\{?\.?(?:rust|rs)\b/i.test(info)) {
+        throw new Error(`${file}:${open + 1}: a Rust block is checked only when it is tagged \`rust\``);
+      }
       if (setup || ignore) {
         throw new Error(`${file}:${open + 1}: a snippet comment must be followed by a Rust block`);
       }
