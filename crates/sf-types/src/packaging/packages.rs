@@ -293,7 +293,9 @@ impl crate::descriptor::Described for InstallValidationStatus {
 /// The Metadata API type `InstalledPackage`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-installedpackage.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+///
+/// `Debug` writes `[REDACTED]` for the values that grant access. Serialization writes them.
+#[derive(Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct InstalledPackage {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -314,6 +316,17 @@ pub struct InstalledPackage {
     pub security_type: Option<String>,
     #[serde(rename = "versionNumber", default)]
     pub version_number: String,
+}
+impl std::fmt::Debug for InstalledPackage {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.debug_struct("InstalledPackage")
+            .field("full_name", &self.full_name)
+            .field("activate_rss", &self.activate_rss)
+            .field("password", &self.password.as_ref().map(|_| "[REDACTED]"))
+            .field("security_type", &self.security_type)
+            .field("version_number", &self.version_number)
+            .finish()
+    }
 }
 impl<'de> serde::Deserialize<'de> for InstalledPackage {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
@@ -3152,7 +3165,9 @@ impl crate::traits::ToolingType for Package2 {
     const TOOLING_TYPE_NAME: &'static str = "Package2";
 }
 impl crate::traits::JsonSerializable for Package2 {}
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+///
+/// `Debug` writes `[REDACTED]` for the values that grant access. Serialization writes them.
+#[derive(Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct Package2Version {
     #[serde(rename = "Id", default)]
@@ -3249,6 +3264,64 @@ pub struct Package2Version {
     pub developer_use_pkg_zip: Option<String>,
     #[serde(rename = "HasVpi", default, skip_serializing_if = "Option::is_none")]
     pub has_vpi: Option<bool>,
+}
+impl std::fmt::Debug for Package2Version {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.debug_struct("Package2Version")
+            .field("id", &self.id)
+            .field("is_deleted", &self.is_deleted)
+            .field("created_date", &self.created_date)
+            .field("created_by_id", &self.created_by_id)
+            .field("last_modified_date", &self.last_modified_date)
+            .field("last_modified_by_id", &self.last_modified_by_id)
+            .field("system_modstamp", &self.system_modstamp)
+            .field("package_2_id", &self.package_2_id)
+            .field(
+                "subscriber_package_version_id",
+                &self.subscriber_package_version_id,
+            )
+            .field("tag", &self.tag)
+            .field("branch", &self.branch)
+            .field("ancestor_id", &self.ancestor_id)
+            .field("validation_skipped", &self.validation_skipped)
+            .field("validated_async", &self.validated_async)
+            .field("name", &self.name)
+            .field("description", &self.description)
+            .field("major_version", &self.major_version)
+            .field("minor_version", &self.minor_version)
+            .field("patch_version", &self.patch_version)
+            .field("build_number", &self.build_number)
+            .field("is_deprecated", &self.is_deprecated)
+            .field("is_password_protected", &self.is_password_protected)
+            .field("code_coverage", &self.code_coverage)
+            .field("code_coverage_percentages", &self.code_coverage_percentages)
+            .field(
+                "has_passed_code_coverage_check",
+                &self.has_passed_code_coverage_check,
+            )
+            .field("install_key", &"[REDACTED]")
+            .field("is_released", &self.is_released)
+            .field("converted_from_version_id", &self.converted_from_version_id)
+            .field("release_version", &self.release_version)
+            .field("build_duration_in_seconds", &self.build_duration_in_seconds)
+            .field("has_metadata_removed", &self.has_metadata_removed)
+            .field("language", &self.language)
+            .field(
+                "end_to_end_build_duration_in_seconds",
+                &self.end_to_end_build_duration_in_seconds,
+            )
+            .field(
+                "total_number_of_metadata_files",
+                &self.total_number_of_metadata_files,
+            )
+            .field(
+                "total_size_of_metadata_files",
+                &self.total_size_of_metadata_files,
+            )
+            .field("developer_use_pkg_zip", &self.developer_use_pkg_zip)
+            .field("has_vpi", &self.has_vpi)
+            .finish()
+    }
 }
 impl<'de> serde::Deserialize<'de> for Package2Version {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
@@ -4298,7 +4371,9 @@ impl crate::descriptor::Described for Package2VersionCodeCoveragePercentages {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &PACKAGE_2_VERSION_CODE_COVERAGE_PERCENTAGES_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+///
+/// `Debug` writes `[REDACTED]` for the values that grant access. Serialization writes them.
+#[derive(Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct Package2VersionCreateRequest {
     #[serde(rename = "Id", default)]
@@ -4341,6 +4416,32 @@ pub struct Package2VersionCreateRequest {
     pub version_info: String,
     #[serde(rename = "Language", default)]
     pub language: String,
+}
+impl std::fmt::Debug for Package2VersionCreateRequest {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.debug_struct("Package2VersionCreateRequest")
+            .field("id", &self.id)
+            .field("is_deleted", &self.is_deleted)
+            .field("created_date", &self.created_date)
+            .field("created_by_id", &self.created_by_id)
+            .field("last_modified_date", &self.last_modified_date)
+            .field("last_modified_by_id", &self.last_modified_by_id)
+            .field("system_modstamp", &self.system_modstamp)
+            .field("package_2_id", &self.package_2_id)
+            .field("package_2_version_id", &self.package_2_version_id)
+            .field("tag", &self.tag)
+            .field("branch", &self.branch)
+            .field("status", &self.status)
+            .field("instance", &self.instance)
+            .field("is_password_protected", &self.is_password_protected)
+            .field("install_key", &"[REDACTED]")
+            .field("calculate_code_coverage", &self.calculate_code_coverage)
+            .field("skip_validation", &self.skip_validation)
+            .field("is_conversion_request", &self.is_conversion_request)
+            .field("version_info", &self.version_info)
+            .field("language", &self.language)
+            .finish()
+    }
 }
 impl<'de> serde::Deserialize<'de> for Package2VersionCreateRequest {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
@@ -5167,7 +5268,9 @@ impl crate::traits::ToolingType for PackageAncestryNodeData {
     const TOOLING_TYPE_NAME: &'static str = "PackageAncestryNodeData";
 }
 impl crate::traits::JsonSerializable for PackageAncestryNodeData {}
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+///
+/// `Debug` writes `[REDACTED]` for the values that grant access. Serialization writes them.
+#[derive(Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct PackageAncestryOptions {
     #[serde(rename = "packageId", default)]
@@ -5176,6 +5279,15 @@ pub struct PackageAncestryOptions {
     pub project: Option<serde_json::Value>,
     #[serde(rename = "connection", default)]
     pub connection: serde_json::Value,
+}
+impl std::fmt::Debug for PackageAncestryOptions {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.debug_struct("PackageAncestryOptions")
+            .field("package_id", &self.package_id)
+            .field("project", &self.project)
+            .field("connection", &"[REDACTED]")
+            .finish()
+    }
 }
 impl<'de> serde::Deserialize<'de> for PackageAncestryOptions {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
@@ -5943,7 +6055,9 @@ impl crate::descriptor::Described for PackageIdType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &PACKAGE_ID_TYPE_DESCRIPTOR;
 }
 /// Request body for installing a package.
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+///
+/// `Debug` writes `[REDACTED]` for the values that grant access. Serialization writes them.
+#[derive(Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct PackageInstallCreateRequest {
     #[serde(rename = "SubscriberPackageVersionKey", default)]
@@ -5988,6 +6102,24 @@ pub struct PackageInstallCreateRequest {
         skip_serializing_if = "Option::is_none"
     )]
     pub skip_handlers: Option<String>,
+}
+impl std::fmt::Debug for PackageInstallCreateRequest {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.debug_struct("PackageInstallCreateRequest")
+            .field(
+                "subscriber_package_version_key",
+                &self.subscriber_package_version_key,
+            )
+            .field("name_conflict_resolution", &self.name_conflict_resolution)
+            .field("security_type", &self.security_type)
+            .field("package_install_source", &self.package_install_source)
+            .field("password", &self.password.as_ref().map(|_| "[REDACTED]"))
+            .field("enable_rss", &self.enable_rss)
+            .field("upgrade_type", &self.upgrade_type)
+            .field("apex_compile_type", &self.apex_compile_type)
+            .field("skip_handlers", &self.skip_handlers)
+            .finish()
+    }
 }
 impl<'de> serde::Deserialize<'de> for PackageInstallCreateRequest {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
@@ -7536,7 +7668,9 @@ impl crate::descriptor::Described for PackageInstallRequestStatus {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &PACKAGE_INSTALL_REQUEST_STATUS_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+///
+/// `Debug` writes `[REDACTED]` for the values that grant access. Serialization writes them.
+#[derive(Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct PackageOptions {
     #[serde(rename = "connection", default)]
@@ -7545,6 +7679,15 @@ pub struct PackageOptions {
     pub project: Option<serde_json::Value>,
     #[serde(rename = "packageAliasOrId", default)]
     pub package_alias_or_id: String,
+}
+impl std::fmt::Debug for PackageOptions {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.debug_struct("PackageOptions")
+            .field("connection", &"[REDACTED]")
+            .field("project", &self.project)
+            .field("package_alias_or_id", &self.package_alias_or_id)
+            .finish()
+    }
 }
 impl<'de> serde::Deserialize<'de> for PackageOptions {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
@@ -9938,7 +10081,9 @@ impl crate::traits::ToolingType for PackageUpdateOptions {
     const TOOLING_TYPE_NAME: &'static str = "PackageUpdateOptions";
 }
 impl crate::traits::JsonSerializable for PackageUpdateOptions {}
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+///
+/// `Debug` writes `[REDACTED]` for the values that grant access. Serialization writes them.
+#[derive(Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct PackageUploadRequest {
     #[serde(rename = "Id", default)]
@@ -9979,6 +10124,34 @@ pub struct PackageUploadRequest {
     pub status: String,
     #[serde(rename = "Errors", default)]
     pub errors: serde_json::Value,
+}
+impl std::fmt::Debug for PackageUploadRequest {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.debug_struct("PackageUploadRequest")
+            .field("id", &self.id)
+            .field("is_deleted", &self.is_deleted)
+            .field("created_date", &self.created_date)
+            .field("created_by_id", &self.created_by_id)
+            .field("last_modified_date", &self.last_modified_date)
+            .field("last_modified_by_id", &self.last_modified_by_id)
+            .field("system_modstamp", &self.system_modstamp)
+            .field("metadata_package_id", &self.metadata_package_id)
+            .field(
+                "metadata_package_version_id",
+                &self.metadata_package_version_id,
+            )
+            .field("is_release_version", &self.is_release_version)
+            .field("version_name", &self.version_name)
+            .field("description", &self.description)
+            .field("major_version", &self.major_version)
+            .field("minor_version", &self.minor_version)
+            .field("release_notes_url", &self.release_notes_url)
+            .field("post_install_url", &self.post_install_url)
+            .field("password", &"[REDACTED]")
+            .field("status", &self.status)
+            .field("errors", &self.errors)
+            .finish()
+    }
 }
 impl<'de> serde::Deserialize<'de> for PackageUploadRequest {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
@@ -11307,7 +11480,9 @@ impl crate::traits::ToolingType for PackageVersionCreateReportProgress {
     const TOOLING_TYPE_NAME: &'static str = "PackageVersionCreateReportProgress";
 }
 impl crate::traits::JsonSerializable for PackageVersionCreateReportProgress {}
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+///
+/// `Debug` writes `[REDACTED]` for the values that grant access. Serialization writes them.
+#[derive(Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct PackageVersionCreateRequest {
     #[serde(rename = "Package2Id", default)]
@@ -11352,6 +11527,34 @@ pub struct PackageVersionCreateRequest {
         skip_serializing_if = "Option::is_none"
     )]
     pub calc_transitive_dependencies: Option<bool>,
+}
+impl std::fmt::Debug for PackageVersionCreateRequest {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.debug_struct("PackageVersionCreateRequest")
+            .field("package_2_id", &self.package_2_id)
+            .field("version_info", &self.version_info)
+            .field("tag", &self.tag)
+            .field("branch", &self.branch)
+            .field(
+                "install_key",
+                &self.install_key.as_ref().map(|_| "[REDACTED]"),
+            )
+            .field("instance", &self.instance)
+            .field("source_org", &self.source_org)
+            .field("language", &self.language)
+            .field("calculate_code_coverage", &self.calculate_code_coverage)
+            .field("skip_validation", &self.skip_validation)
+            .field("async_validation", &self.async_validation)
+            .field(
+                "is_dev_use_pkg_zip_requested",
+                &self.is_dev_use_pkg_zip_requested,
+            )
+            .field(
+                "calc_transitive_dependencies",
+                &self.calc_transitive_dependencies,
+            )
+            .finish()
+    }
 }
 impl<'de> serde::Deserialize<'de> for PackageVersionCreateRequest {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
@@ -12725,7 +12928,9 @@ impl crate::traits::ToolingType for PackageVersionCreateRequestResult {
     const TOOLING_TYPE_NAME: &'static str = "PackageVersionCreateRequestResult";
 }
 impl crate::traits::JsonSerializable for PackageVersionCreateRequestResult {}
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+///
+/// `Debug` writes `[REDACTED]` for the values that grant access. Serialization writes them.
+#[derive(Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct PackageVersionDependencyOptions {
     #[serde(rename = "packageVersionId", default)]
@@ -12742,6 +12947,17 @@ pub struct PackageVersionDependencyOptions {
         skip_serializing_if = "Option::is_none"
     )]
     pub edge_direction: Option<PackageVersionDependencyOptionsEdgeDirection>,
+}
+impl std::fmt::Debug for PackageVersionDependencyOptions {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.debug_struct("PackageVersionDependencyOptions")
+            .field("package_version_id", &self.package_version_id)
+            .field("project", &self.project)
+            .field("connection", &"[REDACTED]")
+            .field("verbose", &self.verbose)
+            .field("edge_direction", &self.edge_direction)
+            .finish()
+    }
 }
 impl<'de> serde::Deserialize<'de> for PackageVersionDependencyOptions {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
@@ -14362,7 +14578,9 @@ impl crate::traits::ToolingType for PackageVersionMetadataDownloadOptions {
     const TOOLING_TYPE_NAME: &'static str = "PackageVersionMetadataDownloadOptions";
 }
 impl crate::traits::JsonSerializable for PackageVersionMetadataDownloadOptions {}
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+///
+/// `Debug` writes `[REDACTED]` for the values that grant access. Serialization writes them.
+#[derive(Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct PackageVersionOptions {
     #[serde(rename = "connection", default)]
@@ -14371,6 +14589,15 @@ pub struct PackageVersionOptions {
     pub id_or_alias: String,
     #[serde(rename = "project", default, skip_serializing_if = "Option::is_none")]
     pub project: Option<serde_json::Value>,
+}
+impl std::fmt::Debug for PackageVersionOptions {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.debug_struct("PackageVersionOptions")
+            .field("connection", &"[REDACTED]")
+            .field("id_or_alias", &self.id_or_alias)
+            .field("project", &self.project)
+            .finish()
+    }
 }
 impl<'de> serde::Deserialize<'de> for PackageVersionOptions {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
@@ -14730,7 +14957,9 @@ impl crate::traits::ToolingType for PackageVersionUninstallRequestError {
     const TOOLING_TYPE_NAME: &'static str = "PackageVersionUninstallRequestError";
 }
 impl crate::traits::JsonSerializable for PackageVersionUninstallRequestError {}
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+///
+/// `Debug` writes `[REDACTED]` for the values that grant access. Serialization writes them.
+#[derive(Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct PackageVersionUpdateOptions {
     #[serde(
@@ -14755,6 +14984,20 @@ pub struct PackageVersionUpdateOptions {
     pub branch: Option<String>,
     #[serde(rename = "Tag", default, skip_serializing_if = "Option::is_none")]
     pub tag: Option<String>,
+}
+impl std::fmt::Debug for PackageVersionUpdateOptions {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.debug_struct("PackageVersionUpdateOptions")
+            .field(
+                "install_key",
+                &self.install_key.as_ref().map(|_| "[REDACTED]"),
+            )
+            .field("version_name", &self.version_name)
+            .field("version_description", &self.version_description)
+            .field("branch", &self.branch)
+            .field("tag", &self.tag)
+            .finish()
+    }
 }
 impl<'de> serde::Deserialize<'de> for PackageVersionUpdateOptions {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
@@ -17235,7 +17478,9 @@ impl crate::traits::ToolingType for SubscriberPackageVersion {
     const TOOLING_TYPE_NAME: &'static str = "SubscriberPackageVersion";
 }
 impl crate::traits::JsonSerializable for SubscriberPackageVersion {}
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+///
+/// `Debug` writes `[REDACTED]` for the values that grant access. Serialization writes them.
+#[derive(Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct SubscriberPackageVersionOptions {
     #[serde(rename = "connection", default)]
@@ -17244,6 +17489,15 @@ pub struct SubscriberPackageVersionOptions {
     pub alias_or_id: String,
     #[serde(rename = "password", default)]
     pub password: serde_json::Value,
+}
+impl std::fmt::Debug for SubscriberPackageVersionOptions {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.debug_struct("SubscriberPackageVersionOptions")
+            .field("connection", &"[REDACTED]")
+            .field("alias_or_id", &self.alias_or_id)
+            .field("password", &"[REDACTED]")
+            .finish()
+    }
 }
 impl<'de> serde::Deserialize<'de> for SubscriberPackageVersionOptions {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {

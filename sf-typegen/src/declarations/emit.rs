@@ -15,6 +15,7 @@ use super::naming::screaming_snake_case;
 use super::overlays::Documentation;
 use super::placement::CROSS_CATEGORY;
 use super::requirement_table::RequirementTable;
+use super::secret_fields::is_secret;
 use super::versions::{Members, VersionTable};
 use super::{ListSemantics, Multiplicity, Presence, ScalarKind, TextKind, TypeKind};
 use crate::api_versions::VersionRange;
@@ -858,12 +859,22 @@ impl<'m> Emitter<'m> {
                     );
                     quote! { #[doc = #text] }
                 });
+                let redacted = self.redacted_debug(&name, &t.rust_name, self.model.fields(id));
+                let debug = redacted.is_none().then(|| quote! { Debug, });
+                let secret_doc = redacted.is_some().then(|| {
+                    quote! {
+                        #[doc = ""]
+                        #[doc = " `Debug` writes `[REDACTED]` for the values that grant access. Serialization writes them."]
+                    }
+                });
                 quote! {
                     #doc
                     #attribute_doc
-                    #[derive(Debug, Clone, PartialEq, serde::Serialize #default)]
+                    #secret_doc
+                    #[derive(#debug Clone, PartialEq, serde::Serialize #default)]
                     #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
                     pub struct #name { #(#fields,)* }
+                    #redacted
                 }
             }
         };
@@ -887,6 +898,40 @@ impl<'m> Emitter<'m> {
         let descriptor = self.descriptor(id);
         let impls = self.impls(id);
         quote! { #definition #deserialize #constructors #descriptor #impls }
+    }
+
+    /// The `Debug` of a struct that holds a secret, which writes each secret value as
+    /// `[REDACTED]` and every other field as the derived implementation does; `None` for a
+    /// struct without one, which derives `Debug`.
+    fn redacted_debug(
+        &self,
+        name: &Ident,
+        rust_name: &str,
+        fields: &[Field],
+    ) -> Option<TokenStream> {
+        if !fields.iter().any(|f| is_secret(rust_name, &f.wire_name)) {
+            return None;
+        }
+        let entries = fields.iter().map(|f| {
+            let field = ident(&f.rust_name);
+            let label = f.rust_name.trim_start_matches("r#");
+            let value = match (is_secret(rust_name, &f.wire_name), f.presence) {
+                (false, _) => quote! { &self.#field },
+                (true, Presence::Optional) => {
+                    quote! { &self.#field.as_ref().map(|_| "[REDACTED]") }
+                }
+                (true, Presence::Required) => quote! { &"[REDACTED]" },
+            };
+            quote! { .field(#label, #value) }
+        });
+        let type_name = rust_name;
+        Some(quote! {
+            impl std::fmt::Debug for #name {
+                fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+                    f.debug_struct(#type_name) #(#entries)* .finish()
+                }
+            }
+        })
     }
 
     /// What [`deserialize::impls`] needs to know of each of `fields`.
