@@ -32546,7 +32546,9 @@ impl crate::descriptor::Described for ExtlClntAppAndroidPushConfig {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &EXTL_CLNT_APP_ANDROID_PUSH_CONFIG_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+///
+/// `Debug` writes `[REDACTED]` for the values that grant access. Serialization writes them.
+#[derive(Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ExtlClntAppApplePushConfig {
     #[serde(
@@ -32583,6 +32585,19 @@ pub struct ExtlClntAppApplePushConfig {
         skip_serializing_if = "Option::is_none"
     )]
     pub team_identifier: Option<String>,
+}
+impl std::fmt::Debug for ExtlClntAppApplePushConfig {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.debug_struct("ExtlClntAppApplePushConfig")
+            .field("application_bundle", &self.application_bundle)
+            .field("certificate", &self.certificate)
+            .field("environment", &self.environment)
+            .field("key_identifier", &self.key_identifier)
+            .field("password", &self.password.as_ref().map(|_| "[REDACTED]"))
+            .field("signing_key", &self.signing_key)
+            .field("team_identifier", &self.team_identifier)
+            .finish()
+    }
 }
 impl<'de> serde::Deserialize<'de> for ExtlClntAppApplePushConfig {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
@@ -33118,7 +33133,9 @@ impl crate::component::MetadataType for ExtlClntAppCanvasSettings {
 /// The Metadata API type `ExtlClntAppGlobalOauthSettings`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-extlclntappglobaloauthsettings.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+///
+/// `Debug` writes `[REDACTED]` for the values that grant access. Serialization writes them.
+#[derive(Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ExtlClntAppGlobalOauthSettings {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -33259,6 +33276,67 @@ pub struct ExtlClntAppGlobalOauthSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub should_rotate_consumer_secret: Option<bool>,
+}
+impl std::fmt::Debug for ExtlClntAppGlobalOauthSettings {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.debug_struct("ExtlClntAppGlobalOauthSettings")
+            .field("full_name", &self.full_name)
+            .field("callback_url", &self.callback_url)
+            .field("certificate", &self.certificate)
+            .field("consumer_key", &self.consumer_key)
+            .field(
+                "consumer_secret",
+                &self.consumer_secret.as_ref().map(|_| "[REDACTED]"),
+            )
+            .field(
+                "external_client_application",
+                &self.external_client_application,
+            )
+            .field("id_token_config", &self.id_token_config)
+            .field(
+                "is_client_credentials_flow_enabled",
+                &self.is_client_credentials_flow_enabled,
+            )
+            .field("is_code_cred_flow_enabled", &self.is_code_cred_flow_enabled)
+            .field("is_code_cred_post_only", &self.is_code_cred_post_only)
+            .field(
+                "is_consumer_secret_optional",
+                &self.is_consumer_secret_optional,
+            )
+            .field("is_d_pop_enabled", &self.is_d_pop_enabled)
+            .field("is_device_flow_enabled", &self.is_device_flow_enabled)
+            .field(
+                "is_enforce_refresh_token_ttl",
+                &self.is_enforce_refresh_token_ttl,
+            )
+            .field("is_introspect_all_tokens", &self.is_introspect_all_tokens)
+            .field("is_mtls_enabled", &self.is_mtls_enabled)
+            .field("is_named_user_jwt_enabled", &self.is_named_user_jwt_enabled)
+            .field("is_pkce_required", &self.is_pkce_required)
+            .field(
+                "is_refresh_token_rotation_enabled",
+                &self.is_refresh_token_rotation_enabled,
+            )
+            .field(
+                "is_secret_required_for_refresh_token",
+                &self.is_secret_required_for_refresh_token,
+            )
+            .field(
+                "is_secret_required_for_token_exchange",
+                &self.is_secret_required_for_token_exchange,
+            )
+            .field("is_token_exchange_enabled", &self.is_token_exchange_enabled)
+            .field("label", &self.label)
+            .field(
+                "should_rotate_consumer_key",
+                &self.should_rotate_consumer_key,
+            )
+            .field(
+                "should_rotate_consumer_secret",
+                &self.should_rotate_consumer_secret,
+            )
+            .finish()
+    }
 }
 impl<'de> serde::Deserialize<'de> for ExtlClntAppGlobalOauthSettings {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {

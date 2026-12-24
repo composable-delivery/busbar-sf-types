@@ -4123,7 +4123,9 @@ impl crate::descriptor::Described for DataConnectorReleaseLevel {
 /// The Metadata API type `DataConnectorS3`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-dataconnectors3.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+///
+/// `Debug` writes `[REDACTED]` for the values that grant access. Serialization writes them.
+#[derive(Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct DataConnectorS3 {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
@@ -4160,6 +4162,24 @@ pub struct DataConnectorS3 {
         skip_serializing_if = "Option::is_none"
     )]
     pub s_3_secret_key: Option<String>,
+}
+impl std::fmt::Debug for DataConnectorS3 {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.debug_struct("DataConnectorS3")
+            .field("full_name", &self.full_name)
+            .field("delimiter", &self.delimiter)
+            .field("file_name_wildcard", &self.file_name_wildcard)
+            .field("file_type", &self.file_type)
+            .field("import_from_directory", &self.import_from_directory)
+            .field("master_label", &self.master_label)
+            .field("s_3_access_key", &self.s_3_access_key)
+            .field("s_3_bucket_name", &self.s_3_bucket_name)
+            .field(
+                "s_3_secret_key",
+                &self.s_3_secret_key.as_ref().map(|_| "[REDACTED]"),
+            )
+            .finish()
+    }
 }
 impl<'de> serde::Deserialize<'de> for DataConnectorS3 {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
