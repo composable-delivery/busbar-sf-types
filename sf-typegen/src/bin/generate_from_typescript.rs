@@ -372,6 +372,13 @@ fn summarize(generation: &Generation) {
     for entry in &generation.unlisted_declarations {
         println!("  not in the declaration table: {entry}");
     }
+    println!(
+        "{} documentation pages name no generated type of the Metadata API; the documentation table holds them for a lookup by name",
+        generation.documentation_pages_of_no_type.len()
+    );
+    for name in &generation.documentation_pages_of_no_type {
+        println!("  the page of no generated type: {name}");
+    }
     let requirements = &generation.requirements;
     if requirements.requirements_given && !requirements.baseline_given {
         println!("no baseline file was given: no component is assigned by requirement");

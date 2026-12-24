@@ -19,6 +19,7 @@ mod committed_sobjects;
 mod declaration_table;
 mod declarations;
 mod documentation_pages;
+mod documentation_table;
 mod error_chains;
 mod generated;
 mod requirement_table;

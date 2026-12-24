@@ -2,6 +2,7 @@
 
 use super::declaration_facts::{DeclarationFacts, DeclarationFactsError};
 use super::declared_records::declared_records;
+use super::documentation_table;
 use super::documents::{self, Documents};
 use super::emit;
 use super::features::{self, Features};
@@ -206,6 +207,8 @@ struct Unlisted {
     requirements: Vec<String>,
     /// The entries of the schema additions and the omissions.
     declarations: Vec<String>,
+    /// The documentation pages that no descriptor states.
+    documentation_pages: Vec<String>,
 }
 
 /// What the generated tables state beside the types, and what they leave out.
@@ -339,6 +342,7 @@ fn describe(
         unlisted_api_versions: unlisted.api_versions,
         unlisted_requirements: unlisted.requirements,
         unlisted_declarations: unlisted.declarations,
+        documentation_pages_of_no_type: unlisted.documentation_pages,
         declarations,
     }
 }
@@ -507,8 +511,8 @@ pub struct Generation {
     /// mapped to the features it enables.
     ///
     /// The generator owns every module feature, every alias of one, `api-versions`,
-    /// `scratch-org-requirements`, `declaration-sources` and `full`; any other
-    /// entry of the manifest's table (`default`, `schemars`, an aggregate such as
+    /// `scratch-org-requirements`, `declaration-sources`, `documentation-links` and `full`;
+    /// any other entry of the manifest's table (`default`, `schemars`, an aggregate such as
     /// `deployments`) is kept as it is and is not listed here. Ownership is by name: an
     /// existing entry whose name the generator computes is rewritten, whoever wrote it, so no
     /// computed name can collide with a kept entry. Types are first placed in
@@ -546,8 +550,10 @@ pub struct Generation {
     ///    generated `requirement_table.rs` and the hand-written code that reads it.
     /// 7. `declaration-sources` has no module and enables nothing: it compiles the generated
     ///    `declaration_table.rs` and the hand-written code that reads it.
-    /// 8. `full` enables every module feature after merging, `api-versions` and
-    ///    `scratch-org-requirements`, and no other feature of rules 5 to 7.
+    /// 8. `documentation-links` has no module and enables nothing: it compiles the generated
+    ///    `documentation_table.rs` and the hand-written code that reads it.
+    /// 9. `full` enables every module feature after merging, `api-versions` and
+    ///    `scratch-org-requirements`, and no other feature of rules 5 to 8.
     pub features: BTreeMap<String, BTreeSet<String>>,
     /// Every field generated as `serde_json::Value`, with the reason, ordered by owner and
     /// field.
@@ -595,6 +601,12 @@ pub struct Generation {
     /// as `Type.field`, an attribute as `Type.@attribute` and an enum value as
     /// `Enum: value`). Empty without both inputs.
     pub unlisted_declarations: Vec<String>,
+    /// Every name of the documentation pages that is the Salesforce name of no generated type
+    /// whose descriptor states a page, in ascending order. The generated documentation table
+    /// holds these pages all the same, for a lookup by name; no descriptor leads to them.
+    /// Empty without documentation pages. See
+    /// [`DeclarationSources::with_documentation_pages`].
+    pub documentation_pages_of_no_type: Vec<String>,
     /// Which input declared each generated type, field and enum value, as the generated
     /// declaration table states it.
     pub declarations: DeclarationFacts,
@@ -865,6 +877,10 @@ impl DeclarationSources {
                     api_versions: versions.lacking,
                     requirements: requirement_table.unlisted,
                     declarations: unlisted_declarations,
+                    documentation_pages: documentation_table::pages_of_no_type(
+                        &model,
+                        self.documentation_pages(),
+                    ),
                 },
                 declarations,
             },

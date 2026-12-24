@@ -152,6 +152,10 @@ name = "declaration_sources"
 required-features = ["full", "declaration-sources"]
 
 [[test]]
+name = "documentation_links"
+required-features = ["full", "documentation-links", "registry"]
+
+[[test]]
 name = "org_support"
 required-features = ["metadata_api", "registry", "ai", "apex", "documents", "email", "objects", "reports", "settings"]
 
@@ -261,6 +265,12 @@ dyn-component = []
 # the TypeDescriptor accessors declared_by, field_declaration and value_declared_by, and the
 # function declaration_inputs). It adds items and changes none. The generator defines it among
 # the generated features below, and `full` does not enable it.
+
+# documentation-links: the URL of the page of Salesforce's Metadata API Developer Guide that
+# documents a metadata type, and the title of the guide (descriptor::{documentation_page,
+# documentation_guide}, the TypeDescriptor accessor documentation and, with registry,
+# registry::RegisteredType::documentation). It adds items and changes none. The generator
+# defines it among the generated features below, and `full` does not enable it.
 
 # registry: the metadata type registry of Salesforce's source-deploy-retrieve library, a table
 # of every metadata type's directory, suffix, child types and file layout.
@@ -410,6 +420,7 @@ digitalassetmanagement = ["common"]
 digitalexperience = ["common"]
 digitalinsuranceclaimmanagement = ["common"]
 disclosureframework = ["common"]
+documentation-links = []
 documents = ["common", "folders"]
 eanduagentforce = ["common"]
 eanducoretimesheetservice = ["common"]

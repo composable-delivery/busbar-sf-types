@@ -53,6 +53,10 @@
 //! input of the generator declared a type, a field or an enum value, and `declaration_inputs`
 //! lists the inputs with the name and version of each package.
 //!
+//! With the `documentation-links` feature, `TypeDescriptor::documentation` and
+//! `documentation_page` give the URL of the page of the Metadata API Developer Guide that
+//! documents a type, and `documentation_guide` the title of the guide.
+//!
 //! With the `metadata_api` and `registry` features, `OrgSupport` reads the results of one org
 //! to `describeMetadata` and to `listMetadata` for `Settings`, and states for a type whether
 //! the org declares it (`Support`) and which types of a set it does not. A folder type is
@@ -81,6 +85,8 @@ mod catalog;
 #[cfg(feature = "declaration-sources")]
 mod declarations;
 mod described;
+#[cfg(feature = "documentation-links")]
+mod documentation;
 mod feature_descriptor;
 mod field_descriptor;
 mod module_descriptor;
@@ -103,6 +109,10 @@ pub use declarations::{
 #[cfg(feature = "declaration-sources")]
 pub(crate) use declarations::{declaration_statics, TypeDeclaration};
 pub use described::Described;
+#[cfg(feature = "documentation-links")]
+pub(crate) use documentation::documentation_statics;
+#[cfg(feature = "documentation-links")]
+pub use documentation::{documentation_guide, documentation_page};
 pub use feature_descriptor::FeatureDescriptor;
 pub use field_descriptor::{
     FieldDescriptor, FieldTarget, ListSemantics, Multiplicity, Presence, ScalarKind, TextKind,

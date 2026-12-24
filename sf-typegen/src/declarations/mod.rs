@@ -20,6 +20,7 @@ mod declared;
 mod declared_records;
 mod descriptor;
 mod deserialize;
+mod documentation_table;
 mod documents;
 mod emit;
 mod features;

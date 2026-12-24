@@ -275,17 +275,19 @@ fn full_enables_every_module_feature_after_merging_and_api_versions() {
 }
 
 #[test]
-fn declaration_sources_enables_nothing_and_full_does_not_enable_it() {
+fn the_features_of_the_other_tables_enable_nothing_and_full_does_not_enable_them() {
     for case in ["component_cycle", "api_schema_types"] {
         let generated = generate(case);
-        assert!(
-            enables(&generated.generation, "declaration-sources").is_empty(),
-            "{case}"
-        );
-        assert!(
-            !enables(&generated.generation, "full").contains("declaration-sources"),
-            "{case}"
-        );
+        for feature in ["declaration-sources", "documentation-links"] {
+            assert!(
+                enables(&generated.generation, feature).is_empty(),
+                "{case}: {feature}"
+            );
+            assert!(
+                !enables(&generated.generation, "full").contains(feature),
+                "{case}: {feature}"
+            );
+        }
     }
 }
 

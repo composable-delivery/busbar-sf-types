@@ -7724,6 +7724,11 @@ pub(crate) static FEATURES: &[crate::descriptor::FeatureDescriptor] = &[
         enabled: cfg!(feature = "disclosureframework"),
     },
     crate::descriptor::FeatureDescriptor {
+        name: "documentation-links",
+        enables: &[],
+        enabled: cfg!(feature = "documentation-links"),
+    },
+    crate::descriptor::FeatureDescriptor {
         name: "documents",
         enables: &["common", "folders"],
         enabled: cfg!(feature = "documents"),

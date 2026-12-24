@@ -6,9 +6,12 @@ use super::declaration_facts::{
     Change, DeclarationFacts, Declarer, FieldRow, InputKind, OmissionBasis, RevisionRow,
 };
 use super::deserialize::{self, FieldRead, Occurrence};
+use super::documentation_table::{self, DOCUMENTATION_TABLE};
 use super::documents::{string_field, Document};
 use super::features::Features;
-use super::features::{API_VERSIONS, COMMON, DECLARATION_SOURCES, SCRATCH_ORG_REQUIREMENTS};
+use super::features::{
+    API_VERSIONS, COMMON, DECLARATION_SOURCES, DOCUMENTATION_LINKS, SCRATCH_ORG_REQUIREMENTS,
+};
 use super::list_semantics;
 use super::model::{
     scratch_def_key, Body, Field, GenType, Model, Target, TypeId, SCRATCH_DEF_MODULE,
@@ -516,6 +519,10 @@ impl<'m> Emitter<'m> {
         files.insert(
             PathBuf::from(DECLARATION_TABLE),
             declaration_table(self.declarations),
+        );
+        files.insert(
+            PathBuf::from(DOCUMENTATION_TABLE),
+            documentation_table::text(GENERATED, self.documentation.pages),
         );
         files.insert(
             PathBuf::from("descriptor_table.rs"),
@@ -1369,6 +1376,8 @@ fn lib_rs(
         mod requirement_table;
         #[cfg(feature = #DECLARATION_SOURCES)]
         mod declaration_table;
+        #[cfg(feature = #DOCUMENTATION_LINKS)]
+        mod documentation_table;
         pub mod prelude;
         #[cfg(feature = "schemars")]
         pub mod schema_registry;

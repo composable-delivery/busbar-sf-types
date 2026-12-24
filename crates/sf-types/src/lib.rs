@@ -32,6 +32,8 @@ pub mod declared_enum;
 pub mod descriptor;
 mod descriptor_table;
 pub mod document;
+#[cfg(feature = "documentation-links")]
+mod documentation_table;
 #[cfg(feature = "dyn-component")]
 pub mod dyn_component;
 #[cfg(any(
