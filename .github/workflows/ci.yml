@@ -146,8 +146,9 @@ jobs:
       - uses: Swatinem/rust-cache@v2
       - name: Lint with the default features
         run: cargo clippy --workspace --all-targets -- -D warnings
-      # The JSON Schema derives of every type do not fit the runner's memory, so `schemars` is
-      # linted with the default features and every other feature is linted without it.
+      # The JSON Schema derives of every type are costly to build (the tests of `full` take
+      # about 9 GB of memory), so `schemars` is linted here with the default features only and
+      # every other feature is linted without it. The groups job checks `full`.
       - name: Lint the schemars feature
         run: cargo clippy -p busbar-sf-types --all-targets --features schemars -- -D warnings
       - name: Lint every feature but schemars
@@ -179,8 +180,8 @@ jobs:
       - run: npm ci
       # One test runs `cargo tree --offline` over every feature, so every locked crate is fetched.
       - run: cargo fetch --locked
-      # Note: --all-features requires >8GB memory and will OOM in standard CI.
-      # Testing with default features provides good coverage.
+      # The default features only, which keeps this job cheap. The fixtures, feature-tests and
+      # groups jobs test the other features.
       - run: cargo test --workspace
 
   fixtures:
