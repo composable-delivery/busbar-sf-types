@@ -13,6 +13,10 @@
 //! Each feature is one Criterion group, `{API_VERSION}/{feature}`, and the groups come in
 //! descending order of the total bytes of their documents. A group has the three functions of
 //! the `corpus` benchmark: `read_events`, `parse` and `write`.
+//!
+//! Only the ten features with the most bytes are timed: most of the others hold a few small
+//! documents, whose times on a shared runner are noise. `BENCH_TOP_FEATURES` sets another
+//! number, and `0` times every feature. The heap of every feature is in `corpus_memory`.
 use std::collections::BTreeMap;
 
 use busbar_sf_types::dyn_component::parse_component;
@@ -53,9 +57,24 @@ fn group_by_feature(documents: &[CorpusDocument]) -> Vec<(&'static str, Vec<&Cor
     groups
 }
 
+/// The number of features to time, from `BENCH_TOP_FEATURES`; `0` is all of them.
+fn top_features() -> usize {
+    match std::env::var("BENCH_TOP_FEATURES") {
+        Ok(value) => match value.parse() {
+            Ok(0) => usize::MAX,
+            Ok(number) => number,
+            Err(error) => panic!("BENCH_TOP_FEATURES is not a number: {value}: {error}"),
+        },
+        Err(_) => 10,
+    }
+}
+
 fn by_feature(criterion: &mut Criterion) {
     let (name, documents) = load_latest();
-    for (feature, documents) in group_by_feature(&documents) {
+    for (feature, documents) in group_by_feature(&documents)
+        .into_iter()
+        .take(top_features())
+    {
         throughput::measure(criterion, &format!("{name}/{feature}"), &documents);
     }
 }
