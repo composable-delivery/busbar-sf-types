@@ -15,7 +15,7 @@ The version of the crate does not follow the version of `@salesforce/types`, the
 
 ## Preview features
 
-Every feature of 0.0.2 is **preview**: it works and is tested, and its API, names and behaviour may change in any release. The records in [features/](https://github.com/composable-delivery/busbar-sf-types/tree/main/features) state the status of each and its open risks.
+Every feature of 0.0.2 is **preview**: its API, names and behaviour may change in any release. The records in [features/](https://github.com/composable-delivery/busbar-sf-types/tree/main/features) state the status of each and its open risks.
 
 The names of the type category features follow the org features that Salesforce's Metadata Coverage Report names, and a type can move to another module between releases. Import a type from the crate root, which does not depend on its module.
 
