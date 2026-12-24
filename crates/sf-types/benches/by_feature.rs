@@ -7,7 +7,7 @@
 //! ```
 //! and with all of them:
 //! ```bash
-//! cargo bench -p busbar-sf-types --bench by_feature --features full,dyn-component
+//! cargo bench -p busbar-sf-types --bench by_feature --features all-types,dyn-component
 //! ```
 //!
 //! Each feature is one Criterion group, `{API_VERSION}/{feature}`, and the groups come in

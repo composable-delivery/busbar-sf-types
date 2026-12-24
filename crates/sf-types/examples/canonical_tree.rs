@@ -2,7 +2,7 @@
 //! only aggregate counts and schema paths: never a file name, a component name or a value.
 //!
 //! ```text
-//! cargo run -p busbar-sf-types --example canonical_tree --features canonical,full,registry -- <directory>
+//! cargo run -p busbar-sf-types --example canonical_tree --features canonical,all-types,registry -- <directory>
 //! ```
 //!
 //! A file is a metadata file when its name ends in `-meta.xml`. Its type is the registry type

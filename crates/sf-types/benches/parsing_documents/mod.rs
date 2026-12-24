@@ -14,13 +14,13 @@ const PARSING_DOCUMENTS: (&str, usize) = ("68.0", 6068);
 /// Loads the documents of the corpus of [`API_VERSION`] that parse, in path order,
 /// with the name of the corpus.
 ///
-/// With the `full` feature, the number of documents is the pinned number, so what a benchmark
+/// With the `all-types` feature, the number of documents is the pinned number, so what a benchmark
 /// measures cannot change without notice. With fewer category features, the documents are
 /// those of the enabled categories.
 ///
 /// # Panics
 ///
-/// Panics when [`API_VERSION`] has no corpus or is not the pinned version, when `full` is
+/// Panics when [`API_VERSION`] has no corpus or is not the pinned version, when `all-types` is
 /// enabled and the number of documents is not the pinned number, and when no document parses
 /// with the enabled features.
 pub fn load_latest() -> (&'static str, Vec<CorpusDocument>) {
@@ -33,7 +33,7 @@ pub fn load_latest() -> (&'static str, Vec<CorpusDocument>) {
         .into_iter()
         .filter(|file| parse_component(&file.root, &file.xml).is_ok())
         .collect();
-    if cfg!(feature = "full") {
+    if cfg!(feature = "all-types") {
         let (pinned_version, pinned) = PARSING_DOCUMENTS;
         assert_eq!(
             name, pinned_version,

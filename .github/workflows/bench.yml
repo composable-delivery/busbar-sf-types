@@ -72,7 +72,7 @@ jobs:
               | tee memory.log
           else
             cargo bench -p busbar-sf-types --bench corpus_memory --locked \
-              --features full,dyn-component | tee memory.log
+              --features all-types,dyn-component | tee memory.log
           fi
 
       # The throughput numbers are those of a shared runner: compare them within one run.
@@ -82,7 +82,7 @@ jobs:
         run: |
           set -o pipefail
           cargo bench -p busbar-sf-types --bench corpus --locked \
-            --features full,dyn-component -- --warm-up-time 1 --measurement-time 5 \
+            --features all-types,dyn-component -- --warm-up-time 1 --measurement-time 5 \
             | tee throughput.log
 
       - name: Measure per-feature throughput
@@ -97,7 +97,7 @@ jobs:
               -- --warm-up-time 1 --measurement-time 3 | tee by_feature.log
           else
             cargo bench -p busbar-sf-types --bench by_feature --locked \
-              --features full,dyn-component -- --warm-up-time 0.5 --measurement-time 1 \
+              --features all-types,dyn-component -- --warm-up-time 0.5 --measurement-time 1 \
               | tee by_feature.log
           fi
 
@@ -108,7 +108,7 @@ jobs:
         run: |
           set -o pipefail
           cargo bench -p busbar-sf-types --bench json --locked \
-            --features full,dyn-component -- --warm-up-time 1 --measurement-time 3 \
+            --features all-types,dyn-component -- --warm-up-time 1 --measurement-time 3 \
             | tee json.log
 
       - name: Set up Node

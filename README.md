@@ -51,7 +51,7 @@ A generation from unchanged inputs changes no file, and CI fails when it would. 
 ```bash
 git submodule update --init
 cargo test --workspace
-cargo test -p busbar-sf-types --features full,dyn-component,registry,scratch-org-settings,canonical
+cargo test -p busbar-sf-types --features all-types,api-versions,scratch-org-requirements,dyn-component,registry,canonical
 ```
 
 The second test command parses every document of the fixtures. It compiles every category of types, which takes several minutes and several gigabytes of memory.
@@ -59,9 +59,9 @@ The second test command parses every document of the fixtures. It compiles every
 ## Benchmark
 
 ```bash
-cargo bench -p busbar-sf-types --bench corpus --features full,dyn-component          # overall throughput (latest API version)
-cargo bench -p busbar-sf-types --bench corpus_memory --features full,dyn-component   # heap memory + per-feature breakdown
-cargo bench -p busbar-sf-types --bench by_feature --features full,dyn-component      # per-feature throughput
+cargo bench -p busbar-sf-types --bench corpus --features all-types,dyn-component          # overall throughput (latest API version)
+cargo bench -p busbar-sf-types --bench corpus_memory --features all-types,dyn-component   # heap memory + per-feature breakdown
+cargo bench -p busbar-sf-types --bench by_feature --features all-types,dyn-component      # per-feature throughput
 
 # Fast single-feature benchmark:
 cargo bench -p busbar-sf-types --bench corpus_memory --no-default-features --features permissions,dyn-component

@@ -204,9 +204,9 @@ See [Cargo features](./features.md) for the full list of category features.
 
 ```bash
 # Full latest API corpus
-cargo bench -p busbar-sf-types --bench corpus_memory --features full,dyn-component
-cargo bench -p busbar-sf-types --bench corpus --features full,dyn-component
-cargo bench -p busbar-sf-types --bench by_feature --features full,dyn-component
+cargo bench -p busbar-sf-types --bench corpus_memory --features all-types,dyn-component
+cargo bench -p busbar-sf-types --bench corpus --features all-types,dyn-component
+cargo bench -p busbar-sf-types --bench by_feature --features all-types,dyn-component
 
 # Single feature (fast compile)
 cargo bench -p busbar-sf-types --bench corpus_memory --no-default-features --features permissions,dyn-component
