@@ -1,35 +1,45 @@
 name: Benchmarks
 
-# Runs the benchmarks of busbar-sf-types over the latest default API version's fixtures:
-# `corpus_memory` (heap memory + per-feature breakdown), `corpus` (overall throughput), and
-# `by_feature` (per-feature throughput). Full runs also render `docs/reference/benchmarks.md`;
-# on `main`, a rolling PR updates the published docs page.
+# Two jobs that measure, for two purposes (benchmarks/README.md):
+#
+# - On a pull request, `heap-gate` fails when `corpus_memory` allocates over 3% more than the
+#   committed baseline. Heap numbers are the same on every run; times are not, and gate nothing.
+# - Weekly, by hand and on a published release, `release-run` runs `benchmarks/run-release.sh`:
+#   all five benches and the compile cost. Its numbers are a trend. A run by hand on `main`, or
+#   for a release, opens a rolling pull request with the results file and the benchmark page.
 
 on:
-  push:
-    branches: [main]
+  pull_request:
     paths:
       - "crates/sf-types/**"
+      - "sf-typegen/**"
+      - "benchmarks/**"
+      - "site/scripts/render-benchmarks.mjs"
+      - "docs/reference/benchmarks.md"
       - "Cargo.toml"
       - "Cargo.lock"
       - "rust-toolchain.toml"
       - ".github/workflows/bench.yml"
+  schedule:
+    - cron: "23 4 * * 1"
+  release:
+    types: [published]
   workflow_dispatch:
     inputs:
       features:
-        description: "Comma-separated Cargo features to benchmark (empty = full corpus + all features)"
+        description: "Comma-separated category features to measure (empty = the release run)"
         required: false
         default: ""
         type: string
 
-# The job that builds and measures reads the repository only. The job that opens the pull request
+# The jobs that build and measure read the repository only. The job that opens the pull request
 # for the benchmark page is the one that may write, and it runs no code of the crate.
 permissions:
   contents: read
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: false
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 env:
   CARGO_TERM_COLOR: always
@@ -37,134 +47,88 @@ env:
   CARGO_BUILD_JOBS: 2
 
 jobs:
-  corpus:
-    name: Fixture benchmarks (ubuntu-latest)
-    runs-on: ubuntu-latest
-    timeout-minutes: 90
+  heap-gate:
+    name: Heap gate
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
     steps:
       # The fixtures are a submodule: the retrieves of one org at each supported API version.
       - uses: actions/checkout@v7
         with:
           submodules: true
+      # The version is the one rust-toolchain.toml names.
       - run: rustup toolchain install
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "22"
+      - name: Test the gate
+        run: node --test benchmarks/scripts/gate.test.mjs
+      - name: Check that the page is what its results file renders
+        run: |
+          version=$(cargo metadata --no-deps --format-version 1 \
+            | jq -r '.packages[] | select(.name == "busbar-sf-types") | .version')
+          node site/scripts/render-benchmarks.mjs --results "benchmarks/results/$version.json"
+          git diff --exit-code docs/reference/benchmarks.md
+      - uses: Swatinem/rust-cache@v2
+        with:
+          shared-key: bench-heap
+          save-if: false
+      - name: Measure heap memory
+        run: benchmarks/scripts/heap.sh memory.json
+      - name: Compare with the baseline
+        run: node benchmarks/scripts/gate.mjs --memory-json memory.json
+      - name: Upload the report
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: heap-report
+          path: memory.json
+          retention-days: 30
+
+  release-run:
+    name: Release benchmarks
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    env:
+      BENCH_RUNNER: ubuntu-24.04
+      BENCH_FEATURES: ${{ inputs.features }}
+      BENCH_RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: true
+      - run: rustup toolchain install
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "22"
       - uses: Swatinem/rust-cache@v2
         with:
           key: bench
           save-if: ${{ github.ref == 'refs/heads/main' }}
 
-      # The memory numbers are exact: the benchmark counts allocations and takes no samples.
-      # They need no fast code, so this step builds with little optimization and without
-      # link-time optimization, which takes far less memory and time than the build of the
-      # throughput steps. The two throughput steps share the other build.
-      - name: Measure heap memory
+      # `bash` fails a step when any command of a pipeline fails.
+      - name: Run the benchmarks
         shell: bash
-        env:
-          CARGO_PROFILE_BENCH_OPT_LEVEL: 1
-          CARGO_PROFILE_BENCH_LTO: "false"
-          BENCH_FEATURES: ${{ inputs.features }}
-          # Cargo runs a benchmark in the directory of its package, so the path is absolute.
-          BENCH_JSON_OUT: ${{ github.workspace }}/memory.json
-        run: |
-          set -o pipefail
-          if [ -n "$BENCH_FEATURES" ]; then
-            cargo bench -p busbar-sf-types --bench corpus_memory --locked \
-              --no-default-features --features "${BENCH_FEATURES},dyn-component" \
-              | tee memory.log
-          else
-            cargo bench -p busbar-sf-types --bench corpus_memory --locked \
-              --features all-types,dyn-component | tee memory.log
-          fi
-
-      # The throughput numbers are those of a shared runner: compare them within one run.
-      - name: Measure throughput
-        if: ${{ inputs.features == '' }}
-        shell: bash
-        run: |
-          set -o pipefail
-          cargo bench -p busbar-sf-types --bench corpus --locked \
-            --features all-types,dyn-component -- --warm-up-time 1 --measurement-time 5 \
-            | tee throughput.log
-
-      - name: Measure per-feature throughput
-        shell: bash
-        env:
-          BENCH_FEATURES: ${{ inputs.features }}
-        run: |
-          set -o pipefail
-          if [ -n "$BENCH_FEATURES" ]; then
-            cargo bench -p busbar-sf-types --bench by_feature --locked \
-              --no-default-features --features "${BENCH_FEATURES},dyn-component" \
-              -- --warm-up-time 1 --measurement-time 3 | tee by_feature.log
-          else
-            cargo bench -p busbar-sf-types --bench by_feature --locked \
-              --features all-types,dyn-component -- --warm-up-time 0.5 --measurement-time 1 \
-              | tee by_feature.log
-          fi
-
-      # Reading and writing as JSON beside XML, for the three types with the most bytes.
-      - name: Measure JSON beside XML
-        if: ${{ inputs.features == '' }}
-        shell: bash
-        run: |
-          set -o pipefail
-          cargo bench -p busbar-sf-types --bench json --locked \
-            --features all-types,dyn-component -- --warm-up-time 1 --measurement-time 3 \
-            | tee json.log
-
-      - name: Set up Node
-        if: ${{ inputs.features == '' }}
-        uses: actions/setup-node@v6
-        with:
-          node-version: "22"
-
-      - name: Render benchmark docs
-        if: ${{ inputs.features == '' }}
-        shell: bash
-        run: |
-          node site/scripts/render-benchmarks.mjs \
-            --memory-json memory.json \
-            --criterion-dir target/criterion \
-            --commit "${{ github.sha }}" \
-            --run-url "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" \
-            --runner "ubuntu-latest" \
-            --out docs/reference/benchmarks.md
+        run: benchmarks/run-release.sh
 
       - name: Summarize
         if: always()
         shell: bash
         run: |
           {
-            echo "### Heap memory (\`corpus_memory\`)"
-            echo ""
-            echo '```text'
-            if [ -f memory.log ]; then
-              cat memory.log
+            # The page without its front matter.
+            if [ -z "$BENCH_FEATURES" ] && [ -f docs/reference/benchmarks.md ]; then
+              awk 'seen >= 2 { print } /^---$/ { seen++ }' docs/reference/benchmarks.md
             fi
-            echo '```'
-            if [ -f throughput.log ]; then
-              echo ""
-              echo "### Throughput on \`ubuntu-latest\` (\`corpus\`)"
-              echo ""
-              echo '```text'
-              grep -E "documents,|time:|thrpt:|^[0-9.]+/" throughput.log || cat throughput.log
-              echo '```'
-            fi
-            if [ -f by_feature.log ]; then
-              echo ""
-              echo "### Per-feature throughput on \`ubuntu-latest\` (\`by_feature\`)"
-              echo ""
-              echo '```text'
-              grep -E "documents,|time:|thrpt:|^[0-9.]+/" by_feature.log || cat by_feature.log
-              echo '```'
-            fi
-            if [ -f json.log ]; then
-              echo ""
-              echo "### JSON beside XML on \`ubuntu-latest\` (\`json\`)"
-              echo ""
-              echo '```text'
-              grep -E "documents,|time:|thrpt:|^[0-9.]+ json/" json.log || cat json.log
-              echo '```'
-            fi
+            for log in target/bench-run/memory.log target/bench-run/by_feature.log; do
+              if [ -n "$BENCH_FEATURES" ] && [ -f "$log" ]; then
+                echo '```text'
+                cat "$log"
+                echo '```'
+              fi
+            done
           } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Upload the results
@@ -173,61 +137,65 @@ jobs:
         with:
           name: benchmark-results
           path: |
-            memory.log
-            memory.json
-            throughput.log
-            by_feature.log
-            json.log
+            benchmarks/results/
             docs/reference/benchmarks.md
+            target/bench-run/
             target/criterion/
-          retention-days: 30
+          retention-days: 90
 
-      # The page alone, for the job that opens the pull request.
+      # The page and its data alone, for the job that opens the pull request.
       - name: Upload the benchmark page
-        if: ${{ github.ref == 'refs/heads/main' && inputs.features == '' }}
+        if: ${{ env.BENCH_FEATURES == '' && github.event_name != 'schedule' }}
         uses: actions/upload-artifact@v7
         with:
           name: benchmark-page
-          path: docs/reference/benchmarks.md
+          # The common root of these paths is the root of the repository.
+          path: |
+            benchmarks/results/*.json
+            docs/reference/benchmarks.md
           if-no-files-found: error
           retention-days: 1
 
   # Opens the pull request that updates the benchmark page, or updates the open one. It takes the
-  # page the job above rendered and runs nothing of the crate, so the token that may write is
+  # files the job above made and runs nothing of the crate, so the token that may write is
   # given to these steps only.
   page:
     name: Benchmark page pull request
-    needs: corpus
-    if: ${{ github.ref == 'refs/heads/main' && inputs.features == '' }}
-    runs-on: ubuntu-latest
+    needs: release-run
+    if: >-
+      ${{ inputs.features == ''
+      && (github.event_name == 'release'
+      || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main')) }}
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:
       contents: write
       pull-requests: write
     steps:
       - uses: actions/checkout@v7
+        with:
+          ref: main
       - uses: actions/download-artifact@v8
         with:
           name: benchmark-page
-          path: docs/reference
       - name: Open or update the pull request
         shell: bash
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
-          if git diff --quiet docs/reference/benchmarks.md; then
-            echo "docs/reference/benchmarks.md is unchanged."
+          git add benchmarks/results docs/reference/benchmarks.md
+          if git diff --cached --quiet; then
+            echo "The benchmark page and results are unchanged."
             exit 0
           fi
           git config user.name 'github-actions[bot]'
           git config user.email 'github-actions[bot]@users.noreply.github.com'
           git checkout -B auto-bench/docs
-          git add docs/reference/benchmarks.md
           git commit -m "docs: update benchmark results for ${GITHUB_SHA::8}"
           git push --force origin auto-bench/docs
           PR_NUMBER="$(gh pr list --head auto-bench/docs --state open --json number --jq '.[0].number // empty')"
-          BODY="Automated update of \`docs/reference/benchmarks.md\` from benchmark run ${RUN_URL} (commit \`${GITHUB_SHA::8}\`)."
+          BODY="Automated update of the benchmark page and its results file from benchmark run ${RUN_URL} (commit \`${GITHUB_SHA::8}\`)."
           if [ -n "$PR_NUMBER" ]; then
             gh pr edit "$PR_NUMBER" --body "$BODY"
           else
