@@ -324,7 +324,9 @@ pub fn parse_component(
 ///
 /// This is [`Document::read`] for the type that a string names, as [`parse_component`] is
 /// [`XmlSerializable::from_metadata_xml`]: the text of the document is scanned once for the
-/// check [`parse_component`] makes, under the [`Limits`] the document was parsed under.
+/// check [`parse_component`] makes, under the [`Limits`] the document was parsed under. One
+/// result differs: a root element of another name is [`ParseComponentError::Xml`] here and
+/// [`ParseComponentError::Undeclared`] from [`parse_component`].
 ///
 /// # Errors
 ///

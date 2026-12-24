@@ -47,7 +47,7 @@ A type whose name no other generated type has is also exported at the crate root
 
 ## What a read refuses
 
-`from_metadata_xml` scans the text once and reads it only when the scan finds nothing. A document that holds what the type does not declare is refused with the variant of `XmlError` that holds the findings:
+`from_metadata_xml` scans the text once and reads it only when the scan finds nothing. A document that holds what the type does not declare is refused with the variant of `XmlError` that holds the findings. Strict reads are deliberate, and there is no lenient mode. Retrieve at an API version the types support, 66.0 to 68.0; orgs on newer releases still serve those versions.
 
 | Variant of `XmlError` | The document holds |
 |---|---|
@@ -83,7 +83,7 @@ An element the types do not declare in a document an org returned is a defect of
 
 The items of a list may have other elements between them. A read takes them as one list, in the order they have in the document, and reads the elements between them in the same pass, so what lies between two items is not limited.
 
-To read a text under other limits, parse it with `Document::parse_within` and read the type with `Document::read`, which makes the same checks. See [Change a document and keep the rest as written](./change-a-document.md).
+To read a text under other limits, parse it with `Document::parse_within` and read the type with `Document::read`. It makes the same checks, except that a root element of another name is `XmlError::Deserialize`, not `Undeclared`, and that it follows at most 128 open elements (`descriptor::UNDECLARED_MAX_DEPTH`) whatever the limits allow. See [Change a document and keep the rest as written](./change-a-document.md).
 
 ## What a write produces
 

@@ -72,7 +72,10 @@ fn main() -> Result<(), busbar_sf_types::traits::XmlError> {
 | by required directory | `strict_directory` |
 | child to parent | `parent_of` |
 | by generated type | `type_of(&TypeDescriptor)` |
-| every type the registry file lists | `types` |
+| every top-level type | `types` |
+| the child types of a type | `RegisteredType::children` |
+
+`types` returns the top-level types only. A child type such as `CustomField` comes from its parent's `children()`; `type_named`, `type_with_suffix` and `type_with_id` find child types too.
 
 A `RegisteredType` states `name()`, `directory_name()`, `suffix()`, `in_folder()`, `folder_type()`, `children()` and the strategies `adapter()`, `transformer()`, `decomposition()` and `recomposition()`. `descriptor()` returns the descriptor of the generated type of the same name, when that type's feature is enabled.
 

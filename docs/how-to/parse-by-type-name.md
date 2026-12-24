@@ -56,17 +56,23 @@ let error = parse_component("ApexClass", xml).expect_err("an undeclared element"
 assert!(matches!(error, ParseComponentError::Undeclared(_)));
 ```
 
-It makes three checks in one scan and reads the document only when they find nothing:
+It makes three checks in one scan and reads the document only when they find nothing. Each check has its variant of `ParseComponentError`:
 
-| Variant of `ParseComponentError` | The document holds |
+| Variant | The document holds |
 |---|---|
-| `Undeclared` | an element that is not a field of its parent's type |
+| `Undeclared` | an element or attribute that the type does not declare, or a root element of another name |
 | `UndeclaredValues` | no such element, and an element whose text is not a value of the enum its field holds |
 | `NilRequired` | neither, and an element that states `xsi:nil="true"` in a field that cannot be without a value |
-| `UnknownType` | (the name is not that of an enabled type) |
-| `Xml` | (the document is not valid for the type) |
 
-`ParseComponentError` is `#[non_exhaustive]`. What a check found is always one of its first three variants, never an `XmlError` inside `Xml`. To make the checks as the API version a package states, see [Check a document as an API version](./check-as-an-api-version.md).
+The other variants are not findings of a check:
+
+| Variant | Says |
+|---|---|
+| `UnknownType` | no enabled type has the name |
+| `Xml` | the document is not well-formed, passes a limit or is not valid for the type |
+| `UnsupportedApiVersion` | `parse_component_at` was given a version outside the supported ones (feature `api-versions`) |
+
+`ParseComponentError` is `#[non_exhaustive]`. What a check found is always `Undeclared`, `UndeclaredValues` or `NilRequired`, never an `XmlError` inside `Xml`. To make the checks as the API version a package states, see [Check a document as an API version](./check-as-an-api-version.md).
 
 ## Report what a document holds that its type does not declare
 
@@ -95,4 +101,4 @@ fn main() -> Result<(), busbar_sf_types::traits::XmlError> {
 
 ## Read and update a `Document`
 
-`dyn_component::read_component(type_name, &Document)` reads a [`Document`](./change-a-document.md) as the named type, with the checks `parse_component` makes, and `dyn_component::update_component(&mut Document, &dyn DynComponent)` writes a component back into it.
+`dyn_component::read_component(type_name, &Document)` reads a [`Document`](./change-a-document.md) as the named type, with the checks `parse_component` makes, except that a root element of another name is `ParseComponentError::Xml`, not `Undeclared`. `dyn_component::update_component(&mut Document, &dyn DynComponent)` writes a component back into it and returns a `document::UpdateError` when it cannot, which leaves the document unchanged.

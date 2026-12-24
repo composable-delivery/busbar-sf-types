@@ -33,7 +33,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 ```
 
 1. `Document::parse` reads the text under `Limits::DEFAULT`. `to_xml` returns the text that was parsed.
-2. `read` returns the document as a type that implements `MetadataType`. It makes the checks `from_metadata_xml` makes: see [What a read refuses](./read-and-write-a-document.md#what-a-read-refuses).
+2. `read` returns the document as a type that implements `MetadataType`. It makes the checks `from_metadata_xml` makes (see [What a read refuses](./read-and-write-a-document.md#what-a-read-refuses)), with two differences: a root element of another name is `XmlError::Deserialize` from `read` and `XmlError::Undeclared` from `from_metadata_xml`, and a typed read follows at most 128 open elements (`descriptor::UNDECLARED_MAX_DEPTH`) even when the document was parsed under larger limits.
 3. Change the value.
 4. `update` writes the value into the document. In the example `<status>` stays before `<apiVersion>`, where the text had it, and only the version differs.
 5. `to_xml` returns the text after the update.
@@ -42,7 +42,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 
 `Document::parse` accepts any well-formed document within the limits, whatever elements it holds, and `to_xml` returns it as written. A read into a type is checked against the type: `read` refuses a document that holds an element or an enum value the type does not declare, or `xsi:nil` on an element whose field needs a value, with the `XmlError` variant that lists the findings. `update` reads the document first, so it refuses the same documents with `UpdateError::Read` and leaves them unchanged.
 
-An update keeps what the type does not read and a document that reads can hold: comments, processing instructions and attributes the type has no field for.
+An update keeps what the type does not read and a document that reads can hold: comments, processing instructions, namespace declarations, `xsi` attributes, and attributes inside content that the type holds untyped. Any other attribute the type has no field for is undeclared, so `read` and `update` refuse the document.
 
 ## Read under other limits
 
