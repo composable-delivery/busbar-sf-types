@@ -44,6 +44,9 @@ A struct with more than seven such arguments has no `new`. `Package2Version` is 
 
 A setter of a list or a map takes an iterator and adds its items to what the field holds, so two calls give the items of both:
 
+<!-- snippet-setup
+use busbar_sf_types::metadata::objects::{CustomField, CustomObject};
+-->
 ```rust
 let field = |name: &str| CustomField::new().with_full_name(name);
 let object = CustomObject::new()
@@ -56,6 +59,10 @@ assert_eq!(object.fields.len(), 3);
 
 The fields are public. To set one only when a condition holds, assign it:
 
+<!-- snippet-setup
+use busbar_sf_types::metadata::reports::{Report, ReportFormat};
+let description: Option<&str> = None;
+-->
 ```rust
 let mut report = Report::new(ReportFormat::Summary, "Accounts", "AccountList");
 if let Some(text) = description {
