@@ -183,7 +183,7 @@ descriptor data is not verified: `git log` shows no #154 commit on `descriptor_t
   how-to for "walk the catalog", "generic code over descriptors" or "check an org supports my
   package". `docs/how-to/look-up-a-metadata-type.md` is about `registry` and touches
   descriptors only through `RegisteredType::descriptor()`.
-- Misaligned: the docs pages that say `full` omits `registry` predate the feature groups. The docs say
+- Misaligned: the docs say
   "`catalog()` (no feature)". That is true, but with only `default` the catalog holds just the
   `common` types, and the site does not say this. `Support` and `Catalog` being
   `Serialize`/`JsonSchema` is documented only in rustdoc.

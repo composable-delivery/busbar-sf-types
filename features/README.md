@@ -59,7 +59,7 @@ Validate the front matter with any YAML 1.1 parser (for example `ruby -ryaml`); 
 
 Every hand-named Cargo feature of `crates/sf-types/Cargo.toml` is listed in the `cargo_features` of a record; the generated category features are covered as a group by `type-generation-and-coverage`. `scripts/check-feature-registry.rb` checks this.
 
-`full` enables every feature of the crate. `all-types` enables every generated type category, `all-sobjects` the ten `sobject-*` features, and `metadata-etl` is what `full` was before (`all-types`, `api-versions`, `scratch-org-requirements`).
+`full` enables every feature of the crate. `all-types` enables every generated type category, `all-sobjects` the ten `sobject-*` features, and `metadata-etl` is `all-types`, `api-versions` and `scratch-org-requirements`, which is what `full` enabled on `main` before the groups. In the published 0.0.1, `full` was every category and the `uncategorized` module.
 
 ## Pending entries
 

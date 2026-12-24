@@ -23,7 +23,7 @@ changed:
   - { release: 0.0.2, pr: 154, summary: "@salesforce/types 1.9.0: regenerated dataprivacy.rs and documentation-pages.json only (2 files)" }
   - { release: 0.0.2, pr: 156, summary: "generated list-field deserializers allocate less (fixes #119)" }
   - { release: 0.0.2, pr: 160, summary: "every generated typed read checks the document; refuses undeclared keys and attributes" }
-  - { release: 0.0.2, pr: pending, summary: "all-types holds every generated type category; full is every feature; metadata-etl is what full was (all-types, api-versions, scratch-org-requirements)" }
+  - { release: 0.0.2, pr: pending, summary: "all-types holds every generated type category; full is every feature; metadata-etl is what full was on main before (all-types, api-versions, scratch-org-requirements)" }
 docs: [docs/explanation/how-the-types-are-generated.md, docs/how-to/choose-features.md, docs/reference/features.md, docs/reference/modules.md, docs/how-to/upgrade-from-0-0-1.md, docs/how-to/look-up-a-metadata-type.md, docs/explanation/docs-rs-without-schemars.md, CHANGES-0.0.2.md, CONTRIBUTING.md, crates/sf-types/src/lib.md, README.md]
 tests: [sf-typegen/tests/it/, crates/sf-types/tests/settings_types.rs, crates/sf-types/tests/required_enums.rs, crates/sf-types/tests/omitted_types.rs, crates/sf-types/tests/numeric_values.rs, crates/sf-types/tests/fidelity.rs, crates/sf-types/tests/deserializer_depth.rs, fixture-components/]
 benches: [crates/sf-types/benches/by_feature.rs, crates/sf-types/benches/corpus.rs, crates/sf-types/benches/corpus_memory.rs]
@@ -38,7 +38,7 @@ The bulk of the crate is a set of Rust structs and enums for Salesforce Metadata
 API surface:
 - Category modules: `metadata::<category>` (about 188 files), `settings::{org_settings, scratch_def}`, `packaging::{packages, bundles, versions}`, `cross_category`, and `common`, which holds types shared by two or more categories (docs/explanation/how-the-types-are-generated.md "Generated and hand-written").
 - Each submodule sits behind its own feature. `default = ["common"]` (crates/sf-types/Cargo.toml:223). A category feature turns on `common` and the categories its types refer to, for example `apex = ["common", "packaging"]` (Cargo.toml:337). The generator rewrites the block between the markers at Cargo.toml:325 and :523.
-- `all-types` turns on every generated metadata, settings and packaging category. `full` turns on every feature of the crate. `metadata-etl` is `all-types`, `api-versions` and `scratch-org-requirements`, which `full` was before.
+- `all-types` turns on every generated metadata, settings and packaging category. `full` turns on every feature of the crate. `metadata-etl` is `all-types`, `api-versions` and `scratch-org-requirements`, which is what `full` enabled on `main` before the groups.
 - `settings = ["businessrules", "common"]` (Cargo.toml:504) is now narrow. `scratch-org-settings` (Cargo.toml:496) carries the full `ScratchOrgSettings` set.
 - Field typing is stricter. Cross-references are typed instead of `serde_json::Value`. Numbers are `i32`, `i64` or `Decimal` instead of `f64`. Enum variants are UpperCamelCase, hold only the declared values, and implement `DeclaredEnum`. Inherited fields such as `full_name` are present, and structs derive `PartialEq` (CHANGES-0.0.2.md:46-150).
 - `MetadataType` is implemented only by components, settings types and registry child documents: 1001 types, down from 1537 (CHANGES-0.0.2.md:136).

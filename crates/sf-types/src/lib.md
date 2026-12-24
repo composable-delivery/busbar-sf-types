@@ -113,7 +113,6 @@ busbar-sf-types = { version = "0.0.2", features = ["apex", "objects", "dyn-compo
 | one for each category, such as `apex`, `objects`, `flows`, `permissions` | The module of that category under [`metadata`], and the features of the categories its types refer to. [`catalog().features()`](descriptor::Catalog::features) lists them, and each [`TypeDescriptor`](descriptor::TypeDescriptor) names its own |
 | `settings`, `scratch-org-settings` | The org settings types an org with no added feature supports; every settings type and the typed `settings` object of a scratch org definition |
 | `packaging` | The Tooling API records and requests of packaging |
-| `metadata_api` | The Metadata API's own result types |
 | `all-types` | Every generated metadata, settings and packaging type category; no capability feature |
 | `all-sobjects` | The ten `sobject-…` record features |
 | `full` | Every feature of the crate |

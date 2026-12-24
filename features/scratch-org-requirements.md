@@ -164,12 +164,9 @@ Exists:
   README.md lists the data sources.
 
 Missing or misaligned:
-- docs/reference/features.md mentions the feature only inside the `full` row (line 26). It has
-  no row of its own, and no row explaining that `OrgSupport` needs `metadata_api` and
-  `registry`.
 - The Starlight site has no how-to page for the main job, "work out what scratch org features
-  my metadata needs". docs/how-to/choose-features.md and docs/reference/modules.md do not
-  mention it.
+  my metadata needs". docs/how-to/choose-features.md and docs/reference/modules.md name
+  the feature only.
 - docs/explanation/how-the-types-are-generated.md does not explain where the data comes from:
   a Coverage Report page saved from a browser, and a baseline from `describeMetadata` plus
   `listMetadata(Settings)` on a real scratch org (sf-typegen/src/type_requirements/baseline.rs).

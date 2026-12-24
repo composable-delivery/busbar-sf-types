@@ -71,9 +71,9 @@ cargo bench -p busbar-sf-types --bench corpus_memory --no-default-features --fea
 cargo bench -p busbar-sf-types --bench by_feature --no-default-features --features permissions,dyn-component
 ```
 
-The [benchmarks page](docs/reference/benchmarks.md) holds the results of a run of the `Benchmarks` workflow.
+These are the five benches. They read the fixtures of the latest API version (`API_VERSION`). `benchmarks/run-release.sh` runs all of them and the compile cost, and renders the [benchmarks page](docs/reference/benchmarks.md) from the results file it writes.
 
-All corpus benchmarks run over the latest default API version (`API_VERSION`) of the fixtures. The `Benchmarks` workflow runs benchmarks on a push to `main` and on request (with an optional `features` input to benchmark a subset), and puts the results in the summary of the run.
+The `Benchmarks` workflow checks the heap memory of a pull request against a committed baseline. Weekly and on request it runs every bench; its `features` input measures a subset instead. See [benchmarks/README.md](benchmarks/README.md).
 
 ## Contributing and licence
 
