@@ -9,7 +9,7 @@ With the `builders` feature, a generated struct has a `new` that takes its requi
 
 ```toml
 [dependencies]
-busbar-sf-types = { version = "0.0.2", features = ["builders", "reports"] }
+busbar-sf-types = { version = "0.0.2", features = ["builders", "reports", "objects"] }
 ```
 
 ## Build and write a component
@@ -38,18 +38,22 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 
 A required `bool` is not an argument. It starts `false` and its setter sets it: `WorkflowAlert::new("Built alert").with_protected(true)`.
 
-A struct with more than seven such arguments has no `new`. `Package2Version` is one: build it as a struct literal that ends in `..Package2Version::default()`, or call its setters on `Package2Version::default()`.
+A struct with more than seven such arguments has no `new`. `packaging::packages::Package2Version`, behind the `packaging` feature, is one: build it as a struct literal that ends in `..Package2Version::default()`, or call its setters on `Package2Version::default()`.
 
 ## Setters of lists and maps add
 
 A setter of a list or a map takes an iterator and adds its items to what the field holds, so two calls give the items of both:
 
 ```rust
-let field = |name: &str| CustomField::new().with_full_name(name);
-let object = CustomObject::new()
-    .with_fields([field("A__c")])
-    .with_fields([field("B__c"), field("C__c")]);
-assert_eq!(object.fields.len(), 3);
+use busbar_sf_types::metadata::objects::{CustomField, CustomObject};
+
+fn main() {
+    let field = |name: &str| CustomField::new().with_full_name(name);
+    let object = CustomObject::new()
+        .with_fields([field("A__c")])
+        .with_fields([field("B__c"), field("C__c")]);
+    assert_eq!(object.fields.len(), 3);
+}
 ```
 
 ## Set a value only sometimes
@@ -57,9 +61,19 @@ assert_eq!(object.fields.len(), 3);
 The fields are public. To set one only when a condition holds, assign it:
 
 ```rust
-let mut report = Report::new(ReportFormat::Summary, "Accounts", "AccountList");
-if let Some(text) = description {
-    report.description = Some(text.to_owned());
+use busbar_sf_types::metadata::reports::{Report, ReportFormat};
+
+fn report(description: Option<&str>) -> Report {
+    let mut report = Report::new(ReportFormat::Summary, "Accounts", "AccountList");
+    if let Some(text) = description {
+        report.description = Some(text.to_owned());
+    }
+    report
+}
+
+fn main() {
+    assert_eq!(report(None).description, None);
+    assert_eq!(report(Some("Open accounts")).description.as_deref(), Some("Open accounts"));
 }
 ```
 

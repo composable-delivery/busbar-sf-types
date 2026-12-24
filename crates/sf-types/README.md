@@ -4,7 +4,7 @@ Rust types for Salesforce metadata: the documents of the Metadata API, org setti
 
 The metadata types are generated from the TypeScript declarations Salesforce publishes in [`@salesforce/types`](https://www.npmjs.com/package/@salesforce/types) and [`@salesforce/packaging`](https://www.npmjs.com/package/@salesforce/packaging), for API version 68.0. The crate holds data and converts it. It has no HTTP client and calls no API.
 
-The full reference is on [docs.rs](https://docs.rs/busbar-sf-types).
+The full reference is on [docs.rs](https://docs.rs/busbar-sf-types). Upgrading from 0.0.1? Most programs must change: see the [release notes of 0.0.2](https://github.com/composable-delivery/busbar-sf-types/blob/v0.0.2/CHANGES-0.0.2.md).
 
 ## Install
 
@@ -15,9 +15,19 @@ The default feature compiles only the types that several categories share. Name 
 busbar-sf-types = { version = "0.0.2", features = ["apex", "objects"] }
 ```
 
-Each category of metadata types is a module under `metadata` behind a Cargo feature of the same name: `apex` enables `metadata::apex`, `objects` enables `metadata::objects`. `full` enables every category; it takes several minutes and several gigabytes of memory to compile, so prefer the categories you need.
+Each category of metadata types is a module under `metadata` behind a Cargo feature of the same name: `apex` enables `metadata::apex`, `objects` enables `metadata::objects`.
+
+Three features name groups:
+
+- `all-types`: every generated metadata, settings and packaging type category. It enables no capability feature.
+- `all-sobjects`: the ten `sobject-…` record features.
+- `full`: every feature of the crate: `all-types`, `all-sobjects`, every capability feature (`api-versions`, `builders`, `canonical`, `dyn-component`, `origin`, `registry`, `schemars`, `scratch-org-requirements`, `text-pattern`) and every use-case bundle.
+
+Most programs that need every type want `all-types` plus the capabilities they use. `full` is the most expensive build, mostly because of `schemars`. In one measurement of `cargo check` of the library (dev profile, dependencies partly built, a 12-core Mac with 64 GB of memory), `full` took 93 s and 7.9 GB of peak memory, and `all-types` took 45 s and 3.9 GB.
 
 ## Read and write a metadata document
+
+A typed read refuses a document that holds an element or an enum value the type does not declare. Strict reads are deliberate, and there is no lenient mode. Retrieve at an API version the types support, 66.0 to 68.0; orgs on newer releases still serve those versions.
 
 ```rust
 use busbar_sf_types::metadata::apex::{ApexClass, ApexCodeUnitStatus};
@@ -63,7 +73,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 
 ## Parse by the name of the type
 
-With the `dyn-component` feature, a document is parsed as the type a string names. Like every typed read, `parse_component` refuses a document that holds an element or an enum value the type does not declare.
+With the `dyn-component` feature, a document is parsed as the type a string names, with the checks every typed read makes.
 
 ```rust
 use busbar_sf_types::dyn_component::{parse_component, ParseComponentError};
@@ -99,7 +109,9 @@ assert_eq!(registry::parent_of(field).map(|parent| parent.name()), Some("CustomO
 | one for each category, such as `apex`, `objects`, `flows`, `permissions` | the module of that category under `metadata` |
 | `settings`, `scratch-org-settings` | org settings types, and the typed `settings` object of a scratch org definition |
 | `packaging` | Tooling API records and requests of packaging |
-| `full` | every category, the settings, `packaging`, `api-versions` and `scratch-org-requirements` |
+| `all-types` | every category, the settings and `packaging`; no capability feature |
+| `all-sobjects` | every `sobject-…` feature |
+| `full` | every feature of the crate |
 | `dyn-component` | parsing, checking and updating a document as the type a string names |
 | `registry` | the metadata type registry |
 | `canonical` | the canonical form of a document read against its type, and its BLAKE3 digests |
@@ -107,11 +119,12 @@ assert_eq!(registry::parent_of(field).map(|parent| parent.name()), Some("CustomO
 | `api-versions` | the API versions in which a type, field or enum value is known to exist, and checks of a document as an earlier API version |
 | `scratch-org-requirements` | the scratch org features and settings that Salesforce's Metadata Coverage Report names for a Metadata API component, and the types an org with no added feature supports; a folder type states the requirement of the type it holds |
 | `metadata_api` | the Metadata API's own result types; with `registry` also `descriptor::OrgSupport`, which reads an org's `describeMetadata` result and list of settings components and names the types it does not declare, judging a folder type by the type it holds |
-| `schemars` | `schemars::JsonSchema` on every generated type |
+| `schemars` | `schemars::JsonSchema` on the generated types, but not on the two records that hold a secret, `PackageInstallRequest` and `ScratchOrgInfo` |
 | `text-pattern`, `origin` | checked values, such as a user name or an org's HTTPS origin |
 | `sobject-…`, such as `sobject-user` | the typed record of one standard object |
+| `deployments`, `package-dev`, `org-shape`, `metadata-etl` and the other bundles | a set of features for one kind of work |
 
-`full` does not enable `dyn-component`, `registry`, `builders`, `schemars`, `text-pattern`, `origin` or the `sobject-…` features. The [crate documentation](https://docs.rs/busbar-sf-types) lists every module and the feature that compiles it.
+The [crate documentation](https://docs.rs/busbar-sf-types) lists every module and the feature that compiles it.
 
 ## Minimum Rust version
 

@@ -259,8 +259,9 @@ impl Document {
     /// element or an enum value `T` does not declare, or `xsi:nil` in a field that needs a
     /// value, is refused with [`UpdateError::Read`] and is not changed. The content `T` does
     /// not declare that a document that reads can hold is its comments, its processing
-    /// instructions, the attributes `T` has no field for, and what stands inside an element
-    /// the check does not look into.
+    /// instructions, its namespace declarations, its attributes with the prefix `xsi`, and
+    /// what stands inside an element the check does not look into. Any other attribute that
+    /// `T` has no field for is undeclared, and the document is refused.
     ///
     /// The document as `T` reads it (`base`) is serialized, the value (`new`) is serialized,
     /// and the difference between the two is applied to the document. An element whose value
