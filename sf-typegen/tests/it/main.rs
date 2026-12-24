@@ -24,5 +24,6 @@ mod error_chains;
 mod generated;
 mod requirement_table;
 mod schema_additions;
+mod settings_table;
 mod sobjects;
 mod type_requirements;

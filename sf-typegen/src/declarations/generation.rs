@@ -12,6 +12,7 @@ use super::model::{Model, Target, TypeId};
 use super::overlays::{self, Documentation};
 use super::requirement_table::RequirementTable;
 use super::resolution::Program;
+use super::settings_table::{SettingsListingError, SettingsTable};
 use super::tables;
 use super::text_kinds;
 use super::versions::Versions;
@@ -825,6 +826,7 @@ impl DeclarationSources {
                 versions: &versions,
                 requirements: &requirement_table,
                 declarations: &declarations,
+                settings: &SettingsTable::of(&model, &features)?,
             },
         );
         let emitted = format_files(output.source_dir(), emitted, &format)?;
@@ -1201,6 +1203,9 @@ pub enum GenerationError {
     /// The input that declared a type, a field or an enum value cannot be stated.
     #[error(transparent)]
     DeclarationFacts(#[from] DeclarationFactsError),
+    /// The settings types cannot be listed.
+    #[error(transparent)]
+    SettingsListing(#[from] SettingsListingError),
     /// A child type of the registry or of a preset states a set that the declarations do not
     /// hold, or two statements give one list different keys.
     #[error(transparent)]

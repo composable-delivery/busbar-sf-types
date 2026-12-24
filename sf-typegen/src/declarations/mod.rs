@@ -36,6 +36,7 @@ mod placement;
 mod report;
 mod requirement_table;
 mod resolution;
+mod settings_table;
 mod source;
 mod sources;
 mod tables;
@@ -68,6 +69,7 @@ pub use report::{
     CycleExclusion, DocumentType, RequirementsReport, SharedRustName, UnparsedChild,
     UnparsedReason, UnresolvedField, UnresolvedReason,
 };
+pub use settings_table::SettingsListingError;
 pub use source::{DeclarationSource, PackageName, PackageNameError, SourceFiles};
 pub use sources::{DeclarationSources, DuplicatePackageError};
 pub use text_kinds::{TextKindEntry, TextKindsError, TextKindsFile, TextKindsReadError};

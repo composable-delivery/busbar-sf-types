@@ -21,6 +21,7 @@ use super::naming::screaming_snake_case;
 use super::overlays::Documentation;
 use super::placement::CROSS_CATEGORY;
 use super::requirement_table::RequirementTable;
+use super::settings_table::{SettingsTable, SETTINGS_TABLE};
 use super::versions::{Members, VersionTable};
 use super::{ListSemantics, Multiplicity, Presence, ScalarKind, TextKind, TypeKind};
 use crate::api_versions::VersionRange;
@@ -157,8 +158,8 @@ pub(super) struct DeclaredItems {
     pub secret: bool,
 }
 
-/// The generated tables that files state: the API versions, the scratch org requirements and
-/// the declaring inputs.
+/// The generated tables that files state: the API versions, the scratch org requirements,
+/// the declaring inputs and the settings types.
 #[derive(Debug, Clone, Copy)]
 pub(super) struct Tables<'t> {
     /// The API versions the version table states.
@@ -167,6 +168,8 @@ pub(super) struct Tables<'t> {
     pub requirements: &'t RequirementTable,
     /// The declaring inputs the declaration table states.
     pub declarations: &'t DeclarationFacts,
+    /// The settings types the settings table lists.
+    pub settings: &'t SettingsTable,
 }
 
 /// Every generated file, by path relative to the source directory, with its text.
@@ -200,6 +203,8 @@ struct Emitter<'m> {
     requirements: &'m RequirementTable,
     /// The declaring inputs the declaration table states.
     declarations: &'m DeclarationFacts,
+    /// The settings types the settings table lists.
+    settings: &'m SettingsTable,
     model: &'m Model,
     features: &'m Features,
     documentation: Documentation<'m>,
@@ -412,6 +417,7 @@ impl<'m> Emitter<'m> {
             versions: tables.versions,
             requirements: tables.requirements,
             declarations: tables.declarations,
+            settings: tables.settings,
             model,
             features,
             documentation,
@@ -524,6 +530,7 @@ impl<'m> Emitter<'m> {
             PathBuf::from(DOCUMENTATION_TABLE),
             documentation_table::text(GENERATED, self.documentation.pages),
         );
+        files.insert(PathBuf::from(SETTINGS_TABLE), self.settings.text(GENERATED));
         files.insert(
             PathBuf::from("descriptor_table.rs"),
             render(self.descriptor_table()),
@@ -1378,6 +1385,7 @@ fn lib_rs(
         mod declaration_table;
         #[cfg(feature = #DOCUMENTATION_LINKS)]
         mod documentation_table;
+        mod settings_table;
         pub mod prelude;
         #[cfg(feature = "schemars")]
         pub mod schema_registry;

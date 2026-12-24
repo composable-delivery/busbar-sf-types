@@ -232,6 +232,7 @@ mod requirement_table;
 #[cfg(feature = "schemars")]
 pub mod schema_registry;
 pub mod settings;
+mod settings_table;
 pub mod sobjects;
 #[doc(hidden)]
 pub mod struct_reader;
