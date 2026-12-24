@@ -119,4 +119,6 @@ Rust 1.94.
 
 ## Licence
 
-BSD-3-Clause; see `LICENSE`. The types are generated from files Salesforce publishes under BSD-3-Clause and Apache-2.0; `ATTRIBUTION.md` names each source, its licence and its copyright holder.
+Licensed under either of the Apache License, Version 2.0 (`LICENSE-APACHE`) or the MIT license (`LICENSE-MIT`) at your option. The types are generated from files Salesforce publishes; `ATTRIBUTION.md` names each source, its licence and its copyright holder, and `licenses/Salesforce-LICENSE.txt` holds the Apache-2.0 licence and copyright notice of the Salesforce packages.
+
+Unless you explicitly state otherwise, any contribution intentionally submitted for inclusion in the work by you, as defined in the Apache-2.0 license, shall be dual licensed as above, without any additional terms or conditions.

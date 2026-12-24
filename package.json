@@ -3,7 +3,7 @@
   "private": true,
   "version": "1.0.0",
   "description": "Rust types automatically generated from Salesforce @salesforce/types",
-  "license": "BSD-3-Clause",
+  "license": "MIT OR Apache-2.0",
   "repository": {
     "type": "git",
     "url": "https://github.com/composable-delivery/busbar-sf-types"

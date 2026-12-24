@@ -72,4 +72,13 @@ All corpus benchmarks run over the latest default API version (`API_VERSION`) of
 
 ## Contributing and licence
 
-See [CONTRIBUTING.md](CONTRIBUTING.md). The project is licensed under BSD-3-Clause; see [LICENSE](LICENSE). [ATTRIBUTION.md](ATTRIBUTION.md) names the sources the types are generated from, with the licence and copyright holder of each.
+See [CONTRIBUTING.md](CONTRIBUTING.md). [ATTRIBUTION.md](ATTRIBUTION.md) names the sources the types are generated from, with the licence and copyright holder of each.
+
+Licensed under either of
+
+- Apache License, Version 2.0 ([LICENSE-APACHE](LICENSE-APACHE) or <http://www.apache.org/licenses/LICENSE-2.0>)
+- MIT license ([LICENSE-MIT](LICENSE-MIT) or <http://opensource.org/licenses/MIT>)
+
+at your option. The Apache-2.0 licence and copyright notice of the Salesforce packages the types are generated from is in [licenses/Salesforce-LICENSE.txt](licenses/Salesforce-LICENSE.txt).
+
+Unless you explicitly state otherwise, any contribution intentionally submitted for inclusion in the work by you, as defined in the Apache-2.0 license, shall be dual licensed as above, without any additional terms or conditions.
