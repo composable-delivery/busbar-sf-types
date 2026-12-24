@@ -11,16 +11,16 @@ use std::collections::{BTreeMap, BTreeSet};
 const SETTINGS: &str = "settings";
 /// The feature every module feature enables.
 pub(super) const COMMON: &str = "common";
-/// The feature that enables every module feature, [`API_VERSIONS`] and
-/// [`SCRATCH_ORG_REQUIREMENTS`].
-pub(super) const FULL: &str = "full";
+/// The feature that enables every module feature, and nothing else: every generated type
+/// category, without a capability feature. The crate's hand-written `full` enables it.
+pub(super) const ALL_TYPES: &str = "all-types";
 /// The feature of the generated crate that compiles the generated version table and the
 /// hand-written code that reads it: the checks of a document as an API version. It has no
-/// module and enables nothing; `full` enables it.
+/// module and enables nothing; the crate's hand-written `full` enables it.
 pub(super) const API_VERSIONS: &str = "api-versions";
 /// The feature of the generated crate that compiles the generated requirement table and the
 /// hand-written code that reads it: the scratch org features and settings a type needs. It has
-/// no module and enables nothing; `full` enables it.
+/// no module and enables nothing; the crate's hand-written `full` enables it.
 pub(super) const SCRATCH_ORG_REQUIREMENTS: &str = "scratch-org-requirements";
 
 /// The pairs of features `(a, b)` where a type of `a` has a base, or a field, whose type is in
@@ -132,12 +132,9 @@ impl Features {
             }
         }
         table.entry(COMMON.to_owned()).or_default();
-        let mut full = finals;
-        full.insert(API_VERSIONS.to_owned());
         table.insert(API_VERSIONS.to_owned(), BTreeSet::new());
-        full.insert(SCRATCH_ORG_REQUIREMENTS.to_owned());
         table.insert(SCRATCH_ORG_REQUIREMENTS.to_owned(), BTreeSet::new());
-        table.insert(FULL.to_owned(), full);
+        table.insert(ALL_TYPES.to_owned(), finals);
         Ok(Self { merged, table })
     }
 

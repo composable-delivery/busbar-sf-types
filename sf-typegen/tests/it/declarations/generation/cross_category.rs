@@ -3,7 +3,7 @@
 //! A root (a type no home's walk passes and no other such type refers to) is a home: it lives
 //! in its category's module, counts as a category above everything its walk reaches, and
 //! makes its category's feature enable the categories of the homes it holds. An index, a type
-//! named in `INDEX_TYPES`, lives alone in `cross_category::<name>`, only `full` enables its
+//! named in `INDEX_TYPES`, lives alone in `cross_category::<name>`, only `all-types` enables its
 //! feature, and no type's placement depends on it.
 
 use crate::generated::{fixture, generate, generate_from, package, placement, sources, Generated};
@@ -12,21 +12,21 @@ use sf_typegen::INDEX_TYPES;
 use std::collections::BTreeSet;
 use std::path::PathBuf;
 
-/// Asserts that no feature but `feature` itself and `full` enables `feature`, and that `full`
+/// Asserts that no feature but `feature` itself and `all-types` enables `feature`, and that `all-types`
 /// does.
-fn assert_enabled_only_by_full(generated: &Generated, feature: &str) {
+fn assert_enabled_only_by_all_types(generated: &Generated, feature: &str) {
     for other in generated.generation.features.keys() {
-        if other != feature && other != "full" {
+        if other != feature && other != "all-types" {
             assert!(
                 !generated.feature_closure(other).contains(feature),
                 "{other} enables {feature}"
             );
         }
     }
-    assert!(generated.feature_closure("full").contains(feature));
+    assert!(generated.feature_closure("all-types").contains(feature));
 }
 
-/// Asserts that `ApiSchemaTypes` is an index alone in its module, behind a feature only `full`
+/// Asserts that `ApiSchemaTypes` is an index alone in its module, behind a feature only `all-types`
 /// enables.
 fn assert_is_the_index(generated: &Generated) {
     assert!(INDEX_TYPES.contains(&"ApiSchemaTypes"), "{INDEX_TYPES:?}");
@@ -40,7 +40,7 @@ fn assert_is_the_index(generated: &Generated) {
         .iter()
         .filter(|t| t.module == index.module)
         .all(|t| t.rust_name == "ApiSchemaTypes"));
-    assert_enabled_only_by_full(generated, "api_schema_types");
+    assert_enabled_only_by_all_types(generated, "api_schema_types");
 }
 
 #[test]
@@ -193,8 +193,8 @@ fn index_moves_no_type() {
     let index_free = |generated: &Generated| {
         let mut features = generated.generation.features.clone();
         features.remove("api_schema_types");
-        if let Some(full) = features.get_mut("full") {
-            full.remove("api_schema_types");
+        if let Some(all_types) = features.get_mut("all-types") {
+            all_types.remove("api_schema_types");
         }
         features
     };

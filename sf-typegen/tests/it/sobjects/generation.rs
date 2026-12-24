@@ -354,7 +354,7 @@ fn the_manifest_gains_one_feature_per_object_and_keeps_every_other_entry() {
         assert!(features.contains_key(feature), "{feature}");
     }
     for (name, value) in before["features"].as_table().expect("[features]") {
-        if name.starts_with("sobject-") {
+        if name.starts_with("sobject-") || name == "all-sobjects" {
             continue;
         }
         assert_eq!(
@@ -363,6 +363,13 @@ fn the_manifest_gains_one_feature_per_object_and_keeps_every_other_entry() {
             "{name} changed"
         );
     }
+    let all: Vec<&str> = features["all-sobjects"]
+        .as_array()
+        .expect("all-sobjects")
+        .iter()
+        .filter_map(|v| v.as_str())
+        .collect();
+    assert_eq!(all, ["sobject-organization", "sobject-user"]);
 }
 
 #[test]

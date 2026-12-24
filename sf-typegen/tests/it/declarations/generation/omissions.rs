@@ -762,7 +762,7 @@ evidence = "a fixture"
 "#,
         ),
     );
-    super::generated_crate::cargo_check(&krate, "full");
+    super::generated_crate::cargo_check(&krate, "all-types,api-versions,scratch-org-requirements");
 }
 
 #[test]
@@ -1032,7 +1032,7 @@ fn an_attribute_of_a_declared_type_compiles_in_the_generated_crate() {
         "buildable_crate/declarations",
         omissions(&declared_attribute("ApexCycle", "fqn", "string")),
     );
-    super::generated_crate::cargo_check(&krate, "full");
+    super::generated_crate::cargo_check(&krate, "all-types,api-versions,scratch-org-requirements");
 }
 
 #[test]

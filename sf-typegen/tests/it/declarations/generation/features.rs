@@ -91,7 +91,7 @@ fn uncategorized_module_has_the_feature_uncategorized() {
         generated.feature_of_module("crate::uncategorized"),
         "uncategorized"
     );
-    assert!(enables(&generated.generation, "full").contains("uncategorized"));
+    assert!(enables(&generated.generation, "all-types").contains("uncategorized"));
 }
 
 #[test]
@@ -251,10 +251,10 @@ fn three_components_in_a_cycle_merge_into_one_feature_named_by_their_sorted_cate
 }
 
 #[test]
-fn full_enables_every_module_feature_after_merging_and_api_versions() {
+fn all_types_enables_every_module_feature_after_merging_and_no_capability() {
     for case in ["component_cycle", "api_schema_types"] {
         let generated = generate(case);
-        let mut wanted: BTreeSet<String> = generated
+        let wanted: BTreeSet<String> = generated
             .generation
             .modules
             .iter()
@@ -262,9 +262,16 @@ fn full_enables_every_module_feature_after_merging_and_api_versions() {
             .collect();
         for feature in ["api-versions", "scratch-org-requirements"] {
             assert!(!wanted.contains(feature), "{case}: no module has {feature}");
-            wanted.insert(feature.to_owned());
         }
-        assert_eq!(enables(&generated.generation, "full"), &wanted, "{case}");
+        assert_eq!(
+            enables(&generated.generation, "all-types"),
+            &wanted,
+            "{case}"
+        );
+        assert!(
+            !generated.generation.features.contains_key("full"),
+            "{case}: `full` is hand-written"
+        );
         for feature in ["api-versions", "scratch-org-requirements"] {
             assert!(
                 enables(&generated.generation, feature).is_empty(),

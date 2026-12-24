@@ -489,8 +489,8 @@ pub struct Generation {
     /// mapped to the features it enables.
     ///
     /// The generator owns every module feature, every alias of one, `api-versions`,
-    /// `scratch-org-requirements` and `full`; any other
-    /// entry of the manifest's table (`default`, `schemars`, an aggregate such as
+    /// `scratch-org-requirements` and `all-types`; any other
+    /// entry of the manifest's table (`default`, `schemars`, `full`, an aggregate such as
     /// `deployments`) is kept as it is and is not listed here. Ownership is by name: an
     /// existing entry whose name the generator computes is rewritten, whoever wrote it, so no
     /// computed name can collide with a kept entry. Types are first placed in
@@ -526,8 +526,8 @@ pub struct Generation {
     ///    `version_table.rs` and the hand-written code that reads it.
     /// 6. `scratch-org-requirements` has no module and enables nothing: it compiles the
     ///    generated `requirement_table.rs` and the hand-written code that reads it.
-    /// 7. `full` enables every module feature after merging, `api-versions` and
-    ///    `scratch-org-requirements`.
+    /// 7. `all-types` enables every module feature after merging, and no other feature. The
+    ///    manifest's hand-written `full` enables `all-types` with every other feature.
     pub features: BTreeMap<String, BTreeSet<String>>,
     /// Every field generated as `serde_json::Value`, with the reason, ordered by owner and
     /// field.
@@ -619,7 +619,7 @@ impl DeclarationSources {
     /// 0. **Indexes.** A type named in [`INDEX_TYPES`](crate::categories::INDEX_TYPES) is an
     ///    index (kind [`TypeKind::Index`]): it lives in `cross_category::<index in snake case>`
     ///    behind a feature of that leaf name, which enables every feature its fields' types are
-    ///    gated on, and only `full` enables it. Every step below ignores an index: it is not in
+    ///    gated on, and only `all-types` enables it. Every step below ignores an index: it is not in
     ///    any walk, any *above* or *below*, or any type's set of referrers, so no type's module
     ///    depends on whether an index mentions it.
     /// 1. **Homes.** A metadata component, a settings type or a Tooling record is a *home*,
@@ -678,7 +678,7 @@ impl DeclarationSources {
     ///   `CustomObjectComp = Metadata & { apex: ApexComp }`, makes `apex` enable `objects`
     ///   while `objects` enables `apex`, so the two become `apex+objects`. The committed
     ///   crate's test asserts that today's inputs produce no merged feature.
-    /// - Only `full` enables the feature of an index.
+    /// - Only `all-types` enables the feature of an index.
     /// - Adding a field to an index, or removing one, moves no type.
     ///
     /// For two types `P` and `Q` that are not homes and refer to each other, `P` holding an

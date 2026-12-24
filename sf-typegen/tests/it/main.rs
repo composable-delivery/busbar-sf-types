@@ -6,7 +6,8 @@
 //! generation of records on synthetic describes, and on the real ones when they are present;
 //! `committed_crate` and `committed_sobjects` measure the committed generated crate;
 //! `committed_omissions` reads the committed omissions file; `committed_list_semantics` reads
-//! the sets the committed registry and its preset state;
+//! the sets the committed registry and its preset state; `feature_groups` holds the groups of the
+//! committed crate's features to what they say;
 //! `generated` is the harness they share; `schema_additions` compares small WSDL fixtures with
 //! a small declarations fixture; `type_requirements` reads small coverage-report pages and the
 //! committed requirements file.
@@ -19,6 +20,7 @@ mod committed_sobjects;
 mod declarations;
 mod documentation_pages;
 mod error_chains;
+mod feature_groups;
 mod generated;
 mod requirement_table;
 mod schema_additions;

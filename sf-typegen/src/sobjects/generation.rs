@@ -697,7 +697,8 @@ fn rustfmt(files: &[PathBuf]) -> Result<(), SObjectGenerationError> {
 /// `document` with one `sobject-<kebab name>` feature per object of `plans`, every other
 /// `sobject-` feature removed, and every dependency the records name: one the manifest lacks
 /// is added as optional, and an optional one is enabled by the feature that compiles the code
-/// naming it (the declared feature for a declared type's struct).
+/// naming it (the declared feature for a declared type's struct). A manifest that has
+/// `all-sobjects` gets it set to the `sobject-` features it then has.
 fn with_object_features(mut document: toml_edit::DocumentMut, plans: &[ObjectPlan<'_>]) -> String {
     use toml_edit::{Array, Item, Table};
     let mut needed = std::collections::BTreeSet::new();
@@ -795,8 +796,32 @@ fn with_object_features(mut document: toml_edit::DocumentMut, plans: &[ObjectPla
             };
             set_feature(features, &plan.feature, enabled);
         }
+        set_all_sobjects(features);
     }
     document.to_string()
+}
+
+/// Sets `all-sobjects`, where `features` has it, to the `sobject-` features of `features`,
+/// keeping an entry that already lists exactly those.
+fn set_all_sobjects(features: &mut toml_edit::Table) {
+    const ALL_SOBJECTS: &str = "all-sobjects";
+    let Some(listed) = features
+        .get(ALL_SOBJECTS)
+        .and_then(toml_edit::Item::as_array)
+    else {
+        return;
+    };
+    let listed: std::collections::BTreeSet<&str> =
+        listed.iter().filter_map(|v| v.as_str()).collect();
+    let sobjects: std::collections::BTreeSet<&str> = features
+        .iter()
+        .map(|(name, _)| name)
+        .filter(|name| name.starts_with("sobject-"))
+        .collect();
+    if listed != sobjects {
+        let list: toml_edit::Array = sobjects.into_iter().collect();
+        set_feature(features, ALL_SOBJECTS, list);
+    }
 }
 
 /// Sets the feature `name` of `features` to `enabled`, keeping an entry that already holds
