@@ -104,7 +104,8 @@ const throughputRows = (prefix, names, base) =>
       rate(get(`${prefix}/${name}`, 'throughput')),
       ratio(get(`${prefix}/${name}`, 'time'), get(`${prefix}/${base}`, 'time')),
     ]);
-const timedFeatures = namesAfter('by_feature/');
+// In the order of the heap table: descending input bytes.
+const timedFeatures = features.filter((feature) => byId.has(`by_feature/${feature}/parse`));
 const featureRows = timedFeatures.map((feature) => {
   const id = (name) => `by_feature/${feature}/${name}`;
   const size = `corpus_memory/by_feature/${feature}`;
