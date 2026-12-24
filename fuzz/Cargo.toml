@@ -1,0 +1,58 @@
+[package]
+name = "busbar-sf-types-fuzz"
+version = "0.0.0"
+edition = "2021"
+publish = false
+
+[package.metadata]
+cargo-fuzz = true
+
+[dependencies]
+libfuzzer-sys = "0.4"
+busbar-sf-types = { path = "../crates/sf-types", features = [
+    "apex",
+    "canonical",
+    "dyn-component",
+    "flows",
+    "objects",
+    "permissions",
+    "registry",
+] }
+
+# A workspace of its own, so that the crate's workspace neither builds nor locks this one.
+[workspace]
+
+[[bin]]
+name = "document_parse"
+path = "fuzz_targets/document_parse.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "typed_read"
+path = "fuzz_targets/typed_read.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "check_scan"
+path = "fuzz_targets/check_scan.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "dyn_parse"
+path = "fuzz_targets/dyn_parse.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "canonical"
+path = "fuzz_targets/canonical.rs"
+test = false
+doc = false
+bench = false
