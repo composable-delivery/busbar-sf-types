@@ -25,6 +25,7 @@ Most of `crates/sf-types/src` is generated. A generated file begins with the lin
 | The describe of each listed standard object | the object modules of `sobjects` |
 | What an org answers to `describeMetadata` and `describeValueType` at each API version | the version table of the `api-versions` feature |
 | The sample scratch org definitions of the Metadata Coverage Report and the types an org with no added feature supports (`sf-typegen/schema/type-requirements.json`, `sf-typegen/schema/baseline-types.json`) | the requirement table of the `scratch-org-requirements` feature |
+| The Metadata API WSDL of scratch orgs, kept as names and types in `sf-typegen/schema/wsdl-additions.json` | types and elements the declarations do not have |
 | Salesforce's index of documentation pages | the link from a type to its page |
 
 The declarations are incomplete and in places wrong. `sf-typegen/schema/omissions.toml` states each correction. A test proves each by finding a document of the retrieved fixtures that holds it; an entry no such document holds cites a URL instead. The file names no component of an org.
@@ -33,7 +34,7 @@ The generator reads which lists are sets from the child types of `sf-typegen/reg
 
 The string fields whose text is the name of an object, the path of a field or a formula are stated in `sf-typegen/schema/text-kinds.toml`, each with the type whose page of the Metadata API Developer Guide states it.
 
-The modules `traits`, `component`, `document`, `dyn_component`, `descriptor`, `registry`, `canonical`, `sobjects`, `values`, `text`, `record_id` and the value types are written by hand, as is the crate documentation in `crates/sf-types/src/lib.md`.
+The modules `traits`, `component`, `document`, `dyn_component`, `descriptor`, `registry`, `canonical`, `values`, `text`, `record_id`, the value types and the framework of `sobjects` (records, relationships, picklists) are written by hand, as is the crate documentation in `crates/sf-types/src/lib.md`. The object modules of `sobjects` are generated. `sf-typegen/overlays.toml` adds descriptions to the generated types.
 
 ## Regenerate
 
@@ -62,13 +63,17 @@ The second test command parses every document of the fixtures. It compiles every
 cargo bench -p busbar-sf-types --bench corpus --features all-types,dyn-component          # overall throughput (latest API version)
 cargo bench -p busbar-sf-types --bench corpus_memory --features all-types,dyn-component   # heap memory + per-feature breakdown
 cargo bench -p busbar-sf-types --bench by_feature --features all-types,dyn-component      # per-feature throughput
+cargo bench -p busbar-sf-types --bench json --features all-types,dyn-component            # JSON read and write
+cargo bench -p busbar-sf-types --bench canonical --features all-types,dyn-component,canonical  # canonical digests
 
 # Fast single-feature benchmark:
 cargo bench -p busbar-sf-types --bench corpus_memory --no-default-features --features permissions,dyn-component
 cargo bench -p busbar-sf-types --bench by_feature --no-default-features --features permissions,dyn-component
 ```
 
-All corpus benchmarks run over the latest default API version (`API_VERSION`) of the fixtures. The `Benchmarks` workflow runs them on a push to `main` and on request (with an optional `features` input to benchmark a subset), and puts the results in the summary of the run.
+The [benchmarks page](docs/reference/benchmarks.md) holds the results of a run of the `Benchmarks` workflow.
+
+All corpus benchmarks run over the latest default API version (`API_VERSION`) of the fixtures. The `Benchmarks` workflow runs benchmarks on a push to `main` and on request (with an optional `features` input to benchmark a subset), and puts the results in the summary of the run.
 
 ## Contributing and licence
 
