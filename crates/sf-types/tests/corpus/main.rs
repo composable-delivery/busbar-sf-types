@@ -24,6 +24,9 @@ mod documents;
 mod elements;
 mod tables;
 mod updates;
+// The check as an API version needs `api-versions`, which the fixtures job enables.
+#[cfg(feature = "api-versions")]
+mod versions;
 
 use analysis::{Analysis, Parse, ANALYSES};
 use tables::{
