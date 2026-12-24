@@ -51,7 +51,7 @@ A generation from unchanged inputs changes no file, and CI fails when it would. 
 ```bash
 git submodule update --init
 cargo test --workspace
-cargo test -p busbar-sf-types --features all-types,api-versions,scratch-org-requirements,dyn-component,registry,canonical
+cargo test -p busbar-sf-types --features all-types,api-versions,scratch-org-requirements,dyn-component,registry,canonical,builders
 ```
 
 The second test command parses every document of the fixtures. It compiles every category of types, which takes several minutes and several gigabytes of memory.
