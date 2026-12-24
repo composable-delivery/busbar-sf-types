@@ -1,6 +1,8 @@
 // Records what a feature set costs to compile: the wall time and peak memory of a clean
 // `cargo check` and `cargo build --release` of the library, dependencies included, and the size
-// of the release `.rlib`. Adds the entries to a results file.
+// of the release `.rlib`. Adds the entries to a results file, which is written after each feature
+// set, so a run that stops keeps what it measured. A set that does not build, or that the free
+// disk is too small to start (BENCH_MIN_FREE_GB), is listed at the end and makes the exit code 1.
 //
 //   node benchmarks/scripts/compile-cost.mjs                       # the whole matrix
 //   node benchmarks/scripts/compile-cost.mjs --sets default,full --out results.json
@@ -94,31 +96,6 @@ function rlibBytes() {
 
 const from = provenance();
 const entry = entryMaker(from);
-const added = [];
-const failed = [];
-for (const name of names) {
-  const [feature, feature_id] = SETS[name];
-  for (const mode of ['check', 'release']) {
-    const disk = fs.statfsSync(repoRoot);
-    const free = (disk.bavail * disk.bsize) / 2 ** 30;
-    if (free < minFree) throw new Error(`${free.toFixed(1)} GiB free, under BENCH_MIN_FREE_GB=${minFree}`);
-    fs.rmSync(target, { recursive: true, force: true });
-    const cargo = mode === 'check' ? ['check'] : ['build', '--release'];
-    const args = [...cargo, '-p', 'busbar-sf-types', '--lib', '--locked', ...(feature ? ['--features', feature] : [])];
-    console.log(`[compile-cost] ${name}: cargo ${args.join(' ')}`);
-    const { ok, seconds, rss } = timed(args);
-    if (!ok) {
-      failed.push(`${name} ${mode}`);
-      continue;
-    }
-    const common = { id: `compile/${name}/${mode}`, feature_id, tier: name, subject: mode, profile };
-    added.push(entry({ ...common, metric: 'wall_time', value: seconds, unit: 's' }));
-    if (rss !== null) added.push(entry({ ...common, metric: 'peak_rss', value: rss, unit: 'bytes' }));
-    if (mode === 'release') added.push(entry({ ...common, metric: 'rlib_size', value: rlibBytes(), unit: 'bytes' }));
-  }
-}
-fs.rmSync(target, { recursive: true, force: true });
-
 const file = fs.existsSync(out)
   ? readJson(out)
   : {
@@ -135,12 +112,54 @@ const file = fs.existsSync(out)
       },
       results: [],
     };
-// A set measured again replaces its earlier entries.
-const replaced = new Set(added.map((result) => result.id));
-file.results = [...file.results.filter((result) => !replaced.has(result.id)), ...added];
-writeResults(out, file);
-console.log(`[compile-cost] Added ${added.length} entries to ${path.relative(process.cwd(), out)}.`);
+
+/** Puts `added` into the results file. A set measured again replaces its earlier entries. */
+function save(added) {
+  const replaced = new Set(added.map((result) => result.id));
+  file.results = [...file.results.filter((result) => !replaced.has(result.id)), ...added];
+  writeResults(out, file);
+}
+
+let count = 0;
+const failed = [];
+let lowDisk = null;
+for (const name of names) {
+  const [feature, feature_id] = SETS[name];
+  const added = [];
+  for (const mode of ['check', 'release']) {
+    fs.rmSync(target, { recursive: true, force: true });
+    const disk = fs.statfsSync(repoRoot);
+    const free = (disk.bavail * disk.bsize) / 2 ** 30;
+    if (free < minFree) {
+      lowDisk = `${free.toFixed(1)} GiB free, under BENCH_MIN_FREE_GB=${minFree}`;
+      failed.push(`${name} ${mode}`);
+      break;
+    }
+    const cargo = mode === 'check' ? ['check'] : ['build', '--release'];
+    const args = [...cargo, '-p', 'busbar-sf-types', '--lib', '--locked', ...(feature ? ['--features', feature] : [])];
+    console.log(`[compile-cost] ${name}: cargo ${args.join(' ')}`);
+    const { ok, seconds, rss } = timed(args);
+    if (!ok) {
+      failed.push(`${name} ${mode}`);
+      continue;
+    }
+    const common = { id: `compile/${name}/${mode}`, feature_id, tier: name, subject: mode, profile };
+    added.push(entry({ ...common, metric: 'wall_time', value: seconds, unit: 's' }));
+    if (rss !== null) added.push(entry({ ...common, metric: 'peak_rss', value: rss, unit: 'bytes' }));
+    if (mode === 'release') added.push(entry({ ...common, metric: 'rlib_size', value: rlibBytes(), unit: 'bytes' }));
+  }
+  save(added);
+  count += added.length;
+  if (lowDisk) break;
+}
+fs.rmSync(target, { recursive: true, force: true });
+
+console.log(`[compile-cost] Added ${count} entries to ${path.relative(process.cwd(), out)}.`);
+if (lowDisk) {
+  const left = names.slice(names.indexOf(failed.at(-1).split(' ')[0]) + 1);
+  console.error(`[compile-cost] Stopped: ${lowDisk}.${left.length > 0 ? ` Not measured: ${left.join(', ')}.` : ''}`);
+}
 if (failed.length > 0) {
-  console.error(`[compile-cost] Did not build: ${failed.join(', ')}`);
+  console.error(`[compile-cost] Without numbers: ${failed.join(', ')}`);
   process.exitCode = 1;
 }

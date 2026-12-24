@@ -10,6 +10,7 @@ const flags = parseFlags(process.argv.slice(2));
 if (!flags.results) throw new Error('Provide --results <path>.');
 const out = flags.out ?? path.join(repoRoot, 'docs', 'reference', 'benchmarks.md');
 const data = readJson(flags.results);
+const resultsName = path.basename(flags.results);
 const env = data.environment;
 const repository = (
   flags.repo ?? fs.readFileSync(path.join(repoRoot, 'Cargo.toml'), 'utf8').match(/^repository = "([^"]+)"/m)[1]
@@ -155,7 +156,7 @@ const lines = [
   '',
   '# Benchmarks',
   '',
-  `What reading, writing and building busbar-sf-types ${data.version} costs, measured over the metadata documents retrieved from one Salesforce org. This page is rendered from [\`benchmarks/results/${data.version}.json\`](${repository}/blob/main/benchmarks/results/${data.version}.json) by \`site/scripts/render-benchmarks.mjs\`.`,
+  `What reading, writing and building busbar-sf-types ${data.version} costs, measured over the metadata documents retrieved from one Salesforce org. This page is rendered from [\`benchmarks/results/${resultsName}\`](${repository}/blob/main/benchmarks/results/${resultsName}) by \`site/scripts/render-benchmarks.mjs\`.`,
   '',
   ...(data.provisional
     ? [

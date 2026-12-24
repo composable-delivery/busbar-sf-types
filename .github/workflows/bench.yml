@@ -66,7 +66,7 @@ jobs:
         run: node --test benchmarks/scripts/gate.test.mjs
       - name: Check that the page is what its results file renders
         run: |
-          results=$(find benchmarks/results -name "*.json" | sort -V | tail -1)
+          results=$(grep -o 'benchmarks/results/[^`]*\.json' docs/reference/benchmarks.md | head -n 1)
           node site/scripts/render-benchmarks.mjs --results "$results"
           git diff --exit-code docs/reference/benchmarks.md
       - uses: Swatinem/rust-cache@v2
@@ -89,8 +89,11 @@ jobs:
     if: github.event_name != 'pull_request'
     runs-on: ubuntu-24.04
     timeout-minutes: 240
+    outputs:
+      page: ${{ steps.run.outputs.page }}
     env:
       BENCH_RUNNER: ubuntu-24.04
+      BENCH_FREE_BUILD_OUTPUT: "1"
       BENCH_FEATURES: ${{ inputs.features }}
       BENCH_RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
     steps:
@@ -105,9 +108,14 @@ jobs:
         with:
           key: bench
           save-if: ${{ github.ref == 'refs/heads/main' }}
+      # The checkout has no tags, and the script needs the version's tag: the results of a tagged
+      # version are not measured again from another commit.
+      - name: Fetch the tags
+        run: git fetch --force --depth=1 origin "refs/tags/*:refs/tags/*"
 
       # `bash` fails a step when any command of a pipeline fails.
       - name: Run the benchmarks
+        id: run
         shell: bash
         run: benchmarks/run-release.sh
 
@@ -141,9 +149,10 @@ jobs:
             target/criterion/
           retention-days: 90
 
-      # The page and its data alone, for the job that opens the pull request.
+      # The page and its data alone, for the job that opens the pull request. Also when the run
+      # failed after the page was rendered: a feature set of the compile cost did not build.
       - name: Upload the benchmark page
-        if: ${{ env.BENCH_FEATURES == '' && github.event_name != 'schedule' }}
+        if: ${{ !cancelled() && steps.run.outputs.page == 'true' && github.event_name != 'schedule' }}
         uses: actions/upload-artifact@v7
         with:
           name: benchmark-page
@@ -161,7 +170,7 @@ jobs:
     name: Benchmark page pull request
     needs: release-run
     if: >-
-      ${{ inputs.features == ''
+      ${{ !cancelled() && needs.release-run.outputs.page == 'true'
       && (github.event_name == 'release'
       || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main')) }}
     runs-on: ubuntu-24.04
@@ -181,6 +190,7 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          RUN_RESULT: ${{ needs.release-run.result }}
         run: |
           git add benchmarks/results docs/reference/benchmarks.md
           if git diff --cached --quiet; then
@@ -194,6 +204,9 @@ jobs:
           git push --force origin auto-bench/docs
           PR_NUMBER="$(gh pr list --head auto-bench/docs --state open --json number --jq '.[0].number // empty')"
           BODY="Automated update of the benchmark page and its results file from benchmark run ${RUN_URL} (commit \`${GITHUB_SHA::8}\`)."
+          if [ "$RUN_RESULT" != success ]; then
+            BODY="${BODY} The run failed after it rendered the page: compile cost numbers may be missing, and its log says which."
+          fi
           if [ -n "$PR_NUMBER" ]; then
             gh pr edit "$PR_NUMBER" --body "$BODY"
           else

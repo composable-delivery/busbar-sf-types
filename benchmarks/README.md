@@ -11,8 +11,18 @@ and renders [the benchmark page](../docs/reference/benchmarks.md) from that file
 release commit, on a machine doing nothing else, with the fixtures checked out
 (`git submodule update --init`). The environment variables it takes are listed at its top.
 
+`results/<version>.json` of a tagged version is the record of the tagged commit, for the next
+version to compare with. When tag `v<version>` exists and `HEAD` is another commit, the run writes
+`results/<version>+<commit>.json` instead. The script sees local tags only: fetch them first
+(`git fetch --tags`).
+
+The results file is written after each compile cost feature set. A set that does not build, or
+that the free disk is too small to start, leaves the other numbers and the page in place and fails
+the run at the end.
+
 On a hosted runner, start the **Benchmarks** workflow from `main` (Actions, Run workflow): it runs
-the same script and opens a pull request with the results file and the page. A run also starts
+the same script and opens a pull request with the results file and the page, also when a compile
+cost set failed (the run stays red, and the pull request says so). A run also starts
 when a release is published by a person; a release that `release.yml` creates with the workflow's
 own token starts no other workflow, so start the run by hand. The weekly run publishes its
 numbers as a trend (run summary and artifact) and changes nothing in the repository.

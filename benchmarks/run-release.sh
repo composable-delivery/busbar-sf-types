@@ -15,6 +15,15 @@
 #   BENCH_FEATURES        measure only these category features (heap and per-feature
 #                         throughput); writes no results file and no page
 #   BENCH_RUN_URL         link to the run that measured
+#   BENCH_FREE_BUILD_OUTPUT=1
+#                         remove this crate's and the benches' build output before the compile
+#                         cost matrix, for a machine short of disk
+#
+# The results of a version that is tagged belong to the tagged commit: from any other commit the
+# run writes results/<version>+<commit>.json, and labels the page with that name.
+#
+# A feature set of the compile cost that fails makes the exit code non-zero after the page is
+# rendered. Under GitHub Actions the step output `page=true` says that it was.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
@@ -55,8 +64,13 @@ bench json "$features" --warm-up-time 2 --measurement-time 10
 bench canonical "$features" --warm-up-time 2 --measurement-time 10
 
 version="$(node -e "import('./benchmarks/scripts/results.mjs').then((r) => console.log(r.workspaceVersion()))")"
-results="benchmarks/results/$version.json"
 extra=()
+tagged="$(git rev-parse --quiet --verify "refs/tags/v$version^{commit}" || true)"
+if [ -n "$tagged" ] && [ "$tagged" != "$(git rev-parse HEAD)" ]; then
+  version="$version+$(git rev-parse --short=8 HEAD)"
+  extra+=(--version "$version")
+fi
+results="benchmarks/results/$version.json"
 if [ -n "${BENCH_PROVISIONAL:-}" ]; then extra+=(--provisional); fi
 if [ -n "${BENCH_RUN_URL:-}" ]; then extra+=(--run-url "$BENCH_RUN_URL"); fi
 node benchmarks/scripts/collect.mjs \
@@ -70,8 +84,15 @@ node benchmarks/scripts/collect.mjs \
 # rendered, and the run fails at the end.
 status=0
 if [ -z "${BENCH_SKIP_COMPILE:-}" ]; then
+  if [ -n "${BENCH_FREE_BUILD_OUTPUT:-}" ]; then
+    # The dependencies stay, for the next run's cache.
+    for crate in libbusbar_sf_types busbar_sf_types corpus corpus_memory by_feature json canonical; do
+      rm -rf "$(dirname "$work")/release/deps/$crate"-*
+    done
+  fi
   node benchmarks/scripts/compile-cost.mjs --out "$results" || status=$?
 fi
 
 node site/scripts/render-benchmarks.mjs --results "$results" --out docs/reference/benchmarks.md
+if [ -n "${GITHUB_OUTPUT:-}" ]; then echo "page=true" >>"$GITHUB_OUTPUT"; fi
 exit "$status"
