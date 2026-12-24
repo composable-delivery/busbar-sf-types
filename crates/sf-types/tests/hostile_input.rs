@@ -299,6 +299,21 @@ fn text_that_is_not_one_element_is_refused_by_every_reader() {
     }
 }
 
+/// A regression, found by the `document_parse` fuzz target: a tag with no name was accepted,
+/// and the document's root had the empty name.
+#[test]
+fn a_tag_without_a_name_is_refused_by_every_reader() {
+    for (xml, offset) in [
+        ("< />", 0),
+        ("< a/>", 0),
+        ("<\t></>", 0),
+        ("\n< />", 1),
+        ("<ApexClass>< /></ApexClass>", 11),
+    ] {
+        assert_refused_everywhere(xml, &DocumentError::NotWellFormed { offset }, xml);
+    }
+}
+
 /// A `&str` cannot hold invalid UTF-8, so bytes that are not UTF-8 are stopped by the caller's
 /// conversion. What remains is what a lossy conversion, or a text in another encoding read as
 /// UTF-8, hands to the readers.

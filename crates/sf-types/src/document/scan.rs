@@ -252,6 +252,10 @@ impl<'a> Scan<'a> {
         let name_too_long = DocumentError::NameTooLong {
             limit: self.limits.max_name_len(),
         };
+        // quick-xml reads a tag such as `< a/>` as one whose name is empty.
+        if start.name().as_ref().is_empty() {
+            return Err(DocumentError::NotWellFormed { offset });
+        }
         if start.name().as_ref().len() > self.limits.max_name_len() {
             return Err(name_too_long);
         }
