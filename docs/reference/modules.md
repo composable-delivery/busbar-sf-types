@@ -21,7 +21,7 @@ The crate is `busbar-sf-types`, imported as `busbar_sf_types`. This page is a ma
 | `traits`, `component` | The traits the generated types implement: reading and writing XML and JSON, and the name, directory and suffix of a component | always |
 | `document` | `Document`, a metadata document held as a lossless tree, and the limits a text is read under | always |
 | `dyn_component` | Parsing, checking and updating a document as the type a string names | `dyn-component` |
-| `descriptor` | The name, kind, module, feature and fields of each generated type as static data, the `catalog` of all of them, and the checks of a document against a type | always; the API versions of a type, field or enum value with `api-versions` |
+| `descriptor` | The name, kind, module, feature and fields of each generated type as static data, the `catalog` of all of them, the checks of a document against a type, and `settings_types`, every generated settings type as a `SettingsListing` whatever features are enabled, with `settings_type` to find one by name | always; the API versions of a type, field or enum value with `api-versions` |
 | `registry` | The metadata types of Salesforce's source-deploy-retrieve registry: names, directories, suffixes, child types | `registry` |
 | `sobjects` | Typed records of standard objects, and the facts of each field | the vocabulary always; each object with its `sobject-…` feature |
 | `values` | Checked values, such as a user name or an org's origin | some always, the rest with `text-pattern` or `origin` |

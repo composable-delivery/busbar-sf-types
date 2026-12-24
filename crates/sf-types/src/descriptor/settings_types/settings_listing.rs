@@ -20,7 +20,6 @@ const SUFFIX: &str = "Settings";
 ///
 /// let security = settings_type("SecuritySettings").expect("the crate generates it");
 /// assert_eq!(security.member(), "Security");
-/// assert_eq!(security.rust_name(), "SecuritySettings");
 /// assert_eq!(security.module(), "settings::org_settings");
 /// assert_eq!(security.feature(), "settings");
 /// // The descriptor is there when the feature is enabled.
@@ -32,30 +31,36 @@ pub struct SettingsListing {
     name: &'static str,
     member: &'static str,
     module: &'static str,
+    feature: &'static str,
 }
 
 impl SettingsListing {
-    /// The settings type `name`, defined in `module`.
+    /// The settings type `name`, defined in `module`, which `feature` compiles.
     ///
     /// # Panics
     ///
     /// Panics when `name` is not a component name followed by `Settings`. For a listing built
     /// in a `static`, that is a compile error.
-    pub(crate) const fn new(name: &'static str, module: &'static str) -> Self {
+    pub(crate) const fn new(
+        name: &'static str,
+        module: &'static str,
+        feature: &'static str,
+    ) -> Self {
         let bytes = name.as_bytes();
         let suffix = SUFFIX.as_bytes();
         assert!(
             bytes.len() > suffix.len(),
             "the name of a settings type is a component name followed by `Settings`"
         );
-        let (member, end) = bytes.split_at(bytes.len() - suffix.len());
-        let mut at = 0;
-        while at < suffix.len() {
+        let (member, mut end) = bytes.split_at(bytes.len() - suffix.len());
+        let mut expected = suffix;
+        while let ([found, rest_found @ ..], [wanted, rest_wanted @ ..]) = (end, expected) {
             assert!(
-                end[at] == suffix[at],
+                *found == *wanted,
                 "the name of a settings type ends in `Settings`"
             );
-            at += 1;
+            end = rest_found;
+            expected = rest_wanted;
         }
         // The name is cut where an ASCII suffix starts, so both parts are UTF-8.
         let Ok(member) = core::str::from_utf8(member) else {
@@ -65,11 +70,12 @@ impl SettingsListing {
             name,
             member,
             module,
+            feature,
         }
     }
 
     /// Returns the Salesforce name of the type, such as `SecuritySettings`: the root element
-    /// of its document.
+    /// of its document, and the name of the Rust type.
     #[must_use]
     pub const fn name(&self) -> &'static str {
         self.name
@@ -84,12 +90,6 @@ impl SettingsListing {
         self.member
     }
 
-    /// Returns the name of the Rust type, which is the [`name`](Self::name).
-    #[must_use]
-    pub const fn rust_name(&self) -> &'static str {
-        self.name
-    }
-
     /// Returns the path of the module that defines the type, such as `settings::org_settings`.
     ///
     /// The path is not stable across releases; see
@@ -101,23 +101,9 @@ impl SettingsListing {
 
     /// Returns the Cargo feature that compiles the type in, such as `settings`: the feature
     /// of its [`module`](Self::module).
-    ///
-    /// # Panics
-    ///
-    /// Panics when the catalog has no module of that path. The generator lists a settings
-    /// type only with a module it generates, and the crate's tests check every listing, so a
-    /// listing of [`settings_types`] does not panic.
     #[must_use]
-    pub fn feature(&self) -> &'static str {
-        catalog()
-            .module(self.module)
-            .unwrap_or_else(|| {
-                panic!(
-                    "the module `{}` of `{}` is not a generated module",
-                    self.module, self.name
-                )
-            })
-            .feature()
+    pub const fn feature(&self) -> &'static str {
+        self.feature
     }
 
     /// Returns the type's descriptor, or `None` when its [`feature`](Self::feature) is not
@@ -166,7 +152,7 @@ pub fn settings_type(name: &str) -> Option<&'static SettingsListing> {
     let found = SETTINGS
         .binary_search_by(|listing| listing.name.cmp(name))
         .ok()?;
-    Some(&SETTINGS[found])
+    SETTINGS.get(found)
 }
 
 #[cfg(test)]
@@ -184,10 +170,13 @@ mod tests {
     }
 
     #[test]
-    fn every_listing_names_a_generated_module_and_its_component() {
+    fn every_listing_names_a_generated_module_its_feature_and_its_component() {
         for listing in SETTINGS {
-            assert!(
-                catalog().module(listing.module()).is_some(),
+            assert_eq!(
+                catalog()
+                    .module(listing.module())
+                    .map(|module| module.feature()),
+                Some(listing.feature()),
                 "{}: {}",
                 listing.name(),
                 listing.module()
@@ -211,12 +200,51 @@ mod tests {
             let descriptor = listing.descriptor();
             assert_eq!(descriptor.is_some(), enabled, "{}", listing.name());
             if let Some(descriptor) = descriptor {
-                assert_eq!(descriptor.rust_name(), listing.rust_name());
+                assert_eq!(descriptor.rust_name(), listing.name());
                 assert_eq!(descriptor.salesforce_name(), Some(listing.name()));
                 assert_eq!(descriptor.settings_member(), Some(listing.member()));
                 assert_eq!(descriptor.feature(), listing.feature());
             }
         }
+    }
+
+    /// A table of no settings type.
+    mod empty {
+        crate::descriptor::settings_statics! {
+            types {}
+        }
+    }
+
+    /// A table of one type of the default module and one of another.
+    mod two {
+        crate::descriptor::settings_statics! {
+            default_module "example::settings"
+            default_feature "example"
+            types {
+                "OtherSettings" "example::other" "other",
+                "WidgetSettings",
+            }
+        }
+    }
+
+    #[test]
+    fn a_row_states_its_module_and_feature_or_has_the_defaults() {
+        assert_eq!(empty::SETTINGS, []);
+        assert_eq!(
+            two::SETTINGS,
+            [
+                SettingsListing::new("OtherSettings", "example::other", "other"),
+                SettingsListing::new("WidgetSettings", "example::settings", "example"),
+            ]
+        );
+        let [other, widget] = two::SETTINGS else {
+            panic!("the table has two listings");
+        };
+        assert_eq!(other.feature(), "other");
+        assert_eq!(widget.member(), "Widget");
+        assert_eq!(widget.feature(), "example");
+        // No generated type has these names, whatever features are enabled.
+        assert_eq!(widget.descriptor(), None);
     }
 
     #[test]

@@ -1,10 +1,11 @@
-//! The generated `settings_table.rs`: every generated settings type with its module.
+//! The generated `settings_table.rs`: every generated settings type with its module and the
+//! Cargo feature that compiles the module.
 //!
 //! The generated crate lists the settings types whatever Cargo features are enabled, and
-//! derives the rest of a listing from the two facts the table holds: the name of the type's
-//! one component is the type's name without `Settings`, the Rust type has the Salesforce
-//! name, and the Cargo feature is that of the module. [`SettingsTable::of`] checks each of the
-//! three for every settings type, so the generation fails when one stops holding.
+//! derives the name of a type's one component from the type's name: the name without
+//! `Settings`. [`SettingsTable::of`] checks that for every settings type, and that the Rust
+//! type has the Salesforce name and the module has one feature, so the generation fails when
+//! one stops holding.
 
 use super::features::Features;
 use super::model::Model;
@@ -20,6 +21,7 @@ const SUFFIX: &str = "Settings";
 
 /// Why the settings types of a generation cannot be listed.
 #[derive(Debug, Clone, PartialEq, Eq, thiserror::Error)]
+#[non_exhaustive]
 pub enum SettingsListingError {
     /// A settings type has no Salesforce name to be listed under.
     #[error("the settings type `{rust_name}` has no Salesforce name")]
@@ -81,10 +83,18 @@ struct Candidate<'m> {
     module: &'m str,
 }
 
-/// Every generated settings type, by Salesforce name, with the path of its module.
+/// Where a settings type is generated: the path of its module, and the one Cargo feature that
+/// compiles the module.
+#[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord)]
+struct Placement {
+    module: String,
+    feature: String,
+}
+
+/// Every generated settings type, by Salesforce name, with where it is generated.
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
 pub(super) struct SettingsTable {
-    modules: BTreeMap<String, String>,
+    placements: BTreeMap<String, Placement>,
 }
 
 impl SettingsTable {
@@ -92,8 +102,9 @@ impl SettingsTable {
     ///
     /// # Errors
     ///
-    /// Returns [`SettingsListingError`] for a settings type that cannot be listed, or of which
-    /// the generated crate would derive a wrong component name, Rust name or Cargo feature.
+    /// Returns [`SettingsListingError`] for a settings type that cannot be listed: one with no
+    /// Salesforce name, with another Rust name, of which the generated crate would derive a
+    /// wrong component name, or whose module no one Cargo feature compiles.
     pub(super) fn of(model: &Model, features: &Features) -> Result<Self, SettingsListingError> {
         let mut module_features: BTreeMap<&str, BTreeSet<&str>> = BTreeMap::new();
         for t in &model.types {
@@ -122,7 +133,7 @@ impl SettingsTable {
         candidates: impl Iterator<Item = Candidate<'m>>,
         module_features: &BTreeMap<&str, BTreeSet<&str>>,
     ) -> Result<Self, SettingsListingError> {
-        let mut modules: BTreeMap<String, String> = BTreeMap::new();
+        let mut placements: BTreeMap<String, Placement> = BTreeMap::new();
         for candidate in candidates {
             let name = candidate.salesforce_name.ok_or_else(|| {
                 SettingsListingError::NoSalesforceName {
@@ -145,7 +156,8 @@ impl SettingsTable {
                 });
             }
             let compiled_by = module_features.get(candidate.module);
-            if compiled_by.is_none_or(|features| features.len() != 1) {
+            let mut features = compiled_by.into_iter().flatten();
+            let (Some(feature), None) = (features.next(), features.next()) else {
                 return Err(SettingsListingError::ModuleFeatures {
                     name: name.to_owned(),
                     module: candidate.module.to_owned(),
@@ -155,53 +167,67 @@ impl SettingsTable {
                         .map(|feature| (*feature).to_owned())
                         .collect(),
                 });
-            }
-            if let Some(first) = modules.insert(name.to_owned(), candidate.module.to_owned()) {
+            };
+            let placement = Placement {
+                module: candidate.module.to_owned(),
+                feature: (*feature).to_owned(),
+            };
+            if let Some(first) = placements.insert(name.to_owned(), placement) {
                 return Err(SettingsListingError::SharedName {
                     name: name.to_owned(),
-                    first,
+                    first: first.module,
                     second: candidate.module.to_owned(),
                 });
             }
         }
-        Ok(Self { modules })
+        Ok(Self { placements })
     }
 
-    /// The module of the most settings types, the first in ascending order among equals; the
-    /// table writes no module for a type of it. Empty without a settings type.
-    fn default_module(&self) -> &str {
-        let mut counts: BTreeMap<&str, usize> = BTreeMap::new();
-        for module in self.modules.values() {
-            *counts.entry(module).or_default() += 1;
+    /// The placement of the most settings types, that of the first module in ascending order
+    /// among equals; the table writes no placement for a type of it. `None` without a settings
+    /// type.
+    fn default_placement(&self) -> Option<&Placement> {
+        let mut counts: BTreeMap<&Placement, usize> = BTreeMap::new();
+        for placement in self.placements.values() {
+            *counts.entry(placement).or_default() += 1;
         }
-        let most = counts.values().copied().max().unwrap_or_default();
+        let most = counts.values().copied().max()?;
         counts
             .into_iter()
             .find(|(_, count)| *count == most)
-            .map_or("", |(module, _)| module)
+            .map(|(placement, _)| placement)
     }
 
     /// The text of `settings_table.rs`: one invocation of the generated crate's
-    /// `settings_statics` macro, with the default module and a line for each settings type in
-    /// ascending order of name: its name, followed by its module when that is not the default.
+    /// `settings_statics` macro, with the default module and its feature, and a line for each
+    /// settings type in ascending order of name: its name, followed by its module and the
+    /// module's feature when the module is not the default. A table of no settings type
+    /// states no default.
     pub(super) fn text(&self, header: &str) -> String {
-        let default = self.default_module();
         let mut text = format!(
-            "//{header}\n//! Every generated settings type, with the module that defines \
-             it.\ncrate::descriptor::settings_statics! {{\n    default_module {default:?}\n"
+            "//{header}\n//! Every generated settings type, with the module that defines it and \
+             the Cargo feature\n//! that compiles the module.\n\
+             crate::descriptor::settings_statics! {{\n"
         );
-        if self.modules.is_empty() {
-            text.push_str("    types {}\n");
-        } else {
-            text.push_str("    types {\n");
-            for (name, module) in &self.modules {
-                if module == default {
-                    text.push_str(&format!("        {name:?},\n"));
-                } else {
-                    text.push_str(&format!("        {name:?} {module:?},\n"));
+        match self.default_placement() {
+            None => text.push_str("    types {}\n"),
+            Some(default) => {
+                text.push_str(&format!(
+                    "    default_module {:?}\n    default_feature {:?}\n    types {{\n",
+                    default.module, default.feature
+                ));
+                for (name, placement) in &self.placements {
+                    if placement == default {
+                        text.push_str(&format!("        {name:?},\n"));
+                    } else {
+                        text.push_str(&format!(
+                            "        {name:?} {:?} {:?},\n",
+                            placement.module, placement.feature
+                        ));
+                    }
                 }
+                text.push_str("    }\n");
             }
-            text.push_str("    }\n");
         }
         text.push_str("}\n");
         text
@@ -237,7 +263,7 @@ mod tests {
     }
 
     #[test]
-    fn a_type_of_the_default_module_is_written_without_its_module() {
+    fn a_type_of_the_default_module_is_written_without_its_module_and_feature() {
         let table = checked([
             candidate("ZzSettings", ORG_SETTINGS),
             candidate("ApexSettings", "metadata::apex"),
@@ -248,14 +274,15 @@ mod tests {
             table
                 .text(" Generated.")
                 .lines()
-                .skip(2)
+                .skip(3)
                 .collect::<Vec<_>>(),
             [
                 "crate::descriptor::settings_statics! {",
                 "    default_module \"settings::org_settings\"",
+                "    default_feature \"settings\"",
                 "    types {",
                 "        \"AccountSettings\",",
-                "        \"ApexSettings\" \"metadata::apex\",",
+                "        \"ApexSettings\" \"metadata::apex\" \"apex\",",
                 "        \"ZzSettings\",",
                 "    }",
                 "}",
@@ -270,11 +297,31 @@ mod tests {
             candidate("ApexSettings", "metadata::apex"),
         ])
         .expect("two settings types");
-        assert_eq!(table.default_module(), "metadata::apex");
-        assert_eq!(SettingsTable::default().default_module(), "");
-        assert!(SettingsTable::default()
-            .text("")
-            .ends_with("    types {}\n}\n"));
+        assert_eq!(
+            table.default_placement(),
+            Some(&Placement {
+                module: "metadata::apex".to_owned(),
+                feature: "apex".to_owned()
+            })
+        );
+    }
+
+    #[test]
+    fn a_table_of_no_settings_type_states_no_default() {
+        let table = SettingsTable::default();
+        assert_eq!(table.default_placement(), None);
+        assert_eq!(
+            table
+                .text(" Generated.")
+                .lines()
+                .skip(3)
+                .collect::<Vec<_>>(),
+            [
+                "crate::descriptor::settings_statics! {",
+                "    types {}",
+                "}"
+            ]
+        );
     }
 
     #[test]

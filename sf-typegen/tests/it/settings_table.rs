@@ -20,10 +20,13 @@ fn string(token: &TokenTree) -> String {
     literal.value()
 }
 
-/// What the table text states: the default module, and each settings type with the module
-/// its row writes, when it writes one. The text is one invocation of the macro
-/// `settings_statics`.
-fn table(text: &str) -> (String, Vec<(String, Option<String>)>) {
+/// A module and the Cargo feature that compiles it, as the table states the two together.
+type Placement = (String, String);
+
+/// What the table text states: the default module with its feature, when it states one, and
+/// each settings type with the module and feature its row writes, when it writes them. The
+/// text is one invocation of the macro `settings_statics`.
+fn table(text: &str) -> (Option<Placement>, Vec<(String, Option<Placement>)>) {
     let file = syn::parse_file(text).expect("the table is a Rust file");
     let [syn::Item::Macro(invocation)] = file.items.as_slice() else {
         panic!("the table is one macro invocation");
@@ -34,29 +37,36 @@ fn table(text: &str) -> (String, Vec<(String, Option<String>)>) {
         "crate :: descriptor :: settings_statics"
     );
     let tokens: Vec<TokenTree> = invocation.mac.tokens.clone().into_iter().collect();
-    let [TokenTree::Ident(default_word), default, TokenTree::Ident(types_word), TokenTree::Group(group)] =
-        tokens.as_slice()
-    else {
-        panic!("the table is a default module and the types");
+    let (default, types_word, group) = match tokens.as_slice() {
+        [TokenTree::Ident(module_word), module, TokenTree::Ident(feature_word), feature, TokenTree::Ident(types_word), TokenTree::Group(group)] =>
+        {
+            assert_eq!(module_word, "default_module");
+            assert_eq!(feature_word, "default_feature");
+            (Some((string(module), string(feature))), types_word, group)
+        }
+        [TokenTree::Ident(types_word), TokenTree::Group(group)] => (None, types_word, group),
+        _ => panic!("the table is the types, after a default module and feature or after none"),
     };
-    assert_eq!(default_word, "default_module");
     assert_eq!(types_word, "types");
     assert_eq!(group.delimiter(), Delimiter::Brace);
     let mut rows = Vec::new();
     let mut row: Vec<String> = Vec::new();
     for token in group.stream() {
         if matches!(&token, TokenTree::Punct(comma) if comma.as_char() == ',') {
-            let mut strings = std::mem::take(&mut row).into_iter();
-            let name = strings.next().expect("a row names its type");
-            let module = strings.next();
-            assert!(strings.next().is_none(), "{name}");
-            rows.push((name, module));
+            let strings = std::mem::take(&mut row);
+            match strings.as_slice() {
+                [name] => rows.push((name.clone(), None)),
+                [name, module, feature] => {
+                    rows.push((name.clone(), Some((module.clone(), feature.clone()))));
+                }
+                _ => panic!("a row is a name, or a name, a module and a feature: {strings:?}"),
+            }
         } else {
             row.push(string(&token));
         }
     }
     assert!(row.is_empty(), "every row ends in a comma");
-    (string(default), rows)
+    (default, rows)
 }
 
 /// The settings types of `generation`, in ascending order of Salesforce name.
@@ -76,8 +86,9 @@ fn settings_types(generation: &Generation) -> BTreeMap<&str, &TypeDescriptor> {
 }
 
 /// Checks that `text` lists the settings types of `generation`, each once, in ascending order,
-/// with its module unless that is the default, and that what the generated crate derives of
-/// each holds: its Rust name, the name of its component and the feature of its module.
+/// with its module and feature unless they are the default, and that what the generated crate
+/// takes each name to be holds: the Rust name, and the name of the component before
+/// `Settings`.
 fn assert_lists_the_settings_types(text: &str, generation: &Generation) {
     let (default, rows) = table(text);
     let settings = settings_types(generation);
@@ -92,11 +103,20 @@ fn assert_lists_the_settings_types(text: &str, generation: &Generation) {
         .iter()
         .map(|module| (module.path.as_str(), module.feature.as_str()))
         .collect();
-    for (name, module) in &rows {
+    for (name, placement) in &rows {
         let descriptor = settings[name.as_str()];
-        assert_ne!(module.as_deref(), Some(default.as_str()), "{name}");
-        let module = module.as_deref().unwrap_or(&default);
-        assert_eq!(descriptor.module, module, "{name}");
+        let (module, feature) = placement
+            .as_ref()
+            .or(default.as_ref())
+            .unwrap_or_else(|| panic!("{name} has no module, and the table states no default"));
+        assert_ne!(
+            placement.as_ref().map(|(module, _)| module),
+            default.as_ref().map(|(module, _)| module),
+            "{name} restates the default module"
+        );
+        assert_eq!(&descriptor.module, module, "{name}");
+        assert_eq!(&descriptor.feature, feature, "{name}");
+        let module = module.as_str();
         assert_eq!(&descriptor.rust_name, name);
         assert_eq!(
             descriptor.settings_member.as_deref(),
@@ -112,7 +132,7 @@ fn assert_lists_the_settings_types(text: &str, generation: &Generation) {
 }
 
 #[test]
-fn the_table_lists_each_settings_type_with_its_module() {
+fn the_table_lists_each_settings_type_with_its_module_and_feature() {
     let output = tempfile::tempdir().expect("a temporary output directory");
     let generation = sources([fixture_source("settings_types")])
         .generate(&OutputCrate::new(output.path()))
@@ -120,10 +140,11 @@ fn the_table_lists_each_settings_type_with_its_module() {
     let text = fs::read_to_string(output.path().join(TABLE_FILE))
         .unwrap_or_else(|e| panic!("{TABLE_FILE}: {e}"));
     assert_eq!(
-        text.lines().skip(2).collect::<Vec<&str>>(),
+        text.lines().skip(3).collect::<Vec<&str>>(),
         [
             "crate::descriptor::settings_statics! {",
             "    default_module \"settings::org_settings\"",
+            "    default_feature \"settings\"",
             "    types {",
             "        \"IndustriesManufacturingSettings\",",
             "        \"SecuritySettings\",",
@@ -143,7 +164,7 @@ fn a_generation_with_no_settings_type_writes_an_empty_table() {
     let text = fs::read_to_string(output.path().join(TABLE_FILE))
         .unwrap_or_else(|e| panic!("{TABLE_FILE}: {e}"));
     assert!(settings_types(&generation).is_empty());
-    assert_eq!(table(&text), (String::new(), Vec::new()));
+    assert_eq!(table(&text), (None, Vec::new()));
 }
 
 #[test]
