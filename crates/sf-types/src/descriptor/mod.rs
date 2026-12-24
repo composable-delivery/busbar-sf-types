@@ -53,9 +53,9 @@
 //! input of the generator declared a type, a field or an enum value, and `declaration_inputs`
 //! lists the inputs with the name and version of each package.
 //!
-//! With the `documentation-links` feature, `TypeDescriptor::documentation` and
-//! `documentation_page` give the URL of the page of the Metadata API Developer Guide that
-//! documents a type, and `documentation_guide` the title of the guide.
+//! With the `documentation-links` feature, `TypeDescriptor::documentation_url` and
+//! `documentation_page_url` give the URL of the page of the Metadata API Developer Guide that
+//! documents a type, and `documentation_guide_title` the title of the guide.
 //!
 //! [`settings_types`] lists every settings type the crate generates, whether or not its
 //! Cargo feature is enabled, and [`settings_type`] finds one by its name.
@@ -116,7 +116,7 @@ pub use described::Described;
 #[cfg(feature = "documentation-links")]
 pub(crate) use documentation::documentation_statics;
 #[cfg(feature = "documentation-links")]
-pub use documentation::{documentation_guide, documentation_page};
+pub use documentation::{documentation_guide_title, documentation_page_url};
 pub use feature_descriptor::FeatureDescriptor;
 pub use field_descriptor::{
     FieldDescriptor, FieldTarget, ListSemantics, Multiplicity, Presence, ScalarKind, TextKind,

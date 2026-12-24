@@ -3,7 +3,7 @@
 //! `sf-typegen/schema/documentation-pages.json` over the whole catalog and the whole registry.
 
 use busbar_sf_types::descriptor::{
-    catalog, documentation_guide, documentation_page, Described, TypeDescriptor, TypeKind,
+    catalog, documentation_guide_title, documentation_page_url, Described, TypeDescriptor, TypeKind,
 };
 use busbar_sf_types::metadata::apex::ApexClass;
 use busbar_sf_types::packaging::packages::InstalledPackageBundleVersion;
@@ -39,14 +39,14 @@ fn pages() -> BTreeMap<String, String> {
 #[test]
 fn the_guide_and_every_page_are_those_of_the_committed_file() {
     assert_eq!(
-        Some(documentation_guide()),
+        Some(documentation_guide_title()),
         pages_file()["guide"].as_str(),
         "the title of the guide"
     );
     let pages = pages();
     assert!(!pages.is_empty());
     for (name, url) in &pages {
-        assert_eq!(documentation_page(name), Some(url.as_str()), "{name}");
+        assert_eq!(documentation_page_url(name), Some(url.as_str()), "{name}");
     }
 }
 
@@ -62,7 +62,7 @@ fn a_name_the_file_does_not_list_has_no_page() {
         "ApexClasss",
     ] {
         assert!(!pages.contains_key(name), "{name:?} is not in the file");
-        assert_eq!(documentation_page(name), None, "{name:?}");
+        assert_eq!(documentation_page_url(name), None, "{name:?}");
     }
 }
 
@@ -81,7 +81,7 @@ fn every_descriptor_states_the_page_under_its_salesforce_name_unless_it_is_no_me
             matches!(descriptor.kind(), TypeKind::ToolingRecord | TypeKind::Index);
         let expected = if no_metadata_type { None } else { listed };
         assert_eq!(
-            descriptor.documentation(),
+            descriptor.documentation_url(),
             expected,
             "{}",
             descriptor.rust_name()
@@ -97,22 +97,22 @@ fn every_descriptor_states_the_page_under_its_salesforce_name_unless_it_is_no_me
         without_page > 0,
         "a descriptor of a Metadata API kind has no page"
     );
-    // No Tooling record or index is named for a page today, so a hand-built one shows the
-    // rule.
+    // No generated Tooling record or index has the name of a page; the hand-built descriptors
+    // of the next test show the rule.
     assert_eq!(excluded, 0);
 }
 
 #[test]
 fn a_type_that_is_no_metadata_type_has_no_page_whatever_its_name() {
-    assert!(documentation_page("ApexClass").is_some());
+    assert!(documentation_page_url("ApexClass").is_some());
     assert_eq!(
-        ApexClass::DESCRIPTOR.documentation(),
-        documentation_page("ApexClass")
+        ApexClass::DESCRIPTOR.documentation_url(),
+        documentation_page_url("ApexClass")
     );
     for kind in [TypeKind::ToolingRecord, TypeKind::Index] {
         let descriptor =
             TypeDescriptor::new("ApexClass", Some("ApexClass"), kind, "tests", "tests");
-        assert_eq!(descriptor.documentation(), None, "{kind:?}");
+        assert_eq!(descriptor.documentation_url(), None, "{kind:?}");
     }
     let nested = TypeDescriptor::new(
         "ApexClass",
@@ -121,7 +121,10 @@ fn a_type_that_is_no_metadata_type_has_no_page_whatever_its_name() {
         "tests",
         "tests",
     );
-    assert_eq!(nested.documentation(), documentation_page("ApexClass"));
+    assert_eq!(
+        nested.documentation_url(),
+        documentation_page_url("ApexClass")
+    );
     let unnamed = TypeDescriptor::new(
         "ApexClass",
         None,
@@ -129,13 +132,13 @@ fn a_type_that_is_no_metadata_type_has_no_page_whatever_its_name() {
         "tests",
         "tests",
     );
-    assert_eq!(unnamed.documentation(), None);
+    assert_eq!(unnamed.documentation_url(), None);
     assert_eq!(
         InstalledPackageBundleVersion::DESCRIPTOR.kind(),
         TypeKind::ToolingRecord
     );
     assert_eq!(
-        InstalledPackageBundleVersion::DESCRIPTOR.documentation(),
+        InstalledPackageBundleVersion::DESCRIPTOR.documentation_url(),
         None
     );
 }
@@ -146,7 +149,12 @@ fn every_registry_type_states_the_page_under_its_name() {
     let mut with_page = 0_usize;
     for registered in registry::types() {
         let listed = pages.get(registered.name()).map(String::as_str);
-        assert_eq!(registered.documentation(), listed, "{}", registered.name());
+        assert_eq!(
+            registered.documentation_url(),
+            listed,
+            "{}",
+            registered.name()
+        );
         with_page += usize::from(listed.is_some());
     }
     assert!(with_page > 0, "a registry type has a page");
@@ -154,8 +162,8 @@ fn every_registry_type_states_the_page_under_its_name() {
     assert_eq!(catalog().types_named("Settings").count(), 0);
     let settings = registry::type_named("Settings").expect("the registry lists Settings");
     assert_eq!(
-        settings.documentation(),
+        settings.documentation_url(),
         pages.get("Settings").map(String::as_str)
     );
-    assert!(settings.documentation().is_some());
+    assert!(settings.documentation_url().is_some());
 }

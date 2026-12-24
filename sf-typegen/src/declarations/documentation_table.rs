@@ -80,7 +80,14 @@ pub(super) fn pages_of_no_type(model: &Model, pages: Option<&DocumentationPages>
     let named: BTreeSet<&str> = model
         .types
         .iter()
-        .filter(|t| !matches!(t.kind, TypeKind::ToolingRecord | TypeKind::Index))
+        .filter(|t| match t.kind {
+            TypeKind::MetadataComponent
+            | TypeKind::Settings
+            | TypeKind::MetadataBase
+            | TypeKind::NestedValue
+            | TypeKind::Enum => true,
+            TypeKind::ToolingRecord | TypeKind::Index => false,
+        })
         .filter_map(|t| t.salesforce_name.as_deref())
         .collect();
     pages

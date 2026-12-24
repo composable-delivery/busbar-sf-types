@@ -267,9 +267,9 @@ dyn-component = []
 # the generated features below, and `full` does not enable it.
 
 # documentation-links: the URL of the page of Salesforce's Metadata API Developer Guide that
-# documents a metadata type, and the title of the guide (descriptor::{documentation_page,
-# documentation_guide}, the TypeDescriptor accessor documentation and, with registry,
-# registry::RegisteredType::documentation). It adds items and changes none. The generator
+# documents a metadata type, and the title of the guide (descriptor::{documentation_page_url,
+# documentation_guide_title}, the TypeDescriptor accessor documentation_url and, with registry,
+# registry::RegisteredType::documentation_url). It adds items and changes none. The generator
 # defines it among the generated features below, and `full` does not enable it.
 
 # registry: the metadata type registry of Salesforce's source-deploy-retrieve library, a table

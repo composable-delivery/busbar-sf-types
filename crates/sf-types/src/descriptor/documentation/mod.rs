@@ -5,12 +5,12 @@
 //!
 //! | Fact | Reached through |
 //! |---|---|
-//! | the page of a generated type | [`TypeDescriptor::documentation`](super::TypeDescriptor::documentation) |
-//! | the page of a type by its name | [`documentation_page`] |
-//! | the title of the guide | [`documentation_guide`] |
+//! | the page of a generated type | [`TypeDescriptor::documentation_url`](super::TypeDescriptor::documentation_url) |
+//! | the page of a type by its name | [`documentation_page_url`] |
+//! | the title of the guide | [`documentation_guide_title`] |
 
 mod page;
 mod table;
 
-pub use page::{documentation_guide, documentation_page};
+pub use page::{documentation_guide_title, documentation_page_url};
 pub(crate) use table::documentation_statics;

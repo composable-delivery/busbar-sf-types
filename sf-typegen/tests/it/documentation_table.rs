@@ -153,7 +153,7 @@ fn the_committed_table_states_every_committed_page() {
 }
 
 /// The committed pages whose name no generated type of the Metadata API has. The table holds
-/// them, and `documentation_page` of the generated crate finds them by name; a change of this
+/// them, and `documentation_page_url` of the generated crate finds them by name; a change of this
 /// list is a page that a descriptor starts or stops leading to.
 const PAGES_OF_NO_TYPE: &[&str] = &[
     "AIConvSummarizationConfig",
