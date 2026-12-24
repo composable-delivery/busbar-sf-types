@@ -6,7 +6,10 @@
 //!
 //!   --input-file <file>      metadata.d.ts or metadata.ts of @salesforce/types
 //!                            (default node_modules/@salesforce/types/lib/metadata.d.ts)
-//!   --packaging-root <dir>   the @salesforce/packaging package (default node_modules/@salesforce/packaging)
+//!   --types-manifest <file>  the package.json of @salesforce/types, read for its version
+//!                            (default node_modules/@salesforce/types/package.json)
+//!   --packaging-root <dir>   the @salesforce/packaging package, whose package.json is read
+//!                            for its version (default node_modules/@salesforce/packaging)
 //!   --declarations <dir>     the repository's own declarations (default sf-typegen/declarations)
 //!   --overlays <file>        documentation overlays (default sf-typegen/overlays.toml)
 //!   --documentation-pages <file>  the documentation page of each metadata type (default sf-typegen/schema/documentation-pages.json)
@@ -48,6 +51,10 @@
 //!   --modular                accepted for older scripts: the modules are the only output
 //! ```
 //!
+//! The generated declaration table names `--declarations`, `--additions` and `--omissions` by
+//! the paths given, so the command runs in the root of the repository and each of the three is
+//! a path under it, without `..`.
+//!
 //! Beside the sources it writes `missing_categories.json` (types no category matches) and
 //! `missing_overlays.json` (structs without an overlay) in the working directory, which
 //! `scripts/generate.sh` collects for CI. Every Rust file is formatted with
@@ -60,7 +67,7 @@ use sf_typegen::api_versions::ApiVersionHistory;
 use sf_typegen::categorizer::Categorizer;
 use sf_typegen::declarations::{
     DeclarationSource, DeclarationSources, FieldTarget, FormatterError, Generation, OutputCrate,
-    PackageName, TextKindsFile, TypeKind, BASELINE_FILE, REQUIREMENTS_FILE,
+    PackageName, RepositoryPath, TextKindsFile, TypeKind, BASELINE_FILE, REQUIREMENTS_FILE,
     REQUIREMENT_CATEGORIES_FILE,
 };
 use sf_typegen::documentation_pages::DocumentationPages;
@@ -75,6 +82,7 @@ use std::process::{Command, Stdio};
 /// The command line, with each option's default.
 struct Options {
     input_file: PathBuf,
+    types_manifest: PathBuf,
     packaging_root: PathBuf,
     declarations: PathBuf,
     overlays: PathBuf,
@@ -97,6 +105,7 @@ impl Options {
     fn parse() -> Result<Self> {
         let mut options = Self {
             input_file: PathBuf::from("node_modules/@salesforce/types/lib/metadata.d.ts"),
+            types_manifest: PathBuf::from("node_modules/@salesforce/types/package.json"),
             packaging_root: PathBuf::from("node_modules/@salesforce/packaging"),
             declarations: PathBuf::from("sf-typegen/declarations"),
             overlays: PathBuf::from("sf-typegen/overlays.toml"),
@@ -129,6 +138,7 @@ impl Options {
                 .with_context(|| format!("{flag} needs a value"))?;
             match flag.as_str() {
                 "--input-file" => options.input_file = value,
+                "--types-manifest" => options.types_manifest = value,
                 "--packaging-root" => options.packaging_root = value,
                 "--declarations" => options.declarations = value,
                 "--overlays" => options.overlays = value,
@@ -167,17 +177,24 @@ fn main() -> Result<()> {
             types_root,
             [types_file.clone()],
         )
-        .with_export("metadata", types_file),
+        .with_export("metadata", types_file)
+        .with_manifest(&options.types_manifest),
         DeclarationSource::all_under_root(
             PackageName::new("@salesforce/packaging")?,
             options.packaging_root.join("lib/interfaces"),
-        ),
+        )
+        .with_manifest(options.packaging_root.join("package.json")),
     ];
     if options.declarations.is_dir() {
-        sources.push(DeclarationSource::all_under_root(
-            PackageName::new("sf-typegen-declarations")?,
-            &options.declarations,
-        ));
+        // The directory is no npm package: its package name only resolves imports, and the
+        // declaration table names it by its path.
+        sources.push(
+            DeclarationSource::all_under_root(
+                PackageName::new("sf-typegen-declarations")?,
+                &options.declarations,
+            )
+            .in_repository_at(repository_path("--declarations", &options.declarations)?),
+        );
     }
     let mut sources = DeclarationSources::new(sources)?;
     if options.overlays.is_file() {
@@ -201,14 +218,18 @@ fn main() -> Result<()> {
             .with_context(|| format!("reading {}", options.additions.display()))?;
         let additions = SchemaAdditions::from_json(&text)
             .with_context(|| format!("parsing {}", options.additions.display()))?;
-        sources = sources.with_additions(additions);
+        sources = sources
+            .with_additions(additions)
+            .with_additions_path(repository_path("--additions", &options.additions)?);
     }
     if options.omissions.is_file() {
         let text = std::fs::read_to_string(&options.omissions)
             .with_context(|| format!("reading {}", options.omissions.display()))?;
         let omissions = Omissions::from_toml(&text)
             .with_context(|| format!("parsing {}", options.omissions.display()))?;
-        sources = sources.with_omissions(omissions);
+        sources = sources
+            .with_omissions(omissions)
+            .with_omissions_path(repository_path("--omissions", &options.omissions)?);
     }
     if options.text_kinds.is_file() {
         let text = std::fs::read_to_string(&options.text_kinds)
@@ -249,6 +270,14 @@ fn main() -> Result<()> {
     write_text(&options.graph, &json(&serde_json::to_value(&graph)?)?)?;
     write_text(&options.graph.with_extension("dot"), &graph.to_dot())?;
     Ok(())
+}
+
+/// The path given to `option` as the declaration table names it: the path that is read, which
+/// is one under the root of the repository when the command runs there.
+fn repository_path(option: &str, path: &Path) -> Result<RepositoryPath> {
+    RepositoryPath::new(path).with_context(|| {
+        format!("{option}: the declaration table names the input by its path in the repository")
+    })
 }
 
 /// Returns the formatter of Rust text: `rustfmt --edition 2021`, given the text on standard

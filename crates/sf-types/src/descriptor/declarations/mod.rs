@@ -1,9 +1,9 @@
 //! What the `declaration-sources` feature adds to the descriptors: the input of the generator
 //! that declared a type, a field or an enum value, and each input that later revised a field.
 //!
-//! The generator reads packages of TypeScript declarations, then merges into them the types,
-//! elements and enum values of two files of its repository. [`declaration_inputs`] lists them
-//! all as [`DeclarationInput`]s.
+//! The generator reads npm packages of TypeScript declarations and a directory of declarations
+//! in its repository, then merges into them the types, elements and enum values of two files
+//! of its repository. [`declaration_inputs`] lists them all as [`DeclarationInput`]s.
 //!
 //! | Fact | Reached through |
 //! |---|---|

@@ -126,6 +126,8 @@ pub(super) enum MergedInput {
 /// A source's root, name and exports, as resolution needs them.
 #[derive(Debug)]
 struct SourceRoot {
+    /// The place of the source among the sources, in the order they were given.
+    source: usize,
     package: PackageName,
     root: PathBuf,
     exports: BTreeMap<String, PathBuf>,
@@ -168,6 +170,7 @@ impl Program {
                 }
             }
             roots.push(SourceRoot {
+                source: roots.len(),
                 package: source.package().clone(),
                 exports: source
                     .exports()
@@ -213,7 +216,7 @@ impl Program {
     }
 
     /// The input that declares the types of the file `file`: the input a merge wrote the file
-    /// from, else the package of the source whose root holds the file, the deepest root when
+    /// from, else the source whose root holds the file, the one of the deepest root when
     /// several do. `None` for a file that no source's root holds.
     pub fn origin_of(&self, file: FileId) -> Option<Origin> {
         let file = self.files.get(file)?;
@@ -226,7 +229,7 @@ impl Program {
             .iter()
             .filter(|root| file.path.starts_with(&root.root))
             .max_by_key(|root| root.root.components().count())
-            .map(|root| Origin::Package(root.package.clone()))
+            .map(|root| Origin::Source(root.source))
     }
 
     /// Every top-level declaration of a type, in any file, named `name`.

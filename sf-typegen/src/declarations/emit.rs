@@ -1550,11 +1550,8 @@ fn declaration_table(facts: &DeclarationFacts) -> String {
             .collect();
         format!(" [{}]", listed.join(", "))
     };
-    // Without a type there is no row to leave out; the generator, the last input, stands in.
-    let default = facts.default_declarer().unwrap_or(Declarer {
-        input: facts.inputs.len().saturating_sub(1),
-        basis: None,
-    });
+    // Without a default, the table states none and has a row for every type.
+    let default = facts.default_declarer();
     let mut text = format!(
         "//{GENERATED}\n//! The inputs of the generator, and the input that declared each \
          generated type, field and enum value.\n//! A type that the default input declared \
@@ -1567,6 +1564,7 @@ fn declaration_table(facts: &DeclarationFacts) -> String {
         facts.inputs.iter().map(|input| {
             let kind = match input.kind {
                 InputKind::Package => "package",
+                InputKind::DeclarationDirectory => "declaration_directory",
                 InputKind::WsdlAdditions => "wsdl_additions",
                 InputKind::Omissions => "omissions",
                 InputKind::Generator => "generator",
@@ -1577,7 +1575,9 @@ fn declaration_table(facts: &DeclarationFacts) -> String {
             }
         }),
     );
-    text.push_str(&format!("    default {}\n", declarer(&default)));
+    if let Some(default) = &default {
+        text.push_str(&format!("    default {}\n", declarer(default)));
+    }
     if let Some(by) = &numeric_kind_by {
         text.push_str(&format!("    numeric_kind_by {}\n", declarer(by)));
     }
@@ -1585,7 +1585,9 @@ fn declaration_table(facts: &DeclarationFacts) -> String {
         .types
         .iter()
         .filter(|row| {
-            row.declared_by != default || !row.fields.is_empty() || !row.values.is_empty()
+            default.as_ref() != Some(&row.declared_by)
+                || !row.fields.is_empty()
+                || !row.values.is_empty()
         })
         .map(|row| {
             let head = format!(
@@ -1712,4 +1714,78 @@ fn render(tokens: TokenStream) -> String {
         Err(_) => tokens.to_string(),
     };
     format!("//{GENERATED}\n{items}")
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::declarations::declaration_facts::{InputRow, TypeRow};
+
+    fn input(kind: InputKind, name: &str) -> InputRow {
+        InputRow {
+            kind,
+            name: name.to_owned(),
+            version: None,
+        }
+    }
+
+    /// The lines of the table of `facts` after its three comment lines and the line that
+    /// opens the invocation.
+    fn table_lines(facts: &DeclarationFacts) -> Vec<String> {
+        let text = declaration_table(facts);
+        text.lines().skip(5).map(str::to_owned).collect()
+    }
+
+    #[test]
+    fn a_table_of_no_type_states_no_default() {
+        let facts = DeclarationFacts {
+            inputs: vec![input(InputKind::Generator, "sf-typegen")],
+            types: Vec::new(),
+        };
+        assert_eq!(facts.default_declarer(), None);
+        assert_eq!(
+            table_lines(&facts),
+            [
+                "    inputs {",
+                "        generator \"sf-typegen\",",
+                "    }",
+                "    types {}",
+                "}"
+            ]
+        );
+    }
+
+    #[test]
+    fn a_table_whose_every_type_rests_on_an_omission_states_no_default_and_every_row() {
+        let facts = DeclarationFacts {
+            inputs: vec![
+                input(InputKind::DeclarationDirectory, "tools/declarations"),
+                input(InputKind::Omissions, "tools/omissions.toml"),
+            ],
+            types: vec![TypeRow {
+                module: "uncategorized".to_owned(),
+                rust_name: "ZzOmitted".to_owned(),
+                salesforce_name: Some("ZzOmitted".to_owned()),
+                declared_by: Declarer {
+                    input: 1,
+                    basis: Some(OmissionBasis::Retrieve),
+                },
+                fields: BTreeMap::new(),
+                values: BTreeMap::new(),
+            }],
+        };
+        assert_eq!(facts.default_declarer(), None);
+        assert_eq!(
+            table_lines(&facts),
+            [
+                "    inputs {",
+                "        declaration_directory \"tools/declarations\", omissions \"tools/omissions.toml\",",
+                "    }",
+                "    types {",
+                "        \"uncategorized\" \"ZzOmitted\" (1 retrieve),",
+                "    }",
+                "}"
+            ]
+        );
+    }
 }

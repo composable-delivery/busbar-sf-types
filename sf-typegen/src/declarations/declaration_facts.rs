@@ -2,25 +2,25 @@
 //! each later revision of a field, as the generated `declaration_table.rs` states it.
 
 use super::model::{Body, Model, Origin, TypeId};
-use super::{DeclarationSources, XSI_VALUE_FIELDS};
+use super::{DeclarationSource, DeclarationSources, RepositoryPath, XSI_VALUE_FIELDS};
 use crate::schema_additions::{Omissions, SchemaAdditions, RETRIEVE_EVIDENCE};
 use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, BTreeSet};
+use std::fmt;
 use std::path::{Path, PathBuf};
 
-/// The name of the schema additions as an input: the path of the file under the workspace.
-pub const ADDITIONS_INPUT: &str = "sf-typegen/schema/wsdl-additions.json";
-/// The name of the omissions as an input: the path of the file under the workspace.
-pub const OMISSIONS_INPUT: &str = "sf-typegen/schema/omissions.toml";
 /// The name of the generator as an input: its package name.
 pub const GENERATOR_INPUT: &str = env!("CARGO_PKG_NAME");
 
 /// What an input of a generation is.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
+#[non_exhaustive]
 pub enum InputKind {
-    /// A package of TypeScript declarations.
+    /// An npm package of TypeScript declarations.
     Package,
+    /// A directory of TypeScript declarations in the generator's repository.
+    DeclarationDirectory,
     /// The schema additions.
     WsdlAdditions,
     /// The omissions.
@@ -29,16 +29,28 @@ pub enum InputKind {
     Generator,
 }
 
+impl fmt::Display for InputKind {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.write_str(match self {
+            Self::Package => "a package",
+            Self::DeclarationDirectory => "a directory of declarations",
+            Self::WsdlAdditions => "the schema additions",
+            Self::Omissions => "the omissions",
+            Self::Generator => "the generator",
+        })
+    }
+}
+
 /// One input of a generation that declares types, fields or enum values.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct InputRow {
     /// What the input is.
     pub kind: InputKind,
-    /// The package name, for a package and the generator; [`ADDITIONS_INPUT`] or
-    /// [`OMISSIONS_INPUT`] for the two files.
+    /// The package name, for a package and the generator; for a directory of declarations,
+    /// the schema additions and the omissions, the [`RepositoryPath`] the sources state.
     pub name: String,
-    /// The version that the `package.json` nearest above a package's root states for it;
-    /// `None` for a package no such file names, and for every other input.
+    /// The version that the `package.json` stated for a package gives it; `None` for a
+    /// package with no `package.json` stated, and for every other input.
     pub version: Option<String>,
 }
 
@@ -141,13 +153,21 @@ pub enum DeclarationFactsError {
         /// The file that declares it.
         file: PathBuf,
     },
-    /// A generated type is declared in a file of a package that is not among the sources.
-    #[error("the package `{package}` declares the generated type `{rust_name}` and is not among the sources")]
-    UnknownPackage {
+    /// The schema additions or the omissions have an entry, and the sources do not state the
+    /// path the file was read from, which the facts name the input by.
+    #[error("the sources have {input} with an entry and do not state the path of the file")]
+    UnstatedPath {
+        /// The input.
+        input: InputKind,
+    },
+    /// A generated type has the schema additions or the omissions as its origin, and the
+    /// sources have no such input with an entry.
+    #[error("{input} declare the generated type `{rust_name}`, and the sources have no such input with an entry")]
+    NoInput {
         /// The Rust name of the type.
         rust_name: String,
-        /// The package.
-        package: String,
+        /// The input.
+        input: InputKind,
     },
     /// A generated type was merged from the omissions, and no `[[type]]` or `[[enum]]` of the
     /// omissions has its name.
@@ -173,13 +193,13 @@ pub enum DeclarationFactsError {
     #[error("{input} names `{name}`, the Salesforce name of {count} generated types")]
     SharedName {
         /// The input's name.
-        input: &'static str,
+        input: String,
         /// The Salesforce name.
         name: String,
         /// How many generated types have it.
         count: usize,
     },
-    /// The `package.json` that would state a package's version cannot be read as one.
+    /// The `package.json` stated for a package does not give the package's version.
     #[error("cannot read the version of `{package}` from {}", path.display())]
     PackageManifest {
         /// The package.
@@ -192,63 +212,72 @@ pub enum DeclarationFactsError {
     },
 }
 
-/// What is wrong with a `package.json` read for a package's version.
+/// What is wrong with the `package.json` stated for a package.
 #[derive(Debug, thiserror::Error)]
 #[non_exhaustive]
 pub enum PackageManifestError {
-    /// The file exists and cannot be read.
+    /// The file is missing or cannot be read.
     #[error("the file cannot be read")]
     Read(#[source] std::io::Error),
-    /// The file is not a JSON object with an optional string `name`.
+    /// The file is not a JSON object.
     #[error("the file is not a package manifest")]
     Parse(#[source] serde_json::Error),
+    /// The file names another package, or none.
+    #[error("the file names {}", name.as_deref().map_or("no package".to_owned(), |name| format!("the package `{name}`")))]
+    OtherPackage {
+        /// The `name` of the file, when it has one.
+        name: Option<String>,
+    },
     /// The file names the package and has no `version` that is a string.
     #[error("the file names the package and states no version as a string")]
     NoVersion,
 }
 
-/// The members of a `package.json` that state which package it is and its version.
-#[derive(Debug, Deserialize)]
-struct PackageManifest {
-    #[serde(default)]
-    name: Option<String>,
-    #[serde(default)]
-    version: Option<serde_json::Value>,
+/// The version that the file `manifest`, the `package.json` of `package`, states.
+///
+/// Exactly that file is read. A file that is missing, cannot be read or parsed, names another
+/// package or states no version as a string is an error.
+fn package_version(manifest: &Path, package: &str) -> Result<String, DeclarationFactsError> {
+    let refuse = |source| DeclarationFactsError::PackageManifest {
+        package: package.to_owned(),
+        path: manifest.to_path_buf(),
+        source,
+    };
+    let text = std::fs::read_to_string(manifest)
+        .map_err(|error| refuse(PackageManifestError::Read(error)))?;
+    let stated: serde_json::Map<String, serde_json::Value> =
+        serde_json::from_str(&text).map_err(|error| refuse(PackageManifestError::Parse(error)))?;
+    let name = stated.get("name").and_then(serde_json::Value::as_str);
+    if name != Some(package) {
+        return Err(refuse(PackageManifestError::OtherPackage {
+            name: name.map(str::to_owned),
+        }));
+    }
+    match stated.get("version") {
+        Some(serde_json::Value::String(version)) => Ok(version.clone()),
+        _ => Err(refuse(PackageManifestError::NoVersion)),
+    }
 }
 
-/// The version that the `package.json` nearest above `root` naming `package` states, or
-/// `None` when no directory from `root` upward has a `package.json` that names `package`.
-///
-/// A directory without a `package.json`, and a `package.json` of another name, are passed
-/// over. Nothing else is: the search stops with an error at the first `package.json` that
-/// cannot be read or parsed, and at one that names `package` without a string `version`.
-pub(super) fn package_version(
-    root: &Path,
-    package: &str,
-) -> Result<Option<String>, DeclarationFactsError> {
-    for directory in root.ancestors() {
-        let path = directory.join("package.json");
-        let refuse = |source| DeclarationFactsError::PackageManifest {
-            package: package.to_owned(),
-            path: path.clone(),
-            source,
-        };
-        let text = match std::fs::read_to_string(&path) {
-            Ok(text) => text,
-            Err(error) if error.kind() == std::io::ErrorKind::NotFound => continue,
-            Err(error) => return Err(refuse(PackageManifestError::Read(error))),
-        };
-        let manifest: PackageManifest = serde_json::from_str(&text)
-            .map_err(|error| refuse(PackageManifestError::Parse(error)))?;
-        if manifest.name.as_deref() != Some(package) {
-            continue;
-        }
-        return match manifest.version {
-            Some(serde_json::Value::String(version)) => Ok(Some(version)),
-            _ => Err(refuse(PackageManifestError::NoVersion)),
-        };
+/// The input that the source `source` is: the directory of the repository it is stated to be,
+/// or else its package, with the version of the `package.json` stated for it.
+fn source_input(source: &DeclarationSource) -> Result<InputRow, DeclarationFactsError> {
+    if let Some(directory) = source.repository_directory() {
+        return Ok(InputRow {
+            kind: InputKind::DeclarationDirectory,
+            name: directory.as_str().to_owned(),
+            version: None,
+        });
     }
-    Ok(None)
+    let name = source.package().as_str();
+    Ok(InputRow {
+        kind: InputKind::Package,
+        name: name.to_owned(),
+        version: source
+            .manifest()
+            .map(|manifest| package_version(manifest, name))
+            .transpose()?,
+    })
 }
 
 /// Whether `additions` declare or revise anything.
@@ -286,16 +315,55 @@ fn omission_basis(
     }
 }
 
+/// A file of entries that is an input: the schema additions or the omissions, when the sources
+/// have them with an entry.
+struct FileInput<'i, T> {
+    /// The index of the file among the inputs.
+    index: usize,
+    /// The path the sources state the file was read from.
+    path: &'i RepositoryPath,
+    /// The entries of the file.
+    entries: &'i T,
+}
+
+impl<'i, T> FileInput<'i, T> {
+    /// The file `entries` as the next of `inputs`, of the kind `kind` and named by `path`,
+    /// which it adds to them. `None` for a file that is not given or has no entry: it
+    /// declares nothing and is no input.
+    ///
+    /// # Errors
+    ///
+    /// Returns [`DeclarationFactsError::UnstatedPath`] for a file with an entry and no path.
+    fn listed(
+        inputs: &mut Vec<InputRow>,
+        kind: InputKind,
+        entries: Option<&'i T>,
+        path: Option<&'i RepositoryPath>,
+    ) -> Result<Option<Self>, DeclarationFactsError> {
+        let Some(entries) = entries else {
+            return Ok(None);
+        };
+        let path = path.ok_or(DeclarationFactsError::UnstatedPath { input: kind })?;
+        let index = inputs.len();
+        inputs.push(InputRow {
+            kind,
+            name: path.as_str().to_owned(),
+            version: None,
+        });
+        Ok(Some(Self {
+            index,
+            path,
+            entries,
+        }))
+    }
+}
+
 /// The inputs a declaration is looked up in.
 struct Inputs<'i> {
-    additions: &'i SchemaAdditions,
-    omissions: &'i Omissions,
-    /// The index of each package among the inputs, by name.
-    packages: BTreeMap<&'i str, usize>,
-    /// The index of the schema additions among the inputs.
-    additions_input: usize,
-    /// The index of the omissions among the inputs.
-    omissions_input: usize,
+    /// The schema additions, when they are an input.
+    additions: Option<FileInput<'i, SchemaAdditions>>,
+    /// The omissions, when they are an input.
+    omissions: Option<FileInput<'i, Omissions>>,
     /// The index of the generator among the inputs.
     generator_input: usize,
     /// The generated types of each Salesforce name.
@@ -311,54 +379,44 @@ impl DeclarationFacts {
     ///
     /// # Errors
     ///
-    /// Returns [`DeclarationFactsError`] for a `package.json` that cannot state a package's
-    /// version, an entry of the omissions that rests on nothing the facts can state, a type
-    /// the omissions declare without an entry, and an entry that names a field or a value by
-    /// a Salesforce name two generated types have.
+    /// Returns [`DeclarationFactsError`] for a `package.json` that does not state a
+    /// package's version, schema additions or omissions with an entry and no path, an entry
+    /// of the omissions that rests on nothing the facts can state, a type whose origin is an
+    /// input the sources do not have, a type the omissions declare without an entry, and an
+    /// entry that names a field or a value by a Salesforce name two generated types have.
     pub(super) fn of(
         model: &Model,
         sources: &DeclarationSources,
     ) -> Result<(Self, Vec<String>), DeclarationFactsError> {
-        let empty_additions = SchemaAdditions::default();
+        // The sources come first and in their order, so the place of a source among them is
+        // the index of its input.
+        let mut inputs = sources
+            .iter()
+            .map(source_input)
+            .collect::<Result<Vec<InputRow>, _>>()?;
         let empty_omissions = Omissions::default();
-        let mut inputs = Vec::new();
-        let mut packages = BTreeMap::new();
-        for source in sources {
-            let name = source.package().as_str();
-            packages.insert(name, inputs.len());
-            inputs.push(InputRow {
-                kind: InputKind::Package,
-                name: name.to_owned(),
-                version: package_version(source.root(), name)?,
-            });
-        }
-        // A file that is not given, or that has no entry, is no input: it declares nothing.
-        // It gets the index it would have had, which nothing reads, because no type has its
-        // origin and no entry of it exists.
-        let mut file_input = |given: bool, kind: InputKind, name: &str| {
-            let index = inputs.len();
-            if given {
-                inputs.push(InputRow {
-                    kind,
-                    name: name.to_owned(),
-                    version: None,
-                });
-            }
-            index
-        };
-        let additions_input = file_input(
-            sources.additions().is_some_and(has_entries),
+        let additions = FileInput::listed(
+            &mut inputs,
             InputKind::WsdlAdditions,
-            ADDITIONS_INPUT,
-        );
-        let omissions_input = file_input(
+            sources
+                .additions()
+                .filter(|additions| has_entries(additions)),
+            sources.additions_path(),
+        )?;
+        let omissions = FileInput::listed(
+            &mut inputs,
+            InputKind::Omissions,
             sources
                 .omissions()
-                .is_some_and(|omissions| *omissions != empty_omissions),
-            InputKind::Omissions,
-            OMISSIONS_INPUT,
-        );
-        let generator_input = file_input(true, InputKind::Generator, GENERATOR_INPUT);
+                .filter(|omissions| **omissions != empty_omissions),
+            sources.omissions_path(),
+        )?;
+        let generator_input = inputs.len();
+        inputs.push(InputRow {
+            kind: InputKind::Generator,
+            name: GENERATOR_INPUT.to_owned(),
+            version: None,
+        });
         let mut named: BTreeMap<&str, Vec<TypeId>> = BTreeMap::new();
         for (id, t) in model.types.iter().enumerate() {
             if let Some(name) = t.salesforce_name.as_deref() {
@@ -366,11 +424,8 @@ impl DeclarationFacts {
             }
         }
         let lookup = Inputs {
-            additions: sources.additions().unwrap_or(&empty_additions),
-            omissions: sources.omissions().unwrap_or(&empty_omissions),
-            packages,
-            additions_input,
-            omissions_input,
+            additions,
+            omissions,
             generator_input,
             named,
         };
@@ -409,15 +464,15 @@ impl Inputs<'_> {
         Declarer { input, basis: None }
     }
 
-    /// The declarer that is the entry `entry` of the omissions.
+    /// The declarer that is the entry `entry` of the omissions `omissions`.
     fn omitted(
-        &self,
+        omissions: &FileInput<'_, Omissions>,
         entry: String,
         evidence: &str,
         reference: &str,
     ) -> Result<Declarer, DeclarationFactsError> {
         Ok(Declarer {
-            input: self.omissions_input,
+            input: omissions.index,
             basis: Some(omission_basis(entry, evidence, reference)?),
         })
     }
@@ -425,7 +480,9 @@ impl Inputs<'_> {
     /// Checks that every entry of the omissions rests on something the facts can state,
     /// whether or not the entry names something generated.
     fn check_bases(&self) -> Result<(), DeclarationFactsError> {
-        let omissions = self.omissions;
+        let Some(omissions) = self.omissions.as_ref().map(|input| input.entries) else {
+            return Ok(());
+        };
         let evidenced = omissions
             .types
             .iter()
@@ -466,34 +523,35 @@ impl Inputs<'_> {
     /// Checks that each name under which the inputs state a field or an enum value is the
     /// Salesforce name of at most one generated type.
     fn check_names(&self) -> Result<(), DeclarationFactsError> {
-        let (additions, omissions) = (self.additions, self.omissions);
-        let from_additions = additions
-            .elements
-            .keys()
-            .chain(additions.numbers.keys())
-            .chain(additions.lists.keys())
-            .chain(additions.enum_values.keys())
-            .map(|name| (ADDITIONS_INPUT, name));
-        let from_omissions = omissions
-            .elements
-            .iter()
-            .map(|e| &e.on)
-            .chain(omissions.corrections.iter().map(|e| &e.on))
-            .chain(omissions.attributes.iter().map(|e| &e.on))
-            .chain(omissions.enum_values.iter().map(|e| &e.enum_name))
-            .map(|name| (OMISSIONS_INPUT, name));
+        let from_additions = self.additions.iter().flat_map(|input| {
+            let additions = input.entries;
+            additions
+                .elements
+                .keys()
+                .chain(additions.numbers.keys())
+                .chain(additions.lists.keys())
+                .chain(additions.enum_values.keys())
+                .map(|name| (input.path.as_str(), name.as_str()))
+        });
+        let from_omissions = self.omissions.iter().flat_map(|input| {
+            let omissions = input.entries;
+            omissions
+                .elements
+                .iter()
+                .map(|e| &e.on)
+                .chain(omissions.corrections.iter().map(|e| &e.on))
+                .chain(omissions.attributes.iter().map(|e| &e.on))
+                .chain(omissions.enum_values.iter().map(|e| &e.enum_name))
+                .map(|name| (input.path.as_str(), name.as_str()))
+        });
         let xsi = XSI_VALUE_FIELDS
             .iter()
             .map(|(name, _)| (GENERATOR_INPUT, *name));
-        let named = from_additions
-            .chain(from_omissions)
-            .map(|(input, name)| (input, name.as_str()))
-            .chain(xsi);
-        for (input, name) in named {
+        for (input, name) in from_additions.chain(from_omissions).chain(xsi) {
             let count = self.named.get(name).map_or(0, Vec::len);
             if count > 1 {
                 return Err(DeclarationFactsError::SharedName {
-                    input,
+                    input: input.to_owned(),
                     name: name.to_owned(),
                     count,
                 });
@@ -564,25 +622,27 @@ impl Inputs<'_> {
         let no_entry = || DeclarationFactsError::NoOmissionsEntry {
             rust_name: t.rust_name.clone(),
         };
+        let no_input = |input| DeclarationFactsError::NoInput {
+            rust_name: t.rust_name.clone(),
+            input,
+        };
         match &t.origin {
-            Origin::Package(package) => self
-                .packages
-                .get(package.as_str())
-                .map(|input| Self::input(*input))
-                .ok_or_else(|| DeclarationFactsError::UnknownPackage {
-                    rust_name: t.rust_name.clone(),
-                    package: package.as_str().to_owned(),
-                }),
-            Origin::Additions => Ok(Self::input(self.additions_input)),
+            Origin::Source(source) => Ok(Self::input(*source)),
+            Origin::Additions => {
+                let additions = self.additions.as_ref();
+                let additions = additions.ok_or_else(|| no_input(InputKind::WsdlAdditions))?;
+                Ok(Self::input(additions.index))
+            }
             Origin::Omissions => {
+                let omissions = self.omissions.as_ref();
+                let omissions = omissions.ok_or_else(|| no_input(InputKind::Omissions))?;
                 let name = t.salesforce_name.as_deref().ok_or_else(no_entry)?;
-                let omissions = self.omissions;
-                if let Some(entry) = omissions.types.iter().find(|e| e.name == name) {
-                    return self.omitted(entry.entry(), &entry.evidence, "");
+                if let Some(entry) = omissions.entries.types.iter().find(|e| e.name == name) {
+                    return Self::omitted(omissions, entry.entry(), &entry.evidence, "");
                 }
-                let entry = omissions.enums.iter().find(|e| e.name == name);
+                let entry = omissions.entries.enums.iter().find(|e| e.name == name);
                 let entry = entry.ok_or_else(no_entry)?;
-                self.omitted(entry.entry(), &entry.evidence, "")
+                Self::omitted(omissions, entry.entry(), &entry.evidence, "")
             }
             Origin::Generator => Ok(Self::input(self.generator_input)),
         }
@@ -601,29 +661,40 @@ impl Inputs<'_> {
         let Some(name) = model.types[id].salesforce_name.as_deref() else {
             return Ok(None);
         };
-        let omissions = self.omissions;
-        if attribute {
+        if let Some(omissions) = &self.omissions {
+            if attribute {
+                let entry = omissions
+                    .entries
+                    .attributes
+                    .iter()
+                    .find(|e| e.on == name && e.name == wire_name);
+                return entry
+                    .map(|entry| Self::omitted(omissions, entry.entry(), &entry.evidence, ""))
+                    .transpose();
+            }
             let entry = omissions
-                .attributes
+                .entries
+                .elements
                 .iter()
                 .find(|e| e.on == name && e.name == wire_name);
-            return entry
-                .map(|entry| self.omitted(entry.entry(), &entry.evidence, ""))
-                .transpose();
+            if let Some(entry) = entry {
+                return Self::omitted(omissions, entry.entry(), &entry.evidence, "").map(Some);
+            }
         }
-        let entry = omissions
-            .elements
-            .iter()
-            .find(|e| e.on == name && e.name == wire_name);
-        if let Some(entry) = entry {
-            return self.omitted(entry.entry(), &entry.evidence, "").map(Some);
+        if attribute {
+            return Ok(None);
         }
-        let added = self
+        Ok(self
             .additions
-            .elements
-            .get(name)
-            .is_some_and(|elements| elements.iter().any(|e| e.name == wire_name));
-        Ok(added.then(|| Self::input(self.additions_input)))
+            .as_ref()
+            .filter(|additions| {
+                additions
+                    .entries
+                    .elements
+                    .get(name)
+                    .is_some_and(|elements| elements.iter().any(|e| e.name == wire_name))
+            })
+            .map(|additions| Self::input(additions.index)))
     }
 
     /// The revisions the inputs make to the element `wire_name` of the type named `name`.
@@ -637,35 +708,41 @@ impl Inputs<'_> {
         if attribute {
             return Ok(revisions);
         }
-        let additions = self.additions;
-        let by_additions = |change| RevisionRow {
-            by: Self::input(self.additions_input),
-            change,
-        };
-        if additions
-            .numbers
-            .get(name)
-            .is_some_and(|numbers| numbers.contains_key(wire_name))
-        {
-            revisions.push(by_additions(Change::NumericKind));
+        if let Some(additions) = &self.additions {
+            let by_additions = |change| RevisionRow {
+                by: Self::input(additions.index),
+                change,
+            };
+            if additions
+                .entries
+                .numbers
+                .get(name)
+                .is_some_and(|numbers| numbers.contains_key(wire_name))
+            {
+                revisions.push(by_additions(Change::NumericKind));
+            }
+            if additions
+                .entries
+                .lists
+                .get(name)
+                .is_some_and(|lists| lists.contains(wire_name))
+            {
+                revisions.push(by_additions(Change::List));
+            }
         }
-        if additions
-            .lists
-            .get(name)
-            .is_some_and(|lists| lists.contains(wire_name))
-        {
-            revisions.push(by_additions(Change::List));
-        }
-        for correction in &self.omissions.corrections {
-            if correction.on == name && correction.name == wire_name {
-                revisions.push(RevisionRow {
-                    by: self.omitted(
-                        correction.entry(),
-                        &correction.evidence,
-                        &correction.reference,
-                    )?,
-                    change: Change::Corrected,
-                });
+        if let Some(omissions) = &self.omissions {
+            for correction in &omissions.entries.corrections {
+                if correction.on == name && correction.name == wire_name {
+                    revisions.push(RevisionRow {
+                        by: Self::omitted(
+                            omissions,
+                            correction.entry(),
+                            &correction.evidence,
+                            &correction.reference,
+                        )?,
+                        change: Change::Corrected,
+                    });
+                }
             }
         }
         if XSI_VALUE_FIELDS.contains(&(name, wire_name)) {
@@ -685,30 +762,39 @@ impl Inputs<'_> {
         name: &str,
         value: &str,
     ) -> Result<Option<Declarer>, DeclarationFactsError> {
-        let omissions = self.omissions;
-        let entry = omissions
-            .enum_values
-            .iter()
-            .find(|e| e.enum_name == name && e.value == value);
-        if let Some(entry) = entry {
-            return self.omitted(entry.entry(), &entry.evidence, "").map(Some);
+        if let Some(omissions) = &self.omissions {
+            let entry = omissions
+                .entries
+                .enum_values
+                .iter()
+                .find(|e| e.enum_name == name && e.value == value);
+            if let Some(entry) = entry {
+                return Self::omitted(omissions, entry.entry(), &entry.evidence, "").map(Some);
+            }
+            let entry = omissions
+                .entries
+                .enums
+                .iter()
+                .find(|e| e.name == name && e.values.iter().any(|v| v == value));
+            if let Some(entry) = entry {
+                return Self::omitted(omissions, entry.entry(), &entry.evidence, "").map(Some);
+            }
         }
-        let entry = omissions
-            .enums
-            .iter()
-            .find(|e| e.name == name && e.values.iter().any(|v| v == value));
-        if let Some(entry) = entry {
-            return self.omitted(entry.entry(), &entry.evidence, "").map(Some);
-        }
-        let additions = self.additions;
-        let added = [additions.enum_values.get(name), additions.enums.get(name)]
-            .into_iter()
-            .flatten()
-            .any(|values| values.iter().any(|v| v == value));
-        Ok(added.then(|| Self::input(self.additions_input)))
+        Ok(self
+            .additions
+            .as_ref()
+            .filter(|additions| {
+                let additions = additions.entries;
+                [additions.enum_values.get(name), additions.enums.get(name)]
+                    .into_iter()
+                    .flatten()
+                    .any(|values| values.iter().any(|v| v == value))
+            })
+            .map(|additions| Self::input(additions.index)))
     }
 
-    /// The entries of the additions and the omissions that name nothing generated.
+    /// The entries of the additions and the omissions that name nothing generated: each as
+    /// the path of its file, a colon and the entry.
     fn unlisted(&self, model: &Model) -> Vec<String> {
         let types_named = |name: &str| self.named.get(name).map_or(&[][..], Vec::as_slice);
         let has_field = |name: &str, serde_name: &str| {
@@ -726,78 +812,79 @@ impl Inputs<'_> {
             })
         };
         let mut unlisted = BTreeSet::new();
-        let additions = self.additions;
-        for name in additions.types.keys().chain(additions.enums.keys()) {
-            if types_named(name).is_empty() {
-                unlisted.insert(format!("{ADDITIONS_INPUT}: {name}"));
+        if let Some(input) = &self.additions {
+            let (additions, path) = (input.entries, input.path);
+            for name in additions.types.keys().chain(additions.enums.keys()) {
+                if types_named(name).is_empty() {
+                    unlisted.insert(format!("{path}: {name}"));
+                }
             }
-        }
-        let fields = additions
-            .elements
-            .iter()
-            .flat_map(|(name, elements)| elements.iter().map(move |e| (name, &e.name)))
-            .chain(
-                additions
-                    .numbers
-                    .iter()
-                    .flat_map(|(name, numbers)| numbers.keys().map(move |field| (name, field))),
-            )
-            .chain(
-                additions
-                    .lists
-                    .iter()
-                    .flat_map(|(name, lists)| lists.iter().map(move |field| (name, field))),
-            );
-        for (name, field) in fields {
-            if !has_field(name, field) {
-                unlisted.insert(format!("{ADDITIONS_INPUT}: {name}.{field}"));
+            let fields = additions
+                .elements
+                .iter()
+                .flat_map(|(name, elements)| elements.iter().map(move |e| (name, &e.name)))
+                .chain(
+                    additions
+                        .numbers
+                        .iter()
+                        .flat_map(|(name, numbers)| numbers.keys().map(move |field| (name, field))),
+                )
+                .chain(
+                    additions
+                        .lists
+                        .iter()
+                        .flat_map(|(name, lists)| lists.iter().map(move |field| (name, field))),
+                );
+            for (name, field) in fields {
+                if !has_field(name, field) {
+                    unlisted.insert(format!("{path}: {name}.{field}"));
+                }
             }
-        }
-        for (name, values) in &additions.enum_values {
-            for value in values {
-                if !has_value(name, value) {
-                    unlisted.insert(format!("{ADDITIONS_INPUT}: {name}: {value}"));
+            for (name, values) in &additions.enum_values {
+                for value in values {
+                    if !has_value(name, value) {
+                        unlisted.insert(format!("{path}: {name}: {value}"));
+                    }
                 }
             }
         }
-        let omissions = self.omissions;
-        let declared = omissions
-            .types
-            .iter()
-            .map(|e| &e.name)
-            .chain(omissions.enums.iter().map(|e| &e.name));
-        for name in declared {
-            if types_named(name).is_empty() {
-                unlisted.insert(format!("{OMISSIONS_INPUT}: {name}"));
+        if let Some(input) = &self.omissions {
+            let (omissions, path) = (input.entries, input.path);
+            let declared = omissions
+                .types
+                .iter()
+                .map(|e| &e.name)
+                .chain(omissions.enums.iter().map(|e| &e.name));
+            for name in declared {
+                if types_named(name).is_empty() {
+                    unlisted.insert(format!("{path}: {name}"));
+                }
             }
-        }
-        let fields = omissions
-            .elements
-            .iter()
-            .map(|e| (&e.on, e.name.clone()))
-            .chain(
-                omissions
-                    .corrections
-                    .iter()
-                    .map(|e| (&e.on, e.name.clone())),
-            )
-            .chain(
-                omissions
-                    .attributes
-                    .iter()
-                    .map(|e| (&e.on, format!("@{}", e.name))),
-            );
-        for (on, name) in fields {
-            if !has_field(on, &name) {
-                unlisted.insert(format!("{OMISSIONS_INPUT}: {on}.{name}"));
+            let fields = omissions
+                .elements
+                .iter()
+                .map(|e| (&e.on, e.name.clone()))
+                .chain(
+                    omissions
+                        .corrections
+                        .iter()
+                        .map(|e| (&e.on, e.name.clone())),
+                )
+                .chain(
+                    omissions
+                        .attributes
+                        .iter()
+                        .map(|e| (&e.on, format!("@{}", e.name))),
+                );
+            for (on, name) in fields {
+                if !has_field(on, &name) {
+                    unlisted.insert(format!("{path}: {on}.{name}"));
+                }
             }
-        }
-        for entry in &omissions.enum_values {
-            if !has_value(&entry.enum_name, &entry.value) {
-                unlisted.insert(format!(
-                    "{OMISSIONS_INPUT}: {}: {}",
-                    entry.enum_name, entry.value
-                ));
+            for entry in &omissions.enum_values {
+                if !has_value(&entry.enum_name, &entry.value) {
+                    unlisted.insert(format!("{path}: {}: {}", entry.enum_name, entry.value));
+                }
             }
         }
         unlisted.into_iter().collect()
@@ -824,90 +911,436 @@ fn declaring_type(model: &Model, id: TypeId, serde_name: &str) -> TypeId {
 mod tests {
     use super::*;
 
-    /// A directory with a `package.json` of `text`, and a directory below it.
-    fn package(text: &str) -> (tempfile::TempDir, PathBuf) {
+    use crate::declarations::resolution::Program;
+    use crate::declarations::PackageName;
+
+    /// A directory of the declaration files `files`, each a name and its text.
+    fn directory(files: &[(&str, &str)]) -> tempfile::TempDir {
         let directory = tempfile::tempdir().expect("a temporary directory");
-        std::fs::write(directory.path().join("package.json"), text).expect("writes");
-        let root = directory.path().join("lib").join("interfaces");
-        std::fs::create_dir_all(&root).expect("creates");
-        (directory, root)
+        for (name, text) in files {
+            std::fs::write(directory.path().join(name), text).expect("writes");
+        }
+        directory
+    }
+
+    /// The source `@zz/widgets` of every declaration file of `directory`.
+    fn widgets(directory: &tempfile::TempDir) -> DeclarationSource {
+        let package = PackageName::new("@zz/widgets").expect("a package name");
+        DeclarationSource::all_under_root(package, directory.path())
+    }
+
+    /// The set of `source` alone.
+    fn only(source: DeclarationSource) -> DeclarationSources {
+        DeclarationSources::new([source]).expect("one source")
+    }
+
+    /// The model of `sources`.
+    fn model(sources: &DeclarationSources) -> Model {
+        let program = Program::read(sources).expect("the sources are read");
+        sources.build_model(&program).expect("a model").0
+    }
+
+    fn path(path: &str) -> RepositoryPath {
+        RepositoryPath::new(path).expect("a repository path")
+    }
+
+    /// The input the source `@zz/widgets` is with `text` as its stated `package.json`.
+    fn with_manifest(text: &str) -> Result<InputRow, DeclarationFactsError> {
+        let files = directory(&[("package.json", text)]);
+        source_input(&widgets(&files).with_manifest(files.path().join("package.json")))
+    }
+
+    /// What is wrong with `text` as the `package.json` stated for `@zz/widgets`.
+    fn manifest_error(text: &str) -> PackageManifestError {
+        match with_manifest(text) {
+            Err(DeclarationFactsError::PackageManifest {
+                package, source, ..
+            }) => {
+                assert_eq!(package, "@zz/widgets");
+                source
+            }
+            other => panic!("not a manifest error: {other:?}"),
+        }
     }
 
     #[test]
-    fn the_version_is_that_of_the_nearest_manifest_that_names_the_package() {
-        let (_directory, root) = package(r#"{"name": "@zz/outer", "version": "1.2.3"}"#);
-        let inner = root.join("package.json");
-        std::fs::write(&inner, r#"{"name": "@zz/inner", "version": "4.5.6"}"#).expect("writes");
+    fn a_package_has_the_version_of_the_manifest_stated_for_it() {
         assert_eq!(
-            package_version(&root, "@zz/inner").expect("reads"),
-            Some("4.5.6".to_owned())
-        );
-        // The nearest manifest names another package, so the one above it is read.
-        assert_eq!(
-            package_version(&root, "@zz/outer").expect("reads"),
-            Some("1.2.3".to_owned())
+            with_manifest(r#"{"name": "@zz/widgets", "version": "1.2.3"}"#).expect("reads"),
+            InputRow {
+                kind: InputKind::Package,
+                name: "@zz/widgets".to_owned(),
+                version: Some("1.2.3".to_owned()),
+            }
         );
     }
 
     #[test]
-    fn a_package_that_no_manifest_names_has_no_version() {
-        let (_directory, root) = package(r#"{"name": "@zz/outer", "version": "1.2.3"}"#);
-        assert_eq!(
-            package_version(&root, "@zz/absent-from-every-manifest").expect("reads"),
-            None
-        );
+    fn a_package_with_no_manifest_stated_has_no_version_whatever_is_above_its_root() {
+        let files = directory(&[(
+            "package.json",
+            r#"{"name": "@zz/widgets", "version": "1.2.3"}"#,
+        )]);
+        let root = files.path().join("lib");
+        std::fs::create_dir(&root).expect("creates");
+        let package = PackageName::new("@zz/widgets").expect("a package name");
+        for root in [files.path(), root.as_path()] {
+            let source = DeclarationSource::all_under_root(package.clone(), root);
+            assert_eq!(
+                source_input(&source).expect("no file is read"),
+                InputRow {
+                    kind: InputKind::Package,
+                    name: "@zz/widgets".to_owned(),
+                    version: None,
+                }
+            );
+        }
     }
 
     #[test]
-    fn a_manifest_that_does_not_parse_is_an_error_and_not_passed_over() {
-        let (directory, root) = package("{ not json");
-        let error = package_version(&root, "@zz/outer").expect_err("the manifest is malformed");
+    fn a_stated_manifest_that_is_missing_is_an_error() {
+        let files = directory(&[]);
+        let manifest = files.path().join("package.json");
+        let error = source_input(&widgets(&files).with_manifest(&manifest))
+            .expect_err("the manifest is missing");
         assert!(
             matches!(
                 &error,
                 DeclarationFactsError::PackageManifest {
                     path,
-                    source: PackageManifestError::Parse(_),
+                    source: PackageManifestError::Read(io),
                     ..
-                } if *path == directory.path().join("package.json")
+                } if *path == manifest && io.kind() == std::io::ErrorKind::NotFound
             ),
             "{error:?}"
         );
     }
 
     #[test]
-    fn a_manifest_that_names_the_package_without_a_string_version_is_an_error() {
+    fn a_stated_manifest_that_is_malformed_is_an_error() {
+        assert!(matches!(
+            manifest_error("{ not json"),
+            PackageManifestError::Parse(_)
+        ));
+        assert!(matches!(
+            manifest_error(r#"["@zz/widgets"]"#),
+            PackageManifestError::Parse(_)
+        ));
+    }
+
+    #[test]
+    fn a_stated_manifest_of_another_package_or_of_none_is_an_error() {
+        let other = manifest_error(r#"{"name": "@zz/gadgets", "version": "1.2.3"}"#);
+        assert!(
+            matches!(
+                &other,
+                PackageManifestError::OtherPackage { name: Some(name) } if name == "@zz/gadgets"
+            ),
+            "{other:?}"
+        );
+        assert_eq!(
+            other.to_string(),
+            "the file names the package `@zz/gadgets`"
+        );
+        let unnamed = manifest_error(r#"{"version": "1.2.3"}"#);
+        assert!(
+            matches!(unnamed, PackageManifestError::OtherPackage { name: None }),
+            "{unnamed:?}"
+        );
+        assert_eq!(unnamed.to_string(), "the file names no package");
+    }
+
+    #[test]
+    fn a_stated_manifest_without_a_string_version_is_an_error() {
         for text in [
-            r#"{"name": "@zz/outer"}"#,
-            r#"{"name": "@zz/outer", "version": 3}"#,
+            r#"{"name": "@zz/widgets"}"#,
+            r#"{"name": "@zz/widgets", "version": 3}"#,
         ] {
-            let (_directory, root) = package(text);
-            let error = package_version(&root, "@zz/outer").expect_err("no version");
+            let error = manifest_error(text);
             assert!(
-                matches!(
-                    &error,
-                    DeclarationFactsError::PackageManifest {
-                        source: PackageManifestError::NoVersion,
-                        ..
-                    }
-                ),
+                matches!(error, PackageManifestError::NoVersion),
                 "{text}: {error:?}"
             );
         }
     }
 
     #[test]
-    fn a_manifest_that_is_a_directory_is_an_error_and_not_passed_over() {
-        let directory = tempfile::tempdir().expect("a temporary directory");
-        std::fs::create_dir(directory.path().join("package.json")).expect("creates");
-        let error = package_version(directory.path(), "@zz/outer").expect_err("unreadable");
+    fn a_source_stated_to_be_a_directory_of_the_repository_is_named_by_its_path() {
+        let files = directory(&[]);
+        let source = widgets(&files).in_repository_at(path("tools/declarations"));
+        assert_eq!(
+            source_input(&source).expect("no file is read"),
+            InputRow {
+                kind: InputKind::DeclarationDirectory,
+                name: "tools/declarations".to_owned(),
+                version: None,
+            }
+        );
+    }
+
+    /// Schema additions whose one entry makes the element `label` of `ZzWidget` a list.
+    fn one_list() -> SchemaAdditions {
+        SchemaAdditions::from_json(
+            r#"{
+              "format": 1, "sources": [], "types": {}, "elements": {}, "enums": {},
+              "enum_values": {}, "numbers": {}, "lists": {"ZzWidget": ["label"]}
+            }"#,
+        )
+        .expect("additions")
+    }
+
+    /// One struct with an element and an attribute, and one enum.
+    const WIDGETS: &str = "export type ZzWidget = { label: string; '@id'?: string };\n\
+                           export type ZzShape = 'Round' | 'Square';\n";
+
+    #[test]
+    fn an_entry_that_names_nothing_generated_is_reported_under_the_path_of_its_file() {
+        let files = directory(&[("widgets.d.ts", WIDGETS)]);
+        let sources = only(widgets(&files));
+        let model = model(&sources);
+        // The entries are given to the facts alone: merged into the declarations, each would
+        // be refused, or would declare what it names.
+        let additions = SchemaAdditions::from_json(
+            r#"{
+              "format": 1,
+              "sources": [],
+              "types": {"ZzAbsentType": {"elements": []}},
+              "enums": {"ZzAbsentEnum": ["A"]},
+              "elements": {
+                "ZzWidget": [
+                  {"name": "absentElement", "type": "string", "optional": true, "list": false}
+                ],
+                "ZzAbsentHolder": [
+                  {"name": "label", "type": "string", "optional": true, "list": false}
+                ]
+              },
+              "numbers": {"ZzWidget": {"absentNumber": "int", "label": "int"}},
+              "lists": {"ZzWidget": ["absentList"]},
+              "enum_values": {"ZzShape": ["Absent", "Round"], "ZzAbsentEnum2": ["B"]}
+            }"#,
+        )
+        .expect("additions");
+        let omissions = Omissions::from_toml(
+            r#"
+            [[type]]
+            name = "ZzOmittedAbsentType"
+            evidence = "retrieve"
+
+            [[enum]]
+            name = "ZzOmittedAbsentEnum"
+            values = ["A"]
+            evidence = "retrieve"
+
+            [[element]]
+            on = "ZzWidget"
+            name = "omittedAbsentElement"
+            type = "string"
+            optional = true
+            list = false
+            evidence = "retrieve"
+
+            [[element]]
+            on = "ZzWidget"
+            name = "label"
+            type = "string"
+            optional = true
+            list = false
+            evidence = "retrieve"
+
+            [[correction]]
+            on = "ZzWidget"
+            name = "absentCorrected"
+            declared = "string"
+            type = "int"
+            optional = true
+            list = false
+            evidence = "retrieve"
+
+            [[attribute]]
+            on = "ZzWidget"
+            name = "absentAttribute"
+            type = "string"
+            optional = true
+            evidence = "retrieve"
+
+            [[attribute]]
+            on = "ZzWidget"
+            name = "id"
+            type = "string"
+            optional = true
+            evidence = "retrieve"
+
+            [[enum_value]]
+            enum = "ZzShape"
+            value = "OmittedAbsent"
+            evidence = "retrieve"
+
+            [[enum_value]]
+            enum = "ZzShape"
+            value = "Square"
+            evidence = "retrieve"
+            "#,
+        )
+        .expect("omissions");
+        let sources = sources
+            .with_additions(additions)
+            .with_additions_path(path("in/additions.json"))
+            .with_omissions(omissions)
+            .with_omissions_path(path("in/omissions.toml"));
+        let (_, unlisted) = DeclarationFacts::of(&model, &sources).expect("facts");
+        assert_eq!(
+            unlisted,
+            [
+                "in/additions.json: ZzAbsentEnum",
+                "in/additions.json: ZzAbsentEnum2: B",
+                "in/additions.json: ZzAbsentHolder.label",
+                "in/additions.json: ZzAbsentType",
+                "in/additions.json: ZzShape: Absent",
+                "in/additions.json: ZzWidget.absentElement",
+                "in/additions.json: ZzWidget.absentList",
+                "in/additions.json: ZzWidget.absentNumber",
+                "in/omissions.toml: ZzOmittedAbsentEnum",
+                "in/omissions.toml: ZzOmittedAbsentType",
+                "in/omissions.toml: ZzShape: OmittedAbsent",
+                "in/omissions.toml: ZzWidget.@absentAttribute",
+                "in/omissions.toml: ZzWidget.absentCorrected",
+                "in/omissions.toml: ZzWidget.omittedAbsentElement",
+            ]
+        );
+    }
+
+    #[test]
+    fn a_file_with_an_entry_and_no_path_is_refused_and_one_without_an_entry_is_no_input() {
+        let files = directory(&[("widgets.d.ts", WIDGETS)]);
+        let sources = only(widgets(&files));
+        let model = model(&sources);
+        let additions = one_list();
+        let omissions = Omissions::from_toml(
+            "[[enum_value]]\nenum = \"ZzShape\"\nvalue = \"Round\"\nevidence = \"retrieve\"\n",
+        )
+        .expect("omissions");
+        let unstated = |sources: &DeclarationSources| match DeclarationFacts::of(&model, sources) {
+            Err(DeclarationFactsError::UnstatedPath { input }) => input,
+            other => panic!("not an unstated path: {other:?}"),
+        };
+        assert_eq!(
+            unstated(&sources.clone().with_additions(additions)),
+            InputKind::WsdlAdditions
+        );
+        assert_eq!(
+            unstated(&sources.clone().with_omissions(omissions)),
+            InputKind::Omissions
+        );
+        let empty = sources
+            .with_additions(SchemaAdditions::default())
+            .with_omissions(Omissions::default());
+        let (facts, unlisted) = DeclarationFacts::of(&model, &empty).expect("facts");
+        let kinds: Vec<InputKind> = facts.inputs.iter().map(|input| input.kind).collect();
+        assert_eq!(kinds, [InputKind::Package, InputKind::Generator]);
+        assert_eq!(unlisted, Vec::<String>::new());
+    }
+
+    #[test]
+    fn a_type_whose_origin_is_an_input_the_sources_do_not_have_is_refused() {
+        let files = directory(&[("widgets.d.ts", WIDGETS)]);
+        let sources = only(widgets(&files));
+        for (origin, input) in [
+            (Origin::Additions, InputKind::WsdlAdditions),
+            (Origin::Omissions, InputKind::Omissions),
+        ] {
+            let mut model = model(&sources);
+            let widget = model
+                .types
+                .iter_mut()
+                .find(|t| t.rust_name == "ZzWidget")
+                .expect("the widget is generated");
+            widget.origin = origin;
+            let error = DeclarationFacts::of(&model, &sources).expect_err("no such input");
+            assert!(
+                matches!(
+                    &error,
+                    DeclarationFactsError::NoInput { rust_name, input: found }
+                        if rust_name == "ZzWidget" && *found == input
+                ),
+                "{error:?}"
+            );
+        }
+    }
+
+    #[test]
+    fn a_type_of_the_omissions_that_no_entry_declares_is_refused() {
+        let files = directory(&[("widgets.d.ts", WIDGETS)]);
+        let sources = only(widgets(&files));
+        let mut model = model(&sources);
+        let widget = model
+            .types
+            .iter_mut()
+            .find(|t| t.rust_name == "ZzWidget")
+            .expect("the widget is generated");
+        widget.origin = Origin::Omissions;
+        // The omissions are an input, and their one entry declares no type.
+        let omissions = Omissions::from_toml(
+            "[[enum_value]]\nenum = \"ZzShape\"\nvalue = \"Round\"\nevidence = \"retrieve\"\n",
+        )
+        .expect("omissions");
+        let sources = sources
+            .with_omissions(omissions)
+            .with_omissions_path(path("in/omissions.toml"));
+        let error = DeclarationFacts::of(&model, &sources).expect_err("no entry");
         assert!(
             matches!(
                 &error,
-                DeclarationFactsError::PackageManifest {
-                    source: PackageManifestError::Read(_),
-                    ..
-                }
+                DeclarationFactsError::NoOmissionsEntry { rust_name } if rust_name == "ZzWidget"
+            ),
+            "{error:?}"
+        );
+    }
+
+    #[test]
+    fn an_entry_under_a_name_that_two_generated_types_have_is_refused() {
+        let files = directory(&[("widgets.d.ts", WIDGETS)]);
+        let sources = only(widgets(&files));
+        let mut model = model(&sources);
+        let shape = model
+            .types
+            .iter_mut()
+            .find(|t| t.rust_name == "ZzShape")
+            .expect("the shape is generated");
+        shape.salesforce_name = Some("ZzWidget".to_owned());
+        let additions = one_list();
+        let sources = sources
+            .with_additions(additions)
+            .with_additions_path(path("in/additions.json"));
+        let error = DeclarationFacts::of(&model, &sources).expect_err("a shared name");
+        assert!(
+            matches!(
+                &error,
+                DeclarationFactsError::SharedName { input, name, count: 2 }
+                    if input == "in/additions.json" && name == "ZzWidget"
+            ),
+            "{error:?}"
+        );
+    }
+
+    #[test]
+    fn a_type_declared_in_a_file_outside_every_root_is_refused() {
+        let files = directory(&[("widgets.d.ts", WIDGETS)]);
+        let root = files.path().join("lib");
+        std::fs::create_dir(&root).expect("creates");
+        let package = PackageName::new("@zz/widgets").expect("a package name");
+        let sources = only(DeclarationSource::listed(
+            package,
+            &root,
+            [PathBuf::from("../widgets.d.ts")],
+        ));
+        let program = Program::read(&sources).expect("the file is read");
+        let error = sources.build_model(&program).expect_err("no input");
+        assert!(
+            matches!(
+                &error,
+                crate::declarations::GenerationError::DeclarationFacts(
+                    DeclarationFactsError::UnattributedType { name, file }
+                ) if name.starts_with("Zz") && file.ends_with("widgets.d.ts")
             ),
             "{error:?}"
         );

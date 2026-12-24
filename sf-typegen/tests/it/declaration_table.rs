@@ -3,13 +3,13 @@
 //! here and on the committed ones.
 
 use crate::generated::{
-    committed_generation, committed_sources, generate_error_from, package, sources,
+    self, committed_generation, committed_sources, generate_error_from, package, sources,
+    TEST_ADDITIONS_PATH, TEST_OMISSIONS_PATH,
 };
 use sf_typegen::declarations::{
     Change, DeclarationFacts, DeclarationFactsError, DeclarationSource, DeclarationSources,
     Declarer, FieldRow, Generation, GenerationError, InputKind, InputRow, OmissionBasis,
-    OutputCrate, PackageManifestError, RevisionRow, TypeRow, ADDITIONS_INPUT, GENERATOR_INPUT,
-    OMISSIONS_INPUT, XSI_VALUE_FIELDS,
+    OutputCrate, PackageManifestError, RevisionRow, TypeRow, GENERATOR_INPUT, XSI_VALUE_FIELDS,
 };
 use sf_typegen::schema_additions::{Omissions, SchemaAdditions};
 use std::collections::{BTreeMap, BTreeSet};
@@ -115,7 +115,8 @@ reference = "{REFERENCE_URL}"
     )
 }
 
-/// The small inputs, written under `root`: the packages `@zz/one` and `zz-two`.
+/// The small inputs, written under `root`: the package `@zz/one`, with its `package.json`
+/// stated, and the package `zz-two`, with none.
 fn small_packages(root: &Path) -> [DeclarationSource; 2] {
     let write = |file: &str, text: &str| {
         let path = root.join(file);
@@ -130,7 +131,8 @@ fn small_packages(root: &Path) -> [DeclarationSource; 2] {
     write("one/index.d.ts", ONE);
     write("two/index.d.ts", TWO);
     [
-        DeclarationSource::all_under_root(package("@zz/one"), root.join("one")),
+        DeclarationSource::all_under_root(package("@zz/one"), root.join("one"))
+            .with_manifest(root.join("one/package.json")),
         DeclarationSource::all_under_root(package("zz-two"), root.join("two")),
     ]
 }
@@ -242,12 +244,12 @@ fn the_facts_of_small_inputs_state_each_declarer_and_each_revision() {
             },
             InputRow {
                 kind: InputKind::WsdlAdditions,
-                name: ADDITIONS_INPUT.to_owned(),
+                name: TEST_ADDITIONS_PATH.to_owned(),
                 version: None,
             },
             InputRow {
                 kind: InputKind::Omissions,
-                name: OMISSIONS_INPUT.to_owned(),
+                name: TEST_OMISSIONS_PATH.to_owned(),
                 version: None,
             },
             InputRow {
@@ -504,7 +506,8 @@ impl Reader {
 /// The table states no Salesforce name, so a row read from it has none.
 struct Table {
     inputs: Vec<InputRow>,
-    default: Declarer,
+    /// The default the table states; a table that states none has a row for every type.
+    default: Option<Declarer>,
     rows: BTreeMap<(String, String), TypeRow>,
 }
 
@@ -519,6 +522,7 @@ fn table(text: &str) -> Table {
     while !reader.at('}') {
         let kind = match reader.word().as_str() {
             "package" => InputKind::Package,
+            "declaration_directory" => InputKind::DeclarationDirectory,
             "wsdl_additions" => InputKind::WsdlAdditions,
             "omissions" => InputKind::Omissions,
             "generator" => InputKind::Generator,
@@ -534,8 +538,10 @@ fn table(text: &str) -> Table {
         });
     }
     reader.expect('}');
-    reader.expect_word("default");
-    let default = reader.declarer();
+    let default = reader.at_word("default").then(|| {
+        reader.expect_word("default");
+        reader.declarer()
+    });
     let numeric_kind_by = reader.at_word("numeric_kind_by").then(|| {
         reader.expect_word("numeric_kind_by");
         reader.declarer()
@@ -629,7 +635,7 @@ fn table(text: &str) -> Table {
 fn assert_states(text: &str, facts: &DeclarationFacts) -> usize {
     let table = table(text);
     assert_eq!(table.inputs, facts.inputs);
-    assert_eq!(Some(table.default.clone()), facts.default_declarer());
+    assert_eq!(table.default, facts.default_declarer());
     let mut stated = 0;
     for row in &facts.types {
         let key = (row.module.clone(), row.rust_name.clone());
@@ -637,23 +643,24 @@ fn assert_states(text: &str, facts: &DeclarationFacts) -> usize {
             salesforce_name: None,
             ..row.clone()
         };
-        let found = match table.rows.get(&key) {
-            Some(found) => {
+        let found = match (table.rows.get(&key), &table.default) {
+            (Some(found), default) => {
                 stated += 1;
                 assert!(
-                    found.declared_by != table.default
+                    default.as_ref() != Some(&found.declared_by)
                         || !found.fields.is_empty()
                         || !found.values.is_empty(),
                     "{key:?} restates the default"
                 );
                 found.clone()
             }
-            None => TypeRow {
-                declared_by: table.default.clone(),
+            (None, Some(default)) => TypeRow {
+                declared_by: default.clone(),
                 fields: BTreeMap::new(),
                 values: BTreeMap::new(),
                 ..expected.clone()
             },
+            (None, None) => panic!("{key:?} has no row, and the table states no default"),
         };
         assert_eq!(found, expected, "{key:?}");
     }
@@ -698,14 +705,12 @@ fn workspace_root() -> PathBuf {
     Path::new(env!("CARGO_MANIFEST_DIR")).join("..")
 }
 
-/// The version the `package.json` of the installed package `name` states.
-fn installed_version(name: &str) -> String {
-    let path = workspace_root()
-        .join("node_modules")
-        .join(name)
-        .join("package.json");
+/// The version that the file `manifest` of the workspace, the `package.json` of `name`, states.
+fn stated_version(manifest: &str, name: &str) -> String {
+    let path = workspace_root().join(manifest);
     let text = fs::read_to_string(&path).unwrap_or_else(|e| panic!("{}: {e}", path.display()));
     let manifest: serde_json::Value = serde_json::from_str(&text).expect("a package manifest");
+    assert_eq!(manifest["name"].as_str(), Some(name));
     manifest["version"]
         .as_str()
         .unwrap_or_else(|| panic!("{name} states a version"))
@@ -719,33 +724,43 @@ const COMMITTED_OMISSIONS: usize = 4;
 const COMMITTED_GENERATOR: usize = 5;
 
 #[test]
-fn the_committed_inputs_are_the_packages_the_two_files_and_the_generator() {
+fn the_committed_inputs_are_the_packages_the_directory_the_two_files_and_the_generator() {
     let generation = committed_generation();
     let facts = &generation.declarations;
-    let package = |name: &str, version: Option<String>| InputRow {
+    let package = |name: &str, manifest: &str| InputRow {
         kind: InputKind::Package,
         name: name.to_owned(),
-        version,
+        version: Some(stated_version(manifest, name)),
     };
-    let file = |kind: InputKind, name: &str| InputRow {
+    let named = |kind: InputKind, name: &str| InputRow {
         kind,
         name: name.to_owned(),
         version: None,
     };
-    let types = "@salesforce/types";
-    let packaging = "@salesforce/packaging";
     assert_eq!(
         facts.inputs,
         [
-            package(types, Some(installed_version(types))),
-            package(packaging, Some(installed_version(packaging))),
-            package("sf-typegen-declarations", None),
-            file(InputKind::WsdlAdditions, ADDITIONS_INPUT),
-            file(InputKind::Omissions, OMISSIONS_INPUT),
-            file(InputKind::Generator, GENERATOR_INPUT),
+            package("@salesforce/types", generated::COMMITTED_TYPES_MANIFEST),
+            package(
+                "@salesforce/packaging",
+                generated::COMMITTED_PACKAGING_MANIFEST
+            ),
+            named(
+                InputKind::DeclarationDirectory,
+                generated::COMMITTED_DECLARATIONS
+            ),
+            named(InputKind::WsdlAdditions, generated::COMMITTED_ADDITIONS),
+            named(InputKind::Omissions, generated::COMMITTED_OMISSIONS),
+            named(InputKind::Generator, GENERATOR_INPUT),
         ]
     );
-    for input in [ADDITIONS_INPUT, OMISSIONS_INPUT] {
+    assert!(workspace_root()
+        .join(generated::COMMITTED_DECLARATIONS)
+        .is_dir());
+    for input in [
+        generated::COMMITTED_ADDITIONS,
+        generated::COMMITTED_OMISSIONS,
+    ] {
         assert!(workspace_root().join(input).is_file(), "{input}");
     }
     assert!(workspace_root()
@@ -1114,12 +1129,12 @@ fn a_correction_that_states_an_evidence_and_a_reference_is_refused() {
 }
 
 #[test]
-fn a_package_manifest_that_does_not_parse_fails_the_generation() {
+fn a_stated_package_manifest_that_does_not_parse_or_is_missing_fails_the_generation() {
     let root = tempfile::tempdir().expect("a temporary input directory");
     let packages = small_packages(root.path());
     let manifest = root.path().join("one/package.json");
     fs::write(&manifest, "{ not json").expect("the manifest is written");
-    let error = facts_error(sources(packages));
+    let error = facts_error(sources(packages.clone()));
     assert!(
         matches!(
             &error,
@@ -1128,6 +1143,37 @@ fn a_package_manifest_that_does_not_parse_fails_the_generation() {
                 path,
                 source: PackageManifestError::Parse(_),
             } if package == "@zz/one" && *path == manifest
+        ),
+        "{error:?}"
+    );
+    fs::remove_file(&manifest).expect("the manifest is removed");
+    let error = facts_error(sources(packages));
+    assert!(
+        matches!(
+            &error,
+            DeclarationFactsError::PackageManifest {
+                package,
+                path,
+                source: PackageManifestError::Read(_),
+            } if package == "@zz/one" && *path == manifest
+        ),
+        "{error:?}"
+    );
+}
+
+#[test]
+fn additions_with_an_entry_and_no_path_fail_the_generation() {
+    let root = tempfile::tempdir().expect("a temporary input directory");
+    let unnamed = DeclarationSources::new(small_packages(root.path()))
+        .expect("two packages")
+        .with_additions(SchemaAdditions::from_json(ADDITIONS).expect("the additions"));
+    let error = facts_error(unnamed);
+    assert!(
+        matches!(
+            &error,
+            DeclarationFactsError::UnstatedPath {
+                input: InputKind::WsdlAdditions
+            }
         ),
         "{error:?}"
     );

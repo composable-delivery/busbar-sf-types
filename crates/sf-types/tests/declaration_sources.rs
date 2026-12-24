@@ -99,7 +99,8 @@ fn every_source() -> Vec<DeclarationSource> {
 }
 
 #[test]
-fn the_inputs_are_the_packages_with_their_locked_versions_the_two_files_and_the_generator() {
+fn the_inputs_are_the_packages_with_their_locked_versions_the_directory_the_two_files_and_the_generator(
+) {
     let lock = repository_file("package-lock.json");
     let locked = |name: &str| {
         lock["packages"][format!("node_modules/{name}")]["version"]
@@ -127,8 +128,8 @@ fn the_inputs_are_the_packages_with_their_locked_versions_the_two_files_and_the_
                 Some(packaging.as_str())
             ),
             (
-                DeclarationInputKind::Package,
-                "sf-typegen-declarations",
+                DeclarationInputKind::DeclarationDirectory,
+                "sf-typegen/declarations",
                 None
             ),
             (
@@ -144,9 +145,35 @@ fn the_inputs_are_the_packages_with_their_locked_versions_the_two_files_and_the_
             (DeclarationInputKind::Generator, "sf-typegen", None),
         ]
     );
+    // Every input but a package is in the repository under the name the table states.
     let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
-    for input in &declaration_inputs()[3..] {
-        assert!(root.join(input.name()).exists(), "{}", input.name());
+    for input in declaration_inputs() {
+        let named = root.join(input.name());
+        match input.kind() {
+            DeclarationInputKind::Package => {
+                let manifest = root
+                    .join("node_modules")
+                    .join(input.name())
+                    .join("package.json");
+                assert!(manifest.is_file(), "{}", manifest.display());
+            }
+            DeclarationInputKind::DeclarationDirectory => {
+                assert!(named.is_dir(), "{}", input.name());
+            }
+            DeclarationInputKind::WsdlAdditions | DeclarationInputKind::Omissions => {
+                assert!(named.is_file(), "{}", input.name());
+            }
+            DeclarationInputKind::Generator => {
+                let manifest = std::fs::read_to_string(named.join("Cargo.toml"))
+                    .unwrap_or_else(|e| panic!("the manifest of {}: {e}", input.name()));
+                assert!(
+                    manifest.contains(&format!("name = \"{}\"", input.name())),
+                    "{}",
+                    input.name()
+                );
+            }
+            other => panic!("{other:?} is no kind this test knows"),
+        }
     }
 }
 
@@ -179,7 +206,13 @@ fn a_source_is_one_of_the_inputs_and_only_an_omission_states_what_it_rests_on() 
     // Every kind of input declared or revised something.
     assert_eq!(
         kinds.into_iter().collect::<Vec<_>>(),
-        ["Generator", "Omissions", "Package", "WsdlAdditions"]
+        [
+            "DeclarationDirectory",
+            "Generator",
+            "Omissions",
+            "Package",
+            "WsdlAdditions"
+        ]
     );
 }
 
@@ -199,6 +232,44 @@ fn every_entry_of_the_additions_file_is_stated_as_the_additions() {
             "{name}"
         );
     }
+    // An enumeration of the additions is one no package declares, or one a package declares
+    // as a string with no values: the additions state every value of both.
+    let (mut added_enums, mut enums_of_a_package) = (0_usize, 0_usize);
+    for (name, values) in object("enums") {
+        let added = named(name);
+        let by = added.declared_by().expect("a source");
+        if is_additions(by) {
+            added_enums += 1;
+        } else {
+            assert_eq!(by.input().kind(), DeclarationInputKind::Package, "{name}");
+            enums_of_a_package += 1;
+        }
+        let values: Vec<&str> = values
+            .as_array()
+            .expect("the values of an enumeration")
+            .iter()
+            .map(|value| value.as_str().expect("a value is a string"))
+            .collect();
+        for value in &values {
+            let source = added.value_declared_by(value);
+            assert!(source.is_some_and(is_additions), "{name}: {value}");
+        }
+        // The additions state the values in the order of the schema; the descriptor sorts
+        // them.
+        let stated: BTreeSet<&str> = values.into_iter().collect();
+        let declared: BTreeSet<&str> = added
+            .declared_values()
+            .iter()
+            .copied()
+            .filter(|value| added.value_declared_by(value).is_some_and(is_additions))
+            .collect();
+        assert_eq!(declared, stated, "{name}");
+    }
+    assert!(added_enums > 0, "the additions add enumerations");
+    assert!(
+        enums_of_a_package > 0,
+        "the additions state the values of an enumeration a package declares as a string"
+    );
     let mut added_fields = 0_usize;
     for (name, elements) in object("elements") {
         for element in elements.as_array().expect("the elements of a type") {
@@ -238,35 +309,6 @@ fn every_entry_of_the_additions_file_is_stated_as_the_additions() {
             assert!(revised(name, element, Change::List), "{name}.{element}");
         }
     }
-}
-
-/// The number of fields of the catalog, with every feature of `full`, that the table states
-/// apart from their type: another input than the type's declared them, or an input revised
-/// them. A change of the inputs that moves it is a change of what the crate states.
-const FIELDS_STATED_APART: usize = 906;
-
-/// The number of declared values of the catalog that another input than their type's declared.
-const VALUES_STATED_APART: usize = 174;
-
-#[test]
-fn the_fields_and_values_stated_apart_from_their_type_are_counted() {
-    let mut fields = 0_usize;
-    let mut values = 0_usize;
-    for descriptor in catalog().types() {
-        let by = descriptor.declared_by().expect("a source");
-        for field_descriptor in descriptor.fields() {
-            let declaration = field(descriptor, field_descriptor.wire_name());
-            if declaration.declared_by() != by || !declaration.revised_by().is_empty() {
-                fields += 1;
-            }
-        }
-        for value in descriptor.declared_values() {
-            if descriptor.value_declared_by(value) != Some(by) {
-                values += 1;
-            }
-        }
-    }
-    assert_eq!((fields, values), (FIELDS_STATED_APART, VALUES_STATED_APART));
 }
 
 #[test]

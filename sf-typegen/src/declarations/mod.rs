@@ -47,8 +47,7 @@ mod versions;
 pub use additions::AdditionsError;
 pub use declaration_facts::{
     Change, DeclarationFacts, DeclarationFactsError, Declarer, FieldRow, InputKind, InputRow,
-    OmissionBasis, PackageManifestError, RevisionRow, TypeRow, ADDITIONS_INPUT, GENERATOR_INPUT,
-    OMISSIONS_INPUT,
+    OmissionBasis, PackageManifestError, RevisionRow, TypeRow, GENERATOR_INPUT,
 };
 pub use declared::{DeclaredField, DeclaredSchema, DeclaredStruct, DeclaredTarget};
 pub use descriptor::{
@@ -70,7 +69,10 @@ pub use report::{
     UnparsedReason, UnresolvedField, UnresolvedReason,
 };
 pub use settings_table::SettingsListingError;
-pub use source::{DeclarationSource, PackageName, PackageNameError, SourceFiles};
+pub use source::{
+    DeclarationSource, PackageName, PackageNameError, RepositoryPath, RepositoryPathError,
+    SourceFiles,
+};
 pub use sources::{DeclarationSources, DuplicatePackageError};
 pub use text_kinds::{TextKindEntry, TextKindsError, TextKindsFile, TextKindsReadError};
 pub use versions::SupportedVersionsError;

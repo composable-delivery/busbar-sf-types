@@ -5,7 +5,8 @@
 crate::descriptor::declaration_statics! {
     inputs {
         package "@salesforce/types" "1.9.0", package "@salesforce/packaging" "4.25.1",
-        package "sf-typegen-declarations", wsdl_additions "sf-typegen/schema/wsdl-additions.json",
+        declaration_directory "sf-typegen/declarations",
+        wsdl_additions "sf-typegen/schema/wsdl-additions.json",
         omissions "sf-typegen/schema/omissions.toml", generator "sf-typegen",
     }
     default 0

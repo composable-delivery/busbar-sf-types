@@ -9,8 +9,11 @@ use serde::Serialize;
 #[serde(rename_all = "snake_case")]
 #[non_exhaustive]
 pub enum DeclarationInputKind {
-    /// A package of TypeScript declarations.
+    /// An npm package of TypeScript declarations.
     Package,
+    /// A directory of TypeScript declarations in the generator's repository, which holds the
+    /// declarations that no package has.
+    DeclarationDirectory,
     /// The file of the types, elements and enum values that Metadata API WSDL files hold and
     /// the packages lack.
     WsdlAdditions,
@@ -63,9 +66,10 @@ impl DeclarationInput {
         self.kind
     }
 
-    /// Returns the name of the input: the name of a package, such as `@salesforce/types`; the
-    /// path of a file in the generator's repository, such as
-    /// `sf-typegen/schema/wsdl-additions.json`; or the generator's package name, `sf-typegen`.
+    /// Returns the name of the input: the name of an npm package, such as
+    /// `@salesforce/types`; the path of a directory or a file in the generator's repository,
+    /// such as `sf-typegen/declarations` or `sf-typegen/schema/wsdl-additions.json`; or the
+    /// generator's package name, `sf-typegen`.
     #[must_use]
     pub const fn name(&self) -> &'static str {
         self.name
@@ -73,8 +77,8 @@ impl DeclarationInput {
 
     /// Returns the version that the `package.json` of a package states.
     ///
-    /// It is `None` for a package with no `package.json`, and for every input that is not a
-    /// [`Package`](DeclarationInputKind::Package).
+    /// It is `None` for a package whose `package.json` the generator was not given, and for
+    /// every input that is not a [`Package`](DeclarationInputKind::Package).
     #[must_use]
     pub const fn version(&self) -> Option<&'static str> {
         self.version
@@ -82,8 +86,8 @@ impl DeclarationInput {
 }
 
 /// Returns every input of the generator that declares types, fields or enum values, in the
-/// order the generator merges them: the packages, the WSDL additions, the omissions, then the
-/// generator.
+/// order the generator merges them: the packages and the directory of declarations, the WSDL
+/// additions, the omissions, then the generator.
 ///
 /// # Examples
 ///

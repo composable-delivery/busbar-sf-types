@@ -3,7 +3,8 @@
 /// Defines the statics of the generated `declaration_table` module: `INPUTS`, the inputs of
 /// the generator; `DEFAULT`, the source of every generated type that has no row; and `TYPES`,
 /// a row for each other type, sorted by module and Rust name as the lookup by binary search
-/// needs.
+/// needs. A table that states no `default` has a row for every type, and its `DEFAULT` is
+/// `None`.
 ///
 /// A source is the index of its input in `inputs`, alone or, for an entry of the omissions, in
 /// parentheses with what the entry rests on: `(4 retrieve)`, `(4 evidence "https://…")` or
@@ -20,7 +21,7 @@
 macro_rules! declaration_statics {
     (
         inputs { $($kind:ident $name:literal $($version:literal)?,)* }
-        default $default:tt
+        $(default $default:tt)?
         $(numeric_kind_by $numeric:tt)?
         types {
             $($module:literal $rust_name:literal $by:tt
@@ -31,7 +32,8 @@ macro_rules! declaration_statics {
         pub(crate) static INPUTS: &[DeclarationInput] = &[$(
             $crate::descriptor::declaration_statics!(@input $kind $name $($version)?)
         ),*];
-        pub(crate) static DEFAULT: DeclarationSource = $crate::descriptor::declaration_statics!(@source $default);
+        pub(crate) static DEFAULT: Option<DeclarationSource> =
+            $crate::descriptor::declaration_statics!(@default $($default)?);
         $(
             static NUMERIC_KIND: &[$crate::descriptor::Revision] =
                 &[$crate::descriptor::Revision::new(
@@ -58,6 +60,19 @@ macro_rules! declaration_statics {
     };
     (@input package $name:literal) => {
         DeclarationInput::new($crate::descriptor::DeclarationInputKind::Package, $name, None)
+    };
+    (@default) => {
+        None
+    };
+    (@default $default:tt) => {
+        Some($crate::descriptor::declaration_statics!(@source $default))
+    };
+    (@input declaration_directory $name:literal) => {
+        DeclarationInput::new(
+            $crate::descriptor::DeclarationInputKind::DeclarationDirectory,
+            $name,
+            None,
+        )
     };
     (@input wsdl_additions $name:literal) => {
         DeclarationInput::new($crate::descriptor::DeclarationInputKind::WsdlAdditions, $name, None)

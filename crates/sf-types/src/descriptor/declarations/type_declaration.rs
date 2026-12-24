@@ -38,7 +38,8 @@ impl TypeDeclaration {
 /// Returns the value of the entry of `table`, sorted by name, that is named `name`.
 fn find<T: Copy>(table: &[(&'static str, T)], name: &str) -> Option<T> {
     let found = table.binary_search_by(|(entry, _)| (*entry).cmp(name));
-    Some(table[found.ok()?].1)
+    let (_, value) = table.get(found.ok()?)?;
+    Some(*value)
 }
 
 /// What the table states of one generated type.
@@ -52,41 +53,39 @@ struct Stated {
 /// The declaring input of a type, of its fields and of its enum values. Only the
 /// `declaration-sources` feature has these methods.
 ///
-/// The generated table has a row for a type that the table's default input did not declare, or
-/// that has a field or a value another input than its own declared or revised. A generated
-/// type without a row was declared by the default input, with all of its fields and values.
-///
-/// | Descriptor | Found |
-/// |---|---|
-/// | of a generated type | its declaration |
-/// | built with [`new`](Self::new) under the Salesforce name, the module and the Rust name of a generated type that is compiled in | that type's declaration |
-/// | any other | `None` |
+/// A descriptor has a declaration when it is the descriptor of a generated type that is
+/// compiled in: equal to it in every part. A descriptor built with [`new`](Self::new) under
+/// the names of a generated type is not that type's descriptor unless it states the same kind,
+/// fields and everything else, and otherwise has no declaration.
 impl TypeDescriptor {
-    /// What the table states of this type, or `None` when the catalog of this build has no
-    /// type of this Salesforce name, module and Rust name.
+    /// What the table states of this type, or `None` when this is not the descriptor of a
+    /// type of the catalog of this build.
     fn stated_declaration(&self) -> Option<Stated> {
+        let types = catalog().types();
         let key = (self.salesforce_name, self.module, self.rust_name);
-        catalog()
-            .types()
+        let found = types
             .binary_search_by(|t| (t.salesforce_name, t.module, t.rust_name).cmp(&key))
             .ok()?;
+        if types.get(found).copied() != Some(self) {
+            return None;
+        }
         let key = (self.module, self.rust_name);
-        let row = TYPES.binary_search_by(|row| (row.module, row.rust_name).cmp(&key));
-        Some(match row {
-            Ok(found) => {
-                let row = &TYPES[found];
-                Stated {
-                    declared_by: row.declared_by,
-                    fields: row.fields,
-                    values: row.values,
-                }
-            }
-            Err(_) => Stated {
-                declared_by: DEFAULT,
+        let row = TYPES
+            .binary_search_by(|row| (row.module, row.rust_name).cmp(&key))
+            .ok()
+            .and_then(|found| TYPES.get(found));
+        match row {
+            Some(row) => Some(Stated {
+                declared_by: row.declared_by,
+                fields: row.fields,
+                values: row.values,
+            }),
+            None => Some(Stated {
+                declared_by: DEFAULT?,
                 fields: &[],
                 values: &[],
-            },
-        })
+            }),
+        }
     }
 
     /// Returns the input that declared this type, or `None` for a descriptor of no type that
@@ -185,11 +184,69 @@ mod tests {
     fn no_row_restates_the_default() {
         let restated: Vec<(&str, &str)> = TYPES
             .iter()
-            .filter(|r| r.declared_by == DEFAULT && r.fields.is_empty() && r.values.is_empty())
+            .filter(|r| {
+                Some(r.declared_by) == DEFAULT && r.fields.is_empty() && r.values.is_empty()
+            })
             .map(|r| (r.module, r.rust_name))
             .collect();
         assert_eq!(restated, []);
-        assert_eq!(DEFAULT.omission_basis(), None);
+        assert_eq!(DEFAULT.and_then(|source| source.omission_basis()), None);
+    }
+
+    /// A table of one input that states no default, and a row for its one type.
+    mod without_default {
+        crate::descriptor::declaration_statics! {
+            inputs {
+                declaration_directory "tools/declarations",
+            }
+            types {
+                "example" "Widget" 0,
+            }
+        }
+    }
+
+    #[test]
+    fn a_table_that_states_no_default_has_none() {
+        assert_eq!(without_default::DEFAULT, None);
+        let [input] = without_default::INPUTS else {
+            panic!("the table has one input");
+        };
+        assert_eq!(input.kind(), DeclarationInputKind::DeclarationDirectory);
+        assert_eq!(input.name(), "tools/declarations");
+        assert_eq!(input.version(), None);
+        let [row] = without_default::TYPES else {
+            panic!("the table has one row");
+        };
+        assert_eq!(row.declared_by.input(), input);
+    }
+
+    #[test]
+    fn a_descriptor_that_only_shares_the_names_of_a_generated_type_has_no_declaration() {
+        let Some(generated) = catalog()
+            .types()
+            .iter()
+            .copied()
+            .find(|t| !t.fields.is_empty())
+        else {
+            panic!("the catalog has a type with a field");
+        };
+        assert!(generated.declared_by().is_some());
+        // The same Salesforce name, kind, module, feature and Rust name, and no field.
+        let impostor = TypeDescriptor::new(
+            generated.rust_name,
+            generated.salesforce_name,
+            generated.kind,
+            generated.module,
+            generated.feature,
+        );
+        assert_ne!(impostor, *generated);
+        assert_eq!(impostor.declared_by(), None);
+        let field = generated.fields.first().expect("a field");
+        assert!(generated.field_declaration(field.wire_name()).is_some());
+        assert_eq!(impostor.field_declaration(field.wire_name()), None);
+        // A copy that is equal in every part is the type's descriptor.
+        let copy = *generated;
+        assert_eq!(copy.declared_by(), generated.declared_by());
     }
 
     #[test]

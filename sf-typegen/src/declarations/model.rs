@@ -7,8 +7,7 @@ use super::naming::{field_ident_name, pascal_case, snake_case, type_ident_name};
 use super::resolution::{Binding, DeclarationId, Program, ResolveError};
 use super::typescript::{Definition, Member, TsKind, TsType};
 use super::{
-    GenerationError, Multiplicity, OmissionsError, PackageName, Presence, ScalarKind, TypeKind,
-    UnresolvedReason,
+    GenerationError, Multiplicity, OmissionsError, Presence, ScalarKind, TypeKind, UnresolvedReason,
 };
 use crate::categories::{ABSTRACT_METADATA_BASES, INDEX_TYPES};
 use crate::categorizer::{Categorizer, Category};
@@ -98,8 +97,8 @@ pub(super) struct GenType {
 /// the origin of the type that holds it.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub(super) enum Origin {
-    /// A file of the package's source.
-    Package(PackageName),
+    /// A file of the source at this place among the sources, in the order they were given.
+    Source(usize),
     /// The schema additions.
     Additions,
     /// The omissions.

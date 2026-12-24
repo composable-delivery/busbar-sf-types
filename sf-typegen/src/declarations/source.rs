@@ -3,7 +3,7 @@
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
 use std::fmt;
-use std::path::{Path, PathBuf};
+use std::path::{Component, Path, PathBuf};
 use std::str::FromStr;
 
 /// The name of an npm package, such as `@salesforce/types` or `@salesforce/packaging`.
@@ -97,6 +97,93 @@ pub struct PackageNameError {
     pub name: String,
 }
 
+/// The path of a file or a directory in the generator's repository, relative to its root and
+/// written with `/`, such as `sf-typegen/schema/omissions.toml`.
+///
+/// The generated declaration table names an input that is no package by this path, so the path
+/// is one that anyone with the repository can open: relative, of UTF-8 names, and without `..`.
+#[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
+#[serde(try_from = "String", into = "String")]
+pub struct RepositoryPath(String);
+
+impl RepositoryPath {
+    /// Creates the repository path that `path` is when read from the repository's root.
+    ///
+    /// A leading `./` is dropped.
+    ///
+    /// # Errors
+    ///
+    /// Returns [`RepositoryPathError`] when `path` is empty or absolute, has a `..`, or has a
+    /// name that is not UTF-8.
+    pub fn new(path: impl AsRef<Path>) -> Result<Self, RepositoryPathError> {
+        let path = path.as_ref();
+        let refused = || RepositoryPathError {
+            path: path.to_path_buf(),
+        };
+        let mut names = Vec::new();
+        for component in path.components() {
+            match component {
+                Component::CurDir => {}
+                Component::Normal(name) => names.push(name.to_str().ok_or_else(refused)?),
+                Component::Prefix(_) | Component::RootDir | Component::ParentDir => {
+                    return Err(refused());
+                }
+            }
+        }
+        if names.is_empty() {
+            return Err(refused());
+        }
+        Ok(Self(names.join("/")))
+    }
+
+    /// Returns the path as written with `/`, such as `sf-typegen/declarations`.
+    #[must_use]
+    pub fn as_str(&self) -> &str {
+        &self.0
+    }
+}
+
+impl fmt::Display for RepositoryPath {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.write_str(&self.0)
+    }
+}
+
+impl TryFrom<String> for RepositoryPath {
+    type Error = RepositoryPathError;
+
+    fn try_from(path: String) -> Result<Self, Self::Error> {
+        Self::new(path)
+    }
+}
+
+impl From<RepositoryPath> for String {
+    fn from(path: RepositoryPath) -> Self {
+        path.0
+    }
+}
+
+/// The error of [`RepositoryPath::new`]: the path is not one relative to a repository's root.
+#[derive(Debug, Clone, PartialEq, Eq, thiserror::Error)]
+#[error("`{}` is not a path under the root of the repository: it is empty, absolute, has a `..` or is not UTF-8", path.display())]
+pub struct RepositoryPathError {
+    /// The path that was given.
+    pub path: PathBuf,
+}
+
+/// What a [`DeclarationSource`] is stated to be, which the generated declaration table names
+/// it by.
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
+enum Identity {
+    /// An npm package whose version nothing states.
+    #[default]
+    Package,
+    /// An npm package whose version the `package.json` at this path states.
+    PackageWithManifest(PathBuf),
+    /// A directory of declarations in the generator's repository, at this path.
+    RepositoryDirectory(RepositoryPath),
+}
+
 /// Which files of a [`DeclarationSource`] the generator reads.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub enum SourceFiles {
@@ -115,12 +202,21 @@ pub enum SourceFiles {
 /// TypeScript's file lookup (`.ts`, then `.d.ts`, then `<subpath>/index.ts`, then
 /// `<subpath>/index.d.ts`). The exports are those of the package's `package.json`
 /// `exports` field, which the caller reads and passes in.
+///
+/// The generated declaration table names each source as an input. A source is named as the
+/// package it is, with the version of the `package.json` given to
+/// [`with_manifest`](Self::with_manifest) when one is given. A source that is no npm package
+/// but a directory of declarations kept in the generator's repository is stated with
+/// [`in_repository_at`](Self::in_repository_at) and is named by that path; its package name
+/// then serves only to resolve imports.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct DeclarationSource {
     package: PackageName,
     root: PathBuf,
     files: SourceFiles,
     exports: BTreeMap<String, PathBuf>,
+    #[serde(default)]
+    identity: Identity,
 }
 
 impl DeclarationSource {
@@ -145,6 +241,7 @@ impl DeclarationSource {
             root: root.into(),
             files: SourceFiles::AllUnderRoot,
             exports: BTreeMap::new(),
+            identity: Identity::Package,
         }
     }
 
@@ -160,6 +257,53 @@ impl DeclarationSource {
             root: root.into(),
             files: SourceFiles::Listed(files.into_iter().collect()),
             exports: BTreeMap::new(),
+            identity: Identity::Package,
+        }
+    }
+
+    /// States that `manifest` is the `package.json` of the package.
+    ///
+    /// The generation reads exactly that file for the package's version. It replaces what
+    /// [`in_repository_at`](Self::in_repository_at) stated.
+    ///
+    /// # Errors
+    ///
+    /// [`generate`](super::DeclarationSources::generate) returns
+    /// [`DeclarationFactsError::PackageManifest`](super::DeclarationFactsError::PackageManifest)
+    /// when the file cannot be read, is not a JSON object, names another package or states no
+    /// version as a string.
+    #[must_use]
+    pub fn with_manifest(mut self, manifest: impl Into<PathBuf>) -> Self {
+        self.identity = Identity::PackageWithManifest(manifest.into());
+        self
+    }
+
+    /// States that the source is no npm package but the directory `path` of the generator's
+    /// repository, which the generated declaration table names it by.
+    ///
+    /// It replaces what [`with_manifest`](Self::with_manifest) stated.
+    #[must_use]
+    pub fn in_repository_at(mut self, path: RepositoryPath) -> Self {
+        self.identity = Identity::RepositoryDirectory(path);
+        self
+    }
+
+    /// Returns the `package.json` stated for the package, if one was.
+    #[must_use]
+    pub fn manifest(&self) -> Option<&Path> {
+        match &self.identity {
+            Identity::PackageWithManifest(manifest) => Some(manifest),
+            Identity::Package | Identity::RepositoryDirectory(_) => None,
+        }
+    }
+
+    /// Returns the path of the source in the generator's repository, for a source stated to
+    /// be a directory of it.
+    #[must_use]
+    pub fn repository_directory(&self) -> Option<&RepositoryPath> {
+        match &self.identity {
+            Identity::RepositoryDirectory(path) => Some(path),
+            Identity::Package | Identity::PackageWithManifest(_) => None,
         }
     }
 
