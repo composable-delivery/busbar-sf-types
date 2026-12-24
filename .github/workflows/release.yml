@@ -40,6 +40,7 @@ jobs:
       contents: read
       actions: read
       checks: read
+      pull-requests: read
     steps:
       # The whole history: the commit is compared with origin/main.
       - uses: actions/checkout@v7
@@ -118,6 +119,19 @@ jobs:
             exit 1
           fi
 
+      # On a push to main, ci.yml succeeds when regenerating changes the types: it opens a pull
+      # request with the difference. That request being open means the committed types are stale.
+      - name: Check that no regenerated types wait for this commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          branches=$(gh api --paginate "repos/$GITHUB_REPOSITORY/pulls?state=open&per_page=100" \
+            --jq '.[].head.ref')
+          if grep "^auto-regen/types-${GITHUB_SHA::7}-" <<< "$branches"; then
+            echo "::error::Regenerating $GITHUB_SHA changes the types: merge that pull request first"
+            exit 1
+          fi
+
       - name: Check the feature registry
         run: ruby scripts/check-feature-registry.rb
 
@@ -137,7 +151,8 @@ jobs:
         with:
           command: check
 
-      # No CI job builds `full`, for the memory its JSON Schema derives take.
+      # CI builds every feature together only inside its regeneration job (scripts/generate.sh);
+      # this checks `full` on its own, with the locked dependencies.
       - name: Check the full feature
         run: cargo check -p "$CRATE" --features full --locked
         env:
