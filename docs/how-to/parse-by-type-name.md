@@ -99,6 +99,110 @@ fn main() -> Result<(), busbar_sf_types::traits::XmlError> {
 
 `descriptor::nil_required_elements` is the third check. Each function returns at most `descriptor::UNDECLARED_MAX_REPORTED` findings.
 
+## Check a folder of documents without an org
+
+To validate the files of a repository, take the type of each document from its root element, and report every finding by the path of its element. `parse_component` returns the first of the three kinds of finding only, so `check_document` then calls the three functions of `descriptor` with the descriptor that `descriptor::catalog` holds for the name:
+
+<!-- example: crates/sf-types/examples/document_checks_and_dyn_component.rs#check-document -->
+```rust
+/// Returns every finding of one metadata document, checked as the type its root element names.
+/// An empty result means the document reads as that type.
+fn check_document(xml: &str) -> Result<Vec<String>, Box<dyn std::error::Error>> {
+    use busbar_sf_types::descriptor::{
+        catalog, nil_required_elements, undeclared_elements, undeclared_values,
+    };
+    use busbar_sf_types::document::Document;
+    use busbar_sf_types::dyn_component::{parse_component, ParseComponentError};
+
+    let document = match Document::parse(xml) {
+        Ok(document) => document,
+        Err(error) => return Ok(vec![error.to_string()]),
+    };
+    let type_name = document.root_local_name();
+
+    match parse_component(type_name, xml) {
+        Ok(_) => Ok(Vec::new()),
+        // `parse_component` stops at the first kind of finding. Ask for all three.
+        Err(
+            ParseComponentError::Undeclared(_)
+            | ParseComponentError::UndeclaredValues(_)
+            | ParseComponentError::NilRequired(_),
+        ) => {
+            let descriptor = catalog()
+                .types_named(type_name)
+                .next()
+                .ok_or("a type that was checked has a descriptor")?;
+            let mut findings = Vec::new();
+            for found in undeclared_elements(descriptor, xml)? {
+                findings.push(format!("{}: not declared", found.path()));
+            }
+            for found in undeclared_values(descriptor, xml)? {
+                let name = found.enum_type().rust_name();
+                findings.push(format!("{}: not a value of {name}", found.path()));
+            }
+            for found in nil_required_elements(descriptor, xml)? {
+                findings.push(format!("{}: nil, but a value is required", found.path()));
+            }
+            Ok(findings)
+        }
+        // No enabled type has the name, or the content does not read as the type.
+        Err(error) => Ok(vec![error.to_string()]),
+    }
+}
+```
+
+`check_folder` reads every file under a folder that starts as XML does, so that the source files beside the documents of `classes` and `triggers` are passed over:
+
+<!-- example: crates/sf-types/examples/document_checks_and_dyn_component.rs#check-folder -->
+```rust
+/// The findings of each file that has any.
+type Failed = std::collections::BTreeMap<std::path::PathBuf, Vec<String>>;
+/// A check of one document, such as `check_document`.
+type Check = fn(&str) -> Result<Vec<String>, Box<dyn std::error::Error>>;
+
+/// Checks every file under `folder` that starts as XML does. Returns the number of files
+/// checked and the findings `check` returns for each file that has any.
+fn check_folder(
+    folder: &std::path::Path,
+    check: Check,
+) -> Result<(usize, Failed), Box<dyn std::error::Error>> {
+    let mut checked = 0;
+    let mut failed = Failed::new();
+    let mut folders = vec![folder.to_path_buf()];
+    while let Some(folder) = folders.pop() {
+        for entry in std::fs::read_dir(folder)? {
+            let path = entry?.path();
+            if path.is_dir() {
+                folders.push(path);
+                continue;
+            }
+            let bytes = std::fs::read(&path)?;
+            let text = bytes.strip_prefix(b"\xef\xbb\xbf").unwrap_or(&bytes);
+            if !text.trim_ascii_start().starts_with(b"<") {
+                continue; // source code and other files that are not documents
+            }
+            checked += 1;
+            let findings = match std::str::from_utf8(&bytes) {
+                Ok(xml) => check(xml)?,
+                Err(_) => vec!["not UTF-8".to_owned()],
+            };
+            if !findings.is_empty() {
+                failed.insert(path, findings);
+            }
+        }
+    }
+    Ok((checked, failed))
+}
+```
+
+Call it as `check_folder(folder, check_document)`. [`document_checks_and_dyn_component.rs`](https://github.com/composable-delivery/busbar-sf-types/blob/main/crates/sf-types/examples/document_checks_and_dyn_component.rs) does so on four folders of retrieved metadata, with the features `dyn-component`, `apex`, `integration` and `permissions`. What this does and does not check:
+
+- Enable the feature of every type the folder can hold. A type whose feature is off is reported as `no metadata component type is named ...`, as a misspelled name is.
+- The type comes from the root element, so a file with the wrong root element is checked as that type.
+- Each function of `descriptor` returns at most `descriptor::UNDECLARED_MAX_REPORTED` (1000) findings for a document.
+- The checks are of element and attribute names, enum values and `xsi:nil`. A document whose names and values are declared can still fail to read, for instance when a required element whose type is an enum or a date is absent. `check_document` reports that as `the document is not valid for the type`. Nothing here checks references between files or the rules an org applies on deploy.
+- The types are checked against what orgs return at API versions 66.0 to 68.0. To check as the version a package states, see [Check a document as an API version](./check-as-an-api-version.md).
+
 ## Read and update a `Document`
 
 `dyn_component::read_component(type_name, &Document)` reads a [`Document`](./change-a-document.md) as the named type, with the checks `parse_component` makes, except that a root element of another name is `ParseComponentError::Xml`, not `Undeclared`. `dyn_component::update_component(&mut Document, &dyn DynComponent)` writes a component back into it and returns a `document::UpdateError` when it cannot, which leaves the document unchanged.

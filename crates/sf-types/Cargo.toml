@@ -76,6 +76,18 @@ required-features = ["accountplans"]
 name = "canonical_tree"
 required-features = ["canonical", "all-types", "registry"]
 
+[[example]]
+name = "typed_xml_documents"
+required-features = ["apex"]
+
+[[example]]
+name = "document_model"
+required-features = ["apex"]
+
+[[example]]
+name = "document_checks_and_dyn_component"
+required-features = ["dyn-component", "apex", "integration", "permissions"]
+
 [[test]]
 name = "moved_to_common"
 required-features = ["common"]
