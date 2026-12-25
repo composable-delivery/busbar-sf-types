@@ -34,6 +34,8 @@ const SETS = {
   'api-versions': ['api-versions', 'api-versions'],
   builders: ['builders', 'builders'],
   canonical: ['canonical', 'canonical-digests'],
+  'declaration-sources': ['declaration-sources', 'declaration-sources'],
+  'documentation-links': ['documentation-links', 'documentation-links'],
   'dyn-component': ['dyn-component', 'document-checks-and-dyn-component'],
   origin: ['origin', 'sobjects-record-id-values'],
   registry: ['registry', 'registry'],
