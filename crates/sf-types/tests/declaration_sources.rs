@@ -145,18 +145,13 @@ fn the_inputs_are_the_packages_with_their_locked_versions_the_directory_the_two_
             (DeclarationInputKind::Generator, "sf-typegen", None),
         ]
     );
-    // Every input but a package is in the repository under the name the table states.
+    // Every input but a package is in the repository under the name the table states. The
+    // packages are compared with the lock file above, and need not be installed.
     let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
     for input in declaration_inputs() {
         let named = root.join(input.name());
         match input.kind() {
-            DeclarationInputKind::Package => {
-                let manifest = root
-                    .join("node_modules")
-                    .join(input.name())
-                    .join("package.json");
-                assert!(manifest.is_file(), "{}", manifest.display());
-            }
+            DeclarationInputKind::Package => {}
             DeclarationInputKind::DeclarationDirectory => {
                 assert!(named.is_dir(), "{}", input.name());
             }
