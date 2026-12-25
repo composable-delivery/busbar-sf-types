@@ -58,10 +58,11 @@
 //!
 //! `--declarations`, `--overlays`, `--documentation-pages`, `--registry`, `--additions`,
 //! `--omissions`, `--text-kinds`, `--api-versions` and `--api-version-evidence` each name an
-//! input the generation can do without. The evidence corrects the history, so it is read and
-//! has no effect when there is no history. One that is given names a file or a directory that exists, or the command fails.
-//! One that is left to its default is read when the default exists; when it does not, the
-//! generation has no such input and the command says so on standard error.
+//! input the generation can do without. An input that is given names a file or a directory
+//! that exists, or the command fails. One that is left to its default is read when the default
+//! exists; when it does not, the generation has no such input and the command says so on
+//! standard error. The evidence corrects the history, so it is read and has no effect when
+//! there is no history.
 //!
 //! The generated declaration table names `--declarations`, `--additions` and `--omissions` by
 //! their paths in the repository: each with its symbolic links resolved, relative to
