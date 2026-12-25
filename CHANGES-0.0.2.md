@@ -68,6 +68,8 @@ The crate documentation and README of 0.0.1 named the dependency `sf-generated-t
 
 A type's module is chosen by which components use it. Import a type from the crate root: that path is the same whichever module holds the type, and is there when the feature of that module is enabled, which [can be another feature than in 0.0.1](#breaking-cargo-features). [Types whose module path changed](#types-whose-module-path-changed-1387) lists every move.
 
+The glob re-exports of 0.0.1 also put the modules themselves at the crate root and in `prelude`. Those paths are gone: `busbar_sf_types::flows::Flow` is `busbar_sf_types::metadata::flows::Flow` or `busbar_sf_types::Flow`, and the same holds for every other category module of `metadata`. `prelude::enums`, `prelude::org_settings` and `prelude::packages` are gone with them; the modules are `common`, `settings::org_settings` and `packaging::packages`.
+
 `prelude` exports the types of the enabled modules in both versions. In 0.0.2 it also exports the traits `MetadataType`, `WithContent`, `DeclaredEnum` and `Described`, and the function `descriptor::catalog`.
 
 ## Breaking: optional and required fields
@@ -119,6 +121,8 @@ An `ObjectName` is an API name: an ASCII letter, then ASCII letters, digits and 
 | Undeclared text | refused by serde's derive | in a document, refused by the typed read with `XmlError::UndeclaredValues`; in JSON, refused with serde's unknown-variant error, which holds the text and lists the declared values |
 
 The declarations of 0.0.2 are not those of 0.0.1, so an enum can also have lost or gained values: see [values removed](#enum-values-removed). Variants that only changed their name are under [variants renamed](#enum-variants-renamed).
+
+The generated enums are not `#[non_exhaustive]`, and 107 of them gained values (about 1,800 in all), so a `match` on one of them with no wildcard arm can stop compiling: add the new arms or a wildcard. A variant's discriminant is its position in the declaration, and the positions moved: 516 variants of 46 enums have another discriminant than in 0.0.1 (`BatchCalcProcessType::FinancialSummaryRollup` was 27 and is 22). Code that casts a variant with `as`, or stored the number, reads the text instead, with `as_str()`.
 
 Every generated enum implements `declared_enum::DeclaredEnum`: `DECLARED` is the text of each declared value in declaration order, `declared(&str)` returns the value of a text, and `as_str()` returns the text of a value. Its JSON Schema is `{"type": "string", "enum": [<declared>]}`.
 
@@ -185,7 +189,7 @@ The list is kept by hand in `sf-typegen/src/declarations/secret_fields.rs`. A se
 | `XmlSerializable` | no implementations | implemented for every `MetadataType`, so an implementation of it outside the crate is removed |
 | `ToolingType` | absent | the Tooling records, with `TOOLING_TYPE_NAME` |
 | `PackageComponent::package_member()` | `full_name()` | `api_name()`, as an owned `String`; the return type is unchanged |
-| `XmlError` | `Clone`; `Serialize(String)`, `Deserialize(String)` | `#[non_exhaustive]`, not `Clone`; `Serialize` and `Deserialize` hold a `Box<dyn Error + Send + Sync>`, which is the `source()`, and have a fixed message; new variants `Undeclared`, `UndeclaredValues`, `NilRequired` and, with `api-versions`, `UnsupportedApiVersion` |
+| `XmlError` | `Clone`, `UnwindSafe` and `RefUnwindSafe`; `Serialize(String)`, `Deserialize(String)` | `#[non_exhaustive]`, not `Clone`, and neither `UnwindSafe` nor `RefUnwindSafe`, because it holds a boxed error: wrap it in `AssertUnwindSafe` to carry it across `catch_unwind`; `Serialize` and `Deserialize` hold a `Box<dyn Error + Send + Sync>`, which is the `source()`, and have a fixed message; new variants `Undeclared`, `UndeclaredValues`, `NilRequired` and, with `api-versions`, `UnsupportedApiVersion` |
 
 What to change: a `match` on `XmlError` needs a wildcard arm, and code that used the `String` of a variant uses `source()`. An implementation of `MetadataType` outside the crate implements `descriptor::Described` and drops the removed constants and methods. Generic code over a nested type that lost `MetadataType` works on the component that holds it: see [the list](#metadatatype-lost-type-still-generated-837).
 

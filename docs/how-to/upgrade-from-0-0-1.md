@@ -64,7 +64,7 @@ use busbar_sf_types::{
 };
 ```
 
-The same holds for `common::enums` and `uncategorized`, which are removed. The traits stay in `busbar_sf_types::traits`.
+The same holds for `common::enums` and `uncategorized`, which are removed. So are the category modules at the crate root and the modules of `prelude`: `busbar_sf_types::flows::Flow` and `prelude::enums::FilterOperation` become `busbar_sf_types::Flow` and `busbar_sf_types::FilterOperation`. The traits stay in `busbar_sf_types::traits`.
 
 ## 3. Rename the enum variants
 
@@ -85,6 +85,8 @@ let operation = FilterOperation::NotEqual;
 ```
 
 An enum can also have lost values, because Salesforce's declarations changed: see [values removed](../../CHANGES-0.0.2.md#enum-values-removed).
+
+An enum can also have gained values: 107 did. A `match` with no wildcard arm on one of them reports the missing arms; add them or a wildcard. The numbers of the variants moved too, so replace a cast with `as` by `as_str()`, which gives the declared text.
 
 ## 4. Fix the field values
 
