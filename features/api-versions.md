@@ -104,7 +104,7 @@ Nothing exists today. Benches in `crates/sf-types/benches/` (by_feature, canonic
 ## Open questions for the maintainers
 
 1. Is there a plan to widen `SUPPORTED_API_VERSIONS` below 66.0, for example by mining older describe replies or the `@salesforce/types` history? Or should an out-of-window version fall back to the check without a version, as an option?
-2. Should the docs publish coverage counts (80 types, 213 fields, 0 values) and regenerate them in CI?
+2. Should the docs publish coverage counts (79 types, 202 fields, 0 values) and regenerate them in CI?
 3. Is the absence of enum-value ranges expected, given that `describeValueType` was the source, or is it a gap in the generator?
 4. Should former members be accepted at the versions that declared them, with an explicit "the types cannot hold this" finding instead of an undeclared one?
 5. Will the history be gathered from more than one org (editions, licences) to reduce false accepts?
