@@ -100,6 +100,18 @@ required-features = ["registry"]
 name = "scratch_org_requirements"
 required-features = ["scratch-org-requirements", "packaging", "ai", "apex", "embeddedaiformfg", "marketing", "objects"]
 
+[[example]]
+name = "api_versions"
+required-features = ["api-versions", "dyn-component", "packaging", "integration", "flows", "automation"]
+
+[[example]]
+name = "canonical_digests"
+required-features = ["canonical", "automation"]
+
+[[example]]
+name = "builders"
+required-features = ["builders", "reports", "automation"]
+
 [[test]]
 name = "moved_to_common"
 required-features = ["common"]
