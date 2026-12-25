@@ -88,6 +88,18 @@ required-features = ["apex"]
 name = "document_checks_and_dyn_component"
 required-features = ["dyn-component", "apex", "integration", "permissions"]
 
+[[example]]
+name = "descriptor_and_org_support"
+required-features = ["metadata_api", "registry", "apex", "automation", "custommetadata", "integration", "objects", "reports", "settings"]
+
+[[example]]
+name = "registry"
+required-features = ["registry"]
+
+[[example]]
+name = "scratch_org_requirements"
+required-features = ["scratch-org-requirements", "packaging", "ai", "apex", "embeddedaiformfg", "marketing", "objects"]
+
 [[test]]
 name = "moved_to_common"
 required-features = ["common"]
