@@ -21,15 +21,85 @@ A category feature also enables the features of the categories its types refer t
 ## Find the feature of a type
 
 - The page of a type on [docs.rs](https://docs.rs/busbar-sf-types) states the feature that compiles it. Search for the type's name there.
-- In a build that has the type, its descriptor states the feature:
+- In a build that has the type, its descriptor states the feature. A build holds no descriptor of a type whose feature is off, so to ask about any type, build with `all-types` once.
 
-  ```rust
-  let catalog = busbar_sf_types::descriptor::catalog();
-  let apex_class = catalog.types_named("ApexClass").next().expect("ApexClass is compiled in");
-  assert_eq!(apex_class.feature(), "apex");
-  ```
+The example `type_generation_and_coverage` takes Salesforce type names and prints the feature of each and the dependency line for them:
 
-  `catalog().features()` lists the features the generator writes, enabled or not, with the features each enables.
+```bash
+cargo run -p busbar-sf-types --example type_generation_and_coverage --features all-types -- Flow Layout
+```
+
+It asks the catalog for every type of a name, since two declaration sources can declare one name:
+
+<!-- example: crates/sf-types/examples/type_generation_and_coverage.rs#features-of-a-type -->
+```rust ignore
+fn features_of(catalog: &Catalog, name: &str) -> BTreeSet<&'static str> {
+    catalog
+        .types_named(name)
+        .map(|found| found.feature())
+        .collect()
+}
+```
+
+<!-- example: crates/sf-types/examples/type_generation_and_coverage.rs#find -->
+```rust ignore
+for (name, feature) in [
+    ("ApexClass", "apex"),
+    ("CustomObject", "objects"),
+    ("CustomField", "objects"),
+    ("PermissionSet", "permissions"),
+    ("Flow", "flows"),
+] {
+    assert_eq!(features_of(&catalog, name), BTreeSet::from([feature]));
+}
+// A name that no type has, and the name of an sObject record that no other type has.
+assert!(features_of(&catalog, "ApexClas").is_empty());
+assert!(features_of(&catalog, "PermissionSetAssignment").is_empty());
+```
+
+The records of `sobjects` are not in this catalog; each has the feature `sobject-<name>`.
+
+`catalog().features()` lists the features the generator writes, enabled or not, with the features each enables. That is enough to leave out of a list the features that another one turns on already:
+
+<!-- example: crates/sf-types/examples/type_generation_and_coverage.rs#minimal-features -->
+```rust ignore
+/// Adds to `into` every feature that `feature` turns on, directly or not.
+fn enabled_by(catalog: &Catalog, feature: &str, into: &mut BTreeSet<&'static str>) {
+    let Some(descriptor) = catalog.feature(feature) else {
+        return;
+    };
+    for &other in descriptor.enables() {
+        if into.insert(other) {
+            enabled_by(catalog, other, into);
+        }
+    }
+}
+
+/// Removes from `wanted` each feature that another one of them turns on already.
+fn without_implied(catalog: &Catalog, wanted: &BTreeSet<&'static str>) -> Vec<&'static str> {
+    let mut implied = BTreeSet::new();
+    for feature in wanted {
+        enabled_by(catalog, feature, &mut implied);
+    }
+    wanted.difference(&implied).copied().collect()
+}
+```
+
+<!-- example: crates/sf-types/examples/type_generation_and_coverage.rs#implied -->
+```rust ignore
+// A category feature turns on the categories that its types refer to.
+let apex = catalog.feature("apex").expect("`apex` is generated");
+assert_eq!(apex.enables(), ["common", "packaging"]);
+assert_eq!(
+    without_implied(&catalog, &BTreeSet::from(["apex", "packaging", "objects"])),
+    ["apex", "objects"]
+);
+// Only the features that the generator writes are listed.
+assert!(catalog.feature("all-types").is_some());
+assert!(catalog.feature("registry").is_none());
+```
+
+Features written by hand, such as `registry` and `full`, are not in that list.
 
 ## Add the modules that are not categories
 

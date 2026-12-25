@@ -112,6 +112,18 @@ required-features = ["canonical", "automation"]
 name = "builders"
 required-features = ["builders", "reports", "automation"]
 
+[[example]]
+name = "sobjects_record_id_values"
+required-features = ["sobject-scratch-org-info", "sobject-permission-set-assignment"]
+
+[[example]]
+name = "json_and_schemars"
+required-features = ["schemars", "permissions"]
+
+[[example]]
+name = "type_generation_and_coverage"
+required-features = ["all-types"]
+
 [[test]]
 name = "moved_to_common"
 required-features = ["common"]
