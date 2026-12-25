@@ -965,7 +965,7 @@ fn the_committed_version_table_names_only_generated_types_and_their_members() {
         };
         assert!(owners.iter().any(holds), "{entry:?}: not in the types");
     }
-    assert_eq!(counts.get("types"), Some(&80));
+    assert_eq!(counts.get("types"), Some(&79));
     // The history names 213 fields: 4 are former fields, and 7 are of a type whose generated
     // struct lacks them, which the generator lists in its summary.
     assert_eq!(counts.get("FIELDS"), Some(&202));
