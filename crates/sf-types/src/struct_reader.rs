@@ -153,6 +153,102 @@ pub fn skip_xml_markup_attribute<'de, A: MapAccess<'de>>(map: &mut A) -> Result<
     map.next_value::<IgnoredAny>().map(drop)
 }
 
+/// A record of many fields, read by assigning each entry of a map to its field.
+///
+/// serde's derived implementation holds each field in a `let` of its own, and each `let`
+/// opens a scope inside the one before. For a record of over a thousand fields, a crate that
+/// deserializes it in a build with debug information overflows the stack of `rustc` while it
+/// writes those scopes. The generator implements this trait for such a record instead.
+pub trait ReadFields<'de>: Sized {
+    /// The name of the struct, which an error names.
+    const NAME: &'static str;
+
+    /// The names of the keys the struct reads, in the order of its fields.
+    const FIELDS: &'static [&'static str];
+
+    /// The indexes in [`FIELDS`](Self::FIELDS) of the keys that must come up.
+    const REQUIRED: &'static [usize];
+
+    /// The struct before any entry is read. A required field holds a placeholder, which no
+    /// read returns.
+    fn unset() -> Self;
+
+    /// Reads the value of the entry of the field at `index`.
+    ///
+    /// # Errors
+    ///
+    /// Returns the error of the map.
+    fn read_field<A: MapAccess<'de>>(&mut self, index: usize, map: &mut A) -> Result<(), A::Error>;
+}
+
+/// Reads a record from a map as serde's derived implementation does: a key of no field is
+/// ignored, and a field that comes up twice, or a required one that does not come up, is
+/// refused.
+///
+/// # Errors
+///
+/// Returns the deserializer's error, or that of a duplicate or a missing field.
+pub fn deserialize_fields<'de, T, D>(deserializer: D) -> Result<T, D::Error>
+where
+    T: ReadFields<'de>,
+    D: Deserializer<'de>,
+{
+    deserializer.deserialize_struct(T::NAME, T::FIELDS, FieldsVisitor(PhantomData))
+}
+
+/// The visitor that reads a `T` from a map.
+struct FieldsVisitor<T>(PhantomData<fn() -> T>);
+
+impl<'de, T: ReadFields<'de>> Visitor<'de> for FieldsVisitor<T> {
+    type Value = T;
+
+    fn expecting(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
+        write!(formatter, "struct {}", T::NAME)
+    }
+
+    fn visit_map<A: MapAccess<'de>>(self, mut map: A) -> Result<T, A::Error> {
+        let mut record = T::unset();
+        let mut seen = vec![false; T::FIELDS.len()];
+        while let Some(index) = map.next_key_seed(FieldKey::<T>(PhantomData))? {
+            let Some(index) = index else {
+                map.next_value::<IgnoredAny>()?;
+                continue;
+            };
+            if std::mem::replace(&mut seen[index], true) {
+                return Err(A::Error::duplicate_field(T::FIELDS[index]));
+            }
+            record.read_field(index, &mut map)?;
+        }
+        match T::REQUIRED.iter().find(|&&index| !seen[index]) {
+            Some(&index) => Err(A::Error::missing_field(T::FIELDS[index])),
+            None => Ok(record),
+        }
+    }
+}
+
+/// The seed that reads a key of a `T` and returns the index of its field.
+struct FieldKey<T>(PhantomData<fn() -> T>);
+
+impl<'de, T: ReadFields<'de>> DeserializeSeed<'de> for FieldKey<T> {
+    type Value = Option<usize>;
+
+    fn deserialize<D: Deserializer<'de>>(self, deserializer: D) -> Result<Self::Value, D::Error> {
+        deserializer.deserialize_identifier(self)
+    }
+}
+
+impl<'de, T: ReadFields<'de>> Visitor<'de> for FieldKey<T> {
+    type Value = Option<usize>;
+
+    fn expecting(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
+        formatter.write_str("a field name")
+    }
+
+    fn visit_str<E: Error>(self, name: &str) -> Result<Self::Value, E> {
+        Ok(T::FIELDS.iter().position(|field| *field == name))
+    }
+}
+
 /// A way to read a value of type `F` that is not `F`'s own [`Deserialize`], in place of
 /// serde's `deserialize_with`.
 pub trait ReadAs<F> {
