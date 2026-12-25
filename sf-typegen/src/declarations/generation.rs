@@ -1018,12 +1018,18 @@ impl DeclarationSources {
                 root.join("node_modules/@salesforce/packaging/lib/interfaces"),
             ),
         ];
-        let declarations = root.join("sf-typegen/declarations");
+        let invalid = |error: &dyn std::fmt::Display| GenerationError::Io {
+            path: root.to_path_buf(),
+            source: std::io::Error::other(error.to_string()),
+        };
+        let declarations = root.join(WORKSPACE_DECLARATIONS);
         if declarations.is_dir() {
-            sources.push(super::DeclarationSource::all_under_root(
-                package("sf-typegen-declarations")?,
-                declarations,
-            ));
+            let path = super::RepositoryPath::new(WORKSPACE_DECLARATIONS)
+                .map_err(|error| invalid(&error))?;
+            sources.push(
+                super::DeclarationSource::declaration_directory(declarations, path)
+                    .map_err(|error| invalid(&error))?,
+            );
         }
         DeclarationSources::new(sources)
             .map_err(|error| GenerationError::Io {
@@ -1037,6 +1043,9 @@ impl DeclarationSources {
             )
     }
 }
+
+/// The directory of the workspace's own declarations, as a path under the workspace root.
+const WORKSPACE_DECLARATIONS: &str = "sf-typegen/declarations";
 
 /// Why a generation stopped.
 #[derive(Debug, thiserror::Error)]

@@ -216,11 +216,11 @@ pub fn committed_sources() -> DeclarationSources {
         root.join("node_modules/@salesforce/packaging/lib/interfaces"),
     )
     .with_manifest(root.join(COMMITTED_PACKAGING_MANIFEST));
-    let own = DeclarationSource::all_under_root(
-        package("sf-typegen-declarations"),
+    let own = DeclarationSource::declaration_directory(
         root.join(COMMITTED_DECLARATIONS),
+        repository_path(COMMITTED_DECLARATIONS),
     )
-    .in_repository_at(repository_path(COMMITTED_DECLARATIONS));
+    .expect("the committed directory of declarations");
     let text = |file: &str| {
         fs::read_to_string(root.join(file)).unwrap_or_else(|e| panic!("{file} is readable: {e}"))
     };

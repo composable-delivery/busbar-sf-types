@@ -71,7 +71,7 @@ pub use report::{
 pub use settings_table::SettingsListingError;
 pub use source::{
     DeclarationSource, PackageName, PackageNameError, RepositoryPath, RepositoryPathError,
-    SourceFiles,
+    RepositoryPathFault, SourceFiles,
 };
 pub use sources::{DeclarationSources, DuplicatePackageError};
 pub use text_kinds::{TextKindEntry, TextKindsError, TextKindsFile, TextKindsReadError};

@@ -449,8 +449,7 @@ impl<'p> Builder<'p> {
                         .program
                         .files
                         .get(id.file)
-                        .map(|file| file.path.clone())
-                        .unwrap_or_default(),
+                        .map(|file| file.path.clone()),
                 }
             })?;
             let category = self.categorizer.find(&name);

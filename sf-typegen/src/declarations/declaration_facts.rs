@@ -132,8 +132,8 @@ pub struct TypeRow {
 /// Which input declared each generated type, field and enum value.
 #[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
 pub struct DeclarationFacts {
-    /// Every input of the generation, in the order it merges them: each package in the order
-    /// of the sources, the schema additions and the omissions when the sources have them with
+    /// Every input of the generation, in the order it merges them: each source in the order
+    /// given, the schema additions and the omissions when the sources have them with
     /// an entry, then the generator.
     pub inputs: Vec<InputRow>,
     /// Every generated type, in ascending order of module and Rust name.
@@ -146,12 +146,13 @@ pub struct DeclarationFacts {
 pub enum DeclarationFactsError {
     /// A type is declared in a file that no source's root holds and no merge wrote, so no
     /// input is known to declare it.
-    #[error("no input declares `{name}`, which {} declares", file.display())]
+    #[error("no input declares `{name}`, which {} declares", declaring_file(file.as_deref()))]
     UnattributedType {
         /// The declared name.
         name: String,
-        /// The file that declares it.
-        file: PathBuf,
+        /// The file that declares it, or `None` when the declaration names a file that is not
+        /// among those read.
+        file: Option<PathBuf>,
     },
     /// The schema additions or the omissions have an entry, and the sources do not state the
     /// path the file was read from, which the facts name the input by.
@@ -212,6 +213,14 @@ pub enum DeclarationFactsError {
     },
 }
 
+/// The file that declares an unattributed type, as its error names it.
+fn declaring_file(file: Option<&Path>) -> String {
+    match file {
+        Some(file) => file.display().to_string(),
+        None => "a file that is not among those read".to_owned(),
+    }
+}
+
 /// What is wrong with the `package.json` stated for a package.
 #[derive(Debug, thiserror::Error)]
 #[non_exhaustive]
@@ -231,13 +240,40 @@ pub enum PackageManifestError {
     /// The file names the package and has no `version` that is a string.
     #[error("the file names the package and states no version as a string")]
     NoVersion,
+    /// The root of the declarations that were read cannot be resolved to compare it with the
+    /// directory of the file.
+    #[error("the root {} of the declarations cannot be resolved", root.display())]
+    UnresolvedRoot {
+        /// The root of the source.
+        root: PathBuf,
+        /// Why it cannot be resolved.
+        #[source]
+        source: std::io::Error,
+    },
+    /// The declarations that were read are not in the directory of the file, so the file is
+    /// the manifest of another copy of the package, whose version may differ.
+    #[error(
+        "the declarations were read from {}, which is not in the directory of the file",
+        root.display()
+    )]
+    OtherDirectory {
+        /// The root of the source.
+        root: PathBuf,
+    },
 }
 
-/// The version that the file `manifest`, the `package.json` of `package`, states.
+/// The version that the file `manifest`, the `package.json` of `package`, states for the
+/// declarations read from under `root`.
 ///
 /// Exactly that file is read. A file that is missing, cannot be read or parsed, names another
-/// package or states no version as a string is an error.
-fn package_version(manifest: &Path, package: &str) -> Result<String, DeclarationFactsError> {
+/// package or states no version as a string is an error, and so is one whose directory does
+/// not hold `root`: the version is that of the files that were read. The two are compared
+/// with their symbolic links resolved.
+fn package_version(
+    manifest: &Path,
+    package: &str,
+    root: &Path,
+) -> Result<String, DeclarationFactsError> {
     let refuse = |source| DeclarationFactsError::PackageManifest {
         package: package.to_owned(),
         path: manifest.to_path_buf(),
@@ -245,6 +281,23 @@ fn package_version(manifest: &Path, package: &str) -> Result<String, Declaration
     };
     let text = std::fs::read_to_string(manifest)
         .map_err(|error| refuse(PackageManifestError::Read(error)))?;
+    let file = manifest
+        .canonicalize()
+        .map_err(|error| refuse(PackageManifestError::Read(error)))?;
+    let resolved = root.canonicalize().map_err(|source| {
+        refuse(PackageManifestError::UnresolvedRoot {
+            root: root.to_path_buf(),
+            source,
+        })
+    })?;
+    if !file
+        .parent()
+        .is_some_and(|directory| resolved.starts_with(directory))
+    {
+        return Err(refuse(PackageManifestError::OtherDirectory {
+            root: root.to_path_buf(),
+        }));
+    }
     let stated: serde_json::Map<String, serde_json::Value> =
         serde_json::from_str(&text).map_err(|error| refuse(PackageManifestError::Parse(error)))?;
     let name = stated.get("name").and_then(serde_json::Value::as_str);
@@ -275,7 +328,7 @@ fn source_input(source: &DeclarationSource) -> Result<InputRow, DeclarationFacts
         name: name.to_owned(),
         version: source
             .manifest()
-            .map(|manifest| package_version(manifest, name))
+            .map(|manifest| package_version(manifest, name, source.root()))
             .transpose()?,
     })
 }
@@ -1064,10 +1117,81 @@ mod tests {
         }
     }
 
+    const WIDGETS_MANIFEST: &str = r#"{"name": "@zz/widgets", "version": "1.2.3"}"#;
+
     #[test]
-    fn a_source_stated_to_be_a_directory_of_the_repository_is_named_by_its_path() {
+    fn a_stated_manifest_states_the_version_of_a_root_in_its_directory_or_below_it() {
+        let package = directory(&[("package.json", WIDGETS_MANIFEST)]);
+        let below = package.path().join("lib/interfaces");
+        std::fs::create_dir_all(&below).expect("a directory below the package's");
+        let name = PackageName::new("@zz/widgets").expect("a package name");
+        let source = DeclarationSource::all_under_root(name, &below)
+            .with_manifest(package.path().join("package.json"));
+        assert_eq!(
+            source_input(&source).expect("the manifest is read").version,
+            Some("1.2.3".to_owned())
+        );
+    }
+
+    #[test]
+    fn a_stated_manifest_in_a_directory_that_does_not_hold_the_root_is_an_error() {
+        let package = directory(&[("package.json", WIDGETS_MANIFEST)]);
+        // The same package, elsewhere: a sibling directory, and the directory above.
+        let sibling = directory(&[]);
+        let nested = package.path().join("nested");
+        std::fs::create_dir(&nested).expect("a directory");
+        std::fs::write(nested.join("package.json"), WIDGETS_MANIFEST).expect("writes");
+        for (root, manifest) in [
+            (sibling.path(), package.path().join("package.json")),
+            (package.path(), nested.join("package.json")),
+        ] {
+            let name = PackageName::new("@zz/widgets").expect("a package name");
+            let source = DeclarationSource::all_under_root(name, root).with_manifest(&manifest);
+            let error = source_input(&source).expect_err("another directory");
+            assert!(
+                matches!(
+                    &error,
+                    DeclarationFactsError::PackageManifest {
+                        path,
+                        source: PackageManifestError::OtherDirectory { root: found },
+                        ..
+                    } if *path == manifest && found == root
+                ),
+                "{error:?}"
+            );
+        }
+    }
+
+    #[test]
+    fn a_root_that_cannot_be_resolved_beside_a_stated_manifest_is_an_error() {
+        let package = directory(&[("package.json", WIDGETS_MANIFEST)]);
+        let absent = package.path().join("absent");
+        let name = PackageName::new("@zz/widgets").expect("a package name");
+        let source = DeclarationSource::all_under_root(name, &absent)
+            .with_manifest(package.path().join("package.json"));
+        let error = source_input(&source).expect_err("the root is absent");
+        assert!(
+            matches!(
+                &error,
+                DeclarationFactsError::PackageManifest {
+                    source: PackageManifestError::UnresolvedRoot { root, source },
+                    ..
+                } if *root == absent && source.kind() == std::io::ErrorKind::NotFound
+            ),
+            "{error:?}"
+        );
+    }
+
+    #[test]
+    fn a_directory_of_the_repository_is_named_by_its_path_and_takes_no_manifest() {
         let files = directory(&[]);
-        let source = widgets(&files).in_repository_at(path("tools/declarations"));
+        let source =
+            DeclarationSource::declaration_directory(files.path(), path("tools/declarations"))
+                .expect("a directory of declarations");
+        assert_eq!(source.package().as_str(), "tools-declarations");
+        // The file does not exist, and is not read.
+        let source = source.with_manifest(files.path().join("package.json"));
+        assert_eq!(source.manifest(), None);
         assert_eq!(
             source_input(&source).expect("no file is read"),
             InputRow {
@@ -1076,6 +1200,10 @@ mod tests {
                 version: None,
             }
         );
+        let refused =
+            DeclarationSource::declaration_directory(files.path(), path("Tools/Declarations"))
+                .expect_err("no package name");
+        assert_eq!(refused.name, "Tools-Declarations");
     }
 
     /// Schema additions whose one entry makes the element `label` of `ZzWidget` a list.
@@ -1339,10 +1467,26 @@ mod tests {
             matches!(
                 &error,
                 crate::declarations::GenerationError::DeclarationFacts(
-                    DeclarationFactsError::UnattributedType { name, file }
+                    DeclarationFactsError::UnattributedType { name, file: Some(file) }
                 ) if name.starts_with("Zz") && file.ends_with("widgets.d.ts")
             ),
             "{error:?}"
+        );
+        let unread = DeclarationFactsError::UnattributedType {
+            name: "ZzWidget".to_owned(),
+            file: None,
+        };
+        assert_eq!(
+            unread.to_string(),
+            "no input declares `ZzWidget`, which a file that is not among those read declares"
+        );
+        let read = DeclarationFactsError::UnattributedType {
+            name: "ZzWidget".to_owned(),
+            file: Some(PathBuf::from("in/widgets.d.ts")),
+        };
+        assert_eq!(
+            read.to_string(),
+            "no input declares `ZzWidget`, which in/widgets.d.ts declares"
         );
     }
 
