@@ -106,9 +106,8 @@ the gates named.
 4. **Integration / data engineer**. When I join or route records across systems, I want one
    validated ID type with its key prefix, so I can avoid treating the 15 and 18 character forms
    of one ID as different and send each ID to the right object. Evidence: Salesforce help on
-   15/18 character IDs ([help](https://help.salesforce.com/HTViewSolution?id=000005288)). Not
-   verified: whether `RecordId` equality normalizes the 15 and 18 character forms. Read
-   record_id.rs before stating it in docs.
+   15/18 character IDs ([help](https://help.salesforce.com/HTViewSolution?id=000005288)).
+   `RecordId` equality treats the two forms of one ID as equal; the example asserts it.
 5. **AI-agent / MCP builder**. When I expose Salesforce operations as tool calls, I want the JSON
    Schema of each argument (pattern, origin, picklist) to come from the same types that validate
    it in Rust, so the model's arguments are checked before they reach an org. Evidence: the
@@ -266,10 +265,11 @@ None exist today. Suggested, all with criterion inside the existing benches layo
 
 1. What is the intended path for objects outside the ten, including custom objects: more features
    here, `sf-typegen` as a user tool, or a separate crate?
-2. Does `RecordId` treat the 15 and 18 character forms of one ID as equal and hash them the same?
-   It should be documented either way.
-3. Do records refuse unknown JSON keys (as metadata documents do after #160/#161) or ignore them?
-   Should the docs tell users to call REST at a supported API version, which newer orgs still serve?
+2. Settled: `RecordId` treats the 15 and 18 character forms of one ID as equal (record_id.rs;
+   asserted in the example and stated on the how-to page).
+3. Records ignore unknown JSON keys, unlike metadata documents; the how-to page says so. Should
+   the rustdoc of `sobjects` say it too, and should the docs tell users to call REST at a
+   supported API version, which newer orgs still serve?
 4. Settled for 0.0.2: `full` includes `text-pattern`, `origin` and the `sobject-*` features,
    and `all-sobjects` names the ten.
 5. Why is `User.username` a `String` while `NewUser.username` is a `Username`?

@@ -401,7 +401,7 @@ Each object is one module of `sobjects` behind its own feature, generated from a
 | `<Object>WithoutSecrets` | every field but the secret ones, for `ScratchOrgInfo` and `PackageInstallRequest` |
 | `<OBJECT>_SOBJECT_DESCRIPTOR` | the object's `sobjects::SObjectDescriptor` |
 
-A field whose value grants access is a `secrecy::SecretString`, and a record that holds one implements `Deserialize` and a redacted `Debug`, and neither `Serialize` nor `JsonSchema`. With no feature on, `sobjects` compiles its traits and descriptor types and `FieldType`, `Address`, `Location`, `DateTime` and `TimeOfDay`; `sobjects::catalog()` lists the objects compiled in. The record `sobjects::permission_set::PermissionSet` and the metadata type `busbar_sf_types::PermissionSet` are two types.
+A field whose value grants access is a `secrecy::SecretString`, and a record that holds one implements `Deserialize` and a redacted `Debug`, and neither `Serialize` nor `JsonSchema`. With no feature on, `sobjects` compiles its traits and descriptor types and `FieldType`, `Address`, `Location`, `DateTime` and `TimeOfDay`; `sobjects::catalog()` lists the objects compiled in. `PermissionSet` and `NewPermissionSet` compile in debug builds at the default stack size. The record `sobjects::permission_set::PermissionSet` and the metadata type `busbar_sf_types::PermissionSet` are two types.
 
 `record_id::RecordId` is a checked 15 or 18 character record ID, with `key_prefix()`; `record_id::KeyPrefix` is the three characters that name an object.
 

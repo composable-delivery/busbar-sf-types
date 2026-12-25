@@ -5,9 +5,9 @@
 //! cargo run -p busbar-sf-types --example json_and_schemars --features schemars,permissions
 //! ```
 //!
-//! The schema is looser than the reader: it states no `additionalProperties`, so it admits a
-//! key that the type does not declare and that deserialization refuses. Deserialize what has
-//! validated; do not treat validation as the last check.
+//! The schema refuses a key that the type does not declare, as the reader does. It does not
+//! state every rule of the reader, so deserialize what has validated; do not treat validation
+//! as the last check.
 //!
 //! The input documents come from `tests/fixtures`, a git submodule that the published package
 //! does not hold, so the example runs only in a checkout of the repository with the submodule.
@@ -91,15 +91,15 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     );
 
     // region: undeclared-key
-    // An invented key: the schema admits it, and the reader refuses it.
+    // An invented key: the schema and the reader both refuse it.
     let mut invented = proposed;
     invented["sharingType"] = json!("Private");
-    assert!(validator.is_valid(&invented));
+    assert!(!validator.is_valid(&invented));
     let error = serde_json::from_value::<PermissionSet>(invented)
         .expect_err("the reader refuses an undeclared key");
     assert!(error.to_string().contains("sharingType"));
     // endregion
-    println!("undeclared key: the schema admits it; the reader says: {error}");
+    println!("undeclared key: the schema refuses it; the reader says: {error}");
 
     // region: no-schema
     // `None` does not say why. `ApexClass` has no schema here because `apex` is off, and

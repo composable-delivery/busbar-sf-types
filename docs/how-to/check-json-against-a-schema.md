@@ -79,20 +79,20 @@ assert!(serde_json::from_value::<PermissionSet>(wrong_value).is_err());
 
 ## Deserialize after you validate
 
-The schema is looser than the reader. It states no `additionalProperties`, so it accepts a key the type does not declare:
+The schema of a struct states `additionalProperties: false`, so it refuses a key the type does not declare, as the reader does:
 
 <!-- example: crates/sf-types/examples/json_and_schemars.rs#undeclared-key -->
 ```rust ignore
-// An invented key: the schema admits it, and the reader refuses it.
+// An invented key: the schema and the reader both refuse it.
 let mut invented = proposed;
 invented["sharingType"] = json!("Private");
-assert!(validator.is_valid(&invented));
+assert!(!validator.is_valid(&invented));
 let error = serde_json::from_value::<PermissionSet>(invented)
     .expect_err("the reader refuses an undeclared key");
 assert!(error.to_string().contains("sharingType"));
 ```
 
-Treat validation as an early check and `serde_json::from_value` as the one that decides. Neither says that an org will accept the component: names of objects, fields and tabs are not looked up.
+A schema does not state every rule of the reader. Treat validation as an early check and `serde_json::from_value` as the one that decides. Neither says that an org will accept the component: names of objects, fields and tabs are not looked up.
 
 ## Know which names have a schema
 

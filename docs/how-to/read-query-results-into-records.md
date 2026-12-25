@@ -168,17 +168,9 @@ The checks are those of the types, not of the org. A body that builds can still 
 
 On the record, `username` and `org_name` are `String`: only the `New…` type checks them.
 
-## Large records and the compiler stack
+## Two types named `PermissionSet`
 
-`PermissionSet`, the record, has over 1,400 fields. With Rust 1.100.1 on aarch64 macOS, a debug build of a program that deserializes it ends `rustc` with `SIGBUS` at the default stack size. `cargo check` and a release build succeed. To build it in the dev profile, give the compiler a larger stack:
-
-```bash
-RUST_MIN_STACK=33554432 cargo build
-```
-
-Other targets and compiler versions were not tried.
-
-This record has the same name as the metadata type `PermissionSet` at the crate root. Import the one you mean by its module.
+The `PermissionSet` record has the same name as the metadata type `PermissionSet` at the crate root. Import the one you mean by its module.
 
 ## Run the example
 
