@@ -121,6 +121,38 @@ fn children_of(path: &str) -> Result<Vec<String>, Box<dyn std::error::Error>> {
         .collect())
 }
 
+/// Checks the types that `classify` found against the `<name>` entries of the retrieve's own
+/// manifest.
+fn compare_with_manifest(manifest: &str, found: &std::collections::BTreeSet<&str>) {
+    use busbar_sf_types::registry;
+
+    let listed: std::collections::BTreeSet<&str> = manifest
+        .split("<name>")
+        .skip(1)
+        .filter_map(|rest| rest.split_once("</name>").map(|(name, _)| name))
+        .collect();
+    // A manifest names a folder as a member of the type the folder holds, so it lists no folder
+    // type.
+    let folders: Vec<&str> = listed
+        .iter()
+        .filter_map(|name| registry::type_named(name)?.folder())
+        .map(|folder| folder.name())
+        .collect();
+    for name in found.difference(&listed) {
+        assert!(folders.contains(name), "{name} is not in the manifest");
+    }
+    // A child is inside the file of its parent. The manifest also names two types that are no
+    // child in the registry and that this retrieve holds no file of.
+    const NO_FILE: [&str; 2] = ["UiViewDefinition", "WorkflowFlowAutomation"];
+    for name in listed.difference(found) {
+        let child = registry::type_named(name).and_then(registry::parent_of);
+        assert!(
+            child.is_some() || NO_FILE.contains(name),
+            "no file was classified as {name}"
+        );
+    }
+}
+
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     lookups();
     parents();
@@ -151,6 +183,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     files_under(&root, &mut files)?;
     let mut types = std::collections::BTreeSet::new();
     let mut unclassified = Vec::new();
+    let mut other_suffix = Vec::new();
     for file in &files {
         let relative = file
             .strip_prefix(&root)?
@@ -162,6 +195,19 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         match classify(&relative) {
             Some(found) => {
                 types.insert(found.name());
+                // A type that declares a suffix is matched by it. A bundle, the content of a
+                // digital experience and a folder's own document are matched by their directory.
+                let name = relative.strip_suffix("-meta.xml").unwrap_or(&relative);
+                let by_directory =
+                    busbar_sf_types::registry::strict_directory(found.directory_name()).is_some()
+                        || (relative.ends_with("-meta.xml") && !name.contains('.'))
+                        || (found.adapter()
+                            == busbar_sf_types::registry::Adapter::DigitalExperience
+                            && !relative.ends_with("-meta.xml"));
+                let suffix = found.suffix().filter(|_| !by_directory);
+                if suffix.is_some_and(|s| !name.ends_with(&format!(".{s}"))) {
+                    other_suffix.push(format!("{relative} as {}", found.name()));
+                }
             }
             None => unclassified.push(relative),
         }
@@ -177,6 +223,8 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     }
     assert!(files.len() > 1000);
     assert!(unclassified.is_empty());
+    assert!(other_suffix.is_empty(), "{:?}", other_suffix.first());
+    compare_with_manifest(&std::fs::read_to_string(root.join("package.xml"))?, &types);
 
     assert_eq!(
         children_of("objects/Built_Record__c.object")?,

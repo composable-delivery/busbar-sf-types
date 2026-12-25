@@ -33,14 +33,18 @@ fn deactivate(xml: &str) -> Result<String, busbar_sf_types::traits::XmlError> {
 // endregion
 
 // region: refused-read
-/// Returns the path of every element or attribute that `ApexClass` does not declare.
-fn undeclared_paths(xml: &str) -> Vec<String> {
+/// Returns the path of every element or attribute that `ApexClass` does not declare. Every
+/// other refusal is returned as the error it is.
+fn undeclared_paths(xml: &str) -> Result<Vec<String>, busbar_sf_types::traits::XmlError> {
     use busbar_sf_types::metadata::apex::ApexClass;
     use busbar_sf_types::traits::{XmlError, XmlSerializable};
 
     match ApexClass::from_metadata_xml(xml) {
-        Err(XmlError::Undeclared(found)) => found.iter().map(|one| one.path().to_owned()).collect(),
-        _ => Vec::new(),
+        Ok(_) => Ok(Vec::new()),
+        Err(XmlError::Undeclared(found)) => {
+            Ok(found.iter().map(|one| one.path().to_owned()).collect())
+        }
+        Err(other) => Err(other),
     }
 }
 // endregion
@@ -68,7 +72,7 @@ fn main() -> Result<(), XmlError> {
     println!("wrote it with status Inactive; every other field reads back unchanged");
 
     let broken = xml.replace("<status>", "<packageName>x</packageName>\n    <status>");
-    let paths = undeclared_paths(&broken);
+    let paths = undeclared_paths(&broken)?;
     assert_eq!(paths, ["ApexClass/packageName"]);
     println!("refused an edited copy, undeclared: {}", paths.join(", "));
     Ok(())

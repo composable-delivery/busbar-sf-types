@@ -33,7 +33,7 @@ Here the two results are JSON with the field names of the Metadata API result ty
 use busbar_sf_types::descriptor::{Described, OrgSupport, Support};
 use busbar_sf_types::metadata::apex::ApexClass;
 use busbar_sf_types::metadata::metadata_api::{DescribeMetadataResult, FileProperties};
-use busbar_sf_types::metadata::reports::{Report, ReportFolder};
+use busbar_sf_types::metadata::reports::{DashboardFolder, Report, ReportFolder};
 
 // The result of `describeMetadata`, cut down to what this check needs.
 let describe: DescribeMetadataResult = serde_json::from_str(
@@ -42,6 +42,7 @@ let describe: DescribeMetadataResult = serde_json::from_str(
         {"xmlName": "ApexTestSuite"},
         {"xmlName": "ApexTrigger"},
         {"xmlName": "CustomMetadata"},
+        {"xmlName": "Dashboard"},
         {"xmlName": "CustomObject", "childXmlNames": ["CustomField", "ListView"]},
         {"xmlName": "Workflow", "childXmlNames": ["WorkflowAlert", "WorkflowRule"]}
     ]}"#,
@@ -58,7 +59,9 @@ let org = OrgSupport::new(&describe, &settings);
 
 assert_eq!(org.of(ApexClass::DESCRIPTOR), Support::Declared);
 assert_eq!(org.of(Report::DESCRIPTOR), Support::NotDeclared);
-// A folder type is judged by the type its folders hold.
+// A folder type is judged by the type its folders hold: the describe lists `Dashboard`
+// and not `DashboardFolder`, and it lists no `Report`.
+assert_eq!(org.of(DashboardFolder::DESCRIPTOR), Support::Declared);
 assert_eq!(org.of(ReportFolder::DESCRIPTOR), Support::NotDeclared);
 ```
 
@@ -85,6 +88,10 @@ fn check_manifest(
         if entry.name == "Settings" {
             // A manifest names every settings type as a member of `Settings`.
             for member in &entry.members {
+                // `*` names no one settings type, so it is not judged.
+                if member == "*" {
+                    continue;
+                }
                 match catalog.types().iter().copied().find(|descriptor| {
                     descriptor.kind() == TypeKind::Settings
                         && descriptor.settings_member() == Some(member.as_str())
@@ -136,6 +143,7 @@ assert!(report.field("colour").is_none());
 ## What the answer does not say
 
 - `Declared` does not mean that a deploy succeeds. Only type names are matched. Fields, API versions, dependencies, limits and user permissions are not read.
+- A `*` member of `Settings` is not judged: the check skips it, so it says nothing about which settings types the source holds or the org declares.
 - With an empty settings list, every settings type is `NotDeclared`. A settings type that has no `settings_member` is always `NotDeclared`.
 - A nested value type, an enum or a Tooling record is `NotAComponent`, and `not_declared` leaves it out.
 - `Support` is `#[non_exhaustive]`, so a `match` on it needs a wildcard arm.

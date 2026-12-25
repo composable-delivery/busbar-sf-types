@@ -39,6 +39,10 @@ fn check_manifest(
         if entry.name == "Settings" {
             // A manifest names every settings type as a member of `Settings`.
             for member in &entry.members {
+                // `*` names no one settings type, so it is not judged.
+                if member == "*" {
+                    continue;
+                }
                 match catalog.types().iter().copied().find(|descriptor| {
                     descriptor.kind() == TypeKind::Settings
                         && descriptor.settings_member() == Some(member.as_str())
@@ -91,7 +95,7 @@ fn read_org() -> OrgSupport {
     use busbar_sf_types::descriptor::{Described, OrgSupport, Support};
     use busbar_sf_types::metadata::apex::ApexClass;
     use busbar_sf_types::metadata::metadata_api::{DescribeMetadataResult, FileProperties};
-    use busbar_sf_types::metadata::reports::{Report, ReportFolder};
+    use busbar_sf_types::metadata::reports::{DashboardFolder, Report, ReportFolder};
 
     // The result of `describeMetadata`, cut down to what this check needs.
     let describe: DescribeMetadataResult = serde_json::from_str(
@@ -100,6 +104,7 @@ fn read_org() -> OrgSupport {
             {"xmlName": "ApexTestSuite"},
             {"xmlName": "ApexTrigger"},
             {"xmlName": "CustomMetadata"},
+            {"xmlName": "Dashboard"},
             {"xmlName": "CustomObject", "childXmlNames": ["CustomField", "ListView"]},
             {"xmlName": "Workflow", "childXmlNames": ["WorkflowAlert", "WorkflowRule"]}
         ]}"#,
@@ -116,7 +121,9 @@ fn read_org() -> OrgSupport {
 
     assert_eq!(org.of(ApexClass::DESCRIPTOR), Support::Declared);
     assert_eq!(org.of(Report::DESCRIPTOR), Support::NotDeclared);
-    // A folder type is judged by the type its folders hold.
+    // A folder type is judged by the type its folders hold: the describe lists `Dashboard`
+    // and not `DashboardFolder`, and it lists no `Report`.
+    assert_eq!(org.of(DashboardFolder::DESCRIPTOR), Support::Declared);
     assert_eq!(org.of(ReportFolder::DESCRIPTOR), Support::NotDeclared);
     // endregion
     org

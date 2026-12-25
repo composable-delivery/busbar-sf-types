@@ -102,9 +102,11 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     println!("undeclared key: the schema refuses it; the reader says: {error}");
 
     // region: no-schema
-    // `None` does not say why. `ApexClass` has no schema here because `apex` is off, and
-    // the registry holds no sObject record, whatever its feature.
-    assert!(schema_for_type("ApexClass").is_none());
+    // `None` does not say why. `ApexClass` has no schema when `apex` is off, and the
+    // registry holds no sObject record, whatever its feature.
+    if !cfg!(feature = "apex") {
+        assert!(schema_for_type("ApexClass").is_none());
+    }
     assert!(schema_for_type("PermissionSetAssignment").is_none());
     assert!(schema_for_type("PermisionSet").is_none());
     // endregion

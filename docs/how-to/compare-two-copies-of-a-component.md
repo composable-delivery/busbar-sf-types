@@ -148,7 +148,7 @@ Retrieve at a supported API version, 66.0 to 68.0, so that the documents hold wh
 
 - `Options::leave_out` leaves elements out of the form, and `Options::substitute` compares a string field through your own normalizer.
 - `canonical::digest_children` digests each child of a parent document on its own, such as each rule of a `Workflow`.
-- `examples/canonical_tree.rs` digests every metadata file of a source-format directory, finding each type in the registry, and prints counts:
+- `examples/canonical_tree.rs` digests the files of a directory whose names end in `-meta.xml`, finding each type in the registry, and prints counts. It reads no other file, and it skips and counts a file whose type it cannot find or whose type has no descriptor. It fails when a file is refused or unreadable, or when it digests none:
 
 ```text
 cargo run -p busbar-sf-types --example canonical_tree --features canonical,all-types,registry -- <directory>

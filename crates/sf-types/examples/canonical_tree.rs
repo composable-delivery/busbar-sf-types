@@ -5,16 +5,22 @@
 //! cargo run -p busbar-sf-types --example canonical_tree --features canonical,all-types,registry -- <directory>
 //! ```
 //!
-//! A file is a metadata file when its name ends in `-meta.xml`. Its type is the registry type
-//! whose suffix is the part of the name before `-meta.xml` and after the last dot before it,
-//! such as `workflow` in `Order.workflow-meta.xml`, and that type's descriptor is the one the
-//! registry names. A file whose suffix names a registry type without a descriptor is skipped
-//! and counted by the type's name; a file whose suffix names no registry type is skipped and
-//! counted, and its suffix is not printed, since it may be part of a name. Nothing is guessed.
+//! A file is a metadata file when its name ends in `-meta.xml`; no other file is read. Its
+//! type is looked up in the directories that hold it, nearest first: the type of a directory
+//! with the file's suffix, such as `workflow` in `Order.workflow-meta.xml`, or the one type of a
+//! directory of bundles, such as `aura`. A file that neither finds has the type the registry
+//! names for its suffix, which is one of several for a shared suffix. The document of a folder,
+//! `<name>-meta.xml`, has no suffix and is the folder type of its directory.
+//!
+//! Skipped and counted: a file whose type has no descriptor, by the type's name, and a file with
+//! no type, whose suffix is not printed, since it may be part of a name.
+//!
+//! The exit status is a failure when a file is refused, unreadable or not well formed, or when
+//! no file is digested.
 
 use busbar_sf_types::canonical::{self, Options};
 use busbar_sf_types::document::Document;
-use busbar_sf_types::registry;
+use busbar_sf_types::registry::{self, RegisteredType};
 use std::collections::BTreeMap;
 use std::path::{Path, PathBuf};
 use std::process::ExitCode;
@@ -48,6 +54,27 @@ fn files(directory: &Path, out: &mut Vec<PathBuf>) -> std::io::Result<()> {
     Ok(())
 }
 
+/// The registry type of the file at `path`, which begins with the name of the directory that was
+/// given, so that the directory of one type can be given as well as a project.
+fn type_of(path: &Path, suffix: Option<&str>) -> Option<&'static RegisteredType> {
+    let mut directories = path
+        .ancestors()
+        .skip(1)
+        .filter_map(|directory| directory.file_name()?.to_str());
+    let Some(suffix) = suffix else {
+        // The document of a folder, such as `reports/Sales-meta.xml`.
+        return directories
+            .find_map(|directory| registry::types_in(directory).find_map(|found| found.folder()));
+    };
+    directories
+        .find_map(|directory| {
+            registry::types_in(directory)
+                .find(|found| found.suffix() == Some(suffix))
+                .or_else(|| registry::strict_directory(directory))
+        })
+        .or_else(|| registry::type_with_suffix(suffix))
+}
+
 /// The schema path of a problem's path: its indices removed.
 fn schema(path: &str) -> String {
     path.split('/')
@@ -61,8 +88,10 @@ fn main() -> ExitCode {
         eprintln!("usage: canonical_tree <source-format directory>");
         return ExitCode::FAILURE;
     };
+    let directory = Path::new(&directory);
+    let above = directory.parent().unwrap_or(Path::new(""));
     let mut paths = Vec::new();
-    if let Err(error) = files(Path::new(&directory), &mut paths) {
+    if let Err(error) = files(directory, &mut paths) {
         eprintln!("the directory cannot be read: {}", error.kind());
         return ExitCode::FAILURE;
     }
@@ -77,9 +106,9 @@ fn main() -> ExitCode {
             .as_deref()
             .and_then(|n| n.strip_suffix("-meta.xml"))
             .and_then(|n| n.rsplit_once('.'))
-            .map(|(_, suffix)| suffix.to_owned())
-            .unwrap_or_default();
-        let Some(registered) = registry::type_with_suffix(&suffix) else {
+            .map(|(_, suffix)| suffix.to_owned());
+        let relative = path.strip_prefix(above).unwrap_or(path);
+        let Some(registered) = type_of(relative, suffix.as_deref()) else {
             report.no_type += 1;
             continue;
         };
@@ -120,6 +149,10 @@ fn main() -> ExitCode {
         }
     }
     print(&report);
+    if report.digested.is_empty() || !report.refused.is_empty() || report.unreadable > 0 {
+        eprintln!("\na file was refused or unreadable, or no file was digested");
+        return ExitCode::FAILURE;
+    }
     ExitCode::SUCCESS
 }
 
@@ -130,11 +163,8 @@ fn print(report: &Report) {
     println!("metadata files: {}", report.files);
     println!("digested: {digested}");
     println!("refused (no canonical form): {refused}");
-    println!("skipped, the suffix names a registry type without a descriptor: {skipped}");
-    println!(
-        "skipped, the suffix names no registry type: {}",
-        report.no_type
-    );
+    println!("skipped, the registry type has no descriptor: {skipped}");
+    println!("skipped, no registry type: {}", report.no_type);
     println!("unreadable or not well formed: {}", report.unreadable);
     println!(
         "digested with an unclassified list of more than one item: {}",

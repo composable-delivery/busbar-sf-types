@@ -2,6 +2,10 @@
 //!
 //! This example shows how to use the XmlSerializable trait to convert
 //! Salesforce metadata types to/from XML format with proper namespace.
+//!
+//! ```text
+//! cargo run -p busbar-sf-types --example xml_demo --features accountplans
+//! ```
 
 use busbar_sf_types::traits::XmlSerializable;
 use busbar_sf_types::AccountPlanSettings;

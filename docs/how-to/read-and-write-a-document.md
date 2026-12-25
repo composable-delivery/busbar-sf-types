@@ -51,19 +51,23 @@ A type whose name no other generated type has is also exported at the crate root
 
 <!-- example: crates/sf-types/examples/typed_xml_documents.rs#refused-read -->
 ```rust
-/// Returns the path of every element or attribute that `ApexClass` does not declare.
-fn undeclared_paths(xml: &str) -> Vec<String> {
+/// Returns the path of every element or attribute that `ApexClass` does not declare. Every
+/// other refusal is returned as the error it is.
+fn undeclared_paths(xml: &str) -> Result<Vec<String>, busbar_sf_types::traits::XmlError> {
     use busbar_sf_types::metadata::apex::ApexClass;
     use busbar_sf_types::traits::{XmlError, XmlSerializable};
 
     match ApexClass::from_metadata_xml(xml) {
-        Err(XmlError::Undeclared(found)) => found.iter().map(|one| one.path().to_owned()).collect(),
-        _ => Vec::new(),
+        Ok(_) => Ok(Vec::new()),
+        Err(XmlError::Undeclared(found)) => {
+            Ok(found.iter().map(|one| one.path().to_owned()).collect())
+        }
+        Err(other) => Err(other),
     }
 }
 ```
 
-For a document with `<packageName>` in its `<ApexClass>` root, `undeclared_paths` returns `ApexClass/packageName`.
+For a document with `<packageName>` in its `<ApexClass>` root, `undeclared_paths` returns `ApexClass/packageName`. An empty list means the document was read. A document refused for another reason, such as an undeclared enum value or malformed XML, is an error, not an empty list.
 
 An element the types do not declare in a document an org returned is a defect of the generated types. The functions of `descriptor` list every finding of a document without reading it: see [Report what a document holds that its type does not declare](./parse-by-type-name.md#report-what-a-document-holds-that-its-type-does-not-declare).
 

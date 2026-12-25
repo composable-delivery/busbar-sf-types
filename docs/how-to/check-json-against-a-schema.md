@@ -98,9 +98,11 @@ A schema does not state every rule of the reader. Treat validation as an early c
 
 <!-- example: crates/sf-types/examples/json_and_schemars.rs#no-schema -->
 ```rust ignore
-// `None` does not say why. `ApexClass` has no schema here because `apex` is off, and
-// the registry holds no sObject record, whatever its feature.
-assert!(schema_for_type("ApexClass").is_none());
+// `None` does not say why. `ApexClass` has no schema when `apex` is off, and the
+// registry holds no sObject record, whatever its feature.
+if !cfg!(feature = "apex") {
+    assert!(schema_for_type("ApexClass").is_none());
+}
 assert!(schema_for_type("PermissionSetAssignment").is_none());
 assert!(schema_for_type("PermisionSet").is_none());
 ```
@@ -109,8 +111,10 @@ assert!(schema_for_type("PermisionSet").is_none());
 
 - no type has the name;
 - the feature of the type is off;
-- the name is that of an sObject record, or of a `…WithoutSecrets` type;
+- the name is one that only an sObject record has, or that of a `…WithoutSecrets` type;
 - the type is `PackageInstallRequest`, which holds a secret.
+
+A name that a record and a metadata type share, such as `ApexClass`, `ApexTrigger` or `PermissionSet`, gives the schema of the metadata type when its feature is on, never that of the record.
 
 For an sObject record that derives `JsonSchema`, call `schemars::schema_for!` from your own dependency on `schemars` 1.
 
