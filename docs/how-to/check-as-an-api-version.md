@@ -150,7 +150,7 @@ A check as an earlier version accepts what the types declare, less what an org i
 | has a range that does not contain the version | reported, with the range as `declared_in()` |
 | was declared by an org only at earlier versions, so the types do not hold it | reported at every version |
 
-The history covers little. It gives a range to 79 types and to 202 fields of 88 types, and to no enum value, so `undeclared_values_at` refuses what `undeclared_values` refuses. It was taken from the `describeMetadata` and `describeValueType` replies of one org, so differences between editions and licences are not in it. A clean check does not mean the deploy will succeed.
+The history covers little. It gives a range to 79 types and to 202 fields of 88 types, and to no enum value, so `undeclared_values_at` refuses what `undeclared_values` refuses. It was taken from the `describeMetadata` and `describeValueType` replies of one org, so differences between editions and licences are not in it. The ranges are those replies, corrected where a retrieve shows the type. A reply can omit a type that an org does declare, so a range can refuse a valid document: report a document refused at the version it was retrieved at. A clean check does not mean the deploy will succeed.
 
 Four fields that an org declared only at earlier versions are refused at every version, those versions included: `AnalyticsVizField.positional`, `BotVersion.aiAgentFieldLevelRecordAccesses`, `EmbdMsgChannelInvitationCondition.embeddedServiceMessagingChannel` and `PricingRecipe.businessVertical`.
 

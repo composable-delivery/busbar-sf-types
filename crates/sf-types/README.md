@@ -104,7 +104,7 @@ assert_eq!(registry::parent_of(field).map(|parent| parent.name()), Some("CustomO
 
 ## Examples
 
-`examples/` holds one example for each of the how-to guides, and the code blocks of the guides are taken from them. The header of each gives the command and the features it needs. Most read documents from `tests/fixtures`, a git submodule that the published package does not hold, so run them in a checkout of the [repository](https://github.com/composable-delivery/busbar-sf-types) after `git submodule update --init`.
+`examples/` holds one example for each of the how-to guides except the upgrade guide, and the code blocks of the guides are taken from them. The header of each gives the command and the features it needs. Most read documents from `tests/fixtures`, a git submodule that the published package does not hold, so run them in a checkout of the [repository](https://github.com/composable-delivery/busbar-sf-types) after `git submodule update --init`.
 
 ## Features
 

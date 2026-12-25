@@ -103,7 +103,7 @@ PR #133 does not resolve in gh. Which commits inside #113 belong to which stacke
 
 As of the 0.0.2 release branches. Guide: `docs/how-to/choose-features.md`. Example: `crates/sf-types/examples/type_generation_and_coverage.rs`, run in CI.
 
-The guide finds the features of a list of types; that section is made of regions of the example. How the types are generated is its own explanation page.
+The example and the guide cover job 4, choosing Cargo features: they find the features of a list of types, and that section of the guide is made of regions of the example. They do not show job 1; its round trip is shown by `examples/typed_xml_documents.rs` and tested over the corpus in `tests/corpus`. How the types are generated is its own explanation page.
 
 Still open: running the generator end to end is described in CONTRIBUTING.md only.
 

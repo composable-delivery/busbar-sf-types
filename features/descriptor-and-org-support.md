@@ -171,7 +171,7 @@ descriptor data is not verified: `git log` shows no #154 commit on `descriptor_t
 - `tests/it/descriptor/{catalog,described,built}.rs` check that the catalog is sorted, closed
   under every `TypeRef`, and holds only compiled-in types.
 - There are rustdoc examples on the `OrgSupport` methods.
-- No property tests for `OrgSupport`. No example in `examples/`. No bench of `catalog()`,
+- No property tests for `OrgSupport`. One example, `examples/descriptor_and_org_support.rs`. No bench of `catalog()`,
   `types_named`, `field()` or `OrgSupport` (`by_feature.rs` calls `.descriptor()` only in
   passing).
 

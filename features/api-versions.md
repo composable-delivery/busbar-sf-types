@@ -72,9 +72,9 @@ API surface (all gated by `api-versions`):
 ## Evidence
 
 - `crates/sf-types/tests/api_versions.rs` (977 lines; needs `all-types` and `dyn-component`, `Cargo.toml:137-139`). It covers parsing, serde and ordering of `ApiVersion`; range containment; every stated range lying inside the supported versions; a field refused only where an org shows absence; a former field refused at every version; refusal through an `xsi:type` subtype; a root type absent at a version (`AppFrameworkApp` at 66.0); an unsupported version, with an unknown type reported first; the check without a version equal to the check at the last version; and the messages. `the_committed_version_table_names_only_generated_types_and_their_members` (around line 923) re-parses `version_table.rs`.
-- One retrieved real document, a 68.0 Flow, is checked clean at every version (#132). Apart from that, there are no tests against retrieved 66.0 or 67.0 documents.
+- One retrieved real document, a 68.0 Flow, is checked clean at every version (#132), and `tests/corpus/versions.rs` parses every document of each retrieve as the version it was retrieved at: 6020 at 66.0, 6034 at 67.0 and 6068 at 68.0.
 - Generator unit tests are in `sf-typegen/src/api_versions/` and `sf-typegen/src/declarations/versions.rs`. CI runs a feature set that includes `api-versions` (`.github/workflows/ci.yml:200`).
-- No benches, examples or property tests. Tests were not run for this record.
+- One example, `examples/api_versions.rs`. No benches or property tests.
 
 ## Documentation state
 

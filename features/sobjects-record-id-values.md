@@ -189,8 +189,9 @@ the gates named.
   the generator output, plus `sf-typegen/tests/it/sobjects/*`.
 - Doc tests: sobjects/mod.rs has an example near line 58, gated on `permissions` and
   `sobject-permission-set`.
-- Benches: none. No file in `crates/sf-types/benches` or `examples` names `sobjects`, `RecordId`,
-  `TextPattern`, `TemporalValue` or `ObjectName` (git grep on main).
+- Benches: none. No file in `crates/sf-types/benches` names `sobjects`, `RecordId`,
+  `TextPattern`, `TemporalValue` or `ObjectName`. One example,
+  `examples/sobjects_record_id_values.rs`.
 - Gap: the tests use synthetic JSON or describe-derived data. No corpus of real REST or Tooling
   JSON from an org is deserialized into the records. Not exhaustively confirmed.
 
@@ -211,8 +212,8 @@ Still open: rustdoc of `sobjects` does not say that records ignore unknown keys;
   read required fields, breaks.
 - The name clash `sobjects::permission_set::PermissionSet` vs the root metadata `PermissionSet`
   needs a module-qualified import (sobjects/mod.rs:52-60).
-- A secret-bearing record cannot be serialized, so there is no round trip. Users must convert to
-  `<Object>WithoutSecrets`. Whether a `From` or other conversion exists was not verified.
+- A secret-bearing record cannot be serialized, so there is no round trip. There is no
+  conversion to `<Object>WithoutSecrets`: the response is read into that type instead.
 - `Picklist` is lenient: unknown text is kept. Generated metadata enums and `FieldType` are strict:
   unknown text is an error (65d4b80b). A user moving between the two will see different behavior.
 - `TemporalValue` refuses a timestamp with no offset. `...+0000` and `...Z` compare unequal

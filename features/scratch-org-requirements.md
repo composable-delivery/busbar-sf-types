@@ -152,7 +152,7 @@ API surface, all under `descriptor` (descriptor/mod.rs:82-105):
 - Doctests on `scratch_org_requirement` use real names (`APEX_CLASS`, `FORECAST_SETTINGS`).
 - Counts (from the PR bodies, not recounted): #134 gave 421 baseline, 412 sample and 167 not
   stated. #135 gave 426 baseline, 412 sample and 162 not stated.
-- There are no example programs, no property tests and no benches. The bench directory has
+- One example, `examples/scratch_org_requirements.rs`; no property tests and no benches. The bench directory has
   by_feature, canonical, corpus, corpus_memory, json, parsing_documents and throughput, and
   none of them calls this API.
 

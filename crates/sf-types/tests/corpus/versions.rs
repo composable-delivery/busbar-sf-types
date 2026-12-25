@@ -1,4 +1,5 @@
-//! Parses every document of each retrieve as the API version it was retrieved at. A document an org returned at a version must not be refused as that version.
+//! Parses every document of each retrieve as the API version it was retrieved at. A document
+//! an org returned at a version must not be refused as that version.
 use busbar_sf_types::descriptor::ApiVersion;
 use busbar_sf_types::dyn_component::{parse_component_at, ParseComponentError};
 

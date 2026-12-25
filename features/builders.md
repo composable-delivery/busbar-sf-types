@@ -89,7 +89,7 @@ No later change specific to `builders` was found in v0.0.1..main.
 - Generator unit tests in sf-typegen/src/declarations/constructors.rs, for example `seven_required_fields_have_a_new_and_eight_have_none` (line 430), extend-in-place for required lists (line 519), and map setters (around lines 624-644).
 - fixture-components is a real consumer, byte-compared with `built/`.
 - CI: .github/workflows/ci.yml:195 runs `cargo test -p busbar-sf-types --features all-types,dyn-component,registry,scratch-org-settings,canonical,builders`. Line 219 is the doc job with `builders`.
-- No example in crates/sf-types/examples and no bench uses `builders`. The only cost figure is in the 2f3f3666 commit message: rustdoc peak memory with the docs.rs features was 5.3 GB without the feature and 5.5 GB with it, on macOS.
+- `examples/builders.rs` uses `builders`; no bench does. The only cost figure is in the 2f3f3666 commit message: rustdoc peak memory with the docs.rs features was 5.3 GB without the feature and 5.5 GB with it, on macOS.
 - No property or fuzz test checks the generator against all generated types. Coverage beyond the samples comes from CI compiling `all-types` plus `builders`.
 
 ## Documentation state

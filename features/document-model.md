@@ -176,8 +176,8 @@ not exist at v0.0.1.
   with the text unchanged, and an update reverses to the original text. They are
   fixture-driven, not randomized. No proptest targets `Document`: proptest is used in
   `tests/canonical/shuffles.rs` and the value tests.
-- **Examples:** none in `examples/`. The doctests in `document/mod.rs`, `limits.rs`, the
-  README and the how-to cover it. Whether README and lib.md run as doctests was not verified.
+- **Examples:** `examples/document_model.rs`. The doctests in `document/mod.rs`, `limits.rs`, the
+  README and the how-to also cover it. Whether README and lib.md run as doctests was not verified.
 - **Benches:** `benches/canonical.rs` has `document_parse`. Nothing measures `update`,
   `to_xml` or `read` after a parse.
 
@@ -191,11 +191,11 @@ Still open: the memory profile of an update and the merge rules (a list whose le
 
 ## Gaps and risks
 
-- **Editing depends on the types being complete.** `update` reads first, so a document that
-  holds an element or enum value the generated types do not declare cannot be edited
-  (`UpdateError::Read`). It can still be parsed and written back with `to_xml`. A new
-  Salesforce release, or a type definition that is out of date, therefore blocks edits.
-  `CHANGES-0.0.2.md` treats such a case as a defect of the types.
+- **Design intent, not a gap.** Strict reads are deliberate; consumers retrieve at a supported
+  API version, which newer orgs still serve. `update` reads first, so it refuses a document that
+  holds an element or enum value the types do not declare (`UpdateError::Read`); such a document
+  can still be parsed and written back with `to_xml`. `CHANGES-0.0.2.md` treats a refusal of
+  what an org returns at a supported version as a defect of the types.
 - **List-count rule 2** can turn a small edit into a rewrite of the whole list when `old` and
   `base` disagree on the count. This is rare, but it surprises users when it happens.
 - **Depth.** `read` fails beyond `UNDECLARED_MAX_DEPTH` (128) whatever `parse_within` allows,

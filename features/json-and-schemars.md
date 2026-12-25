@@ -110,7 +110,7 @@ Release-history correction. CHANGES-0.0.2.md:23, :186 and :253 say `all_schema_t
 - Pattern and schema tests: tests/text_values.rs, tests/it/values/{duration_days,org_name,username,origin}.rs, tests/it/record_id.rs:173, tests/it/sobjects/{date_time,field_type,picklist,time_of_day,permission_set_assignment}.rs, tests/it/descriptor/catalog.rs:248. All are `#[cfg(feature = "schemars")]`.
 - Serde JSON: tests/it/json.rs is a 32-line helper (`round_trip`, `without_empty_lists`) used by the round-trip tests.
 - Bench: benches/json.rs (`required-features = ["all-types","dyn-component"]`, Cargo.toml:57-59). It times from_xml, to_xml, from_json and to_json for Profile, PermissionSet and CustomObject, and checks the JSON round trip first. No results were verified here. The #162 author did not run it locally.
-- No examples use `schema_registry` or `schema-gen`.
+- `examples/json_and_schemars.rs` uses `schema_registry`. No example uses `schema-gen`.
 
 ## Documentation state
 
@@ -122,7 +122,7 @@ Still open: the schemas are those of 68.0 and the enabled types; none is publish
 
 ## Gaps and risks
 
-- **Compile cost.** A schema derive for every enabled type. docs.rs cannot build it, and the full-feature build OOMs standard runners. Users must select categories.
+- **Compile cost.** A schema derive for every enabled type. docs.rs cannot build it. CI builds `full`; in a local measurement it took about 7 GB of memory to check and about 9.4 GB for the tests. Users should select categories.
 - **Silent `None`.** A typo, a type whose feature is off, an excluded secret type, and an sObject record all return `None` with no reason given. There is no enumeration API; `catalog().types()` is the workaround and lists types the registry may not hold.
 - **Schemas and unknown keys.** The reader refuses undeclared JSON keys (src/struct_reader.rs:18, :113), and the schema of each generated struct states `additionalProperties: false`. tests/schema_agreement.rs tests both. A schema does not state every rule of a reader.
 - **Decimal.** The test notes the schema admits a JSON number as well as the patterned string (numeric_values.rs). The docs say "a string with a pattern".
@@ -142,7 +142,7 @@ Should add:
 - **`schema_for_type` latency.** Cold and warm, for small (an enum), medium (ApexClass) and large (Profile, CustomObject, Flow) types. Also schema size in bytes and `$defs` count.
 - **`schema-gen` end to end.** Wall time and output size with `all-types` and with a few-category set.
 - **Validation cost.** `jsonschema` validator compile plus validate per document, against a typed `serde_json::from_str`, which is the cheaper check if all you need is "does it parse".
-- **Compile-time and memory budget of `schemars`.** Build time and peak RSS for `common`, `common,objects,permissions` and `all-types,schemars`, tracked per release. This is the cost that limits the feature (docs.rs and CI OOM).
+- **Compile-time and memory budget of `schemars`.** Build time and peak RSS for `common`, `common,objects,permissions` and `all-types,schemars`, tracked per release. This is the cost that limits the feature (docs.rs does not build it).
 
 ## Open questions for the maintainers
 
