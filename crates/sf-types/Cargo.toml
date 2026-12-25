@@ -14,6 +14,11 @@ categories = ["api-bindings", "development-tools", "encoding"]
 # in a checkout of the repository: nothing that builds the package compiles them.
 exclude = ["tests/fixtures/**"]
 
+# The library has no benchmarks. Without this, `cargo bench --benches` compiles it a second
+# time as a benchmark harness, beside the copy the benches link.
+[lib]
+bench = false
+
 [dependencies]
 serde = { workspace = true, features = ["derive"] }
 serde_json.workspace = true

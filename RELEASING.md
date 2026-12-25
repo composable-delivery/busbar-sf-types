@@ -39,7 +39,7 @@ This checks that the commit is on `main`, that its CI run and every check of tha
 
 What the workflow does not run, on the same commit:
 
-- [ ] The docs.rs build, on nightly, with the features of `[package.metadata.docs.rs]`. docs.rs allows 6.4 GB of memory and 15 minutes; record the peak and the time (`/usr/bin/time -l` on macOS, `-v` on Linux).
+- [ ] The peak memory and the time of the docs.rs build, on nightly, with the features of `[package.metadata.docs.rs]`. CI's `Documentation as docs.rs builds it` job covers that the build succeeds without warnings; this run is for the figures. docs.rs allows 6.4 GB of memory and 15 minutes; record the peak and the time (`/usr/bin/time -l` on macOS, `-v` on Linux).
 
   ```sh
   features=$(cargo metadata --no-deps --format-version 1 \

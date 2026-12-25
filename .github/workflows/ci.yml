@@ -272,8 +272,9 @@ jobs:
           --partition ${{ matrix.partition }}/4
 
   # The feature groups, each on its own. `full` enables `schemars`, whose derives take the most
-  # memory of any build here (about 9 GB for the tests), so it builds the two test targets that
-  # need it and not every one of them.
+  # memory of any build here (about 9 GB for the tests). It runs one rustc at a time: checking
+  # every target compiles the library twice, as itself and as its test harness, and the two
+  # together took about 13.5 GB. It runs only the two test targets that need it.
   groups:
     name: Feature group (${{ matrix.group }})
     runs-on: ubuntu-latest
@@ -287,6 +288,8 @@ jobs:
       CARGO_PROFILE_DEV_DEBUG: 0
       CARGO_PROFILE_TEST_DEBUG: 0
       CARGO_INCREMENTAL: 0
+      # 4 is the number of cores of the runner.
+      CARGO_BUILD_JOBS: ${{ matrix.group == 'full' && 1 || 4 }}
     steps:
       # The fixtures are a submodule: tests behind the features include files of it.
       - uses: actions/checkout@v7

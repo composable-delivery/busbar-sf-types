@@ -151,8 +151,8 @@ jobs:
         with:
           command: check
 
-      # CI builds every feature together only inside its regeneration job (scripts/generate.sh);
-      # this checks `full` on its own, with the locked dependencies.
+      # CI builds `full` in several jobs; this checks it again on the commit being released,
+      # with the locked dependencies.
       - name: Check the full feature
         run: cargo check -p "$CRATE" --features full --locked
         env:
