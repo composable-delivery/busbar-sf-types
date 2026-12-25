@@ -1595,6 +1595,7 @@ fn declaration_table(facts: &DeclarationFacts) -> String {
                     Change::List => "List",
                     Change::Corrected => "Corrected",
                     Change::XsiValue => "XsiValue",
+                    Change::TextKind => "TextKind",
                 };
                 format!("{} {change}", declarer(&revision.by))
             })
@@ -1622,6 +1623,7 @@ fn declaration_table(facts: &DeclarationFacts) -> String {
                 InputKind::DeclarationDirectory => "declaration_directory",
                 InputKind::WsdlAdditions => "wsdl_additions",
                 InputKind::Omissions => "omissions",
+                InputKind::TextKinds => "text_kinds",
                 InputKind::Generator => "generator",
             };
             match &input.version {

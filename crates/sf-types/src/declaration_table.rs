@@ -7,7 +7,8 @@ crate::descriptor::declaration_statics! {
         package "@salesforce/types" "1.9.0", package "@salesforce/packaging" "4.25.1",
         declaration_directory "sf-typegen/declarations",
         wsdl_additions "sf-typegen/schema/wsdl-additions.json",
-        omissions "sf-typegen/schema/omissions.toml", generator "sf-typegen",
+        omissions "sf-typegen/schema/omissions.toml",
+        text_kinds "sf-typegen/schema/text-kinds.toml", generator "sf-typegen",
     }
     default 0
     numeric_kind_by 3
@@ -74,6 +75,7 @@ crate::descriptor::declaration_statics! {
         "common" "MessageType" 0 { } { ("ExternalVoice" 3) },
         "common" "OmniScriptPropertySetConfig" 0 { ("saveExpireInDays" 0 numeric_kind) } { },
         "common" "PlatformActionListItem" 0 { ("sortOrder" 0 numeric_kind) } { },
+        "common" "ProfileObjectPermissions" 0 { ("object" 0 [5 TextKind]) } { },
         "common" "SiteType" 0 { } { ("ChatterNetwork" 3) ("ChatterNetworkPicasso" 3) },
         "metadata::accesspropagation" "RelatedRecordAccessFltr" 0 {
             ("sequenceNumber" 0 numeric_kind) } { },
@@ -345,7 +347,9 @@ crate::descriptor::declaration_statics! {
         "metadata::automation" "FieldMappingField" 0 { ("priority" 0 numeric_kind) } { },
         "metadata::automation" "NotificationTriggerObject" 0 { } { ("ChangeRequestComment" 3)
             ("ProblemComment" 3) ("ReleaseComment" 3) },
+        "metadata::automation" "WorkflowFieldUpdate" 0 { ("formula" 0 [5 TextKind]) } { },
         "metadata::automation" "WorkflowOutboundMessage" 0 { ("apiVersion" 0 numeric_kind) } { },
+        "metadata::automation" "WorkflowRule" 0 { ("formula" 0 [5 TextKind]) } { },
         "metadata::automation" "WorkflowTask" 0 { ("dueDateOffset" 0 numeric_kind) } { },
         "metadata::b2bloyaltymanagement" "BenefitAction" 3 { ("fullName" 0) } { },
         "metadata::b2bloyaltymanagement" "BenefitActionDataType" 3,
@@ -561,7 +565,7 @@ crate::descriptor::declaration_statics! {
         "metadata::custommetadata" "CustomApplicationComponent" 0 { ("buttonWidth" 0 numeric_kind)
             ("height" 0 numeric_kind) ("width" 0 numeric_kind) } { },
         "metadata::custommetadata" "CustomHelpMenuItem" 0 { ("sortOrder" 0 numeric_kind) } { },
-        "metadata::custommetadata" "CustomMetadataValue" 0 { ("value" 0 [5 XsiValue]) } { },
+        "metadata::custommetadata" "CustomMetadataValue" 0 { ("value" 0 [6 XsiValue]) } { },
         "metadata::custommetadata" "CustomPageWebLink" 0 { ("height" 0 numeric_kind)
             ("width" 0 numeric_kind) } { },
         "metadata::custommetadata" "CustomTab" 0 { ("frameHeight" 0 numeric_kind) } { },
@@ -783,15 +787,15 @@ crate::descriptor::declaration_statics! {
         "metadata::flows" "FlowOrchestratedStage" 0 { ("locationX" 0 numeric_kind)
             ("locationY" 0 numeric_kind) } { },
         "metadata::flows" "FlowRecordCreate" 0 { ("locationX" 0 numeric_kind)
-            ("locationY" 0 numeric_kind) } { },
+            ("locationY" 0 numeric_kind) ("object" 0 [5 TextKind]) } { },
         "metadata::flows" "FlowRecordDelete" 0 { ("locationX" 0 numeric_kind)
-            ("locationY" 0 numeric_kind) } { },
+            ("locationY" 0 numeric_kind) ("object" 0 [5 TextKind]) } { },
         "metadata::flows" "FlowRecordLookup" 0 { ("locationX" 0 numeric_kind)
-            ("locationY" 0 numeric_kind) } { },
+            ("locationY" 0 numeric_kind) ("object" 0 [5 TextKind]) } { },
         "metadata::flows" "FlowRecordRollback" 0 { ("locationX" 0 numeric_kind)
             ("locationY" 0 numeric_kind) } { },
         "metadata::flows" "FlowRecordUpdate" 0 { ("locationX" 0 numeric_kind)
-            ("locationY" 0 numeric_kind) } { },
+            ("locationY" 0 numeric_kind) ("object" 0 [5 TextKind]) } { },
         "metadata::flows" "FlowSchedule" 0 { ("dayOfMonthToRun" 0 numeric_kind)
             ("frequencyNumber" 0 numeric_kind) } { },
         "metadata::flows" "FlowScheduledPath" 0 { ("maxBatchSize" 0 numeric_kind)
@@ -1048,9 +1052,11 @@ crate::descriptor::declaration_statics! {
         "metadata::objectmappings" "ObjectFieldValueMapping" 3 { ("fullName" 0) } { },
         "metadata::objectmappings" "ObjectSourceTargetMap" 0 { ("sequenceNbr" 0 numeric_kind) } { },
         "metadata::objects" "CustomField" 0 { ("displayLocationInDecimal" (4 retrieve))
-            ("length" 0 numeric_kind) ("precision" 0 numeric_kind)
-            ("relationshipOrder" 0 numeric_kind) ("scale" 0 numeric_kind)
-            ("startingNumber" 0 numeric_kind) ("visibleLines" 0 numeric_kind) } { },
+            ("formula" 0 [5 TextKind]) ("length" 0 numeric_kind) ("precision" 0 numeric_kind)
+            ("referenceTo" 0 [5 TextKind]) ("relationshipOrder" 0 numeric_kind)
+            ("scale" 0 numeric_kind) ("startingNumber" 0 numeric_kind)
+            ("summarizedField" 0 [5 TextKind]) ("summaryForeignKey" 0 [5 TextKind])
+            ("visibleLines" 0 numeric_kind) } { },
         "metadata::objects" "HistoryRetentionPolicy" 0 { ("archiveAfterMonths" 0 numeric_kind)
             ("archiveRetentionYears" 0 numeric_kind) } { },
         "metadata::objects" "LookupFilterTranslation" 0 {
@@ -1065,6 +1071,7 @@ crate::descriptor::declaration_statics! {
             ("quickActionParametersTranslation" (4 evidence "https://github.com/forcedotcom/source-deploy-retrieve/blob/cd42d0ec964fa898c093f153e02c436e2deb6efa/test/snapshot/sampleProjects/customTranslationProject/originalMdapi/objectTranslations/customObject__c-es.objectTranslation"))
             } { },
         "metadata::objects" "StandardValue" 0 { ("probability" 0 numeric_kind) } { },
+        "metadata::objects" "ValidationRule" 0 { ("errorConditionFormula" 0 [5 TextKind]) } { },
         "metadata::objects" "WebLink" 0 { ("height" 0 numeric_kind) ("width" 0 numeric_kind) } { },
         "metadata::omnichannel" "PresenceUserConfig" 0 { ("acwExtensionDuration" 0 numeric_kind)
             ("afterConvoWorkMaxTime" 0 numeric_kind) ("capacity" 0 numeric_kind)
@@ -1090,11 +1097,14 @@ crate::descriptor::declaration_statics! {
         "metadata::permissions" "LicenseDefinition" 0 { ("minPlatformVersion" 0 numeric_kind)
             ("revision" 0 numeric_kind) ("trialLicenseDuration" 0 numeric_kind)
             ("trialLicenseQuantity" 0 numeric_kind) } { },
+        "metadata::permissions" "PermissionSetFieldPermissions" 0 { ("field" 0 [5 TextKind]) } { },
         "metadata::permissions" "PermissionSetLicenseDefinition" 0 {
             ("defaultTrialLengthInDays" 0 numeric_kind) ("defaultTrialLicenseCount" 0 numeric_kind)
             } { },
+        "metadata::permissions" "PermissionSetObjectPermissions" 0 { ("object" 0 [5 TextKind]) } {
+            },
         "metadata::permissions" "ProfileApiOptions" 1,
-        "metadata::permissions" "ProfileFieldLevelSecurity" 0 {
+        "metadata::permissions" "ProfileFieldLevelSecurity" 0 { ("field" 0 [5 TextKind])
             ("hidden" (4 evidence "https://github.com/SalesforceFoundation/NPSP/blob/f5072b44781e7f31cb396c6919cfa7d0ead0ec6a/unpackaged/config/qa/profiles/sysadmin_test.profile"))
             } { },
         "metadata::permissions" "ProfilePasswordPolicy" 0 { ("lockoutInterval" 0 numeric_kind)
@@ -1126,7 +1136,7 @@ crate::descriptor::declaration_statics! {
             ("hoursUntilExpiration" 0 numeric_kind) } { },
         "metadata::quickactions" "ActionLinkTemplate" 0 { ("position" 0 numeric_kind) } { },
         "metadata::quickactions" "QuickAction" 0 { ("height" 0 numeric_kind)
-            ("width" 0 numeric_kind) } { },
+            ("targetObject" 0 [5 TextKind]) ("width" 0 numeric_kind) } { },
         "metadata::ratemanagement" "ProcedurePlanCriterion" 3,
         "metadata::ratemanagement" "ProcedurePlanDefinition" 3 { ("fullName" 0) } { },
         "metadata::ratemanagement" "ProcedurePlanDefinitionVersion" 3,
@@ -1179,7 +1189,8 @@ crate::descriptor::declaration_statics! {
         "metadata::reports" "ReportCustomDetailFormula" 0 { ("scale" 0 numeric_kind) } { },
         "metadata::reports" "ReportFormattingRuleValue" 0 { ("rangeUpperBound" 0 numeric_kind) } {
             },
-        "metadata::reports" "ReportType" 0 { ("baseObject" 0 [(4 retrieve) Corrected]) } { },
+        "metadata::reports" "ReportType" 0 { ("baseObject" 0 [(4 retrieve) Corrected, 5 TextKind])
+            } { },
         "metadata::salesaccountmanagement" "SalesDealAgentSettings" 0 {
             ("enableAiGenFieldUpdateUseOwnerLocale" 3) } { },
         "metadata::salesforcepricing" "PricingActionParameters" 3 { ("fullName" 0) } { },
@@ -1485,6 +1496,6 @@ crate::descriptor::declaration_statics! {
             } { },
         "settings::org_settings" "WeightedSourceCategory" 0 { ("weight" 0 numeric_kind) } { },
         "settings::org_settings" "WorkforceManagementSettings" 3 { ("fullName" 0) } { },
-        "settings::scratch_def" "ScratchOrgSettings" 5,
+        "settings::scratch_def" "ScratchOrgSettings" 6,
     }
 }

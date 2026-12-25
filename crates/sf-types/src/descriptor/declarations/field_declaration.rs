@@ -18,6 +18,11 @@ pub enum Change {
     Corrected,
     /// A field declared `any` was made an `XsiValue`.
     XsiValue,
+    /// A field declared a `string` was given the kind of its text: the name of an object, the
+    /// path of a field or a formula.
+    /// [`FieldDescriptor::text_kind`](crate::descriptor::FieldDescriptor::text_kind) states
+    /// which.
+    TextKind,
 }
 
 /// One change an input made to a field.

@@ -19,7 +19,7 @@ depends_on: [descriptor-and-org-support, type-generation-and-coverage]
 
 ## What it is
 
-The generator reads six inputs: `@salesforce/types`, `@salesforce/packaging`, `sf-typegen/declarations`, `sf-typegen/schema/wsdl-additions.json`, `sf-typegen/schema/omissions.toml` and itself. With the opt-in Cargo feature `declaration-sources`, a type descriptor states which of them declared the type, each field and each enum value, and which inputs later revised a field. The data is one generated table, `crates/sf-types/src/declaration_table.rs`. A type that the first package declared and nothing revised has no row. The feature only adds items.
+The generator reads seven inputs: `@salesforce/types`, `@salesforce/packaging`, `sf-typegen/declarations`, `sf-typegen/schema/wsdl-additions.json`, `sf-typegen/schema/omissions.toml`, `sf-typegen/schema/text-kinds.toml` and itself. With the opt-in Cargo feature `declaration-sources`, a type descriptor states which of them declared the type, each field and each enum value, and which inputs later revised a field. The data is one generated table, `crates/sf-types/src/declaration_table.rs`. A type that the first package declared and nothing revised has no row. The feature only adds items.
 
 It is a record of its own, not part of `descriptor-and-org-support`, because it has its own Cargo feature, table and job: the descriptors answer what a type holds, this answers why the crate says so.
 
@@ -59,7 +59,7 @@ busbar-sf-api does not use it: a search of its `crates/` for these names found n
 
 ## Evidence
 
-- `crates/sf-types/tests/declaration_sources.rs` (needs `all-types`): inputs against `package-lock.json`, every entry of the additions file, sources and omission bases, serialization.
+- `crates/sf-types/tests/declaration_sources.rs` (needs `all-types`): inputs against `package-lock.json`, every entry of the additions file, sources and omission bases, a `TextKind` revision on each field with a text kind, serialization.
 - Unit tests in `descriptor/declarations/type_declaration.rs`: table order, no redundant row, lookup with and without a default.
 - Example `examples/declaration_sources.rs`, run by `scripts/run-examples.mjs`.
 

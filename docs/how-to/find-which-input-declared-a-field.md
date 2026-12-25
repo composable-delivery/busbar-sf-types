@@ -5,7 +5,7 @@ description: Ask a type descriptor whether a Salesforce package, the WSDL additi
 
 # Find which input declared a type, field or enum value
 
-The types are generated from several inputs: the npm packages `@salesforce/types` and `@salesforce/packaging`, declarations in the repository of the crate, two files that add what the packages lack, and the generator itself. With the `declaration-sources` feature, a type descriptor states which of them declared a type, a field or an enum value. Use it to decide how to report a wrong or surprising field, or to show a reader where a field comes from.
+The types are generated from several inputs: the npm packages `@salesforce/types` and `@salesforce/packaging`, declarations in the repository of the crate, two files that add what the packages lack, a file that states the kind of text of some string fields, and the generator itself. With the `declaration-sources` feature, a type descriptor states which of them declared a type, a field or an enum value. Use it to decide how to report a wrong or surprising field, or to show a reader where a field comes from.
 
 A source says what the generator read. It does not say that an org accepts the field, and it is not a mark of quality.
 
@@ -46,6 +46,7 @@ assert_eq!(packages, ["@salesforce/types", "@salesforce/packaging"]);
 | `DeclarationDirectory` | declarations in the repository that no package has |
 | `WsdlAdditions` | types, elements and enum values that Metadata API WSDL files hold and the packages lack |
 | `Omissions` | what metadata documents hold and no other input declares, and corrections |
+| `TextKinds` | the string fields whose text is the name of an object, the path of a field or a formula |
 | `Generator` | the generator, which writes `ScratchOrgSettings` and makes a field declared `any` an `XsiValue` |
 
 `DeclarationInputKind`, `OmissionBasis` and `Change` are `#[non_exhaustive]`.
@@ -87,6 +88,9 @@ assert_eq!(custom_field.field_declaration("noSuchField"), None);
 | `List` | made one value a list |
 | `Corrected` | replaced the field's type, presence and list-ness together |
 | `XsiValue` | made a field declared `any` an `XsiValue` |
+| `TextKind` | gave a `string` the kind of its text, which `FieldDescriptor::text_kind` states |
+
+A field of an object name or a field path refuses text of another form, so a document that holds other text is not read. That refusal comes from this project, not from the package.
 
 ## Ask about an enum value
 

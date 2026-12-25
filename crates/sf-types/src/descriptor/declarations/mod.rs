@@ -3,7 +3,7 @@
 //!
 //! The generator reads npm packages of TypeScript declarations and a directory of declarations
 //! in its repository, then merges into them the types, elements and enum values of two files
-//! of its repository. [`declaration_inputs`] lists them all as [`DeclarationInput`]s.
+//! of its repository. A third file states the kind of text of some string fields. [`declaration_inputs`] lists them all as [`DeclarationInput`]s.
 //!
 //! | Fact | Reached through |
 //! |---|---|

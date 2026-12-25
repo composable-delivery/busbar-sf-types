@@ -77,6 +77,9 @@ macro_rules! declaration_statics {
     (@input wsdl_additions $name:literal) => {
         DeclarationInput::new($crate::descriptor::DeclarationInputKind::WsdlAdditions, $name, None)
     };
+    (@input text_kinds $name:literal) => {
+        DeclarationInput::new($crate::descriptor::DeclarationInputKind::TextKinds, $name, None)
+    };
     (@input omissions $name:literal) => {
         DeclarationInput::new($crate::descriptor::DeclarationInputKind::Omissions, $name, None)
     };

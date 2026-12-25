@@ -12,8 +12,8 @@
 use sf_typegen::categorizer::Categorizer;
 use sf_typegen::declarations::{
     DeclarationSource, DeclarationSources, FieldTarget, Generation, GenerationError, OutputCrate,
-    PackageName, RepositoryPath, TypeDescriptor, TypeKind, BASELINE_FILE, REQUIREMENTS_FILE,
-    REQUIREMENT_CATEGORIES_FILE,
+    PackageName, RepositoryPath, TextKindsFile, TypeDescriptor, TypeKind, BASELINE_FILE,
+    REQUIREMENTS_FILE, REQUIREMENT_CATEGORIES_FILE,
 };
 use sf_typegen::documentation_pages::DocumentationPages;
 use sf_typegen::registry::{read_registry, RegistryFile, RegistryPreset};
@@ -95,6 +95,8 @@ pub fn fixture_source(case: &str) -> DeclarationSource {
 pub const TEST_ADDITIONS_PATH: &str = "test/additions.json";
 /// The path the sources of a test state for the omissions given to them.
 pub const TEST_OMISSIONS_PATH: &str = "test/omissions.toml";
+/// The path the sources of a test state for the text kinds given to them.
+pub const TEST_TEXT_KINDS_PATH: &str = "test/text-kinds.toml";
 
 /// The repository path `path`, which must be one.
 pub fn repository_path(path: &str) -> RepositoryPath {
@@ -102,13 +104,14 @@ pub fn repository_path(path: &str) -> RepositoryPath {
 }
 
 /// The set of `sources`, which must have distinct package names. It states
-/// [`TEST_ADDITIONS_PATH`] and [`TEST_OMISSIONS_PATH`] for the additions and the omissions a
-/// test gives it.
+/// [`TEST_ADDITIONS_PATH`], [`TEST_OMISSIONS_PATH`] and [`TEST_TEXT_KINDS_PATH`] for the
+/// additions, the omissions and the text kinds a test gives it.
 pub fn sources(sources: impl IntoIterator<Item = DeclarationSource>) -> DeclarationSources {
     DeclarationSources::new(sources)
         .unwrap_or_else(|e| panic!("distinct sources: {e}"))
         .with_additions_path(repository_path(TEST_ADDITIONS_PATH))
         .with_omissions_path(repository_path(TEST_OMISSIONS_PATH))
+        .with_text_kinds_path(repository_path(TEST_TEXT_KINDS_PATH))
 }
 
 /// The generator's output, parsed.
@@ -198,9 +201,11 @@ pub const COMMITTED_DECLARATIONS: &str = "sf-typegen/declarations";
 pub const COMMITTED_ADDITIONS: &str = "sf-typegen/schema/wsdl-additions.json";
 /// The file of the committed omissions.
 pub const COMMITTED_OMISSIONS: &str = "sf-typegen/schema/omissions.toml";
+/// The file of the committed text kinds.
+pub const COMMITTED_TEXT_KINDS: &str = "sf-typegen/schema/text-kinds.toml";
 
 /// The sources `generate_from_typescript` reads by default: the declarations, the
-/// documentation pages, the schema additions and omissions, the requirements, ignored features and baseline, and the registry.
+/// documentation pages, the schema additions and omissions, the text kinds, the requirements, ignored features and baseline, and the registry.
 pub fn committed_sources() -> DeclarationSources {
     let root = workspace_root();
     let types_root = root.join("node_modules/@salesforce/types/lib");
@@ -228,6 +233,8 @@ pub fn committed_sources() -> DeclarationSources {
         SchemaAdditions::from_json(&text(COMMITTED_ADDITIONS)).expect("the committed additions");
     let omissions =
         Omissions::from_toml(&text(COMMITTED_OMISSIONS)).expect("the committed omissions");
+    let text_kinds =
+        TextKindsFile::from_toml(&text(COMMITTED_TEXT_KINDS)).expect("the committed text kinds");
     let registry = read_registry(&committed_registry_dir())
         .unwrap_or_else(|e| panic!("the committed registry is read: {e}"));
     let pages = DocumentationPages::from_json(&text("sf-typegen/schema/documentation-pages.json"))
@@ -247,6 +254,8 @@ pub fn committed_sources() -> DeclarationSources {
         .with_additions_path(repository_path(COMMITTED_ADDITIONS))
         .with_omissions(omissions)
         .with_omissions_path(repository_path(COMMITTED_OMISSIONS))
+        .with_text_kinds(text_kinds)
+        .with_text_kinds_path(repository_path(COMMITTED_TEXT_KINDS))
         .with_requirement_files(
             &root.join(REQUIREMENTS_FILE),
             &root.join(REQUIREMENT_CATEGORIES_FILE),

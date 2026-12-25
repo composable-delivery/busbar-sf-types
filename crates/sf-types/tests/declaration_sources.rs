@@ -4,8 +4,8 @@
 //!
 //! The answers are compared with the committed inputs: the versions `package-lock.json`
 //! states for the packages, and every entry of `sf-typegen/schema/wsdl-additions.json`. The
-//! entries of `sf-typegen/schema/omissions.toml` are compared by the generator's own tests,
-//! which read TOML; here each of them that the table states is checked to be one of the cases
+//! entries of `sf-typegen/schema/omissions.toml` and `sf-typegen/schema/text-kinds.toml` are
+//! compared by the generator's own tests, which read TOML; here each of them that the table states is checked to be one of the cases
 //! of [`OmissionBasis`].
 
 use busbar_sf_types::descriptor::{
@@ -99,7 +99,7 @@ fn every_source() -> Vec<DeclarationSource> {
 }
 
 #[test]
-fn the_inputs_are_the_packages_with_their_locked_versions_the_directory_the_two_files_and_the_generator(
+fn the_inputs_are_the_packages_with_their_locked_versions_the_directory_the_three_files_and_the_generator(
 ) {
     let lock = repository_file("package-lock.json");
     let locked = |name: &str| {
@@ -142,6 +142,11 @@ fn the_inputs_are_the_packages_with_their_locked_versions_the_directory_the_two_
                 "sf-typegen/schema/omissions.toml",
                 None
             ),
+            (
+                DeclarationInputKind::TextKinds,
+                "sf-typegen/schema/text-kinds.toml",
+                None
+            ),
             (DeclarationInputKind::Generator, "sf-typegen", None),
         ]
     );
@@ -155,7 +160,9 @@ fn the_inputs_are_the_packages_with_their_locked_versions_the_directory_the_two_
             DeclarationInputKind::DeclarationDirectory => {
                 assert!(named.is_dir(), "{}", input.name());
             }
-            DeclarationInputKind::WsdlAdditions | DeclarationInputKind::Omissions => {
+            DeclarationInputKind::WsdlAdditions
+            | DeclarationInputKind::Omissions
+            | DeclarationInputKind::TextKinds => {
                 assert!(named.is_file(), "{}", input.name());
             }
             DeclarationInputKind::Generator => {
@@ -206,6 +213,7 @@ fn a_source_is_one_of_the_inputs_and_only_an_omission_states_what_it_rests_on() 
             "Generator",
             "Omissions",
             "Package",
+            "TextKinds",
             "WsdlAdditions"
         ]
     );
@@ -304,6 +312,33 @@ fn every_entry_of_the_additions_file_is_stated_as_the_additions() {
             assert!(revised(name, element, Change::List), "{name}.{element}");
         }
     }
+}
+
+#[test]
+fn a_field_has_the_text_kind_revision_exactly_when_it_has_a_text_kind() {
+    let by_text_kinds = the_input(DeclarationInputKind::TextKinds);
+    let mut revised = 0_usize;
+    for descriptor in catalog().types() {
+        for field_descriptor in descriptor.fields() {
+            let name = field_descriptor.wire_name();
+            let by: Vec<DeclarationSource> = field(descriptor, name)
+                .revised_by()
+                .iter()
+                .filter(|revision| revision.change() == Change::TextKind)
+                .map(|revision| revision.by())
+                .collect();
+            let expected = usize::from(field_descriptor.text_kind().is_some());
+            assert_eq!(by.len(), expected, "{}.{name}", descriptor.rust_name());
+            assert!(
+                by.iter()
+                    .all(|source| std::ptr::eq(source.input(), by_text_kinds)),
+                "{}.{name}",
+                descriptor.rust_name()
+            );
+            revised += by.len();
+        }
+    }
+    assert!(revised > 0, "the text kinds revise fields");
 }
 
 #[test]

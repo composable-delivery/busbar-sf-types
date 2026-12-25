@@ -18,7 +18,7 @@ The crate has 3214 generated types. They are written by a generator, `sf-typegen
 | The sample scratch org definitions of the Metadata Coverage Report and the types an org with no added feature supports (`sf-typegen/schema/type-requirements.json`, `sf-typegen/schema/baseline-types.json`) | the requirement table of the `scratch-org-requirements` feature |
 | The Metadata API WSDL of scratch orgs, kept as names and types in `sf-typegen/schema/wsdl-additions.json` | types and elements the declarations do not have |
 | Salesforce's index of documentation pages | the link from a type to its page, in the type's documentation and in the table of the `documentation-links` feature |
-| The names and locked versions of the npm packages, the declarations of `sf-typegen/declarations`, `sf-typegen/schema/wsdl-additions.json` and `sf-typegen/schema/omissions.toml` | the table of the `declaration-sources` feature |
+| The names and locked versions of the npm packages, the declarations of `sf-typegen/declarations`, `sf-typegen/schema/wsdl-additions.json`, `sf-typegen/schema/omissions.toml` and `sf-typegen/schema/text-kinds.toml` | the table of the `declaration-sources` feature |
 
 Each source says something the others do not. The declarations state the types, fields and enum values of the Metadata API. The registry states where the files of a type are in a project: its directory, its suffix and its child types. A describe states the fields of a record that an API returns.
 

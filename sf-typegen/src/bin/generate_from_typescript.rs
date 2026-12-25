@@ -64,13 +64,14 @@
 //! standard error. The evidence corrects the history, so it is read and has no effect when
 //! there is no history.
 //!
-//! The generated declaration table names `--declarations`, `--additions` and `--omissions` by
-//! their paths in the repository: each with its symbolic links resolved, relative to
-//! `--repository-root` resolved likewise. The command fails when one of the three is read and
-//! the root has no `.git`, or the input is not under the root. `@salesforce/types` and
-//! `@salesforce/packaging` are named with the versions of `--types-manifest` and of the
-//! `package.json` of `--packaging-root`, and each of the two files is in the directory, or
-//! above the directory, that the package's declarations are read from.
+//! The generated declaration table names `--declarations`, `--additions`, `--omissions` and
+//! `--text-kinds` by their paths in the repository: each with its symbolic links resolved,
+//! relative to `--repository-root` resolved likewise. The command fails when one of the four
+//! is read and the root has no `.git`, or the input is not under the root.
+//! `@salesforce/types` and `@salesforce/packaging` are named with the versions of
+//! `--types-manifest` and of the `package.json` of `--packaging-root`, and each of the two
+//! files is in the directory, or above the directory, that the package's declarations are
+//! read from.
 //!
 //! Beside the sources it writes `missing_categories.json` (types no category matches) and
 //! `missing_overlays.json` (structs without an overlay) in the working directory, which
@@ -375,7 +376,9 @@ fn main() -> Result<()> {
     {
         let kinds = TextKindsFile::from_toml(&read(file)?)
             .with_context(|| format!("parsing {}", file.display()))?;
-        sources = sources.with_text_kinds(kinds);
+        sources = sources
+            .with_text_kinds(kinds)
+            .with_text_kinds_path(repository.path_of("--text-kinds", file)?);
     }
     let evidence = options
         .api_version_evidence

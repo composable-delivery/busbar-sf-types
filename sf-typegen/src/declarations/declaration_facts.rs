@@ -25,6 +25,8 @@ pub enum InputKind {
     WsdlAdditions,
     /// The omissions.
     Omissions,
+    /// The text kinds.
+    TextKinds,
     /// The generator.
     Generator,
 }
@@ -36,6 +38,7 @@ impl fmt::Display for InputKind {
             Self::DeclarationDirectory => "a directory of declarations",
             Self::WsdlAdditions => "the schema additions",
             Self::Omissions => "the omissions",
+            Self::TextKinds => "the text kinds",
             Self::Generator => "the generator",
         })
     }
@@ -87,6 +90,8 @@ pub enum Change {
     Corrected,
     /// A field declared `any` was made an `XsiValue`.
     XsiValue,
+    /// A string field was given the kind of its text.
+    TextKind,
 }
 
 /// One revision of a field.
@@ -104,8 +109,8 @@ pub struct FieldRow {
     /// The input that declared the field.
     pub declared_by: Declarer,
     /// Each revision of the field, in the order the generator applies them: the numeric kinds
-    /// and the lists of the schema additions, the corrections of the omissions, then
-    /// [`XSI_VALUE_FIELDS`].
+    /// and the lists of the schema additions, the corrections of the omissions,
+    /// [`XSI_VALUE_FIELDS`], then the text kinds.
     pub revised_by: Vec<RevisionRow>,
 }
 
@@ -133,8 +138,8 @@ pub struct TypeRow {
 #[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
 pub struct DeclarationFacts {
     /// Every input of the generation, in the order it merges them: each source in the order
-    /// given, the schema additions and the omissions when the sources have them with
-    /// an entry, then the generator.
+    /// given, the schema additions, the omissions and the text kinds when the sources have
+    /// them with an entry, then the generator.
     pub inputs: Vec<InputRow>,
     /// Every generated type, in ascending order of module and Rust name.
     pub types: Vec<TypeRow>,
@@ -154,16 +159,17 @@ pub enum DeclarationFactsError {
         /// among those read.
         file: Option<PathBuf>,
     },
-    /// The schema additions or the omissions have an entry, and the sources do not state the
+    /// The schema additions, the omissions or the text kinds have an entry, and the sources do
+    /// not state the
     /// path the file was read from, which the facts name the input by.
     #[error("the sources have {input} with an entry and do not state the path of the file")]
     UnstatedPath {
         /// The input.
         input: InputKind,
     },
-    /// A generated type has the schema additions or the omissions as its origin, and the
-    /// sources have no such input with an entry.
-    #[error("{input} declare the generated type `{rust_name}`, and the sources have no such input with an entry")]
+    /// A generated type has the schema additions or the omissions as its origin, or a field
+    /// with a text kind, and the sources have no such input with an entry.
+    #[error("{input} declare or revise the generated type `{rust_name}`, and the sources have no such input with an entry")]
     NoInput {
         /// The Rust name of the type.
         rust_name: String,
@@ -368,8 +374,8 @@ fn omission_basis(
     }
 }
 
-/// A file of entries that is an input: the schema additions or the omissions, when the sources
-/// have them with an entry.
+/// A file of entries that is an input: the schema additions, the omissions or the text kinds,
+/// when the sources have them with an entry.
 struct FileInput<'i, T> {
     /// The index of the file among the inputs.
     index: usize,
@@ -417,6 +423,8 @@ struct Inputs<'i> {
     additions: Option<FileInput<'i, SchemaAdditions>>,
     /// The omissions, when they are an input.
     omissions: Option<FileInput<'i, Omissions>>,
+    /// The index of the text kinds among the inputs, when they are an input.
+    text_kinds_input: Option<usize>,
     /// The index of the generator among the inputs.
     generator_input: usize,
     /// The generated types of each Salesforce name.
@@ -433,7 +441,8 @@ impl DeclarationFacts {
     /// # Errors
     ///
     /// Returns [`DeclarationFactsError`] for a `package.json` that does not state a
-    /// package's version, schema additions or omissions with an entry and no path, an entry
+    /// package's version, schema additions, omissions or text kinds with an entry and no path,
+    /// an entry
     /// of the omissions that rests on nothing the facts can state, a type whose origin is an
     /// input the sources do not have, a type the omissions declare without an entry, and an
     /// entry that names a field or a value by a Salesforce name two generated types have.
@@ -464,6 +473,15 @@ impl DeclarationFacts {
                 .filter(|omissions| **omissions != empty_omissions),
             sources.omissions_path(),
         )?;
+        let text_kinds_input = FileInput::listed(
+            &mut inputs,
+            InputKind::TextKinds,
+            sources
+                .text_kinds()
+                .filter(|kinds| !kinds.fields().is_empty()),
+            sources.text_kinds_path(),
+        )?
+        .map(|file| file.index);
         let generator_input = inputs.len();
         inputs.push(InputRow {
             kind: InputKind::Generator,
@@ -479,6 +497,7 @@ impl DeclarationFacts {
         let lookup = Inputs {
             additions,
             omissions,
+            text_kinds_input,
             generator_input,
             named,
         };
@@ -638,6 +657,20 @@ impl Inputs<'_> {
             let mut revised_by = Vec::new();
             for name in holders {
                 revised_by.extend(self.revisions(name, &field.wire_name, field.attribute)?);
+            }
+            // Read from the model, not looked up by name: the generator gave the kind to
+            // exactly the fields that have one.
+            if field.text_kind.is_some() {
+                let input =
+                    self.text_kinds_input
+                        .ok_or_else(|| DeclarationFactsError::NoInput {
+                            rust_name: t.rust_name.clone(),
+                            input: InputKind::TextKinds,
+                        })?;
+                revised_by.push(RevisionRow {
+                    by: Self::input(input),
+                    change: Change::TextKind,
+                });
             }
             if declared != declared_by || !revised_by.is_empty() {
                 fields.insert(
@@ -1359,7 +1392,16 @@ mod tests {
             unstated(&sources.clone().with_omissions(omissions)),
             InputKind::Omissions
         );
+        let kinds = crate::declarations::TextKindsFile::from_toml(
+            "[[field]]\ntype = \"ZzWidget\"\nfield = \"label\"\nkind = \"formula\"\npage = \"ZzWidget\"\n",
+        )
+        .expect("text kinds");
+        assert_eq!(
+            unstated(&sources.clone().with_text_kinds(kinds)),
+            InputKind::TextKinds
+        );
         let empty = sources
+            .with_text_kinds(Default::default())
             .with_additions(SchemaAdditions::default())
             .with_omissions(Omissions::default());
         let (facts, unlisted) = DeclarationFacts::of(&model, &empty).expect("facts");

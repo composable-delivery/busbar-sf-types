@@ -497,6 +497,7 @@ impl Reader {
             "List" => Change::List,
             "Corrected" => Change::Corrected,
             "XsiValue" => Change::XsiValue,
+            "TextKind" => Change::TextKind,
             other => panic!("{other} is no change"),
         }
     }
@@ -525,6 +526,7 @@ fn table(text: &str) -> Table {
             "declaration_directory" => InputKind::DeclarationDirectory,
             "wsdl_additions" => InputKind::WsdlAdditions,
             "omissions" => InputKind::Omissions,
+            "text_kinds" => InputKind::TextKinds,
             "generator" => InputKind::Generator,
             other => panic!("{other} is no kind of input"),
         };
@@ -721,10 +723,11 @@ fn stated_version(manifest: &str, name: &str) -> String {
 const TYPES_INPUT: usize = 0;
 const COMMITTED_ADDITIONS: usize = 3;
 const COMMITTED_OMISSIONS: usize = 4;
-const COMMITTED_GENERATOR: usize = 5;
+const COMMITTED_TEXT_KINDS: usize = 5;
+const COMMITTED_GENERATOR: usize = 6;
 
 #[test]
-fn the_committed_inputs_are_the_packages_the_directory_the_two_files_and_the_generator() {
+fn the_committed_inputs_are_the_packages_the_directory_the_three_files_and_the_generator() {
     let generation = committed_generation();
     let facts = &generation.declarations;
     let package = |name: &str, manifest: &str| InputRow {
@@ -751,6 +754,7 @@ fn the_committed_inputs_are_the_packages_the_directory_the_two_files_and_the_gen
             ),
             named(InputKind::WsdlAdditions, generated::COMMITTED_ADDITIONS),
             named(InputKind::Omissions, generated::COMMITTED_OMISSIONS),
+            named(InputKind::TextKinds, generated::COMMITTED_TEXT_KINDS),
             named(InputKind::Generator, GENERATOR_INPUT),
         ]
     );
@@ -760,6 +764,7 @@ fn the_committed_inputs_are_the_packages_the_directory_the_two_files_and_the_gen
     for input in [
         generated::COMMITTED_ADDITIONS,
         generated::COMMITTED_OMISSIONS,
+        generated::COMMITTED_TEXT_KINDS,
     ] {
         assert!(workspace_root().join(input).is_file(), "{input}");
     }
@@ -991,6 +996,41 @@ fn every_entry_of_the_committed_omissions_is_stated_with_what_it_rests_on() {
             );
         }
     }
+}
+
+#[test]
+fn every_entry_of_the_committed_text_kinds_is_a_revision_and_no_other_field_has_one() {
+    let sources = committed_sources();
+    let entries = sources.text_kinds().expect("the committed text kinds");
+    let revision = RevisionRow {
+        by: input(COMMITTED_TEXT_KINDS),
+        change: Change::TextKind,
+    };
+    for entry in entries.fields() {
+        assert!(
+            revisions(&entry.type_name, &entry.field).contains(&revision),
+            "{}",
+            entry.name()
+        );
+    }
+    let revised: BTreeSet<String> = committed_generation()
+        .declarations
+        .types
+        .iter()
+        .flat_map(|row| {
+            row.fields
+                .iter()
+                .filter(|(_, field)| {
+                    field
+                        .revised_by
+                        .iter()
+                        .any(|r| r.change == Change::TextKind)
+                })
+                .map(|(name, _)| format!("{}.{name}", row.salesforce_name.as_deref().unwrap_or("")))
+        })
+        .collect();
+    let listed: BTreeSet<String> = entries.fields().iter().map(|entry| entry.name()).collect();
+    assert_eq!(revised, listed);
 }
 
 #[test]

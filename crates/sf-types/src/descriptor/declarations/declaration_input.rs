@@ -19,12 +19,15 @@ pub enum DeclarationInputKind {
     WsdlAdditions,
     /// The file of what metadata documents hold and no other input declares.
     Omissions,
+    /// The file of the string fields whose text a reference page states is the name of an
+    /// object, the path of a field or a formula. It declares nothing and revises fields.
+    TextKinds,
     /// The generator, which writes the type `ScratchOrgSettings` and makes a field that a
     /// package declares `any` an `XsiValue`.
     Generator,
 }
 
-/// One input of the generator that declares types, fields or enum values.
+/// One input of the generator that declares types, fields or enum values, or revises fields.
 ///
 /// # Examples
 ///
@@ -85,9 +88,9 @@ impl DeclarationInput {
     }
 }
 
-/// Returns every input of the generator that declares types, fields or enum values, in the
-/// order the generator merges them: the packages and the directory of declarations, the WSDL
-/// additions, the omissions, then the generator.
+/// Returns every input of the generator that declares types, fields or enum values, or revises
+/// fields, in the order the generator merges them: the packages and the directory of
+/// declarations, the WSDL additions, the omissions, the text kinds, then the generator.
 ///
 /// # Examples
 ///

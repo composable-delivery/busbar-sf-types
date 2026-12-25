@@ -331,7 +331,7 @@ A folder type (`DashboardFolder`, `DocumentFolder`, `EmailFolder`, `EmailTemplat
 
 ## New: `declaration-sources`, which input declared a type
 
-With `declaration-sources`, a generated type states which input of the generator declared it, its fields and its enum values. The inputs are the npm packages with their versions, the repository's own declarations, the WSDL additions, the omissions file and the generator itself. `full` enables the feature, `metadata-etl` does not, and it adds items and changes none.
+With `declaration-sources`, a generated type states which input of the generator declared it, its fields and its enum values. The inputs are the npm packages with their versions, the repository's own declarations, the WSDL additions, the omissions file, the text kinds file and the generator itself. `full` enables the feature, `metadata-etl` does not, and it adds items and changes none.
 
 | Item | Is |
 |---|---|
