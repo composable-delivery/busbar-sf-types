@@ -10,6 +10,20 @@ use std::collections::BTreeSet;
 /// module `documentation_table` and the hand-written `descriptor` module reads.
 pub(super) const DOCUMENTATION_TABLE: &str = "documentation_table.rs";
 
+/// Whether a type of `kind` has the page that the guide lists under the type's Salesforce
+/// name: every kind has but a Tooling API record and an index of documents, which are no types
+/// of the Metadata API whatever their names.
+pub(super) fn has_page(kind: TypeKind) -> bool {
+    match kind {
+        TypeKind::MetadataComponent
+        | TypeKind::Settings
+        | TypeKind::MetadataBase
+        | TypeKind::NestedValue
+        | TypeKind::Enum => true,
+        TypeKind::ToolingRecord | TypeKind::Index => false,
+    }
+}
+
 /// The start that every one of `urls` has, up to and including its last `/`; empty when they
 /// share none, and without a URL.
 fn common_base<'u>(mut urls: impl Iterator<Item = &'u str>) -> &'u str {
@@ -71,8 +85,7 @@ pub(super) fn text(header: &str, pages: Option<&DocumentationPages>) -> String {
 /// The names of `pages` that are the Salesforce name of no type of `model` whose descriptor
 /// states a page, in ascending order. The generated crate finds such a page by its name alone.
 ///
-/// A descriptor states a page for every kind of type but a Tooling API record and an index of
-/// documents, which are no types of the Metadata API whatever their names.
+/// A descriptor states a page for the kinds of type that [`has_page`] holds for.
 pub(super) fn pages_of_no_type(model: &Model, pages: Option<&DocumentationPages>) -> Vec<String> {
     let Some(pages) = pages else {
         return Vec::new();
@@ -80,14 +93,7 @@ pub(super) fn pages_of_no_type(model: &Model, pages: Option<&DocumentationPages>
     let named: BTreeSet<&str> = model
         .types
         .iter()
-        .filter(|t| match t.kind {
-            TypeKind::MetadataComponent
-            | TypeKind::Settings
-            | TypeKind::MetadataBase
-            | TypeKind::NestedValue
-            | TypeKind::Enum => true,
-            TypeKind::ToolingRecord | TypeKind::Index => false,
-        })
+        .filter(|t| has_page(t.kind))
         .filter_map(|t| t.salesforce_name.as_deref())
         .collect();
     pages

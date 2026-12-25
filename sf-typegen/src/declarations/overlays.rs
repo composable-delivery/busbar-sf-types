@@ -2,8 +2,9 @@
 //! hand-written doc comments for generated types and their fields, since the declarations
 //! carry none.
 
+use super::documentation_table;
 use super::model::GenType;
-use super::{GenerationError, TypeKind};
+use super::GenerationError;
 use crate::documentation_pages::DocumentationPages;
 use serde::Deserialize;
 use std::collections::BTreeMap;
@@ -57,7 +58,7 @@ impl<'a> Documentation<'a> {
     /// Returns the pages and the URL of the page of `t`, when `t` is a type of the Metadata
     /// API that has a page.
     fn page(&self, t: &GenType) -> Option<(&'a DocumentationPages, &'a str)> {
-        if matches!(t.kind, TypeKind::ToolingRecord | TypeKind::Index) {
+        if !documentation_table::has_page(t.kind) {
             return None;
         }
         let pages = self.pages?;
