@@ -10,6 +10,7 @@ introduced: { release: 0.0.2, prs: [141, 142] }
 changed:
   - { release: 0.0.2, pr: pending, summary: "full now enables it: full is every feature of the crate, checked by sf-typegen/tests/it/feature_groups.rs" }
 docs: [docs/how-to/build-a-component.md, docs/reference/features.md, docs/how-to/choose-features.md, docs/explanation/docs-rs-without-schemars.md, crates/sf-types/src/lib.md, README.md, CHANGES-0.0.2.md]
+examples: [crates/sf-types/examples/builders.rs]
 tests: [crates/sf-types/tests/constructors.rs, sf-typegen/src/declarations/constructors.rs (unit tests), fixture-components]
 benches: []
 depends_on: [type-generation-and-coverage, typed-xml-documents]
@@ -93,19 +94,11 @@ No later change specific to `builders` was found in v0.0.1..main.
 
 ## Documentation state
 
-Exists: a how-to page (docs/how-to/build-a-component.md), a feature reference row (docs/reference/features.md:31, with notes at lines 37 and 76), choose-features.md, lib.md, README.md, the Cargo.toml comment, and CHANGES-0.0.2.md:44 and 185. The prose agrees with the generator on `new` arguments, the seven-argument cap, `bool`, append semantics, `Into<String>` and boxing.
+As of the 0.0.2 release branches. Guide: `docs/how-to/build-a-component.md`. Example: `crates/sf-types/examples/builders.rs`, run in CI.
 
-Missing or wrong:
-- The "lists and maps add" snippet on build-a-component.md uses `CustomField` and `CustomObject` without `use` lines or the `objects` feature in the TOML block (the block lists only `builders` and `reports`).
-- The "set a value only sometimes" snippet uses an undefined `description`. The snippets are illustrative and not compile-checked; whether site pages are doc-tested was not verified (assumed not).
-- The page does not say that a struct with zero required fields gets a no-argument `new()`. It also does not say that a struct with no `Default` and no arguments gets no `new`, a second reason to lack one besides the seven cap.
-- The `Package2Version` example suggests that missing `new` is rare and about size. The ~30 types without it are mostly packaging, Tooling and result types; no list is published.
-- How setter names come from raw identifiers (`r#type` gives `with_type`) is not documented.
-- Typed enum arguments are not documented, though the example shows one.
-- `Option<Vec<_>>` setters turn `None` into `Some` on first call. This is not documented.
-- Generated rustdoc is minimal ("Sets `Id`."). It does not repeat the append rule on list setters.
-- The descriptor `const fn` builders in `sobjects` are a different API style and are not contrasted with `builders` anywhere. Users may confuse them.
-- docs/how-to/upgrade-from-0-0-1.md does not mention `builders`. That is acceptable because it is additive, but it is a discoverability gap.
+The guide covers building, the round trip, a retrieved copy, adding to a retrieved component, what `new` takes and what the setters cannot do; its blocks are regions of the example.
+
+Still open: no list of the types without `new` is published.
 
 ## Gaps and risks
 

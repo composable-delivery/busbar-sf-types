@@ -20,6 +20,7 @@ changed:
   - { release: 0.0.2, pr: pending, summary: "full now enables it: full is every feature of the crate, checked by sf-typegen/tests/it/feature_groups.rs" }
   - { release: 0.0.2, pr: pending, summary: "tests/schema_agreement.rs: what the reader accepts validates; the schema of a struct refuses an undeclared key, as its reader does" }
 docs:
+  - docs/how-to/check-json-against-a-schema.md
   - crates/sf-types/src/lib.md
   - docs/reference/features.md
   - docs/reference/modules.md
@@ -27,6 +28,7 @@ docs:
   - docs/explanation/docs-rs-without-schemars.md
   - docs/index.md
   - CHANGES-0.0.2.md
+examples: [crates/sf-types/examples/json_and_schemars.rs]
 tests:
   - crates/sf-types/tests/schema_agreement.rs
   - crates/sf-types/tests/it/schema.rs
@@ -112,18 +114,11 @@ Release-history correction. CHANGES-0.0.2.md:23, :186 and :253 say `all_schema_t
 
 ## Documentation state
 
-Exists: lib.md:91, :114, :122; docs/reference/features.md:32, :37, :76, :82; docs/reference/modules.md:30; docs/how-to/choose-features.md:42, :54; docs/index.md:67; docs/explanation/docs-rs-without-schemars.md (docs.rs memory: about 10 GB with schemars, about 4 GB without, 6.4 GB limit).
+As of the 0.0.2 release branches. Guide: `docs/how-to/check-json-against-a-schema.md`. Example: `crates/sf-types/examples/json_and_schemars.rs`, run in CI.
 
-Missing, wrong or misaligned:
-- **Stale CI TODO.** ci.yml:256-275 keeps the `schema` job commented out because "some generated types do not implement `schemars::JsonSchema`". The docs now say every generated type does. Either the TODO is stale or the docs are wrong. Nothing on main checks either claim.
-- **CI coverage.** No workflow on main builds, lints or tests with `schemars`. The only mention is the docs.rs comment (ci.yml:215). Every `cfg(feature="schemars")` test above therefore never runs in CI. The working-tree chore branch adds a "Lint the schemars feature" clippy step (ci.yml:150-153 there). That step is not on main, and it lints but does not test.
-- **all_schema_types.** CHANGES describes its removal as a 0.0.1→0.0.2 break; see History.
-- **"Every type implements JsonSchema".** Secret-holding types do not (CHANGES:417). The docs name only `PackageInstallRequest`. No list of the excluded types exists.
-- **Registry coverage.** The docs say the registry covers "each enabled type". It does not include `sobjects` records or hand-written types (`RecordId`, `Catalog`, ...); use `schemars::schema_for!` for those.
-- **schema-gen.** No how-to covers the command, the feature set to build it with, the output layout (`<Name>.json` and `index.json`), or `$defs` inlining.
-- **JSON form.** Not documented: key naming (Salesforce names), how empty lists are written, `Decimal` as a string, the difference from the XML form, and that unknown keys are refused (CHANGES:162 is the only mention).
-- **Guides.** No "validate JSON against the schema" or "use as an LLM or MCP tool schema" guide.
-- **README.** It does not mention JSON Schema.
+The guide covers XML to JSON and back, a tool definition, validation, the names without a schema and `schema-gen`; its blocks are regions of the example.
+
+Still open: the schemas are those of 68.0 and the enabled types; none is published as a file, and the limits of model providers on schema size were not tested.
 
 ## Gaps and risks
 

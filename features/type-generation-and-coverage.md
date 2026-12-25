@@ -25,7 +25,8 @@ changed:
   - { release: 0.0.2, pr: 160, summary: "every generated typed read checks the document; refuses undeclared keys and attributes" }
   - { release: 0.0.2, pr: pending, summary: "all-types holds every generated type category; full is every feature; metadata-etl is what full was on main before (all-types, api-versions, scratch-org-requirements)" }
   - { release: 0.0.2, pr: pending, summary: "Debug prints [REDACTED] for 33 fields of 26 types that hold a credential (sf-typegen/src/declarations/secret_fields.rs)" }
-docs: [docs/explanation/how-the-types-are-generated.md, docs/how-to/choose-features.md, docs/reference/features.md, docs/reference/modules.md, docs/how-to/upgrade-from-0-0-1.md, docs/how-to/look-up-a-metadata-type.md, docs/explanation/docs-rs-without-schemars.md, CHANGES-0.0.2.md, CONTRIBUTING.md, crates/sf-types/src/lib.md, README.md]
+docs: [docs/how-to/choose-features.md, docs/explanation/how-the-types-are-generated.md, docs/reference/features.md, docs/reference/modules.md, docs/how-to/upgrade-from-0-0-1.md, docs/how-to/look-up-a-metadata-type.md, docs/explanation/docs-rs-without-schemars.md, CHANGES-0.0.2.md, CONTRIBUTING.md, crates/sf-types/src/lib.md, README.md]
+examples: [crates/sf-types/examples/type_generation_and_coverage.rs]
 tests: [sf-typegen/tests/it/, crates/sf-types/tests/settings_types.rs, crates/sf-types/tests/required_enums.rs, crates/sf-types/tests/omitted_types.rs, crates/sf-types/tests/numeric_values.rs, crates/sf-types/tests/fidelity.rs, crates/sf-types/tests/deserializer_depth.rs, crates/sf-types/tests/secret_redaction.rs, fixture-components/]
 benches: [crates/sf-types/benches/by_feature.rs, crates/sf-types/benches/corpus.rs, crates/sf-types/benches/corpus_memory.rs]
 depends_on: [typed-xml-documents, descriptor-and-org-support, registry]
@@ -100,12 +101,11 @@ PR #133 does not resolve in gh. Which commits inside #113 belong to which stacke
 
 ## Documentation state
 
-- Exists and accurate: how-the-types-are-generated.md (sources table, the generated/hand-written split, the omissions evidence rules), features.md, choose-features.md, upgrade-from-0-0-1.md, and CHANGES-0.0.2.md (computed lists, the most complete account).
-- Missing: site docs never mention `sf-typegen/overlays.toml`. The only mention is CONTRIBUTING.md:13-31. The sources table in how-the-types-are-generated.md:12-18 lists neither overlays nor `text-kinds.toml`, `wsdl-additions.json` or `type-requirements.json`.
-- Missing: how to run the generator end to end (`./scripts/generate.sh`, the npm pin, the submodule) is only in CONTRIBUTING.md:33-49 and the bin docs. No site page covers it.
-- Unexplained clutter: `missing_categories.json` (534 entries) and `missing_overlays.json` are committed at the repo root and again under `.typegen-reports/`. They are run reports from the generator (sf-typegen/src/bin/generate_from_typescript.rs:51-52, 412-440), collected by scripts/generate.sh:139-149 for the typegen-issues action. CONTRIBUTING.md:21 points readers to them as "areas that need attention". That reads oddly now that the generator refuses uncategorized components (cae7f12d). What the 534 "uncategorized" names are in 0.0.2 (probably nested types, not components) is not verified.
-- Unmeasured claim: choose-features.md:8 says "several minutes and several gigabytes". Only the docs.rs comment (Cargo.toml:525-528, about 4 GB without schemars and 10 GB with) gives a number.
-- Count drift, not reconciled: CHANGES says 224 Cargo features. The `[features]` table on main has 226 entries by a line count. CHANGES was last changed by f7e10ab5, and the counts may not have been recomputed after #154.
+As of the 0.0.2 release branches. Guide: `docs/how-to/choose-features.md`. Example: `crates/sf-types/examples/type_generation_and_coverage.rs`, run in CI.
+
+The guide finds the features of a list of types; that section is made of regions of the example. How the types are generated is its own explanation page.
+
+Still open: running the generator end to end is described in CONTRIBUTING.md only.
 
 ## Gaps and risks
 

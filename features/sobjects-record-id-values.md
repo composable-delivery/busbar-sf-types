@@ -16,6 +16,7 @@ changed:
   - { release: 0.0.2, pr: pending, summary: "full now enables it: full is every feature of the crate, checked by sf-typegen/tests/it/feature_groups.rs" }
   - { release: 0.0.2, pr: pending, summary: "all-sobjects groups the ten sobject-* features" }
 docs:
+  - docs/how-to/read-query-results-into-records.md
   - CHANGES-0.0.2.md
   - crates/sf-types/src/lib.md
   - crates/sf-types/src/sobjects/mod.rs
@@ -25,6 +26,7 @@ docs:
   - docs/how-to/upgrade-from-0-0-1.md
   - sf-typegen/schema/text-kinds.toml
   - README.md
+examples: [crates/sf-types/examples/sobjects_record_id_values.rs]
 tests:
   - crates/sf-types/tests/rest_responses.rs
   - crates/sf-types/tests/secret_redaction.rs
@@ -193,32 +195,11 @@ the gates named.
 
 ## Documentation state
 
-- **Exists:**
-  - CHANGES-0.0.2.md "New: sobjects, record_id and values" (about :390-:428), and the breaking
-    tables at about :72-:83 and :214-:224 (PackageInstallRequest);
-  - lib.md module table :86-:90 and features :118, :123-:124;
-  - docs/reference/modules.md:26-29, docs/reference/features.md, docs/how-to/choose-features.md;
-  - the sobjects/mod.rs rustdoc: an item table, relationships, one type per object;
-  - the header of text-kinds.toml.
-- **Wrong:** README.md:36 says `sobjects` is "written by hand", but README.md:25 says the object
-  modules of `sobjects` are generated. Only the vocabulary files are written by hand.
-- **Missing from docs/reference/modules.md:** the `text` module. lib.md:88 lists it.
-- **Upgrade guide incomplete:** docs/how-to/upgrade-from-0-0-1.md:27 says "A date is a
-  `TemporalValue`". It does not cover:
-  - the 17 `String` to `ObjectName`, `FieldPath` or `Formula` changes, where the name types refuse
-    empty or non-API-name text and have no `Default`;
-  - the field-by-field changes to `PackageInstallRequest` and `SubscriberPackageVersion`
-    (`String` to `Option<RecordId>` and `Option<sobjects::DateTime>`, required to `Option`,
-    `serde_json::Value` to `Picklist`), which CHANGES lists at about :216-:224.
-- **No tutorial or how-to:** nothing for reading a REST or Tooling result into a record,
-  building a `New<Object>`, using `WithoutSecrets`, or routing by `KeyPrefix`.
-- **Not stated:**
-  - how a record behaves against an org on an API version other than 68.0;
-  - whether unknown JSON keys are refused or ignored by records (the strict refusal of #160/#161
-    concerns metadata documents);
-  - the compile cost of each `sobject-*` feature.
-- **Asymmetry to document:** `User.username` is `Option<String>` (sobjects/user.rs:63), but
-  `NewUser.username` is `values::Username` (:1513).
+As of the 0.0.2 release branches. Guide: `docs/how-to/read-query-results-into-records.md`. Example: `crates/sf-types/examples/sobjects_record_id_values.rs`, run in CI.
+
+The guide covers a query response, unknown keys, record IDs, secrets, the create body and the two types named `PermissionSet`; its blocks are regions of the example, whose responses are invented.
+
+Still open: rustdoc of `sobjects` does not say that records ignore unknown keys; no page covers orgs at an API version other than 68.0 or the build cost of each record feature.
 
 ## Gaps and risks
 

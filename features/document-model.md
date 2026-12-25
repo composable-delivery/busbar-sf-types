@@ -21,6 +21,7 @@ docs:
   - crates/sf-types/src/document/mod.rs (rustdoc)
   - crates/sf-types/src/document/update/mod.rs (rustdoc)
   - CHANGES-0.0.2.md
+examples: [crates/sf-types/examples/document_model.rs]
 tests:
   - crates/sf-types/tests/hostile_input.rs
   - crates/sf-types/tests/arbitrary_input.rs
@@ -182,34 +183,11 @@ not exist at v0.0.1.
 
 ## Documentation state
 
-- **Exists, and matches the code:**
-  - `docs/how-to/change-a-document.md` and the README section "Change a document and keep the
-    rest as written". Their example is the same.
-  - The `CHANGES-0.0.2.md` table (lines 260-270).
-  - The limits table (CHANGES line 165), which matches `Limits::DEFAULT`.
-  - "No feature", which matches `lib.rs:32`.
-  - `update_component` exists with `dyn-component` (`dyn_component.rs:422`).
-- **Missing from the guides (rustdoc only, or nowhere):**
-  - The memory profile: four trees at peak (`mod.rs` "# Memory", about line 470).
-  - The merge rules, in particular rule 2 (`update/mod.rs:17-26`): if `old` holds a different
-    number of items of a group than `base`, every item is removed and `new`'s items are
-    inserted. Per-item comments and blank lines in that list are lost. Reordered items become
-    a remove and an insert, not a move.
-  - `UpdateError::NotApplied{path}` and `PATH_LIMIT`; the namespace and `xsi:type` checks
-    behind `UpdateError::Namespace`; and the read-back fallback when text holds a carriage
-    return.
-  - How layout and indentation are inferred for inserted items, and how BOMs and line endings
-    are handled. We did not verify the code paths for these, so they are not described here.
-  - That comments, processing instructions and unknown attributes survive an update but
-    cannot be *changed* through a typed value.
-  - A cookbook for the jobs above: bulk `apiVersion` bump, adding a list item, a repo-wide lint.
-- **Could mislead:**
-  - "an update changes only what the value changed" (README:45 and the how-to front matter) is
-    true only of the merge. When verification fails, the call returns an error and nothing is
-    written. Rule 2 also rewrites a whole list. Neither caveat appears in the guides.
-  - `docs/explanation/documents-and-components.md` sounds like it covers this feature, but it
-    covers component and nested *types*. No explanation page covers the tree model, or why a
-    typed write is lossy and `Document` is not.
+As of the 0.0.2 release branches. Guide: `docs/how-to/change-a-document.md`. Example: `crates/sf-types/examples/document_model.rs`, run in CI.
+
+The guide covers parse, read, update, the refused update, the limits and the errors; the edit and the refusal are regions of the example, which checks a one-line diff.
+
+Still open: the memory profile of an update and the merge rules (a list whose length differs is rewritten) are in rustdoc only.
 
 ## Gaps and risks
 

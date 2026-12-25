@@ -16,11 +16,13 @@ changed:
   - { release: 0.0.2, pr: 161, summary: "deny_unknown_fields on serialized Digests / UnclassifiedList" }
   - { release: 0.0.2, pr: pending, summary: "full now enables it: full is every feature of the crate, checked by sf-typegen/tests/it/feature_groups.rs" }
 docs:
+  - docs/how-to/compare-two-copies-of-a-component.md
   - crates/sf-types/src/canonical/mod.rs
   - crates/sf-types/src/lib.md
   - crates/sf-types/README.md
   - docs/reference/features.md
   - CHANGES-0.0.2.md
+examples: [crates/sf-types/examples/canonical_digests.rs, crates/sf-types/examples/canonical_tree.rs]
 tests:
   - crates/sf-types/tests/canonical/main.rs
   - crates/sf-types/tests/canonical_corpus/main.rs
@@ -153,30 +155,11 @@ API surface (re-exported in src/canonical/mod.rs:87-98, 119-237):
 
 ## Documentation state
 
-- **What exists:**
-  - Thorough rustdoc in src/canonical/mod.rs covering form rules, basis and versioning.
-  - CHANGES-0.0.2.md:369-388, with an API table and the 44 set lists.
-  - One-line feature-table entries in README.md:36,54, crates/sf-types/README.md:105,
-    src/lib.md:67-69,85,117 and docs/reference/features.md:30,37,76.
-- **Missing:** no page under docs/ (how-to or explanation) for:
-  - how to detect a semantic change between two retrieves;
-  - what the basis is and how to store digests with it;
-  - how to read `SameUpToOrder` and `unclassified()`;
-  - that a document must be retrieved at a supported API version, and what an `Error` for undeclared content means.
-- **Missing:** which types have set lists. The generated tables have them only on:
-  - PermissionSet (14), SharingRules (4) and Workflow (8);
-  - CustomObject (10) and CustomObjectTranslation (1);
-  - Assignment, AutoResponse, Escalation and Matching rules (1 each);
-  - one type each in ai, chatbot and custommetadata.
-  **Profile and Layout have none**, although they are the most-cited sources of ordering
-  noise. No doc tells users this.
-- **Misaligned:** mod.rs:15 and the `ListSemantics::Ordered` variant describe ordered lists,
-  but no generated descriptor uses `Ordered`. A git grep finds it only in canonical/,
-  descriptor docs and walk.rs. In practice every list is either `Set` or `Unclassified`.
-- **Not documented:** whether the `CONTEXT_*` domain-separation strings are part of the
-  `VERSION` stability promise. The code report says they embed a date; not re-checked here.
-- **Correction to the code report:** its claim that features.md:76 omits the `schemars`
-  exclusion was checked and is wrong. Line 76 states it and links the explanation.
+As of the 0.0.2 release branches. Guide: `docs/how-to/compare-two-copies-of-a-component.md`. Example: `crates/sf-types/examples/canonical_digests.rs`, `crates/sf-types/examples/canonical_tree.rs`, run in CI.
+
+The guide covers digests, the comparison verdicts, lists of unknown order (`Profile` and `Layout` have none known to be a set), stored digests and their basis, and what counts as content; its blocks are regions of the example.
+
+Still open: no page lists which types have set lists. Whether the domain-separation strings are part of the `VERSION` promise is not documented.
 
 ## Gaps and risks
 

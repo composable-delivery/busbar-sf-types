@@ -17,6 +17,7 @@ changed:
   - { release: 0.0.2, pr: 161, summary: "refuse every undeclared key and attribute (f7e10ab5); reached main with #160" }
   - { release: 0.0.2, pr: pending, summary: "full now enables it: full is every feature of the crate, checked by sf-typegen/tests/it/feature_groups.rs" }
 docs:
+  - docs/how-to/check-what-an-org-declares.md
   - crates/sf-types/src/descriptor/mod.rs
   - crates/sf-types/src/descriptor/catalog.rs
   - crates/sf-types/src/descriptor/org_support.rs
@@ -27,6 +28,7 @@ docs:
   - docs/reference/features.md
   - docs/how-to/parse-by-type-name.md
   - docs/how-to/choose-features.md
+examples: [crates/sf-types/examples/descriptor_and_org_support.rs]
 tests:
   - crates/sf-types/tests/it/descriptor/catalog.rs
   - crates/sf-types/tests/it/descriptor/described.rs
@@ -175,18 +177,11 @@ descriptor data is not verified: `git log` shows no #154 commit on `descriptor_t
 
 ## Documentation state
 
-- Exists: thorough rustdoc in `descriptor/mod.rs`, `catalog.rs` and `org_support.rs`.
-  CHANGES-0.0.2.md has "New: descriptor" and "New: descriptor::OrgSupport", which state the
-  `registry` requirement. `lib.md:83,121` and `crates/sf-types/README.md:109` say `OrgSupport`
-  needs `registry`.
-- Missing: no page on the Starlight site (`docs/`) names `OrgSupport` (git grep on main). No
-  how-to for "walk the catalog", "generic code over descriptors" or "check an org supports my
-  package". `docs/how-to/look-up-a-metadata-type.md` is about `registry` and touches
-  descriptors only through `RegisteredType::descriptor()`.
-- Misaligned: the docs say
-  "`catalog()` (no feature)". That is true, but with only `default` the catalog holds just the
-  `common` types, and the site does not say this. `Support` and `Catalog` being
-  `Serialize`/`JsonSchema` is documented only in rustdoc.
+As of the 0.0.2 release branches. Guide: `docs/how-to/check-what-an-org-declares.md`. Example: `crates/sf-types/examples/descriptor_and_org_support.rs`, run in CI.
+
+The guide covers `OrgSupport`, checking a manifest, looking up one type and what the answer does not say; its blocks are regions of the example.
+
+Still open: no guide for generic code over the descriptors.
 
 ## Gaps and risks
 

@@ -12,6 +12,7 @@ changed:
   - { release: 0.0.2, pr: 160, summary: "parse_component_strict_at renamed parse_component_at; typed reads now always check, and the version-checked message is shared with XmlError" }
   - { release: 0.0.2, pr: 161, summary: "the checks (and so the _at checks) also refuse undeclared attributes; messages say 'elements or attributes'" }
 docs: [docs/how-to/check-as-an-api-version.md, docs/reference/features.md, docs/how-to/choose-features.md, docs/index.md, CHANGES-0.0.2.md, README.md, crates/sf-types/README.md]
+examples: [crates/sf-types/examples/api_versions.rs]
 tests: [crates/sf-types/tests/api_versions.rs, sf-typegen/src/api_versions/, sf-typegen/src/declarations/versions.rs]
 benches: []
 depends_on: [descriptor-and-org-support, document-checks-and-dyn-component, type-generation-and-coverage]
@@ -76,13 +77,11 @@ API surface (all gated by `api-versions`):
 
 ## Documentation state
 
-- `docs/how-to/check-as-an-api-version.md` is complete for the API: enabling the feature, `ApiVersion`, `undeclared_elements_at`, `parse_component_at`, unsupported versions, and a table of what is accepted. `CHANGES-0.0.2.md:310-324` and `docs/reference/features.md:26,29` agree with the code.
-- **Understated coverage.** The how-to table says ranges are absent for "Most" (line 112). The data holds 80 types (59 since 68.0, 21 since 67.0), 213 fields across 92 types, and **0 enum values** (`api-versions.json`). So `versioned_values()` and `former_values()` are always empty, `value_versions()` is always `None`, and `undeclared_values_at` refuses nothing beyond what `undeclared_values` does. The docs should state these counts.
-- **Former members not explained.** 4 fields are former members: `AnalyticsVizField.positional` and `BotVersion.aiAgentFieldLevelRecordAccesses` (66-67), and `EmbdMsgChannelInvitationCondition.embeddedServiceMessagingChannel` and `PricingRecipe.businessVertical` (66 only). The how-to does not say that these are refused even at the versions that declared them, because the types do not hold them.
-- **Single source not stated.** The user docs do not say that the history comes from one org's describe replies, so edition, licence and feature differences between orgs are not covered.
-- **Slightly misleading wording.** `docs/index.md:73` says the feature "checks a document as version 66.0 or 67.0". It also accepts 68.0, where it equals the check without a version.
-- **Maintainer task undocumented.** No user-facing page explains regenerating `api-versions.json` (the `sf-typegen/src/bin/api_versions.rs` bin) for each Salesforce release.
-- **Stale commit text only.** The f560bc31 and 0f3a0f4c commit messages name `parse_component_strict[_at]`, which #160 later renamed. The docs use the final name.
+As of the 0.0.2 release branches. Guide: `docs/how-to/check-as-an-api-version.md`. Example: `crates/sf-types/examples/api_versions.rs`, run in CI.
+
+The guide covers the checks as a version, the supported window, the coverage of the history (79 types, 202 fields of 88 types, no enum value), its single source and the four former fields; its blocks are regions of the example.
+
+Still open: no user page says how the version history is regenerated, and nothing keeps the stated counts to the table.
 
 ## Gaps and risks
 

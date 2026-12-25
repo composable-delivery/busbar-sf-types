@@ -25,6 +25,7 @@ docs:
   - CHANGES-0.0.2.md
   - ATTRIBUTION.md
   - README.md
+examples: [crates/sf-types/examples/registry.rs]
 tests:
   - crates/sf-types/tests/hostile_input.rs
   - crates/sf-types/tests/registry.rs
@@ -118,20 +119,11 @@ at 100 by the API, so the file-level match was not checked.
 
 ## Documentation state
 
-Exists: module rustdoc (thorough, including the suffix-ambiguity and legacy-suffix notes
-at `mod.rs:160-175`); `docs/how-to/look-up-a-metadata-type.md`, which lists every lookup
-including `types` and `strict_directory`, explains the Settings special case, and states
-the non-goals; `features.md` (gate, built on docs.rs); `ATTRIBUTION.md:40-46`
-(source, licence, pinned commit); `CHANGES-0.0.2.md:31,35,139,280,342,346,354-366`.
+As of the 0.0.2 release branches. Guide: `docs/how-to/look-up-a-metadata-type.md`. Example: `crates/sf-types/examples/registry.rs`, run in CI.
 
-Missing or misaligned:
-- `CHANGES-0.0.2.md:358-366` omits `types()` and `strict_directory` from its lookup table, although the how-to lists both. The accessor sentence covers 10 of about 25 accessors. It leaves out `meta_file_suffix`, `legacy_suffix`, `unique_id_element`, `strict_directory_name`, `is_addressable`, `unaddressable_without_parent`, `supports_partial_delete`, `alias_for` and `SOURCE_COMMIT`.
-- No user doc says that `type_with_suffix` returns one arbitrary type among those that share a suffix. Only the rustdoc does. A path classifier built from the how-to will misclassify some files.
-- `child_components` errors (`XmlError`) and the three `CHILDREN_MAX*` limits are only in rustdoc.
-- The how-to presents `descriptor()` ("the generated type of the same name") next to `type_of`, but does not tell readers which direction to use when. busbar-sf-api had to explain this in its own module doc (`component_archive.rs:10`).
-- No how-to covers building on the strategy names, for example placing a `MatchingContentFile` or decomposed type in an archive. That is the main thing downstream does with them.
-- The count of 543 types and the 69 types without a descriptor appear in no user doc.
-- No doc describes how and when the vendored registry is refreshed from SDR (regenerate with the `metadata_registry` bin) or what changes for users when `SOURCE_COMMIT` moves.
+The guide covers the lookups, the shared suffixes, classifying files (by rules the example states as its own) and `child_components` with its limits; its blocks are regions of the example.
+
+Still open: the module takes no path and converts no project; the accessors of the strategy names and the refresh of the vendored registry are in rustdoc or nowhere.
 
 ## Gaps and risks
 

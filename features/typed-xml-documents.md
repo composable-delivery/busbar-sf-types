@@ -22,6 +22,7 @@ docs:
   - docs/reference/modules.md
   - crates/sf-types/README.md
   - CHANGES-0.0.2.md
+examples: [crates/sf-types/examples/typed_xml_documents.rs, crates/sf-types/examples/xml_demo.rs]
 tests:
   - crates/sf-types/tests/undeclared_elements.rs
   - crates/sf-types/tests/undeclared_values.rs
@@ -119,24 +120,11 @@ PRs #128-#137, #139, #141 and #142 do not touch this feature directly. #136 and 
 
 ## Documentation state
 
-- **Good:** docs/how-to/read-and-write-a-document.md:48-96 covers:
-  - the refusal table and its variant order;
-  - the limits;
-  - non-adjacent lists;
-  - `parse_within` + `Document::read` for other bounds;
-  - write-side loss;
-  - `#[non_exhaustive]` and the 10-path message cap.
+As of the 0.0.2 release branches. Guide: `docs/how-to/read-and-write-a-document.md`. Example: `crates/sf-types/examples/typed_xml_documents.rs`, `crates/sf-types/examples/xml_demo.rs`, run in CI.
 
-  CHANGES-0.0.2.md:154-170 and docs/how-to/upgrade-from-0-0-1.md:48-50 cover the break.
-- **Misaligned (generated page):** docs/reference/benchmarks.md still shows the row names `parse_lenient`, `parse_strict` and `scan_and_parse_lenient/strict`. Since #160 there is only one strict `parse`. PR #160 admits this ("keeps the old row names until the next benchmark run"). The page's 6,068-document and commit-1552821d numbers predate #160 and #161.
-- **Incomplete:** CHANGES-0.0.2.md:162 and upgrade-from-0-0-1.md:50 say any unknown JSON key is refused. They do not mention that `sobjects` records still derive `Deserialize` and drop unknown keys (PR #161 "Not changed"; e.g. sobjects/active_scratch_org.rs:44).
-- **Corrected from the code report:** the root README.md has no XML example, but crates/sf-types/README.md does (lines 22-42 and 66-77). Neither README says plainly that a read refuses undeclared content. The README mentions it only for `parse_component` (line 66).
-- **Missing:**
-  - On no docs page: `NoneIfEmpty` (an empty optional enum, number or bool reads as `None`) and the rule that blank text in an enum list is an error.
-  - Only in module rustdoc: `XsiValue` dropping extra attributes or children on write.
-  - The two-pass reporting (values and nil findings appear only once no undeclared element remains) is in the how-to table wording ("no such element, and..."). It is easy to miss.
-  - `struct_reader` is public, hidden, and called by generated code, but no stability statement exists for third-party `MetadataType` implementers.
-  - PR #160 states that a wrong root is `Undeclared` from text but `Deserialize` from a `Document`. No docs page states this inconsistency (not verified beyond the PR body).
+The guide covers reading, writing, the refusals (elements and attributes) and the limits; its blocks are regions of the example. Upgrade and release notes cover the break from 0.0.1.
+
+Still open: docs/reference/benchmarks.md keeps the row names from before the strict parse until the run on the release commit. That `sobjects` records ignore unknown keys is stated on the records guide, not beside the metadata refusal.
 
 ## Gaps and risks
 

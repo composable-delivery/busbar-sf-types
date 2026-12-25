@@ -13,9 +13,9 @@ require "yaml"
 ROOT = File.expand_path("..", __dir__)
 CRATE = "busbar-sf-types"
 KEYS = %w[id name status cargo_features in_default in_full modules introduced changed docs
-          tests benches depends_on].freeze
+          tests benches depends_on examples].freeze
 STATUSES = %w[experimental preview stable deprecated].freeze
-PATH_KEYS = %w[docs tests benches].freeze
+PATH_KEYS = %w[docs tests benches examples].freeze
 # The features the generator writes between its markers that are not a type category, and
 # so need a record of their own like a hand-written feature.
 GENERATED_NAMED = %w[all-types api-versions scratch-org-requirements].freeze
@@ -41,6 +41,43 @@ end
 def stated(entry)
   text = entry.to_s.sub(/\(.*\)/m, "").strip
   text == "none" ? [] : text.split(/\s*\+\s*/)
+end
+
+# Each record has an example and a how-to page that shows a region of one of them, unless it
+# says in `examples_exemption` or `docs_exemption` why it cannot.
+def example_and_guide_errors(file, record)
+  errors = []
+  %w[examples docs].each do |key|
+    exemption = record["#{key}_exemption"]
+    errors << "#{file}: #{key}_exemption gives no reason" if record.key?("#{key}_exemption") && exemption.to_s.strip.empty?
+  end
+  examples = Array(record["examples"]).map(&:to_s)
+  examples.each do |example|
+    next if example.match?(%r{\Acrates/sf-types/examples/\w+\.rs\z})
+
+    errors << "#{file}: examples names #{example}, which is not an example of the crate"
+  end
+  if examples.empty? && record["examples_exemption"].to_s.strip.empty?
+    errors << "#{file}: no example, and no examples_exemption"
+  end
+  return errors unless record["docs_exemption"].to_s.strip.empty?
+
+  guides = Array(record["docs"]).map(&:to_s).grep(%r{\Adocs/how-to/})
+  if guides.empty?
+    errors << "#{file}: docs names no page of docs/how-to, and there is no docs_exemption"
+  elsif !examples.empty? && guides.none? { |page| shows?(page, examples) }
+    errors << "#{file}: no how-to page of docs shows a region of its examples"
+  end
+  errors
+end
+
+# Whether a page has a block taken from one of the examples.
+def shows?(page, examples)
+  path = File.join(ROOT, page)
+  return false unless File.exist?(path)
+
+  text = File.read(path, encoding: "UTF-8")
+  examples.any? { |example| text.include?("<!-- example: #{example}#") }
 end
 
 index = File.read(File.join(ROOT, "features/README.md"), encoding: "UTF-8")
@@ -90,6 +127,8 @@ files.each do |file|
       errors << "#{file}: #{key} names #{path}, which does not exist" unless File.exist?(File.join(ROOT, path))
     end
   end
+
+  errors.concat(example_and_guide_errors(file, record))
 
   (Array(record["depends_on"]) - ids).each do |id|
     errors << "#{file}: depends_on names #{id}, which has no record"

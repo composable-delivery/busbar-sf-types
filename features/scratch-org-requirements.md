@@ -10,6 +10,7 @@ introduced: { release: 0.0.2, prs: [134] }   # the generator inputs (sf-typegen 
 changed:
   - { release: 0.0.2, pr: 135, summary: "Folder types take the requirement of the type they hold (folderContentType); five folder types move from NotStated to Baseline" }
 docs:
+  - docs/how-to/find-scratch-org-requirements.md
   - CHANGES-0.0.2.md
   - crates/sf-types/src/lib.md
   - crates/sf-types/README.md
@@ -17,6 +18,7 @@ docs:
   - crates/sf-types/src/descriptor/requirements/
   - README.md
   - docs/reference/features.md
+examples: [crates/sf-types/examples/scratch_org_requirements.rs]
 tests:
   - crates/sf-types/tests/scratch_org_requirements.rs
   - crates/sf-types/tests/requirement_table.rs
@@ -156,24 +158,11 @@ API surface, all under `descriptor` (descriptor/mod.rs:82-105):
 
 ## Documentation state
 
-Exists:
-- CHANGES-0.0.2.md has a full section, "New: `scratch-org-requirements`", that is honest about
-  its limits.
-- The rustdoc for `descriptor` and the requirement items is thorough and has a variant table.
-- crates/sf-types/src/lib.md and crates/sf-types/README.md mention the feature, and the root
-  README.md lists the data sources.
+As of the 0.0.2 release branches. Guide: `docs/how-to/find-scratch-org-requirements.md`. Example: `crates/sf-types/examples/scratch_org_requirements.rs`, run in CI.
 
-Missing or misaligned:
-- The Starlight site has no how-to page for the main job, "work out what scratch org features
-  my metadata needs". docs/how-to/choose-features.md and docs/reference/modules.md name
-  the feature only.
-- docs/explanation/how-the-types-are-generated.md does not explain where the data comes from:
-  a Coverage Report page saved from a browser, and a baseline from `describeMetadata` plus
-  `listMetadata(Settings)` on a real scratch org (sf-typegen/src/type_requirements/baseline.rs).
-  It also does not explain how to refresh the data.
-- The difference in API versions between the two sources (67.0 and 68.0) appears only in the
-  `RequirementSource` rustdoc and the generated table. No user-facing page mentions it.
-- No contradictions with the code were found.
+The guide covers one type, the union over a set of types, comparing with a definition and the limits of the data, the two source API versions among them; its blocks are regions of the example.
+
+Still open: the table holds settings keys and no values, so no definition can be written from it. No page says how the data is refreshed.
 
 ## Gaps and risks
 

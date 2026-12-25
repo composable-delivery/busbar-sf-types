@@ -24,6 +24,7 @@ docs:
   - docs/explanation/documents-and-components.md
   - CHANGES-0.0.2.md
   - README.md
+examples: [crates/sf-types/examples/document_checks_and_dyn_component.rs]
 tests:
   - crates/sf-types/tests/dyn_component.rs
   - crates/sf-types/tests/undeclared_elements.rs
@@ -106,19 +107,11 @@ Surface (verified on `main`):
 
 ## Documentation state
 
-Exists: `docs/how-to/parse-by-type-name.md` (features, parse, refusals, the descriptor checks), `check-as-an-api-version.md`, `upgrade-from-0-0-1.md:48-50` (the breaking changes listed), CHANGES-0.0.2.md (the table of reading changes), and rustdoc on every public item.
+As of the 0.0.2 release branches. Guide: `docs/how-to/parse-by-type-name.md`. Example: `crates/sf-types/examples/document_checks_and_dyn_component.rs`, run in CI.
 
-Wrong or misaligned (verified):
-- The refusal table at `parse-by-type-name.md:61-67` describes `Undeclared` as "an element that is not a field of its parent's type". The function also reports undeclared **attributes** as `element/@name` (`descriptor/undeclared.rs:20-23,188`; CHANGES table), and the page never says so. The reader of `UndeclaredElement::path()` will meet `/@` with no explanation on this page.
-- The same paragraph (`:69`) says "always one of its first three variants". In the enum's declared order the first three are `UnknownType`, `Xml` and `Undeclared` (`dyn_component.rs:204-219`). The sentence means the first three table rows. It should name the variants: `Undeclared`, `UndeclaredValues`, `NilRequired`.
-- The table's column is headed "The document holds", but the `UnknownType` and `Xml` rows describe the name and the parse, not the document. `UnsupportedApiVersion` is missing from the table.
-- The rustdoc of `parse_component` (`dyn_component.rs:301-311`) also says "an element" for `Undeclared` and leaves out attributes.
+The guide covers the parse by name, the refusals and checking a folder without an org, with its limits; two of its blocks are regions of the example.
 
-Missing:
-- No page states the design intent: Strict reads are deliberate; consumers retrieve at a supported API version, which newer orgs still serve.
-- Nothing gives the compile-time or binary-size cost of `dyn-component`, which is the reason it is opt-in.
-- The `UnknownType` error does not say whether the name is a typo or a type whose feature is off. The docs mention this (`:16`) but give no guidance on finding the feature, for example through the descriptor catalog or `choose-features.md`.
-- The how-to does not explain why the trait methods are named `erased_*`; only the rustdoc does.
+Still open: `parse_component` returns one kind of finding, so reporting every finding takes the three functions of `descriptor` as well. The cost of `dyn-component` in build time is not measured.
 
 ## Gaps and risks
 

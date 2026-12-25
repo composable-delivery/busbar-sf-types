@@ -12,7 +12,7 @@ The records were first written for the 0.0.2 review (everything in `v0.0.1..orig
 
 ## Record format
 
-Each record is `features/<id>.md`: YAML front matter, then a Markdown body. Every record has these 13 keys:
+Each record is `features/<id>.md`: YAML front matter, then a Markdown body. Every record has these 14 keys:
 
 ```yaml
 ---
@@ -28,11 +28,14 @@ introduced: { release: 0.0.2, prs: [113] }   # prs: [] when it came with the ini
 changed:                          # one entry per PR that changed it, oldest first; a PR may appear more than once
   - { release: 0.0.2, pr: 131, summary: "..." }   # pr: pending until the change has a PR
 docs: [docs/how-to/look-up-a-metadata-type.md, ...]
+examples: [crates/sf-types/examples/registry.rs]   # programs that use the feature; CI runs them
 tests: [crates/sf-types/tests/registry.rs, ...]
 benches: []
 depends_on: [descriptor-and-org-support]   # ids of other records; each must exist in this directory
 ---
 ```
+
+A record names at least one example, and in `docs` a how-to page that shows a region of one of its examples. A feature that cannot have one of the two says why in `examples_exemption` or `docs_exemption`, a sentence; no record has one now.
 
 The body has the sections the 0.0.2 PMs used: summary, jobs to be done, market and value, history (Release | PR | Change table), evidence, doc gaps, bench needs, risks, open questions. When a stacked PR reached `main` through another PR, its `changed` summary says "reached main via #N".
 
